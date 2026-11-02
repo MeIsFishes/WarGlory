@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-SPR/Crown_GOB_SPR_Idle_01.png",
+    "Candidate": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_GoblinSpearman/move-a-low-candidate.png",
+    "Output": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_GoblinSpearman/move-a-registered-v1.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.30000001192092898,
+        "y": 0.41999998688697817,
+        "width": 0.3499999940395355,
+        "height": 0.41999998688697817
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.11999999731779099,
+        "y": 0.0,
+        "width": 0.75,
+        "height": 0.46000000834465029
+    },
+    "Scale": 1.001562476158142,
+    "X": 0.00019531250291038305,
+    "Y": -0.001953125,
+    "Loss": 0.037964604412874327,
+    "Width": 1323,
+    "Height": 1189,
+    "ChangedPixels": 189303
+}

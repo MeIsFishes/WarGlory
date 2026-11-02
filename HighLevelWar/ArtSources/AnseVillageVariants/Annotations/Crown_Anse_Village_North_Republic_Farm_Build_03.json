@@ -1,0 +1,25 @@
+{
+  "ResourceKey": "Crown_Anse_Village_North_Republic_Farm_Build_03",
+  "SourcePath": "ArtSources\\Animations\\Originals\\Crown\\Art\\Buildings\\SettlementFactions\\Anse\\VillageVariants\\Crown_Anse_Village_North_Republic_Farm_Build_03.png",
+  "SourceHash": "5af8fc001deadbc68a02fde6eb3cb210ffd3f26f42886ec8b08705f9a25da4bc",
+  "Width": 580,
+  "Height": 580,
+  "Uv": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "Direction": "North",
+  "Faction": "Republic",
+  "VegetationMask": "Crown_Anse_Village_North_Republic_Farm_Build_03.vegetation.png",
+  "RoadMask": "Crown_Anse_Village_North_Republic_Farm_Build_03.roads.png",
+  "Overlay": "Crown_Anse_Village_North_Republic_Farm_Build_03.overlay.png",
+  "GroundAnnotation": "ArtSources\\Animations\\GroundAnnotations\\Crown\\Art\\Buildings\\SettlementFactions\\Anse\\VillageVariants\\Crown_Anse_Village_North_Republic_Farm_Build_03.png",
+  "GroundAnnotationHash": "f1ccdd390e8eea85ee2b02189213ae1a65b14f1a06f9465cd8bc8be3ae0c66c1",
+  "Layout": "Assets\\Resources\\Crown\\Data\\SettlementLayouts\\CrownSettlementLayout_anse_village_north.json",
+  "LayoutHash": "01b36289697f3a1e1d781e6ffb92bf3c676b88c9c52b782e2576fe06a036da01",
+  "MirroredEastLayout": null,
+  "PaletteReference": "Crown_Terrain_Faction_Republic_Grass",
+  "Review": "Leaf/cabbage bodies and crop soil preserved. Cyan is layout roads/nodes, green is vegetation. Mirrored East reuses West source/masks."
+}

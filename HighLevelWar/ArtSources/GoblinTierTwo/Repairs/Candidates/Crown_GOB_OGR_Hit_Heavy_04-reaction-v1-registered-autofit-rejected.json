@@ -1,0 +1,26 @@
+{
+    "Baseline": "Assets/Resources/Crown/Art/Units/Additional/GOB-OGR/Crown_GOB_OGR_Hit_Heavy_01.png",
+    "Candidate": "ArtSources/GoblinTierTwo/Repairs/Candidates/Crown_GOB_OGR_Hit_Heavy_04-reaction-v1.png",
+    "Output": "ArtSources/GoblinTierTwo/Repairs/Candidates/Crown_GOB_OGR_Hit_Heavy_04-reaction-v1-registered.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.5400000214576721,
+        "y": 0.14499999582767487,
+        "width": 0.18000000715255738,
+        "height": 0.09000000357627869
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+    },
+    "Scale": 1.0460937023162842,
+    "X": 0.02656250074505806,
+    "Y": -0.01035156287252903,
+    "Loss": 0.029111248600324218,
+    "Width": 636,
+    "Height": 636,
+    "ChangedPixels": 103504
+}

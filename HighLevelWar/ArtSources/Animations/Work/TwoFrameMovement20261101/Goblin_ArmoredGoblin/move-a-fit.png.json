@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-ARM/Crown_GOB_ARM_Idle_01.png",
+    "Candidate": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_ArmoredGoblin/move-a-low-v2-candidate.png",
+    "Output": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_ArmoredGoblin/move-a-fit.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.3100000023841858,
+        "y": 0.38999998569488528,
+        "width": 0.4099999964237213,
+        "height": 0.4000000059604645
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.15000000596046449,
+        "y": 0.0,
+        "width": 0.75,
+        "height": 0.2800000011920929
+    },
+    "Scale": 1.0,
+    "X": 0.0007812500116415322,
+    "Y": 0.0,
+    "Loss": 0.06786309797160345,
+    "Width": 1254,
+    "Height": 1254,
+    "ChangedPixels": 127211
+}

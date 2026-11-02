@@ -1,0 +1,12 @@
+{
+  "Baseline": "Assets/Resources/Crown/Art/Units/Additional/GOB-OGR/Crown_GOB_OGR_Hit_Heavy_01.png",
+  "Candidate": "ArtSources/GoblinTierTwo/Repairs/Candidates/Crown_GOB_OGR_Hit_Heavy_02-reaction-v1.png",
+  "Output": "ArtSources/GoblinTierTwo/Repairs/Candidates/Crown_GOB_OGR_Hit_Heavy_02-reaction-v1-registered.png",
+  "Registration": "Manual anatomical foot sole/centre translation, uniform identical scale for frames2-6; automatic region fit rejected because whole body shrank.",
+  "Scale": 1.03,
+  "X": 0.012623642081189268,
+  "Y": -0.007195540308747861,
+  "Width": 636,
+  "Height": 636,
+  "AuthorAnimationParametersChanged": false
+}

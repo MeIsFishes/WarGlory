@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/GoblinTierTwo/Repairs/Baselines/Crown_GOB_BOAR_Idle_08.png",
+    "Candidate": "ArtSources/GoblinTierTwo/Repairs/Candidates/Crown_GOB_BOAR_Idle_08-v1.png",
+    "Output": "ArtSources/GoblinTierTwo/Repairs/Candidates/Crown_GOB_BOAR_Idle_08-registered.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.11999999731779099,
+        "y": 0.18000000715255738,
+        "width": 0.7200000286102295,
+        "height": 0.28999999165534975
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.14000000059604646,
+        "y": 0.12999999523162843,
+        "width": 0.6800000071525574,
+        "height": 0.07000000029802323
+    },
+    "Scale": 1.0031249523162842,
+    "X": -0.0013671874767169357,
+    "Y": -0.0011718750465661288,
+    "Loss": 0.01377321961960766,
+    "Width": 636,
+    "Height": 636,
+    "ChangedPixels": 5173
+}

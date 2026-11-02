@@ -1,0 +1,61 @@
+# 帝国大本营正式施工帧绘制提示词（内置 image_gen）
+
+## 营垒升城堡
+Use case: stylized-concept. Asset type: a PRODUCTION GAME SPRITE SHEET of SIX intermediate construction frames upgrading the attached wooden medieval fort (image 1) into the stone castle with two front towers (image 2). Match these approved designs and their painterly strategy-game style exactly. Not a new design.
+
+Layout is CRITICAL: a perfectly UNIFORM 3 COLUMNS × 2 ROWS atlas, six SQUARE CELLS of identical size, read left-to-right across TOP row, then left-to-right BOTTOM row. Wide 3:2 canvas, ideally 3072 by 2048. No margins outside the six-cell grid, but each cell has its own 5% transparent safe space. NO cell borders, no labels or text. Each cell contains ONE complete intermediate building with full flag. TRUE TRANSPARENT ALPHA behind and BETWEEN all subjects. Do not put any pixels across a cell boundary.
+
+Shared framing: same exact straight-on mildly elevated orthographic camera as references, same world scale in ALL SIX CELLS. Central square keep door axis at exact horizontal center of each cell (u=.50), entrance baseline v=.89, main keep front extends approx u=.25–.75; left-front ancillary structure footprint centered u=.13 and right-front tower centered u=.87, both bases around v=.91. Preserve the central keep and two front foot positions throughout; only masonry grows UPWARD. Do NOT fit each frame to its own bounding box, do NOT shrink tall stages, do NOT move towers. No rear towers in this upgrade. No connecting curtain walls.
+
+The story: the LEFT low lean-to stable becomes the left-front stone arrow tower in its SAME spot. The centered low wooden main keep is gradually rebuilt into a centered broad square stone donjon. The RIGHT-FRONT wooden arrow tower becomes a stone arrow tower at the same spot. Final side towers have FLAT OPEN crenellated tops, NO pointed roofs. Only modest timber scaffold props while under construction. Exactly one waving crimson fleur-de-lis flag on MAIN keep and a single red main front banner per frame; no side flags.
+
+Six cells, distinct progress:
+TOP LEFT frame 1: wooden main keep and right wooden tower largely intact; left stable roof removed leaving a low wood stall frame and a small patch of new stone wall at that same left-front site. Sparse wood scaffolds along main facade.
+TOP CENTER frame 2: left-front stone tower half-height; main keep lower wall and right tower lower wall are now stone, upper halves remain timber. Keep door axis and tower feet fixed.
+TOP RIGHT frame 3: left stone tower near full open-top height; main lower story and doorway mostly stone; right tower stone conversion reaches halfway up. Some main upper wood remains; scaffold stays compact.
+BOTTOM LEFT frame 4: broad central keep about 70% stone and slightly higher, left stone arrow tower complete, right stone arrow tower nearly complete, main upper parapet under construction.
+BOTTOM CENTER frame 5: architecture almost all stone, main flat stone terrace and battlements are being finished; both front towers open-topped stone. Only a few scaffolds, no leftover stable roof.
+BOTTOM RIGHT frame 6: almost exactly image 2's finished castle shape, ALL-STONE central keep and TWO open-top stone front towers, only one small scaffold brace still being removed. No rear towers or pointed roofs.
+
+Material: wood genuinely beams/planks/logs; stone warm gray blocks. Temporary construction scaffolds can be wood but stone architecture at late stage must be clearly stone. Iron-strapped oak door and wooden flagpole remain. Readable broad blocky medieval fort, restrained dark lines and hand-painted dimensional shading. No Renaissance ornament, no polished gold architecture, no people/workers, no vehicles.
+ABSOLUTELY NO GROUND in ANY cell: no dirt, grass, paved roads, flooring outside architecture, platforms, pedestal, ground shadow, dust cloud hiding the base, scene backdrop or UI. All six complete silhouettes sit in separate ALPHA-transparent square cells. No continuous panorama. All six must depict the SAME BUILDING at successive construction states.
+
+
+## 营垒升城堡分格修正
+Use case: precise-object-edit.
+The attached 3x2 SIX-FRAME construction sprite sheet has good art and construction progression, but the sprites touch the cell borders.
+Re-render this sheet preserving the same six construction stages, exactly 3 equal square columns by 2 equal square rows, same hand-painted style and true alpha background. All SIX subjects must have ONE FIXED SMALLER SHARED SCALE, roughly 78% of their current scale, centered within their own cells, with substantial transparent gutters on ALL FOUR SIDES of EACH cell. No part of any tower or scaffold may approach or cross a cell boundary. Every subject's COMPLETE architecture and flag must be fully visible.
+CRITICAL IDENTICAL ANCHORS AND SCALE: in EVERY square cell, place the MAIN GATE vertical axis at u=.50, entrance base at v=.82, main keep width approx .42 of cell, front left and front right tower base centers at u=.20 and .80 and v=.83. The whole visible architecture must remain within u=.10–.90, flags remain below v=.08. Do NOT individually fit subjects, do NOT shrink late stages, do NOT vary the scale between the two rows. Both rows must use the SAME exact baseline and camera. The six keep gates and right-tower shafts must be the same size between cells, construction only grows upward / changes material.
+Stage order: wooden fort with left stable being rebuilt; left half-height stone tower and lower stone walls; near full left stone tower and mixed wood/stone keep; predominantly stone keep and front towers; stone battlements finishing with sparse scaffold; finished stone keep plus TWO OPEN-TOP stone front towers and one final small scaffold. Exactly one flag and front hanging banner per frame. No rear towers or pointed roofs. No workers or tools floating outside.
+Keep the approved CENTERED square keep with left-front/right-front tower footprint, front-facing mildly elevated camera, warm gray stone and brown wood, crimson fleur-de-lis flag. Every late-stage architectural load-bearing part is stone, except temporary scaffolds and functional door/pole. No opaque background, ground, ground shadow, platform, grass, street, text, grid lines, borders or labels.
+Output TRUE TRANSPARENT RGBA, same 3:2 atlas aspect. SIX separated subjects with clean transparent gaps. This is a production sprite atlas, not a presentation poster.
+
+
+## 城堡升要塞
+Use case: stylized-concept.
+Production game sprite atlas of SIX intermediate construction frames upgrading the stone medieval castle in reference image 1 into the four-tower fortress in reference image 2. Match these APPROVED shapes and hand-painted game style, not a new design.
+Uniform grid: EXACTLY 3 COLUMNS × 2 ROWS, six perfectly square cells, read left to right top row then left to right bottom row. Wide 3:2 canvas, ideally 3072x2048. No labels, borders, separators or outside margins. Every cell has internal transparent breathing room and contains ONE complete building state. TRUE ALPHA background throughout. No scene, ground, gradient backdrop, glow, haze, text or UI.
+Camera and framing IDENTICAL in all cells, straight-on mildly elevated orthographic. Central main door center u=.50, bottom v=.89; FRONT tower footprints at u=.13 and u=.87, bases v=.91. This shared footprint and scale never shift, zoom or move between cells. Start from the two OPEN-TOP stone front towers of reference 1. End with the FOUR SIMPLE DARK-SLATE PYRAMIDAL tower roofs of reference 2 (front-left, front-right, rear-left, rear-right). Central main keep remains the biggest broad SQUARE STONE DONJON, flat battlement terrace, NOT a giant house with gable. Retain centered main gate.
+Exactly ONE waving crimson fleur-de-lis flag on the main keep, plus ONE static crimson hanging banner. NO flags on side towers. All permanent architecture except doors/poles is gray stone; slate roofs on four final subsidiary towers. Temporary wooden scaffolds and roof support frames are allowed. No separate connecting curtain walls or bridges. No new footprint expansion.
+
+Distinct construction states:
+TOP LEFT 1: main stone keep and two front open-topped towers stay intact; sparse scaffolds along main walls; new low stone wall construction BEHIND each front tower marks rear-left and rear-right future towers. No roof yet.
+TOP CENTER 2: central main keep new upper stone story is partly built; rear-left and rear-right tower upper walls start to emerge behind front towers; the front two towers have low bare timber roof supports, no full slate.
+TOP RIGHT 3: main upper walls about half raised; rear tower shafts are visible; front tower pointed roofs are CLEARLY BARE TIMBER PYRAMIDAL FRAMES with only a few slate tiles. Four tower positions must be readable.
+BOTTOM LEFT 4: central keep approaches final upper-story height and has incomplete battlements; front two pointed roofs half covered with dark slate; rear two square towers now reach their final parapets and have bare pointed timber roof frames.
+BOTTOM CENTER 5: main keep complete, FOUR roofed subsidiary towers nearly complete, slate roofing 85% finished; a few construction braces remain.
+BOTTOM RIGHT 6: almost identical to reference image 2 completed four-tower fortress, all four dark slate pointed roofs in place, only a single small scaffold being removed. Main keep broad and majestic, same frontal size/placement as other frames. This is not a return to the smaller two-tower castle.
+
+Keep ALL SIX base anchors and main-gate position identical. Rear towers grow upward, not appear fully grown or duplicate into extra towers. No more than four subsidiary towers and four roofs, main keep stays flat-topped. Hand-painted warm-gray stone, restrained dark seams/outlines, mature medieval military construction, no Renaissance gold trim or classical ornament, no people, carts or floating tools. NO ground, paved floor, grass, dirt, road, platform, ground shadows, explosions or smoke hiding the foundations. Alpha-zero empty space between all components and cells. Whole silhouettes and flags fully inside their own cells.
+
+
+## 城堡升要塞分格修正
+Use case: precise-object-edit.
+Improve the attached 3x2 SIX-FRAME medieval fortress construction atlas for production animation.
+Preserve the SIX distinct stone-building progression stages and exact 3 columns by 2 rows, but FIX SHARED FRAMING and CLEAR CELL MARGINS:
+Every cell is an equal square, and EVERY main gate must be the SAME PHYSICAL WIDTH and height, centered at local u=.50 with its base exactly at local v=.86. Every FRONT LEFT tower base center is local u=.20, FRONT RIGHT tower base center u=.80, bases local v=.88. All six frames must have the same main-door/tower-shaft scale across both rows. Do NOT make bottom-row frames smaller. Tower tops and new main story may grow upward, but no foundation moves between cells.
+Give every complete subject clean transparent gutters: nothing left of local u=.05 or right of local u=.95; all foundations above local v=.90; flag tops below local v=.05. No sprite may touch a cell boundary. Shrink ALL SIX uniformly a little if needed, not individually. Keep the silhouettes large and readable and the upper/lower row SCALE IDENTICAL.
+Keep the SAME story: starting centered stone castle with two front open-top towers and scaffolds; then new rear tower shafts rise; then front roof timber frames/partial slate, rear roof frames; then nearly finished four pointed roofs; finally almost completed four-tower fortress. Exactly FOUR tower positions total, never more, one FLAG per cell on MAIN keep only. Main square donjon grows taller toward final reference, no connecting walls. Open flat main keep fighting roof. Only ONE crimson hanging fleur-de-lis banner on main wall.
+Preserve medieval hand-painted material rendering, warm gray stone, dark slate, sparse temporary wood scaffold, crimson faction cloth, the same camera directly facing the broad square keep from slightly above.
+TRUE ALPHA TRANSPARENT SPRITE SHEET. Delete all gradient/background/glow pixels outside subjects including gaps in scaffolds, keeping clean silhouette edges. NO ground, dust clouds, ground shadow, platforms, roads, grass, labels, text, separators or drawn grid. Output one clean six-frame atlas, not a presentation illustration.
+

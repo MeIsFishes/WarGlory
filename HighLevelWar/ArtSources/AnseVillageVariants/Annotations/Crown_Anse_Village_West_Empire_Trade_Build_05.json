@@ -1,0 +1,25 @@
+{
+  "ResourceKey": "Crown_Anse_Village_West_Empire_Trade_Build_05",
+  "SourcePath": "ArtSources\\Animations\\Originals\\Crown\\Art\\Buildings\\SettlementFactions\\Anse\\VillageVariants\\Crown_Anse_Village_West_Empire_Trade_Build_05.png",
+  "SourceHash": "15c8ddebbf7b0e074885ca0da0d5c6bd7a64ae789a7a8557a1711d5c5fe4cd7f",
+  "Width": 560,
+  "Height": 560,
+  "Uv": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "Direction": "West",
+  "Faction": "Empire",
+  "VegetationMask": "Crown_Anse_Village_West_Empire_Trade_Build_05.vegetation.png",
+  "RoadMask": "Crown_Anse_Village_West_Empire_Trade_Build_05.roads.png",
+  "Overlay": "Crown_Anse_Village_West_Empire_Trade_Build_05.overlay.png",
+  "GroundAnnotation": "ArtSources\\Animations\\GroundAnnotations\\Crown\\Art\\Buildings\\SettlementFactions\\Anse\\VillageVariants\\Crown_Anse_Village_West_Empire_Trade_Build_05.png",
+  "GroundAnnotationHash": "fd1a56f72720552ab7aa4ed641560b0024e24c90fac76b4597c570721d06326c",
+  "Layout": "Assets\\Resources\\Crown\\Data\\SettlementLayouts\\CrownSettlementLayout_anse_village_west.json",
+  "LayoutHash": "6cec279c1c9470ddd6ac5e4769d24efd0bc8642f6c44a41c4a9c6557ff336925",
+  "MirroredEastLayout": "Assets\\Resources\\Crown\\Data\\SettlementLayouts\\CrownSettlementLayout_anse_village_east.json",
+  "PaletteReference": "Crown_Terrain_Plain_Quiet",
+  "Review": "Leaf/cabbage bodies and crop soil preserved. Cyan is layout roads/nodes, green is vegetation. Mirrored East reuses West source/masks."
+}

@@ -1,0 +1,13 @@
+{
+  "mode": "built-in image_gen",
+  "prompts": [
+    {
+      "key": "droplet",
+      "prompt": "Use case: game-asset. Generate one isolated ordinary translucent water droplet sprite for a hand-painted 2D tactical game. A single compact teardrop standing upright, top short and gently pointed, lower body round, neutral light grey water with soft diffuse shading, only a very small subdued highlight. Semi-transparent, simple one-hue pale grey suitable for tinting green or purple in Unity. Clearly visible interior translucency. Complete silhouette with generous transparent margin, centered in square canvas, viewed slightly from front/above matching a 2D strategy game effect. No luminous rim, no magic, no sparkles, no lightning, no cloud texture, no stripes, no long tail, no ground, no shadow, no puddle, no text or frame. True transparent background. Exactly one droplet."
+    },
+    {
+      "key": "icon",
+      "prompt": "Use case: game-asset. Square ability icon for Chaos Orb in a hand-painted fantasy tactical game. Edge to edge flat deep navy blue background #0b2140, no border. Central purple swirling translucent energy sphere, filled throughout its center with flowing mist-like violet energy rather than an empty ring or solid material core, with a few broad curling magenta strokes showing a cast gesture. Compact clearly readable silhouette at 76 pixels, occupies about seventy percent canvas. Bold controlled dark outlines and painterly simplified planes matching earthy parchment/navy/brass strategy-game icons, no photorealism. No character, no solid stone/jewel/bead core, no dense scene, no letters/numbers, no watermark, no baked UI border or vignette."
+    }
+  ]
+}

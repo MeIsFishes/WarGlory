@@ -1,0 +1,690 @@
+[
+  {
+    "Prefix": "Crown_Anse_Village_North_Empire",
+    "Frames": [
+      {
+        "Key": "Crown_Anse_Village_North_Empire_Frame_01",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Frame_01.png",
+        "X": 305,
+        "Y": 332,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 1.0
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Empire_Frame_02",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Frame_02.png",
+        "X": 316,
+        "Y": 333,
+        "Dx": 11,
+        "Dy": -1,
+        "Ncc": 0.8384
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Empire_Frame_03",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Frame_03.png",
+        "X": 324,
+        "Y": 332,
+        "Dx": 19,
+        "Dy": 0,
+        "Ncc": 0.8596
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Empire_Frame_04",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Frame_04.png",
+        "X": 305,
+        "Y": 332,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 0.9056
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Empire_Frame_05",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Frame_05.png",
+        "X": 316,
+        "Y": 332,
+        "Dx": 11,
+        "Dy": 0,
+        "Ncc": 0.8626
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Empire_Frame_06",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Frame_06.png",
+        "X": 324,
+        "Y": 332,
+        "Dx": 19,
+        "Dy": 0,
+        "Ncc": 0.8758
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Empire_Frame_07",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Frame_07.png",
+        "X": 305,
+        "Y": 333,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9033
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Empire_Frame_08",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Frame_08.png",
+        "X": 315,
+        "Y": 333,
+        "Dx": 10,
+        "Dy": -1,
+        "Ncc": 0.8568
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Empire_Frame_09",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Frame_09.png",
+        "X": 324,
+        "Y": 333,
+        "Dx": 19,
+        "Dy": -1,
+        "Ncc": 0.8771
+      }
+    ]
+  },
+  {
+    "Prefix": "Crown_Anse_Village_North_Goblin",
+    "Frames": [
+      {
+        "Key": "Crown_Anse_Village_North_Goblin_Frame_01",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Frame_01.png",
+        "X": 303,
+        "Y": 328,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 1.0
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Goblin_Frame_02",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Frame_02.png",
+        "X": 303,
+        "Y": 328,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 0.98
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Goblin_Frame_03",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Frame_03.png",
+        "X": 303,
+        "Y": 328,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 0.9792
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Goblin_Frame_04",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Frame_04.png",
+        "X": 303,
+        "Y": 329,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9781
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Goblin_Frame_05",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Frame_05.png",
+        "X": 303,
+        "Y": 329,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9748
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Goblin_Frame_06",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Frame_06.png",
+        "X": 303,
+        "Y": 329,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9719
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Goblin_Frame_07",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Frame_07.png",
+        "X": 303,
+        "Y": 329,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9802
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Goblin_Frame_08",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Frame_08.png",
+        "X": 303,
+        "Y": 329,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9692
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Goblin_Frame_09",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Frame_09.png",
+        "X": 303,
+        "Y": 329,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9761
+      }
+    ]
+  },
+  {
+    "Prefix": "Crown_Anse_Village_North_Republic",
+    "Frames": [
+      {
+        "Key": "Crown_Anse_Village_North_Republic_Frame_01",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Frame_01.png",
+        "X": 305,
+        "Y": 332,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 1.0
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Republic_Frame_02",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Frame_02.png",
+        "X": 305,
+        "Y": 332,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 0.943
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Republic_Frame_03",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Frame_03.png",
+        "X": 305,
+        "Y": 332,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 0.9549
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Republic_Frame_04",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Frame_04.png",
+        "X": 305,
+        "Y": 333,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9332
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Republic_Frame_05",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Frame_05.png",
+        "X": 305,
+        "Y": 333,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9227
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Republic_Frame_06",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Frame_06.png",
+        "X": 305,
+        "Y": 333,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9138
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Republic_Frame_07",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Frame_07.png",
+        "X": 305,
+        "Y": 333,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9323
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Republic_Frame_08",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Frame_08.png",
+        "X": 305,
+        "Y": 333,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9261
+      },
+      {
+        "Key": "Crown_Anse_Village_North_Republic_Frame_09",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Frame_09.png",
+        "X": 305,
+        "Y": 333,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9135
+      }
+    ]
+  },
+  {
+    "Prefix": "Crown_Anse_Village_South_Goblin",
+    "Frames": [
+      {
+        "Key": "Crown_Anse_Village_South_Goblin_Frame_01",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Frame_01.png",
+        "X": 305,
+        "Y": 332,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 1.0
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Goblin_Frame_02",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Frame_02.png",
+        "X": 303,
+        "Y": 332,
+        "Dx": -2,
+        "Dy": 0,
+        "Ncc": 0.9664
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Goblin_Frame_03",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Frame_03.png",
+        "X": 298,
+        "Y": 332,
+        "Dx": -7,
+        "Dy": 0,
+        "Ncc": 0.9569
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Goblin_Frame_04",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Frame_04.png",
+        "X": 305,
+        "Y": 333,
+        "Dx": 0,
+        "Dy": -1,
+        "Ncc": 0.9676
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Goblin_Frame_05",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Frame_05.png",
+        "X": 302,
+        "Y": 333,
+        "Dx": -3,
+        "Dy": -1,
+        "Ncc": 0.9629
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Goblin_Frame_06",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Frame_06.png",
+        "X": 299,
+        "Y": 333,
+        "Dx": -6,
+        "Dy": -1,
+        "Ncc": 0.9575
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Goblin_Frame_07",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Frame_07.png",
+        "X": 305,
+        "Y": 332,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 0.9642
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Goblin_Frame_08",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Frame_08.png",
+        "X": 302,
+        "Y": 333,
+        "Dx": -3,
+        "Dy": -1,
+        "Ncc": 0.9704
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Goblin_Frame_09",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Frame_09.png",
+        "X": 298,
+        "Y": 333,
+        "Dx": -7,
+        "Dy": -1,
+        "Ncc": 0.8077
+      }
+    ]
+  },
+  {
+    "Prefix": "Crown_Anse_Village_South_Republic",
+    "Frames": [
+      {
+        "Key": "Crown_Anse_Village_South_Republic_Frame_01",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Frame_01.png",
+        "X": 342,
+        "Y": 371,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 1.0
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Republic_Frame_02",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Frame_02.png",
+        "X": 301,
+        "Y": 371,
+        "Dx": -41,
+        "Dy": 0,
+        "Ncc": 0.8846
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Republic_Frame_03",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Frame_03.png",
+        "X": 298,
+        "Y": 371,
+        "Dx": -44,
+        "Dy": 0,
+        "Ncc": 0.9019
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Republic_Frame_04",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Frame_04.png",
+        "X": 332,
+        "Y": 374,
+        "Dx": -10,
+        "Dy": -3,
+        "Ncc": 0.9073
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Republic_Frame_05",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Frame_05.png",
+        "X": 301,
+        "Y": 374,
+        "Dx": -41,
+        "Dy": -3,
+        "Ncc": 0.8965
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Republic_Frame_06",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Frame_06.png",
+        "X": 300,
+        "Y": 374,
+        "Dx": -42,
+        "Dy": -3,
+        "Ncc": 0.8702
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Republic_Frame_07",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Frame_07.png",
+        "X": 334,
+        "Y": 374,
+        "Dx": -8,
+        "Dy": -3,
+        "Ncc": 0.875
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Republic_Frame_08",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Frame_08.png",
+        "X": 300,
+        "Y": 373,
+        "Dx": -42,
+        "Dy": -2,
+        "Ncc": 0.895
+      },
+      {
+        "Key": "Crown_Anse_Village_South_Republic_Frame_09",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Frame_09.png",
+        "X": 300,
+        "Y": 373,
+        "Dx": -42,
+        "Dy": -2,
+        "Ncc": 0.8749
+      }
+    ]
+  },
+  {
+    "Prefix": "Crown_Anse_Village_West_Empire",
+    "Frames": [
+      {
+        "Key": "Crown_Anse_Village_West_Empire_Frame_01",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Frame_01.png",
+        "X": 303,
+        "Y": 328,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 1.0
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Empire_Frame_02",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Frame_02.png",
+        "X": 303,
+        "Y": 328,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 0.9379
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Empire_Frame_03",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Frame_03.png",
+        "X": 303,
+        "Y": 328,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 0.914
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Empire_Frame_04",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Frame_04.png",
+        "X": 303,
+        "Y": 328,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 0.9448
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Empire_Frame_05",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Frame_05.png",
+        "X": 303,
+        "Y": 328,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 0.9277
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Empire_Frame_06",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Frame_06.png",
+        "X": 303,
+        "Y": 328,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 0.9097
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Empire_Frame_07",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Frame_07.png",
+        "X": 303,
+        "Y": 327,
+        "Dx": 0,
+        "Dy": 1,
+        "Ncc": 0.9445
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Empire_Frame_08",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Frame_08.png",
+        "X": 303,
+        "Y": 327,
+        "Dx": 0,
+        "Dy": 1,
+        "Ncc": 0.928
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Empire_Frame_09",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Frame_09.png",
+        "X": 303,
+        "Y": 327,
+        "Dx": 0,
+        "Dy": 1,
+        "Ncc": 0.9162
+      }
+    ]
+  },
+  {
+    "Prefix": "Crown_Anse_Village_West_Goblin",
+    "Frames": [
+      {
+        "Key": "Crown_Anse_Village_West_Goblin_Frame_01",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Frame_01.png",
+        "X": 305,
+        "Y": 332,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 1.0
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Goblin_Frame_02",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Frame_02.png",
+        "X": 303,
+        "Y": 332,
+        "Dx": -2,
+        "Dy": 0,
+        "Ncc": 0.9362
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Goblin_Frame_03",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Frame_03.png",
+        "X": 300,
+        "Y": 332,
+        "Dx": -5,
+        "Dy": 0,
+        "Ncc": 0.8977
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Goblin_Frame_04",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Frame_04.png",
+        "X": 305,
+        "Y": 332,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 0.9432
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Goblin_Frame_05",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Frame_05.png",
+        "X": 303,
+        "Y": 332,
+        "Dx": -2,
+        "Dy": 0,
+        "Ncc": 0.9395
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Goblin_Frame_06",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Frame_06.png",
+        "X": 299,
+        "Y": 332,
+        "Dx": -6,
+        "Dy": 0,
+        "Ncc": 0.912
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Goblin_Frame_07",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Frame_07.png",
+        "X": 306,
+        "Y": 331,
+        "Dx": 1,
+        "Dy": 1,
+        "Ncc": 0.9271
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Goblin_Frame_08",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Frame_08.png",
+        "X": 303,
+        "Y": 331,
+        "Dx": -2,
+        "Dy": 1,
+        "Ncc": 0.9171
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Goblin_Frame_09",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Frame_09.png",
+        "X": 299,
+        "Y": 331,
+        "Dx": -6,
+        "Dy": 1,
+        "Ncc": 0.9045
+      }
+    ]
+  },
+  {
+    "Prefix": "Crown_Anse_Village_West_Republic",
+    "Frames": [
+      {
+        "Key": "Crown_Anse_Village_West_Republic_Frame_01",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Frame_01.png",
+        "X": 321,
+        "Y": 349,
+        "Dx": 0,
+        "Dy": 0,
+        "Ncc": 1.0
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Republic_Frame_02",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Frame_02.png",
+        "X": 297,
+        "Y": 349,
+        "Dx": -24,
+        "Dy": 0,
+        "Ncc": 0.9242
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Republic_Frame_03",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Frame_03.png",
+        "X": 287,
+        "Y": 349,
+        "Dx": -34,
+        "Dy": 0,
+        "Ncc": 0.9161
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Republic_Frame_04",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Frame_04.png",
+        "X": 321,
+        "Y": 355,
+        "Dx": 0,
+        "Dy": -6,
+        "Ncc": 0.9036
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Republic_Frame_05",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Frame_05.png",
+        "X": 296,
+        "Y": 356,
+        "Dx": -25,
+        "Dy": -7,
+        "Ncc": 0.8858
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Republic_Frame_06",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Frame_06.png",
+        "X": 287,
+        "Y": 355,
+        "Dx": -34,
+        "Dy": -6,
+        "Ncc": 0.9008
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Republic_Frame_07",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Frame_07.png",
+        "X": 322,
+        "Y": 351,
+        "Dx": 1,
+        "Dy": -2,
+        "Ncc": 0.9081
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Republic_Frame_08",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Frame_08.png",
+        "X": 296,
+        "Y": 351,
+        "Dx": -25,
+        "Dy": -2,
+        "Ncc": 0.9037
+      },
+      {
+        "Key": "Crown_Anse_Village_West_Republic_Frame_09",
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Frame_09.png",
+        "X": 287,
+        "Y": 351,
+        "Dx": -34,
+        "Dy": -2,
+        "Ncc": 0.8953
+      }
+    ]
+  }
+]

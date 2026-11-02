@@ -1,0 +1,25 @@
+{
+  "ResourceKey": "Crown_Settlement_Unoccupied_AnseVillageWest",
+  "SourcePath": "ArtSources\\Animations\\Originals\\Crown\\Art\\Buildings\\Unoccupied\\Crown_Settlement_Unoccupied_AnseVillageWest.png",
+  "SourceHash": "206f034b1eea0461647a7c26a0548cd0dc0ff8ab7bb09f230125914ab3583697",
+  "Width": 1254,
+  "Height": 1254,
+  "Uv": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "Direction": "West",
+  "Faction": "Neutral",
+  "VegetationMask": "Crown_Settlement_Unoccupied_AnseVillageWest.vegetation.png",
+  "RoadMask": "Crown_Settlement_Unoccupied_AnseVillageWest.roads.png",
+  "Overlay": "Crown_Settlement_Unoccupied_AnseVillageWest.overlay.png",
+  "GroundAnnotation": "ArtSources\\Animations\\GroundAnnotations\\Crown\\Art\\Buildings\\Unoccupied\\Crown_Settlement_Unoccupied_AnseVillageWest.png",
+  "GroundAnnotationHash": "6e6ff7fbb96a8ea987b35255b6e4074a9edfc59b981a110756dc7df80c409ed4",
+  "Layout": "Assets\\Resources\\Crown\\Data\\SettlementLayouts\\CrownSettlementLayout_anse_village_west.json",
+  "LayoutHash": "6cec279c1c9470ddd6ac5e4769d24efd0bc8642f6c44a41c4a9c6557ff336925",
+  "MirroredEastLayout": "Assets\\Resources\\Crown\\Data\\SettlementLayouts\\CrownSettlementLayout_anse_village_east.json",
+  "PaletteReference": "neutral terrain",
+  "Review": "Leaf/cabbage bodies and crop soil preserved. Cyan is layout roads/nodes, green is vegetation. Mirrored East reuses West source/masks."
+}

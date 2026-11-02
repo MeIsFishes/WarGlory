@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/GoblinTierTwo/Repairs/Baselines/Crown_GOB_ARM_Primary_Light_03.png",
+    "Candidate": "ArtSources/GoblinTierTwo/Repairs/Candidates/Crown_GOB_ARM_Primary_Light_03-v1.png",
+    "Output": "ArtSources/GoblinTierTwo/Repairs/Candidates/Crown_GOB_ARM_Primary_Light_03-registered.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.30000001192092898,
+        "y": 0.2199999988079071,
+        "width": 0.4000000059604645,
+        "height": 0.44999998807907107
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.27000001072883608,
+        "y": 0.6800000071525574,
+        "width": 0.17000000178813935,
+        "height": 0.20000000298023225
+    },
+    "Scale": 1.1511718034744263,
+    "X": -0.07011719048023224,
+    "Y": -0.1025390550494194,
+    "Loss": 0.02665282551781273,
+    "Width": 636,
+    "Height": 636,
+    "ChangedPixels": 6358
+}

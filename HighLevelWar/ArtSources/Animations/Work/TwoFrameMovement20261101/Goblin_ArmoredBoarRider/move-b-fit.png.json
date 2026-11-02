@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-ABR/Crown_GOB_ABR_Idle_01.png",
+    "Candidate": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_ArmoredBoarRider/move-b-low-candidate.png",
+    "Output": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_ArmoredBoarRider/move-b-fit.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.25999999046325686,
+        "y": 0.27000001072883608,
+        "width": 0.47999998927116396,
+        "height": 0.41999998688697817
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.10000000149011612,
+        "y": 0.0,
+        "width": 0.800000011920929,
+        "height": 0.20000000298023225
+    },
+    "Scale": 0.9984375238418579,
+    "X": 0.0015625000232830644,
+    "Y": 0.0,
+    "Loss": 0.07035821967938831,
+    "Width": 1254,
+    "Height": 1254,
+    "ChangedPixels": 109275
+}

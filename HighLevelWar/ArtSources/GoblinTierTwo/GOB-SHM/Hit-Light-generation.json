@@ -1,0 +1,13 @@
+{
+  "id": "SHM",
+  "clip": "Hit-Light",
+  "count": 8,
+  "prompt": "Use case: stylized-concept. Production Hit-Light sprite animation for exact fantasy tactics character. Reference1 exact original identity; reference2 idle baseline. 8 DISTINCT SEQUENTIAL full-character frames in precisely FOUR COLUMNS x TWO ROWS, reading left-right then next row. True transparent alpha canvas about2048x1024. Equal cells, FIXED body/limb SCALE in every pose, same ground reference and right-facing three-quarter camera. Keep complete extended weapons/feet/equipment in each cell, generous blank transparent safety margin; do not cross into neighboring cells. Preserve SAME painted detail, skin hue, cloth/armor shapes/seams/tears and material colors throughout. Exact HUNCHED green goblin shaman, bowed back/forward neck, feathered rope headband ONLY (no hood), rough ragged brown cloth and red front sash with pale stripes, small bones/beads, BARE FEET. One extended hand grips SAME straight long staff planted in FRONT of feet, same forked top/ivory bone crescent/rope/hanging feathers. Never stands upright. Action frame-by-frame: 1 hunched staff idle; 2 neck/shoulder tuck and free hand raises defensively; 3-4 staff arm braces while knees slightly bend; 5-8 same hunched idle with staff grounded ahead. Small HIT REACTION, no cast/fall. Anatomically continuous joint/weight/equipment motion, no whole-picture translation. F1/F8 must join exact idle; light and heavy reactions are different full-body balance responses. No text, numbers, labels, gridlines, background, terrain, cast shadows, hit effects, magic, extra limbs or added equipment.",
+  "inputs": [
+    "D:/Git/HighLevelWar/HighLevelWar/AutoDoc/DesignPlan/media/2026.10.24/goblin-tier-two-roster/goblin-shaman-613b8b6248e2-sprite.png",
+    "D:/Git/HighLevelWar/HighLevelWar/ArtSources/GoblinTierTwo/GOB-SHM/Idle-sheet.png"
+  ],
+  "destination": "ArtSources/GoblinTierTwo/GOB-SHM/Hit-Light-sheet.png",
+  "status": "generated",
+  "output_hint": "Generated images are saved to C:\\Users\\黄昕玮\\.codex\\generated_images\\01a1719a-b80a-7d40-9296-12895a3b1d8a as C:\\Users\\黄昕玮\\.codex\\generated_images\\01a1719a-b80a-7d40-9296-12895a3b1d8a\\exec-c0f39709-bcba-4a63-a06d-ff6629920732.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

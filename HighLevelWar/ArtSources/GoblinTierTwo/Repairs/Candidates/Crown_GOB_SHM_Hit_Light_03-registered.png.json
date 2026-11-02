@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/GoblinTierTwo/Repairs/Baselines/Crown_GOB_SHM_Hit_Light_03.png",
+    "Candidate": "ArtSources/GoblinTierTwo/Repairs/Candidates/Crown_GOB_SHM_Hit_Light_03-v1.png",
+    "Output": "ArtSources/GoblinTierTwo/Repairs/Candidates/Crown_GOB_SHM_Hit_Light_03-registered.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.25999999046325686,
+        "y": 0.2199999988079071,
+        "width": 0.30000001192092898,
+        "height": 0.25
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.4300000071525574,
+        "y": 0.38999998569488528,
+        "width": 0.3400000035762787,
+        "height": 0.27000001072883608
+    },
+    "Scale": 1.0398436784744263,
+    "X": -0.01582031324505806,
+    "Y": -0.01699218712747097,
+    "Loss": 0.14694827029954217,
+    "Width": 636,
+    "Height": 636,
+    "ChangedPixels": 29505
+}

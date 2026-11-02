@@ -1,0 +1,25 @@
+{
+  "ResourceKey": "Crown_Anse_Village_North_Goblin_Trade_Build_03",
+  "SourcePath": "ArtSources\\Animations\\Originals\\Crown\\Art\\Buildings\\SettlementFactions\\Anse\\VillageVariants\\Crown_Anse_Village_North_Goblin_Trade_Build_03.png",
+  "SourceHash": "084c3c2f8b2d99198d745c7af7697129df197645b6f18ddb1086fd1b39dcf8bc",
+  "Width": 576,
+  "Height": 576,
+  "Uv": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "Direction": "North",
+  "Faction": "Goblin",
+  "VegetationMask": "Crown_Anse_Village_North_Goblin_Trade_Build_03.vegetation.png",
+  "RoadMask": "Crown_Anse_Village_North_Goblin_Trade_Build_03.roads.png",
+  "Overlay": "Crown_Anse_Village_North_Goblin_Trade_Build_03.overlay.png",
+  "GroundAnnotation": "ArtSources\\Animations\\GroundAnnotations\\Crown\\Art\\Buildings\\SettlementFactions\\Anse\\VillageVariants\\Crown_Anse_Village_North_Goblin_Trade_Build_03.png",
+  "GroundAnnotationHash": "d0270c134ef67d8ed3605f8650b47a84c2ca4fe9ca55e89633abb1dc4cd1f634",
+  "Layout": "Assets\\Resources\\Crown\\Data\\SettlementLayouts\\CrownSettlementLayout_anse_village_north.json",
+  "LayoutHash": "01b36289697f3a1e1d781e6ffb92bf3c676b88c9c52b782e2576fe06a036da01",
+  "MirroredEastLayout": null,
+  "PaletteReference": "Crown_Terrain_Faction_Goblin_Grass",
+  "Review": "Leaf/cabbage bodies and crop soil preserved. Cyan is layout roads/nodes, green is vegetation. Mirrored East reuses West source/masks."
+}

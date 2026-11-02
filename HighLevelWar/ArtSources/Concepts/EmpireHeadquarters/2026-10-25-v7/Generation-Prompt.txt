@@ -1,0 +1,12 @@
+内置image_gen，仅编辑v6一本左侧马棚。
+
+Use case: precise-object-edit.
+Edit the attached approved LEVEL ONE wooden fort sprite. Make ONLY a small local architectural edit to the HORSE STABLE AT LOWER LEFT.
+User request: lower the stable, and lean its roof eave directly against the main castle body.
+
+REPLACE the current separate tall peaked gable stable roof with a LOW SIMPLE LEAN-TO SINGLE-SLOPE WOODEN SHINGLE ROOF. The stable's high RIGHT edge must physically rest AGAINST the LEFT SIDE WALL of the central wooden keep, fixed onto a short timber wall ledger. Roof slopes DOWN away from the castle toward the OUTER LEFT edge. No independent central roof ridge, no triangular gabled front. The lean-to should look attached to the fort, not like a detached tiny house. No gap between stable roof and castle sidewall at their touching edge. The roof touches only the lower part of the keep wall, well below its windows and parapet, roughly near the level of the top of the hanging banner's lower half. Do not cover a main keep window or the banner.
+REDUCE the overall stable HEIGHT approximately 25–30% compared with its current tall gable peak while preserving its base position and width. The stable is a modest low animal shelter subordinate to the central keep, much lower than the right arrow tower. Shorten the stable timber posts and half-door slightly as needed; retain an open front, low half-door/rail, and small hay trough inside. All stable structure is wood, no stone footing or ground platform.
+KEEP EXACTLY UNCHANGED: centered square main keep, main door position, facade geometry, roof battlements, flagpole, EXACTLY ONE waving crimson fleur-de-lis flag, single hanging crimson banner, the entire RIGHT FRONT wooden arrow tower, camera, overall canvas framing, scale, background alpha and painting style. Do NOT recenter, rescale, rezoom or crop the architecture. Do NOT modify levels two or three. No connecting curtain walls.
+This is medieval hand-painted strategy game building art: muted aged timber, restrained dark outlines and dimensional painterly shading. Preserve material and lighting from the input.
+TRUE ALPHA TRANSPARENT PNG. No ground, grass, dirt, pavement, road, display base, outside shadow, text or labels. One standalone full building image. Keep original square canvas with complete unclipped silhouette. Make the stable visibly lower and attached by its lean-to eave.
+

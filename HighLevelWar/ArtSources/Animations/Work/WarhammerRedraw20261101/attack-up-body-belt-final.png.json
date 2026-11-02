@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Work/WarhammerRedraw20261101/attack-up-body-candidate.png",
+    "Candidate": "ArtSources/Animations/Work/WarhammerRedraw20261101/attack-up-belt-candidate.png",
+    "Output": "ArtSources/Animations/Work/WarhammerRedraw20261101/attack-up-body-belt-final.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.3700000047683716,
+        "y": 0.6600000262260437,
+        "width": 0.1899999976158142,
+        "height": 0.1599999964237213
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.39800000190734866,
+        "y": 0.41999998688697817,
+        "width": 0.17499999701976777,
+        "height": 0.06499999761581421
+    },
+    "Scale": 1.0,
+    "X": 0.0,
+    "Y": 0.0,
+    "Loss": 0.005348823844921108,
+    "Width": 1254,
+    "Height": 1254,
+    "ChangedPixels": 16983
+}

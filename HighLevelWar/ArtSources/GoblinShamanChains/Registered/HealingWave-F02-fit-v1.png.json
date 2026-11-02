@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-SHM/Crown_GOB_SHM_Idle_01.png",
+    "Candidate": "ArtSources/GoblinShamanChains/Candidates/HealingWave/F02-raw-v1.png",
+    "Output": "ArtSources/GoblinShamanChains/Registered/HealingWave-F02-fit-v1.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.2199999988079071,
+        "y": 0.11999999731779099,
+        "width": 0.47999998927116396,
+        "height": 0.25999999046325686
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+    },
+    "Scale": 1.3839843273162842,
+    "X": -0.2919922173023224,
+    "Y": -0.18671874701976777,
+    "Loss": 0.05270662847087515,
+    "Width": 636,
+    "Height": 636,
+    "ChangedPixels": 211135
+}

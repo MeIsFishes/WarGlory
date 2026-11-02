@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-OGW/Crown_GOB_OGW_Idle_01.png",
+    "Candidate": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_OgreWarrior/move-b-low-candidate.png",
+    "Output": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_OgreWarrior/move-b-head-fit.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.3499999940395355,
+        "y": 0.7300000190734863,
+        "width": 0.25,
+        "height": 0.20000000298023225
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.10000000149011612,
+        "y": 0.0,
+        "width": 0.800000011920929,
+        "height": 0.30000001192092898
+    },
+    "Scale": 1.074609398841858,
+    "X": 0.0011718750465661288,
+    "Y": -0.0761718824505806,
+    "Loss": 0.22665689716694158,
+    "Width": 1254,
+    "Height": 1254,
+    "ChangedPixels": 162276
+}

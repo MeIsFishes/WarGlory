@@ -1,0 +1,20 @@
+{
+  "id": "BOAR",
+  "clip": "Idle",
+  "frame": 8,
+  "name": "Crown_GOB_BOAR_Idle_08",
+  "reason": "Restore source-clipped hoof sole outlines without changing any other pose details.",
+  "patchArea": [
+    0.14,
+    0.13,
+    0.68,
+    0.13
+  ],
+  "target": "Assets/Resources/Crown/Art/Units/Additional/GOB-BOAR/Crown_GOB_BOAR_Idle_08.png",
+  "runtime": "Assets/Resources/Crown/Art/Units/Additional/GOB-BOAR/Crown_GOB_BOAR_Idle_08.png",
+  "candidate": "ArtSources/GoblinTierTwo/Repairs/Candidates/Crown_GOB_BOAR_Idle_08-v1.png",
+  "baseline": "ArtSources/GoblinTierTwo/Repairs/Baselines/Crown_GOB_BOAR_Idle_08.png",
+  "status": "candidate",
+  "prompt": "Use case: precise-object-edit. Edit this SINGLE existing boar-rider animation frame, NOT a new pose. Keep EXACT same square canvas, sprite normalized position, body scale, rider/boar pose, colors, cloth, weapon and fur detail. ONLY reconstruct the source-cropped very lowest hoof outlines/soles of the boar's four feet into the existing transparent margin immediately below them. Complete rounded hoof edges, same leg/foot position and ground baseline; do not move, lengthen or resize limbs/body. Preserve everything above the lower legs as unchanged as possible: same green barefoot rider, dark red scarf, brown cap/ragged tunic, raised straight-tip broad chopper, bareback brown boar, no saddle/stirrups/shield. Genuine alpha transparency, no colored matte/fringe outside outline. No background, ground, shadow, text, labels, extra legs or sprite sheet. Preserve original transparent margins and exact placement. This is a localized hoof-edge repair.",
+  "output_hint": "Generated images are saved to C:\\Users\\黄昕玮\\.codex\\generated_images\\01a1719a-b80a-7d40-9296-12895a3b1d8a as C:\\Users\\黄昕玮\\.codex\\generated_images\\01a1719a-b80a-7d40-9296-12895a3b1d8a\\exec-230bbf7d-d747-43db-8382-c6e115fafa5e.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

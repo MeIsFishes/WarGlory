@@ -1,0 +1,1187 @@
+[
+  {
+    "Direction": "South",
+    "Faction": "Empire",
+    "OldWidth": 504,
+    "OldHeight": 504,
+    "Frames": [
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Frame_01.png",
+        "X": 330,
+        "Y": 325,
+        "Score": 0.9674175977706909
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Frame_05.png",
+        "X": 312,
+        "Y": 324,
+        "Score": 0.8954088091850281
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Frame_09.png",
+        "X": 291,
+        "Y": 327,
+        "Score": 0.9053839445114136
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Farm_Build_01.png",
+        "X": 376,
+        "Y": 378,
+        "Score": 0.9495333433151245
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Farm_Build_02.png",
+        "X": 354,
+        "Y": 378,
+        "Score": 0.9489232897758484
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Farm_Build_03.png",
+        "X": 333,
+        "Y": 378,
+        "Score": 0.9567431807518005
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Farm_Build_04.png",
+        "X": 376,
+        "Y": 377,
+        "Score": 0.9559935927391052
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Farm_Build_05.png",
+        "X": 354,
+        "Y": 377,
+        "Score": 0.951323390007019
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Farm_Build_06.png",
+        "X": 333,
+        "Y": 377,
+        "Score": 0.9623939990997314
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Trade_Build_01.png",
+        "X": 311,
+        "Y": 384,
+        "Score": 0.9389076828956604
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Trade_Build_02.png",
+        "X": 310,
+        "Y": 384,
+        "Score": 0.9455395936965942
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Trade_Build_03.png",
+        "X": 310,
+        "Y": 384,
+        "Score": 0.9439486861228943
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Trade_Build_04.png",
+        "X": 310,
+        "Y": 384,
+        "Score": 0.9417344927787781
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Trade_Build_05.png",
+        "X": 310,
+        "Y": 384,
+        "Score": 0.9388169646263123
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Empire_Trade_Build_06.png",
+        "X": 310,
+        "Y": 384,
+        "Score": 0.9401766657829285
+      }
+    ],
+    "Canvas": 564,
+    "Landmark": {
+      "x": 335,
+      "y": 387
+    },
+    "Boundary": [
+      {
+        "x": 0.03567375886524822,
+        "y": 0.833758865248227
+      },
+      {
+        "x": 0.4467375886524823,
+        "y": 0.833758865248227
+      },
+      {
+        "x": 0.4467375886524823,
+        "y": 0.5209929078014184
+      },
+      {
+        "x": 0.41099290780141845,
+        "y": 0.47631205673758864
+      },
+      {
+        "x": 0.2590780141843972,
+        "y": 0.5388652482269503
+      },
+      {
+        "x": 0.11609929078014182,
+        "y": 0.5656737588652483
+      },
+      {
+        "x": 0.03567375886524822,
+        "y": 0.5031205673758865
+      }
+    ]
+  },
+  {
+    "Direction": "South",
+    "Faction": "Republic",
+    "OldWidth": 536,
+    "OldHeight": 536,
+    "Frames": [
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Frame_01.png",
+        "X": 351,
+        "Y": 346,
+        "Score": 0.9691656231880188
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Frame_05.png",
+        "X": 310,
+        "Y": 346,
+        "Score": 0.8579000234603882
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Frame_09.png",
+        "X": 310,
+        "Y": 344,
+        "Score": 0.8096312284469604
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Farm_Build_01.png",
+        "X": 356,
+        "Y": 409,
+        "Score": 0.8282594680786133
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Farm_Build_02.png",
+        "X": 353,
+        "Y": 409,
+        "Score": 0.8634883165359497
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Farm_Build_03.png",
+        "X": 349,
+        "Y": 408,
+        "Score": 0.9021793603897095
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Farm_Build_04.png",
+        "X": 355,
+        "Y": 414,
+        "Score": 0.8512011170387268
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Farm_Build_05.png",
+        "X": 353,
+        "Y": 414,
+        "Score": 0.854324996471405
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Farm_Build_06.png",
+        "X": 351,
+        "Y": 414,
+        "Score": 0.8897884488105774
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Trade_Build_01.png",
+        "X": 325,
+        "Y": 393,
+        "Score": 0.8359642624855042
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Trade_Build_02.png",
+        "X": 329,
+        "Y": 393,
+        "Score": 0.912202775478363
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Trade_Build_03.png",
+        "X": 329,
+        "Y": 393,
+        "Score": 0.87074875831604
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Trade_Build_04.png",
+        "X": 325,
+        "Y": 394,
+        "Score": 0.8900133967399597
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Trade_Build_05.png",
+        "X": 329,
+        "Y": 394,
+        "Score": 0.9001570343971252
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Republic_Trade_Build_06.png",
+        "X": 330,
+        "Y": 394,
+        "Score": 0.8912451863288879
+      }
+    ],
+    "Canvas": 580,
+    "Landmark": {
+      "x": 350,
+      "y": 417
+    },
+    "Boundary": [
+      {
+        "x": 0.025999999999999995,
+        "y": 0.8709655172413794
+      },
+      {
+        "x": 0.451103448275862,
+        "y": 0.8709655172413794
+      },
+      {
+        "x": 0.451103448275862,
+        "y": 0.5475172413793102
+      },
+      {
+        "x": 0.41413793103448276,
+        "y": 0.5013103448275862
+      },
+      {
+        "x": 0.25703448275862073,
+        "y": 0.566
+      },
+      {
+        "x": 0.10917241379310344,
+        "y": 0.5937241379310345
+      },
+      {
+        "x": 0.025999999999999995,
+        "y": 0.5290344827586206
+      }
+    ]
+  },
+  {
+    "Direction": "South",
+    "Faction": "Goblin",
+    "OldWidth": 480,
+    "OldHeight": 480,
+    "Frames": [
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Frame_01.png",
+        "X": 419,
+        "Y": 336,
+        "Score": 0.9723172187805176
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Frame_05.png",
+        "X": 416,
+        "Y": 336,
+        "Score": 0.8690357804298401
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Frame_09.png",
+        "X": 413,
+        "Y": 337,
+        "Score": 0.8820477724075317
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Farm_Build_01.png",
+        "X": 489,
+        "Y": 378,
+        "Score": 0.9084840416908264
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Farm_Build_02.png",
+        "X": 481,
+        "Y": 378,
+        "Score": 0.9078328013420105
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Farm_Build_03.png",
+        "X": 474,
+        "Y": 378,
+        "Score": 0.9043687582015991
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Farm_Build_04.png",
+        "X": 489,
+        "Y": 380,
+        "Score": 0.9078561663627625
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Farm_Build_05.png",
+        "X": 481,
+        "Y": 380,
+        "Score": 0.9114826917648315
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Farm_Build_06.png",
+        "X": 473,
+        "Y": 380,
+        "Score": 0.9029425978660583
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Trade_Build_01.png",
+        "X": 446,
+        "Y": 362,
+        "Score": 0.9206830859184265
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Trade_Build_02.png",
+        "X": 446,
+        "Y": 362,
+        "Score": 0.9235146641731262
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Trade_Build_03.png",
+        "X": 447,
+        "Y": 362,
+        "Score": 0.9244472980499268
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Trade_Build_04.png",
+        "X": 444,
+        "Y": 361,
+        "Score": 0.9033006429672241
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Trade_Build_05.png",
+        "X": 444,
+        "Y": 361,
+        "Score": 0.9023985862731934
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_South_Goblin_Trade_Build_06.png",
+        "X": 446,
+        "Y": 361,
+        "Score": 0.9058186411857605
+      }
+    ],
+    "Canvas": 556,
+    "Landmark": {
+      "x": 476,
+      "y": 383
+    },
+    "Boundary": [
+      {
+        "x": 0.12841726618705038,
+        "y": 0.7838129496402878
+      },
+      {
+        "x": 0.5255395683453237,
+        "y": 0.7838129496402878
+      },
+      {
+        "x": 0.5255395683453237,
+        "y": 0.4816546762589927
+      },
+      {
+        "x": 0.4910071942446043,
+        "y": 0.43848920863309354
+      },
+      {
+        "x": 0.3442446043165468,
+        "y": 0.4989208633093525
+      },
+      {
+        "x": 0.20611510791366905,
+        "y": 0.5248201438848921
+      },
+      {
+        "x": 0.12841726618705038,
+        "y": 0.46438848920863307
+      }
+    ]
+  },
+  {
+    "Direction": "North",
+    "Faction": "Empire",
+    "OldWidth": 568,
+    "OldHeight": 568,
+    "Frames": [
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Frame_01.png",
+        "X": 385,
+        "Y": 185,
+        "Score": 0.9315710067749023
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Frame_05.png",
+        "X": 384,
+        "Y": 186,
+        "Score": 0.8746907114982605
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Frame_09.png",
+        "X": 382,
+        "Y": 185,
+        "Score": 0.8359822034835815
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Farm_Build_01.png",
+        "X": 369,
+        "Y": 201,
+        "Score": 0.8411365747451782
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Farm_Build_02.png",
+        "X": 375,
+        "Y": 200,
+        "Score": 0.8399978280067444
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Farm_Build_03.png",
+        "X": 376,
+        "Y": 201,
+        "Score": 0.8545918464660645
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Farm_Build_04.png",
+        "X": 370,
+        "Y": 200,
+        "Score": 0.8762380480766296
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Farm_Build_05.png",
+        "X": 375,
+        "Y": 200,
+        "Score": 0.8713101148605347
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Farm_Build_06.png",
+        "X": 375,
+        "Y": 201,
+        "Score": 0.8346784114837646
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Trade_Build_01.png",
+        "X": 418,
+        "Y": 192,
+        "Score": 0.7860547304153442
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Trade_Build_02.png",
+        "X": 397,
+        "Y": 192,
+        "Score": 0.7906078696250916
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Trade_Build_03.png",
+        "X": 378,
+        "Y": 192,
+        "Score": 0.7993877530097961
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Trade_Build_04.png",
+        "X": 418,
+        "Y": 193,
+        "Score": 0.7887750267982483
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Trade_Build_05.png",
+        "X": 396,
+        "Y": 193,
+        "Score": 0.7805038094520569
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Empire_Trade_Build_06.png",
+        "X": 377,
+        "Y": 194,
+        "Score": 0.7782182693481445
+      }
+    ],
+    "Canvas": 580,
+    "Landmark": {
+      "x": 383,
+      "y": 204
+    },
+    "Boundary": [
+      {
+        "x": 0.02103448275862069,
+        "y": 0.7770344827586207
+      },
+      {
+        "x": 0.4862068965517241,
+        "y": 0.7770344827586207
+      },
+      {
+        "x": 0.4862068965517241,
+        "y": 0.4048965517241379
+      },
+      {
+        "x": 0.3784827586206897,
+        "y": 0.3755172413793103
+      },
+      {
+        "x": 0.212,
+        "y": 0.4244827586206897
+      },
+      {
+        "x": 0.02103448275862069,
+        "y": 0.3755172413793103
+      }
+    ]
+  },
+  {
+    "Direction": "North",
+    "Faction": "Republic",
+    "OldWidth": 576,
+    "OldHeight": 576,
+    "Frames": [
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Frame_01.png",
+        "X": 391,
+        "Y": 187,
+        "Score": 0.9679721593856812
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Frame_05.png",
+        "X": 388,
+        "Y": 188,
+        "Score": 0.8658260703086853
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Frame_09.png",
+        "X": 385,
+        "Y": 187,
+        "Score": 0.8715248107910156
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Farm_Build_01.png",
+        "X": 393,
+        "Y": 211,
+        "Score": 0.7925914525985718
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Farm_Build_02.png",
+        "X": 389,
+        "Y": 211,
+        "Score": 0.7579811811447144
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Farm_Build_03.png",
+        "X": 387,
+        "Y": 211,
+        "Score": 0.7735186815261841
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Farm_Build_04.png",
+        "X": 393,
+        "Y": 212,
+        "Score": 0.7862230539321899
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Farm_Build_05.png",
+        "X": 390,
+        "Y": 212,
+        "Score": 0.7536689043045044
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Farm_Build_06.png",
+        "X": 387,
+        "Y": 212,
+        "Score": 0.7733447551727295
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Trade_Build_01.png",
+        "X": 390,
+        "Y": 194,
+        "Score": 0.8723285794258118
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Trade_Build_02.png",
+        "X": 389,
+        "Y": 195,
+        "Score": 0.8865042924880981
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Trade_Build_03.png",
+        "X": 389,
+        "Y": 195,
+        "Score": 0.9077775478363037
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Trade_Build_04.png",
+        "X": 390,
+        "Y": 195,
+        "Score": 0.8868107795715332
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Trade_Build_05.png",
+        "X": 390,
+        "Y": 196,
+        "Score": 0.8761913180351257
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Republic_Trade_Build_06.png",
+        "X": 388,
+        "Y": 197,
+        "Score": 0.8846101760864258
+      }
+    ],
+    "Canvas": 580,
+    "Landmark": {
+      "x": 385,
+      "y": 215
+    },
+    "Boundary": [
+      {
+        "x": 0.014482758620689656,
+        "y": 0.8030344827586207
+      },
+      {
+        "x": 0.4862068965517241,
+        "y": 0.8030344827586207
+      },
+      {
+        "x": 0.4862068965517241,
+        "y": 0.4256551724137931
+      },
+      {
+        "x": 0.37696551724137933,
+        "y": 0.39586206896551723
+      },
+      {
+        "x": 0.20813793103448275,
+        "y": 0.4455172413793103
+      },
+      {
+        "x": 0.014482758620689656,
+        "y": 0.39586206896551723
+      }
+    ]
+  },
+  {
+    "Direction": "North",
+    "Faction": "Goblin",
+    "OldWidth": 572,
+    "OldHeight": 572,
+    "Frames": [
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Frame_01.png",
+        "X": 389,
+        "Y": 186,
+        "Score": 0.9696776866912842
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Frame_05.png",
+        "X": 377,
+        "Y": 187,
+        "Score": 0.9511844515800476
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Frame_09.png",
+        "X": 366,
+        "Y": 185,
+        "Score": 0.939341127872467
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Farm_Build_01.png",
+        "X": 380,
+        "Y": 191,
+        "Score": 0.9351098537445068
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Farm_Build_02.png",
+        "X": 381,
+        "Y": 191,
+        "Score": 0.945756733417511
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Farm_Build_03.png",
+        "X": 380,
+        "Y": 191,
+        "Score": 0.9355491995811462
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Farm_Build_04.png",
+        "X": 380,
+        "Y": 190,
+        "Score": 0.9565988183021545
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Farm_Build_05.png",
+        "X": 380,
+        "Y": 190,
+        "Score": 0.9492511749267578
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Farm_Build_06.png",
+        "X": 380,
+        "Y": 190,
+        "Score": 0.9521142244338989
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Trade_Build_01.png",
+        "X": 367,
+        "Y": 185,
+        "Score": 0.8776978254318237
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Trade_Build_02.png",
+        "X": 367,
+        "Y": 186,
+        "Score": 0.8941963315010071
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Trade_Build_03.png",
+        "X": 364,
+        "Y": 186,
+        "Score": 0.8724186420440674
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Trade_Build_04.png",
+        "X": 367,
+        "Y": 186,
+        "Score": 0.8938791155815125
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Trade_Build_05.png",
+        "X": 367,
+        "Y": 185,
+        "Score": 0.8873468041419983
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_North_Goblin_Trade_Build_06.png",
+        "X": 365,
+        "Y": 186,
+        "Score": 0.8718374371528625
+      }
+    ],
+    "Canvas": 576,
+    "Landmark": {
+      "x": 379,
+      "y": 194
+    },
+    "Boundary": [
+      {
+        "x": 0.007465277777777779,
+        "y": 0.7686111111111111
+      },
+      {
+        "x": 0.4791666666666667,
+        "y": 0.7686111111111111
+      },
+      {
+        "x": 0.4791666666666667,
+        "y": 0.39125000000000004
+      },
+      {
+        "x": 0.3699305555555556,
+        "y": 0.3614583333333333
+      },
+      {
+        "x": 0.20111111111111113,
+        "y": 0.41111111111111115
+      },
+      {
+        "x": 0.007465277777777779,
+        "y": 0.3614583333333333
+      }
+    ]
+  },
+  {
+    "Direction": "West",
+    "Faction": "Empire",
+    "OldWidth": 484,
+    "OldHeight": 484,
+    "Frames": [
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Frame_01.png",
+        "X": 212,
+        "Y": 385,
+        "Score": 0.9759466648101807
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Frame_05.png",
+        "X": 213,
+        "Y": 385,
+        "Score": 0.9289747476577759
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Frame_09.png",
+        "X": 216,
+        "Y": 385,
+        "Score": 0.9222529530525208
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Farm_Build_01.png",
+        "X": 237,
+        "Y": 439,
+        "Score": 0.916573703289032
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Farm_Build_02.png",
+        "X": 237,
+        "Y": 438,
+        "Score": 0.9106445908546448
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Farm_Build_03.png",
+        "X": 258,
+        "Y": 438,
+        "Score": 0.9167373776435852
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Farm_Build_04.png",
+        "X": 238,
+        "Y": 438,
+        "Score": 0.916996419429779
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Farm_Build_05.png",
+        "X": 237,
+        "Y": 438,
+        "Score": 0.9060348272323608
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Farm_Build_06.png",
+        "X": 260,
+        "Y": 437,
+        "Score": 0.9001728892326355
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Trade_Build_01.png",
+        "X": 218,
+        "Y": 430,
+        "Score": 0.902721643447876
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Trade_Build_02.png",
+        "X": 216,
+        "Y": 430,
+        "Score": 0.9013888239860535
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Trade_Build_03.png",
+        "X": 214,
+        "Y": 430,
+        "Score": 0.8994810581207275
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Trade_Build_04.png",
+        "X": 217,
+        "Y": 431,
+        "Score": 0.8938837051391602
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Trade_Build_05.png",
+        "X": 216,
+        "Y": 431,
+        "Score": 0.8876736164093018
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Empire_Trade_Build_06.png",
+        "X": 214,
+        "Y": 431,
+        "Score": 0.8953684568405151
+      }
+    ],
+    "Canvas": 560,
+    "Landmark": {
+      "x": 239,
+      "y": 441
+    },
+    "Boundary": [
+      {
+        "x": 0.5754285714285714,
+        "y": 0.4889285714285713
+      },
+      {
+        "x": 0.7223571428571429,
+        "y": 0.44571428571428573
+      },
+      {
+        "x": 0.7828571428571428,
+        "y": 0.3765714285714285
+      },
+      {
+        "x": 1,
+        "y": 0.3592857142857143
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0.4544285714285714,
+        "y": 0
+      },
+      {
+        "x": 0.4544285714285714,
+        "y": 0.29878571428571427
+      }
+    ]
+  },
+  {
+    "Direction": "West",
+    "Faction": "Republic",
+    "OldWidth": 556,
+    "OldHeight": 556,
+    "Frames": [
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Frame_01.png",
+        "X": 183,
+        "Y": 303,
+        "Score": 0.9572980999946594
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Frame_05.png",
+        "X": 183,
+        "Y": 303,
+        "Score": 0.9017446041107178
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Frame_09.png",
+        "X": 182,
+        "Y": 303,
+        "Score": 0.9074811339378357
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Farm_Build_01.png",
+        "X": 184,
+        "Y": 329,
+        "Score": 0.8470026254653931
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Farm_Build_02.png",
+        "X": 178,
+        "Y": 329,
+        "Score": 0.8423525094985962
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Farm_Build_03.png",
+        "X": 174,
+        "Y": 330,
+        "Score": 0.8409099578857422
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Farm_Build_04.png",
+        "X": 184,
+        "Y": 331,
+        "Score": 0.8682044148445129
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Farm_Build_05.png",
+        "X": 178,
+        "Y": 331,
+        "Score": 0.8454034328460693
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Farm_Build_06.png",
+        "X": 175,
+        "Y": 331,
+        "Score": 0.8688815832138062
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Trade_Build_01.png",
+        "X": 184,
+        "Y": 325,
+        "Score": 0.8964034914970398
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Trade_Build_02.png",
+        "X": 178,
+        "Y": 325,
+        "Score": 0.8894338011741638
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Trade_Build_03.png",
+        "X": 174,
+        "Y": 325,
+        "Score": 0.8997393846511841
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Trade_Build_04.png",
+        "X": 184,
+        "Y": 325,
+        "Score": 0.8823689818382263
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Trade_Build_05.png",
+        "X": 179,
+        "Y": 325,
+        "Score": 0.8801180720329285
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Republic_Trade_Build_06.png",
+        "X": 174,
+        "Y": 325,
+        "Score": 0.8732886910438538
+      }
+    ],
+    "Canvas": 556,
+    "Landmark": {
+      "x": 179,
+      "y": 334
+    },
+    "Boundary": [
+      {
+        "x": 0.6028057553956834,
+        "y": 0.5057553956834532
+      },
+      {
+        "x": 0.7728057553956834,
+        "y": 0.45575539568345325
+      },
+      {
+        "x": 0.8428057553956834,
+        "y": 0.3757553956834532
+      },
+      {
+        "x": 1,
+        "y": 0.35575539568345327
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0.4628057553956834,
+        "y": 0
+      },
+      {
+        "x": 0.4628057553956834,
+        "y": 0.2857553956834532
+      }
+    ]
+  },
+  {
+    "Direction": "West",
+    "Faction": "Goblin",
+    "OldWidth": 552,
+    "OldHeight": 552,
+    "Frames": [
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Frame_01.png",
+        "X": 182,
+        "Y": 301,
+        "Score": 0.971493661403656
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Frame_05.png",
+        "X": 181,
+        "Y": 302,
+        "Score": 0.9572432637214661
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Frame_09.png",
+        "X": 181,
+        "Y": 301,
+        "Score": 0.9448591470718384
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Farm_Build_01.png",
+        "X": 192,
+        "Y": 331,
+        "Score": 0.9185760617256165
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Farm_Build_02.png",
+        "X": 186,
+        "Y": 331,
+        "Score": 0.9186141490936279
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Farm_Build_03.png",
+        "X": 180,
+        "Y": 332,
+        "Score": 0.9154391884803772
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Farm_Build_04.png",
+        "X": 193,
+        "Y": 334,
+        "Score": 0.9229443669319153
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Farm_Build_05.png",
+        "X": 187,
+        "Y": 333,
+        "Score": 0.922799825668335
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Farm_Build_06.png",
+        "X": 180,
+        "Y": 334,
+        "Score": 0.925900936126709
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Trade_Build_01.png",
+        "X": 184,
+        "Y": 323,
+        "Score": 0.9429160952568054
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Trade_Build_02.png",
+        "X": 184,
+        "Y": 323,
+        "Score": 0.9534115791320801
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Trade_Build_03.png",
+        "X": 184,
+        "Y": 323,
+        "Score": 0.9531891345977783
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Trade_Build_04.png",
+        "X": 184,
+        "Y": 323,
+        "Score": 0.9485756158828735
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Trade_Build_05.png",
+        "X": 184,
+        "Y": 323,
+        "Score": 0.9537990689277649
+      },
+      {
+        "Path": "Assets/Resources/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Goblin_Trade_Build_06.png",
+        "X": 184,
+        "Y": 323,
+        "Score": 0.9546639323234558
+      }
+    ],
+    "Canvas": 568,
+    "Landmark": {
+      "x": 187,
+      "y": 337
+    },
+    "Boundary": [
+      {
+        "x": 0.601619718309859,
+        "y": 0.5007042253521127
+      },
+      {
+        "x": 0.7668309859154929,
+        "y": 0.45211267605633804
+      },
+      {
+        "x": 0.8348591549295774,
+        "y": 0.37436619718309855
+      },
+      {
+        "x": 1,
+        "y": 0.35492957746478876
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0.46556338028169014,
+        "y": 0
+      },
+      {
+        "x": 0.46556338028169014,
+        "y": 0.28690140845070417
+      }
+    ]
+  }
+]

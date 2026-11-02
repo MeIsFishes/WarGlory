@@ -1,0 +1,25 @@
+{
+  "ResourceKey": "Crown_Anse_Village_West_Goblin_Frame_01",
+  "SourcePath": "ArtSources\\Animations\\Originals\\Crown\\Art\\Buildings\\SettlementFactions\\Anse\\VillageVariants\\Crown_Anse_Village_West_Goblin_Frame_01.png",
+  "SourceHash": "0ea537a61aa4468da2ad633c2cb94e7a208dbd10fc6c02bcddd4f204b196cbe8",
+  "Width": 568,
+  "Height": 568,
+  "Uv": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "Direction": "West",
+  "Faction": "Goblin",
+  "VegetationMask": "Crown_Anse_Village_West_Goblin_Frame_01.vegetation.png",
+  "RoadMask": "Crown_Anse_Village_West_Goblin_Frame_01.roads.png",
+  "Overlay": "Crown_Anse_Village_West_Goblin_Frame_01.overlay.png",
+  "GroundAnnotation": "ArtSources\\Animations\\GroundAnnotations\\Crown\\Art\\Buildings\\SettlementFactions\\Anse\\VillageVariants\\Crown_Anse_Village_West_Goblin_Frame_01.png",
+  "GroundAnnotationHash": "ecce17ce5fc664871f5a946f23789b3a75c260ced8d037967002856e443d8747",
+  "Layout": "Assets\\Resources\\Crown\\Data\\SettlementLayouts\\CrownSettlementLayout_anse_village_west.json",
+  "LayoutHash": "6cec279c1c9470ddd6ac5e4769d24efd0bc8642f6c44a41c4a9c6557ff336925",
+  "MirroredEastLayout": "Assets\\Resources\\Crown\\Data\\SettlementLayouts\\CrownSettlementLayout_anse_village_east.json",
+  "PaletteReference": "Crown_Terrain_Faction_Goblin_Grass",
+  "Review": "Leaf/cabbage bodies and crop soil preserved. Cyan is layout roads/nodes, green is vegetation. Mirrored East reuses West source/masks."
+}

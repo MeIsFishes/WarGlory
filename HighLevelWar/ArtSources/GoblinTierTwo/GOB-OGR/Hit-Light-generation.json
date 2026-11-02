@@ -1,0 +1,13 @@
+{
+  "id": "OGR",
+  "clip": "Hit-Light",
+  "count": 8,
+  "prompt": "Use case: stylized-concept. Production Hit-Light sprite animation for exact fantasy tactics character. Reference1 exact original identity; reference2 idle baseline. 8 DISTINCT SEQUENTIAL full-character frames in precisely FOUR COLUMNS x TWO ROWS, reading left-right then next row. True transparent alpha canvas about2048x1024. Equal cells, FIXED body/limb SCALE in every pose, same ground reference and right-facing three-quarter camera. Keep complete extended weapons/feet/equipment in each cell, generous blank transparent safety margin; do not cross into neighboring cells. Preserve SAME painted detail, skin hue, cloth/armor shapes/seams/tears and material colors throughout. Exact broad muscular/bellied GREEN OGRE with large bald head, red diagonal strap and ragged red loincloth, brown wrist and ankle wraps. Both hands on same SINGLE long huge wooden club: club from tail through both hands to thick head stays one rigid STRAIGHT AXIS, not bent at grip. No new armor. Action frame-by-frame: 1 idle; 2 chest/abdomen recoil under hit; 3 elbows close around diagonal club; 4 rear foot braces; 5-8 original idle restored. Same full club and both hands, no attack or fall. Small HIT REACTION. Anatomically continuous joint/weight/equipment motion, no whole-picture translation. F1/F8 must join exact idle; light and heavy reactions are different full-body balance responses. No text, numbers, labels, gridlines, background, terrain, cast shadows, hit effects, magic, extra limbs or added equipment.",
+  "inputs": [
+    "D:/Git/HighLevelWar/HighLevelWar/AutoDoc/DesignPlan/media/2026.10.24/goblin-tier-two-roster/ogre-dae3adbb59b6-sprite.png",
+    "D:/Git/HighLevelWar/HighLevelWar/ArtSources/GoblinTierTwo/GOB-OGR/Idle-sheet.png"
+  ],
+  "destination": "ArtSources/GoblinTierTwo/GOB-OGR/Hit-Light-sheet.png",
+  "status": "generated",
+  "output_hint": "Generated images are saved to C:\\Users\\黄昕玮\\.codex\\generated_images\\01a1719a-b80a-7d40-9296-12895a3b1d8a as C:\\Users\\黄昕玮\\.codex\\generated_images\\01a1719a-b80a-7d40-9296-12895a3b1d8a\\exec-4b3759ba-e049-46ce-8cb5-536473a52f48.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

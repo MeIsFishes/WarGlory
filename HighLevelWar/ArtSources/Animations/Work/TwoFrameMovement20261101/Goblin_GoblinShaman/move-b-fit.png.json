@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-SHM/Crown_GOB_SHM_Idle_01.png",
+    "Candidate": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_GoblinShaman/move-b-low-candidate.png",
+    "Output": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_GoblinShaman/move-b-fit.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.3199999928474426,
+        "y": 0.4699999988079071,
+        "width": 0.38999998569488528,
+        "height": 0.36000001430511477
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.10000000149011612,
+        "y": 0.0,
+        "width": 0.800000011920929,
+        "height": 0.30000001192092898
+    },
+    "Scale": 1.0078125,
+    "X": 0.02226562425494194,
+    "Y": -0.007617187686264515,
+    "Loss": 0.11810760598575378,
+    "Width": 1254,
+    "Height": 1254,
+    "ChangedPixels": 173470
+}
