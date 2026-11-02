@@ -1,0 +1,321 @@
+{
+  "LayoutId": "forest-village-south",
+  "Placeholder": false,
+  "RoadWidth": 0.24,
+  "RoadNodes": [
+    {
+      "NodeId": "n0",
+      "Position": {
+        "x": 0.3382302,
+        "y": 0.3043008
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "n1",
+      "Position": {
+        "x": 0.03860174,
+        "y": 0.504053
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "n2",
+      "Position": {
+        "x": -0.3941947,
+        "y": 0.8369735
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "n3",
+      "Position": {
+        "x": -0.8935752,
+        "y": 1.286416
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "n4",
+      "Position": {
+        "x": -0.7604071,
+        "y": 0.354239
+      },
+      "ConnectExternal": true
+    },
+    {
+      "NodeId": "n5",
+      "Position": {
+        "x": 0.005309734,
+        "y": 1.469522
+      },
+      "ConnectExternal": true
+    },
+    {
+      "NodeId": "n6",
+      "Position": {
+        "x": 0.6711504,
+        "y": 0.9368497
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "n7",
+      "Position": {
+        "x": 0.9041946,
+        "y": 0.2876548
+      },
+      "ConnectExternal": true
+    }
+  ],
+  "RoadLinks": [
+    {
+      "Id": "forest-village-south:e0",
+      "FromNodeId": "n0",
+      "ToNodeId": "n1"
+    },
+    {
+      "Id": "forest-village-south:e1",
+      "FromNodeId": "n1",
+      "ToNodeId": "n2"
+    },
+    {
+      "Id": "forest-village-south:e2",
+      "FromNodeId": "n2",
+      "ToNodeId": "n3"
+    },
+    {
+      "Id": "forest-village-south:e3",
+      "FromNodeId": "n2",
+      "ToNodeId": "n4"
+    },
+    {
+      "Id": "forest-village-south:e4",
+      "FromNodeId": "n2",
+      "ToNodeId": "n5"
+    },
+    {
+      "Id": "forest-village-south:e5",
+      "FromNodeId": "n2",
+      "ToNodeId": "n6"
+    },
+    {
+      "Id": "forest-village-south:e6",
+      "FromNodeId": "n6",
+      "ToNodeId": "n7"
+    }
+  ],
+  "RoadPaths": [],
+  "Version": 2,
+  "Models": [
+    {
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Whole_Village_Empire",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0.01,
+        "y": 0.435,
+        "width": 0.47,
+        "height": 0.48
+      }
+    },
+    {
+      "Faction": 0,
+      "State": "granary",
+      "ModelSpriteKey": "Crown_Settlement_Whole_VillageGranary_Empire",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Village_Granary_Empire",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 0,
+      "State": "market",
+      "ModelSpriteKey": "Crown_Settlement_Whole_VillageMarket_Empire",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Village_Market_Empire",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 1,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Whole_Village_Republic",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0.01,
+        "y": 0.435,
+        "width": 0.47,
+        "height": 0.48
+      }
+    },
+    {
+      "Faction": 1,
+      "State": "granary",
+      "ModelSpriteKey": "Crown_Settlement_Whole_VillageGranary_Republic",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Village_Granary_Republic",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 1,
+      "State": "market",
+      "ModelSpriteKey": "Crown_Settlement_Whole_VillageMarket_Republic",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Village_Market_Republic",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 2,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Whole_Village_Goblin",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0.01,
+        "y": 0.435,
+        "width": 0.47,
+        "height": 0.48
+      }
+    },
+    {
+      "Faction": 2,
+      "State": "granary",
+      "ModelSpriteKey": "Crown_Settlement_Whole_VillageGranary_Goblin",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Village_Granary_Goblin",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 2,
+      "State": "market",
+      "ModelSpriteKey": "Crown_Settlement_Whole_VillageMarket_Goblin",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Village_Market_Goblin",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    }
+  ],
+  "SharedGrassEdges": true,
+  "UnoccupiedModels": [
+    {
+      "TemplateId": "*",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Village",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    }
+  ]
+}

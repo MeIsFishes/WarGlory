@@ -1,0 +1,73 @@
+# 法师
+
+## 1. 基本信息与一句话描述
+
+配置ID：`Empire_Mage`。阵营：帝国。
+
+一句话描述：法师带着多年研习的咒术随军出征，以奥术代替刀剑。他们提供魔法火力，但脆弱的身躯需要友军保护。
+
+名称键：`CROWN_UNIT_IMP_MAG_DISPLAYNAME`；描述键：`CROWN_UNIT_IMP_MAG_DESCRIPTION`。
+
+## 2. 单位定位
+
+魔法远程火力，能绕开纯物理火力分工；身体防护有限，需友军保护，法杖近战仅作补充。
+
+## 3. 外观与武装
+
+红色兜帽长袍与白色饰边，双手握同一根木质晶体法杖；施法与近战共用法杖。
+
+### 模型选择
+
+| 模型ID | VisualId / 移动外观 | 条件 / 优先级 | 预览资源 |
+| --- | --- | --- | --- |
+| `Empire_Mage` | `Empire_Mage` | 默认；Priority=0 | [Crown_IMP_MAG_Preview](../../../../Assets/Resources/Crown/Art/Units/Previews/Crown_IMP_MAG_Preview.png) |
+
+## 4. 攻击与特殊行为
+
+| 攻击 | 用途 | 请求动作组 | 限制与差异 |
+| --- | --- | --- | --- |
+| 主攻击 `Empire_Mage_PrimaryAttack` | 远程 / 魔法 | `Primary` | 按当前攻击目标与合法性条件使用 |
+| 法杖敲击 `Shared_Staff_MeleeAttack` | 近战 / 物理 | `Melee` | 按当前攻击目标与合法性条件使用 |
+
+## 5. 天生技能
+
+无。当前配置未声明此类技能。
+
+## 6. 可获得技能
+
+无。当前配置未声明此类技能。
+
+此处列出授予独立技能ID的已实现途径；直接属性科技、英雄升级附加参数和武器自带的装填限制不另虚构为技能。科技来源还受拥有者阵营与研究合法性约束。
+
+## 7. 动画清单
+
+| 用途 | 正式动画ID | 条件与播放 |
+| --- | --- | --- |
+| 重受击与致死 | `Empire_Mage_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用并渐隐 |
+| 轻受击 | `Empire_Mage_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
+| 双待机 | `Empire_Mage_Idle` | `CrownAnimationNotMoving`；相近完整姿态按停留间隔交替 |
+| 攻击候选 | `Empire_Mage_MeleeAttack_Heavy` | `CrownAnimationNotMoving`；单姿态候选 |
+| 攻击候选 | `Empire_Mage_MeleeAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
+| 移动 | `Empire_Mage_Movement` | `CrownAnimationMoving`；独立低迈步双帧按表现时间循环 |
+| 攻击候选 | `Empire_Mage_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
+
+详见[动画剧本](#8-动画剧本)。
+
+## 8. 动画剧本
+
+双待机保持同一水晶木杖、长袍和头身体型，按各自停留间隔交替。移动使用独立低迈步双帧，近远腿真实交换前后与支撑，袍摆随短步幅自然折叠，两脚贴近地面，不高抬脚或抬膝；移动按每0.6秒的双帧保持稳定步态。
+
+远程魔法沿正式投射物表现，命中以实际抵达为准；近战从现有法杖攻击候选选取完整姿态，双方位移、命中、虚影及声音沿现有表现配置。轻重受击各用对应单姿态，致死复用重受击并渐隐，结束恢复或回收。
+
+## 9. 配置与资源索引
+
+| 内容 | 来源 |
+| --- | --- |
+| 单位、攻击、模型 | [CrownUnitCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownUnitCsvData.csv)；[CrownAttackCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownAttackCsvData.csv)；[CrownUnitModelCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownUnitModelCsvData.csv) |
+| 本地化 | [Loc_zh_CN.csv](../../../../Assets/Resources/Crown/Localization/Loc_zh_CN.csv)；[Loc_en_US.csv](../../../../Assets/Resources/Crown/Localization/Loc_en_US.csv) |
+| 技能及科技授予 | [CrownSkillCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownSkillCsvData.csv)；[CrownTechnologyCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv) |
+| 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
+| 初始头像 | [Crown_IMP_MAG](../../../../Assets/Resources/Crown/Art/Units/Crown_IMP_MAG.png) |
+
+
+移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Mage/Movement/`；运行图为对应`Assets/Resources/`目录。完整重绘帧按面部与脚底地标沿原布局登记，Frame.Scale保留。

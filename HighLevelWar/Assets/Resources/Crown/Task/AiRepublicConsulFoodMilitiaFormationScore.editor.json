@@ -1,0 +1,1189 @@
+{
+    "Default.TypeInfo": {
+        "FullType": "BbxCommon.EditorModel+NodeGraphSaveTargetData"
+    },
+    "NodeLineEditDataList": {
+        "Default.TypeInfo": {
+            "SpecialType": "Dictionary",
+            "GenericType1": {
+                "SpecialType": "string"
+            },
+            "GenericType2": {
+                "SpecialType": "List",
+                "GenericType1": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                }
+            }
+        },
+        "0, Key": "Root.Tasks",
+        "0, Value": {
+            "Default.TypeInfo": {
+                "SpecialType": "List",
+                "GenericType1": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                }
+            },
+            "0": {
+                "Default.TypeInfo": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                },
+                "FromTask": "Root",
+                "FromPort": 3,
+                "ToTask": "Entry",
+                "FieldName": "Tasks",
+                "Index": 0,
+                "TaskType": "null",
+                "Fields": {
+                    "Default.TypeInfo": {
+                        "SpecialType": "List",
+                        "GenericType1": {
+                            "FullType": "BbxCommon.TaskEditField"
+                        }
+                    }
+                }
+            }
+        },
+        "1, Key": "Entry.Tasks",
+        "1, Value": {
+            "Default.TypeInfo": {
+                "SpecialType": "List",
+                "GenericType1": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                }
+            },
+            "0": {
+                "Default.TypeInfo": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                },
+                "FromTask": "Entry",
+                "FromPort": 3,
+                "ToTask": "Budget",
+                "FieldName": "Tasks",
+                "Index": 0,
+                "TaskType": "null",
+                "Fields": {
+                    "Default.TypeInfo": {
+                        "SpecialType": "List",
+                        "GenericType1": {
+                            "FullType": "BbxCommon.TaskEditField"
+                        }
+                    }
+                }
+            },
+            "1": {
+                "Default.TypeInfo": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                },
+                "FromTask": "Entry",
+                "FromPort": 3,
+                "ToTask": "LargeTargets",
+                "FieldName": "Tasks",
+                "Index": 1,
+                "TaskType": "null",
+                "Fields": {
+                    "Default.TypeInfo": {
+                        "SpecialType": "List",
+                        "GenericType1": {
+                            "FullType": "BbxCommon.TaskEditField"
+                        }
+                    }
+                }
+            },
+            "2": {
+                "Default.TypeInfo": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                },
+                "FromTask": "Entry",
+                "FromPort": 3,
+                "ToTask": "RangedPressure",
+                "FieldName": "Tasks",
+                "Index": 2,
+                "TaskType": "null",
+                "Fields": {
+                    "Default.TypeInfo": {
+                        "SpecialType": "List",
+                        "GenericType1": {
+                            "FullType": "BbxCommon.TaskEditField"
+                        }
+                    }
+                }
+            }
+        },
+        "2, Key": "LargeTargets.Tasks",
+        "2, Value": {
+            "Default.TypeInfo": {
+                "SpecialType": "List",
+                "GenericType1": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                }
+            },
+            "0": {
+                "Default.TypeInfo": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                },
+                "FromTask": "LargeTargets",
+                "FromPort": 3,
+                "ToTask": "LargeTargetsRead",
+                "FieldName": "Tasks",
+                "Index": 0,
+                "TaskType": "null",
+                "Fields": {
+                    "Default.TypeInfo": {
+                        "SpecialType": "List",
+                        "GenericType1": {
+                            "FullType": "BbxCommon.TaskEditField"
+                        }
+                    }
+                }
+            },
+            "1": {
+                "Default.TypeInfo": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                },
+                "FromTask": "LargeTargets",
+                "FromPort": 3,
+                "ToTask": "LargeTargetsMultiply",
+                "FieldName": "Tasks",
+                "Index": 1,
+                "TaskType": "null",
+                "Fields": {
+                    "Default.TypeInfo": {
+                        "SpecialType": "List",
+                        "GenericType1": {
+                            "FullType": "BbxCommon.TaskEditField"
+                        }
+                    }
+                }
+            },
+            "2": {
+                "Default.TypeInfo": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                },
+                "FromTask": "LargeTargets",
+                "FromPort": 3,
+                "ToTask": "LargeTargetsAdd",
+                "FieldName": "Tasks",
+                "Index": 2,
+                "TaskType": "null",
+                "Fields": {
+                    "Default.TypeInfo": {
+                        "SpecialType": "List",
+                        "GenericType1": {
+                            "FullType": "BbxCommon.TaskEditField"
+                        }
+                    }
+                }
+            }
+        },
+        "3, Key": "RangedPressure.Tasks",
+        "3, Value": {
+            "Default.TypeInfo": {
+                "SpecialType": "List",
+                "GenericType1": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                }
+            },
+            "0": {
+                "Default.TypeInfo": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                },
+                "FromTask": "RangedPressure",
+                "FromPort": 3,
+                "ToTask": "RangedPressureRead",
+                "FieldName": "Tasks",
+                "Index": 0,
+                "TaskType": "null",
+                "Fields": {
+                    "Default.TypeInfo": {
+                        "SpecialType": "List",
+                        "GenericType1": {
+                            "FullType": "BbxCommon.TaskEditField"
+                        }
+                    }
+                }
+            },
+            "1": {
+                "Default.TypeInfo": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                },
+                "FromTask": "RangedPressure",
+                "FromPort": 3,
+                "ToTask": "RangedPressureMultiply",
+                "FieldName": "Tasks",
+                "Index": 1,
+                "TaskType": "null",
+                "Fields": {
+                    "Default.TypeInfo": {
+                        "SpecialType": "List",
+                        "GenericType1": {
+                            "FullType": "BbxCommon.TaskEditField"
+                        }
+                    }
+                }
+            },
+            "2": {
+                "Default.TypeInfo": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                },
+                "FromTask": "RangedPressure",
+                "FromPort": 3,
+                "ToTask": "RangedPressureAdd",
+                "FieldName": "Tasks",
+                "Index": 2,
+                "TaskType": "null",
+                "Fields": {
+                    "Default.TypeInfo": {
+                        "SpecialType": "List",
+                        "GenericType1": {
+                            "FullType": "BbxCommon.TaskEditField"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "NodeEditDataDictionary": {
+        "Default.TypeInfo": {
+            "SpecialType": "Dictionary",
+            "GenericType1": {
+                "SpecialType": "string"
+            },
+            "GenericType2": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            }
+        },
+        "0, Key": "Root",
+        "0, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            },
+            "Name": "Root",
+            "Pos": {
+                "Default.TypeInfo": {
+                    "FullType": "Godot.Vector2"
+                },
+                "X": 120,
+                "Y": 610
+            },
+            "m_PortIndexToFieldName": {
+                "Default.TypeInfo": {
+                    "SpecialType": "Dictionary",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    },
+                    "GenericType2": {
+                        "SpecialType": "string"
+                    }
+                },
+                "0, Key": 0,
+                "0, Value": "EnterCondition",
+                "1, Key": 1,
+                "1, Value": "Condition",
+                "2, Key": 2,
+                "2, Value": "ExitCondition",
+                "3, Key": 3,
+                "3, Value": "Tasks"
+            },
+            "TaskType": "TaskBtRoot",
+            "Fields": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Tasks",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "TaskConnectPoint.Multiple",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": ""
+                }
+            }
+        },
+        "1, Key": "Entry",
+        "1, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            },
+            "Name": "Entry",
+            "Pos": {
+                "Default.TypeInfo": {
+                    "FullType": "Godot.Vector2"
+                },
+                "X": 495,
+                "Y": 610
+            },
+            "m_PortIndexToFieldName": {
+                "Default.TypeInfo": {
+                    "SpecialType": "Dictionary",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    },
+                    "GenericType2": {
+                        "SpecialType": "string"
+                    }
+                },
+                "0, Key": 0,
+                "0, Value": "EnterCondition",
+                "1, Key": 1,
+                "1, Value": "Condition",
+                "2, Key": 2,
+                "2, Value": "ExitCondition",
+                "3, Key": 3,
+                "3, Value": "Tasks"
+            },
+            "TaskType": "TaskNodeSequence",
+            "Fields": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Tasks",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "TaskConnectPoint.Multiple",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": ""
+                }
+            }
+        },
+        "2, Key": "Budget",
+        "2, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            },
+            "Name": "Budget",
+            "Pos": {
+                "Default.TypeInfo": {
+                    "FullType": "Godot.Vector2"
+                },
+                "X": 870,
+                "Y": 160
+            },
+            "m_PortIndexToFieldName": {
+                "Default.TypeInfo": {
+                    "SpecialType": "Dictionary",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    },
+                    "GenericType2": {
+                        "SpecialType": "string"
+                    }
+                },
+                "0, Key": 0,
+                "0, Value": "EnterCondition",
+                "1, Key": 1,
+                "1, Value": "Condition",
+                "2, Key": 2,
+                "2, Value": "ExitCondition"
+            },
+            "TaskType": "TaskOnceRunImmediate",
+            "Fields": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "TaskKey",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "AiSharedCommonFormationBudgetScore"
+                }
+            }
+        },
+        "3, Key": "LargeTargets",
+        "3, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            },
+            "Name": "LargeTargets",
+            "Pos": {
+                "Default.TypeInfo": {
+                    "FullType": "Godot.Vector2"
+                },
+                "X": 870,
+                "Y": 460
+            },
+            "m_PortIndexToFieldName": {
+                "Default.TypeInfo": {
+                    "SpecialType": "Dictionary",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    },
+                    "GenericType2": {
+                        "SpecialType": "string"
+                    }
+                },
+                "0, Key": 0,
+                "0, Value": "EnterCondition",
+                "1, Key": 1,
+                "1, Value": "Condition",
+                "2, Key": 2,
+                "2, Value": "ExitCondition",
+                "3, Key": 3,
+                "3, Value": "Tasks"
+            },
+            "TaskType": "TaskNodeSequence",
+            "Fields": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Tasks",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "TaskConnectPoint.Multiple",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": ""
+                }
+            }
+        },
+        "4, Key": "LargeTargetsRead",
+        "4, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            },
+            "Name": "LargeTargetsRead",
+            "Pos": {
+                "Default.TypeInfo": {
+                    "FullType": "Godot.Vector2"
+                },
+                "X": 1245,
+                "Y": 310
+            },
+            "m_PortIndexToFieldName": {
+                "Default.TypeInfo": {
+                    "SpecialType": "Dictionary",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    },
+                    "GenericType2": {
+                        "SpecialType": "string"
+                    }
+                },
+                "0, Key": 0,
+                "0, Value": "EnterCondition",
+                "1, Key": 1,
+                "1, Value": "Condition",
+                "2, Key": 2,
+                "2, Value": "ExitCondition"
+            },
+            "TaskType": "TaskOnceBlackboardNumber",
+            "Fields": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Key",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Mobilization.Scratch"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Operation",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Set"
+                },
+                "2": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Value",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Blackboard"
+                    },
+                    "Value": "Mobilization.Fact.EnemyTag.Large"
+                }
+            }
+        },
+        "5, Key": "LargeTargetsMultiply",
+        "5, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            },
+            "Name": "LargeTargetsMultiply",
+            "Pos": {
+                "Default.TypeInfo": {
+                    "FullType": "Godot.Vector2"
+                },
+                "X": 1245,
+                "Y": 460
+            },
+            "m_PortIndexToFieldName": {
+                "Default.TypeInfo": {
+                    "SpecialType": "Dictionary",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    },
+                    "GenericType2": {
+                        "SpecialType": "string"
+                    }
+                },
+                "0, Key": 0,
+                "0, Value": "EnterCondition",
+                "1, Key": 1,
+                "1, Value": "Condition",
+                "2, Key": 2,
+                "2, Value": "ExitCondition"
+            },
+            "TaskType": "TaskOnceBlackboardNumber",
+            "Fields": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Key",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Mobilization.Scratch"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Operation",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Multiply"
+                },
+                "2": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Value",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "int",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "10"
+                }
+            }
+        },
+        "6, Key": "LargeTargetsAdd",
+        "6, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            },
+            "Name": "LargeTargetsAdd",
+            "Pos": {
+                "Default.TypeInfo": {
+                    "FullType": "Godot.Vector2"
+                },
+                "X": 1245,
+                "Y": 610
+            },
+            "m_PortIndexToFieldName": {
+                "Default.TypeInfo": {
+                    "SpecialType": "Dictionary",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    },
+                    "GenericType2": {
+                        "SpecialType": "string"
+                    }
+                },
+                "0, Key": 0,
+                "0, Value": "EnterCondition",
+                "1, Key": 1,
+                "1, Value": "Condition",
+                "2, Key": 2,
+                "2, Value": "ExitCondition"
+            },
+            "TaskType": "TaskOnceBlackboardNumber",
+            "Fields": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Key",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Mobilization.Score"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Operation",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Add"
+                },
+                "2": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Value",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Blackboard"
+                    },
+                    "Value": "Mobilization.Scratch"
+                }
+            }
+        },
+        "7, Key": "RangedPressure",
+        "7, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            },
+            "Name": "RangedPressure",
+            "Pos": {
+                "Default.TypeInfo": {
+                    "FullType": "Godot.Vector2"
+                },
+                "X": 870,
+                "Y": 910
+            },
+            "m_PortIndexToFieldName": {
+                "Default.TypeInfo": {
+                    "SpecialType": "Dictionary",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    },
+                    "GenericType2": {
+                        "SpecialType": "string"
+                    }
+                },
+                "0, Key": 0,
+                "0, Value": "EnterCondition",
+                "1, Key": 1,
+                "1, Value": "Condition",
+                "2, Key": 2,
+                "2, Value": "ExitCondition",
+                "3, Key": 3,
+                "3, Value": "Tasks"
+            },
+            "TaskType": "TaskNodeSequence",
+            "Fields": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Tasks",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "TaskConnectPoint.Multiple",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": ""
+                }
+            }
+        },
+        "8, Key": "RangedPressureRead",
+        "8, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            },
+            "Name": "RangedPressureRead",
+            "Pos": {
+                "Default.TypeInfo": {
+                    "FullType": "Godot.Vector2"
+                },
+                "X": 1245,
+                "Y": 760
+            },
+            "m_PortIndexToFieldName": {
+                "Default.TypeInfo": {
+                    "SpecialType": "Dictionary",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    },
+                    "GenericType2": {
+                        "SpecialType": "string"
+                    }
+                },
+                "0, Key": 0,
+                "0, Value": "EnterCondition",
+                "1, Key": 1,
+                "1, Value": "Condition",
+                "2, Key": 2,
+                "2, Value": "ExitCondition"
+            },
+            "TaskType": "TaskOnceBlackboardNumber",
+            "Fields": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Key",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Mobilization.Scratch"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Operation",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Set"
+                },
+                "2": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Value",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Blackboard"
+                    },
+                    "Value": "Mobilization.Fact.EnemyTag.Ranged"
+                }
+            }
+        },
+        "9, Key": "RangedPressureMultiply",
+        "9, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            },
+            "Name": "RangedPressureMultiply",
+            "Pos": {
+                "Default.TypeInfo": {
+                    "FullType": "Godot.Vector2"
+                },
+                "X": 1245,
+                "Y": 910
+            },
+            "m_PortIndexToFieldName": {
+                "Default.TypeInfo": {
+                    "SpecialType": "Dictionary",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    },
+                    "GenericType2": {
+                        "SpecialType": "string"
+                    }
+                },
+                "0, Key": 0,
+                "0, Value": "EnterCondition",
+                "1, Key": 1,
+                "1, Value": "Condition",
+                "2, Key": 2,
+                "2, Value": "ExitCondition"
+            },
+            "TaskType": "TaskOnceBlackboardNumber",
+            "Fields": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Key",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Mobilization.Scratch"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Operation",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Multiply"
+                },
+                "2": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Value",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "int",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "-2"
+                }
+            }
+        },
+        "10, Key": "RangedPressureAdd",
+        "10, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            },
+            "Name": "RangedPressureAdd",
+            "Pos": {
+                "Default.TypeInfo": {
+                    "FullType": "Godot.Vector2"
+                },
+                "X": 1245,
+                "Y": 1060
+            },
+            "m_PortIndexToFieldName": {
+                "Default.TypeInfo": {
+                    "SpecialType": "Dictionary",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    },
+                    "GenericType2": {
+                        "SpecialType": "string"
+                    }
+                },
+                "0, Key": 0,
+                "0, Value": "EnterCondition",
+                "1, Key": 1,
+                "1, Value": "Condition",
+                "2, Key": 2,
+                "2, Value": "ExitCondition"
+            },
+            "TaskType": "TaskOnceBlackboardNumber",
+            "Fields": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Key",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Mobilization.Score"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Operation",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Add"
+                },
+                "2": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Value",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Blackboard"
+                    },
+                    "Value": "Mobilization.Scratch"
+                }
+            }
+        }
+    },
+    "m_FilePath": "D:\\Git\\HighLevelWar\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiRepublicConsulFoodMilitiaFormationScore",
+    "m_BindingContextType": "TaskContextCrownAi"
+}

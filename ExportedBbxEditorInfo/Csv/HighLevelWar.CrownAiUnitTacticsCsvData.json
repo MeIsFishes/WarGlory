@@ -1,0 +1,132 @@
+
+{
+  "TypeName" : "CrownAiUnitTacticsCsvData",
+  "FullTypeName" : "HighLevelWar.CrownAiUnitTacticsCsvData",
+  "DataGroup"    : "Crown",
+  "DataLoadType" : "Override",
+  "TableNames"   : [
+    "CrownAiUnitTacticsCsvData"
+  ],
+  "Columns"      : [
+    {
+      "Name" : "UnitId",
+      "BindingMemberName" : "UnitId",
+      "DisplayName"       : "Unit Id",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "PrimaryAttackId",
+      "BindingMemberName" : "PrimaryAttackId",
+      "DisplayName"       : "Primary Attack Id",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "TargetTask",
+      "BindingMemberName" : "TargetTask",
+      "DisplayName"       : "Target Task",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "PositionTask",
+      "BindingMemberName" : "PositionTask",
+      "DisplayName"       : "Position Task",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Blackboard",
+      "BindingMemberName" : "Blackboard",
+      "DisplayName"       : "Blackboard",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "TaskBlackboardInjection",
+        "TypeName" : "BbxCommon.TaskBlackboardInjection",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    }
+  ]
+}

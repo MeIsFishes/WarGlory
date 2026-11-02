@@ -1,0 +1,25 @@
+{
+ "completed_plan_bodies_deleted": 31,
+ "goal_documents_deleted": 23,
+ "total_markdown_deleted": 113,
+ "images_deleted": 1185,
+ "files_deleted": 3890,
+ "bytes_deleted": 2432053285,
+ "free_before": 5679882240,
+ "free_after": 8117846016,
+ "pending_plans_preserved": 6,
+ "pending_paths_exist": true,
+ "shared_image_paths_exist": true,
+ "deleted_paths_still_present": [],
+ "remaining_goal_files": [],
+ "remaining_design_bodies": [
+  "AutoDoc/DesignPlan/2026.10.24/goblin-faction-and-headquarters.md",
+  "AutoDoc/DesignPlan/2026.10.24/goblin-high-priest-chaos-orb.md",
+  "AutoDoc/DesignPlan/2026.10.24/goblin-shaman-chain-spells.md",
+  "AutoDoc/DesignPlan/2026.10.24/goblin-tier-one-roster.md",
+  "AutoDoc/DesignPlan/2026.10.24/goblin-tier-three-roster.md",
+  "AutoDoc/DesignPlan/2026.10.24/goblin-tier-two-roster.md"
+ ],
+ "final_free_bytes": 8117833728,
+ "audit_documents_archived": 2
+}

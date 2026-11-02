@@ -1,0 +1,304 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownSquadFront_2",
+          "TaskOnceCrownSquadFront_3",
+          "TaskOnceCrownSquadFront_4",
+          "TaskOnceCrownSquadFront_5",
+          "TaskOnceCrownSquadFront_6",
+          "TaskNodeSelector_7",
+          "FriendlyOwnedPenalty"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadFront_2",
+      "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Reset"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadFront_3",
+      "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Score"
+        },
+        "Metric": {
+          "Source": "Value",
+          "Value": "StrategicValue"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadFront_4",
+      "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Score"
+        },
+        "Metric": {
+          "Source": "Value",
+          "Value": "Distance"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": -3
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadFront_5",
+      "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Score"
+        },
+        "Metric": {
+          "Source": "Value",
+          "Value": "AssignedSquads"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": -80
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadFront_6",
+      "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Score"
+        },
+        "Metric": {
+          "Source": "Value",
+          "Value": "ExistingRoute"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": 15
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_7",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownSquadFront_8",
+          "TaskOnceCrownSquadFront_10",
+          "TaskNodeSequence_12"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadFront_8",
+      "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Score"
+        },
+        "Metric": {
+          "Source": "Value",
+          "Value": "Headquarters"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": 100
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownSquadSituation_9"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownSquadSituation_9",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Mission"
+        },
+        "Mission": {
+          "Source": "Value",
+          "Value": "Assault"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadFront_10",
+      "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Score"
+        },
+        "Metric": {
+          "Source": "Value",
+          "Value": "Headquarters"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": -100
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownSquadSituation_11"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownSquadSituation_11",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Mission"
+        },
+        "Mission": {
+          "Source": "Value",
+          "Value": "Capture"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_12",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {
+        "Tasks": {
+          "Source": "Value",
+          "Value": ""
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FriendlyOwnedPenalty",
+      "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Score"
+        },
+        "Metric": {
+          "Source": "Value",
+          "Value": "FriendlyOwned"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": -200
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

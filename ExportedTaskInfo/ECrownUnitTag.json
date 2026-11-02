@@ -1,0 +1,41 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownUnitTag",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "None",
+        "1"                : "Infantry",
+        "2"                : "Polearm",
+        "3"                : "ShieldBearer",
+        "4"                : "Armored",
+        "5"                : "Large",
+        "6"                : "LandCavalry",
+        "7"                : "Archer",
+        "8"                : "Crossbow",
+        "9"                : "Militia",
+        "10"               : "Siege",
+        "11"               : "Hero",
+        "12"               : "Flying",
+        "13"               : "FlyingCavalry",
+        "14"               : "Beast",
+        "15"               : "Cavalry",
+        "16"               : "Mage",
+        "17"               : "ArchersOrMages",
+        "18"               : "Firearm",
+        "19"               : "HeroKillRecovery",
+        "20"               : "HeroBattleExample",
+        "21"               : "HeroInspire",
+        "22"               : "HeroBanner",
+        "23"               : "HeroUnyielding",
+        "24"               : "HeroHammerKillSp",
+        "25"               : "Summon"
+    }
+}

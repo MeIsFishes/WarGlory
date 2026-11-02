@@ -1,0 +1,339 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeParallel_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeParallel_1",
+      "Type": "BbxCommon.TaskNodeParallel",
+      "Fields": {
+        "SkipUnavailableChildren": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_3",
+          "TaskNodeSequence_12",
+          "TaskNodeSequence_7"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_2",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.AssemblyHolding"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_3",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceBlackboardNumber_4",
+          "TaskOnceCrownAiScoreLog_5"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_2"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceBlackboardNumber_4",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Scale": {
+          "Source": "Blackboard",
+          "Value": "Front.Config.AssemblyHoldBonus"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAiScoreLog_5",
+      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+      "Fields": {
+        "ScoreKey": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "FactorId": {
+          "Source": "Value",
+          "Value": "assembly"
+        },
+        "LocKey": {
+          "Source": "Value",
+          "Value": "CROWN_AI_SCORE_TOTAL"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_6",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.HasTarget"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_7",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceRunImmediate_8"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_6"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_8",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiAttackOpportunityFactors"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_9",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.OperationAdvancing"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_10",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.HasTarget"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_11",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.BStarApproachDistance"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "GreaterOrEqual"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_12",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceBlackboardNumber_13",
+          "TaskOnceCrownAiScoreLog_14"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_9",
+          "TaskConditionCompare_10",
+          "TaskConditionCompare_11"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceBlackboardNumber_13",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Tactics.Fact.BStarApproach"
+        },
+        "Scale": {
+          "Source": "Blackboard",
+          "Value": "Front.Config.BStarApproachBonus"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAiScoreLog_14",
+      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+      "Fields": {
+        "ScoreKey": {
+          "Source": "Value",
+          "Value": "Tactics.Score"
+        },
+        "FactorId": {
+          "Source": "Value",
+          "Value": "bstar-approach"
+        },
+        "LocKey": {
+          "Source": "Value",
+          "Value": "CROWN_AI_SCORE_TOTAL"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

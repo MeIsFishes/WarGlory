@@ -1,0 +1,53 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownUnit",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownUnitAction_2"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownUnitAction_2",
+      "Type": "HighLevelWar.TaskOnceCrownUnitAction",
+      "Fields": {
+        "Policy": {
+          "Source": "Value",
+          "Value": "Plan"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

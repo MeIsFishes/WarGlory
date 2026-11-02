@@ -1,0 +1,438 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownResource_2",
+          "TaskNodeSelector_3",
+          "TaskOnceRunImmediate_17",
+          "TaskOnceCrownResource_16"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownResource_2",
+      "Type": "HighLevelWar.TaskOnceCrownResource",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "ResetPlan"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_3",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownDevelopmentGoal_4",
+          "TaskOnceCrownDevelopmentGoal_5",
+          "TaskOnceCrownDevelopmentGoal_6",
+          "TaskOnceCrownDevelopmentGoal_7",
+          "TaskOnceCrownDevelopmentGoal_8",
+          "TaskOnceCrownDevelopmentGoal_9",
+          "TaskOnceCrownDevelopmentGoal_10",
+          "TaskOnceCrownDevelopmentGoal_11",
+          "TaskOnceCrownDevelopmentGoal_12",
+          "TaskOnceCrownDevelopmentGoal_13",
+          "TaskOnceCrownDevelopmentGoal_14",
+          "TaskNodeSequence_15"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentGoal_4",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentGoal",
+      "Fields": {
+        "TargetTier": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "TechnologyId": {
+          "Source": "Value",
+          "Value": ""
+        },
+        "PrerequisiteTechnology": {
+          "Source": "Value",
+          "Value": "republic-merchant-guild"
+        },
+        "Weight": {
+          "Source": "Blackboard",
+          "Value": "Personality.OpeningWeight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentGoal_5",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentGoal",
+      "Fields": {
+        "TargetTier": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "TechnologyId": {
+          "Source": "Value",
+          "Value": "republic-merchant-guild"
+        },
+        "PrerequisiteTechnology": {
+          "Source": "Value",
+          "Value": ""
+        },
+        "Weight": {
+          "Source": "Blackboard",
+          "Value": "Personality.ResearchTier1Weight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentGoal_6",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentGoal",
+      "Fields": {
+        "TargetTier": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "TechnologyId": {
+          "Source": "Value",
+          "Value": "republic-town-garrison"
+        },
+        "PrerequisiteTechnology": {
+          "Source": "Value",
+          "Value": ""
+        },
+        "Weight": {
+          "Source": "Blackboard",
+          "Value": "Personality.ResearchTier1Weight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentGoal_7",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentGoal",
+      "Fields": {
+        "TargetTier": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "TechnologyId": {
+          "Source": "Value",
+          "Value": "republic-high-spirits"
+        },
+        "PrerequisiteTechnology": {
+          "Source": "Value",
+          "Value": ""
+        },
+        "Weight": {
+          "Source": "Blackboard",
+          "Value": "Personality.ResearchTier1Weight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentGoal_8",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentGoal",
+      "Fields": {
+        "TargetTier": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "TechnologyId": {
+          "Source": "Value",
+          "Value": "republic-civic-duty"
+        },
+        "PrerequisiteTechnology": {
+          "Source": "Value",
+          "Value": ""
+        },
+        "Weight": {
+          "Source": "Blackboard",
+          "Value": "Personality.ResearchTier2Weight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentGoal_9",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentGoal",
+      "Fields": {
+        "TargetTier": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "TechnologyId": {
+          "Source": "Value",
+          "Value": "republic-crossbow-mechanism"
+        },
+        "PrerequisiteTechnology": {
+          "Source": "Value",
+          "Value": ""
+        },
+        "Weight": {
+          "Source": "Blackboard",
+          "Value": "Personality.ResearchTier2Weight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentGoal_10",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentGoal",
+      "Fields": {
+        "TargetTier": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "TechnologyId": {
+          "Source": "Value",
+          "Value": "republic-citizen-stadium"
+        },
+        "PrerequisiteTechnology": {
+          "Source": "Value",
+          "Value": ""
+        },
+        "Weight": {
+          "Source": "Blackboard",
+          "Value": "Personality.ResearchTier2Weight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentGoal_11",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentGoal",
+      "Fields": {
+        "TargetTier": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "TechnologyId": {
+          "Source": "Value",
+          "Value": "republic-pike-formation"
+        },
+        "PrerequisiteTechnology": {
+          "Source": "Value",
+          "Value": ""
+        },
+        "Weight": {
+          "Source": "Blackboard",
+          "Value": "Personality.ResearchTier2Weight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentGoal_12",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentGoal",
+      "Fields": {
+        "TargetTier": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "TechnologyId": {
+          "Source": "Value",
+          "Value": "republic-horse-guild"
+        },
+        "PrerequisiteTechnology": {
+          "Source": "Value",
+          "Value": ""
+        },
+        "Weight": {
+          "Source": "Blackboard",
+          "Value": "Personality.ResearchTier2Weight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentGoal_13",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentGoal",
+      "Fields": {
+        "TargetTier": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "TechnologyId": {
+          "Source": "Value",
+          "Value": "republic-smith-guild"
+        },
+        "PrerequisiteTechnology": {
+          "Source": "Value",
+          "Value": ""
+        },
+        "Weight": {
+          "Source": "Blackboard",
+          "Value": "Personality.ResearchTier2Weight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentGoal_14",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentGoal",
+      "Fields": {
+        "TargetTier": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "TechnologyId": {
+          "Source": "Value",
+          "Value": ""
+        },
+        "PrerequisiteTechnology": {
+          "Source": "Value",
+          "Value": ""
+        },
+        "Weight": {
+          "Source": "Blackboard",
+          "Value": "Personality.OpeningWeight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_15",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {
+        "Tasks": {
+          "Source": "Value",
+          "Value": ""
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownResource_16",
+      "Type": "HighLevelWar.TaskOnceCrownResource",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "FinalizeBudget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_17",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiRepublicMayorDevelopmentScores"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Village_13"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_0",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Mobilization.Scratch"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Mobilization.Fact.FriendlyBaseProximity"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_1",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Mobilization.Scratch"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Multiply"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Mobilization.Fact.EnemyHomeSeparation"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_2",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Mobilization.Scratch"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Multiply"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Personality.EnemyVillageBonus"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_3",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Mobilization.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Mobilization.Scratch"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_4",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Mobilization.Fact.EnemyVillage"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_5",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Village_0",
+          "Village_1",
+          "Village_2",
+          "Village_3"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "Village_4"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_6",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_7",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Village_5",
+          "Village_6"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_8",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Mobilization.Fact.NeutralNearBase"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_9",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Mobilization.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Personality.NearNeutralBonus"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_10",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Village_9"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "Village_8"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_11",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_12",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Village_10",
+          "Village_11"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_13",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Village_7",
+          "Village_12"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

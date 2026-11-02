@@ -1,0 +1,27 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskExportInfo"
+    },
+    "TaskTypeName"     : "TaskOnceCrownPassiveAttributes",
+    "TaskFullTypeName" : "HighLevelWar.TaskOnceCrownPassiveAttributes",
+    "Comment"          : "\u4ECE\u88AB\u52A8\u9ED1\u677F\u4E00\u6B21\u6027\u767B\u8BB0\u5355\u4F4D\u5C5E\u6027\u6765\u6E90\uFF1B\u63CF\u8FF0\u6A21\u5F0F\u53EA\u8F93\u51FA\u6765\u6E90\uFF0C\u4E0D\u6539\u5355\u4F4D",
+    "Tags"             : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Action",
+        "1"                : "Once"
+    },
+    "FieldInfos"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            }
+        }
+    }
+}

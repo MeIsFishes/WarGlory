@@ -1,0 +1,46 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownBuff",
+    "Root": "Root",
+    "Nodes": [
+        {
+            "Name": "Root",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TagSummon"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TagSummon",
+            "Type": "HighLevelWar.TaskOnceCrownUnitTags",
+            "Fields": {
+                "AddedTags": {
+                    "Source": "Value",
+                    "Value": "Summon"
+                },
+                "SummonDefinitionsOnly": {
+                    "Source": "Value",
+                    "Value": true
+                },
+                "SourceId": {
+                    "Source": "Value",
+                    "Value": "identity:summon"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

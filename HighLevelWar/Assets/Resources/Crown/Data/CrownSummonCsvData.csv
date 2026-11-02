@@ -1,0 +1,2 @@
+Id,UnitId,BehaviorTask,ConstructionTurns,Lifetime,AttackId,AlternateAttackIds,AlternateUpgradeIds
+WillWatchtower,Republic_Will_Watchtower,CrownSummonWatchtower,1,3,Republic_Will_Watchtower_ArrowShot,Republic_Will_Watchtower_MusketShot;Republic_Will_Watchtower_GreekFireShot,WILL-MUSKET;WILL-GREEK-FIRE

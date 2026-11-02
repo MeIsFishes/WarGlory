@@ -1,0 +1,248 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Factors"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Factors",
+      "Type": "BbxCommon.TaskNodeParallel",
+      "Fields": {
+        "SkipUnavailableChildren": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {
+        "Tasks": [
+          "food_seq",
+          "gold_seq",
+          "upgrades_seq"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "food_seq",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "food_add",
+          "food_log"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "food_add",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Front.Value"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Front.Fact.FoodProduction"
+        },
+        "Scale": {
+          "Source": "Blackboard",
+          "Value": "Front.Config.FoodWeight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "food_log",
+      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+      "Fields": {
+        "ScoreKey": {
+          "Source": "Value",
+          "Value": "Front.Value"
+        },
+        "FactorId": {
+          "Source": "Value",
+          "Value": "food"
+        },
+        "LocKey": {
+          "Source": "Value",
+          "Value": "CROWN_AI_SCORE_TOTAL"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "gold_seq",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "gold_add",
+          "gold_log"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "gold_add",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Front.Value"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Front.Fact.GoldProduction"
+        },
+        "Scale": {
+          "Source": "Blackboard",
+          "Value": "Front.Config.GoldWeight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "gold_log",
+      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+      "Fields": {
+        "ScoreKey": {
+          "Source": "Value",
+          "Value": "Front.Value"
+        },
+        "FactorId": {
+          "Source": "Value",
+          "Value": "gold"
+        },
+        "LocKey": {
+          "Source": "Value",
+          "Value": "CROWN_AI_SCORE_TOTAL"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "upgrades_seq",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "upgrades_add",
+          "upgrades_log"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "upgrades_add",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Front.Value"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Front.Fact.UpgradePotential"
+        },
+        "Scale": {
+          "Source": "Blackboard",
+          "Value": "Front.Config.UpgradeWeight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "upgrades_log",
+      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+      "Fields": {
+        "ScoreKey": {
+          "Source": "Value",
+          "Value": "Front.Value"
+        },
+        "FactorId": {
+          "Source": "Value",
+          "Value": "upgrades"
+        },
+        "LocKey": {
+          "Source": "Value",
+          "Value": "CROWN_AI_SCORE_TOTAL"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

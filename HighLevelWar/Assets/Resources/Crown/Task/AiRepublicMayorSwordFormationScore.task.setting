@@ -1,0 +1,143 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Entry"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Entry",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Budget",
+          "Frontline"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Budget",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonFormationBudgetScore"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Frontline",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "FrontlineRead",
+          "FrontlineMultiply",
+          "FrontlineAdd"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FrontlineRead",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Mobilization.Scratch"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Mobilization.Fact.EnemyAttack"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FrontlineMultiply",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Mobilization.Scratch"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Multiply"
+        },
+        "Value": {
+          "Source": "Value",
+          "Value": 0.4
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FrontlineAdd",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Mobilization.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Mobilization.Scratch"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

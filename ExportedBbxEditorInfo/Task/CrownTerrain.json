@@ -1,0 +1,23 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.CrownTerrain",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Plain",
+        "1"                : "Road",
+        "2"                : "Forest",
+        "3"                : "Hill",
+        "4"                : "Mountain",
+        "5"                : "Shoal",
+        "6"                : "Water",
+        "7"                : "Bridge"
+    }
+}

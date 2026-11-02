@@ -1,0 +1,42 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "KeepObjective"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "KeepObjective",
+      "Type": "HighLevelWar.TaskOnceCrownSquadOrder",
+      "Fields": {
+        "Order": {
+          "Source": "Value",
+          "Value": "Advance"
+        },
+        "Point": {
+          "Source": "Value",
+          "Value": "AssignedObjective"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

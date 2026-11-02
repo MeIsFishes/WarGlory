@@ -1,0 +1,94 @@
+﻿{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Sequence"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Sequence",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Cells",
+          "Preview"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Cells",
+      "Type": "HighLevelWar.TaskOnceCrownSkillCells",
+      "Fields": {
+        "TargetType": {
+          "Source": "Blackboard",
+          "Value": "TargetType"
+        },
+        "MinRange": {
+          "Source": "Blackboard",
+          "Value": "MinRange"
+        },
+        "Range": {
+          "Source": "Blackboard",
+          "Value": "Range"
+        },
+        "AreaRadius": {
+          "Source": "Blackboard",
+          "Value": "AreaRadius"
+        },
+        "GridColor": {
+          "Source": "Blackboard",
+          "Value": "GridColor"
+        },
+        "OwnerOnly": {
+          "Source": "Blackboard",
+          "Value": "OwnerOnly"
+        },
+        "WoundedOnly": {
+          "Source": "Blackboard",
+          "Value": "WoundedOnly"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Preview",
+      "Type": "HighLevelWar.TaskOnceCrownDelayedArea",
+      "Fields": {
+        "Mode": {
+          "Source": "Value",
+          "Value": "Preview"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

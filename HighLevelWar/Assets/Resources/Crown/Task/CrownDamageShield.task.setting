@@ -1,0 +1,33 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownBuff",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Effect"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Effect",
+      "Type": "HighLevelWar.TaskOnceCrownDamageShield",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

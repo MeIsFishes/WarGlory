@@ -1,0 +1,21 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownResourceOperation",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Invalid",
+        "1"                : "Research",
+        "2"                : "Save",
+        "3"                : "Plan",
+        "4"                : "ResetPlan",
+        "5"                : "FinalizeBudget"
+    }
+}

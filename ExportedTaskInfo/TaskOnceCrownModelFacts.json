@@ -1,0 +1,27 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskExportInfo"
+    },
+    "TaskTypeName"     : "TaskOnceCrownModelFacts",
+    "TaskFullTypeName" : "HighLevelWar.TaskOnceCrownModelFacts",
+    "Comment"          : "\u8BFB\u53D6\u5355\u4F4D\u6A21\u578B\u6761\u4EF6\u7684\u7B49\u7EA7\u3001\u79D1\u6280\u548C\u5347\u7EA7\u4E8B\u5B9E\uFF1B\u4E0D\u4FEE\u6539\u6E38\u620F\u72B6\u6001",
+    "Tags"             : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Action",
+        "1"                : "Once"
+    },
+    "FieldInfos"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            }
+        }
+    }
+}

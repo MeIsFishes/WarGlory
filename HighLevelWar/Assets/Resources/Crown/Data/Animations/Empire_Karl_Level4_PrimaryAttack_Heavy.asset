@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Empire_Karl_Level4_PrimaryAttack_Heavy
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_Karl_Level4_PrimaryAttack_Heavy
+  Script: PrimaryAttack_Heavy pose. Own-tier clothing and complete rigid 3D sword;
+    blade-path sword wind composited behind the character and complete rigid sword.
+    Level 3 onward uses complete enclosing steel war boots. Movement reuses IdleA;
+    the two release skills share the raised-sword pose.
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_IMP_KARL_L4_Rigid_PrimaryAttack_Heavy
+      Offset: {x: -1.4375, y: -0.56711125}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1588453
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events: []
+    Dependencies: []
+  GroupId: Empire_Karl_Level4_PrimaryAttack
+  VisualId: Empire_Karl_Level4
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 0
+    ProjectileSize: 0
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

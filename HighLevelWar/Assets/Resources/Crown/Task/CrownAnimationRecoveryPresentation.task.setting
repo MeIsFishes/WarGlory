@@ -1,0 +1,70 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAnimationEvent",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Echo"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Echo",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationEcho",
+      "Fields": {
+        "Enabled": {
+          "Source": "Blackboard",
+          "Value": "Echo.Enabled"
+        },
+        "FromScale": {
+          "Source": "Blackboard",
+          "Value": "Echo.FromScale"
+        },
+        "ToScale": {
+          "Source": "Blackboard",
+          "Value": "Echo.ToScale"
+        },
+        "FromAlpha": {
+          "Source": "Blackboard",
+          "Value": "Echo.FromAlpha"
+        },
+        "ToAlpha": {
+          "Source": "Blackboard",
+          "Value": "Echo.ToAlpha"
+        },
+        "Delay": {
+          "Source": "Blackboard",
+          "Value": "Echo.Delay"
+        },
+        "Duration": {
+          "Source": "Blackboard",
+          "Value": "Echo.Duration"
+        },
+        "Ease": {
+          "Source": "Value",
+          "Value": "OutCubic"
+        },
+        "AlphaEase": {
+          "Source": "Value",
+          "Value": "Linear"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

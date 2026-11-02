@@ -1,0 +1,372 @@
+using System;
+using System.Collections.Generic;
+using BbxCommon;
+
+namespace HighLevelWar
+{
+    public enum CrownPhase { Ready=1, Presenting=2, Finished=3 }
+    public enum CrownOrderKind { None, Recruit, Upgrade, Construction=4 }
+    public enum CrownActionKind { Wait, Attack, Capture, Heal, Scatter, Recruit, Upgrade, Deploy, CancelOrder, Command, EndTurn, Surrender, Research=13, Construction, Skill, BuyHeroUpgrade, AssignUnitBonus }
+
+    [Serializable] public sealed class CrownUnitBonusCapacity
+    {
+        public string UnitId;
+        public int Capacity;
+    }
+
+    [Serializable] public struct CrownResearchState
+    {
+        public string TechnologyId,PauseReason;
+        public int SubmittedTurn,Remaining;
+    }
+    [Serializable] public sealed class CrownArmyState
+    {
+        // Rules and isolated snapshots use the same records that live player components own.
+        public CrownPlayerInfo Info=new();
+        public CrownPlayerEconomy Economy=new();
+        public CrownPlayerProgression Progression=new();
+        public CrownPlayerAi Ai=new();
+    }
+    [Serializable] public sealed class CrownUnitState : PooledObject
+    {
+        public int HeroLevel,HeroExperience,HeroUpgradePoints;
+        public List<string> HeroUpgrades=new();
+        public int Id,Owner,Hp,Shield,CaptureProgress,TemporaryArmor,TemporaryMove;
+        public int Sp;
+        public int TemporaryShield,TemporaryShieldExpiresOnOwnTurn;
+        public int Facing;
+        public int GrantedShieldRemaining,GrantedShieldCapacity;
+        [UnityEngine.SerializeReference] public CrownChannelState Channel;
+        [UnityEngine.SerializeReference] public CrownSummonState Summon;
+        public List<CrownUnitSkillState> Skills=new();
+        [NonSerialized] internal readonly List<TaskContextCrownPassive> PassiveSkills=new();
+        [NonSerialized] internal long MovementPresentationOperation;
+        public long MovementSpent;
+        public long VillageArrival;
+        public string ArrivalBuilding;
+        public int FormationShieldRemaining,FormationShieldGrantedTurn;
+        public List<CrownUnitBuff> Buffs=new();
+        public List<CrownAttributeSource> AttributeSources = new();
+        [NonSerialized] internal CrownBattleState ResourceState;
+        [NonSerialized] public CrownArmyState AttributeArmy;
+        [NonSerialized] public CrownUnitStats Attributes;
+        [NonSerialized] public bool AttributesReady;
+        public CrownStrategicTask Strategy=new();
+        public bool AiFieldReserve;
+        public string AiCompletedObjective;
+        public ECrownSquadMemberRole SquadRole;
+        // Buffs is the stored authority; this property exposes the attack cooldown.
+        public int NextAttackTurn
+        {
+            get {int turn=0;foreach(var buff in Buffs)if(buff.Kind==CrownBuffKind.AttackBlocked)turn=Math.Max(turn,buff.ExpiresOnOwnTurn);return turn;}
+            set {Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.AttackBlocked);if(value>0)CrownBuffRules.Apply(this,CrownBuffKind.AttackBlocked,value);}
+        }
+        public string UnitId,CaptureBuilding;
+        public CrownCell Cell;
+        // Healed is retained as historical feedback, not a treatment eligibility gate.
+        public bool Acted,Healed,Moved;
+        protected override void OnCollect()
+        {
+            CrownSkillRules.ClearPassives(this);
+            ResourceState=null;MovementPresentationOperation=0;
+            HeroLevel=HeroExperience=HeroUpgradePoints=0;HeroUpgrades.Clear();
+            Buffs.Clear();Skills.Clear();Sp=0;
+            Channel=null;Summon=null;
+            GrantedShieldRemaining=GrantedShieldCapacity=0;
+            TemporaryShield=TemporaryShieldExpiresOnOwnTurn=0;
+            Facing=0;
+            AttributeSources?.Clear(); Attributes?.Clear(); AttributeArmy=null; AttributesReady=false;
+            Strategy?.Clear();
+            AiFieldReserve=false;AiCompletedObjective=null;
+            SquadRole=ECrownSquadMemberRole.None;
+            Id=Owner=Hp=Shield=CaptureProgress=TemporaryArmor=TemporaryMove=0;
+            FormationShieldRemaining=FormationShieldGrantedTurn=0;MovementSpent=0;VillageArrival=0;ArrivalBuilding=null;
+            UnitId=CaptureBuilding=null; Cell=default; Acted=Healed=Moved=false;
+        }
+    }
+    [Serializable] public sealed class CrownSettlementBuiltStage
+    {
+        public string RouteId,StageId;
+        public int SlotIndex;
+        public CrownSettlementBuiltStage Copy()=>new(){RouteId=RouteId,StageId=StageId,SlotIndex=SlotIndex};
+    }
+    public enum ECrownSettlementClearReason { Captured, Destroyed, ProsperityLost, Neutralized }
+    [Serializable] public sealed class CrownSettlementKnowledge
+    {
+        public int UsedBuilds;
+        public string ConstructionStageId;
+        public List<CrownSettlementBuiltStage> Completed=new();
+    }
+    [Serializable] public sealed class CrownSettlementPartSnapshot
+    {
+        public string VisualId;
+        public int SlotIndex;
+        public bool ConstructionSite;
+    }
+    [Serializable] public sealed class CrownSettlementEventSnapshot
+    {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        [NonSerialized] internal string RuleBefore;
+#endif
+        public string BuildingId,BuildingName,StageName;
+        public int PreviousOwner;
+        public ECrownSettlementClearReason ClearReason;
+        public CrownSettlementPartSnapshot[] Before,After;
+    }
+    [Serializable] public sealed class CrownBuildingState
+    {
+        public string Id; public int Owner,Tier;
+        public string AssignedBonusUnitId;
+        public int Prosperity,CapturePoints,CaptureOwner=-1;
+        public bool CaptureCelebration;
+        public CrownOrderKind Order;
+        public string UnitId,PauseReason;
+        public int SubmittedTurn,Remaining,PaidFood,PaidGold,ProductionTotal,ProductionRemaining;
+        public bool RecruitmentUsedThisTurn;
+        public int UsedBuilds;
+        public string ConstructionStageId;
+        public List<CrownSettlementBuiltStage> CompletedConstruction=new();
+        public int AiMobilizationId;
+        public string AiObjective;
+        public ECrownStrategicTask AiObjectiveKind;
+    }
+    [Serializable] public sealed class CrownIntel
+    {
+        public int OwnershipRevision;
+        public List<int> VisibleCells=new(),RevealedUnits=new();
+        public List<int> BuildingOwners=new(),HeadquartersTiers=new(),CaptureProgress=new(),Prosperity=new();
+        public List<int> ExploredCells=new(),BuildingObservedRevision=new(),CapturePlayers=new();
+        public List<CrownSettlementKnowledge> Settlements=new();
+    }
+    [Serializable] public sealed class CrownBattleState
+    {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        [NonSerialized] internal bool RuleDiagnosticsEnabled;
+#endif
+        [NonSerialized] public readonly ListenableVariable<int> ResourceObserver=new(-1);
+        [NonSerialized] public readonly ListenableVariable<CrownUnitChange> UnitChanges=new(default);
+        [NonSerialized] public readonly ListenableVariable<CrownSettlementChange> SettlementChanges=new(default);
+        [NonSerialized] public readonly ListenableVariable<int> TerritoryInitialized=new(0);
+        [NonSerialized] public CrownTerritoryState Territory;
+        [NonSerialized] internal bool ResourcesInitialized,ResourcesDirty;
+        [NonSerialized] internal int ResourceBatchDepth;
+        public int OwnershipRevision;
+        public long NextVillageArrival=1;
+        [NonSerialized] public int PendingMovements;
+        public int NextTechnologyBuffId=1;
+        [NonSerialized] public CrownMapDefinition ActiveMap;
+        [NonSerialized] public CrownNavigationCache Navigation;
+        [NonSerialized] public CrownFrontTopology FrontTopology;
+        [NonSerialized] public CrownAttackDataCache AttackPreviewCache;
+        public string MapId;
+        public int NextAreaId=1;
+        public List<CrownDelayedAreaState> DelayedAreas=new();
+        public int CurrentPlayer,FirstPlayer,Round=1,NextUnitId=1,Winner=-2,Revision;
+        public uint RandomState;
+        // Combat advances RandomState; restarting uses the recorded InitialSeed.
+        public uint InitialSeed;
+        public bool Fog,LocalMultiplayer,AiEnabled;
+        public bool SpawnMapUnits=true;
+        // Immutable entry provenance used only when restarting the battle.
+        [NonSerialized] public CrownPlayerSetup[] InitialPlayers;
+        public bool FullTechnology;
+        public int HumanPlayer;
+        public CrownPhase Phase;
+        public string VictoryReason,LastMessage;
+        public string HeroFeedbackMessage;
+        public CrownArmyState[] Armies={new(),new()};
+        public CrownIntel[] Intel={new(),new()};
+        public List<CrownUnitState> Units=new();
+        public List<CrownBuildingState> Buildings=new();
+        public List<CrownBattleEvent> Events=new();
+        [NonSerialized] public readonly List<CrownAttackDeath> PendingAttackDeaths=new();
+        public List<CrownActionLog> History=new();
+        [NonSerialized] public CrownBattleLog.Pending PendingLog;
+        [NonSerialized] public int PresentationPlayer;
+        [NonSerialized] public CrownPhase PhaseAfterPresentation=CrownPhase.Ready;
+        [NonSerialized] public List<CrownPresentation.KnowledgeFrame> PresentationFrames;
+    }
+    [Serializable] public sealed class CrownActionLog
+    {
+        public int Round,Player,Revision;
+        public string Action;
+        public List<string> Left=new(),Right=new();
+        public List<CrownPlayerLog> Observers;
+        public List<string> ForPlayer(int player)
+        {
+            if(Observers==null)
+            {
+                if(player==0)return Left;if(player==1)return Right;
+                throw new ArgumentOutOfRangeException(nameof(player));
+            }
+            if(player<0 || player>=Observers.Count)throw new ArgumentOutOfRangeException(nameof(player));
+            return Observers[player].Lines;
+        }
+    }
+    [Serializable] public sealed class CrownPlayerLog { public List<string> Lines=new(); }
+    [Serializable] public struct CrownBattleEvent
+    {
+        public CrownDelayedAreaState Area;
+        public CrownDelayedAreaDrop[] AreaDrops;
+        public string Kind; public int Actor,Target,ShieldLoss,HpLoss,HpAfter,ShieldAfter;
+        public int TemporaryShieldLoss,TemporaryShieldAfter;
+        public bool EmpoweredDamage;
+        public float FixedImpactTime,ActionDuration;
+        public CrownActionPose Pose;
+        public string SubjectId,AttackId;
+        public int ChainIndex;
+        public bool HasEffectOrigin;
+        public UnityEngine.Vector2 EffectOrigin;
+        public CrownSettlementEventSnapshot Settlement;
+        public CrownSummonEventSnapshot Spawn;
+        public bool ChannelStateCaptured;
+        [UnityEngine.SerializeReference] public CrownChannelState ChannelAfter;
+        public int GoldDelta;
+        public int SpChange,SpAfter;
+        public int Player;
+        public int StrikeIndex,StrikeCount;
+        public float VolleyInterval;
+        // Resolved roll and bounds, before remaining HP/shield clips the actual loss.
+        public int DamageRoll,DamageMinimum,DamageMaximum;
+        public CrownAttackRollMode RollMode;
+        public long AdvantageLayers,DisadvantageLayers;
+        public bool HasDamageRoll;
+        public bool HeavyAttack=>HasDamageRoll && (long)DamageRoll*2>(long)DamageMinimum+DamageMaximum;
+        public bool KnowledgeCaptured;
+        public int ObserverMask,ActorMask,TargetMask,CellMask;
+        public CrownCell Cell;
+    }
+    public struct CrownAction
+    {
+        public CrownActionKind Kind;
+        public int Player,Revision,Unit,Target;
+        public bool QueuedIntent,SkipMovementPresentation;
+        public bool PresentationFacingLeft;
+        public int QueuedOwnTurn;
+        public CrownCell Destination;
+        public string Building,RecruitId,TechnologyId,AttackId,ConstructionStageId,SkillId,HeroUpgradeId;
+        public bool SequentialIntent;
+        public List<CrownCell> Path;
+    }
+    public sealed class CrownMoveFlight : PooledObject
+    {
+        public CrownAction Action;
+        public CrownCell Origin;
+        public readonly List<CrownCell> Path=new();
+        public float Time,Speed;
+        public int SoundFrame=-1;
+        public int FacingStep=-1;
+        public CrownAnimationData Animation;
+        public long PresentationOperation;
+        public FrameAnimationResourceScope AnimationResources;
+        public float Distance=>Math.Min(Path.Count,Time*Speed);
+        protected override void OnCollect(){AnimationResources?.Dispose();AnimationResources=null;Action=default;Origin=default;Path.Clear();Time=Speed=0;SoundFrame=FacingStep=-1;Animation=null;PresentationOperation=0;}
+    }
+    public struct CrownResourceChange
+    {
+        public object Source;
+        public int Player,Revision,Food,Gold,Supply;
+    }
+    public sealed class CrownBattleComponent : EcsSingletonRawComponent
+    {
+        public CrownTerrainLayout Terrain;
+        public CrownBattleState State;
+        public readonly Dictionary<int,Unity.Entities.Entity> Players=new();
+        public readonly Queue<CrownAction> Commands=new();
+        public readonly List<CrownMoveFlight> Movements=new();
+        public CrownMoveFlight MovementFor(int id)=>Movements.Find(m=>m.Action.Unit==id);
+        public bool UnitQueued(int id)
+        {
+            if(MovementFor(id)!=null)return true;
+            if(CrownActionScheduling.UnitBusy(this,id))return true;
+            foreach(var command in Commands)if(command.Unit==id)return true;
+            return false;
+        }
+        public void QueueUnitIntent(CrownAction action)
+        {
+            if(UnitQueued(action.Unit))return;
+            action.QueuedIntent=true;action.QueuedOwnTurn=State.Armies[action.Player].Info.OwnTurn;
+            Commands.Enqueue(action);
+            SchedulingVersion++;
+        }
+        public readonly ListenableVariable<int> Changed=new(0);
+        public readonly ListenableVariable<CrownResourceChange> ViewedResourceChange=new(default);
+        public readonly List<CrownPresentationTrack> Presentations=new();
+        internal CrownPresentationTrack CurrentPresentation;
+        private readonly CrownPresentationTrack idlePresentation=new();
+        private CrownPresentationTrack Playback=>CurrentPresentation??idlePresentation;
+        public List<CrownBattleEvent> PresentationEvents=>CurrentPresentation?.Sealed==true?CurrentPresentation.Events:State.Events;
+        public int PresentationRevision=>CurrentPresentation?.Sealed==true?CurrentPresentation.Revision:State.Revision;
+        public int SchedulingVersion;
+        public float AiActionDelay;
+        public long AiActionNotBefore;
+        public CrownAction? AiPreparedAction;
+        public readonly HashSet<int> AiDeferredUnits=new();
+        public int AiDeferredPlayer=-1,AiDeferredTurn=-1;
+        public int AiPlanRevision=-1,AiPlanVersion=-1,AiPlanPlayer=-1,AiPlanTurn=-1;
+        public float PresentationTime {get=>Playback.PresentationTime;set=>Playback.PresentationTime=value;}
+        public CrownProjectileFlight Projectile=>Playback.Projectile;
+        public CrownProjectileFlight[] ScatterProjectiles=>Playback.ScatterProjectiles;
+        public List<int> ScatterEventIndices=>Playback.ScatterEventIndices;
+        public int ScatterEndIndex {get=>Playback.ScatterEndIndex;set=>Playback.ScatterEndIndex=value;}
+        // Presentation observers finish the outgoing event while its visual participants still exist.
+        public readonly ListenableVariable<CrownBattleEvent> PresentationEventCompleting=new(default);
+        internal void NotifyPresentationEventCompleting(CrownBattleEvent e)
+        {
+            // Consecutive identical entries must still each deliver their final sample.
+            if(PresentationEventCompleting.Value.Equals(e))PresentationEventCompleting.SetDirty();
+            else PresentationEventCompleting.SetValue(e);
+        }
+        public CrownAnimationChoices Animations=>Playback.Animations;
+        public readonly Dictionary<int,CrownChannelAnimation> ChannelAnimations=new();
+        public int PresentationIndex {get=>Playback.PresentationIndex;set=>Playback.PresentationIndex=value;}
+        public bool PresentationWasSkipped;
+        public int UiBlockers, NonPausingUiBlockers, TurnBannerUiBlockers;
+        // The turn banner waits before commands advance, but does not lock the map camera.
+        public bool MapNavigationBlocked => UiBlockers>TurnBannerUiBlockers;
+        public int AnnouncedTurnPlayer=-1,AnnouncedOwnTurn;
+        // The identity banner completes before any queued turn-start presentation can advance.
+        public bool TurnBannerPending => State!=null && State.Winner==-2 && State.Armies[State.CurrentPlayer].Info.OwnTurn>0 &&
+            (AnnouncedTurnPlayer!=State.CurrentPlayer || AnnouncedOwnTurn!=State.Armies[State.CurrentPlayer].Info.OwnTurn);
+        public bool PresentationModalBlocked => UiBlockers>NonPausingUiBlockers;
+        public bool PresentationBlocked => PresentationModalBlocked || TurnBannerPending;
+        public float AiThinkSeconds;
+        public readonly List<CrownUnitState> VisualUnits=new();
+        public HashSet<int>[] VisualVisible={new(),new()};
+        public List<CrownPresentation.KnowledgeFrame> KnowledgeFrames=>Playback.KnowledgeFrames;
+        public CrownPresentation.KnowledgeFrame VisualKnowledge;
+        internal readonly List<CrownPresentation.KnowledgeFrame> RetainedKnowledge=new();
+        public bool VisualSnapshot;
+        public bool ImpactShown {get=>Playback.ImpactShown;set=>Playback.ImpactShown=value;}
+        public int SkillFacingActor {get=>Playback.SkillFacingActor;set=>Playback.SkillFacingActor=value;}
+        public int ScatterKnowledgeIndex {get=>Playback.ScatterKnowledgeIndex;set=>Playback.ScatterKnowledgeIndex=value;}
+        public readonly Dictionary<int,bool> FacingLeft=new();
+        public int MovingActor {get=>Playback.MovingActor;set=>Playback.MovingActor=value;}
+        public int MovementEvent {get=>Playback.MovementEvent;set=>Playback.MovementEvent=value;}
+        public float CompletedMoveSeconds {get=>Playback.CompletedMoveSeconds;set=>Playback.CompletedMoveSeconds=value;}
+        protected override void OnSingletonCollect()
+        {
+            CrownChannelAnimations.Clear(this);
+            // Invalidation callbacks can finish a banner and publish its final UI change.
+            // Keep the state and terrain valid until those listeners have detached.
+            State?.UnitChanges.MakeInvalid();
+            State?.SettlementChanges.MakeInvalid();State?.TerritoryInitialized.MakeInvalid();
+            State?.Territory?.Changed.MakeInvalid();
+            Changed.MakeInvalid(); Changed.SetValue(0); Commands.Clear();
+            PresentationEventCompleting.MakeInvalid();PresentationEventCompleting.SetValue(default);
+            ViewedResourceChange.MakeInvalid();ViewedResourceChange.SetValue(default);
+            CrownPlayerEntities.Release(this);
+            Terrain?.Dispose();Terrain=null;
+            foreach(var move in Movements){CrownMovementPresentation.End(State?.Units.Find(u=>u.Id==move.Action.Unit),move.PresentationOperation);move.CollectToPool();}Movements.Clear();
+            if(State!=null){CrownDelayedAreaRules.Clear(State);State.AttackPreviewCache?.CollectToPool();State.AttackPreviewCache=null;State.Navigation=null;State.FrontTopology=null;CrownBattleLog.Abort(State);foreach(var u in State.Units)u.CollectToPool();}
+            CrownPresentation.ClearAllSnapshots(this);
+            Animations.ResourcesEnabled=false;
+            FacingLeft.Clear();
+            CrownResourceRules.Release(State);
+            State=null; PresentationTime=0; PresentationIndex=0; PresentationWasSkipped=false; UiBlockers=0;NonPausingUiBlockers=0;TurnBannerUiBlockers=0;AiThinkSeconds=0;
+            AnnouncedTurnPlayer=-1;AnnouncedOwnTurn=0;
+            AiPreparedAction=null;AiActionDelay=0;AiActionNotBefore=0;AiPlanRevision=AiPlanVersion=AiPlanPlayer=AiPlanTurn=-1;SchedulingVersion=0;
+            AiDeferredUnits.Clear();AiDeferredPlayer=AiDeferredTurn=-1;
+        }
+    }
+}

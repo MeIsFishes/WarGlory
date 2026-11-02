@@ -1,0 +1,38 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownBuff",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceCrownTechnologyEffect_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownTechnologyEffect_1",
+            "Type": "HighLevelWar.TaskOnceCrownTechnologyEffect",
+            "Fields": {
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "RestoreSp"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

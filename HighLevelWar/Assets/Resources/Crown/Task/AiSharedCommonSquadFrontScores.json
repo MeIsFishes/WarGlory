@@ -1,0 +1,1068 @@
+{
+    "Default.TypeInfo": {
+        "FullType": "BbxCommon.TaskGroupInfo"
+    },
+    "RootTaskId": 0,
+    "BindingContextFullType": "TaskContextCrownAi",
+    "TaskInfos": {
+        "Default.TypeInfo": {
+            "SpecialType": "Dictionary",
+            "GenericType1": {
+                "SpecialType": "int"
+            },
+            "GenericType2": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            }
+        },
+        "0, Key": 0,
+        "0, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "BbxCommon.TaskBtRoot",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Tasks",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "1%||%"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "1, Key": 1,
+        "1, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "BbxCommon.TaskNodeSequence",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Tasks",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "2%||%3%||%4%||%5%||%6%||%7%||%13%||%"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "2, Key": 2,
+        "2, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownSquadFront",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Operation",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Reset"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "3, Key": 3,
+        "3, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownSquadFront",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Operation",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Score"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Metric",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "StrategicValue"
+                },
+                "2": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Weight",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "1"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "4, Key": 4,
+        "4, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownSquadFront",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Operation",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Score"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Metric",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Distance"
+                },
+                "2": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Weight",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "-3"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "5, Key": 5,
+        "5, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownSquadFront",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Operation",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Score"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Metric",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "AssignedSquads"
+                },
+                "2": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Weight",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "-80"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "6, Key": 6,
+        "6, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownSquadFront",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Operation",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Score"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Metric",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "ExistingRoute"
+                },
+                "2": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Weight",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "15"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "7, Key": 7,
+        "7, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "BbxCommon.TaskNodeSelector",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Tasks",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "8%||%10%||%12%||%"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "8, Key": 8,
+        "8, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownSquadFront",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Operation",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Score"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Metric",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Headquarters"
+                },
+                "2": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Weight",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "100"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                },
+                "0": 9
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "9, Key": 9,
+        "9, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskConditionCrownSquadSituation",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Condition",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Mission"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Mission",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Assault"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "10, Key": 10,
+        "10, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownSquadFront",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Operation",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Score"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Metric",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Headquarters"
+                },
+                "2": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Weight",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "-100"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                },
+                "0": 11
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "11, Key": 11,
+        "11, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskConditionCrownSquadSituation",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Condition",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Mission"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Mission",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Capture"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "12, Key": 12,
+        "12, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "BbxCommon.TaskNodeSequence",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Tasks",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": ""
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "13, Key": 13,
+        "13, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownSquadFront",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Operation",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "Score"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Metric",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "FriendlyOwned"
+                },
+                "2": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Weight",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "-200"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        }
+    }
+}

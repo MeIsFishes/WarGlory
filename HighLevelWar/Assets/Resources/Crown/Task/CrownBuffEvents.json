@@ -1,0 +1,769 @@
+{
+    "Default.TypeInfo": {
+        "FullType": "BbxCommon.TaskGroupInfo"
+    },
+    "RootTaskId": 0,
+    "BindingContextFullType": "TaskContextCrownBuff",
+    "TaskInfos": {
+        "Default.TypeInfo": {
+            "SpecialType": "Dictionary",
+            "GenericType1": {
+                "SpecialType": "int"
+            },
+            "GenericType2": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            }
+        },
+        "0, Key": 0,
+        "0, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "BbxCommon.TaskBtRoot",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Tasks",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "1%||%"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "1, Key": 1,
+        "1, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "BbxCommon.TaskNodeSequence",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Tasks",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "10%||%5%||%2%||%3%||%6%||%7%||%8%||%9%||%4%||%"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "2, Key": 2,
+        "2, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Event",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "AttackCompleted"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "EffectTask",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "CrownAfterAttack"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "3, Key": 3,
+        "3, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Event",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "OwnTurnStarted"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "EffectTask",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "CrownExpireBuffs"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "4, Key": 4,
+        "4, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownDispatchCombatEvent",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "5, Key": 5,
+        "5, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Event",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "AttackStarted"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "EffectTask",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "CrownBeforeAttack"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "6, Key": 6,
+        "6, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Event",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "HealCompleted"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "EffectTask",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "CrownAfterHeal"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "7, Key": 7,
+        "7, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Event",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "UnitSpawned"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "EffectTask",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "CrownAfterSpawn"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "8, Key": 8,
+        "8, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Event",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "OwnTurnEnded"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "EffectTask",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "CrownAtOwnTurnEnd"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "9, Key": 9,
+        "9, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Event",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "MoveCompleted"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "EffectTask",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "CrownAfterMove"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        },
+        "10, Key": 10,
+        "10, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.TaskValueInfo"
+            },
+            "FullTypeName": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "FieldInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "Event",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "UnitCreating"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "EffectTask",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "CrownOnCreating"
+                }
+            },
+            "EnterConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "ExitConditionReferences": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    }
+                }
+            },
+            "TimelineItemInfos": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskTimelineItemInfo"
+                    }
+                }
+            }
+        }
+    }
+}

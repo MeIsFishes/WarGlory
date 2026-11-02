@@ -1,0 +1,39 @@
+# 属性及攻击悬浮窗
+
+## 1. 核心数据来源
+
+### 1.1 Component
+
+CrownAttributeTooltipController在Show生命周期通过ModelWrapper监听CrownBattleComponent.Changed，刷新当前入口提供的读取函数。页面不保存或修改战斗权威状态。战场通过CrownBoardRules.UnitData读取当前选中单位；征召通过CrownAttributeRules.ForPlayer读取当前玩家和候选兵种的有效投影。
+
+### 1.2 Csv和ScriptableObject配置项
+
+CrownUnitCsvData.AttackIds决定列顺序。CrownAttackCsvData.DisplayName列保存LocKey，DisplayName属性通过DisplayNameKey本地化；攻击名、伤害、标签、次数、距离、装填、散射与伤害来源均读取既有攻击配置及CrownAttackProfile。中英Loc表提供标签、基础值、来源及加成格式，不在UI中写死战斗数字。
+
+CrownAttributeRules.DescribeAttack返回只读CrownAttackDescription，分离Name、Basic、Sources。修正来源读取CrownUnitStats对应属性的Modifiers并按攻击标签筛选，伤害继承攻击使用DamageBasis的标签与基础值。成对伤害修正按同一SourceId/Source/层级/期限/攻击筛选条件合并为区间；Legacy倍率、HeroBase成长百分比、Settlement百分比及固定加值保持其既有含义。对标签伤害及优势/劣势沿CrownAttackRules.Bonus和CrownAttackData构建Factors读取，借用的payload在finally回池。
+
+## 2. UI界面
+
+### 2.1 关联界面Controller列表
+
+- CrownAttributeTooltipController负责Open普通正文和OpenAttacks横向攻击模式、宽高、滚动、来源锚点及边缘避让。
+- CrownAttackTooltipColumnController负责每种攻击的Name/Basic/Sources绑定、测量、左对齐布局及分隔线长度。对应独立View、Builder和预加载Prefab，通过UiList管理及复用。
+- CrownBoardController和CrownProductionController的攻击属性入口调用OpenAttacks；其他属性和技能保留Open。
+
+普通模式保留原Details和可选全局标题。攻击模式隐藏Details及全局标题，UiList使用Manual布局，按AttackIds创建或回收列。每列顶部攻击名加粗，正文和来源保持普通字重；所有文本TopLeft。列宽与共用最大基础区高度决定来源区起点，来源为空时隐藏整块。战场延迟伤害提示追加到适用的伤害列来源区，治疗列不显示该提示。
+
+列Controller固定左上锚点，父内容尺寸变化不再二次偏移。分隔线覆盖整列及内框底部留边，攻击模式扩展RectMask2D底缘以保留线尾；普通模式恢复原遮罩。页面宽度随列数增长并受可用区域约束，超宽/超高由现有ScrollRect和共享横纵滚动条浏览，Position沿来源锚点向左右避让并夹在内容区边界内。
+
+静态层级由CrownAttributeTooltipUiBuilder与CrownAttackTooltipColumnUiBuilder分别保存到对应Prefab；根Builder先导入分隔线、构建列，再构建浮窗。ConfigureDividerSampling也是通用CrownUiEditor.ImportArt的一部分，避免通用导入覆盖裁片。列通过CrownUiEditor.Save的PreInitialize及ExportPreloadedView流程登记，UiList位于根View的框架生命周期组件集合。
+
+### 2.2 每个Controller监听的Component变量
+
+CrownAttributeTooltipController只在Show时监听Changed；隐藏/关闭清理来源锚点、读取函数、列和延迟说明函数。切换到普通模式先清理旧列，攻击目标失效则Hide。列Controller无Component监听，关闭清空文本与测量缓存。CrownUnitAttributeController在换目标、隐藏或关闭时按锚点关闭所属提示；指针离开属性后由浮窗自身的短暂离开检测决定收起，允许移入浮窗使用滚动条。
+
+### 2.3 不同Controller之间的跳转关系
+
+战场属性行、征召属性名称以及技能/英雄升级说明复用同一个属性Tooltip。Open与OpenAttacks切换会重置滚动位置；普通刷新保留现有滚动。CloseFor只关闭来自指定锚点的内容，防止旧条目清理干扰新提示。没有新增独立页面跳转。
+
+## 3. 所属GameStage
+
+沿用CrownBattleUI中的既有CrownAttributeTooltip页面与战场GameStage。新增列是预加载动态条目，不加入UiScene独立分组，不改变页面默认显隐及分组导出。

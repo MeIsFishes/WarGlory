@@ -1,0 +1,74 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAnimation",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Choose"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Choose",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Pass"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Pass",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "Condition"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Condition",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Crown.Animation.HeavyHit"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

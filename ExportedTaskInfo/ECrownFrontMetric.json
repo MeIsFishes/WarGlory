@@ -1,0 +1,25 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownFrontMetric",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Food",
+        "1"                : "Gold",
+        "2"                : "Headquarters",
+        "3"                : "Distance",
+        "4"                : "EnemyPower",
+        "5"                : "FriendlyPower",
+        "6"                : "Defense",
+        "7"                : "NarrowPassage",
+        "8"                : "Unknown",
+        "9"                : "Contested"
+    }
+}

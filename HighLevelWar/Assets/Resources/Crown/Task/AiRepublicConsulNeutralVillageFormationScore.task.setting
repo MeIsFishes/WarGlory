@@ -1,0 +1,186 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceRunImmediate_2",
+          "ReadDemand",
+          "TaskNodeSelector_3"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_2",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonFormationBudgetScore"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_3",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceBlackboardNumber_4",
+          "TaskOnceBlackboardNumber_6"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceBlackboardNumber_4",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Mobilization.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralVillageFormationBonus"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_5",
+          "NeedsReinforcement"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_5",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Mobilization.Fact.NeutralVillage"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceBlackboardNumber_6",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Mobilization.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Value",
+          "Value": -1000
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ReadDemand",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonNeutralCaptureDemand"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NeedsReinforcement",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Mobilization.CaptureNeeded"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

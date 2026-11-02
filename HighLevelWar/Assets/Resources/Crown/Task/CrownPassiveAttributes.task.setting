@@ -1,0 +1,33 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownPassive",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Apply"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Apply",
+      "Type": "HighLevelWar.TaskOnceCrownPassiveAttributes",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

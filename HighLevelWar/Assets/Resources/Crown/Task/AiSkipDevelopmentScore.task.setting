@@ -1,0 +1,114 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Factors"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Factors",
+      "Type": "BbxCommon.TaskNodeParallel",
+      "Fields": {
+        "SkipUnavailableChildren": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {
+        "Tasks": [
+          "SkipDevelopment"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "SkipDevelopment",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "SkipDevelopmentAdd",
+          "SkipDevelopmentLog"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "SkipDevelopmentAdd",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Ai.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Value",
+          "Value": 100
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "SkipDevelopmentLog",
+      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+      "Fields": {
+        "ScoreKey": {
+          "Source": "Value",
+          "Value": "Ai.Score"
+        },
+        "FactorId": {
+          "Source": "Value",
+          "Value": "skipdevelopment"
+        },
+        "LocKey": {
+          "Source": "Value",
+          "Value": "CROWN_AI_FACTOR_DEV_SKIPDEVELOPMENT"
+        },
+        "ArgumentKeys": {
+          "Source": "Value",
+          "Value": ""
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

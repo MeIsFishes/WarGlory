@@ -1,0 +1,23 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownSquadPoint",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Objective",
+        "1"                : "Strongpoint",
+        "2"                : "Support",
+        "3"                : "Home",
+        "4"                : "Current",
+        "5"                : "Candidate",
+        "6"                : "AssignedObjective",
+        "7"                : "NearbyNeutralVillage"
+    }
+}

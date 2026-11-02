@@ -1,0 +1,44 @@
+# 单位文档索引
+
+以当前CrownUnitCsvData.csv的36个单位定义为范围：32个普通单位、3位英雄和1个召唤结构；按empire、republic、goblin分目录，共享兵种归shared且只维护一篇；阵营归属按阵营表核对。
+
+单位ID使用英文阵营名和完整单位名，例如`Empire_Archer`。模型在其后附加完整变体名，例如`Republic_Elliott_Level1`；动画继续附加动作与候选名，例如`Empire_Archer_PrimaryAttack_Light`。致死直接使用重受击动画。多阵营共用单位使用`Shared`前缀。文档文件路径沿用原索引，正文配置ID与实际资产一致。
+
+| 单位 | 配置ID | 类别 | 所属阵营 |
+| --- | --- | --- | --- |
+| [征召农兵](empire/imp-mil.md) | Empire_PeasantLevy | 普通单位 | 帝国 |
+| [长矛兵](empire/imp-spr.md) | Empire_Spearman | 普通单位 | 帝国 |
+| [弓箭手](empire/imp-bow.md) | Empire_Archer | 普通单位 | 帝国 |
+| [长弓卫队](empire/imp-lbg.md) | Empire_LongbowGuard | 普通单位 | 帝国 |
+| [斥候骑兵](empire/imp-sct.md) | Empire_ScoutCavalry | 普通单位 | 帝国 |
+| [剑士](empire/imp-swd.md) | Empire_Swordsman | 普通单位 | 帝国 |
+| [法师](empire/imp-mag.md) | Empire_Mage | 普通单位 | 帝国 |
+| [牧师](shared/imp-pri.md) | Shared_Priest | 普通单位 | 帝国、共和国 |
+| [骑士](empire/imp-knt.md) | Empire_Knight | 普通单位 | 帝国 |
+| [投石车](empire/imp-cat.md) | Empire_Catapult | 普通单位 | 帝国 |
+| [持矛民兵](republic/rep-pmil.md) | Republic_SpearMilitia | 普通单位 | 共和国 |
+| [持剑民兵](republic/rep-smil.md) | Republic_SwordMilitia | 普通单位 | 共和国 |
+| [持弩民兵](republic/rep-xmil.md) | Republic_CrossbowMilitia | 普通单位 | 共和国 |
+| [公民骑兵](republic/rep-cav.md) | Republic_CitizenCavalry | 普通单位 | 共和国 |
+| [长戟兵](republic/rep-hal.md) | Republic_Halberdier | 普通单位 | 共和国 |
+| [战锤兵](republic/rep-ham.md) | Republic_WarhammerInfantry | 普通单位 | 共和国 |
+| [弩车](republic/rep-bal.md) | Republic_Ballista | 普通单位 | 共和国 |
+| [猎鹰](shared/falcon.md) | Shared_Falcon | 普通单位 | 帝国、共和国 |
+| [飞马骑士](republic/rep-peg.md) | Republic_PegasusKnight | 普通单位 | 共和国 |
+| [飞龙骑士](empire/imp-wyv.md) | Empire_WyvernKnight | 普通单位 | 帝国 |
+| [手枪骑兵](republic/rep-pcv.md) | Republic_PistolCavalry | 普通单位 | 共和国 |
+| [艾略特 · 战争英雄](republic/rep-elliott.md) | Republic_Elliott | 英雄 | 共和国 |
+| [威尔](republic/rep-will.md) | Republic_Will | 英雄 | 共和国 |
+| [瞭望塔](republic/rep-will-tower.md) | Republic_Will_Watchtower | 召唤结构 | 由威尔召唤 |
+| [卡尔](empire/imp-karl.md) | Empire_Karl | 英雄 | 帝国 |
+| [哥布林小子](goblin/gob-boy.md) | Goblin_GoblinBoy | 普通单位 | 哥布林 |
+| [哥布林长矛手](goblin/gob-spr.md) | Goblin_GoblinSpearman | 普通单位 | 哥布林 |
+| [哥布林掷矛兵](goblin/gob-jav.md) | Goblin_GoblinJavelinThrower | 普通单位 | 哥布林 |
+| [蝙蝠](goblin/gob-bat.md) | Goblin_Bat | 普通单位 | 哥布林 |
+| [重装野猪骑士](goblin/gob-abr.md) | Goblin_ArmoredBoarRider | 普通单位 | 哥布林 |
+| [食人魔战士](goblin/gob-ogw.md) | Goblin_OgreWarrior | 普通单位 | 哥布林 |
+| [哥布林大祭司](goblin/gob-hpr.md) | Goblin_GoblinHighPriest | 普通单位 | 哥布林 |
+| [重装哥布林](goblin/gob-arm.md) | Goblin_ArmoredGoblin | 普通单位 | 哥布林 |
+| [野猪骑士](goblin/gob-boar.md) | Goblin_BoarRider | 普通单位 | 哥布林 |
+| [食人魔](goblin/gob-ogr.md) | Goblin_Ogre | 普通单位 | 哥布林 |
+| [哥布林萨满](goblin/gob-shm.md) | Goblin_GoblinShaman | 普通单位 | 哥布林 |

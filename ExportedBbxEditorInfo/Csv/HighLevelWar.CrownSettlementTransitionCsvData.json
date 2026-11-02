@@ -1,0 +1,338 @@
+
+{
+  "TypeName" : "CrownSettlementTransitionCsvData",
+  "FullTypeName" : "HighLevelWar.CrownSettlementTransitionCsvData",
+  "DataGroup"    : "Crown",
+  "DataLoadType" : "Override",
+  "TableNames"   : [
+    "CrownSettlementTransitionCsvData"
+  ],
+  "Columns"      : [
+    {
+      "Name" : "Id",
+      "BindingMemberName" : "Id",
+      "DisplayName"       : "Id",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "FromModelId",
+      "BindingMemberName" : "FromModelId",
+      "DisplayName"       : "From Model Id",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "ToModelId",
+      "BindingMemberName" : "ToModelId",
+      "DisplayName"       : "To Model Id",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "ActionVisualId",
+      "BindingMemberName" : "ActionVisualId",
+      "DisplayName"       : "Action Visual Id",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Kind",
+      "BindingMemberName" : "Kind",
+      "DisplayName"       : "Kind",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Enum",
+        "TypeName" : "HighLevelWar.ECrownSettlementTransitionKind",
+        "ElementType" : null,
+        "EnumValues"  : [
+          "Build",
+          "Demolish",
+          "Cancel"
+        ],
+        "EnumNumericValues" : {
+          "Build" : 0,
+          "Demolish" : 1,
+          "Cancel"   : 2
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "EffectPoint",
+      "BindingMemberName" : "EffectPoint",
+      "DisplayName"       : "Effect Point",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Vector2",
+        "TypeName" : "UnityEngine.Vector2",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "x",
+          "BindingMemberName" : "",
+          "DisplayName"       : "X",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "y",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Y",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        }
+      ]
+    },
+    {
+      "Name" : "EffectSize",
+      "BindingMemberName" : "EffectSize",
+      "DisplayName"       : "Effect Size",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Vector2",
+        "TypeName" : "UnityEngine.Vector2",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "x",
+          "BindingMemberName" : "",
+          "DisplayName"       : "X",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "y",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Y",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        }
+      ]
+    },
+    {
+      "Name" : "AnimationIds",
+      "BindingMemberName" : "AnimationIds",
+      "DisplayName"       : "Animation Ids",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Array",
+        "TypeName" : "System.String[]",
+        "ElementType" : {
+          "Kind" : "String",
+          "TypeName" : "System.String",
+          "ElementType" : null,
+          "EnumValues"  : [
+          ],
+          "EnumNumericValues" : {
+          }
+        },
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "BodyAnimationId",
+      "BindingMemberName" : "BodyAnimationId",
+      "DisplayName"       : "Body Animation Id",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    }
+  ]
+}

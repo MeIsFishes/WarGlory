@@ -1,0 +1,135 @@
+
+{
+  "TypeName" : "FrameAnimationCacheSettings",
+  "FullTypeName" : "BbxCommon.FrameAnimationCacheSettings",
+  "ScriptGuid"   : "f4c28394c5bade642aad6de855be814a",
+  "BaseTypeName" : "BbxCommon.BbxScriptableObject",
+  "MenuName"     : "BbxCommon/Frame Animation Cache Settings",
+  "DefaultFileName" : "FrameAnimationCacheSettings",
+  "Fields"          : [
+    {
+      "Name" : "LoadingType",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Loading Type",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Enum",
+        "TypeName" : "BbxCommon.BbxScriptableObject+ELoadingType",
+        "ElementType" : null,
+        "EnumValues"  : [
+          "AutoLoading",
+          "GroupedByName"
+        ],
+        "EnumNumericValues" : {
+          "AutoLoading" : 0,
+          "GroupedByName" : 1
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "GroupName",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Group Name",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "BudgetBytes",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Budget Bytes",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Int64",
+        "TypeName" : "System.Int64",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "TrimTargetRatio",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Trim Target Ratio",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Single",
+        "TypeName" : "System.Single",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : 0.100000001490116,
+      "Maximum"           : 1.0,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "MaxPrepareOperationsPerTick",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Max Prepare Operations Per Tick",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Int32",
+        "TypeName" : "System.Int32",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    }
+  ]
+}

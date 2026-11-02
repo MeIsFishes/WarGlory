@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Empire_Karl_Level3_Windmill
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_Karl_Level3_Windmill
+  Script: Eight configured direction poses, alternating downward cleave and rising
+    cut. All swings have blade-path wind composited behind the complete rigid own-tier
+    3D sword. The front/down cleave faces forward with the guard-side hand reaching
+    forward and the pommel-side hand drawn back, preserving natural opposed wrist
+    rotation; never a stacked-fist downward thrust. Task timing and frame mapping
+    are unchanged.
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_IMP_KARL_L3_Rigid_Windmill_01_Right
+      Offset: {x: -1.4375, y: 0.93340844}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2627962
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L3_Rigid_Windmill_02_UpperRight
+      Offset: {x: -1.4375, y: 0.93340844}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2627962
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L3_Rigid_Windmill_03_Up
+      Offset: {x: -1.4375, y: 0.93340844}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2627962
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L3_Rigid_Windmill_04_UpperLeft
+      Offset: {x: -1.4375, y: 0.93340844}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2627962
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L3_Rigid_Windmill_05_Left
+      Offset: {x: -1.4375, y: 0.93340844}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2627962
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L3_Rigid_Windmill_06_LowerLeft
+      Offset: {x: -1.4375, y: 0.93340844}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2627962
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L3_Rigid_Windmill_07_Down
+      Offset: {x: -1.4375, y: 0.93340844}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2627962
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L3_Rigid_Windmill_08_LowerRight
+      Offset: {x: -1.4375, y: 0.93340844}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2627962
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.5
+    Events: []
+    Dependencies: []
+  GroupId: Empire_Karl_Level3_Windmill
+  VisualId: Empire_Karl_Level3
+  ConditionTask: CrownAnimationAlways
+  Kind: 7
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 0
+    ProjectileSize: 0
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationWindmillPresentation
+  PresentationTaskParameters: Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.22;Echo.FromAlpha,float,0.5;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.5
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

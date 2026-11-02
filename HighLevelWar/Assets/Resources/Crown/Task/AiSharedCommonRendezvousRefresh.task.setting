@@ -1,0 +1,278 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "NoPartner",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [
+          "NoPartnerCondition0"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NoPartnerCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasPartner"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "LostPartner",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonReleasePartner"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "LostPartnerCondition0"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "LostPartnerCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ReciprocalPartner"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "BeginWait",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "BeginWait"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "BothArrived",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonReleasePartner"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "BothArrivedCondition0"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "BothArrivedCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "PartnerArrived"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "WaitingExpired",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonReleasePartner"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "WaitingExpiredCondition0"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "WaitingExpiredCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "WaitingExpired"
+        },
+        "Threshold": {
+          "Source": "Context",
+          "Value": "MaxWaitTurns"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ContinueWaiting",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "WaitChoice",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "BothArrived",
+          "WaitingExpired",
+          "ContinueWaiting"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "OwnArrival",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "BeginWait",
+          "WaitChoice"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "OwnArrivalCondition0"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "OwnArrivalCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskArrived"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ContinueApproach",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Rendezvous",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "NoPartner",
+          "LostPartner",
+          "OwnArrival",
+          "ContinueApproach"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Rendezvous"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

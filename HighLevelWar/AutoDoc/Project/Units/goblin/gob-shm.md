@@ -1,0 +1,67 @@
+# 哥布林萨满
+
+## 1. 基本信息与一句话描述
+
+ID：`Goblin_GoblinShaman`；哥布林二本普通兵种，大王寨保留招募。弯背拄杖，以单道闪电普攻，并在连锁治疗与闪电链之间选择的羽饰萨满。
+
+## 2. 单位定位
+
+后方魔法支援，需保留射程与移动空间；无甲、佝偻，普攻仅命中指定单位，两种主动法术共用SP预算。
+
+## 3. 外观与武装
+
+绿色佝偻身体，头向前探；仅羽饰绳头带，无兜帽，棕破粗布、红前垂布、少量骨牙/串珠，赤脚。前伸手握同一笔直木杖，杖端在脚前抵地；杖头双叉/骨弧、绳绑与悬羽完整，非华丽祭袍。发射点以杖头实际位置登记。 成年矮小哥布林的头部相对躯干略大，尖耳向上；全套采用明显深色描边与简洁绘画明暗块，保留职业衣甲和装备识别。
+
+地图主体保持矮小成年哥布林体型，不计高举武器与高羽饰，保留弯背和屈膝的自然姿态；脚底对齐占地底边属性条上方的共同基线。整套动作统一使用该模型布局，运行帧按最高三倍地图缩放导入。
+
+## 4. 攻击与特殊行为
+
+Magical远程单目标，射程1～2；前伸法杖，从杖头释放一道蓝白闪电并用Shared_Effects_ArcaneImpact反馈。入场/上限20SP，己方回合开始恢复5，普攻不耗SP。
+
+## 5. 天生技能
+
+| 名称 / 技能ID | 当前效果与施放 |
+| --- | --- |
+| 治疗波 / `goblin-healing-wave` | 消耗20SP及主要行动，首目标2格内，可选受伤的自己；仅治疗同玩家控制的存活受伤单位，地空均可。每目标基础治疗5～10，后继从上一目标2格内优先选当前HP/有效最大HP比例最低者，再按距离；最多3个不同目标，不衰减、不超过最大生命 |
+| 闪电链 / `goblin-chain-lightning` | 消耗20SP及主要行动，首目标3格内的存活敌人，地空均可；各目标4～8基础魔法伤害。后继从上一目标2格内选最近敌人，再按当前HP；最多3个不同目标，各段独立取值、不衰减 |
+
+两技能均无独立冷却，可先移动再施法，施法后不能移动或普攻；取消、SP不足或非法首目标不消费。治疗不含同队其他玩家单位，两者不作用于建筑、死者或中立。距离按占地最近正交格计算，2×2按单位Id去重；排序最终按Top、Left、Id稳定比较。选择首目标后显示完整预计链及各目标区间，状态变化需重新确认；实际每击及同步回调后重选后继，保存命中足迹，首目标死亡仍可续跳，无后继正常结束且不退费用。
+
+## 6. 可获得技能
+
+当前无已配置的后续技能获取途径。
+
+## 7. 动画清单
+
+当前外观的正式姿态如下；剧本见[动画剧本](#8-动画剧本)。
+
+| 用途 | 实际动画ID | 条件Task及播放 |
+| --- | --- | --- |
+| 攻击候选 | `Goblin_GoblinShaman_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
+| 重受击与致死 | `Goblin_GoblinShaman_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用并渐隐 |
+| 轻受击 | `Goblin_GoblinShaman_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
+| 双待机 | `Goblin_GoblinShaman_Idle` | `CrownAnimationNotMoving`；双姿态按待机停留区间循环 |
+| 移动 | `Goblin_GoblinShaman_Movement` | `CrownAnimationMoving`；双帧按移动表现时间循环 |
+| 技能姿态 | `Goblin_GoblinShaman_ChainLightning` | `CrownAnimationNotMoving`；由对应技能表现入口选取姿态 |
+| 技能姿态 | `Goblin_GoblinShaman_HealingWave` | `CrownAnimationNotMoving`；由对应技能表现入口选取姿态 |
+
+## 8. 动画剧本
+
+移动使用独立绘制的两张低迈步姿态，近远侧腿交换前后位置与承重关系；脚贴近地面，不高抬脚或高抬膝，保持同一体型、服装和武器。
+
+闲置在双待机之间停留交替。移动以每0.6秒的两张完整姿态交替；动作与受击结束后沿当前状态恢复姿态。普通攻击使用条件允许的单姿态候选，声音沿正式动画事件触发；技能和命中表现见本单位攻击与技能章节。致死复用重受击并渐隐，主体图片不烘焙程序位移或虚影。
+
+## 9. 配置与资源索引
+
+- 单位/攻击/模型：`Assets/Resources/Crown/Data/CrownUnitCsvData.csv`的`Goblin_GoblinShaman`；AttackIds依次为`Goblin_GoblinShaman_PrimaryAttack`、`Goblin_GoblinShaman_HealingWave`、`Goblin_GoblinShaman_ChainLightning`，后二者SkillOnly，普攻仍只选PRIMARY。CrownUnitModelCsvData默认Visual `Goblin_GoblinShaman`；名册来自CrownFactionCsvData。
+- 双语表：`CROWN_UNIT_GOB_SHM_DISPLAYNAME`、`_DESCRIPTION`、`CROWN_ATTACK_GOB_SHM_PRIMARY_DISPLAYNAME`。
+- 普攻特效：`Assets/Resources/Crown/Art/Units/Additional/Effects/Crown_GOB_SHM_Bolt.png`，普攻ActionSettings及Shared_Effects_ArcaneImpact。
+- 法术配置：CrownSkillCsvData中`goblin-healing-wave`、`goblin-chain-lightning`，CastCells→ChainTargets→SkillCatapult沿公共结算；预览也用只读ChainTargets。两图标为`Assets/Resources/Crown/Art/Skills/Crown_Goblin_HealingWave.png`、`Crown_Goblin_ChainLightning.png`。
+- 法术特效：Additional/Effects下`Crown_GOB_SHM_HealLink_*`、`LightningLink_*`、`HealHit_*`、`LightningHit_*`，各4帧，独立于人物主体姿态；正式asset为`Goblin_GoblinShaman_HealingLink_Projectile`、`LightningLink_Projectile`、`HealHit`、`LightningHit`，攻击组对应`HealingWave`/`ChainLightning`和`ShamanHealImpact`/`ShamanLightningImpact`。
+- 法术双语键：`CROWN_GOBLIN_HEALING_WAVE_NAME/DESC`、`CROWN_GOBLIN_CHAIN_LIGHTNING_NAME/DESC`与共用`CROWN_CHAIN_*`；区间、费用、距离与跳数由真实配置展开。
+- [二本兵种正式审查](../../../DesignPlan/Review/goblin-tier-two-roster-review.md)。
+- [萨满两法术正式审查](../../../DesignPlan/Review/goblin-shaman-chain-spells-review.md)。
+
+正式动画：`Assets/Resources/Crown/Data/Animations/Goblin_GoblinShaman_*.asset`；布局为`CrownPresentationData.asset`中的`Goblin_GoblinShaman`，预览键`Crown_GOB_SHM_Preview`。完整源图：`ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-SHM/`；运行图：`Assets/Resources/Crown/Art/Units/Additional/GOB-SHM/`。精度映射：`ArtSources/Animations/manifest.json`。
+
+移动原图与运行图分别位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinShaman/Movement/`及`Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinShaman/Movement/`，与同外观其他动作共用模型布局和运行精度流程。

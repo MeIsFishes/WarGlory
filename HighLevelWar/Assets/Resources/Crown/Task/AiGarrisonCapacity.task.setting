@@ -1,0 +1,286 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Factors"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Factors",
+      "Type": "BbxCommon.TaskNodeParallel",
+      "Fields": {
+        "SkipUnavailableChildren": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {
+        "Tasks": [
+          "Factor0",
+          "Factor1",
+          "Factor2"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Factor0",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Factor0Add",
+          "Factor0Log"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Factor0Add",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Ai.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Ai.Fact.Cells"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 0.25
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Factor0Log",
+      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+      "Fields": {
+        "ScoreKey": {
+          "Source": "Value",
+          "Value": "Ai.Score"
+        },
+        "FactorId": {
+          "Source": "Value",
+          "Value": "capacity_cells"
+        },
+        "LocKey": {
+          "Source": "Value",
+          "Value": "CROWN_AI_FACTOR_CAPACITY_CELLS"
+        },
+        "ArgumentKeys": {
+          "Source": "Value",
+          "Value": "Ai.Fact.Cells"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Factor1Condition0",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Fact.FrontDistance"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Less"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 6
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Factor1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Factor1Add",
+          "Factor1Log"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "Factor1Condition0"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Factor1Add",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Ai.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Ai.Fact.Cells"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 0.5
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Factor1Log",
+      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+      "Fields": {
+        "ScoreKey": {
+          "Source": "Value",
+          "Value": "Ai.Score"
+        },
+        "FactorId": {
+          "Source": "Value",
+          "Value": "capacity_front"
+        },
+        "LocKey": {
+          "Source": "Value",
+          "Value": "CROWN_AI_FACTOR_CAPACITY_FRONT"
+        },
+        "ArgumentKeys": {
+          "Source": "Value",
+          "Value": "Ai.Fact.Cells"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Factor2",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Factor2Add",
+          "Factor2Log"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Factor2Add",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Ai.Score"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Ai.Fact.Value"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 0.0125
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Factor2Log",
+      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+      "Fields": {
+        "ScoreKey": {
+          "Source": "Value",
+          "Value": "Ai.Score"
+        },
+        "FactorId": {
+          "Source": "Value",
+          "Value": "capacity_value"
+        },
+        "LocKey": {
+          "Source": "Value",
+          "Value": "CROWN_AI_FACTOR_CAPACITY_VALUE"
+        },
+        "ArgumentKeys": {
+          "Source": "Value",
+          "Value": "Ai.Fact.Value"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

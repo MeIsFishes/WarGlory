@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "message": "Retrieved 9 log entries.",
+  "data": [
+    "The .meta file Assets/Resources/Editor/Crown/ObsoleteSceneBackups/2026-10-11-CatapultFacingSpeedSkillBar-MainCopy.unity.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly",
+    "The .meta file Assets/Resources/Editor/Crown/ObsoleteSceneBackups/ground-overlay-scene-check.unity.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly",
+    "The .meta file Assets/Resources/Editor/Crown/ObsoleteSceneBackups/unit-depth-scene-check.unity.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly",
+    "The .meta file Assets/Resources/Editor/Crown/ObsoleteSceneBackups/village-final-scene-check.unity.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly",
+    "The .meta file Assets/Resources/Editor/Crown/ObsoleteSceneBackups/village-integration-scene-check.unity.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly",
+    "The .meta file Assets/Resources/Editor/Crown/ObsoleteSceneBackups/village-integration-scene-restored.unity.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly",
+    "The .meta file Assets/Resources/Editor/Crown/ObsoleteSceneBackups/village-r28-scene-check.unity.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly",
+    "The .meta file Assets/Resources/Editor/Crown/ObsoleteSceneBackups/village-rendering-scene-after-build.unity.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly",
+    "The .meta file Assets/Resources/Editor/Crown/ObsoleteSceneBackups/village-rendering-scene-before.unity.meta does not have a valid GUID and its corresponding Asset file will be ignored. If this file is not malformed, please add a GUID, or delete the .meta file and it will be recreated correctly"
+  ]
+}

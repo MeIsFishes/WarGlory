@@ -1,0 +1,845 @@
+
+{
+  "TypeName" : "CrownAnimationData",
+  "FullTypeName" : "HighLevelWar.CrownAnimationData",
+  "ScriptGuid"   : "4bf1fea50a34d874d98c88291619ffde",
+  "BaseTypeName" : "BbxCommon.FrameAnimationAsset",
+  "MenuName"     : "HighLevelWar/Animation",
+  "DefaultFileName" : "CrownAnimation",
+  "Fields"          : [
+    {
+      "Name" : "LoadingType",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Loading Type",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Enum",
+        "TypeName" : "BbxCommon.BbxScriptableObject+ELoadingType",
+        "ElementType" : null,
+        "EnumValues"  : [
+          "AutoLoading",
+          "GroupedByName"
+        ],
+        "EnumNumericValues" : {
+          "AutoLoading" : 0,
+          "GroupedByName" : 1
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "GroupName",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Group Name",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Id",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Id",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Script",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Script",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Sequence",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Sequence",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Object",
+        "TypeName" : "BbxCommon.FrameAnimationSequence",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "Frames",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Frames",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Array",
+            "TypeName" : "BbxCommon.FrameAnimationFrame[]",
+            "ElementType" : {
+              "Kind" : "Object",
+              "TypeName" : "BbxCommon.FrameAnimationFrame",
+              "ElementType" : null,
+              "EnumValues"  : [
+              ],
+              "EnumNumericValues" : {
+              }
+            },
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "DefaultFrameSeconds",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Default Frame Seconds",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "Events",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Events",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Array",
+            "TypeName" : "BbxCommon.FrameAnimationEvent[]",
+            "ElementType" : {
+              "Kind" : "Object",
+              "TypeName" : "BbxCommon.FrameAnimationEvent",
+              "ElementType" : null,
+              "EnumValues"  : [
+              ],
+              "EnumNumericValues" : {
+              }
+            },
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "Dependencies",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Dependencies",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Array",
+            "TypeName" : "BbxCommon.FrameAnimationDependency[]",
+            "ElementType" : {
+              "Kind" : "Object",
+              "TypeName" : "BbxCommon.FrameAnimationDependency",
+              "ElementType" : null,
+              "EnumValues"  : [
+              ],
+              "EnumNumericValues" : {
+              }
+            },
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        }
+      ]
+    },
+    {
+      "Name" : "GroupId",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Group Id",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "VisualId",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Visual Id",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "ConditionTask",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Condition Task",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Kind",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Kind",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Enum",
+        "TypeName" : "HighLevelWar.CrownAnimationKind",
+        "ElementType" : null,
+        "EnumValues"  : [
+          "Action",
+          "Hit",
+          "Death",
+          "Idle",
+          "Move",
+          "Impact",
+          "Presentation"
+        ],
+        "EnumNumericValues" : {
+          "Action" : 0,
+          "Hit"    : 1,
+          "Death"  : 2,
+          "Idle"   : 3,
+          "Move"   : 4,
+          "Impact" : 5,
+          "Presentation" : 6
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "SettlementBody",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Settlement Body",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Object",
+        "TypeName" : "HighLevelWar.CrownSettlementBodyTrack",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : true,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "ActionSettings",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Action Settings",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Object",
+        "TypeName" : "HighLevelWar.CrownAnimationActionSettings",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "MetalWeapon",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Metal Weapon",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Boolean",
+            "TypeName" : "System.Boolean",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "ReturnProjectile",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Return Projectile",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Boolean",
+            "TypeName" : "System.Boolean",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "CatchFrame",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Catch Frame",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Int32",
+            "TypeName" : "System.Int32",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "ImpactFrame",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Impact Frame",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Int32",
+            "TypeName" : "System.Int32",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "ProjectileKey",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Projectile Key",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "String",
+            "TypeName" : "System.String",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "ProjectileTaskKey",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Projectile Task Key",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "String",
+            "TypeName" : "System.String",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "ProjectileTaskParameters",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Projectile Task Parameters",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "String",
+            "TypeName" : "System.String",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "ProjectileSpeed",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Projectile Speed",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "ProjectileSize",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Projectile Size",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "ArcHeight",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Arc Height",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "ProjectileSpinSpeed",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Projectile Spin Speed",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "LaunchOffset",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Launch Offset",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Object",
+            "TypeName" : "UnityEngine.Vector2",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+            {
+              "Name" : "x",
+              "BindingMemberName" : "",
+              "DisplayName"       : "X",
+              "Tooltip"           : "",
+              "Type"              : {
+                "Kind" : "Single",
+                "TypeName" : "System.Single",
+                "ElementType" : null,
+                "EnumValues"  : [
+                ],
+                "EnumNumericValues" : {
+                }
+              },
+              "Required"          : false,
+              "Unique"            : false,
+              "ReadOnly"          : false,
+              "Minimum"           : null,
+              "Maximum"           : null,
+              "ReferenceTypeName" : "",
+              "ReferenceFieldName" : "",
+              "Fields"             : [
+              ]
+            },
+            {
+              "Name" : "y",
+              "BindingMemberName" : "",
+              "DisplayName"       : "Y",
+              "Tooltip"           : "",
+              "Type"              : {
+                "Kind" : "Single",
+                "TypeName" : "System.Single",
+                "ElementType" : null,
+                "EnumValues"  : [
+                ],
+                "EnumNumericValues" : {
+                }
+              },
+              "Required"          : false,
+              "Unique"            : false,
+              "ReadOnly"          : false,
+              "Minimum"           : null,
+              "Maximum"           : null,
+              "ReferenceTypeName" : "",
+              "ReferenceFieldName" : "",
+              "Fields"             : [
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name" : "EffectSize",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Effect Size",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Single",
+        "TypeName" : "System.Single",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "GroundAnchor",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Ground Anchor",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Object",
+        "TypeName" : "UnityEngine.Vector2",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "x",
+          "BindingMemberName" : "",
+          "DisplayName"       : "X",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "y",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Y",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        }
+      ]
+    }
+  ]
+}

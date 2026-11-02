@@ -1,0 +1,36 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownStrategyBranch",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Emergency",
+        "1"                : "Retreat",
+        "2"                : "ContinueCapture",
+        "3"                : "Yield",
+        "4"                : "Guard",
+        "5"                : "Keep",
+        "6"                : "Flank",
+        "7"                : "Reinforce",
+        "8"                : "Objective",
+        "9"                : "Fallback",
+        "10"               : "Support",
+        "11"               : "SquadAssignment",
+        "12"               : "SquadDefense",
+        "13"               : "SquadRally",
+        "14"               : "SquadGuard",
+        "15"               : "SquadFollow",
+        "16"               : "SquadAdvance",
+        "17"               : "SquadWithdraw",
+        "18"               : "SquadScreen",
+        "19"               : "SquadMedical",
+        "20"               : "SquadTemporaryObjective"
+    }
+}

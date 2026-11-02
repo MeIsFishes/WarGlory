@@ -1,0 +1,91 @@
+using System;
+namespace HighLevelWar
+{
+    public readonly struct CrownHealingPreview
+    {
+        public readonly int Minimum,Maximum,AfterMinimum,AfterMaximum,Distance;
+        public CrownHealingPreview(int minimum,int maximum,int hp,int distance)
+        {Minimum=minimum;Maximum=maximum;AfterMinimum=hp+minimum;AfterMaximum=hp+maximum;Distance=distance;}
+    }
+    public static partial class CrownHealingRules
+    {
+        public static int ReceivedHealing(CrownUnitState target,int amount)
+            =>(int)Math.Min(int.MaxValue,decimal.Round((decimal)amount*(100+CrownHeroRules.ModifierAmount(target,"HealingReceivedPercent"))/100,0,MidpointRounding.AwayFromZero));
+        public static int Distance(CrownUnitState healer,CrownCell origin,CrownUnitState target)=>healer==target?0:CrownBoardRules.Distance(healer,origin,target);
+        public static string Error(CrownBattleState state,CrownUnitState healer,CrownCell origin,CrownUnitState target,string attackId=null,bool skill=false)
+        {
+            if(healer==null || healer.Hp<=0 || healer.Owner<0 || !skill && !CrownBoardRules.UnitData(healer).Healer)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0220");
+            if(!skill && healer.Acted)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0221");
+            if(target==null)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0222");
+            if(target.Hp<=0)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0223");
+            if(!CrownTeamRules.SameTeam(state,healer.Owner,target.Owner))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0224");
+            if(!CrownBoardRules.UnitVisible(state,healer.Owner,target))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0225");
+            if(!CrownAttackRules.Select(CrownBoardRules.UnitData(healer),skill?new CrownAttackProfile(CrownBoardRules.UnitData(healer),attackId).MinRange:Distance(healer,origin,target),true,attackId,allowSkill:skill).HasValue)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0226");
+            if(target.Hp>=CrownBoardRules.UnitData(target).Hp && !(CrownSkillRules.HasActiveSkill(target) && target.Sp<CrownBoardRules.UnitData(target).SpMax && CrownTechnologyRules.HasCapability(state,healer,"HealingSp")))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0227");
+            return null;
+        }
+        public static CrownHealingPreview Preview(CrownUnitState healer,CrownCell origin,CrownUnitState target,string attackId=null)
+        {
+            var data=CrownBoardRules.UnitData(healer);int missing=Math.Max(0,CrownBoardRules.UnitData(target).Hp-target.Hp);
+            var attack=CrownAttackRules.Select(data,Distance(healer,origin,target),true,attackId);
+            if(!attack.HasValue)throw new InvalidOperationException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0228"));
+            var payload=CrownAttackData.Create(attack.Value,CrownBoardRules.UnitData(target));
+            try{return new CrownHealingPreview(Math.Min(missing,ReceivedHealing(target,payload.Minimum)),Math.Min(missing,ReceivedHealing(target,payload.Maximum)),target.Hp,Distance(healer,origin,target));}finally{payload.CollectToPool();}
+        }
+        public static float Expected(CrownUnitState healer,CrownUnitState target,string attackId=null)
+        {
+            var stats=CrownBoardRules.UnitData(healer);
+            if(attackId==null)foreach(var id in stats.AttackIds)if(BbxCommon.DataApi.GetData<CrownAttackCsvData>(id).IsHealing){attackId=id;break;}
+            if(attackId==null)return 0;
+            var payload=CrownAttackData.Create(new CrownAttackProfile(stats,attackId),CrownBoardRules.UnitData(target));
+            try
+            {
+                int missing=Math.Max(0,CrownBoardRules.UnitData(target).Hp-target.Hp),minimum=payload.Minimum,maximum=payload.Maximum;
+                if(missing<=minimum)return missing;
+                int upper=Math.Min(missing,maximum);double count=(long)upper-minimum+1;
+                return (float)(((minimum+(double)upper)*count*.5+((long)maximum-upper)*missing)/((long)maximum-minimum+1));
+            }
+            finally{payload.CollectToPool();}
+        }
+
+        public static string Resolve(CrownBattleState state,CrownUnitState healer,CrownUnitState target,string attackId=null,bool skill=false)
+        {
+            using var resources=CrownResourceRules.Batch(state);
+            string error=Error(state,healer,healer==null?default:healer.Cell,target,attackId,skill);if(error!=null)return error;
+            var data=CrownBoardRules.UnitData(healer);uint randomBefore=state.RandomState;
+            var attack=skill?new CrownAttackProfile(data,attackId):CrownAttackRules.Select(data,Distance(healer,healer.Cell,target),true,attackId).Value;
+            var payload=CrownAttackData.Acquire(state,healer,target,attack.Definition.Id);
+            int roll,actual;
+            try{actual=payload.Process(state,healer,target);roll=payload.LastRoll;}finally{payload.Release();}
+            if(!skill)healer.Acted=true;
+            int callbacks=CrownBuffRules.Dispatch(state,CrownCombatEventKind.HealCompleted,healer,target:target,healingRoll:roll,primaryHealing:actual,attackId:attack.Definition.Id);
+            UnityEngine.Debug.Log("[CrownFlow] heal player="+healer.Owner+" turn="+state.Armies[healer.Owner].Info.OwnTurn+" actor="+healer.Id+" target="+target.Id+
+                " distance="+CrownBoardRules.Distance(healer,healer.Cell,target)+" raw="+roll+" actual="+actual+" hp="+target.Hp+" callbacks="+callbacks+" rng="+randomBefore+"->"+state.RandomState);
+            return null;
+        }
+        public static string SplashPreview(CrownBattleState state,CrownUnitState healer)
+        {
+            var stats=CrownBoardRules.UnitData(healer);var technology=CrownTechnologyRules.Capability(state,healer.Owner,stats,"HealingSplash");
+            if(technology==null)return "";
+            int minimum=(int)Math.Round(stats.HealMin*technology.Value.EffectMultiplier,MidpointRounding.AwayFromZero);
+            int maximum=(int)Math.Round(stats.HealMax*technology.Value.EffectMultiplier,MidpointRounding.AwayFromZero);
+            return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0229")+technology.Value.EffectRange+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0230")+minimum+"～"+maximum+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0231")+(technology.Value.EffectMultiplier*100).ToString("0.#")+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0232");
+        }
+        // Secondary effects call this leaf; it never dispatches another HealCompleted event.
+        internal static int ApplySingle(CrownBattleState state,CrownUnitState healer,CrownUnitState target,int amount,double multiplier=1,string attackId=null,bool regeneration=false,CrownAttackData payload=null)
+        {
+            if(amount<0 || target==null || target.Hp<=0 || !CrownTeamRules.SameTeam(state,healer.Owner,target.Owner) ||
+                !CrownBoardRules.UnitVisible(state,healer.Owner,target))return 0;
+            int missing=Math.Max(0,CrownBoardRules.UnitData(target).Hp-target.Hp);if(missing==0)return 0;
+            if(!regeneration)amount=ReceivedHealing(target,amount);
+            int healed=Math.Min(amount,missing);target.Hp+=healed;target.Healed=true;
+            var stats=CrownBoardRules.UnitData(healer);
+            var attack=regeneration?(CrownAttackProfile?)null:CrownAttackRules.Select(stats,Distance(healer,healer.Cell,target),true,attackId);
+            if(!regeneration && !attack.HasValue && attackId!=null)attack=new CrownAttackProfile(stats,attackId);
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="治疗",AttackId=attack?.Definition.Id,Actor=healer.Id,Target=target.Id,Cell=target.Cell,HpLoss=-healed,HpAfter=target.Hp,ShieldAfter=target.Shield,
+                HasDamageRoll=!regeneration,DamageRoll=amount,DamageMinimum=regeneration?amount:ReceivedHealing(target,payload?.DamageMinimum??(int)Math.Round((attack?.Minimum??stats.HealMin)*multiplier,MidpointRounding.AwayFromZero)),DamageMaximum=regeneration?amount:ReceivedHealing(target,payload?.DamageMaximum??(int)Math.Round((attack?.Maximum??stats.HealMax)*multiplier,MidpointRounding.AwayFromZero))});
+            CrownResourceRules.Changed(state);
+            return healed;
+        }
+    }
+}

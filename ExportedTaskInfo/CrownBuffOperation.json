@@ -1,0 +1,19 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.CrownBuffOperation",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "ApplyReload",
+        "1"                : "Expire",
+        "2"                : "ActivateScheduled",
+        "3"                : "ExpireScheduled"
+    }
+}

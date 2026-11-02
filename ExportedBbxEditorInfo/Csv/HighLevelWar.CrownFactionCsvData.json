@@ -1,0 +1,176 @@
+
+{
+  "TypeName" : "CrownFactionCsvData",
+  "FullTypeName" : "HighLevelWar.CrownFactionCsvData",
+  "DataGroup"    : "Crown",
+  "DataLoadType" : "Override",
+  "TableNames"   : [
+    "CrownFactionCsvData"
+  ],
+  "Columns"      : [
+    {
+      "Name" : "Id",
+      "BindingMemberName" : "Id",
+      "DisplayName"       : "Id",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Enum",
+        "TypeName" : "HighLevelWar.CrownFaction",
+        "ElementType" : null,
+        "EnumValues"  : [
+          "Empire",
+          "Republic"
+        ],
+        "EnumNumericValues" : {
+          "Empire" : 0,
+          "Republic" : 1
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "DisplayName",
+      "BindingMemberName" : "DisplayName",
+      "DisplayName"       : "Display Name",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "EmblemKey",
+      "BindingMemberName" : "EmblemKey",
+      "DisplayName"       : "Emblem Key",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "HeaderFlagKey",
+      "BindingMemberName" : "HeaderFlagKey",
+      "DisplayName"       : "Header Flag Key",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "UnitIds",
+      "BindingMemberName" : "UnitIds",
+      "DisplayName"       : "Unit Ids",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Array",
+        "TypeName" : "System.String[]",
+        "ElementType" : {
+          "Kind" : "String",
+          "TypeName" : "System.String",
+          "ElementType" : null,
+          "EnumValues"  : [
+          ],
+          "EnumNumericValues" : {
+          }
+        },
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "HeadquartersIds",
+      "BindingMemberName" : "HeadquartersIds",
+      "DisplayName"       : "Headquarters Ids",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Array",
+        "TypeName" : "System.String[]",
+        "ElementType" : {
+          "Kind" : "String",
+          "TypeName" : "System.String",
+          "ElementType" : null,
+          "EnumValues"  : [
+          ],
+          "EnumNumericValues" : {
+          }
+        },
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    }
+  ]
+}

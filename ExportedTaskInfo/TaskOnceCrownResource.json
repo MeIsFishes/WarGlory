@@ -1,0 +1,42 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskExportInfo"
+    },
+    "TaskTypeName"     : "TaskOnceCrownResource",
+    "TaskFullTypeName" : "HighLevelWar.TaskOnceCrownResource",
+    "Comment"          : "\u89D2\u8272\u8D44\u6E90\u7BA1\u7406\uFF1A\u89C4\u5212\u53D1\u5C55\u76EE\u6807\u4E0E\u9884\u7B97\u3001\u63D0\u51FA\u7814\u53D1\u6216\u50A8\u84C4\uFF0C\u4E0D\u6267\u884C\u7ECF\u6D4E\u547D\u4EE4",
+    "Tags"             : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Action",
+        "1"                : "Once"
+    },
+    "FieldInfos"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            }
+        },
+        "0"                : {
+            "Default.TypeInfo" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            },
+            "FieldName"        : "Operation",
+            "TypeInfo"         : {
+                "Default.TypeInfo" : {
+                    "FullType" : "BbxCommon.Internal.TaskExportTypeInfo"
+                },
+                "TypeName"         : "HighLevelWar.ECrownResourceOperation",
+                "GenericType1"     : "null",
+                "GenericType2"     : "null"
+            },
+            "Comment"          : "null"
+        }
+    }
+}

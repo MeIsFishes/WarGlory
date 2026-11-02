@@ -1,0 +1,170 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Entry"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Entry",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Support",
+          "Guard",
+          "Flank",
+          "Advance"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Support",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonSupportSquad"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "SupportMission"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "SupportMission",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Mission"
+        },
+        "Mission": {
+          "Source": "Value",
+          "Value": "Medical"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Guard",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonGuardSquad"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "GuardMission"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "GuardMission",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Mission"
+        },
+        "Mission": {
+          "Source": "Value",
+          "Value": "Defend"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Flank",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonFlankSquad"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "FlankMission"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FlankMission",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Mission"
+        },
+        "Mission": {
+          "Source": "Value",
+          "Value": "RaidRanged"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Advance",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonAdvanceLineSquad"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

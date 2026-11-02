@@ -1,0 +1,200 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Eligibility"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Eligibility",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Front",
+          "GuardPolicy",
+          "NearObjective"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "Healthy",
+          "NotRetreat"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Healthy",
+      "Type": "HighLevelWar.TaskConditionCrownMilitaryTarget",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HealthAtLeastFraction"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 3
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NotRetreat",
+      "Type": "HighLevelWar.TaskConditionCrownMilitaryTarget",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Retreating"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Front",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonTargetFrontline"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "GuardPolicy",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Emergency",
+          "NotGuard"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Emergency",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [
+          "HasEmergency"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "HasEmergency",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HomeThreat"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NotGuard",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [
+          "GuardExcluded"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "GuardExcluded",
+      "Type": "HighLevelWar.TaskConditionCrownMilitaryTarget",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Guard"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NearObjective",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryTargetScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "ObjectiveDistance"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": -1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

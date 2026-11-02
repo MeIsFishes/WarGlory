@@ -1,0 +1,417 @@
+[
+  {
+    "path": "AutoDoc/media/art/combat-animation/FALCON-Hit-Expanded/prepare.py",
+    "sha256": "f6d26dc1ec5eeea86683527b9f4b7e6b862faf7e2e0bf4bcf39d4f798d06dcf4",
+    "bytes": 3048
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/FALCON-Move/prepare.py",
+    "sha256": "ffd279e09bc86d5b6ff24ef0ae7b6a6d3dc96e5cfb31f0907f2aed8e794f08ed",
+    "bytes": 2864
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-BOW-Hit-Expanded/prepare.py",
+    "sha256": "76da385ff8fc3247d7e47727708da4d83cf8a45700bc8f56fc60cac8e7facf75",
+    "bytes": 4389
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-BOW-Move/prepare.py",
+    "sha256": "04bc955439d8d0dc24084cc3e7aa568037811073d621ba66319f3903b524fb9f",
+    "bytes": 3416
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-CAT-Hit-Heavy/prepare-cat-hit.py",
+    "sha256": "619d70f8e2bfac11da77de0f16b1e4fdacdff3868ebcd9a185d8ee1a7f481f9a",
+    "bytes": 4247
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-CAT-Hit-Light/prepare-cat-hit.py",
+    "sha256": "945e74408dd7bb0c6a0f074cbc5c2260cb0fa08ff141a5f60d30b1dacba9dcc5",
+    "bytes": 4208
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-CAT-Move/prepare-cat.py",
+    "sha256": "88604e2060dce8c4c08fd7872f484db67d441a02abc4b2d6e99a93847b65d631",
+    "bytes": 3593
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-KNT-Hit-Expanded/prepare.py",
+    "sha256": "5b1427cd0ff9d839d3ea3792b75e4475403e75b6fab7a775c3c1f0e9c990ec2e",
+    "bytes": 3821
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-KNT-Move/prepare.py",
+    "sha256": "4049879724889236ebffa1a6c45c9fbe7a2d689906809ca828d17135beecf363",
+    "bytes": 3368
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-MAG-Hit-Expanded/prepare.py",
+    "sha256": "19b9406ee866dddcc5a86b5757b6d001a76b91713c92d237123a63ebbb8848d3",
+    "bytes": 3928
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-MAG-Move/apply-repair.py",
+    "sha256": "c37069635267e1d637b0f19853030e42dfdd388df8e167555737795a5a7d8662",
+    "bytes": 1931
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-MAG-Move/prepare.py",
+    "sha256": "07e3e4597a77f13176777ccf0e07c8848e4efb4f2b3578c351d430d9436a16af",
+    "bytes": 3440
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-MAG-Primary-Heavy/build-import.py",
+    "sha256": "bf3b1431ec7e02a333fda405a6ff633e2c88f7fc8748ee13cbcf5ab3873423ee",
+    "bytes": 3402
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-MAG-Primary-Heavy/prepare-body.py",
+    "sha256": "7a486e3e9c9e72d8e86ff368c8738b04ef8523c553dceaca07ac55c7e24f94b8",
+    "bytes": 3972
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-MIL-Hit-Expanded/prepare.py",
+    "sha256": "192ee28286082f1bb2744fdab3374aaf03d891db0157d561199d9e9c59bb2c89",
+    "bytes": 4587
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-MIL-Move/prepare.py",
+    "sha256": "66c24659ad56c0e25aff6e99980defc83d754a48c6fe2bb9e58e5de89e1c4858",
+    "bytes": 3583
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-PRI-Motion-Expanded/prepare.py",
+    "sha256": "6f52329621c25d70ec7edb407a7214d92fdbbf5e638eed03ad1135415792c062",
+    "bytes": 3884
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-SCT-Death-2-Layers/assemble-weapon.py",
+    "sha256": "1bf33fcdfd26ef791d851a7793d735d3acb71491dbd44422f47cc34695cf9380",
+    "bytes": 2736
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-SCT-Death-2-Layers/review-transitions.py",
+    "sha256": "0cee32165fb5453e85c5902d327e498d072226106621bd3094ddd5a56d156616",
+    "bytes": 1910
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-SCT-Hit-Expanded/prepare.py",
+    "sha256": "e54fd60d2a9111fb1e1fc7f65fc56cea40df93c1d898c3ce7a6c43d7798a921a",
+    "bytes": 3820
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-SCT-Move/prepare.py",
+    "sha256": "0100acba6686594ec49c50b6225d82c910c775a91b2ea8e40ceb0dfac13540f6",
+    "bytes": 3253
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-SWD-Hit-Expanded/prepare.py",
+    "sha256": "dda300fecbb08e57900b526fdcc335c708e48429b36be1d53a7cbdb601470cc5",
+    "bytes": 3922
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-SWD-Idle/prepare.py",
+    "sha256": "1eac96ff651ebd9bc3ed1b5491419029f400540cabea5263d1f05bb416733c86",
+    "bytes": 3307
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-SWD-Move/prepare.py",
+    "sha256": "d18008ff74ac05e18d6d11c70800addbd59b700d47b3a1aeaf770a81cd73e674",
+    "bytes": 3451
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-SWD-Primary-Heavy/prepare.py",
+    "sha256": "6dd994663749a2896e811ed19b9d2e5f8a0948b30ad9b3bfeb8787e2616e7abb",
+    "bytes": 5869
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-WYV-Hit-Heavy/prepare-hit.py",
+    "sha256": "4114d0d938f9bceb757f9ccbe7a0f17828911d33b6710766f8b8f2c2d93cd764",
+    "bytes": 6527
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-WYV-Hit-Light/prepare-hit.py",
+    "sha256": "4114d0d938f9bceb757f9ccbe7a0f17828911d33b6710766f8b8f2c2d93cd764",
+    "bytes": 6527
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/IMP-WYV-Move/prepare-move.py",
+    "sha256": "0e948761fd0fc021218868ddfc903fa904f5169a09cdaeabce3ebdec727e4747",
+    "bytes": 5065
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-BAL-Hit-Heavy/prepare-bal-hit.py",
+    "sha256": "7916d5331d9ef6c8ebb521bc93491667a36ae11f56d312933fb234d7079992c3",
+    "bytes": 5037
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-BAL-Hit-Light/prepare-bal-hit.py",
+    "sha256": "796e287f159597dc1675cba9b584fffef93c5a96b7ba9ab26dad9238366adbfc",
+    "bytes": 4846
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-BAL-Move/prepare-bal.py",
+    "sha256": "0d96b90454b479f4dfea7ff13df72041357b2919f2685fb8a6c2a35bedf88b1b",
+    "bytes": 3474
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-CAV-Death-1/prepare.py",
+    "sha256": "e56c3878ebc71c6cfa5dae6534de274a628b655bd06fd8836b9187ba62b114b9",
+    "bytes": 3289
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-CAV-Death-2/prepare.py",
+    "sha256": "f7414f52db041543a414a92ba0254a18ee638922ccc24464b442d2f23833a30a",
+    "bytes": 2611
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-CAV-Death-3/prepare.py",
+    "sha256": "dc58fad7dcab0181e6f441aa8d7604a724ee809bebd6b94a540c11aa399f177f",
+    "bytes": 3388
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-CAV-Hit-Expanded/prepare.py",
+    "sha256": "1a7a454bb95bd0419e85b1a899addb2a02a77759dac8c9772795facee0257488",
+    "bytes": 3747
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-CAV-Light-Idle/prepare-idle.py",
+    "sha256": "653982d6d3b5cae10e0d07933d16425ab0759501fbd03b66c9d4272c4fb256ad",
+    "bytes": 2989
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-CAV-Move/prepare.py",
+    "sha256": "30c63afbc935ad6c00451ed24a395a682b18b33668e143b84cad2fb207217028",
+    "bytes": 3281
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-CAV-Primary-Heavy/prepare.py",
+    "sha256": "e042a7348f4d0a893164d7bc21a4c12002be56d25b9552925bcae4a8666ae45b",
+    "bytes": 3200
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-CAV-Primary-Light/prepare.py",
+    "sha256": "d367b3d30ae4bb3bf94892e97ae1f3a073730196d7a65a1738e9581b7acf932d",
+    "bytes": 2979
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-HAL-Heavy-Redo/prepare.py",
+    "sha256": "7d733539f4056eace46f8a052aa66dd0388ba7b1aaa175f3bf9bbbd902eeb465",
+    "bytes": 7091
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-HAL-Heavy-Redo/preview.py",
+    "sha256": "e3c14e3c5a111b56f8cc88ba636f74638d7c89e3008b4e55e00b6c67a5b4e17f",
+    "bytes": 1949
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-HAL-Hit-Expanded/prepare.py",
+    "sha256": "5d3400a8fbc9b685e45361af363738b673401ab71d8a39aff82ea3a952e746d6",
+    "bytes": 4729
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-HAL-Move/prepare.py",
+    "sha256": "0bb8e8c1c0ef389c06d42565da3c947f42319197d66a0190107002ce7cb05a8d",
+    "bytes": 3722
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-HAM-Hit-Expanded/prepare.py",
+    "sha256": "6c3e264100886196f26e13026c523b05ab312c11dcd1e65474a8519646215fb8",
+    "bytes": 4261
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-HAM-Idle/prepare.py",
+    "sha256": "bafbcce8b92ac74ec3ea3bd7356073232d276b969e3e021969316132c83f30e7",
+    "bytes": 3458
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-HAM-Move/prepare.py",
+    "sha256": "807d92038136834e57bfb25fe255349799c5dfcc070edd472c0e9f70bf5e4960",
+    "bytes": 3771
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-PEG-Hit-Heavy/prepare.py",
+    "sha256": "d9a7fde27ccbdde58f065b936f0e609511f57f3c4550449ae06937d0498a24d3",
+    "bytes": 5363
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-PEG-Hit-Light/prepare.py",
+    "sha256": "d9a7fde27ccbdde58f065b936f0e609511f57f3c4550449ae06937d0498a24d3",
+    "bytes": 5363
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-PEG-Move/prepare.py",
+    "sha256": "d056b7fec5f46aa97e3476dcc468e0fad71eb9e9da38a53544712f065679f7ee",
+    "bytes": 4631
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-PMIL-Hit-Expanded/prepare.py",
+    "sha256": "8e8b9039c90c3c6fbec4d4ff9b405990ae1e45c11e51601828509340f9dd3ab9",
+    "bytes": 4209
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-PMIL-Move/prepare.py",
+    "sha256": "e5c4fbc25eb2e08b35c935afc74c02b2a608d2189496dbe5ef2ee275f049ba3e",
+    "bytes": 3305
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-SMIL-Hit-Expanded/prepare.py",
+    "sha256": "832927ef7b7daa1e7f5a0f4efbd42b847af69c66aa8e4dc573bc9f28b494c28b",
+    "bytes": 4059
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-SMIL-Idle/prepare.py",
+    "sha256": "5e16131bf56b469ab71f3f3167283d55b72b36422efa5e108565e8d554092749",
+    "bytes": 3131
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-SMIL-Move/prepare.py",
+    "sha256": "f012c10952a192f57abcd903c48dd7a6a3532f4435ff22abea7467ee18e20f5d",
+    "bytes": 3439
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-XMIL-Hit-Expanded/prepare.py",
+    "sha256": "cb9a708b0c3cfa5df849f0962e596466dda613f56391ffe5a69bdfb0f7f1ece6",
+    "bytes": 4272
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-XMIL-Move/apply-frame07.py",
+    "sha256": "12ac03f2a723468a10afc0daa963bef44b71493b7b8ca6ea3dd6e5451f0820be",
+    "bytes": 1606
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-XMIL-Move/prepare.py",
+    "sha256": "c2d9ed2ed4a9130d0d845e509d637236dd27e60a8693e1e774c53c3733323e0d",
+    "bytes": 3820
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-XMIL-TowerShield-Hit-Expanded/prepare.py",
+    "sha256": "d4a23cb8e06bedf7022c0fb152f52709d3d7bfc72f06104dfc4cf62f3d25bab5",
+    "bytes": 4750
+  },
+  {
+    "path": "AutoDoc/media/art/combat-animation/REP-XMIL-TowerShield-Move/prepare.py",
+    "sha256": "a61d43099bf3016d5737dfe7ce2aa5e7ae123509deb20afaa696a28951784281",
+    "bytes": 3000
+  },
+  {
+    "path": "AutoDoc/media/art/empire-longbow-guard/build-proportions-manifest.py",
+    "sha256": "fb369b98e7005f95769c4cebb2a4ada84bfbbd6708eac1725f5cfec034927671",
+    "bytes": 6921
+  },
+  {
+    "path": "AutoDoc/media/art/flying-units/FALCON/analyze.py",
+    "sha256": "75db9590b217612ac7fc116e5f111ccbbef18aa6cd0171ddb48909f6c342c2dd",
+    "bytes": 1852
+  },
+  {
+    "path": "AutoDoc/media/art/flying-units/IMP-WYV/analyze_sources.py",
+    "sha256": "9c6c69af01cf175a727694b0043b6884f3a5fc89341159cb6c42f0f39ac35c62",
+    "bytes": 2114
+  },
+  {
+    "path": "AutoDoc/media/art/flying-units/REP-PEG/analyze_sources.py",
+    "sha256": "c8bd4710cbfc17ffd9caf45dc6b84124f9bfc3d9c74ab89a6505d0dfa14e702c",
+    "bytes": 1499
+  },
+  {
+    "path": "AutoDoc/media/art/flying-units/FALCON/style-v2/analyze.py",
+    "sha256": "75db9590b217612ac7fc116e5f111ccbbef18aa6cd0171ddb48909f6c342c2dd",
+    "bytes": 1852
+  },
+  {
+    "path": "AutoDoc/media/art/flying-units/FALCON/style-v2/build_manifest.py",
+    "sha256": "60b99f4343021591fcdfe347b6f1b2024b5adc1c51ea9857b0c227c764ac26e9",
+    "bytes": 2739
+  },
+  {
+    "path": "AutoDoc/media/art/flying-units/IMP-WYV/style-v2/analyze_sources.py",
+    "sha256": "a0a59429d91755985b94fd8d267f0954e98e9fcd19b62397a0f2c330d131cd37",
+    "bytes": 2195
+  },
+  {
+    "path": "AutoDoc/media/art/flying-units/IMP-WYV/style-v2/build_manifest.py",
+    "sha256": "f43778b50e115450a69df056930b195cbe8db42c378c1a4377d830e33cd95322",
+    "bytes": 2467
+  },
+  {
+    "path": "AutoDoc/media/art/flying-units/REP-PEG/style-v2/analyze_sources.py",
+    "sha256": "98e787cdd3c318e60ccefeb123fd7d9d3a9744500ef245bcfc8201936e60f42a",
+    "bytes": 2036
+  },
+  {
+    "path": "AutoDoc/media/art/flying-units/REP-PEG/style-v2/build_manifest.py",
+    "sha256": "667c87e644b00fd825eb9acc069a5888672a203beedf1948df581e0bfa8daa70",
+    "bytes": 2018
+  },
+  {
+    "path": "AutoDoc/media/art/multi-attacks/Casters/analyze.py",
+    "sha256": "75b7024f4fd27193087abef61be12ac8cc62efbd1135b34e51c3f1ecc84afa9e",
+    "bytes": 289
+  },
+  {
+    "path": "AutoDoc/media/art/multi-attacks/Casters/build_metadata.py",
+    "sha256": "f6c9ea0ee688db9cfff3e1ee255fedc8a11e6ba0152182c3beb567585aab38ff",
+    "bytes": 1705
+  },
+  {
+    "path": "AutoDoc/media/art/multi-attacks/Daggers/analyze_sources.py",
+    "sha256": "cdbffb3267c6436f9ec158df866deee5fd07ac7075ced0084a355ea724c5cb83",
+    "bytes": 3039
+  },
+  {
+    "path": "AutoDoc/media/art/republic-pistol-cavalry/build-manifest.py",
+    "sha256": "027b48ea3f184ea567b0566cc1d3bba1d5e6830e892fc4fefd3e0dd338680ef2",
+    "bytes": 10015
+  },
+  {
+    "path": "AutoDoc/media/art/unit-attacks/build_preview.py",
+    "sha256": "5b19222136244385884eadacb8c594175e825d0ef3c30cf3754a3fa4970bf5d8",
+    "bytes": 4453
+  },
+  {
+    "path": "AutoDoc/media/art/unit-attacks/inspect_mounted_atlases.py",
+    "sha256": "bfd55f6b626f45278a64965f392dbdeb2bb4916d4680ce2dee5af62b4577a60b",
+    "bytes": 3015
+  },
+  {
+    "path": "AutoDoc/media/art/unit-attacks/inspect_republic_attacks.py",
+    "sha256": "5f4362ce52ff4e156c6d97326414d24fd5c5722c739640bac6e04a8edf2c7259",
+    "bytes": 2961
+  },
+  {
+    "path": "AutoDoc/media/art/unit-attacks/IMP-MIL/inspect_attack_atlases.py",
+    "sha256": "1837605a4975fe36fc024a02537b8f10e50523b536912ea3d7b0ab8bd2f6c379",
+    "bytes": 2950
+  },
+  {
+    "path": "AutoDoc/media/art/unit-attacks/IMP-PRI/inspect_priest_atlases.py",
+    "sha256": "f9563fcfc0712dbe805abfebacc6019ff782e33d48e670329aa586e2991db006",
+    "bytes": 3055
+  },
+  {
+    "path": "AutoDoc/media/art/unit-reactions/build_preview.py",
+    "sha256": "5e4fa078aa882fe333677ecf8a28131c8476182444b861b057e2966c1235c542",
+    "bytes": 5468
+  },
+  {
+    "path": "AutoDoc/media/art/unit-reactions/finalize_republic_review.py",
+    "sha256": "47e322c9182738d1748747494920dd1ae1dcb2464ceff6ae1e4bc6faec4922bc",
+    "bytes": 4444
+  },
+  {
+    "path": "AutoDoc/media/art/unit-reactions/inspect_empire_atlases.py",
+    "sha256": "f099a704b0a7a6e7a7fc2ee0b5ac1eb40ca99741741ac014b39e9b55935a1ba9",
+    "bytes": 2971
+  },
+  {
+    "path": "AutoDoc/media/art/unit-reactions/inspect_mounted_atlases.py",
+    "sha256": "5e541c8b6f91c272bf911d2a93acfe1ef88bb40e8d8636fdbe9f376f4ebe2798",
+    "bytes": 3037
+  },
+  {
+    "path": "AutoDoc/media/art/unit-reactions/inspect_republic_atlases.py",
+    "sha256": "9bc54581ec0b1aee1fbdced62953f513f39e80e8dc927f43bf65fe24a121eecf",
+    "bytes": 2994
+  }
+]

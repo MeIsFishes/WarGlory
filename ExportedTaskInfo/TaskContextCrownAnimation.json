@@ -1,0 +1,15 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskContextExportInfo"
+    },
+    "TaskContextTypeName" : "TaskContextCrownAnimation",
+    "FieldInfos"          : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            }
+        }
+    }
+}

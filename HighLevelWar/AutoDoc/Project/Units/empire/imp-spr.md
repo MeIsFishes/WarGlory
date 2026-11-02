@@ -1,0 +1,81 @@
+# 长矛兵
+
+## 1. 基本信息与一句话描述
+
+配置ID：`Empire_Spearman`。阵营：帝国。
+
+一句话描述：帝国征召各地壮丁，以长矛和盾牌训练成军。他们能凭借护甲稳住前线，掩护后方的弓手。
+
+名称键：`CROWN_UNIT_IMP_SPR_DISPLAYNAME`；描述键：`CROWN_UNIT_IMP_SPR_DESCRIPTION`。
+
+## 2. 单位定位
+
+盾甲前排和反骑骨干，为弓手争取射击空间；移动方式为步行，依赖队列推进。
+
+## 3. 外观与武装
+
+暗砖红制服与披肩、暖象牙白滚边和冠纹、深灰钢盔与上臂袖层、棕色皮革；棕色长筒皮手套连续包覆前臂、手腕和手掌，前臂没有额外钢制护板。一手冠纹盾护胸，一手平持长矛。攻击完整帧以待机为体型、配色和材质基准；上挑采用正常臂长，通过转肩、侧身和伸肘将直矛向前上方挑出。
+
+### 模型选择
+
+| 模型ID | VisualId / 移动外观 | 条件 / 优先级 | 预览资源 |
+| --- | --- | --- | --- |
+| `Empire_Spearman` | `Empire_Spearman` | 默认；Priority=0 | [Crown_IMP_SPR_Preview](../../../../Assets/Resources/Crown/Art/Units/Previews/Crown_IMP_SPR_Preview.png) |
+
+## 4. 攻击与特殊行为
+
+| 攻击 | 用途 | 请求动作组 | 限制与差异 |
+| --- | --- | --- | --- |
+| 主攻击 `Empire_Spearman_PrimaryAttack` | 近战 / 物理 | `Primary` | 对骑兵或飞行单位有攻击加成；目标同时属于两类时，同组加成只计算一次。 |
+
+## 5. 天生技能
+
+无。当前配置未声明此类技能。
+
+## 6. 可获得技能
+
+| 技能 | 类型 | 当前效果 | 来源与触发 |
+| --- | --- | --- | --- |
+| 倒刺 `technology-empire-barbs` | 被动 | 长柄单位的近战物理攻击增加对大型生物和飞行目标的伤害。 | 科技「倒刺」`empire-barbs`研究完成，单位满足筛选条件；获得后自动挂载，不可点击选中 |
+
+此处列出授予独立技能ID的已实现途径；直接属性科技、英雄升级附加参数和武器自带的装填限制不另虚构为技能。科技来源还受拥有者阵营与研究合法性约束。
+
+## 7. 动画清单
+
+本外观以`Crown_IMP_SPR_Idle_Flat_01`为体型、装备与长矛基准。
+
+| 用途 | 实际动画ID | 条件Task及播放 |
+| --- | --- | --- |
+| 双待机 | `Empire_Spearman_Idle` | `CrownAnimationNotMoving`；双姿态交替 |
+| 移动 | `Empire_Spearman_Movement` | `CrownAnimationMoving`；独立双帧按移动表现时间循环 |
+| 前刺 | `Empire_Spearman_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单帧 |
+| 向前上挑 | `Empire_Spearman_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单帧 |
+| 轻受击 | `Empire_Spearman_HitReaction_Light` | `CrownAnimationLightHit`；单帧 |
+| 重受击与致死 | `Empire_Spearman_HitReaction_Heavy` | `CrownAnimationHeavyHit`；致死复用并渐隐 |
+
+两种攻击姿态是同组候选，不按伤害轻重区分。[全姿态双向预览](../../../media/art/spear-upswing/empire-spearman-all-poses.png)为生产Controller固定镜头的Edit Mode运行帧采样，非游戏截图；上排向右、下排向左，依次为待机A、待机B、前刺、上挑、轻受击、重受击。
+
+## 8. 动画剧本
+
+双待机保持一手握矛、一手持冠纹盾；移动使用低迈步双帧，左右腿交换前后与支撑，双脚贴近地面；每0.6秒交替移动双帧。近战接触采用前刺或上挑的完整姿态，前探位移和向外扩散虚影由已有表现配置驱动，接触时播放原声音，结束恢复待机，无投射物。
+
+上挑采用全新完整绘制的单帧：躯干侧转、肩部前送，持矛臂以正常上臂与前臂比例自然前伸，把直矛挑向前上方；棕色长筒皮手套包覆前臂至握拳，另一手弯臂握冠纹盾后把手。矛后段沿近侧抬臂下方经过，矛尾从腋下外侧向后露出，上臂位于后杆上方；杆身不横压上臂或穿入躯干。矛尾、唯一握点和完整矛头保持刚性直线，武器沿待机尺度，淡蓝白风痕沿上挑路径收束。见[待机与上挑双向对照](../../../media/art/spear-upswing/empire-spearman-idle-upswing.png)。
+
+轻重受击沿各自完整帧及原位移、虚影和声音配置；致死复用重受击并渐隐。虚影和程序位移未烘焙到主体图中。
+
+## 9. 配置与资源索引
+
+| 内容 | 当前来源 |
+| --- | --- |
+| 单位 / 攻击 / 模型 | Assets/Resources/Crown/Data/ 下 CrownUnitCsvData.csv、CrownAttackCsvData.csv、CrownUnitModelCsvData.csv；ID为 Empire_Spearman、Empire_Spearman_PrimaryAttack、Empire_Spearman |
+| 布局 | Assets/Resources/Crown/Data/CrownPresentationData.asset；Empire_Spearman |
+| 复用帧 | Crown_IMP_SPR_Idle_Flat_01、Crown_IMP_SPR_Hit_Light_Flat_03、Crown_IMP_SPR_Hit_Heavy_Flat_03 |
+| 补绘帧 | Crown_IMP_SPR_Six_Breath（第二待机，保留历史键名）、Crown_IMP_SPR_Six_AttackA、Crown_IMP_SPR_Six_AttackB |
+| 完整原图 / 提示词 | ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-SPR-Six/；ArtSources/Animations/SpearmanSixFrames/ |
+| 运行帧 | Assets/Resources/Crown/Art/Units/FlatFrames/IMP-SPR-Six/ 与 IMP-SPR/ 三张复用帧；精度映射见 ArtSources/Animations/manifest.json |
+| 技能及科技 | CrownSkillCsvData.csv、CrownTechnologyCsvData.csv 中第6章实际ID |
+| 帧浏览工具 | Crown/单位帧预览；中文名/ID查询、模型/动作选择、统一取景及镜像；按动作类型筛选自身姿态，不展示公共逃马散件 |
+
+当前完整姿态与配准参考见第7、8章的固定镜头双向预览；这些图片来自Edit Mode，非正式游戏截图。
+
+移动原图与运行图分别位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Spearman/Movement/`及`Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Spearman/Movement/`，与同外观其他动作共用模型布局和运行精度流程。

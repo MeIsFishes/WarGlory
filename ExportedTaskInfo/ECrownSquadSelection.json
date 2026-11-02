@@ -1,0 +1,22 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownSquadSelection",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Invalid",
+        "1"                : "BeginBudget",
+        "2"                : "TryExisting",
+        "3"                : "BeginCandidates",
+        "4"                : "ConsiderTemplate",
+        "5"                : "CommitBest",
+        "6"                : "Finish"
+    }
+}

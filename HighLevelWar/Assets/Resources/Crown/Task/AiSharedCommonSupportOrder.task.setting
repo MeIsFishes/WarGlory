@@ -1,0 +1,351 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Choose"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Choose",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "ExistingEmergency",
+          "ExistingObjective",
+          "ExistingSelf",
+          "OtherEmergency",
+          "OtherObjective",
+          "OtherSelf",
+          "Hold"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ExistingEmergencyAvailable",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HomeThreat"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ExistingEmergency",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Support"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Cautious"
+        },
+        "CandidateTask": {
+          "Source": "Value",
+          "Value": "AiSharedCommonExistingSupportTarget"
+        },
+        "ReferenceSource": {
+          "Source": "Value",
+          "Value": "Emergency"
+        },
+        "SupportDistance": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "HealerSupportDistance": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "ExistingEmergencyAvailable"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ExistingObjectiveAvailable",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ObjectiveExists"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ExistingObjective",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Support"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Cautious"
+        },
+        "CandidateTask": {
+          "Source": "Value",
+          "Value": "AiSharedCommonExistingSupportTarget"
+        },
+        "ReferenceSource": {
+          "Source": "Value",
+          "Value": "Objective"
+        },
+        "SupportDistance": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "HealerSupportDistance": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "ExistingObjectiveAvailable"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ExistingSelf",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Support"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Cautious"
+        },
+        "CandidateTask": {
+          "Source": "Value",
+          "Value": "AiSharedCommonExistingSupportTarget"
+        },
+        "ReferenceSource": {
+          "Source": "Value",
+          "Value": "Self"
+        },
+        "SupportDistance": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "HealerSupportDistance": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "OtherEmergencyAvailable",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HomeThreat"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "OtherEmergency",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Support"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Cautious"
+        },
+        "CandidateTask": {
+          "Source": "Value",
+          "Value": "AiSharedCommonSupportTarget"
+        },
+        "ReferenceSource": {
+          "Source": "Value",
+          "Value": "Emergency"
+        },
+        "SupportDistance": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "HealerSupportDistance": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "OtherEmergencyAvailable"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "OtherObjectiveAvailable",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ObjectiveExists"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "OtherObjective",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Support"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Cautious"
+        },
+        "CandidateTask": {
+          "Source": "Value",
+          "Value": "AiSharedCommonSupportTarget"
+        },
+        "ReferenceSource": {
+          "Source": "Value",
+          "Value": "Objective"
+        },
+        "SupportDistance": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "HealerSupportDistance": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "OtherObjectiveAvailable"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "OtherSelf",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Support"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Cautious"
+        },
+        "CandidateTask": {
+          "Source": "Value",
+          "Value": "AiSharedCommonSupportTarget"
+        },
+        "ReferenceSource": {
+          "Source": "Value",
+          "Value": "Self"
+        },
+        "SupportDistance": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "HealerSupportDistance": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Hold",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Fallback"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Cautious"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

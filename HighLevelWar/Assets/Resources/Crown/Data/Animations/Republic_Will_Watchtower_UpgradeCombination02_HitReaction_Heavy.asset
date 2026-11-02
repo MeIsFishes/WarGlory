@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Republic_Will_Watchtower_UpgradeCombination02_HitReaction_Heavy
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Republic_Will_Watchtower_UpgradeCombination02_HitReaction_Heavy
+  Script: "\u5355\u5E27\u91CD\u53D7\u51FB\uFF1B\u975E\u81F4\u6B7B\u53CD\u5E94\u663E\u793A\u540C\u5E27\u6536\u62E2\u865A\u5F71\uFF0C\u81F4\u6B7B\u76F4\u63A5\u590D\u7528\u672C\u59FF\u6001\u3001\u65F6\u957F\u53CA\u58F0\u97F3\u5E76\u6E10\u9690\uFF0C\u7ED3\u675F\u540E\u6CBF\u539F\u6D41\u7A0B\u6E05\u7406\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_REP_WILL_TOWER_T02_Hit_Heavy_Flat_04
+      Offset: {x: 0, y: 19.135963}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.8369565
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Hit_Heavy;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Republic_Will_Watchtower_UpgradeCombination02_HitReaction
+  VisualId: Republic_Will_Watchtower_UpgradeCombination02
+  ConditionTask: CrownAnimationHeavyHit
+  Kind: 1
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 0
+    ProjectileSize: 0
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationHitPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1.2;Echo.ToScale,float,1;Echo.FromAlpha,float,0;Echo.ToAlpha,float,1;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

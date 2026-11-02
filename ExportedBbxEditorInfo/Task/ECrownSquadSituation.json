@@ -1,0 +1,26 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownSquadSituation",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Mission",
+        "1"                : "Order",
+        "2"                : "UnderThreat",
+        "3"                : "HealthBelowPercent",
+        "4"                : "HasFrontline",
+        "5"                : "ScreenSlotsBelow",
+        "6"                : "ArmyPosture",
+        "7"                : "ReplenishmentClosed",
+        "8"                : "HasMemberRole",
+        "9"                : "AssignedObjectiveSecured",
+        "10"               : "AssignedObjectiveOwned"
+    }
+}

@@ -1,0 +1,42 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownBuff",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Effect"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Effect",
+      "Type": "HighLevelWar.TaskOnceCrownDamageCritical",
+      "Fields": {
+        "Probability": {
+          "Source": "Blackboard",
+          "Value": "Probability"
+        },
+        "Multiplier": {
+          "Source": "Blackboard",
+          "Value": "Multiplier"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

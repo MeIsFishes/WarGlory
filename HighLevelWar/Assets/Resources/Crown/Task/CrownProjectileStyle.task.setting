@@ -1,0 +1,169 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownAnimationEvent",
+    "Root": "Root",
+    "Nodes": [
+        {
+            "Name": "Root",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "Select"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "Select",
+            "Type": "BbxCommon.TaskNodeSelector",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "Strong",
+                    "Default"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "Strong",
+            "Type": "HighLevelWar.TaskOnceCrownProjectileStyle",
+            "Fields": {
+                "SpriteKey": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Strong.SpriteKey"
+                },
+                "Speed": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Strong.Speed"
+                },
+                "Size": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Strong.Size"
+                },
+                "ArcHeight": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Strong.ArcHeight"
+                },
+                "Gravity": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Strong.Gravity"
+                },
+                "FlightTimeScaleMin": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Strong.FlightTimeScaleMin"
+                },
+                "FlightTimeScaleMax": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Strong.FlightTimeScaleMax"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [
+                    "HasRoll",
+                    "AboveMidpoint"
+                ],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "HasRoll",
+            "Type": "BbxCommon.TaskConditionCompare",
+            "Fields": {
+                "LeftValue": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.HasDamageRoll"
+                },
+                "CompareType": {
+                    "Source": "Value",
+                    "Value": "Equal"
+                },
+                "RightValue": {
+                    "Source": "Value",
+                    "Value": 1
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "AboveMidpoint",
+            "Type": "BbxCommon.TaskConditionCompare",
+            "Fields": {
+                "LeftValue": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.DamageRoll"
+                },
+                "CompareType": {
+                    "Source": "Value",
+                    "Value": "Greater"
+                },
+                "RightValue": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.DamageMidpoint"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "Default",
+            "Type": "HighLevelWar.TaskOnceCrownProjectileStyle",
+            "Fields": {
+                "SpriteKey": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Normal.SpriteKey"
+                },
+                "Speed": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Normal.Speed"
+                },
+                "Size": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Normal.Size"
+                },
+                "ArcHeight": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Normal.ArcHeight"
+                },
+                "Gravity": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Normal.Gravity"
+                },
+                "FlightTimeScaleMin": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Normal.FlightTimeScaleMin"
+                },
+                "FlightTimeScaleMax": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Projectile.Normal.FlightTimeScaleMax"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

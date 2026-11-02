@@ -1,0 +1,46 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Village_0"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_0",
+      "Type": "HighLevelWar.TaskOnceCrownSquadOrder",
+      "Fields": {
+        "Order": {
+          "Source": "Value",
+          "Value": "Advance"
+        },
+        "Point": {
+          "Source": "Value",
+          "Value": "NearbyNeutralVillage"
+        },
+        "Range": {
+          "Source": "Blackboard",
+          "Value": "Personality.AssemblyNeutralRange"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

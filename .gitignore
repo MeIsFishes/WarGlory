@@ -1,0 +1,36 @@
+# BbxDeployer machine-local project list
+/Tools/BbxDeployer/BbxDeployer.projects.json
+/Tools/BbxDeployer/BbxDeployer.projects.json.*.tmp
+
+# Unity-generated project data
+/HighLevelWar/[Ll]ibrary/
+/HighLevelWar/[Tt]emp/
+/HighLevelWar/[Oo]bj/
+/HighLevelWar/[Ll]ogs/
+/HighLevelWar/[Uu]serSettings/
+/HighLevelWar/[Bb]uild/
+/HighLevelWar/[Bb]uilds/
+/HighLevelWar/[Mm]emoryCaptures/
+/HighLevelWar/tmp/
+
+# Codex task scratch files and generated verification artifacts
+**/AutoDoc/Temp/
+
+# Language and tool caches
+**/__pycache__/
+*.py[cod]
+*.tmp
+*.tmp.*
+
+# IDE-generated files
+/HighLevelWar/.vs/
+/HighLevelWar/.vscode/
+/HighLevelWar/*.csproj
+/HighLevelWar/*.sln
+/HighLevelWar/*.user
+/HighLevelWar/*.suo
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini

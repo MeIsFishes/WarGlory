@@ -1,0 +1,19 @@
+{
+ "deleted_files": 13401,
+ "deleted_bytes": 5684366721,
+ "free_after": 5711699968,
+ "changed_preserved": [],
+ "kept_files": 522,
+ "all_kept_exist": true,
+ "manual_meta_mutations": 0,
+ "unity_asset_database_unavailable": true,
+ "free_before": 0,
+ "measured_library_bytes": 78901869094,
+ "library_modified_last_two_hours_bytes": 15669637337,
+ "active_unity_process_id": 41772,
+ "library_deleted": false,
+ "raw_deletion_scope": "Only SHA-verified files created by our preceding RecoveredTemp migration, no external references after transitive protection",
+ "final_free_bytes": 5710598144,
+ "kept_paths_present": true,
+ "deleted_paths_absent": true
+}

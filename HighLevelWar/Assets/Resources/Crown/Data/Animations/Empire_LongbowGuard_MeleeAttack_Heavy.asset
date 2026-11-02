@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Empire_LongbowGuard_MeleeAttack_Heavy
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_LongbowGuard_MeleeAttack_Heavy
+  Script: "\u53CD\u624B\u63E1\u77ED\u5200\u7531\u4E0B\u5411\u4E0A\u6311\u51FB\uFF0C\u5200\u5203\u4ECE\u5C0F\u6307\u4FA7\u4F38\u51FA\uFF0C\u7A7A\u624B\u6536\u62F3\u5728\u808B\u4FA7\uFF0C\u80CC\u5F13\u8D34\u80CC\u56FA\u5B9A\uFF1B\u98CE\u75D5\u81EA\u4F4E\u5904\u5F2F\u8D77\u5E76\u7EC8\u6B62\u4E8E\u5200\u5C16\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_IMP_LBG_Pose_MeleeAttack_Heavy
+      Offset: {x: 0.20331195, y: -0.7536717}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.99324477
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice;Audio.Volume,float,0.6
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Empire_LongbowGuard_MeleeAttack
+  VisualId: Empire_LongbowGuard
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 4.2
+    ProjectileSize: 36
+    ArcHeight: 0.12
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

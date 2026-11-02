@@ -1,0 +1,24 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownTechnologyEffect",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Invalid",
+        "1"                : "RewardDeaths",
+        "2"                : "ApplySpawnMovement",
+        "3"                : "InstantReload",
+        "4"                : "HealingSplash",
+        "5"                : "ApplyArmorShred",
+        "6"                : "ExpireArmorShred",
+        "7"                : "ConsumeSpawnMovement",
+        "8"                : "RestoreSp"
+    }
+}

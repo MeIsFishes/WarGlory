@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GoblinHighPriest_Cast_Chaos
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GoblinHighPriest_Cast_Chaos
+  Script: "\u6B63\u5F0F\u5355\u5E27\u65BD\u6CD5\u59FF\u6001\uFF0C\u72EC\u7ACB\u6295\u5C04\u7269\u53CA\u540E\u7EED\u6548\u679C\u6CBF\u5DF2\u63D0\u4EA4\u65F6\u5E8F\u6267\u884C\uFF1B\u4F4D\u79FB\u4E0E\u865A\u5F71\u4EC5\u7531\u8868\u73B0Task\u914D\u7F6E\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_HPR_Cast_Chaos_05
+      Offset: {x: 0, y: 2.983}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1117573
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactGlass_light_000;Audio.Volume,float,0.6
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GoblinHighPriest_Chaos
+  VisualId: Goblin_GoblinHighPriest
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 7
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 0
+    ProjectileSize: 0
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,false;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

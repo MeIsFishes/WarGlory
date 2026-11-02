@@ -1,0 +1,264 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Entry"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Entry",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Near",
+          "Deficit",
+          "Severe"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Near",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "NearApply",
+          "NearSkip"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NearCondition",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetIncomeMarginBelowPercent"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 20
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NearSkip",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NearApply",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Ai.Offensive"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Personality.PressureMilitaryNear"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "NearCondition"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Deficit",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "DeficitApply",
+          "DeficitSkip"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "DeficitCondition",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetIncomeMarginBelowPercent"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "DeficitSkip",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "DeficitApply",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Ai.Offensive"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Personality.PressureMilitaryDeficit"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "DeficitCondition"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Severe",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "SevereApply",
+          "SevereSkip"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "SevereCondition",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetIncomeMarginBelowPercent"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": -25
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "SevereSkip",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "SevereApply",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Ai.Offensive"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Personality.PressureMilitarySevere"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "SevereCondition"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskExportInfo"
+    },
+    "TaskTypeName"     : "TaskOnceCrownDamageShield",
+    "TaskFullTypeName" : "HighLevelWar.TaskOnceCrownDamageShield",
+    "Comment"          : "\u5408\u6CD5\u547D\u4E2D\u6216\u5B58\u6D3B\u4F4E\u8840\u53D7\u635F\u540E\u7ED9\u4E88\u4E34\u65F6\u76FE\uFF1B\u6280\u80FD\u5B9E\u4F8B\u6301\u6709\u89E6\u53D1\u51B7\u5374",
+    "Tags"             : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Action",
+        "1"                : "Once"
+    },
+    "FieldInfos"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            }
+        }
+    }
+}

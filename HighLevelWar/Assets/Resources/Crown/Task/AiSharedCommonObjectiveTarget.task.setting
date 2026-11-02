@@ -1,0 +1,103 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Scores"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Scores",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Distance",
+          "Crowding",
+          "Threat"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Distance",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryTargetScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "Distance"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": -1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Crowding",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryTargetScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "AssignedUnits"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": -5
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Threat",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryTargetScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "EnemiesNearby"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": -3
+        },
+        "Radius": {
+          "Source": "Value",
+          "Value": 3
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

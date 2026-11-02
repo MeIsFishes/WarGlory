@@ -1,0 +1,138 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownAi",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskNodeSelector_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSelector_1",
+            "Type": "BbxCommon.TaskNodeSelector",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceCrownAiBranch_2",
+                    "TaskOnceCrownAiBranch_3",
+                    "TaskOnceCrownAiBranch_5",
+                    "TaskOnceCrownAiBranch_4",
+                    "TaskOnceCrownAiBranch_6",
+                    "TaskOnceCrownAiBranch_7"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiBranch_2",
+            "Type": "HighLevelWar.TaskOnceCrownAiBranch",
+            "Fields": {
+                "Branch": {
+                    "Source": "Value",
+                    "Value": "Deploy"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiBranch_3",
+            "Type": "HighLevelWar.TaskOnceCrownAiBranch",
+            "Fields": {
+                "Branch": {
+                    "Source": "Value",
+                    "Value": "Command"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiBranch_4",
+            "Type": "HighLevelWar.TaskOnceCrownAiBranch",
+            "Fields": {
+                "Branch": {
+                    "Source": "Value",
+                    "Value": "Tactical"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiBranch_5",
+            "Type": "HighLevelWar.TaskOnceCrownAiBranch",
+            "Fields": {
+                "Branch": {
+                    "Source": "Value",
+                    "Value": "Construction"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiBranch_6",
+            "Type": "HighLevelWar.TaskOnceCrownAiBranch",
+            "Fields": {
+                "Branch": {
+                    "Source": "Value",
+                    "Value": "Movement"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiBranch_7",
+            "Type": "HighLevelWar.TaskOnceCrownAiBranch",
+            "Fields": {
+                "Branch": {
+                    "Source": "Value",
+                    "Value": "EndTurn"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

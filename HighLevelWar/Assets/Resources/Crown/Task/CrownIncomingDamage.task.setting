@@ -1,0 +1,42 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownIncomingDamage",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Reduce"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Reduce",
+      "Type": "HighLevelWar.TaskOnceCrownIncomingDamage",
+      "Fields": {
+        "SourceTags": {
+          "Source": "Blackboard",
+          "Value": "SourceTags"
+        },
+        "Reduction": {
+          "Source": "Blackboard",
+          "Value": "Reduction"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskExportInfo"
+    },
+    "TaskTypeName"     : "TaskOnceCrownUpgrade",
+    "TaskFullTypeName" : "HighLevelWar.TaskOnceCrownUpgrade",
+    "Comment"          : "\u89D2\u8272\u751F\u4EA7\uFF1A\u6EE1\u8DB3\u519B\u529B\u3001\u7ECF\u6D4E\u3001\u5B89\u5168\u4E0E\u89D2\u8272\u4E0A\u9650\u65F6\u63D0\u8BAE\u5347\u7EA7",
+    "Tags"             : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Action",
+        "1"                : "Once"
+    },
+    "FieldInfos"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            }
+        }
+    }
+}

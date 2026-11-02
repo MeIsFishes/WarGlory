@@ -1,0 +1,166 @@
+using BbxCommon.Ui;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.UI;
+
+namespace HighLevelWar
+{
+    /// <summary>Shared construction of native drawing components, also used by the one-to-one prefab builders.</summary>
+    public static class CrownSpriteEditor
+    {
+        private const string MaterialPath="Assets/Resources/Crown/Art/UI/Crown_SpriteSurface.mat";
+        public static CrownSpriteVisual Image(string name,Transform parent,float x,float y,float width,float height,Color color)
+        {
+            var visual=CrownUiEditor.Rect(name,parent,x,y,width,height).gameObject.AddComponent<CrownSpriteVisual>();
+            Initialize(visual,false);visual.color=color;return visual;
+        }
+        public static void Initialize(CrownSpriteVisual visual,bool texture)
+        {
+            if(visual.Renderer==null)
+            {
+                var child=new GameObject("Sprite",typeof(SpriteRenderer));child.layer=CrownBattleSpriteViewport.Layer;
+                child.transform.SetParent(visual.transform,false);visual.Renderer=child.GetComponent<SpriteRenderer>();
+            }
+            if(visual.DefaultMaterial==null)
+            {
+                var material=AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);
+                if(material==null)
+                {
+                    var shader=AssetDatabase.LoadAssetAtPath<Shader>("Assets/Resources/Crown/Art/UI/Crown_SpriteSurface.shader");
+                    material=new Material(shader);AssetDatabase.CreateAsset(material,MaterialPath);
+                }
+                visual.DefaultMaterial=material;
+            }
+            if(visual.DefaultSprite==null)
+            {
+                const string path="Assets/Resources/Crown/Art/UI/Crown_SpriteQuad.asset";
+                var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                if(sprite==null)
+                {
+                    var white=new Texture2D(2,2,TextureFormat.RGBA32,false){name="Crown shared sprite quad",filterMode=FilterMode.Point};
+                    white.SetPixels(new[]{Color.white,Color.white,Color.white,Color.white});white.Apply();AssetDatabase.CreateAsset(white,path);
+                    sprite=Sprite.Create(white,new Rect(0,0,2,2),Vector2.one*.5f,1,0,SpriteMeshType.FullRect);sprite.name="Crown_SpriteQuad";
+                    AssetDatabase.AddObjectToAsset(sprite,white);AssetDatabase.SaveAssetIfDirty(white);
+                }
+                visual.DefaultSprite=sprite;
+            }
+            if(texture)visual.texture=visual.texture;
+            visual.Refresh();
+        }
+        public static SortingGroup Group(RectTransform root)
+        {
+            var group=root.GetComponent<SortingGroup>();return group!=null?group:root.gameObject.AddComponent<SortingGroup>();
+        }
+        public static void ConfigureUnit(CrownUnitView v)
+        {
+            foreach(var visual in v.GetComponentsInChildren<CrownSpriteVisual>(true))Initialize(visual,visual==v.HeroHalo || visual==v.HeroRing);
+            v.DrawingGroup=Group(v.UnitLayer);v.OcclusionGroup=Group(v.OcclusionLayer);v.OcclusionGroup.sortingOrder=CrownSpriteOrder.Ghost;
+            v.HeroRing.Renderer.sortingOrder=0;v.PoseEcho.Renderer.sortingOrder=1;v.Unit.Renderer.sortingOrder=2;v.HeroHalo.Renderer.sortingOrder=3;
+            v.HitFlash.Renderer.sortingOrder=4;v.TemporaryShieldGlow.Renderer.sortingOrder=5;v.Effect.Renderer.sortingOrder=CrownSpriteOrder.Effects;
+        }
+        public static void ConfigurePart(CrownSettlementPartView v)
+        {
+            v.DrawingGroup=Group(v.Drawing);Initialize(v.Body,true);Initialize(v.Smoke,true);Initialize(v.Mallet,true);
+            v.Body.Renderer.sortingOrder=0;v.Smoke.Renderer.sortingOrder=1;v.Mallet.Renderer.sortingOrder=2;
+        }
+        public static void ConfigureEffects(CrownCombatEffectsView v)
+        {
+            foreach(var image in v.GetComponentsInChildren<CrownSpriteVisual>(true))Initialize(image,false);
+            v.Projectile.Renderer.sortingOrder=CrownSpriteOrder.Projectile;v.MapImpact.Renderer.sortingOrder=CrownSpriteOrder.Effects;
+            foreach(var image in v.ScatterProjectiles)image.Renderer.sortingOrder=CrownSpriteOrder.Projectile;
+            foreach(var image in v.ScatterImpacts)image.Renderer.sortingOrder=CrownSpriteOrder.Effects;
+        }
+        public static void ConfigureBoard(CrownBoardView v)
+        {
+            foreach(var visual in v.GetComponentsInChildren<CrownSpriteVisual>(true))Initialize(visual,visual==v.MapTerrain || visual==v.MapGrid || visual==v.MapFog || visual==v.HeadquartersUpgrade || visual==v.UpgradeSmoke || visual==v.UpgradeMallet || visual==v.UpgradeFireworks);
+            v.MapTerrain.Renderer.sortingOrder=CrownSpriteOrder.Terrain;v.MapGrid.Renderer.sortingOrder=CrownSpriteOrder.Grid;v.MapFog.Renderer.sortingOrder=CrownSpriteOrder.Fog;
+            v.Projectile.Renderer.sortingOrder=CrownSpriteOrder.Projectile;v.MapImpact.Renderer.sortingOrder=CrownSpriteOrder.Effects;
+            foreach(var visual in v.ScatterProjectiles)visual.Renderer.sortingOrder=CrownSpriteOrder.Projectile;
+            foreach(var visual in v.ScatterImpacts)visual.Renderer.sortingOrder=CrownSpriteOrder.Effects;
+            foreach(var visual in new[]{v.HeadquartersUpgrade,v.UpgradeSmoke,v.UpgradeMallet,v.UpgradeFireworks})visual.Renderer.sortingOrder=CrownSpriteOrder.Effects;
+            var world=v.GetComponent<CrownBattleSpriteViewport>();
+            if(world==null)world=v.gameObject.AddComponent<CrownBattleSpriteViewport>();
+            world.Viewport=v.MapViewport;world.Board=v.Board;
+            if(world.Surface==null)
+            {
+                var rect=CrownUiEditor.Rect("SpriteSurface",v.MapViewport,0,0,0,0);
+                rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=rect.offsetMax=Vector2.zero;
+                // UI annotations and input stay above the single native-world surface.
+                rect.SetSiblingIndex(v.Board.GetSiblingIndex());world.Surface=rect.gameObject.AddComponent<RawImage>();world.Surface.raycastTarget=false;
+                const string path="Assets/Resources/Crown/Art/UI/Crown_SpriteComposite.mat";
+                var material=AssetDatabase.LoadAssetAtPath<Material>(path);
+                if(material==null){material=new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Resources/Crown/Art/UI/Crown_SpriteComposite.shader"));AssetDatabase.CreateAsset(material,path);}
+                world.Surface.material=material;
+            }
+            if(world.Camera==null)
+            {
+                var camera=new GameObject("SpriteCamera",typeof(Camera));camera.transform.SetParent(v.transform,false);world.Camera=camera.GetComponent<Camera>();
+            }
+            world.Camera.enabled=false;world.Camera.orthographic=true;world.Camera.cullingMask=1<<CrownBattleSpriteViewport.Layer;
+            world.Camera.clearFlags=CameraClearFlags.SolidColor;world.Camera.backgroundColor=Color.clear;
+            world.Camera.nearClipPlane=.1f;world.Camera.farClipPlane=1000;world.Camera.depth=-10;world.Camera.allowHDR=false;world.Camera.allowMSAA=false;
+            world.Camera.transparencySortMode=TransparencySortMode.CustomAxis;world.Camera.transparencySortAxis=Vector3.back;
+            if(world.ForegroundSurface==null)
+            {
+                var rect=CrownUiEditor.Rect("ForegroundSpriteSurface",v.Board,0,0,1,1);
+                rect.SetSiblingIndex(v.OverlayLayer.GetSiblingIndex()+1);world.ForegroundSurface=rect.gameObject.AddComponent<RawImage>();
+                world.ForegroundSurface.material=world.Surface.material;world.ForegroundSurface.raycastTarget=false;world.ForegroundSurface.enabled=false;
+            }
+            if(v.ForegroundStatus==null)
+                v.ForegroundStatus=CrownUiEditor.Rect("ForegroundStatus",v.Board,0,0,1152,864);
+            if(world.ForegroundCamera==null)
+            {
+                var camera=new GameObject("ForegroundSpriteCamera",typeof(Camera));camera.transform.SetParent(v.transform,false);world.ForegroundCamera=camera.GetComponent<Camera>();
+            }
+            world.ForegroundCamera.CopyFrom(world.Camera);world.ForegroundCamera.cullingMask=1<<CrownBattleSpriteViewport.ForegroundLayer;world.ForegroundCamera.enabled=false;
+            if(world.ForegroundWorld==null)world.ForegroundWorld=CrownUiEditor.Rect("ForegroundWorld",v.transform,0,0,1152,864);
+            v.ForegroundStatus.SetParent(world.ForegroundWorld,false);
+            // Settlement labels and flags belong above normal sprites, alongside temporary foreground units.
+            v.SettlementOverlay.SetParent(world.ForegroundWorld,false);
+            world.WorldCanvas=ConfigureCanvas(v.Board,world.Camera,CrownBattleSpriteViewport.Layer);
+            world.ForegroundCanvas=ConfigureCanvas(world.ForegroundWorld,world.ForegroundCamera,CrownBattleSpriteViewport.ForegroundLayer);
+            foreach(var surface in new[]{world.Surface,world.ForegroundSurface})
+            {
+                var rect=surface.rectTransform;rect.SetParent(v.MapViewport,false);
+                rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=rect.offsetMax=Vector2.zero;
+            }
+            world.ForegroundSurface.transform.SetSiblingIndex(world.Surface.transform.GetSiblingIndex()+1);
+            var tween=v.Board.GetComponent<UiTweenPos>();
+            if(tween!=null){v.CameraPanCurve=tween.Curve;v.CameraPanDuration=tween.Duration;Object.DestroyImmediate(tween);}
+            if(v.CameraPanCurve==null || v.CameraPanCurve.length==0)v.CameraPanCurve=AnimationCurve.EaseInOut(0,0,1,1);
+            if(v.CameraPanDuration<=0)v.CameraPanDuration=.55f;
+        }
+        private static Material WorldMaterial()
+        {
+            const string path="Assets/Resources/Crown/Art/UI/Crown_WorldUi.mat";
+            var material=AssetDatabase.LoadAssetAtPath<Material>(path);
+            if(material==null){material=new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Resources/Crown/Art/UI/Crown_WorldUi.shader"));AssetDatabase.CreateAsset(material,path);}
+            return material;
+        }
+        private static Canvas ConfigureCanvas(RectTransform root,Camera camera,int layer)
+        {
+            root.localScale=Vector3.one;root.localRotation=Quaternion.identity;root.anchoredPosition=Vector2.zero;
+            var canvas=root.GetComponent<Canvas>();if(canvas==null)canvas=root.gameObject.AddComponent<Canvas>();
+            canvas.renderMode=RenderMode.WorldSpace;canvas.worldCamera=camera;canvas.overrideSorting=true;canvas.sortingOrder=32700;
+            canvas.additionalShaderChannels=AdditionalCanvasShaderChannels.TexCoord1|AdditionalCanvasShaderChannels.Normal|AdditionalCanvasShaderChannels.Tangent;
+            var style=root.GetComponent<CrownWorldCanvas>();if(style==null)style=root.gameObject.AddComponent<CrownWorldCanvas>();style.DefaultMaterial=WorldMaterial();
+            root.gameObject.layer=layer;ConfigureWorldGraphics(root,layer);return canvas;
+        }
+        private static void ConfigureWorldGraphics(Transform root,int layer)
+        {
+            var material=WorldMaterial();
+            foreach(var graphic in root.GetComponentsInChildren<Graphic>(true))
+            {
+                graphic.gameObject.layer=layer;
+                if(graphic.material==graphic.defaultMaterial)graphic.material=material;
+            }
+        }
+        public static void ConfigureWorldGraphics(UiViewBase view)
+        {
+            if(view is CrownUnitView || view is CrownTileView || view is CrownCellHintView || view is CrownAreaEffectView || view is CrownCombatEffectsView || view is CrownSettlementPartView)
+                ConfigureWorldGraphics(view.transform,CrownBattleSpriteViewport.Layer);
+            else if(view is CrownVillageView)ConfigureWorldGraphics(view.transform,CrownBattleSpriteViewport.ForegroundLayer);
+        }
+    }
+}

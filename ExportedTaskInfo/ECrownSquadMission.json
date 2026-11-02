@@ -1,0 +1,20 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownSquadMission",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Defend",
+        "1"                : "Assault",
+        "2"                : "Capture",
+        "3"                : "RaidRanged",
+        "4"                : "Medical"
+    }
+}

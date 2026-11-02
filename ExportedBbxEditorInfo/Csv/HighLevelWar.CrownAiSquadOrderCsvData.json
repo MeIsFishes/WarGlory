@@ -1,0 +1,94 @@
+
+{
+  "TypeName" : "CrownAiSquadOrderCsvData",
+  "FullTypeName" : "HighLevelWar.CrownAiSquadOrderCsvData",
+  "DataGroup"    : "Crown",
+  "DataLoadType" : "Override",
+  "TableNames"   : [
+    "CrownAiSquadOrderCsvData"
+  ],
+  "Columns"      : [
+    {
+      "Name" : "Order",
+      "BindingMemberName" : "Order",
+      "DisplayName"       : "Order",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Enum",
+        "TypeName" : "HighLevelWar.ECrownSquadOrder",
+        "ElementType" : null,
+        "EnumValues"  : [
+          "Advance",
+          "Guard",
+          "Screen",
+          "Retreat",
+          "Medical"
+        ],
+        "EnumNumericValues" : {
+          "Advance" : 0,
+          "Guard"   : 1,
+          "Screen"  : 2,
+          "Retreat" : 3,
+          "Medical" : 4
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "ScoreTask",
+      "BindingMemberName" : "ScoreTask",
+      "DisplayName"       : "Score Task",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Blackboard",
+      "BindingMemberName" : "Blackboard",
+      "DisplayName"       : "Blackboard",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "TaskBlackboardInjection",
+        "TypeName" : "BbxCommon.TaskBlackboardInjection",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    }
+  ]
+}

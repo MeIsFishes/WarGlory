@@ -1,0 +1,28 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.CrownCombatEventKind",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "AttackCompleted",
+        "1"                : "OwnTurnStarted",
+        "2"                : "AttackStarted",
+        "3"                : "HealCompleted",
+        "4"                : "UnitSpawned",
+        "5"                : "OwnTurnEnded",
+        "6"                : "MoveCompleted",
+        "7"                : "SkillStarted",
+        "8"                : "SkillCompleted",
+        "9"                : "DeathsSettled",
+        "10"               : "UnitCreating",
+        "11"               : "DamagePreparing",
+        "12"               : "DamageCompleted"
+    }
+}

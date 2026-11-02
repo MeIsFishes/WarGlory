@@ -1,0 +1,154 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownAttackBuild",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskNodeSequence_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_1",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceCrownAttackBuild_2",
+                    "Explanation",
+                    "ForestAdvantage",
+                    "TaskOnceCrownAttackSourceFactors_4"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAttackBuild_2",
+            "Type": "HighLevelWar.TaskOnceCrownAttackBuild",
+            "Fields": {
+                "Healing": {
+                    "Source": "Value",
+                    "Value": false
+                },
+                "IgnoreArmor": {
+                    "Source": "Value",
+                    "Value": true
+                },
+                "BonusLocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_COMBAT_BONUS"
+                },
+                "ArmorLocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_COMBAT_ARMOR"
+                },
+                "ReductionLocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_COMBAT_REDUCTION"
+                },
+                "Data": {
+                    "Source": "Context",
+                    "Value": "AttackData"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAttackSourceFactors_4",
+            "Type": "HighLevelWar.TaskOnceCrownAttackSourceFactors",
+            "Fields": {
+                "Data": {
+                    "Source": "Context",
+                    "Value": "AttackData"
+                },
+                "LocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_ATTACK_FACTOR_SOURCE"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "Explanation",
+            "Type": "HighLevelWar.TaskOnceCrownAttackExplanation",
+            "Fields": {
+                "Data": {
+                    "Source": "Context",
+                    "Value": "AttackData"
+                },
+                "LocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_ATTACK_IGNORE_ARMOR"
+                },
+                "Tone": {
+                    "Source": "Value",
+                    "Value": "Bonus"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "ForestAdvantage",
+            "Type": "HighLevelWar.TaskOnceCrownAttackFactor",
+            "Fields": {
+                "Data": {
+                    "Source": "Context",
+                    "Value": "AttackData"
+                },
+                "Kind": {
+                    "Source": "Value",
+                    "Value": "Advantage"
+                },
+                "Amount": {
+                    "Source": "Value",
+                    "Value": 1
+                },
+                "TargetTerrains": {
+                    "Source": "Value",
+                    "Value": [
+                        "Forest"
+                    ]
+                },
+                "LocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_ATTACK_FOREST_ADVANTAGE"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

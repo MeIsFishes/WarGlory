@@ -1,0 +1,1758 @@
+Key,Text
+// Localization key,Localized text or format template
+// Associated: None
+CROWN_UNIT_TAG_BEAST,野兽
+CROWN_TEXT_0000,缺少对局配置
+CROWN_TEXT_0001,地图不存在：
+CROWN_TEXT_0003,指令已过期
+CROWN_TEXT_0005,当前不能下达指令
+CROWN_TEXT_0006,没有可取消的己方订单
+CROWN_TEXT_0007,单位无法行动
+CROWN_TEXT_0008,占领在己方回合结束时自动结算
+CROWN_TEXT_0009,未知单位指令
+CROWN_TEXT_0010,请选择单位及敌方或中立村庄的任一占地格
+CROWN_TEXT_0011,不能占领己方或队友建筑
+CROWN_TEXT_0012,须先消耗繁荣度，使村庄变为中立
+CROWN_TEXT_0013,村内仍有敌军或中立守军，清除后才能占领
+CROWN_TEXT_0014,友军玩家
+CROWN_TEXT_0015,正在占领，不能接替有效进度
+CROWN_TEXT_0017,遭遇阻挡，部队已结束行动
+CROWN_TEXT_0018,移动
+CROWN_TEXT_0022,指挥能力已移除
+CROWN_TEXT_0024,玩家
+CROWN_TEXT_0025,个人投降，团队胜负已确定
+CROWN_TEXT_0027,已归属己方
+CROWN_TEXT_0028,下次己方回合开始时检查占领条件
+CROWN_TEXT_0029,下次己方回合开始时占领 · 
+CROWN_TEXT_0030,预计推进 +
+CROWN_TEXT_0031,仅队伍
+CROWN_TEXT_0032,仍有成员参战
+CROWN_TEXT_0033,所有队伍均已退场
+CROWN_TEXT_0034,角色资源管理树未配置: 
+CROWN_TEXT_0035,生产编成中的兵种配置缺失
+CROWN_TEXT_0036,角色研发顺序未配置
+CROWN_TEXT_0037,角色研发序列包含重复、缺失或不可研发科技：
+CROWN_TEXT_0038,角色研发序列包含无关科技：
+CROWN_TEXT_0044,AI战略角色未配置
+CROWN_TEXT_0045,角色战略树未分配任务: 
+CROWN_TEXT_0046,战略任务类型非法
+CROWN_TEXT_0047,战略任务字段非法
+CROWN_TEXT_0048,战略路点越界
+CROWN_TEXT_0049,战略目标不存在
+CROWN_TEXT_0050,协同伙伴不属于己方
+CROWN_TEXT_0052,单位树包含不支持的节点: 
+CROWN_TEXT_0053,单位行动Policy必须为合法常量
+CROWN_TEXT_0054,角色风险参数无效
+CROWN_TEXT_0055,角色单位行为树无效: 
+CROWN_TEXT_0061,治疗
+CROWN_TEXT_0062,单位没有此攻击方式: 
+CROWN_TEXT_0063,攻击方式不存在: 
+CROWN_TEXT_0064,兵种不存在: 
+CROWN_TEXT_0066,重复或空属性来源
+CROWN_TEXT_0067,基础 
+CROWN_TEXT_0068,\n城镇驻军 ×
+CROWN_TEXT_0069,（当前驻地）
+CROWN_TEXT_0074,最小射程\n
+CROWN_TEXT_0075,\n\n最大射程\n
+CROWN_TEXT_0076,生命上限
+CROWN_TEXT_0077,护盾上限
+CROWN_TEXT_0078,伤害下限
+CROWN_TEXT_0079,伤害上限
+CROWN_TEXT_0080,攻击次数
+CROWN_TEXT_0081,护甲
+CROWN_TEXT_0082,最小射程
+CROWN_TEXT_0083,最大射程
+CROWN_TEXT_0084,视野
+CROWN_TEXT_0085,征募食物
+CROWN_TEXT_0086,征募黄金
+CROWN_TEXT_0089,治疗下限
+CROWN_TEXT_0090,治疗上限
+CROWN_TEXT_0091,治疗距离
+CROWN_TEXT_0092,反大型生物
+CROWN_TEXT_0093,反装甲
+CROWN_TEXT_0094,散射破片
+CROWN_TEXT_0095,近战
+CROWN_TEXT_0096,远程
+CROWN_TEXT_0097,物理
+CROWN_TEXT_0098,魔法
+CROWN_TEXT_0099,步兵
+CROWN_TEXT_0100,长柄单位
+CROWN_TEXT_0101,持盾单位
+CROWN_TEXT_0102,装甲单位
+CROWN_TEXT_0103,大型生物
+CROWN_TEXT_0104,陆地骑兵
+CROWN_TEXT_0105,飞行单位
+CROWN_TEXT_0106,飞行骑兵
+CROWN_TEXT_0107,弓弩手
+CROWN_TEXT_0108,弩手
+CROWN_TEXT_0109,民兵
+CROWN_TEXT_0110,攻城单位
+CROWN_TEXT_0111,英雄
+CROWN_TEXT_0112,攻击
+CROWN_TEXT_0113,反击
+CROWN_TEXT_0114,散射
+CROWN_TEXT_0116,开始研发
+CROWN_TEXT_0117,研发完成
+CROWN_TEXT_0120,主城升级
+CROWN_TEXT_0121,未知部队
+CROWN_TEXT_0122, · 炼金术+
+CROWN_TEXT_0123,黄金
+CROWN_TEXT_0124,主城升级至
+CROWN_TEXT_0125,级
+CROWN_TEXT_0126, · 护盾 −
+CROWN_TEXT_0127, / 生命 −
+CROWN_TEXT_0128, · 剩余 
+CROWN_TEXT_0129,盾 / 
+CROWN_TEXT_0130,血
+CROWN_TEXT_0131, · 破盾
+CROWN_TEXT_0132,散射落空 
+CROWN_TEXT_0133, · 阵亡
+CROWN_TEXT_0134, · 所属玩家败退，部队撤离
+CROWN_TEXT_0135, · 治疗 +
+CROWN_TEXT_0136, · 移动至
+CROWN_TEXT_0137, · 占领进度 
+CROWN_TEXT_0138, · 占领完成
+CROWN_TEXT_0139, · 遭遇 
+CROWN_TEXT_0140,，结束行动
+CROWN_TEXT_0141,指挥能力
+CROWN_TEXT_0142, · 获得指挥加成
+CROWN_TEXT_0143,移动 / 待机
+CROWN_TEXT_0144,占领
+CROWN_TEXT_0145,生产下单
+CROWN_TEXT_0146,建筑升级
+CROWN_TEXT_0147,科技研发
+CROWN_TEXT_0148,部署部队
+CROWN_TEXT_0149,取消订单
+CROWN_TEXT_0150,结束回合
+CROWN_TEXT_0151,投降
+CROWN_TEXT_0152,部队行动
+CROWN_TEXT_0153,战斗日志结构非法
+CROWN_TEXT_0154,旧日志缺少多人观察记录
+CROWN_TEXT_0155,日志观察者数量不符
+CROWN_TEXT_0156,日志观察者内容缺失
+CROWN_TEXT_0157,战斗日志内容非法
+CROWN_TEXT_0158,缺少已确认路径
+CROWN_TEXT_0159,路径不可达
+CROWN_TEXT_0160,路径被敌军阻挡
+CROWN_TEXT_0161,路径终点不匹配
+CROWN_TEXT_0162,目标占地不可通行
+CROWN_TEXT_0163,目标格已占用
+CROWN_TEXT_0164,该兵种不能攻击
+CROWN_TEXT_0165,没有合法敌方目标
+CROWN_TEXT_0166,目标不可见
+CROWN_TEXT_0167,移动后目标不可见
+CROWN_TEXT_0168,目标不在此攻击方式射程内
+CROWN_TEXT_0169,装填中，此攻击方式无法使用
+CROWN_TEXT_0170,预览落点不可达
+CROWN_TEXT_0171,预览单位不在当前战局
+CROWN_TEXT_0172,目标已被消灭
+CROWN_TEXT_0173,没有合法反击方式
+CROWN_TEXT_0174,装填中不能反击
+CROWN_TEXT_0175,可反击
+CROWN_TEXT_0176,没有可用于此选区的散射方式
+CROWN_TEXT_0177,散射区域必须全部可见
+CROWN_TEXT_0178,散射区域没有可攻击目标
+CROWN_TEXT_0179,攻击组 Task 执行失败
+CROWN_TEXT_0180,请选择己方建筑和兵种
+CROWN_TEXT_0181,兵种不属于本阵营
+CROWN_TEXT_0182,兵种不在角色惯用范围内
+CROWN_TEXT_0185,建设位已占用
+CROWN_TEXT_0186,敌军阻挡建筑
+CROWN_TEXT_0187,需大本营
+CROWN_TEXT_0188,本
+CROWN_TEXT_0191,村庄内没有合法的空生产格
+CROWN_TEXT_0192,食物不足
+CROWN_TEXT_0193,黄金不足
+CROWN_TEXT_0197,请选择己方建筑
+CROWN_TEXT_0198,大本营等级不足
+CROWN_TEXT_0200,食物或黄金不足
+CROWN_TEXT_0201,普通村庄不可升级
+CROWN_TEXT_0202,已达最高等级
+CROWN_TEXT_0203,已达角色发展上限
+CROWN_TEXT_0204,尚未完成生产
+CROWN_TEXT_0206,没有合法的空出生格
+CROWN_TEXT_0207,出生占地不合法或不可通行
+CROWN_TEXT_0208,出生占地不能进入其他建筑
+CROWN_TEXT_0209,出生占地已被单位占用
+CROWN_TEXT_0211,敌军阻挡
+CROWN_TEXT_0212,回合开始：收入 
+CROWN_TEXT_0214,村庄科技缺失：
+CROWN_TEXT_0216,同属玩家长柄部队正交相邻期间
+CROWN_TEXT_0217,方阵护盾状态无效
+CROWN_TEXT_0218,失去方阵条件仍有护盾来源
+CROWN_TEXT_0219,方阵护盾来源不一致
+CROWN_TEXT_0220,该单位不能治疗
+CROWN_TEXT_0221,牧师本回合已行动
+CROWN_TEXT_0222,请选择友方单位
+CROWN_TEXT_0223,目标已死亡
+CROWN_TEXT_0224,目标不是友方单位
+CROWN_TEXT_0225,目标当前不可见
+CROWN_TEXT_0226,没有可用于此距离的治疗方式
+CROWN_TEXT_0227,生命已满
+CROWN_TEXT_0228,没有合法治疗方式
+CROWN_TEXT_0229,\n附带治疗：主目标周围
+CROWN_TEXT_0230,格的其他友军恢复
+CROWN_TEXT_0231,（原始量
+CROWN_TEXT_0232,%）\n按各自缺血截断；满血、不可见跳过；可再次受疗，不递归。
+CROWN_TEXT_0234,对局没有本地观察玩家
+CROWN_TEXT_0244,未知
+CROWN_TEXT_0301,角色资料不可用，请重新选择角色
+CROWN_TEXT_0302,角色尚未开放
+CROWN_TEXT_0303,角色阵营资料无效
+CROWN_TEXT_0304,角色介绍不完整
+CROWN_TEXT_0306,角色惯用兵种未配置
+CROWN_TEXT_0307,角色惯用兵种配置无效
+CROWN_TEXT_0309,角色发展限制无效
+CROWN_TEXT_0313,角色缺少合法的一级近战步兵
+CROWN_TEXT_0314,控制类型无效
+CROWN_TEXT_0315,原颜色已被占用，已自动分配可用颜色。
+CROWN_TEXT_0316,没有可用玩家颜色
+CROWN_TEXT_0317,地图容量必须为2至8
+CROWN_TEXT_0318,先手已调整为玩家
+CROWN_TEXT_0319,缺少对局设置
+CROWN_TEXT_0320,请选择地图
+CROWN_TEXT_0321,对局启动参数无效
+CROWN_TEXT_0323,玩家槽位必须为2至8
+CROWN_TEXT_0324,缺少设置
+CROWN_TEXT_0326,阵营由所选角色决定
+CROWN_TEXT_0327,阵营无效
+CROWN_TEXT_0328,队伍须为1至8
+CROWN_TEXT_0329,颜色无效
+CROWN_TEXT_0330,颜色已被玩家
+CROWN_TEXT_0331,使用
+CROWN_TEXT_0332,至少启用2名玩家
+CROWN_TEXT_0333,至少需要2个非空队伍
+CROWN_TEXT_0334,先手必须是启用玩家
+CROWN_TEXT_0335,请选择可用地图
+CROWN_TEXT_0336,玩家槽位与地图容量不一致
+CROWN_TEXT_0337,地图不可用：
+CROWN_TEXT_0338,缺少地图或参与者
+CROWN_TEXT_0342,没有启用玩家
+CROWN_TEXT_0343,响应目标和Task key必须一一对应
+CROWN_TEXT_0344,响应目标或Task key非法
+CROWN_TEXT_0345,重复响应目标
+CROWN_TEXT_0346,响应Task失败：
+CROWN_TEXT_0347,未知目标标签：
+CROWN_TEXT_0348,永久
+CROWN_TEXT_0349,属性黑板格式错误
+CROWN_TEXT_0352,中立
+CROWN_TEXT_0353,未参战
+CROWN_TEXT_0354,己方
+CROWN_TEXT_0355,友军
+CROWN_TEXT_0356,敌军
+CROWN_TEXT_0357,·玩家
+CROWN_TEXT_0358,·队伍
+CROWN_TEXT_0377,破甲
+CROWN_TEXT_0378,个目标己方回合结束
+CROWN_TEXT_0379,出生移动能力缺失
+CROWN_TEXT_0380,首个可行动的己方回合结束前
+CROWN_TEXT_0395,占位 · 未开放
+CROWN_TEXT_0396,已研发
+CROWN_TEXT_0397,研发中
+CROWN_TEXT_0398,暂停
+CROWN_TEXT_0399, 回合
+CROWN_TEXT_0400,锁定 · 需要 
+CROWN_TEXT_0401, 本
+CROWN_TEXT_0403,资源不足
+CROWN_TEXT_0404,可研发
+CROWN_TEXT_0405,暂不可研发
+CROWN_TEXT_0406,科技或玩家不存在
+CROWN_TEXT_0407,当前不是可操作的己方回合
+CROWN_TEXT_0408,玩家已败退或未参战
+CROWN_TEXT_0409,科技不属于本阵营
+CROWN_TEXT_0410,占位：等待对应系统开放
+CROWN_TEXT_0411,没有己方主城
+CROWN_TEXT_0412,需要主城
+CROWN_TEXT_0414,敌军阻挡主城
+CROWN_TEXT_0415,科技只能在己方主城研发
+CROWN_TEXT_0416,科技效果配置无效：
+CROWN_TEXT_0417,开始研发：
+CROWN_TEXT_0418,，剩余1己方回合
+CROWN_TEXT_0419,研究中的科技不存在
+CROWN_TEXT_0420,研究完成状态非法
+CROWN_TEXT_0421,研发完成：
+CROWN_TEXT_0425,建设位空闲
+CROWN_TEXT_0427,生产 
+CROWN_TEXT_0428, 支
+CROWN_TEXT_0429,完成，等待部署
+CROWN_TEXT_0430,剩余 
+CROWN_TEXT_0431, 己方回合
+CROWN_TEXT_0432,\n暂停：
+CROWN_TEXT_0436,属性来源无效
+CROWN_TEXT_0437,属性来源兵种过滤无效: 
+CROWN_TEXT_0439,属性来源变更无效: 
+CROWN_TEXT_0446,未知单位标志: 
+CROWN_TEXT_0447,标签效果执行失败: 
+CROWN_TEXT_0451,对局启动数据无效
+CROWN_TEXT_0452,缺少Crown地图配置
+CROWN_TEXT_0453,地图不存在: 
+CROWN_TEXT_0454,缺少Crown规则配置
+CROWN_TEXT_0455,角色没有可用初始步兵
+CROWN_TEXT_0470,非法攻击方式配置: 
+CROWN_TEXT_0471,缺少阵营配置: 
+CROWN_TEXT_0472,阵营兵种缺失: 
+CROWN_TEXT_0473,非法阵营配置: 
+CROWN_TEXT_0474,大本营关联无效: 
+CROWN_TEXT_0475,非法大本营配置: 
+CROWN_TEXT_0476,非法大本营升级动画: 
+CROWN_TEXT_0477,非法标签效果配置: 
+CROWN_TEXT_0478,科技配置非法：
+CROWN_TEXT_0479,非有限黑板数值：
+CROWN_TEXT_0480,兵种未配置攻击方式: 
+CROWN_TEXT_0481,非法兵种配置: 
+CROWN_TEXT_0482,兵种攻击ID重复或为空: 
+CROWN_TEXT_0483,村庄模型模板字段无效: 
+CROWN_TEXT_0484,模板占地重复: 
+CROWN_TEXT_0485,"模板缺少放置锚点(0,0): "
+CROWN_TEXT_0486,主城模板须为2×2且等级为1—3: 
+CROWN_TEXT_0487,模板遮挡区域最多四块: 
+CROWN_TEXT_0488,模板遮挡区域必须位于模型UV内: 
+CROWN_TEXT_0489,村庄染色区域最多四块: 
+CROWN_TEXT_0490,村庄染色区域必须位于模型UV内: 
+CROWN_TEXT_0491,村庄道路适配区域最多八块: 
+CROWN_TEXT_0492,村庄道路适配区域必须位于模型UV内: 
+CROWN_TEXT_0507,未知村庄模板: 
+CROWN_TEXT_0508,主城与村庄模板类型不匹配: 
+CROWN_TEXT_0509,村庄占地与模型模板不一致，请通过模板放置/替换: 
+CROWN_TEXT_0510,地块越界: 
+CROWN_TEXT_0511,未知规则地形
+CROWN_TEXT_0512,建筑底图仅允许平地或道路
+CROWN_TEXT_0513,聚落装饰只能放在实际建筑成员格
+CROWN_TEXT_0514,请先绘制所需底图，再选择聚落装饰
+CROWN_TEXT_0515,地形素材不存在或类型不匹配: 
+CROWN_TEXT_0516,空村庄模板
+CROWN_TEXT_0517,重复村庄模板: 
+CROWN_TEXT_0518,素材库含空字段、重复ID、无效资源key或旋转
+CROWN_TEXT_0519,空或重复地图ID: 
+CROWN_TEXT_0532,CrownRulesData配置无效
+CROWN_TEXT_0533,电脑正在思考
+CROWN_TEXT_0534,缺少部队染色材质
+CROWN_TEXT_0535,单位信息已变化
+CROWN_TEXT_0536,\n临时护甲 
+CROWN_TEXT_0537,；地形护甲 
+CROWN_TEXT_0539,\n临时移动 
+CROWN_TEXT_0542,金币+
+CROWN_TEXT_0543,反击 
+CROWN_TEXT_0544,盾−
+CROWN_TEXT_0560,)\n地形护甲 +
+CROWN_TEXT_0561,归属未知
+CROWN_TEXT_0562, · 生命 
+CROWN_TEXT_0586,结束本回合？占领将在下次己方回合开始时结算，尚未行动的部队将放弃行动。
+CROWN_TEXT_0588,第{0}轮\n<size=20>玩家{1}·队伍{2}·{3}</size>
+CROWN_TEXT_0589,食物 {0}
+CROWN_TEXT_0590,黄金 {0}
+CROWN_TEXT_0596, · 队伍
+CROWN_TEXT_0602,威胁：关闭
+CROWN_TEXT_0603,威胁：◇ 原地射程
+CROWN_TEXT_0604,威胁：↗ 移动后
+CROWN_TEXT_0605,仅计算可见敌军。射程示意不表示其已获得视野、当前可行动或装填完成。
+CROWN_TEXT_0607, 待部署
+CROWN_TEXT_0608,回
+CROWN_TEXT_0611,已行动
+CROWN_TEXT_0617,战役\n结果
+CROWN_TEXT_0618,结束\n回合
+CROWN_TEXT_0624,\n生命 
+CROWN_TEXT_0625, · 护盾 
+CROWN_TEXT_0626,\n移动 
+CROWN_TEXT_0627,未行动
+CROWN_TEXT_0978,{0}　{1}\n\n{2}\n实际规模 {3}格　控制方 {4}\n产量：食物 +{5} / 黄金 +{6}\n\n地形增益：同队单格地面部队在村内护甲+{7}。区域增益：覆盖村庄的同队部队每回合回复{8}点生命，多格覆盖不叠加；自动修复仅限建筑拥有者部队。\n任一占地格可占领，村内须无敌军及中立守军。
+CROWN_TEXT_0630,\n繁荣 
+CROWN_TEXT_0631,/3 · 产出加成 
+CROWN_TEXT_0632,%\n须先将繁荣降至0并使村庄中立，再驻留累计3点占领。盟友同时驻留时先到达者推进。
+CROWN_TEXT_0633,\n基地名称 
+CROWN_TEXT_0634,未知基地
+CROWN_TEXT_0635,\n当前不能占领：可见敌军 {0}，中立守军 {1}。
+CROWN_TEXT_0636,\n村内无敌军及中立守军阻挡。
+CROWN_TEXT_0637,\n未发现可见守军；视野外占地情况未知。
+CROWN_TEXT_0638,当前可见范围情报已更新
+CROWN_TEXT_0639,情报可能过期；进入视野后可查看己方订单并管理建筑。
+CROWN_TEXT_0640,\n友军建筑：仅拥有者可以生产、升级或管理订单。
+CROWN_TEXT_0641,\n占领者：玩家
+CROWN_TEXT_0642, · 进度 
+CROWN_TEXT_0643,\n大本营已知等级 
+CROWN_TEXT_0646,\n订单 
+CROWN_TEXT_0675,加载未完成
+CROWN_TEXT_0676,\n\n配置已保留。修正问题后可重试。
+CROWN_TEXT_0677,加载进度：{0}%
+CROWN_TEXT_0678,王冠与宪章
+CROWN_TEXT_0679,正在读取配置与界面资源
+CROWN_TEXT_0680,第 
+CROWN_TEXT_0681, 轮 · 玩家 
+CROWN_TEXT_0682,战场记录
+CROWN_TEXT_0683,还没有可查看的行动记录。\n完成行动后，此处会保留当时可见的结果。
+CROWN_TEXT_0684,玩家 
+CROWN_TEXT_0685,的记录 · 
+CROWN_TEXT_0686, 页 · 最新在前
+CROWN_TEXT_0689,确定让当前玩家投降？\n只让该玩家败退，不替队友投降。其部队撤出、订单取消，剩余建筑转为中立。
+CROWN_TEXT_0690,取消剩余订单不退款，已经部署的部队保留。确定取消？
+CROWN_TEXT_0694, · 每单 
+CROWN_TEXT_0695,食物　
+CROWN_TEXT_0696,黄金　
+CROWN_TEXT_0701,当前库存
+CROWN_TEXT_0702,食物 
+CROWN_TEXT_0703,黄金 
+CROWN_TEXT_0704,平局
+CROWN_TEXT_0705,队伍 
+CROWN_TEXT_0706, 获胜
+CROWN_TEXT_0707, 轮 · 募：征募 / 损：损失 / 占：占领
+CROWN_TEXT_0708,已败退
+CROWN_TEXT_0709,存活
+CROWN_TEXT_0710, · 募
+CROWN_TEXT_0711,/损
+CROWN_TEXT_0712,/占
+CROWN_TEXT_0725,取消 / 暂停
+CROWN_TEXT_0726,向上平移
+CROWN_TEXT_0727,向下平移
+CROWN_TEXT_0728,向左平移
+CROWN_TEXT_0729,向右平移
+CROWN_TEXT_0730,下一部队
+CROWN_TEXT_0731,聚焦选择
+CROWN_TEXT_0733,请按下“
+CROWN_TEXT_0734,”的新按键；鼠标右键取消。
+CROWN_TEXT_0735,”已用于“
+CROWN_TEXT_0736,”。替换将交换两个操作的键位。
+CROWN_TEXT_0737,保留新的显示设置？\n
+CROWN_TEXT_0738,全屏
+CROWN_TEXT_0739,窗口
+CROWN_TEXT_0740, 秒后自动恢复原显示。
+CROWN_TEXT_0741,已保留新的显示设置。
+CROWN_TEXT_0742,已恢复原显示设置。
+CROWN_TEXT_0743,标准
+CROWN_TEXT_0744,2倍速
+CROWN_TEXT_0745,简化
+CROWN_TEXT_0746,开
+CROWN_TEXT_0747,关
+CROWN_TEXT_0748,设置独立保存，读取战役不会覆盖设置。Shift + 切换部队键可反向选择。
+CROWN_TEXT_0749,开启
+CROWN_TEXT_0750,关闭
+CROWN_TEXT_0751,没有可用地图
+CROWN_TEXT_0752,全 AI 观战：自动跟随行动方；开启迷雾时仅显示该队视野。
+CROWN_TEXT_0753,配置有效，可以开始对局。
+CROWN_TEXT_0754,已启用 
+CROWN_TEXT_0755, / 上限 
+CROWN_TEXT_0756,未选择地图
+CROWN_TEXT_0757,预览不可用
+CROWN_TEXT_0759,未使用
+CROWN_TEXT_0760,切换到
+CROWN_TEXT_0761,将移除玩家 
+CROWN_TEXT_0762,。\n是否继续？
+CROWN_TEXT_0763,本地玩家
+CROWN_TEXT_0766,不可用
+CROWN_TEXT_0768,难度：
+CROWN_TEXT_0769,简单
+CROWN_TEXT_0770,普通
+CROWN_TEXT_0773,已用
+CROWN_TEXT_0774,队伍
+CROWN_TEXT_0775,加载失败：
+CROWN_TEXT_0776,人图
+CROWN_TEXT_0778,请选择角色
+CROWN_TEXT_0779,王宫
+CROWN_TEXT_0780,铁匠铺
+CROWN_TEXT_0781,马厩
+CROWN_TEXT_0782,国教会
+CROWN_TEXT_0783,市民广场
+CROWN_TEXT_0784,军械库
+CROWN_TEXT_0786,兽栏
+CROWN_TEXT_0787,科技
+CROWN_TEXT_0801,平地
+CROWN_TEXT_0802,道路
+CROWN_TEXT_0803,森林
+CROWN_TEXT_0804,丘陵
+CROWN_TEXT_0805,山地
+CROWN_TEXT_0806,浅滩
+CROWN_TEXT_0807,水域
+CROWN_TEXT_0808,桥梁
+CROWN_TEXT_0809,无
+CROWN_TEXT_0810,可移动后治疗距离
+CROWN_TEXT_0811,以内的友军（含自身），随机恢复
+CROWN_TEXT_0812,点生命；消耗牧师行动，同一目标可以再次接受治疗。
+CROWN_TEXT_0813,可移动后散射；3×3区域随机
+CROWN_TEXT_0814,个不同格；空格落空，不反击。
+CROWN_TEXT_0815,可移动后攻击；射击后下一己方回合装填。
+CROWN_TEXT_0816,间接攻击：可移动后攻击，不反击。
+CROWN_TEXT_0818,可移动后攻击；射程内可反击。
+CROWN_TEXT_0826,同一支多格单位每次区域攻击最多受击一次。
+CROWN_TEXT_0828,魔法（无视护甲）
+CROWN_TEXT_0829,物理
+CROWN_TEXT_0830,，距离
+CROWN_TEXT_0831,次。
+CROWN_TEXT_0832,\n飞行：每格消耗1移动，无地形加成，可占领村庄。
+CROWN_TEXT_0835,确定升级基地？完成前保留当前等级，升级期间占用建设位。
+CROWN_TEXT_0836, · 升级基地
+CROWN_TEXT_0837,当前 
+CROWN_TEXT_0838, · 升级、研发与本营生产共用建设位，其他村庄继续生产。
+CROWN_TEXT_0839,当前等级
+CROWN_TEXT_0840,升级中
+CROWN_TEXT_0841,下一级
+CROWN_TEXT_0842,已解锁
+CROWN_TEXT_0843,尚未解锁
+CROWN_TEXT_0844, · 产出 
+CROWN_TEXT_0845,全部兵种已解锁
+CROWN_TEXT_0846,完成后解锁 · 占地不变
+CROWN_TEXT_0847,升级至{0} · 已支付
+CROWN_TEXT_0848,升级至{0} · {1}己方回合
+CROWN_TEXT_0849,无需继续升级
+CROWN_TEXT_0850,确认扣费后库存
+CROWN_TEXT_0851,缺少村庄模型: 
+CROWN_TEXT_0854,生命
+CROWN_TEXT_0855,护盾
+CROWN_TEXT_0856,次数
+CROWN_TEXT_0857,射程
+CROWN_TEXT_0858,标签
+CROWN_TEXT_0863,查看全图
+CROWN_TEXT_0864,对局目标
+CROWN_TEXT_0865,已知威胁：关闭
+CROWN_TEXT_0866,战斗日志
+CROWN_TEXT_0867,收起 / 展开属性
+CROWN_TEXT_0873,确认行动
+CROWN_TEXT_0874,返回
+CROWN_TEXT_0876,村庄
+CROWN_TEXT_0878,升级基地
+CROWN_TEXT_0879,建筑与经济
+CROWN_TEXT_0880,生产
+CROWN_TEXT_0881,选项
+CROWN_TEXT_0885,确认
+CROWN_TEXT_0888,重试
+CROWN_TEXT_0889,返回菜单
+CROWN_TEXT_0890,较新记录
+CROWN_TEXT_0891,较早记录
+CROWN_TEXT_0892,返回战场
+CROWN_TEXT_0894,遭遇战
+CROWN_TEXT_0897,设置
+CROWN_TEXT_0898,退出游戏
+CROWN_TEXT_0900,继续对局
+CROWN_TEXT_0903,返回主菜单
+CROWN_TEXT_0904,攻击力
+CROWN_TEXT_0905,移动力
+CROWN_TEXT_0906,征募
+CROWN_TEXT_0909,开始生产
+CROWN_TEXT_0910,战役结束
+CROWN_TEXT_0911,查看战场
+CROWN_TEXT_0912,再来一局
+CROWN_TEXT_0913,修改配置
+CROWN_TEXT_0914,主菜单
+CROWN_TEXT_0918,画面
+CROWN_TEXT_0919,声音
+CROWN_TEXT_0920,操作
+CROWN_TEXT_0921,无障碍
+CROWN_TEXT_0922,主音量
+CROWN_TEXT_0923,音乐
+CROWN_TEXT_0924,音效
+CROWN_TEXT_0925,地图平移
+CROWN_TEXT_0926,地图缩放
+CROWN_TEXT_0927,闪光强度
+CROWN_TEXT_0928,分辨率
+CROWN_TEXT_0929,显示模式
+CROWN_TEXT_0930,地图演出
+CROWN_TEXT_0931,命中震动
+CROWN_TEXT_0932,切换后预览15秒；确认保留，取消或超时恢复原显示。
+CROWN_TEXT_0933,保存并返回
+CROWN_TEXT_0934,恢复默认
+CROWN_TEXT_0935,替换冲突键
+CROWN_TEXT_0936,取消改键
+CROWN_TEXT_0937,保留设置
+CROWN_TEXT_0938,恢复原设置
+CROWN_TEXT_0939,2人图
+CROWN_TEXT_0940,玩家1
+CROWN_TEXT_0941,参战玩家
+CROWN_TEXT_0942,已启用2 / 上限2
+CROWN_TEXT_0943,操作者
+CROWN_TEXT_0944,阵营
+CROWN_TEXT_0945,颜色
+CROWN_TEXT_0946,出生点
+CROWN_TEXT_0947,对局规则
+CROWN_TEXT_0948,战争迷雾
+CROWN_TEXT_0949,先手
+CROWN_TEXT_0951,地图预览
+CROWN_TEXT_0952,队1
+CROWN_TEXT_0953,地图列表
+CROWN_TEXT_0954,开始对局
+CROWN_TEXT_0955,科技效果
+CROWN_TEXT_0956,研发费用
+CROWN_TEXT_0958,营垒
+CROWN_TEXT_0959,城堡
+CROWN_TEXT_0960,要塞
+CROWN_TEXT_0975,取消升级
+CROWN_HEADQUARTERS,大本营
+CROWN_LANGUAGE,语言：简体中文
+CROWN_AIROLE_REPUBLIC_MAYOR_DISPLAYNAME,镇长
+CROWN_AIROLE_REPUBLIC_MAYOR_ROSTERTEXT,持矛民兵、持弩民兵、公民骑兵
+CROWN_AIROLE_REPUBLIC_MAYOR_SUMMARY,以村镇为根基，稳住防线，再争取土地与收入。
+CROWN_AIROLE_REPUBLIC_MAYOR_BIOGRAPHY,战火逼近家园，镇长放下税册，号召各村镇的民兵投入一线战场。他依靠乡民组成步兵阵线，承担正面的交锋；部分乡民组成骑兵团，掩护侧翼，照应步兵的推进。镇长不是一个合格的指挥家，他本不想参与这场战争，奈何局势如此……
+CROWN_AIROLE_REPUBLIC_CONSUL_DISPLAYNAME,执政官
+CROWN_AIROLE_REPUBLIC_CONSUL_ROSTERTEXT,早期：持矛民兵、持剑民兵、持弩民兵。|中期：长戟兵、持弩民兵、牧师与猎鹰；猎鹰保留后排定位。|后期：加入战锤兵、弩车，保留前排、远程和占领职责。
+CROWN_AIROLE_REPUBLIC_CONSUL_SUMMARY,以协同进攻争夺主动，兼顾前线补充与军备发展。
+CROWN_AIROLE_REPUBLIC_CONSUL_BIOGRAPHY,议会的争论尚未平息，执政官已接过统帅印，率领各城军队奔赴前线。她让城镇公民和职业军人组成的步兵团相互掩护，逐步推进，并动员教会的牧师从后方支援；驯养的猎鹰掠过战线，扑向敌军的远程部队。执政官相信自己能够带来胜利，却无法向士兵许诺归期。议会等待她的捷报，而她只能带着不断补入的新面孔，继续向前！
+CROWN_ATTACK_IMP_MIL_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_IMP_SPR_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_IMP_BOW_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_IMP_SCT_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_IMP_SWD_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_IMP_MAG_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_IMP_PRI_HEAL_DISPLAYNAME,治疗
+CROWN_ATTACK_IMP_KNT_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_IMP_CAT_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_REP_PMIL_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_REP_SMIL_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_REP_XMIL_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_REP_CAV_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_REP_HAL_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_REP_HAM_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_REP_BAL_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_STAFF_MELEE_DISPLAYNAME,法杖敲击
+CROWN_ATTACK_DAGGER_MELEE_DISPLAYNAME,小刀攻击
+CROWN_ATTACK_HOLY_BOLT_DISPLAYNAME,圣光弹
+CROWN_ATTACK_FALCON_CLAW_DISPLAYNAME,鹰爪
+CROWN_ATTACK_PEGASUS_LANCE_DISPLAYNAME,飞马长枪
+CROWN_ATTACK_WYVERN_SWORD_DISPLAYNAME,飞龙阔剑
+CROWN_FACTION_EMPIRE_DISPLAYNAME,帝国
+CROWN_FACTION_REPUBLIC_DISPLAYNAME,共和国
+CROWN_HEADQUARTERS_EMPIRE_1_DISPLAYNAME,营垒
+CROWN_HEADQUARTERS_EMPIRE_2_DISPLAYNAME,城堡
+CROWN_HEADQUARTERS_EMPIRE_3_DISPLAYNAME,要塞
+CROWN_HEADQUARTERS_REPUBLIC_1_DISPLAYNAME,议事厅
+CROWN_HEADQUARTERS_REPUBLIC_2_DISPLAYNAME,城镇中心
+CROWN_HEADQUARTERS_REPUBLIC_3_DISPLAYNAME,参议院
+CROWN_UNIT_IMP_MIL_DISPLAYNAME,征召农兵
+CROWN_UNIT_IMP_SPR_DISPLAYNAME,长矛兵
+CROWN_UNIT_IMP_BOW_DISPLAYNAME,弓箭手
+CROWN_UNIT_IMP_SCT_DISPLAYNAME,斥候骑兵
+CROWN_UNIT_IMP_SWD_DISPLAYNAME,剑士
+CROWN_UNIT_IMP_MAG_DISPLAYNAME,法师
+CROWN_UNIT_IMP_PRI_DISPLAYNAME,牧师
+CROWN_UNIT_IMP_KNT_DISPLAYNAME,骑士
+CROWN_UNIT_IMP_CAT_DISPLAYNAME,投石车
+CROWN_UNIT_REP_PMIL_DISPLAYNAME,持矛民兵
+CROWN_UNIT_REP_SMIL_DISPLAYNAME,持剑民兵
+CROWN_UNIT_REP_XMIL_DISPLAYNAME,持弩民兵
+CROWN_UNIT_REP_CAV_DISPLAYNAME,公民骑兵
+CROWN_UNIT_REP_HAL_DISPLAYNAME,长戟兵
+CROWN_UNIT_REP_HAM_DISPLAYNAME,战锤兵
+CROWN_UNIT_REP_BAL_DISPLAYNAME,弩车
+CROWN_UNIT_FALCON_DISPLAYNAME,猎鹰
+CROWN_UNIT_REP_PEG_DISPLAYNAME,飞马骑士
+CROWN_UNIT_IMP_WYV_DISPLAYNAME,飞龙骑士
+CROWN_TECH_EMPIRE_SERFDOM_NAME,农奴制
+CROWN_TECH_EMPIRE_SERFDOM_DESC,每回合食物收入<b>+{Food}</b>。
+CROWN_TECH_EMPIRE_BODKIN_ARROW_NAME,锥头箭 I
+CROWN_TECH_EMPIRE_BODKIN_ARROW_DESC,远程物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
+CROWN_TECH_EMPIRE_HEROIC_EPIC_NAME,英雄史诗
+CROWN_TECH_EMPIRE_HEROIC_EPIC_DESC,英雄每回合恢复<b>{HeroRegeneration}</b>生命。<color=#A85B35>暂未开放。</color>
+CROWN_TECH_EMPIRE_HORSE_ARMOR_NAME,骑兵护甲 I
+CROWN_TECH_EMPIRE_HORSE_ARMOR_DESC,骑兵与野兽护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_EMPIRE_COURT_MAGES_NAME,宫廷法师
+CROWN_TECH_EMPIRE_COURT_MAGES_DESC,魔法攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
+CROWN_TECH_EMPIRE_CHAINMAIL_NAME,步兵护甲 I
+CROWN_TECH_EMPIRE_CHAINMAIL_DESC,步兵及其他非骑兵、非野兽单位护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_EMPIRE_IRON_SHIELD_NAME,包铁盾
+CROWN_TECH_EMPIRE_IRON_SHIELD_DESC,持盾单位护盾上限<b>+{Changes.Shield.Flat}</b>。
+CROWN_TECH_EMPIRE_HORSE_BREEDING_NAME,育种技术
+CROWN_TECH_EMPIRE_HORSE_BREEDING_DESC,斥候骑兵移动力<b>+{Changes.Move.Flat}</b>。
+CROWN_TECH_EMPIRE_QUENCHING_NAME,淬火 I
+CROWN_TECH_EMPIRE_QUENCHING_DESC,近战物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
+CROWN_TECH_EMPIRE_STATE_CHURCH_NAME,国教
+CROWN_TECH_EMPIRE_STATE_CHURCH_DESC,牧师治疗量增加<b>{Changes.HealMin.Flat}~{Changes.HealMax.Flat}</b>。
+CROWN_TECH_EMPIRE_BARBS_NAME,倒刺
+CROWN_TECH_EMPIRE_BARBS_DESC,长柄单位的近战物理攻击对大型生物伤害<b>+{Skill.technology-empire-barbs.Changes.AntiLarge.Flat}</b>、对飞行单位伤害<b>+{Skill.technology-empire-barbs.Changes.AntiFlying.Flat}</b>。
+CROWN_TECH_EMPIRE_CONSCRIPTION_NAME,强征兵役
+CROWN_TECH_EMPIRE_CONSCRIPTION_DESC,征召农兵每单食物费用<b>+{Changes.Food.Flat}</b>，生产人数<b>+{Changes.ProductionCount.Flat}</b>。
+CROWN_TECH_EMPIRE_FORCED_MARCH_NAME,强行军
+CROWN_TECH_EMPIRE_FORCED_MARCH_DESC,新招募步兵首个可行动回合移动力<b>+{Crown.SpawnMovementAmount}</b>。
+CROWN_TECH_EMPIRE_TRINITY_NAME,三位一体
+CROWN_TECH_EMPIRE_TRINITY_DESC,牧师治疗距离<b>+{Changes.HealRange.Flat}</b>。
+CROWN_TECH_EMPIRE_TITHE_NAME,什一税
+CROWN_TECH_EMPIRE_TITHE_DESC,每回合黄金收入<b>+{Gold}</b>。
+CROWN_TECH_EMPIRE_BLOODLINE_NAME,血统
+CROWN_TECH_EMPIRE_BLOODLINE_DESC,陆地骑兵、飞行骑兵生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_EMPIRE_LONGBOW_NAME,长弓
+CROWN_TECH_EMPIRE_LONGBOW_DESC,弓弩手的远程物理攻击最大射程<b>+{Changes.MaxRange.Flat}</b>。
+CROWN_TECH_EMPIRE_SUPPLIES_NAME,供给
+CROWN_TECH_EMPIRE_SUPPLIES_DESC,步兵征募食物费用<b>×{Changes.Food.Multiplier:0.##}</b>、黄金费用<b>×{Changes.Gold.Multiplier:0.##}</b>。
+CROWN_TECH_EMPIRE_ALCHEMY_NAME,炼金术
+CROWN_TECH_EMPIRE_ALCHEMY_DESC,每使用魔法攻击击杀一个敌军，黄金<b>+{Crown.AlchemyAmount}</b>。
+CROWN_TECH_EMPIRE_SCATTER_NAME,散射
+CROWN_TECH_EMPIRE_SCATTER_DESC,投石车散射破片数<b>+{Changes.ScatterCount.Flat}</b>。
+CROWN_TECH_REPUBLIC_MERCHANT_GUILD_NAME,商业行会
+CROWN_TECH_REPUBLIC_MERCHANT_GUILD_DESC,每回合黄金收入<b>+{Gold}</b>。
+CROWN_TECH_REPUBLIC_TOWN_GARRISON_NAME,城镇驻军
+CROWN_TECH_REPUBLIC_TOWN_GARRISON_DESC,驻守己方据点的民兵护甲<b>+{Amount}</b>。
+CROWN_TECH_REPUBLIC_FREE_CITY_NAME,自由市
+CROWN_TECH_REPUBLIC_FREE_CITY_DESC,己方村庄繁荣度≥<b>{MinimumProsperity}</b>：食物产出<b>×{FoodMultiplier:0.00}</b>、黄金产出<b>×{GoldMultiplier:0.00}</b>。
+CROWN_TECH_REPUBLIC_CITIZEN_STADIUM_NAME,公民体育场
+CROWN_TECH_REPUBLIC_CITIZEN_STADIUM_DESC,民兵生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_REPUBLIC_ENLISTMENT_NAME,募兵制
+CROWN_TECH_REPUBLIC_ENLISTMENT_DESC,非民兵、非野兽单位生命上限<b>×{Changes.Hp.Multiplier:0.00}</b>；所有攻击的攻击力<b>×{Changes.DamageMin.Multiplier:0.00} ~ ×{Changes.DamageMax.Multiplier:0.00}</b>；补给消耗为原来的<b>{Changes.Supply.Multiplier:0%}</b>，向下取整。
+CROWN_TECH_REPUBLIC_SMITH_GUILD_NAME,铁匠行会
+CROWN_TECH_REPUBLIC_SMITH_GUILD_DESC,装甲单位护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_REPUBLIC_JUSTIFICATION_NAME,因信称义
+CROWN_TECH_REPUBLIC_JUSTIFICATION_DESC,牧师治疗额外恢复<b>{SpRestored}</b> SP，可治疗满血但缺少 SP 的技能单位。
+CROWN_TECH_REPUBLIC_MISSIONARY_ZEAL_NAME,传道热情
+CROWN_TECH_REPUBLIC_MISSIONARY_ZEAL_DESC,牧师移动力<b>+{Changes.Move.Flat}</b>。
+CROWN_TECH_REPUBLIC_HORSE_GUILD_NAME,驯马行会
+CROWN_TECH_REPUBLIC_HORSE_GUILD_DESC,陆地骑兵征募食物费用<b>{Changes.Food.Flat}</b>、黄金费用<b>{Changes.Gold.Flat}</b>。
+CROWN_TECH_REPUBLIC_CIVIC_DUTY_NAME,公民义务
+CROWN_TECH_REPUBLIC_CIVIC_DUTY_DESC,民兵补给消耗<b>{Changes.Supply.Flat:0}</b>。
+CROWN_TECH_REPUBLIC_ACADEMY_NAME,学院制
+CROWN_TECH_REPUBLIC_ACADEMY_DESC,拥有技能的英雄每回合 SP 恢复<b>+{Changes.SpRecovery.Flat}</b>。
+CROWN_TECH_REPUBLIC_PIKE_FORMATION_NAME,枪阵
+CROWN_TECH_REPUBLIC_PIKE_FORMATION_DESC,与己方长柄单位上下左右相邻时，长柄单位护盾上限<b>+{Amount}</b>。
+CROWN_TECH_REPUBLIC_ARMOR_SHRED_NAME,破甲锤
+CROWN_TECH_REPUBLIC_ARMOR_SHRED_DESC,战锤兵攻击装甲单位或持盾单位时具有优势。
+CROWN_TECH_REPUBLIC_BLOODLINE_NAME,血统
+CROWN_TECH_REPUBLIC_BLOODLINE_DESC,陆地骑兵、飞行骑兵生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_REPUBLIC_PROFESSIONAL_ARMY_NAME,职业军人
+CROWN_TECH_REPUBLIC_PROFESSIONAL_ARMY_DESC,非民兵、非野兽单位征募食物<b>×{Changes.Food.Multiplier:0.00}</b>、黄金<b>×{Changes.Gold.Multiplier:0.00}</b>；生命上限<b>×{Changes.Hp.Multiplier:0.00}</b>；所有攻击的攻击力<b>×{Changes.DamageMin.Multiplier:0.00} ~ ×{Changes.DamageMax.Multiplier:0.00}</b>。
+CROWN_TECH_REPUBLIC_WARTIME_LAW_NAME,战时条例
+CROWN_TECH_REPUBLIC_WARTIME_LAW_DESC,民兵征募食物费用<b>×{Changes.Food.Multiplier:0.00}</b>、黄金费用<b>×{Changes.Gold.Multiplier:0.00}</b>。
+CROWN_TECH_REPUBLIC_INDUSTRIAL_GUILD_NAME,工业行会
+CROWN_TECH_REPUBLIC_INDUSTRIAL_GUILD_DESC,弩手和火器单位获得<b>重装填</b>技能：消耗 <b>20 SP</b> 清除装填状态。
+CROWN_TECH_REPUBLIC_IN_FATHERS_NAME_NAME,以父之名
+CROWN_TECH_REPUBLIC_IN_FATHERS_NAME_DESC,牧师治疗附带对目标周围<b>{Crown.HealingSplashRange}</b>格其他友军的<b>{Crown.HealingSplashMultiplier:P0}</b>治疗。
+CROWN_TECH_REPUBLIC_AGRICULTURE_GUILD_NAME,农业行会
+CROWN_TECH_REPUBLIC_AGRICULTURE_GUILD_DESC,每个满繁荣己方村庄每回合食物收入<b>+{FoodBonus}</b>。
+CROWN_TECH_REPUBLIC_TOWER_SHIELD_NAME,塔盾
+CROWN_TECH_REPUBLIC_TOWER_SHIELD_DESC,弩民兵护盾<b>+{Changes.Shield.Flat}</b>，获得持盾单位标签并使用塔盾外观。
+CROWN_MAP_TEXT_000,双渡口
+CROWN_MAP_TEXT_001,攻占敌方大本营，或消灭敌方全部部队
+CROWN_MAP_TEXT_002,西岸村庄
+CROWN_MAP_TEXT_003,东岸村庄
+CROWN_MAP_TEXT_004,南岸粮村
+CROWN_MAP_TEXT_005,北岸粮村
+CROWN_MAP_TEXT_006,西河湾
+CROWN_MAP_TEXT_007,东河湾
+CROWN_MAP_TEXT_009,林岭争途
+CROWN_SUBTITLE,CROWN & CHARTER
+CROWN_TIER_1,1本
+CROWN_TIER_2,2本
+CROWN_TIER_3,3本
+CROWN_TEXT_0016,遭遇阻挡
+CROWN_TEXT_0019,占领完成
+CROWN_TEXT_0020,占领进度
+CROWN_TEXT_0021,村庄中立
+CROWN_TEXT_0023,撤离
+CROWN_TEXT_0060,死亡
+CROWN_TEXT_0115,散射落空
+CROWN_TEXT_0118,炼金术
+CROWN_TEXT_0119,村庄庆典
+CROWN_TECH_EMPIRE_CROP_ROTATION_NAME,轮耕
+CROWN_TECH_EMPIRE_CROP_ROTATION_DESC,每回合食物收入<b>+{Food}</b>。
+CROWN_TECH_EMPIRE_AERIAL_COMBAT_NAME,空战
+CROWN_TECH_EMPIRE_AERIAL_COMBAT_DESC,空中野兽的近战物理攻击对飞行单位伤害<b>+{Skill.technology-empire-aerial-combat.Changes.AntiFlying.Flat}</b>。
+CROWN_TECH_EMPIRE_DIVE_NAME,俯冲
+CROWN_TECH_EMPIRE_DIVE_DESC,空中野兽的近战物理攻击对弓弩手或魔法师伤害<b>+{Skill.technology-empire-dive.Changes.AntiArcherOrMage.Flat}</b>。
+CROWN_TECH_EMPIRE_LIGHT_LEATHER_ARMOR_NAME,轻便皮革甲
+CROWN_TECH_EMPIRE_LIGHT_LEATHER_ARMOR_DESC,空中单位护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_REPUBLIC_SELECT_FEED_NAME,精选饲料
+CROWN_TECH_REPUBLIC_SELECT_FEED_DESC,野兽生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_REPUBLIC_VETERINARIAN_NAME,兽医
+CROWN_TECH_REPUBLIC_VETERINARIAN_DESC,野兽每回合生命恢复<b>+{Changes.Regeneration.Flat}</b>。
+CROWN_TECH_REPUBLIC_ANTI_MAGIC_TRAINING_NAME,反魔法训练
+CROWN_TECH_REPUBLIC_ANTI_MAGIC_TRAINING_DESC,飞行单位受到魔法攻击的伤害<b>-{Reduction}%</b>，对魔法师伤害<b>+{Skill.technology-republic-anti-magic-training.Changes.AntiMage.Flat}</b>。
+CROWN_ATTRIBUTE_ANTI_FLYING,对空中单位伤害加成
+CROWN_ATTRIBUTE_ANTI_ARCHER,对弓弩手伤害加成
+CROWN_ATTRIBUTE_ANTI_MAGE,对魔法师伤害加成
+CROWN_ATTRIBUTE_REGENERATION,每回合生命恢复
+CROWN_ATTRIBUTE_ANTI_ARCHER_OR_MAGE,对弓弩手或魔法师伤害加成
+CROWN_ABILITY_REGENERATION,每回合恢复{0}生命。
+CROWN_RECRUIT_TURN_LIMIT,本回合已征召
+CROWN_UNIT_IMP_MIL_DESCRIPTION,平日握着农具的农奴，在征召令下拿起长柄武器。征募便宜，适合补充战线和占领村庄。
+CROWN_UNIT_IMP_SPR_DESCRIPTION,帝国征召各地壮丁，以长矛和盾牌训练成军。他们能凭借护甲稳住前线，掩护后方的弓手。
+CROWN_UNIT_IMP_BOW_DESCRIPTION,来自林地与猎场的弓手，将狩猎本领带上战场。他们擅长在后排射击，也能威胁空中的敌人。
+CROWN_UNIT_IMP_SCT_DESCRIPTION,斥候骑马往返于边境哨站，熟悉军队前方的道路。他们行动迅速，适合侦察、抢占村庄和迂回突袭。
+CROWN_UNIT_IMP_SWD_DESCRIPTION,经历战阵的剑士披上重甲，成为帝国步兵的中坚。他们适合正面近战，用坚实的防护顶住敌军。
+CROWN_UNIT_IMP_MAG_DESCRIPTION,法师带着多年研习的咒术随军出征，以奥术代替刀剑。他们提供魔法火力，但脆弱的身躯需要友军保护。
+CROWN_UNIT_IMP_PRI_DESCRIPTION,国教会的牧师随军行走，在祷告中照料伤兵。他们负责治疗友军，也能用圣光协助作战。
+CROWN_UNIT_IMP_KNT_DESCRIPTION,宣誓效忠帝国的骑士身披重甲，策马奔赴最激烈的战线。他们兼具护甲与护盾，适合承担正面的重骑兵攻势。
+CROWN_UNIT_IMP_CAT_DESCRIPTION,军中工匠组装沉重的投石车，将巨石抛向远处的敌阵。它擅长远程曲射和散射压制，但移动缓慢，射击后需要装填。
+CROWN_UNIT_REP_PMIL_DESCRIPTION,共和国市民应征持矛，以肩并肩的队列守卫家园。他们是朴实的近战步兵，适合守住村庄与前线。
+CROWN_UNIT_REP_SMIL_DESCRIPTION,街巷中的市民拿起剑盾，加入保卫共和国的行列。他们以较低的补给负担提供近战兵力，适合铺开防线。
+CROWN_UNIT_REP_XMIL_DESCRIPTION,民兵在城墙上练习弩术，如今将弩机带往野战。他们能从后排射击并压制飞行目标，射击后需要装填。
+CROWN_UNIT_REP_CAV_DESCRIPTION,有马的市民响应征召，以骑兵身份履行守土义务。他们兼有机动与护甲，适合支援战线和侧翼交锋。
+CROWN_UNIT_REP_HAL_DESCRIPTION,守卫城门的长戟兵受过严整训练，盾列是他们的依靠。他们能抵挡正面压力，尤其擅长迎击骑兵或飞行敌人。
+CROWN_UNIT_REP_HAM_DESCRIPTION,共和国为精锐步兵配备重甲与战锤，攻击无视目标一半护甲。破甲锤科技使其对装甲单位及持盾单位具有优势。
+CROWN_UNIT_REP_BAL_DESCRIPTION,军械库的工匠将巨弩架上车轮，由专门的弩手操纵。弩车提供远程重火力并威胁空中目标，但移动缓慢且需要装填。
+CROWN_UNIT_FALCON_DESCRIPTION,驯鹰人从幼雏养起猎鹰，让它们熟悉军旗与号令。它们视野开阔、飞行迅捷，适合侦察与袭扰落单的敌人。
+CROWN_UNIT_REP_PEG_DESCRIPTION,飞马骑士在高空操练长枪，将共和国的军旗带过山岭。他们擅长快速迂回，对大型生物、陆地骑兵和飞行目标尤其有威胁。
+CROWN_UNIT_IMP_WYV_DESCRIPTION,帝国飞龙骑手在严苛训练中驾驭凶悍坐骑，披甲巡守天空。他们是防护坚实的空中近战力量，适合越过地形投入交锋。
+CROWN_RECRUIT_INSTANT,立即生产
+CROWN_RESEARCH_BUSY,已有科技正在研究
+CROWN_AI_FACTOR_TEMPLATE_PREFERENCE,编队偏好
+CROWN_RESOURCE_NET,下回合 {0}
+CROWN_ATTRIBUTE_PRODUCTION_COUNT,生产人数
+CROWN_RECRUIT_DURATION,需要{0}回合生产
+CROWN_BUILDING_ARMOR,\n村庄护甲 +
+CROWN_ATTACK_TAG_BONUS,\n  对{0}每击伤害 +{1}
+CROWN_TAG_CAVALRY,骑兵
+CROWN_AI_FACTOR_UPGRADE_BIAS,角色升本偏好
+CROWN_AI_FACTOR_POINT_VALUE,据点产出价值 {0}
+CROWN_AI_FACTOR_POINT_DISTANCE,距最近己方据点寻路距离 {0}
+CROWN_AI_FACTOR_BALANCED,局部战力均势
+CROWN_AI_FACTOR_DISADVANTAGE,局部战力劣势
+CROWN_AI_FACTOR_ADVANTAGE,局部战力优势
+CROWN_AI_FACTOR_GUARD_FRONT,驻守点距前线 {0}
+CROWN_AI_FACTOR_FULL_GARRISON,驻军已达上限（含在途）
+CROWN_AI_FACTOR_RECRUIT_BASE,造兵基础分
+CROWN_AI_FACTOR_RECRUIT_POWER,单兵战斗力 {0}
+CROWN_AI_FACTOR_RECRUIT_COST,生产成本相对产出 {0}
+CROWN_AI_FACTOR_NEED_MELEE,焦点及在途近战不足50%
+CROWN_AI_FACTOR_NEED_RANGED,焦点及在途远程不足30%
+CROWN_AI_FACTOR_NEED_FLYING,焦点及在途飞行不足20%
+CROWN_AI_FACTOR_MILITIA_GUARD,共和国民兵优先驻守己方据点
+CROWN_AI_FACTOR_MARCH_BASE,赶路基础分
+CROWN_AI_FACTOR_MARCH_GOAL,距职责目标 {0}
+CROWN_AI_FACTOR_MARCH_RETREAT,撤退时优先赶路
+CROWN_AI_FACTOR_MARCH_CAPTURE,维持占领职责
+CROWN_AI_FACTOR_TARGET_BASE,目标基础分 {0}
+CROWN_AI_FACTOR_DAMAGE,预期伤害 {0}
+CROWN_AI_FACTOR_HEALING,有效治疗 {0}
+CROWN_AI_FACTOR_KILL,击杀概率 {0}
+CROWN_AI_FACTOR_COUNTER,预期反击损伤 {0}
+CROWN_AI_FACTOR_TARGET_POWER,有效目标战力 {0}
+CROWN_AI_FACTOR_DEVIATION,偏离职责距离 {0}
+CROWN_AI_FACTOR_FATAL_COUNTER,预期反击致死
+CROWN_AI_FACTOR_POSITION_PROGRESS,朝职责目标推进 {0}
+CROWN_AI_FACTOR_POSITION_ARMOR,站位护甲 {0}
+CROWN_AI_FACTOR_POSITION_ALLIES,附近友军数量 {0}
+CROWN_AI_FACTOR_POSITION_RANGE,攻击距离 {0}
+CROWN_AI_FACTOR_POSITION_COUNTER,该站位反击损伤 {0}
+CROWN_AI_FACTOR_POSITION_ADJACENT,远程单位身边敌人数 {0}
+CROWN_AI_FACTOR_OUT_OF_RANGE,该位置无法触及已选目标
+CROWN_AI_FACTOR_PREFERRED_CAVALRY,优先攻击骑兵
+CROWN_AI_SCORE_TOTAL,候选最终分数
+CROWN_RETURN_MENU,返回主菜单将结束当前对局，是否继续？
+CROWN_AI_FACTOR_CAPACITY_CELLS,驻守地块数量 {0}
+CROWN_AI_FACTOR_CAPACITY_FRONT,前线据点扩展驻军容量 {0}
+CROWN_AI_FACTOR_CAPACITY_VALUE,据点价值提供驻军容量 {0}
+CROWN_AI_FACTOR_NEED_HALBERD,目标点戟兵不足两队（含在途与生产中）
+CROWN_AI_FACTOR_BROKEN_SHIELD,攻击目标护盾已耗尽
+CROWN_AI_FACTOR_NEUTRAL_POINT,争夺中立据点
+CROWN_AI_FACTOR_ENEMY_VILLAGE,争夺敌方非大本营据点
+CROWN_AI_FACTOR_NEED_PRIEST,目标点缺少牧师（含在途与生产中）
+CROWN_AI_FACTOR_PRIEST_NEEDS_MELEE,目标点近战单位不足两队，排除牧师
+CROWN_AI_FACTOR_NEUTRAL_REINFORCEMENT,中立据点已派战力{0}不足守军{1}的两倍
+CROWN_AI_FACTOR_KILL_HALF,本次攻击补刀概率达到五成
+CROWN_AI_FACTOR_KILL_LIKELY,本次攻击补刀概率达到八成
+CROWN_AI_FACTOR_COUNTER_TAG,本次攻击克制目标标签
+CROWN_AI_FACTOR_HUNT_RANGED,高机动兵种优先打击远程目标
+CROWN_AI_FACTOR_RELOAD_FINISH_EXCLUDED,装填中近战补刀概率不足八成，排除目标
+CROWN_AI_FACTOR_CLOSE_ENGAGEMENT,任务点接战，优先较近落点（距离{0}）
+CROWN_AI_FACTOR_ADJACENT_SUPPORT,近战落点八邻域内有友军（{0}队）
+CROWN_AI_FACTOR_CAPTURE_VILLAGE_CELL,占领任务优先进入目标村庄
+CROWN_AI_FACTOR_DEV_TECHBASE,有效科技基础收益
+CROWN_AI_FACTOR_DEV_TECHCOVERAGE,科技覆盖的现有受益对象
+CROWN_AI_FACTOR_DEV_TECHFIT,科技费用与净产出比例匹配
+CROWN_AI_FACTOR_DEV_TECHCOST,科技费用积攒难度
+CROWN_AI_FACTOR_DEV_NOBENEFICIARY,场上没有科技受益对象，排除研发
+CROWN_AI_FACTOR_DEV_EMERGENCY,紧急状态，暂停发展
+CROWN_AI_FACTOR_DEV_STOCKFIT,可支配黄金足够支付该兵种
+CROWN_AI_FACTOR_DEV_STOCKSPEND,兵种消耗当前充裕资源
+CROWN_AI_FACTOR_DEV_STOCKAFFORDABLE,可支配资源能够支付该兵种
+CROWN_AI_FACTOR_DEV_SKIPDEVELOPMENT,暂不进行这项发展
+CROWN_AI_FACTOR_NEAREST_CONTESTED,优先争夺距离己方据点最近的目标
+CROWN_AI_FACTOR_UPGRADE_TURNS,己方回合推进升本（第{0}回合）
+CROWN_AI_FACTOR_TECH_BENEFICIARIES,当前受益对象 {0} 个：按数量加分
+CROWN_AI_FACTOR_TECH_BENEFIT_CAP,当前受益对象 {0} 个：数量加分达到上限
+CROWN_AI_FACTOR_RECRUIT_ENEMY_INFANTRY,目标点敌方步兵战力占比 {0} 超过门槛
+CROWN_AI_FACTOR_RECRUIT_COUNTER_SHARE,目标点可克制敌军战力占比 {0} 超过门槛
+CROWN_AI_FACTOR_TECH_INCOME_MULTIPLIER,净产出覆盖成本需 {0} 回合：科技评分乘以 {1}
+CROWN_AI_FACTOR_TECH_INCOME_UNAVAILABLE,必要资源没有净产出：科技评分保持原值
+CROWN_AI_FACTOR_TECH_MERCHANT_BASE,商业行会初始倾向
+CROWN_AI_FACTOR_TECH_MERCHANT_TURNS,商业行会随已过己方回合 {0} 加分
+CROWN_AI_FACTOR_RECRUIT_MELEE_COUNT_SUPPORT,目标点我方近战数量占比 {0}：超过门槛部分强化远程招募
+CROWN_AI_FACTOR_RECRUIT_HAMMER_MISSING,目标点战锤兵数量 {0}：补充缺员
+CROWN_AI_FACTOR_RECRUIT_BALLISTA_MISSING,目标点弩车数量 {0}：补充缺员
+CROWN_AI_FACTOR_RECRUIT_PIKE_TIER_PENALTY,当前大本营等级 {0}：角色持矛民兵降权
+CROWN_AI_FACTOR_RECRUIT_PIKE_ROLE_BASE,角色持矛民兵基础倾向
+CROWN_SETUP_MAP_INFO,{0} · {1} × {2} · {3} 人地图
+CROWN_MAP_FOREST_DESCRIPTION,林地与丘陵交错，道路环绕中央村庄。各方势力沿林间通道展开争夺。
+CROWN_EDITOR_Title,地图编辑器
+CROWN_EDITOR_New,新建
+CROWN_EDITOR_Open,打开
+CROWN_EDITOR_Tools,编辑工具
+CROWN_EDITOR_Properties,地图属性
+CROWN_EDITOR_Save,保存草稿
+CROWN_EDITOR_SaveAs,另存为
+CROWN_EDITOR_Select,选择
+CROWN_EDITOR_Erase,擦除
+CROWN_EDITOR_Name,地图名称
+CROWN_EDITOR_Description,地图简介
+CROWN_EDITOR_Size,尺寸：宽 × 高
+CROWN_EDITOR_Resize,调整尺寸
+CROWN_EDITOR_Fit,适应画布
+CROWN_EDITOR_FileTitle,打开地图或草稿
+CROWN_EDITOR_Close,关闭
+CROWN_EDITOR_LeaveQuestion,地图有未保存的修改。是否先保存草稿？
+CROWN_EDITOR_LeaveSave,保存并继续
+CROWN_EDITOR_LeaveDiscard,放弃修改
+CROWN_EDITOR_Cancel,取消
+CROWN_EDITOR_Help,左下角为原点。滚轮缩放，右键或中键拖动地图，鼠标靠近地图边缘可平移。
+CROWN_EDITOR_Unsaved,有未保存的修改
+CROWN_EDITOR_Saved,草稿已保存
+CROWN_EDITOR_SelectHint,点击格子查看当前地形
+CROWN_EDITOR_Brush,当前画笔：{0}
+CROWN_EDITOR_Coordinates,坐标（{0}，{1}） · {2}
+CROWN_EDITOR_InvalidSize,请输入有效的宽和高。
+CROWN_EDITOR_Untitled,新地图
+CROWN_EDITOR_BuiltIn,内置地图
+CROWN_EDITOR_PublishedTab,已发布
+CROWN_EDITOR_DraftTab,草稿
+CROWN_EDITOR_Copy,副本
+CROWN_EDITOR_Terrain0,草地
+CROWN_EDITOR_Terrain1,道路
+CROWN_EDITOR_Terrain2,树林
+CROWN_EDITOR_Terrain3,丘陵
+CROWN_EDITOR_Terrain5,浅滩
+CROWN_EDITOR_Terrain6,水面
+CROWN_EDITOR_Terrain7,桥梁
+CROWN_EDITOR_CropApply,确认裁切
+CROWN_EDITOR_Origin,左下原点（0，0）
+CROWN_EDITOR_None,无
+CROWN_EDITOR_Unreadable,无法读取
+CROWN_EDITOR_SaveFailed,保存失败：{0} 当前修改已保留，可取消返回继续编辑。
+CROWN_SETTLEMENT_NAME_village-square-2,钟楼庭院 · 2×2
+CROWN_SETTLEMENT_NAME_village-l-3,工匠作坊 · L形
+CROWN_SETTLEMENT_NAME_village-corner-nw,庄园院落 · 西北
+CROWN_SETTLEMENT_NAME_village-corner-se,谷仓农庄 · 东南
+CROWN_SETTLEMENT_NAME_village-corner-ne,旅店马厩 · 东北
+CROWN_SETTLEMENT_NAME_village-cross-5,庄园集落 · 十字
+CROWN_SETTLEMENT_NAME_village-rectangle-north-6,洋房谷仓 · 北向
+CROWN_SETTLEMENT_NAME_village-rectangle-south-6,洋房谷仓 · 南向
+CROWN_SETTLEMENT_NAME_village-cross-farm-5,风车农田 · 十字
+CROWN_SETTLEMENT_NAME_village-cross-market-5,商贸集市 · 十字
+CROWN_SETTLEMENT_NAME_village-square-farm-2,谷仓菜园 · 2×2
+CROWN_SETTLEMENT_NAME_hq-empire-1,帝国主城 · 1级
+CROWN_SETTLEMENT_NAME_hq-empire-2,帝国主城 · 2级
+CROWN_SETTLEMENT_NAME_hq-empire-3,帝国主城 · 3级
+CROWN_SETTLEMENT_NAME_hq-republic-1,共和国主城 · 1级
+CROWN_SETTLEMENT_NAME_hq-republic-2,共和国主城 · 2级
+CROWN_SETTLEMENT_NAME_hq-republic-3,共和国主城 · 3级
+CROWN_SETTLEMENT_NAME_village-spawn-4,出生村庄 · 2×2
+CROWN_SETTLEMENT_VISUAL_granary,粮仓
+CROWN_SETTLEMENT_VISUAL_market,市场
+CROWN_SETTLEMENT_VISUAL_stable,马厩
+CROWN_SETTLEMENT_VISUAL_smithy,铁匠铺
+CROWN_SETTLEMENT_VISUAL_stable-2,高级马厩
+CROWN_SETTLEMENT_VISUAL_smithy-2,高级铁匠铺
+CROWN_SETTLEMENT_MissingModel,缺少据点模型：{0}
+CROWN_SETTLEMENT_HeadquartersTemplate,大本营不能作为普通据点放置
+CROWN_SETTLEMENT_MissingSprite,缺少建筑外观：{0}
+CROWN_SETTLEMENT_NoConstruction,模板不支持建设
+CROWN_SETTLEMENT_MissingConstruction,缺少建设位置或外观方案
+CROWN_SETTLEMENT_InvalidSlots,建设位置无效或重复
+CROWN_SETTLEMENT_InvalidVisual,建筑视觉方案无效：{0}
+CROWN_SETTLEMENT_MissingAnimation,缺少完整建筑动画：{0}
+CROWN_SETTLEMENT_InvalidTemplate,据点模板不可用：{0}
+CROWN_SETTLEMENT_ModelMismatch,据点模板与模型不匹配：{0}
+CROWN_SETTLEMENT_InvalidAttributes,据点名称或产出无效：{0}
+CROWN_SETTLEMENT_SpawnShape,出生点必须是完整2×2村庄，且总数不超过8个
+CROWN_EDITOR_TerrainTab,地形
+CROWN_EDITOR_SettlementTab,据点
+CROWN_EDITOR_TemplateCapacity,占地 {0} 格 · 建设额度 {1}
+CROWN_EDITOR_Player,玩家{0}
+CROWN_EDITOR_Food,食物 / 回合
+CROWN_EDITOR_Gold,黄金 / 回合
+CROWN_EDITOR_ApplySettlement,应用名称与产出
+CROWN_EDITOR_SpawnCaption,设为玩家出生点
+CROWN_EDITOR_PreviousPlayer,编号前移
+CROWN_EDITOR_NextPlayer,编号后移
+CROWN_EDITOR_MoveSettlement,整体移动
+CROWN_EDITOR_DeleteSettlement,删除据点
+CROWN_EDITOR_EditBuildings,编辑可建造建筑
+CROWN_EDITOR_InvalidIncome,产出必须为非负整数
+CROWN_EDITOR_MoveHint,选择落点移动整座据点；右键拖动；Esc取消
+CROWN_EDITOR_DeleteConfirm,删除“{0}”及其全部建筑设置？{1}
+CROWN_EDITOR_NoSpawnChange,不影响出生点编号
+CROWN_EDITOR_CapacityAfter,地图容量将变为{0}人
+CROWN_EDITOR_PlayerRemap,玩家{0} → 玩家{1}
+CROWN_EDITOR_RemoveSpawn,取消“{0}”的出生标记？{1}
+CROWN_EDITOR_PlacementHint,点击地图放置；右键拖动；Esc取消
+CROWN_EDITOR_SettlementToolHint,选择或拖出据点，点击地图确认
+CROWN_EDITOR_SpawnActive,玩家{0} · 共{1}人图。启用时变为大本营；空缺时保留村庄。
+CROWN_EDITOR_SpawnInactive,仅完整2×2据点可设出生点；人数随出生点数量变化。
+CROWN_EDITOR_SettlementCatalog,据点目录
+CROWN_EDITOR_SettlementProperties,据点属性
+CROWN_ATTRIBUTE_SETTLEMENT_TOTAL,\n建筑合计：+{0}%，固定 +{1}
+CROWN_CONSTRUCTION_EffectMissing,建筑效果内容不完整。
+CROWN_CONSTRUCTION_EffectValue,效果 {0} 的属性、运算或数值无效。
+CROWN_CONSTRUCTION_EffectFilter,效果 {0} 的标签或兵种筛选无效。
+CROWN_CONSTRUCTION_AttackMissing,缺少攻击配置：{0}。
+CROWN_CONSTRUCTION_EffectNotApplicable,{0} 不支持属性“{1}”，请调整筛选或排除该兵种。
+CROWN_CONSTRUCTION_DuplicateId,标识重复：{0}。
+CROWN_CONSTRUCTION_IncomeOverflow,阶段“{0}”的资源产出合计超出允许范围。
+CROWN_CONSTRUCTION_NoMatchingUnits,阶段“{0}”的效果 {1} 未匹配任何兵种。
+CROWN_CONSTRUCTION_InvalidId,标识“{0}”不能为空、带首尾空格或包含冒号。
+CROWN_CONSTRUCTION_MenuMissing,建筑菜单内容不完整。
+CROWN_CONSTRUCTION_RouteLimit,建筑种类上限必须符合已开放路线数和模板固定路线容量；空菜单上限必须为0。
+CROWN_CONSTRUCTION_TemplateRoute,建筑阶段“{0}”必须遵循模板固定路线；不允许重复路线、复制新节点、改变前置或互斥关系。
+CROWN_CONSTRUCTION_StageChain,路线或阶段“{0}”的等级、前后链接或累计建设额度无效。
+CROWN_CONSTRUCTION_StageValue,阶段“{0}”的名称、说明、费用或外观配置无效。
+CROWN_CONSTRUCTION_VisualNotAllowed,阶段“{0}”的外观“{1}”不在模板允许列表中。
+CROWN_CONSTRUCTION_VisualUpgrade,阶段“{0}”的外观升级关系与前一级不一致。
+CROWN_CONSTRUCTION_HeadquartersMenu,大本营不能使用村庄建筑菜单。
+CROWN_CONSTRUCTION_TargetMissing,编辑的据点已不存在。
+CROWN_CONSTRUCTION_EditingExpired,地图已改变，请重新打开据点建筑菜单。
+CROWN_CONSTRUCTION_ProbabilityUnavailable,当前战斗没有独立的命中或暴击概率机制，暂不可配置。
+CROWN_CONSTRUCTION_UnitCells,格
+CROWN_CONSTRUCTION_UnitResource,资源
+CROWN_CONSTRUCTION_UnitCount,个/次
+CROWN_CONSTRUCTION_UnitPoints,点
+CROWN_CONSTRUCTION_UnitPercentagePoints,百分点
+CROWN_CONSTRUCTION_HitChance,命中概率
+CROWN_CONSTRUCTION_CriticalChance,暴击概率
+CROWN_CONSTRUCTION_CombinedInterval,兵种{0}的攻击{1}在阵营{4}的科技组合（{6}）下可能出现{2}大于{3}；冲突据点与阶段：{5}。
+CROWN_CONSTRUCTION_CombinedIncome,据点建筑的可达收入组合超出允许范围（检查至{0}）。
+CROWN_CONSTRUCTION_FixedHealingMinRange,固定治疗最小射程
+CROWN_CONSTRUCTION_NoTechnology,无科技
+CROWN_CONSTRUCTION_ConstructionState,据点{0}的建筑状态与地图配置不一致。
+CROWN_CONSTRUCTION_StageMissing,没有这个建筑阶段。
+CROWN_CONSTRUCTION_AllowanceReached,已达到据点的累计建造额度。
+CROWN_CONSTRUCTION_PreviousRequired,只能从当前等级建造紧接的下一等级。
+CROWN_CONSTRUCTION_RoutesReached,已达到可建建筑种类或建设位上限。
+CROWN_CONSTRUCTION_RouteLocked,已选择互斥的另一条建筑路线。
+CROWN_CONSTRUCTION_NotOwner,只能在当前玩家拥有的据点建造。
+CROWN_CONSTRUCTION_EffectExecution,建筑效果未能应用。
+CROWN_CONSTRUCTION_Order,据点建筑施工
+CROWN_CONSTRUCTION_Started,开始建造
+CROWN_CONSTRUCTION_Cancelled,取消建造
+CROWN_CONSTRUCTION_Completed,建筑完成
+CROWN_CONSTRUCTION_Demolished,建筑拆除
+CROWN_CONSTRUCTION_ClearReason_Captured,据点被占领
+CROWN_CONSTRUCTION_ClearReason_Destroyed,据点被摧毁
+CROWN_CONSTRUCTION_ClearReason_ProsperityLost,繁荣被破坏至零
+CROWN_CONSTRUCTION_ClearReason_Neutralized,据点失去拥有者
+CROWN_CONSTRUCTION_NewDescription,请填写建筑说明
+CROWN_CONSTRUCTION_EffectsStillOpen,请先应用或返回建筑效果编辑，再应用建筑菜单。
+CROWN_MENU_Title,建筑配置 · {0}
+CROWN_MENU_Capacity,模板累计额度：{0}　升级也消耗 1 次
+CROWN_MENU_MaxRoutes,最多选择种类
+CROWN_MENU_Empty,尚无建筑路线\n点击“新增路线”开始配置
+CROWN_MENU_Name,建筑名称
+CROWN_MENU_Description,建筑说明
+CROWN_MENU_MutexHelp,相同组内只能选择一条路线；该路线仍可升级。
+CROWN_MENU_Simulate,模拟建造此阶段
+CROWN_MENU_ResetSimulation,重置模拟
+CROWN_MENU_Back,返回并放弃
+CROWN_MENU_Apply,应用建筑菜单
+CROWN_MENU_InvalidInteger,种类上限和费用必须为有效整数；请修正输入或返回放弃。
+CROWN_MENU_DeleteRouteConfirm,删除整条路线及全部升级阶段？
+CROWN_MENU_DeleteStageConfirm,关闭此阶段及依赖它的全部后续升级？这些选项将一并从当前据点的开放菜单中移除，模板路线不变。
+CROWN_MENU_MissingVisual,尚未选择有效模型：{0}
+CROWN_MENU_Links,前置：{0}\n后续：{1}
+CROWN_MENU_EffectCount,此阶段已配置 {0} 项效果。
+CROWN_MENU_DraftHelp,应用仅更新地图草稿；用于遭遇战前仍须通过完整检查。
+CROWN_MENU_Simulation,模拟：额度 {0}/{1} · 种类 {2} · 食物 {3} / 黄金 {4}\n最终建筑：{5}
+CROWN_MENU_None,无
+CROWN_MENU_SimulationModel,模拟后的完整据点
+CROWN_MENU_StageRow,路线 {0} · 等级 {1}\n食物 {2} / 黄金 {3}
+CROWN_MENU_FoodCost,食物费用
+CROWN_MENU_GoldCost,黄金费用
+CROWN_EFFECT_Edit,编辑建筑效果
+CROWN_EFFECT_Title,建筑效果配置 · {0}
+CROWN_EFFECT_Effects,阶段效果
+CROWN_EFFECT_Empty,尚未配置效果\n点击“添加”开始编辑
+CROWN_EFFECT_Kind,效果种类
+CROWN_EFFECT_Resource,资源产出
+CROWN_EFFECT_Attribute,部队属性加成
+CROWN_EFFECT_Property,资源 / 属性
+CROWN_EFFECT_Operation,运算方式
+CROWN_EFFECT_Amount,增加数值
+CROWN_EFFECT_Description,效果说明（自动生成）
+CROWN_EFFECT_Target,己方单位筛选
+CROWN_EFFECT_Summary,匹配与效果预览
+CROWN_EFFECT_Add,添加
+CROWN_EFFECT_Copy,复制
+CROWN_EFFECT_Delete,删除
+CROWN_EFFECT_Apply,应用效果
+CROWN_EFFECT_Back,返回并放弃
+CROWN_EFFECT_ResetFilter,清空条件
+CROWN_EFFECT_Food,食物
+CROWN_EFFECT_Gold,黄金
+CROWN_EFFECT_PerTurn,每回合固定增加
+CROWN_EFFECT_Flat,固定增加
+CROWN_EFFECT_Percent,百分比增加
+CROWN_EFFECT_IncomeValue,每回合 +{0}
+CROWN_EFFECT_FlatValue,固定 +{0}
+CROWN_EFFECT_PercentValue,增加 {0}%
+CROWN_EFFECT_FilterMode0,必须全部具备的标签
+CROWN_EFFECT_FilterMode1,至少具备一项的标签
+CROWN_EFFECT_FilterMode2,排除标签
+CROWN_EFFECT_FilterMode3,限定兵种
+CROWN_EFFECT_FilterMode4,排除兵种
+CROWN_EFFECT_ExcludeLabel,排除：{0}
+CROWN_EFFECT_None,无
+CROWN_EFFECT_Missing,无效配置
+CROWN_EFFECT_MissingUnit,未知兵种：{0}
+CROWN_EFFECT_InvalidNumber,请输入有效有限数值；错误输入会保留，请修正或返回放弃。
+CROWN_EFFECT_DeleteConfirm,删除这一项效果？
+CROWN_EFFECT_ResourceFlatOnly,资源产出只支持固定值
+CROWN_EFFECT_PercentHelp,范围：-100—9900%。先合计建筑百分比，再加固定值。不是概率百分点。
+CROWN_EFFECT_ResourceHelp,范围：0—2147483647 的整数；作为每回合额外产出。
+CROWN_EFFECT_IntegerHelp,单位：{0}；增量须为 0—2147483647 的整数。该属性最终合法区间：{1}—{2}。
+CROWN_EFFECT_Help,应用只更新当前建筑阶段；还需在建筑菜单应用并保存地图。失去据点后加成自动撤回。
+CROWN_EFFECT_IncomeHelp,增加所属玩家未来每回合的固定收入；不按繁荣度缩放，不立即发放库存。
+CROWN_EFFECT_MatchHeading,匹配兵种：
+CROWN_EFFECT_NoMatches,没有匹配兵种，发布检查将拒绝此属性效果。
+CROWN_EFFECT_MatchLogic,标签条件与限定兵种同时生效，排除优先；空列表不限制。只影响据点拥有者。
+CROWN_EFFECT_Inapplicable,不适用 · {0}：{1}
+CROWN_EFFECT_Overflow,效果总量超出支持范围，无法用于遭遇战。
+CROWN_EFFECT_SelectedAll,全部标签：{0}
+CROWN_EFFECT_SelectedAny,任一标签：{0}
+CROWN_EFFECT_SelectedExcluded,排除标签：{0}
+CROWN_EFFECT_SelectedUnits,限定兵种：{0}
+CROWN_EFFECT_ExcludedUnits,排除兵种：{0}
+CROWN_EFFECT_AllOwned,已选：全部己方单位
+CROWN_EFFECT_Unavailable,暂不支持
+CROWN_EFFECT_SummaryFormat,{0} · {1}
+CROWN_EFFECT_AutoIncome,每回合{0} +{1}。
+CROWN_EFFECT_AutoFlat,己方符合条件的单位：{0} +{1}。\n{2}
+CROWN_EFFECT_AutoPercent,己方符合条件的单位：{0} +{1}%。\n{2}
+CROWN_BUILD_OPTION_Missing,未知选项
+CROWN_BUILD_OPTION_Pending,正在建造
+CROWN_BUILD_OPTION_Completed,已建造
+CROWN_BUILD_OPTION_Candidate,可选建筑
+CROWN_BUILD_OPTION_CurrentEffects,当前效果：
+CROWN_BUILD_OPTION_BuildingTarget,在建目标：{0}
+CROWN_BUILD_OPTION_UpgradeTarget,升级至 {0}
+CROWN_BUILD_OPTION_Cost,食物 {0}   黄金 {1}   耗时 {2} 个己方回合
+CROWN_BUILD_OPTION_Allowance,本阶段额外消耗一次建造额度
+CROWN_BUILD_OPTION_ReadOnly,当前仅可查看；只有己方当前回合才能下单。
+CROWN_BUILD_OPTION_Queued,已有命令待执行
+CROWN_BUILD_OPTION_FinalStage,已达到该路线最高阶段
+CROWN_BUILD_OPTION_NoEffects,无额外收益或属性效果
+CROWN_BUILD_OPTION_Limit,种类 {0}/{1}   已用 {2}   预占 {3}   总额度 {4}
+CROWN_BUILD_OPTION_CancelConfirm,取消当前工程？已付费用不会退还。
+CROWN_BUILD_OPTION_Empty,此据点没有可建造建筑。
+CROWN_BUILD_OPTION_HeadquartersIncome,每回合食物：{0} → {1}；黄金：{2} → {3}
+CROWN_BUILD_OPTION_Unlocks,解锁可招募单位：
+CROWN_BUILD_OPTION_BuildOption,建造 {0}
+CROWN_BUILD_OPTION_UpgradeOption,升级 {0}
+CROWN_BUILD_OPTION_CancelOption,取消 {0}
+CROWN_BUILD_OPTION_UpgradeReady,可升级
+CROWN_BUILD_OPTION_Unavailable,暂不可用
+CROWN_BUILD_OPTION_ReadOnlyStatus,只读
+CROWN_BUILD_OPTION_ProductionSection,生产部队
+CROWN_BUILD_OPTION_BuildingSection,建造建筑
+CROWN_BUILD_OPTION_RecruitOption,招募部队
+CROWN_BUILD_DETAILS_Title,已建建筑与效果来源
+CROWN_BUILD_DETAILS_Unknown,尚无该据点的建筑情报。
+CROWN_BUILD_DETAILS_Empty,尚无已完成建筑。
+CROWN_BUILD_DETAILS_Source,来源：{0} / {1}（等级 {2}）
+CROWN_BUILD_DETAILS_Pending,正在建造：{0}。完工后替换同路线旧等级；施工期间保留旧等级效果。
+CROWN_BUILD_DETAILS_Options,建造与升级
+CROWN_MENU_FixedRoutes,模板固定路线 · 勾选开放节点
+CROWN_MENU_FixedRouteHelp,升级路线与上限由模板固定。关闭前置节点将同时关闭后续升级。
+CROWN_MENU_NodeClosed,路线 {0} · 等级 {1}\n尚未开放
+CROWN_MENU_NodePrerequisite,路线 {0} · 等级 {1}\n先开放前置节点
+CROWN_MENU_FinalEffects,最终效果：\n{0}
+CROWN_BUILD_OPTION_Level,{0}级
+CROWN_BUILD_OPTION_TargetLevel,目标等级：{0}级
+CROWN_MENU_UpgradeNode,升级：{0}
+CROWN_MENU_FixedMutex,模板固定互斥组（只读）
+CROWN_MENU_CloseNode,关闭当前节点
+CROWN_CONSTRUCTION_ExecutionDefinition,建筑效果流程 {0} 无法同步执行：{1}
+CROWN_EFFECT_BaseProfile,基础属性（无相关科技）
+CROWN_EFFECT_TechnologyProfile,科技：{0}
+CROWN_EFFECT_ProfileHeading,  {0} · {1}
+CROWN_EFFECT_ProjectionLegal,  当前阶段组合合法
+CROWN_EFFECT_ProjectionConflict,  当前阶段冲突：{0}
+CROWN_EFFECT_ProjectionUnavailable,  无法预览：{0}
+CROWN_EFFECT_PropertyProjection,  {0}：{1} → {2}
+CROWN_EFFECT_AttackProjection,  {0} · {1}：{2} → {3}
+CROWN_CONSTRUCTION_ConstructionSources,据点 {0} 的已建建筑与属性来源不一致。
+CROWN_EDITOR_NoMap,没有打开的地图。
+CROWN_EDITOR_CellOutside,格子 {0} 超出地图。
+CROWN_EDITOR_SettlementNameRequired,据点名称不能为空。
+CROWN_EDITOR_NegativeIncome,据点产出不能为负数。
+CROWN_EDITOR_SpawnVillageRequired,请使用完整2×2村庄设置出生点。
+CROWN_EDITOR_SpawnShapeRequired,出生点必须是完整2×2据点。
+CROWN_EDITOR_SpawnLimit,地图最多支持8个出生点。
+CROWN_EDITOR_NotSpawn,该据点不是出生点。
+CROWN_EDITOR_SettlementMissing,据点不存在：{0}。
+CROWN_EDITOR_InvalidSpawnOwner,出生点玩家编号无效或重复。
+CROWN_EDITOR_SizeBounds,地图宽高必须在{0}至{1}格之间。
+CROWN_EDITOR_MapNameRequired,地图名称不能为空。
+CROWN_EDITOR_PublishSpawnCount,可用地图需要2至8个出生点。
+CROWN_EDITOR_PublishSpawnShape,出生点必须是完整2×2村庄：{0}。
+CROWN_EDITOR_UnknownUnit,未知兵种：{0}。
+CROWN_EDITOR_StartingSpace,出生点没有足够空间放置起始单位：{0}。
+CROWN_EDITOR_FileUnreadable,地图文件无法读取：{0}。
+CROWN_EDITOR_FileVersion,地图版本不受支持：{0}。
+CROWN_EDITOR_FileIdMismatch,地图文件标识不匹配：{0}。
+CROWN_EDITOR_CatalogMissing,地图配置尚未加载。
+CROWN_EDITOR_InvalidMapId,自定义地图标识无效。
+CROWN_EDITOR_InvalidMapIdCharacters,自定义地图标识包含非法字符。
+CROWN_EDITOR_IncompleteContent,地图内容不完整。
+CROWN_EDITOR_InvalidTerrain,每格必须是一个有效地形值。
+CROWN_EDITOR_IncompleteSettlement,据点内容不完整。
+CROWN_EDITOR_InvalidFootprint,据点 {0} 的占地无效或越界。
+CROWN_EDITOR_InvalidDecoration,据点 {0} 的装饰内容无效。
+CROWN_EDITOR_InvalidUnit,单位内容为空、越界或所属玩家无效。
+CROWN_EDITOR_UnknownModel,未知据点模型或模板：{0}。
+CROWN_EDITOR_StrokeResult,本笔：改变 {0} 格，未改变 {1} 格，拒绝 {2} 格。
+CROWN_EDITOR_StrokeReason,拒绝 {0} 格：{1}
+CROWN_EDITOR_CropSize,裁切：{0}×{1} → {2}×{3}
+CROWN_EDITOR_CropTerrain,删除地形记录：{0}，{1}格
+CROWN_EDITOR_CropSettlements,整座删除的据点：{0}个
+CROWN_EDITOR_CropSettlement,据点：{0}
+CROWN_EDITOR_CropFootprint,"左下原点坐标：({0}, {1})，占地{2}格"
+CROWN_EDITOR_CropMember,"  占地格：({0}, {1})"
+CROWN_EDITOR_CropSpawn,出生点：玩家{0}
+CROWN_EDITOR_CropNoSpawn,出生点：无
+CROWN_EDITOR_CropIncome,每回合产出：食物{0}，黄金{1}
+CROWN_EDITOR_CropMenu,模板累计建造额度：{0}，可启用路线：{1}
+CROWN_EDITOR_CropRoute,路线：{0}；不能同时选择：{1}
+CROWN_EDITOR_CropStage,  {0}，等级{1}；成本：食物{2}，黄金{3}
+CROWN_EDITOR_CropGuards,守军{0}个，装饰{1}项
+CROWN_EDITOR_CropDecoration,"装饰：{0}，坐标({1}, {2})"
+CROWN_EDITOR_CropPlayer,玩家{0}
+CROWN_EDITOR_NeutralOwner,中立
+CROWN_EDITOR_CropUnit,"单位：{0}，{1}，坐标({2}, {3})，生命{4}，护盾{5}"
+CROWN_EDITOR_CropPlayerUnit,因玩家{0}的出生点被移除，以下单位将被删除：
+CROWN_EDITOR_CropNeutralSettlement,据点「{0}」将转为中立，因为玩家{1}的出生点被移除。
+CROWN_EDITOR_StrokeCell,"  格子({0}, {1})，据点：{2}；{3}"
+CROWN_EDITOR_CropConfirmDetails,调整为{0}×{1}。红色区域将被裁去，金色轮廓的{2}个据点将整座删除。请查看下方明细。
+CROWN_EDITOR_InvalidBuildingId,建筑标识为空或重复。
+CROWN_EDITOR_DifferentBuildingKind,主城和村庄不能互换模板，请使用对应放置画笔。
+CROWN_EDITOR_GuardOutsideNewShape,替换模板会使守军离开占地，请先移动守军。
+CROWN_EDITOR_BuildingOverlap,格子{0}与其他据点重叠。
+CROWN_EDITOR_BuildingTerrain,格子{0}的建筑底图只允许草地或道路。
+CROWN_EDITOR_GuardDestination,守军平移后格子{0}越界或不可通行。
+CROWN_EDITOR_UnitDestinationOverlap,平移后单位在格子{0}发生重叠。
+CROWN_EDITOR_UnknownDecoration,装饰素材无效：{0}。
+CROWN_EDITOR_DecorationDestination,格子{0}没有匹配的装饰素材，请先调整底图或移除装饰。
+CROWN_EDITOR_ValidationMapSettings,地图基础设置无效，请检查尺寸和初始资源。
+CROWN_EDITOR_ValidationSettlement,据点“{0}”的属性无效，请检查归属、等级与资源。
+CROWN_EDITOR_ValidationSpawnOwner,出生据点必须分配给玩家。
+CROWN_EDITOR_ValidationGuard,据点“{0}”的守军必须位于据点内且归属一致。
+CROWN_EDITOR_ValidationPlayerSpawn,玩家{0}必须有且仅有一个出生据点。
+CROWN_EDITOR_ValidationPlayerArmy,玩家{0}的起始部队数量不足或超出上限。
+CROWN_EDITOR_ValidationSettlementCell,"据点“{0}”在({1}, {2})越界、重叠或占用不支持的地形。"
+CROWN_EDITOR_ValidationUnitOverlap,"单位“{0}”在({1}, {2})越界或与其他单位重叠。"
+CROWN_EDITOR_ValidationUnitEnemy,单位“{0}”占用了敌方据点“{1}”。
+CROWN_EDITOR_ValidationUnitStats,单位“{0}”的种类或生命、护盾配置无效。
+CROWN_EDITOR_ValidationUnitTerrain,单位“{0}”无法占用当前地形。
+CROWN_EDITOR_ValidationTemplate,据点“{0}”的模型配置：{1}
+CROWN_EDITOR_ValidationMenu,据点“{0}”的建筑配置：{1}
+CROWN_EDITOR_ValidationDecoration,据点“{0}”的装饰配置：{1}
+CROWN_EDITOR_ValidationCombination,地图“{0}”的效果组合：{1}
+CROWN_EDITOR_ValidationStructure,地图结构：{0}
+CROWN_EDITOR_ValidationLocated,"({0}, {1}) {2}"
+CROWN_UNIT_IMP_LBG_DISPLAYNAME,长弓卫队
+CROWN_UNIT_IMP_LBG_DESCRIPTION,戴钢盔、穿轻铁甲的精锐射手，以长弓压制敌方弓弩手与魔法师，近身时使用小刀。
+CROWN_ATTACK_IMP_LBG_PRIMARY_DISPLAYNAME,长弓射击
+CROWN_TECH_EMPIRE_SNIPING_NAME,狙击
+CROWN_TECH_EMPIRE_SNIPING_TARGETS,本玩家的长弓卫队（仅长弓攻击持盾单位）
+CROWN_TECH_EMPIRE_SNIPING_DESC,长弓卫队使用长弓攻击持盾单位时获得 <b>{Skill.technology-empire-sniping.RollRules.Empire_LongbowGuard_PrimaryAttack.Advantage}</b> 层优势，抵消持盾带来的一层劣势。
+CROWN_CONSTRUCTION_StrikeLimit,建筑效果使{0}的攻击{1}超过每次行动{2}次攻击的上限。请减少攻击次数加成。
+CROWN_UNIT_REP_PCV_DISPLAYNAME,手枪骑兵
+CROWN_UNIT_REP_PCV_DESCRIPTION,身披胸甲的共和国精锐骑兵，以短程手枪压制敌人，装填间隙使用马刀近战。
+CROWN_ATTACK_REP_PCV_PRIMARY_DISPLAYNAME,手枪射击
+CROWN_ATTACK_REP_PCV_SABRE_DISPLAYNAME,马刀挥砍
+CROWN_TECH_REPUBLIC_CLOSE_SHOT_NAME,抵近射击
+CROWN_TECH_REPUBLIC_TRAMPLING_NAME,践踏
+CROWN_TECH_REPUBLIC_PCV_TARGETS,本玩家的手枪骑兵
+CROWN_TECH_REPUBLIC_CLOSE_SHOT_DESC,手枪攻击陆地骑兵或飞行骑兵时获得 <b>{Skill.technology-republic-close-shot.RollRules.Republic_PistolCavalry_PrimaryAttack.Advantage}</b> 层优势。
+CROWN_TECH_REPUBLIC_TRAMPLING_DESC,马刀攻击步兵时获得 <b>{Skill.technology-republic-trampling.RollRules.Republic_PistolCavalry_Sabre.Advantage}</b> 层优势。
+CROWN_RELOAD_TURNS,每组射击后装填：接下来 {0} 个完整己方回合禁射，随后恢复；装填期间仍可移动和使用合法近战。
+CROWN_TAG_MAGE,魔法师
+CROWN_ATTACK_TAGS,攻击标签：{0}
+CROWN_TAG_FIREARM,火器
+CROWN_EDITOR_MapSettings,地图设置
+CROWN_EDITOR_Rock,岩石
+CROWN_EDITOR_CatalogFilter0,全部
+CROWN_EDITOR_CatalogFilter1,可设出生点
+CROWN_EDITOR_CatalogFilter2,可建设
+CROWN_EDITOR_CatalogFilter3,L形
+CROWN_EDITOR_CatalogFilter4,十字形
+CROWN_EDITOR_CatalogFilter5,长形
+CROWN_EDITOR_FootprintCross,{0} 格（十字形）
+CROWN_EDITOR_FootprintCorner,{0} 格（L形）
+CROWN_EDITOR_FootprintCells,{0} 格
+CROWN_EDITOR_EditBuildingsNoSelection,请先选择一个据点。
+CROWN_EDITOR_EditBuildingsNoTemplate,这个据点没有可编辑的建筑模板。
+CROWN_EDITOR_EditBuildingsNoConstruction,这个据点不支持建设建筑。
+CROWN_EDITOR_UnitTab,单位
+CROWN_EDITOR_UnitCatalog,单位目录
+CROWN_EDITOR_UnitFaction0,全部
+CROWN_EDITOR_UnitFaction1,帝国
+CROWN_EDITOR_UnitFaction2,共和国
+CROWN_EDITOR_UnitSearchHint,搜索名称或编号…
+CROWN_EDITOR_UnitNoResults,没有符合条件的单位
+CROWN_EDITOR_UnitOwnerLabel,归属：{0}
+CROWN_EDITOR_UnitNeutral,中立
+CROWN_EDITOR_UnitPlayer,玩家{0}
+CROWN_EDITOR_UnitCount,地图 {0} 个单位 · 目录 {1} 种
+CROWN_EDITOR_UnitCancel,取消放置
+CROWN_EDITOR_UnitProperties,单位属性
+CROWN_EDITOR_UnitHp,生命值
+CROWN_EDITOR_UnitShield,护盾
+CROWN_EDITOR_ApplyUnit,应用属性
+CROWN_EDITOR_MoveUnit,移动单位
+CROWN_EDITOR_DeleteUnit,删除单位
+CROWN_EDITOR_UnitPosition,"坐标 ({0}, {1})"
+CROWN_EDITOR_UnitCardMeta,等级 {0}
+CROWN_EDITOR_UnitStatsHelp,-1 使用默认值。生命值上限 {0}，护盾上限 {1}。
+CROWN_EDITOR_UnitNeutralHint,中立单位开局保留原兵种。
+CROWN_EDITOR_UnitFactionHint,玩家单位若不属于开局所选阵营，将替换为该阵营初始步兵；AI也可能依角色替换。
+CROWN_EDITOR_UnitSelectHint,选兵种后点击放置；选择工具可编辑现有单位
+CROWN_EDITOR_UnitPlaceHint,点击地图连续放置单位；Esc取消
+CROWN_EDITOR_UnitMoveHint,点击目标格移动单位；Esc取消
+CROWN_EDITOR_UnitApplied,单位修改已应用
+CROWN_EDITOR_UnitDeleteConfirm,删除单位“{0}”？此操作可撤销。
+CROWN_EDITOR_UnitStatsInput,请输入整数；-1 使用默认生命值或护盾
+CROWN_EDITOR_UnitStatsInvalid,生命值为 -1 或 1–{0}；护盾为 -1 或 0–{1}
+CROWN_EDITOR_UnitInfo,等级 {0} · 生命 {1} · 护盾 {2}
+CROWN_EDITOR_UnitArtMissing,“{0}”缺少肖像或地图显示配置，暂不可放置
+CROWN_EDITOR_UnitOwnerInvalid,归属无效，请先在2×2据点上设置对应玩家出生点
+CROWN_EDITOR_UnitArmyLimit,每位玩家最多放置30个单位（含守军）
+CROWN_EDITOR_UnitOutside,单位占地超出地图边界
+CROWN_EDITOR_UnitTerrainBlocked,该单位无法通行此处地形
+CROWN_EDITOR_UnitOccupied,此处与其他单位占地重叠
+CROWN_EDITOR_UnitEnemySettlement,不能在其他归属的据点上放置单位
+CROWN_EDITOR_UnitMissing,选中的单位已不存在，请重新选择
+CROWN_EDITOR_UnitOwnerTitle,单位归属
+CROWN_SETTLEMENT_VISUAL_mill,磨坊
+CROWN_SETTLEMENT_VISUAL_post,驿站
+CROWN_SETTLEMENT_NAME_forest-village-north,林岭村庄 · 北向
+CROWN_SETTLEMENT_NAME_forest-village-south,林岭村庄 · 南向
+CROWN_SETTLEMENT_NAME_forest-farm,林岭农庄
+CROWN_FOREST_UPGRADE_granary,修建粮仓，为本村增加每回合食物产出。与市场二选一。
+CROWN_FOREST_UPGRADE_market,开设市场，为本村增加每回合黄金产出。与粮仓二选一。
+CROWN_FOREST_UPGRADE_mill,修建磨坊，为本村增加每回合食物产出。与驿站二选一。
+CROWN_FOREST_UPGRADE_post,设立驿站，为本村增加每回合黄金产出。与磨坊二选一。
+CROWN_EDITOR_UnitOwnerNoSpawns,此地图尚未设置出生点。请先选中完整2×2据点，在右侧设置出生点，再选择玩家归属。
+CROWN_EDITOR_UnitOwnerHint,玩家编号对应据点出生点编号。选择中立可保留原兵种；玩家单位开局可能按所选阵营或AI角色替换。
+CROWN_ANSE_VISUAL_anse-farm,农田
+CROWN_ANSE_VISUAL_anse-trade,商站
+CROWN_ANSE_VISUAL_anse-barracks,兵营
+CROWN_ANSE_VISUAL_anse-stables,马厩
+CROWN_ANSE_VISUAL_anse-forge,铁匠铺
+CROWN_ANSE_VISUAL_anse-cavalry-school,骑兵学校
+CROWN_ANSE_TEMPLATE_anse-village,安塞列岛小村庄
+CROWN_ANSE_TEMPLATE_anse-military-ns,南北军事据点
+CROWN_ANSE_TEMPLATE_anse-military-ew,东西军事据点
+CROWN_ANSE_TEMPLATE_anse-mercenary,雇佣兵营地
+CROWN_EFFECT_PercentDecrease,减少 {0}%
+CROWN_EFFECT_AutoPercentDecrease,己方符合条件的单位：{0} -{1}%。\n{2}
+CROWN_ANSE_DESC_anse-farm,每回合额外产出食物。
+CROWN_ANSE_DESC_anse-trade,每回合额外产出金。
+CROWN_ANSE_DESC_anse-barracks,降低己方步兵、弓弩手和火器单位的征召费用。
+CROWN_ANSE_DESC_anse-stables,提高己方野兽、陆地骑兵和空中骑兵每回合的生命恢复。
+CROWN_ANSE_DESC_anse-forge,提高己方步兵、弓弩手和火器单位的护甲。
+CROWN_ANSE_DESC_anse-cavalry-school,提高己方野兽、陆地骑兵和空中骑兵的攻击力。
+CROWN_SKILL_CATAPULT_NAME,散射投石
+CROWN_SKILL_CATAPULT_DESC,攻击范围{Cast.MinRange}～{Cast.Range}格，随机攻击目标区域内{Target.Count}个落格。占用攻击动作，攻击后需要装填。
+CROWN_SKILL_RELOAD_NAME,重装填
+CROWN_SKILL_RELOAD_DESC,消耗{SpCost}SP，清除装填状态。不占用攻击动作。
+CROWN_SKILL_INVALID,技能请求无效
+CROWN_SKILL_UNOWNED,单位尚未拥有该技能
+CROWN_SKILL_ACTION_USED,本回合攻击动作已用尽
+CROWN_SKILL_SP_LOW,SP 不足
+CROWN_SKILL_COOLING,技能仍在冷却
+CROWN_SKILL_NO_EFFECT,没有可结算的技能效果
+CROWN_SKILL_INVALID_TARGET,目标无效或不可见
+CROWN_SKILL_OUT_OF_RANGE,目标超出技能射程
+CROWN_SKILL_STATUS,消耗：{0} SP\n剩余冷却：{1} 回合\n射程：{2}\n{3}
+CROWN_SKILL_USES_ATTACK,占用攻击动作
+CROWN_SKILL_FREE_ATTACK,不占用攻击动作
+CROWN_COMBAT_TARGET,目标 · {0}
+CROWN_COMBAT_UNAVAILABLE,当前无法攻击此目标
+CROWN_ATTRIBUTE_SP_MAX,SP 上限
+CROWN_ATTRIBUTE_SP_RECOVERY,每回合 SP 恢复
+CROWN_SKILL_INSTANT_STATUS,消耗：{0} SP\n剩余冷却：{1} 回合\n{2}
+CROWN_TECH_EMPIRE_BODKIN_ARROW_2_NAME,锥头箭 II
+CROWN_TECH_EMPIRE_BODKIN_ARROW_2_DESC,远程物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
+CROWN_TECH_EMPIRE_BODKIN_ARROW_3_NAME,锥头箭 III
+CROWN_TECH_EMPIRE_BODKIN_ARROW_3_DESC,远程物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
+CROWN_TECH_EMPIRE_QUENCHING_2_NAME,淬火 II
+CROWN_TECH_EMPIRE_QUENCHING_2_DESC,近战物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
+CROWN_TECH_EMPIRE_QUENCHING_3_NAME,淬火 III
+CROWN_TECH_EMPIRE_QUENCHING_3_DESC,近战物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
+CROWN_TECH_EMPIRE_CHAINMAIL_2_NAME,步兵护甲 II
+CROWN_TECH_EMPIRE_CHAINMAIL_2_DESC,步兵及其他非骑兵、非野兽单位护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_EMPIRE_CHAINMAIL_3_NAME,步兵护甲 III
+CROWN_TECH_EMPIRE_CHAINMAIL_3_DESC,步兵及其他非骑兵、非野兽单位护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_EMPIRE_HORSE_ARMOR_2_NAME,骑兵护甲 II
+CROWN_TECH_EMPIRE_HORSE_ARMOR_2_DESC,骑兵与野兽护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_EMPIRE_HORSE_ARMOR_3_NAME,骑兵护甲 III
+CROWN_TECH_EMPIRE_HORSE_ARMOR_3_DESC,骑兵与野兽护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_REPUBLIC_BODKIN_ARROW_NAME,锥头箭 I
+CROWN_TECH_REPUBLIC_BODKIN_ARROW_DESC,远程物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
+CROWN_TECH_REPUBLIC_BODKIN_ARROW_2_NAME,锥头箭 II
+CROWN_TECH_REPUBLIC_BODKIN_ARROW_2_DESC,远程物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
+CROWN_TECH_REPUBLIC_BODKIN_ARROW_3_NAME,锥头箭 III
+CROWN_TECH_REPUBLIC_BODKIN_ARROW_3_DESC,远程物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
+CROWN_TECH_REPUBLIC_QUENCHING_NAME,淬火 I
+CROWN_TECH_REPUBLIC_QUENCHING_DESC,近战物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
+CROWN_TECH_REPUBLIC_QUENCHING_2_NAME,淬火 II
+CROWN_TECH_REPUBLIC_QUENCHING_2_DESC,近战物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
+CROWN_TECH_REPUBLIC_QUENCHING_3_NAME,淬火 III
+CROWN_TECH_REPUBLIC_QUENCHING_3_DESC,近战物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
+CROWN_TECH_REPUBLIC_CHAINMAIL_NAME,步兵护甲 I
+CROWN_TECH_REPUBLIC_CHAINMAIL_DESC,步兵及其他非骑兵、非野兽单位护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_REPUBLIC_CHAINMAIL_2_NAME,步兵护甲 II
+CROWN_TECH_REPUBLIC_CHAINMAIL_2_DESC,步兵及其他非骑兵、非野兽单位护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_REPUBLIC_CHAINMAIL_3_NAME,步兵护甲 III
+CROWN_TECH_REPUBLIC_CHAINMAIL_3_DESC,步兵及其他非骑兵、非野兽单位护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_REPUBLIC_HORSE_ARMOR_NAME,骑兵护甲 I
+CROWN_TECH_REPUBLIC_HORSE_ARMOR_DESC,骑兵与野兽护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_REPUBLIC_HORSE_ARMOR_2_NAME,骑兵护甲 II
+CROWN_TECH_REPUBLIC_HORSE_ARMOR_2_DESC,骑兵与野兽护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_REPUBLIC_HORSE_ARMOR_3_NAME,骑兵护甲 III
+CROWN_TECH_REPUBLIC_HORSE_ARMOR_3_DESC,骑兵与野兽护甲<b>+{Changes.Armor.Flat}</b>。
+CROWN_TECH_BUILDING_TRAINING_GROUND,训练场
+CROWN_TECH_BUILDING_BARRACKS,军营
+CROWN_SKILL_SIDEBAR_TITLE,技\n能
+CROWN_ATTACK_ATTRIBUTE_SKILL,由技能触发
+CROWN_ATTACK_ATTRIBUTE_BONUS,{0} {1}
+CROWN_ATTACK_TARGET_UNRESTRICTED,所有目标
+CROWN_ATTACK_ATTRIBUTE_RANGE,射程 {0}
+CROWN_ATTACK_ATTRIBUTE_STRIKES,次数 {0}
+CROWN_ATTACK_TARGET_OR,或
+CROWN_ATTACK_TARGET_AND,且
+CROWN_ATTACK_TARGET_EXCLUDE_SUFFIX,{0}且非{1}
+CROWN_ATTACK_ROLL_ADVANTAGE,+优势 对{0}
+CROWN_ATTACK_ROLL_DISADVANTAGE,-劣势 对{0}
+CROWN_ATTACK_ROLL_REASON,（{0}）
+CROWN_ATTACK_ROLL_LAYERS, ×{0}
+CROWN_ATTACK_TARGET_ARCHER,弓手
+CROWN_COMBAT_HP,生命  {0}
+CROWN_COMBAT_SHIELD,护盾  {0}
+CROWN_COMBAT_RAW,原始伤害  {0}
+CROWN_COMBAT_BONUS,对{0}+{1}
+CROWN_COMBAT_ARMOR,护甲-{0}
+CROWN_COMBAT_REDUCTION,减伤-{0}%（{1}）
+CROWN_COMBAT_DAMAGE_FLOOR,最低伤害保底为1
+CROWN_COMBAT_STRIKES,攻击次数 ×{0}
+CROWN_COMBAT_FINAL,最终伤害  {0}
+CROWN_COMBAT_ADVANTAGE,优势
+CROWN_COMBAT_DISADVANTAGE,劣势
+CROWN_COMBAT_NORMAL,无优势
+CROWN_COMBAT_RANGED_SHIELD,远程单位攻击持盾单位
+CROWN_HERO_IDENTITY,{0} · {1}
+CROWN_HERO_ELLIOTT_NAME,艾略特
+CROWN_HERO_ELLIOTT_TITLE,战争英雄
+CROWN_HERO_ELLIOTT_DISPLAYNAME,艾略特 · 战争英雄
+CROWN_HERO_ELLIOTT_DESCRIPTION,从城镇民兵队长走上前线。他不以血统号令军队，而以守住阵线、亲身破敌赢得追随。
+CROWN_HERO_ELLIOTT_ATTACK,单手剑
+CROWN_HERO_HEADQUARTERS_ONLY,英雄只能从本人大本营招募
+CROWN_HERO_ALREADY_OWNED,已招募（含待部署）
+CROWN_HERO_FIXED_COSTS,英雄的招募成本、补给占用和单次产出固定，不受属性修正影响。
+CROWN_HERO_RECRUIT,招募英雄
+CROWN_HERO_ROSTER,英雄
+CROWN_HERO_EMPTY,本阵营暂无可招募英雄
+CROWN_HERO_RECRUIT_TITLE,英雄招募 · 大本营
+CROWN_HERO_INITIAL,初始等级1 · 经验0 · 升级点1
+CROWN_HERO_OPTIONS,升级选项
+CROWN_HERO_PREVIEW_FACTION,{0} · 英雄 · 初始等级1
+CROWN_HERO_PREVIEW_COST,招募：黄金 {0} · 补给 {1}
+CROWN_HERO_PREVIEW_POINTS,初始升级点：1
+CROWN_HERO_PREREQUISITES,前置：{0}
+CROWN_HERO_UPGRADE_SWORD_EDGE,剑锋所向
+CROWN_HERO_UPGRADE_SWORD_EDGE_DESCRIPTION,剑攻击力增加{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}。
+CROWN_HERO_UPGRADE_SWORDSMANSHIP,剑斗术
+CROWN_HERO_UPGRADE_SWORDSMANSHIP_DESCRIPTION,剑攻击步兵时，优势+{RollRules.Advantage}层。
+CROWN_HERO_UPGRADE_BATTLE_VIGOR,越战越勇
+CROWN_HERO_UPGRADE_BATTLE_VIGOR_DESCRIPTION,本人击杀敌军时，恢复自身{SelfHeal}生命。
+CROWN_HERO_UPGRADE_BATTLE_EXAMPLE,战场楷模
+CROWN_HERO_UPGRADE_BATTLE_EXAMPLE_DESCRIPTION,本人击杀敌军时，周围{AllyRadius}格内其他友军在各自下一个本人回合伤害+{DamageBonus:0%}；同名效果不叠加。
+CROWN_HERO_UPGRADE_INSPIRE,鼓舞
+CROWN_HERO_UPGRADE_INSPIRE_DESCRIPTION,战场楷模额外恢复受影响友军{Amount}生命。
+CROWN_HERO_UPGRADE_BANNER,旌旗犹在
+CROWN_HERO_UPGRADE_BANNER_DESCRIPTION,战场楷模及鼓舞的影响半径+{Amount}格。
+CROWN_HERO_UPGRADE_ENDURANCE,耐力训练
+CROWN_HERO_UPGRADE_ENDURANCE_DESCRIPTION,生命上限+{Changes.Hp.Flat}，移动力+{Changes.Move.Flat}。
+CROWN_HERO_UPGRADE_UNYIELDING,屹立不倒
+CROWN_HERO_UPGRADE_UNYIELDING_DESCRIPTION,受到骑兵近战攻击时，该攻击劣势+{IncomingRollRules.Disadvantage}层。
+CROWN_HERO_VISION,视野
+CROWN_HERO_CURRENT_ABILITIES,当前能力
+CROWN_HERO_READ_ONLY,只读 · 等待本人回合及演出结束
+CROWN_HERO_LEVEL_SOURCE,英雄等级 {0}
+CROWN_HERO_UPGRADE_INVALID,该英雄无法学习此升级项
+CROWN_HERO_UPGRADE_LEARNED,已学习
+CROWN_HERO_UPGRADE_NEEDS,需要先学习：{0}
+CROWN_HERO_UPGRADE_NO_POINTS,升级点不足
+CROWN_HERO_UPGRADE_COMPLETED,已学习：{0}
+CROWN_HERO_UPGRADE_TITLE,升\n级
+CROWN_HERO_POINTS,升级点：{0}
+CROWN_HERO_XP_GAIN,{0} · 经验+{1}
+CROWN_HERO_LEVEL_UP_SHORT,升至{0}级 / 升级点+{1}
+CROWN_HERO_BUFF_CURRENT_TURN,本回合
+CROWN_HERO_BUFF_PENDING,{0}：基础伤害+{1}%（下次本人回合生效，回合结束移除）
+CROWN_HERO_BUFF_ACTIVE,{0}：基础伤害+{1}%（本回合生效，回合结束移除）
+CROWN_SUPPLY_INSUFFICIENT,补给不足，无法生产单位
+CROWN_SUPPLY,补给
+CROWN_HERO_RECRUITED,已招募英雄
+CROWN_HERO_NONE_RECRUITED,尚未招募英雄
+CROWN_HERO_ROSTER_LEVEL,等级 {0}
+CROWN_HERO_RECRUIT_CONFIRM,招募确认 · 黄金 {0} · 补给 {1}
+CROWN_HERO_WILL_NAME,威尔
+CROWN_HERO_WILL_TITLE,工程师
+CROWN_HERO_WILL_DESCRIPTION,共和国战地工匠。挥动重锤近战或投掷飞锤，并持续施工建造限时自动攻击的瞭望塔。
+CROWN_WILL_TOWER_NAME,瞭望塔
+CROWN_WILL_TOWER_DESCRIPTION,威尔建造的限时工事。己方回合开始自动攻击可见敌人，不可移动、占领或手动攻击。
+CROWN_WILL_BUILD_NAME,建造瞭望塔
+CROWN_WILL_BUILD_DESC,基础消耗{SpCost}SP，在相邻合法空格建塔；施工{Summon.ConstructionTurns}回合，建成后持续{Summon.Lifetime}回合。施工期间不能行动。
+CROWN_WILL_HAMMER_NAME,飞锤
+CROWN_WILL_HAMMER_DESC,基础射程{Cast.Range}格，造成普通攻击{Attack.DamageMultiplier:0%}的伤害。消耗{SpCost}SP，冷却{Cooldown}回合，占用攻击动作。
+CROWN_CHANNEL_INVALID_SITE,此处不能施工：需要可见的相邻空地，且不能位于水域、山地、桥梁或建筑占地。
+CROWN_CHANNEL_BUSY,持续施工或召唤物不能执行此行动。
+CROWN_CHANNEL_NOT_ACTIVE,当前没有可取消的施工。
+CROWN_CHANNEL_PROGRESS,施工中：还需{0}个己方回合
+CROWN_SUMMON_LIFETIME,剩余{0}个己方回合
+CROWN_REP_WILL_PRIMARY_ATTACK,重锤
+CROWN_REP_WILL_HAMMER_ATTACK,飞锤
+CROWN_REP_WILL_TOWER_ARROW_ATTACK,箭塔射击
+CROWN_WILL_UPGRADE_HAMMER,飞锤
+CROWN_WILL_UPGRADE_HAMMER_DESC,获得飞锤技能，造成普通攻击{Skill.will-hammer.Attack.DamageMultiplier:0%}的伤害。
+CROWN_WILL_UPGRADE_STRONG_THROW,大力飞掷
+CROWN_WILL_UPGRADE_STRONG_THROW_DESC,飞锤射程+{Changes.MaxRange.Flat}，飞锤击杀敌军时恢复自身{Skill.will-hammer.Effect.CallbackBlackboard.SelfRestoreSp}SP。
+CROWN_WILL_UPGRADE_ARMOR_BREAK,破甲锤
+CROWN_WILL_UPGRADE_ARMOR_BREAK_DESC,普通攻击与飞锤攻击装甲单位时，优势+{RollRules.Advantage}层。
+CROWN_WILL_UPGRADE_TOUGH,皮糙肉厚
+CROWN_WILL_UPGRADE_TOUGH_DESC,护盾上限+{Changes.Shield.Flat}。
+CROWN_WILL_UPGRADE_ARMORER,铸甲师
+CROWN_WILL_UPGRADE_ARMORER_DESC,护甲+{Changes.Armor.Flat}。
+CROWN_WILL_UPGRADE_LOOKOUT,瞭望台
+CROWN_WILL_UPGRADE_LOOKOUT_DESC,塔视野+{SummonChanges.Vision.Flat}，射程+{SummonChanges.MaxRange.Flat}。
+CROWN_WILL_UPGRADE_PORTS,射击孔
+CROWN_WILL_UPGRADE_PORTS_DESC,塔攻击次数+{SummonChanges.Strikes.Flat}，投石数量+{SummonChanges.ScatterCount.Flat}。
+CROWN_WILL_UPGRADE_REINFORCE,加固建筑
+CROWN_WILL_UPGRADE_REINFORCE_DESC,塔生命上限+{SummonChanges.Hp.Flat}、护甲+{SummonChanges.Armor.Flat}，持续时间+{Amount}回合。
+CROWN_WILL_UPGRADE_MASTERY,工程精熟
+CROWN_WILL_UPGRADE_MASTERY_DESC,建造瞭望塔SP消耗{Amount:+0;-0;0}。
+CROWN_WILL_UPGRADE_CARAVAN,大篷车
+CROWN_WILL_UPGRADE_CARAVAN_DESC,移动力+{Changes.Move.Flat}，按骑兵计算地形移动消耗。
+CROWN_CHANNEL_NO_SITE,周围没有可施工的相邻空地。
+CROWN_COMBAT_HEAL,预计治疗  {0}
+CROWN_SKILL_TARGET_PREVIEW,预览为该目标被选中时的效果，实际落点在释放时确定。
+CROWN_ATTACK_FACTOR_SOURCE,{0}
+CROWN_ATTACK_IGNORE_ARMOR,无视护甲
+CROWN_HERO_XP_MAX,已满级
+CROWN_ATTACK_TOOLTIP_TAGS,标签：{0}
+CROWN_ATTACK_TOOLTIP_VALUE,{0} {1}
+CROWN_ATTACK_TOOLTIP_BASE,{0} · 基础 {1}
+CROWN_ATTACK_TOOLTIP_DAMAGE_ADD,{0}增加{1} ~ {2}
+CROWN_ATTACK_TOOLTIP_DAMAGE_SOURCE,伤害来源：{0} × {1}%
+CROWN_ATTACK_ATTRIBUTE_SCATTER,散射落点 {0}
+CROWN_ATTACK_TOOLTIP_NONE,无攻击方式
+CROWN_ATTACK_TOOLTIP_DAMAGE,攻击力
+CROWN_ATTACK_TOOLTIP_RELOAD,装填 {0} 回合
+CROWN_ATTACK_TOOLTIP_SCATTER,散射落点
+CROWN_ATTACK_IGNORE_HALF_ARMOR,无视一半护甲
+CROWN_TAG_SUMMON,召唤物
+CROWN_HERO_UPGRADE_EXCLUSIVE,与{0}互斥。
+CROWN_HERO_UPGRADE_LOCKED_BY,已选择{0}，此升级已锁定。
+CROWN_WILL_UPGRADE_MUSKET,火枪
+CROWN_WILL_UPGRADE_MUSKET_DESC,为瞭望塔装配火枪，攻击力+{SummonChanges.DamageMin.Flat} ~ {SummonChanges.DamageMax.Flat}，射程+{SummonChanges.MaxRange.Flat}
+CROWN_WILL_UPGRADE_GREEK_FIRE,希腊火
+CROWN_WILL_UPGRADE_GREEK_FIRE_DESC,令瞭望塔喷射希腊火，移除物理标签、无视护甲，对树林中的敌人具有优势。
+CROWN_REP_WILL_TOWER_MUSKET_ATTACK,火枪射击
+CROWN_REP_WILL_TOWER_GREEK_FIRE_ATTACK,喷射希腊火
+CROWN_ATTACK_FOREST_ADVANTAGE,对树林中的目标具有优势
+CROWN_ATTACK_GENERIC,攻击
+CROWN_SKILL_PASSIVE_STATUS,被动技能：自动生效，无法选中或主动施放。
+CROWN_HERO_UPGRADE_CONSTITUTION,体质增强
+CROWN_HERO_UPGRADE_CONSTITUTION_DESCRIPTION,生命上限+{Changes.Hp.Flat}，本人回合开始恢复{Changes.Regeneration.Flat}生命。
+CROWN_SKILL_TECH_ANTI_MAGIC_DESC,对魔法师伤害<b>+{Changes.AntiMage.Flat}</b>。
+CROWN_TEMP_SHIELD_VALUES,{0}/{1} +{2}
+CROWN_TEMP_SHIELD_EXPIRED,临时护盾到期
+CROWN_TEMP_SHIELD_NAME,临时护盾
+CROWN_KARL_NAME,卡尔
+CROWN_KARL_TITLE,帝国剑圣
+CROWN_KARL_DESC,帝国近战英雄，凭借环身剑舞、临时护盾和自由动作维持前线压力。
+CROWN_KARL_ATTACK,双手剑
+CROWN_KARL_ARMORED,具装甲胄
+CROWN_KARL_ARMORED_DESC,每个英雄等级获得{LevelChanges.Armor.Flat}点护甲。
+CROWN_KARL_WINDMILL,风车剑舞
+CROWN_KARL_WINDMILL_DESC,消耗{SpCost}SP，对周围八格敌人依次造成攻击力{DamageScale:0%}的物理伤害，消耗一次攻击行动。
+CROWN_KARL_FLOWER,帝国之花
+CROWN_KARL_FLOWER_DESC,风车剑舞伤害系数提高{Amount}个百分点。
+CROWN_KARL_KEEP_AWAY,莫敢近前
+CROWN_KARL_KEEP_AWAY_DESC,风车剑舞每命中一名敌人获得{Amount}点临时护盾，持续到下次己方回合开始。
+CROWN_KARL_DEVASTATE,犁庭扫穴
+CROWN_KARL_DEVASTATE_DESC,每次造成伤害时有{Probability:0%}概率使护甲后伤害变为{Multiplier:0.0}倍。
+CROWN_KARL_SECOND_WIND,复苏之风
+CROWN_KARL_SECOND_WIND_DESC,恢复自身{Minimum}～{Maximum}生命，冷却{Cooldown}回合。消耗{SpCost}SP，不占用攻击动作。
+CROWN_KARL_ACTION_SURGE,动作如潮
+CROWN_KARL_ACTION_SURGE_DESC,消耗{SpCost}SP，恢复本回合完整移动及一次攻击机会，冷却{Cooldown}回合，不占用攻击动作。
+CROWN_KARL_BAPTISM,受洗
+CROWN_KARL_BAPTISM_DESC,生命上限+{Changes.Hp.Flat}，受到治疗+{Amount}%。
+CROWN_KARL_INDOMITABLE,不屈意志
+CROWN_KARL_INDOMITABLE_DESC,受伤后生命低于{Threshold:0%}时获得{Amount}点临时护盾，冷却{TriggerCooldown}回合。
+CROWN_KARL_KEEP_AWAY_UPGRADE_DESC,风车剑舞每命中一名敌人获得{Skill.karl-keep-away.Amount}点临时护盾，持续到下次己方回合开始。
+CROWN_KARL_DEVASTATE_UPGRADE_DESC,每次造成伤害时有{Skill.karl-devastate.Probability:0%}概率使护甲后伤害变为{Skill.karl-devastate.Multiplier:0.0}倍。
+CROWN_KARL_SECOND_WIND_UPGRADE_DESC,恢复自身{Skill.karl-second-wind.Minimum}～{Skill.karl-second-wind.Maximum}生命，冷却{Skill.karl-second-wind.Cooldown}回合。消耗{Skill.karl-second-wind.SpCost}SP，不占用攻击动作。
+CROWN_KARL_ACTION_SURGE_UPGRADE_DESC,消耗{Skill.karl-action-surge.SpCost}SP，恢复本回合完整移动及一次攻击机会，冷却{Skill.karl-action-surge.Cooldown}回合，不占用攻击动作。
+CROWN_KARL_INDOMITABLE_UPGRADE_DESC,受伤后生命低于{Skill.karl-indomitable.Threshold:0%}时获得{Skill.karl-indomitable.Amount}点临时护盾，冷却{Skill.karl-indomitable.TriggerCooldown}回合。
+CROWN_TEMP_SHIELD_DETAIL,回合护盾：{0}/{1}；临时护盾：{2}。临时护盾下次己方回合开始消失。
+CROWN_TURN_PLAYER,玩家 {0}
+CROWN_LOADING_FAILURE_MESSAGE,加载所需的配置或资源不可用，请重试。
+CROWN_FACTION_GOBLIN_DISPLAYNAME,哥布林
+CROWN_HEADQUARTERS_GOBLIN_1_DISPLAYNAME,聚落
+CROWN_HEADQUARTERS_GOBLIN_2_DISPLAYNAME,村庄
+CROWN_HEADQUARTERS_GOBLIN_3_DISPLAYNAME,大王寨
+CROWN_UNIT_GOB_BOY_DISPLAYNAME,哥布林小子
+CROWN_UNIT_GOB_SPR_DISPLAYNAME,哥布林长矛手
+CROWN_UNIT_GOB_JAV_DISPLAYNAME,哥布林掷矛兵
+CROWN_UNIT_GOB_BAT_DISPLAYNAME,蝙蝠
+CROWN_UNIT_GOB_BOY_DESCRIPTION,手持木棒与破木条拼成的方盾的赤脚哥布林，擅长对抗步兵。
+CROWN_UNIT_GOB_SPR_DESCRIPTION,双手紧握粗制长矛的哥布林，针对骑兵或飞行单位。
+CROWN_UNIT_GOB_JAV_DESCRIPTION,以破木条拼成的圆盾掩护的标枪投手，擅长打击远程与飞行单位。
+CROWN_UNIT_GOB_BAT_DESCRIPTION,无骑手的飞行野兽，凭灵活翼拍追击受伤的目标。
+CROWN_ATTACK_GOB_BOY_PRIMARY_DISPLAYNAME,木棒敲击
+CROWN_ATTACK_GOB_SPR_PRIMARY_DISPLAYNAME,长矛突刺
+CROWN_ATTACK_GOB_JAV_PRIMARY_DISPLAYNAME,投掷标枪
+CROWN_ATTACK_GOB_BAT_PRIMARY_DISPLAYNAME,利齿扑咬
+CROWN_TAG_RANGED,远程单位
+CROWN_UNIT_GOB_ABR_DISPLAYNAME,重装野猪骑士
+CROWN_UNIT_GOB_ABR_DESCRIPTION,披挂零散铁甲的野猪骑士，以刀盾承担高阶机动近战。
+CROWN_UNIT_GOB_OGW_DISPLAYNAME,食人魔战士
+CROWN_UNIT_GOB_OGW_DESCRIPTION,挥舞巨型狼牙棒的巨型战士，擅长对抗大型单位，反击较弱。
+CROWN_UNIT_GOB_HPR_DISPLAYNAME,哥布林大祭司
+CROWN_UNIT_GOB_HPR_DESCRIPTION,双手执杖的高阶祭司，以单目标闪电进行远程魔法攻击。
+CROWN_ATTACK_GOB_ABR_PRIMARY_DISPLAYNAME,砍刀
+CROWN_ATTACK_GOB_OGW_PRIMARY_DISPLAYNAME,巨型狼牙棒
+CROWN_ATTACK_GOB_HPR_PRIMARY_DISPLAYNAME,闪电
+CROWN_SKILL_GOBLIN_WRESTLER_NAME,摔跤手
+CROWN_SKILL_GOBLIN_WRESTLER_DESC,攻击大型单位时具有优势。
+CROWN_SKILL_GOBLIN_POOR_DEFENSE_NAME,防守不周
+CROWN_SKILL_GOBLIN_POOR_DEFENSE_DESC,反击时伤害降低{Changes.CounterDamageReduction.Flat}%。
+CROWN_ATTRIBUTE_COUNTER_DAMAGE_REDUCTION,反击伤害降低（%）
+CROWN_UNIT_GOB_ARM_DISPLAYNAME,重装哥布林
+CROWN_UNIT_GOB_ARM_DESCRIPTION,披着简陋铁甲、以斧盾对抗步兵的哥布林前排。
+CROWN_ATTACK_GOB_ARM_PRIMARY_DISPLAYNAME,斧劈
+CROWN_UNIT_GOB_BOAR_DISPLAYNAME,野猪骑士
+CROWN_UNIT_GOB_BOAR_DESCRIPTION,赤脚骑在野猪背上的砍刀骑手，擅长快速逼近战线。
+CROWN_ATTACK_GOB_BOAR_PRIMARY_DISPLAYNAME,砍刀斩击
+CROWN_UNIT_GOB_OGR_DISPLAYNAME,食人魔
+CROWN_UNIT_GOB_OGR_DESCRIPTION,挥舞巨木棒的巨型打击者，力大体壮而反击防守不周。
+CROWN_ATTACK_GOB_OGR_PRIMARY_DISPLAYNAME,巨棒打击
+CROWN_UNIT_GOB_SHM_DISPLAYNAME,哥布林萨满
+CROWN_UNIT_GOB_SHM_DESCRIPTION,佝偻拄杖的羽饰施法者，以单道闪电攻击敌人。
+CROWN_ATTACK_GOB_SHM_PRIMARY_DISPLAYNAME,闪电
+CROWN_SKILL_GOBLIN_AMBUSH_NAME,突袭
+CROWN_SKILL_GOBLIN_AMBUSH_DESC,攻击生命值低于{RollRules.TargetHpBelowPercent}%的目标时具有优势。
+CROWN_ATTACK_TARGET_HP_BELOW,{0}，生命值低于{1}%
+CROWN_GOBLIN_HEALING_WAVE_NAME,治疗波
+CROWN_GOBLIN_CHAIN_LIGHTNING_NAME,闪电链
+CROWN_GOBLIN_HEALING_WAVE_DESC,为{Cast.Range}格内受伤的己方单位恢复{Attack.DamageMin}～{Attack.DamageMax}生命，随后在{Target.BounceRange}格内优先连接生命比例最低的己方单位，最多治疗{Target.MaxTargets}个单位。消耗{SpCost}SP及主要行动。
+CROWN_GOBLIN_CHAIN_LIGHTNING_DESC,对{Cast.Range}格内敌人造成{Attack.DamageMin}～{Attack.DamageMax}基础魔法伤害，随后在{Target.BounceRange}格内连接最近的敌人，最多命中{Target.MaxTargets}个单位。消耗{SpCost}SP及主要行动。
+CROWN_CHAIN_CONFIRM,施放{0}，消耗{1}SP及主要行动。
+CROWN_CHAIN_CHANGED,目标状态已变化，请检查更新后的路径并再次确认。
+CROWN_CHAIN_TARGET,{0}. {1} · ({2}) · {3}
+CROWN_CHAIN_HEAL_AMOUNT,{0}～{1} 治疗
+CROWN_CHAIN_DAMAGE_AMOUNT,{0}～{1} 伤害
+CROWN_AREA_NAME,混沌
+CROWN_AREA_DESC,消耗{SpCost}SP，在目标格生成混沌之球，于第{AreaDelay}次己方回合开始爆炸，对敌造成{AreaDamage}魔法伤害并为我方恢复{AreaHealing}生命。其他大祭司可注入能量，伤害+{AreaDamageStep}、治疗+{AreaHealingStep}，并扩大范围。
+CROWN_AREA_FOREIGN,该格已有其他玩家或其他技能的球
+CROWN_AREA_CREATOR,创建者不能向自己的球注入能量
+CROWN_AREA_DUE,混沌之球已到期
+CROWN_AREA_FULL,已达注入上限
+CROWN_AREA_SUMMARY,剩余{0}回合 · 注入{1}/{2}\n对敌伤害 {3} · 我方治疗 {4}
+CROWN_AREA_CREATE,生成混沌之球
+CROWN_AREA_INJECT,注入混沌能量
+CROWN_AREA_CHANGED,局面已变化，请重新确认
+CROWN_AREA_BURST,混沌之球爆炸
+CROWN_AREA_DAMAGE,混沌伤害
+CROWN_AREA_HEAL,混沌治疗
+CROWN_TAG_BUILDING,建筑
+CROWN_WILL_CARAVAN_PASSIVE_DESC,移动时使用大篷车外观，移动结束恢复当前人物外观。
+CROWN_AI_FACTOR_RESEARCH_PRIORITY,角色科技优先级 {0}
+CROWN_AI_FACTOR_RESEARCH_BENEFIT,当前受益对象 {0} 个
+CROWN_AI_FACTOR_RESEARCH_COVERAGE,当前科技成本覆盖度 {0}
+CROWN_AI_FACTOR_RESEARCH_NO_BENEFICIARY,当前没有受益对象
+CROWN_AI_FACTOR_RESEARCH_EMERGENCY,危机期间暂停科技投资
+CROWN_AI_FACTOR_UPGRADE_COMPLETED,已完成科技 {0} 项：逐项积累升本分
+CROWN_AI_FACTOR_UPGRADE_CURRENT,本时代已完成科技 {0} 项
+CROWN_AI_FACTOR_UPGRADE_AFFORDABLE,当前库存足以支付升本
+CROWN_AI_FACTOR_UPGRADE_IMMATURE,本时代科技积累不足：已完成 {0} 项，期望 {1} 项
+CROWN_AI_FACTOR_UPGRADE_EMERGENCY,危机期间暂停升本投资
+CROWN_AI_FACTOR_PRIEST_HEAL_OPPORTUNITY,存在有效治疗机会：优先救治
+CROWN_AI_FACTOR_PRIEST_FINISH,补刀概率 {0} 严格超过治疗让步阈值
+CROWN_AIROLE_EMPIRE_BARON_DISPLAYNAME,男爵
+CROWN_AIROLE_EMPIRE_BARON_ROSTERTEXT,征召农兵、弓箭手、斥候骑兵、骑士
+CROWN_AIROLE_EMPIRE_BARON_SUMMARY,帝国领主，以征召农兵稳住战线，弓箭手支援；早期训练斥候骑兵，解锁骑士后停止训练斥候骑兵。黄金富余时偏好骑士，净黄金产出充裕及战局推进都会提高升本意愿。
+CROWN_AIROLE_EMPIRE_BARON_BIOGRAPHY,男爵蜷在城堡的厚墙后，一手护住钱袋，一手把手下指向战场。他用空洞的许诺哄骗征召农兵填上战线，让弓箭手在后方支援，早期还会派出斥候骑兵；解锁骑士后不再训练斥候骑兵，黄金宽裕时便招来骑士替他冲锋。净黄金产出充裕时，他会加快主城升级以解锁骑士，拖延的战局也会让他愈发急于升本；科技围绕这些兵种与粮金经济展开。他总把荣耀许给出征的人，把安全留给自己。
+CROWN_AI_FACTOR_BARON_RECRUIT_BASE,兵种编制偏好
+CROWN_AI_FACTOR_BARON_RECRUIT_GOLD,可支配黄金支持骑士
+CROWN_AI_FACTOR_BARON_GOLD_COMFORT,净黄金产出充裕（{0}），提高升本偏好
+CROWN_AI_FACTOR_BARON_GOLD_ABUNDANT,净黄金产出丰裕（{0}），进一步加快升本
+CROWN_AI_FACTOR_BARON_GOLD_POOR,净黄金产出不足（{0}），降低升本偏好
+CROWN_AI_FACTOR_BARON_SAVE_KNIGHTS,净黄金产出充裕（{0}），研究让步以升本解锁骑士
+CROWN_BONUS_Recruitment,征募优惠
+CROWN_BONUS_Attack,利刃加成
+CROWN_BONUS_Health,生命加成
+CROWN_BONUS_Armor,护甲加成
+CROWN_BONUS_NoCandidate,暂无可获得此加成的兵种
+CROWN_BONUS_InvalidSource,请先处理当前已完工建筑的兵种选择
+CROWN_BONUS_AlreadyAssigned,此来源已完成装配
+CROWN_BONUS_InvalidUnit,仅可选择本阵营普通兵种
+CROWN_BONUS_Locked,需要 {0} 级大本营
+CROWN_BONUS_DuplicateKind,此兵种已获得同类别加成
+CROWN_BONUS_Full,加成容量已满
+CROWN_BONUS_Reserve,需为其他在建建筑保留可选兵种
+CROWN_BONUS_Required,选择一个兵种后继续
+CROWN_BONUS_Assigned,已为{0}装配：{1}
+CROWN_BONUS_AssignAction,确认装配
+CROWN_ANSE_BONUS_recruitment,征募所
+CROWN_ANSE_BONUS_blade,铸剑所
+CROWN_ANSE_BONUS_hospital,医馆
+CROWN_ANSE_BONUS_armorer,铸甲匠
+CROWN_ANSE_BONUS_recruitment_1,征募所 I
+CROWN_ANSE_BONUS_recruitment_2,征募所 II
+CROWN_ANSE_BONUS_blade_1,铸剑所 I
+CROWN_ANSE_BONUS_blade_2,铸剑所 II
+CROWN_ANSE_BONUS_hospital_1,医馆 I
+CROWN_ANSE_BONUS_hospital_2,医馆 II
+CROWN_ANSE_BONUS_armorer_1,铸甲匠 I
+CROWN_ANSE_BONUS_armorer_2,铸甲匠 II
+CROWN_ANSE_BONUS_recruitment_Description_1,征召食物、黄金费用各降低8%。建成后选择一个已解锁的普通兵种。
+CROWN_ANSE_BONUS_recruitment_Description_2,征召食物、黄金费用各降低12%。增强原兵种加成，不新增槽位或产出，无总部等级要求。
+CROWN_ANSE_BONUS_blade_Description_1,普通攻击伤害下限+1、上限+2。建成后选择一个已解锁的普通兵种。
+CROWN_ANSE_BONUS_blade_Description_2,普通攻击伤害下限+1、上限+4。增强原兵种加成，不新增槽位或产出，无总部等级要求。
+CROWN_ANSE_BONUS_hospital_Description_1,生命上限+3，不即时治疗。建成后选择一个已解锁的普通兵种。
+CROWN_ANSE_BONUS_hospital_Description_2,生命上限+5，不即时治疗。增强原兵种加成，不新增槽位或产出，无总部等级要求。
+CROWN_ANSE_BONUS_armorer_Description_1,护甲+1。建成后选择一个已解锁的普通兵种。
+CROWN_ANSE_BONUS_armorer_Description_2,护甲+2。增强原兵种加成，不新增槽位或产出，无总部等级要求。
+CROWN_ANSE_BONUS_NorthWest,征募所·上岛西侧
+CROWN_ANSE_BONUS_NorthEast,征募所·上岛东侧
+CROWN_ANSE_BONUS_WestNorth,铸剑所·左岛北侧
+CROWN_ANSE_BONUS_WestSouth,铸剑所·左岛南侧
+CROWN_ANSE_BONUS_EastNorth,医馆·右岛北侧
+CROWN_ANSE_BONUS_EastSouth,医馆·右岛南侧
+CROWN_ANSE_BONUS_SouthWest,铸甲匠·下岛西侧
+CROWN_ANSE_BONUS_SouthEast,铸甲匠·下岛东侧
+CROWN_ANSE_BONUS_MapDescription,九座岛屿以双格桥相连；四方岛各有两处兵种加成据点，中央营地及四角村庄保留。
+
+CROWN_BONUS_UI_Built,"建筑已建成 · {0}"
+CROWN_BONUS_UI_Progress,"第 {0} 项 / 共 {1} 项"
+CROWN_BONUS_UI_Source,"来源：{0}"
+CROWN_BONUS_UI_Target,"已装配：{0}"
+CROWN_BONUS_UI_Level,"阶 {0}"
+CROWN_BONUS_UI_Choose,"请选择一个兵种"
+CROWN_BONUS_UI_Instruction,"请选择一个兵种装配后继续。"
+CROWN_BONUS_UI_Confirm,"确认装配"
+CROWN_BONUS_UI_Before,"装配前"
+CROWN_BONUS_UI_After,"装配后"
+CROWN_BONUS_UI_Applies,"本兵种：{0}"
+CROWN_BONUS_UI_Ready,"选择后将装配至所选兵种。"
+CROWN_BONUS_UI_Persistent,"影响已在场与之后征召的同类单位。"
+CROWN_BONUS_UI_HealthNote,"提高生命上限，不会立即恢复生命。"
+CROWN_BONUS_UI_Overview,"单位一览 · {0}"
+CROWN_BONUS_UI_SingleSource,"每座建筑仅供一个兵种使用。"
+CROWN_BONUS_UI_FromBuilding,"来自 {0} 的建筑效果"
+CROWN_BONUS_UI_ShortRecruitment,"征召费用 {0}%"
+CROWN_BONUS_UI_ShortAttack,"普通伤害 {0}～{1}"
+CROWN_BONUS_UI_ShortHealth,"生命上限 {0}"
+CROWN_BONUS_UI_ShortArmor,"护甲 {0}"
+CROWN_RECRUIT_ENABLED,可以生产单位
+CROWN_RECRUIT_DISABLED,不能生产单位
+CROWN_EDITOR_Variant,????
+CROWN_EDITOR_VariantValue,???{0}
+CROWN_EDITOR_VariantDefault,??
+CROWN_ANSE_VARIANT_SOUTH,???????
+CROWN_ANSE_VARIANT_NORTH,???????
+CROWN_ANSE_VARIANT_WEST,???????
+CROWN_ANSE_VARIANT_EAST,???????
+CROWN_EDITOR_Terrain4,山地

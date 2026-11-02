@@ -1,0 +1,27 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownMilitaryTargetCondition",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Frontline",
+        "1"                : "Support",
+        "2"                : "Guard",
+        "3"                : "Retreating",
+        "4"                : "ExistingPartner",
+        "5"                : "HealthAtLeastFraction",
+        "6"                : "DistanceWithin",
+        "7"                : "DistanceAbove",
+        "8"                : "ObjectiveDistanceWithin",
+        "9"                : "EnemyWithin",
+        "10"               : "HasSquad",
+        "11"               : "MemberRole"
+    }
+}

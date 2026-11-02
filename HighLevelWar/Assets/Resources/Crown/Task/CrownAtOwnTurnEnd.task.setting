@@ -1,0 +1,127 @@
+{
+    "TaskType":  "BehaviorTree",
+    "BindingContext":  "TaskContextCrownBuff",
+    "Root":  "TaskBtRoot_0",
+    "Nodes":  [
+                  {
+                      "Name":  "TaskBtRoot_0",
+                      "Type":  "BbxCommon.TaskBtRoot",
+                      "Fields":  {
+
+                                 },
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "TaskNodeSequence_1"
+                                                      ]
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskNodeSequence_1",
+                      "Type":  "BbxCommon.TaskNodeSequence",
+                      "Fields":  {
+
+                                 },
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "TaskOnceCrownTechnologyEffect_3",
+                                                          "TaskOnceCrownTechnologyEffect_2",
+                                                          "ScheduledDamage"
+                                                      ]
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskOnceCrownTechnologyEffect_2",
+                      "Type":  "HighLevelWar.TaskOnceCrownTechnologyEffect",
+                      "Fields":  {
+                                     "Operation":  {
+                                                       "Source":  "Value",
+                                                       "Value":  "ExpireArmorShred"
+                                                   }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskOnceCrownTechnologyEffect_3",
+                      "Type":  "HighLevelWar.TaskOnceCrownTechnologyEffect",
+                      "Fields":  {
+                                     "Operation":  {
+                                                       "Source":  "Value",
+                                                       "Value":  "ConsumeSpawnMovement"
+                                                   }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "ScheduledDamage",
+                      "Type":  "HighLevelWar.TaskOnceCrownBuff",
+                      "Fields":  {
+                                     "Operation":  {
+                                                       "Value":  "ExpireScheduled",
+                                                       "Source":  "Value"
+                                                   }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  }
+              ]
+}

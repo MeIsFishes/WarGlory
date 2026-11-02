@@ -1,0 +1,26 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownStrategicTask",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "None",
+        "1"                : "Guard",
+        "2"                : "Capture",
+        "3"                : "Reinforce",
+        "4"                : "Attack",
+        "5"                : "Flank",
+        "6"                : "Scout",
+        "7"                : "Retreat",
+        "8"                : "Yield",
+        "9"                : "Support",
+        "10"               : "Defend"
+    }
+}

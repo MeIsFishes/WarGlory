@@ -1,0 +1,152 @@
+using System;
+using System.Collections.Generic;
+using BbxCommon;
+namespace HighLevelWar
+{
+    public enum ECrownTechnologyEffect { Invalid=0, RewardDeaths=1, ApplySpawnMovement=2, InstantReload=5, HealingSplash=6, ApplyArmorShred=7, ExpireArmorShred=8, ConsumeSpawnMovement=9, RestoreSp=10 }
+    public static class CrownTechnologyEffects
+    {
+        private const string SpawnSource="technology:spawn-movement";
+        public static int MovementNextOwnTurn(CrownBattleState state,CrownUnitState unit)
+        {
+            var stats=CrownAttributeRules.ForUnit(unit);
+            if(unit.Owner<0)return stats.Move;
+            foreach(var buff in unit.Buffs)
+                if(buff.Kind==CrownBuffKind.SpawnMovement && buff.ExpiresOnOwnTurn<=state.Armies[unit.Owner].Info.OwnTurn)
+                {
+                    var source=unit.AttributeSources.Find(x=>x.Id==SpawnSource);
+                    if(source==null)return stats.Move;
+                    // Exclude this flat award while preserving all other modifiers and rounding.
+                    var move=stats.Attribute(ECrownAttribute.Move);
+                    return move.Value(baseValue:move.BaseValue-source.Changes[0].Flat);
+                }
+            return stats.Move;
+        }
+        internal static bool Execute(TaskContextCrownBuff context,ECrownTechnologyEffect operation)
+        {
+            var state=context.State;if(state==null)return false;
+            switch(operation)
+            {
+                case ECrownTechnologyEffect.ApplyArmorShred:
+                    if(context.Event!=CrownCombatEventKind.AttackStarted || context.Unit==null)return false;
+                    if(context.Target==null || context.Target.Hp<=0)return true;
+                    int reduction=(int)context.GetBlackBoardValue<double>("Crown.ArmorShredAmount");
+                    int duration=(int)context.GetBlackBoardValue<double>("Crown.ArmorShredTurns");
+                    if(reduction<=0 || duration<=0 || state.NextTechnologyBuffId<1 || state.NextTechnologyBuffId==int.MaxValue)return false;
+                    string sourceId="technology:armor-shred:"+state.NextTechnologyBuffId++;
+                    CrownAttributeRules.SetTemporary(context.Target,new CrownAttributeSource{Id=sourceId,Description=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0377"),Duration=duration+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0378"),
+                        Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.Armor,Flat=-reduction,Multiplier=1}}});
+                    context.Target.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.ArmorShred,SourceId=sourceId,
+                        ExpiresOnOwnTurn=checked(CrownBuffRules.OwnTurn(state,context.Target.Owner)+duration)});
+                    return true;
+                case ECrownTechnologyEffect.ExpireArmorShred:
+                    if(context.Event!=CrownCombatEventKind.OwnTurnEnded || context.Player< -1 || context.Player>=state.Armies.Length)return false;
+                    int ownTurn=CrownBuffRules.OwnTurn(state,context.Player);
+                    foreach(var subject in state.Units)
+                    {
+                        if(subject.Owner!=context.Player)continue;
+                        for(int i=subject.Buffs.Count-1;i>=0;i--)
+                        {
+                            var buff=subject.Buffs[i];if(buff.Kind!=CrownBuffKind.ArmorShred || buff.ExpiresOnOwnTurn>ownTurn)continue;
+                            CrownAttributeRules.RemoveTemporary(subject,buff.SourceId);subject.Buffs.RemoveAt(i);
+                        }
+                    }
+                    return true;
+                case ECrownTechnologyEffect.RestoreSp:
+                    if(context.Event!=CrownCombatEventKind.HealCompleted || context.Target==null)return false;
+                    int previousSp=context.Target.Sp;
+                    CrownSkillRules.Restore(context.Target,(int)context.GetBlackBoardValue<long>("SpRestored"));
+                    if(context.Target.Sp>previousSp)CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind="SP恢复",Actor=context.Unit.Id,Target=context.Target.Id,Cell=context.Target.Cell,SpChange=context.Target.Sp-previousSp,SpAfter=context.Target.Sp});
+                    return true;
+                case ECrownTechnologyEffect.InstantReload:
+                    if(context.Event!=CrownCombatEventKind.AttackCompleted || context.Unit==null)return false;
+                    if(context.Unit.Hp<=0 || string.IsNullOrEmpty(context.AttackId))return true;
+                    var fired=new CrownAttackProfile(CrownBoardRules.UnitData(context.Unit),context.AttackId);
+                    if(!fired.Definition.Reload)return true;
+                    bool blocked=false;
+                    foreach(var buff in context.Unit.Buffs)if(buff.Kind==CrownBuffKind.AttackBlocked){blocked=true;break;}
+                    if(!blocked)return true;
+                    double chance=context.GetBlackBoardValue<double>("Crown.InstantReloadMultiplier");
+                    if(chance<=0 || chance>1)return false;
+                    if(CrownCombatRules.NextRandom(state,10000)<Math.Round(chance*10000,MidpointRounding.AwayFromZero))
+                    {
+                        for(int i=context.Unit.Buffs.Count-1;i>=0;i--)
+                            if(context.Unit.Buffs[i].Kind==CrownBuffKind.AttackBlocked)context.Unit.Buffs.RemoveAt(i);
+                        UnityEngine.Debug.Log("[CrownFlow] instant-reload actor="+context.Unit.Id);
+                    }
+                    return true;
+                case ECrownTechnologyEffect.HealingSplash:
+                    if(context.Event!=CrownCombatEventKind.HealCompleted || context.Unit==null || context.Target==null || context.HealingRoll<0)return false;
+                    double multiplier=context.GetBlackBoardValue<double>("Crown.HealingSplashMultiplier");
+                    int range=(int)context.GetBlackBoardValue<double>("Crown.HealingSplashRange");
+                    if(multiplier<=0 || multiplier>1 || range<1)return false;
+                    int amount=(int)Math.Round(context.HealingRoll*multiplier,MidpointRounding.AwayFromZero);
+                    if(amount==0)return true;
+                    foreach(var subject in state.Units)
+                    {
+                        if(subject==context.Target || CrownBoardRules.Distance(context.Target,context.Target.Cell,subject)>range)continue;
+                        CrownHealingRules.ApplySingle(state,context.Unit,subject,amount,multiplier,context.AttackId);
+                    }
+                    return true;
+                case ECrownTechnologyEffect.RewardDeaths:
+                    if(context.Event!=CrownCombatEventKind.AttackCompleted || context.Unit==null || context.Unit.Owner<0 || context.Deaths==null)return false;
+                    int reward=(int)context.GetBlackBoardValue<double>("Crown.AlchemyAmount");if(reward<=0)return false;
+                    for(int i=0;i<context.Deaths.Count;i++)
+                    {
+                        var death=context.Deaths[i];
+                        if(death.ActorId!=context.Unit.Id || death.ActorOwner!=context.Unit.Owner || !CrownTeamRules.IsEnemy(state,death.TargetOwner,death.ActorOwner))continue;
+                        bool duplicate=false;for(int j=0;j<i;j++)if(context.Deaths[j].TargetId==death.TargetId){duplicate=true;break;}
+                        if(duplicate)continue;
+                        var army=state.Armies[death.ActorOwner];int actual=(int)Math.Min(reward,(long)int.MaxValue-army.Economy.Gold);army.Economy.Gold+=actual;
+                        CrownBattleLog.Add(state,new CrownBattleEvent{Kind="炼金术",Actor=context.Unit.Id,Target=context.Unit.Id,Player=death.ActorOwner,Cell=context.Unit.Cell,GoldDelta=actual});
+                        UnityEngine.Debug.Log("[CrownFlow] alchemy actor="+death.ActorId+" target="+death.TargetId+" player="+death.ActorOwner+" gold="+actual);
+                    }
+                    return true;
+                case ECrownTechnologyEffect.ApplySpawnMovement:
+                    if(context.Event!=CrownCombatEventKind.UnitSpawned || context.Unit==null || context.Unit.Owner<0)return false;
+                    var unit=context.Unit;
+                    if(!unit.Buffs.Exists(b=>b.Kind==CrownBuffKind.ConsumeSpawnMovement))ApplyMovement(state,unit);
+                    return true;
+                case ECrownTechnologyEffect.ConsumeSpawnMovement:
+                    if(context.Event!=CrownCombatEventKind.OwnTurnEnded || context.Player< -1 || context.Player>=state.Armies.Length)return false;
+                    int completedTurn=CrownBuffRules.OwnTurn(state,context.Player);
+                    foreach(var subject in state.Units)
+                        if(subject.Owner==context.Player && subject.Buffs.Exists(b=>b.Kind==CrownBuffKind.ConsumeSpawnMovement && b.ExpiresOnOwnTurn<=completedTurn))ClearMovement(subject);
+                    return true;
+                default:return false;
+            }
+        }
+        private static void ApplyMovement(CrownBattleState state,CrownUnitState unit)
+        {
+            var technology=CrownTechnologyRules.Capability(state,unit.Owner,CrownBoardRules.UnitData(unit),"SpawnMovement");
+            if(technology==null || technology.Value.EffectAmount<=0)throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0379"));
+            CrownAttributeRules.SetTemporary(unit,new CrownAttributeSource{Id=SpawnSource,Description=technology.Value.DisplayName,
+                Duration=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0380"),Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.Move,Flat=technology.Value.EffectAmount,Multiplier=1}}});
+            // Newborns cannot act; their first actionable own turn is the following one.
+            int expiry=Math.Max(1,state.Armies[unit.Owner].Info.OwnTurn+(unit.Acted || state.CurrentPlayer!=unit.Owner?1:0));
+            CrownBuffRules.Apply(unit,CrownBuffKind.SpawnMovement,expiry);
+            CrownBuffRules.Apply(unit,CrownBuffKind.ConsumeSpawnMovement,expiry);
+        }
+        private static void ClearMovement(CrownUnitState unit)
+        {
+            CrownAttributeRules.RemoveTemporary(unit,SpawnSource);
+            for(int i=unit.Buffs.Count-1;i>=0;i--)
+                if(unit.Buffs[i].Kind==CrownBuffKind.SpawnMovement || unit.Buffs[i].Kind==CrownBuffKind.ConsumeSpawnMovement)unit.Buffs.RemoveAt(i);
+        }
+        public static void EndBattle(CrownBattleState state)
+        {CrownDelayedAreaRules.Clear(state);foreach(var unit in state.Units)ClearMovement(unit);}
+
+        private static bool Unfiltered(CrownAttributeSource source)=>string.IsNullOrEmpty(source.UnitId) && string.IsNullOrEmpty(source.ExcludedUnitId) &&
+            source.AllTags==0 && source.AnyTags==0 && source.ExcludedTags==0 && (source.AnyUnitIds==null || source.AnyUnitIds.Length==0);
+
+    }
+    [TaskComment("执行已具备科技能力的事件效果，参数来自本次事件黑板；错误事件或操作失败")]
+    public sealed class TaskOnceCrownTechnologyEffect : TaskOnceBase
+    {
+        public ECrownTechnologyEffect Operation;
+        public enum EField { Operation }
+        protected override void RegisterFields()=>RegisterField(EField.Operation,Operation,(field,context)=>Operation=ReadEnum<ECrownTechnologyEffect>(field,context));
+        protected override EOnceState OnExecute()=>CrownTechnologyEffects.Execute((TaskContextCrownBuff)TaskContext,Operation)?EOnceState.Succeeded:EOnceState.Failed;
+        protected override void OnTaskCollect()=>Operation=ECrownTechnologyEffect.Invalid;
+    }
+}

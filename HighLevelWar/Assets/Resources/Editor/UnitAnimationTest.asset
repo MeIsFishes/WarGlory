@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 059cb5f306331fa4292498b351ac4571, type: 3}
+  m_Name: UnitAnimationTest
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: GameStageEditorEntries
+  m_DisplayName: "\u5175\u79CD\u52A8\u753B\u6D4B\u8BD5 \xB7 \u53CC\u65B9\u73A9\u5BB6"
+  Startup:
+    MapId: forest-ridges
+    Players:
+    - Control: 0
+      RoleId: 
+      LastLocalFaction: 0
+      HasLocalFaction: 0
+      Faction: 0
+      ColorRgb: 11022920
+      Team: 1
+      InitialFood: 100000
+      InitialGold: 100000
+      BuildingTier: 3
+      Units:
+      - UnitId: Empire_Catapult
+        X: 10
+        Y: 14
+        Hp: -1
+        Shield: -1
+        Sp: -1
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Empire_Knight
+        X: 11
+        Y: 14
+        Hp: -1
+        Shield: -1
+        Sp: -1
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Empire_LongbowGuard
+        X: 9
+        Y: 14
+        Hp: -1
+        Shield: -1
+        Sp: -1
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Empire_WyvernKnight
+        X: 10
+        Y: 15
+        Hp: -1
+        Shield: -1
+        Sp: -1
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Empire_Karl
+        X: 11
+        Y: 13
+        Hp: -1
+        Shield: -1
+        Sp: -1
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+    - Control: 0
+      RoleId: 
+      LastLocalFaction: 0
+      HasLocalFaction: 0
+      Faction: 1
+      ColorRgb: 2727569
+      Team: 2
+      InitialFood: 100000
+      InitialGold: 100000
+      BuildingTier: 3
+      Units:
+      - UnitId: Republic_Ballista
+        X: 13
+        Y: 14
+        Hp: -1
+        Shield: -1
+        Sp: -1
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Republic_WarhammerInfantry
+        X: 12
+        Y: 14
+        Hp: -1
+        Shield: -1
+        Sp: -1
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Republic_PistolCavalry
+        X: 14
+        Y: 14
+        Hp: -1
+        Shield: -1
+        Sp: -1
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Republic_PegasusKnight
+        X: 13
+        Y: 15
+        Hp: -1
+        Shield: -1
+        Sp: -1
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Republic_CrossbowMilitia
+        X: 14
+        Y: 13
+        Hp: -1
+        Shield: -1
+        Sp: -1
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Republic_Elliott
+        X: 13
+        Y: 13
+        Hp: -1
+        Shield: -1
+        Sp: -1
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Republic_Will
+        X: 12
+        Y: 13
+        Hp: -1
+        Shield: -1
+        Sp: -1
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+    LeftFaction: 0
+    LeftColorRgb: 0
+    RightColorRgb: 0
+    FirstPlayer: 0
+    HumanPlayer: 0
+    Fog: 0
+    LocalMultiplayer: 1
+    AiEnabled: 0
+    SpawnMapUnits: 0
+    FullTechnology: 0
+    Seed: 20260913
+  FullTechnology: 1

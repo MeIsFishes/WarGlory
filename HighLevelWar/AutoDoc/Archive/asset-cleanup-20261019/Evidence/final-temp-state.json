@@ -1,0 +1,9 @@
+﻿{
+    "status":  "not_cleaned",
+    "files":  54361,
+    "bytes":  11523485077,
+    "reason":  "Both deletion commands rejected by automatic approval: blocked by policy",
+    "sceneUnchanged":  true,
+    "playing":  false,
+    "consoleErrors":  0
+}

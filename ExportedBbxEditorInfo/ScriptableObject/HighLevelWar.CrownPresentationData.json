@@ -1,0 +1,1007 @@
+
+{
+  "TypeName" : "CrownPresentationData",
+  "FullTypeName" : "HighLevelWar.CrownPresentationData",
+  "ScriptGuid"   : "ef2b1eb3417fdf7458a0bef46d748809",
+  "BaseTypeName" : "BbxCommon.BbxScriptableObject",
+  "MenuName"     : "HighLevelWar/Crown Presentation",
+  "DefaultFileName" : "CrownPresentationData",
+  "Fields"          : [
+    {
+      "Name" : "LoadingType",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Loading Type",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Enum",
+        "TypeName" : "BbxCommon.BbxScriptableObject+ELoadingType",
+        "ElementType" : null,
+        "EnumValues"  : [
+          "AutoLoading",
+          "GroupedByName"
+        ],
+        "EnumNumericValues" : {
+          "AutoLoading" : 0,
+          "GroupedByName" : 1
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "GroupName",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Group Name",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Slash",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Slash",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Spear",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Spear",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Arrow",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Arrow",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Spell",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Spell",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Smash",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Smash",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Stone",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Stone",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "ArrowSize",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Arrow Size",
+      "Tooltip"           : "\u98DE\u884C\u7BAD\u77E2\u7684\u753B\u5E03\u5C3A\u5BF8\uFF0C\u5355\u4F4D\u4E3A\u5730\u56FE\u903B\u8F91\u50CF\u7D20\uFF1B\u4FDD\u6301\u7D20\u6750\u5BBD\u9AD8\u6BD4\u3002",
+      "Type"              : {
+        "Kind" : "Single",
+        "TypeName" : "System.Single",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "PathWidth",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Path Width",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Single",
+        "TypeName" : "System.Single",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : 0.300000011920929,
+      "Maximum"           : 0.360000014305115,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "PathColor",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Path Color",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Object",
+        "TypeName" : "UnityEngine.Color",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "r",
+          "BindingMemberName" : "",
+          "DisplayName"       : "R",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "g",
+          "BindingMemberName" : "",
+          "DisplayName"       : "G",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "b",
+          "BindingMemberName" : "",
+          "DisplayName"       : "B",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "a",
+          "BindingMemberName" : "",
+          "DisplayName"       : "A",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        }
+      ]
+    },
+    {
+      "Name" : "PathHighlight",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Path Highlight",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Object",
+        "TypeName" : "UnityEngine.Color",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "r",
+          "BindingMemberName" : "",
+          "DisplayName"       : "R",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "g",
+          "BindingMemberName" : "",
+          "DisplayName"       : "G",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "b",
+          "BindingMemberName" : "",
+          "DisplayName"       : "B",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "a",
+          "BindingMemberName" : "",
+          "DisplayName"       : "A",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        }
+      ]
+    },
+    {
+      "Name" : "PathOutline",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Path Outline",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Object",
+        "TypeName" : "UnityEngine.Color",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "r",
+          "BindingMemberName" : "",
+          "DisplayName"       : "R",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "g",
+          "BindingMemberName" : "",
+          "DisplayName"       : "G",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "b",
+          "BindingMemberName" : "",
+          "DisplayName"       : "B",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "a",
+          "BindingMemberName" : "",
+          "DisplayName"       : "A",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        }
+      ]
+    },
+    {
+      "Name" : "HeroHaloSize",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Hero Halo Size",
+      "Tooltip"           : "\u811A\u5E95\u5411\u4E0A\u6563\u53D1\u7684\u6696\u767D\u67D4\u5149\u753B\u5E03\uFF0C\u811A\u8FB9\u8F83\u4EAE\uFF0C\u5411\u4E0A\u53CA\u6A2A\u5411\u8FB9\u7F18\u5E73\u6ED1\u8870\u51CF\u3002",
+      "Type"              : {
+        "Kind" : "Object",
+        "TypeName" : "UnityEngine.Vector2",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "x",
+          "BindingMemberName" : "",
+          "DisplayName"       : "X",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "y",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Y",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        }
+      ]
+    },
+    {
+      "Name" : "HeroHaloOffset",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Hero Halo Offset",
+      "Tooltip"           : "\u811A\u5E95\u5411\u4E0A\u6563\u53D1\u7684\u6696\u767D\u67D4\u5149\u753B\u5E03\uFF0C\u811A\u8FB9\u8F83\u4EAE\uFF0C\u5411\u4E0A\u53CA\u6A2A\u5411\u8FB9\u7F18\u5E73\u6ED1\u8870\u51CF\u3002",
+      "Type"              : {
+        "Kind" : "Object",
+        "TypeName" : "UnityEngine.Vector2",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "x",
+          "BindingMemberName" : "",
+          "DisplayName"       : "X",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "y",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Y",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        }
+      ]
+    },
+    {
+      "Name" : "HeroHaloColor",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Hero Halo Color",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Object",
+        "TypeName" : "UnityEngine.Color",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "r",
+          "BindingMemberName" : "",
+          "DisplayName"       : "R",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "g",
+          "BindingMemberName" : "",
+          "DisplayName"       : "G",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "b",
+          "BindingMemberName" : "",
+          "DisplayName"       : "B",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "a",
+          "BindingMemberName" : "",
+          "DisplayName"       : "A",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        }
+      ]
+    },
+    {
+      "Name" : "HeroHaloPeriod",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Hero Halo Period",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Single",
+        "TypeName" : "System.Single",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "HeroHaloUpgradeSeconds",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Hero Halo Upgrade Seconds",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Single",
+        "TypeName" : "System.Single",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "HeroHaloActedBrightness",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Hero Halo Acted Brightness",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Single",
+        "TypeName" : "System.Single",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : 0.0,
+      "Maximum"           : 1.0,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "DestinationAlpha",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Destination Alpha",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Single",
+        "TypeName" : "System.Single",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : 0.349999994039536,
+      "Maximum"           : 0.449999988079071,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Units",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Units",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Array",
+        "TypeName" : "System.Collections.Generic.List`1[[HighLevelWar.CrownUnitPoses, HighLevelWar, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "ElementType" : {
+          "Kind" : "Object",
+          "TypeName" : "HighLevelWar.CrownUnitPoses",
+          "ElementType" : null,
+          "EnumValues"  : [
+          ],
+          "EnumNumericValues" : {
+          }
+        },
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    }
+  ]
+}

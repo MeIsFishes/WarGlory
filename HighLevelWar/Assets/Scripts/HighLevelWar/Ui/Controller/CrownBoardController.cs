@@ -1,0 +1,1939 @@
+using System.Collections.Generic;
+using Action = System.Action;
+using System.Text;
+using BbxCommon;
+using BbxCommon.Ui;
+using UnityEngine;
+using UnityEngine.EventSystems;
+namespace HighLevelWar
+{
+    public sealed partial class CrownBoardController : CrownUiControllerBase<CrownBoardView>, IFrameAnimationAudioOutput
+    {
+        public const float UnitInfoWidth=760;
+        public const float UnitInfoHeight=380;
+        public const float UnitTitleTopInset=78;
+        private CrownBattleComponent component;
+        private CrownBattleSpriteViewport spriteViewport;
+        private bool finalMapBorrowed;
+        private Vector2 finalMapPosition;
+        private float finalMapZoom;
+        private Vector2 focusStart,focusEnd;
+        private Material terrainSurface;
+        private Material headquartersRoadMaterial;
+        public float ResourceBarHeight=>m_View.ResourcePanel.rect.height;
+        private ListenableItemListener unitChanged,changed,resourcePreviewChanged,resourceChanged,resourceObserverChanged,presentationCompleting;
+        private CrownArmyState resourceArmy;
+        private readonly Dictionary<int,CrownUnitController> unitDrawings=new();
+        private readonly Dictionary<int,CrownUnitState> drawnUnits=new();
+        private readonly HashSet<int> wantedUnits=new();
+        private bool staticDepthDirty=true,settlementPresentationDirty=true;
+        private bool pointerPreviewDirty=true;
+        private UiHoverDelay<CrownCell> pointerHoverDelay;
+        private Vector3 pointerPreviewPosition;
+        private Matrix4x4 pointerPreviewMatrix;
+        private bool pointerPreviewNavigate,pointerPreviewPressed;
+        private int pointerPreviewWidth,pointerPreviewHeight;
+        private Texture2D fogTexture;
+        private Color32[] fogPixels;
+        private int hintCount;
+        private CrownUnitController UnitDrawing(int id)=>unitDrawings.TryGetValue(id,out var drawing)?drawing:null;
+        private CrownUnitController UnitDrawingAt(CrownCell cell)
+        {
+            var map=CrownBoardRules.Map(component.State);
+            if(!map.InBounds(cell) || cellOccupants==null)return null;
+            var unit=cellOccupants[cell.Y*map.Width+cell.X];return unit==null?null:UnitDrawing(unit.Id);
+        }
+        private CrownUnitState[] cellOccupants;
+        private static readonly Unity.Profiling.ProfilerMarker refreshMarker=new("HighLevelWar.Board.Refresh");
+        private bool[] cellVisibility;
+        private readonly List<VillageDrawing> villageDrawings=new();
+        private struct VillageDrawing { public CrownVillageController Controller;public CrownCell SortCell;public int BuildingIndex;public string TemplateId; }
+        private readonly FrameAnimationViewResources animationImages=new();
+        private Dictionary<CrownCell,int> reachable=new();
+        private int selected=-1,revision=-1,cameraObserver=-1;
+        private int selectionPlayer=-1,selectionTurn=-1;
+        private CrownCell destination,inspected;
+        private CrownAction? pending;
+        private bool resultShown;
+        private int threatMode;
+        private readonly HashSet<CrownCell> threats=new();
+        private int animatedActor=-1,animatedTarget=-1;
+        private readonly HashSet<int> animatedTargets=new();
+        private CrownSpriteVisual CombatProjectile=>activeCombatEffects!=null?activeCombatEffects.Effects.Projectile:m_View.Projectile;
+        private CrownSpriteVisual CombatMapImpact=>activeCombatEffects!=null?activeCombatEffects.Effects.MapImpact:m_View.MapImpact;
+        private TMPro.TextMeshProUGUI CombatMapFeedback=>activeCombatEffects!=null?activeCombatEffects.Effects.MapFeedback:m_View.MapFeedback;
+        private CrownSpriteVisual[] CombatScatterProjectiles=>activeCombatEffects!=null?activeCombatEffects.Effects.ScatterProjectiles:m_View.ScatterProjectiles;
+        private CrownSpriteVisual[] CombatScatterImpacts=>activeCombatEffects!=null?activeCombatEffects.Effects.ScatterImpacts:m_View.ScatterImpacts;
+        private CrownCombatEffectsController activeCombatEffects;
+        private readonly CrownCombatEffectsController.Cursor defaultCombatCursor=new();
+        private CrownCombatEffectsController.Cursor CombatCursor=>activeCombatEffects?.Playback??defaultCombatCursor;
+        private int[] scatterReactionFrames=>CombatCursor.ScatterReactionFrames;
+        private bool[] scatterImpactPlayed=>CombatCursor.ScatterImpactPlayed;
+        private List<AudioHandle> reactionSounds=>CombatCursor.ReactionSounds;
+        private CrownBattleComponent projectileEventSource;
+        private int soundedRevision {get=>CombatCursor.SoundedRevision;set=>CombatCursor.SoundedRevision=value;}
+        private int soundedEvent {get=>CombatCursor.SoundedEvent;set=>CombatCursor.SoundedEvent=value;}
+        private int reactionRevision {get=>CombatCursor.ReactionRevision;set=>CombatCursor.ReactionRevision=value;}
+        private int reactionEvent {get=>CombatCursor.ReactionEvent;set=>CombatCursor.ReactionEvent=value;}
+        private int reactionFrame {get=>CombatCursor.ReactionFrame;set=>CombatCursor.ReactionFrame=value;}
+        private int actionSoundFrame {get=>CombatCursor.ActionSoundFrame;set=>CombatCursor.ActionSoundFrame=value;}
+        private int impactSoundFrame {get=>CombatCursor.ImpactSoundFrame;set=>CombatCursor.ImpactSoundFrame=value;}
+        private int overlaySoundFrame {get=>CombatCursor.OverlaySoundFrame;set=>CombatCursor.OverlaySoundFrame=value;}
+        private int actionPoseStrike {get=>CombatCursor.ActionPoseStrike;set=>CombatCursor.ActionPoseStrike=value;}
+        private sealed class ConstructionAudioOutput : IFrameAnimationAudioOutput
+        {
+            private readonly List<AudioHandle> handles=new(4);
+            public void PlayAnimationAudio(string key,float volume)
+            {
+                Prune(false);
+                var handle=CrownAudio.PlayAnimationSound(key,volume);
+                if(handle.IsValid)handles.Add(handle);
+            }
+            public void Prune(bool stop)
+            {
+                for(int i=handles.Count-1;i>=0;i--)
+                    if(stop || !AudioApi.IsPlaying(handles[i]))
+                    {if(stop)AudioApi.Stop(handles[i]);handles.RemoveAt(i);}
+            }
+        }
+        private readonly ConstructionAudioOutput constructionAudio=new();
+        private sealed class ConstructionEventCursor
+        {
+            public CrownAnimationData Animation;
+            public int Frame=-1;
+            public void Reset(){Animation=null;Frame=-1;}
+        }
+        private readonly ConstructionEventCursor headquartersEvents=new(),smokeEvents=new(),malletEvents=new(),fireworksEvents=new();
+        private int constructionRevision=-1,constructionEvent=-1;
+        private int[] shieldReadyTurns=new int[2];
+        private int focusedRevision {get=>CombatCursor.FocusedRevision;set=>CombatCursor.FocusedRevision=value;}
+        private int focusedEvent {get=>CombatCursor.FocusedEvent;set=>CombatCursor.FocusedEvent=value;}
+        private float focusStartTime {get=>CombatCursor.FocusStartTime;set=>CombatCursor.FocusStartTime=value;}
+        private float hudScale=-1,hudWidth=-1,hudHeight=-1;
+        private readonly Vector3[] framingCorners=new Vector3[4];
+        private List<Rect> framingRegions=new(64),framingScratch=new(64);
+        private bool reframeSelection;
+        private CrownCell? hovered;
+        private int hoverTarget=-1;
+        private readonly HashSet<CrownCell> attackCells=new();
+        private readonly HashSet<CrownCell> healCells=new();
+        private readonly Dictionary<CrownCell,CrownAttackCsvData> attackHints=new();
+        private readonly List<RaycastResult> pointerHits=new();
+        private PointerEventData pointerData;
+        private int draggedFrame=-10;
+        private bool pointerSuppressed;
+        private string villageActionId;
+        private int villageActionFrame;
+
+        public string SelectedBuilding {get;private set;}
+        private CrownCell? infoCell;
+        public CrownCell InspectedCell=>inspected;
+        protected override void InitListeners()
+        {
+            unitChanged=ModelWrapper.CreateVariableDirtyListener<CrownUnitChange>(EControllerLifeCycle.Show,OnUnitChanged);
+            changed=ModelWrapper.CreateVariableDirtyListener<int>(EControllerLifeCycle.Show,_=>Refresh());
+            resourcePreviewChanged=ModelWrapper.CreateVariableDirtyListener<CrownResourceChange>(EControllerLifeCycle.Show,_=>RefreshResources());
+            resourceChanged=ModelWrapper.CreateVariableDirtyListener<CrownResourceTotals>(EControllerLifeCycle.Show,_=>RefreshResources());
+            resourceObserverChanged=ModelWrapper.CreateVariableDirtyListener<int>(EControllerLifeCycle.Show,BindResourcePlayer);
+            presentationCompleting=ModelWrapper.CreateVariableDirtyListener<CrownBattleEvent>(EControllerLifeCycle.Show,
+                e=>CompleteProjectileEvent(projectileEventSource,e));
+        }
+        protected override void OnCrownInit()
+        {
+            spriteViewport=m_View.GetComponent<CrownBattleSpriteViewport>();
+            InitHeroRecruitment();
+            terrainSurface=new Material(m_View.TerrainSurfaceMaterial);
+            terrainSurface.SetMatrix("_WorldToMap",Matrix4x4.identity);
+            var click=new EventTrigger.Entry{eventID=EventTriggerType.PointerClick};
+            click.callback.AddListener(data=>ClickMap((PointerEventData)data));m_View.MapInput.triggers.Add(click);
+            var drag=new EventTrigger.Entry{eventID=EventTriggerType.Drag};
+            drag.callback.AddListener(data=>DragMap((PointerEventData)data));m_View.MapInput.triggers.Add(drag);
+            var down=new EventTrigger.Entry{eventID=EventTriggerType.PointerDown};down.callback.AddListener(data=>PointerDown((PointerEventData)data));m_View.MapInput.triggers.Add(down);
+            var up=new EventTrigger.Entry{eventID=EventTriggerType.PointerUp};up.callback.AddListener(data=>PointerUp((PointerEventData)data));m_View.MapInput.triggers.Add(up);
+            var scroll=new EventTrigger.Entry{eventID=EventTriggerType.Scroll};
+            scroll.callback.AddListener(data=>ScrollMap((PointerEventData)data));m_View.MapInput.triggers.Add(scroll);
+            m_View.Tools.onClick.AddListener(()=>
+            {
+                if(!CanNavigate())return;
+                m_View.ToolPanel.SetActive(!m_View.ToolPanel.activeSelf);
+                if(m_View.ToolPanel.activeSelf)m_View.ToolPanel.transform.SetSiblingIndex(m_View.ConfirmPanel.transform.GetSiblingIndex()-1);
+            });
+            m_View.Cancel.onClick.AddListener(Cancel);
+            m_View.Confirm.onClick.AddListener(Confirm);
+            m_View.EndTurn.onClick.AddListener(()=>
+            {
+                if(component?.State?.Phase==CrownPhase.Finished)
+                {
+                    if(component.UiBlockers==0)UiApi.GetUiController<CrownResultController>().Show();
+                    return;
+                }
+                Prepare(CrownActionKind.EndTurn);
+            });
+            m_UnitAttributeHover=ShowUnitAttribute;
+            m_View.UnitTagHover.AddCallback(EUiEvent.Hover,_=>ShowUnitAttribute(7,(RectTransform)m_View.UnitTagHover.transform));
+            m_View.UnitTagHover.AddCallback(EUiEvent.PointerExit,_=>UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor((RectTransform)m_View.UnitTagHover.transform));
+            m_View.ZoomIn.onClick.AddListener(()=>StepZoom(true));
+            m_View.ZoomOut.onClick.AddListener(()=>StepZoom(false));
+            m_View.ToggleInfo.onClick.AddListener(()=>{if(selected>=0)m_View.UnitPanel.SetActive(!m_View.UnitPanel.activeSelf);});
+            m_View.Threat.onClick.AddListener(()=>{if(component?.State==null || component.State.Phase==CrownPhase.Presenting)return;threatMode=(threatMode+1)%3;Refresh();});
+            m_View.FullMap.onClick.AddListener(()=>
+            {
+                if(!CanNavigate())return;
+                var map=CrownBoardRules.Map(component.State);var viewport=m_View.MapViewport;
+                float availableHeight=viewport.rect.height;
+                float scale=Mathf.Min(viewport.rect.width/(map.Width*48+48),availableHeight/(map.Height*48+48));
+                spriteViewport.Zoom=CrownMapZoom.Clamp(scale);spriteViewport.Pan=Vector2.zero;m_View.UnitPanel.SetActive(false);m_View.ToolPanel.SetActive(false);
+            });
+            m_View.Objective.onClick.AddListener(()=>UiApi.GetUiController<CrownPauseController>().Show());
+            m_View.VillageProduction.onClick.AddListener(OpenVillageProduction);
+            m_View.Technology.onClick.AddListener(()=>OpenHeadquarters(false));
+            m_View.UnitOverview.onClick.AddListener(ToggleUnitOverview);
+            m_View.TechnologyHover.AddCallback(EUiEvent.Hover,_=>OpenHeadquarters(false));
+            m_View.Headquarters.onClick.AddListener(()=>OpenHeadquarters(true));
+            m_View.HeadquartersHover.AddCallback(EUiEvent.Hover,_=>OpenHeadquarters(true));
+            m_View.Pause.onClick.AddListener(()=>{pending=null;m_View.ConfirmPanel.SetActive(false);reachable.Clear();UiApi.GetUiController<CrownPauseController>().Show();});
+            m_View.Log.onClick.AddListener(()=>{if(component?.State!=null && component.UiBlockers==0 && !m_View.ConfirmPanel.activeSelf)UiApi.GetUiController<CrownLogController>().Show();});
+        }
+        protected override float TypographyBaseSize(TMPro.TextMeshProUGUI text,float original)=>text==m_View.Resources?26*1f:original;
+        protected override void OnTypographyChanged()
+        {
+            float scale=1f,extra=scale-1;
+            // Preserve clearance inside the primary action's thicker sliced frame.
+            ((RectTransform)m_View.EndTurn.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,144+112*extra);
+            float height=UnitInfoHeight,width=UnitInfoWidth;
+            ((RectTransform)m_View.UnitPanel.transform).sizeDelta=new Vector2(width,height);
+            m_View.UnitTitle.rectTransform.sizeDelta=new Vector2(440,88);
+            float titleY=height*.5f-UnitTitleTopInset;
+            m_View.UnitTitle.rectTransform.anchoredPosition=new Vector2(126,titleY);
+            for(int i=0;i<m_View.ResourceGroups.Length;i++)
+            {
+                m_View.ResourceValues[i].rectTransform.sizeDelta=new Vector2(232*scale,48*scale);
+                m_View.ResourceValues[i].rectTransform.anchoredPosition=new Vector2(56+116*extra,11*scale);
+                m_View.ResourceFlows[i].rectTransform.sizeDelta=new Vector2(216*scale,26*scale);
+                m_View.ResourceFlows[i].rectTransform.anchoredPosition=new Vector2(48+108*extra,-19*scale);
+            }
+            hudScale=-1;
+        }
+        protected override void OnCrownShow(){ResetInteraction();BindProjectileEvents(EcsApi.GetSingletonRawComponent<CrownBattleComponent>());infoCell=null;m_View.CellInfo.gameObject.SetActive(false);CloseVillageActions();RestoreFinalMap();hovered=null;hoverTarget=-1;attackCells.Clear();hudScale=-1;reframeSelection=false;component=null;selectionPlayer=selectionTurn=-1;selected=-1;revision=-1;cameraObserver=-1;inspected=default;destination=default;SelectedBuilding=null;threatMode=0;threats.Clear();pending=null;resultShown=false;m_View.ConfirmPanel.SetActive(false);m_View.UnitPanel.SetActive(false);m_View.ToolPanel.SetActive(false);if(HighLevelWarGameEngine.Instance!=null && HighLevelWarGameEngine.Instance.StageGroupReady)BindBattle();}
+        // Called by the battle Stage LoadItem, before the loading overlay is released.
+        public void PrepareForStageLoad()
+        {
+            BindBattle();
+            if(component?.State==null || component.Terrain==null)
+                throw new System.InvalidOperationException("Battle terrain is not ready for rendering");
+            LayoutHud();SortDrawings();
+            terrainSurface.SetMatrix("_WorldToMap",Matrix4x4.identity);
+            Canvas.ForceUpdateCanvases();
+            using(var batch=new CrownBoardRenderPreparation.Batch())
+            {batch.Render(m_View.Board);batch.Render(spriteViewport.ForegroundWorld,false);}
+        }
+        private void BindBattle()
+        {
+            var current=EcsApi.GetSingletonRawComponent<CrownBattleComponent>();
+            if(current?.Terrain==null)current=null;
+            if(current!=component)
+            {
+                focusedRevision=focusedEvent=-1;
+                ResetConstructionAudio();
+                if(component!=null)CrownPresentation.SetResourcesEnabled(component,false);
+                component=current;unitChanged.RebindTarget(component?.State?.UnitChanges);if(component!=null)CrownPresentation.SetResourcesEnabled(component,true);BindProjectileEvents(component);changed.RebindTarget(component?.Changed);resourcePreviewChanged.RebindTarget(component?.ViewedResourceChange);
+                resourceObserverChanged.RebindTarget(component?.State?.ResourceObserver);
+                BindResourcePlayer(component?.State?.ResourceObserver.Value??-1);
+                if(component?.State!=null)
+                {
+                    if(shieldReadyTurns.Length!=component.State.Armies.Length)shieldReadyTurns=new int[component.State.Armies.Length];
+                    for(int p=0;p<shieldReadyTurns.Length;p++)shieldReadyTurns[p]=component.State.Armies[p].Info.OwnTurn;
+                    try { BuildBoard();Refresh(); }
+                    catch { component=null;throw; }
+                }
+            }
+        }
+        protected override void OnCrownUpdate(float deltaTime)
+        {
+            if(!IsShown())return;
+            RenderDelayedAreas();
+            UpdateHeroMenu(deltaTime);
+            if(component?.Terrain==null)return;
+            if(HighLevelWarGameEngine.Instance!=null && !HighLevelWarGameEngine.Instance.StageGroupReady)return;
+            UpdateHeroUpgradeAccess();
+            UpdateHeroFeedback(deltaTime);
+            if(component?.State!=null && component.State.Phase==CrownPhase.Finished && !resultShown)
+            {
+                var result=UiApi.GetUiController<CrownResultController>();if(result!=null){resultShown=true;result.Show();}
+            }
+            if(m_View.VillageActions.gameObject.activeSelf)
+            {
+                if(villageOptionsRevision!=component.State.Revision || villageOptionsLanguage!=LocApi.GetCurrentLanguage() || villageOptionsQueued!=(component.Commands.Count>0))
+                {int optionIndex=CrownBoardRules.Map(component.State).Buildings.FindIndex(b=>b.Id==villageActionId);if(optionIndex<0)CloseVillageActions();else RefreshVillageOptions(optionIndex);}
+                var canvas=m_View.GetComponentInParent<Canvas>();
+                var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
+                UpdateConstructionInfo(camera);
+                if(!CanAct() ||
+                    Time.frameCount>villageActionFrame && Input.GetMouseButtonDown(0) && !RectTransformUtility.RectangleContainsScreenPoint(m_View.VillageActions,Input.mousePosition,camera) && !(m_View.ConstructionInfo.gameObject.activeSelf && RectTransformUtility.RectangleContainsScreenPoint(m_View.ConstructionInfo,Input.mousePosition,camera)))
+                    CloseVillageActions();
+            }
+            m_View.EndTurn.gameObject.SetActive(component.State.Phase!=CrownPhase.Presenting);
+            LayoutHud();
+            if(reframeSelection && CanNavigate())FrameSelection(false);
+            UpdateInteraction(deltaTime);
+            UpdatePointerPreview();RefreshCombatHover();UpdateCombatPulse(deltaTime);
+            AnimateBattle();
+            SyncMandatoryUnitBonus();
+            AnimateBreathing(deltaTime);
+            AnimateConcurrentMovement();
+            UpdateShieldReady();
+            SortDrawings();
+            UpdateMapOutside();
+        }
+        private void UpdateShieldReady()
+        {
+            var s=component?.State;
+            if(s==null || s.Phase!=CrownPhase.Ready || component.UiBlockers!=0)return;
+            int player=s.CurrentPlayer,turn=s.Armies[player].Info.OwnTurn;
+            if(shieldReadyTurns[player]==turn)return;
+            shieldReadyTurns[player]=turn;
+            int observer=CrownObserver.Player(s);
+            foreach(var unit in s.Units)
+            {
+                if(unit.Owner!=player || unit.Hp<=0 || unit.Shield<=0 || !CrownBoardRules.UnitVisible(s,observer,unit))continue;
+                UnitDrawing(unit.Id)?.ShowShieldPulse(false);
+            }
+        }
+        private void LayoutTools()
+        {
+            bool explain=threatMode!=0;
+            m_View.ThreatLegend.gameObject.SetActive(explain);
+            float textHeight=explain?m_View.ThreatLegend.GetPreferredValues(m_View.ThreatLegend.text,300,0).y:0;
+            float extra=explain?textHeight+24:0;
+            var panel=(RectTransform)m_View.ToolPanel.transform;
+            float height=448+extra;
+            if(!Mathf.Approximately(panel.rect.height,height)){panel.sizeDelta=new Vector2(380,height);hudScale=-1;}
+            float top=height*.5f;
+            SetToolPosition(m_View.FullMap,top-62);
+            SetToolPosition(m_View.Objective,top-126);
+            SetToolPosition(m_View.Threat,top-190);
+            SetToolPosition(m_View.Log,top-254-extra);
+            SetToolPosition(m_View.ToggleInfo,top-318-extra);
+            SetToolPosition(m_View.Pause,top-382-extra);
+            m_View.ThreatLegend.rectTransform.sizeDelta=new Vector2(300,textHeight);
+            m_View.ThreatLegend.rectTransform.anchoredPosition=new Vector2(0,top-230-textHeight*.5f);
+        }
+        private static void SetToolPosition(UnityEngine.UI.Button button,float y)
+        {((RectTransform)button.transform).anchoredPosition=new Vector2(0,y);}
+        private void LayoutHud()
+        {
+            float scale=1f;
+            float width=((RectTransform)transform).rect.width;
+            float height=((RectTransform)transform).rect.height;
+            if(Mathf.Approximately(hudScale,scale) && Mathf.Approximately(hudWidth,width) && Mathf.Approximately(hudHeight,height))return;
+            if(hudScale>=0 && selected>=0)reframeSelection=true;
+            hudScale=scale;hudWidth=width;hudHeight=height;
+            float textScale=1f;
+            float resourceGroupWidth=56+232*textScale;
+            bool resourceWrap=width/scale<524+284*textScale+196+3*(resourceGroupWidth+8);
+            int resourceColumns=resourceWrap?Mathf.Clamp(Mathf.FloorToInt((width/scale-160)/(resourceGroupWidth+8)),1,3):3;
+            int resourceRows=Mathf.CeilToInt(3f/resourceColumns);
+            float resourceHeight=(resourceWrap?80+80*resourceRows:88)*scale*textScale;
+            float heraldryBottom=resourceWrap?resourceHeight:128*scale;
+            var infoRect=(RectTransform)m_View.UnitPanel.transform;
+            ScaleHudPart(infoRect,scale,new Vector2(24+infoRect.sizeDelta.x*.5f*scale,24+infoRect.sizeDelta.y*.5f*scale));
+            var endRect=(RectTransform)m_View.EndTurn.transform;
+            ScaleHudPart(endRect,scale,new Vector2(-24-80*scale,24+endRect.rect.height*.5f*scale));
+            ScaleHudPart((RectTransform)m_View.ZoomIn.transform,scale,new Vector2(-24-70*scale,-heraldryBottom-108*scale));
+            ScaleHudPart((RectTransform)m_View.ZoomOut.transform,scale,new Vector2(-24-134*scale,-heraldryBottom-108*scale));
+            // Keep the dropdown below the pennant and within the viewport.
+            var toolRect=(RectTransform)m_View.ToolPanel.transform;
+            float toolHalf=toolRect.rect.height*.5f*scale;
+            float toolCenter=resourceHeight+12+toolHalf;
+            toolCenter=Mathf.Clamp(toolCenter,toolHalf+24,Mathf.Max(toolHalf+24,height-toolHalf-24));
+            ScaleHudPart(toolRect,scale,new Vector2(-24-toolRect.rect.width*.5f,-toolCenter));
+            m_View.ResourcePanel.sizeDelta=new Vector2(0,resourceHeight);
+            m_View.ResourcePanel.anchoredPosition=new Vector2(0,-resourceHeight*.5f);
+            m_View.MapViewport.offsetMax=new Vector2(0,-resourceHeight);
+            ScaleHudPart(m_View.CellInfo,scale,new Vector2(196,-resourceHeight-20-m_View.CellInfo.rect.height*.5f));
+            m_View.Resources.fontSize=24*scale*1f;
+            m_View.Resources.rectTransform.sizeDelta=new Vector2(284*scale*textScale,76*scale*textScale);
+            float headerY=resourceWrap?resourceHeight*.5f-40*scale*textScale:0;
+            m_View.Resources.rectTransform.anchoredPosition=new Vector2(-width*.5f+((resourceWrap?432:524)+142*textScale)*scale,headerY);
+            ScaleHudPart((RectTransform)m_View.Hero.transform,scale,new Vector2(-width*.5f+(resourceWrap?250:326)*scale,headerY));
+            ScaleHudPart((RectTransform)m_View.Technology.transform,scale,new Vector2(-width*.5f+(resourceWrap?330:406)*scale,headerY));
+            ScaleHudPart((RectTransform)m_View.Headquarters.transform,scale,new Vector2(-width*.5f+(resourceWrap?170:246)*scale,headerY));
+            ScaleHudPart((RectTransform)m_View.UnitOverview.transform,scale,new Vector2(-width*.5f+(resourceWrap?410:486)*scale,headerY));
+            float resourceLeft=resourceWrap?80:524+284*textScale;
+            float resourceRight=resourceWrap?80:196;
+            for(int i=0;i<3;i++)
+            {
+                int row=i/resourceColumns,column=i%resourceColumns;
+                int count=Mathf.Min(resourceColumns,3-row*resourceColumns);
+                float space=(width/scale-resourceLeft-resourceRight)/count;
+                // Center the full icon-and-text bounds, including text scaling.
+                float x=-width*.5f+(resourceLeft+space*(column+.5f)+88-108*textScale)*scale;
+                float y=resourceWrap?resourceHeight*.5f-(120+80*row)*scale*textScale:0;
+                ScaleHudPart(m_View.ResourceGroups[i],scale,new Vector2(x,y));
+            }
+            ScaleHudPart((RectTransform)m_View.Tools.transform,scale,new Vector2(width*.5f-48*scale,headerY));
+            for(int i=0;i<m_View.FactionFlags.Length;i++)
+            {
+                var flag=m_View.FactionFlags[i].rectTransform;
+                flag.sizeDelta=Vector2.one*(i==1 || resourceWrap?88:128);
+                ScaleHudPart(flag,scale,i==1?new Vector2(width*.5f-152*scale,headerY):new Vector2(-width*.5f+(resourceWrap?56:124)*scale,resourceHeight*.5f-(resourceWrap?44:64)*scale));
+            }
+            if(component?.State!=null)Refresh();
+        }
+        private void OpenHeadquarters(bool upgrade)
+        {
+            CloseHeroMenu();
+            UiApi.GetUiController<CrownUnitOverviewController>().Hide();
+            var state=component?.State;
+            if(state==null || !CrownObserver.CanControl(state) || CrownUnitBonusRules.Pending(state,state.CurrentPlayer)!=null || state.Phase!=CrownPhase.Ready || component.UiBlockers>component.NonPausingUiBlockers)return;
+            if(!upgrade && !CrownTechnologyRules.HasCatalog(state.Armies[state.CurrentPlayer].Info.Faction))return;
+            var home=CrownTechnologyRules.Headquarters(state,state.CurrentPlayer);
+            if(upgrade){if(home!=null)ShowVillageActions(home.Id);}
+            else {UiApi.GetUiController<CrownUpgradeController>().Dismiss();UiApi.GetUiController<CrownTechnologyController>().Open((RectTransform)m_View.Technology.transform,m_View.ResourcePanel,component);}
+        }
+        private static void ScaleHudPart(RectTransform rect,float scale,Vector2 position)
+        {rect.localScale=Vector3.one*scale;rect.anchoredPosition=position;}
+        private void SortDrawings(){EnsureDrawingMap();if(staticDepthDirty)ArrangeStaticDepth();}
+        private void AnimateBreathing(float deltaTime)
+        {
+            if(component?.State==null || component.UiBlockers!=0)return;
+            foreach(var entry in unitDrawings)
+            {
+                drawnUnits.TryGetValue(entry.Key,out var actor);
+                entry.Value.Face(CrownPresentation.FacesLeft(component,entry.Key));
+                bool busy=entry.Key==animatedActor || entry.Key==animatedTarget || animatedTargets.Contains(entry.Key) || component.MovementFor(entry.Key)!=null;
+                if(actor?.Channel!=null && !busy)
+                {
+                    entry.Value.Breathe(0,true,actor);
+                    if(component.ChannelAnimations.TryGetValue(actor.Id,out var channel) && channel.Frame>=0)
+                        entry.Value.Pose(channel.Runtime.SpriteAt(channel.Frame),channel.Runtime.Sequence.Frames[channel.Frame],CrownPresentation.FacesLeft(component,actor.Id));
+                    continue;
+                }
+                entry.Value.Breathe(deltaTime,busy,actor,this);
+            }
+        }
+        private readonly Dictionary<int,CrownUnitState> actualUnits=new();
+        private readonly HashSet<int> heroDrawings=new();
+        private void OnUnitChanged(CrownUnitChange change)
+        {
+            var state=component?.State;if(state==null)return;
+            int id=change.UnitId;
+            if((change.Kind&CrownUnitChangeKind.Spawned)!=0)
+            {var unit=state.Units.Find(x=>x.Id==id);if(unit!=null)actualUnits[id]=unit;}
+            if((change.Kind&CrownUnitChangeKind.Removed)!=0)actualUnits.Remove(id);
+            if((change.Kind&CrownUnitChangeKind.MovementStarted)!=0)SetUnitForegroundReason(id,UnitForegroundReason.Movement,true);
+            if((change.Kind&CrownUnitChangeKind.MovementEnded)!=0)SetUnitForegroundReason(id,UnitForegroundReason.Movement,false);
+            if((change.Kind&CrownUnitChangeKind.Visibility)!=0)
+            {foreach(int hero in heroDrawings)UpdateHeroHaloEligibility(hero);}
+            else UpdateHeroHaloEligibility(id);
+        }
+        private void UpdateHeroHaloEligibility(int id)
+        {
+            if(!heroDrawings.Contains(id))return;
+#if UNITY_EDITOR
+            HaloEligibilityChecks++;
+#endif
+            actualUnits.TryGetValue(id,out var actual);
+            UnitDrawing(id)?.SetHeroHaloEligibility(actual!=null && actual.Hp>0 &&
+                CrownBoardRules.UnitVisible(component.State,CrownObserver.Player(component.State),actual));
+        }
+        private void RefreshUnitDrawings(CrownMapDefinition map,bool presenting,int observer)
+        {
+            wantedUnits.Clear();drawnUnits.Clear();actualUnits.Clear();heroDrawings.Clear();
+            foreach(var actual in component.State.Units)actualUnits[actual.Id]=actual;
+            foreach(var unit in presenting?component.VisualUnits:component.State.Units)
+            {
+                if((!presenting && unit.Hp<=0) || (presenting?!component.VisualVisible[observer].Contains(unit.Id):!CrownBoardRules.UnitVisible(component.State,observer,unit)))continue;
+                wantedUnits.Add(unit.Id);drawnUnits[unit.Id]=unit;
+                if(!unitDrawings.TryGetValue(unit.Id,out var drawing))
+                {drawing=m_View.Units.AddItem<CrownUnitController>();drawing.Bind();drawing.DepthChanged=OnUnitDepthChanged;drawing.VisualChanged=RefreshLocalOcclusion;unitDrawings.Add(unit.Id,drawing);}
+                drawing.AttachLayers(m_View.UnitLayer,m_View.OverlayLayer,UnitPoint(unit,map),m_View.OccludedUnits,m_View.ForegroundStatus);
+                drawing.Paint(Sprite(CrownBoardRules.UnitData(unit).PortraitKey),CrownPlayerColors.ForPlayer(component.State,unit.Owner));
+                // Dimming belongs to the observer's own turn, not to a persisted action flag alone.
+                bool unavailableThisTurn=unit.Owner==observer && unit.Owner==component.State.CurrentPlayer &&
+                    unit.Summon?.Completed!=false && (unit.Acted || unit.Channel!=null);
+                drawing.UnitStatus(unit,CrownBuffRules.CannotAttack(component.State,unit),unavailableThisTurn);
+                drawing.Face(CrownPresentation.FacesLeft(component,unit.Id));
+                if(drawing.HasHeroDrawing){heroDrawings.Add(unit.Id);UpdateHeroHaloEligibility(unit.Id);}
+                unitForeground.TryGetValue(unit.Id,out var reasons);
+                drawing.SetForeground(m_View.UnitLayer,m_View.OverlayLayer,m_View.ForegroundStatus,reasons!=0,ForegroundPriority(reasons,combatForeground));
+            }
+            for(int i=m_View.Units.ItemWrapper.Count-1;i>=0;i--)
+            {
+                var drawing=m_View.Units.GetItem<CrownUnitController>(i);
+                if(wantedUnits.Contains(drawing.DrawnUnitId))continue;
+                ForgetUnitDrawing(drawing);unitForeground.Remove(drawing.DrawnUnitId);foregroundPriorities.Remove(drawing.DrawnUnitId);unitDrawings.Remove(drawing.DrawnUnitId);m_View.Units.RemoveItem(i);
+            }
+            settlementPresentationDirty=true;pointerPreviewDirty=true;
+        }
+        private void RefreshFog(CrownMapDefinition map)
+        {
+            if(fogTexture==null || fogTexture.width!=map.Width || fogTexture.height!=map.Height)
+            {
+                if(fogTexture!=null)ReleaseDrawingResource(fogTexture);
+                fogTexture=new Texture2D(map.Width,map.Height,TextureFormat.RGBA32,false,true)
+                {name="Crown visibility",filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.DontSave};
+                fogPixels=new Color32[map.Width*map.Height];m_View.MapFog.texture=fogTexture;
+            }
+            bool any=false,dirty=false;var shade=(Color32)new Color(.03f,.07f,.12f,.72f);
+            for(int i=0;i<cellVisibility.Length;i++)
+            {
+                bool hidden=!cellVisibility[i];int pixel=(map.Height-1-i/map.Width)*map.Width+i%map.Width;
+                var color=hidden?shade:new Color32(0,0,0,0);
+                if(!fogPixels[pixel].Equals(color)){fogPixels[pixel]=color;dirty=true;}
+                any|=hidden;
+            }
+            m_View.MapFog.enabled=any;
+            if(any && dirty){fogTexture.SetPixels32(fogPixels);fogTexture.Apply(false,false);}
+        }
+        private void ClickMap(PointerEventData data)
+        {
+            if(data.button!=PointerEventData.InputButton.Left || Time.frameCount<=draggedFrame+1 || component?.State==null)return;
+            if(!spriteViewport.ScreenToMap(data.position,data.pressEventCamera,out var point))return;
+            var map=CrownBoardRules.Map(component.State);
+            var cell=new CrownCell(Mathf.FloorToInt(point.x/48+map.Width*.5f),Mathf.FloorToInt(map.Height*.5f-point.y/48));
+            if(!map.InBounds(cell))return;
+            if(selectedSkill!=null)IssueOrder(cell);
+            else ClickCell(cell);
+        }
+        private void DrawScatterImpact(CrownBattleEvent e,CrownUnitState actor,CrownMapDefinition map,float seconds,float impact,float duration,CrownPresentationData art,CrownSpriteVisual mapImpact=null)
+        {
+            if(seconds<impact)return;
+            mapImpact??=CombatMapImpact;
+            var center=MapPoint(e.Cell,map);
+            if(art==null)return;
+            var direction=actor==null?Vector2.right:center-UnitPoint(actor,map);
+            float t=Mathf.Clamp01((seconds-impact)/Mathf.Max(.001f,duration-impact));
+            animationImages.Bind(mapImpact,Sprite(art.Smash));mapImpact.enabled=mapImpact.sprite!=null;
+            mapImpact.rectTransform.anchoredPosition=center;mapImpact.rectTransform.localScale=Vector3.one*Mathf.Lerp(.85f,1.15f,t);
+            mapImpact.rectTransform.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg);
+            mapImpact.color=new Color(1,1,1,(1-t)*Mathf.Lerp(.3f,1,CrownPreferences.Current.Flash));
+        }
+        private void AnimateConcurrentMovement()
+        {
+            if(component?.State==null)return;var map=CrownBoardRules.Map(component.State);
+            for(int i=0;i<component.Movements.Count;i++)
+            {
+                var move=component.Movements[i];var unit=component.State.Units.Find(u=>u.Id==move.Action.Unit);
+                var tile=unit==null?null:UnitDrawing(unit.Id);if(tile==null || !tile.HasDrawnUnit)continue;
+                float distance=move.Distance;int step=Mathf.Min(move.Path.Count-1,Mathf.FloorToInt(distance));
+                var from=step==0?move.Origin:move.Path[step-1];var to=move.Path[step];
+                var position=Vector2.Lerp(MapPoint(from,map),MapPoint(to,map),distance-step);
+                tile.AttachLayers(m_View.UnitLayer,m_View.OverlayLayer,position,m_View.OccludedUnits,m_View.ForegroundStatus);
+                string modelId=CrownBoardRules.UnitData(unit).VisualId;
+                var poses=CrownUnitModelRules.MovementPoses(unit);
+                move.Animation??=CrownAnimationRules.Movement(unit);
+                move.AnimationResources??=new FrameAnimationResourceScope();
+                if(!move.AnimationResources.Request(move.Animation))continue;
+                var frames=move.Animation.Frames;
+                int soundFrame=CrownAnimationRules.MovementFrameAt(move.Animation,move.Time);
+                var frame=frames[soundFrame%frames.Length];
+                tile.Face(CrownPresentation.FacesLeft(component,unit.Id));
+                tile.Animate(Vector2.zero,1,"",0);tile.SetPoseLayout(poses);tile.Pose(Sprite(frame.SpriteKey),frame,CrownPresentation.FacesLeft(component,unit.Id));
+                RunAnimationEvents(move.Animation,move.SoundFrame,soundFrame,true,unit,null);move.SoundFrame=soundFrame;
+            }
+        }
+        private void AnimateBattle()
+        {
+            
+            try{AnimateBattleSample();}
+            finally{RefreshCombatForeground();}
+        }
+        private void AnimateBattleSample()
+        {
+            UnitDrawing(animatedActor)?.Animate(Vector2.zero,1,"",0);
+            UnitDrawing(animatedTarget)?.Animate(Vector2.zero,1,"",0);
+            foreach(int id in animatedTargets)UnitDrawing(id)?.Animate(Vector2.zero,1,"",0);
+            animatedTargets.Clear();animatedActor=animatedTarget=-1;combatForeground=false;
+            if(component==null)return;
+            // Legacy single-action images remain available to rules-only/editor callers.
+            m_View.Projectile.enabled=m_View.MapImpact.enabled=m_View.MapFeedback.enabled=false;
+            foreach(var image in m_View.ScatterProjectiles)image.enabled=false;
+            foreach(var image in m_View.ScatterImpacts)image.enabled=false;
+            var selectedTrack=component.CurrentPresentation;
+            int count=component.Presentations.Count;
+            if(count==0)
+            {
+                while(m_View.CombatEffects.ItemWrapper.Count>0)RemoveCombatEffects(m_View.CombatEffects.ItemWrapper.Count-1);
+                activeCombatEffects=null;AnimateBattleCurrent();return;
+            }
+            for(int i=m_View.CombatEffects.ItemWrapper.Count-1;i>=0;i--)
+            {
+                var item=m_View.CombatEffects.GetItem<CrownCombatEffectsController>(i);
+                if(!component.Presentations.Contains(item.Track) || item.TrackRevision!=item.Track.Revision)RemoveCombatEffects(i);
+            }
+            try
+            {
+                for(int i=0;i<count;i++)
+                {
+                    component.CurrentPresentation=component.Presentations[i];
+                    activeCombatEffects=FindCombatEffects(component.CurrentPresentation)??m_View.CombatEffects.AddItem<CrownCombatEffectsController>();
+                    activeCombatEffects.Bind(component.CurrentPresentation);
+                    activeCombatEffects.ClearImages();
+                    if(!CrownActionScheduling.CanPresent(component,component.CurrentPresentation))continue;
+                    AnimateBattleCurrent(i==0);
+                    if(animatedActor>=0)animatedTargets.Add(animatedActor);
+                    if(animatedTarget>=0)animatedTargets.Add(animatedTarget);
+                }
+            }
+            finally{component.CurrentPresentation=selectedTrack;activeCombatEffects=null;}
+        }
+        private void AnimateBattleCurrent(bool drawScene=true)
+        {
+            if(component?.TurnBannerPending==true || component?.Animations.IsLoading==true)return;
+            bool presenting=component?.State?.Phase==CrownPhase.Presenting;
+            // Changed can refresh the UI before the presentation clock requests this event.
+            // Prepare before settlement bodies, unit poses, effects or audio consume its frames.
+            if(presenting && component.PresentationIndex<component.PresentationEvents.Count &&
+                !component.Animations.PrepareCurrent(component,component.PresentationEvents[component.PresentationIndex]))return;
+            if(drawScene)
+            {
+                if(presenting || settlementPresentationDirty){DrawSettlementParts();settlementPresentationDirty=presenting;}
+                UpdateSettlementAudio();UpdateConstructionAudio();
+                m_View.HeadquartersUpgrade.enabled=false;
+                m_View.UpgradeMallet.enabled=m_View.UpgradeSmoke.enabled=m_View.UpgradeFireworks.enabled=false;
+                foreach(var drawing in villageDrawings)drawing.Controller.ShowModel(true);
+            }
+            CombatMapImpact.enabled=CombatMapFeedback.enabled=false;
+            CombatProjectile.enabled=false;
+            foreach(var stone in CombatScatterProjectiles)stone.enabled=false;
+            foreach(var effect in CombatScatterImpacts)effect.enabled=false;
+            var s=component?.State;if(s==null || s.Phase!=CrownPhase.Presenting || component.PresentationIndex>=component.PresentationEvents.Count){ResetReaction();return;}
+            if(reactionRevision!=component.PresentationRevision || reactionEvent!=component.PresentationIndex)
+            {
+                ResetReaction(false);reactionRevision=component.PresentationRevision;reactionEvent=component.PresentationIndex;actionSoundFrame=-1;
+                for(int i=0;i<scatterReactionFrames.Length;i++){scatterReactionFrames[i]=-1;scatterImpactPlayed[i]=false;}
+            }
+            var e=component.PresentationEvents[component.PresentationIndex];var map=CrownBoardRules.Map(s);int observer=CrownObserver.Player(s);
+            combatForeground|=CrownProjectileSystem.IsAttack(e);
+            if(e.KnowledgeCaptured && (e.ObserverMask&(1<<observer))==0)
+            {
+                bool scatterVisible=false;
+                foreach(int index in component.ScatterEventIndices)
+                    if((component.PresentationEvents[index].ObserverMask&(1<<observer))!=0){scatterVisible=true;break;}
+                if(!scatterVisible)return;
+            }
+            if(CrownSettlementPresentation.IsAnimated(e))
+            {
+                if(SettlementEventVisible(e,observer))PanToEvent(MapPoint(e.Cell,map));
+                return;
+            }
+            if(e.Kind=="村庄庆典")
+            {
+                var building=map.Buildings.Find(b=>b.Id==e.SubjectId);
+                var centroid=building?.Centroid??new Vector2(e.Cell.X,e.Cell.Y);
+                var center=new Vector2((centroid.x-(map.Width-1)*.5f)*48,((map.Height-1)*.5f-centroid.y)*48);
+                PanToEvent(center);
+                float time=component.PresentationTime;
+                var fireworks=CrownAnimationRules.Presentation("Upgrade-Fireworks");
+                ShowUpgradeOverlay(m_View.UpgradeFireworks,fireworks,time,false,center+new Vector2(0,56),Mathf.Clamp01((fireworks.Duration-time)/.3f));
+                return;
+            }
+            if(e.Kind=="主城升级")
+            {
+                var modular=map.Buildings.Find(b=>b.Anchor.Equals(e.Cell));
+                if(modular!=null && CrownSettlementLayoutCsvData.Find(map.Id,modular.TemplateId)!=null)
+                {
+                    PanToEvent(MapPoint(modular.Anchor,map));
+                    var clip=CrownWholeSettlementRules.HeadquartersClip(s,e);
+                    if(clip==null)return;
+                    var effectCenter=MapPoint(modular.Anchor,map)+new Vector2(24,-24);
+                    if(component.PresentationTime<clip.Duration)
+                    {
+                        ShowUpgradeOverlay(m_View.UpgradeSmoke,CrownAnimationRules.Presentation("Upgrade-Smoke"),component.PresentationTime,true,effectCenter+new Vector2(0,-8),.65f);
+                        ShowUpgradeOverlay(m_View.UpgradeMallet,CrownAnimationRules.Presentation("Upgrade-Mallet"),component.PresentationTime,true,effectCenter+new Vector2(58,8),1);
+                    }
+                    else
+                    {
+                        var wholeFireworks=CrownAnimationRules.Presentation("Upgrade-Fireworks");float wholeFireworkTime=component.PresentationTime-clip.Duration;
+                        ShowUpgradeOverlay(m_View.UpgradeFireworks,wholeFireworks,wholeFireworkTime,false,effectCenter+new Vector2(0,56),Mathf.Clamp01((wholeFireworks.Duration-wholeFireworkTime)/.3f));
+                    }
+                    return;
+                }
+                var data=DataApi.GetData<CrownPresentationData>();var building=CrownBoardRules.BuildingAt(s,e.Cell);
+                if(building==null)return;
+                var center=MapPoint(building.Anchor,map)+new Vector2(24,-24);
+                PanToEvent(center);
+                int owner=s.Buildings.Find(b=>b.Id==building.Id).Owner;
+                if(owner<0)return;
+                var faction=s.Armies[owner].Info.Faction;
+                var animation=CrownHeadquartersCsvData.Get(faction,e.HpAfter-1).UpgradeAnimation;
+                var pose=animation.Frames[animation.FrameAt(component.PresentationTime)];
+                var atlasSprite=Sprite(pose.SpriteKey);var atlas=atlasSprite?.texture;if(atlas==null)return;
+                var template=DataApi.GetData<CrownMapCatalogData>().HeadquartersTemplate(faction,e.HpAfter);
+                var effect=m_View.HeadquartersUpgrade;effect.enabled=true;animationImages.Bind(effect,atlasSprite);
+                var baseMaterial=EcsApi.GetSingletonRawComponent<CrownFrontEndComponent>().DyeMaterial("Crown_HQ_Upgrade",CrownPlayerColors.ForPlayer(s,owner));
+                if(headquartersRoadMaterial==null)headquartersRoadMaterial=new Material(baseMaterial);
+                headquartersRoadMaterial.CopyPropertiesFromMaterial(baseMaterial);
+                var roadModel=component.PresentationTime<animation.Duration*.5f?DataApi.GetData<CrownMapCatalogData>().HeadquartersTemplate(faction,e.HpAfter-1):template;
+                CrownBuildingRoadProfile.BindArchitecture(headquartersRoadMaterial,roadModel);
+                // Authored source cells need not be square. Preserve their pixel aspect,
+                // including endpoint frames that reference the stationary building sprite.
+                var frameSize=new Vector2(template.ModelSize.x,
+                    template.ModelSize.x*atlas.height*pose.SourceUv.height/(atlas.width*pose.SourceUv.width));
+                headquartersRoadMaterial.SetVector("_ArchitectureUvRect",new Vector4(pose.SourceUv.x,pose.SourceUv.y,pose.SourceUv.width,pose.SourceUv.height));
+                headquartersRoadMaterial.SetVector("_ArchitecturePose",new Vector4(
+                    pose.Offset.x*frameSize.x/roadModel.ModelSize.x,pose.Offset.y*frameSize.y/roadModel.ModelSize.y,
+                    pose.Scale*frameSize.x/roadModel.ModelSize.x,pose.Scale*frameSize.y/roadModel.ModelSize.y));
+                headquartersRoadMaterial.SetFloat("_SourceProfile",CrownPlayerColors.SourceProfile(pose.SpriteKey));
+                effect.material=headquartersRoadMaterial;
+                float buildTime=animation.Duration;
+                effect.uvRect=pose.SourceUv;
+                effect.rectTransform.anchoredPosition=MapPoint(building.Anchor,map)+new Vector2(template.ModelOffset.x,-template.ModelOffset.y)*48+Vector2.Scale(pose.Offset,frameSize)*48;
+                effect.rectTransform.sizeDelta=frameSize*(48*pose.Scale);
+                foreach(var drawing in villageDrawings)if(map.Buildings[drawing.BuildingIndex].Id==building.Id)drawing.Controller.ShowModel(false);
+                if(component.PresentationTime<buildTime)
+                {
+                    ShowUpgradeOverlay(m_View.UpgradeSmoke,CrownAnimationRules.Presentation("Upgrade-Smoke"),component.PresentationTime,true,center+new Vector2(0,-8),.65f);
+                    ShowUpgradeOverlay(m_View.UpgradeMallet,CrownAnimationRules.Presentation("Upgrade-Mallet"),component.PresentationTime,true,center+new Vector2(58,8),1);
+                }
+                else
+                {
+                    float celebration=component.PresentationTime-buildTime;
+                    var fireworks=CrownAnimationRules.Presentation("Upgrade-Fireworks");
+                    ShowUpgradeOverlay(m_View.UpgradeFireworks,fireworks,celebration,false,center+new Vector2(0,56),Mathf.Clamp01((fireworks.Duration-celebration)/.3f));
+                }
+                return;
+            }
+            var actor=component.VisualUnits.Find(u=>u.Id==e.Actor);var target=component.VisualUnits.Find(u=>u.Id==e.Target);
+            bool simple=CrownPreferences.Current.AnimationMode==2;
+            float t=Mathf.Clamp01(component.PresentationTime/CrownPresentation.Duration(component,e,simple));
+            float seconds=component.PresentationTime,impact=CrownPresentation.ImpactAt(component,e,simple);
+            var art=DataApi.GetData<CrownPresentationData>();
+            bool actorVisible=actor!=null && component.VisualVisible[observer].Contains(actor.Id),targetVisible=target!=null && component.VisualVisible[observer].Contains(target.Id);
+            bool visibleCell=e.KnowledgeCaptured?(e.CellMask&(1<<observer))!=0:CrownBoardRules.CellVisible(s,observer,e.Cell);
+            if(actorVisible)
+            {
+                var poses=art?.Find(CrownBoardRules.UnitData(actor).VisualId);
+                animatedActor=actor.Id;Vector2 offset=Vector2.zero;
+                if(e.Kind=="移动")offset=new Vector2(e.Cell.X-actor.Cell.X,actor.Cell.Y-e.Cell.Y)*48*t;
+                UnitDrawing(animatedActor).Animate(offset,1,"",0);
+                if(e.Kind=="移动")
+                {
+                    poses=CrownPresentation.MovementPoses(component,e);
+                    var clip=component.Animations.Event(component,"Move",CrownBoardRules.UnitData(actor).VisualId,e);
+                    float completedSeconds=component.CompletedMoveSeconds;
+                    int soundFrame=CrownAnimationRules.MovementFrameAt(clip,completedSeconds+component.PresentationTime);
+                    var frame=clip.Frames[soundFrame%clip.Frames.Length];
+                    if(actionSoundFrame<0)actionSoundFrame=completedSeconds<=0?-1:CrownAnimationRules.MovementFrameAt(clip,completedSeconds);
+                    RunAnimationEvents(clip,actionSoundFrame,soundFrame,true,actor,null,e);actionSoundFrame=soundFrame;
+                    var movingSprite=Sprite(frame.SpriteKey);
+                    if(movingSprite==null)throw new System.InvalidOperationException("Missing movement sprite: "+frame.SpriteKey);
+                    UnitDrawing(animatedActor).SetPoseLayout(poses);
+                    UnitDrawing(animatedActor).Pose(movingSprite,frame,CrownPresentation.FacesLeft(component,actor.Id));
+                }
+                if(e.Kind=="技能动画" && !string.IsNullOrEmpty(e.SubjectId))
+                {
+                    var clip=component.Animations.Event(component,e.SubjectId,CrownBoardRules.UnitData(actor).VisualId,e);int frame=0;
+                    RunAnimationEvents(clip,actionSoundFrame,frame,false,actor,null,e);actionSoundFrame=frame;
+                    UnitDrawing(animatedActor).Pose(Sprite(clip.Frames[frame].SpriteKey),clip.Frames[frame],CrownPresentation.FacesLeft(component,actor.Id));
+                    UnitDrawing(animatedActor).Present(CrownPresentation.Style(component,clip,e,actor,target),seconds,actor,target);
+                    DrawActorOverlay(UnitDrawing(animatedActor),CrownPresentation.Style(component,clip,e,actor,target),seconds,actor,target,e);
+                }
+                if(e.Kind is "召唤" or "召唤完成" or "撤离")
+                {
+                    var clip=CrownAnimationRules.OptionalEvent(component,e.Kind=="撤离"?"Departure":"Spawn",actor,e);
+                    if(clip!=null)UnitDrawing(animatedActor).Pose(Sprite(clip.Frames[clip.FrameAt(seconds)].SpriteKey),clip.Frames[clip.FrameAt(seconds)],CrownPresentation.FacesLeft(component,actor.Id));
+                }
+                if(CrownProjectileSystem.IsAttack(e) && art!=null && e.ChainIndex<=1)
+                {
+                    ApplyActionPose(UnitDrawing(animatedActor),actor,e,seconds);
+                }
+                if(art!=null && (targetVisible || e.Kind=="散射落空" && visibleCell))
+                    CrownProjectileSystem.RunAnimationEvents(component,e,actor,target,this);
+                if(art!=null && (targetVisible || e.Kind=="散射落空" && visibleCell) && component.Projectile.Visible && component.ScatterEventIndices.Count<2)
+                {
+                    DrawProjectile(CombatProjectile,component.Projectile,seconds,map);
+                }
+            }
+            if(component.ScatterEventIndices.Count<2 && (actorVisible || targetVisible || visibleCell && e.Kind=="散射落空") && seconds>=impact && (soundedRevision!=component.PresentationRevision || soundedEvent!=component.PresentationIndex))
+            {
+                soundedRevision=component.PresentationRevision;soundedEvent=component.PresentationIndex;
+                if(targetVisible && e.ShieldLoss>0 && e.ShieldAfter==0)
+                    UnitDrawing(target.Id)?.ShowShieldPulse(true);
+                string cue=e.Kind=="治疗"?"Heal":e.Kind=="占领完成"?"Capture":e.Kind=="指挥能力"?"Magic":e.Kind=="散射落空"?"Heavy":null;
+                if(cue!=null && (actor==null || !CrownProjectileSystem.IsAttack(e) || CrownAnimationRules.Action(component,e,actor).Events.Length==0))CrownAudio.Play(cue);
+            }
+            if(e.Kind=="散射落空" && visibleCell && component.ScatterEventIndices.Count<2)DrawScatterImpact(e,actor,map,seconds,impact,CrownPresentation.Duration(component,e,simple),art);
+            if(component.ScatterEventIndices.Count>1)
+            {
+                for(int i=0;i<component.ScatterEventIndices.Count;i++)
+                {
+                    var entry=component.PresentationEvents[component.ScatterEventIndices[i]];
+                    float stoneImpact=CrownPresentation.ScatterImpactAt(component,i);
+                    var victim=component.VisualUnits.Find(u=>u.Id==entry.Target);
+                    bool visible=entry.KnowledgeCaptured?(entry.CellMask&(1<<observer))!=0:CrownBoardRules.CellVisible(s,observer,entry.Cell);
+                    if(seconds>=stoneImpact && !scatterImpactPlayed[i])
+                    {
+                        scatterImpactPlayed[i]=true;
+                        if(victim!=null && component.VisualVisible[observer].Contains(victim.Id) && entry.ShieldLoss>0 && entry.ShieldAfter==0)
+                            UnitDrawing(victim.Id)?.ShowShieldPulse(true);
+                        if(visible && entry.Kind=="散射落空" && (actor==null || CrownAnimationRules.Action(component,entry,actor).Events.Length==0))
+                            CrownAudio.Play("Heavy");
+                    }
+                    bool newestImpact=seconds>=stoneImpact;
+                    for(int later=i+1;later<component.ScatterEventIndices.Count;later++)
+                        if(component.PresentationEvents[component.ScatterEventIndices[later]].Target==entry.Target && seconds>=CrownPresentation.ScatterImpactAt(component,later))newestImpact=false;
+                    if(newestImpact && victim!=null && component.VisualVisible[observer].Contains(victim.Id))
+                    {animatedTargets.Add(victim.Id);DrawEventTarget(entry,actor,victim,seconds,stoneImpact,t,art,map,simple,ref scatterReactionFrames[i]);}
+                    if(actorVisible && visible)DrawProjectile(CombatScatterProjectiles[i],component.ScatterProjectiles[i],seconds,map);
+                    if(entry.Kind=="散射落空" && visible)
+                        DrawScatterImpact(entry,actor,map,seconds,stoneImpact,CrownPresentation.ScatterDuration(component,i,simple),art,CombatScatterImpacts[i]);
+                }
+            }
+            // A self-targeted skill animation already owns this drawing as its actor.
+            // Empty target feedback would reset that authored pose to idle.
+            else if(targetVisible && e.Kind!="移动" && (target!=actor || e.Kind!="技能动画"))
+            {animatedTarget=target.Id;int cursor=reactionFrame;DrawEventTarget(e,actor,target,seconds,impact,t,art,map,simple,ref cursor);reactionFrame=cursor;}
+        }
+        private CrownCombatEffectsController FindCombatEffects(CrownPresentationTrack track)
+        {
+            if(track==null)return null;
+            for(int i=0;i<m_View.CombatEffects.ItemWrapper.Count;i++)
+            {
+                var item=m_View.CombatEffects.GetItem<CrownCombatEffectsController>(i);
+                if(item.Track==track && item.TrackRevision==track.Revision)return item;
+            }
+            return null;
+        }
+        private void DrawEventTarget(CrownBattleEvent e,CrownUnitState actor,CrownUnitState target,float seconds,float impact,float t,CrownPresentationData art,CrownMapDefinition map,bool simple,ref int targetReactionFrame)
+        {
+
+                int animatedTarget=target.Id;if(UnitDrawing(animatedTarget)==null)return;
+                UnitDrawing(animatedTarget).SetFeedbackRegion(spriteViewport,NavigationRect());
+                string feedback="";
+                if(seconds>=impact)
+                {
+                    if(e.Kind=="炼金术")feedback=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0542")+e.GoldDelta;
+                    else if(e.Kind=="治疗" || e.Kind=="区域治疗")feedback="+"+(-e.HpLoss);
+                    else if(e.Kind=="SP恢复")feedback="<color=#55AFFF>+"+e.SpChange+" SP</color>";
+                    else if(e.Kind=="区域伤害"||e.Kind=="攻击"||e.Kind=="反击"||e.Kind=="散射")feedback=(e.Kind=="反击"?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0543"):"")+((e.ShieldLoss+e.TemporaryShieldLoss)>0?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0544")+(e.ShieldLoss+e.TemporaryShieldLoss)+" ":"")+(e.HpLoss>0?"−"+e.HpLoss:(e.ShieldLoss+e.TemporaryShieldLoss)==0?"0":"");
+                }
+                float alpha=e.Kind=="撤离"?1-t:e.Kind is "召唤" or "召唤完成"?t:1;
+                bool damaging=e.Kind=="区域伤害" || e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射";
+                var strikeMotion=Vector2.zero;
+                UnitDrawing(animatedTarget).Animate(strikeMotion,alpha,feedback,Mathf.Clamp01((seconds-impact)/CrownPresentation.FeedbackSeconds),damaging && seconds>=impact && seconds<impact+.12f,empowered:e.EmpoweredDamage && damaging && (e.HpLoss+e.ShieldLoss+e.TemporaryShieldLoss)>0);
+                if(target==actor && CrownProjectileSystem.IsAttack(e) && art!=null && e.ChainIndex<=1)
+                    ApplyActionPose(UnitDrawing(animatedTarget),actor,e,seconds);
+                if(art!=null)
+                {
+                    var stats=CrownBoardRules.UnitData(target);var poses=art.Find(stats.VisualId);
+                    CrownAnimationData reactionClip=null;float reactionTime=0;
+                    bool dying=e.Kind=="死亡" || CrownPresentation.IsFatalImpact(e);
+                    if(e.Kind=="死亡" || damaging && (e.HpLoss>0 || (e.ShieldLoss+e.TemporaryShieldLoss)>0 || CrownPresentation.PoseAttack(component,e)) && seconds>=impact)
+                    {reactionClip=component.Animations.Event(component,"Hit",stats.VisualId,e,stats.Hp);reactionTime=e.Kind=="死亡"?seconds:seconds-impact;}
+                    if(reactionClip!=null)
+                    {
+                        float reactionDuration=CrownPresentation.PoseDuration(component,reactionClip,e,target,actor);
+                        var frame=!dying && reactionTime>=reactionDuration
+                            ?component.Animations.Event(component,"Idle",poses.UnitId,e).Frames[0]:reactionClip.Frames[0];
+                        if(dying)
+                        {
+                            float fade=1-Mathf.Clamp01(reactionTime/reactionDuration);
+                            UnitDrawing(animatedTarget).Animate(strikeMotion,fade,feedback,Mathf.Clamp01((seconds-impact)/CrownPresentation.FeedbackSeconds),empowered:e.EmpoweredDamage && damaging && (e.HpLoss+e.ShieldLoss+e.TemporaryShieldLoss)>0);
+                        }
+                        UnitDrawing(animatedTarget).Pose(Sprite(frame.SpriteKey),frame,CrownPresentation.FacesLeft(component,target.Id));
+                        UnitDrawing(animatedTarget).Present(CrownPresentation.Style(component,reactionClip,e,target,actor),reactionTime,target,actor);
+                        int soundFrame=0;
+                        if(soundFrame>=0 && !component.PresentationBlocked)
+                        {
+                            RunAnimationEvents(reactionClip,targetReactionFrame,soundFrame,false,target,actor,e);
+                            targetReactionFrame=soundFrame;
+                        }
+                    }
+                }
+                string impactGroup=actor!=null && CrownProjectileSystem.IsAttack(e)?CrownAnimationRules.AttackDefinition(e,CrownBoardRules.UnitData(actor)).ImpactAnimationGroupId:null;
+                if(art!=null && seconds>=impact && !string.IsNullOrEmpty(impactGroup))
+                {
+                    var effectClip=component.Animations.Event(component,impactGroup,CrownBoardRules.UnitData(actor).VisualId,e);
+                    float effectSeconds=seconds-impact;
+                    int frame=effectClip.FrameAt(effectSeconds);
+                    RunAnimationEvents(effectClip,impactSoundFrame,frame,false,target,actor,e);impactSoundFrame=frame;
+                    UnitDrawing(animatedTarget).AnimationEffect(effectSeconds<effectClip.Duration?Sprite(effectClip.Frames[frame].SpriteKey):null,effectClip,effectSeconds,healing:e.Kind=="治疗" || e.Kind=="区域治疗");
+                }
+                if(art!=null && seconds>=impact && string.IsNullOrEmpty(impactGroup) && !CrownPresentation.PoseAttack(component,e) && (damaging || e.Kind=="散射落空" || e.Kind=="指挥能力"))
+                {
+                    var direction=actor==null?Vector2.right:MapPoint(e.Cell,map)-UnitPoint(actor,map);
+                    var selectedAction=actor!=null && damaging?CrownAnimationRules.Action(component,e,actor).ActionSettings:null;
+                    string effect=e.Kind=="散射落空"?art.Smash:e.Kind=="治疗" || e.Kind=="指挥能力"?art.Spell:
+                        selectedAction!=null && selectedAction.ProjectileKey==art.Arrow?art.Arrow:art.Impact(actor);
+                    var tint=e.Kind=="治疗"?new Color(.5f,1,.75f):(e.ShieldLoss+e.TemporaryShieldLoss)>0?new Color(.45f,.8f,1):Color.white;
+                    float effectSpan=e.Kind=="散射"?CrownPresentation.FeedbackSeconds:Mathf.Max(.001f,CrownPresentation.Duration(component,e,simple)-impact);
+                    float effectTime=Mathf.Clamp01((seconds-impact)/effectSpan);
+                    UnitDrawing(animatedTarget).Impact(Sprite(effect),effectTime,Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg,tint);
+                }
+                    }
+        private void DrawProjectile(CrownSpriteVisual image,CrownProjectileFlight flight,float seconds,CrownMapDefinition map)
+        {
+            if(!flight.Visible)return;
+            string key=CrownProjectileSystem.SpriteKey(flight,seconds);animationImages.Bind(image,Sprite(key));
+            image.preserveAspect=true;
+            if(image.sprite==null)throw new System.InvalidOperationException("Missing projectile sprite: "+key);
+            image.enabled=true;image.rectTransform.sizeDelta=Vector2.one*flight.Size;
+            if(flight.Beam)
+            {
+                var delta=(flight.Position-flight.Start)*48;
+                image.preserveAspect=false;
+                image.rectTransform.sizeDelta=new Vector2(Mathf.Max(1,delta.magnitude),flight.Size);
+                image.rectTransform.anchoredPosition=MapPoint(new CrownCell(0,0),map)+(flight.Start+flight.Position)*24;
+                image.rectTransform.localScale=Vector3.one;
+                image.rectTransform.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg);
+                float fade=flight.Arrived&&flight.BeamHoldSeconds>0?
+                    1-Mathf.Clamp01((seconds-flight.ReleaseTime-flight.FlightSeconds)/flight.BeamHoldSeconds):1;
+                image.color=new Color(1,1,1,fade*Mathf.Lerp(.3f,1,CrownPreferences.Current.Flash));
+                return;
+            }
+            image.rectTransform.anchoredPosition=MapPoint(new CrownCell(0,0),map)+flight.Position*48;
+            image.rectTransform.localScale=new Vector3(flight.MirrorSprite?-1:1,1,1);
+            image.rectTransform.localRotation=Quaternion.Euler(0,0,flight.RotationAt(seconds));
+            image.color=new Color(1,1,1,Mathf.Lerp(.3f,1,CrownPreferences.Current.Flash));
+        }
+        private static Vector2 UnitPoint(CrownUnitState unit,CrownMapDefinition map)
+        {var center=CrownBoardRules.Footprint(unit).Center;return MapPoint(unit.Cell,map)+new Vector2((center.x-unit.Cell.X)*48,(unit.Cell.Y-center.y)*48);}
+        private static Vector2 MapPoint(CrownCell cell,CrownMapDefinition map)=>new Vector2((cell.X-(map.Width-1)*.5f)*48,((map.Height-1)*.5f-cell.Y)*48);
+        private void ApplyActionPose(CrownUnitController tile,CrownUnitState actor,CrownBattleEvent e,float seconds)
+        {
+            var sample=CrownPresentation.SampleActionPose(component,e,actor,seconds);
+            var target=component.VisualUnits.Find(u=>u.Id==sample.Event.Target);
+            int identity=sample.Recovery?int.MaxValue:sample.Event.StrikeIndex;
+            if(!sample.Recovery && (actionPoseStrike!=identity || actionSoundFrame<0))
+            {
+                RunAnimationEvents(sample.Clip,sample.Frame-1,sample.Frame,false,actor,target,sample.Event);
+                actionPoseStrike=identity;actionSoundFrame=sample.Frame;
+            }
+            var frame=sample.Clip.Frames[sample.Frame];
+            tile.Pose(Sprite(frame.SpriteKey),frame,CrownPresentation.FacesLeft(component,actor.Id));
+            tile.Present(sample.Style,sample.Seconds,actor,target);
+            DrawActorOverlay(tile,sample.Style,sample.Seconds,actor,target,sample.Event);
+        }
+        private void DrawActorOverlay(CrownUnitController tile,CrownAnimationPresentationStyle style,float seconds,
+            CrownUnitState actor,CrownUnitState target,CrownBattleEvent e)
+        {
+            var overlay=style.Overlay;
+            if(!overlay.Sample(seconds,out float localTime)){tile.ClearAnimationEffect();return;}
+            var effect=overlay.Animation;int frame=effect.FrameAt(localTime);
+            tile.AnimationEffect(Sprite(effect.Frames[frame].SpriteKey),effect,localTime,overlay.Opacity);
+            RunAnimationEvents(effect,overlaySoundFrame,frame,false,actor,target,e);overlaySoundFrame=frame;
+        }
+        private void RunAnimationEvents(CrownAnimationData clip,int previous,int current,bool loop,CrownUnitState actor,CrownUnitState interaction,CrownBattleEvent? combatEvent=null)
+        {
+            if(component.PresentationBlocked)return;
+            foreach(var entry in clip.Events)
+                if(CrownAnimationEvents.Crossed(entry.Frame,previous,current,clip.Frames.Length,loop))
+                    CrownAnimationEvents.Trigger(clip,entry,actor,interaction,combatEvent,this);
+        }
+        public void PlayAnimationAudio(string key,float volume)
+        {
+            for(int i=reactionSounds.Count-1;i>=0;i--)if(!AudioApi.IsPlaying(reactionSounds[i]))reactionSounds.RemoveAt(i);
+            var handle=CrownAudio.PlayAnimationSound(key,volume);
+            if(handle.IsValid)reactionSounds.Add(handle);
+        }
+        private void ShowUpgradeOverlay(CrownSpriteVisual image,CrownAnimationData clip,float seconds,bool loop,Vector2 position,float alpha)
+        {
+            int index=loop?clip.PlaybackSequence.LoopFrameAt(seconds/clip.Duration)%clip.Frames.Length:clip.FrameAt(seconds);
+            var frame=clip.Frames[index];var sprite=Sprite(frame.SpriteKey);var texture=sprite?.texture;
+            animationImages.Bind(image,sprite);image.enabled=texture!=null;image.uvRect=frame.SourceUv;
+            image.rectTransform.anchoredPosition=position+frame.Offset*clip.EffectSize;image.rectTransform.sizeDelta=Vector2.one*(clip.EffectSize*frame.Scale);
+            image.color=new Color(1,1,1,alpha);
+        }
+        private void PanToEvent(Vector2 center)
+        {
+            if(component.PresentationBlocked)return;
+            if(focusedRevision!=component.PresentationRevision || focusedEvent!=component.PresentationIndex)
+            {
+                focusedRevision=component.PresentationRevision;focusedEvent=component.PresentationIndex;
+                focusStartTime=component.PresentationTime;focusStart=spriteViewport.Pan;focusEnd=-center*spriteViewport.Zoom;
+            }
+            float phase=Mathf.Clamp01((component.PresentationTime-focusStartTime)/Mathf.Max(.001f,m_View.CameraPanDuration));
+            spriteViewport.Pan=Vector2.LerpUnclamped(focusStart,focusEnd,m_View.CameraPanCurve.Evaluate(phase));
+        }
+        // Called after the framework InputSystem, so all consumers see this frame's hotkeys.
+        public void HandleInput(float deltaTime)
+        {
+            if(EcsApi.GetSingletonRawComponent<CrownFrontEndComponent>()?.UiInputConsumedFrame==Time.frameCount)return;
+            var s=component?.State;if(s==null)return;
+            if(IsEditingText())return;
+            if(component.UiBlockers>0 || component.TurnBannerPending){NavigateMapFromKeyboard(deltaTime);return;}
+            bool cancel=CrownPreferences.Pressed(CrownHotkey.Cancel);
+            if(s.Phase==CrownPhase.Presenting && !CanAct()){if(cancel && CrownPresentation.Skip(component))StopConstructionAudio();NavigateMapFromKeyboard(deltaTime);return;}
+            if(cancel)
+            {
+                if(CancelHeroMenu())return;
+                if(m_View.VillageActions.gameObject.activeSelf){CloseVillageActions();return;}
+                if(selectedSkill!=null){selectedSkill=null;hovered=null;Refresh();return;}
+                var selectedUnit=s.Units.Find(u=>u.Id==selected);
+                if(pending.HasValue || hovered.HasValue || selectedUnit!=null && !destination.Equals(selectedUnit.Cell)){Cancel();return;}
+                if(selected>=0){ClearSelection();Refresh();return;}
+                UiApi.GetUiController<CrownPauseController>().Show();return;
+            }
+            if(pending.HasValue)return;
+            if(CrownPreferences.Pressed(CrownHotkey.EndTurn))Prepare(CrownActionKind.EndTurn);
+            if(CrownPreferences.Pressed(CrownHotkey.NextUnit))
+            {
+                var available=s.Units.FindAll(u=>u.Owner==s.CurrentPlayer && !u.Acted);available.Sort((a,b)=>a.Id.CompareTo(b.Id));
+                if(available.Count>0 && CrownObserver.CanControl(s))
+                {
+                    int index=available.FindIndex(u=>u.Id==selected),step=Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift)?-1:1;
+                    index=index<0?(step>0?0:available.Count-1):(index+step+available.Count)%available.Count;ClickCell(available[index].Cell);FocusSelection();
+                }
+            }
+            NavigateMapFromKeyboard(deltaTime);
+        }
+        private void NavigateMapFromKeyboard(float deltaTime)
+        {
+            if(!CanNavigate())return;
+            if(CrownPreferences.Pressed(CrownHotkey.Focus))FocusSelection();
+            var p=CrownPreferences.Current;
+            Vector2 direction=new Vector2((CrownPreferences.Held(CrownHotkey.PanLeft)?1:0)-(CrownPreferences.Held(CrownHotkey.PanRight)?1:0),(CrownPreferences.Held(CrownHotkey.PanDown)?1:0)-(CrownPreferences.Held(CrownHotkey.PanUp)?1:0));
+            if(direction!=Vector2.zero){spriteViewport.Pan+=direction*p.PanSpeed*deltaTime;ClampMap();}
+        }
+        private static bool IsEditingText()
+        {
+            var focus=EventSystem.current?.currentSelectedGameObject;
+            return focus!=null && (focus.GetComponent<TMPro.TMP_InputField>()!=null || focus.GetComponent<UnityEngine.UI.InputField>()!=null);
+        }
+        private bool CanNavigate()=>component?.State!=null && !component.MapNavigationBlocked && !pending.HasValue &&
+            (component.State.Phase==CrownPhase.Ready || component.State.Phase==CrownPhase.Presenting || component.State.Phase==CrownPhase.Finished) &&
+            !IsEditingText() && EcsApi.GetSingletonRawComponent<CrownFrontEndComponent>()?.UiInputConsumedFrame!=Time.frameCount;
+        private void DragMap(PointerEventData data)
+        {
+            if(data.button!=PointerEventData.InputButton.Middle)return;
+            int threshold=EventSystem.current==null?5:EventSystem.current.pixelDragThreshold;
+            if((data.position-data.pressPosition).sqrMagnitude<threshold*threshold)return;
+            data.eligibleForClick=false;draggedFrame=Time.frameCount;
+            if(!CanNavigate())return;
+            var viewport=(RectTransform)m_View.MapInput.transform;
+            if(!RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport,data.position,data.pressEventCamera,out var point) ||
+               !RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport,data.position-data.delta,data.pressEventCamera,out var previous))return;
+            spriteViewport.Pan+=point-previous;
+            ClampMap();
+        }
+        private void ScrollMap(PointerEventData data)
+        {
+            if(!CanNavigate() || Mathf.Abs(data.scrollDelta.y)<.01f)return;
+            var viewport=(RectTransform)m_View.MapInput.transform;
+            if(!RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport,data.position,data.enterEventCamera,out var point))return;
+            float before=spriteViewport.Zoom;var origin=spriteViewport.Pan;
+            SetZoom(CrownMapZoom.Scroll(before,data.scrollDelta.y,CrownPreferences.Current.ZoomSpeed));
+            spriteViewport.Pan=CrownMapZoom.AnchorPosition(origin,point,before,spriteViewport.Zoom);
+            ClampMap();
+        }
+        private Rect NavigationRect()
+        {
+            var viewport=m_View.MapViewport;var rect=viewport.rect;
+            var safe=Rect.MinMaxRect(rect.xMin+24,rect.yMin+24,rect.xMax-24,rect.yMax-24);
+            // Prefer one contiguous area; each cut keeps the largest remaining rectangle.
+            ExcludeHud(ref safe,(RectTransform)m_View.UnitPanel.transform);
+            ExcludeHud(ref safe,(RectTransform)m_View.ToolPanel.transform);
+            ExcludeHud(ref safe,(RectTransform)m_View.Tools.transform);
+            ExcludeHud(ref safe,(RectTransform)m_View.ZoomIn.transform);
+            ExcludeHud(ref safe,(RectTransform)m_View.ZoomOut.transform);
+            ExcludeHud(ref safe,(RectTransform)m_View.EndTurn.transform);
+            ExcludeHud(ref safe,m_View.ConfirmationCard);
+            return safe;
+        }
+        private void ExcludeHud(ref Rect safe,RectTransform panel)
+        {
+            if(!panel.gameObject.activeInHierarchy)return;
+            panel.GetWorldCorners(framingCorners);
+            var min=(Vector2)m_View.MapViewport.InverseTransformPoint(framingCorners[0])-Vector2.one*24;
+            var max=(Vector2)m_View.MapViewport.InverseTransformPoint(framingCorners[2])+Vector2.one*24;
+            var obstacle=Rect.MinMaxRect(min.x,min.y,max.x,max.y);if(!safe.Overlaps(obstacle))return;
+            var best=new Rect(safe.center,Vector2.zero);float area=0;
+            KeepLarger(Rect.MinMaxRect(safe.xMin,safe.yMin,Mathf.Min(safe.xMax,min.x),safe.yMax),ref best,ref area);
+            KeepLarger(Rect.MinMaxRect(Mathf.Max(safe.xMin,max.x),safe.yMin,safe.xMax,safe.yMax),ref best,ref area);
+            KeepLarger(Rect.MinMaxRect(safe.xMin,safe.yMin,safe.xMax,Mathf.Min(safe.yMax,min.y)),ref best,ref area);
+            KeepLarger(Rect.MinMaxRect(safe.xMin,Mathf.Max(safe.yMin,max.y),safe.xMax,safe.yMax),ref best,ref area);
+            if(area>0)safe=best;
+        }
+        private static void KeepLarger(Rect candidate,ref Rect best,ref float area)
+        {
+            if(candidate.width<=0 || candidate.height<=0 || candidate.width*candidate.height<=area)return;
+            best=candidate;area=candidate.width*candidate.height;
+        }
+        private void ClampMap()
+        {
+            var position=spriteViewport.Pan;
+            var map=CrownBoardRules.Map(component.State);float scale=spriteViewport.Zoom;
+            var viewport=m_View.MapViewport.rect;
+            var half=(new Vector2(map.Width,map.Height)*24+Vector2.one*8)*scale;
+            float margin=((RectTransform)transform).rect.height*.4f;
+            // Limit exposed space beyond the gold edge; undersized maps stay centered if necessary.
+            float rangeX=Mathf.Max(0,half.x-viewport.width*.5f+margin);
+            float rangeY=Mathf.Max(0,half.y-viewport.height*.5f+margin);
+            position.x=Mathf.Clamp(position.x,viewport.center.x-rangeX,viewport.center.x+rangeX);
+            position.y=Mathf.Clamp(position.y,viewport.center.y-rangeY,viewport.center.y+rangeY);
+            spriteViewport.Pan=position;
+            UpdateMapOutside();
+        }
+        private void UpdateMapOutside()
+        {
+            if(component?.State==null)return;
+            var outside=m_View.MapOutside;var rect=outside.rectTransform;
+            var min=spriteViewport.ViewportToMap(m_View.MapViewport.InverseTransformPoint(rect.TransformPoint(rect.rect.min)));
+            var max=spriteViewport.ViewportToMap(m_View.MapViewport.InverseTransformPoint(rect.TransformPoint(rect.rect.max)));
+            var map=CrownBoardRules.Map(component.State);
+            var edge=new Vector2(map.Width,map.Height)*24+Vector2.one*8;
+            // A 627-unit repeat preserves the authored 1254px texture's previous 2px/unit scale.
+            // UV zero is the lower-left gold edge, independent of viewport position and zoom.
+            outside.uvRect=new Rect((min+edge)/627f,(max-min)/627f);
+        }
+        private void FocusSelection()=>FrameSelection(true);
+        private void FrameSelection(bool zoomIn)
+        {
+            var s=component?.State;var unit=s?.Units.Find(u=>u.Id==selected);if(unit==null){reframeSelection=false;return;}var map=CrownBoardRules.Map(s);
+            if(!CanNavigate())return;
+            reframeSelection=false;
+            if(zoomIn)spriteViewport.Zoom=Mathf.Max(spriteViewport.Zoom,2.4f);
+            Canvas.ForceUpdateCanvases();
+            var center=UnitPoint(unit,map);
+            var min=(Vector2)spriteViewport.MapToViewport(center-Vector2.one*24);
+            var max=(Vector2)spriteViewport.MapToViewport(center+Vector2.one*24);
+            var tile=UnitDrawing(unit.Id);
+            if(tile!=null && tile.HasDrawnUnit)
+            {
+                tile.DrawBounds.GetWorldCorners(framingCorners);
+                for(int i=0;i<4;i++)
+                {
+                    var point=(Vector2)m_View.MapViewport.InverseTransformPoint(spriteViewport.WorldToUi(framingCorners[i]));
+                    min=Vector2.Min(min,point);max=Vector2.Max(max,point);
+                }
+            }
+            var bounds=Rect.MinMaxRect(min.x-8,min.y-8,max.x+8,max.y+8);
+            var viewport=m_View.MapViewport.rect;
+            bool obscured=!viewport.Contains(bounds.min) || !viewport.Contains(bounds.max) ||
+                OverlapsHud(bounds,(RectTransform)m_View.UnitPanel.transform) ||
+                OverlapsHud(bounds,(RectTransform)m_View.ToolPanel.transform) || OverlapsHud(bounds,(RectTransform)m_View.Tools.transform) ||
+                OverlapsHud(bounds,(RectTransform)m_View.ZoomIn.transform) || OverlapsHud(bounds,(RectTransform)m_View.ZoomOut.transform) ||
+                OverlapsHud(bounds,(RectTransform)m_View.EndTurn.transform);
+            if(!zoomIn && !obscured)return;
+            spriteViewport.Pan+=zoomIn?NavigationRect().center-bounds.center:SelectionShift(bounds,map);
+            ClampMap();
+        }
+        private Vector2 SelectionShift(Rect bounds,CrownMapDefinition map)
+        {
+            var viewport=m_View.MapViewport.rect;
+            framingRegions.Clear();
+            framingRegions.Add(Rect.MinMaxRect(viewport.xMin+24,viewport.yMin+24,viewport.xMax-24,viewport.yMax-24));
+            CutFramingRegion((RectTransform)m_View.UnitPanel.transform);
+            CutFramingRegion((RectTransform)m_View.ToolPanel.transform);
+            CutFramingRegion((RectTransform)m_View.Tools.transform);
+            CutFramingRegion((RectTransform)m_View.ZoomIn.transform);
+            CutFramingRegion((RectTransform)m_View.ZoomOut.transform);
+            CutFramingRegion((RectTransform)m_View.EndTurn.transform);
+            CutFramingRegion(m_View.ConfirmationCard);
+            var best=NavigationRect().center-bounds.center;float cost=float.PositiveInfinity;
+            var half=new Vector2(map.Width,map.Height)*(24*spriteViewport.Zoom);
+            foreach(var region in framingRegions)
+            {
+                if(region.width<bounds.width || region.height<bounds.height)continue;
+                var shift=new Vector2(Mathf.Clamp(0,region.xMin-bounds.xMin,region.xMax-bounds.xMax),
+                    Mathf.Clamp(0,region.yMin-bounds.yMin,region.yMax-bounds.yMax));
+                // If this same clear region permits full map coverage, remove
+                // existing edge slack as well as avoiding new off-map space.
+                var origin=spriteViewport.Pan;
+                float coveredMin=Mathf.Max(region.xMin-bounds.xMin,viewport.xMax-half.x-origin.x);
+                float coveredMax=Mathf.Min(region.xMax-bounds.xMax,viewport.xMin+half.x-origin.x);
+                if(coveredMin<=coveredMax)shift.x=Mathf.Clamp(0,coveredMin,coveredMax);
+                coveredMin=Mathf.Max(region.yMin-bounds.yMin,viewport.yMax-half.y-origin.y);
+                coveredMax=Mathf.Min(region.yMax-bounds.yMax,viewport.yMin+half.y-origin.y);
+                if(coveredMin<=coveredMax)shift.y=Mathf.Clamp(0,coveredMin,coveredMax);
+                var position=spriteViewport.Pan+shift;
+                float blankX=Mathf.Max(0,position.x-half.x-viewport.xMin)+Mathf.Max(0,viewport.xMax-position.x-half.x);
+                float blankY=Mathf.Max(0,position.y-half.y-viewport.yMin)+Mathf.Max(0,viewport.yMax-position.y-half.y);
+                float candidate=shift.sqrMagnitude+4*(blankX*blankX+blankY*blankY);
+                if(candidate<cost){cost=candidate;best=shift;}
+            }
+            return best;
+        }
+        private void CutFramingRegion(RectTransform panel)
+        {
+            if(!panel.gameObject.activeInHierarchy)return;
+            panel.GetWorldCorners(framingCorners);
+            var min=(Vector2)m_View.MapViewport.InverseTransformPoint(framingCorners[0])-Vector2.one*12;
+            var max=(Vector2)m_View.MapViewport.InverseTransformPoint(framingCorners[2])+Vector2.one*12;
+            var obstacle=Rect.MinMaxRect(min.x,min.y,max.x,max.y);framingScratch.Clear();
+            foreach(var region in framingRegions)
+            {
+                if(!region.Overlaps(obstacle)){AddFramingRegion(region);continue;}
+                float left=Mathf.Max(region.xMin,min.x),right=Mathf.Min(region.xMax,max.x);
+                float bottom=Mathf.Max(region.yMin,min.y),top=Mathf.Min(region.yMax,max.y);
+                AddFramingRegion(Rect.MinMaxRect(region.xMin,region.yMin,region.xMax,bottom));
+                AddFramingRegion(Rect.MinMaxRect(region.xMin,top,region.xMax,region.yMax));
+                // Keep overlapping maximal spaces: disjoint strips can make a
+                // clear area appear too short after cutting a small corner HUD.
+                AddFramingRegion(Rect.MinMaxRect(region.xMin,region.yMin,left,region.yMax));
+                AddFramingRegion(Rect.MinMaxRect(right,region.yMin,region.xMax,region.yMax));
+            }
+            var swap=framingRegions;framingRegions=framingScratch;framingScratch=swap;
+        }
+        private void AddFramingRegion(Rect region)
+        {
+            if(region.width<=0 || region.height<=0)return;
+            for(int i=framingScratch.Count-1;i>=0;i--)
+            {
+                var other=framingScratch[i];
+                if(other.xMin<=region.xMin && other.yMin<=region.yMin && other.xMax>=region.xMax && other.yMax>=region.yMax)return;
+                if(region.xMin<=other.xMin && region.yMin<=other.yMin && region.xMax>=other.xMax && region.yMax>=other.yMax)framingScratch.RemoveAt(i);
+            }
+            framingScratch.Add(region);
+        }
+        private bool OverlapsHud(Rect bounds,RectTransform panel)
+        {
+            if(!panel.gameObject.activeInHierarchy)return false;
+            panel.GetWorldCorners(framingCorners);
+            var min=(Vector2)m_View.MapViewport.InverseTransformPoint(framingCorners[0]);
+            var max=(Vector2)m_View.MapViewport.InverseTransformPoint(framingCorners[2]);
+            return bounds.Overlaps(Rect.MinMaxRect(min.x,min.y,max.x,max.y));
+        }
+        public void ShowFinalMap(RectTransform viewport)
+        {
+            if(viewport==null || component?.State?.Phase!=CrownPhase.Finished)return;
+            RestoreFinalMap();finalMapBorrowed=true;finalMapPosition=spriteViewport.Pan;finalMapZoom=spriteViewport.Zoom;
+            var map=CrownBoardRules.Map(component.State);spriteViewport.UseViewport(viewport);
+            spriteViewport.Pan=Vector2.zero;spriteViewport.Zoom=Mathf.Min(viewport.rect.width/((map.Width+2)*48),viewport.rect.height/((map.Height+2)*48));
+        }
+        public void RestoreFinalMap()
+        {
+            if(!finalMapBorrowed)return;finalMapBorrowed=false;
+            spriteViewport.UseViewport(m_View.MapViewport);spriteViewport.Pan=finalMapPosition;spriteViewport.Zoom=finalMapZoom;
+        }
+        protected override void OnUiHide(){unitChanged.RebindTarget(null);CloseUnitBonusPages();resourceChanged.RebindTarget(null);resourceObserverChanged.RebindTarget(null);resourceArmy=null;CloseHeroMenu();ResetInteraction();BindProjectileEvents(null);focusedRevision=focusedEvent=-1;ResetAllReactions();StopConstructionAudio();CloseVillageActions();RestoreFinalMap();}
+        private void BuildBoard()
+        {
+            ClearUnitForeground();actualUnits.Clear();heroDrawings.Clear();
+            ReleaseDrawingMap();staticDepthDirty=true;
+            m_View.SettlementOverlay.SetAsLastSibling();
+            spriteViewport.SetSettlementOverlayVisible(CrownBoardRules.Map(component.State).Buildings.Count>0);
+            m_View.Villages.ClearItems();m_View.Tiles.ClearItems();m_View.Units.ClearItems();m_View.CellHints.ClearItems();unitDrawings.Clear();drawnUnits.Clear();villageDrawings.Clear();var map=CrownBoardRules.Map(component.State);
+            component.Terrain.Bind(terrainSurface);
+            m_View.MapBorder.rectTransform.sizeDelta=new Vector2(map.Width*48+16,map.Height*48+16);
+            m_View.MapGrid.rectTransform.sizeDelta=new Vector2(map.Width*48,map.Height*48);
+            m_View.MapGrid.uvRect=new Rect(0,0,map.Width,map.Height);
+            var size=new Vector2(map.Width*48,map.Height*48);
+            m_View.MapTerrain.rectTransform.sizeDelta=size;m_View.MapFog.rectTransform.sizeDelta=size;
+            m_View.GroundEffects.sizeDelta=size;
+            if(component.Terrain.HasAuthoredDecoration)
+            {
+                for(int y=0;y<map.Height;y++)for(int x=0;x<map.Width;x++)
+                {
+                    var cell=new CrownCell(x,y);var terrain=component.Terrain.At(cell);
+                    var tile=m_View.Tiles.AddItem<CrownTileController>();
+                    tile.Bind(MapPoint(cell,map),Sprite(terrain.SpriteKey),terrain.QuarterTurns,terrainSurface);
+                }
+            }
+            m_View.MapTerrain.enabled=!component.Terrain.HasAuthoredDecoration;
+            var catalog=DataApi.GetData<CrownMapCatalogData>();
+            for(int index=0;index<map.Buildings.Count;index++)
+            {
+                var building=map.Buildings[index];
+                if(string.IsNullOrEmpty(building.TemplateId))continue;
+                catalog.ValidateTemplateInstance(building);var template=building.Headquarters?catalog.HeadquartersTemplate(component.State.Armies[Mathf.Max(0,CrownBoardRules.Building(component.State,building.Id).Owner)].Info.Faction,building.Tier):catalog.Template(building.TemplateId);
+                var village=m_View.Villages.AddItem<CrownVillageController>();
+                village.Bind(template,ResourceApi.LoadSprite(CrownHeadquartersCsvData.ModelSprite(template)),MapPoint(building.Anchor,map),m_View.UnitLayer);
+                village.AdaptRoad(template,terrainSurface,building.Anchor,map);
+                var centroid=building.Centroid;
+                village.PlaceFlag(new Vector2((centroid.x-(map.Width-1)*.5f)*48,((map.Height-1)*.5f-centroid.y)*48),m_View.SettlementOverlay);
+                villageDrawings.Add(new VillageDrawing{Controller=village,BuildingIndex=index,SortCell=CrownVillageDrawRules.SortAnchor(building),TemplateId=template.Id});
+            }
+            spriteViewport.Zoom=2.4f;
+            BuildSettlementParts(map);
+            EnsureDrawingMap();
+            FocusObserverHeadquarters();
+        }
+        private void FocusObserverHeadquarters()
+        {
+            var state=component.State;var map=CrownBoardRules.Map(state);
+            cameraObserver=CrownObserver.Player(state);
+            var headquarters=map.Buildings.Find(b=>b.Headquarters && CrownBoardRules.Building(state,b.Id).Owner==cameraObserver);
+            spriteViewport.Pan=headquarters==null?Vector2.zero:-MapPoint(headquarters.Anchor,map)*spriteViewport.Zoom;
+            ClampMap();
+        }
+        private void CloseVillageActions(){HideConstructionInfo();villageActionId=null;m_View.VillageActions.gameObject.SetActive(false);m_View.ConstructionOptions.ModifyCount<CrownConstructionCardController>(0);}
+        private void OpenVillageProduction()
+        {
+            string id=villageActionId;var s=component?.State;
+            if(id==null || !CanAct())return;
+            var map=CrownBoardRules.Map(s);int index=map.Buildings.FindIndex(b=>b.Id==id);
+            if(index<0)return;
+            if(!CrownEconomyRules.RecruitmentEnabled(map.Buildings[index]))return;
+            CrownBuildingController.DescribeBuilding(s,index,CrownObserver.Player(s),out bool manageable);
+            if(!manageable)return;
+            CloseVillageActions();
+            UiApi.GetUiController<CrownProductionController>().OpenBuilding(id);
+        }
+        public void ShowVillageActions(string id)
+        {
+            var s=component.State;var map=CrownBoardRules.Map(s);int index=map.Buildings.FindIndex(b=>b.Id==id);
+            if(index<0 || !CanAct())return;
+            HideConstructionInfo();villageActionId=id;villageActionFrame=Time.frameCount;
+            RefreshVillageOptions(index);m_View.ConstructionScroll.StopMovement();m_View.ConstructionScroll.verticalNormalizedPosition=1;
+            var root=(RectTransform)transform;var popup=m_View.VillageActions;
+            var canvas=m_View.GetComponentInParent<Canvas>();
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(root,Input.mousePosition,canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera,out var point);
+            popup.localScale=Vector3.one*Mathf.Max(.1f,Mathf.Min(1,(root.rect.width-24)/360,(root.rect.height-100)/popup.sizeDelta.y));
+            var half=popup.rect.size*.5f*popup.localScale.x;var bounds=root.rect;
+            float x=point.x+18+half.x;if(x+half.x>bounds.xMax-12)x=point.x-18-half.x;
+            popup.anchoredPosition=new Vector2(Mathf.Clamp(x,bounds.xMin+half.x+12,bounds.xMax-half.x-12),Mathf.Clamp(point.y-half.y,bounds.yMin+half.y+12,bounds.yMax-half.y-12));
+            popup.SetAsLastSibling();popup.gameObject.SetActive(true);
+        }
+        private void ApplyInfoPortrait(string unitId)
+        {
+            var image=m_View.Portrait;var rect=image.rectTransform;
+            var size=((RectTransform)rect.parent).rect.size;
+            var layout=BbxCommon.DataApi.GetData<CrownPresentationData>()?.Find(unitId);
+            var crop=image.sprite!=null && image.sprite.name==layout?.PreviewSpriteKey?default:layout?.InfoPortrait??default;
+            rect.anchoredPosition=Vector2.zero;rect.sizeDelta=size;image.preserveAspect=true;
+            if(image.sprite==null || crop.width<=0 || crop.height<=0)return;
+            crop=Rect.MinMaxRect(Mathf.Clamp01(crop.xMin),Mathf.Clamp01(crop.yMin),Mathf.Clamp01(crop.xMax),Mathf.Clamp01(crop.yMax));
+            if(crop.width<=0 || crop.height<=0)return;
+            var source=image.sprite.rect.size;
+            float scale=Mathf.Max(size.x/(source.x*crop.width),size.y/(source.y*crop.height));
+            rect.sizeDelta=source*scale;
+            rect.anchoredPosition=Vector2.Scale(Vector2.one*.5f-crop.center,rect.sizeDelta);
+            image.preserveAspect=false;
+        }
+        private Sprite Sprite(string key)
+        {
+            if(string.IsNullOrEmpty(key))return null;
+            if(ResourceApi.IsAnimationSprite(key))return ResourceApi.TryGetPreparedAnimationSprite(key,out var sprite)?sprite:null;
+            return ResourceApi.LoadSprite(key);
+        }
+        public void ClickCell(CrownCell cell)
+        {
+            var s=component?.State;if(s==null || component.UiBlockers>0 || pending.HasValue || Time.frameCount<=draggedFrame+1)return;
+            ClearSelection();inspected=cell;pointerSuppressed=false;
+            var target=CrownBoardRules.UnitAt(s,cell);if(target!=null && !CrownBoardRules.UnitVisible(s,CrownObserver.Player(s),target))target=null;
+            var building=CrownBoardRules.BuildingAt(s,cell);
+            if(target!=null)
+            {
+                selected=target.Id;selectedUnits.Add(target.Id);destination=target.Cell;CrownAudio.Play("Select");
+                reachable=target.Owner==s.CurrentPlayer && CanAct() && !target.Acted && !component.UnitQueued(target.Id)?CrownBoardRules.Reachable(s,target,out _):new Dictionary<CrownCell,int>();
+            }
+            else{destination=cell;SelectedBuilding=building?.Id;}
+            Refresh();if(target==null && building!=null)ShowVillageActions(building.Id);
+        }
+        private void TraceInput(string operation,CrownCell cell)
+        {
+            var state=component?.State;if(state==null)return;
+            var unit=state.Units.Find(u=>u.Id==selected);
+            Debug.Log("[CrownFlow] "+operation+" revision="+state.Revision+" player="+state.CurrentPlayer+" selected="+selected+" cell="+cell+" destination="+destination+" queued="+component.Commands.Count+" acted="+(unit!=null && unit.Acted));
+        }
+        private void UpdatePointerPreview()
+        {
+            bool navigate=CanNavigate(),pressed=Input.GetMouseButton(0) || Input.GetMouseButton(1) || Input.GetMouseButton(2);
+            bool scrolling=Input.mouseScrollDelta!=Vector2.zero;
+            var pointer=Input.mousePosition;var matrix=m_View.MapViewport.localToWorldMatrix*Matrix4x4.TRS(spriteViewport.Pan,Quaternion.identity,Vector3.one*spriteViewport.Zoom);
+            if(!pointerPreviewDirty && !pointerHoverDelay.IsWaiting && !scrolling && pointerPreviewPosition==pointer && pointerPreviewMatrix==matrix && pointerPreviewNavigate==navigate && pointerPreviewPressed==pressed && pointerPreviewWidth==Screen.width && pointerPreviewHeight==Screen.height)return;
+            bool boardMoved=pointerPreviewMatrix!=matrix;
+            pointerPreviewDirty=false;pointerPreviewPosition=pointer;pointerPreviewMatrix=matrix;pointerPreviewNavigate=navigate;pointerPreviewPressed=pressed;pointerPreviewWidth=Screen.width;pointerPreviewHeight=Screen.height;
+            // Map motion must not create a new hover target beneath a stationary pointer.
+            if(boardMoved || scrolling){ClearHover();pointerSuppressed=true;return;}
+            if(!navigate || EventSystem.current==null || pressed)
+            {ClearHover();return;}
+            if(Input.GetAxisRaw("Mouse X")!=0 || Input.GetAxisRaw("Mouse Y")!=0)pointerSuppressed=false;
+            if(pointerSuppressed)return;
+            pointerData??=new PointerEventData(EventSystem.current);pointerData.position=Input.mousePosition;
+            pointerHits.Clear();EventSystem.current.RaycastAll(pointerData,pointerHits);
+            if(pointerHits.Count==0 || !pointerHits[0].gameObject.transform.IsChildOf(m_View.MapViewport))
+            {ClearHover();pointerSuppressed=true;return;}
+            if(!spriteViewport.ScreenToMap(Input.mousePosition,InputCamera,out var point))
+            {ClearHover();return;}
+            var map=CrownBoardRules.Map(component.State);
+            var cell=new CrownCell(Mathf.FloorToInt(point.x/48+map.Width*.5f),Mathf.FloorToInt(map.Height*.5f-point.y/48));
+            if(!map.InBounds(cell)){ClearHover();return;}
+            HoverCell(cell);
+        }
+        private void ClearHover()
+        {
+            pointerHoverDelay.Reset();
+            bool areaInspected=infoCell.HasValue && component?.State!=null && CrownDelayedAreaRules.At(component.State,infoCell.Value)!=null;
+            infoCell=null;m_View.CellInfo.gameObject.SetActive(false);RefreshUnitForeground();
+            if(!hovered.HasValue){if(areaInspected)Refresh();return;}
+            var previous=hovered.Value;hovered=null;hoverTarget=-1;
+            var unit=component?.State.Units.Find(u=>u.Id==selected);if(unit!=null)destination=unit.Cell;
+            Refresh();TraceInput("hover-clear",previous);
+        }
+        public void HoverCell(CrownCell cell)
+        {
+            if(!CanNavigate() || !CrownBoardRules.Map(component.State).InBounds(cell))return;
+            if(!pointerHoverDelay.IsTarget(cell))ClearHover();
+            bool showInfo=pointerHoverDelay.IsReady(cell,Time.unscaledTimeAsDouble);
+            if(showInfo && (!infoCell.HasValue || !infoCell.Value.Equals(cell))){bool areaChanged=CrownDelayedAreaRules.At(component.State,cell)!=null || infoCell.HasValue && CrownDelayedAreaRules.At(component.State,infoCell.Value)!=null;infoCell=cell;RefreshCellInfo();RefreshUnitForeground();if(areaChanged)Refresh();}
+            if(!CanAct() || pending.HasValue || hovered.HasValue && hovered.Value.Equals(cell))return;
+            var s=component.State;var unit=s.Units.Find(u=>u.Id==selected);
+            if(unit==null || unit.Owner!=s.CurrentPlayer || unit.Acted && selectedSkill==null && selectedUnits.Count<2 || !CrownBoardRules.Map(s).InBounds(cell))return;
+            hovered=cell;hoverTarget=-1;destination=unit.Cell;
+            if(selectedSkill!=null || selectedUnits.Count>1){Refresh();return;}
+            var target=CrownBoardRules.UnitAt(s,cell);
+            if(target!=null && !CrownBoardRules.UnitVisible(s,unit.Owner,target))target=null;
+                if(target!=null && CrownTeamRules.SameTeam(s,target.Owner,unit.Owner) && CrownBoardRules.AttackPosition(s,unit,target,out var healOrigin,null,healing:true))
+                {destination=healOrigin;hoverTarget=target.Id;}
+                else if(target!=null && CrownTeamRules.IsEnemy(s,target.Owner,unit.Owner) && CrownBoardRules.AttackPosition(s,unit,target,out var origin,null))
+                {destination=origin;hoverTarget=target.Id;}
+            Refresh();TraceInput("hover",cell);
+        }
+        private void RefreshCellInfo()
+        {
+            var s=component?.State;
+            bool show=infoCell.HasValue && s!=null && component.UiBlockers==0 && (s.Phase==CrownPhase.Ready || s.Phase==CrownPhase.Finished);
+            m_View.CellInfo.gameObject.SetActive(show);if(!show)return;
+            var cell=infoCell.Value;var map=CrownBoardRules.Map(s);int observer=CrownObserver.Player(s);
+            string text=CrownUiText.Terrain(CrownNavigationCache.For(s).MapInfo.Cells[cell.Y*map.Width+cell.X].Terrain)+" · ("+cell+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0560")+CrownBoardRules.TerrainArmor(s,cell);
+            var building=CrownBoardRules.BuildingAt(s,cell);
+            if(building!=null)
+            {
+                int owner=s.Intel[observer].BuildingOwners[map.Buildings.IndexOf(building)];
+                text+="\n"+BbxCommon.LocApi.GetLocText(building.Name)+" · "+(owner==-2?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0561"):owner<0?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0352"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0024")+(owner+1));
+            }
+            var unit=CrownBoardRules.UnitAt(s,cell);
+            if(unit!=null && CrownBoardRules.UnitVisible(s,observer,unit))text+="\n"+CrownBoardRules.UnitData(unit).DisplayName+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0562")+unit.Hp;
+            var area=CrownDelayedAreaRules.At(s,cell);
+            if(area!=null && CrownBoardRules.CellVisible(s,observer,cell))text+="\n"+LocApi.GetLocText("CROWN_AREA_NAME")+"\n"+CrownDelayedAreaRules.Summary(s,area);
+            m_View.CellInfoText.text=text;
+            float height=Mathf.Max(120,m_View.CellInfoText.GetPreferredValues(text,280,0).y+64);
+            m_View.CellInfo.sizeDelta=new Vector2(344,height);m_View.CellInfoText.rectTransform.sizeDelta=new Vector2(280,height-64);
+            m_View.CellInfo.anchoredPosition=new Vector2(196,-ResourceBarHeight-20-height*.5f);
+        }
+        private void BuildHealingCells(CrownUnitState unit)
+        {
+            healCells.Clear();foreach(var hint in attackHints)if(hint.Value.IsHealing)healCells.Add(hint.Key);
+        }
+        private void BuildAttackCells(CrownUnitState unit)
+        {
+            attackCells.Clear();attackHints.Clear();if(unit==null)return;
+            CrownAttackRules.Grid(component.State,unit,reachable.Keys,attackHints,null);
+            foreach(var hint in attackHints)if(!hint.Value.IsHealing)attackCells.Add(hint.Key);
+        }
+        private bool CanAct()=>component?.State!=null && CrownObserver.CanControl(component.State) && CrownUnitBonusRules.Pending(component.State,component.State.CurrentPlayer)==null && component.UiBlockers==0 && !component.TurnBannerPending && (component.State.Phase==CrownPhase.Ready || component.State.Phase==CrownPhase.Presenting && component.State.PresentationPlayer==component.State.CurrentPlayer && component.State.PhaseAfterPresentation==CrownPhase.Ready) && component.State.Winner==-2;
+        private void Prepare(CrownActionKind kind,int target=-1,CrownCell area=default)
+        {
+            if(!CanAct())return;var s=component.State;var u=s.Units.Find(x=>x.Id==selected);
+            var action=new CrownAction{Kind=kind,AttackId=null,Player=s.CurrentPlayer,Revision=s.Revision,Unit=selected,Target=target,Destination=destination,Building=SelectedBuilding};
+            string text;
+            if(kind==CrownActionKind.EndTurn)
+            {
+                if(s.Phase!=CrownPhase.Ready || component.Commands.Count>0 || component.Movements.Count>0)return;
+                if(!s.Units.Exists(unit=>unit.Owner==s.CurrentPlayer && unit.Hp>0 && !unit.Acted))
+                {component.Commands.Enqueue(action);ClearSelection();Refresh();CrownAudio.Play("Confirm");return;}
+                text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0586");
+            }
+            else
+            {
+                if(u==null || u.Owner!=s.CurrentPlayer || u.Acted || component.UnitQueued(u.Id))return;
+                action.Path=CrownBoardRules.Path(s,u,destination);if(action.Path==null){TraceInput("reject-path",destination);return;}
+                text="";
+                if(kind==CrownActionKind.Attack)
+                {
+                    var t=s.Units.Find(x=>x.Id==target);var preview=CrownCombatRules.Preview(s,u,destination,t,action.Path,null);
+                    if(preview.Error!=null){TraceInput("reject-attack",area);return;}
+                    action.AttackId=CrownAttackRules.Available(s,u,CrownBoardRules.Distance(u,destination,t),requestedId:null,scatter:false).Value.Definition.Id;
+                }
+                if(kind==CrownActionKind.Heal)
+                {
+                    var t=s.Units.Find(x=>x.Id==target);
+                    string healError=CrownActionRules.HealError(s,u,destination,t,null);
+                    if(healError!=null)
+                    {TraceInput("reject-heal",area);return;}
+                    action.AttackId=CrownAttackRules.Available(s,u,CrownBoardRules.Distance(u,destination,t),healing:true,requestedId:null).Value.Definition.Id;
+                }
+                if(kind==CrownActionKind.Scatter)
+                {
+                    string error=CrownCombatRules.ScatterError(s,u,destination,area,null);
+                    if(error!=null){TraceInput("reject-scatter",area);return;}
+                    action.Target=area.Y*CrownBoardRules.Map(s).Width+area.X;
+                    action.AttackId=CrownAttackRules.Available(s,u,CrownBoardRules.Footprint(u,destination).DistanceTo(area),requestedId:null,scatter:true).Value.Definition.Id;
+                }
+            }
+            if(kind==CrownActionKind.Wait || kind==CrownActionKind.Attack || kind==CrownActionKind.Heal || kind==CrownActionKind.Scatter)
+            {
+                component.QueueUnitIntent(action);hovered=null;hoverTarget=-1;reachable.Clear();
+                TraceInput("submit-"+kind,area);Refresh();CrownAudio.Play("Confirm");return;
+            }
+            pending=action;Refresh();ShowConfirmation(text,destination.X<CrownBoardRules.Map(s).Width*.5f?450:-450);
+        }
+        private void ShowConfirmation(string text,float horizontal)
+        {
+            m_View.Confirm.interactable=true;
+            float bodyHeight=Mathf.Clamp(m_View.Preview.GetPreferredValues(text,750,Mathf.Infinity).y+16,110,610);
+            float height=bodyHeight+180;
+            m_View.ConfirmationCard.sizeDelta=new Vector2(860,height);
+            m_View.ConfirmationCard.anchoredPosition=new Vector2(height<400?0:horizontal,0);
+            m_View.Preview.rectTransform.sizeDelta=new Vector2(750,bodyHeight);
+            ((RectTransform)m_View.Confirm.transform).anchoredPosition=new Vector2(170,-height*.5f+60);
+            ((RectTransform)m_View.Cancel.transform).anchoredPosition=new Vector2(-170,-height*.5f+60);
+            m_View.Preview.text=text;m_View.ConfirmPanel.SetActive(true);
+            FrameConfirmation();
+        }
+        private void FrameConfirmation()
+        {
+            if(!pending.HasValue)return;
+            var action=pending.Value;
+            if(action.Kind!=CrownActionKind.Attack && action.Kind!=CrownActionKind.Scatter && action.Kind!=CrownActionKind.Heal && !IsChainPending)return;
+            var state=component.State;var map=CrownBoardRules.Map(state);
+            var unit=state.Units.Find(x=>x.Id==action.Unit);if(unit==null)return;
+            Canvas.ForceUpdateCanvases();
+            var min=new Vector2(float.PositiveInfinity,float.PositiveInfinity);
+            var max=new Vector2(float.NegativeInfinity,float.NegativeInfinity);
+            IncludeConfirmationCell(unit.Cell,ref min,ref max);
+            IncludeConfirmationCell(action.Destination,ref min,ref max);
+            if(IsChainPending)
+            {
+                var skill=DataApi.GetData<CrownSkillCsvData>(action.SkillId);
+                var target=state.Units.Find(x=>x.Id==action.Target);
+                var query=CrownSkillRules.PreviewTargets(state,unit,skill,target,target==null?action.Destination:target.Cell);
+                try
+                {
+                    foreach(var step in query.ChainSteps)
+                        for(int i=0;i<step.Footprint.Width*step.Footprint.Height;i++)
+                            IncludeConfirmationCell(step.Footprint.CellAt(i),ref min,ref max);
+                }
+                finally{query.CollectToPool();}
+            }
+            else if(action.Kind==CrownActionKind.Scatter)
+            {
+                var center=new CrownCell(action.Target%map.Width,action.Target/map.Width);
+                foreach(var cell in CrownCombatRules.ScatterArea(state,center))IncludeConfirmationCell(cell,ref min,ref max);
+            }
+            else
+            {
+                var target=state.Units.Find(x=>x.Id==action.Target);
+                if(target!=null)IncludeConfirmationCell(target.Cell,ref min,ref max);
+            }
+            var bounds=Rect.MinMaxRect(min.x-8,min.y-8,max.x+8,max.y+8);
+            spriteViewport.Pan+=SelectionShift(bounds,map);
+            ClampMap();
+        }
+        private void IncludeConfirmationCell(CrownCell cell,ref Vector2 min,ref Vector2 max)
+        {
+            var map=CrownBoardRules.Map(component.State);if(!map.InBounds(cell))return;
+            var center=MapPoint(cell,map);
+            min=Vector2.Min(min,spriteViewport.MapToViewport(center-Vector2.one*24));
+            max=Vector2.Max(max,spriteViewport.MapToViewport(center+Vector2.one*24));
+            var tile=UnitDrawingAt(cell);if(tile==null || !tile.HasDrawnUnit)return;
+            tile.DrawBounds.GetWorldCorners(framingCorners);
+            for(int i=0;i<4;i++)
+            {
+                var point=(Vector2)m_View.MapViewport.InverseTransformPoint(spriteViewport.WorldToUi(framingCorners[i]));
+                min=Vector2.Min(min,point);max=Vector2.Max(max,point);
+            }
+        }
+        public void Cancel()
+        {
+            m_AreaConfirmationStamp=null;
+            chainConfirmationStamp=null;
+            TraceInput("cancel",hovered??inspected);hovered=null;hoverTarget=-1;pointerSuppressed=true;
+            if(pending.HasValue){pending=null;m_View.ConfirmPanel.SetActive(false);Refresh();return;}
+            m_View.ConfirmPanel.SetActive(false);reachable.Clear();
+            var s=component?.State;var unit=s?.Units.Find(u=>u.Id==selected);
+            if(unit!=null){destination=unit.Cell;if(CanAct() && unit.Owner==s.CurrentPlayer && !unit.Acted)reachable=CrownBoardRules.Reachable(s,unit,out _);}
+            Refresh();
+        }
+        private static CrownBuildingDefinition mapBuilding(CrownBattleState s,string id)=>CrownBoardRules.Map(s).Buildings.Find(b=>b.Id==id);
+        private void Confirm()
+        {
+            if(!pending.HasValue || !CanAct())return;
+            bool area=IsAreaPending;if(area && !ConfirmArea())return;
+            bool chain=IsChainPending;
+            if(chain && !ConfirmChain())return;
+            bool ending=pending.Value.Kind==CrownActionKind.EndTurn;
+            TraceInput("confirm-"+pending.Value.Kind,destination);component.Commands.Enqueue(pending.Value);pending=null;chainConfirmationStamp=null;m_View.ConfirmPanel.SetActive(false);
+            if(chain || area){selectedSkill=null;hovered=null;}
+            if(ending){ClearSelection();Refresh();}
+            CrownAudio.Play("Confirm");
+        }
+        private void ClearSelection()
+        {
+            chainConfirmationStamp=null;
+            selectedUnits.Clear();selectedSkill=null;CrownGroupOrderRules.Clear(orderPlans);combatWanted=false;
+            groupReachable.Clear();groupMoveCells.Clear();
+            selected=-1;SelectedBuilding=null;inspected=default;destination=default;
+            pending=null;hovered=null;hoverTarget=-1;infoCell=null;
+            reachable.Clear();attackCells.Clear();healCells.Clear();reframeSelection=false;pointerSuppressed=true;
+            m_View.ConfirmPanel.SetActive(false);m_View.CellInfo.gameObject.SetActive(false);CloseVillageActions();
+        }
+        private void Submit(CrownActionKind kind)
+        {
+            var s=component?.State;if(s==null || component.Commands.Count>0)return;
+            component.Commands.Enqueue(new CrownAction{Kind=kind,Player=s.CurrentPlayer,Revision=s.Revision});
+        }
+        private void StepZoom(bool increase)
+        {
+            if(!CanNavigate())return;
+            SetZoom(CrownMapZoom.Step(spriteViewport.Zoom,increase));
+        }
+        private void SetZoom(float scale){if(!CanNavigate())return;spriteViewport.Zoom=CrownMapZoom.Clamp(scale);ClampMap();}
+        private static string ResourceDeduction(int value)=>value>0?" <color=#FF5555>-"+value+"</color>":string.Empty;
+        private void BindResourcePlayer(int player)
+        {
+            var s=component?.State;
+            resourceArmy=s!=null && player>=0 && player<s.Armies.Length?s.Armies[player]:null;
+            resourceChanged.RebindTarget(resourceArmy?.Economy.Resources);
+            if(s!=null)foreach(int hero in heroDrawings)UpdateHeroHaloEligibility(hero);
+            RefreshResources();
+        }
+        private void RefreshResources()
+        {
+            var s=component?.State;if(s==null || resourceArmy==null)return;
+            int player=s.ResourceObserver.Value;var resources=resourceArmy.Economy.Resources.Value;
+            var preview=component.ViewedResourceChange.Value;
+            if(preview.Source==null || preview.Player!=player || preview.Revision!=s.Revision || !CrownObserver.CanControl(s) || s.Phase!=CrownPhase.Ready)preview=default;
+            m_View.ResourceValues[0].text=LocApi.GetLocText("CROWN_TEXT_0589",resources.Food)+ResourceDeduction(preview.Food);
+            m_View.ResourceValues[1].text=LocApi.GetLocText("CROWN_TEXT_0590",resources.Gold)+ResourceDeduction(preview.Gold);
+            int food=resources.NetFood;
+            int gold=resources.NetGold;
+            m_View.ResourceFlows[0].text=LocApi.GetLocText("CROWN_RESOURCE_NET",food.ToString("+0;-0;0"));
+            m_View.ResourceFlows[1].text=LocApi.GetLocText("CROWN_RESOURCE_NET",gold.ToString("+0;-0;0"));
+            int used=resources.SupplyUsed,capacity=resources.SupplyCapacity;
+            m_View.ResourceValues[2].text=CrownEconomyRules.SupplyText(used)+" / "+CrownEconomyRules.SupplyText(capacity);
+            m_View.ResourceValues[2].color=used>capacity?new Color(1,.33f,.33f):Color.white;
+            m_View.ResourceFlows[2].text=preview.Supply>0?"<color=#FF5555>+"+CrownEconomyRules.SupplyText(preview.Supply)+"</color>":LocApi.GetLocText("CROWN_SUPPLY");
+        }
+        public void Refresh()
+        {
+            using var profile=refreshMarker.Auto();
+            var s=component?.State;if(s==null)return;var map=CrownBoardRules.Map(s);var mapInfo=CrownNavigationCache.For(s).MapInfo;
+            selectedUnits.RemoveAll(id=>!s.Units.Exists(u=>u.Id==id && u.Hp>0));
+            if(selectedUnits.Count>0 && !selectedUnits.Contains(selected))
+            {selected=selectedUnits[0];selectedSkill=null;}
+            int ownTurn=s.Armies[s.CurrentPlayer].Info.OwnTurn;
+            if(selectionPlayer!=s.CurrentPlayer || selectionTurn!=ownTurn)
+            {ClearSelection();selectionPlayer=s.CurrentPlayer;selectionTurn=ownTurn;}
+            RefreshCellInfo();
+            var catalog=DataApi.GetData<CrownMapCatalogData>();
+            if(revision!=s.Revision){revision=s.Revision;if(!IsChainPending && !IsAreaPending){pending=null;m_View.ConfirmPanel.SetActive(false);}reachable.Clear();groupReachable.Clear();hovered=null;hoverTarget=-1;}
+            bool presenting=s.Phase==CrownPhase.Presenting && component.VisualSnapshot;
+            var shown=presenting && component.VisualKnowledge!=null?component.VisualKnowledge.State:s;
+            int observer=CrownObserver.Player(s);var army=shown.Armies[observer];
+            int headerPlayer=CrownObserver.IsSpectating(s)?observer:shown.CurrentPlayer;
+            for(int i=0;i<m_View.FactionFlags.Length;i++)
+            {
+                m_View.FactionFlags[i].sprite=Sprite(CrownFactionCsvData.Get(shown.Armies[headerPlayer].Info.Faction).HeaderFlagKey);
+                CrownPlayerColors.Apply(m_View.FactionFlags[i],CrownPlayerColors.ForPlayer(shown,headerPlayer));
+            }
+            string active=CrownFactionCsvData.Get(shown.Armies[headerPlayer].Info.Faction).DisplayName;
+            m_View.Resources.text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0588" ,shown.Round,headerPlayer+1,shown.Armies[headerPlayer].Info.Team,active);
+            bool canOrderHeadquarters=CrownObserver.CanControl(s) && s.Phase==CrownPhase.Ready;
+            m_View.Technology.interactable=canOrderHeadquarters && CrownTechnologyRules.HasCatalog(s.Armies[s.CurrentPlayer].Info.Faction);
+            m_View.Headquarters.interactable=canOrderHeadquarters && CrownTechnologyRules.Headquarters(s,s.CurrentPlayer)!=null;
+            RefreshHeroRecruitment();
+
+
+            var previewUnit=s.Units.Find(u=>u.Id==selected);bool previewActive=CanAct() && !pending.HasValue && CrownObserver.CanControl(s) && previewUnit!=null && selectedUnits.Count==1 && selectedSkill==null && previewUnit.Owner==s.CurrentPlayer && !previewUnit.Acted && !component.UnitQueued(previewUnit.Id);
+            if(previewActive){if(reachable.Count==0)reachable=CrownBoardRules.Reachable(s,previewUnit,out _);if(!hovered.HasValue)destination=previewUnit.Cell;}
+            var selectedDrawing=presenting?component.VisualUnits.Find(u=>u.Id==selected):previewUnit;
+            if(selectedDrawing!=null && ((presenting?!component.VisualVisible[observer].Contains(selectedDrawing.Id):!CrownBoardRules.UnitVisible(s,observer,selectedDrawing))))selectedDrawing=null;
+            if(hovered.HasValue && selectedSkill==null)CrownGroupOrderRules.Build(component,selectedUnits,hovered.Value,orderPlans,null);else CrownGroupOrderRules.Clear(orderPlans);
+            var previewPath=previewActive && hovered.HasValue && selectedUnits.Count==1 && selectedSkill==null && orderPlans.Count>0?orderPlans[0].Path:null;
+            if(previewPath!=null)destination=orderPlans[0].Destination;
+            BuildAttackCells(previewActive?previewUnit:null);
+            BuildHealingCells(previewActive?previewUnit:null);
+            BuildGroupPreviewCells();
+            if(threatMode>0 && s.Phase!=CrownPhase.Presenting)CrownThreatRules.Fill(s,observer,threatMode==2,threats);else threats.Clear();
+            m_View.Threat.GetComponentInChildren<TMPro.TextMeshProUGUI>().text=threatMode==0?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0602"):threatMode==1?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0603"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0604");
+            m_View.ThreatLegend.text=threatMode==0?"":BbxCommon.LocApi.GetLocText("CROWN_TEXT_0605");
+            LayoutTools();
+            // Rebuild transient presentation indices from the current knowledge, rather
+            // than scanning every unit, building and visibility list for every cell.
+            int cellCount=map.Width*map.Height;
+            if(cellOccupants==null || cellOccupants.Length!=cellCount)
+            {cellOccupants=new CrownUnitState[cellCount];cellVisibility=new bool[cellCount];}
+            System.Array.Clear(cellOccupants,0,cellCount);
+            System.Array.Clear(cellVisibility,0,cellCount);
+            if(!shown.Fog)System.Array.Fill(cellVisibility,true);
+            else foreach(int visibleCell in shown.Intel[observer].VisibleCells)
+                if((uint)visibleCell<(uint)cellCount)cellVisibility[visibleCell]=true;
+            foreach(var drawn in presenting?component.VisualUnits:s.Units)
+            {
+                if(!presenting && drawn.Hp<=0 || (presenting?!component.VisualVisible[observer].Contains(drawn.Id):!CrownBoardRules.UnitVisible(s,observer,drawn)))continue;
+                var footprint=CrownBoardRules.Footprint(drawn);
+                for(int occupied=0;occupied<footprint.Width*footprint.Height;occupied++){var point=footprint.CellAt(occupied);if(map.InBounds(point)){int index=point.Y*map.Width+point.X;if(cellOccupants[index]==null)cellOccupants[index]=drawn;}}
+            }
+            RefreshUnitDrawings(map,presenting,observer);RefreshFog(map);hintCount=0;
+            for(int i=0;i<cellCount;i++)
+            {
+                var cell=new CrownCell(i%map.Width,i/map.Width);var occupant=cellOccupants[i];
+                int buildingIndex=mapInfo.Cells[i].SettlementIndex;var b=buildingIndex<0?null:map.Buildings[buildingIndex];
+                int owner=b==null?-2:shown.Intel[observer].BuildingOwners[buildingIndex];
+                Color faction=owner>=0?CrownPlayerColors.Color(CrownPlayerColors.ForPlayer(s,owner)):new Color(.75f,.69f,.48f,.7f);
+                if(owner>=0)faction.a=.75f;
+                int edges=0;
+                if(b!=null && b.Id==SelectedBuilding)
+                {
+                    if(!b.Contains(new CrownCell(cell.X-1,cell.Y)))edges|=1;if(!b.Contains(new CrownCell(cell.X+1,cell.Y)))edges|=2;
+                    if(!b.Contains(new CrownCell(cell.X,cell.Y-1)))edges|=4;if(!b.Contains(new CrownCell(cell.X,cell.Y+1)))edges|=8;
+                }
+                bool selectedFootprint=selectedDrawing!=null && CrownBoardRules.Footprint(selectedDrawing).Contains(cell) || selectedUnits.Exists(id=>{var chosen=shown.Units.Find(u=>u.Id==id);return chosen!=null && CrownBoardRules.Footprint(chosen).Contains(cell);});
+                bool blue=groupMoveCells.Contains(cell) || previewActive && reachable.ContainsKey(cell) && CrownBoardRules.Occupant(s,previewUnit,cell,false,true)==null && !cell.Equals(previewUnit.Cell);
+                int targetPreview=healCells.Contains(cell)?7:attackCells.Contains(cell)?1:threats.Contains(cell)?threatMode+2:0;
+                if(previewActive && occupant!=null)
+                {
+                    var d=CrownBoardRules.UnitData(previewUnit);
+                    if(d.Healer && CrownActionRules.HealError(s,previewUnit,destination,occupant,null)==null)targetPreview=2;
+                    else if(CrownTeamRules.IsEnemy(s,occupant.Owner,previewUnit.Owner) && CrownCombatRules.AttackError(s,previewUnit,destination,occupant,null)==null)targetPreview=1;
+                }
+                bool ghost=previewPath!=null && previewPath.Count>0 && cell.Equals(destination);
+                // All possible cells, not the five random impacts resolved after confirmation.
+                if(previewActive && occupant!=null && occupant.Id==hoverTarget)targetPreview=6;
+                if(blue)targetPreview=0;
+                int pathIndex=previewPath==null?-1:previewPath.IndexOf(cell);
+                bool pathStart=previewPath!=null && previewPath.Count>0 && previewUnit.Cell.Equals(cell);
+                var prior=pathIndex<=0?previewUnit?.Cell??cell:previewPath[pathIndex-1];
+                var next=pathStart?previewPath[0]:pathIndex>=0 && pathIndex+1<previewPath.Count?previewPath[pathIndex+1]:cell;
+                if(selectedFootprint && selected>=0 || blue || edges!=0 || targetPreview!=0 || ghost || pathStart || pathIndex>=0)
+                {
+                    if(hintCount>=m_View.CellHints.ItemWrapper.Count)m_View.CellHints.AddItem<CrownCellHintController>();
+                    var cellHint=m_View.CellHints.GetItem<CrownCellHintController>(hintCount++);
+                    cellHint.Bind(MapPoint(cell,map),selectedFootprint && selected>=0,blue,edges,faction);
+                    cellHint.PathGeometry(pathStart || pathIndex>=0,pathStart?Vector2.zero:new Vector2(prior.X-cell.X,cell.Y-prior.Y),new Vector2(next.X-cell.X,cell.Y-next.Y),pathIndex>=0 && pathIndex==previewPath.Count-1);
+                    cellHint.Preview(ghost?Sprite(CrownUnitPortrait.Key(CrownBoardRules.UnitData(previewUnit))):null,targetPreview,ghost?CrownPlayerColors.ForPlayer(s,previewUnit.Owner):0,ghost?previewUnit.UnitId:null,ghost?CrownBoardRules.UnitData(previewUnit).VisualId:null,attackHints.TryGetValue(cell,out var hint)?hint.GridColor:(Color?)null,ghost && (cell.X!=prior.X?cell.X<prior.X:CrownPresentation.FacesLeft(component,previewUnit.Id)));
+                }
+            }
+            RenderGroupAndSkillHints(map);
+            while(m_View.CellHints.ItemWrapper.Count>hintCount)m_View.CellHints.RemoveItem(m_View.CellHints.ItemWrapper.Count-1);
+            for(int drawingIndex=0;drawingIndex<villageDrawings.Count;drawingIndex++)
+            {
+                var village=villageDrawings[drawingIndex];
+                int owner=shown.Intel[observer].BuildingOwners[village.BuildingIndex];
+                var definition=map.Buildings[village.BuildingIndex];
+                if(definition.Headquarters && owner>=0)
+                {
+                    var model=catalog.HeadquartersTemplate(shown.Armies[owner].Info.Faction,shown.Intel[observer].HeadquartersTiers[village.BuildingIndex]);
+                    if(model.Id!=village.TemplateId)
+                    {
+                        component.Terrain.BuildingRoads.SetModel(village.BuildingIndex,model);
+                        village.Controller.Bind(model,ResourceApi.LoadSprite(CrownHeadquartersCsvData.ModelSprite(model)),MapPoint(definition.Anchor,map),m_View.UnitLayer);
+                        village.Controller.AdaptRoad(model,terrainSurface,definition.Anchor,map);village.TemplateId=model.Id;villageDrawings[drawingIndex]=village;
+                    }
+                }
+                var buildingState=shown.Buildings[village.BuildingIndex];
+                string order=buildingState.Owner==observer && buildingState.Order!=CrownOrderKind.None
+                    ?(buildingState.Remaining==0?LocApi.GetLocText("CROWN_TEXT_0607"):" "+buildingState.Remaining+LocApi.GetLocText("CROWN_TEXT_0608")):"";
+                int bottom=definition.Anchor.Y;foreach(var member in definition.Members)bottom=Mathf.Max(bottom,member.Y);
+                village.Controller.ShowOrder(order,MapPoint(definition.Anchor,map)+new Vector2((definition.Centroid.x-definition.Anchor.X)*48,(definition.Anchor.Y-bottom)*48-42),m_View.SettlementOverlay);
+                village.Controller.ShowOwnership(owner>=0?Sprite(CrownFactionCsvData.Get(shown.Armies[owner].Info.Faction).EmblemKey):null,owner>=0?CrownPlayerColors.ForPlayer(shown,owner):0,owner>=0);
+                int capture=shown.Intel[observer].CaptureProgress[village.BuildingIndex],capturer=shown.Intel[observer].CapturePlayers[village.BuildingIndex];
+                int flagPlayer=owner>=0?owner:capturer;
+                string flagKey=flagPlayer>=0&&shown.Armies[flagPlayer].Info.Faction==CrownFaction.Goblin?"Crown_Flag_Goblin":flagPlayer>=0&&shown.Armies[flagPlayer].Info.Faction==CrownFaction.Empire?"Crown_Village_CaptureFlag_Empire":"Crown_Village_CaptureFlag";
+                int prosperity=village.BuildingIndex<shown.Intel[observer].Prosperity.Count?shown.Intel[observer].Prosperity[village.BuildingIndex]:0;
+                bool headquartersCapture=definition.Headquarters && (capturer>=0 && capture>0 || owner>=0 && CrownTeamRules.IsEnemy(shown,owner,observer) &&
+                    shown.Units.Exists(u=>u.Owner==observer && u.Hp>0 && definition.Contains(u.Cell)));
+                village.Controller.ShowCapture(Sprite(flagKey),CrownPlayerColors.ForPlayer(shown,definition.Headquarters?(capturer>=0?capturer:observer):flagPlayer),capture,prosperity,owner>=0,owner!=-2 && (!definition.Headquarters || headquartersCapture),definition.Headquarters);
+                bool busyVisible=owner>=0 && (CrownBoardRules.CellVisible(shown,observer,definition.Anchor) || definition.Members.Exists(cell=>CrownBoardRules.CellVisible(shown,observer,cell)));
+                village.Controller.ShowBusy(shown.Buildings[village.BuildingIndex].Order,busyVisible,definition.Headquarters,shown.Buildings[village.BuildingIndex].RecruitmentUsedThisTurn);
+            }
+            component.Terrain.BuildingRoads.Apply();
+            component.Terrain.Factions.Update(shown,observer);
+            component.Terrain.PrepareSurface(terrainSurface);
+            m_View.MapTerrain.texture=component.Terrain.Surface;
+            bool visualSelection=s.Phase==CrownPhase.Presenting && component.VisualSnapshot;
+            var selectedUnit=visualSelection?component.VisualUnits.Find(u=>u.Id==selected):s.Units.Find(u=>u.Id==selected);
+            bool show=selectedUnit!=null && (visualSelection?component.VisualVisible[observer].Contains(selectedUnit.Id):CrownBoardRules.UnitVisible(s,observer,selectedUnit));
+            m_View.Portrait.enabled=show;
+            m_View.InfoPortraitFrame.gameObject.SetActive(show);
+            m_View.InfoFactionFlag.gameObject.SetActive(show && selectedUnit.Owner>=0);
+            m_View.UnitSummary.SetActive(show);
+            if(!show)
+            {
+                m_View.UnitAttributes.ClearItems();
+                UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor((RectTransform)m_View.UnitTagHover.transform);
+            }
+            m_View.Details.gameObject.SetActive(false);
+            m_View.UnitPanel.SetActive(show);
+            if(show)
+            {
+                var d=CrownBoardRules.UnitData(selectedUnit);m_View.Portrait.sprite=Sprite(CrownUnitPortrait.Key(d));
+                // Keep the unit portrait against terrain rather than a detached sky crop.
+                m_View.InfoPortraitBackdrop.uvRect=(d.Tags&ECrownUnitTag.Siege)!=0?
+                    new Rect(.1f,0,.8f,1):new Rect(.18f,.08f,.3f,.3f);
+                ApplyInfoPortrait(d.VisualId);
+                CrownPlayerColors.Apply(m_View.Portrait,CrownPlayerColors.ForPlayer(s,selectedUnit.Owner));
+                if(selectedUnit.Owner>=0)
+                {
+                    m_View.InfoFactionFlag.sprite=Sprite(CrownFactionCsvData.Get(s.Armies[selectedUnit.Owner].Info.Faction).HeaderFlagKey);
+                    CrownPlayerColors.Apply(m_View.InfoFactionFlag,CrownPlayerColors.ForPlayer(s,selectedUnit.Owner));
+                }
+                string stateStatus="";
+                if(selectedUnit.Channel!=null)stateStatus=" · "+LocApi.GetLocText("CROWN_CHANNEL_PROGRESS",System.Math.Max(0,selectedUnit.Channel.ReadyOwnTurn-s.Armies[selectedUnit.Owner].Info.OwnTurn));
+                else if(selectedUnit.Summon!=null)stateStatus=" · "+LocApi.GetLocText(selectedUnit.Summon.Completed?"CROWN_SUMMON_LIFETIME":"CROWN_CHANNEL_PROGRESS",System.Math.Max(0,(selectedUnit.Summon.Completed?selectedUnit.Summon.ExpiresOwnTurn:selectedUnit.Summon.ReadyOwnTurn)-s.Armies[selectedUnit.Owner].Info.OwnTurn));
+                m_View.UnitTitle.text=d.DisplayName+"\n<size=20>"+CrownTeamRules.RelationLabel(s,observer,selectedUnit.Owner)+stateStatus+"</size>";
+                RefreshUnitAttributes(s,selectedUnit);
+            }
+            var infoText=m_View.Details.rectTransform;
+            float infoHeight=UnitInfoHeight;
+            var infoPanel=(RectTransform)m_View.UnitPanel.transform;
+            infoPanel.sizeDelta=new Vector2(UnitInfoWidth,infoHeight);
+            infoText.sizeDelta=new Vector2(432,264);
+            infoText.anchoredPosition=new Vector2(90,12);
+            float infoScale=1f;
+            infoPanel.anchoredPosition=new Vector2(24+infoPanel.sizeDelta.x*.5f*infoScale,24+infoHeight*.5f*infoScale);
+            
+            m_View.EndLabel.text=s.Phase==CrownPhase.Finished?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0617"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0618");
+            m_View.EndTurn.interactable=s.Phase==CrownPhase.Finished || (CrownObserver.CanControl(s) && s.Phase==CrownPhase.Ready);
+            m_View.EndTurn.gameObject.SetActive(component.State.Phase!=CrownPhase.Presenting);
+            LayoutBottomHud(show,selectedUnit);RefreshSkills(show?selectedUnit:null);
+            // Changed can refresh the board after its regular UI update. Reapply the
+            // current presentation before Canvas renders, including impact and cell boundaries.
+            AnimateBattle();
+            AnimateBreathing(0);
+            // Refresh repaints moving slots with their fallback portrait and may
+            // reassign slots after an arrival. Restore their pose and position now.
+            AnimateConcurrentMovement();
+            RefreshUnitForeground();SortDrawings();
+        }
+        private void LayoutBottomHud(bool show,CrownUnitState selectedUnit)
+        {
+            float scale=1f;
+            var root=(RectTransform)transform;float width=root.rect.width,height=root.rect.height;
+            float availableHeight=Mathf.Max(180,(height-ResourceBarHeight)/scale-120);
+            var info=(RectTransform)m_View.UnitPanel.transform;
+            float availableWidth=(width-64)/scale-360;
+            bool compact=show && (info.rect.width>availableWidth || info.rect.height>availableHeight);
+            if(compact)
+            {
+                float cardWidth=Mathf.Max(240,Mathf.Min(info.rect.width,availableWidth));
+                m_View.InfoPortraitFrame.gameObject.SetActive(false);m_View.Portrait.enabled=false;
+                m_View.UnitSummary.SetActive(false);m_View.Details.gameObject.SetActive(true);
+                if(show)
+                {
+                    var d=CrownBoardRules.UnitData(selectedUnit);
+                    int shieldMaximum=checked(d.Shield+selectedUnit.GrantedShieldCapacity);
+                    string shield=shieldMaximum>0 || selectedUnit.Shield>0?
+                        BbxCommon.LocApi.GetLocText("CROWN_TEXT_0625")+selectedUnit.Shield+" / "+shieldMaximum:"";
+                    m_View.Details.text=d.DisplayName+"\n"+CrownTeamRules.RelationLabel(component.State,CrownObserver.Player(component.State),selectedUnit.Owner)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0624")+selectedUnit.Hp+" / "+d.Hp+shield+
+                        BbxCommon.LocApi.GetLocText("CROWN_TEXT_0626")+CrownBoardRules.MovementTotal(selectedUnit)+" · "+(selectedUnit.Acted?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0611"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0627"));
+                }
+                float textHeight=m_View.Details.GetPreferredValues(m_View.Details.text,cardWidth-96,0).y;
+                info.sizeDelta=new Vector2(cardWidth,textHeight+208);
+                m_View.Details.rectTransform.sizeDelta=new Vector2(cardWidth-96,textHeight);
+                m_View.Details.rectTransform.anchoredPosition=new Vector2(0,50);
+            }
+            info.anchoredPosition=new Vector2(24+info.rect.width*.5f*scale,24+info.rect.height*.5f*scale);
+
+        }
+        private void BindProjectileEvents(CrownBattleComponent source)
+        {
+            if(projectileEventSource==source)return;
+            projectileEventSource=source;
+            presentationCompleting.RebindTarget(source?.PresentationEventCompleting);
+        }
+        private void CompleteProjectileEvent(CrownBattleComponent source,CrownBattleEvent e)
+        {
+            if(source==null || source!=projectileEventSource)return;
+            var prior=activeCombatEffects;
+            if(m_View.CombatEffects!=null)
+                activeCombatEffects=FindCombatEffects(source.CurrentPresentation)??prior;
+            try{CompleteProjectileEvents(source,e,this);}finally{activeCombatEffects=prior;}
+            AdvanceSettlementAudio(source,e,source.PresentationTime,settlementAudio);
+        }
+        private static bool CompleteProjectileEvents(CrownBattleComponent source,CrownBattleEvent e,IFrameAnimationAudioOutput audio)
+        {
+            var state=source.State;
+            if(state==null || source.PresentationBlocked || source.Projectile.Animation==null)return false;
+            int observer=CrownObserver.Player(state);
+            if(e.KnowledgeCaptured && (e.ObserverMask&(1<<observer))==0)return false;
+            var actor=source.VisualUnits.Find(u=>u.Id==e.Actor);var target=source.VisualUnits.Find(u=>u.Id==e.Target);
+            bool actorVisible=actor!=null && source.VisualVisible[observer].Contains(actor.Id);
+            bool targetVisible=target!=null && source.VisualVisible[observer].Contains(target.Id);
+            bool visibleCell=e.KnowledgeCaptured?(e.CellMask&(1<<observer))!=0:CrownBoardRules.CellVisible(state,observer,e.Cell);
+            if(!actorVisible || !(targetVisible || e.Kind=="散射落空" && visibleCell) || DataApi.GetData<CrownPresentationData>()==null)return false;
+            int previous=source.Projectile.AnimationEventFrame;
+            CrownProjectileSystem.RunAnimationEvents(source,e,actor,target,audio);
+            return source.Projectile.AnimationEventFrame>previous;
+        }
+        private void ResetAllReactions()
+        {
+            activeCombatEffects=null;defaultCombatCursor.Clear();
+            if(m_View.CombatEffects!=null)
+                while(m_View.CombatEffects.ItemWrapper.Count>0)RemoveCombatEffects(m_View.CombatEffects.ItemWrapper.Count-1);
+            ResetReaction(true);
+        }
+        private void RemoveCombatEffects(int index)
+        {
+            var view=m_View.CombatEffects.GetItem<CrownCombatEffectsController>(index).Effects;
+            animationImages.Bind(view.Projectile,null);animationImages.Bind(view.MapImpact,null);
+            foreach(var image in view.ScatterProjectiles)animationImages.Bind(image,null);
+            foreach(var image in view.ScatterImpacts)animationImages.Bind(image,null);
+            m_View.CombatEffects.RemoveItem(index);
+        }
+        private void ResetReaction(bool stop=false)
+        {
+            actionPoseStrike=-1;
+            foreach(var drawing in unitDrawings)
+                if(component?.CurrentPresentation==null || component.PresentationEvents.Exists(e=>e.Actor==drawing.Key || e.Target==drawing.Key))
+                {drawing.Value.ClearPoseEcho();drawing.Value.ClearAnimationEffect();}
+            for(int i=reactionSounds.Count-1;i>=0;i--)
+                if(stop || !AudioApi.IsPlaying(reactionSounds[i]))
+                {if(stop)AudioApi.Stop(reactionSounds[i]);reactionSounds.RemoveAt(i);}
+            reactionRevision=reactionEvent=reactionFrame=impactSoundFrame=overlaySoundFrame=-1;
+        }
+        private void StopConstructionAudio()
+        {
+            constructionAudio.Prune(true);
+            settlementAudio.Prune(true);
+        }
+        private void ResetConstructionAudio(bool stop=false)
+        {
+            constructionAudio.Prune(stop);constructionRevision=constructionEvent=-1;
+            headquartersEvents.Reset();smokeEvents.Reset();malletEvents.Reset();fireworksEvents.Reset();
+        }
+        private static void RunConstructionEvents(CrownAnimationData clip,float seconds,bool loop,ConstructionEventCursor cursor,CrownBattleEvent e,IFrameAnimationAudioOutput audio)
+        {
+            if(!ReferenceEquals(cursor.Animation,clip)){cursor.Reset();cursor.Animation=clip;}
+            int frame=loop?clip.PlaybackSequence.LoopFrameAt(seconds/clip.Duration):clip.FrameAt(seconds);
+            // A null output primes a newly reopened view without replaying elapsed cues.
+            if(audio!=null)foreach(var entry in clip.Events)
+                if(CrownAnimationEvents.Crossed(entry.Frame,cursor.Frame,frame,clip.Frames.Length,loop))
+                    CrownAnimationEvents.Trigger(clip,entry,null,null,e,audio);
+            cursor.Frame=frame;
+        }
+        private void UpdateConstructionAudio()
+        {
+            var s=component?.State;
+            if(s==null || s.Phase!=CrownPhase.Presenting || component.PresentationIndex>=component.PresentationEvents.Count)
+            {ResetConstructionAudio();return;}
+            var e=component.PresentationEvents[component.PresentationIndex];int observer=CrownObserver.Player(s);
+            if(e.Kind!="主城升级" && e.Kind!="村庄庆典" || e.KnowledgeCaptured && (e.ObserverMask&(1<<observer))==0)
+            {ResetConstructionAudio();return;}
+            if(constructionRevision!=s.Revision || constructionEvent!=component.PresentationIndex)
+            {
+                ResetConstructionAudio();constructionRevision=s.Revision;constructionEvent=component.PresentationIndex;
+            }
+            // Keep event cursors while the shared presentation clock is paused.
+            if(component.PresentationBlocked){constructionAudio.Prune(true);return;}
+            constructionAudio.Prune(false);
+            if(e.Kind=="主城升级"&&CrownPresentation.HasWholeHeadquarters(s,e))
+            {
+                var clip=CrownWholeSettlementRules.HeadquartersClip(s,e);
+                if(clip!=null)AdvanceConstructionEvents(e,clip,component.PresentationTime,constructionAudio);
+                return;
+            }
+            var headquarters=e.Kind=="主城升级"?CrownPresentation.UpgradeConfiguration(s,e).UpgradeAnimation:null;
+            AdvanceConstructionEvents(e,headquarters,Mathf.Max(0,component.PresentationTime),constructionAudio);
+        }
+        private void AdvanceConstructionEvents(CrownBattleEvent e,CrownAnimationData headquarters,float time,IFrameAnimationAudioOutput audio)
+        {
+            float buildTime=headquarters==null?0:headquarters.Duration;
+            // Crossing into celebration ends event sampling, not already-started one-shot audio.
+            if(headquarters!=null)
+            {
+                RunConstructionEvents(headquarters,Mathf.Min(time,buildTime),false,headquartersEvents,e,audio);
+                // Finish crossed construction frames once even when a tick enters celebration.
+                // The next loop's frame zero at the exclusive construction end must not fire.
+                float constructionTime=Mathf.Min(time,Mathf.Max(0,buildTime-.00001f));
+                RunConstructionEvents(CrownAnimationRules.Presentation("Upgrade-Smoke"),constructionTime,true,smokeEvents,e,audio);
+                RunConstructionEvents(CrownAnimationRules.Presentation("Upgrade-Mallet"),constructionTime,true,malletEvents,e,audio);
+            }
+            if(time>=buildTime)
+            {
+                RunConstructionEvents(CrownAnimationRules.Presentation("Upgrade-Fireworks"),time-buildTime,false,fireworksEvents,e,audio);
+            }
+        }
+        private static void ReleaseDrawingResource(UnityEngine.Object resource)
+        {if(Application.isPlaying)UnityEngine.Object.Destroy(resource);else UnityEngine.Object.DestroyImmediate(resource);}
+        protected override void OnUiClose(){ResetInteraction();ReleaseDrawingMap();ReleaseSettlementParts();if(headquartersRoadMaterial!=null)ReleaseDrawingResource(headquartersRoadMaterial);headquartersRoadMaterial=null;BindProjectileEvents(null);ResetAllReactions();ResetConstructionAudio(true);infoCell=null;if(component!=null)CrownPresentation.SetResourcesEnabled(component,false);component=null;cellOccupants=null;cellVisibility=null;unitDrawings.Clear();drawnUnits.Clear();wantedUnits.Clear();if(fogTexture!=null)ReleaseDrawingResource(fogTexture);fogTexture=null;fogPixels=null;villageDrawings.Clear();animationImages.Dispose();reachable.Clear();attackCells.Clear();healCells.Clear();hovered=null;pointerData=null;selected=-1;SelectedBuilding=null;}
+        protected override void OnCrownDestroy(){ClearUnitForeground();ReleaseDrawingMap();if(headquartersRoadMaterial!=null)ReleaseDrawingResource(headquartersRoadMaterial);headquartersRoadMaterial=null;BindProjectileEvents(null);ResetAllReactions();ResetConstructionAudio(true);RestoreFinalMap();if(terrainSurface!=null)ReleaseDrawingResource(terrainSurface);terrainSurface=null;}
+    }
+}
+
+

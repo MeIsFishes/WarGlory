@@ -1,0 +1,34 @@
+# 遭遇战配置UI
+
+## 1. 核心数据来源
+### 1.1 Component
+CrownFrontEndComponent.Setup保存MapId、Players深快照、FirstPlayer和Fog。每槽记录Control、RoleId、Faction、LastLocalFaction/HasLocalFaction、ColorRgb和Team；SetupChanged通知刷新，Loading和LoadError决定入口状态。CrownSetupRules在面板刷新中只检查角色身份、活动人数、队伍、颜色及地图容量；打开页面、切图、角色列表和角色选择不检查行为树、黑板、兵种与科技内容，完整角色和地图校验保留到开始战斗；允许零本地玩家，所有启用槽选择角色时提示自动观战与迷雾跟随行动方。新建默认本地帝国与执政官共和国；旧无身份AI设置要求重选，不静默改阵营。RoleId保留在ArmyState中，当前没有整场对局文件的加载入口。
+### 1.2 Csv和ScriptableObject配置项
+
+本地玩家阵营选择读取CrownFaction枚举与CrownFactionCsvData，当前提供帝国、共和国、哥布林。FactionCSV.StartingUnitId明确地图默认部队的阵营适配：帝国Empire_Spearman、共和国Republic_SwordMilitia、哥布林Goblin_GoblinBoy；CrownStages初始化地图Units/Guards时使用，Startup.Players.Units中的显式单位保持原输入身份。哥布林使用三级独立总部配置，经济、2×2占地与生产规则共用。
+
+AI 角色头像为可选表现资源，不参与角色可选资格校验。缺失时操作者显示框与下拉选项使用黑色填充，战斗身份保留空头像键，不借用本地玩家的个人头像。
+CrownMapCatalogData提供地图、MaxPlayers与出生配置，当前目录含林岭争途与安塞列岛；作者数据支持2—8槽，每槽独立SpawnPoint出生村庄和合法单位出生。出生村庄固定2×2，可单独配置产出；ActiveMap只把启用槽位替换成阵营主城，关闭槽位保留中立村庄。初始资源读取规则配置。CrownPlayerColors提供八种颜色。
+
+地图预览头像读取本地 CrownPreferences.Current.PlayerPortraitKey 或 AI 角色 PortraitKey；本地未配置头像和 AI 缺失头像均保留编号，不互相借用头像。
+
+CrownAiRoleCsvData由Crown数据组加载，保存角色显示信息与入口JsonKey；入口JSON加载完成后，DataApi以CrownAiRoleData按角色id提供名称、难度、所属阵营、人物资料和行为树key。角色预览通过本地化Biography显示简短背景与以兵种编成、战斗方式为主的介绍，在正文前独立显示本地化难度标签与角色Difficulty，随后单换行，同一行保留阵营，不再拼接RosterText、Summary和资料小标题；沿用UiChoicePopup按正文测量高度及滚动浏览。列表包含本地玩家、镇长、执政官、男爵和关闭；角色条目由启用索引及DisplayOrder产生，男爵固定为帝国阵营，名称、普通难度、堡内坐姿头像与人物介绍均由配置提供；缺失、停用或阵营无效的角色显示不可用原因；角色内容错误在开始战斗时提示并保留配置。
+
+## 2. UI界面
+
+原独立UiBuilder经CrownUiEditor.Save对已有ScrollRect的Scrollbar应用共享CrownScrollbarSkin，静态保存轨道、滑块、两端箭头及引用。组件[UiScrollbarArrows](../../../UIItem/UiScrollbarArrows/UiScrollbarArrows.md)沿View初始化和销毁注册/移除点击，显示期间更新可滚动状态，仅无溢出或滚动条不可用时禁用；端点保持可点击与亮度，值通过Clamp01钳制；保留原ScrollRect方向和自动隐藏策略，不创建运行时静态层级。导入参数由CrownScrollbarSkin.ConfigureSampling接入公共ImportArt。
+### 2.1 关联界面Controller列表
+CrownSetupController组织玩家行、地图行、公共规则和预览。CrownSetupMapPreview在打开及切换地图时，直接读取地图地形与建筑占地，生成草地色块、树石、连通道路和村庄图标，不加载战斗材质、单位或完整建筑模型。村庄按占地面积选择独立构图：小村庄使用主屋与连接侧翼，大村庄使用中央主屋和左右两座侧屋，共享庭院水井与短围栏。小村庄保留原版构图比例；大村庄各房屋等比缩放。现有出生村庄与十字村庄使用小图标，横长村庄使用三屋图标。庭院采用交叠的自然椭圆轮廓，不描绘占地格子或外框；整体面积随实际占格数缩放，长宽参考占地比例并限制极端拉伸，不逐格拼排建筑。预览细节由 CPU 几何绘制：淡网格与草地小笔触、分层树冠及投影、多面岩体、共享边铺满的连续道路、房屋屋檐与烟囱；不读取战场纹理、运行纹理适配器或使用战场种子。相邻路格按方向合并为连续矩形，并排路格及交叉点不留网格孔洞；桥栏只绘组合区域外缘。地形类型和建筑占地在每次绘制前生成线性索引，邻接判断不再反复遍历地图配置。普通规则修改复用预览。首次绘制后将PNG缓存到 `%LOCALAPPDATA%\BbxStudio\Crown\Cache\Maps\<地图内容SHA-256>\`，随后打开页面或切回地图优先读取磁盘缓存；文件名使用排除地图ID的内容指纹前缀及CacheVersion，地图变化或绘制版本递增会重建，每个内容目录只保留当前绘制版本。缓存写入先完成同目录临时文件，再原子替换；缺失、损坏、尺寸不符或目录不可写时继续现场绘制。当前内容未变时复用同一Sprite，尺寸相同复用纹理和绘图缓冲；缓存加载不分配CPU绘图缓冲。隐藏、关闭和销毁时释放纹理、Sprite与缓冲，磁盘缓存保留。完整战场预览在每轮加载页Open时由CrownMapPreview准备，结束加载后Close释放并回池；进度变化采用底层通知，只更新进度显示，菜单地图选择不触发加载页准备。Profiler标记CrownSetup.SelectMap、CrownSetup.Refresh、CrownSetup.PlayerRow.Bind和CrownSetup.Preview.Render用于区分选择回调、刷新、玩家行与缩略图耗时，完整帧仍需同时核对其他Controller更新。CrownSetupView仅保存引用。Players和Maps使用UiList及CrownSetupPlayerRow/CrownSetupMapRow，选项使用UiChoiceButton/UiChoicePopup和CrownChoiceOption。每项Builder与Prefab一一对应，Controller包装节点在Bind设置顶部锚点，View局部位置归零。
+
+页面标题为“遭遇战”。左侧玩家表和规则、右侧简化地图预览及地图列表、底部独立开始/返回。规则标题、控件和提示位于带浸湿边缘的独立羊皮纸内衬。地图预览框降低高度，Image.preserveAspect保证宽或高撑满且不裁切，留白复用规则羊皮纸中心纹理并冷灰着色，外层为浅灰细框。出生编号按实际图像范围和村庄重心定位，颜色随设置刷新，预览文字显示本地化“玩家”与槽位编号；关闭槽位保留关闭提示，不再显示队伍编号。下方滚动区域显示名称、尺寸、容量和地图DescriptionKey本地化简介；简介可在地图编辑器配置，不复用战斗目标。地图列表使用统一蓝底与标题分隔线，ScrollRect绑定常驻Scrollbar，条目仍由UiList复用；CrownSetupMapRowController.Bind写入Image选中底色，点击入口不变，取消独立按钮外框。静态布局与内衬导入参数由对应Builder和CrownUiEditor维护，Builder在独立临时编辑场景构建并恢复原活动场景。旗帜保持完整比例，玩家色块独立。弹窗支持方向键、Enter、Esc、滚动、向上展开及占用禁用原因；外点仅关闭，注册选择器之间可单击切换。
+
+操作者已选显示框使用原色头像，保留上下留白；角色阵营由角色确定，UiChoiceButton.SetSelectable(false)隐藏按钮背景和Arrow并禁用请求，只保留旗帜与名称；没有锁定文案。切回本地恢复最近本地阵营及选择控件。通用Popup的Prefab资料窗由选项提供标题/正文/头像，鼠标延时预览并提供跨隙宽限，键盘切焦点预览；正文独立滚动，预览不提交角色。PreviewPortraitFrame按可用高度缩放并配置RectMask2D；选项行取消独立九宫格外框，以纯色行和分隔线呈现，图标限制在可用区域内并裁剪。CrownPageInputSystem仅从取消快捷键处理页面退出，右键不再取消下拉或退出配置。背景引用独立河谷原画，人物与背景Importer保留源尺寸。
+### 2.2 每个Controller监听的Component变量
+使用ModelWrapper.CreateVariableDirtyListener，以Show生命周期绑定SetupChanged。公共规则回调在OnCrownShow绑定，适配Stage/Controller回池重用。业务变更发送SetupChanged，不在View持有状态。
+
+RefreshSpawns 随同当前设置快照更新 SpawnPortraits：头像置于独立圆形 Mask 内，外侧 SpawnColors 与 Outline 保留，存在头像时隐藏 SpawnNumbers，下方玩家标记保留；关闭槽位、无效地图或缺失头像时清理旧 Sprite。颜色按钮 Prefab 不含 Label，UiChoiceButton.Set 支持空 Label；颜色选项仅传色块，复用选项行在无名称时隐藏 Label，恢复文字选项时重新显示。颜色名和专属翻译键已删除，颜色冲突的自动分配通知只说明已分配可用颜色。CrownSetupPlayerRowUiBuilder 与页面 Builder 均在临时编辑场景构建并恢复原场景。
+### 2.3 不同Controller之间的跳转关系
+CrownMenuController打开配置；返回保留草稿。切小地图经通用确认后原子迁移，取消不改变草稿；关闭槽保留行配置，恢复时只为冲突行分配空闲色并提示。开始复制启动快照，经完整角色内容、结构及地图校验后调用EnterBattleStageGroup；失败留页显示原因。
+
+## 3. 所属GameStage
+依赖CrownBaseStage，界面属于CrownMenuStage。编辑源Assets/Scenes/UI/CrownMenuUI.unity中的Connected Prefab，经公开Exporter导出Assets/Resources/Crown/UI/CrownMenuUI.asset；三个动态条目使用正式预加载资源。

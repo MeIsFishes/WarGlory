@@ -1,0 +1,223 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_AnseBonus_Recruitment_Body_Cancel1
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: AnseBonus-Recruitment-Body-Cancel1
+  Script: complete-subject-track
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_Anse_Recruitment_Frame_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Anse_Recruitment_Frame_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Anse_Recruitment_Frame_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Anse_Recruitment_Frame_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Anse_Recruitment_Frame_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Anse_Recruitment_Frame_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Anse_Recruitment_Frame_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Anse_Recruitment_Frame_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Anse_Recruitment_Frame_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.13333333
+    Events: []
+    Dependencies: []
+  GroupId: AnseBonusBody
+  VisualId: anse-recruitment
+  ConditionTask: CrownAnimationAlways
+  Kind: 6
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: 6695947163476689062
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 0
+    ProjectileSize: 0
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: 6695947163476689062
+      type: {class: CrownSettlementBodyTrack, ns: HighLevelWar, asm: HighLevelWar}
+      data:
+        FromModelId: anse-recruitment:empty
+        ToModelId: anse-recruitment:empty
+        BaseModelId: anse-recruitment:empty
+        UpgradeAnimationId: 
+        UpgradePoint: {x: 0.5, y: 0.5}
+        UpgradeSize: 1
+        UpgradeRoofRegion:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 1
+          height: 1
+        UpgradeTintProfile: 0
+        Kind: 2
+        Region:
+          serializedVersion: 2
+          x: 0.59
+          y: 0.33
+          width: 0.3
+          height: 0.29999998
+        Subjects:
+        - serializedVersion: 2
+          x: 0.59
+          y: 0.33
+          width: 0.3
+          height: 0.29999998
+        Outline0:
+        - {x: 0.59, y: 0.33}
+        - {x: 0.85, y: 0.35}
+        - {x: 0.89, y: 0.6}
+        - {x: 0.79, y: 0.63}
+        - {x: 0.68, y: 0.57}
+        - {x: 0.63, y: 0.47}
+        Outline1: []
+        Poses:
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1

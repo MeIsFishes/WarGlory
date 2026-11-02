@@ -1,0 +1,61 @@
+using System;
+using BbxCommon;
+namespace HighLevelWar
+{
+    public sealed class CrownTechnologyCsvData : CsvDataBase<CrownTechnologyCsvData>
+    {
+        public string Id,IconKey;
+        public string BuildingKey;
+        public string Building { get => LocApi.GetLocText(BuildingKey); set => BuildingKey=value; }
+        public string TargetsKey;
+        public string Targets { get => CrownTechnologyText.Get(TargetsKey,Responses?.Blackboard); set => TargetsKey=value; }
+        public string DescriptionKey;
+        public string Description { get => CrownTechnologyText.Get(DescriptionKey,Responses?.Blackboard); set => DescriptionKey=value; }
+        public string DisplayNameKey;
+        public string DisplayName { get => LocApi.GetLocText(DisplayNameKey); set => DisplayNameKey=value; }
+        public CrownFaction Faction;
+        public int Tier,Food,Gold,Turns;
+        public bool Placeholder;
+        public CrownTaskResponseBinding Responses;
+        public override string GetDataGroup()=>"Crown";
+        public override string[] GetTableNames()=>new[]{"CrownTechnologyCsvData"};
+        public override EDataLoad GetDataLoadType()=>EDataLoad.Override;
+        protected override string UniqueKeyColumn=>nameof(Id);
+        protected override void ReadLine()
+        {
+            Id=GetStringFromKey(nameof(Id));DisplayName=GetStringFromKey(nameof(DisplayName));IconKey=GetStringFromKey(nameof(IconKey));
+            Description=GetStringFromKey(nameof(Description));Targets=GetStringFromKey(nameof(Targets));Building=GetStringFromKey(nameof(Building));
+            Faction=ParseEnumFromKey<CrownFaction>(nameof(Faction));Tier=ParseIntFromKey(nameof(Tier));
+            Food=ParseIntFromKey(nameof(Food));Gold=ParseIntFromKey(nameof(Gold));Turns=ParseIntFromKey(nameof(Turns));Placeholder=ParseIntFromKey(nameof(Placeholder))==1;
+            Responses=CrownTaskResponseBinding.Parse(GetStringFromKey("ResponseTargets"),GetStringFromKey("TaskKeys"),GetStringFromKey("TaskBlackboard"));
+            Validate();DataApi.SetData(Id,this);
+        }
+        public bool Applies(ICrownUnitStats unit)
+        {
+            var c=TaskApi.CreateContext<TaskContextCrownModifier>();
+            try{c.ApplyBlackBoardInjection(Responses.Blackboard);return unit!=null && CrownTaskInputs.Matches(c,unit);}
+            finally{c.CollectToPool();}
+        }
+        public CrownAttributeSource Source()
+        {
+            var c=TaskApi.CreateContext<TaskContextCrownTechnology>();
+            try{c.SourceId=Id;c.SourceName=DisplayName;c.Mode=ECrownTechnologyMode.Describe;Responses.Run(ECrownTaskResponse.Attributes,c);return c.Source;}
+            finally{c.CollectToPool();}
+        }
+        public CrownTechnologyModifier? Modifier(string kind,ICrownUnitStats unit=null)
+        {
+            if(!Responses.Has(ECrownTaskResponse.UnitModifiers))return null;
+            var c=TaskApi.CreateContext<TaskContextCrownModifier>();
+            try{c.Unit=unit;c.Requested=kind;c.DisplayName=DisplayName;Responses.Run(ECrownTaskResponse.UnitModifiers,c);return c.Result;}
+            finally{c.CollectToPool();}
+        }
+        public void Validate()
+        {
+            if(string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(DisplayName) || string.IsNullOrWhiteSpace(IconKey) ||
+               string.IsNullOrWhiteSpace(Building) || Responses==null || !Enum.IsDefined(typeof(CrownFaction),Faction) ||
+               Tier<1 || Tier>3 || Food<0 || Gold<0 || Turns!=1)throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0478")+Id);
+            foreach(var entry in Responses.Blackboard.Entries)
+                if(double.IsNaN(entry.DoubleValue) || double.IsInfinity(entry.DoubleValue))throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0479")+Id);
+        }
+    }
+}

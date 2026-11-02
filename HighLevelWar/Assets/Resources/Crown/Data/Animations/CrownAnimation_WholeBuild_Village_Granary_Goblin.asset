@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_WholeBuild_Village_Granary_Goblin
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: WholeBuild_Village_Granary_Goblin
+  Script: "\u57FA\u7840\u5B9A\u4F4D\u2192\u5899\u4F53\u548C\u7ACB\u67F1\u2192\u5C4B\u67B6\u2192\u94FA\u9876\u2192\u6536\u5C3E\uFF1B\u7EC8\u5E27\u4F7F\u7528\u7CBE\u786E\u9759\u6001\u6A21\u578B\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_Settlement_WholeBuild_Village_Granary_Goblin
+      Offset: {x: -0.234913, y: 0.15776}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.40531
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0.5
+        width: 0.25
+        height: 0.5
+    - SpriteKey: Crown_Settlement_WholeBuild_Village_Granary_Goblin
+      Offset: {x: -0.234913, y: 0.15776}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.40531
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0.25
+        y: 0.5
+        width: 0.25
+        height: 0.5
+    - SpriteKey: Crown_Settlement_WholeBuild_Village_Granary_Goblin
+      Offset: {x: -0.234913, y: 0.15776}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.40531
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0.5
+        y: 0.5
+        width: 0.25
+        height: 0.5
+    - SpriteKey: Crown_Settlement_WholeBuild_Village_Granary_Goblin
+      Offset: {x: -0.234913, y: 0.15776}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.40531
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0.75
+        y: 0.5
+        width: 0.25
+        height: 0.5
+    - SpriteKey: Crown_Settlement_WholeBuild_Village_Granary_Goblin
+      Offset: {x: -0.234913, y: 0.15776}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.40531
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0.25
+        height: 0.5
+    - SpriteKey: Crown_Settlement_WholeBuild_Village_Granary_Goblin
+      Offset: {x: -0.234913, y: 0.15776}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.40531
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0.25
+        y: 0
+        width: 0.25
+        height: 0.5
+    - SpriteKey: Crown_Settlement_WholeBuild_Village_Granary_Goblin
+      Offset: {x: -0.234913, y: 0.15776}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.40531
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0.5
+        y: 0
+        width: 0.25
+        height: 0.5
+    - SpriteKey: Crown_Settlement_Whole_VillageGranary_Goblin
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Settlement_Whole_VillageGranary_Goblin
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.33333334
+    Events:
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactWood_light_000;Audio.Volume,float,0.3
+      RandomStrings: []
+    - Frame: 4
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactWood_light_000;Audio.Volume,float,0.3
+      RandomStrings: []
+    Dependencies: []
+  GroupId: SettlementGranaryBuild
+  VisualId: WholeSettlement-Village-Goblin
+  ConditionTask: CrownAnimationAlways
+  Kind: 6
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 0
+    ProjectileSize: 0
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 64
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5051834, y: 0.10127591}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

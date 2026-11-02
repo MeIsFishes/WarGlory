@@ -1,0 +1,788 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownAi",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskNodeParallel_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeParallel_1",
+            "Type": "BbxCommon.TaskNodeParallel",
+            "Fields": {
+                "SkipUnavailableChildren": {
+                    "Source": "Value",
+                    "Value": true
+                }
+            },
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskNodeSequence_2",
+                    "TaskNodeSequence_5",
+                    "TaskNodeSequence_8",
+                    "TaskNodeSequence_11",
+                    "TaskNodeSequence_14",
+                    "TaskNodeSequence_17",
+                    "TaskNodeSequence_20",
+                    "TaskNodeSequence_25",
+                    "TemplateBiasFactor"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_2",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceBlackboardNumber_3",
+                    "TaskOnceCrownAiScoreLog_4"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceBlackboardNumber_3",
+            "Type": "BbxCommon.TaskOnceBlackboardNumber",
+            "Fields": {
+                "Key": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "Add"
+                },
+                "Value": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Fact.TemplateExisting"
+                },
+                "Scale": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Config.ExistingUnitWeight"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiScoreLog_4",
+            "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+            "Fields": {
+                "ScoreKey": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "FactorId": {
+                    "Source": "Value",
+                    "Value": "existing"
+                },
+                "LocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_AI_SCORE_TOTAL"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_5",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceBlackboardNumber_6",
+                    "TaskOnceCrownAiScoreLog_7"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceBlackboardNumber_6",
+            "Type": "BbxCommon.TaskOnceBlackboardNumber",
+            "Fields": {
+                "Key": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "Add"
+                },
+                "Value": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Fact.TemplateReadyRatio"
+                },
+                "Scale": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Config.TemplateReadyWeight"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiScoreLog_7",
+            "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+            "Fields": {
+                "ScoreKey": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "FactorId": {
+                    "Source": "Value",
+                    "Value": "template_ready"
+                },
+                "LocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_AI_SCORE_TOTAL"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_8",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceBlackboardNumber_9",
+                    "TaskOnceCrownAiScoreLog_10"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceBlackboardNumber_9",
+            "Type": "BbxCommon.TaskOnceBlackboardNumber",
+            "Fields": {
+                "Key": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "Add"
+                },
+                "Value": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Fact.TemplateAssemblyTurns"
+                },
+                "Scale": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Config.TemplateAssemblyWeight"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiScoreLog_10",
+            "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+            "Fields": {
+                "ScoreKey": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "FactorId": {
+                    "Source": "Value",
+                    "Value": "template_assembly"
+                },
+                "LocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_AI_SCORE_TOTAL"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_11",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceBlackboardNumber_12",
+                    "TaskOnceCrownAiScoreLog_13"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceBlackboardNumber_12",
+            "Type": "BbxCommon.TaskOnceBlackboardNumber",
+            "Fields": {
+                "Key": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "Add"
+                },
+                "Value": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Fact.TemplateExpectedBurden"
+                },
+                "Scale": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Config.TemplateExpectedBurdenWeight"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiScoreLog_13",
+            "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+            "Fields": {
+                "ScoreKey": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "FactorId": {
+                    "Source": "Value",
+                    "Value": "TemplateExpectedBurden"
+                },
+                "LocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_AI_SCORE_TOTAL"
+                },
+                "ArgumentKeys": {
+                    "Source": "Value",
+                    "Value": "Front.Fact.TemplateExpectedBurden"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_14",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceBlackboardNumber_15",
+                    "TaskOnceCrownAiScoreLog_16"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceBlackboardNumber_15",
+            "Type": "BbxCommon.TaskOnceBlackboardNumber",
+            "Fields": {
+                "Key": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "Add"
+                },
+                "Value": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Fact.TemplateEra"
+                },
+                "Scale": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Config.TemplateEraWeight"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiScoreLog_16",
+            "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+            "Fields": {
+                "ScoreKey": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "FactorId": {
+                    "Source": "Value",
+                    "Value": "TemplateEra"
+                },
+                "LocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_AI_SCORE_TOTAL"
+                },
+                "ArgumentKeys": {
+                    "Source": "Value",
+                    "Value": "Front.Fact.TemplateEra"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_17",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceBlackboardNumber_18",
+                    "TaskOnceCrownAiScoreLog_19"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceBlackboardNumber_18",
+            "Type": "BbxCommon.TaskOnceBlackboardNumber",
+            "Fields": {
+                "Key": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "Add"
+                },
+                "Value": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Fact.TemplateBaseRisk"
+                },
+                "Scale": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Config.TemplateBaseRiskWeight"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiScoreLog_19",
+            "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+            "Fields": {
+                "ScoreKey": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "FactorId": {
+                    "Source": "Value",
+                    "Value": "TemplateBaseRisk"
+                },
+                "LocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_AI_SCORE_TOTAL"
+                },
+                "ArgumentKeys": {
+                    "Source": "Value",
+                    "Value": "Front.Fact.TemplateBaseRisk"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_20",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceBlackboardNumber_23",
+                    "TaskOnceCrownAiScoreLog_24"
+                ]
+            },
+            "Conditions": {
+                "Enter": [
+                    "TaskConditionCompare_21",
+                    "TaskConditionCompare_22"
+                ],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskConditionCompare_21",
+            "Type": "BbxCommon.TaskConditionCompare",
+            "Fields": {
+                "LeftValue": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Fact.TemplateNeutralOnly"
+                },
+                "CompareType": {
+                    "Source": "Value",
+                    "Value": "Equal"
+                },
+                "RightValue": {
+                    "Source": "Value",
+                    "Value": 1
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskConditionCompare_22",
+            "Type": "BbxCommon.TaskConditionCompare",
+            "Fields": {
+                "LeftValue": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Fact.IsNeutral"
+                },
+                "CompareType": {
+                    "Source": "Value",
+                    "Value": "Equal"
+                },
+                "RightValue": {
+                    "Source": "Value",
+                    "Value": 1
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceBlackboardNumber_23",
+            "Type": "BbxCommon.TaskOnceBlackboardNumber",
+            "Fields": {
+                "Key": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "Add"
+                },
+                "Value": {
+                    "Source": "Value",
+                    "Value": 1000
+                },
+                "Scale": {
+                    "Source": "Value",
+                    "Value": 1
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiScoreLog_24",
+            "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+            "Fields": {
+                "ScoreKey": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "FactorId": {
+                    "Source": "Value",
+                    "Value": "neutral_capture_template"
+                },
+                "LocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_AI_SCORE_TOTAL"
+                },
+                "ArgumentKeys": {
+                    "Source": "Value",
+                    "Value": "Front.Fact.IsNeutral;Front.Fact.TemplateNeutralOnly"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_25",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceBlackboardNumber_28",
+                    "TaskOnceCrownAiScoreLog_29"
+                ]
+            },
+            "Conditions": {
+                "Enter": [
+                    "TaskConditionCompare_26",
+                    "TaskConditionCompare_27"
+                ],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskConditionCompare_26",
+            "Type": "BbxCommon.TaskConditionCompare",
+            "Fields": {
+                "LeftValue": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Fact.TemplateNeutralOnly"
+                },
+                "CompareType": {
+                    "Source": "Value",
+                    "Value": "Equal"
+                },
+                "RightValue": {
+                    "Source": "Value",
+                    "Value": 1
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskConditionCompare_27",
+            "Type": "BbxCommon.TaskConditionCompare",
+            "Fields": {
+                "LeftValue": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Fact.IsNeutral"
+                },
+                "CompareType": {
+                    "Source": "Value",
+                    "Value": "Equal"
+                },
+                "RightValue": {
+                    "Source": "Value",
+                    "Value": 0
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceBlackboardNumber_28",
+            "Type": "BbxCommon.TaskOnceBlackboardNumber",
+            "Fields": {
+                "Key": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "Add"
+                },
+                "Value": {
+                    "Source": "Value",
+                    "Value": -1000
+                },
+                "Scale": {
+                    "Source": "Value",
+                    "Value": 1
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAiScoreLog_29",
+            "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+            "Fields": {
+                "ScoreKey": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "FactorId": {
+                    "Source": "Value",
+                    "Value": "non_neutral_capture_template"
+                },
+                "LocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_AI_SCORE_TOTAL"
+                },
+                "ArgumentKeys": {
+                    "Source": "Value",
+                    "Value": "Front.Fact.IsNeutral;Front.Fact.TemplateNeutralOnly"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TemplateBiasFactor",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TemplateBias",
+                    "LogTemplateBias"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TemplateBias",
+            "Type": "BbxCommon.TaskOnceBlackboardNumber",
+            "Fields": {
+                "Key": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "Add"
+                },
+                "Value": {
+                    "Source": "Blackboard",
+                    "Value": "Front.Fact.TemplateScoreBias"
+                },
+                "Scale": {
+                    "Source": "Value",
+                    "Value": 1
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "LogTemplateBias",
+            "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+            "Fields": {
+                "ScoreKey": {
+                    "Source": "Value",
+                    "Value": "Front.Score"
+                },
+                "FactorId": {
+                    "Source": "Value",
+                    "Value": "template_preference"
+                },
+                "LocKey": {
+                    "Source": "Value",
+                    "Value": "CROWN_AI_FACTOR_TEMPLATE_PREFERENCE"
+                },
+                "ArgumentKeys": {
+                    "Source": "Value",
+                    "Value": ""
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

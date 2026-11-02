@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3ea3fb286771dd46892e1d884e7c9f4, type: 3}
+  m_Name: PreLoadUiData
+  m_EditorClassIdentifier: 
+  UiDatas:
+    m_Items:
+    - Key: HighLevelWar.CrownTileController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownTile
+    - Key: HighLevelWar.CrownUnitCardController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownUnitCard
+    - Key: HighLevelWar.CrownLoadingController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownLoading
+    - Key: HighLevelWar.CrownVillageController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownVillage
+    - Key: HighLevelWar.CrownChoiceOptionController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownChoiceOption
+    - Key: HighLevelWar.CrownSetupPlayerRowController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownSetupPlayerRow
+    - Key: HighLevelWar.CrownSetupMapRowController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownSetupMapRow
+    - Key: HighLevelWar.CrownResultPlayerRowController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownResultPlayerRow
+    - Key: HighLevelWar.CrownTechnologyCardController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownTechnologyCard
+    - Key: HighLevelWar.CrownMapEditorMarkController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownMapEditorMark
+    - Key: HighLevelWar.CrownSettlementRowController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownSettlementRow
+    - Key: HighLevelWar.CrownEditorSpawnLabelController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownEditorSpawnLabel
+    - Key: HighLevelWar.CrownSettlementPartController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownSettlementPart
+    - Key: HighLevelWar.CrownSettlementStageRowController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownSettlementStageRow
+    - Key: HighLevelWar.CrownSettlementEffectRowController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownSettlementEffectRow
+    - Key: HighLevelWar.CrownSettlementFilterTagRowController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownSettlementFilterTagRow
+    - Key: HighLevelWar.CrownConstructionCardController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownConstructionCard
+    - Key: HighLevelWar.CrownMapProblemRowController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownMapProblemRow
+    - Key: HighLevelWar.CrownEditorUnitRowController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownEditorUnitRow
+    - Key: HighLevelWar.CrownUnitController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownUnit
+    - Key: HighLevelWar.CrownCellHintController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownCellHint
+    - Key: HighLevelWar.CrownSkillItemController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownSkillItem
+    - Key: HighLevelWar.CrownHeroRosterCardController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownHeroRosterCard
+    - Key: HighLevelWar.CrownHeroUpgradeCardController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownHeroUpgradeCard
+    - Key: HighLevelWar.CrownHeroUpgradeChoiceController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownHeroUpgradeChoice
+    - Key: HighLevelWar.CrownUnitAttributeController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownUnitAttribute
+    - Key: HighLevelWar.CrownAttackTooltipColumnController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownAttackTooltipColumn
+    - Key: HighLevelWar.CrownAreaEffectController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownAreaEffect
+    - Key: HighLevelWar.CrownCombatEffectsController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownCombatEffects
+    - Key: HighLevelWar.CrownUnitBonusSlotController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownUnitBonusSlot
+    - Key: HighLevelWar.CrownUnitBonusRowController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownUnitBonusRow
+    - Key: HighLevelWar.CrownUnitBonusGroupController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownUnitBonusGroup
+    - Key: HighLevelWar.CrownBoardController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownBoard

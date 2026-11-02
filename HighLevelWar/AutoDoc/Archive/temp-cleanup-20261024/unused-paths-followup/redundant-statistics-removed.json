@@ -1,0 +1,12 @@
+[
+ [
+  "validation-output.txt",
+  27060,
+  "same JSON as validation.json"
+ ],
+ [
+  "unique-media-groups.json",
+  676811,
+  "statistics fully derivable from inventory.json"
+ ]
+]

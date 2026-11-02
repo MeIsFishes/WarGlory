@@ -1,0 +1,75 @@
+# 投石车
+
+## 1. 基本信息与一句话描述
+
+配置ID：`Empire_Catapult`。阵营：帝国。
+
+一句话描述：军中工匠组装沉重的投石车，将巨石抛向远处的敌阵。它擅长远程曲射和散射压制，但移动缓慢，射击后需要装填。
+
+名称键：`CROWN_UNIT_IMP_CAT_DISPLAYNAME`；描述键：`CROWN_UNIT_IMP_CAT_DESCRIPTION`。
+
+## 2. 单位定位
+
+远程曲射与范围散射压制，借主动投石技能打击敌阵；移动缓慢且攻击后有装填限制。
+
+## 3. 外观与武装
+
+木质四轮车架、绳索、投臂和石弹，红色冠旗标明阵营；装填与发射改变投臂姿态。
+
+### 模型选择
+
+| 模型ID | VisualId / 移动外观 | 条件 / 优先级 | 预览资源 |
+| --- | --- | --- | --- |
+| `Empire_Catapult` | `Empire_Catapult` | 默认；Priority=0 | [Crown_IMP_CAT_Preview](../../../../Assets/Resources/Crown/Art/Units/Previews/Crown_IMP_CAT_Preview.png) |
+
+## 4. 攻击与特殊行为
+
+| 攻击 | 用途 | 请求动作组 | 限制与差异 |
+| --- | --- | --- | --- |
+| 主攻击 `Empire_Catapult_PrimaryAttack` | 远程 / 物理 | `Primary` | 仅由技能使用，不作为普通攻击选项；射后有装填限制；间接射击； |
+
+投石车的投石由天生技能发起；Primary轻重候选共用同套完整姿态，按轻重条件分别选择时长。
+
+## 5. 天生技能
+
+| 技能 | 类型 | 当前效果 | 来源与触发 |
+| --- | --- | --- | --- |
+| 散射投石 `catapult` | 主动 | 选择远处目标区域作随机落点投石，消耗攻击动作；射击后进入装填限制。 | 单位初始SkillIds；主动点击施放 |
+
+## 6. 可获得技能
+
+无。当前配置未声明此类技能。
+
+此处列出授予独立技能ID的已实现途径；直接属性科技、英雄升级附加参数和武器自带的装填限制不另虚构为技能。科技来源还受拥有者阵营与研究合法性约束。
+
+## 7. 动画清单
+
+| 用途 | 正式动画ID | 条件Task与播放 |
+| --- | --- | --- |
+| 轻重受击 | `Empire_Catapult_HitReaction_Heavy` | `CrownAnimationHeavyHit`；原单张反应，致死复用重受击并渐隐 |
+| 轻重受击 | `Empire_Catapult_HitReaction_Light` | `CrownAnimationLightHit`；原单张反应，致死复用重受击并渐隐 |
+| 双待机 | `Empire_Catapult_Idle` | `CrownAnimationNotMoving`；停留交替 |
+| 轮式移动 | `Empire_Catapult_Movement` | `CrownAnimationMoving`；轮面相位双帧，按表现时间循环 |
+| 发射候选 | `Empire_Catapult_PrimaryAttack` | `CrownAnimationNotMoving`；原单张发射姿态 |
+| 独立机械表现 | `Empire_Catapult_Reload` | `CrownAnimationAlways`；沿原正式表现配置 |
+
+详见[动画剧本](#8-动画剧本)。
+
+## 8. 动画剧本
+
+待机仍使用原有完整双姿态。移动使用两张完整车体：各可见木轮面改变拼板或纹理相位，轮心、直径、金属轮缘、轮毂、轴与车架固定。投臂与石弹、弩臂与弩弦、阵营旗等各自固定附属保持原形，不随移动切帧发射。每帧0.6秒，机械声保留原事件内容并随两帧触发，移动按每0.6秒的双帧保持稳定步态。
+
+攻击与装填沿原正式动作和技能：发射姿态不因移动循环改变，独立投射物抵达后才产生目标反馈。轻重受击使用原姿态及声音，致死复用重受击并渐隐，机械碎片与离场表现沿原配置。移动时序不改变装填限制、射程或逻辑占地。
+
+## 9. 配置与资源索引
+
+| 内容 | 来源 |
+| --- | --- |
+| 单位、攻击、模型 | [CrownUnitCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownUnitCsvData.csv)；[CrownAttackCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownAttackCsvData.csv)；[CrownUnitModelCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownUnitModelCsvData.csv) |
+| 本地化 | [Loc_zh_CN.csv](../../../../Assets/Resources/Crown/Localization/Loc_zh_CN.csv)；[Loc_en_US.csv](../../../../Assets/Resources/Crown/Localization/Loc_en_US.csv) |
+| 技能及科技授予 | [CrownSkillCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownSkillCsvData.csv)；[CrownTechnologyCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv) |
+| 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
+| 初始头像 | [Crown_IMP_CAT](../../../../Assets/Resources/Crown/Art/Units/Crown_IMP_CAT.png) |
+
+
+移动A直接复用原清晰待机A完整原图与资源键；B完整原图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Catapult/Movement/`，运行图沿同名Resources目录。Frame.Scale/Offset及模型布局保持原值，轮廓与轮底沿同一基准。

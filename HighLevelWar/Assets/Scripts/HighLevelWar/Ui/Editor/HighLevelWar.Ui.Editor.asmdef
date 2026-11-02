@@ -1,0 +1,6 @@
+{
+  "name": "HighLevelWar.Ui.Editor",
+  "references": ["HighLevelWar", "HighLevelWar.Editor", "BbxCommon", "CrossLibrary", "Unity.TextMeshPro", "Unity.ugui", "Unity.Entities", "Unity.Collections"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

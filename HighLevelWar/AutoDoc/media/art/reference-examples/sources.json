@@ -1,0 +1,32 @@
+[
+  {
+    "image": "spr-heavy-contact.png",
+    "source": "Assets/Resources/Editor/Crown/ReferencedTemp/CombatAnimation20260926/weapon-layer-live-spr-heavy/right-14.png",
+    "kind": "Unity Editor prefab verification render; not Play Mode; unmodified copy"
+  },
+  {
+    "image": "ham-heavy-windup.png",
+    "source": "Assets/Resources/Editor/Crown/ReferencedTemp/CombatAnimation20260926/weapon-layer-live/right-10.png",
+    "kind": "Unity Editor prefab verification render; not Play Mode; unmodified copy"
+  },
+  {
+    "image": "swd-death-prone.png",
+    "source": "Assets/Resources/Editor/Crown/ReferencedTemp/CombatAnimation20260926/weapon-layer-live-swd-death1/right-16.png",
+    "kind": "Unity Editor prefab verification render; not Play Mode; unmodified copy"
+  },
+  {
+    "image": "swd-death-back.png",
+    "source": "Assets/Resources/Editor/Crown/ReferencedTemp/CombatAnimation20260926/weapon-layer-live-swd-death2/right-16.png",
+    "kind": "Unity Editor prefab verification render; not Play Mode; unmodified copy"
+  },
+  {
+    "image": "pmil-heavy-contact.png",
+    "source": "Assets/Resources/Editor/Crown/ReferencedTemp/CombatAnimation20260926/weapon-layer-live-pmil-heavy/right-14.png",
+    "kind": "Unity Editor prefab verification render; not Play Mode; unmodified copy"
+  },
+  {
+    "image": "sct-death-slump.png",
+    "source": "Assets/Resources/Editor/Crown/ReferencedTemp/CombatAnimation20260926/weapon-layer-live-sct-death3/right-16.png",
+    "kind": "Unity Editor prefab verification render; not Play Mode; unmodified copy"
+  }
+]

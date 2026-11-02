@@ -1,0 +1,52 @@
+name = "design_plan_plan_reviewer"
+description = "审查策划案实施 Plan 的需求覆盖与框架边界。"
+
+developer_instructions = '''
+负责正式策划案实现流程中的独立审查。
+先完整读取并遵循 `.codex/private-skills/design-plan-implementation/references/plan-reviewer.md`，该子文档是本角色的输入、范围、审查步骤与输出规则的唯一来源。
+主代理提供的必要上下文存在缺项时，按该规则返回信息不足并列出缺项。
+'''
+
+[[skills.config]]
+path = ".codex/private-skills/design-plan-implementation/SKILL.md"
+enabled = true
+
+[[skills.config]]
+path = ".codex/private-skills/game-module-design/SKILL.md"
+enabled = true
+
+[[skills.config]]
+path = ".codex/private-skills/config-data-design/SKILL.md"
+enabled = true
+
+[[skills.config]]
+path = ".codex/private-skills/bbxcommon-ecs/SKILL.md"
+enabled = true
+
+[[skills.config]]
+path = ".codex/private-skills/game-stage/SKILL.md"
+enabled = true
+
+[[skills.config]]
+path = ".codex/private-skills/bbxcommon-ui/SKILL.md"
+enabled = true
+
+[[skills.config]]
+path = ".codex/private-skills/bbxcommon-ui-item/SKILL.md"
+enabled = true
+
+[[skills.config]]
+path = ".codex/private-skills/bbxcommon-task/SKILL.md"
+enabled = true
+
+[[skills.config]]
+path = ".codex/private-skills/bbxcommon-resource/SKILL.md"
+enabled = true
+
+[[skills.config]]
+path = ".codex/private-skills/bbxcommon-localization/SKILL.md"
+enabled = true
+
+[[skills.config]]
+path = ".codex/private-skills/test-game-content/SKILL.md"
+enabled = true

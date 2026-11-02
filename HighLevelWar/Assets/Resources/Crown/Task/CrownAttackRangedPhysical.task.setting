@@ -1,0 +1,127 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAttackBuild",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownAttackBuild_2",
+          "TaskOnceCrownAttackFactor_3",
+          "TaskOnceCrownAttackSourceFactors_4"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAttackBuild_2",
+      "Type": "HighLevelWar.TaskOnceCrownAttackBuild",
+      "Fields": {
+        "Healing": {
+          "Source": "Value",
+          "Value": false
+        },
+        "IgnoreArmor": {
+          "Source": "Value",
+          "Value": false
+        },
+        "BonusLocKey": {
+          "Source": "Value",
+          "Value": "CROWN_COMBAT_BONUS"
+        },
+        "ArmorLocKey": {
+          "Source": "Value",
+          "Value": "CROWN_COMBAT_ARMOR"
+        },
+        "ReductionLocKey": {
+          "Source": "Value",
+          "Value": "CROWN_COMBAT_REDUCTION"
+        },
+        "Data": {
+          "Source": "Context",
+          "Value": "AttackData"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAttackFactor_3",
+      "Type": "HighLevelWar.TaskOnceCrownAttackFactor",
+      "Fields": {
+        "Kind": {
+          "Source": "Value",
+          "Value": "Disadvantage"
+        },
+        "Amount": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "LocKey": {
+          "Source": "Value",
+          "Value": "CROWN_COMBAT_RANGED_SHIELD"
+        },
+        "TargetAllTags": {
+          "Source": "Value",
+          "Value": "ShieldBearer"
+        },
+        "Data": {
+          "Source": "Context",
+          "Value": "AttackData"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAttackSourceFactors_4",
+      "Type": "HighLevelWar.TaskOnceCrownAttackSourceFactors",
+      "Fields": {
+        "Data": {
+          "Source": "Context",
+          "Value": "AttackData"
+        },
+        "LocKey": {
+          "Source": "Value",
+          "Value": "CROWN_ATTACK_FACTOR_SOURCE"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

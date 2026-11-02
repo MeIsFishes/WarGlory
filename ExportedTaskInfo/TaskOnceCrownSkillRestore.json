@@ -1,0 +1,27 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskExportInfo"
+    },
+    "TaskTypeName"     : "TaskOnceCrownSkillRestore",
+    "TaskFullTypeName" : "HighLevelWar.TaskOnceCrownSkillRestore",
+    "Comment"          : "\u6062\u590D\u81EA\u8EAB\u751F\u547D\u6216\u672C\u56DE\u5408\u884C\u52A8\uFF1B\u5931\u8D25\u4E0D\u6807\u8BB0\u751F\u6548\uFF0C\u8D39\u7528\u4E0E\u51B7\u5374\u7531\u6280\u80FD\u5165\u53E3\u7EDF\u4E00\u5904\u7406",
+    "Tags"             : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Action",
+        "1"                : "Once"
+    },
+    "FieldInfos"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            }
+        }
+    }
+}

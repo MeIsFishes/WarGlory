@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_HQUpgrade_Republic_2_3
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: HQUpgrade-Republic-2-3
+  Script: "\u57CE\u9547\u4E2D\u5FC3\u5347\u53C2\u8BAE\u9662\uFF1A\u56FA\u5B9A\u539F\u5165\u53E3\u4E0E\u4E0A\u5C42\u4E09\u62F1\u5ECA\uFF0C\u6CBF\u4E24\u4FA7\u9644\u7FFC\u780C\u9AD8\u53CC\u524D\u9601\u697C\uFF0C\u589E\u5EFA\u4F4E\u62F1\u5ECA\uFF0C\u949F\u5854\u589E\u9AD8\uFF0C\u642D\u91D1\u5B57\u5854\u5C4B\u67B6\u5E76\u94FA\u9676\u74E6\uFF0C\u64A4\u67B6\u6536\u68AF\u3002\u9996\u5C3E\u53CA\u6536\u5C3E\u4E3B\u4F53\u76F4\u63A5\u590D\u7528\u6B63\u5F0F\u6210\u54C1\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_HQ_Republic_2
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.45
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_HQ_Upgrade_Republic_2_3
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.45
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0.5
+        width: 0.33333334
+        height: 0.5
+    - SpriteKey: Crown_HQ_Upgrade_Republic_2_3
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.45
+      SourceUv:
+        serializedVersion: 2
+        x: 0.33333334
+        y: 0.5
+        width: 0.33333334
+        height: 0.5
+    - SpriteKey: Crown_HQ_Upgrade_Republic_2_3
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.45
+      SourceUv:
+        serializedVersion: 2
+        x: 0.6666667
+        y: 0.5
+        width: 0.33333334
+        height: 0.5
+    - SpriteKey: Crown_HQ_Upgrade_Republic_2_3
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.45
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0.33333334
+        height: 0.5
+    - SpriteKey: Crown_HQ_Upgrade_Republic_2_3
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.45
+      SourceUv:
+        serializedVersion: 2
+        x: 0.33333334
+        y: 0
+        width: 0.33333334
+        height: 0.5
+    - SpriteKey: Crown_HQ_Upgrade_Republic_2_3
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.45
+      SourceUv:
+        serializedVersion: 2
+        x: 0.6666667
+        y: 0
+        width: 0.33333334
+        height: 0.5
+    - SpriteKey: Crown_HQ_Republic_3
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.45
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.45
+    Events: []
+    Dependencies: []
+  GroupId: HQUpgrade-Republic-2-3
+  VisualId: Republic-2
+  ConditionTask: CrownAnimationAlways
+  Kind: 6
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 0
+    ProjectileSize: 0
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

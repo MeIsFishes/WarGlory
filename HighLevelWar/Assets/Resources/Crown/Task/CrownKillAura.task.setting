@@ -1,0 +1,78 @@
+{
+    "TaskType":  "BehaviorTree",
+    "BindingContext":  "TaskContextCrownBuff",
+    "Root":  "Root",
+    "Nodes":  [
+                  {
+                      "Name":  "Root",
+                      "Type":  "BbxCommon.TaskBtRoot",
+                      "Fields":  {
+
+                                 },
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "Reward"
+                                                      ]
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "Reward",
+                      "Type":  "HighLevelWar.TaskOnceCrownKillReward",
+                      "Fields":  {
+                                     "Operation":  {
+                                                       "Value":  "AllyAura",
+                                                       "Source":  "Value"
+                                                   },
+                                     "AllyRadius":  {
+                                                        "Value":  "AllyRadius",
+                                                        "Source":  "Blackboard"
+                                                    },
+                                     "AllyHeal":  {
+                                                      "Value":  "AllyHeal",
+                                                      "Source":  "Blackboard"
+                                                  },
+                                     "DamageBonus":  {
+                                                         "Value":  "DamageBonus",
+                                                         "Source":  "Blackboard"
+                                                     },
+                                     "StackKey":  {
+                                                      "Value":  "StackKey",
+                                                      "Source":  "Blackboard"
+                                                  },
+                                     "RadiusModifier":  {
+                                                            "Value":  "RadiusModifier",
+                                                            "Source":  "Blackboard"
+                                                        },
+                                     "HealModifier":  {
+                                                          "Value":  "HealModifier",
+                                                          "Source":  "Blackboard"
+                                                      }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  }
+              ]
+}

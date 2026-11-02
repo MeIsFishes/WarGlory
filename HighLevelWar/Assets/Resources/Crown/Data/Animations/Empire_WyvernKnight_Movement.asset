@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Empire_WyvernKnight_Movement
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_WyvernKnight_Movement
+  Script: "\u590D\u7528\u8BE5\u5916\u89C2\u7684\u5B8C\u6574\u4E0A\u4E0B\u7FFC\u72EC\u7ACB\u59FF\u6001\uFF0C\u6BCF0.6\u79D2\u4EA4\u66FF\u4E00\u5E27\uFF1B\u4FDD\u6301\u4E3B\u4F53\u3001\u9A91\u624B\u3001\u6B66\u5668\u88C5\u5907\u3001\u539F\u60AC\u7A7A\u9AD8\u5EA6\u53CA\u914D\u51C6\uFF0C\u6CBF\u79FB\u52A8\u8868\u73B0\u65F6\u949F\u8FDE\u7EED\u5FAA\u73AF\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_FlyingIdle_IMP_WYV_Idle_Flat_01
+      Offset: {x: -2.2419348, y: 2.557285}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.7858485
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_FlyingIdle_IMP_WYV_Idle_Flat_05
+      Offset: {x: -2.2419348, y: 2.557285}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.7858485
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.6
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_WyvernWingShort;Audio.Volume,float,0.55
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Empire_WyvernKnight_Movement
+  VisualId: Empire_WyvernKnight
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 7
+    ProjectileSize: 36
+    ArcHeight: 0.12
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

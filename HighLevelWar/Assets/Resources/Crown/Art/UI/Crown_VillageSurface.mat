@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Crown_VillageSurface
+  m_Shader: {fileID: 4800000, guid: 4ddfa7bc2459f7144aff25adca758adf, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BuildingRoads:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RoadCobbleTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RoadDirtTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RoadGravelTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SettlementBase:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SettlementFrame:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SettlementTarget:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WetCells:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AdaptRoad: 0
+    - _BannerProfile: 0
+    - _ChromaMatte: 0
+    - _ClothBrightness: 1
+    - _ColorMask: 15
+    - _ConstructionAccentPalette: 2
+    - _ContactShadow: 0.3
+    - _GroundCutCount: 0
+    - _OwnershipTint: 0
+    - _RegionClip: 0
+    - _RoofStraw: 0
+    - _SettlementFrameTintProfile: 0
+    - _SettlementProgress: 0
+    - _SettlementRegisteredFrame: 0
+    - _SettlementReverse: 0
+    - _SettlementTransition: 0
+    - _SettlementUpgrade: 0
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 0
+    - _VillageStencilOp: 0
+    - _WholeAccentPalette: 2
+    - _WholeAccentSolid: 0
+    - _WholeTint: 0
+    m_Colors:
+    - _ArchitectureUv: {r: 0, g: 0, b: 1, a: 1}
+    - _ContactUV: {r: 0.008, g: 0.008, b: 0, a: 0}
+    - _MapSize: {r: 1, g: 1, b: 0, a: 0}
+    - _MatteFeatherUv: {r: 0.025, g: 0.025, b: 0, a: 0}
+    - _OwnershipColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Region0: {r: 0, g: 0, b: 0, a: 0}
+    - _Region1: {r: 0, g: 0, b: 0, a: 0}
+    - _Region2: {r: 0, g: 0, b: 0, a: 0}
+    - _Region3: {r: 0, g: 0, b: 0, a: 0}
+    - _RoadGround0: {r: 0, g: 0, b: 0, a: 0}
+    - _RoadGround1: {r: 0, g: 0, b: 0, a: 0}
+    - _RoadGround2: {r: 0, g: 0, b: 0, a: 0}
+    - _RoadGround3: {r: 0, g: 0, b: 0, a: 0}
+    - _RoadGround4: {r: 0, g: 0, b: 0, a: 0}
+    - _RoadGround5: {r: 0, g: 0, b: 0, a: 0}
+    - _RoadGround6: {r: 0, g: 0, b: 0, a: 0}
+    - _RoadGround7: {r: 0, g: 0, b: 0, a: 0}
+    - _Roof0: {r: 0, g: 0, b: 0, a: 0}
+    - _Roof1: {r: 0, g: 0, b: 0, a: 0}
+    - _Roof2: {r: 0, g: 0, b: 0, a: 0}
+    - _Roof3: {r: 0, g: 0, b: 0, a: 0}
+    - _Roof4: {r: 0, g: 0, b: 0, a: 0}
+    - _Roof5: {r: 0, g: 0, b: 0, a: 0}
+    - _Roof6: {r: 0, g: 0, b: 0, a: 0}
+    - _Roof7: {r: 0, g: 0, b: 0, a: 0}
+    - _SettlementBodyPose: {r: 0, g: 0, b: 0, a: 1}
+    - _SettlementCounts: {r: 0, g: 0, b: 0, a: 0}
+    - _SettlementFrameRect: {r: 0, g: 0, b: 1, a: 1}
+    - _SettlementFrameRoof: {r: 0, g: 0, b: 0, a: 0}
+    - _SettlementFrameUv: {r: 0, g: 0, b: 1, a: 1}
+    - _SettlementRegion: {r: 0, g: 0, b: 1, a: 1}
+    - _SettlementSubject0: {r: 0, g: 0, b: 0, a: 0}
+    - _SettlementSubject1: {r: 0, g: 0, b: 0, a: 0}
+    - _VillageMapRect: {r: 0, g: 0, b: 1, a: 1}
+  m_BuildTextureStacks: []

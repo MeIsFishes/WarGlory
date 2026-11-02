@@ -1,0 +1,19 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownSquadTarget",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "RangedEnemy",
+        "1"                : "WoundedRetreating",
+        "2"                : "WoundedAlly",
+        "3"                : "FrontlineAlly"
+    }
+}

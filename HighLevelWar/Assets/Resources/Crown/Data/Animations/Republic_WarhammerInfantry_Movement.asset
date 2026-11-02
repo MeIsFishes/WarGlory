@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Republic_WarhammerInfantry_Movement
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Republic_WarhammerInfantry_Movement
+  Script: "\u4E24\u5F20\u72EC\u7ACB\u4F4E\u8FC8\u6B65\u59FF\u6001\u6BCF0.6\u79D2\u4EA4\u66FF\uFF0C\u8FD1\u8FDC\u817F\u4E0E\u819D\u80EB\u7532\u771F\u5B9E\u4EA4\u6362\u524D\u540E\u53CA\u652F\u6491\uFF0C\u53CC\u811A\u8D34\u5730\uFF0C\u4E0D\u9AD8\u62AC\u811A\u6216\u62AC\u819D\uFF1B\u53CC\u624B\u4FDD\u6301\u864E\u53E3\u5305\u63E1\u540C\u4E00\u76F4\u9524\u67C4\uFF0C\u6CBF\u6C11\u5175\u7B80\u6D01\u660E\u6697\u5757\u753B\u98CE\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_REP_HAM_Movement_A
+      Offset: {x: 4.8307996, y: 0.96211594}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.93002164
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_REP_HAM_Movement_B
+      Offset: {x: 4.8307996, y: 0.5186128}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.93002164
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.6
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
+      RandomStrings:
+      - Key: Audio.Key
+        Values:
+        - footstep_grass_000
+        - footstep_grass_001
+        - footstep_grass_002
+        - footstep_grass_003
+        - footstep_grass_004
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
+      RandomStrings:
+      - Key: Audio.Key
+        Values:
+        - footstep_grass_000
+        - footstep_grass_001
+        - footstep_grass_002
+        - footstep_grass_003
+        - footstep_grass_004
+    Dependencies: []
+  GroupId: Republic_WarhammerInfantry_Movement
+  VisualId: Republic_WarhammerInfantry
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 7
+    ProjectileSize: 32
+    ArcHeight: 0.25
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

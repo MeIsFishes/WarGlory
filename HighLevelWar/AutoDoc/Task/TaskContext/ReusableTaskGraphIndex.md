@@ -1,0 +1,62 @@
+# 通用Task子图总文档
+
+## 1. 通用子图索引
+
+| Task图 | 图类型 | 绑定Context | 作用 |
+| --- | --- | --- | --- |
+| FrameAnimationSound | BehaviorTree | TaskContextFrameAnimationEvent | 向通用动画音效输出作用域提交一次播放请求。 |
+| CrownPassiveAttributes | BehaviorTree | TaskContextCrownPassive | 从被动黑板一次性注册单位实例属性及条件因素，或只读声明来源。 |
+| CrownIncomingDamage | BehaviorTree | TaskContextCrownIncomingDamage | 根据攻击来源标签累计本次减伤，供伤害规则及快照估算复用。 |
+| CrownProjectileStyle | BehaviorTree | TaskContextCrownAnimationEvent | 根据已结算伤害与动画黑板参数返回普通或强击投射样式，并按配置重力和稳定随机时间倍率求解端点弹道；不拥有飞行时钟。 |
+| CrownAfterMove | BehaviorTree | TaskContextCrownBuff | 移动完成基础空图，监听回调随后执行通用MoveCompleted配置响应。 |
+| CrownGlobalIncome | BehaviorTree | TaskContextCrownGlobalIncome | 累计玩家收入增量，可复用于提供相同输入的配置调用处。 |
+| CrownVillageIncome | BehaviorTree | TaskContextCrownVillageIncome | 按门槛累计村庄产出倍率。 |
+| CrownTechnologyModifier | BehaviorTree | TaskContextCrownModifier | 按种类与单位筛选返回只读修正。 |
+| CrownTechnologyApply | BehaviorTree | TaskContextCrownTechnology | 从参数描述或登记永久属性来源，并按技能ID赋予受益单位技能。 |
+
+| AiSharedCommonStrategicPoints | BehaviorTree | TaskContextCrownAi | 发现战略点、关联最近据点与路线并保存完整目录和活动数量。 |
+| AiSharedCommonDispatchCandidate | BehaviorTree | TaskContextCrownAi | 当前派遣资格排除防守和医疗使命。 |
+| AiSharedCommonMilitaryPressure | BehaviorTree | TaskContextCrownAi | 按原始维护净收支累加推进权重。 |
+| AiSharedCommonDevelopmentPressure | BehaviorTree | TaskContextCrownAi | 按相同经济压力调整发展权重。 |
+
+| AiSharedCommonNeutralCaptureDemand | BehaviorTree | TaskContextCrownAi | 按实际已派军力与配置守军倍率计算0/1增援需求，空村至少需要一支实际小队。 |
+| AiSharedCommonCaptureSquad | BehaviorTree | TaskContextCrownAi | 保持占领目标直至己方或盟友易主；之后评分选择下一目标。 |
+
+| AiSharedCommonTacticsModifiers | BehaviorTree | TaskContextCrownAi | 按命令权重和局部态势写三项姿态分数。 |
+| AiSharedCommonTargetScore | BehaviorTree | TaskContextCrownAi | 单个候选攻击目标的收益、克制、职责与姿态评分，零分拒绝。 |
+| AiSharedCommonPositionScore | BehaviorTree | TaskContextCrownAi | 单个合法站位的进展、支援、射程评分及Allowed/KeepCurrent。 |
+
+
+| AiSharedCommonAssemblyExpansion | BehaviorTree | TaskContextCrownAi | 为当前集结队选择或维护临时中立村庄目标，不解除生产绑定。 |
+| AiSharedCommonVillagePreference | BehaviorTree | TaskContextCrownAi | 累加邻近中立点奖励和近己方、远敌方主城的敌村奖励。 |
+| `CrownAttributeSourceSet` | BehaviorTree | `TaskContextCrownAttributeSourceSet` | 原子替换或撤回限定命名空间的持续属性来源集，不补即时生命和护盾。 |
+| CrownAttackGroup | BehaviorTree | TaskContextCrownAttack | 同步结算普通、反击、散射及技能攻击载荷，复用正式伤害与科技回调。 |
+| `CrownKillRecovery` | BehaviorTree | `TaskContextCrownBuff` | 整体真实击杀后按参数回复存活主体。 |
+| `CrownKillAura` | BehaviorTree | `TaskContextCrownBuff` | 捕获队友并发放即时治疗及下一本人回合基础伤害。 |
+
+| CrownSkillCastCells | BehaviorTree | TaskContextCrownSkill | 由独立黑板参数生成范围、目标模式、区域和颜色。 |
+| CrownSkillAreaTargets | BehaviorTree | TaskContextCrownSkill | 从既有区域无放回抽取确定目标格。 |
+| CrownSkillChainTargets | BehaviorTree | TaskContextCrownSkill | 只读查询按最低生命比例或最近距离排序的确定性链，按单位Id去重并保留足迹值。 |
+| CrownSkillCatapult | BehaviorTree | TaskContextCrownSkill | 保留原 key 的公共技能攻击与治疗效果桥接，不重新抽样。 |
+| CrownAttackRangedPhysical | BehaviorTree | TaskContextCrownAttackBuild | 纯构建统一攻击数据，供预览、正式结算与估算复用。 |
+| CrownAttackMeleePhysical | BehaviorTree | TaskContextCrownAttackBuild | 纯构建统一攻击数据，供预览、正式结算与估算复用。 |
+| CrownAttackMagical | BehaviorTree | TaskContextCrownAttackBuild | 纯构建统一攻击数据，供预览、正式结算与估算复用。 |
+| CrownAttackHealing | BehaviorTree | TaskContextCrownAttackBuild | 纯构建统一攻击数据，供预览、正式结算与估算复用。 |
+
+| CrownAttackArmorPiercing | BehaviorTree | TaskContextCrownAttackBuild | 构建部分忽略护甲的攻击，并通过独立节点注册加成说明。 |
+
+| AiFrontPositionFactors | BehaviorTree | TaskContextCrownAi | 对全部合法赶路落点，按到反向 B* 基准格的距离累计指数衰减奖励，并保留集结到位偏好；有攻击目标时调用机会因素。 |
+| AiFrontSourceScore | BehaviorTree | TaskContextCrownAi | 目标确定后，按统一单格步兵 G 与兵员位置比较空闲己方前线；同时严格超过最近合法来源的配置倍数及平地步兵 G 换算下限时覆盖为强惩罚分；新提案和筹备迁移共用。 |
+| AiFrontProductionSupportScore | BehaviorTree | TaskContextCrownAi | 比较为集结点产兵或不参与生产，累计 G 接近度、前线与已分配因素；新提案及归属变化后的支援复核共用。 |
+| AiMayorRecruitScore | BehaviorTree | TaskContextCrownAi | 镇长普通、扩编及应急征兵共用，读取本角色兵种基础分和黄金奖励，不评估通用战斗力或资源性价比。 |
+| AiConsulRecruitScore | BehaviorTree | TaskContextCrownAi | 执政官普通、扩编及应急征兵共用；基础与黄金奖励独立配置，持剑民兵可按已观察敌方步兵战力占比获得应对奖励。 |
+| AiAttackOpportunityFactors | BehaviorTree | TaskContextCrownAi | 累计无反击、有利交换、主目标期望损耗比例及筹备成员耽误集结推进的有限代价；供选敌、实际攻击落点及赶路后攻击共享。 |
+| CrownAnimationActionPresentation | BehaviorTree | TaskContextCrownAnimationEvent | 为普通攻击或显式技能解析可配置位移和虚影。 |
+| CrownAnimationHitPresentation | BehaviorTree | TaskContextCrownAnimationEvent | 为受击主体解析推远与虚影，致死筛选由图条件控制。 |
+| CrownChannelAnimation | BehaviorTree | TaskContextCrownChannelAnimation | 持续施法期间按配置间隔轮换模型双姿态，不触发音效或特效。 |
+| CrownPassiveMovementModel | BehaviorTree | TaskContextCrownPassive | 监听自身移动表现起止，启用既有模型表配置的移动外观。 |
+| CrownAnimationOverlayPresentation | BehaviorTree | TaskContextCrownAnimationEvent | 为角色动作声明独立特效叠层、延迟、速度和透明度。 |
+
+| AiRepublicTechnologyScore | BehaviorTree | TaskContextCrownAi | 由角色科技优先级、受益及净收入事实评分，供共和国角色研发共用。 |
+
+| AiPriestAfterMarchScore | BehaviorTree | TaskContextCrownAi | 牧师赶路后比较有效治疗与严格超过阈值的补刀机会，保留抽样竞争。 |

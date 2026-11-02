@@ -1,0 +1,22 @@
+{
+  "name": "HighLevelWar",
+  "rootNamespace": "HighLevelWar",
+  "references": [
+    "BbxCommon",
+    "CrossLibrary",
+    "UniTask",
+    "Unity.Entities",
+    "Unity.Collections",
+    "Unity.TextMeshPro",
+    "Unity.ugui"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

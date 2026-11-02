@@ -1,0 +1,42 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownPassive",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Effect"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Effect",
+      "Type": "HighLevelWar.TaskCrownPassiveListener",
+      "Fields": {
+        "Event": {
+          "Source": "Blackboard",
+          "Value": "Event"
+        },
+        "EffectTask": {
+          "Source": "Blackboard",
+          "Value": "EffectTask"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

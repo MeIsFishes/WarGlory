@@ -1,0 +1,42 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextFrameAnimationEvent",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceFrameAnimationSound_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceFrameAnimationSound_1",
+            "Type": "BbxCommon.TaskOnceFrameAnimationSound",
+            "Fields": {
+                "Key": {
+                    "Source": "Blackboard",
+                    "Value": "Audio.Key"
+                },
+                "Volume": {
+                    "Source": "Blackboard",
+                    "Value": "Audio.Volume"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

@@ -1,0 +1,165 @@
+{
+  "Version": 1,
+  "Faction": "Republic",
+  "ForestScale": 1.43,
+  "Textures": [
+    {
+      "Terrain": "Plain",
+      "SpriteKey": "Crown_Terrain_Faction_Republic_Grass"
+    },
+    {
+      "Terrain": "Road",
+      "SpriteKey": "Crown_Terrain_Faction_Republic_RoadBrick",
+      "FieldScale": 2
+    },
+    {
+      "Terrain": "Forest",
+      "SpriteKey": "Crown_Terrain_Faction_Republic_StonePineForestAtlas"
+    }
+  ],
+  "GrassDetailOpacity": 0,
+  "Forest": {
+    "Version": 1,
+    "Trees": [
+      {
+        "Id": "stone-pine-01",
+        "Weight": 1,
+        "MinSize": 0.66,
+        "MaxSize": 0.78,
+        "MinSpacing": 0.24,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "stone-pine-02",
+        "Weight": 1,
+        "MinSize": 0.675,
+        "MaxSize": 0.8,
+        "MinSpacing": 0.255,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "stone-pine-03",
+        "Weight": 1,
+        "MinSize": 0.6900000000000001,
+        "MaxSize": 0.78,
+        "MinSpacing": 0.27,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "stone-pine-04",
+        "Weight": 1,
+        "MinSize": 0.66,
+        "MaxSize": 0.8,
+        "MinSpacing": 0.24,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "stone-pine-05",
+        "Weight": 1,
+        "MinSize": 0.675,
+        "MaxSize": 0.78,
+        "MinSpacing": 0.255,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "stone-pine-06",
+        "Weight": 1,
+        "MinSize": 0.6900000000000001,
+        "MaxSize": 0.8,
+        "MinSpacing": 0.27,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "italian-cypress-07",
+        "Weight": 0.55,
+        "MinSize": 0.76,
+        "MaxSize": 0.9,
+        "MinSpacing": 0.22,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "ancient-holm-oak-08",
+        "Weight": 0.04,
+        "MinSize": 1.03333333,
+        "MaxSize": 1.2,
+        "MinSpacing": 0.41333333,
+        "Priority": 1,
+        "AnchorOffset": {
+          "x": 0.4,
+          "y": 0.5
+        },
+        "RequiredCells": [
+          {
+            "Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "Terrain": "Forest"
+          },
+          {
+            "Offset": {
+              "x": 1,
+              "y": 0
+            },
+            "Terrain": "Forest"
+          },
+          {
+            "Offset": {
+              "x": 0,
+              "y": 1
+            },
+            "Terrain": "Forest"
+          },
+          {
+            "Offset": {
+              "x": 1,
+              "y": 1
+            },
+            "Terrain": "Forest"
+          }
+        ],
+        "SpacingRules": [
+          {
+            "OtherId": "ancient-holm-oak-08",
+            "Distance": 2.33333333
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,530 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownDevelopmentWeight_2",
+          "TaskNodeSelector_4",
+          "TaskNodeSelector_8",
+          "TaskOnceCrownDevelopmentWeight_3",
+          "TaskNodeSelector_12",
+          "EconomicPressure",
+          "TaskNodeSelector_16",
+          "TaskNodeSelector_20"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentWeight_2",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentWeight",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "WaitingTurns"
+        },
+        "Amount": {
+          "Source": "Blackboard",
+          "Value": "Personality.WaitWeight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentWeight_3",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentWeight",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "ClampMaximum"
+        },
+        "Amount": {
+          "Source": "Value",
+          "Value": 100
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_4",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownDevelopmentWeight_6",
+          "TaskNodeSequence_7"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_5",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Calm"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "MinimumUnits": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "MinimumFrontline": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "MinimumRanged": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentWeight_6",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentWeight",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Amount": {
+          "Source": "Blackboard",
+          "Value": "Personality.PeaceWeight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownDevelopment_5"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_7",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {
+        "Tasks": {
+          "Source": "Value",
+          "Value": ""
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_8",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownDevelopmentWeight_10",
+          "TaskNodeSequence_11"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_9",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Contested"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "MinimumUnits": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "MinimumFrontline": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "MinimumRanged": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentWeight_10",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentWeight",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Amount": {
+          "Source": "Blackboard",
+          "Value": "Personality.ContestWeight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownDevelopment_9"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_11",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {
+        "Tasks": {
+          "Source": "Value",
+          "Value": ""
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_12",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownDevelopmentWeight_14",
+          "TaskNodeSequence_15"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_13",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Threatened"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "MinimumUnits": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "MinimumFrontline": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "MinimumRanged": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentWeight_14",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentWeight",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Amount": {
+          "Source": "Blackboard",
+          "Value": "Personality.ThreatWeight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownDevelopment_13"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_15",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {
+        "Tasks": {
+          "Source": "Value",
+          "Value": ""
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_16",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownDevelopmentWeight_18",
+          "TaskNodeSequence_19"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_17",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "BasicForceNeeded"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "MinimumUnits": {
+          "Source": "Value",
+          "Value": 4
+        },
+        "MinimumFrontline": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "MinimumRanged": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentWeight_18",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentWeight",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Amount": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownDevelopment_17"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_19",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {
+        "Tasks": {
+          "Source": "Value",
+          "Value": ""
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_20",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownDevelopmentWeight_22",
+          "TaskNodeSequence_23"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_21",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "StrongAdvantage"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 3
+        },
+        "MinimumUnits": {
+          "Source": "Value",
+          "Value": 8
+        },
+        "MinimumFrontline": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "MinimumRanged": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDevelopmentWeight_22",
+      "Type": "HighLevelWar.TaskOnceCrownDevelopmentWeight",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Amount": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownDevelopment_21"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_23",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {
+        "Tasks": {
+          "Source": "Value",
+          "Value": ""
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "EconomicPressure",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonDevelopmentPressure"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

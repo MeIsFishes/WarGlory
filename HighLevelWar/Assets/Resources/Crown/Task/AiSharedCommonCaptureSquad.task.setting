@@ -1,0 +1,149 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "CaptureOrRetask"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CaptureOrRetask",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "KeepObjective",
+          "NextObjective"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "KeepObjective",
+      "Type": "HighLevelWar.TaskOnceCrownSquadOrder",
+      "Fields": {
+        "Order": {
+          "Source": "Value",
+          "Value": "Advance"
+        },
+        "Point": {
+          "Source": "Value",
+          "Value": "AssignedObjective"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "NotOwned"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NotOwned",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "AssignedObjectiveOwned"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NextObjective",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "FrontScores",
+          "SelectFront",
+          "Advance"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FrontScores",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonSquadFrontScores"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "SelectFront",
+      "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Select"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Advance",
+      "Type": "HighLevelWar.TaskOnceCrownSquadOrder",
+      "Fields": {
+        "Order": {
+          "Source": "Value",
+          "Value": "Advance"
+        },
+        "Point": {
+          "Source": "Value",
+          "Value": "Objective"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

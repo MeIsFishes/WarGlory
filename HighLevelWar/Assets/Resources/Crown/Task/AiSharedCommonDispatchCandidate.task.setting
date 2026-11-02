@@ -1,0 +1,86 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Entry"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Entry",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [
+          "NotGuard",
+          "NotMedical"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NotGuard",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Mission"
+        },
+        "Mission": {
+          "Source": "Value",
+          "Value": "Defend"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NotMedical",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Mission"
+        },
+        "Mission": {
+          "Source": "Value",
+          "Value": "Medical"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

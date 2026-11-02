@@ -1,0 +1,479 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownMilitaryPlanning_2",
+          "TaskOnceCrownThreatAnalysis_12",
+          "TaskOnceCrownEmergencyResponders_13",
+          "TaskOnceCrownMilitaryPlanning_3",
+          "TaskNodeSelector_5",
+          "TaskOnceCrownMilitaryPlanning_9",
+          "TaskOnceCrownMobilization_15",
+          "TaskOnceCrownMilitaryPlanning_16",
+          "Village_0",
+          "TaskOnceCrownMilitaryPlanning_17",
+          "TaskOnceCrownGarrison_4",
+          "TaskOnceCrownEmergencyResponders_14",
+          "TaskOnceCrownDefenseLine_10",
+          "TaskOnceCrownMilitaryPlanning_11"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownMilitaryPlanning_2",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryPlanning",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Observe"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownMilitaryPlanning_3",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryPlanning",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Refresh"
+        },
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonTaskRefresh"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownGarrison_4",
+      "Type": "HighLevelWar.TaskOnceCrownGarrison",
+      "Fields": {
+        "Count": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "FrontlinePenalty": {
+          "Source": "Value",
+          "Value": 100
+        },
+        "KeepExisting": {
+          "Source": "Value",
+          "Value": true
+        },
+        "AllowSupport": {
+          "Source": "Value",
+          "Value": false
+        },
+        "AllowFlying": {
+          "Source": "Value",
+          "Value": false
+        },
+        "AllowFieldSquads": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_5",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownMilitaryObjective_6",
+          "TaskOnceCrownMilitaryObjective_7",
+          "TaskOnceCrownMilitaryObjective_8"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownMilitaryObjective_6",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryObjective",
+      "Fields": {
+        "Source": {
+          "Source": "Value",
+          "Value": "SelectedFront"
+        },
+        "FrontIndex": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownMilitaryObjective_7",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryObjective",
+      "Fields": {
+        "Source": {
+          "Source": "Value",
+          "Value": "NearestHostile"
+        },
+        "FrontIndex": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownMilitaryObjective_8",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryObjective",
+      "Fields": {
+        "Source": {
+          "Source": "Value",
+          "Value": "Clear"
+        },
+        "FrontIndex": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownMilitaryPlanning_9",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryPlanning",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "FormSquads"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownDefenseLine_10",
+      "Type": "HighLevelWar.TaskOnceCrownDefenseLine",
+      "Fields": {
+        "CenterOffset": {
+          "Source": "Value",
+          "Value": 3
+        },
+        "MaxDistance": {
+          "Source": "Value",
+          "Value": 8
+        },
+        "SquadSeparation": {
+          "Source": "Value",
+          "Value": 3
+        },
+        "DistanceWeight": {
+          "Source": "Value",
+          "Value": 20
+        },
+        "TravelWeight": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "DangerWeight": {
+          "Source": "Value",
+          "Value": 20
+        },
+        "OverlapPenalty": {
+          "Source": "Value",
+          "Value": 200
+        },
+        "KeepCenterBonus": {
+          "Source": "Value",
+          "Value": 24
+        },
+        "KeepPostBonus": {
+          "Source": "Value",
+          "Value": 12
+        },
+        "TerrainWeight": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "RearOffset": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "PreferSeparateSectors": {
+          "Source": "Value",
+          "Value": true
+        },
+        "UseForwardBuilding": {
+          "Source": "Value",
+          "Value": true
+        },
+        "KeepFieldPosition": {
+          "Source": "Value",
+          "Value": true
+        },
+        "FaceNearestEnemy": {
+          "Source": "Value",
+          "Value": true
+        },
+        "FrontRoles": {
+          "Source": "Value",
+          "Value": "Tank, Assault"
+        },
+        "RearRoles": {
+          "Source": "Value",
+          "Value": "Ranged, Healer, Support"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownMilitaryPlanning_11",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryPlanning",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Members"
+        },
+        "TaskKey": {
+          "Source": "Context",
+          "Value": "MilitaryStrategyTask"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownThreatAnalysis_12",
+      "Type": "HighLevelWar.TaskOnceCrownThreatAnalysis",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "SelectHome"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownEmergencyResponders_13",
+      "Type": "HighLevelWar.TaskOnceCrownEmergencyResponders",
+      "Fields": {
+        "CandidateTaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonEmergencyCandidate"
+        },
+        "MinimumCount": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "ReserveCount": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "UnitsPerThreat": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "ThreatReachBonus": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownEmergencyResponders_14",
+      "Type": "HighLevelWar.TaskOnceCrownEmergencyResponders",
+      "Fields": {
+        "CandidateTaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonEmergencyCandidate"
+        },
+        "MinimumCount": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "ReserveCount": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "UnitsPerThreat": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "ThreatReachBonus": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownMobilization_15",
+      "Type": "HighLevelWar.TaskOnceCrownMobilization",
+      "Fields": {
+        "PointScoreTask": {
+          "Source": "Value",
+          "Value": "AiSharedCommonMobilizationPointScore"
+        },
+        "Temperature": {
+          "Source": "Blackboard",
+          "Value": "Personality.MobilizationTemperature"
+        },
+        "MinimumScore": {
+          "Source": "Value",
+          "Value": -500
+        },
+        "MaximumAssemblyTurns": {
+          "Source": "Blackboard",
+          "Value": "Personality.AssemblyBudgetTurns"
+        },
+        "ObservationRadius": {
+          "Source": "Value",
+          "Value": 4
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownMilitaryPlanning_16",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryPlanning",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "SquadOrders"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownMilitaryPlanning_17",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryPlanning",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "SquadTactics"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Village_0",
+      "Type": "HighLevelWar.TaskOnceCrownMilitaryPlanning",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "AssemblyObjectives"
+        },
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonAssemblyExpansion"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

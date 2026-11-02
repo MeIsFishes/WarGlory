@@ -1,0 +1,717 @@
+using System;
+using System.Collections.Generic;
+using BbxCommon;
+using BigInteger = System.Numerics.BigInteger;
+
+namespace HighLevelWar
+{
+    public enum CrownAttackRollMode { Normal, Disadvantage, Advantage }
+
+    public sealed class CrownCombatPreview
+    {
+        public string Error,CounterReason;
+        public int AttackerHp,AttackerShield,TargetHp,TargetShield,DamageMinimum,DamageMaximum;
+        public int AttackerTemporaryShield,TargetTemporaryShield;
+        public CrownAttackRollInfo RollInfo;
+        public List<CrownBattleEvent> Hits=new();
+    }
+    public static partial class CrownCombatRules
+    {
+        /// <summary>Post-mitigation outgoing counter modifier; zeroed effects remain zero.</summary>
+        public static decimal CounterAmount(decimal amount,ICrownUnitStats attacker,bool counter)
+        {
+            if(!counter || amount<=0 || attacker.CounterDamageReduction==0)return amount;
+            return Math.Min(amount,Math.Max(1m,amount*(100-attacker.CounterDamageReduction)/100m));
+        }
+        // The least protected occupied cell determines terrain armor, also for preview proxies.
+        public static int Armor(CrownBattleState s,CrownUnitState unit)
+            =>Armor(s,unit,unit.Cell);
+        public static int Armor(CrownBattleState s,CrownUnitState unit,CrownCell anchor,int? observer=null)
+            =>(int)Math.Min(int.MaxValue,Math.Max(0,(long)CrownBoardRules.UnitData(unit).Armor+unit.TemporaryArmor+CrownBoardRules.TerrainArmor(s,unit,anchor)+CrownBoardRules.BuildingArmor(s,unit,anchor,observer)));
+
+
+        public static int Damage(CrownBattleState s,CrownUnitState attacker,CrownUnitState target,string attackId=null)
+        {
+            var stats=CrownBoardRules.UnitData(attacker);
+            var attack=CrownAttackRules.Select(stats,CrownBoardRules.Distance(attacker,attacker.Cell,target),requestedId:attackId)
+                ??CrownAttackRules.Select(stats,stats.MinRange,requestedId:attackId);
+            return attack.HasValue?ExpectedDamage(attack.Value,CrownBoardRules.UnitData(target),Armor(s,target),CrownAttackData.TerrainMask(s,target),target.Hp):0;
+        }
+        public static int Damage(CrownBattleState s,ICrownUnitStats a,CrownUnitState target)
+        {
+            var t=CrownBoardRules.UnitData(target);
+            var attack=CrownAttackRules.Select(a,a.MinRange);
+            if(!attack.HasValue)return 0;
+            return ExpectedDamage(attack.Value,t,Armor(s,target),CrownAttackData.TerrainMask(s,target),target.Hp);
+        }
+        /// <summary>Unpositioned roster estimate: no terrain, building or temporary modifiers.</summary>
+        public static int BaseDamage(ICrownUnitStats attacker,ICrownUnitStats target)
+            =>DamageAfterArmor(attacker,target,target.Armor);
+        private static int DamageAfterArmor(ICrownUnitStats attacker,ICrownUnitStats target,int armor)
+        {
+            var attack=CrownAttackRules.Select(attacker,attacker.MinRange);
+            if(!attack.HasValue)return 0;
+            return ExpectedDamage(attack.Value,target,armor);
+        }
+        /// <summary>Shared damage arithmetic for authoritative units and generic observed statistics.</summary>
+        public static int SourceReduction(CrownAttackProfile attack,ICrownUnitStats target)
+            =>CrownIncomingDamageListeners.Reduction(attack.Definition.Tags,target);
+        public static int DamageFromStats(long attack,int antiLarge,bool targetLarge,int armor,int reduction=0,int sourceReduction=0)
+            =>(int)Math.Min(int.MaxValue,Math.Max(1,Math.Max(0,attack+(targetLarge?antiLarge:0)-Math.Max(0,armor))*(100-Math.Max(0,Math.Min(100,reduction)))*(100-Math.Max(0,Math.Min(100,sourceReduction)))/10000));
+        public static int DamageBound(CrownBattleState s,CrownUnitState attacker,CrownUnitState target,bool upper,string attackId=null)
+        {
+            var a=CrownBoardRules.UnitData(attacker);
+            CrownAttackProfile? selected=string.IsNullOrEmpty(attackId)?CrownAttackRules.Select(a,CrownBoardRules.Distance(attacker,attacker.Cell,target)):new CrownAttackProfile(a,attackId);
+            if(!selected.HasValue && string.IsNullOrEmpty(attackId))selected=CrownAttackRules.Select(a,a.MinRange);
+            if(!selected.HasValue)return 0;
+            var data=CrownAttackData.Create(selected.Value,CrownBoardRules.UnitData(target),Armor(s,target),CrownAttackData.TerrainMask(s,target),target.Hp);
+            try{return upper?data.DamageMaximum:data.DamageMinimum;}finally{data.CollectToPool();}
+        }
+        public static string DamageRange(CrownBattleState s,CrownUnitState attacker,CrownUnitState target)
+            =>DamageBound(s,attacker,target,false)+"—"+DamageBound(s,attacker,target,true);
+
+        public static int RollDamage(CrownBattleState s,int minimum,int maximum,CrownAttackRollMode mode=CrownAttackRollMode.Normal)
+        {
+            if(maximum<minimum)throw new ArgumentOutOfRangeException(nameof(maximum));
+            if(minimum==maximum)return minimum;
+            if(mode==CrownAttackRollMode.Normal)return minimum+(int)NextRandom(s,(uint)((long)maximum-minimum+1));
+            uint range=(uint)((long)maximum-minimum+1);
+            int first=minimum+(int)NextRandom(s,range),second=minimum+(int)NextRandom(s,range);
+            return mode==CrownAttackRollMode.Advantage?Math.Max(first,second):Math.Min(first,second);
+        }
+        public static int ExpectedDamage(int minimum,int maximum,int bonus,int armor,int reduction,int sourceReduction,CrownAttackRollMode mode)
+        {
+            long count=(long)maximum-minimum+1;
+            if(count<=0)throw new ArgumentOutOfRangeException(nameof(maximum));
+            int factor=(100-Math.Clamp(reduction,0,100))*(100-Math.Clamp(sourceReduction,0,100));
+            if(factor==0)return 1;
+            long offset=(long)bonus-Math.Max(0,armor);
+            // The transform is constant below damage 2 and above the int saturation point.
+            long start=Math.Max(minimum,(20000L+factor-1)/factor-offset);
+            long end=Math.Min(maximum,((long)int.MaxValue*10000+factor-1)/factor-offset-1);
+            decimal sum=RollWeightSum(minimum,Math.Min(maximum,start-1),minimum,maximum,mode);
+            sum+=(decimal)int.MaxValue*RollWeightSum(Math.Max(minimum,end+1),maximum,minimum,maximum,mode);
+            if(start<=end)
+            {
+                // floor((roll+offset)*factor/10000) repeats modulo this period.
+                // Each residue is an arithmetic progression; at most 10000 are needed.
+                int divisor=10000,value=factor;
+                while(value!=0){int remainder=divisor%value;divisor=value;value=remainder;}
+                int period=10000/divisor,damageStep=factor/divisor;
+                for(long first=start;first<=end && first-start<period;first++)
+                {
+                    decimal n=(end-first)/period+1;
+                    decimal damage=(first+offset)*factor/10000;
+                    decimal weight=mode==CrownAttackRollMode.Normal?1:mode==CrownAttackRollMode.Advantage?2*(first-minimum)+1:2*(maximum-first)+1;
+                    decimal weightStep=mode==CrownAttackRollMode.Normal?0:mode==CrownAttackRollMode.Advantage?2*period:-2*period;
+                    decimal sumK=n*(n-1)/2,sumK2=n*(n-1)*(2*n-1)/6;
+                    sum+=n*weight*damage+(weight*damageStep+weightStep*damage)*sumK+weightStep*damageStep*sumK2;
+                }
+            }
+            return (int)Math.Clamp(decimal.Floor(sum/(mode==CrownAttackRollMode.Normal?count:(decimal)count*count)),1,int.MaxValue);
+        }
+        private static decimal RollWeightSum(long start,long end,int minimum,int maximum,CrownAttackRollMode mode)
+        {
+            if(start>end)return 0;
+            if(mode==CrownAttackRollMode.Normal)return end-start+1;
+            decimal first=mode==CrownAttackRollMode.Advantage?2*(start-minimum)+1:2*(maximum-start)+1;
+            decimal last=mode==CrownAttackRollMode.Advantage?2*(end-minimum)+1:2*(maximum-end)+1;
+            return (end-start+1)*(first+last)/2;
+        }
+        private static int ExpectedDamage(CrownAttackProfile attack,ICrownUnitStats target,int armor,uint terrainMask=0,int targetHp=-1)
+        {
+            var data=CrownAttackData.Create(attack,target,armor,terrainMask,targetHp);
+            try{return data.ExpectedDamage;}finally{data.CollectToPool();}
+        }
+        public static double KillProbability(CrownBattleState state,CrownUnitState attacker,CrownUnitState target,string attackId,int strikes)
+        {
+            var data=CrownAttackData.Create(new CrownAttackProfile(CrownBoardRules.UnitData(attacker),attackId),CrownBoardRules.UnitData(target),Armor(state,target),CrownAttackData.TerrainMask(state,target),target.Hp);
+            try
+            {
+                if(strikes>1 && data.Factors.Exists(f=>f.TargetHpBelowPercent>0))
+                    return TargetHealthKillProbability(data,strikes,target.Hp,checked(target.Shield+target.TemporaryShield));
+                return KillProbability(data.Minimum,data.Maximum,strikes,target.Hp,checked(target.Shield+target.TemporaryShield),data.Bonus,data.Armor,0,data.Reduction,data.RollInfo.Mode);
+            }
+            finally{data.CollectToPool();}
+        }
+        private static double TargetHealthKillProbability(CrownAttackData data,int strikes,int hp,int shield)
+        {
+            long required=(long)hp+shield;
+            if(required<=(long)data.DamageMinimum*strikes)return 1;
+            if(required>(long)data.DamageMaximum*strikes)return 0;
+            var current=SimplePool<Dictionary<long,double>>.Alloc();current.Clear();current[0]=1;
+            var next=SimplePool<Dictionary<long,double>>.Alloc();next.Clear();
+            var weights=SimplePool<Dictionary<(CrownAttackRollMode,int),double>>.Alloc();weights.Clear();
+            try
+            {
+                double kill=0;
+                for(int hit=0;hit<strikes && current.Count>0;hit++)
+                {
+                    next.Clear();
+                    foreach(var pair in current)
+                    {
+                        int remainingHp=(int)(hp-Math.Max(0,pair.Key-shield));
+                        int remainingShield=(int)Math.Max(0,shield-pair.Key);
+                        var mode=data.RollAgainst(data.TargetTags,data.TargetTerrainMask,remainingHp,data.TargetMaxHp).Mode;
+                        double Tail(int amount)=>KillProbability(data.Minimum,data.Maximum,1,amount,0,data.Bonus,data.Armor,0,data.Reduction,mode);
+                        long lethal=required-pair.Key;
+                        // A lethal tail can exceed int.MaxValue when shields and HP are combined.
+                        kill+=pair.Value*KillProbability(data.Minimum,data.Maximum,1,remainingHp,remainingShield,data.Bonus,data.Armor,0,data.Reduction,mode);
+                        for(long damage=data.DamageMinimum;damage<=data.DamageMaximum && damage<lethal;damage++)
+                        {
+                            var key=(mode,(int)damage);
+                            if(!weights.TryGetValue(key,out double probability))
+                            {
+                                probability=Tail((int)damage)-(damage==int.MaxValue?0:Tail((int)damage+1));
+                                weights.Add(key,probability);
+                            }
+                            if(probability<=0)continue;
+                            long total=pair.Key+damage;next.TryGetValue(total,out double prior);next[total]=prior+pair.Value*probability;
+                        }
+                    }
+                    var swap=current;current=next;next=swap;
+                }
+                return Math.Clamp(kill,0,1);
+            }
+            finally{current.Clear();current.CollectToPool();next.Clear();next.CollectToPool();weights.Clear();weights.CollectToPool();}
+        }
+        /// <summary>Uses the same raw roll transform as every authoritative strike.</summary>
+        public static double KillProbability(int rawMinimum,int rawMaximum,int strikes,int hp,int shield,int bonus,int armor,int reduction,int sourceReduction,CrownAttackRollMode mode)
+        {
+            int minimum=DamageFromStats((long)rawMinimum+bonus,0,false,armor,reduction,sourceReduction);
+            int maximum=DamageFromStats((long)rawMaximum+bonus,0,false,armor,reduction,sourceReduction);
+            long required=(long)hp+shield;
+            if(required<=(long)minimum*strikes)return 1;
+            if(strikes<=0 || required>(long)maximum*strikes)return 0;
+            long FirstRoll(long damage)
+            {
+                long low=rawMinimum,high=(long)rawMaximum+1;
+                while(low<high)
+                {
+                    long middle=low+(high-low)/2;
+                    if(DamageFromStats(middle+bonus,0,false,armor,reduction,sourceReduction)>=damage)high=middle;
+                    else low=middle+1;
+                }
+                return low;
+            }
+            long rawCount=(long)rawMaximum-rawMinimum+1;
+            decimal denominator=mode==CrownAttackRollMode.Normal?rawCount:(decimal)rawCount*rawCount;
+            double AtLeast(long damage)=> (double)RollWeightSum(FirstRoll(damage),rawMaximum,rawMinimum,rawMaximum,mode)/(double)denominator;
+            if(strikes==1)return AtLeast(required);
+            if(strikes==2)
+            {
+                // The second-roll threshold shifts by one period whenever the first
+                // transformed roll advances by a period. Its tail is quadratic and
+                // the first-roll weight linear, so each residue sums a cubic.
+                int factor=(100-Math.Clamp(reduction,0,100))*(100-Math.Clamp(sourceReduction,0,100));
+                int divisor=10000,value=factor;
+                while(value!=0){int remainder=divisor%value;divisor=value;value=remainder;}
+                int period=10000/divisor;
+                long count=(long)rawMaximum-rawMinimum+1;
+                double result=(double)RollWeightSum(FirstRoll(required-minimum),rawMaximum,rawMinimum,rawMaximum,mode)/(double)denominator;
+                // Clamp regions have a constant first-hit damage.
+                result+=(double)RollWeightSum(rawMinimum,FirstRoll(2)-1,rawMinimum,rawMaximum,mode)/(double)denominator*AtLeast(required-1);
+                if((long)int.MaxValue<required-minimum)
+                    result+=(double)RollWeightSum(FirstRoll(int.MaxValue),rawMaximum,rawMinimum,rawMaximum,mode)/(double)denominator*AtLeast(required-int.MaxValue);
+                long damageLow=Math.Max(2,required-maximum);
+                long damageHigh=Math.Min((long)int.MaxValue-1,required-minimum-1);
+                if(damageLow<=damageHigh)
+                {
+                    long start=FirstRoll(damageLow),end=FirstRoll(damageHigh+1)-1;
+                    double square=(double)count*count,step=(double)period/count;
+                    for(long first=start;first<=end && first-start<period;first++)
+                    {
+                        double n=(end-first)/period+1;
+                        int damage=DamageFromStats(first+bonus,0,false,armor,reduction,sourceReduction);
+                        long threshold=FirstRoll(required-damage);
+                        double tail=(double)((long)rawMaximum-threshold+1)/count;
+                        double q0,q1,q2;
+                        if(mode==CrownAttackRollMode.Normal)
+                        {q0=tail;q1=step;q2=0;}
+                        else if(mode==CrownAttackRollMode.Advantage)
+                        {q0=tail*(2-tail);q1=2*step*(1-tail);q2=-step*step;}
+                        else {q0=tail*tail;q1=2*tail*step;q2=step*step;}
+                        double w0=mode==CrownAttackRollMode.Normal?1d/count:(mode==CrownAttackRollMode.Advantage?2*(first-rawMinimum)+1:2*((long)rawMaximum-first)+1)/square;
+                        double w1=mode==CrownAttackRollMode.Normal?0:(mode==CrownAttackRollMode.Advantage?2L*period:-2L*period)/square;
+                        double k1=n*(n-1)/2,k2=n*(n-1)*(2*n-1)/6,k3=k1*k1;
+                        result+=w0*q0*n+(w0*q1+w1*q0)*k1+(w0*q2+w1*q1)*k2+w1*q2*k3;
+                    }
+                }
+                return Math.Clamp(result,0,1);
+            }
+            if(strikes<=64 && (long)maximum-minimum==(long)rawMaximum-rawMinimum)
+                return mode==CrownAttackRollMode.Normal?KillProbability(minimum,maximum,strikes,hp,shield):WeightedUniformKillProbability(minimum,maximum,strikes,required,mode);
+            // Aggregate all raw rolls producing each damage value. Lethal rolls are one tail.
+            // Work now depends on nonlethal damage totals, never the raw roll span.
+            var distribution=SimplePool<Dictionary<int,double>>.Alloc();distribution.Clear();
+            var current=SimplePool<Dictionary<long,double>>.Alloc();current.Clear();current[0]=1;
+            var next=SimplePool<Dictionary<long,double>>.Alloc();next.Clear();
+            try
+            {
+                long firstRoll=FirstRoll(minimum);
+                for(long damage=minimum;damage<=maximum && damage<required;damage++)
+                {
+                    long nextRoll=FirstRoll(damage+1);
+                    double probability=(double)RollWeightSum(firstRoll,nextRoll-1,rawMinimum,rawMaximum,mode)/(double)denominator;
+                    if(probability>0)distribution.Add((int)damage,probability);
+                    firstRoll=nextRoll;
+                }
+                double kill=0;
+                for(int hit=0;hit<strikes && current.Count>0;hit++)
+                {
+                    next.Clear();
+                    foreach(var pair in current)
+                    {
+                        kill+=pair.Value*AtLeast(required-pair.Key);
+                        foreach(var damage in distribution)
+                        {
+                            long total=pair.Key+damage.Key;if(total>=required)continue;
+                            double probability=pair.Value*damage.Value;
+                            next.TryGetValue(total,out double prior);next[total]=prior+probability;
+                        }
+                    }
+                    var swap=current;current=next;next=swap;
+                }
+                return Math.Clamp(kill,0,1);
+            }
+            finally{distribution.Clear();distribution.CollectToPool();current.Clear();current.CollectToPool();next.Clear();next.CollectToPool();}
+        }
+        public static string AttackError(CrownBattleState s,CrownUnitState a,CrownCell origin,CrownUnitState target,string attackId=null,bool allowSkill=false,bool useCastRange=false)
+        {
+            var d=CrownBoardRules.UnitData(a);
+            if(d.Strikes<=0) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0164");
+            if(target==null || target.Hp<=0 || !CrownTeamRules.IsEnemy(s,target.Owner,a.Owner)) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0165");
+            if(a.Owner>=0 && !CrownBoardRules.UnitVisible(s,a.Owner,target)) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0166");
+            if(a.Owner>=0 && !CrownBoardRules.UnitVisibleAfterMove(s,a,origin,target))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0167");
+            int distance=useCastRange?new CrownAttackProfile(d,attackId).MinRange:CrownBoardRules.Distance(a,origin,target);
+            var selected=CrownAttackRules.Available(s,a,distance,requestedId:attackId,scatter:false,allowSkill:allowSkill);
+            if(!selected.HasValue)
+            {
+                var inRange=CrownAttackRules.Select(d,distance,requestedId:attackId,scatter:false);
+                return BbxCommon.LocApi.GetLocText(inRange.HasValue && inRange.Value.Definition.Reload && CrownBuffRules.CannotAttack(s,a)?"CROWN_TEXT_0169":"CROWN_TEXT_0168");
+            }
+            if(selected.Value.Definition.Reload && CrownBuffRules.CannotAttack(s,a)) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0169");
+            return null;
+        }
+        private sealed class PreviewSnapshot : PooledObject
+        {
+            internal readonly CrownBattleState State=new();
+            internal void Read(CrownBattleState source)
+            {
+                
+                State.MapId=source.MapId;State.ActiveMap=source.ActiveMap;State.Armies=source.Armies;State.Intel=source.Intel;State.Buildings=source.Buildings;
+                State.CurrentPlayer=source.CurrentPlayer;State.Round=source.Round;State.Fog=source.Fog;
+                foreach(var original in source.Units)
+                {
+                    var copy=ObjectPool<CrownUnitState>.Alloc();State.Units.Add(copy);
+                    copy.Id=original.Id;copy.UnitId=original.UnitId;copy.Owner=original.Owner;copy.Cell=original.Cell;
+                    copy.Hp=original.Hp;copy.Shield=original.Shield;copy.Acted=original.Acted;copy.Healed=original.Healed;copy.Moved=original.Moved;copy.MovementSpent=original.MovementSpent;
+                    CrownHeroRules.CopyProgression(original,copy);
+                    copy.TemporaryArmor=original.TemporaryArmor;copy.TemporaryMove=original.TemporaryMove;
+                    copy.FormationShieldRemaining=original.FormationShieldRemaining;copy.FormationShieldGrantedTurn=original.FormationShieldGrantedTurn;
+                    copy.Buffs.AddRange(original.Buffs);copy.AttributeSources.AddRange(original.AttributeSources);
+                    CrownAttributeRules.Bind(State,copy);
+                }
+            }
+            protected override void OnCollect()
+            {
+                foreach(var unit in State.Units)unit.CollectToPool();State.Units.Clear();
+                State.Armies=null;State.Intel=null;State.Buildings=null;State.ActiveMap=null;State.MapId=null;
+            }
+        }
+        /// <summary>AI hypothesis: an unacted friendly blocker first leaves this firing lane.
+        /// Remove it only from an isolated snapshot, then use normal path and combat rules.</summary>
+        internal static CrownCombatPreview PreviewAfterVacating(CrownBattleState s,CrownUnitState attacker,CrownCell origin,CrownUnitState target,int blockerId,string attackId=null)
+        {
+            var blocker=s.Units.Find(x=>x.Id==blockerId);
+            if(blocker==null || blocker==attacker || blocker.Owner!=attacker.Owner || blocker.Acted || blocker.Hp<=0 ||
+                !CrownBoardRules.Footprint(blocker).Overlaps(CrownBoardRules.Footprint(attacker,origin)))return null;
+            var snapshot=ObjectPool<PreviewSnapshot>.Alloc();
+            try
+            {
+                snapshot.Read(s);var state=snapshot.State;
+                var removed=state.Units.Find(x=>x.Id==blockerId);state.Units.Remove(removed);removed.CollectToPool();
+                CrownFormationRules.Refresh(state);
+                var actor=state.Units.Find(x=>x.Id==attacker.Id);var defender=state.Units.Find(x=>x.Id==target.Id);
+                return Preview(state,actor,origin,defender,attackId:attackId);
+            }
+            finally{snapshot.CollectToPool();}
+        }
+        public static CrownCombatPreview Preview(CrownBattleState s,CrownUnitState attacker,CrownCell origin,CrownUnitState target,List<CrownCell> path=null,string attackId=null)
+        {
+            var result=new CrownCombatPreview{Error=AttackError(s,attacker,origin,target,attackId)};
+            if(result.Error!=null)return result;
+            path??=CrownBoardRules.Path(s,attacker,origin);
+            if(path==null){result.Error=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0170");return result;}
+            result.Error=CrownBoardRules.ValidatePath(s,attacker,path,origin);if(result.Error!=null)return result;
+            var snapshot=ObjectPool<PreviewSnapshot>.Alloc();
+            try
+            {
+                snapshot.Read(s);var state=snapshot.State;
+                var actor=state.Units.Find(x=>x.Id==attacker.Id);var defender=state.Units.Find(x=>x.Id==target.Id);
+                if(actor==null || defender==null){result.Error=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0171");return result;}
+                actor.Hp=attacker.Hp;actor.Shield=attacker.Shield;actor.TemporaryShield=attacker.TemporaryShield;
+                // Follow-up AI forecasts may supply a target proxy with projected damage.
+                CrownFormationRules.ShieldDamaged(defender,Math.Max(0,defender.Shield-target.Shield));
+                defender.Hp=target.Hp;defender.Shield=target.Shield;defender.TemporaryShield=target.TemporaryShield;
+                foreach(var cell in path){actor.Cell=cell;CrownFormationRules.Refresh(state);}
+                ApplyPreviewArmorShred(state,actor,defender);
+                attackId=CrownAttackRules.Available(state,actor,CrownBoardRules.Distance(actor,actor.Cell,defender),requestedId:attackId,scatter:false).Value.Definition.Id;
+                result.RollInfo=CrownAttackRollRules.Resolve(new CrownAttackProfile(CrownBoardRules.UnitData(actor),attackId),CrownBoardRules.UnitData(defender),CrownAttackData.TerrainMask(state,defender),defender.Hp);
+                result.DamageMinimum=DamageBound(state,actor,defender,false,attackId);result.DamageMaximum=DamageBound(state,actor,defender,true,attackId);
+                AppendPreviewStrikes(state,actor,defender,false,result.Hits,attackId);
+                result.TargetHp=defender.Hp;result.TargetShield=defender.Shield;result.TargetTemporaryShield=defender.TemporaryShield;
+                var data=CrownBoardRules.UnitData(defender);int distance=CrownBoardRules.Distance(actor,actor.Cell,defender);
+                var counterAttack=CrownAttackRules.Available(state,defender,distance,counter:true,scatter:false);
+                result.CounterReason=defender.Hp<=0?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0172"):!counterAttack.HasValue?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0173"):counterAttack.Value.Definition.Reload && CrownBuffRules.CannotAttack(state,defender)?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0174"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0175");
+                if(result.CounterReason==BbxCommon.LocApi.GetLocText("CROWN_TEXT_0175"))
+                {
+                    ApplyPreviewArmorShred(state,defender,actor);
+                    AppendPreviewStrikes(state,defender,actor,true,result.Hits,counterAttack.Value.Definition.Id);
+                }
+                result.AttackerHp=actor.Hp;result.AttackerShield=actor.Shield;result.AttackerTemporaryShield=actor.TemporaryShield;return result;
+            }
+            finally{snapshot.CollectToPool();}
+        }
+        public static double KillProbability(int minimum,int maximum,int strikes,int hp,int shield)
+        {
+            long required=(long)hp+shield;
+            if(required<=(long)minimum*strikes)return 1;
+            if(strikes<=0 || required>(long)maximum*strikes)return 0;
+            if(strikes==1)return Math.Clamp((maximum-required+1d)/((long)maximum-minimum+1),0,1);
+            if(strikes==2)
+            {
+                decimal count=(long)maximum-minimum+1;
+                long threshold=required-1-2L*minimum;
+                decimal Triangle(long top)=>top<0?0:((decimal)top+1)*(top+2)/2;
+                decimal nonlethal=Triangle(threshold)-2*Triangle(threshold-(long)count)+Triangle(threshold-2*(long)count);
+                return (double)((count*count-nonlethal)/(count*count));
+            }
+            if(strikes<=64)
+            {
+                // Inclusion-exclusion counts bounded integer compositions exactly.
+                // BigInteger prevents both overflow and cancellation between terms.
+                long count=(long)maximum-minimum+1;
+                long support=((long)maximum-minimum)*strikes;
+                long top=(long)maximum*strikes-required;
+                bool complement=top>support/2;
+                if(complement)top=support-top-1;
+                BigInteger numerator=0,coefficient=1;
+                int terms=(int)Math.Min(strikes,top/count);
+                for(int excluded=0;excluded<=terms;excluded++)
+                {
+                    BigInteger combinations=Binomial(top-excluded*count+strikes,strikes);
+                    numerator+=(excluded%2==0?coefficient:-coefficient)*combinations;
+                    coefficient=coefficient*(strikes-excluded)/(excluded+1);
+                }
+                double probability=ProbabilityRatio(numerator,BigInteger.Pow(new BigInteger(count),strikes));
+                return Math.Clamp(complement?1-probability:probability,0,1);
+            }
+            // Independent uniform damage rolls; only nonlethal totals need storage.
+            var current=SimplePool<Dictionary<long,double>>.Alloc();current.Clear();current[0]=1;
+            var next=SimplePool<Dictionary<long,double>>.Alloc();next.Clear();
+            try
+            {
+                double kill=0,probability=1d/((long)maximum-minimum+1);
+                for(int hit=0;hit<strikes && current.Count>0;hit++)
+                {
+                    next.Clear();
+                    foreach(var pair in current)
+                    {
+                        long lethal=Math.Max(minimum,required-pair.Key);
+                        if(lethal<=maximum)kill+=pair.Value*(maximum-lethal+1)*probability;
+                        for(long damage=minimum;damage<=maximum && pair.Key+damage<required;damage++)
+                        {long total=pair.Key+damage;next.TryGetValue(total,out double prior);next[total]=prior+pair.Value*probability;}
+                    }
+                    var swap=current;current=next;next=swap;
+                }
+                return Math.Clamp(kill,0,1);
+            }
+            finally{current.Clear();current.CollectToPool();next.Clear();next.CollectToPool();}
+        }
+
+        private static BigInteger Binomial(long top,int count)
+        {
+            if(top<count)return BigInteger.Zero;
+            BigInteger value=BigInteger.One;
+            for(int i=1;i<=count;i++)value=value*(top-count+i)/i;
+            return value;
+        }
+
+        private static double WeightedUniformKillProbability(int minimum,int maximum,int strikes,long required,CrownAttackRollMode mode)
+        {
+            // A two-roll maximum/minimum has arithmetic weights across its integer support.
+            // Its finite generating function is (A(z)+z^N B(z))/(1-z)^2.
+            // Raising the numerator and using bounded compositions gives an exact CDF;
+            // no loop visits individual damage values or HP totals.
+            long count=(long)maximum-minimum+1,support=((long)maximum-minimum)*strikes;
+            long top=(long)maximum*strikes-required;
+            bool complement=top>support/2;
+            if(complement)top=support-top-1;
+            else mode=mode==CrownAttackRollMode.Advantage?CrownAttackRollMode.Disadvantage:CrownAttackRollMode.Advantage;
+            long a0=mode==CrownAttackRollMode.Advantage?1:2*count-1;
+            long a1=mode==CrownAttackRollMode.Advantage?1:-(2*count+1);
+            long b0=mode==CrownAttackRollMode.Advantage?-(2*count+1):1;
+            long b1=mode==CrownAttackRollMode.Advantage?2*count-1:1;
+            double probability=FiniteWeightedCdf(strikes,top,count,a0,a1,b0,b1,count);
+            return Math.Clamp(complement?1-probability:probability,0,1);
+        }
+
+        private static double FiniteWeightedCdf(int strikes,long top,long shift,
+            BigInteger a0,BigInteger a1,BigInteger b0,BigInteger b1,long rawCount)
+        {
+            var polynomial=SimplePool<List<BigInteger>>.Alloc();
+            try
+            {
+                BigInteger numerator=0,choose=1;
+                int terms=(int)Math.Min(strikes,top/shift);
+                for(int shifted=0;shifted<=terms;shifted++)
+                {
+                    polynomial.Clear();polynomial.Add(BigInteger.One);
+                    for(int factor=0;factor<strikes;factor++)
+                    {
+                        bool first=factor<strikes-shifted;
+                        var constant=first?a0:b0;var linear=first?a1:b1;
+                        polynomial.Add(BigInteger.Zero);
+                        for(int degree=polynomial.Count-1;degree>=0;degree--)
+                            polynomial[degree]=polynomial[degree]*constant+(degree<1?BigInteger.Zero:polynomial[degree-1]*linear);
+                    }
+                    long remaining=top-shifted*shift;
+                    BigInteger subtotal=0,combinations=Binomial(remaining+2L*strikes,2*strikes);
+                    for(int degree=0;degree<polynomial.Count&&degree<=remaining;degree++)
+                    {
+                        subtotal+=polynomial[degree]*combinations;
+                        combinations=combinations*(remaining-degree)/(remaining-degree+2L*strikes);
+                    }
+                    numerator+=choose*subtotal;
+                    choose=choose*(strikes-shifted)/(shifted+1);
+                }
+                return ProbabilityRatio(numerator,BigInteger.Pow(new BigInteger(rawCount),2*strikes));
+            }
+            finally{polynomial.Clear();polynomial.CollectToPool();}
+        }
+        private static double ProbabilityRatio(BigInteger numerator,BigInteger denominator)
+        {
+            if(numerator.IsZero)return 0;
+            // Normalize the operands separately; converting a large denominator
+            // directly to double could produce Infinity even for an ordinary ratio.
+            int numeratorShift=Math.Max(0,(int)BigInteger.Log(numerator,2)-52);
+            int denominatorShift=Math.Max(0,(int)BigInteger.Log(denominator,2)-52);
+            double ratio=(double)(numerator>>numeratorShift)/(double)(denominator>>denominatorShift);
+            int exponent=numeratorShift-denominatorShift;
+            int first=Math.Max(-1022,exponent);
+            return ratio*Math.Pow(2,first)*Math.Pow(2,exponent-first);
+        }
+
+        private static void ApplyPreviewArmorShred(CrownBattleState state,CrownUnitState attacker,CrownUnitState target)
+        {
+            var technology=CrownTechnologyRules.Capability(state,attacker.Owner,CrownBoardRules.UnitData(attacker),"ArmorShred");
+            if(technology==null)return;
+            CrownAttributeRules.SetTemporary(target,new CrownAttributeSource{Id="preview:armor-shred",Description=technology.Value.DisplayName,
+                Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.Armor,Flat=-technology.Value.EffectAmount,Multiplier=1}}});
+        }
+        private static void AppendPreviewStrikes(CrownBattleState state,CrownUnitState attacker,CrownUnitState target,bool counter,List<CrownBattleEvent> events,string attackId)
+        {
+            var attack=CrownAttackRules.Available(state,attacker,CrownBoardRules.Distance(attacker,attacker.Cell,target),requestedId:attackId,counter:counter,scatter:false).Value;
+            var payload=CrownAttackData.Create(attack,CrownBoardRules.UnitData(target),Armor(state,target),CrownAttackData.TerrainMask(state,target),target.Hp);
+            try
+            {
+                int count=payload.Strikes;
+                for(int i=0;i<count && target.Hp>0;i++)
+                {
+                    if(i>0)payload.Build(attack,CrownBoardRules.UnitData(target),Armor(state,target),CrownAttackData.TerrainMask(state,target),target.Hp);
+                    var rollInfo=payload.RollInfo;
+                    int damage=ExpectedDamage(payload.Minimum,payload.Maximum,payload.Bonus,payload.Armor,
+                        counter?attack.Unit.CounterDamageReduction:0,payload.Reduction,rollInfo.Mode);
+                    var hit=CrownTemporaryShieldRules.Absorb(target,damage);
+                    hit.Actor=attacker.Id;hit.Target=target.Id;hit.Cell=target.Cell;hit.Kind=counter?"反击":"攻击";
+                    hit.AttackId=attack.Definition.Id;
+                    hit.RollMode=rollInfo.Mode;hit.AdvantageLayers=rollInfo.Advantage;hit.DisadvantageLayers=rollInfo.Disadvantage;
+                    hit.StrikeIndex=i+1;hit.StrikeCount=count;events.Add(hit);
+                    if(target.Hp<=0)CrownFormationRules.Refresh(state);
+                }
+            }
+            finally{payload.CollectToPool();}
+        }
+        private static CrownBattleEvent Hit(int actor,int target,CrownCell cell,int damage,ref int hp,ref int shield,string kind)
+        {
+            int sl=Math.Min(shield,damage),hl=Math.Min(hp,damage-sl);shield-=sl;hp-=hl;
+            return new CrownBattleEvent{Kind=kind,Actor=actor,Target=target,Cell=cell,HpLoss=hl,ShieldLoss=sl,HpAfter=hp,ShieldAfter=shield};
+        }
+        public static List<CrownCell> ScatterArea(CrownBattleState s,CrownCell center)
+        {
+            var cells=new List<CrownCell>(9);var map=CrownBoardRules.Map(s);
+            for(int y=center.Y-1;y<=center.Y+1;y++)for(int x=center.X-1;x<=center.X+1;x++)
+            {var c=new CrownCell(x,y);if(map.InBounds(c))cells.Add(c);}
+            return cells;
+        }
+        public static string ScatterError(CrownBattleState s,CrownUnitState u,CrownCell origin,CrownCell center,string attackId=null,bool allowSkill=false)
+        {
+            var d=CrownBoardRules.UnitData(u);
+            int distance=CrownBoardRules.Footprint(u,origin).DistanceTo(center);
+            if(!CrownBoardRules.Map(s).InBounds(center) || !CrownAttackRules.Available(s,u,distance,requestedId:attackId,scatter:true,allowSkill:allowSkill).HasValue) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0176");
+            bool enemy=false;
+            foreach(var c in ScatterArea(s,center))
+            {
+                if(!CrownBoardRules.CellVisible(s,u.Owner,c)) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0177");
+                var t=CrownBoardRules.UnitAt(s,c);
+                if(t!=null && CrownTeamRules.IsEnemy(s,t.Owner,u.Owner) && CrownBoardRules.UnitVisible(s,u.Owner,t)) enemy=true;
+                // Forest concealment must not permit damage to an otherwise invisible unit.
+            }
+            return enemy?null:BbxCommon.LocApi.GetLocText("CROWN_TEXT_0178");
+        }
+        public static bool Resolve(CrownBattleState s,CrownUnitState attacker,CrownUnitState target,CrownCell center,bool scatter,string attackId=null,bool skill=false,IReadOnlyList<CrownCell> selectedCells=null,IReadOnlyList<CrownSkillPoseStep> poseSteps=null,double damageScale=1)
+        {
+            using var resources=CrownResourceRules.Batch(s);
+            if(poseSteps!=null)
+            {
+                if(!scatter || selectedCells==null || poseSteps.Count!=selectedCells.Count || poseSteps.Count==0)
+                    throw new ArgumentException("Invalid pose attack");
+                for(int i=0;i<poseSteps.Count;i++)
+                {
+                    poseSteps[i].Pose.Validate();
+                    if(!poseSteps[i].Cell.Equals(selectedCells[i]))throw new ArgumentException("Pose and target declarations differ");
+                }
+            }
+            string error=skill && scatter && selectedCells!=null?null:scatter?ScatterError(s,attacker,attacker.Cell,center,attackId,skill):AttackError(s,attacker,attacker.Cell,target,attackId,skill,skill && selectedCells!=null);
+            if(error!=null || !skill && attacker.Acted || attacker.Hp<=0)throw new InvalidOperationException(error??BbxCommon.LocApi.GetLocText("CROWN_TEXT_0007"));
+            if(target!=null)CrownSkillRules.FaceToward(attacker,target.Cell);
+            if(!RunGroup(s,attacker,target,center,scatter,false,attackId,skill,selectedCells,poseSteps,damageScale))return false;
+            if(!skill)attacker.Acted=true;
+            if(!scatter && target!=null && target.Hp>0 && attacker.Hp>0)
+            {
+                var data=CrownBoardRules.UnitData(target);
+                int distance=CrownBoardRules.Distance(target,target.Cell,attacker);
+                var counter=CrownAttackRules.Available(s,target,distance,counter:true,scatter:false);
+                if(counter.HasValue && (!counter.Value.Definition.Reload || !CrownBuffRules.CannotAttack(s,target)))
+                    RunGroup(s,target,attacker,default,false,true,counter.Value.Definition.Id);
+            }
+            if(!skill)CollectDead(s);
+            CrownResourceRules.Changed(s);
+            return true;
+        }
+        internal static void CollectDead(CrownBattleState s)
+        {
+            using var resources=CrownResourceRules.Batch(s);
+            try
+            {
+                CrownChannelRules.Validate(s);
+                if(s.PendingAttackDeaths.Count>0)
+                    CrownBuffRules.Dispatch(s,CrownCombatEventKind.DeathsSettled,deaths:s.PendingAttackDeaths);
+                CrownHeroRules.SettleKillRewards(s);
+                CrownHeroRules.SettleDeathExperience(s);
+                for(int i=s.Units.Count-1;i>=0;i--)
+                {
+                    var unit=s.Units[i];if(unit.Hp>0)continue;
+                    CrownUnitChanges.Notify(s,CrownUnitChangeKind.Removed,unit);s.Units.RemoveAt(i);unit.CollectToPool();
+                }
+            }
+            finally{s.PendingAttackDeaths.Clear();CrownResourceRules.Changed(s);}
+        }
+        private static bool RunGroup(CrownBattleState state,CrownUnitState attacker,CrownUnitState target,CrownCell center,bool scatter,bool counter,string attackId,bool skill=false,IReadOnlyList<CrownCell> selectedCells=null,IReadOnlyList<CrownSkillPoseStep> poseSteps=null,double damageScale=1)
+        {
+            var context=TaskApi.CreateContext<TaskContextCrownAttack>();
+            try
+            {
+                context.State=state;context.Attacker=attacker;context.Target=target;context.Center=center;context.Scatter=scatter;context.Counter=counter;
+                context.AttackId=attackId;context.Skill=skill;context.SelectedCells=selectedCells;context.PoseSteps=poseSteps;context.DamageScale=damageScale;
+                if(TaskApi.RunImmediate("CrownAttackGroup",context)==ETaskRunState.Succeeded)return true;
+                if(poseSteps!=null)return false;
+                throw new InvalidOperationException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0179"));
+            }
+            finally {context.CollectToPool();}
+        }
+        internal static bool ExecuteGroup(TaskContextCrownAttack context)
+        {
+            var s=context.State;var attacker=context.Attacker;var target=context.Target;
+            if(attacker==null || attacker.Hp<=0)return false;
+            var data=CrownBoardRules.UnitData(attacker);
+            int attackDistance=context.Scatter?CrownBoardRules.Footprint(attacker).DistanceTo(context.Center):target==null?-1:CrownBoardRules.Distance(attacker,attacker.Cell,target);
+            if(context.Skill && context.SelectedCells!=null)attackDistance=new CrownAttackProfile(data,context.AttackId).MinRange;
+            var selected=CrownAttackRules.Available(s,attacker,attackDistance,requestedId:context.AttackId,counter:context.Counter,scatter:context.Scatter,allowSkill:context.Skill);
+            if(!selected.HasValue)return false;
+            var attack=selected.Value;context.AttackId=attack.Definition.Id;
+            if(attack.Definition.Reload && CrownBuffRules.CannotAttack(s,attacker))return false;
+            if(context.Counter)
+            {
+                if(attack.Definition.Indirect || target==null || target.Hp<=0 || !CrownTeamRules.IsEnemy(s,target.Owner,attacker.Owner))return false;
+                int distance=CrownBoardRules.Distance(attacker,attacker.Cell,target);
+                if(distance<attack.MinRange || distance>attack.MaxRange)return false;
+            }
+            else if(!context.Skill && attacker.Acted || (context.Scatter?(context.Skill && context.SelectedCells!=null?null:ScatterError(s,attacker,attacker.Cell,context.Center,context.AttackId,context.Skill)):AttackError(s,attacker,attacker.Cell,target,context.AttackId,context.Skill,context.Skill && context.SelectedCells!=null))!=null)return false;
+            int before=CrownBuffRules.Dispatch(s,CrownCombatEventKind.AttackStarted,attacker,target:target,deaths:context.Deaths,attackId:context.AttackId);
+            if(context.Scatter)
+            {
+                int journalStart=s.Events.Count,pendingStart=s.PendingLog?.Entries.Count??0,emitted=0;
+                var cells=context.SelectedCells??ScatterArea(s,context.Center);int count=context.SelectedCells!=null?cells.Count:Math.Min(cells.Count,attack.ScatterCount);
+                // A volley also has a built payload when every selected cell misses.
+                var scatterData=CrownAttackData.Create(attack);
+                var hitUnits=SimplePool<HashSet<int>>.Alloc();hitUnits.Clear();
+                try
+                {
+                    for(int i=0;i<count;i++)
+                    {
+                        if(attacker.Hp<=0 || !s.Units.Contains(attacker))break;
+                        CrownCell cell;
+                        if(context.SelectedCells!=null)cell=cells[i];
+                        else
+                        {
+                            // Only the ordinary scatter path owns random selection here.
+                            var mutable=(List<CrownCell>)cells;
+                            int pick=i+(int)NextRandom(s,(uint)(mutable.Count-i));var swap=mutable[i];mutable[i]=mutable[pick];mutable[pick]=swap;
+                            cell=mutable[i];
+                        }var victim=CrownBoardRules.UnitAt(s,cell);
+                        if(victim==null || victim.Hp<=0 || !CrownTeamRules.IsEnemy(s,victim.Owner,attacker.Owner) || !CrownBoardRules.UnitVisible(s,attacker.Owner,victim) || !hitUnits.Add(victim.Id))
+                        {
+                            if(context.PoseSteps!=null)continue;
+                            CrownBattleLog.Add(s,new CrownBattleEvent{Kind="散射落空",Actor=attacker.Id,Target=-1,Cell=cell,StrikeIndex=i+1,StrikeCount=count,AttackId=scatterData.Profile.Definition.Id,VolleyInterval=scatterData.Profile.Definition.VolleyInterval});
+                        }
+                        else
+                        {
+                            if(context.PoseSteps!=null)context.Pose=context.PoseSteps[i].Pose;
+                            ApplyStrike(context,victim,cell,"散射",context.PoseSteps!=null?emitted+1:i+1,count);
+                            if(context.PoseSteps!=null)context.PoseTime+=context.Pose.Seconds;
+                        }
+                        emitted++;
+                    }
+                    if(context.PoseSteps!=null)
+                    {
+                        if(emitted==0)return false;
+                        CrownBattleLog.CompletePoseVolley(s,journalStart,pendingStart,attacker.Id,context.AttackId,emitted,context.PoseTime+context.Pose.Recovery.Seconds);
+                    }
+                }
+                finally {hitUnits.Clear();hitUnits.CollectToPool();scatterData.CollectToPool();}
+            }
+            else
+            {
+                var payload=CrownAttackData.Acquire(s,attacker,target,context.AttackId);
+                try
+                {
+                    int count=payload.Strikes;
+                    for(int i=0;i<count && target.Hp>0 && attacker.Hp>0;i++)
+                    {
+                        if(i>0)payload.Build(new CrownAttackProfile(CrownBoardRules.UnitData(attacker),context.AttackId),CrownBoardRules.UnitData(target),Armor(s,target),CrownAttackData.TerrainMask(s,target),target.Hp);
+                        payload.Process(context,target,target.Cell,context.Counter?"反击":"攻击",i+1,count);
+                    }
+                }
+                finally{payload.Release();}
+            }
+            int after=CrownBuffRules.Dispatch(s,CrownCombatEventKind.AttackCompleted,attacker,target:target,deaths:context.Deaths,attackId:context.AttackId);
+            UnityEngine.Debug.Log("[CrownFlow] attack-group actor="+attacker.Id+" counter="+context.Counter+" scatter="+context.Scatter+" before="+before+" after="+after+" deaths="+context.Deaths.Count+" rng="+s.RandomState);
+            return true;
+        }
+        private static void ApplyStrike(TaskContextCrownAttack context,CrownUnitState target,CrownCell cell,string kind,int index,int count)
+        {
+            var data=CrownAttackData.Acquire(context.State,context.Attacker,target,context.AttackId);
+            try{data.Process(context,target,cell,kind,index,count);}finally{data.Release();}
+        }
+        public static uint NextRandom(CrownBattleState s,uint bound)
+        {
+            if(bound==0)throw new ArgumentOutOfRangeException(nameof(bound));
+            // Rejection avoids modulo bias; preview never calls this routine.
+            uint threshold=unchecked(0u-bound)%bound,value;
+            do {value=s.RandomState;if(value==0)value=0xA341316Cu;value^=value<<13;value^=value>>17;value^=value<<5;s.RandomState=value;} while(value<threshold);
+            return value%bound;
+        }
+    }
+}

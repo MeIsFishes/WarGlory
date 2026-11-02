@@ -1,0 +1,28 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownDevelopmentCondition",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Pending",
+        "1"                : "Calm",
+        "2"                : "Contested",
+        "3"                : "Threatened",
+        "4"                : "StrongAdvantage",
+        "5"                : "BasicForceNeeded",
+        "6"                : "WeightAtLeast",
+        "7"                : "BasicForceReady",
+        "8"                : "NetFoodIncomeAtLeast",
+        "9"                : "NetGoldIncomeAtLeast",
+        "10"               : "HeadquartersTierAtLeast",
+        "11"               : "HasUnpaidCost",
+        "12"               : "NetIncomeMarginBelowPercent"
+    }
+}

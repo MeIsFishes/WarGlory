@@ -1,0 +1,6 @@
+{
+  "name": "HighLevelWar.Editor",
+  "rootNamespace": "HighLevelWar.Editor",
+  "references": ["HighLevelWar", "BbxCommon", "CrossLibrary", "UniTask", "Unity.TextMeshPro", "Unity.ugui", "Unity.Entities", "Unity.Collections"],
+  "includePlatforms": ["Editor"]
+}

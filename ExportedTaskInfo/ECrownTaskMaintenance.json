@@ -1,0 +1,24 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownTaskMaintenance",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Invalid",
+        "1"                : "AdvanceWaypoints",
+        "2"                : "FollowPartner",
+        "3"                : "BeginWait",
+        "4"                : "ReleasePartner",
+        "5"                : "Rewrite",
+        "6"                : "Invalidate",
+        "7"                : "HoldArrival",
+        "8"                : "ObserveTaskProgress"
+    }
+}

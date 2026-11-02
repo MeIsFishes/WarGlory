@@ -1,0 +1,142 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Kind"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Kind",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Assigned",
+          "Unassigned"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Assigned",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [
+          "HasSquad",
+          "AssignedFront"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "HasSquad",
+      "Type": "HighLevelWar.TaskConditionCrownMilitaryTarget",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasSquad"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "AssignedFront",
+      "Type": "HighLevelWar.TaskConditionCrownMilitaryTarget",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "MemberRole"
+        },
+        "MemberRoles": {
+          "Source": "Value",
+          "Value": "Tank, Assault"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Unassigned",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [
+          "NoSquad",
+          "ActualFront"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NoSquad",
+      "Type": "HighLevelWar.TaskConditionCrownMilitaryTarget",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasSquad"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ActualFront",
+      "Type": "HighLevelWar.TaskConditionCrownMilitaryTarget",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Frontline"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

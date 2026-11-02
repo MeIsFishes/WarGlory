@@ -1,0 +1,38 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownSkill",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceCrownSkillRemoveBuff_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownSkillRemoveBuff_1",
+            "Type": "HighLevelWar.TaskOnceCrownSkillRemoveBuff",
+            "Fields": {
+                "Kind": {
+                    "Source": "Value",
+                    "Value": "AttackBlocked"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

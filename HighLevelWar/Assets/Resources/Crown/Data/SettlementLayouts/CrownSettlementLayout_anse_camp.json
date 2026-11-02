@@ -1,0 +1,185 @@
+{
+  "Version": 2,
+  "LayoutId": "anse-camp",
+  "Placeholder": false,
+  "SharedGrassEdges": true,
+  "UseSharedTransitions": false,
+  "RoadWidth": 0.24,
+  "DrawSize": {
+    "x": 6.6,
+    "y": 6.6
+  },
+  "DrawOffset": {
+    "x": 0.5248494,
+    "y": 2.52484941
+  },
+  "Models": [
+    {
+      "Faction": 0,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Camp_Empire",
+      "ConstructionAnimationId": "",
+      "ConstructionFullFrame": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 1,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Camp_Republic",
+      "ConstructionAnimationId": "",
+      "ConstructionFullFrame": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 2,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Camp_Goblin",
+      "ConstructionAnimationId": "",
+      "ConstructionFullFrame": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    }
+  ],
+  "UnoccupiedModels": [
+    {
+      "Faction": 0,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Camp_Neutral",
+      "ConstructionAnimationId": "",
+      "ConstructionFullFrame": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    }
+  ],
+  "RoadNodes": [
+    {
+      "NodeId": "center",
+      "Position": {
+        "x": 0.5,
+        "y": 2.5
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "north",
+      "Position": {
+        "x": 0.5,
+        "y": -0.5
+      },
+      "ConnectExternal": true
+    },
+    {
+      "NodeId": "east",
+      "Position": {
+        "x": 3.5,
+        "y": 2.5
+      },
+      "ConnectExternal": true
+    },
+    {
+      "NodeId": "south",
+      "Position": {
+        "x": 0.5,
+        "y": 5.5
+      },
+      "ConnectExternal": true
+    },
+    {
+      "NodeId": "west",
+      "Position": {
+        "x": -2.5,
+        "y": 2.5
+      },
+      "ConnectExternal": true
+    }
+  ],
+  "RoadLinks": [
+    {
+      "Id": "center-north",
+      "FromNodeId": "center",
+      "ToNodeId": "north"
+    },
+    {
+      "Id": "center-east",
+      "FromNodeId": "center",
+      "ToNodeId": "east"
+    },
+    {
+      "Id": "center-south",
+      "FromNodeId": "center",
+      "ToNodeId": "south"
+    },
+    {
+      "Id": "center-west",
+      "FromNodeId": "center",
+      "ToNodeId": "west"
+    }
+  ],
+  "RoadPaths": []
+}

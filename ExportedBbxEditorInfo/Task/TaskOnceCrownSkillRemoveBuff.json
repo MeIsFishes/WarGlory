@@ -1,0 +1,42 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskExportInfo"
+    },
+    "TaskTypeName"     : "TaskOnceCrownSkillRemoveBuff",
+    "TaskFullTypeName" : "HighLevelWar.TaskOnceCrownSkillRemoveBuff",
+    "Comment"          : "\u4E3B\u52A8\u79FB\u9664\u914D\u7F6E\u7C7B\u578B\u7684Buff\uFF1B\u5B9E\u9645\u79FB\u9664\u624D\u6210\u529F\uFF0C\u52A8\u753B\u7531\u6280\u80FD\u914D\u7F6E\u8BF7\u6C42",
+    "Tags"             : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Action",
+        "1"                : "Once"
+    },
+    "FieldInfos"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            }
+        },
+        "0"                : {
+            "Default.TypeInfo" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            },
+            "FieldName"        : "Kind",
+            "TypeInfo"         : {
+                "Default.TypeInfo" : {
+                    "FullType" : "BbxCommon.Internal.TaskExportTypeInfo"
+                },
+                "TypeName"         : "HighLevelWar.CrownBuffKind",
+                "GenericType1"     : "null",
+                "GenericType2"     : "null"
+            },
+            "Comment"          : "null"
+        }
+    }
+}

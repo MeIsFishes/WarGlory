@@ -1,0 +1,66 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownStrategyCondition",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "HomeThreat",
+        "1"                : "HasSquad",
+        "2"                : "SquadAssembling",
+        "3"                : "SquadActive",
+        "4"                : "SquadRegrouping",
+        "5"                : "SquadNeedsDefense",
+        "6"                : "YieldedThisTurn",
+        "7"                : "ReplenishmentClosed",
+        "8"                : "HealthBelowFraction",
+        "9"                : "CaptureInProgress",
+        "10"               : "CaptureTargetHostile",
+        "11"               : "ReplanReady",
+        "12"               : "EnemyInMoveAttackReach",
+        "13"               : "HomeExists",
+        "14"               : "HomeGuard",
+        "15"               : "YieldTask",
+        "16"               : "SupportUnit",
+        "17"               : "HasTask",
+        "18"               : "LocalGuardTask",
+        "19"               : "ObsoleteEmergencyTask",
+        "20"               : "ObjectiveExists",
+        "21"               : "EmergencyResponder",
+        "22"               : "OtherHeadquartersContested",
+        "23"               : "EmergencyWithinReach",
+        "24"               : "SquadDefends",
+        "25"               : "SquadHasFront",
+        "26"               : "SquadMemberShouldFollow",
+        "27"               : "SquadRetreatOrder",
+        "28"               : "SquadScreenOrder",
+        "29"               : "SquadMedicalOrder",
+        "30"               : "TaskKind",
+        "31"               : "TaskPriorityAtLeast",
+        "32"               : "TaskOwnerValid",
+        "33"               : "HasBuildingTarget",
+        "34"               : "BuildingExists",
+        "35"               : "BuildingFriendly",
+        "36"               : "BuildingOwned",
+        "37"               : "BuildingKnown",
+        "38"               : "HasPartner",
+        "39"               : "PartnerAlive",
+        "40"               : "ReciprocalPartner",
+        "41"               : "PartnerArrived",
+        "42"               : "TaskArrived",
+        "43"               : "AssignedThisTurn",
+        "44"               : "CanCapture",
+        "45"               : "WaitingExpired",
+        "46"               : "TaskReachable",
+        "47"               : "TaskStalled",
+        "48"               : "EnemyWithinDistance",
+        "49"               : "FlankRouteValid",
+        "50"               : "MemberRole"
+    }
+}

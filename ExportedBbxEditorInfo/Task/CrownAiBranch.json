@@ -1,0 +1,21 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.CrownAiBranch",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Deploy",
+        "1"                : "Command",
+        "2"                : "Tactical",
+        "3"                : "Construction",
+        "4"                : "Movement",
+        "5"                : "EndTurn"
+    }
+}

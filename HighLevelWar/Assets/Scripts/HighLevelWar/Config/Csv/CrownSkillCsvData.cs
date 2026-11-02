@@ -1,0 +1,88 @@
+using System;
+using BbxCommon;
+using UnityEngine;
+namespace HighLevelWar
+{
+    public enum ECrownSkillTarget { Instant, Enemy, Friendly, Cell }
+    public enum ECrownSkillType { Attack, Heal, Other }
+    public enum ECrownSkillActivation { Active, Passive }
+    public sealed class CrownSkillCsvData : CsvDataBase<CrownSkillCsvData>
+    {
+        public CrownDelayedAreaSpec DelayedArea;
+        public string Id,NameKey,DescriptionKey,IconKey,CastCellTask,TargetTask,EffectTask,AttackId,AnimationGroup;
+        public string RequiredBuff,SummonId,SpCostModifier;
+        public string ChannelTask,ChannelAnimationGroup;
+        public string PreviewTargetTask;
+        public TaskBlackboardInjection PreviewTargetBlackboard=TaskBlackboardInjection.Empty;
+        public ECrownSkillActivation Activation;
+        public string PassiveTask;
+        public TaskBlackboardInjection PassiveBlackboard=TaskBlackboardInjection.Empty;
+        public bool IsPassive=>Activation==ECrownSkillActivation.Passive;
+        public Vector4 IconUv=new Vector4(0,0,1,1);
+        public bool CancelChannel,UsesAttackAction;
+        public ECrownSkillType SkillType;
+        public int SpCost,Cooldown;
+        public TaskBlackboardInjection CastCellBlackboard=TaskBlackboardInjection.Empty,TargetBlackboard=TaskBlackboardInjection.Empty,EffectBlackboard=TaskBlackboardInjection.Empty;
+        public string DisplayName=>LocApi.GetLocText(NameKey);
+        public string Description=>CrownTechnologyText.Get(DescriptionKey,IsPassive?PassiveBlackboard:EffectBlackboard,this);
+        public override string GetDataGroup()=>"Crown";
+        public override string[] GetTableNames()=>new[]{"CrownSkillCsvData"};
+        public override EDataLoad GetDataLoadType()=>EDataLoad.Override;
+        protected override void ReadLine()
+        {
+            Id=GetStringFromKey(nameof(Id));NameKey=GetStringFromKey(nameof(NameKey));DescriptionKey=GetStringFromKey(nameof(DescriptionKey));
+            Activation=ParseEnumFromKey<ECrownSkillActivation>(nameof(Activation),ECrownSkillActivation.Active);
+            PassiveTask=GetStringFromKey(nameof(PassiveTask),"");
+            PassiveBlackboard=ParseTaskBlackboardInjectionFromKey(nameof(PassiveBlackboard));
+            IconKey=GetStringFromKey(nameof(IconKey));CastCellTask=GetStringFromKey(nameof(CastCellTask));
+            IconUv=ParseVector4FromKey(nameof(IconUv),new Vector4(0,0,1,1));
+            TargetTask=GetStringFromKey(nameof(TargetTask));EffectTask=GetStringFromKey(nameof(EffectTask));AttackId=GetStringFromKey(nameof(AttackId));
+            PreviewTargetTask=GetStringFromKey(nameof(PreviewTargetTask),"");
+            PreviewTargetBlackboard=ParseTaskBlackboardInjectionFromKey(nameof(PreviewTargetBlackboard));
+            AnimationGroup=GetStringFromKey(nameof(AnimationGroup));RequiredBuff=GetStringFromKey(nameof(RequiredBuff));
+            SummonId=GetStringFromKey(nameof(SummonId));SpCostModifier=GetStringFromKey(nameof(SpCostModifier));
+            ChannelTask=GetStringFromKey(nameof(ChannelTask));ChannelAnimationGroup=GetStringFromKey(nameof(ChannelAnimationGroup));
+            CancelChannel=ParseIntFromKey(nameof(CancelChannel),0)!=0;
+            SkillType=IsPassive?ECrownSkillType.Other:ParseEnumFromKey<ECrownSkillType>(nameof(SkillType));
+            SpCost=ParseIntFromKey(nameof(SpCost));Cooldown=ParseIntFromKey(nameof(Cooldown),0);UsesAttackAction=ParseIntFromKey(nameof(UsesAttackAction))!=0;
+            CastCellBlackboard=ParseTaskBlackboardInjectionFromKey(nameof(CastCellBlackboard));
+            TargetBlackboard=ParseTaskBlackboardInjectionFromKey(nameof(TargetBlackboard));
+            EffectBlackboard=ParseTaskBlackboardInjectionFromKey(nameof(EffectBlackboard));
+            Validate();DelayedArea=CrownDelayedAreaSpec.Parse(EffectBlackboard);DataApi.SetData(Id,this);
+        }
+        public void Validate()
+        {
+            if(string.IsNullOrWhiteSpace(ChannelTask)!=string.IsNullOrWhiteSpace(ChannelAnimationGroup) ||
+                !string.IsNullOrEmpty(SummonId) && string.IsNullOrWhiteSpace(ChannelTask) ||
+                IsPassive && !string.IsNullOrEmpty(ChannelTask))throw new ArgumentException("Invalid channel Task definition: "+Id);
+            if(float.IsNaN(IconUv.x) || float.IsNaN(IconUv.y) || float.IsNaN(IconUv.z) || float.IsNaN(IconUv.w) ||
+                IconUv.x<0 || IconUv.y<0 || IconUv.z<=0 || IconUv.w<=0 || IconUv.x+IconUv.z>1.00001f || IconUv.y+IconUv.w>1.00001f)
+                throw new ArgumentException("Invalid skill icon crop: "+Id);
+            if(string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(NameKey) || string.IsNullOrWhiteSpace(DescriptionKey) ||
+                string.IsNullOrWhiteSpace(IconKey) || !Enum.IsDefined(typeof(ECrownSkillActivation),Activation))
+                throw new ArgumentException("Invalid skill identity: "+Id);
+            if(IsPassive)
+            {
+                if(string.IsNullOrWhiteSpace(PassiveTask) || !string.IsNullOrEmpty(CastCellTask) || !string.IsNullOrEmpty(TargetTask) ||
+                    !string.IsNullOrEmpty(EffectTask) || !string.IsNullOrEmpty(AttackId) || SpCost!=0 || Cooldown!=0 || UsesAttackAction ||
+                    !string.IsNullOrEmpty(RequiredBuff) || !string.IsNullOrEmpty(AnimationGroup) || !string.IsNullOrEmpty(SummonId) ||
+                    !string.IsNullOrEmpty(SpCostModifier) || CancelChannel || CastCellBlackboard.Entries.Count>0 ||
+                    TargetBlackboard.Entries.Count>0 || EffectBlackboard.Entries.Count>0 ||
+                    !string.IsNullOrEmpty(PreviewTargetTask) || PreviewTargetBlackboard.Entries.Count>0)
+                    throw new ArgumentException("Passive skill requires only its mount task and blackboard: "+Id);
+                return;
+            }
+            if(!string.IsNullOrEmpty(PassiveTask) || PassiveBlackboard.Entries.Count>0 ||
+                string.IsNullOrWhiteSpace(CastCellTask) || string.IsNullOrWhiteSpace(EffectTask) ||
+                !Enum.IsDefined(typeof(ECrownSkillType),SkillType) || SpCost<0 || Cooldown<0 ||
+                SkillType!=ECrownSkillType.Other && string.IsNullOrWhiteSpace(AttackId) ||
+                SkillType==ECrownSkillType.Other && (!string.IsNullOrEmpty(AttackId) || !string.IsNullOrEmpty(TargetTask)))
+                throw new ArgumentException("Invalid skill: "+Id);
+            if(!string.IsNullOrEmpty(RequiredBuff) && (!Enum.TryParse<CrownBuffKind>(RequiredBuff,out var kind) || !Enum.IsDefined(typeof(CrownBuffKind),kind)))
+                throw new ArgumentException("Invalid skill buff: "+Id);
+            if(string.IsNullOrEmpty(PreviewTargetTask) && PreviewTargetBlackboard.Entries.Count>0 ||
+                !string.IsNullOrEmpty(PreviewTargetTask) && (SkillType==ECrownSkillType.Other || string.IsNullOrEmpty(TargetTask)))
+                throw new ArgumentException("Invalid skill target preview: "+Id);
+        }
+    }
+}

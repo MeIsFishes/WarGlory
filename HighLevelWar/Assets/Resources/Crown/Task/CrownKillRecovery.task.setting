@@ -1,0 +1,58 @@
+{
+    "TaskType":  "BehaviorTree",
+    "BindingContext":  "TaskContextCrownBuff",
+    "Root":  "Root",
+    "Nodes":  [
+                  {
+                      "Name":  "Root",
+                      "Type":  "BbxCommon.TaskBtRoot",
+                      "Fields":  {
+
+                                 },
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "Reward"
+                                                      ]
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "Reward",
+                      "Type":  "HighLevelWar.TaskOnceCrownKillReward",
+                      "Fields":  {
+                                     "Operation":  {
+                                                       "Value":  "SelfHeal",
+                                                       "Source":  "Value"
+                                                   },
+                                     "SelfHeal":  {
+                                                      "Value":  "SelfHeal",
+                                                      "Source":  "Blackboard"
+                                                  }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  }
+              ]
+}

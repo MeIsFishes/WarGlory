@@ -1,0 +1,255 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSelector_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_1",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownSquadOrder_2",
+          "TaskNodeSelector_6"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadOrder_2",
+      "Type": "HighLevelWar.TaskOnceCrownSquadOrder",
+      "Fields": {
+        "Order": {
+          "Source": "Value",
+          "Value": "Retreat"
+        },
+        "Point": {
+          "Source": "Value",
+          "Value": "Support"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownSquadSituation_3",
+          "TaskConditionCrownSquadSituation_4"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownSquadSituation_3",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HealthBelowPercent"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 45
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownSquadSituation_4",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "UnderThreat"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Range": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_6",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownSquadOrder_7",
+          "TaskOnceCrownSquadOrder_11"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownSquadSituation_12"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadOrder_7",
+      "Type": "HighLevelWar.TaskOnceCrownSquadOrder",
+      "Fields": {
+        "Order": {
+          "Source": "Value",
+          "Value": "Screen"
+        },
+        "Point": {
+          "Source": "Value",
+          "Value": "Strongpoint"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownSquadSituation_8",
+          "TaskConditionCrownSquadSituation_9",
+          "TaskConditionCrownSquadSituation_10"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownSquadSituation_8",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HealthBelowPercent"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 70
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownSquadSituation_9",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasMemberRole"
+        },
+        "MemberRoles": {
+          "Source": "Value",
+          "Value": "Tank, Assault"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownSquadSituation_10",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ScreenSlotsBelow"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadOrder_11",
+      "Type": "HighLevelWar.TaskOnceCrownSquadOrder",
+      "Fields": {
+        "Order": {
+          "Source": "Value",
+          "Value": "Retreat"
+        },
+        "Point": {
+          "Source": "Value",
+          "Value": "Support"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownSquadSituation_12",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "UnderThreat"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 120
+        },
+        "Range": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

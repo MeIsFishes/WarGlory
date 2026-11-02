@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Empire_LongbowGuard_Movement
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_LongbowGuard_Movement
+  Script: "\u4E24\u5F20\u5B8C\u6574\u91CD\u7ED8\u4F4E\u8FC8\u6B65\u59FF\u6001\u6BCF0.6\u79D2\u4EA4\u66FF\uFF1B\u4E09\u6263\u9774\u968F\u8FD1\u4FA7\u817F\u4ECE\u540E\u4FA7\u79FB\u5230\u524D\u4FA7\uFF0C\u53CC\u811A\u8D34\u5730\uFF0C\u4E0D\u9AD8\u62AC\u811A\u6216\u62AC\u819D\u3002\u5916\u4FA7\u8FD1\u624B\u81EA\u7136\u4E0B\u5782\uFF0C\u95ED\u63E1\u666E\u901A\u957F\u5F13\u4E2D\u90E8\u5E76\u6A2A\u6301\uFF0C\u53E6\u4E00\u624B\u653E\u677E\u7A7A\u7F6E\uFF0C\u5F13\u68A2\u4E0D\u53CD\u66F2\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_IMP_LBG_Movement_A
+      Offset: {x: -5.953452, y: -2.9575481}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9146693
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_LBG_Movement_B
+      Offset: {x: -6.2554245, y: -3.1924152}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9146693
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.6
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
+      RandomStrings:
+      - Key: Audio.Key
+        Values:
+        - footstep_grass_000
+        - footstep_grass_001
+        - footstep_grass_002
+        - footstep_grass_003
+        - footstep_grass_004
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
+      RandomStrings:
+      - Key: Audio.Key
+        Values:
+        - footstep_grass_000
+        - footstep_grass_001
+        - footstep_grass_002
+        - footstep_grass_003
+        - footstep_grass_004
+    Dependencies: []
+  GroupId: Empire_LongbowGuard_Movement
+  VisualId: Empire_LongbowGuard
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 7
+    ProjectileSize: 32
+    ArcHeight: 0.25
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

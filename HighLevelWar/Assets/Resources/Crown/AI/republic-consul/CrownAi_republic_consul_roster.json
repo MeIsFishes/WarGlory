@@ -1,0 +1,79 @@
+{
+  "RoleId": "republic-consul",
+  "Positions": {
+    "前排": "Tank",
+    "后排": "Ranged",
+    "治疗": "Healer",
+    "机动": "Assault"
+  },
+  "Units": [
+    {
+      "UnitId": "Republic_SpearMilitia",
+      "RecruitScoreTask": "AiConsulRecruitScore",
+      "RecruitBias": 20,
+      "Positions": [
+        "前排"
+      ],
+      "GoldBonus": 0
+    },
+    {
+      "UnitId": "Republic_SwordMilitia",
+      "RecruitScoreTask": "AiConsulRecruitScore",
+      "RecruitBias": 20,
+      "Positions": [
+        "前排"
+      ],
+      "GoldBonus": 0,
+      "EnemyInfantryBonus": 25,
+      "EnemyInfantryThreshold": 0.5
+    },
+    {
+      "UnitId": "Republic_CrossbowMilitia",
+      "RecruitScoreTask": "AiConsulRecruitScore",
+      "RecruitBias": 20,
+      "Positions": [
+        "后排"
+      ],
+      "GoldBonus": 0
+    },
+    {
+      "UnitId": "Republic_Halberdier",
+      "RecruitScoreTask": "AiConsulRecruitScore",
+      "RecruitBias": 20,
+      "Positions": [
+        "前排"
+      ],
+      "GoldBonus": 30
+    },
+    {
+      "UnitId": "Shared_Priest",
+      "RecruitScoreTask": "AiConsulRecruitScore",
+      "RecruitBias": 20,
+      "Positions": [
+        "治疗"
+      ],
+      "GoldBonus": 0
+    },
+    {
+      "UnitId": "Republic_WarhammerInfantry",
+      "RecruitScoreTask": "AiConsulRecruitScore",
+      "RecruitBias": 20,
+      "Positions": [
+        "前排"
+      ],
+      "GoldBonus": 30
+    },
+    {
+      "UnitId": "Republic_Ballista",
+      "RecruitScoreTask": "AiConsulRecruitScore",
+      "RecruitBias": 20,
+      "Positions": [
+        "后排"
+      ],
+      "GoldBonus": 30
+    }
+  ],
+  "ContinueProbability": 0.7,
+  "PopulationWarningRatio": 0.9,
+  "Temperature": 18.0
+}

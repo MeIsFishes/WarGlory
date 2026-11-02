@@ -1,0 +1,112 @@
+{
+  "RoleId": "empire-baron",
+  "Templates": [
+    {
+      "Id": "baron-neutral-patrol",
+      "ScoreBias": 17,
+      "Mission": "Capture",
+      "UnlockTier": 1,
+      "Priority": 50,
+      "RallyRadius": 2,
+      "CohesionRadius": 2,
+      "AvoidCombat": false,
+      "DecisionTask": "AiSharedCommonFormationBudgetScore",
+      "BehaviorTask": "AiSharedCommonCaptureSquad",
+      "CommandTask": "AiSharedCommonSquadCommand",
+      "AssemblyPolicy": "ImmediateWhenFull",
+      "NeutralOnly": true,
+      "Base": {
+        "前排": 1
+      },
+      "Optional": {},
+      "Enabled": true
+    },
+    {
+      "Id": "baron-neutral-archer",
+      "ScoreBias": 0,
+      "Mission": "Capture",
+      "UnlockTier": 1,
+      "Priority": 50,
+      "RallyRadius": 2,
+      "CohesionRadius": 2,
+      "AvoidCombat": false,
+      "DecisionTask": "AiSharedCommonFormationBudgetScore",
+      "BehaviorTask": "AiSharedCommonCaptureSquad",
+      "CommandTask": "AiSharedCommonSquadCommand",
+      "AssemblyPolicy": "ImmediateWhenFull",
+      "NeutralOnly": true,
+      "Base": {
+        "后排": 1
+      },
+      "Optional": {},
+      "Enabled": true
+    },
+    {
+      "Id": "baron-levy-line",
+      "Mission": "Capture",
+      "UnlockTier": 1,
+      "Priority": 50,
+      "RallyRadius": 2,
+      "CohesionRadius": 2,
+      "AvoidCombat": false,
+      "DecisionTask": "AiSharedCommonFormationBudgetScore",
+      "BehaviorTask": "AiSharedCommonCaptureSquad",
+      "CommandTask": "AiSharedCommonSquadCommand",
+      "AssemblyPolicy": "Rally",
+      "NeutralOnly": false,
+      "Base": {
+        "前排": 2
+      },
+      "Optional": {
+        "前排": 2,
+        "后排": 1
+      },
+      "Enabled": true
+    },
+    {
+      "Id": "baron-bow-support",
+      "Mission": "Capture",
+      "UnlockTier": 1,
+      "Priority": 50,
+      "RallyRadius": 2,
+      "CohesionRadius": 2,
+      "AvoidCombat": false,
+      "DecisionTask": "AiSharedCommonFormationBudgetScore",
+      "BehaviorTask": "AiSharedCommonCaptureSquad",
+      "CommandTask": "AiSharedCommonSquadCommand",
+      "AssemblyPolicy": "Rally",
+      "NeutralOnly": false,
+      "Base": {
+        "前排": 2,
+        "后排": 1
+      },
+      "Optional": {
+        "前排": 1,
+        "后排": 1
+      },
+      "Enabled": true
+    },
+    {
+      "Id": "baron-knight-assault",
+      "Mission": "Assault",
+      "UnlockTier": 3,
+      "Priority": 50,
+      "RallyRadius": 2,
+      "CohesionRadius": 2,
+      "AvoidCombat": false,
+      "DecisionTask": "AiSharedCommonFormationBudgetScore",
+      "BehaviorTask": "AiSharedCommonCaptureSquad",
+      "CommandTask": "AiSharedCommonSquadCommand",
+      "AssemblyPolicy": "Rally",
+      "NeutralOnly": false,
+      "Base": {
+        "前排": 3
+      },
+      "Optional": {
+        "前排": 2,
+        "后排": 2
+      },
+      "Enabled": true
+    }
+  ]
+}

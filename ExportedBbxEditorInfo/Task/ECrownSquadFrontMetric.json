@@ -1,0 +1,22 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownSquadFrontMetric",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "StrategicValue",
+        "1"                : "Distance",
+        "2"                : "Headquarters",
+        "3"                : "AssignedSquads",
+        "4"                : "ExistingRoute",
+        "5"                : "Threat",
+        "6"                : "FriendlyOwned"
+    }
+}

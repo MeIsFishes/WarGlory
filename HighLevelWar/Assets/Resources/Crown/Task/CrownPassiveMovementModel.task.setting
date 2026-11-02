@@ -1,0 +1,21 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownPassive",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": { "Tasks": ["Listen"] },
+      "Conditions": { "Enter": [], "During": [], "Exit": [] }
+    },
+    {
+      "Name": "Listen",
+      "Type": "HighLevelWar.TaskCrownMovementModel",
+      "Fields": { "Enabled": { "Source": "Value", "Value": true } },
+      "ConnectPoints": {},
+      "Conditions": { "Enter": [], "During": [], "Exit": [] }
+    }
+  ]
+}

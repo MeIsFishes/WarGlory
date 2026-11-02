@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_BoarRider_Movement
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_BoarRider_Movement
+  Script: "\u4E24\u5F20\u4F4E\u6B65\u5E45\u56DB\u8DB3\u8FC8\u6B65\u6BCF0.6\u79D2\u4EA4\u66FF\uFF1B\u524D\u540E\u4E24\u7EC4\u8FD1\u8FDC\u4FA7\u817F\u5206\u522B\u4EA4\u6362\u524D\u540E\u53CA\u906E\u6321\uFF0C\u56DB\u8E44\u8D34\u8FD1\u5730\u9762\uFF0C\u65E0\u9AD8\u62AC\u8E44\u3001\u817E\u7A7A\u6216\u4E3B\u4F53\u6447\u6643\uFF0C\u4FDD\u6301\u9A91\u624B\u3001\u5750\u9A91\u3001\u6B66\u5668\u4E0E\u978D\u5177\u4E00\u81F4\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_BOAR_Movement_A
+      Offset: {x: 0.55, y: -2.1452484}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.103
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_BOAR_Movement_B
+      Offset: {x: 0.55, y: -2.0238657}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.103
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.6
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_BoarRider_Movement
+  VisualId: Goblin_BoarRider
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 0
+    ProjectileSize: 0
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

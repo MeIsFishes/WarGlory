@@ -1,0 +1,76 @@
+# 牧师
+
+## 1. 基本信息与一句话描述
+
+配置ID：`Shared_Priest`。阵营：帝国、共和国。
+
+一句话描述：国教会的牧师随军行走，在祷告中照料伤兵。他们负责治疗友军，也能用圣光协助作战。
+
+名称键：`CROWN_UNIT_IMP_PRI_DISPLAYNAME`；描述键：`CROWN_UNIT_IMP_PRI_DESCRIPTION`。
+
+## 2. 单位定位
+
+两阵营共享的治疗支援，兼具圣光与杖击；应在友军保护下选择治疗或攻击，不把治疗当作伤害。
+
+## 3. 外观与武装
+
+红白兜帽祭衣，一臂抱经书、一手持太阳轮杖；两阵营沿用同一模型。
+
+### 模型选择
+
+| 模型ID | VisualId / 移动外观 | 条件 / 优先级 | 预览资源 |
+| --- | --- | --- | --- |
+| `Shared_Priest` | `Shared_Priest` | 默认；Priority=0 | [Crown_IMP_PRI_Preview](../../../../Assets/Resources/Crown/Art/Units/Previews/Crown_IMP_PRI_Preview.png) |
+
+## 4. 攻击与特殊行为
+
+| 攻击 | 用途 | 请求动作组 | 限制与差异 |
+| --- | --- | --- | --- |
+| 治疗 `Shared_Priest_Healing` | 友军治疗 | `Heal` | 按当前攻击目标与合法性条件使用；受疗者播放独立十二帧绿色粒子，上方错时生成、分别下行闪烁消散，不算人物姿态帧 |
+| 圣光弹 `Shared_Priest_HolyBolt` | 远程 / 魔法 | `Holy` | 仅用于主动攻击，不能反击 |
+| 法杖敲击 `Shared_Staff_MeleeAttack` | 近战 / 物理 | `Melee` | 可主动攻击，也可在敌人处于合法近战距离且满足其他资格时反击 |
+
+## 5. 天生技能
+
+无。当前配置未声明此类技能。
+
+## 6. 可获得技能
+
+无。当前配置未声明此类技能。
+
+此处列出授予独立技能ID的已实现途径；直接属性科技、英雄升级附加参数和武器自带的装填限制不另虚构为技能。科技来源还受拥有者阵营与研究合法性约束。
+
+## 7. 动画清单
+
+各外观沿自身待机A核对体型、配色和装备；移动为独立低迈步双帧。
+
+| 外观 | 用途 | 实际动画ID | 条件Task与播放 |
+| --- | --- | --- | --- |
+| `Shared_Priest` | 攻击/治疗候选 | `Shared_Priest_Healing_Light` | `CrownAnimationNotMoving`；单姿态，非循环 |
+| `Shared_Priest` | 重受击与致死 | `Shared_Priest_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用重受击并渐隐 |
+| `Shared_Priest` | 轻受击 | `Shared_Priest_HitReaction_Light` | `CrownAnimationLightHit`；单姿态；致死复用重受击并渐隐 |
+| `Shared_Priest` | 攻击/治疗候选 | `Shared_Priest_HolyBolt_Light` | `CrownAnimationNotMoving`；单姿态，非循环 |
+| `Shared_Priest` | 双待机 | `Shared_Priest_Idle` | `CrownAnimationNotMoving`；随机停留交替 |
+| `Shared_Priest` | 攻击/治疗候选 | `Shared_Priest_MeleeAttack_Heavy` | `CrownAnimationNotMoving`；单姿态，非循环 |
+| `Shared_Priest` | 攻击/治疗候选 | `Shared_Priest_MeleeAttack_Light` | `CrownAnimationNotMoving`；单姿态，非循环 |
+| `Shared_Priest` | 低迈步移动 | `Shared_Priest_Movement` | `CrownAnimationMoving`；双帧按移动表现时间循环 |
+
+详见[动画剧本](#8-动画剧本)。
+
+## 8. 动画剧本
+
+待机在抱经书持太阳轮杖的两张相近姿态之间停留交替。移动使用独立双帧，低位双脚与左右斜向袍褶、圣带配合交换前后承重，祭衣保持踝长，不高抬膝。法杖、经书、手部及头身体积保持；脚步声沿原内容随帧触发，移动按每0.6秒的双帧保持稳定步态。
+
+治疗采用单张生效人物姿态，受疗者周围的绿色粒子独立采样，不烘焙进祭衣。圣光攻击保留独立投射物，抵达后触发目标反馈；杖击按近战候选选择单姿态，位移、虚影与声音沿正式表现配置。轻重受击分别使用原姿态，致死复用重受击并渐隐；结束恢复当前站立状态。
+
+## 9. 配置与资源索引
+
+| 内容 | 来源 |
+| --- | --- |
+| 单位、攻击、模型 | [CrownUnitCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownUnitCsvData.csv)；[CrownAttackCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownAttackCsvData.csv)；[CrownUnitModelCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownUnitModelCsvData.csv) |
+| 本地化 | [Loc_zh_CN.csv](../../../../Assets/Resources/Crown/Localization/Loc_zh_CN.csv)；[Loc_en_US.csv](../../../../Assets/Resources/Crown/Localization/Loc_en_US.csv) |
+| 技能及科技授予 | [CrownSkillCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownSkillCsvData.csv)；[CrownTechnologyCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv) |
+| 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
+| 初始头像 | [Crown_IMP_PRI](../../../../Assets/Resources/Crown/Art/Units/Crown_IMP_PRI.png) |
+
+移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Shared_Priest/Movement/`。运行图为对应`Assets/Resources/`目录；正式作者资产为各外观的`_Movement.asset`，保留原Frame.Scale与模型布局。

@@ -1,0 +1,412 @@
+
+{
+  "TypeName" : "CrownHeroUpgradeCsvData",
+  "FullTypeName" : "HighLevelWar.CrownHeroUpgradeCsvData",
+  "DataGroup"    : "Crown",
+  "DataLoadType" : "Override",
+  "TableNames"   : [
+    "CrownHeroUpgradeCsvData"
+  ],
+  "Columns"      : [
+    {
+      "Name" : "Id",
+      "BindingMemberName" : "Id",
+      "DisplayName"       : "Id",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "NameKey",
+      "BindingMemberName" : "NameKey",
+      "DisplayName"       : "Name Key",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "DescriptionKey",
+      "BindingMemberName" : "DescriptionKey",
+      "DisplayName"       : "Description Key",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "IconKey",
+      "BindingMemberName" : "IconKey",
+      "DisplayName"       : "Icon Key",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "PrerequisiteIds",
+      "BindingMemberName" : "PrerequisiteIds",
+      "DisplayName"       : "Prerequisite Ids",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Array",
+        "TypeName" : "System.String[]",
+        "ElementType" : {
+          "Kind" : "String",
+          "TypeName" : "System.String",
+          "ElementType" : null,
+          "EnumValues"  : [
+          ],
+          "EnumNumericValues" : {
+          }
+        },
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "PointCost",
+      "BindingMemberName" : "PointCost",
+      "DisplayName"       : "Point Cost",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Int32",
+        "TypeName" : "System.Int32",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "MaxPurchases",
+      "BindingMemberName" : "MaxPurchases",
+      "DisplayName"       : "Max Purchases",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Int32",
+        "TypeName" : "System.Int32",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "ResponseTargets",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Response Targets",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "TaskKeys",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Task Keys",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "TaskBlackboard",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Task Blackboard",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "IconUv",
+      "BindingMemberName" : "IconUv",
+      "DisplayName"       : "Icon Uv",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Vector4",
+        "TypeName" : "UnityEngine.Vector4",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "x",
+          "BindingMemberName" : "",
+          "DisplayName"       : "X",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "y",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Y",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "z",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Z",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "w",
+          "BindingMemberName" : "",
+          "DisplayName"       : "W",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        }
+      ]
+    },
+    {
+      "Name" : "DisabledUpgradeIds",
+      "BindingMemberName" : "DisabledUpgradeIds",
+      "DisplayName"       : "Disabled Upgrade Ids",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Array",
+        "TypeName" : "System.String[]",
+        "ElementType" : {
+          "Kind" : "String",
+          "TypeName" : "System.String",
+          "ElementType" : null,
+          "EnumValues"  : [
+          ],
+          "EnumNumericValues" : {
+          }
+        },
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    }
+  ]
+}

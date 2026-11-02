@@ -1,0 +1,119 @@
+using System;
+using BbxCommon;
+
+namespace HighLevelWar
+{
+    public static class CrownUnitModelRules
+    {
+        public static void ValidateCatalog()
+        {
+            foreach(var row in DataApi.GetEnumerator<CrownUnitModelCsvData>())
+            {
+                if(DataApi.GetData<CrownUnitCsvData>(row.UnitId)==null)
+                    throw new InvalidOperationException("Invalid model unit: "+row.Id);
+                var layout=DataApi.GetData<CrownPresentationData>()?.Find(row.VisualId);
+                if(layout==null)throw new InvalidOperationException("Missing unit model layout: "+row.Id);
+                if(!string.IsNullOrEmpty(row.ConditionTask))
+                {
+                    string error=TaskApi.ValidateImmediateDefinition(row.ConditionTask,typeof(TaskContextCrownUnitModel));
+                    if(error!=null)throw new InvalidOperationException(row.Id+": "+error);
+                }
+                foreach(string group in new[]{row.IdleGroup,row.HitGroup})RequireGroup(row,group);
+                if(!string.IsNullOrEmpty(row.MoveVisualId) && DataApi.GetData<CrownPresentationData>().Find(row.MoveVisualId)==null)
+                    throw new InvalidOperationException("Missing movement model layout: "+row.Id);
+                RequireGroup(row,row.MoveGroup,true);
+                foreach(var mapping in row.ActionGroups)RequireGroup(row,mapping.Value);
+            }
+            foreach(var unit in DataApi.GetEnumerator<CrownUnitCsvData>())
+            {
+                int defaults=0;
+                foreach(var row in DataApi.GetEnumerator<CrownUnitModelCsvData>())if(row.UnitId==unit.Id && row.Priority==0)defaults++;
+                if(defaults!=1)throw new InvalidOperationException("Exactly one default unit model required: "+unit.Id);
+            }
+        }
+        private static void RequireGroup(CrownUnitModelCsvData model,string group,bool moving=false)
+        {
+            string visual=moving && !string.IsNullOrEmpty(model.MoveVisualId)?model.MoveVisualId:model.VisualId;
+            bool found=false;
+            foreach(var clip in DataApi.GetEnumerator<CrownAnimationData>())
+                if(clip.GroupId==group && (clip.VisualId==visual || clip.VisualId=="*"))
+                {
+                    if(moving && clip.Kind!=CrownAnimationKind.Move)
+                        throw new InvalidOperationException("Movement group requires Move animations: "+model.Id+" / "+group);
+                    found=true;
+                }
+            if(!found)throw new InvalidOperationException("Missing configured animation group: "+model.Id+" / "+group);
+        }
+
+        public static CrownUnitModelCsvData Select(string unitId,CrownArmyState army=null,CrownUnitState unit=null)
+        {
+            CrownUnitModelCsvData selected=null;
+            bool ambiguous=false;
+            foreach(var row in DataApi.GetEnumerator<CrownUnitModelCsvData>())
+            {
+                if(row.UnitId!=unitId)continue;
+                var context=TaskApi.CreateContext<TaskContextCrownUnitModel>();
+                try
+                {
+                    context.Unit=unit; context.Army=army;
+                    context.ApplyBlackBoardInjection(row.Blackboard);
+                    if(!string.IsNullOrEmpty(row.ConditionTask))
+                    {
+                        var result=TaskApi.RunImmediate(row.ConditionTask,context);
+                        if(result==ETaskRunState.Failed)continue;
+                        if(result!=ETaskRunState.Succeeded)throw new InvalidOperationException("Model condition must finish immediately: "+row.Id);
+                    }
+                    if(selected==null || row.Priority>selected.Priority){selected=row;ambiguous=false;}
+                    else if(row.Priority==selected.Priority)ambiguous=true;
+                }
+                finally{context.CollectToPool();}
+            }
+            if(ambiguous)throw new InvalidOperationException("Ambiguous highest priority unit model: "+unitId);
+            return selected??throw new InvalidOperationException("Missing default unit model: "+unitId);
+        }
+
+        public static CrownUnitModelCsvData ForVisual(string visual)
+        {
+            return DataApi.GetData<CrownUnitModelCsvData>(visual)??throw new InvalidOperationException("Unregistered unit model ID: "+visual);
+        }
+        public static CrownUnitPoses Poses(string modelId,bool moving=false)
+        {
+            var model=ForVisual(modelId);
+            return DataApi.GetData<CrownPresentationData>().Find(moving && !string.IsNullOrEmpty(model.MoveVisualId)?model.MoveVisualId:model.VisualId);
+        }
+        public static CrownUnitPoses MovementPoses(CrownUnitState unit)
+            =>Poses(CrownBoardRules.UnitData(unit).VisualId,CrownMovementPresentation.UsesMovementModel(unit));
+    }
+
+    public sealed class TaskContextCrownUnitModel : TaskContextBase
+    {
+        internal CrownUnitState Unit;
+        internal CrownArmyState Army;
+        public enum EField { }
+        public override Type GetFieldEnumType()=>typeof(EField);
+        protected override void RegisterFields() { }
+        protected override void OnContextCollect(){Unit=null;Army=null;}
+    }
+
+    [TaskComment("读取单位模型条件的等级、科技和升级事实；不修改游戏状态")]
+    public sealed class TaskOnceCrownModelFacts : TaskOnceBase
+    {
+        public enum EField { }
+        protected override void RegisterFields() { }
+        protected override EOnceState OnExecute()
+        {
+            var c=(TaskContextCrownUnitModel)TaskContext;
+            string technology=CrownTaskInputs.Text(c,"Technology"),upgrade=CrownTaskInputs.Text(c,"Upgrade");
+            c.SetBlackBoardDoubleValue("Crown.Model.Level",c.Unit?.HeroLevel??1);
+            c.SetBlackBoardDoubleValue("Crown.Model.HasTechnology",technology.Length==0 || c.Army?.Progression.CompletedTechnologies.Contains(technology)==true?1:0);
+            bool Has(string id)=>c.Unit?.HeroUpgrades.Contains(id)==true || c.Unit?.Summon?.InheritedUpgrades.Contains(id)==true;
+            bool matches=true;
+            foreach(string id in upgrade.Split(new[]{'|'},StringSplitOptions.RemoveEmptyEntries))if(!Has(id))matches=false;
+            foreach(string id in CrownTaskInputs.Text(c,"ExcludedUpgrade").Split(new[]{'|'},StringSplitOptions.RemoveEmptyEntries))if(Has(id))matches=false;
+            string state=CrownTaskInputs.Text(c,"State");
+            if(state=="Completed" && c.Unit?.Summon?.Completed!=true || state=="Constructing" && c.Unit?.Summon?.Completed!=false)matches=false;
+            c.SetBlackBoardDoubleValue("Crown.Model.HasUpgrade",matches?1:0);
+            return EOnceState.Succeeded;
+        }
+    }
+}

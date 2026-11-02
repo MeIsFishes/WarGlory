@@ -1,0 +1,296 @@
+{
+  "Version": 2,
+  "LayoutId": "anse-armorer",
+  "Placeholder": false,
+  "SharedGrassEdges": true,
+  "UseSharedTransitions": false,
+  "RoadWidth": 0.24,
+  "DrawSize": {
+    "x": 2.6,
+    "y": 2.6
+  },
+  "DrawOffset": {
+    "x": 0.5,
+    "y": 0.2
+  },
+  "Models": [
+    {
+      "Faction": 0,
+      "TemplateId": "anse-armorer-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Armorer_Empire_Frame_01",
+      "ConstructionAnimationId": "",
+      "ConstructionFullFrame": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 0,
+      "TemplateId": "anse-armorer-4",
+      "State": "anse-armorer-1",
+      "ModelSpriteKey": "Crown_Anse_Armorer_Empire_Frame_05",
+      "ConstructionAnimationId": "AnseFaction-Armorer-Empire-Build",
+      "ConstructionFullFrame": true,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 0,
+      "TemplateId": "anse-armorer-4",
+      "State": "anse-armorer-2",
+      "ModelSpriteKey": "Crown_Anse_Armorer_Empire_Frame_09",
+      "ConstructionAnimationId": "AnseFaction-Armorer-Empire-Upgrade",
+      "ConstructionFullFrame": true,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 1,
+      "TemplateId": "anse-armorer-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Armorer_Republic_Frame_01",
+      "ConstructionAnimationId": "",
+      "ConstructionFullFrame": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 1,
+      "TemplateId": "anse-armorer-4",
+      "State": "anse-armorer-1",
+      "ModelSpriteKey": "Crown_Anse_Armorer_Republic_Frame_05",
+      "ConstructionAnimationId": "AnseFaction-Armorer-Republic-Build",
+      "ConstructionFullFrame": true,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 1,
+      "TemplateId": "anse-armorer-4",
+      "State": "anse-armorer-2",
+      "ModelSpriteKey": "Crown_Anse_Armorer_Republic_Frame_09",
+      "ConstructionAnimationId": "AnseFaction-Armorer-Republic-Upgrade",
+      "ConstructionFullFrame": true,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 2,
+      "TemplateId": "anse-armorer-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Armorer_Goblin_Frame_01",
+      "ConstructionAnimationId": "",
+      "ConstructionFullFrame": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 2,
+      "TemplateId": "anse-armorer-4",
+      "State": "anse-armorer-1",
+      "ModelSpriteKey": "Crown_Anse_Armorer_Goblin_Frame_05",
+      "ConstructionAnimationId": "AnseFaction-Armorer-Goblin-Build",
+      "ConstructionFullFrame": true,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 2,
+      "TemplateId": "anse-armorer-4",
+      "State": "anse-armorer-2",
+      "ModelSpriteKey": "Crown_Anse_Armorer_Goblin_Frame_09",
+      "ConstructionAnimationId": "AnseFaction-Armorer-Goblin-Upgrade",
+      "ConstructionFullFrame": true,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    }
+  ],
+  "UnoccupiedModels": [
+    {
+      "Faction": 0,
+      "TemplateId": "anse-armorer-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Neutral_04",
+      "ConstructionAnimationId": "",
+      "ConstructionFullFrame": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    }
+  ],
+  "RoadNodes": [
+    {
+      "NodeId": "gate",
+      "Position": {
+        "x": 0.5,
+        "y": 1.45
+      },
+      "ConnectExternal": true
+    },
+    {
+      "NodeId": "yard",
+      "Position": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "ConnectExternal": false
+    }
+  ],
+  "RoadLinks": [
+    {
+      "Id": "gate-yard",
+      "FromNodeId": "gate",
+      "ToNodeId": "yard"
+    }
+  ],
+  "RoadPaths": []
+}

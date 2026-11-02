@@ -1,0 +1,73 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAttackBuild",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Sequence"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Sequence",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Build"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Build",
+      "Type": "HighLevelWar.TaskOnceCrownAttackBuild",
+      "Fields": {
+        "Healing": {
+          "Source": "Value",
+          "Value": true
+        },
+        "IgnoreArmor": {
+          "Source": "Value",
+          "Value": true
+        },
+        "BonusLocKey": {
+          "Source": "Value",
+          "Value": "CROWN_COMBAT_BONUS"
+        },
+        "ArmorLocKey": {
+          "Source": "Value",
+          "Value": "CROWN_COMBAT_ARMOR"
+        },
+        "ReductionLocKey": {
+          "Source": "Value",
+          "Value": "CROWN_COMBAT_REDUCTION"
+        },
+        "Data": {
+          "Source": "Context",
+          "Value": "AttackData"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

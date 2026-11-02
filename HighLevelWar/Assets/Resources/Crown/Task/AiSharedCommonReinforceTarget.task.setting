@@ -1,0 +1,138 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Eligibility"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Eligibility",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Front"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "NotGuard",
+          "NearObjective",
+          "EnemyNearby",
+          "NeedsApproach"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NotGuard",
+      "Type": "HighLevelWar.TaskConditionCrownMilitaryTarget",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Guard"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NearObjective",
+      "Type": "HighLevelWar.TaskConditionCrownMilitaryTarget",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ObjectiveDistanceWithin"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 5
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "EnemyNearby",
+      "Type": "HighLevelWar.TaskConditionCrownMilitaryTarget",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "EnemyWithin"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 4
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NeedsApproach",
+      "Type": "HighLevelWar.TaskConditionCrownMilitaryTarget",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "DistanceAbove"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Front",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonTargetFrontline"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

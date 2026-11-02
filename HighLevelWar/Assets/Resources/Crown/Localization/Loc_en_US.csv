@@ -1,0 +1,1758 @@
+Key,Text
+// Localization key,Localized text or format template
+// Associated: None
+CROWN_UNIT_TAG_BEAST,Beast
+CROWN_TEXT_0000,Missing battle configuration
+CROWN_TEXT_0001,Map not found: 
+CROWN_TEXT_0003,This command is outdated
+CROWN_TEXT_0005,Commands are unavailable now
+CROWN_TEXT_0006,No friendly order to cancel
+CROWN_TEXT_0007,This unit cannot act
+CROWN_TEXT_0008,Capture is resolved automatically at the turn boundary
+CROWN_TEXT_0009,Unknown unit command
+CROWN_TEXT_0010,Select a unit and a tile of an enemy or neutral village
+CROWN_TEXT_0011,You cannot capture your own or an allied building
+CROWN_TEXT_0012,Reduce prosperity and neutralize the village first
+CROWN_TEXT_0013,Clear all enemy and neutral defenders before capturing
+CROWN_TEXT_0014,Allied player 
+CROWN_TEXT_0015, is capturing; active progress cannot be replaced
+CROWN_TEXT_0017,Movement blocked; the unit has ended its action
+CROWN_TEXT_0018,Move
+CROWN_TEXT_0022,Command ability removed
+CROWN_TEXT_0024,Player 
+CROWN_TEXT_0025,Player surrendered; the team result is decided
+CROWN_TEXT_0027,Already owned
+CROWN_TEXT_0028,Capture conditions will be checked at your next turn's start
+CROWN_TEXT_0029,Capture at your next turn's start · 
+CROWN_TEXT_0030,Expected progress +
+CROWN_TEXT_0031,Only team 
+CROWN_TEXT_0032, remains in battle
+CROWN_TEXT_0033,All teams have withdrawn
+CROWN_TEXT_0034,Role resource tree is not configured: 
+CROWN_TEXT_0035,Missing unit configuration in production composition
+CROWN_TEXT_0036,Role research sequence is not configured
+CROWN_TEXT_0037,"Role research sequence contains duplicate, missing or unavailable technology: "
+CROWN_TEXT_0038,Role research sequence contains unrelated technology: 
+CROWN_TEXT_0044,AI strategic role is not configured
+CROWN_TEXT_0045,Role strategy tree did not assign a task: 
+CROWN_TEXT_0046,Invalid strategic task kind
+CROWN_TEXT_0047,Invalid strategic task fields
+CROWN_TEXT_0048,Strategic waypoint outside map
+CROWN_TEXT_0049,Strategic objective does not exist
+CROWN_TEXT_0050,Coordinating unit belongs to another army
+CROWN_TEXT_0052,Unsupported unit-tree node: 
+CROWN_TEXT_0053,Unit action policy must be a valid constant
+CROWN_TEXT_0054,Invalid role risk parameters
+CROWN_TEXT_0055,Invalid role unit behavior tree: 
+CROWN_TEXT_0061,Heal
+CROWN_TEXT_0062,Unit does not have this attack: 
+CROWN_TEXT_0063,Attack not found: 
+CROWN_TEXT_0064,Unit not found: 
+CROWN_TEXT_0066,Empty or duplicate attribute source
+CROWN_TEXT_0067,Base 
+CROWN_TEXT_0068,\nTown Garrison ×
+CROWN_TEXT_0069, (current position)
+CROWN_TEXT_0074,Minimum range\n
+CROWN_TEXT_0075,\n\nMaximum range\n
+CROWN_TEXT_0076,Maximum health
+CROWN_TEXT_0077,Maximum shield
+CROWN_TEXT_0078,Minimum damage
+CROWN_TEXT_0079,Maximum damage
+CROWN_TEXT_0080,Strikes
+CROWN_TEXT_0081,Armor
+CROWN_TEXT_0082,Minimum range
+CROWN_TEXT_0083,Maximum range
+CROWN_TEXT_0084,Vision
+CROWN_TEXT_0085,Recruitment food
+CROWN_TEXT_0086,Recruitment gold
+CROWN_TEXT_0089,Minimum healing
+CROWN_TEXT_0090,Maximum healing
+CROWN_TEXT_0091,Healing range
+CROWN_TEXT_0092,Anti-large creature
+CROWN_TEXT_0093,Anti-armor
+CROWN_TEXT_0094,Scatter fragments
+CROWN_TEXT_0095,Melee
+CROWN_TEXT_0096,Ranged
+CROWN_TEXT_0097,Physical
+CROWN_TEXT_0098,Magical
+CROWN_TEXT_0099,Infantry
+CROWN_TEXT_0100,Polearm
+CROWN_TEXT_0101,Shield bearer
+CROWN_TEXT_0102,Armored
+CROWN_TEXT_0103,Large creature
+CROWN_TEXT_0104,Land cavalry
+CROWN_TEXT_0105,Flying
+CROWN_TEXT_0106,Flying cavalry
+CROWN_TEXT_0107,Archer / crossbow
+CROWN_TEXT_0108,Crossbow
+CROWN_TEXT_0109,Militia
+CROWN_TEXT_0110,Siege
+CROWN_TEXT_0111,Hero
+CROWN_TEXT_0112,Attack
+CROWN_TEXT_0113,Counterattack
+CROWN_TEXT_0114,Scatter
+CROWN_TEXT_0116,Research started
+CROWN_TEXT_0117,Research complete
+CROWN_TEXT_0120,Headquarters upgraded
+CROWN_TEXT_0121,Unknown unit
+CROWN_TEXT_0122, · Alchemy +
+CROWN_TEXT_0123, gold
+CROWN_TEXT_0124,Headquarters upgraded to level 
+CROWN_TEXT_0125,
+CROWN_TEXT_0126, · Shield −
+CROWN_TEXT_0127, / Health −
+CROWN_TEXT_0128, · Remaining 
+CROWN_TEXT_0129, shield / 
+CROWN_TEXT_0130, health
+CROWN_TEXT_0131, · Shield broken
+CROWN_TEXT_0132,Scatter missed 
+CROWN_TEXT_0133, · Killed
+CROWN_TEXT_0134, · Owner defeated; unit withdrawn
+CROWN_TEXT_0135, · Healing +
+CROWN_TEXT_0136, · Moved to 
+CROWN_TEXT_0137, · Capture progress 
+CROWN_TEXT_0138, · Capture complete
+CROWN_TEXT_0139, · Encountered 
+CROWN_TEXT_0140,; action ended
+CROWN_TEXT_0141,Command ability
+CROWN_TEXT_0142, · Command bonus gained
+CROWN_TEXT_0143,Move / Wait
+CROWN_TEXT_0144,Capture
+CROWN_TEXT_0145,Recruit unit
+CROWN_TEXT_0146,Upgrade building
+CROWN_TEXT_0147,Research technology
+CROWN_TEXT_0148,Deploy unit
+CROWN_TEXT_0149,Cancel order
+CROWN_TEXT_0150,End turn
+CROWN_TEXT_0151,Surrender
+CROWN_TEXT_0152,Unit action
+CROWN_TEXT_0153,Invalid battle log structure
+CROWN_TEXT_0154,Legacy log lacks multiplayer observations
+CROWN_TEXT_0155,Incorrect number of log observers
+CROWN_TEXT_0156,Missing observer log content
+CROWN_TEXT_0157,Invalid battle log entry
+CROWN_TEXT_0158,Missing confirmed path
+CROWN_TEXT_0159,No path to destination
+CROWN_TEXT_0160,Path blocked by enemies
+CROWN_TEXT_0161,Path destination mismatch
+CROWN_TEXT_0162,Destination footprint is impassable
+CROWN_TEXT_0163,Destination is occupied
+CROWN_TEXT_0164,This unit cannot attack
+CROWN_TEXT_0165,No valid enemy target
+CROWN_TEXT_0166,Target is not visible
+CROWN_TEXT_0167,Target will not be visible after moving
+CROWN_TEXT_0168,Target is outside this attack's range
+CROWN_TEXT_0169,Reloading; this attack is unavailable
+CROWN_TEXT_0170,Preview destination is unreachable
+CROWN_TEXT_0171,Preview unit is not in this battle
+CROWN_TEXT_0172,Target has been eliminated
+CROWN_TEXT_0173,No valid counterattack
+CROWN_TEXT_0174,Cannot counterattack while reloading
+CROWN_TEXT_0175,Can counterattack
+CROWN_TEXT_0176,No scatter attack available for this area
+CROWN_TEXT_0177,The entire scatter area must be visible
+CROWN_TEXT_0178,No attackable targets in the scatter area
+CROWN_TEXT_0179,Attack-group task failed
+CROWN_TEXT_0180,Select a friendly building and a unit
+CROWN_TEXT_0181,Unit does not belong to this faction
+CROWN_TEXT_0182,Unit is outside this role's roster
+CROWN_TEXT_0185,Construction slot is occupied
+CROWN_TEXT_0186,Enemies are blocking the building
+CROWN_TEXT_0187,Requires headquarters tier 
+CROWN_TEXT_0188,
+CROWN_TEXT_0191,No valid free production tile in the village
+CROWN_TEXT_0192,Not enough food
+CROWN_TEXT_0193,Not enough gold
+CROWN_TEXT_0197,Select a friendly building
+CROWN_TEXT_0198,Headquarters tier is too low
+CROWN_TEXT_0200,Not enough food or gold
+CROWN_TEXT_0201,Ordinary villages cannot be upgraded
+CROWN_TEXT_0202,Maximum tier reached
+CROWN_TEXT_0203,Role development limit reached
+CROWN_TEXT_0204,Production is not complete
+CROWN_TEXT_0206,No valid free spawn tile
+CROWN_TEXT_0207,Spawn footprint is invalid or impassable
+CROWN_TEXT_0208,Spawn footprint overlaps another building
+CROWN_TEXT_0209,Spawn footprint is occupied by a unit
+CROWN_TEXT_0211,Enemy blockade
+CROWN_TEXT_0212,Turn started: income 
+CROWN_TEXT_0214,Missing village technology: 
+CROWN_TEXT_0216,While orthogonally adjacent to another polearm unit owned by the same player
+CROWN_TEXT_0217,Invalid formation shield state
+CROWN_TEXT_0218,Formation shield source remains without formation conditions
+CROWN_TEXT_0219,Inconsistent formation shield source
+CROWN_TEXT_0220,This unit cannot heal
+CROWN_TEXT_0221,The priest has already acted this turn
+CROWN_TEXT_0222,Select a friendly unit
+CROWN_TEXT_0223,Target is dead
+CROWN_TEXT_0224,Target is not friendly
+CROWN_TEXT_0225,Target is not currently visible
+CROWN_TEXT_0226,No healing ability reaches this target
+CROWN_TEXT_0227,Health is full
+CROWN_TEXT_0228,No valid healing ability
+CROWN_TEXT_0229,\nSplash healing: other allies within 
+CROWN_TEXT_0230, tiles of the primary target recover 
+CROWN_TEXT_0231, (base amount 
+CROWN_TEXT_0232,%)\nLimited by each target's missing health; skips full-health and unseen targets. Repeat healing is allowed; no recursive splash.
+CROWN_TEXT_0234,No local observer in this battle
+CROWN_TEXT_0244,Unknown
+CROWN_TEXT_0301,Role data unavailable; select a role again
+CROWN_TEXT_0302,Role is not available yet
+CROWN_TEXT_0303,Invalid role faction data
+CROWN_TEXT_0304,Incomplete role description
+CROWN_TEXT_0306,Role roster is not configured
+CROWN_TEXT_0307,Invalid role roster
+CROWN_TEXT_0309,Invalid role development restrictions
+CROWN_TEXT_0313,Role lacks a valid tier-one melee infantry unit
+CROWN_TEXT_0314,Invalid control type
+CROWN_TEXT_0315, previous color is taken; an available color was assigned automatically.
+CROWN_TEXT_0316,No player colors available
+CROWN_TEXT_0317,Map capacity must be between 2 and 8
+CROWN_TEXT_0318,First player changed to player 
+CROWN_TEXT_0319,Missing battle settings
+CROWN_TEXT_0320,Select a map
+CROWN_TEXT_0321,Invalid battle startup parameters
+CROWN_TEXT_0323,Player slots must be between 2 and 8
+CROWN_TEXT_0324,Missing settings
+CROWN_TEXT_0326,Faction is determined by the selected role
+CROWN_TEXT_0327,Invalid faction
+CROWN_TEXT_0328,Team must be between 1 and 8
+CROWN_TEXT_0329,Invalid color
+CROWN_TEXT_0330,Color is already used by player 
+CROWN_TEXT_0331,
+CROWN_TEXT_0332,Enable at least 2 players
+CROWN_TEXT_0333,At least 2 nonempty teams are required
+CROWN_TEXT_0334,First player must be enabled
+CROWN_TEXT_0335,Select an available map
+CROWN_TEXT_0336,Player slots do not match map capacity
+CROWN_TEXT_0337,Map unavailable: 
+CROWN_TEXT_0338,Missing map or participants
+CROWN_TEXT_0342,No enabled players
+CROWN_TEXT_0343,Response targets and task keys must correspond one to one
+CROWN_TEXT_0344,Invalid response target or task key
+CROWN_TEXT_0345,Duplicate response target
+CROWN_TEXT_0346,Response task failed: 
+CROWN_TEXT_0347,Unknown target tag: 
+CROWN_TEXT_0348,Permanent
+CROWN_TEXT_0349,Invalid attribute blackboard format
+CROWN_TEXT_0352,Neutral
+CROWN_TEXT_0353,Not participating
+CROWN_TEXT_0354,Own
+CROWN_TEXT_0355,Allied
+CROWN_TEXT_0356,Enemy
+CROWN_TEXT_0357,·Player 
+CROWN_TEXT_0358,·Team 
+CROWN_TEXT_0377,Armor shred
+CROWN_TEXT_0378, target turn ends
+CROWN_TEXT_0379,Missing spawn movement ability
+CROWN_TEXT_0380,Until the end of the first own turn in which the unit can act
+CROWN_TEXT_0395,Unavailable · Placeholder
+CROWN_TEXT_0396,Researched
+CROWN_TEXT_0397,Researching
+CROWN_TEXT_0398,Paused
+CROWN_TEXT_0399, turns
+CROWN_TEXT_0400,Locked · Requires tier 
+CROWN_TEXT_0401,
+CROWN_TEXT_0403,Insufficient resources
+CROWN_TEXT_0404,Available
+CROWN_TEXT_0405,Currently unavailable
+CROWN_TEXT_0406,Technology or player does not exist
+CROWN_TEXT_0407,It is not an actionable own turn
+CROWN_TEXT_0408,Player is defeated or not participating
+CROWN_TEXT_0409,Technology does not belong to this faction
+CROWN_TEXT_0410,Placeholder: waiting for the related system
+CROWN_TEXT_0411,No headquarters owned
+CROWN_TEXT_0412,Requires headquarters tier 
+CROWN_TEXT_0414,Enemies are blocking headquarters
+CROWN_TEXT_0415,Research is only available at your headquarters
+CROWN_TEXT_0416,Invalid technology effects: 
+CROWN_TEXT_0417,Research started: 
+CROWN_TEXT_0418,", 1 own turn remaining"
+CROWN_TEXT_0419,Researching technology does not exist
+CROWN_TEXT_0420,Invalid research completion state
+CROWN_TEXT_0421,Research complete: 
+CROWN_TEXT_0425,Construction slot idle
+CROWN_TEXT_0427,Produce 
+CROWN_TEXT_0428, units
+CROWN_TEXT_0429,Complete; awaiting deployment
+CROWN_TEXT_0430,Remaining 
+CROWN_TEXT_0431, own turns
+CROWN_TEXT_0432,\nPaused: 
+CROWN_TEXT_0436,Invalid attribute source
+CROWN_TEXT_0437,Invalid attribute-source unit filter: 
+CROWN_TEXT_0439,Invalid attribute-source modifier: 
+CROWN_TEXT_0446,Unknown unit flag: 
+CROWN_TEXT_0447,Tag effect failed: 
+CROWN_TEXT_0451,Invalid battle startup data
+CROWN_TEXT_0452,Missing Crown map configuration
+CROWN_TEXT_0453,Map not found: 
+CROWN_TEXT_0454,Missing Crown rules configuration
+CROWN_TEXT_0455,Role has no available starting infantry
+CROWN_TEXT_0470,Invalid attack configuration: 
+CROWN_TEXT_0471,Missing faction configuration: 
+CROWN_TEXT_0472,Missing faction unit: 
+CROWN_TEXT_0473,Invalid faction configuration: 
+CROWN_TEXT_0474,Invalid headquarters reference: 
+CROWN_TEXT_0475,Invalid headquarters configuration: 
+CROWN_TEXT_0476,Invalid headquarters upgrade animation: 
+CROWN_TEXT_0477,Invalid tag-effect configuration: 
+CROWN_TEXT_0478,Invalid technology configuration: 
+CROWN_TEXT_0479,Non-finite blackboard value: 
+CROWN_TEXT_0480,Unit has no configured attack: 
+CROWN_TEXT_0481,Invalid unit configuration: 
+CROWN_TEXT_0482,Empty or duplicate unit attack ID: 
+CROWN_TEXT_0483,Invalid village model template fields: 
+CROWN_TEXT_0484,Duplicate template footprint: 
+CROWN_TEXT_0485,"Template lacks placement anchor (0,0): "
+CROWN_TEXT_0486,Headquarters template must be 2×2 and tier 1–3: 
+CROWN_TEXT_0487,A template supports at most four occlusion areas: 
+CROWN_TEXT_0488,Template occlusion areas must lie within model UVs: 
+CROWN_TEXT_0489,A village supports at most four tint areas: 
+CROWN_TEXT_0490,Village tint areas must lie within model UVs: 
+CROWN_TEXT_0491,A village supports at most eight road-adaptation areas: 
+CROWN_TEXT_0492,Village road-adaptation areas must lie within model UVs: 
+CROWN_TEXT_0507,Unknown village template: 
+CROWN_TEXT_0508,Headquarters and village template types differ: 
+CROWN_TEXT_0509,Village footprint does not match its model template; place or replace through the template: 
+CROWN_TEXT_0510,Tile out of bounds: 
+CROWN_TEXT_0511,Unknown terrain type
+CROWN_TEXT_0512,Buildings require plains or roads underneath
+CROWN_TEXT_0513,Settlement decorations must be on actual building tiles
+CROWN_TEXT_0514,Paint the underlying terrain before selecting a settlement decoration
+CROWN_TEXT_0515,Terrain asset is missing or has a different type: 
+CROWN_TEXT_0516,Empty village template
+CROWN_TEXT_0517,Duplicate village template: 
+CROWN_TEXT_0518,"Asset library contains empty fields, duplicate IDs, invalid resource keys or rotations"
+CROWN_TEXT_0519,Empty or duplicate map ID: 
+CROWN_TEXT_0532,Invalid CrownRulesData configuration
+CROWN_TEXT_0533,Computer is thinking
+CROWN_TEXT_0534,Missing unit tint material
+CROWN_TEXT_0535,Unit information has changed
+CROWN_TEXT_0536,\nTemporary armor 
+CROWN_TEXT_0537,; terrain armor 
+CROWN_TEXT_0539,\nTemporary movement 
+CROWN_TEXT_0542,Gold +
+CROWN_TEXT_0543,Counter 
+CROWN_TEXT_0544,Shield −
+CROWN_TEXT_0560,)\nTerrain armor +
+CROWN_TEXT_0561,Ownership unknown
+CROWN_TEXT_0562, · Health 
+CROWN_TEXT_0586,End this turn? Capture will resolve at the start of your next turn. Units that have not acted will forfeit their actions.
+CROWN_TEXT_0588,Round {0}\n<size=20>Player {1} · Team {2} · {3}</size>
+CROWN_TEXT_0589,Food {0}
+CROWN_TEXT_0590,Gold {0}
+CROWN_TEXT_0596, · Team 
+CROWN_TEXT_0602,Threat: Off
+CROWN_TEXT_0603,Threat: ◇ Stationary range
+CROWN_TEXT_0604,Threat: ↗ After moving
+CROWN_TEXT_0605,"Visible enemies only. Range does not imply vision, an available action, or completed reload."
+CROWN_TEXT_0607, awaiting deployment
+CROWN_TEXT_0608,t
+CROWN_TEXT_0611,Acted
+CROWN_TEXT_0617,Battle\nresults
+CROWN_TEXT_0618,End\nturn
+CROWN_TEXT_0624,\nHealth 
+CROWN_TEXT_0625, · Shield 
+CROWN_TEXT_0626,\nMovement 
+CROWN_TEXT_0627,Ready
+CROWN_TEXT_0978,{0}  {1}\n\n{2}\nFootprint {3} tiles  Owner {4}\nIncome: food +{5} / gold +{6}\n\nTerrain benefit: allied single-tile ground units gain +{7} armor. Area benefit: allied units overlapping the village regenerate {8} HP each turn once per unit; automatic repairs only affect the owner's units.\nCapture from any footprint tile after clearing all enemy and neutral defenders.
+CROWN_TEXT_0630,\nProsperity 
+CROWN_TEXT_0631,/3 · Income bonus 
+CROWN_TEXT_0632,"%\nReduce prosperity to 0 and neutralize the village before accumulating 3 capture points. When allies occupy it together, the first arrival advances capture."
+CROWN_TEXT_0633,\nHeadquarters 
+CROWN_TEXT_0634,Unknown headquarters
+CROWN_TEXT_0635,"\nCannot capture: visible enemies {0}, neutral guards {1}."
+CROWN_TEXT_0636,\nNo enemy or neutral defenders are blocking the village.
+CROWN_TEXT_0637,\nNo visible defenders; unseen village tiles remain unknown.
+CROWN_TEXT_0638,Visible-area intelligence updated
+CROWN_TEXT_0639,Intelligence may be outdated. Gain vision to inspect your orders and manage the building.
+CROWN_TEXT_0640,"\nAllied building: only its owner can produce, upgrade or manage orders."
+CROWN_TEXT_0641,\nCapturing player: 
+CROWN_TEXT_0642, · Progress 
+CROWN_TEXT_0643,\nKnown headquarters tier 
+CROWN_TEXT_0646,\nOrder 
+CROWN_TEXT_0675,Loading incomplete
+CROWN_TEXT_0676,\n\nConfiguration is retained. Correct the issue and retry.
+CROWN_TEXT_0677,Loading: {0}%
+CROWN_TEXT_0678,Crown & Charter
+CROWN_TEXT_0679,Loading configuration and interface resources
+CROWN_TEXT_0680,Round 
+CROWN_TEXT_0681, · Player 
+CROWN_TEXT_0682,Battlefield record
+CROWN_TEXT_0683,No action records yet.\nCompleted actions will retain the results visible at the time.
+CROWN_TEXT_0684,Player 
+CROWN_TEXT_0685,'s records · 
+CROWN_TEXT_0686, pages · Newest first
+CROWN_TEXT_0689,"Surrender the current player?\nOnly this player will be defeated, not their allies. Their units withdraw, orders are canceled, and remaining buildings become neutral."
+CROWN_TEXT_0690,Canceling remaining production gives no refund. Deployed units remain. Cancel the order?
+CROWN_TEXT_0694, · Per order 
+CROWN_TEXT_0695,Food  
+CROWN_TEXT_0696,Gold  
+CROWN_TEXT_0701,Current stock
+CROWN_TEXT_0702,Food 
+CROWN_TEXT_0703,Gold 
+CROWN_TEXT_0704,Draw
+CROWN_TEXT_0705,Team 
+CROWN_TEXT_0706, wins
+CROWN_TEXT_0707, · Recruited / Lost / Captured
+CROWN_TEXT_0708,Defeated
+CROWN_TEXT_0709,Surviving
+CROWN_TEXT_0710, · Recruited 
+CROWN_TEXT_0711,/Lost 
+CROWN_TEXT_0712,/Captured 
+CROWN_TEXT_0725,Cancel / Pause
+CROWN_TEXT_0726,Pan up
+CROWN_TEXT_0727,Pan down
+CROWN_TEXT_0728,Pan left
+CROWN_TEXT_0729,Pan right
+CROWN_TEXT_0730,Next unit
+CROWN_TEXT_0731,Focus selection
+CROWN_TEXT_0733,Press a new key for “
+CROWN_TEXT_0734,”; right-click to cancel.
+CROWN_TEXT_0735,” is already assigned to “
+CROWN_TEXT_0736,”. Replacing it swaps the two bindings.
+CROWN_TEXT_0737,Keep the new display settings?\n
+CROWN_TEXT_0738,Fullscreen
+CROWN_TEXT_0739,Windowed
+CROWN_TEXT_0740, seconds until automatic revert.
+CROWN_TEXT_0741,New display settings kept.
+CROWN_TEXT_0742,Original display settings restored.
+CROWN_TEXT_0743,Normal
+CROWN_TEXT_0744,2× speed
+CROWN_TEXT_0745,Reduced
+CROWN_TEXT_0746,On
+CROWN_TEXT_0747,Off
+CROWN_TEXT_0748,Settings are saved separately and are not overwritten by loading a campaign. Shift + Cycle Unit selects in reverse.
+CROWN_TEXT_0749,Enabled
+CROWN_TEXT_0750,Disabled
+CROWN_TEXT_0751,No maps available
+CROWN_TEXT_0752,"AI-only spectator mode follows the acting player. With fog enabled, only that team's vision is shown."
+CROWN_TEXT_0753,Configuration valid. Ready to start.
+CROWN_TEXT_0754,Enabled 
+CROWN_TEXT_0755, / Maximum 
+CROWN_TEXT_0756,No map selected
+CROWN_TEXT_0757,Preview unavailable
+CROWN_TEXT_0759,Unused
+CROWN_TEXT_0760,Switching to 
+CROWN_TEXT_0761, will remove players 
+CROWN_TEXT_0762,.\nContinue?
+CROWN_TEXT_0763,Local player
+CROWN_TEXT_0766,Unavailable
+CROWN_TEXT_0768,Difficulty: 
+CROWN_TEXT_0769,Easy
+CROWN_TEXT_0770,Normal
+CROWN_TEXT_0773,Taken
+CROWN_TEXT_0774,Team
+CROWN_TEXT_0775,Loading failed: 
+CROWN_TEXT_0776,-player map
+CROWN_TEXT_0778,Select a role
+CROWN_TEXT_0779,Royal Palace
+CROWN_TEXT_0780,Blacksmith
+CROWN_TEXT_0781,Stables
+CROWN_TEXT_0782,State Church
+CROWN_TEXT_0783,Civic Square
+CROWN_TEXT_0784,Armory
+CROWN_TEXT_0786,Beast Pens
+CROWN_TEXT_0787, Technologies
+CROWN_TEXT_0801,Plains
+CROWN_TEXT_0802,Road
+CROWN_TEXT_0803,Forest
+CROWN_TEXT_0804,Hills
+CROWN_TEXT_0805,Mountains
+CROWN_TEXT_0806,Shoal
+CROWN_TEXT_0807,Water
+CROWN_TEXT_0808,Bridge
+CROWN_TEXT_0809,None
+CROWN_TEXT_0810,"May move, then heal allies within "
+CROWN_TEXT_0811," tiles (including self), restoring "
+CROWN_TEXT_0812, health at random. Uses the priest's action; a target may be healed again.
+CROWN_TEXT_0813,"May move, then scatter into a 3×3 area, hitting "
+CROWN_TEXT_0814, distinct random tiles. Empty tiles miss; no counterattacks.
+CROWN_TEXT_0815,May attack after moving; reloads on the next own turn after firing.
+CROWN_TEXT_0816,Indirect attack: may attack after moving; cannot counterattack.
+CROWN_TEXT_0818,May attack after moving; can counterattack within range.
+CROWN_TEXT_0826,A multi-tile unit is hit at most once per area attack.
+CROWN_TEXT_0828,Magical (ignores armor)
+CROWN_TEXT_0829,Physical
+CROWN_TEXT_0830,", range "
+CROWN_TEXT_0831, strikes.
+CROWN_TEXT_0832,\nFlying: costs 1 movement per tile; no terrain bonuses; can capture villages.
+CROWN_TEXT_0835,"Upgrade headquarters? The current tier remains until completion, and the construction slot will be occupied."
+CROWN_TEXT_0836, · Upgrade headquarters
+CROWN_TEXT_0837,Current 
+CROWN_TEXT_0838," · Upgrade, research and headquarters production share one slot; other villages can still produce."
+CROWN_TEXT_0839,Current tier
+CROWN_TEXT_0840,Upgrading
+CROWN_TEXT_0841,Next tier
+CROWN_TEXT_0842,Unlocked
+CROWN_TEXT_0843,Locked
+CROWN_TEXT_0844, · Income 
+CROWN_TEXT_0845,All units unlocked
+CROWN_TEXT_0846,Unlocks on completion · Footprint unchanged
+CROWN_TEXT_0847,Upgrade to {0} · Paid
+CROWN_TEXT_0848,Upgrade to {0} · {1} own turns
+CROWN_TEXT_0849,No further upgrade required
+CROWN_TEXT_0850,Stock after payment
+CROWN_TEXT_0851,Missing village model: 
+CROWN_TEXT_0854,Health
+CROWN_TEXT_0855,Shield
+CROWN_TEXT_0856,Strikes
+CROWN_TEXT_0857,Range
+CROWN_TEXT_0858,Tags
+CROWN_TEXT_0863,View full map
+CROWN_TEXT_0864,Objectives
+CROWN_TEXT_0865,Known threats: Off
+CROWN_TEXT_0866,Battle log
+CROWN_TEXT_0867,Collapse / Expand attributes
+CROWN_TEXT_0873,Confirm action
+CROWN_TEXT_0874,Back
+CROWN_TEXT_0876,Village
+CROWN_TEXT_0878,Upgrade HQ
+CROWN_TEXT_0879,Buildings & Economy
+CROWN_TEXT_0880,Production
+CROWN_TEXT_0881,Options
+CROWN_TEXT_0885,Confirm
+CROWN_TEXT_0888,Retry
+CROWN_TEXT_0889,Back to menu
+CROWN_TEXT_0890,Newer records
+CROWN_TEXT_0891,Older records
+CROWN_TEXT_0892,Back to battle
+CROWN_TEXT_0894,Skirmish
+CROWN_TEXT_0897,Settings
+CROWN_TEXT_0898,Quit game
+CROWN_TEXT_0900,Resume battle
+CROWN_TEXT_0903,Main menu
+CROWN_TEXT_0904,Damage
+CROWN_TEXT_0905,Movement
+CROWN_TEXT_0906,Recruit
+CROWN_TEXT_0909,Start production
+CROWN_TEXT_0910,Campaign ended
+CROWN_TEXT_0911,View battlefield
+CROWN_TEXT_0912,Play again
+CROWN_TEXT_0913,Change setup
+CROWN_TEXT_0914,Main menu
+CROWN_TEXT_0918,Graphics
+CROWN_TEXT_0919,Audio
+CROWN_TEXT_0920,Controls
+CROWN_TEXT_0921,Accessibility
+CROWN_TEXT_0922,Master volume
+CROWN_TEXT_0923,Music
+CROWN_TEXT_0924,Sound effects
+CROWN_TEXT_0925,Map pan
+CROWN_TEXT_0926,Map zoom
+CROWN_TEXT_0927,Flash intensity
+CROWN_TEXT_0928,Resolution
+CROWN_TEXT_0929,Display mode
+CROWN_TEXT_0930,Battle animation
+CROWN_TEXT_0931,Hit shake
+CROWN_TEXT_0932,Preview for 15 seconds. Keep to confirm; cancel or timeout restores the previous display.
+CROWN_TEXT_0933,Save & Back
+CROWN_TEXT_0934,Restore defaults
+CROWN_TEXT_0935,Replace binding
+CROWN_TEXT_0936,Cancel rebinding
+CROWN_TEXT_0937,Keep settings
+CROWN_TEXT_0938,Revert settings
+CROWN_TEXT_0939,2-player map
+CROWN_TEXT_0940,Player 1
+CROWN_TEXT_0941,Participants
+CROWN_TEXT_0942,Enabled 2 / Maximum 2
+CROWN_TEXT_0943,Controller
+CROWN_TEXT_0944,Faction
+CROWN_TEXT_0945,Color
+CROWN_TEXT_0946,Spawn
+CROWN_TEXT_0947,Match rules
+CROWN_TEXT_0948,Fog of war
+CROWN_TEXT_0949,First player
+CROWN_TEXT_0951,Map preview
+CROWN_TEXT_0952,Team 1
+CROWN_TEXT_0953,Map list
+CROWN_TEXT_0954,Start battle
+CROWN_TEXT_0955,Technology effects
+CROWN_TEXT_0956,Research cost
+CROWN_TEXT_0958,Encampment
+CROWN_TEXT_0959,Castle
+CROWN_TEXT_0960,Fortress
+CROWN_TEXT_0975,Cancel upgrade
+CROWN_HEADQUARTERS,Headquarters
+CROWN_LANGUAGE,Language: English
+CROWN_AIROLE_REPUBLIC_MAYOR_DISPLAYNAME,Mayor
+CROWN_AIROLE_REPUBLIC_MAYOR_ROSTERTEXT,"Spear Militia, Crossbow Militia, Citizen Cavalry"
+CROWN_AIROLE_REPUBLIC_MAYOR_SUMMARY,"Build on the villages, secure the line, then gain land and income."
+CROWN_AIROLE_REPUBLIC_MAYOR_BIOGRAPHY,"As war approaches his home, the mayor sets aside his tax rolls and calls the towns' militia to the front. He relies on villagers to form an infantry line and bear the brunt of the fighting; others form cavalry regiments to cover the flanks and support the advance. The mayor is no capable commander. He never wanted a part in this war, but circumstances have left him little choice…"
+CROWN_AIROLE_REPUBLIC_CONSUL_DISPLAYNAME,Consul
+CROWN_AIROLE_REPUBLIC_CONSUL_ROSTERTEXT,"Early: Spear Militia, Sword Militia and Crossbow Militia.|Mid: Halberdiers, Crossbow Militia, Priests and Falcons; Falcons retain their rear-line position.|Late: Warhammer Infantry and Ballistae join the army, retaining frontline, ranged and capture roles."
+CROWN_AIROLE_REPUBLIC_CONSUL_SUMMARY,"Seize the initiative through coordinated attacks, while sustaining reinforcements and military development."
+CROWN_AIROLE_REPUBLIC_CONSUL_BIOGRAPHY,"While the council is still arguing, the consul takes up the commander's seal and leads the cities' armies to the front. She has infantry regiments drawn from townspeople and professional soldiers cover one another as they steadily advance, and calls upon the Church's priests to support them from the rear; trained falcons sweep across the line to strike the enemy's ranged troops. The consul believes she can bring victory, yet cannot promise her soldiers when they will return home. The council awaits news of her triumph, while she can only keep leading the new faces joining her ranks onward!"
+CROWN_ATTACK_IMP_MIL_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_IMP_SPR_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_IMP_BOW_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_IMP_SCT_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_IMP_SWD_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_IMP_MAG_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_IMP_PRI_HEAL_DISPLAYNAME,Heal
+CROWN_ATTACK_IMP_KNT_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_IMP_CAT_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_REP_PMIL_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_REP_SMIL_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_REP_XMIL_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_REP_CAV_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_REP_HAL_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_REP_HAM_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_REP_BAL_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_STAFF_MELEE_DISPLAYNAME,Staff strike
+CROWN_ATTACK_DAGGER_MELEE_DISPLAYNAME,Knife attack
+CROWN_ATTACK_HOLY_BOLT_DISPLAYNAME,Holy bolt
+CROWN_ATTACK_FALCON_CLAW_DISPLAYNAME,Talons
+CROWN_ATTACK_PEGASUS_LANCE_DISPLAYNAME,Pegasus lance
+CROWN_ATTACK_WYVERN_SWORD_DISPLAYNAME,Wyvern greatsword
+CROWN_FACTION_EMPIRE_DISPLAYNAME,Empire
+CROWN_FACTION_REPUBLIC_DISPLAYNAME,Republic
+CROWN_HEADQUARTERS_EMPIRE_1_DISPLAYNAME,Encampment
+CROWN_HEADQUARTERS_EMPIRE_2_DISPLAYNAME,Castle
+CROWN_HEADQUARTERS_EMPIRE_3_DISPLAYNAME,Fortress
+CROWN_HEADQUARTERS_REPUBLIC_1_DISPLAYNAME,Council Hall
+CROWN_HEADQUARTERS_REPUBLIC_2_DISPLAYNAME,Town Center
+CROWN_HEADQUARTERS_REPUBLIC_3_DISPLAYNAME,Senate
+CROWN_UNIT_IMP_MIL_DISPLAYNAME,Peasant Levy
+CROWN_UNIT_IMP_SPR_DISPLAYNAME,Spearman
+CROWN_UNIT_IMP_BOW_DISPLAYNAME,Archer
+CROWN_UNIT_IMP_SCT_DISPLAYNAME,Scout Cavalry
+CROWN_UNIT_IMP_SWD_DISPLAYNAME,Swordsman
+CROWN_UNIT_IMP_MAG_DISPLAYNAME,Mage
+CROWN_UNIT_IMP_PRI_DISPLAYNAME,Priest
+CROWN_UNIT_IMP_KNT_DISPLAYNAME,Knight
+CROWN_UNIT_IMP_CAT_DISPLAYNAME,Catapult
+CROWN_UNIT_REP_PMIL_DISPLAYNAME,Spear Militia
+CROWN_UNIT_REP_SMIL_DISPLAYNAME,Sword Militia
+CROWN_UNIT_REP_XMIL_DISPLAYNAME,Crossbow Militia
+CROWN_UNIT_REP_CAV_DISPLAYNAME,Citizen Cavalry
+CROWN_UNIT_REP_HAL_DISPLAYNAME,Halberdier
+CROWN_UNIT_REP_HAM_DISPLAYNAME,Warhammer Infantry
+CROWN_UNIT_REP_BAL_DISPLAYNAME,Ballista
+CROWN_UNIT_FALCON_DISPLAYNAME,Falcon
+CROWN_UNIT_REP_PEG_DISPLAYNAME,Pegasus Knight
+CROWN_UNIT_IMP_WYV_DISPLAYNAME,Wyvern Knight
+CROWN_TECH_EMPIRE_SERFDOM_NAME,Serfdom
+CROWN_TECH_EMPIRE_SERFDOM_DESC,Food income per turn <b>+{Food}</b>.
+CROWN_TECH_EMPIRE_BODKIN_ARROW_NAME,Bodkin Arrow I
+CROWN_TECH_EMPIRE_BODKIN_ARROW_DESC,Ranged physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
+CROWN_TECH_EMPIRE_HEROIC_EPIC_NAME,Heroic Epic
+CROWN_TECH_EMPIRE_HEROIC_EPIC_DESC,Heroes recover <b>{HeroRegeneration}</b> health per turn. <color=#A85B35>Unavailable.</color>
+CROWN_TECH_EMPIRE_HORSE_ARMOR_NAME,Cavalry Armor I
+CROWN_TECH_EMPIRE_HORSE_ARMOR_DESC,Cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
+CROWN_TECH_EMPIRE_COURT_MAGES_NAME,Court Mages
+CROWN_TECH_EMPIRE_COURT_MAGES_DESC,Magical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
+CROWN_TECH_EMPIRE_CHAINMAIL_NAME,Infantry Armor I
+CROWN_TECH_EMPIRE_CHAINMAIL_DESC,Infantry and other units outside cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
+CROWN_TECH_EMPIRE_IRON_SHIELD_NAME,Iron Shield
+CROWN_TECH_EMPIRE_IRON_SHIELD_DESC,Shield bearer maximum shield <b>+{Changes.Shield.Flat}</b>.
+CROWN_TECH_EMPIRE_HORSE_BREEDING_NAME,Horse Breeding
+CROWN_TECH_EMPIRE_HORSE_BREEDING_DESC,Scout Cavalry movement <b>+{Changes.Move.Flat}</b>.
+CROWN_TECH_EMPIRE_QUENCHING_NAME,Quenching I
+CROWN_TECH_EMPIRE_QUENCHING_DESC,Melee physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
+CROWN_TECH_EMPIRE_STATE_CHURCH_NAME,State Church
+CROWN_TECH_EMPIRE_STATE_CHURCH_DESC,Priest healing <b>+{Changes.HealMin.Flat}~{Changes.HealMax.Flat}</b>.
+CROWN_TECH_EMPIRE_BARBS_NAME,Barbs
+CROWN_TECH_EMPIRE_BARBS_DESC,Polearm units gain <b>+{Skill.technology-empire-barbs.Changes.AntiLarge.Flat}</b> damage against large creatures and <b>+{Skill.technology-empire-barbs.Changes.AntiFlying.Flat}</b> against flying units on melee physical attacks.
+CROWN_TECH_EMPIRE_CONSCRIPTION_NAME,Conscription
+CROWN_TECH_EMPIRE_CONSCRIPTION_DESC,Peasant Levy food cost per order <b>+{Changes.Food.Flat}</b>; production count <b>+{Changes.ProductionCount.Flat}</b>.
+CROWN_TECH_EMPIRE_FORCED_MARCH_NAME,Forced March
+CROWN_TECH_EMPIRE_FORCED_MARCH_DESC,New infantry gain <b>+{Crown.SpawnMovementAmount}</b> movement during their first actionable own turn.
+CROWN_TECH_EMPIRE_TRINITY_NAME,Trinity
+CROWN_TECH_EMPIRE_TRINITY_DESC,Priest healing range <b>+{Changes.HealRange.Flat}</b>.
+CROWN_TECH_EMPIRE_TITHE_NAME,Tithe
+CROWN_TECH_EMPIRE_TITHE_DESC,Gold income per turn <b>+{Gold}</b>.
+CROWN_TECH_EMPIRE_BLOODLINE_NAME,Bloodline
+CROWN_TECH_EMPIRE_BLOODLINE_DESC,Land cavalry and flying cavalry maximum health <b>+{Changes.Hp.Flat}</b>.
+CROWN_TECH_EMPIRE_LONGBOW_NAME,Longbow
+CROWN_TECH_EMPIRE_LONGBOW_DESC,Archers and crossbowmen gain <b>+{Changes.MaxRange.Flat}</b> maximum range on ranged physical attacks.
+CROWN_TECH_EMPIRE_SUPPLIES_NAME,Supplies
+CROWN_TECH_EMPIRE_SUPPLIES_DESC,Infantry recruitment food cost <b>×{Changes.Food.Multiplier:0.##}</b> and gold cost <b>×{Changes.Gold.Multiplier:0.##}</b>.
+CROWN_TECH_EMPIRE_ALCHEMY_NAME,Alchemy
+CROWN_TECH_EMPIRE_ALCHEMY_DESC,Each enemy killed with a magical attack awards <b>{Crown.AlchemyAmount}</b> gold.
+CROWN_TECH_EMPIRE_SCATTER_NAME,Scatter
+CROWN_TECH_EMPIRE_SCATTER_DESC,Catapult scatter fragments <b>+{Changes.ScatterCount.Flat}</b>.
+CROWN_TECH_REPUBLIC_MERCHANT_GUILD_NAME,Merchant Guild
+CROWN_TECH_REPUBLIC_MERCHANT_GUILD_DESC,Gold income per turn <b>+{Gold}</b>.
+CROWN_TECH_REPUBLIC_TOWN_GARRISON_NAME,Town Garrison
+CROWN_TECH_REPUBLIC_TOWN_GARRISON_DESC,Militia in friendly settlements gain <b>+{Amount}</b> armor.
+CROWN_TECH_REPUBLIC_FREE_CITY_NAME,Free City
+CROWN_TECH_REPUBLIC_FREE_CITY_DESC,Own villages at prosperity ≥<b>{MinimumProsperity}</b>: food income <b>×{FoodMultiplier:0.00}</b>; gold income <b>×{GoldMultiplier:0.00}</b>.
+CROWN_TECH_REPUBLIC_CITIZEN_STADIUM_NAME,Civic Stadium
+CROWN_TECH_REPUBLIC_CITIZEN_STADIUM_DESC,Militia maximum health <b>+{Changes.Hp.Flat}</b>.
+CROWN_TECH_REPUBLIC_ENLISTMENT_NAME,Enlistment
+CROWN_TECH_REPUBLIC_ENLISTMENT_DESC,"Non-militia, non-beast units: maximum HP <b>×{Changes.Hp.Multiplier:0.00}</b>; all attack damage <b>×{Changes.DamageMin.Multiplier:0.00} ~ ×{Changes.DamageMax.Multiplier:0.00}</b>; supply cost is <b>{Changes.Supply.Multiplier:0%}</b> of the original, rounded down."
+CROWN_TECH_REPUBLIC_SMITH_GUILD_NAME,Smiths' Guild
+CROWN_TECH_REPUBLIC_SMITH_GUILD_DESC,Armored unit armor <b>+{Changes.Armor.Flat}</b>.
+CROWN_TECH_REPUBLIC_JUSTIFICATION_NAME,Justification by Faith
+CROWN_TECH_REPUBLIC_JUSTIFICATION_DESC,Priest healing also restores <b>{SpRestored}</b> SP. Skill units at full health but missing SP can be targeted.
+CROWN_TECH_REPUBLIC_MISSIONARY_ZEAL_NAME,Missionary Zeal
+CROWN_TECH_REPUBLIC_MISSIONARY_ZEAL_DESC,Priest movement <b>+{Changes.Move.Flat}</b>.
+CROWN_TECH_REPUBLIC_HORSE_GUILD_NAME,Horse Trainers' Guild
+CROWN_TECH_REPUBLIC_HORSE_GUILD_DESC,Land cavalry recruitment: food <b>{Changes.Food.Flat}</b>; gold <b>{Changes.Gold.Flat}</b>.
+CROWN_TECH_REPUBLIC_CIVIC_DUTY_NAME,Civic Duty
+CROWN_TECH_REPUBLIC_CIVIC_DUTY_DESC,Militia supply cost <b>{Changes.Supply.Flat:0}</b>.
+CROWN_TECH_REPUBLIC_ACADEMY_NAME,Academy
+CROWN_TECH_REPUBLIC_ACADEMY_DESC,Heroes with skills restore <b>+{Changes.SpRecovery.Flat}</b> SP each own turn.
+CROWN_TECH_REPUBLIC_PIKE_FORMATION_NAME,Pike Formation
+CROWN_TECH_REPUBLIC_PIKE_FORMATION_DESC,Polearm maximum shield <b>+{Amount}</b> beside another friendly polearm unit (orthogonally).
+CROWN_TECH_REPUBLIC_ARMOR_SHRED_NAME,Armor-Shredding Hammers
+CROWN_TECH_REPUBLIC_ARMOR_SHRED_DESC,Warhammers have advantage against armored units or shield bearers.
+CROWN_TECH_REPUBLIC_BLOODLINE_NAME,Bloodline
+CROWN_TECH_REPUBLIC_BLOODLINE_DESC,Land cavalry and flying cavalry maximum health <b>+{Changes.Hp.Flat}</b>.
+CROWN_TECH_REPUBLIC_PROFESSIONAL_ARMY_NAME,Professional Army
+CROWN_TECH_REPUBLIC_PROFESSIONAL_ARMY_DESC,"Non-militia, non-beast units: recruitment food/gold <b>×{Changes.Food.Multiplier:0.00}</b>/<b>×{Changes.Gold.Multiplier:0.00}</b>; max health <b>×{Changes.Hp.Multiplier:0.00}</b>; attack power <b>×{Changes.DamageMin.Multiplier:0.00} ~ ×{Changes.DamageMax.Multiplier:0.00}</b>."
+CROWN_TECH_REPUBLIC_WARTIME_LAW_NAME,Wartime Ordinance
+CROWN_TECH_REPUBLIC_WARTIME_LAW_DESC,Militia recruitment: food <b>×{Changes.Food.Multiplier:0.00}</b>; gold <b>×{Changes.Gold.Multiplier:0.00}</b>.
+CROWN_TECH_REPUBLIC_INDUSTRIAL_GUILD_NAME,Industrial Guild
+CROWN_TECH_REPUBLIC_INDUSTRIAL_GUILD_DESC,Crossbow and firearm units gain <b>Reload</b>: spend <b>20 SP</b> to clear the reload debuff.
+CROWN_TECH_REPUBLIC_IN_FATHERS_NAME_NAME,In the Father's Name
+CROWN_TECH_REPUBLIC_IN_FATHERS_NAME_DESC,Priest healing splashes <b>{Crown.HealingSplashMultiplier:P0}</b> to other allies within <b>{Crown.HealingSplashRange}</b> tiles of the target.
+CROWN_TECH_REPUBLIC_AGRICULTURE_GUILD_NAME,Agricultural Guild
+CROWN_TECH_REPUBLIC_AGRICULTURE_GUILD_DESC,Each fully prosperous allied village earns <b>+{FoodBonus}</b> food per turn.
+CROWN_TECH_REPUBLIC_TOWER_SHIELD_NAME,Tower Shield
+CROWN_TECH_REPUBLIC_TOWER_SHIELD_DESC,"Crossbow militia gain <b>+{Changes.Shield.Flat}</b> shield, the Shield Bearer tag and tower shield appearance."
+CROWN_MAP_TEXT_000,Twin Crossings
+CROWN_MAP_TEXT_001,Capture enemy headquarters or eliminate all enemy units
+CROWN_MAP_TEXT_002,West Bank Village
+CROWN_MAP_TEXT_003,East Bank Village
+CROWN_MAP_TEXT_004,South Bank Farm
+CROWN_MAP_TEXT_005,North Bank Farm
+CROWN_MAP_TEXT_006,West Riverbend
+CROWN_MAP_TEXT_007,East Riverbend
+CROWN_MAP_TEXT_009,Woodland Pass
+CROWN_SUBTITLE,TURN-BASED STRATEGY
+CROWN_TIER_1,Tier 1
+CROWN_TIER_2,Tier 2
+CROWN_TIER_3,Tier 3
+CROWN_TEXT_0016,Encounter blocked
+CROWN_TEXT_0019,Capture complete
+CROWN_TEXT_0020,Capture progress
+CROWN_TEXT_0021,Village neutralized
+CROWN_TEXT_0023,Withdraw
+CROWN_TEXT_0060,Death
+CROWN_TEXT_0115,Scatter missed
+CROWN_TEXT_0118,Alchemy
+CROWN_TEXT_0119,Village celebration
+CROWN_TECH_EMPIRE_CROP_ROTATION_NAME,Crop Rotation
+CROWN_TECH_EMPIRE_CROP_ROTATION_DESC,Food income per turn <b>+{Food}</b>.
+CROWN_TECH_EMPIRE_AERIAL_COMBAT_NAME,Aerial Combat
+CROWN_TECH_EMPIRE_AERIAL_COMBAT_DESC,Flying beasts gain <b>+{Skill.technology-empire-aerial-combat.Changes.AntiFlying.Flat}</b> melee physical damage against flying units.
+CROWN_TECH_EMPIRE_DIVE_NAME,Dive
+CROWN_TECH_EMPIRE_DIVE_DESC,"Flying beasts gain <b>+{Skill.technology-empire-dive.Changes.AntiArcherOrMage.Flat}</b> melee physical damage against archers, crossbowmen or mages."
+CROWN_TECH_EMPIRE_LIGHT_LEATHER_ARMOR_NAME,Light Leather Armor
+CROWN_TECH_EMPIRE_LIGHT_LEATHER_ARMOR_DESC,Flying unit armor <b>+{Changes.Armor.Flat}</b>.
+CROWN_TECH_REPUBLIC_SELECT_FEED_NAME,Select Feed
+CROWN_TECH_REPUBLIC_SELECT_FEED_DESC,Beast maximum health <b>+{Changes.Hp.Flat}</b>.
+CROWN_TECH_REPUBLIC_VETERINARIAN_NAME,Veterinarian
+CROWN_TECH_REPUBLIC_VETERINARIAN_DESC,Beast health recovery per turn <b>+{Changes.Regeneration.Flat}</b>.
+CROWN_TECH_REPUBLIC_ANTI_MAGIC_TRAINING_NAME,Anti-magic Training
+CROWN_TECH_REPUBLIC_ANTI_MAGIC_TRAINING_DESC,Flying units take <b>{Reduction}%</b> less damage from magical attacks and deal <b>+{Skill.technology-republic-anti-magic-training.Changes.AntiMage.Flat}</b> damage against mages.
+CROWN_ATTRIBUTE_ANTI_FLYING,Damage bonus vs. flying
+CROWN_ATTRIBUTE_ANTI_ARCHER,Damage bonus vs. archers and crossbows
+CROWN_ATTRIBUTE_ANTI_MAGE,Bonus damage against mages
+CROWN_ATTRIBUTE_REGENERATION,Health recovery per turn
+CROWN_ATTRIBUTE_ANTI_ARCHER_OR_MAGE,"Bonus damage against archers, crossbowmen or mages"
+CROWN_ABILITY_REGENERATION, Recover {0} health per turn.
+CROWN_RECRUIT_TURN_LIMIT,Already recruited this turn
+CROWN_UNIT_IMP_MIL_DESCRIPTION,"Called from the fields, these serfs turn their long tools into weapons. Cheap to recruit, they fill gaps in the line and claim villages."
+CROWN_UNIT_IMP_SPR_DESCRIPTION,The Empire drills its recruits with spear and shield. Their armor helps them hold the line and shelter the archers behind them.
+CROWN_UNIT_IMP_BOW_DESCRIPTION,Archers from woods and hunting grounds bring their craft to war. They support the line from range and threaten enemies in the air.
+CROWN_UNIT_IMP_SCT_DESCRIPTION,"Scouts ride between frontier posts and know the roads ahead of the army. Their speed suits reconnaissance, village capture and flanking raids."
+CROWN_UNIT_IMP_SWD_DESCRIPTION,Veteran swordsmen don heavy armor as the backbone of Imperial infantry. They excel in close combat and withstand pressure on the front line.
+CROWN_UNIT_IMP_MAG_DESCRIPTION,"Mages march with spells honed through years of study, wielding arcane power instead of steel. They provide magical firepower but need allies to protect them."
+CROWN_UNIT_IMP_PRI_DESCRIPTION,Priests of the Imperial church march beside the soldiers and tend their wounds in prayer. They heal allies and lend support with holy magic.
+CROWN_UNIT_IMP_KNT_DESCRIPTION,"Sworn to the Empire, armored knights ride toward the fiercest fighting. Armor and shields make them well suited to lead a heavy cavalry assault."
+CROWN_UNIT_IMP_CAT_DESCRIPTION,Army engineers assemble catapults to hurl stones into distant enemy ranks. They deliver indirect and scattered fire but move slowly and must reload after firing.
+CROWN_UNIT_REP_PMIL_DESCRIPTION,"Citizens answer the call with spears, standing shoulder to shoulder to defend their homes. These dependable infantry hold villages and the front line."
+CROWN_UNIT_REP_SMIL_DESCRIPTION,Citizens take up sword and shield to defend the Republic. Their modest supply burden makes them useful for extending the front line.
+CROWN_UNIT_REP_XMIL_DESCRIPTION,"Militia crossbowmen bring skills learned on the city walls to the field. They fire from the rear and threaten flying targets, then pause to reload."
+CROWN_UNIT_REP_CAV_DESCRIPTION,Citizens with horses answer the levy as cavalry. Mobility and armor let them reinforce the line and contest the flanks.
+CROWN_UNIT_REP_HAL_DESCRIPTION,Halberdiers trained at the city gates trust in disciplined shield formations. They withstand frontal pressure and excel against cavalry or flying foes.
+CROWN_UNIT_REP_HAM_DESCRIPTION,The Republic equips elite infantry with heavy armor and war hammers. Their attacks ignore half of target armor; Armor-Shredding Hammers grants advantage against armored units and shield bearers.
+CROWN_UNIT_REP_BAL_DESCRIPTION,"Arsenal craftsmen mount great crossbows on wheels for trained crews. Ballistae deliver heavy ranged fire and threaten aerial targets, but move slowly and require reloading."
+CROWN_UNIT_FALCON_DESCRIPTION,Falconers raise their birds from hatchlings to recognize banners and commands. Keen sight and swift flight make them effective scouts and harriers of isolated foes.
+CROWN_UNIT_REP_PEG_DESCRIPTION,"Pegasus riders practice the lance aloft, carrying the Republic's banners over the ridges. They flank swiftly and threaten large creatures, land cavalry and flying targets."
+CROWN_UNIT_IMP_WYV_DESCRIPTION,Imperial wyvern riders master fierce mounts through harsh training and patrol the skies in armor. They provide durable aerial melee power and cross terrain to join the fighting.
+CROWN_RECRUIT_INSTANT,Produce immediately
+CROWN_RESEARCH_BUSY,Another technology is being researched
+CROWN_AI_FACTOR_TEMPLATE_PREFERENCE,Formation preference
+CROWN_RESOURCE_NET,Next turn {0}
+CROWN_ATTRIBUTE_PRODUCTION_COUNT,Production count
+CROWN_RECRUIT_DURATION,Requires {0} turn(s) to produce
+CROWN_BUILDING_ARMOR,\nVillage armor +
+CROWN_ATTACK_TAG_BONUS,\n  Damage per hit vs {0} +{1}
+CROWN_TAG_CAVALRY,Cavalry
+CROWN_AI_FACTOR_UPGRADE_BIAS,Role upgrade preference
+CROWN_AI_FACTOR_POINT_VALUE,Strategic point income value: {0}
+CROWN_AI_FACTOR_POINT_DISTANCE,Path distance from nearest friendly producer: {0}
+CROWN_AI_FACTOR_BALANCED,Balanced local forces
+CROWN_AI_FACTOR_DISADVANTAGE,Local force disadvantage
+CROWN_AI_FACTOR_ADVANTAGE,Local force advantage
+CROWN_AI_FACTOR_GUARD_FRONT,Garrison distance from front: {0}
+CROWN_AI_FACTOR_FULL_GARRISON,Garrison capacity reached including incoming troops
+CROWN_AI_FACTOR_RECRUIT_BASE,Recruitment baseline
+CROWN_AI_FACTOR_RECRUIT_POWER,Unit combat power: {0}
+CROWN_AI_FACTOR_RECRUIT_COST,Production cost relative to income: {0}
+CROWN_AI_FACTOR_NEED_MELEE,Local and incoming melee share below 50%
+CROWN_AI_FACTOR_NEED_RANGED,Local and incoming ranged share below 30%
+CROWN_AI_FACTOR_NEED_FLYING,Local and incoming flying share below 20%
+CROWN_AI_FACTOR_MILITIA_GUARD,Republic militia preferred for friendly garrisons
+CROWN_AI_FACTOR_MARCH_BASE,March baseline
+CROWN_AI_FACTOR_MARCH_GOAL,Distance to assigned objective: {0}
+CROWN_AI_FACTOR_MARCH_RETREAT,Prioritize marching during retreat
+CROWN_AI_FACTOR_MARCH_CAPTURE,Continue capture duty
+CROWN_AI_FACTOR_TARGET_BASE,Target baseline: {0}
+CROWN_AI_FACTOR_DAMAGE,Expected damage: {0}
+CROWN_AI_FACTOR_HEALING,Effective healing: {0}
+CROWN_AI_FACTOR_KILL,Kill probability: {0}
+CROWN_AI_FACTOR_COUNTER,Expected counter damage: {0}
+CROWN_AI_FACTOR_TARGET_POWER,Effective target power: {0}
+CROWN_AI_FACTOR_DEVIATION,Deviation from duty: {0}
+CROWN_AI_FACTOR_FATAL_COUNTER,Expected lethal counterattack
+CROWN_AI_FACTOR_POSITION_PROGRESS,Progress toward duty objective: {0}
+CROWN_AI_FACTOR_POSITION_ARMOR,Position armor: {0}
+CROWN_AI_FACTOR_POSITION_ALLIES,Nearby allies: {0}
+CROWN_AI_FACTOR_POSITION_RANGE,Attack distance: {0}
+CROWN_AI_FACTOR_POSITION_COUNTER,Counter damage at this position: {0}
+CROWN_AI_FACTOR_POSITION_ADJACENT,Enemies adjacent to ranged unit: {0}
+CROWN_AI_FACTOR_OUT_OF_RANGE,Selected target is unreachable from this cell
+CROWN_AI_FACTOR_PREFERRED_CAVALRY,Prefer cavalry target
+CROWN_AI_SCORE_TOTAL,Final candidate score
+CROWN_RETURN_MENU,Returning to the main menu ends this battle. Continue?
+CROWN_AI_FACTOR_CAPACITY_CELLS,Garrison cell count: {0}
+CROWN_AI_FACTOR_CAPACITY_FRONT,Frontline garrison cells: {0}
+CROWN_AI_FACTOR_CAPACITY_VALUE,Garrison capacity from point value: {0}
+CROWN_AI_FACTOR_NEED_HALBERD,Fewer than two halberdiers at the objective (including incoming and production)
+CROWN_AI_FACTOR_BROKEN_SHIELD,Attack target shield depleted
+CROWN_AI_FACTOR_NEUTRAL_POINT,Contest a neutral stronghold
+CROWN_AI_FACTOR_ENEMY_VILLAGE,Contest an enemy stronghold other than headquarters
+CROWN_AI_FACTOR_NEED_PRIEST,No priest at the objective (including incoming and production)
+CROWN_AI_FACTOR_PRIEST_NEEDS_MELEE,Fewer than two melee units at the objective: priest excluded
+CROWN_AI_FACTOR_NEUTRAL_REINFORCEMENT,Assigned power {0} is below twice neutral guard power {1}
+CROWN_AI_FACTOR_KILL_HALF,This attack has at least a fifty percent chance to finish the target
+CROWN_AI_FACTOR_KILL_LIKELY,This attack has at least an eighty percent chance to finish the target
+CROWN_AI_FACTOR_COUNTER_TAG,This attack counters a target tag
+CROWN_AI_FACTOR_HUNT_RANGED,Mobile unit preference for ranged targets
+CROWN_AI_FACTOR_RELOAD_FINISH_EXCLUDED,Reloading: melee finish chance below eighty percent; target excluded
+CROWN_AI_FACTOR_CLOSE_ENGAGEMENT,Engaging near objective: prefer a closer position (distance {0})
+CROWN_AI_FACTOR_ADJACENT_SUPPORT,Melee position has friendly support in its eight-cell neighborhood ({0} units)
+CROWN_AI_FACTOR_CAPTURE_VILLAGE_CELL,Capture task: prefer a position inside the target village
+CROWN_AI_FACTOR_DEV_TECHBASE,Useful technology base benefit
+CROWN_AI_FACTOR_DEV_TECHCOVERAGE,Existing beneficiaries of technology
+CROWN_AI_FACTOR_DEV_TECHFIT,Technology cost matches net income ratio
+CROWN_AI_FACTOR_DEV_TECHCOST,Technology saving efficiency
+CROWN_AI_FACTOR_DEV_NOBENEFICIARY,No current technology beneficiaries; research excluded
+CROWN_AI_FACTOR_DEV_EMERGENCY,Emergency: development suspended
+CROWN_AI_FACTOR_DEV_STOCKFIT,Spendable gold covers this unit's gold cost
+CROWN_AI_FACTOR_DEV_STOCKSPEND,Unit spends currently abundant resources
+CROWN_AI_FACTOR_DEV_STOCKAFFORDABLE,Spendable resources can afford this unit
+CROWN_AI_FACTOR_DEV_SKIPDEVELOPMENT,Skip this development decision
+CROWN_AI_FACTOR_NEAREST_CONTESTED,Prefer the contested objective nearest to an owned building
+CROWN_AI_FACTOR_UPGRADE_TURNS,Own turn advances headquarters upgrade (turn {0})
+CROWN_AI_FACTOR_TECH_BENEFICIARIES,Current beneficiaries: {0}; score by count
+CROWN_AI_FACTOR_TECH_BENEFIT_CAP,Current beneficiaries: {0}; count bonus capped
+CROWN_AI_FACTOR_RECRUIT_ENEMY_INFANTRY,Enemy infantry power share {0} at objective exceeds threshold
+CROWN_AI_FACTOR_RECRUIT_COUNTER_SHARE,Countered enemy power share {0} at objective exceeds threshold
+CROWN_AI_FACTOR_TECH_INCOME_MULTIPLIER,Net income covers costs in {0} turns: multiply research score by {1}
+CROWN_AI_FACTOR_TECH_INCOME_UNAVAILABLE,A required resource has no net income: research score unchanged
+CROWN_AI_FACTOR_TECH_MERCHANT_BASE,Merchant guild initial preference
+CROWN_AI_FACTOR_TECH_MERCHANT_TURNS,Merchant guild bonus for {0} elapsed own turns
+CROWN_AI_FACTOR_RECRUIT_MELEE_COUNT_SUPPORT,Friendly melee count share {0}: reward ranged recruitment above threshold
+CROWN_AI_FACTOR_RECRUIT_HAMMER_MISSING,Hammer troops at objective: {0}; fill missing unit
+CROWN_AI_FACTOR_RECRUIT_BALLISTA_MISSING,Ballistas at objective: {0}; fill missing unit
+CROWN_AI_FACTOR_RECRUIT_PIKE_TIER_PENALTY,Headquarters tier {0}: role-specific spear militia penalty
+CROWN_AI_FACTOR_RECRUIT_PIKE_ROLE_BASE,Role-specific spear militia base preference
+CROWN_SETUP_MAP_INFO,{0} · {1} × {2} · {3} players
+CROWN_MAP_FOREST_DESCRIPTION,Woodland and rocky hills surround the central villages. Rival forces contest the roads through the forest.
+CROWN_EDITOR_Title,Map Editor
+CROWN_EDITOR_New,New
+CROWN_EDITOR_Open,Open
+CROWN_EDITOR_Tools,Tools
+CROWN_EDITOR_Properties,Properties
+CROWN_EDITOR_Save,Save Draft
+CROWN_EDITOR_SaveAs,Save As
+CROWN_EDITOR_Select,Select
+CROWN_EDITOR_Erase,Erase
+CROWN_EDITOR_Name,Map Name
+CROWN_EDITOR_Description,Description
+CROWN_EDITOR_Size,Size: Width × Height
+CROWN_EDITOR_Resize,Resize
+CROWN_EDITOR_Fit,Fit Map
+CROWN_EDITOR_FileTitle,Open Map or Draft
+CROWN_EDITOR_Close,Close
+CROWN_EDITOR_LeaveQuestion,This map has unsaved changes. Save the draft before leaving?
+CROWN_EDITOR_LeaveSave,Save and Continue
+CROWN_EDITOR_LeaveDiscard,Discard Changes
+CROWN_EDITOR_Cancel,Cancel
+CROWN_EDITOR_Help,"The origin is bottom left. Scroll to zoom; drag right or middle to pan, or move the pointer to the map edge."
+CROWN_EDITOR_Unsaved,Unsaved changes
+CROWN_EDITOR_Saved,Draft saved
+CROWN_EDITOR_SelectHint,Select a cell to inspect its terrain
+CROWN_EDITOR_Brush,Brush: {0}
+CROWN_EDITOR_Coordinates,"Cell ({0}, {1}) · {2}"
+CROWN_EDITOR_InvalidSize,Enter a valid width and height.
+CROWN_EDITOR_Untitled,New Map
+CROWN_EDITOR_BuiltIn,Built-in
+CROWN_EDITOR_PublishedTab,Published
+CROWN_EDITOR_DraftTab,Draft
+CROWN_EDITOR_Copy,Copy
+CROWN_EDITOR_Terrain0,Grassland
+CROWN_EDITOR_Terrain1,Road
+CROWN_EDITOR_Terrain2,Forest
+CROWN_EDITOR_Terrain3,Hill
+CROWN_EDITOR_Terrain5,Shoal
+CROWN_EDITOR_Terrain6,Water
+CROWN_EDITOR_Terrain7,Bridge
+CROWN_EDITOR_CropApply,Confirm Crop
+CROWN_EDITOR_Origin,"Origin at bottom left (0, 0)"
+CROWN_EDITOR_None,None
+CROWN_EDITOR_Unreadable,Unreadable
+CROWN_EDITOR_SaveFailed,Save failed: {0} Your edits are retained. Cancel to continue editing.
+CROWN_SETTLEMENT_NAME_village-square-2,Bell courtyard · 2×2
+CROWN_SETTLEMENT_NAME_village-l-3,Workshop · L
+CROWN_SETTLEMENT_NAME_village-corner-nw,Manor · NW
+CROWN_SETTLEMENT_NAME_village-corner-se,Farm · SE
+CROWN_SETTLEMENT_NAME_village-corner-ne,Inn and stable · NE
+CROWN_SETTLEMENT_NAME_village-cross-5,Manor village · Cross
+CROWN_SETTLEMENT_NAME_village-rectangle-north-6,House and barn · North
+CROWN_SETTLEMENT_NAME_village-rectangle-south-6,House and barn · South
+CROWN_SETTLEMENT_NAME_village-cross-farm-5,Windmill farm · Cross
+CROWN_SETTLEMENT_NAME_village-cross-market-5,Trade market · Cross
+CROWN_SETTLEMENT_NAME_village-square-farm-2,Barn garden · 2×2
+CROWN_SETTLEMENT_NAME_hq-empire-1,Empire headquarters · 1
+CROWN_SETTLEMENT_NAME_hq-empire-2,Empire headquarters · 2
+CROWN_SETTLEMENT_NAME_hq-empire-3,Empire headquarters · 3
+CROWN_SETTLEMENT_NAME_hq-republic-1,Republic headquarters · 1
+CROWN_SETTLEMENT_NAME_hq-republic-2,Republic headquarters · 2
+CROWN_SETTLEMENT_NAME_hq-republic-3,Republic headquarters · 3
+CROWN_SETTLEMENT_NAME_village-spawn-4,Starting village · 2×2
+CROWN_SETTLEMENT_VISUAL_granary,Granary
+CROWN_SETTLEMENT_VISUAL_market,Market
+CROWN_SETTLEMENT_VISUAL_stable,Stable
+CROWN_SETTLEMENT_VISUAL_smithy,Smithy
+CROWN_SETTLEMENT_VISUAL_stable-2,Improved stable
+CROWN_SETTLEMENT_VISUAL_smithy-2,Improved smithy
+CROWN_SETTLEMENT_MissingModel,Missing settlement model: {0}
+CROWN_SETTLEMENT_HeadquartersTemplate,Headquarters cannot be placed as an ordinary settlement
+CROWN_SETTLEMENT_MissingSprite,Missing building image: {0}
+CROWN_SETTLEMENT_NoConstruction,Template does not support construction
+CROWN_SETTLEMENT_MissingConstruction,Missing construction slots or visual schemes
+CROWN_SETTLEMENT_InvalidSlots,Invalid or duplicate construction slots
+CROWN_SETTLEMENT_InvalidVisual,Invalid building visual scheme: {0}
+CROWN_SETTLEMENT_MissingAnimation,Missing complete building animation: {0}
+CROWN_SETTLEMENT_InvalidTemplate,Settlement template unavailable: {0}
+CROWN_SETTLEMENT_ModelMismatch,Settlement template and model do not match: {0}
+CROWN_SETTLEMENT_InvalidAttributes,Invalid settlement name or income: {0}
+CROWN_SETTLEMENT_SpawnShape,Spawn requires a complete 2×2 village and at most 8 spawn points
+CROWN_EDITOR_TerrainTab,Terrain
+CROWN_EDITOR_SettlementTab,Settlements
+CROWN_EDITOR_TemplateCapacity,{0} cells · Build allowance {1}
+CROWN_EDITOR_Player,Player {0}
+CROWN_EDITOR_Food,Food / turn
+CROWN_EDITOR_Gold,Gold / turn
+CROWN_EDITOR_ApplySettlement,Apply name and income
+CROWN_EDITOR_SpawnCaption,Player spawn point
+CROWN_EDITOR_PreviousPlayer,Earlier slot
+CROWN_EDITOR_NextPlayer,Later slot
+CROWN_EDITOR_MoveSettlement,Move settlement
+CROWN_EDITOR_DeleteSettlement,Delete settlement
+CROWN_EDITOR_EditBuildings,Edit building options
+CROWN_EDITOR_InvalidIncome,Income must be a nonnegative integer
+CROWN_EDITOR_MoveHint,Choose a destination; right drag to pan; Esc cancels
+CROWN_EDITOR_DeleteConfirm,Delete {0} and all its building settings? {1}
+CROWN_EDITOR_NoSpawnChange,No spawn slots are affected
+CROWN_EDITOR_CapacityAfter,Map capacity will become {0} players
+CROWN_EDITOR_PlayerRemap,Player {0} → Player {1}
+CROWN_EDITOR_RemoveSpawn,Remove spawn marker from {0}? {1}
+CROWN_EDITOR_PlacementHint,Click map to place; right drag to pan; Esc cancels
+CROWN_EDITOR_SettlementToolHint,Select or drag a settlement; click map to confirm
+CROWN_EDITOR_SpawnActive,Player {0} · {1}-player map. Active slots become HQ; unused slots keep the village.
+CROWN_EDITOR_SpawnInactive,Only a complete 2×2 village can be a spawn. Spawn count sets map capacity.
+CROWN_EDITOR_SettlementCatalog,Settlement catalog
+CROWN_EDITOR_SettlementProperties,Settlement properties
+CROWN_ATTRIBUTE_SETTLEMENT_TOTAL,"\nBuildings total: +{0}%, flat +{1}"
+CROWN_CONSTRUCTION_EffectMissing,Building effect data is incomplete.
+CROWN_CONSTRUCTION_EffectValue,"Effect {0} has an invalid attribute, operation or amount."
+CROWN_CONSTRUCTION_EffectFilter,Effect {0} has invalid tags or unit filters.
+CROWN_CONSTRUCTION_AttackMissing,Attack definition missing: {0}.
+CROWN_CONSTRUCTION_EffectNotApplicable,{0} does not support {1}; adjust the filter or exclude this unit type.
+CROWN_CONSTRUCTION_DuplicateId,Duplicate ID: {0}.
+CROWN_CONSTRUCTION_IncomeOverflow,Total resource income for stage {0} exceeds the supported range.
+CROWN_CONSTRUCTION_NoMatchingUnits,Effect {1} of stage {0} matches no unit types.
+CROWN_CONSTRUCTION_InvalidId,"ID {0} must not be blank, have leading/trailing whitespace or contain a colon."
+CROWN_CONSTRUCTION_MenuMissing,Building menu data is incomplete.
+CROWN_CONSTRUCTION_RouteLimit,The route limit must fit the enabled routes and fixed template capacity; an empty menu must have a limit of 0.
+CROWN_CONSTRUCTION_TemplateRoute,Stage {0} must follow the fixed template route; duplicate routes and changes to nodes or prerequisites or exclusivity are not allowed.
+CROWN_CONSTRUCTION_StageChain,"Route or stage {0} has invalid levels, links or cumulative construction allowance."
+CROWN_CONSTRUCTION_StageValue,"Stage {0} has an invalid name, description, cost or visual configuration."
+CROWN_CONSTRUCTION_VisualNotAllowed,Visual {1} for stage {0} is not allowed by the template.
+CROWN_CONSTRUCTION_VisualUpgrade,The visual upgrade for stage {0} does not match its predecessor.
+CROWN_CONSTRUCTION_HeadquartersMenu,Headquarters cannot use a village construction menu.
+CROWN_CONSTRUCTION_TargetMissing,The settlement being edited no longer exists.
+CROWN_CONSTRUCTION_EditingExpired,The map has changed. Reopen the settlement construction menu.
+CROWN_CONSTRUCTION_ProbabilityUnavailable,Combat currently has no separate hit or critical chance mechanic; this option is unavailable.
+CROWN_CONSTRUCTION_UnitCells,cells
+CROWN_CONSTRUCTION_UnitResource,resources
+CROWN_CONSTRUCTION_UnitCount,count
+CROWN_CONSTRUCTION_UnitPoints,points
+CROWN_CONSTRUCTION_UnitPercentagePoints,percentage points
+CROWN_CONSTRUCTION_HitChance,Hit chance
+CROWN_CONSTRUCTION_CriticalChance,Critical chance
+CROWN_CONSTRUCTION_CombinedInterval,"Unit {0}, attack {1}: {2} may exceed {3} with faction {4} technologies ({6}). Conflicting settlements/stages: {5}."
+CROWN_CONSTRUCTION_CombinedIncome,A reachable combination of settlement income exceeds the supported range (through {0}).
+CROWN_CONSTRUCTION_FixedHealingMinRange,Fixed minimum healing range
+CROWN_CONSTRUCTION_NoTechnology,No technologies
+CROWN_CONSTRUCTION_ConstructionState,Construction state at {0} does not match the map configuration.
+CROWN_CONSTRUCTION_StageMissing,This building stage does not exist.
+CROWN_CONSTRUCTION_AllowanceReached,The settlement has reached its cumulative build allowance.
+CROWN_CONSTRUCTION_PreviousRequired,Only the next stage after the current level can be built.
+CROWN_CONSTRUCTION_RoutesReached,The building variety or construction slot limit has been reached.
+CROWN_CONSTRUCTION_RouteLocked,Another mutually exclusive building route has been selected.
+CROWN_CONSTRUCTION_NotOwner,Construction requires a settlement owned by the current player.
+CROWN_CONSTRUCTION_EffectExecution,The building effects could not be applied.
+CROWN_CONSTRUCTION_Order,Settlement construction
+CROWN_CONSTRUCTION_Started,Construction started
+CROWN_CONSTRUCTION_Cancelled,Construction cancelled
+CROWN_CONSTRUCTION_Completed,Construction completed
+CROWN_CONSTRUCTION_Demolished,Buildings demolished
+CROWN_CONSTRUCTION_ClearReason_Captured,Settlement captured
+CROWN_CONSTRUCTION_ClearReason_Destroyed,Settlement destroyed
+CROWN_CONSTRUCTION_ClearReason_ProsperityLost,Prosperity destroyed to zero
+CROWN_CONSTRUCTION_ClearReason_Neutralized,Settlement lost its owner
+CROWN_CONSTRUCTION_NewDescription,Enter a building description
+CROWN_CONSTRUCTION_EffectsStillOpen,Apply or leave effect editing before applying the construction menu.
+CROWN_MENU_Title,Construction · {0}
+CROWN_MENU_Capacity,Template build allowance: {0} · Each upgrade uses 1
+CROWN_MENU_MaxRoutes,Maximum routes
+CROWN_MENU_Empty,No building routes\nSelect Add route to begin
+CROWN_MENU_Name,Building name
+CROWN_MENU_Description,Description
+CROWN_MENU_MutexHelp,Only one route in a group can be selected. Its upgrades remain available.
+CROWN_MENU_Simulate,Simulate this stage
+CROWN_MENU_ResetSimulation,Reset simulation
+CROWN_MENU_Back,Discard & back
+CROWN_MENU_Apply,Apply menu
+CROWN_MENU_InvalidInteger,Enter valid whole numbers for the route limit and costs. Correct the input or discard your changes.
+CROWN_MENU_DeleteRouteConfirm,Delete this route and all its upgrade stages?
+CROWN_MENU_DeleteStageConfirm,Disable this stage and all upgrades that depend on it? These options will be removed from this settlement's available menu. The template route remains unchanged.
+CROWN_MENU_MissingVisual,No valid model selected: {0}
+CROWN_MENU_Links,Previous: {0}\nNext: {1}
+CROWN_MENU_EffectCount,This stage has {0} configured effects.
+CROWN_MENU_DraftHelp,Apply updates the draft. Full validation is still required before skirmish use.
+CROWN_MENU_Simulation,Simulation: builds {0}/{1} · routes {2} · food {3} / gold {4}\nFinal buildings: {5}
+CROWN_MENU_None,None
+CROWN_MENU_SimulationModel,Complete settlement after simulation
+CROWN_MENU_StageRow,Route {0} · level {1}\nFood {2} / gold {3}
+CROWN_MENU_FoodCost,Food cost
+CROWN_MENU_GoldCost,Gold cost
+CROWN_EFFECT_Edit,Edit building effects
+CROWN_EFFECT_Title,Building effects · {0}
+CROWN_EFFECT_Effects,Stage effects
+CROWN_EFFECT_Empty,No effects yet\nSelect Add to begin
+CROWN_EFFECT_Kind,Effect type
+CROWN_EFFECT_Resource,Resource income
+CROWN_EFFECT_Attribute,Unit bonus
+CROWN_EFFECT_Property,Resource / attribute
+CROWN_EFFECT_Operation,Operation
+CROWN_EFFECT_Amount,Bonus amount
+CROWN_EFFECT_Description,Description (automatic)
+CROWN_EFFECT_Target,Owned unit filter
+CROWN_EFFECT_Summary,Matches and effect preview
+CROWN_EFFECT_Add,Add
+CROWN_EFFECT_Copy,Copy
+CROWN_EFFECT_Delete,Delete
+CROWN_EFFECT_Apply,Apply effects
+CROWN_EFFECT_Back,Discard & back
+CROWN_EFFECT_ResetFilter,Clear filter
+CROWN_EFFECT_Food,Food
+CROWN_EFFECT_Gold,Gold
+CROWN_EFFECT_PerTurn,Flat income each turn
+CROWN_EFFECT_Flat,Flat increase
+CROWN_EFFECT_Percent,Percentage increase
+CROWN_EFFECT_IncomeValue,+{0} each turn
+CROWN_EFFECT_FlatValue,Flat +{0}
+CROWN_EFFECT_PercentValue,Increase {0}%
+CROWN_EFFECT_FilterMode0,Require all selected tags
+CROWN_EFFECT_FilterMode1,Require any selected tag
+CROWN_EFFECT_FilterMode2,Exclude tags
+CROWN_EFFECT_FilterMode3,Include unit types
+CROWN_EFFECT_FilterMode4,Exclude unit types
+CROWN_EFFECT_ExcludeLabel,Exclude: {0}
+CROWN_EFFECT_None,None
+CROWN_EFFECT_Missing,Invalid selection
+CROWN_EFFECT_MissingUnit,Unknown unit: {0}
+CROWN_EFFECT_InvalidNumber,Enter a finite number. Invalid input is preserved; correct it or discard your changes.
+CROWN_EFFECT_DeleteConfirm,Delete this effect?
+CROWN_EFFECT_ResourceFlatOnly,Resource income supports flat values only
+CROWN_EFFECT_PercentHelp,Range: -100–9900%. Building percentages combine before flat bonuses. Not probability points.
+CROWN_EFFECT_ResourceHelp,Whole numbers from 0 to 2147483647. Added to income each turn.
+CROWN_EFFECT_IntegerHelp,Unit: {0}. Bonus: integer from 0 to 2147483647. Final attribute range: {1}–{2}.
+CROWN_EFFECT_Help,Apply updates this stage only. Apply the menu and save the map to keep it. Losing the settlement removes its bonuses.
+CROWN_EFFECT_IncomeHelp,Adds fixed income to future owner turns. Not scaled by prosperity and not an immediate stockpile payment.
+CROWN_EFFECT_MatchHeading,Matching units:
+CROWN_EFFECT_NoMatches,No matching unit types. Publication will reject this attribute effect.
+CROWN_EFFECT_MatchLogic,Tag conditions and included units combine; exclusions win. Empty lists add no restriction. Only the settlement owner benefits.
+CROWN_EFFECT_Inapplicable,Not applicable · {0}: {1}
+CROWN_EFFECT_Overflow,Combined effects exceed the supported range and cannot be published.
+CROWN_EFFECT_SelectedAll,All tags: {0}
+CROWN_EFFECT_SelectedAny,Any tags: {0}
+CROWN_EFFECT_SelectedExcluded,Excluded tags: {0}
+CROWN_EFFECT_SelectedUnits,Included units: {0}
+CROWN_EFFECT_ExcludedUnits,Excluded units: {0}
+CROWN_EFFECT_AllOwned,Selected: all owned units
+CROWN_EFFECT_Unavailable,Unavailable
+CROWN_EFFECT_SummaryFormat,{0} · {1}
+CROWN_EFFECT_AutoIncome,+{1} {0} each turn.
+CROWN_EFFECT_AutoFlat,Owned units meeting these conditions gain +{1} {0}.\n{2}
+CROWN_EFFECT_AutoPercent,Owned units meeting these conditions gain +{1}% {0}.\n{2}
+CROWN_BUILD_OPTION_Missing,Unknown option
+CROWN_BUILD_OPTION_Pending,Under construction
+CROWN_BUILD_OPTION_Completed,Built
+CROWN_BUILD_OPTION_Candidate,Building option
+CROWN_BUILD_OPTION_CurrentEffects,Current effects:
+CROWN_BUILD_OPTION_BuildingTarget,Under construction: {0}
+CROWN_BUILD_OPTION_UpgradeTarget,Upgrade to {0}
+CROWN_BUILD_OPTION_Cost,Food {0}   Gold {1}   Owner turns: {2}
+CROWN_BUILD_OPTION_Allowance,Uses one additional construction allowance
+CROWN_BUILD_OPTION_ReadOnly,Read only. Orders require your active turn and ownership.
+CROWN_BUILD_OPTION_Queued,An order is awaiting execution
+CROWN_BUILD_OPTION_FinalStage,Highest stage reached
+CROWN_BUILD_OPTION_NoEffects,No additional income or attribute effects
+CROWN_BUILD_OPTION_Limit,Types {0}/{1}   Used {2}   Reserved {3}   Allowance {4}
+CROWN_BUILD_OPTION_CancelConfirm,Cancel the current order? Paid costs will not be refunded.
+CROWN_BUILD_OPTION_Empty,This settlement has no building options.
+CROWN_BUILD_OPTION_HeadquartersIncome,Food each turn: {0} → {1}; gold: {2} → {3}
+CROWN_BUILD_OPTION_Unlocks,Unlocks recruitment:
+CROWN_BUILD_OPTION_BuildOption,Build {0}
+CROWN_BUILD_OPTION_UpgradeOption,Upgrade {0}
+CROWN_BUILD_OPTION_CancelOption,Cancel {0}
+CROWN_BUILD_OPTION_UpgradeReady,Upgrade available
+CROWN_BUILD_OPTION_Unavailable,Unavailable
+CROWN_BUILD_OPTION_ReadOnlyStatus,Read only
+CROWN_BUILD_OPTION_ProductionSection,Unit production
+CROWN_BUILD_OPTION_BuildingSection,Building construction
+CROWN_BUILD_OPTION_RecruitOption,Recruit units
+CROWN_BUILD_DETAILS_Title,Completed buildings and effect sources
+CROWN_BUILD_DETAILS_Unknown,No construction intelligence for this settlement yet.
+CROWN_BUILD_DETAILS_Empty,No completed buildings.
+CROWN_BUILD_DETAILS_Source,Source: {0} / {1} (level {2})
+CROWN_BUILD_DETAILS_Pending,Under construction: {0}. On completion it replaces the previous stage in this route; existing effects remain active during construction.
+CROWN_BUILD_DETAILS_Options,Build and upgrade
+CROWN_MENU_FixedRoutes,Fixed template routes · enable nodes
+CROWN_MENU_FixedRouteHelp,The template fixes routes and limits. Closing a prerequisite also closes later upgrades.
+CROWN_MENU_NodeClosed,Route {0} · level {1}\nNot enabled
+CROWN_MENU_NodePrerequisite,Route {0} · level {1}\nEnable the prerequisite first
+CROWN_MENU_FinalEffects,Final effects:\n{0}
+CROWN_BUILD_OPTION_Level,Level {0}
+CROWN_BUILD_OPTION_TargetLevel,Target level: {0}
+CROWN_MENU_UpgradeNode,Upgrade: {0}
+CROWN_MENU_FixedMutex,Template mutex group (read-only)
+CROWN_MENU_CloseNode,Close current node
+CROWN_CONSTRUCTION_ExecutionDefinition,Building effect task {0} cannot run synchronously: {1}
+CROWN_EFFECT_BaseProfile,Base attributes (no relevant technology)
+CROWN_EFFECT_TechnologyProfile,Technology: {0}
+CROWN_EFFECT_ProfileHeading,  {0} · {1}
+CROWN_EFFECT_ProjectionLegal,  Current stage combination is valid
+CROWN_EFFECT_ProjectionConflict,  Current stage conflict: {0}
+CROWN_EFFECT_ProjectionUnavailable,  Preview unavailable: {0}
+CROWN_EFFECT_PropertyProjection,  {0}: {1} → {2}
+CROWN_EFFECT_AttackProjection,  {0} · {1}: {2} → {3}
+CROWN_CONSTRUCTION_ConstructionSources,Completed buildings and attribute sources disagree at settlement {0}.
+CROWN_EDITOR_NoMap,No map is open.
+CROWN_EDITOR_CellOutside,Cell {0} is outside the map.
+CROWN_EDITOR_SettlementNameRequired,Enter a settlement name.
+CROWN_EDITOR_NegativeIncome,Settlement income cannot be negative.
+CROWN_EDITOR_SpawnVillageRequired,Use a complete 2×2 village as a spawn.
+CROWN_EDITOR_SpawnShapeRequired,A spawn must be a complete 2×2 settlement.
+CROWN_EDITOR_SpawnLimit,A map supports at most 8 spawns.
+CROWN_EDITOR_NotSpawn,This settlement is not a spawn.
+CROWN_EDITOR_SettlementMissing,Settlement not found: {0}.
+CROWN_EDITOR_InvalidSpawnOwner,Spawn player numbers are invalid or duplicated.
+CROWN_EDITOR_SizeBounds,Map width and height must be between {0} and {1} cells.
+CROWN_EDITOR_MapNameRequired,Enter a map name.
+CROWN_EDITOR_PublishSpawnCount,A playable map needs 2–8 spawns.
+CROWN_EDITOR_PublishSpawnShape,Spawn {0} must be a complete 2×2 village.
+CROWN_EDITOR_UnknownUnit,Unknown unit: {0}.
+CROWN_EDITOR_StartingSpace,Spawn {0} has insufficient space for starting units.
+CROWN_EDITOR_FileUnreadable,Cannot read map file: {0}.
+CROWN_EDITOR_FileVersion,Unsupported map version: {0}.
+CROWN_EDITOR_FileIdMismatch,Map file ID does not match: {0}.
+CROWN_EDITOR_CatalogMissing,The map catalog is not loaded.
+CROWN_EDITOR_InvalidMapId,Invalid custom map ID.
+CROWN_EDITOR_InvalidMapIdCharacters,The custom map ID contains invalid characters.
+CROWN_EDITOR_IncompleteContent,Map content is incomplete.
+CROWN_EDITOR_InvalidTerrain,Each cell must have a single valid terrain value.
+CROWN_EDITOR_IncompleteSettlement,Settlement content is incomplete.
+CROWN_EDITOR_InvalidFootprint,Settlement {0} has an invalid or out-of-bounds footprint.
+CROWN_EDITOR_InvalidDecoration,Settlement {0} has invalid decorations.
+CROWN_EDITOR_InvalidUnit,"A unit is missing, outside the map, or has an invalid owner."
+CROWN_EDITOR_UnknownModel,Unknown settlement model or template: {0}.
+CROWN_EDITOR_StrokeResult,"Stroke: {0} changed, {1} unchanged, {2} rejected."
+CROWN_EDITOR_StrokeReason,{0} cells rejected: {1}
+CROWN_EDITOR_CropSize,Crop: {0}×{1} → {2}×{3}
+CROWN_EDITOR_CropTerrain,"Terrain records removed: {0}, {1} cells"
+CROWN_EDITOR_CropSettlements,Entire settlements removed: {0}
+CROWN_EDITOR_CropSettlement,Settlement: {0}
+CROWN_EDITOR_CropFootprint,"Anchor from bottom-left: ({0}, {1}), {2} cells"
+CROWN_EDITOR_CropMember,"  Footprint cell: ({0}, {1})"
+CROWN_EDITOR_CropSpawn,Spawn: Player {0}
+CROWN_EDITOR_CropNoSpawn,Spawn: none
+CROWN_EDITOR_CropIncome,"Income per turn: {0} food, {1} gold"
+CROWN_EDITOR_CropMenu,Template build allowance: {0}; enabled route limit: {1}
+CROWN_EDITOR_CropRoute,Route: {0}; cannot be combined with: {1}
+CROWN_EDITOR_CropStage,"  {0}, level {1}; cost: {2} food, {3} gold"
+CROWN_EDITOR_CropGuards,"{0} guards, {1} decorations"
+CROWN_EDITOR_CropDecoration,"Decoration: {0} at ({1}, {2})"
+CROWN_EDITOR_CropPlayer,Player {0}
+CROWN_EDITOR_NeutralOwner,Neutral
+CROWN_EDITOR_CropUnit,"Unit: {0}, {1}, at ({2}, {3}), HP {4}, shield {5}"
+CROWN_EDITOR_CropPlayerUnit,The following unit will be removed because Player {0}'s spawn is removed:
+CROWN_EDITOR_CropNeutralSettlement,Settlement '{0}' will become neutral because Player {1}'s spawn is removed.
+CROWN_EDITOR_StrokeCell,"  Cell ({0}, {1}), settlement: {2}; {3}"
+CROWN_EDITOR_CropConfirmDetails,Resize to {0}×{1}. The red area will be cropped and {2} outlined settlements removed entirely. Review the details below.
+CROWN_EDITOR_InvalidBuildingId,The building ID is missing or duplicated.
+CROWN_EDITOR_DifferentBuildingKind,Use the appropriate brush; headquarters and villages cannot exchange templates.
+CROWN_EDITOR_GuardOutsideNewShape,Move guards before changing to a footprint that would exclude them.
+CROWN_EDITOR_BuildingOverlap,Cell {0} overlaps another settlement.
+CROWN_EDITOR_BuildingTerrain,A settlement at {0} requires grassland or road.
+CROWN_EDITOR_GuardDestination,Moved guard cell {0} is outside the map or impassable.
+CROWN_EDITOR_UnitDestinationOverlap,Moved units overlap at cell {0}.
+CROWN_EDITOR_UnknownDecoration,Invalid decoration: {0}.
+CROWN_EDITOR_DecorationDestination,Cell {0} has no matching decoration. Change its terrain or remove the decoration first.
+CROWN_EDITOR_ValidationMapSettings,"Invalid map settings. Check dimensions and starting resources."
+CROWN_EDITOR_ValidationSettlement,"Invalid attributes for {0}. Check identity, ownership, tier and resources."
+CROWN_EDITOR_ValidationSpawnOwner,A spawn settlement must belong to a player.
+CROWN_EDITOR_ValidationGuard,Guards of {0} must occupy that settlement and share its owner.
+CROWN_EDITOR_ValidationPlayerSpawn,Player {0} must have exactly one spawn settlement.
+CROWN_EDITOR_ValidationPlayerArmy,Player {0} has too few or too many starting units.
+CROWN_EDITOR_ValidationSettlementCell,"Settlement {0} at ({1}, {2}) is out of bounds, overlaps another footprint, or occupies unsupported terrain."
+CROWN_EDITOR_ValidationUnitOverlap,"Unit {0} at ({1}, {2}) is out of bounds or overlaps another unit."
+CROWN_EDITOR_ValidationUnitEnemy,Unit {0} occupies enemy settlement {1}.
+CROWN_EDITOR_ValidationUnitStats,"Unit {0} has an invalid type, health or shield configuration."
+CROWN_EDITOR_ValidationUnitTerrain,Unit {0} cannot occupy its current terrain.
+CROWN_EDITOR_ValidationTemplate,Model configuration of {0}: {1}
+CROWN_EDITOR_ValidationMenu,Building configuration of {0}: {1}
+CROWN_EDITOR_ValidationDecoration,Decoration configuration of {0}: {1}
+CROWN_EDITOR_ValidationCombination,Combined effects of {0}: {1}
+CROWN_EDITOR_ValidationStructure,Map structure: {0}
+CROWN_EDITOR_ValidationLocated,"({0}, {1}) {2}"
+CROWN_UNIT_IMP_LBG_DISPLAYNAME,Longbow Guard
+CROWN_UNIT_IMP_LBG_DESCRIPTION,"Elite archers in steel helmets and light iron armor suppress enemy archers, crossbowmen and mages with longbows and use daggers at close range."
+CROWN_ATTACK_IMP_LBG_PRIMARY_DISPLAYNAME,Longbow shot
+CROWN_TECH_EMPIRE_SNIPING_NAME,Sniping
+CROWN_TECH_EMPIRE_SNIPING_TARGETS,Your Longbow Guards (longbow attacks against shield bearers only)
+CROWN_TECH_EMPIRE_SNIPING_DESC,"Longbow Guard bow attacks against Shield Bearers gain <b>{Skill.technology-empire-sniping.RollRules.Empire_LongbowGuard_PrimaryAttack.Advantage}</b> advantage, offsetting shield disadvantage."
+CROWN_CONSTRUCTION_StrikeLimit,The building effects raise attack {1} of {0} above {2} strikes per action. Reduce the strike bonus.
+CROWN_UNIT_REP_PCV_DISPLAYNAME,Pistol Cavalry
+CROWN_UNIT_REP_PCV_DESCRIPTION,Armored Republic riders use short-range pistols and fight with sabres while reloading.
+CROWN_ATTACK_REP_PCV_PRIMARY_DISPLAYNAME,Pistol shot
+CROWN_ATTACK_REP_PCV_SABRE_DISPLAYNAME,Sabre slash
+CROWN_TECH_REPUBLIC_CLOSE_SHOT_NAME,Close Shot
+CROWN_TECH_REPUBLIC_TRAMPLING_NAME,Trampling
+CROWN_TECH_REPUBLIC_PCV_TARGETS,Your Pistol Cavalry
+CROWN_TECH_REPUBLIC_CLOSE_SHOT_DESC,Pistol attacks against land or flying cavalry gain <b>{Skill.technology-republic-close-shot.RollRules.Republic_PistolCavalry_PrimaryAttack.Advantage}</b> advantage.
+CROWN_TECH_REPUBLIC_TRAMPLING_DESC,Sabre attacks against infantry gain <b>{Skill.technology-republic-trampling.RollRules.Republic_PistolCavalry_Sabre.Advantage}</b> advantage.
+CROWN_RELOAD_TURNS,"After each shooting group, reloading blocks shots for the next {0} complete own turns. Movement and legal melee remain available."
+CROWN_TAG_MAGE,Mage
+CROWN_ATTACK_TAGS,Attack tags: {0}
+CROWN_TAG_FIREARM,Firearm
+CROWN_EDITOR_MapSettings,Map settings
+CROWN_EDITOR_Rock,Rock
+CROWN_EDITOR_CatalogFilter0,All
+CROWN_EDITOR_CatalogFilter1,Spawn eligible
+CROWN_EDITOR_CatalogFilter2,Buildable
+CROWN_EDITOR_CatalogFilter3,L shape
+CROWN_EDITOR_CatalogFilter4,Cross
+CROWN_EDITOR_CatalogFilter5,Rectangle
+CROWN_EDITOR_FootprintCross,{0} cells (cross)
+CROWN_EDITOR_FootprintCorner,{0} cells (L)
+CROWN_EDITOR_FootprintCells,{0} cells
+CROWN_EDITOR_EditBuildingsNoSelection,Select a settlement first.
+CROWN_EDITOR_EditBuildingsNoTemplate,This settlement has no editable building template.
+CROWN_EDITOR_EditBuildingsNoConstruction,This settlement does not support construction.
+CROWN_EDITOR_UnitTab,Units
+CROWN_EDITOR_UnitCatalog,Unit catalog
+CROWN_EDITOR_UnitFaction0,All
+CROWN_EDITOR_UnitFaction1,Empire
+CROWN_EDITOR_UnitFaction2,Republic
+CROWN_EDITOR_UnitSearchHint,Search name or ID…
+CROWN_EDITOR_UnitNoResults,No matching units
+CROWN_EDITOR_UnitOwnerLabel,Owner: {0}
+CROWN_EDITOR_UnitNeutral,Neutral
+CROWN_EDITOR_UnitPlayer,Player {0}
+CROWN_EDITOR_UnitCount,Map: {0} units · Types: {1}
+CROWN_EDITOR_UnitCancel,Cancel
+CROWN_EDITOR_UnitProperties,Unit properties
+CROWN_EDITOR_UnitHp,Health
+CROWN_EDITOR_UnitShield,Shield
+CROWN_EDITOR_ApplyUnit,Apply
+CROWN_EDITOR_MoveUnit,Move
+CROWN_EDITOR_DeleteUnit,Delete
+CROWN_EDITOR_UnitPosition,"At ({0}, {1})"
+CROWN_EDITOR_UnitCardMeta,Tier {0}
+CROWN_EDITOR_UnitStatsHelp,-1 uses defaults. Max health {0}; max shield {1}.
+CROWN_EDITOR_UnitNeutralHint,Neutral units retain their unit type.
+CROWN_EDITOR_UnitFactionHint,Units outside the chosen faction become its initial infantry. AI roles may also replace units.
+CROWN_EDITOR_UnitSelectHint,Choose a type to place; use Select to edit units
+CROWN_EDITOR_UnitPlaceHint,Click to place units; Esc cancels
+CROWN_EDITOR_UnitMoveHint,Click destination to move; Esc cancels
+CROWN_EDITOR_UnitApplied,Unit changes applied
+CROWN_EDITOR_UnitDeleteConfirm,Delete “{0}”? You can undo this.
+CROWN_EDITOR_UnitStatsInput,Enter an integer; -1 uses defaults
+CROWN_EDITOR_UnitStatsInvalid,Health: -1 or 1–{0}; shield: -1 or 0–{1}
+CROWN_EDITOR_UnitInfo,Tier {0} · Health {1} · Shield {2}
+CROWN_EDITOR_UnitArtMissing,“{0}” is missing portrait or map display data
+CROWN_EDITOR_UnitOwnerInvalid,Invalid owner. Set a player spawn on a 2×2 settlement first
+CROWN_EDITOR_UnitArmyLimit,"Each player may have up to 30 units, including guards"
+CROWN_EDITOR_UnitOutside,Unit footprint extends outside the map
+CROWN_EDITOR_UnitTerrainBlocked,This unit cannot traverse this terrain
+CROWN_EDITOR_UnitOccupied,Another unit occupies this footprint
+CROWN_EDITOR_UnitEnemySettlement,Cannot place a unit on another owner’s settlement
+CROWN_EDITOR_UnitMissing,The selected unit no longer exists; select again
+CROWN_EDITOR_UnitOwnerTitle,Unit ownership
+CROWN_SETTLEMENT_VISUAL_mill,Mill
+CROWN_SETTLEMENT_VISUAL_post,Posthouse
+CROWN_SETTLEMENT_NAME_forest-village-north,Forest village · North
+CROWN_SETTLEMENT_NAME_forest-village-south,Forest village · South
+CROWN_SETTLEMENT_NAME_forest-farm,Forest farmstead
+CROWN_FOREST_UPGRADE_granary,A grain store increases this village's food income each turn. Choose either Granary or Market.
+CROWN_FOREST_UPGRADE_market,A trading market increases this village's gold income each turn. Choose either Market or Granary.
+CROWN_FOREST_UPGRADE_mill,A windmill increases this village's food income each turn. Choose either Mill or Posthouse.
+CROWN_FOREST_UPGRADE_post,A coaching post increases this village's gold income each turn. Choose either Posthouse or Mill.
+CROWN_EDITOR_UnitOwnerNoSpawns,"This map has no spawns. Select a complete 2×2 settlement and set its spawn on the right, then choose a player owner."
+CROWN_EDITOR_UnitOwnerHint,Player numbers match settlement spawn numbers. Neutral units keep their type; player units may be replaced by the chosen faction or AI role.
+CROWN_ANSE_VISUAL_anse-farm,Farmland
+CROWN_ANSE_VISUAL_anse-trade,Trading station
+CROWN_ANSE_VISUAL_anse-barracks,Barracks
+CROWN_ANSE_VISUAL_anse-stables,Stables
+CROWN_ANSE_VISUAL_anse-forge,Smithy
+CROWN_ANSE_VISUAL_anse-cavalry-school,Cavalry school
+CROWN_ANSE_TEMPLATE_anse-village,Anse village
+CROWN_ANSE_TEMPLATE_anse-military-ns,North/south military outpost
+CROWN_ANSE_TEMPLATE_anse-military-ew,East/west military outpost
+CROWN_ANSE_TEMPLATE_anse-mercenary,Mercenary camp
+CROWN_EFFECT_PercentDecrease,Decrease {0}%
+CROWN_EFFECT_AutoPercentDecrease,Owned units meeting these conditions: {0} -{1}%.\n{2}
+CROWN_ANSE_DESC_anse-farm,Additional food each turn.
+CROWN_ANSE_DESC_anse-trade,Additional gold each turn.
+CROWN_ANSE_DESC_anse-barracks,"Reduces recruitment costs for owned infantry, archers, crossbowmen and firearm units."
+CROWN_ANSE_DESC_anse-stables,"Increases turn regeneration for owned beasts, land cavalry and flying cavalry."
+CROWN_ANSE_DESC_anse-forge,"Increases armor for owned infantry, archers, crossbowmen and firearm units."
+CROWN_ANSE_DESC_anse-cavalry-school,"Increases attack damage for owned beasts, land cavalry and flying cavalry."
+CROWN_SKILL_CATAPULT_NAME,Stone volley
+CROWN_SKILL_CATAPULT_DESC,Range {Cast.MinRange} to {Cast.Range} tiles; strike {Target.Count} random cells in the target area. Uses the attack action and requires reloading.
+CROWN_SKILL_RELOAD_NAME,Reload
+CROWN_SKILL_RELOAD_DESC,Spend {SpCost} SP to clear the reload debuff. Does not use the attack action.
+CROWN_SKILL_INVALID,Invalid skill request
+CROWN_SKILL_UNOWNED,This unit has not learned that skill
+CROWN_SKILL_ACTION_USED,Attack action already used this turn
+CROWN_SKILL_SP_LOW,Not enough SP
+CROWN_SKILL_COOLING,Skill is on cooldown
+CROWN_SKILL_NO_EFFECT,No valid skill effect
+CROWN_SKILL_INVALID_TARGET,Target is invalid or not visible
+CROWN_SKILL_OUT_OF_RANGE,Target is outside skill range
+CROWN_SKILL_STATUS,Cost: {0} SP\nCooldown remaining: {1} turns\nRange: {2}\n{3}
+CROWN_SKILL_USES_ATTACK,Uses the attack action
+CROWN_SKILL_FREE_ATTACK,Does not use the attack action
+CROWN_COMBAT_TARGET,Target · {0}
+CROWN_COMBAT_UNAVAILABLE,Cannot attack this target
+CROWN_ATTRIBUTE_SP_MAX,Maximum SP
+CROWN_ATTRIBUTE_SP_RECOVERY,SP recovery per own turn
+CROWN_SKILL_INSTANT_STATUS,Cost: {0} SP\nCooldown remaining: {1} turns\n{2}
+CROWN_TECH_EMPIRE_BODKIN_ARROW_2_NAME,Bodkin Arrow II
+CROWN_TECH_EMPIRE_BODKIN_ARROW_2_DESC,Ranged physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
+CROWN_TECH_EMPIRE_BODKIN_ARROW_3_NAME,Bodkin Arrow III
+CROWN_TECH_EMPIRE_BODKIN_ARROW_3_DESC,Ranged physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
+CROWN_TECH_EMPIRE_QUENCHING_2_NAME,Quenching II
+CROWN_TECH_EMPIRE_QUENCHING_2_DESC,Melee physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
+CROWN_TECH_EMPIRE_QUENCHING_3_NAME,Quenching III
+CROWN_TECH_EMPIRE_QUENCHING_3_DESC,Melee physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
+CROWN_TECH_EMPIRE_CHAINMAIL_2_NAME,Infantry Armor II
+CROWN_TECH_EMPIRE_CHAINMAIL_2_DESC,Infantry and other units outside cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
+CROWN_TECH_EMPIRE_CHAINMAIL_3_NAME,Infantry Armor III
+CROWN_TECH_EMPIRE_CHAINMAIL_3_DESC,Infantry and other units outside cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
+CROWN_TECH_EMPIRE_HORSE_ARMOR_2_NAME,Cavalry Armor II
+CROWN_TECH_EMPIRE_HORSE_ARMOR_2_DESC,Cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
+CROWN_TECH_EMPIRE_HORSE_ARMOR_3_NAME,Cavalry Armor III
+CROWN_TECH_EMPIRE_HORSE_ARMOR_3_DESC,Cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
+CROWN_TECH_REPUBLIC_BODKIN_ARROW_NAME,Bodkin Arrow I
+CROWN_TECH_REPUBLIC_BODKIN_ARROW_DESC,Ranged physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
+CROWN_TECH_REPUBLIC_BODKIN_ARROW_2_NAME,Bodkin Arrow II
+CROWN_TECH_REPUBLIC_BODKIN_ARROW_2_DESC,Ranged physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
+CROWN_TECH_REPUBLIC_BODKIN_ARROW_3_NAME,Bodkin Arrow III
+CROWN_TECH_REPUBLIC_BODKIN_ARROW_3_DESC,Ranged physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
+CROWN_TECH_REPUBLIC_QUENCHING_NAME,Quenching I
+CROWN_TECH_REPUBLIC_QUENCHING_DESC,Melee physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
+CROWN_TECH_REPUBLIC_QUENCHING_2_NAME,Quenching II
+CROWN_TECH_REPUBLIC_QUENCHING_2_DESC,Melee physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
+CROWN_TECH_REPUBLIC_QUENCHING_3_NAME,Quenching III
+CROWN_TECH_REPUBLIC_QUENCHING_3_DESC,Melee physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
+CROWN_TECH_REPUBLIC_CHAINMAIL_NAME,Infantry Armor I
+CROWN_TECH_REPUBLIC_CHAINMAIL_DESC,Infantry and other units outside cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
+CROWN_TECH_REPUBLIC_CHAINMAIL_2_NAME,Infantry Armor II
+CROWN_TECH_REPUBLIC_CHAINMAIL_2_DESC,Infantry and other units outside cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
+CROWN_TECH_REPUBLIC_CHAINMAIL_3_NAME,Infantry Armor III
+CROWN_TECH_REPUBLIC_CHAINMAIL_3_DESC,Infantry and other units outside cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
+CROWN_TECH_REPUBLIC_HORSE_ARMOR_NAME,Cavalry Armor I
+CROWN_TECH_REPUBLIC_HORSE_ARMOR_DESC,Cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
+CROWN_TECH_REPUBLIC_HORSE_ARMOR_2_NAME,Cavalry Armor II
+CROWN_TECH_REPUBLIC_HORSE_ARMOR_2_DESC,Cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
+CROWN_TECH_REPUBLIC_HORSE_ARMOR_3_NAME,Cavalry Armor III
+CROWN_TECH_REPUBLIC_HORSE_ARMOR_3_DESC,Cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
+CROWN_TECH_BUILDING_TRAINING_GROUND,Training Ground
+CROWN_TECH_BUILDING_BARRACKS,Barracks
+CROWN_SKILL_SIDEBAR_TITLE,S\nK\nI\nL\nL
+CROWN_ATTACK_ATTRIBUTE_SKILL,Triggered by a skill
+CROWN_ATTACK_ATTRIBUTE_BONUS,{0} {1}
+CROWN_ATTACK_TARGET_UNRESTRICTED,All targets
+CROWN_ATTACK_ATTRIBUTE_RANGE,Range {0}
+CROWN_ATTACK_ATTRIBUTE_STRIKES,Strikes {0}
+CROWN_ATTACK_TARGET_OR, or
+CROWN_ATTACK_TARGET_AND, and
+CROWN_ATTACK_TARGET_EXCLUDE_SUFFIX,{0} without {1}
+CROWN_ATTACK_ROLL_ADVANTAGE,+Advantage against {0}
+CROWN_ATTACK_ROLL_DISADVANTAGE,-Disadvantage against {0}
+CROWN_ATTACK_ROLL_REASON, ({0})
+CROWN_ATTACK_ROLL_LAYERS, ×{0}
+CROWN_ATTACK_TARGET_ARCHER,Archer
+CROWN_COMBAT_HP,Health  {0}
+CROWN_COMBAT_SHIELD,Shield  {0}
+CROWN_COMBAT_RAW,Raw damage  {0}
+CROWN_COMBAT_BONUS,Against {0} +{1}
+CROWN_COMBAT_ARMOR,Armor -{0}
+CROWN_COMBAT_REDUCTION,Damage reduction -{0}% ({1})
+CROWN_COMBAT_DAMAGE_FLOOR,Minimum damage floor: 1
+CROWN_COMBAT_STRIKES,Strikes ×{0}
+CROWN_COMBAT_FINAL,Final damage  {0}
+CROWN_COMBAT_ADVANTAGE,Advantage
+CROWN_COMBAT_DISADVANTAGE,Disadvantage
+CROWN_COMBAT_NORMAL,No advantage
+CROWN_COMBAT_RANGED_SHIELD,Ranged attack against shield bearer
+CROWN_HERO_IDENTITY,{0} · {1}
+CROWN_HERO_ELLIOTT_NAME,Elliott
+CROWN_HERO_ELLIOTT_TITLE,War Hero
+CROWN_HERO_ELLIOTT_DISPLAYNAME,Elliott · War Hero
+CROWN_HERO_ELLIOTT_DESCRIPTION,A town militia captain who earned his command by holding the line and fighting beside his soldiers.
+CROWN_HERO_ELLIOTT_ATTACK,Sword
+CROWN_HERO_HEADQUARTERS_ONLY,Heroes can only be recruited at your headquarters
+CROWN_HERO_ALREADY_OWNED,Already recruited (including pending deployment)
+CROWN_HERO_FIXED_COSTS,"Hero recruitment costs, supply usage and units per order are fixed and ignore attribute modifiers."
+CROWN_HERO_RECRUIT,Recruit Hero
+CROWN_HERO_ROSTER,Heroes
+CROWN_HERO_EMPTY,No recruitable heroes for this faction
+CROWN_HERO_RECRUIT_TITLE,Hero Recruitment · Headquarters
+CROWN_HERO_INITIAL,Initial level 1 · Experience 0 · Upgrade points 1
+CROWN_HERO_OPTIONS,Upgrade Options
+CROWN_HERO_PREVIEW_FACTION,{0} · Hero · Initial level 1
+CROWN_HERO_PREVIEW_COST,Recruit: gold {0} · Supply {1}
+CROWN_HERO_PREVIEW_POINTS,Initial upgrade points: 1
+CROWN_HERO_PREREQUISITES,Prerequisites: {0}
+CROWN_HERO_UPGRADE_SWORD_EDGE,Sword Edge
+CROWN_HERO_UPGRADE_SWORD_EDGE_DESCRIPTION,Sword attack power increases by {Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}.
+CROWN_HERO_UPGRADE_SWORDSMANSHIP,Swordsmanship
+CROWN_HERO_UPGRADE_SWORDSMANSHIP_DESCRIPTION,Sword attacks against infantry: advantage +{RollRules.Advantage} layer(s).
+CROWN_HERO_UPGRADE_BATTLE_VIGOR,Battle Vigor
+CROWN_HERO_UPGRADE_BATTLE_VIGOR_DESCRIPTION,Restore {SelfHeal} health on a personal enemy kill.
+CROWN_HERO_UPGRADE_BATTLE_EXAMPLE,Battlefield Example
+CROWN_HERO_UPGRADE_BATTLE_EXAMPLE_DESCRIPTION,On a personal enemy kill: other allies within {AllyRadius} tile(s) gain +{DamageBonus:0%} damage during their next owner turn. Does not stack.
+CROWN_HERO_UPGRADE_INSPIRE,Inspire
+CROWN_HERO_UPGRADE_INSPIRE_DESCRIPTION,Battlefield Example also restores {Amount} health to affected allies.
+CROWN_HERO_UPGRADE_BANNER,Banner Endures
+CROWN_HERO_UPGRADE_BANNER_DESCRIPTION,Battlefield Example and Inspire radius +{Amount} tile(s).
+CROWN_HERO_UPGRADE_ENDURANCE,Endurance Training
+CROWN_HERO_UPGRADE_ENDURANCE_DESCRIPTION,Maximum health +{Changes.Hp.Flat}; movement +{Changes.Move.Flat}.
+CROWN_HERO_UPGRADE_UNYIELDING,Unyielding
+CROWN_HERO_UPGRADE_UNYIELDING_DESCRIPTION,Incoming cavalry melee attacks: disadvantage +{IncomingRollRules.Disadvantage} layer(s).
+CROWN_HERO_VISION,Vision
+CROWN_HERO_CURRENT_ABILITIES,Current abilities
+CROWN_HERO_READ_ONLY,Read only
+CROWN_HERO_LEVEL_SOURCE,Hero level {0}
+CROWN_HERO_UPGRADE_INVALID,This upgrade is unavailable for this hero.
+CROWN_HERO_UPGRADE_LEARNED,Learned
+CROWN_HERO_UPGRADE_NEEDS,Requires: {0}
+CROWN_HERO_UPGRADE_NO_POINTS,Not enough upgrade points
+CROWN_HERO_UPGRADE_COMPLETED,Learned: {0}
+CROWN_HERO_UPGRADE_TITLE,U\nP\nG\nR\nA\nD\nE
+CROWN_HERO_POINTS,Upgrade points: {0}
+CROWN_HERO_XP_GAIN,{0} · XP +{1}
+CROWN_HERO_LEVEL_UP_SHORT,Reached level {0} / Upgrade points +{1}
+CROWN_HERO_BUFF_CURRENT_TURN,This own turn
+CROWN_HERO_BUFF_PENDING,{0}: base damage +{1}% (next own turn; expires at its end)
+CROWN_HERO_BUFF_ACTIVE,{0}: base damage +{1}% (this own turn; expires at its end)
+CROWN_SUPPLY_INSUFFICIENT,Insufficient supply to recruit units
+CROWN_SUPPLY,Supply
+CROWN_HERO_RECRUITED,Recruited Heroes
+CROWN_HERO_NONE_RECRUITED,No recruited heroes yet
+CROWN_HERO_ROSTER_LEVEL,Level {0}
+CROWN_HERO_RECRUIT_CONFIRM,Confirm recruit · Gold {0} · Supply {1}
+CROWN_HERO_WILL_NAME,Will
+CROWN_HERO_WILL_TITLE,Engineer
+CROWN_HERO_WILL_DESCRIPTION,A Republic field engineer. Wields a heavy hammer and channels construction of temporary autonomous watchtowers.
+CROWN_WILL_TOWER_NAME,Watchtower
+CROWN_WILL_TOWER_DESCRIPTION,A temporary summoned fortification. Acts automatically at the start of its owner turn. Cannot move or capture settlements.
+CROWN_WILL_BUILD_NAME,Build Watchtower
+CROWN_WILL_BUILD_DESC,Base cost {SpCost} SP to build on an adjacent valid empty cell. Construction takes {Summon.ConstructionTurns} owner turn(s); the completed tower lasts {Summon.Lifetime} turn(s). Construction prevents other actions.
+CROWN_WILL_HAMMER_NAME,Flying Hammer
+CROWN_WILL_HAMMER_DESC,Base range {Cast.Range} tiles; deals {Attack.DamageMultiplier:0%} of normal attack damage. Costs {SpCost} SP; cooldown {Cooldown} turn(s). Uses the attack action.
+CROWN_CHANNEL_INVALID_SITE,Construction requires a visible adjacent empty cell on plains roads forest or hills outside settlement footprints.
+CROWN_CHANNEL_BUSY,This action is unavailable while channeling or for summoned units.
+CROWN_CHANNEL_NOT_ACTIVE,There is no active construction to cancel.
+CROWN_CHANNEL_PROGRESS,Building: {0} own turns remaining
+CROWN_SUMMON_LIFETIME,{0} own turns remaining
+CROWN_REP_WILL_PRIMARY_ATTACK,Sledgehammer
+CROWN_REP_WILL_HAMMER_ATTACK,Flying Hammer
+CROWN_REP_WILL_TOWER_ARROW_ATTACK,Tower Shot
+CROWN_WILL_UPGRADE_HAMMER,Flying Hammer
+CROWN_WILL_UPGRADE_HAMMER_DESC,Unlock Flying Hammer; deals {Skill.will-hammer.Attack.DamageMultiplier:0%} of normal attack damage.
+CROWN_WILL_UPGRADE_STRONG_THROW,Mighty Throw
+CROWN_WILL_UPGRADE_STRONG_THROW_DESC,Flying Hammer range +{Changes.MaxRange.Flat}; restore {Skill.will-hammer.Effect.CallbackBlackboard.SelfRestoreSp} SP on an enemy kill with Flying Hammer.
+CROWN_WILL_UPGRADE_ARMOR_BREAK,Armor Breaker
+CROWN_WILL_UPGRADE_ARMOR_BREAK_DESC,Normal attacks and Flying Hammer against armored units: advantage +{RollRules.Advantage} layer(s).
+CROWN_WILL_UPGRADE_TOUGH,Thick Skinned
+CROWN_WILL_UPGRADE_TOUGH_DESC,Maximum shield +{Changes.Shield.Flat}.
+CROWN_WILL_UPGRADE_ARMORER,Armorer
+CROWN_WILL_UPGRADE_ARMORER_DESC,Armor +{Changes.Armor.Flat}.
+CROWN_WILL_UPGRADE_LOOKOUT,Lookout Gallery
+CROWN_WILL_UPGRADE_LOOKOUT_DESC,Tower vision +{SummonChanges.Vision.Flat}; range +{SummonChanges.MaxRange.Flat}.
+CROWN_WILL_UPGRADE_PORTS,Firing Ports
+CROWN_WILL_UPGRADE_PORTS_DESC,Tower strikes +{SummonChanges.Strikes.Flat}; stone count +{SummonChanges.ScatterCount.Flat}.
+CROWN_WILL_UPGRADE_REINFORCE,Reinforced Construction
+CROWN_WILL_UPGRADE_REINFORCE_DESC,Tower maximum health +{SummonChanges.Hp.Flat}; armor +{SummonChanges.Armor.Flat}; duration +{Amount} turn(s).
+CROWN_WILL_UPGRADE_MASTERY,Engineering Mastery
+CROWN_WILL_UPGRADE_MASTERY_DESC,Watchtower SP cost {Amount:+0;-0;0}.
+CROWN_WILL_UPGRADE_CARAVAN,Covered Wagon
+CROWN_WILL_UPGRADE_CARAVAN_DESC,Movement +{Changes.Move.Flat}; use mounted terrain movement costs.
+CROWN_CHANNEL_NO_SITE,No valid adjacent construction site is available.
+CROWN_COMBAT_HEAL,Expected healing  {0}
+CROWN_SKILL_TARGET_PREVIEW,This preview applies if this target is selected. Actual impact cells are chosen when casting.
+CROWN_ATTACK_FACTOR_SOURCE,{0}
+CROWN_ATTACK_IGNORE_ARMOR,Ignores armor
+CROWN_HERO_XP_MAX,MAX
+CROWN_ATTACK_TOOLTIP_TAGS,Tags: {0}
+CROWN_ATTACK_TOOLTIP_VALUE,{0} {1}
+CROWN_ATTACK_TOOLTIP_BASE,{0} · Base {1}
+CROWN_ATTACK_TOOLTIP_DAMAGE_ADD,{0} increases by {1} ~ {2}
+CROWN_ATTACK_TOOLTIP_DAMAGE_SOURCE,Damage source: {0} × {1}%
+CROWN_ATTACK_ATTRIBUTE_SCATTER,Scatter impacts {0}
+CROWN_ATTACK_TOOLTIP_NONE,No attacks
+CROWN_ATTACK_TOOLTIP_DAMAGE,Attack
+CROWN_ATTACK_TOOLTIP_RELOAD,Reload {0} turns
+CROWN_ATTACK_TOOLTIP_SCATTER,Scatter impacts
+CROWN_ATTACK_IGNORE_HALF_ARMOR,Ignores half of armor
+CROWN_TAG_SUMMON,Summon
+CROWN_HERO_UPGRADE_EXCLUSIVE,Mutually exclusive with {0}.
+CROWN_HERO_UPGRADE_LOCKED_BY,Locked by the selected upgrade {0}.
+CROWN_WILL_UPGRADE_MUSKET,Musket
+CROWN_WILL_UPGRADE_MUSKET_DESC,Equip the watchtower with muskets: damage +{SummonChanges.DamageMin.Flat} ~ {SummonChanges.DamageMax.Flat} and range +{SummonChanges.MaxRange.Flat}.
+CROWN_WILL_UPGRADE_GREEK_FIRE,Greek Fire
+CROWN_WILL_UPGRADE_GREEK_FIRE_DESC,Equip the watchtower with Greek fire. Removes the Physical tag and ignores armor. Advantage against enemies in forests.
+CROWN_REP_WILL_TOWER_MUSKET_ATTACK,Musket Shot
+CROWN_REP_WILL_TOWER_GREEK_FIRE_ATTACK,Greek Fire Jet
+CROWN_ATTACK_FOREST_ADVANTAGE,Advantage against targets in forests
+CROWN_ATTACK_GENERIC,Attack
+CROWN_SKILL_PASSIVE_STATUS,Passive ability: automatic; cannot be selected or cast.
+CROWN_HERO_UPGRADE_CONSTITUTION,Constitution Enhancement
+CROWN_HERO_UPGRADE_CONSTITUTION_DESCRIPTION,Maximum health +{Changes.Hp.Flat}; restore {Changes.Regeneration.Flat} health at the start of each owner turn.
+CROWN_SKILL_TECH_ANTI_MAGIC_DESC,Damage against mages <b>+{Changes.AntiMage.Flat}</b>.
+CROWN_TEMP_SHIELD_VALUES,{0}/{1} +{2}
+CROWN_TEMP_SHIELD_EXPIRED,Temporary shield expired
+CROWN_TEMP_SHIELD_NAME,Temporary shield
+CROWN_KARL_NAME,Karl
+CROWN_KARL_TITLE,Imperial Swordmaster
+CROWN_KARL_DESC,"An imperial melee hero sustaining frontline pressure through sweeping strikes, temporary shields and free actions."
+CROWN_KARL_ATTACK,Greatsword
+CROWN_KARL_ARMORED,Armored Harness
+CROWN_KARL_ARMORED_DESC,Gain {LevelChanges.Armor.Flat} armor per hero level.
+CROWN_KARL_WINDMILL,Windmill Dance
+CROWN_KARL_WINDMILL_DESC,Spend {SpCost} SP and one attack action to strike surrounding enemies for {DamageScale:0%} attack damage.
+CROWN_KARL_FLOWER,Flower of the Empire
+CROWN_KARL_FLOWER_DESC,Increase Windmill Dance damage scaling by {Amount} percentage points.
+CROWN_KARL_KEEP_AWAY,Keep Your Distance
+CROWN_KARL_KEEP_AWAY_DESC,Gain {Amount} temporary shield per enemy hit by Windmill Dance until your next turn.
+CROWN_KARL_DEVASTATE,Devastation
+CROWN_KARL_DEVASTATE_DESC,Each damage event has a {Probability:0%} chance to deal {Multiplier:0.0} times post-armor damage.
+CROWN_KARL_SECOND_WIND,Second Wind
+CROWN_KARL_SECOND_WIND_DESC,Restore {Minimum}–{Maximum} HP. Costs {SpCost} SP. Cooldown: {Cooldown} turns. Free action.
+CROWN_KARL_ACTION_SURGE,Action Surge
+CROWN_KARL_ACTION_SURGE_DESC,Spend {SpCost} SP to restore full movement and one attack this turn. Cooldown: {Cooldown} turns. Free action.
+CROWN_KARL_BAPTISM,Baptism
+CROWN_KARL_BAPTISM_DESC,Maximum HP +{Changes.Hp.Flat}. Healing received +{Amount}%.
+CROWN_KARL_INDOMITABLE,Indomitable Will
+CROWN_KARL_INDOMITABLE_DESC,After taking damage below {Threshold:0%} HP gain {Amount} temporary shield. Cooldown: {TriggerCooldown} turns.
+CROWN_KARL_KEEP_AWAY_UPGRADE_DESC,Gain {Skill.karl-keep-away.Amount} temporary shield per enemy hit by Windmill Dance until your next turn.
+CROWN_KARL_DEVASTATE_UPGRADE_DESC,Each damage event has a {Skill.karl-devastate.Probability:0%} chance to deal {Skill.karl-devastate.Multiplier:0.0} times post-armor damage.
+CROWN_KARL_SECOND_WIND_UPGRADE_DESC,Restore {Skill.karl-second-wind.Minimum}–{Skill.karl-second-wind.Maximum} HP. Costs {Skill.karl-second-wind.SpCost} SP. Cooldown: {Skill.karl-second-wind.Cooldown} turns. Free action.
+CROWN_KARL_ACTION_SURGE_UPGRADE_DESC,Spend {Skill.karl-action-surge.SpCost} SP to restore full movement and one attack this turn. Cooldown: {Skill.karl-action-surge.Cooldown} turns. Free action.
+CROWN_KARL_INDOMITABLE_UPGRADE_DESC,After taking damage below {Skill.karl-indomitable.Threshold:0%} HP gain {Skill.karl-indomitable.Amount} temporary shield. Cooldown: {Skill.karl-indomitable.TriggerCooldown} turns.
+CROWN_TEMP_SHIELD_DETAIL,Round shield: {0}/{1}; temporary shield: {2}. Temporary shield expires at the start of your next turn.
+CROWN_TURN_PLAYER,Player {0}
+CROWN_LOADING_FAILURE_MESSAGE,Configuration or resources required for loading are unavailable. Please retry.
+CROWN_FACTION_GOBLIN_DISPLAYNAME,Goblins
+CROWN_HEADQUARTERS_GOBLIN_1_DISPLAYNAME,Settlement
+CROWN_HEADQUARTERS_GOBLIN_2_DISPLAYNAME,Village
+CROWN_HEADQUARTERS_GOBLIN_3_DISPLAYNAME,Chieftain's Fort
+CROWN_UNIT_GOB_BOY_DISPLAYNAME,Goblin Boy
+CROWN_UNIT_GOB_SPR_DISPLAYNAME,Goblin Spearman
+CROWN_UNIT_GOB_JAV_DISPLAYNAME,Goblin Javelin Thrower
+CROWN_UNIT_GOB_BAT_DISPLAYNAME,Bat
+CROWN_UNIT_GOB_BOY_DESCRIPTION,"A barefoot goblin armed with a club and a shabby square shield of broken wooden slats, suited to fighting infantry."
+CROWN_UNIT_GOB_SPR_DESCRIPTION,"A goblin gripping a crude spear with both hands, effective against cavalry or flying units."
+CROWN_UNIT_GOB_JAV_DESCRIPTION,"A javelin thrower protected by a round shield of broken wooden slats, effective against ranged and flying troops."
+CROWN_UNIT_GOB_BAT_DESCRIPTION,A riderless flying beast that uses agile wingbeats to pursue wounded targets.
+CROWN_ATTACK_GOB_BOY_PRIMARY_DISPLAYNAME,Club Strike
+CROWN_ATTACK_GOB_SPR_PRIMARY_DISPLAYNAME,Spear Thrust
+CROWN_ATTACK_GOB_JAV_PRIMARY_DISPLAYNAME,Throw Javelin
+CROWN_ATTACK_GOB_BAT_PRIMARY_DISPLAYNAME,Fanged Lunge
+CROWN_TAG_RANGED,Ranged Troops
+CROWN_UNIT_GOB_ABR_DISPLAYNAME,Armored Boar Rider
+CROWN_UNIT_GOB_ABR_DESCRIPTION,"A boar rider with scrap iron armor, a chopper and a rough shield for mobile close combat."
+CROWN_UNIT_GOB_OGW_DISPLAYNAME,Ogre Warrior
+CROWN_UNIT_GOB_OGW_DESCRIPTION,"A giant warrior with a spiked club, strong against large foes but weaker when counterattacking."
+CROWN_UNIT_GOB_HPR_DISPLAYNAME,Goblin High Priest
+CROWN_UNIT_GOB_HPR_DESCRIPTION,"A high priest wielding a long staff, attacking a single target with magical lightning."
+CROWN_ATTACK_GOB_ABR_PRIMARY_DISPLAYNAME,Chopper
+CROWN_ATTACK_GOB_OGW_PRIMARY_DISPLAYNAME,Spiked Greatclub
+CROWN_ATTACK_GOB_HPR_PRIMARY_DISPLAYNAME,Lightning
+CROWN_SKILL_GOBLIN_WRESTLER_NAME,Wrestler
+CROWN_SKILL_GOBLIN_WRESTLER_DESC,Has advantage when attacking large units.
+CROWN_SKILL_GOBLIN_POOR_DEFENSE_NAME,Poor Defense
+CROWN_SKILL_GOBLIN_POOR_DEFENSE_DESC,Counterattack damage is reduced by {Changes.CounterDamageReduction.Flat}%.
+CROWN_ATTRIBUTE_COUNTER_DAMAGE_REDUCTION,Counterattack damage reduction (%)
+CROWN_UNIT_GOB_ARM_DISPLAYNAME,Armored Goblin
+CROWN_UNIT_GOB_ARM_DESCRIPTION,"An axe-and-shield goblin in crude armor, trained to hold the line against infantry."
+CROWN_ATTACK_GOB_ARM_PRIMARY_DISPLAYNAME,Axe Chop
+CROWN_UNIT_GOB_BOAR_DISPLAYNAME,Boar Rider
+CROWN_UNIT_GOB_BOAR_DESCRIPTION,"A barefoot goblin riding a boar bareback, closing quickly with a broad chopper."
+CROWN_ATTACK_GOB_BOAR_PRIMARY_DISPLAYNAME,Chopper Slash
+CROWN_UNIT_GOB_OGR_DISPLAYNAME,Ogre
+CROWN_UNIT_GOB_OGR_DESCRIPTION,"A massive green bruiser with a wooden club, powerful on the attack but careless when countering."
+CROWN_ATTACK_GOB_OGR_PRIMARY_DISPLAYNAME,Great Club Strike
+CROWN_UNIT_GOB_SHM_DISPLAYNAME,Goblin Shaman
+CROWN_UNIT_GOB_SHM_DESCRIPTION,"A hunched, feather-crowned caster leaning on a staff and striking with a single lightning bolt."
+CROWN_ATTACK_GOB_SHM_PRIMARY_DISPLAYNAME,Lightning Bolt
+CROWN_SKILL_GOBLIN_AMBUSH_NAME,Ambush
+CROWN_SKILL_GOBLIN_AMBUSH_DESC,Attacks have advantage against targets below {RollRules.TargetHpBelowPercent}% health.
+CROWN_ATTACK_TARGET_HP_BELOW,{0} below {1}% health
+CROWN_GOBLIN_HEALING_WAVE_NAME,Healing Wave
+CROWN_GOBLIN_CHAIN_LIGHTNING_NAME,Chain Lightning
+CROWN_GOBLIN_HEALING_WAVE_DESC,"Restore {Attack.DamageMin}–{Attack.DamageMax} HP to a wounded unit you control within {Cast.Range} cells, then jump within {Target.BounceRange} cells, preferring the lowest HP percentage, up to {Target.MaxTargets} units. Costs {SpCost} SP and the main action."
+CROWN_GOBLIN_CHAIN_LIGHTNING_DESC,"Deal {Attack.DamageMin}–{Attack.DamageMax} base magic damage to an enemy within {Cast.Range} cells, then jump to the nearest enemy within {Target.BounceRange} cells, up to {Target.MaxTargets} units. Costs {SpCost} SP and the main action."
+CROWN_CHAIN_CONFIRM,Cast {0} for {1} SP and the main action.
+CROWN_CHAIN_CHANGED,Target conditions changed. Review the updated chain and confirm again.
+CROWN_CHAIN_TARGET,{0}. {1} · ({2}) · {3}
+CROWN_CHAIN_HEAL_AMOUNT,{0}–{1} healing
+CROWN_CHAIN_DAMAGE_AMOUNT,{0}–{1} damage
+CROWN_AREA_NAME,Chaos
+CROWN_AREA_DESC,"Spend {SpCost} SP to create a Chaos Orb. It bursts at the start of your {AreaDelay}nd following turn, dealing {AreaDamage} magic damage to enemies and restoring {AreaHealing} health to your units. Other high priests can inject energy for +{AreaDamageStep} damage, +{AreaHealingStep} healing and increased area."
+CROWN_AREA_FOREIGN,This cell contains another player's orb or a different effect.
+CROWN_AREA_CREATOR,The creator cannot inject energy into their own orb.
+CROWN_AREA_DUE,This orb is already due to burst.
+CROWN_AREA_FULL,Maximum energy injections reached.
+CROWN_AREA_SUMMARY,{0} turns remaining · Injections {1}/{2}\nEnemy damage {3} · Own-unit healing {4}
+CROWN_AREA_CREATE,Create Chaos Orb
+CROWN_AREA_INJECT,Inject Chaos Energy
+CROWN_AREA_CHANGED,The situation changed. Please confirm again.
+CROWN_AREA_BURST,Chaos Orb burst
+CROWN_AREA_DAMAGE,Chaos damage
+CROWN_AREA_HEAL,Chaos healing
+CROWN_TAG_BUILDING,Building
+CROWN_WILL_CARAVAN_PASSIVE_DESC,Uses the caravan appearance while moving and returns to the current character appearance when movement ends.
+CROWN_AI_FACTOR_RESEARCH_PRIORITY,Role research priority {0}
+CROWN_AI_FACTOR_RESEARCH_BENEFIT,Current beneficiaries: {0}
+CROWN_AI_FACTOR_RESEARCH_COVERAGE,Research cost coverage: {0}
+CROWN_AI_FACTOR_RESEARCH_NO_BENEFICIARY,No current beneficiaries
+CROWN_AI_FACTOR_RESEARCH_EMERGENCY,Pause research investment during an emergency
+CROWN_AI_FACTOR_UPGRADE_COMPLETED,Completed technologies: {0}; accumulate upgrade preference
+CROWN_AI_FACTOR_UPGRADE_CURRENT,Completed technologies in this tier: {0}
+CROWN_AI_FACTOR_UPGRADE_AFFORDABLE,Current resources cover the headquarters upgrade
+CROWN_AI_FACTOR_UPGRADE_IMMATURE,Insufficient technology in this tier: {0} completed; target {1}
+CROWN_AI_FACTOR_UPGRADE_EMERGENCY,Pause headquarters investment during an emergency
+CROWN_AI_FACTOR_PRIEST_HEAL_OPPORTUNITY,Effective healing opportunity: prefer healing
+CROWN_AI_FACTOR_PRIEST_FINISH,Finishing probability {0} strictly exceeds the healing tradeoff threshold
+CROWN_AIROLE_EMPIRE_BARON_DISPLAYNAME,Baron
+CROWN_AIROLE_EMPIRE_BARON_ROSTERTEXT,"Peasant Levy, Archers, Scout Cavalry, Knights"
+CROWN_AIROLE_EMPIRE_BARON_SUMMARY,An imperial lord who holds the line with peasant levies and archer support. He trains scout cavalry early and stops once knights are unlocked. Spare gold favors knights; strong net gold income and passing turns favor headquarters advancement.
+CROWN_AIROLE_EMPIRE_BARON_BIOGRAPHY,"The Baron cowers behind his castle walls, clutching his purse while pointing his followers toward the battlefield. Empty promises send peasant levies to fill the line with archers behind them and scout cavalry in the early game. Once knights are unlocked, he stops training scout cavalry and spends spare gold on knights to charge in his place. Healthy net gold income hastens headquarters advancement, and every passing turn makes him more eager to advance. His research supports these troops and the food and gold economy. He promises glory to those who march and keeps safety for himself."
+CROWN_AI_FACTOR_BARON_RECRUIT_BASE,Roster recruitment preference
+CROWN_AI_FACTOR_BARON_RECRUIT_GOLD,Spendable gold supports knights
+CROWN_AI_FACTOR_BARON_GOLD_COMFORT,Healthy net gold income ({0}) favors advancement
+CROWN_AI_FACTOR_BARON_GOLD_ABUNDANT,Abundant net gold income ({0}) further favors advancement
+CROWN_AI_FACTOR_BARON_GOLD_POOR,Insufficient net gold income ({0}) lowers advancement preference
+CROWN_AI_FACTOR_BARON_SAVE_KNIGHTS,Healthy net gold income ({0}) defers research to unlock knights
+CROWN_BONUS_Recruitment,Recruitment discount
+CROWN_BONUS_Attack,Blade bonus
+CROWN_BONUS_Health,Health bonus
+CROWN_BONUS_Armor,Armor bonus
+CROWN_BONUS_NoCandidate,No unit type can receive this bonus
+CROWN_BONUS_InvalidSource,Assign the current completed building first
+CROWN_BONUS_AlreadyAssigned,This source is already assigned
+CROWN_BONUS_InvalidUnit,Choose an ordinary unit type from your faction
+CROWN_BONUS_Locked,Requires headquarters tier {0}
+CROWN_BONUS_DuplicateKind,This unit type already has this bonus category
+CROWN_BONUS_Full,All bonus slots are occupied
+CROWN_BONUS_Reserve,Reserve eligible unit types for other buildings under construction
+CROWN_BONUS_Required,Select a unit type to continue
+CROWN_BONUS_Assigned,Assigned {1} to {0}
+CROWN_BONUS_AssignAction,Confirm assignment
+CROWN_ANSE_BONUS_recruitment,Recruitment Yard
+CROWN_ANSE_BONUS_blade,Sword Forge
+CROWN_ANSE_BONUS_hospital,Herbal Clinic
+CROWN_ANSE_BONUS_armorer,Armorer
+CROWN_ANSE_BONUS_recruitment_1,Recruitment Yard I
+CROWN_ANSE_BONUS_recruitment_2,Recruitment Yard II
+CROWN_ANSE_BONUS_blade_1,Sword Forge I
+CROWN_ANSE_BONUS_blade_2,Sword Forge II
+CROWN_ANSE_BONUS_hospital_1,Herbal Clinic I
+CROWN_ANSE_BONUS_hospital_2,Herbal Clinic II
+CROWN_ANSE_BONUS_armorer_1,Armorer I
+CROWN_ANSE_BONUS_armorer_2,Armorer II
+CROWN_ANSE_BONUS_recruitment_Description_1,Food and gold recruitment costs -8%. Assign one unlocked ordinary unit type after completion.
+CROWN_ANSE_BONUS_recruitment_Description_2,Food and gold recruitment costs -12%. Upgrades the existing assignment; no additional slot or income; no headquarters tier requirement.
+CROWN_ANSE_BONUS_blade_Description_1,Ordinary attack minimum +1 and maximum +2. Assign one unlocked ordinary unit type after completion.
+CROWN_ANSE_BONUS_blade_Description_2,Ordinary attack minimum +1 and maximum +4. Upgrades the existing assignment; no additional slot or income; no headquarters tier requirement.
+CROWN_ANSE_BONUS_hospital_Description_1,Maximum health +3 without healing. Assign one unlocked ordinary unit type after completion.
+CROWN_ANSE_BONUS_hospital_Description_2,Maximum health +5 without healing. Upgrades the existing assignment; no additional slot or income; no headquarters tier requirement.
+CROWN_ANSE_BONUS_armorer_Description_1,Armor +1. Assign one unlocked ordinary unit type after completion.
+CROWN_ANSE_BONUS_armorer_Description_2,Armor +2. Upgrades the existing assignment; no additional slot or income; no headquarters tier requirement.
+CROWN_ANSE_BONUS_NorthWest,Recruitment Yard - North Island West
+CROWN_ANSE_BONUS_NorthEast,Recruitment Yard - North Island East
+CROWN_ANSE_BONUS_WestNorth,Sword Forge - West Island North
+CROWN_ANSE_BONUS_WestSouth,Sword Forge - West Island South
+CROWN_ANSE_BONUS_EastNorth,Herbal Clinic - East Island North
+CROWN_ANSE_BONUS_EastSouth,Herbal Clinic - East Island South
+CROWN_ANSE_BONUS_SouthWest,Armorer - South Island West
+CROWN_ANSE_BONUS_SouthEast,Armorer - South Island East
+CROWN_ANSE_BONUS_MapDescription,Nine islands linked by double-width bridges. Each outer island has two unit-bonus sites; central camp and corner villages remain.
+
+CROWN_BONUS_UI_Built,"Building complete · {0}"
+CROWN_BONUS_UI_Progress,"Assignment {0} / {1}"
+CROWN_BONUS_UI_Source,"Source: {0}"
+CROWN_BONUS_UI_Target,"Assigned to: {0}"
+CROWN_BONUS_UI_Level,"Tier {0}"
+CROWN_BONUS_UI_Choose,"Choose a unit type"
+CROWN_BONUS_UI_Instruction,"Choose one unit type to continue."
+CROWN_BONUS_UI_Confirm,"Confirm assignment"
+CROWN_BONUS_UI_Before,"Before"
+CROWN_BONUS_UI_After,"After"
+CROWN_BONUS_UI_Applies,"For this unit type: {0}"
+CROWN_BONUS_UI_Ready,"Confirm to apply to this unit type."
+CROWN_BONUS_UI_Persistent,"Applies to existing units and future recruits of this type."
+CROWN_BONUS_UI_HealthNote,"Raises maximum health without healing current health."
+CROWN_BONUS_UI_Overview,"Unit overview · {0}"
+CROWN_BONUS_UI_SingleSource,"One building supports one unit type."
+CROWN_BONUS_UI_FromBuilding,"Effect from {0}"
+CROWN_BONUS_UI_ShortRecruitment,"Recruitment cost {0}%"
+CROWN_BONUS_UI_ShortAttack,"Normal damage {0} to {1}"
+CROWN_BONUS_UI_ShortHealth,"Maximum HP {0}"
+CROWN_BONUS_UI_ShortArmor,"Armor {0}"
+CROWN_RECRUIT_ENABLED,Unit production enabled
+CROWN_RECRUIT_DISABLED,Unit production disabled
+CROWN_EDITOR_Variant,Next variant
+CROWN_EDITOR_VariantValue,Variant: {0}
+CROWN_EDITOR_VariantDefault,Default
+CROWN_ANSE_VARIANT_SOUTH,Village - South gate
+CROWN_ANSE_VARIANT_NORTH,Village - North gate
+CROWN_ANSE_VARIANT_WEST,Village - West gate
+CROWN_ANSE_VARIANT_EAST,Village - East gate
+CROWN_EDITOR_Terrain4,Mountain

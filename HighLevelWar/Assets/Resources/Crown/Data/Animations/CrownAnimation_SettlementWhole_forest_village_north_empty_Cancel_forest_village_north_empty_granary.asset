@@ -1,0 +1,221 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_SettlementWhole_forest_village_north_empty_Cancel_forest_village_north_empty_granary
+  m_EditorClassIdentifier: 
+  LoadingType: 0
+  GroupName: 
+  Id: SettlementWhole-forest-village-north_empty_Cancel_forest-village-north_empty_granary
+  Script: complete-subject-track
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_SettlementWhole_ForestRectangle_Empty
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_SettlementWhole_ForestRectangle_Empty
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_SettlementWhole_ForestRectangle_Empty
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_SettlementWhole_ForestRectangle_Empty
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_SettlementWhole_ForestRectangle_Empty
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_SettlementWhole_ForestRectangle_Empty
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_SettlementWhole_ForestRectangle_Empty
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_SettlementWhole_ForestRectangle_Empty
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_SettlementWhole_ForestRectangle_Empty
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.13333333
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.13333333
+    Events: []
+    Dependencies: []
+  GroupId: SettlementWhole
+  VisualId: forest-village-north
+  ConditionTask: CrownAnimationAlways
+  Kind: 6
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: 6695947163476689001
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 0
+    ProjectileSize: 0
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: 6695947163476689001
+      type: {class: CrownSettlementBodyTrack, ns: HighLevelWar, asm: HighLevelWar}
+      data:
+        FromModelId: forest-village-north:empty
+        ToModelId: forest-village-north:empty
+        BaseModelId: forest-village-north:empty
+        UpgradeAnimationId: 
+        UpgradePoint: {x: 0, y: 0}
+        UpgradeSize: 0
+        UpgradeRoofRegion:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        UpgradeTintProfile: 0
+        Kind: 2
+        Region:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 1
+          height: 1
+        Subjects:
+        - serializedVersion: 2
+          x: 0
+          y: 0
+          width: 1
+          height: 1
+        Outline0:
+        - {x: 0, y: 0}
+        - {x: 1, y: 0}
+        - {x: 1, y: 1}
+        - {x: 0, y: 1}
+        Outline1: []
+        Poses:
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1
+        - Growth: 0
+          Breakup: 0
+          Drop: 0
+          Opacity: 1

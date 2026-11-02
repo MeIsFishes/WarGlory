@@ -1,0 +1,1062 @@
+[
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-KNT-Hit-Expanded/Hit_Heavy-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-KNT-Hit-Expanded/Hit_Heavy-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-KNT-Hit-Expanded/Hit_Light-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-KNT-Hit-Expanded/Hit_Light-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-KNT-Hit-Expanded/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-KNT-Hit-Expanded/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-KNT-Move/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-KNT-Move/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-PRI-Motion-Expanded/Hit_Heavy-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-PRI-Motion-Expanded/Hit_Heavy-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-PRI-Motion-Expanded/Hit_Light-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-PRI-Motion-Expanded/Hit_Light-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-PRI-Motion-Expanded/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-PRI-Motion-Expanded/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SCT-Hit-Expanded/Hit_Heavy-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SCT-Hit-Expanded/Hit_Heavy-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SCT-Hit-Expanded/Hit_Light-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SCT-Hit-Expanded/Hit_Light-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SCT-Hit-Expanded/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SCT-Hit-Expanded/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SCT-Move/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SCT-Move/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SWD-Hit-Expanded/Hit_Heavy-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SWD-Hit-Expanded/Hit_Heavy-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SWD-Hit-Expanded/Hit_Light-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SWD-Hit-Expanded/Hit_Light-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SWD-Hit-Expanded/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SWD-Hit-Expanded/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SWD-Hit-Expanded/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SWD-Hit-Expanded/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SWD-Hit-Expanded/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SWD-Hit-Expanded/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SWD-Idle/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SWD-Idle/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SWD-Idle/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SWD-Idle/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SWD-Move/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SWD-Move/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SWD-Move/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SWD-Move/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SWD-Move/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SWD-Move/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-SWD-Primary-Light/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-SWD-Primary-Light/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-WYV-Hit-Heavy/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-WYV-Hit-Heavy/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-WYV-Hit-Light/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-WYV-Hit-Light/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/IMP-WYV-Move/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/IMP-WYV-Move/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-CAV-Death-1/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-CAV-Death-1/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-CAV-Death-2/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-CAV-Death-2/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-CAV-Death-3/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-CAV-Death-3/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-CAV-Hit-Expanded/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-CAV-Hit-Expanded/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-CAV-Hit-Expanded/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-CAV-Hit-Expanded/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-CAV-Hit-Expanded/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-CAV-Hit-Expanded/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-CAV-Light-Idle/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-CAV-Light-Idle/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-CAV-Light-Idle/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-CAV-Light-Idle/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-CAV-Move/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-CAV-Move/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-CAV-Primary-Heavy/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-CAV-Primary-Heavy/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-CAV-Primary-Light/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-CAV-Primary-Light/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-HAL-Heavy-Redo/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-HAL-Heavy-Redo/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-HAM-Hit-Expanded/Hit_Heavy-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-HAM-Hit-Expanded/Hit_Heavy-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-HAM-Hit-Expanded/Hit_Light-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-HAM-Hit-Expanded/Hit_Light-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-HAM-Hit-Expanded/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-HAM-Hit-Expanded/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-HAM-Hit-Expanded/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-HAM-Hit-Expanded/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-HAM-Hit-Expanded/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-HAM-Hit-Expanded/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-HAM-Idle/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-HAM-Idle/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-HAM-Idle/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-HAM-Idle/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-HAM-Move/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-HAM-Move/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-HAM-Move/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-HAM-Move/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-HAM-Move/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-HAM-Move/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-PEG-Hit-Heavy/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-PEG-Hit-Heavy/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-PEG-Hit-Light/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-PEG-Hit-Light/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-PEG-Move/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-PEG-Move/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-PEG-Primary-Heavy/idle-runtime.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-PEG-Primary-Heavy/idle-runtime.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-PEG-Primary-Light/idle-runtime.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-PEG-Primary-Light/idle-runtime.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-SMIL-Hit-Expanded/Hit_Heavy-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-SMIL-Hit-Expanded/Hit_Heavy-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-SMIL-Hit-Expanded/Hit_Light-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-SMIL-Hit-Expanded/Hit_Light-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-SMIL-Hit-Expanded/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-SMIL-Hit-Expanded/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-SMIL-Hit-Expanded/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-SMIL-Hit-Expanded/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-SMIL-Hit-Expanded/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-SMIL-Hit-Expanded/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-SMIL-Idle/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-SMIL-Idle/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-SMIL-Idle/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-SMIL-Idle/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-SMIL-Move/Idle-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-SMIL-Move/Idle-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-SMIL-Move/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-SMIL-Move/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-SMIL-Move/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-SMIL-Move/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-XMIL-Hit-Expanded/Hit_Heavy-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-XMIL-Hit-Expanded/Hit_Heavy-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-XMIL-Hit-Expanded/Hit_Light-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-XMIL-Hit-Expanded/Hit_Light-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-XMIL-Hit-Expanded/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-XMIL-Hit-Expanded/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-XMIL-Move/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-XMIL-Move/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-XMIL-TowerShield-Hit-Expanded/Hit_Heavy-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-XMIL-TowerShield-Hit-Expanded/Hit_Heavy-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-XMIL-TowerShield-Hit-Expanded/Hit_Light-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-XMIL-TowerShield-Hit-Expanded/Hit_Light-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/combat-animation/REP-XMIL-TowerShield-Hit-Expanded/Move-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/combat-animation/REP-XMIL-TowerShield-Hit-Expanded/Move-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/flying-units/FALCON/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/flying-units/FALCON/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/flying-units/FALCON/style-v2/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/flying-units/FALCON/style-v2/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/flying-units/IMP-WYV/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/flying-units/IMP-WYV/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/flying-units/IMP-WYV/style-v2/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/flying-units/IMP-WYV/style-v2/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/flying-units/REP-PEG/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/flying-units/REP-PEG/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/flying-units/REP-PEG/style-v2/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/flying-units/REP-PEG/style-v2/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/multi-attacks/Casters/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/multi-attacks/Casters/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/republic-pistol-cavalry/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/republic-pistol-cavalry/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/unit-attacks/presentation.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/unit-attacks/presentation.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/media/art/unit-reactions/presentation.json",
+    "path": "Assets/Resources/Editor/Crown/ArtMedia/unit-reactions/presentation.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Channel.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Channel.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/ChannelEnd.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/ChannelEnd.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/ChannelStart.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/ChannelStart.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Death.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Death.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/FlyingHammer.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/FlyingHammer.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Hit-Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Hit-Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Hit-Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Hit-Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Idle.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Idle.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Move.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/Move.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level1/Production/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Channel.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Channel.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/ChannelEnd.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/ChannelEnd.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/ChannelStart.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/ChannelStart.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Death.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Death.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/FlyingHammer.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/FlyingHammer.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Hit-Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Hit-Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Hit-Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Hit-Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Idle.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Idle.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Move.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/Move.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level2/Production/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Channel.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Channel.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/ChannelEnd.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/ChannelEnd.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/ChannelStart.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/ChannelStart.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Death.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Death.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/FlyingHammer.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/FlyingHammer.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Hit-Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Hit-Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Hit-Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Hit-Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Idle.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Idle.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Move.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/Move.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level3/Production/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Channel.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Channel.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/ChannelEnd.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/ChannelEnd.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/ChannelStart.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/ChannelStart.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Death.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Death.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/FlyingHammer.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/FlyingHammer.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Hit-Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Hit-Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Hit-Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Hit-Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Idle.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Idle.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Move.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/Move.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level4/Production/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Channel.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Channel.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/ChannelEnd.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/ChannelEnd.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/ChannelStart.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/ChannelStart.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Death.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Death.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/FlyingHammer.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/FlyingHammer.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Hit-Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Hit-Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Hit-Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Hit-Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Idle.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Idle.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Move.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/Move.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/ConsistencyRevision/Level5/Production/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Channel.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Channel.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/ChannelEnd.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/ChannelEnd.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/ChannelStart.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/ChannelStart.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Death.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Death.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/FlyingHammer.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/FlyingHammer.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Hit-Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Hit-Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Hit-Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Hit-Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Idle.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Idle.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Move.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/Move.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level1/Production/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Channel.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Channel.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/ChannelEnd.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/ChannelEnd.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/ChannelStart.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/ChannelStart.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Death.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Death.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/FlyingHammer.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/FlyingHammer.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Hit-Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Hit-Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Hit-Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Hit-Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Idle.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Idle.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Move.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/Move.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level2/Production/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Channel.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Channel.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/ChannelEnd.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/ChannelEnd.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/ChannelStart.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/ChannelStart.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Death.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Death.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/FlyingHammer.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/FlyingHammer.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Hit-Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Hit-Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Hit-Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Hit-Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Idle.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Idle.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Move.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/Move.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level3/Production/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Channel.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Channel.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/ChannelEnd.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/ChannelEnd.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/ChannelStart.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/ChannelStart.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Death.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Death.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/FlyingHammer.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/FlyingHammer.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Hit-Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Hit-Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Hit-Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Hit-Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Idle.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Idle.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Move.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/Move.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level4/Production/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Channel.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Channel.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/ChannelEnd.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/ChannelEnd.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/ChannelStart.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/ChannelStart.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Death.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Death.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/FlyingHammer.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/FlyingHammer.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Hit-Heavy.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Hit-Heavy.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Hit-Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Hit-Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Idle.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Idle.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Light.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Light.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Move.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/Move.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/import-manifest.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/import-manifest.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "Assets/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/import-result.json",
+    "path": "Assets/Resources/Editor/Crown/ArtSources/Crown/Heroes/Will/WholeBodyRevision/Level5/Production/import-result.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/Temp/WillRevision-Sturdy-L5-death-baked.json",
+    "path": "Assets/Resources/Editor/Crown/ReferencedTemp/WillRevision-Sturdy-L5-death-baked.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/Temp/will-animation-revision-baseline.json",
+    "path": "Assets/Resources/Editor/Crown/ReferencedTemp/will-animation-revision-baseline.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  },
+  {
+    "original": "AutoDoc/Temp/will-revision-l1-live.json",
+    "path": "Assets/Resources/Editor/Crown/ReferencedTemp/will-revision-l1-live.json",
+    "reason": "Superseded import output or baseline mentions retired sprite keys; current production sources pass independently."
+  }
+]

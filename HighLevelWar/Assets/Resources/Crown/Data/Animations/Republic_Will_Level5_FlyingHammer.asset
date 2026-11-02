@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Republic_Will_Level5_FlyingHammer
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Republic_Will_Level5_FlyingHammer
+  Script: "\u5355\u5F20\u98DE\u9524\u8131\u624B\u59FF\u6001\uFF1B\u9524\u5B50\u5DF2\u79BB\u624B\uFF0C\u6295\u5C04\u7269\u72EC\u7ACB\u98DE\u51FA\u3001\u547D\u4E2D\u4E0E\u8FD4\u56DE\uFF0C\u5F80\u8FD4\u671F\u95F4\u4FDD\u6301\u7A7A\u624B\uFF0C\u8FD4\u56DE\u540E\u6062\u590D\u5F53\u7EA7\u5F85\u673A\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_WillSturdy_L5_FlyingHammer_Flat_08
+      Offset: {x: 0.016260782, y: 43.815166}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.9384058
+      Seconds: 1.3499999
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.3499999
+    Events: []
+    Dependencies: []
+  GroupId: Republic_Will_Level5_FlyingHammer
+  VisualId: Republic_Will_Level5
+  ConditionTask: CrownAnimationAlways
+  Kind: 7
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 1
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: Crown_Will_Hammer_L5
+    ProjectileTaskKey: CrownProjectileStyle
+    ProjectileTaskParameters: Crown.Projectile.Normal.SpriteKey,string,Crown_Will_Hammer_L5;Crown.Projectile.Normal.Speed,float,7;Crown.Projectile.Normal.Size,float,46.8205261;Crown.Projectile.Normal.ArcHeight,float,0.35;Crown.Projectile.Normal.Gravity,float,0;Crown.Projectile.Normal.FlightTimeScaleMin,float,1;Crown.Projectile.Normal.FlightTimeScaleMax,float,1;Crown.Projectile.Strong.SpriteKey,string,Crown_Will_Hammer_L5;Crown.Projectile.Strong.Speed,float,7;Crown.Projectile.Strong.Size,float,46.8205261;Crown.Projectile.Strong.ArcHeight,float,0.35;Crown.Projectile.Strong.Gravity,float,0;Crown.Projectile.Strong.FlightTimeScaleMin,float,1;Crown.Projectile.Strong.FlightTimeScaleMax,float,1
+    ProjectileSpeed: 7
+    ProjectileSize: 46.820526
+    ArcHeight: 0.35
+    ProjectileSpinSpeed: 600
+    LaunchOffset: {x: 19.26827, y: 43.841763}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

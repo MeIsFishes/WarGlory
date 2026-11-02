@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f0e18b2d261e954b91f2bc9c06f1a8b, type: 3}
+  m_Name: CrownBattleUI
+  m_EditorClassIdentifier: 
+  UiObjectDatas:
+  - PrefabPath: Crown/UI/CrownBoard
+    UiGroup: 0
+    DefaultShow: 1
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownProduction
+    UiGroup: 1
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownUpgrade
+    UiGroup: 1
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownBuilding
+    UiGroup: 1
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownPause
+    UiGroup: 1
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownResult
+    UiGroup: 1
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownLog
+    UiGroup: 1
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownTechnology
+    UiGroup: 1
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownUnitOverview
+    UiGroup: 1
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownConfirmation
+    UiGroup: 2
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownSettings
+    UiGroup: 2
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownAttributeTooltip
+    UiGroup: 2
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownTechnologyTooltip
+    UiGroup: 2
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownHeroPreview
+    UiGroup: 2
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownTurnBanner
+    UiGroup: 2
+    DefaultShow: 1
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownUnitBonusAssignment
+    UiGroup: 2
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownUnitBonusTooltip
+    UiGroup: 2
+    DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}

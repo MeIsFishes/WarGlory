@@ -1,0 +1,483 @@
+
+{
+  "TypeName" : "CrownBattleStageEntryAsset",
+  "FullTypeName" : "HighLevelWar.Editor.CrownBattleStageEntryAsset",
+  "ScriptGuid"   : "059cb5f306331fa4292498b351ac4571",
+  "BaseTypeName" : "BbxCommon.Editor.GameStageEntryAsset",
+  "MenuName"     : "",
+  "DefaultFileName" : "",
+  "Fields"          : [
+    {
+      "Name" : "LoadingType",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Loading Type",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Enum",
+        "TypeName" : "BbxCommon.BbxScriptableObject+ELoadingType",
+        "ElementType" : null,
+        "EnumValues"  : [
+          "AutoLoading",
+          "GroupedByName"
+        ],
+        "EnumNumericValues" : {
+          "AutoLoading" : 0,
+          "GroupedByName" : 1
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "GroupName",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Group Name",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "m_DisplayName",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Display Name",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Startup",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Startup",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Object",
+        "TypeName" : "HighLevelWar.CrownBattleStageStartupData",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "MapId",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Map Id",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "String",
+            "TypeName" : "System.String",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "Players",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Players",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Array",
+            "TypeName" : "HighLevelWar.CrownPlayerSetup[]",
+            "ElementType" : {
+              "Kind" : "Object",
+              "TypeName" : "HighLevelWar.CrownPlayerSetup",
+              "ElementType" : null,
+              "EnumValues"  : [
+              ],
+              "EnumNumericValues" : {
+              }
+            },
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "LeftFaction",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Left Faction",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Enum",
+            "TypeName" : "HighLevelWar.CrownFaction",
+            "ElementType" : null,
+            "EnumValues"  : [
+              "Empire",
+              "Republic"
+            ],
+            "EnumNumericValues" : {
+              "Empire" : 0,
+              "Republic" : 1
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "LeftColorRgb",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Left Color Rgb",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Int32",
+            "TypeName" : "System.Int32",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "RightColorRgb",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Right Color Rgb",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Int32",
+            "TypeName" : "System.Int32",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "FirstPlayer",
+          "BindingMemberName" : "",
+          "DisplayName"       : "First Player",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Int32",
+            "TypeName" : "System.Int32",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "HumanPlayer",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Human Player",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Int32",
+            "TypeName" : "System.Int32",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "RoundLimit",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Round Limit",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Int32",
+            "TypeName" : "System.Int32",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "Fog",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Fog",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Boolean",
+            "TypeName" : "System.Boolean",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "LocalMultiplayer",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Local Multiplayer",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Boolean",
+            "TypeName" : "System.Boolean",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "AiEnabled",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Ai Enabled",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Boolean",
+            "TypeName" : "System.Boolean",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "SpawnMapUnits",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Spawn Map Units",
+          "Tooltip"           : "Include the map default units and building guards in addition to Players.Units.",
+          "Type"              : {
+            "Kind" : "Boolean",
+            "TypeName" : "System.Boolean",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "FullTechnology",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Full Technology",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Boolean",
+            "TypeName" : "System.Boolean",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : true,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "Seed",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Seed",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "UInt32",
+            "TypeName" : "System.UInt32",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        }
+      ]
+    },
+    {
+      "Name" : "FullTechnology",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Full Technology",
+      "Tooltip"           : "Complete all available technologies for each player's faction at startup.",
+      "Type"              : {
+        "Kind" : "Boolean",
+        "TypeName" : "System.Boolean",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    }
+  ]
+}

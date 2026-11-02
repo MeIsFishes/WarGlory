@@ -1,0 +1,42 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskExportInfo"
+    },
+    "TaskTypeName"     : "TaskOnceCrownUnitFlag",
+    "TaskFullTypeName" : "HighLevelWar.TaskOnceCrownUnitFlag",
+    "Comment"          : "\u7D2F\u52A0\u672C\u6B21\u6807\u7B7E\u6D3E\u751F\u6807\u5FD7\uFF1B\u5168\u90E8\u6807\u7B7E\u56FE\u6210\u529F\u540E\u7531\u8C03\u7528\u65B9\u53D1\u5E03\uFF0C\u4E0D\u76F4\u63A5\u7ED3\u7B97\u5730\u5F62",
+    "Tags"             : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Action",
+        "1"                : "Once"
+    },
+    "FieldInfos"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            }
+        },
+        "0"                : {
+            "Default.TypeInfo" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            },
+            "FieldName"        : "Flags",
+            "TypeInfo"         : {
+                "Default.TypeInfo" : {
+                    "FullType" : "BbxCommon.Internal.TaskExportTypeInfo"
+                },
+                "TypeName"         : "HighLevelWar.CrownUnitFlags",
+                "GenericType1"     : "null",
+                "GenericType2"     : "null"
+            },
+            "Comment"          : "null"
+        }
+    }
+}

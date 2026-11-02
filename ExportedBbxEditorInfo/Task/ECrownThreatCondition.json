@@ -1,0 +1,19 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownThreatCondition",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Invaded",
+        "1"                : "ArrivalWithin",
+        "2"                : "HostilePowerAtLeast",
+        "3"                : "HostileToFriendlyRatioAbove"
+    }
+}

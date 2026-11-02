@@ -1,0 +1,1994 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSelector_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_1",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSelector_13",
+          "TaskNodeSequence_2",
+          "TaskOnceRunImmediate_87",
+          "TaskNodeSequence_3",
+          "TaskNodeSequence_4",
+          "TaskOnceRunImmediate_81",
+          "TaskOnceRunImmediate_79",
+          "TaskNodeSelector_18",
+          "TaskNodeSelector_19"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_2",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownFindStrategyTarget_56",
+          "TaskOnceCrownAssignStrategy_57"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_22",
+          "TaskConditionCrownStrategy_23"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_3",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownFindStrategyTarget_58",
+          "TaskOnceCrownAssignStrategy_59"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_24",
+          "TaskConditionCrownStrategy_25",
+          "TaskConditionCrownStrategy_26",
+          "TaskConditionCrownStrategy_82",
+          "TaskConditionCrownStrategy_83"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_4",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownFindStrategyTarget_60",
+          "TaskOnceCrownAssignStrategy_61"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_27",
+          "TaskConditionCrownStrategy_28",
+          "TaskConditionCrownStrategy_29",
+          "TaskConditionCrownStrategy_30"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_5",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownFindStrategyTarget_62",
+          "TaskOnceCrownAssignStrategy_63"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_31",
+          "TaskConditionCrownStrategy_32",
+          "TaskConditionCrownStrategy_33",
+          "TaskConditionCrownStrategy_34",
+          "TaskConditionCrownStrategy_35"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_6",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownFindStrategyTarget_64",
+          "TaskOnceCrownAssignStrategy_65"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_36",
+          "TaskConditionCrownStrategy_37",
+          "TaskConditionCrownStrategy_38"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_7",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSelector_89",
+          "TaskOnceCrownAssignStrategy_67"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_39",
+          "TaskConditionCrownStrategy_40",
+          "TaskConditionCrownStrategy_41"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_8",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSelector_93",
+          "TaskOnceCrownAssignStrategy_69"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_42",
+          "TaskConditionCrownStrategy_43",
+          "TaskConditionCrownStrategy_44"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_9",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownFindStrategyTarget_70",
+          "TaskOnceCrownAssignStrategy_71"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_45"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_10",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownFindStrategyTarget_72",
+          "TaskOnceCrownAssignStrategy_73"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_46",
+          "TaskConditionCrownStrategy_47"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_11",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownFindStrategyTarget_74",
+          "TaskOnceCrownAssignStrategy_75"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_48",
+          "TaskConditionCrownStrategy_49",
+          "TaskConditionCrownStrategy_50",
+          "TaskConditionCrownStrategy_51",
+          "TaskConditionCrownStrategy_84",
+          "TaskConditionCrownStrategy_85",
+          "TaskConditionCrownStrategy_88"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_12",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HomeThreat"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_13",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_11"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_12"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_14",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Context",
+          "Value": "SquadCommandTask"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_52",
+          "TaskConditionCrownStrategy_53"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_15",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SquadActive"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_16",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceRunImmediate_14"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_15"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_17",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasSquad"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_18",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_21",
+          "TaskNodeSelector_16"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_17"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_19",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_5",
+          "TaskNodeSequence_10",
+          "TaskNodeSequence_6",
+          "TaskNodeSequence_7",
+          "TaskNodeSequence_8",
+          "TaskNodeSequence_9"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_20",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SquadNeedsDefense"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_21",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownFindStrategyTarget_76",
+          "TaskOnceCrownAssignStrategy_77"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_20",
+          "TaskConditionCrownStrategy_54",
+          "TaskConditionCrownStrategy_55"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_22",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ReplenishmentClosed"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_23",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HealthBelowFraction"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 3
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_24",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "YieldedThisTurn"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_25",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "CaptureInProgress"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_26",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "CaptureTargetHostile"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_27",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "YieldedThisTurn"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_28",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HomeThreat"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_29",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ReplanReady"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_30",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "EnemyInMoveAttackReach"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_31",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "YieldedThisTurn"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_32",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HomeExists"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_33",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HomeGuard"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_34",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "YieldTask"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_35",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ReplanReady"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_36",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasTask"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_37",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "LocalGuardTask"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_38",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ObsoleteEmergencyTask"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 100
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_39",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "YieldedThisTurn"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_40",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ObjectiveExists"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_41",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ReplanReady"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_42",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "YieldedThisTurn"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_43",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ObjectiveExists"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_44",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ReplanReady"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_45",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "YieldedThisTurn"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_46",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "YieldedThisTurn"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_47",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SupportUnit"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_48",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HomeThreat"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_49",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "EmergencyResponder"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_50",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "OtherHeadquartersContested"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_51",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "EmergencyWithinReach"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 12
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        },
+        "MovementMultiplier": {
+          "Source": "Value",
+          "Value": 3
+        },
+        "AllowHomeGuard": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_52",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "YieldedThisTurn"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_53",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasSquad"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_54",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "YieldedThisTurn"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_55",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SquadNeedsDefense"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFindStrategyTarget_56",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Retreat"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Hurry"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAssignStrategy_57",
+      "Type": "HighLevelWar.TaskOnceCrownAssignStrategy",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFindStrategyTarget_58",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "ContinueCapture"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Hold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAssignStrategy_59",
+      "Type": "HighLevelWar.TaskOnceCrownAssignStrategy",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFindStrategyTarget_60",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Yield"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Hurry"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAssignStrategy_61",
+      "Type": "HighLevelWar.TaskOnceCrownAssignStrategy",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFindStrategyTarget_62",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Guard"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Cautious"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAssignStrategy_63",
+      "Type": "HighLevelWar.TaskOnceCrownAssignStrategy",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFindStrategyTarget_64",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Keep"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Cautious"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAssignStrategy_65",
+      "Type": "HighLevelWar.TaskOnceCrownAssignStrategy",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFindStrategyTarget_66",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Reinforce"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Cautious"
+        },
+        "CandidateTask": {
+          "Source": "Value",
+          "Value": "AiSharedCommonReinforceTarget"
+        },
+        "ReferenceSource": {
+          "Source": "Value",
+          "Value": "Objective"
+        },
+        "ArrivalRadius": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAssignStrategy_67",
+      "Type": "HighLevelWar.TaskOnceCrownAssignStrategy",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFindStrategyTarget_68",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Objective"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Aggressive"
+        },
+        "CandidateTask": {
+          "Source": "Value",
+          "Value": "AiSharedCommonObjectiveTarget"
+        },
+        "ReferenceSource": {
+          "Source": "Value",
+          "Value": "Objective"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAssignStrategy_69",
+      "Type": "HighLevelWar.TaskOnceCrownAssignStrategy",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFindStrategyTarget_70",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Fallback"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Hold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAssignStrategy_71",
+      "Type": "HighLevelWar.TaskOnceCrownAssignStrategy",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFindStrategyTarget_72",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonSupportOrder"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAssignStrategy_73",
+      "Type": "HighLevelWar.TaskOnceCrownAssignStrategy",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFindStrategyTarget_74",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Emergency"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Aggressive"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAssignStrategy_75",
+      "Type": "HighLevelWar.TaskOnceCrownAssignStrategy",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFindStrategyTarget_76",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "SquadDefense"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Cautious"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAssignStrategy_77",
+      "Type": "HighLevelWar.TaskOnceCrownAssignStrategy",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_78",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SquadRetreatOrder"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_79",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Context",
+          "Value": "SquadCommandTask"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_78"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_80",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SquadScreenOrder"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_81",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Context",
+          "Value": "SquadCommandTask"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_80"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_82",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SquadRetreatOrder"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_83",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SquadScreenOrder"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_84",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SquadRetreatOrder"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_85",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SquadScreenOrder"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_86",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SquadMedicalOrder"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_87",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Context",
+          "Value": "SquadCommandTask"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_86"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_88",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SquadMedicalOrder"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_89",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownFindStrategyTarget_90",
+          "TaskOnceCrownFindStrategyTarget_66"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFindStrategyTarget_90",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Reinforce"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Hurry"
+        },
+        "CandidateTask": {
+          "Source": "Value",
+          "Value": "AiSharedCommonReinforceTarget"
+        },
+        "ReferenceSource": {
+          "Source": "Value",
+          "Value": "Objective"
+        },
+        "ArrivalRadius": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_91",
+          "TaskConditionCrownStrategy_92"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_91",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SupportUnit"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_92",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "EnemyInMoveAttackReach"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_93",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownFindStrategyTarget_94",
+          "TaskOnceCrownFindStrategyTarget_68"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFindStrategyTarget_94",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "Objective"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Hurry"
+        },
+        "CandidateTask": {
+          "Source": "Value",
+          "Value": "AiSharedCommonObjectiveTarget"
+        },
+        "ReferenceSource": {
+          "Source": "Value",
+          "Value": "Objective"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownStrategy_95",
+          "TaskConditionCrownStrategy_96"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_95",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SupportUnit"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownStrategy_96",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "EnemyInMoveAttackReach"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

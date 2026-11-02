@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Republic_Will_Watchtower_UpgradeCombination04_TowerShot
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Republic_Will_Watchtower_UpgradeCombination04_TowerShot
+  Script: "\u5355\u5E27\u53D1\u5C04\u59FF\u6001\uFF1B\u7B2C0\u5E27\u91CA\u653E\u6295\u5C04\u7269\uFF0C\u5F39\u9053\u6CBF\u6B63\u5F0F\u52A8\u4F5C\u914D\u7F6E\u6267\u884C\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_REP_WILL_TOWER_T04_TowerShot_Flat_04
+      Offset: {x: 0.37345505, y: 18.413143}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.8315217
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events: []
+    Dependencies: []
+  GroupId: Republic_Will_Watchtower_UpgradeCombination04_TowerShot
+  VisualId: Republic_Will_Watchtower_UpgradeCombination04
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: Crown_FX_Arrow
+    ProjectileTaskKey: CrownProjectileStyle
+    ProjectileTaskParameters: Crown.Projectile.Normal.SpriteKey,string,Crown_FX_Arrow;Crown.Projectile.Normal.Speed,float,7;Crown.Projectile.Normal.Size,float,32;Crown.Projectile.Normal.ArcHeight,float,0;Crown.Projectile.Normal.Gravity,float,0;Crown.Projectile.Normal.FlightTimeScaleMin,float,1;Crown.Projectile.Normal.FlightTimeScaleMax,float,1;Crown.Projectile.Strong.SpriteKey,string,Crown_FX_Arrow;Crown.Projectile.Strong.Speed,float,7;Crown.Projectile.Strong.Size,float,32;Crown.Projectile.Strong.ArcHeight,float,0;Crown.Projectile.Strong.Gravity,float,0;Crown.Projectile.Strong.FlightTimeScaleMin,float,1;Crown.Projectile.Strong.FlightTimeScaleMax,float,1
+    ProjectileSpeed: 7
+    ProjectileSize: 32
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 23}
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

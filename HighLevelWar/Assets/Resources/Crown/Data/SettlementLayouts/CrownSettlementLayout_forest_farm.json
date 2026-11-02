@@ -1,0 +1,375 @@
+{
+  "LayoutId": "forest-farm",
+  "Placeholder": false,
+  "RoadWidth": 0.24,
+  "RoadNodes": [
+    {
+      "NodeId": "n0",
+      "Position": {
+        "x": 0.04053842,
+        "y": -0.4541796
+      },
+      "ConnectExternal": true
+    },
+    {
+      "NodeId": "n1",
+      "Position": {
+        "x": -0.03984612,
+        "y": -0.2130256
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "n2",
+      "Position": {
+        "x": -0.1363077,
+        "y": 0.3657437
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "n3",
+      "Position": {
+        "x": -0.8115385,
+        "y": 0.3818206
+      },
+      "ConnectExternal": true
+    },
+    {
+      "NodeId": "n4",
+      "Position": {
+        "x": 0.4263846,
+        "y": 0.3335897
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "n5",
+      "Position": {
+        "x": 0.4263846,
+        "y": 0.1728206
+      },
+      "ConnectExternal": true
+    },
+    {
+      "NodeId": "n6",
+      "Position": {
+        "x": -0.007692308,
+        "y": 0.6068975
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "n7",
+      "Position": {
+        "x": 0.04053842,
+        "y": 1.266051
+      },
+      "ConnectExternal": true
+    }
+  ],
+  "RoadLinks": [
+    {
+      "Id": "forest-farm:e0",
+      "FromNodeId": "n0",
+      "ToNodeId": "n1"
+    },
+    {
+      "Id": "forest-farm:e1",
+      "FromNodeId": "n1",
+      "ToNodeId": "n2"
+    },
+    {
+      "Id": "forest-farm:e2",
+      "FromNodeId": "n2",
+      "ToNodeId": "n3"
+    },
+    {
+      "Id": "forest-farm:e3",
+      "FromNodeId": "n2",
+      "ToNodeId": "n4"
+    },
+    {
+      "Id": "forest-farm:e4",
+      "FromNodeId": "n4",
+      "ToNodeId": "n5"
+    },
+    {
+      "Id": "forest-farm:e5",
+      "FromNodeId": "n2",
+      "ToNodeId": "n6"
+    },
+    {
+      "Id": "forest-farm:e6",
+      "FromNodeId": "n6",
+      "ToNodeId": "n7"
+    }
+  ],
+  "RoadPaths": [
+    {
+      "Id": "farm-courtyard",
+      "Start": {
+        "x": -0.04,
+        "y": -0.28
+      },
+      "Width": 0.34,
+      "Commands": [
+        {
+          "Kind": "C",
+          "Control1": {
+            "x": 0.17,
+            "y": -0.02
+          },
+          "Control2": {
+            "x": -0.23,
+            "y": 0.24
+          },
+          "To": {
+            "x": -0.08,
+            "y": 0.58
+          }
+        },
+        {
+          "Kind": "Q",
+          "Control1": {
+            "x": -0.06,
+            "y": 0.97
+          },
+          "To": {
+            "x": 0.03,
+            "y": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "Id": "barn-door",
+      "Start": {
+        "x": -0.08,
+        "y": 0.37
+      },
+      "Width": 0.3,
+      "Commands": [
+        {
+          "Kind": "L",
+          "To": {
+            "x": -0.79,
+            "y": 0.44
+          }
+        }
+      ]
+    }
+  ],
+  "Version": 2,
+  "Models": [
+    {
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmEmpty_Empire",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0.3,
+        "y": 0.55,
+        "width": 0.46,
+        "height": 0.45
+      }
+    },
+    {
+      "Faction": 0,
+      "State": "mill",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmMill_Empire",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Farm_Mill_Empire",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 0,
+      "State": "post",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmPost_Empire",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Farm_Post_Empire",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 1,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmEmpty_Republic",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0.3,
+        "y": 0.55,
+        "width": 0.46,
+        "height": 0.45
+      }
+    },
+    {
+      "Faction": 1,
+      "State": "mill",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmMill_Republic",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Farm_Mill_Republic",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 1,
+      "State": "post",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmPost_Republic",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Farm_Post_Republic",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 2,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmEmpty_Goblin",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0.3,
+        "y": 0.55,
+        "width": 0.46,
+        "height": 0.45
+      }
+    },
+    {
+      "Faction": 2,
+      "State": "mill",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmMill_Goblin",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Farm_Mill_Goblin",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 2,
+      "State": "post",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmPost_Goblin",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Farm_Post_Goblin",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    }
+  ],
+  "SharedGrassEdges": true,
+  "UnoccupiedModels": [
+    {
+      "TemplateId": "*",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Farm",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    }
+  ]
+}

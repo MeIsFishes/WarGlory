@@ -1,0 +1,19 @@
+# TaskOnceCrownAttackBuild
+
+## 1. 节点声明
+
+类名：`TaskOnceCrownAttackBuild`；全名：`HighLevelWar.TaskOnceCrownAttackBuild`。
+
+## 2. 节点功能
+
+纯构建攻击基础数值与护甲策略，不抽样、不修改目标盾血或属性。重置数值因素与独立说明。Healing 与攻击定义不一致、Data 为空或忽略比例越界时失败。护甲策略由图配置决定，不从攻击标签推导；护甲按剩余比例向上取整。说明由独立注册节点提供。
+
+标签加成按攻击的目标标签组匹配：组内任一标签命中即可生效，同组仅贡献一次伤害加成和一条加成因素；不同匹配组可累计。加成因素标注本次命中的目标身份，兼容弓弩别名和大型生物标记。
+
+## 3. 字段列表
+
+- Data，CrownAttackData，不可空，默认null；借用的攻击数据。
+- Healing，bool，可空，默认false；true构建治疗，false构建伤害，须与定义一致。
+- IgnoreArmor，bool，可空，默认false；true完全忽略护甲，false按IgnoreArmorPercent处理。
+- IgnoreArmorPercent，int，可空，默认0；范围0..100，零保留护甲，负数或超过上限失败；IgnoreArmor为true时有效比例为完全忽略。
+- BonusLocKey、ArmorLocKey、ReductionLocKey，string，条件可空，默认null；对应加成、护甲、来源减伤因素的本地化模板键，生成对应因素时不可省略。

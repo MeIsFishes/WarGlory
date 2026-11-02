@@ -1,0 +1,97 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownBuff",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Choose"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Choose",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Reward",
+          "Skip"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Reward",
+      "Type": "HighLevelWar.TaskOnceCrownKillReward",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "SelfHeal"
+        },
+        "SelfRestoreSp": {
+          "Source": "Blackboard",
+          "Value": "SelfRestoreSp"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "Tag"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Tag",
+      "Type": "HighLevelWar.TaskConditionCrownUnitTags",
+      "Fields": {
+        "Unit": {
+          "Source": "Context",
+          "Value": "Unit"
+        },
+        "Tags": {
+          "Source": "Value",
+          "Value": "HeroHammerKillSp"
+        },
+        "Match": {
+          "Source": "Value",
+          "Value": "All"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Skip",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

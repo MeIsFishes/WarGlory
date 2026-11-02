@@ -1,0 +1,216 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownBuff",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskNodeSequence_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_1",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "ListenCreating",
+                    "TaskOnceCrownListenCombatEvent_5",
+                    "TaskOnceCrownListenCombatEvent_2",
+                    "TaskOnceCrownListenCombatEvent_3",
+                    "TaskOnceCrownListenCombatEvent_6",
+                    "TaskOnceCrownListenCombatEvent_7",
+                    "TaskOnceCrownListenCombatEvent_8",
+                    "TaskOnceCrownListenCombatEvent_9",
+                    "TaskOnceCrownDispatchCombatEvent_4"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownListenCombatEvent_2",
+            "Type": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "Fields": {
+                "Event": {
+                    "Source": "Value",
+                    "Value": "AttackCompleted"
+                },
+                "EffectTask": {
+                    "Source": "Value",
+                    "Value": "CrownAfterAttack"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownListenCombatEvent_3",
+            "Type": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "Fields": {
+                "Event": {
+                    "Source": "Value",
+                    "Value": "OwnTurnStarted"
+                },
+                "EffectTask": {
+                    "Source": "Value",
+                    "Value": "CrownExpireBuffs"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownDispatchCombatEvent_4",
+            "Type": "HighLevelWar.TaskOnceCrownDispatchCombatEvent",
+            "Fields": {},
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownListenCombatEvent_5",
+            "Type": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "Fields": {
+                "Event": {
+                    "Source": "Value",
+                    "Value": "AttackStarted"
+                },
+                "EffectTask": {
+                    "Source": "Value",
+                    "Value": "CrownBeforeAttack"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownListenCombatEvent_6",
+            "Type": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "Fields": {
+                "Event": {
+                    "Source": "Value",
+                    "Value": "HealCompleted"
+                },
+                "EffectTask": {
+                    "Source": "Value",
+                    "Value": "CrownAfterHeal"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownListenCombatEvent_7",
+            "Type": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "Fields": {
+                "Event": {
+                    "Source": "Value",
+                    "Value": "UnitSpawned"
+                },
+                "EffectTask": {
+                    "Source": "Value",
+                    "Value": "CrownAfterSpawn"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownListenCombatEvent_8",
+            "Type": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "Fields": {
+                "Event": {
+                    "Source": "Value",
+                    "Value": "OwnTurnEnded"
+                },
+                "EffectTask": {
+                    "Source": "Value",
+                    "Value": "CrownAtOwnTurnEnd"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownListenCombatEvent_9",
+            "Type": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "Fields": {
+                "Event": {
+                    "Source": "Value",
+                    "Value": "MoveCompleted"
+                },
+                "EffectTask": {
+                    "Source": "Value",
+                    "Value": "CrownAfterMove"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "ListenCreating",
+            "Type": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+            "Fields": {
+                "Event": {
+                    "Source": "Value",
+                    "Value": "UnitCreating"
+                },
+                "EffectTask": {
+                    "Source": "Value",
+                    "Value": "CrownOnCreating"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

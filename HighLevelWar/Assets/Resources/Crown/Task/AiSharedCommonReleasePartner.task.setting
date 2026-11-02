@@ -1,0 +1,141 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Release",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "ReleasePartner"
+        },
+        "Cooldown": {
+          "Source": "Context",
+          "Value": "MaxWaitTurns"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "RewriteFlank",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Rewrite"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Attack"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Cautious"
+        },
+        "ChangeStance": {
+          "Source": "Value",
+          "Value": "true"
+        },
+        "Radius": {
+          "Source": "Value",
+          "Value": "2"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "RewriteFlankCondition0"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "RewriteFlankCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Flank"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "RewriteIfFlankNoChange",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "RewriteIfFlank",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "RewriteFlank",
+          "RewriteIfFlankNoChange"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ReleaseSequence",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Release",
+          "RewriteIfFlank"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "ReleaseSequence"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

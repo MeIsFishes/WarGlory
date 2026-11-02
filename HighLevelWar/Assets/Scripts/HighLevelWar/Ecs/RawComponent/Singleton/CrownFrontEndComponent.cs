@@ -1,0 +1,54 @@
+using BbxCommon;
+namespace HighLevelWar
+{
+    public sealed class CrownFrontEndComponent : EcsSingletonRawComponent
+    {
+        public CrownBattleStageStartupData Setup=CrownSetupRules.CreateDefault();
+        public readonly ListenableVariable<int> SetupChanged=new(0);
+        private readonly System.Collections.Generic.Dictionary<long,UnityEngine.Material> dyes=new();
+        public UnityEngine.Material DyeMaterial(string spriteName,int rgb,bool acted=false,CrownDyePass pass=CrownDyePass.Default)
+        {
+            int profile=CrownPlayerColors.SourceProfile(spriteName);
+            bool priest=spriteName.Contains("IMP_PRI") || spriteName.Contains("REP_PRI");
+            long key=((long)profile<<24)|rgb|(acted?1L<<28:0)|(priest?1L<<37:0)|((long)pass<<38);
+            if(dyes.TryGetValue(key,out var result))return result;
+            // Edit Mode previews use the authored bootstrap; Instance would create an unconfigured engine.
+            var engine=UnityEngine.Application.isPlaying?HighLevelWarGameEngine.Instance:
+                UnityEngine.Object.FindObjectOfType<HighLevelWarGameEngine>(true);
+            var template=engine==null?null:engine.UnitColorMaterial;
+            if(template==null)throw new System.InvalidOperationException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0534"));
+            result=new UnityEngine.Material(template){name="CrownDye_"+profile+"_"+rgb.ToString("X6")};
+            result.SetColor("_TeamColor",CrownPlayerColors.Color(rgb));result.SetFloat("_SourceProfile",profile);
+            result.SetFloat("_Desaturation",acted?.75f:0);
+            result.SetFloat("_PriestWhite",priest?1:0);
+            // Reserve the high stencil bit for the last opaque world surface.
+            // A front unit clears it; a village sets it. Ghosts only read it.
+            if(pass!=CrownDyePass.Default)
+            {
+                bool ghost=pass==CrownDyePass.OccludedUnit;
+                result.SetInt("_Stencil",ghost?128:0);
+                result.SetInt("_StencilComp",ghost?3:8);
+                result.SetInt("_StencilOp",ghost?0:1);
+                result.SetInt("_StencilReadMask",128);result.SetInt("_StencilWriteMask",ghost?0:128);
+                result.EnableKeyword("UNITY_UI_ALPHACLIP");result.SetFloat("_UseUIAlphaClip",1);
+                if(ghost)result.SetFloat("_SourceProfile",3);
+            }
+            dyes.Add(key,result);return result;
+        }
+        public string LoadError;
+        public bool Loading;
+        public bool OpenSetup;
+        public int UiInputConsumedFrame=-1;
+        public readonly int[] HotkeyPressedFrame=new int[8],HotkeyHeldFrame=new int[8];
+        public CrownHotkeyBinding Hotkeys {get;private set;}
+        protected override void OnSingletonAllocate()
+        {
+            SetupChanged.SetValue(0);
+            System.Array.Fill(HotkeyPressedFrame,-1);System.Array.Fill(HotkeyHeldFrame,-1);
+            Hotkeys??=new CrownHotkeyBinding(this);Hotkeys.SyncBindings();
+        }
+        public AudioHandle Music;
+        public bool MusicStarted;
+        protected override void OnSingletonCollect(){SetupChanged.MakeInvalid();SetupChanged.SetValue(0);Hotkeys?.Dispose();System.Array.Fill(HotkeyPressedFrame,-1);System.Array.Fill(HotkeyHeldFrame,-1);foreach(var dye in dyes.Values)UnityEngine.Object.Destroy(dye);dyes.Clear();if(Music.IsValid)AudioApi.Stop(Music);AudioApi.StopGroup("CrownEffects");Music=default;MusicStarted=false;Setup=CrownSetupRules.CreateDefault();LoadError=null;Loading=false;OpenSetup=false;UiInputConsumedFrame=-1;}
+    }
+}

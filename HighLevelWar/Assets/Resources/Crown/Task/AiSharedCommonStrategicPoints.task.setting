@@ -1,0 +1,383 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownFrontCandidates_2",
+          "TaskOnceCrownFrontScore_3",
+          "TaskOnceCrownFrontScore_4",
+          "TaskOnceCrownFrontScore_5",
+          "TaskOnceCrownFrontScore_6",
+          "TaskOnceCrownFrontScore_7",
+          "TaskOnceCrownFrontScore_8",
+          "TaskOnceCrownFrontScore_9",
+          "TaskOnceCrownFrontScore_10",
+          "TaskOnceCrownFrontScore_11",
+          "TaskOnceCrownFrontScore_12",
+          "TaskNodeSelector_13",
+          "TaskOnceCrownSelectFronts_17"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFrontCandidates_2",
+      "Type": "HighLevelWar.TaskOnceCrownFrontCandidates",
+      "Fields": {
+        "EnemyPadding": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "SupportPadding": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "AdvancePercent": {
+          "Source": "Value",
+          "Value": 60
+        },
+        "IncludeFriendly": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFrontScore_3",
+      "Type": "HighLevelWar.TaskOnceCrownFrontScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "Food"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": 3
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFrontScore_4",
+      "Type": "HighLevelWar.TaskOnceCrownFrontScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "Gold"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": 4
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFrontScore_5",
+      "Type": "HighLevelWar.TaskOnceCrownFrontScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "Headquarters"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": 30
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFrontScore_6",
+      "Type": "HighLevelWar.TaskOnceCrownFrontScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "Distance"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": -3
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFrontScore_7",
+      "Type": "HighLevelWar.TaskOnceCrownFrontScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "EnemyPower"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": -0.5
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFrontScore_8",
+      "Type": "HighLevelWar.TaskOnceCrownFrontScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "FriendlyPower"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": 0.2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFrontScore_9",
+      "Type": "HighLevelWar.TaskOnceCrownFrontScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "Defense"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": 8
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFrontScore_10",
+      "Type": "HighLevelWar.TaskOnceCrownFrontScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "NarrowPassage"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": 12
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFrontScore_11",
+      "Type": "HighLevelWar.TaskOnceCrownFrontScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "Unknown"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": -15
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFrontScore_12",
+      "Type": "HighLevelWar.TaskOnceCrownFrontScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "Contested"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": 20
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_13",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownFrontScore_15",
+          "TaskNodeSequence_16"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_14",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Posture"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownFrontScore_15",
+      "Type": "HighLevelWar.TaskOnceCrownFrontScore",
+      "Fields": {
+        "Metric": {
+          "Source": "Value",
+          "Value": "Headquarters"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": 100
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_14"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_16",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {
+        "Tasks": {
+          "Source": "Value",
+          "Value": ""
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSelectFronts_17",
+      "Type": "HighLevelWar.TaskOnceCrownSelectFronts",
+      "Fields": {
+        "Count": {
+          "Source": "Blackboard",
+          "Value": "Personality.ActiveObjectives"
+        },
+        "Separation": {
+          "Source": "Value",
+          "Value": 3
+        },
+        "OverlapPenalty": {
+          "Source": "Value",
+          "Value": 60
+        },
+        "KeepAllCandidates": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

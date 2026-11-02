@@ -1,0 +1,26 @@
+{
+ "file_count": 2829,
+ "bytes": 994876349,
+ "top_level_counts": {
+  "2026-10-24-goblin-art-prompts.json": 1,
+  "2026-10-24-goblin-document-audit.json": 1,
+  "2026-10-24-goblin-document-audit.py": 1,
+  "2026-10-24-goblin-faction-Checklist.md": 1,
+  "2026-10-24-goblin-prototype-builder.py": 1,
+  "2026-10-24-Karl-Windmill-Body3D-Resume2-Checklist.md": 1,
+  "2026-10-24-Karl-Windmill-Body3D-Resume2-Report.md": 1,
+  "KarlWindmill20261024": 2822
+ },
+ "path_list_sha256": "e232c63e04bce3e4934b408633751d80487ee33cd8518c511960b2f70d127cce",
+ "remaining_outside_active": [],
+ "missing_active_paths": [],
+ "additional_temp_files_deleted": 0,
+ "own_audit_files_archived": 2,
+ "lossless_interim_archive": {
+  "original": "remaining-before-cleanup.json",
+  "archive": "remaining-before-cleanup.json.gz",
+  "original_bytes": 11237195,
+  "compressed_bytes": 1169040,
+  "original_sha256": "13115f049ee1aa01676957dfdc974f3ad71fabdcf0f4dc52933dc4b2ed4d1ed1"
+ }
+}

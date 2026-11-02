@@ -1,0 +1,226 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using BbxCommon;
+using BbxCommon.Ui;
+using Cysharp.Threading.Tasks;
+using UnityEditor;
+using UnityEngine;
+
+namespace HighLevelWar.Editor
+{
+    /// <summary>Production catalog validation through the same resource and Task APIs as battle startup.</summary>
+    public static class CrownUnitModelAssets
+    {
+        public static string IdleVerificationStatus {get;private set;}="idle";
+        public static string StartIdlePlaybackVerification()
+        {
+            if(EditorApplication.isPlaying || IdleVerificationStatus=="running")throw new InvalidOperationException("Idle Edit Mode required");
+            IdleVerificationStatus="running";
+            VerifyIdlePlaybackAsync().Forget(error=>
+            {
+                IdleVerificationStatus="FAILED: "+error;
+                File.WriteAllText("AutoDoc/Temp/2026-10-31-UnitIdleMovement-Evidence/controller-verification.txt",IdleVerificationStatus);
+            });
+            return IdleVerificationStatus;
+        }
+        private static async UniTask VerifyIdlePlaybackAsync()
+        {
+            ResourceApi.Initialize();using var data=new CrownVerificationDataScope();using var resources=new FrameAnimationResourceScope();
+            using var preload=UiApi.EditorOperation.BeginPreloadedViewValidationScope();
+            var checks=new List<string>();
+            void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks.Add("PASS "+label);}
+            var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            var scene=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Additive);
+            CrownUnitController controller=null;
+            try
+            {
+                UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
+                var canvas=new GameObject("Idle verification canvas",typeof(RectTransform),typeof(Canvas));canvas.GetComponent<Canvas>().renderMode=RenderMode.WorldSpace;
+                var source=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownUnit.prefab").GetComponent<CrownUnitView>();
+                controller=(CrownUnitController)UiApi.OpenUiController(source,UiApi.GetUiControllerTypeId(source),canvas.transform,true);controller.Show();
+                var view=controller.GetComponentInChildren<CrownUnitView>(true);
+                foreach(string unitId in new[]{"Shared_Falcon","Republic_PegasusKnight","Empire_WyvernKnight","Goblin_Bat","Empire_Spearman"})
+                {
+                    var unit=new CrownUnitState{Id=42,UnitId=unitId,Hp=10};
+                    var model=CrownBoardRules.UnitData(unit).VisualId;
+                    var idle=CrownAnimationRules.Select("Idle",model);var move=CrownAnimationRules.Select("Move",model,moving:true);
+                    await resources.PrepareAsync(idle);await resources.PrepareAsync(move);
+                    var runtime=resources.Get(idle);var movement=resources.Get(move);
+                    Check(runtime.FrameCount==2 && movement.FrameCount==move.Sequence.Frames.Length,unitId+" prepares all authored frames through resource leases");
+                    controller.Bind();controller.Paint(runtime.SpriteAt(0),0);controller.UnitStatus(unit,false);await controller.PrepareIdleAnimationAsync();
+                    controller.Breathe(0,false,unit);controller.Breathe(1.9f,false,unit);
+                    Check(view.Unit.sprite==runtime.SpriteAt(0),unitId+" idle does not use the former fast wing interval");
+                    controller.Breathe(1.11f,false,unit);
+                    Check(view.Unit.sprite==runtime.SpriteAt(1),unitId+" idle switches within the common configured range");
+                    var interval=idle.IdleFrameInterval;
+                    try
+                    {
+                        idle.IdleFrameInterval=new Vector2(.1f,.1f);
+                        controller.Breathe(0,true,unit);controller.Breathe(0,false,unit);controller.Breathe(.101f,false,unit);
+                        Check(view.Unit.sprite==runtime.SpriteAt(1),unitId+" controller reads a custom fixed idle interval");
+                        controller.Breathe(0,false,unit);
+                        Check(view.Unit.sprite==runtime.SpriteAt(1),unitId+" zero presentation delta keeps the current frame");
+                        controller.Breathe(1,true,unit);
+                        Check(view.Unit.sprite==runtime.SpriteAt(1),unitId+" a covering action suppresses idle updates");
+                    }
+                    finally{idle.IdleFrameInterval=interval;}
+                    for(int frame=0;frame<movement.FrameCount;frame++)
+                    {
+                        Check(movement.SpriteAt(frame)!=null,unitId+" prepared movement sprite exists "+frame);
+                        controller.Pose(movement.SpriteAt(frame),movement.Sequence.Frames[frame],false);
+                        Check(view.Unit.sprite==movement.SpriteAt(frame),unitId+" production controller draws movement frame "+frame);
+                    }
+                }
+                var battle=ObjectPool<CrownBattleComponent>.Alloc();
+                try
+                {
+                    var map=new CrownMapDefinition{Id="movement-resource-wait",Width=12,Height=12};
+                    battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                        Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
+                        Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                    CrownEconomyRules.AddUnit(battle.State,"Empire_Spearman",1,new CrownCell(10,10),false);
+                    var owner=CrownEconomyRules.AddUnit(battle.State,"Republic_Will",0,new CrownCell(2,2),false);
+                    var clip=CrownAnimationRules.Movement(owner);
+                    ResourceApi.RetireAnimation(clip.ResourceKey);ResourceApi.RegisterAnimationDefinition(clip);
+                    var path=new List<CrownCell>{new CrownCell(3,2),new CrownCell(4,2)};
+                    Check(CrownMovementRules.TryStart(battle,new CrownAction{Kind=CrownActionKind.Wait,Unit=owner.Id,Player=0,
+                        Revision=battle.State.Revision,Destination=path[path.Count-1],Path=path}),"resource-wait movement starts through ordinary rules");
+                    battle.Animations.ResourcesEnabled=true;
+                    CrownMovementRules.Tick(battle,.61f);var move=battle.Movements.Single();
+                    Check(move.Time==0 && move.AnimationResources!=null,"cold resource request does not advance movement time");
+                    await move.AnimationResources.PrepareAsync(clip);
+                    CrownMovementRules.Tick(battle,.61f);
+                    Check(Mathf.Abs(move.Time-.61f)<.00001f && CrownAnimationRules.MovementFrameAt(clip,move.Time)==1,
+                        "prepared movement resumes from held phase on the same sampler");
+                    var lease=move.AnimationResources;CrownMovementRules.Tick(battle,1);
+                    Check(battle.Movements.Count==0 && move.AnimationResources==null && lease.Count==0,
+                        "arrival releases the prepared movement lease");
+                }
+                finally{battle.CollectToPool();}
+            }
+            finally
+            {
+                if(controller!=null){controller.Close();controller.Destroy();}
+                if(original.IsValid() && original.isLoaded)UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);
+                if(scene.IsValid() && scene.isLoaded)UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
+            }
+            IdleVerificationStatus=checks.Count+" controller playback checks passed\n"+string.Join("\n",checks);
+            File.WriteAllText("AutoDoc/Temp/2026-10-31-UnitIdleMovement-Evidence/controller-verification.txt",IdleVerificationStatus);
+        }
+
+        public static string VerifyAnimationPlayback()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode only");
+            ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
+            var checks=new List<string>();
+            void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks.Add("PASS "+label);}
+            CrownUnitModelRules.ValidateCatalog();
+            foreach(var clip in DataApi.GetEnumerator<CrownAnimationData>())clip.Validate();
+            Check(true,"all animation assets and model routes validate");
+            int flying=0,models=0;var movementVisuals=new HashSet<string>();
+            foreach(var model in DataApi.GetEnumerator<CrownUnitModelCsvData>())
+            {
+                models++;
+                var unit=DataApi.GetData<CrownUnitCsvData>(model.UnitId);
+                var idle=CrownAnimationRules.Select("Idle",model.Id);
+                var move=CrownAnimationRules.Select("Move",model.Id,moving:true);
+                movementVisuals.Add(move.VisualId);
+                Check(move.Kind==CrownAnimationKind.Move && move.Frames.Length==2 &&
+                    move.Frames[0].SpriteKey!=move.Frames[1].SpriteKey && move.Sequence.DefaultFrameSeconds==.6f &&
+                    move.Frames.All(f=>f.Seconds==.6f),model.Id+" uses the sole fixed movement pair");
+                var samples=new[]{0f,.5999f,.6f,.6001f,1.1999f,1.2f,1.2001f,6.01f};
+                Check(samples.Select(t=>CrownAnimationRules.MovementFrameAt(move,t)).SequenceEqual(new[]{0,0,1,1,1,2,2,10}),
+                    model.Id+" crosses fixed frame and loop boundaries with an absolute event cursor");
+                Check(CrownAnimationRules.MovementFrameAt(move,.4f+.24f)==CrownAnimationRules.MovementFrameAt(move,.64f),
+                    model.Id+" per-cell accumulated seconds match the continuous movement clock");
+                if((unit.Tags&ECrownUnitTag.Flying)!=0)
+                {
+                    flying++;
+                    Check(idle.IdleFrameInterval==new Vector2(2,3),model.Id+" uses the common idle hold range");
+                    for(int i=0;i<2;i++)Check(move.Frames[i].SpriteKey==idle.Frames[i].SpriteKey &&
+                        move.Frames[i].Scale==idle.Frames[i].Scale && move.Frames[i].Offset==idle.Frames[i].Offset &&
+                        move.Frames[i].GroundMotion==idle.Frames[i].GroundMotion && move.Frames[i].SourceUv==idle.Frames[i].SourceUv,
+                        model.Id+" preserves wing frame registration "+i);
+                }
+            }
+            Check(flying==4,"all current flying model rows covered");
+            Check(models==79 && movementVisuals.Count==75,"all 79 model rows and 75 distinct movement visuals covered");
+            var cueClip=CrownAnimationRules.Select("Move","Empire_Spearman",moving:true);
+            int beforeCue=CrownAnimationRules.MovementFrameAt(cueClip,.5999f),atCue=CrownAnimationRules.MovementFrameAt(cueClip,.6f);
+            Check(CrownAnimationEvents.Crossed(0,-1,0,2,true) && !CrownAnimationEvents.Crossed(1,0,beforeCue,2,true) &&
+                CrownAnimationEvents.Crossed(1,beforeCue,atCue,2,true) && !CrownAnimationEvents.Crossed(1,atCue,atCue,2,true) &&
+                CrownAnimationEvents.Crossed(0,atCue,CrownAnimationRules.MovementFrameAt(cueClip,1.2f),2,true),
+                "movement cues follow the timed frame boundary once, hold during pauses, and repeat at the loop");
+            var alias=DataApi.GetData<CrownUnitModelCsvData>("Empire_Spearman");string moveGroup=alias.MoveGroup;
+            try
+            {
+                alias.MoveGroup=alias.IdleGroup;bool rejected=false;
+                try{CrownUnitModelRules.ValidateCatalog();}catch(InvalidOperationException){rejected=true;}
+                Check(rejected,"movement group cannot alias idle animations");
+            }
+            finally{alias.MoveGroup=moveGroup;}
+            var invalid=UnityEngine.Object.Instantiate(DataApi.GetData<CrownAnimationData>("Empire_Spearman_Movement"));
+            try
+            {
+                string original=JsonUtility.ToJson(invalid.Sequence);
+                for(int variant=0;variant<5;variant++)
+                {
+                    invalid.Sequence=JsonUtility.FromJson<FrameAnimationSequence>(original);
+                    if(variant==0)invalid.Sequence.Frames=new[]{invalid.Sequence.Frames[0]};
+                    if(variant==1)invalid.Sequence.Frames[1].SpriteKey=invalid.Sequence.Frames[0].SpriteKey;
+                    if(variant==2)invalid.Sequence.Frames[0].Seconds=.25f;
+                    if(variant==3)invalid.Sequence.DefaultFrameSeconds=.25f;
+                    if(variant==4)invalid.Sequence.Frames=new[]{invalid.Sequence.Frames[0],invalid.Sequence.Frames[1],invalid.Sequence.Frames[0]};
+                    bool rejected=false,preparedRejected=false;
+                    try{invalid.Validate();}catch(ArgumentException){rejected=true;}
+                    try{invalid.ValidatePreparedSequence(invalid.Sequence);}catch(ArgumentException){preparedRejected=true;}
+                    Check(rejected && preparedRejected,"author and prepared movement reject illegal configuration "+variant);
+                }
+            }
+            finally{UnityEngine.Object.DestroyImmediate(invalid);}
+            var fixture=UnityEngine.Object.Instantiate(DataApi.GetData<CrownAnimationData>("Shared_Falcon_Idle"));
+            try
+            {
+                fixture.IdleFrameInterval=new Vector2(.4f,.4f);fixture.Validate();
+                Check(true,"fixed authored idle interval is valid");
+                foreach(var range in new[]{new Vector2(0,1),new Vector2(2,1),new Vector2(1,float.NaN),new Vector2(1,float.PositiveInfinity)})
+                {
+                    fixture.IdleFrameInterval=range;bool rejected=false;
+                    try{fixture.Validate();}catch(ArgumentException){rejected=true;}
+                    Check(rejected,"invalid idle range is rejected: "+range);
+                }
+            }
+            finally{UnityEngine.Object.DestroyImmediate(fixture);}
+            string result=checks.Count+" model animation checks passed\n"+string.Join("\n",checks);
+            File.WriteAllText("AutoDoc/Temp/2026-10-31-UnitIdleMovement-Evidence/config-verification.txt",result);
+            return result;
+        }
+
+        public static string Validate()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode only");
+            ResourceApi.Initialize();
+            using var scope=new CrownVerificationDataScope();
+            CrownUnitModelRules.ValidateCatalog();
+            var rows=new List<string>();
+            foreach(var unit in DataApi.GetEnumerator<CrownUnitCsvData>())
+                rows.Add(unit.Id+" -> "+CrownUnitModelRules.Select(unit.Id).Id);
+            for(int level=1;level<=5;level++)
+            {
+                var hero=new CrownUnitState{UnitId="Republic_Elliott",HeroLevel=level};
+                var model=CrownUnitModelRules.Select(hero.UnitId,null,hero);
+                if(model.VisualId!="Republic_Elliott_Level"+level)throw new InvalidOperationException("Wrong Elliott level model");
+                rows.Add("Elliott level "+level+" -> "+model.Id);
+            }
+            var army=new CrownArmyState();army.Progression.CompletedTechnologies.Add("republic-tower-shield");
+            if(CrownUnitModelRules.Select("Republic_CrossbowMilitia",army).VisualId!="Republic_CrossbowMilitia_TowerShield")
+                throw new InvalidOperationException("Tower shield model condition failed");
+            rows.Add("Tower shield -> Republic_CrossbowMilitia_TowerShield");
+            string result=string.Join("\n",rows);
+            File.WriteAllText("AutoDoc/Temp/will-model-development-validation.txt",result);
+            return result;
+        }
+    }
+}

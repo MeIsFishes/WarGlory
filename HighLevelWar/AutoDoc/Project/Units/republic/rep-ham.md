@@ -1,0 +1,73 @@
+# 战锤兵
+
+## 1. 基本信息与一句话描述
+
+配置ID：`Republic_WarhammerInfantry`。阵营：共和国。
+
+一句话描述：共和国为精锐步兵配备重甲与战锤，攻击无视目标一半护甲。破甲锤科技使其对装甲单位及持盾单位具有优势。
+
+名称键：`CROWN_UNIT_REP_HAM_DISPLAYNAME`；描述键：`CROWN_UNIT_REP_HAM_DESCRIPTION`。
+
+## 2. 单位定位
+
+重甲破甲近战，攻击构建入口具有穿甲效果；破甲锤科技额外赋予对装甲和持盾目标的优势。
+
+## 3. 外观与武装
+
+露面钢盔、蓝白重甲与双手战锤。全套姿态沿民兵的深色轮廓与简洁明暗块，钢铁采用哑光灰色和少量柔和亮面，金属边饰克制，不以写实划痕或强白高光抢夺注意。战锤保留两块错位方形锤头、背侧尖刺及金属柄尾；锤柄为同一直轴，双手拇指与四指对握，让木柄穿过虎口，不能贴在拳背或悬在掌边。
+
+### 模型选择
+
+| 模型ID | VisualId / 移动外观 | 条件 / 优先级 | 预览资源 |
+| --- | --- | --- | --- |
+| `Republic_WarhammerInfantry` | `Republic_WarhammerInfantry` | 默认；Priority=0 | [Crown_REP_HAM_Preview](../../../../Assets/Resources/Crown/Art/Units/Previews/Crown_REP_HAM_Preview.png) |
+
+## 4. 攻击与特殊行为
+
+| 攻击 | 用途 | 请求动作组 | 限制与差异 |
+| --- | --- | --- | --- |
+| 主攻击 `Republic_WarhammerInfantry_PrimaryAttack` | 近战 / 物理 | `Primary` | 穿甲攻击，由现有构建入口计算目标护甲折减； |
+
+## 5. 天生技能
+
+无。当前配置未声明此类技能。
+
+## 6. 可获得技能
+
+| 技能 | 类型 | 当前效果 | 来源与触发 |
+| --- | --- | --- | --- |
+| 破甲锤 `technology-republic-armor-shred` | 被动 | 战锤兵攻击装甲单位或持盾单位时获得优势。 | 科技「破甲锤」`republic-armor-shred`研究完成，单位满足筛选条件；获得后自动挂载，不可点击选中 |
+
+此处列出授予独立技能ID的已实现途径；直接属性科技、英雄升级附加参数和武器自带的装填限制不另虚构为技能。科技来源还受拥有者阵营与研究合法性约束。
+
+## 7. 动画清单
+
+| 用途 | 正式动画ID | 条件与播放 |
+| --- | --- | --- |
+| 重受击与致死 | `Republic_WarhammerInfantry_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用并渐隐 |
+| 轻受击 | `Republic_WarhammerInfantry_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
+| 双待机 | `Republic_WarhammerInfantry_Idle` | `CrownAnimationNotMoving`；两张自然站姿按停留间隔交替 |
+| 移动 | `Republic_WarhammerInfantry_Movement` | `CrownAnimationMoving`；两张独立低迈步姿态按表现时间循环 |
+| 下劈候选 | `Republic_WarhammerInfantry_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单姿态；在同一Primary组内按合法条件选取 |
+| 上挑候选 | `Republic_WarhammerInfantry_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态；在同一Primary组内按合法条件选取 |
+
+详见[动画剧本](#8-动画剧本)。
+
+## 8. 动画剧本
+
+- 待机：两张持锤站姿交替，一张屈膝待战，另一张稍站直；保持同一体型、衣甲和哑光材质，双手持续虎口包握直柄。
+- 移动：近远腿和膝胫甲真实交换前后与承重，短步贴地、不高抬脚或抬膝，双手与战锤稳定；移动按每0.6秒的双帧保持稳定步态。
+- 攻击：上挑结束于右上，细风痕沿身体右侧向上收束到锤头；下劈结束于右下，风痕由右上沿右侧向下收束到锤头，不从左上斜穿身体。两手虎口包握，后手外保留完整柄尾，锤头、直柄及风痕不遮住握点。命中、双方位移、图层、声音和攻击虚影沿原近战表现配置，结束恢复当前站立。
+- 受击与结束：轻重受击以不同后仰和屈膝表达受创，双手不松脱；致死复用重受击并渐隐，受击声音、虚影及回收沿原表现配置。
+
+## 9. 配置与资源索引
+
+| 内容 | 来源 |
+| --- | --- |
+| 单位、攻击、模型 | [CrownUnitCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownUnitCsvData.csv)；[CrownAttackCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownAttackCsvData.csv)；[CrownUnitModelCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownUnitModelCsvData.csv) |
+| 本地化 | [Loc_zh_CN.csv](../../../../Assets/Resources/Crown/Localization/Loc_zh_CN.csv)；[Loc_en_US.csv](../../../../Assets/Resources/Crown/Localization/Loc_en_US.csv) |
+| 技能及科技授予 | [CrownSkillCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownSkillCsvData.csv)；[CrownTechnologyCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv) |
+| 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
+| 初始头像 | [Crown_REP_HAM](../../../../Assets/Resources/Crown/Art/Units/Crown_REP_HAM.png) |
+
+完整原图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/HammerPolish/`与`Republic_WarhammerInfantry/`，运行帧为对应`Assets/Resources/`路径；`Movement/`保存独立双移动帧。动画参数仍由正式.asset维护，Frame.Scale与模型MapSize/MapOffset保留，原图按身体地标和原支撑脚底登记。完整重绘与风痕提示词保存在`ArtSources/Animations/FrameBakeSources/two-frame-movement-2026-11-01/hammer-all-redraw-idle-a-prompt.txt`、`hammer-all-redraw-prompts.json`、`hammer-attack-body-prompts.json`和`hammer-down-right-wind-prompt.txt`。

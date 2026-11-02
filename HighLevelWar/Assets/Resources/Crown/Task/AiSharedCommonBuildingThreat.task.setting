@@ -1,0 +1,218 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Evaluate"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Evaluate",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Observe",
+          "Threat"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Observe",
+      "Type": "HighLevelWar.TaskOnceCrownThreatAnalysis",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Observe"
+        },
+        "Turns": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "EnemyReachBonus": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "FriendlyReachBonus": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Threat",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Invaded",
+          "Imminent",
+          "NoThreat"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Invaded",
+      "Type": "HighLevelWar.TaskOnceCrownThreatAnalysis",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Mark"
+        },
+        "Priority": {
+          "Source": "Value",
+          "Value": 100
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "HasInvader"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "HasInvader",
+      "Type": "HighLevelWar.TaskConditionCrownThreat",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "Invaded"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Imminent",
+      "Type": "HighLevelWar.TaskOnceCrownThreatAnalysis",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Mark"
+        },
+        "Priority": {
+          "Source": "Value",
+          "Value": 50
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "CloseArrival",
+          "HostilePresent",
+          "Outnumbered"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CloseArrival",
+      "Type": "HighLevelWar.TaskConditionCrownThreat",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ArrivalWithin"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "HostilePresent",
+      "Type": "HighLevelWar.TaskConditionCrownThreat",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HostilePowerAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Outnumbered",
+      "Type": "HighLevelWar.TaskConditionCrownThreat",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HostileToFriendlyRatioAbove"
+        },
+        "RatioPercent": {
+          "Source": "Value",
+          "Value": 125
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NoThreat",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

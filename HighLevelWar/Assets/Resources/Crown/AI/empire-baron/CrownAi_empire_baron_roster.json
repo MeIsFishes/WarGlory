@@ -1,0 +1,49 @@
+{
+  "RoleId": "empire-baron",
+  "Positions": {
+    "前排": "Tank",
+    "后排": "Ranged"
+  },
+  "Units": [
+    {
+      "UnitId": "Empire_PeasantLevy",
+      "RecruitScoreTask": "AiBaronRecruitScore",
+      "RecruitBias": 35.0,
+      "GoldBonus": 0.0,
+      "Positions": [
+        "前排"
+      ]
+    },
+    {
+      "UnitId": "Empire_Archer",
+      "RecruitScoreTask": "AiBaronRecruitScore",
+      "RecruitBias": 20.0,
+      "GoldBonus": 0.0,
+      "Positions": [
+        "后排"
+      ]
+    },
+    {
+      "UnitId": "Empire_ScoutCavalry",
+      "RecruitScoreTask": "AiBaronRecruitScore",
+      "RecruitBias": 25.0,
+      "GoldBonus": 0.0,
+      "MaxRecruitTier": 2,
+      "Positions": [
+        "前排"
+      ]
+    },
+    {
+      "UnitId": "Empire_Knight",
+      "RecruitScoreTask": "AiBaronRecruitScore",
+      "RecruitBias": 15.0,
+      "GoldBonus": 85.0,
+      "Positions": [
+        "前排"
+      ]
+    }
+  ],
+  "ContinueProbability": 0.7,
+  "PopulationWarningRatio": 0.9,
+  "Temperature": 18.0
+}

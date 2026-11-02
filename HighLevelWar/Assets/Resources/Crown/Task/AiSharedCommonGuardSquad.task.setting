@@ -1,0 +1,138 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownAi",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskNodeSequence_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_1",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskNodeSelector_5",
+                    "TaskOnceCrownSquadOrder_4"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceRunImmediate_2",
+            "Type": "BbxCommon.TaskOnceRunImmediate",
+            "Fields": {
+                "TaskKey": {
+                    "Source": "Value",
+                    "Value": "AiSharedCommonSquadFrontScores"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownSquadFront_3",
+            "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+            "Fields": {
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "Select"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownSquadOrder_4",
+            "Type": "HighLevelWar.TaskOnceCrownSquadOrder",
+            "Fields": {
+                "Order": {
+                    "Source": "Value",
+                    "Value": "Guard"
+                },
+                "Point": {
+                    "Source": "Value",
+                    "Value": "Home"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSelector_5",
+            "Type": "BbxCommon.TaskNodeSelector",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceCrownSquadFront_6",
+                    "TaskNodeSequence_7"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownSquadFront_6",
+            "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+            "Fields": {
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "UseAssignment"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_7",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceRunImmediate_2",
+                    "TaskOnceCrownSquadFront_3"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

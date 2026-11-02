@@ -1,0 +1,21 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAttributeSourceSet",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": { "Tasks": ["Replace"] },
+      "Conditions": { "Enter": [], "During": [], "Exit": [] }
+    },
+    {
+      "Name": "Replace",
+      "Type": "HighLevelWar.TaskOnceCrownAttributeSourceSet",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": { "Enter": [], "During": [], "Exit": [] }
+    }
+  ]
+}

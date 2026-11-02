@@ -1,0 +1,189 @@
+{
+  "LayoutId": "village-spawn",
+  "Placeholder": false,
+  "RoadWidth": 0.24,
+  "RoadNodes": [
+    {
+      "NodeId": "n0",
+      "Position": {
+        "x": 0.5432413,
+        "y": 0.7702586
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "n1",
+      "Position": {
+        "x": 0.5,
+        "y": 0.9972759
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "n2",
+      "Position": {
+        "x": 0.5,
+        "y": 1.45131
+      },
+      "ConnectExternal": true
+    },
+    {
+      "NodeId": "n3",
+      "Position": {
+        "x": 0.154069,
+        "y": 1.127
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "n4",
+      "Position": {
+        "x": 0.8026896,
+        "y": 1.148621
+      },
+      "ConnectExternal": false
+    }
+  ],
+  "RoadLinks": [
+    {
+      "Id": "village-spawn:e0",
+      "FromNodeId": "n0",
+      "ToNodeId": "n1"
+    },
+    {
+      "Id": "village-spawn:e1",
+      "FromNodeId": "n1",
+      "ToNodeId": "n2"
+    },
+    {
+      "Id": "village-spawn:e2",
+      "FromNodeId": "n1",
+      "ToNodeId": "n3"
+    },
+    {
+      "Id": "village-spawn:e3",
+      "FromNodeId": "n1",
+      "ToNodeId": "n4"
+    }
+  ],
+  "RoadPaths": [
+    {
+      "Id": "courtyard",
+      "Start": {
+        "x": 0.48,
+        "y": 0.47
+      },
+      "Width": 0.46,
+      "Commands": [
+        {
+          "Kind": "C",
+          "Control1": {
+            "x": 0.35,
+            "y": 0.75
+          },
+          "Control2": {
+            "x": 0.64,
+            "y": 1.02
+          },
+          "To": {
+            "x": 0.5,
+            "y": 1.44
+          }
+        }
+      ]
+    },
+    {
+      "Id": "well-path",
+      "Start": {
+        "x": 0.48,
+        "y": 0.97
+      },
+      "Width": 0.24,
+      "Commands": [
+        {
+          "Kind": "L",
+          "To": {
+            "x": -0.04,
+            "y": 1.05
+          }
+        }
+      ]
+    }
+  ],
+  "Version": 2,
+  "Models": [
+    {
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Whole_Spawn_Empire",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 1,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Whole_Spawn_Republic",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 2,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Whole_Spawn_Goblin",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    }
+  ],
+  "SharedGrassEdges": true,
+  "UnoccupiedModels": [
+    {
+      "TemplateId": "*",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 2.16,
+        "y": 2.16
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  ]
+}

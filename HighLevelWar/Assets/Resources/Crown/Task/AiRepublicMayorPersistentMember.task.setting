@@ -1,0 +1,158 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Choose"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Choose",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Assemble",
+          "Advance"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Assemble",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Rally",
+          "ApplyRally"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "StillAssembling"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StillAssembling",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "SquadActive"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Rally",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "SquadRally"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Cautious"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ApplyRally",
+      "Type": "HighLevelWar.TaskOnceCrownAssignStrategy",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Advance",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Objective",
+          "ApplyObjective"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Objective",
+      "Type": "HighLevelWar.TaskOnceCrownFindStrategyTarget",
+      "Fields": {
+        "Branch": {
+          "Source": "Value",
+          "Value": "SquadAdvance"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Aggressive"
+        },
+        "RouteWaypointSpacing": {
+          "Source": "Value",
+          "Value": 3
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ApplyObjective",
+      "Type": "HighLevelWar.TaskOnceCrownAssignStrategy",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

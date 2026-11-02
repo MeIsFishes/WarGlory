@@ -1,0 +1,13 @@
+# TaskOnceCrownUnitAction
+
+## 1. 节点声明
+
+TaskOnceCrownUnitAction；HighLevelWar.TaskOnceCrownUnitAction。
+
+## 2. 节点功能
+
+Plan 先按通用技能配置检查可生效的即时技能；有合法技能时输出 Skill 请求，不执行效果。其余逐攻击/治疗目标与行军意图运行评分图并抽选，再对合法落点评分。目标无可用站位时移除后重选；选定行军落点后仍比较可用攻击/治疗与等待。批次成员依据独立路点获得 B* 后续代价名次，集结到位时可获得当前位置软奖励；无反击及优势交换攻击获得配置机会因素。最终候选保存通过正式校验的 B* 行动路径，评分不能绕过移动、装填或攻击资格。无有效己方未行动单位时失败。
+
+## 3. 字段列表
+
+- Policy，ECrownUnitActionPolicy；不可空，默认All；正式共享入口配置Plan。All/MoveOnly/HoldPosition/Engage仅筛选Context已有候选，分别为全部、移动等待、原地行动和有效攻击；这些枚举不负责生成候选。筛选先比较任务优先级，再比较加入稳定轻量扰动的分数；Engage排除撤退与避战编成。当前共享入口不以这些旧选择模式作为Plan失败兜底。

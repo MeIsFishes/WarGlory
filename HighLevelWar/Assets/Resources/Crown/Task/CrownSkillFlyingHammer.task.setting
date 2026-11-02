@@ -1,0 +1,73 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Sequence"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Sequence",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Listen",
+          "Attack"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Listen",
+      "Type": "HighLevelWar.TaskOnceCrownListenCombatEvent",
+      "Fields": {
+        "Event": {
+          "Source": "Value",
+          "Value": "DeathsSettled"
+        },
+        "EffectTask": {
+          "Source": "Value",
+          "Value": "CrownWillKillSp"
+        },
+        "EffectBlackboard": {
+          "Source": "Blackboard",
+          "Value": "CallbackBlackboard"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Attack",
+      "Type": "HighLevelWar.TaskOnceCrownSkillAttack",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

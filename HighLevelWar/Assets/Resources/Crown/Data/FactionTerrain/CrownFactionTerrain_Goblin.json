@@ -1,0 +1,296 @@
+{
+  "Version": 1,
+  "Faction": "Goblin",
+  "ForestScale": 1.32,
+  "Textures": [
+    {
+      "Terrain": "Road",
+      "SpriteKey": "Crown_Terrain_Faction_Goblin_RoadDark"
+    },
+    {
+      "Terrain": "Plain",
+      "SpriteKey": "Crown_Terrain_Faction_Goblin_Grass"
+    },
+    {
+      "Terrain": "Forest",
+      "SpriteKey": "Crown_Terrain_Faction_Goblin_AppleForestAtlas"
+    }
+  ],
+  "Forest": {
+    "Version": 1,
+    "Trees": [
+      {
+        "Id": "apple-01",
+        "Weight": 1,
+        "MinSize": 0.66,
+        "MaxSize": 0.78,
+        "MinSpacing": 0.4,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "apple-02",
+        "Weight": 1,
+        "MinSize": 0.675,
+        "MaxSize": 0.8,
+        "MinSpacing": 0.4,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "apple-03",
+        "Weight": 1,
+        "MinSize": 0.6900000000000001,
+        "MaxSize": 0.78,
+        "MinSpacing": 0.4,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "apple-04",
+        "Weight": 1,
+        "MinSize": 0.66,
+        "MaxSize": 0.8,
+        "MinSpacing": 0.4,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "apple-05",
+        "Weight": 1,
+        "MinSize": 0.675,
+        "MaxSize": 0.78,
+        "MinSpacing": 0.4,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "apple-06",
+        "Weight": 1,
+        "MinSize": 0.6900000000000001,
+        "MaxSize": 0.8,
+        "MinSpacing": 0.4,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "apple-07",
+        "Weight": 1,
+        "MinSize": 0.66,
+        "MaxSize": 0.78,
+        "MinSpacing": 0.4,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "apple-08",
+        "Weight": 1,
+        "MinSize": 0.675,
+        "MaxSize": 0.8,
+        "MinSpacing": 0.4,
+        "Priority": 0,
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "goblin-shrub-01",
+        "Weight": 0.09,
+        "MinSize": 0.3,
+        "MaxSize": 0.42,
+        "MinSpacing": 0,
+        "Priority": 0,
+        "SpriteKey": "Crown_Terrain_Faction_Goblin_ShrubAtlas",
+        "SourceUv": {
+          "x": 0.0,
+          "y": 0.5,
+          "width": 0.5,
+          "height": 0.5
+        },
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": [],
+        "SpacingRules": [
+          {
+            "OtherId": "*",
+            "Distance": 0
+          },
+          {
+            "OtherId": "goblin-shrub-01",
+            "Distance": 0.65
+          },
+          {
+            "OtherId": "goblin-shrub-02",
+            "Distance": 0.65
+          },
+          {
+            "OtherId": "goblin-shrub-03",
+            "Distance": 0.65
+          },
+          {
+            "OtherId": "goblin-shrub-04",
+            "Distance": 0.65
+          }
+        ]
+      },
+      {
+        "Id": "goblin-shrub-02",
+        "Weight": 0.09,
+        "MinSize": 0.32,
+        "MaxSize": 0.44,
+        "MinSpacing": 0,
+        "Priority": 0,
+        "SpriteKey": "Crown_Terrain_Faction_Goblin_ShrubAtlas",
+        "SourceUv": {
+          "x": 0.5,
+          "y": 0.5,
+          "width": 0.5,
+          "height": 0.5
+        },
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": [],
+        "SpacingRules": [
+          {
+            "OtherId": "*",
+            "Distance": 0
+          },
+          {
+            "OtherId": "goblin-shrub-01",
+            "Distance": 0.65
+          },
+          {
+            "OtherId": "goblin-shrub-02",
+            "Distance": 0.65
+          },
+          {
+            "OtherId": "goblin-shrub-03",
+            "Distance": 0.65
+          },
+          {
+            "OtherId": "goblin-shrub-04",
+            "Distance": 0.65
+          }
+        ]
+      },
+      {
+        "Id": "goblin-shrub-03",
+        "Weight": 0.09,
+        "MinSize": 0.33999999999999997,
+        "MaxSize": 0.45999999999999996,
+        "MinSpacing": 0,
+        "Priority": 0,
+        "SpriteKey": "Crown_Terrain_Faction_Goblin_ShrubAtlas",
+        "SourceUv": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 0.5,
+          "height": 0.5
+        },
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": [],
+        "SpacingRules": [
+          {
+            "OtherId": "*",
+            "Distance": 0
+          },
+          {
+            "OtherId": "goblin-shrub-01",
+            "Distance": 0.65
+          },
+          {
+            "OtherId": "goblin-shrub-02",
+            "Distance": 0.65
+          },
+          {
+            "OtherId": "goblin-shrub-03",
+            "Distance": 0.65
+          },
+          {
+            "OtherId": "goblin-shrub-04",
+            "Distance": 0.65
+          }
+        ]
+      },
+      {
+        "Id": "goblin-shrub-04",
+        "Weight": 0.09,
+        "MinSize": 0.3,
+        "MaxSize": 0.42,
+        "MinSpacing": 0,
+        "Priority": 0,
+        "SpriteKey": "Crown_Terrain_Faction_Goblin_ShrubAtlas",
+        "SourceUv": {
+          "x": 0.5,
+          "y": 0.0,
+          "width": 0.5,
+          "height": 0.5
+        },
+        "AnchorOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "RequiredCells": [],
+        "SpacingRules": [
+          {
+            "OtherId": "*",
+            "Distance": 0
+          },
+          {
+            "OtherId": "goblin-shrub-01",
+            "Distance": 0.65
+          },
+          {
+            "OtherId": "goblin-shrub-02",
+            "Distance": 0.65
+          },
+          {
+            "OtherId": "goblin-shrub-03",
+            "Distance": 0.65
+          },
+          {
+            "OtherId": "goblin-shrub-04",
+            "Distance": 0.65
+          }
+        ]
+      }
+    ]
+  }
+}

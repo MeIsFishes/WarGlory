@@ -1,0 +1,1071 @@
+{
+  "Orders": [
+    {
+      "Order": "Advance",
+      "ScoreTask": "AiSharedCommonAdvanceTacticsScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Config.Temperature": 25.0,
+          "Tactics.Config.Engage": 35.0,
+          "Tactics.Config.Avoid": 30.0,
+          "Tactics.Config.PassiveAvoid": 5.0,
+          "Tactics.Config.PowerWeight": 22.0,
+          "Tactics.Config.Outnumbered": 35.0,
+          "Tactics.Config.Opposite": 110.0,
+          "Tactics.Config.Quiet": 70.0,
+          "Tactics.Config.NearGoal": 20.0,
+          "Tactics.Config.Assembling": 50.0
+        }
+      }
+    },
+    {
+      "Order": "Guard",
+      "ScoreTask": "AiSharedCommonGuardTacticsScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Config.Temperature": 25.0,
+          "Tactics.Config.Engage": 65.0,
+          "Tactics.Config.Avoid": 20.0,
+          "Tactics.Config.PassiveAvoid": -20.0,
+          "Tactics.Config.PowerWeight": 22.0,
+          "Tactics.Config.Outnumbered": 35.0,
+          "Tactics.Config.Opposite": 110.0,
+          "Tactics.Config.Quiet": 70.0,
+          "Tactics.Config.NearGoal": 20.0,
+          "Tactics.Config.Assembling": 50.0
+        }
+      }
+    },
+    {
+      "Order": "Screen",
+      "ScoreTask": "AiSharedCommonScreenTacticsScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Config.Temperature": 25.0,
+          "Tactics.Config.Engage": 25.0,
+          "Tactics.Config.Avoid": 65.0,
+          "Tactics.Config.PassiveAvoid": 0.0,
+          "Tactics.Config.PowerWeight": 22.0,
+          "Tactics.Config.Outnumbered": 35.0,
+          "Tactics.Config.Opposite": 110.0,
+          "Tactics.Config.Quiet": 70.0,
+          "Tactics.Config.NearGoal": 20.0,
+          "Tactics.Config.Assembling": 50.0
+        }
+      }
+    },
+    {
+      "Order": "Retreat",
+      "ScoreTask": "AiSharedCommonRetreatTacticsScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Config.Temperature": 25.0,
+          "Tactics.Config.Engage": -100.0,
+          "Tactics.Config.Avoid": 5.0,
+          "Tactics.Config.PassiveAvoid": 100.0,
+          "Tactics.Config.PowerWeight": 22.0,
+          "Tactics.Config.Outnumbered": 35.0,
+          "Tactics.Config.Opposite": 110.0,
+          "Tactics.Config.Quiet": 70.0,
+          "Tactics.Config.NearGoal": 20.0,
+          "Tactics.Config.Assembling": 50.0
+        }
+      }
+    },
+    {
+      "Order": "Medical",
+      "ScoreTask": "AiSharedCommonMedicalTacticsScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Config.Temperature": 25.0,
+          "Tactics.Config.Engage": -100.0,
+          "Tactics.Config.Avoid": 15.0,
+          "Tactics.Config.PassiveAvoid": 80.0,
+          "Tactics.Config.PowerWeight": 22.0,
+          "Tactics.Config.Outnumbered": 35.0,
+          "Tactics.Config.Opposite": 110.0,
+          "Tactics.Config.Quiet": 70.0,
+          "Tactics.Config.NearGoal": 20.0,
+          "Tactics.Config.Assembling": 50.0
+        }
+      }
+    }
+  ],
+  "Units": [
+    {
+      "UnitId": "Empire_PeasantLevy",
+      "PrimaryAttackId": "Empire_PeasantLevy_PrimaryAttack",
+      "TargetTask": "AiEmpireMilTargetScore",
+      "PositionTask": "AiEmpireMilPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 15.0,
+          "Tactics.Unit.AlliesWeight": 2.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 0.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Empire_Spearman",
+      "PrimaryAttackId": "Empire_Spearman_PrimaryAttack",
+      "TargetTask": "AiEmpireSprTargetScore",
+      "PositionTask": "AiEmpireSprPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 15.0,
+          "Tactics.Unit.AlliesWeight": 2.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 0.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Empire_Archer",
+      "PrimaryAttackId": "Empire_Archer_PrimaryAttack",
+      "TargetTask": "AiEmpireBowTargetScore",
+      "PositionTask": "AiEmpireBowPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 8.0,
+          "Tactics.Unit.AlliesWeight": 5.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 25.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Empire_ScoutCavalry",
+      "PrimaryAttackId": "Empire_ScoutCavalry_PrimaryAttack",
+      "TargetTask": "AiEmpireSctTargetScore",
+      "PositionTask": "AiEmpireSctPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 15.0,
+          "Tactics.Unit.AlliesWeight": 2.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 0.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Empire_Swordsman",
+      "PrimaryAttackId": "Empire_Swordsman_PrimaryAttack",
+      "TargetTask": "AiEmpireSwdTargetScore",
+      "PositionTask": "AiEmpireSwdPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 15.0,
+          "Tactics.Unit.AlliesWeight": 2.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 0.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Empire_Mage",
+      "PrimaryAttackId": "Empire_Mage_PrimaryAttack",
+      "TargetTask": "AiEmpireMagTargetScore",
+      "PositionTask": "AiEmpireMagPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 8.0,
+          "Tactics.Unit.AlliesWeight": 5.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 25.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Shared_Priest",
+      "PrimaryAttackId": "Shared_Priest_Healing",
+      "TargetTask": "AiEmpirePriTargetScore",
+      "PositionTask": "AiEmpirePriPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 10.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 8.0,
+          "Tactics.Unit.AlliesWeight": 5.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 25.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FinishThreshold": 0.6,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Empire_Knight",
+      "PrimaryAttackId": "Empire_Knight_PrimaryAttack",
+      "TargetTask": "AiEmpireKntTargetScore",
+      "PositionTask": "AiEmpireKntPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -2.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 15.0,
+          "Tactics.Unit.AlliesWeight": 2.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 0.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Empire_Catapult",
+      "PrimaryAttackId": "Empire_Catapult_PrimaryAttack",
+      "TargetTask": "AiEmpireCatTargetScore",
+      "PositionTask": "AiEmpireCatPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 8.0,
+          "Tactics.Unit.AlliesWeight": 5.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 25.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Republic_SpearMilitia",
+      "PrimaryAttackId": "Republic_SpearMilitia_PrimaryAttack",
+      "TargetTask": "AiRepublicPmilTargetScore",
+      "PositionTask": "AiRepublicPmilPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 15.0,
+          "Tactics.Unit.AlliesWeight": 2.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 0.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Republic_SwordMilitia",
+      "PrimaryAttackId": "Republic_SwordMilitia_PrimaryAttack",
+      "TargetTask": "AiRepublicSmilTargetScore",
+      "PositionTask": "AiRepublicSmilPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 15.0,
+          "Tactics.Unit.AlliesWeight": 2.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 0.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Republic_CrossbowMilitia",
+      "PrimaryAttackId": "Republic_CrossbowMilitia_PrimaryAttack",
+      "TargetTask": "AiRepublicXmilTargetScore",
+      "PositionTask": "AiRepublicXmilPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 8.0,
+          "Tactics.Unit.AlliesWeight": 5.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 25.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Republic_CitizenCavalry",
+      "PrimaryAttackId": "Republic_CitizenCavalry_PrimaryAttack",
+      "TargetTask": "AiRepublicCavTargetScore",
+      "PositionTask": "AiRepublicCavPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 15.0,
+          "Tactics.Unit.AlliesWeight": 2.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 0.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Republic_Halberdier",
+      "PrimaryAttackId": "Republic_Halberdier_PrimaryAttack",
+      "TargetTask": "AiRepublicHalTargetScore",
+      "PositionTask": "AiRepublicHalPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 15.0,
+          "Tactics.Unit.AlliesWeight": 2.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 0.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Republic_WarhammerInfantry",
+      "PrimaryAttackId": "Republic_WarhammerInfantry_PrimaryAttack",
+      "TargetTask": "AiRepublicHamTargetScore",
+      "PositionTask": "AiRepublicHamPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 15.0,
+          "Tactics.Unit.AlliesWeight": 2.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 0.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Republic_Ballista",
+      "PrimaryAttackId": "Republic_Ballista_PrimaryAttack",
+      "TargetTask": "AiRepublicBalTargetScore",
+      "PositionTask": "AiRepublicBalPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 8.0,
+          "Tactics.Unit.AlliesWeight": 5.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 25.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Shared_Falcon",
+      "PrimaryAttackId": "Shared_Falcon_Claw",
+      "TargetTask": "AiSharedFalconTargetScore",
+      "PositionTask": "AiSharedFalconPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 15.0,
+          "Tactics.Unit.AlliesWeight": 2.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 0.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Republic_PegasusKnight",
+      "PrimaryAttackId": "Republic_PegasusKnight_LanceAttack",
+      "TargetTask": "AiRepublicPegTargetScore",
+      "PositionTask": "AiRepublicPegPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -2.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 15.0,
+          "Tactics.Unit.AlliesWeight": 2.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 0.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Empire_WyvernKnight",
+      "PrimaryAttackId": "Empire_WyvernKnight_SwordAttack",
+      "TargetTask": "AiEmpireWyvTargetScore",
+      "PositionTask": "AiEmpireWyvPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -2.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 15.0,
+          "Tactics.Unit.AlliesWeight": 2.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 0.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Empire_LongbowGuard",
+      "PrimaryAttackId": "Empire_LongbowGuard_PrimaryAttack",
+      "TargetTask": "AiEmpireBowTargetScore",
+      "PositionTask": "AiEmpireBowPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 8.0,
+          "Tactics.Unit.AlliesWeight": 5.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 25.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    },
+    {
+      "UnitId": "Republic_PistolCavalry",
+      "PrimaryAttackId": "Republic_PistolCavalry_PrimaryAttack",
+      "TargetTask": "AiRepublicXmilTargetScore",
+      "PositionTask": "AiRepublicXmilPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 25.0,
+          "Tactics.Unit.PositionTemperature": 25.0,
+          "Tactics.Unit.TargetBase": 8.0,
+          "Tactics.Unit.DamageWeight": 4.0,
+          "Tactics.Unit.HealingWeight": 6.0,
+          "Tactics.Unit.KillWeight": 90.0,
+          "Tactics.Unit.WoundedWeight": 18.0,
+          "Tactics.Unit.BonusWeight": 6.0,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3.0,
+          "Tactics.Unit.DeviationWeight": -1.0,
+          "Tactics.Unit.EngageBonus": 15.0,
+          "Tactics.Unit.AvoidBonus": 5.0,
+          "Tactics.Unit.AssaultBonus": 10.0,
+          "Tactics.Unit.CaptureBonus": 0.0,
+          "Tactics.Unit.ProgressWeight": 8.0,
+          "Tactics.Unit.AlliesWeight": 5.0,
+          "Tactics.Unit.ArmorWeight": 1.0,
+          "Tactics.Unit.RangeWeight": 25.0,
+          "Tactics.Unit.PassiveProgressWeight": 30.0,
+          "Tactics.Unit.PreferredTagBonus": 12.0,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60.0,
+          "Tactics.Unit.FatalCounterPenalty": -35.0,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5.0,
+          "Tactics.Unit.DamageFractionWeight": 120.0
+        }
+      }
+    }
+  ],
+  "Behaviors": [
+    {
+      "UnitId": "Empire_PeasantLevy",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Empire_Spearman",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Empire_Archer",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Empire_LongbowGuard",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Empire_ScoutCavalry",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiEmpireSctTargetScore"
+    },
+    {
+      "UnitId": "Empire_Swordsman",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Empire_Mage",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Shared_Priest",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiPriestAfterMarchScore"
+    },
+    {
+      "UnitId": "Empire_Knight",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiEmpireKntTargetScore"
+    },
+    {
+      "UnitId": "Empire_Catapult",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Republic_SpearMilitia",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Republic_SwordMilitia",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Republic_CrossbowMilitia",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiRepublicXmilTargetScore"
+    },
+    {
+      "UnitId": "Republic_CitizenCavalry",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiRepublicCavTargetScore"
+    },
+    {
+      "UnitId": "Republic_Halberdier",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Republic_WarhammerInfantry",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Republic_Ballista",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Shared_Falcon",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiSharedFalconTargetScore"
+    },
+    {
+      "UnitId": "Republic_PegasusKnight",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiRepublicPegTargetScore"
+    },
+    {
+      "UnitId": "Empire_WyvernKnight",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiEmpireWyvTargetScore"
+    },
+    {
+      "UnitId": "Republic_PistolCavalry",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Republic_Elliott",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Republic_Will",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Republic_Will_Watchtower",
+      "BehaviorTask": "",
+      "MarchScoreTask": "",
+      "AfterMarchAttackTask": ""
+    },
+    {
+      "UnitId": "Empire_Karl",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Goblin_GoblinBoy",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Goblin_GoblinSpearman",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Goblin_GoblinJavelinThrower",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Goblin_Bat",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Goblin_ArmoredBoarRider",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Goblin_OgreWarrior",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Goblin_GoblinHighPriest",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Goblin_ArmoredGoblin",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Goblin_BoarRider",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Goblin_Ogre",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    },
+    {
+      "UnitId": "Goblin_GoblinShaman",
+      "BehaviorTask": "AiSharedCommonUnitBehavior",
+      "MarchScoreTask": "AiMarchScore",
+      "AfterMarchAttackTask": "AiAfterMarchAttackScore"
+    }
+  ]
+}

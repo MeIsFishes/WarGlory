@@ -1,0 +1,536 @@
+{
+  "LayoutId": "placeholder",
+  "Placeholder": true,
+  "RoadWidth": 0.24,
+  "RoadNodes": [],
+  "RoadLinks": [],
+  "RoadPaths": [],
+  "Version": 2,
+  "Models": [
+    {
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Placeholder_Empire",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 0.824,
+        "y": 0.65113163
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.416302025
+      },
+      "TintPalette": 2
+    },
+    {
+      "Faction": 1,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Placeholder_Republic",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 0.8000001,
+        "y": 0.726724148
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.383041322
+      },
+      "TintPalette": 2
+    },
+    {
+      "Faction": 2,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Placeholder_Goblin",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 0.8000001,
+        "y": 0.840683758
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.332899123
+      },
+      "TintPalette": 2
+    }
+  ],
+  "SharedGrassEdges": false,
+  "UnoccupiedModels": [
+    {
+      "TemplateId": "village-square-2",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 2.16,
+        "y": 2.16
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "TemplateId": "village-l-3",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_TownSmall",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 1.8,
+        "y": 1.8
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "TemplateId": "village-corner-nw",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_RuralSmall",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 1.8,
+        "y": 1.8
+      },
+      "DrawOffset": {
+        "x": 0.48,
+        "y": 0.34
+      }
+    },
+    {
+      "TemplateId": "village-corner-se",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_RuralSmall",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 1.8,
+        "y": 1.8
+      },
+      "DrawOffset": {
+        "x": -0.52,
+        "y": -0.57
+      }
+    },
+    {
+      "TemplateId": "village-corner-ne",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_TownSmall",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 1.8,
+        "y": 1.8
+      },
+      "DrawOffset": {
+        "x": -0.55,
+        "y": -0.03
+      }
+    },
+    {
+      "TemplateId": "village-cross-5",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Farm",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 3.2,
+        "y": 3.2
+      },
+      "DrawOffset": {
+        "x": 0,
+        "y": -0.15
+      }
+    },
+    {
+      "TemplateId": "village-rectangle-north-6",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Village",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 3.33,
+        "y": 3.33
+      },
+      "DrawOffset": {
+        "x": 0.01,
+        "y": -0.8
+      }
+    },
+    {
+      "TemplateId": "village-rectangle-south-6",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Village",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 3.33,
+        "y": 3.33
+      },
+      "DrawOffset": {
+        "x": 0.01,
+        "y": 0.2
+      }
+    },
+    {
+      "TemplateId": "village-cross-farm-5",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Farm",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 3.22,
+        "y": 3.22
+      },
+      "DrawOffset": {
+        "x": -0.01,
+        "y": -0.15
+      }
+    },
+    {
+      "TemplateId": "village-cross-market-5",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 3.3,
+        "y": 3.3
+      },
+      "DrawOffset": {
+        "x": 0,
+        "y": -0.15
+      }
+    },
+    {
+      "TemplateId": "village-square-farm-2",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_RuralSmall",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 2.2,
+        "y": 2.2
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.42
+      }
+    },
+    {
+      "TemplateId": "village-spawn-4",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 2.16,
+        "y": 2.16
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "TemplateId": "anse-village-l-3",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_RuralSmall",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 2.1,
+        "y": 2.1
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "TemplateId": "anse-military-4",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 2.6,
+        "y": 2.6
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "TemplateId": "anse-military-ew-4",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 2.6,
+        "y": 2.6
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "TemplateId": "anse-mercenary-9",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Camp",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 3.2,
+        "y": 3.2
+      },
+      "DrawOffset": {
+        "x": 1.0,
+        "y": 1.0
+      }
+    },
+    {
+      "TemplateId": "anse-mercenary-cross-20",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Camp",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 6.6,
+        "y": 6.6
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 2.5
+      }
+    },
+    {
+      "TemplateId": "*",
+      "Faction": 0,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 2.6,
+        "y": 2.6
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    }
+  ]
+}

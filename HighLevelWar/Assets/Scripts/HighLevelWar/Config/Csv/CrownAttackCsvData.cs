@@ -1,0 +1,125 @@
+using System;
+using System.Globalization;
+using BbxCommon;
+using UnityEngine;
+
+namespace HighLevelWar
+{
+    public enum CrownAttackTarget { Enemy, Friendly }
+    public enum CrownDamageType { Physical, Magical, Healing, Other }
+
+    /// <summary>One selectable attack or treatment. Units reference ordered attack IDs.</summary>
+    public sealed class CrownAttackCsvData : CsvDataBase<CrownAttackCsvData>
+    {
+        public string Id,AnimationGroupId,ImpactAnimationGroupId,BuildTask;
+        public string DamageSourceAttackId;
+        public double DamageMultiplier=1;
+        public TaskBlackboardInjection BuildBlackboard;
+        public string DisplayNameKey;
+        public string DisplayName { get => LocApi.GetLocText(DisplayNameKey); set => DisplayNameKey=value; }
+        public CrownAttackTarget Target;
+        public CrownDamageType DamageType;
+        public ECrownAttackTag Tags;
+        public int DamageMin, DamageMax, Strikes, MinRange, MaxRange, ScatterCount;
+        public int ReloadTurns;
+        public float VolleyInterval;
+        public ECrownUnitTag[] BonusTags=Array.Empty<ECrownUnitTag>();
+        public int[] BonusValues=Array.Empty<int>();
+        // Known modifier channels plus configured OR groups; rebuilt only during validation.
+        public ECrownUnitTag[] BonusKinds { get; private set; }=CrownAttackRules.BonusTagKinds;
+        public bool Indirect, Scatter, Reload, SkillOnly;
+        public Color GridColor;
+        public bool IsHealing => DamageType == CrownDamageType.Healing;
+        public ECrownAttackTag EffectiveTags => Tags | (SkillOnly ? ECrownAttackTag.Skill : ECrownAttackTag.None);
+        public CrownAttackCsvData DamageBasis
+        {
+            get
+            {
+                if(string.IsNullOrEmpty(DamageSourceAttackId))return this;
+                var source=DataApi.GetData<CrownAttackCsvData>(DamageSourceAttackId);
+                if(source==null || source.IsHealing || source.SkillOnly || !string.IsNullOrEmpty(source.DamageSourceAttackId))
+                    throw new ArgumentException("Invalid ordinary damage source: "+Id);
+                return source;
+            }
+        }
+        public override string GetDataGroup() => "Crown";
+        public override string[] GetTableNames() => new[] { "CrownAttackCsvData" };
+        public override EDataLoad GetDataLoadType() => EDataLoad.Override;
+
+        protected override void ReadLine()
+        {
+            Id=GetStringFromKey(nameof(Id)); DisplayName=GetStringFromKey(nameof(DisplayName));
+            DamageSourceAttackId=GetStringFromKey(nameof(DamageSourceAttackId),"");
+            string multiplier=GetStringFromKey(nameof(DamageMultiplier),"");
+            DamageMultiplier=multiplier.Length==0?1:double.Parse(multiplier,CultureInfo.InvariantCulture);
+            BuildTask=GetStringFromKey(nameof(BuildTask));BuildBlackboard=ParseTaskBlackboardInjectionFromKey(nameof(BuildBlackboard));
+            AnimationGroupId=GetStringFromKey(nameof(AnimationGroupId));
+            ImpactAnimationGroupId=GetStringFromKey(nameof(ImpactAnimationGroupId));
+            Target=ParseEnumFromKey<CrownAttackTarget>(nameof(Target));
+            DamageType=ParseEnumFromKey<CrownDamageType>(nameof(DamageType));
+            Tags=CrownTaskInputs.AttackTags(GetStringFromKey(nameof(Tags)).Replace(';','|'));
+            DamageMin=ParseIntFromKey(nameof(DamageMin)); DamageMax=ParseIntFromKey(nameof(DamageMax));
+            Strikes=ParseIntFromKey(nameof(Strikes)); MinRange=ParseIntFromKey(nameof(MinRange));
+            MaxRange=ParseIntFromKey(nameof(MaxRange)); ScatterCount=ParseIntFromKey(nameof(ScatterCount));
+            Indirect=ParseIntFromKey(nameof(Indirect))==1; Scatter=ParseIntFromKey(nameof(Scatter))==1;
+            Reload=ParseIntFromKey(nameof(Reload))==1;SkillOnly=ParseIntFromKey(nameof(SkillOnly))==1;
+            ReloadTurns=ParseIntFromKey(nameof(ReloadTurns));
+            VolleyInterval=ParseFloatFromKey(nameof(VolleyInterval),0);
+            if(VolleyInterval<0 || float.IsNaN(VolleyInterval) || float.IsInfinity(VolleyInterval))throw new ArgumentException("Invalid volley interval: "+Id);
+            GridColor=ParseColorFromKey(nameof(GridColor),Color.red);
+            string bonusTags=GetStringFromKey(nameof(BonusTags));
+            var groups=string.IsNullOrWhiteSpace(bonusTags)?Array.Empty<string>():bonusTags.Split(';');
+            BonusTags=new ECrownUnitTag[groups.Length];
+            for(int i=0;i<groups.Length;i++)
+                foreach(var name in groups[i].Split(','))
+                {
+                    if(!Enum.TryParse(name.Trim(),out ECrownUnitTag tag) || tag==ECrownUnitTag.None ||
+                        !Enum.IsDefined(typeof(ECrownUnitTag),tag) || (BonusTags[i]&tag)!=0)
+                        throw new ArgumentException("Invalid or duplicate attack bonus tag: "+Id+" / "+name);
+                    BonusTags[i]|=tag;
+                }
+            BonusValues=string.IsNullOrWhiteSpace(GetStringFromKey(nameof(BonusValues)))?Array.Empty<int>():ParseIntArrayFromKey(nameof(BonusValues));
+            // Array parsers report malformed cells and return empty arrays; reject them as rows too.
+            if(BonusTags.Length==0 && !string.IsNullOrWhiteSpace(GetStringFromKey(nameof(BonusTags))) ||
+                BonusValues.Length==0 && !string.IsNullOrWhiteSpace(GetStringFromKey(nameof(BonusValues))))
+                throw new ArgumentException("Invalid attack bonus arrays: "+Id);
+            Validate(); DataApi.SetData(Id,this);
+        }
+
+        public void Validate()
+        {
+            if(DamageMultiplier<=0 || double.IsNaN(DamageMultiplier) || double.IsInfinity(DamageMultiplier) ||
+                DamageSourceAttackId==Id || IsHealing && !string.IsNullOrEmpty(DamageSourceAttackId))
+                throw new ArgumentException("Invalid attack damage source or multiplier: "+Id);
+            CrownTaskInputs.ValidateAttackTags(Tags);
+            if(BonusTags==null || BonusValues==null || BonusTags.Length!=BonusValues.Length || IsHealing && BonusTags.Length!=0)
+                throw new ArgumentException("Attack bonus arrays must match and belong to a damaging attack: "+Id);
+            for(int i=0;i<BonusTags.Length;i++)
+            {
+                var tag=BonusTags[i];
+                CrownTaskInputs.ValidateUnitTags(tag);
+                if(tag==ECrownUnitTag.None || BonusValues[i]<0)
+                    throw new ArgumentException("Invalid attack bonus tag or value: "+Id+" / "+i);
+                for(int j=0;j<i;j++)if(BonusTags[j]==tag)throw new ArgumentException("Duplicate attack bonus tag: "+Id+" / "+tag);
+            }
+            int kindCount=CrownAttackRules.BonusTagKinds.Length;
+            foreach(var tag in BonusTags)if(Array.IndexOf(CrownAttackRules.BonusTagKinds,tag)<0)kindCount++;
+            BonusKinds=CrownAttackRules.BonusTagKinds;
+            if(kindCount>BonusKinds.Length)
+            {
+                BonusKinds=new ECrownUnitTag[kindCount];
+                Array.Copy(CrownAttackRules.BonusTagKinds,BonusKinds,CrownAttackRules.BonusTagKinds.Length);
+                int index=CrownAttackRules.BonusTagKinds.Length;
+                foreach(var tag in BonusTags)if(Array.IndexOf(CrownAttackRules.BonusTagKinds,tag)<0)BonusKinds[index++]=tag;
+            }
+            if(string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(BuildTask) || string.IsNullOrWhiteSpace(DisplayName) ||
+                string.IsNullOrWhiteSpace(AnimationGroupId) || !Enum.IsDefined(typeof(CrownAttackTarget),Target) ||
+                !Enum.IsDefined(typeof(CrownDamageType),DamageType) || DamageMin<0 || DamageMax<DamageMin ||
+                Strikes<1 || MinRange<(IsHealing?0:1) || MaxRange<MinRange || ScatterCount<1 ||
+                ReloadTurns<0 || Reload!=(ReloadTurns>0) ||
+                IsHealing && (Target!=CrownAttackTarget.Friendly || Scatter || Reload) ||
+                !IsHealing && Target!=CrownAttackTarget.Enemy)
+                throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0470")+Id);
+        }
+    }
+}

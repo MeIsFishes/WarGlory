@@ -1,0 +1,38 @@
+[
+  {
+    "mask": 0,
+    "id": "REP-WILL-TOWER-T00",
+    "target": "D:/Git/HighLevelWar/HighLevelWar/Assets/Resources/Crown/Art/Units/Additional/WillSupport/Crown_Will_Tower_T00.png",
+    "prompt": "Use case: stylized-concept. Redraw this complete WOODEN ARROW-TOWER game sprite as one clean coherent image at higher resolution, matching the reference's shape, camera, proportions, wooden planks, heavy clean outlines, broad painted shading, gray stone feet and vivid blue square gabled tiled roof. Keep the tower SQUARE in plan. Four tall timber legs with wooden diagonal X braces support the main attic. Keep the compact main attic with an arched front window and arched side window. NO upper lookout attic or additional storey. This is an ARROW tower, do NOT add any gun, cannon, bronze nozzle or weapon barrel. ALL supporting structure is warm brown timber, not gray stone pillars; only feet and window trim are gray stone. Keep the whole building fully visible with all feet and alpha margins. Actual transparent alpha background, all open spaces between legs and braces fully transparent. Remove every stray red, green or yellow pixel and fringe around the old cutout. No background, scenic floor, shadow glow, flag, people, text, watermark, fire or smoke. One entire complete newly drawn tower cutout, no collage and no grid.",
+    "references": [
+      "D:/Git/HighLevelWar/HighLevelWar/Assets/Resources/Crown/Art/Units/Additional/WillSupport/Crown_Will_Tower_T00.png"
+    ]
+  },
+  {
+    "mask": 1,
+    "id": "REP-WILL-TOWER-T01",
+    "target": "D:/Git/HighLevelWar/HighLevelWar/Assets/Resources/Crown/Art/Units/Additional/WillSupport/Crown_Will_Tower_T01.png",
+    "prompt": "Use case: stylized-concept. Redraw this complete WOODEN ARROW-TOWER game sprite as one clean coherent image at higher resolution, matching the reference's shape, camera, proportions, wooden planks, heavy clean outlines, broad painted shading, gray stone feet and vivid blue square gabled tiled roof. Keep the tower SQUARE in plan. Four tall timber legs with wooden diagonal X braces support the main attic. Keep the compact main attic with an arched front window and arched side window. A separate smaller SQUARE upper LOOKOUT attic with open observation windows and its own square blue roof rises above the main attic; follow this reference's existing upper gallery. The lookout is EMPTY of weapons. This is an ARROW tower, do NOT add any gun, cannon, bronze nozzle or weapon barrel. ALL supporting structure is warm brown timber, not gray stone pillars; only feet and window trim are gray stone. Keep the whole building fully visible with all feet and alpha margins. Actual transparent alpha background, all open spaces between legs and braces fully transparent. Remove every stray red, green or yellow pixel and fringe around the old cutout. No background, scenic floor, shadow glow, flag, people, text, watermark, fire or smoke. One entire complete newly drawn tower cutout, no collage and no grid.",
+    "references": [
+      "D:/Git/HighLevelWar/HighLevelWar/Assets/Resources/Crown/Art/Units/Additional/WillSupport/Crown_Will_Tower_T01.png"
+    ]
+  },
+  {
+    "mask": 2,
+    "id": "REP-WILL-TOWER-T02",
+    "target": "D:/Git/HighLevelWar/HighLevelWar/Assets/Resources/Crown/Art/Units/Additional/WillSupport/Crown_Will_Tower_T02.png",
+    "prompt": "Use case: stylized-concept. Redraw this complete WOODEN ARROW-TOWER game sprite as one clean coherent image at higher resolution, matching the reference's shape, camera, proportions, wooden planks, heavy clean outlines, broad painted shading, gray stone feet and vivid blue square gabled tiled roof. Keep the tower SQUARE in plan. Four tall timber legs with wooden diagonal X braces support the main attic. The main attic is the ENLARGED wide version with multiple narrow vertical dark firing slit windows and a broad blue roof/collar. NO upper lookout attic or additional storey. This is an ARROW tower, do NOT add any gun, cannon, bronze nozzle or weapon barrel. ALL supporting structure is warm brown timber, not gray stone pillars; only feet and window trim are gray stone. Keep the whole building fully visible with all feet and alpha margins. Actual transparent alpha background, all open spaces between legs and braces fully transparent. Remove every stray red, green or yellow pixel and fringe around the old cutout. No background, scenic floor, shadow glow, flag, people, text, watermark, fire or smoke. One entire complete newly drawn tower cutout, no collage and no grid.",
+    "references": [
+      "D:/Git/HighLevelWar/HighLevelWar/Assets/Resources/Crown/Art/Units/Additional/WillSupport/Crown_Will_Tower_T02.png"
+    ]
+  },
+  {
+    "mask": 3,
+    "id": "REP-WILL-TOWER-T05",
+    "target": "D:/Git/HighLevelWar/HighLevelWar/Assets/Resources/Crown/Art/Units/Additional/WillSupport/Crown_Will_Tower_T05.png",
+    "prompt": "Use case: stylized-concept. Redraw this complete WOODEN ARROW-TOWER game sprite as one clean coherent image at higher resolution, matching the reference's shape, camera, proportions, wooden planks, heavy clean outlines, broad painted shading, gray stone feet and vivid blue square gabled tiled roof. Keep the tower SQUARE in plan. Four tall timber legs with wooden diagonal X braces support the main attic. The main attic is the ENLARGED wide version with multiple narrow vertical dark firing slit windows and a broad blue roof/collar. A separate smaller SQUARE upper LOOKOUT attic with open observation windows and its own square blue roof rises above the main attic; follow this reference's existing upper gallery. The lookout is EMPTY of weapons. This is an ARROW tower, do NOT add any gun, cannon, bronze nozzle or weapon barrel. ALL supporting structure is warm brown timber, not gray stone pillars; only feet and window trim are gray stone. Keep the whole building fully visible with all feet and alpha margins. Actual transparent alpha background, all open spaces between legs and braces fully transparent. Remove every stray red, green or yellow pixel and fringe around the old cutout. No background, scenic floor, shadow glow, flag, people, text, watermark, fire or smoke. One entire complete newly drawn tower cutout, no collage and no grid.",
+    "references": [
+      "D:/Git/HighLevelWar/HighLevelWar/Assets/Resources/Crown/Art/Units/Additional/WillSupport/Crown_Will_Tower_T05.png"
+    ]
+  }
+]

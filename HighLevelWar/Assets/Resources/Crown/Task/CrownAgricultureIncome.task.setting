@@ -1,0 +1,54 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownVillageIncome",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Apply"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Apply",
+      "Type": "HighLevelWar.TaskOnceCrownVillageIncome",
+      "Fields": {
+        "MinimumProsperity": {
+          "Source": "Blackboard",
+          "Value": "MinimumProsperity"
+        },
+        "FoodMultiplier": {
+          "Source": "Blackboard",
+          "Value": "FoodMultiplier"
+        },
+        "GoldMultiplier": {
+          "Source": "Blackboard",
+          "Value": "GoldMultiplier"
+        },
+        "FoodBonus": {
+          "Source": "Blackboard",
+          "Value": "FoodBonus"
+        },
+        "GoldBonus": {
+          "Source": "Blackboard",
+          "Value": "GoldBonus"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

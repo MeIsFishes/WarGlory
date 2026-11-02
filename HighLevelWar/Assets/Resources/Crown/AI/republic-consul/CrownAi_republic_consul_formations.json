@@ -1,0 +1,116 @@
+{
+  "RoleId": "republic-consul",
+  "Templates": [
+    {
+      "Id": "consul-guard",
+      "Mission": "Capture",
+      "UnlockTier": 1,
+      "Priority": 50,
+      "RallyRadius": 2,
+      "CohesionRadius": 2,
+      "AvoidCombat": false,
+      "DecisionTask": "AiRepublicConsulFoodMilitiaFormationScore",
+      "BehaviorTask": "AiSharedCommonCaptureSquad",
+      "CommandTask": "AiSharedCommonSquadCommand",
+      "AssemblyPolicy": "Rally",
+      "NeutralOnly": false,
+      "Base": {
+        "前排": 2
+      },
+      "Optional": {
+        "前排": 2,
+        "后排": 2,
+        "治疗": 1
+      },
+      "Enabled": true
+    },
+    {
+      "Id": "consul-capture",
+      "Mission": "Capture",
+      "UnlockTier": 1,
+      "Priority": 50,
+      "RallyRadius": 2,
+      "CohesionRadius": 2,
+      "AvoidCombat": false,
+      "DecisionTask": "AiRepublicConsulMilitiaFormationScore",
+      "BehaviorTask": "AiSharedCommonCaptureSquad",
+      "CommandTask": "AiSharedCommonSquadCommand",
+      "AssemblyPolicy": "Rally",
+      "NeutralOnly": false,
+      "Base": {
+        "前排": 2,
+        "后排": 1
+      },
+      "Optional": {
+        "前排": 2,
+        "后排": 2,
+        "治疗": 1
+      },
+      "Enabled": true
+    },
+    {
+      "Id": "consul-neutral-village",
+      "ScoreBias": 17,
+      "Mission": "Capture",
+      "UnlockTier": 1,
+      "Priority": 50,
+      "RallyRadius": 2,
+      "CohesionRadius": 2,
+      "AvoidCombat": false,
+      "DecisionTask": "AiRepublicConsulNeutralVillageFormationScore",
+      "BehaviorTask": "AiSharedCommonCaptureSquad",
+      "CommandTask": "AiSharedCommonSquadCommand",
+      "AssemblyPolicy": "ImmediateWhenFull",
+      "NeutralOnly": true,
+      "Base": {
+        "前排": 1
+      },
+      "Optional": {},
+      "Enabled": true
+    },
+    {
+      "Id": "consul-neutral-archer",
+      "ScoreBias": 0,
+      "Mission": "Capture",
+      "UnlockTier": 1,
+      "Priority": 50,
+      "RallyRadius": 2,
+      "CohesionRadius": 2,
+      "AvoidCombat": false,
+      "DecisionTask": "AiRepublicConsulNeutralVillageFormationScore",
+      "BehaviorTask": "AiSharedCommonCaptureSquad",
+      "CommandTask": "AiSharedCommonSquadCommand",
+      "AssemblyPolicy": "ImmediateWhenFull",
+      "NeutralOnly": true,
+      "Base": {
+        "后排": 1
+      },
+      "Optional": {},
+      "Enabled": true
+    },
+    {
+      "Id": "consul-medical-assault",
+      "Mission": "Assault",
+      "UnlockTier": 2,
+      "Priority": 50,
+      "RallyRadius": 2,
+      "CohesionRadius": 2,
+      "AvoidCombat": false,
+      "DecisionTask": "AiRepublicConsulMilitiaFormationScore",
+      "BehaviorTask": "AiSharedCommonCaptureSquad",
+      "CommandTask": "AiSharedCommonSquadCommand",
+      "AssemblyPolicy": "Rally",
+      "NeutralOnly": false,
+      "Base": {
+        "前排": 3,
+        "后排": 1,
+        "治疗": 2
+      },
+      "Optional": {
+        "前排": 1,
+        "后排": 1
+      },
+      "Enabled": true
+    }
+  ]
+}

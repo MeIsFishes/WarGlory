@@ -1,0 +1,110 @@
+{
+    "TaskType":  "BehaviorTree",
+    "BindingContext":  "TaskContextCrownBuff",
+    "Root":  "TaskBtRoot_0",
+    "Nodes":  [
+                  {
+                      "Name":  "TaskBtRoot_0",
+                      "Type":  "BbxCommon.TaskBtRoot",
+                      "Fields":  {
+
+                                 },
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "TaskNodeSequence_1"
+                                                      ]
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskNodeSequence_1",
+                      "Type":  "BbxCommon.TaskNodeSequence",
+                      "Fields":  {
+
+                                 },
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "TaskOnceCrownBuff_2",
+                                                          "ScheduledDamage"
+                                                      ]
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskOnceCrownBuff_2",
+                      "Type":  "HighLevelWar.TaskOnceCrownBuff",
+                      "Fields":  {
+                                     "Operation":  {
+                                                       "Source":  "Value",
+                                                       "Value":  "Expire"
+                                                   },
+                                     "Kind":  {
+                                                  "Source":  "Value",
+                                                  "Value":  "AttackBlocked"
+                                              },
+                                     "Turns":  {
+                                                   "Source":  "Value",
+                                                   "Value":  1
+                                               }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "ScheduledDamage",
+                      "Type":  "HighLevelWar.TaskOnceCrownBuff",
+                      "Fields":  {
+                                     "Operation":  {
+                                                       "Value":  "ActivateScheduled",
+                                                       "Source":  "Value"
+                                                   }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  }
+              ]
+}

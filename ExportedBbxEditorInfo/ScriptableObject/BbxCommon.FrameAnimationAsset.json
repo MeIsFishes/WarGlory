@@ -1,0 +1,255 @@
+
+{
+  "TypeName" : "FrameAnimationAsset",
+  "FullTypeName" : "BbxCommon.FrameAnimationAsset",
+  "ScriptGuid"   : "6cee3dd08ee0d8b4ebd8a0a5eda42eb5",
+  "BaseTypeName" : "BbxCommon.BbxScriptableObject",
+  "MenuName"     : "BbxCommon/Frame Animation",
+  "DefaultFileName" : "FrameAnimation",
+  "Fields"          : [
+    {
+      "Name" : "LoadingType",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Loading Type",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Enum",
+        "TypeName" : "BbxCommon.BbxScriptableObject+ELoadingType",
+        "ElementType" : null,
+        "EnumValues"  : [
+          "AutoLoading",
+          "GroupedByName"
+        ],
+        "EnumNumericValues" : {
+          "AutoLoading" : 0,
+          "GroupedByName" : 1
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "GroupName",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Group Name",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Id",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Id",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Script",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Script",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "Sequence",
+      "BindingMemberName" : "",
+      "DisplayName"       : "Sequence",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Object",
+        "TypeName" : "BbxCommon.FrameAnimationSequence",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+        {
+          "Name" : "Frames",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Frames",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Array",
+            "TypeName" : "BbxCommon.FrameAnimationFrame[]",
+            "ElementType" : {
+              "Kind" : "Object",
+              "TypeName" : "BbxCommon.FrameAnimationFrame",
+              "ElementType" : null,
+              "EnumValues"  : [
+              ],
+              "EnumNumericValues" : {
+              }
+            },
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "DefaultFrameSeconds",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Default Frame Seconds",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Single",
+            "TypeName" : "System.Single",
+            "ElementType" : null,
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "Events",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Events",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Array",
+            "TypeName" : "BbxCommon.FrameAnimationEvent[]",
+            "ElementType" : {
+              "Kind" : "Object",
+              "TypeName" : "BbxCommon.FrameAnimationEvent",
+              "ElementType" : null,
+              "EnumValues"  : [
+              ],
+              "EnumNumericValues" : {
+              }
+            },
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        },
+        {
+          "Name" : "Dependencies",
+          "BindingMemberName" : "",
+          "DisplayName"       : "Dependencies",
+          "Tooltip"           : "",
+          "Type"              : {
+            "Kind" : "Array",
+            "TypeName" : "BbxCommon.FrameAnimationDependency[]",
+            "ElementType" : {
+              "Kind" : "Object",
+              "TypeName" : "BbxCommon.FrameAnimationDependency",
+              "ElementType" : null,
+              "EnumValues"  : [
+              ],
+              "EnumNumericValues" : {
+              }
+            },
+            "EnumValues"  : [
+            ],
+            "EnumNumericValues" : {
+            }
+          },
+          "Required"          : false,
+          "Unique"            : false,
+          "ReadOnly"          : false,
+          "Minimum"           : null,
+          "Maximum"           : null,
+          "ReferenceTypeName" : "",
+          "ReferenceFieldName" : "",
+          "Fields"             : [
+          ]
+        }
+      ]
+    }
+  ]
+}

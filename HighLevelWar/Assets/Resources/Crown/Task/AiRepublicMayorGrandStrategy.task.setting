@@ -1,0 +1,1829 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceRunImmediate_68",
+          "TaskOnceRunImmediate_2",
+          "TaskOnceRunImmediate_67",
+          "TaskNodeSelector_3",
+          "TaskOnceRunImmediate_30",
+          "TaskOnceRunImmediate_28",
+          "TaskOnceRunImmediate_29"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_2",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiRepublicMayorDevelopment"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_3",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_7",
+          "TaskNodeSequence_13",
+          "TaskNodeSequence_19",
+          "TaskNodeSequence_25"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_4",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "GreaterOrEqual"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Emergency"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Defensive"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_5",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "GreaterOrEqual"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Emergency"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Offensive"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_6",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "GreaterOrEqual"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Emergency"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Expansion"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_7",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownArmyPosture_8",
+          "TaskNodeSelector_39"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_4",
+          "TaskConditionCompare_5",
+          "TaskConditionCompare_6"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyPosture_8",
+      "Type": "HighLevelWar.TaskOnceCrownArmyPosture",
+      "Fields": {
+        "Posture": {
+          "Source": "Value",
+          "Value": "Emergency"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyBudget_9",
+      "Type": "HighLevelWar.TaskOnceCrownArmyBudget",
+      "Fields": {
+        "RecruitPercent": {
+          "Source": "Value",
+          "Value": 100
+        },
+        "DesiredSquads": {
+          "Source": "Value",
+          "Value": 6
+        },
+        "MaximumReplenishing": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "StrictSaving": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReleaseDevelopmentReserve": {
+          "Source": "Value",
+          "Value": true
+        },
+        "AllowMaintenanceDeficit": {
+          "Source": "Value",
+          "Value": true
+        },
+        "ReserveFullDevelopment": {
+          "Source": "Value",
+          "Value": true
+        },
+        "NeutralExpansionRange": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralExpansionRange"
+        },
+        "NeutralBudgetFood": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetFood"
+        },
+        "NeutralBudgetGold": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetGold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_10",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "GreaterOrEqual"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Defensive"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Emergency"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_11",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "GreaterOrEqual"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Defensive"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Offensive"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_12",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "GreaterOrEqual"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Defensive"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Expansion"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_13",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownArmyPosture_14",
+          "TaskNodeSelector_48"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_10",
+          "TaskConditionCompare_11",
+          "TaskConditionCompare_12"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyPosture_14",
+      "Type": "HighLevelWar.TaskOnceCrownArmyPosture",
+      "Fields": {
+        "Posture": {
+          "Source": "Value",
+          "Value": "Defensive"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyBudget_15",
+      "Type": "HighLevelWar.TaskOnceCrownArmyBudget",
+      "Fields": {
+        "RecruitPercent": {
+          "Source": "Blackboard",
+          "Value": "Personality.RecruitPercent"
+        },
+        "DesiredSquads": {
+          "Source": "Value",
+          "Value": 6
+        },
+        "MaximumReplenishing": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "StrictSaving": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReleaseDevelopmentReserve": {
+          "Source": "Value",
+          "Value": false
+        },
+        "AllowMaintenanceDeficit": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReserveFullDevelopment": {
+          "Source": "Value",
+          "Value": true
+        },
+        "SurplusDeficitHorizon": {
+          "Source": "Blackboard",
+          "Value": "Personality.SurplusDeficitHorizon"
+        },
+        "NeutralExpansionRange": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralExpansionRange"
+        },
+        "NeutralBudgetFood": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetFood"
+        },
+        "NeutralBudgetGold": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetGold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_16",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "GreaterOrEqual"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Offensive"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Emergency"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_17",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "GreaterOrEqual"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Offensive"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Defensive"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_18",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "GreaterOrEqual"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Offensive"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Expansion"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_19",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownArmyPosture_20",
+          "TaskNodeSelector_57"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_16",
+          "TaskConditionCompare_17",
+          "TaskConditionCompare_18"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyPosture_20",
+      "Type": "HighLevelWar.TaskOnceCrownArmyPosture",
+      "Fields": {
+        "Posture": {
+          "Source": "Value",
+          "Value": "Offensive"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyBudget_21",
+      "Type": "HighLevelWar.TaskOnceCrownArmyBudget",
+      "Fields": {
+        "RecruitPercent": {
+          "Source": "Blackboard",
+          "Value": "Personality.RecruitPercent"
+        },
+        "DesiredSquads": {
+          "Source": "Value",
+          "Value": 6
+        },
+        "MaximumReplenishing": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "StrictSaving": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReleaseDevelopmentReserve": {
+          "Source": "Value",
+          "Value": false
+        },
+        "AllowMaintenanceDeficit": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReserveFullDevelopment": {
+          "Source": "Value",
+          "Value": true
+        },
+        "SurplusDeficitHorizon": {
+          "Source": "Blackboard",
+          "Value": "Personality.SurplusDeficitHorizon"
+        },
+        "NeutralExpansionRange": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralExpansionRange"
+        },
+        "NeutralBudgetFood": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetFood"
+        },
+        "NeutralBudgetGold": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetGold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_22",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "GreaterOrEqual"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Expansion"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Emergency"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_23",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "GreaterOrEqual"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Expansion"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Defensive"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_24",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "GreaterOrEqual"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Expansion"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Ai.Offensive"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_25",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownArmyPosture_26",
+          "TaskNodeSelector_66"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_22",
+          "TaskConditionCompare_23",
+          "TaskConditionCompare_24"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyPosture_26",
+      "Type": "HighLevelWar.TaskOnceCrownArmyPosture",
+      "Fields": {
+        "Posture": {
+          "Source": "Value",
+          "Value": "Expansion"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyBudget_27",
+      "Type": "HighLevelWar.TaskOnceCrownArmyBudget",
+      "Fields": {
+        "RecruitPercent": {
+          "Source": "Blackboard",
+          "Value": "Personality.RecruitPercent"
+        },
+        "DesiredSquads": {
+          "Source": "Value",
+          "Value": 6
+        },
+        "MaximumReplenishing": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "StrictSaving": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReleaseDevelopmentReserve": {
+          "Source": "Value",
+          "Value": false
+        },
+        "AllowMaintenanceDeficit": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReserveFullDevelopment": {
+          "Source": "Value",
+          "Value": true
+        },
+        "SurplusDeficitHorizon": {
+          "Source": "Blackboard",
+          "Value": "Personality.SurplusDeficitHorizon"
+        },
+        "NeutralExpansionRange": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralExpansionRange"
+        },
+        "NeutralBudgetFood": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetFood"
+        },
+        "NeutralBudgetGold": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetGold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_28",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiRepublicMayorMilitaryPlanning"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_29",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonDecision"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_30",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonStrategicPoints"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_31",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetFoodIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 60
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_32",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetGoldIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 25
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_33",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HeadquartersTierAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyBudget_34",
+      "Type": "HighLevelWar.TaskOnceCrownArmyBudget",
+      "Fields": {
+        "RecruitPercent": {
+          "Source": "Value",
+          "Value": 100
+        },
+        "DesiredSquads": {
+          "Source": "Value",
+          "Value": 12
+        },
+        "MaximumReplenishing": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "StrictSaving": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReleaseDevelopmentReserve": {
+          "Source": "Value",
+          "Value": true
+        },
+        "AllowMaintenanceDeficit": {
+          "Source": "Value",
+          "Value": true
+        },
+        "ReserveFullDevelopment": {
+          "Source": "Value",
+          "Value": true
+        },
+        "NeutralExpansionRange": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralExpansionRange"
+        },
+        "NeutralBudgetFood": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetFood"
+        },
+        "NeutralBudgetGold": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetGold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownDevelopment_31",
+          "TaskConditionCrownDevelopment_32",
+          "TaskConditionCrownDevelopment_33"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_35",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetFoodIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 20
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_36",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetGoldIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 10
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_37",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HeadquartersTierAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyBudget_38",
+      "Type": "HighLevelWar.TaskOnceCrownArmyBudget",
+      "Fields": {
+        "RecruitPercent": {
+          "Source": "Value",
+          "Value": 100
+        },
+        "DesiredSquads": {
+          "Source": "Value",
+          "Value": 9
+        },
+        "MaximumReplenishing": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "StrictSaving": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReleaseDevelopmentReserve": {
+          "Source": "Value",
+          "Value": true
+        },
+        "AllowMaintenanceDeficit": {
+          "Source": "Value",
+          "Value": true
+        },
+        "ReserveFullDevelopment": {
+          "Source": "Value",
+          "Value": true
+        },
+        "NeutralExpansionRange": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralExpansionRange"
+        },
+        "NeutralBudgetFood": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetFood"
+        },
+        "NeutralBudgetGold": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetGold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownDevelopment_35",
+          "TaskConditionCrownDevelopment_36",
+          "TaskConditionCrownDevelopment_37"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_39",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownArmyBudget_34",
+          "TaskOnceCrownArmyBudget_38",
+          "TaskOnceCrownArmyBudget_9"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_40",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetFoodIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 60
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_41",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetGoldIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 25
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_42",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HeadquartersTierAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyBudget_43",
+      "Type": "HighLevelWar.TaskOnceCrownArmyBudget",
+      "Fields": {
+        "RecruitPercent": {
+          "Source": "Blackboard",
+          "Value": "Personality.RecruitPercent"
+        },
+        "DesiredSquads": {
+          "Source": "Value",
+          "Value": 12
+        },
+        "MaximumReplenishing": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "StrictSaving": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReleaseDevelopmentReserve": {
+          "Source": "Value",
+          "Value": false
+        },
+        "AllowMaintenanceDeficit": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReserveFullDevelopment": {
+          "Source": "Value",
+          "Value": true
+        },
+        "SurplusDeficitHorizon": {
+          "Source": "Blackboard",
+          "Value": "Personality.SurplusDeficitHorizon"
+        },
+        "NeutralExpansionRange": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralExpansionRange"
+        },
+        "NeutralBudgetFood": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetFood"
+        },
+        "NeutralBudgetGold": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetGold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownDevelopment_40",
+          "TaskConditionCrownDevelopment_41",
+          "TaskConditionCrownDevelopment_42"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_44",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetFoodIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 20
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_45",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetGoldIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 10
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_46",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HeadquartersTierAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyBudget_47",
+      "Type": "HighLevelWar.TaskOnceCrownArmyBudget",
+      "Fields": {
+        "RecruitPercent": {
+          "Source": "Blackboard",
+          "Value": "Personality.RecruitPercent"
+        },
+        "DesiredSquads": {
+          "Source": "Value",
+          "Value": 9
+        },
+        "MaximumReplenishing": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "StrictSaving": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReleaseDevelopmentReserve": {
+          "Source": "Value",
+          "Value": false
+        },
+        "AllowMaintenanceDeficit": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReserveFullDevelopment": {
+          "Source": "Value",
+          "Value": true
+        },
+        "SurplusDeficitHorizon": {
+          "Source": "Blackboard",
+          "Value": "Personality.SurplusDeficitHorizon"
+        },
+        "NeutralExpansionRange": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralExpansionRange"
+        },
+        "NeutralBudgetFood": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetFood"
+        },
+        "NeutralBudgetGold": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetGold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownDevelopment_44",
+          "TaskConditionCrownDevelopment_45",
+          "TaskConditionCrownDevelopment_46"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_48",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownArmyBudget_43",
+          "TaskOnceCrownArmyBudget_47",
+          "TaskOnceCrownArmyBudget_15"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_49",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetFoodIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 60
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_50",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetGoldIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 25
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_51",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HeadquartersTierAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyBudget_52",
+      "Type": "HighLevelWar.TaskOnceCrownArmyBudget",
+      "Fields": {
+        "RecruitPercent": {
+          "Source": "Blackboard",
+          "Value": "Personality.RecruitPercent"
+        },
+        "DesiredSquads": {
+          "Source": "Value",
+          "Value": 12
+        },
+        "MaximumReplenishing": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "StrictSaving": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReleaseDevelopmentReserve": {
+          "Source": "Value",
+          "Value": false
+        },
+        "AllowMaintenanceDeficit": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReserveFullDevelopment": {
+          "Source": "Value",
+          "Value": true
+        },
+        "SurplusDeficitHorizon": {
+          "Source": "Blackboard",
+          "Value": "Personality.SurplusDeficitHorizon"
+        },
+        "NeutralExpansionRange": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralExpansionRange"
+        },
+        "NeutralBudgetFood": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetFood"
+        },
+        "NeutralBudgetGold": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetGold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownDevelopment_49",
+          "TaskConditionCrownDevelopment_50",
+          "TaskConditionCrownDevelopment_51"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_53",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetFoodIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 20
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_54",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetGoldIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 10
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_55",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HeadquartersTierAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyBudget_56",
+      "Type": "HighLevelWar.TaskOnceCrownArmyBudget",
+      "Fields": {
+        "RecruitPercent": {
+          "Source": "Blackboard",
+          "Value": "Personality.RecruitPercent"
+        },
+        "DesiredSquads": {
+          "Source": "Value",
+          "Value": 9
+        },
+        "MaximumReplenishing": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "StrictSaving": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReleaseDevelopmentReserve": {
+          "Source": "Value",
+          "Value": false
+        },
+        "AllowMaintenanceDeficit": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReserveFullDevelopment": {
+          "Source": "Value",
+          "Value": true
+        },
+        "SurplusDeficitHorizon": {
+          "Source": "Blackboard",
+          "Value": "Personality.SurplusDeficitHorizon"
+        },
+        "NeutralExpansionRange": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralExpansionRange"
+        },
+        "NeutralBudgetFood": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetFood"
+        },
+        "NeutralBudgetGold": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetGold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownDevelopment_53",
+          "TaskConditionCrownDevelopment_54",
+          "TaskConditionCrownDevelopment_55"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_57",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownArmyBudget_52",
+          "TaskOnceCrownArmyBudget_56",
+          "TaskOnceCrownArmyBudget_21"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_58",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetFoodIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 60
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_59",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetGoldIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 25
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_60",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HeadquartersTierAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyBudget_61",
+      "Type": "HighLevelWar.TaskOnceCrownArmyBudget",
+      "Fields": {
+        "RecruitPercent": {
+          "Source": "Blackboard",
+          "Value": "Personality.RecruitPercent"
+        },
+        "DesiredSquads": {
+          "Source": "Value",
+          "Value": 12
+        },
+        "MaximumReplenishing": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "StrictSaving": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReleaseDevelopmentReserve": {
+          "Source": "Value",
+          "Value": false
+        },
+        "AllowMaintenanceDeficit": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReserveFullDevelopment": {
+          "Source": "Value",
+          "Value": true
+        },
+        "SurplusDeficitHorizon": {
+          "Source": "Blackboard",
+          "Value": "Personality.SurplusDeficitHorizon"
+        },
+        "NeutralExpansionRange": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralExpansionRange"
+        },
+        "NeutralBudgetFood": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetFood"
+        },
+        "NeutralBudgetGold": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetGold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownDevelopment_58",
+          "TaskConditionCrownDevelopment_59",
+          "TaskConditionCrownDevelopment_60"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_62",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetFoodIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 20
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_63",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "NetGoldIncomeAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 10
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCrownDevelopment_64",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HeadquartersTierAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownArmyBudget_65",
+      "Type": "HighLevelWar.TaskOnceCrownArmyBudget",
+      "Fields": {
+        "RecruitPercent": {
+          "Source": "Blackboard",
+          "Value": "Personality.RecruitPercent"
+        },
+        "DesiredSquads": {
+          "Source": "Value",
+          "Value": 9
+        },
+        "MaximumReplenishing": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "StrictSaving": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReleaseDevelopmentReserve": {
+          "Source": "Value",
+          "Value": false
+        },
+        "AllowMaintenanceDeficit": {
+          "Source": "Value",
+          "Value": false
+        },
+        "ReserveFullDevelopment": {
+          "Source": "Value",
+          "Value": true
+        },
+        "SurplusDeficitHorizon": {
+          "Source": "Blackboard",
+          "Value": "Personality.SurplusDeficitHorizon"
+        },
+        "NeutralExpansionRange": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralExpansionRange"
+        },
+        "NeutralBudgetFood": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetFood"
+        },
+        "NeutralBudgetGold": {
+          "Source": "Blackboard",
+          "Value": "Personality.NeutralBudgetGold"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCrownDevelopment_62",
+          "TaskConditionCrownDevelopment_63",
+          "TaskConditionCrownDevelopment_64"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_66",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownArmyBudget_61",
+          "TaskOnceCrownArmyBudget_65",
+          "TaskOnceCrownArmyBudget_27"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_67",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiRepublicMayorPostureScores"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_68",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonThreatScan"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

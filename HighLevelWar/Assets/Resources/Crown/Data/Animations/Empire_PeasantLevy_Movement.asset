@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Empire_PeasantLevy_Movement
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_PeasantLevy_Movement
+  Script: "\u5DE6\u53F3\u811A\u771F\u5B9E\u4EA4\u66FF\u7684\u5C0F\u5E45\u8D34\u5730\u8FC8\u6B65\uFF1AA\u8FD1\u4FA7\u817F\u5728\u524D\uFF0CB\u8FD1\u4FA7\u817F\u540E\u79FB\u4E14\u8FDC\u4FA7\u817F\u5728\u524D\uFF1B\u4FDD\u6301\u539F\u5F85\u673A\u4E0A\u534A\u8EAB\u3001\u6B66\u5668\u3001\u8863\u88C5\u4E0E\u8EAB\u4F53\u6BD4\u4F8B\uFF0C\u6BCF0.6\u79D2\u5207\u4E00\u5E27\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_IMP_MIL_Movement_A
+      Offset: {x: 0.41782188, y: -2.099495}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.3742261
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_MIL_Movement_B
+      Offset: {x: 0.41782188, y: -2.099495}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.3742261
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.6
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
+      RandomStrings:
+      - Key: Audio.Key
+        Values:
+        - footstep_grass_000
+        - footstep_grass_001
+        - footstep_grass_002
+        - footstep_grass_003
+        - footstep_grass_004
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
+      RandomStrings:
+      - Key: Audio.Key
+        Values:
+        - footstep_grass_000
+        - footstep_grass_001
+        - footstep_grass_002
+        - footstep_grass_003
+        - footstep_grass_004
+    Dependencies: []
+  GroupId: Empire_PeasantLevy_Movement
+  VisualId: Empire_PeasantLevy
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 7
+    ProjectileSize: 32
+    ArcHeight: 0.25
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -1,0 +1,10 @@
+﻿{
+    "status":  "not_completed",
+    "reason":  "Automatic approval rejected both commands: blocked by policy; no further explanation was provided.",
+    "recursiveDeletionExecuted":  false,
+    "manifestFileDeletionExecuted":  false,
+    "archivedAssets":  13837,
+    "assetReferenceChecks":  "passed",
+    "temporaryDirectoryCleanup":  "not executed",
+    "report":  "D:\\Git\\HighLevelWar\\HighLevelWar\\AutoDoc\\Archive\\asset-cleanup-20261019\\2026-10-19-AssetCleanup-Report.md"
+}

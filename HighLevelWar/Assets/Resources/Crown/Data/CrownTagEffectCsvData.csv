@@ -1,0 +1,4 @@
+Tag,TaskKey
+// Unit tag whose presence activates the effect,Task graph key for deriving unit capability flags
+// Associated: None
+Flying,CrownTagFlying

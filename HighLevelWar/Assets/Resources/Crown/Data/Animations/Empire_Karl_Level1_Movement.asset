@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Empire_Karl_Level1_Movement
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_Karl_Level1_Movement
+  Script: "\u5B8C\u6574\u65B0\u7ED8\u8EAB\u4F53\u4F4E\u8FC8\u6B65\u53CC\u5E27\uFF1B\u8FD1\u8FDC\u817F\u524D\u540E\u4E0E\u627F\u91CD\u4EA4\u6362\uFF0C\u4F4E\u819D\u4F4E\u811A\uFF0C\u914D\u51C6\u539F\u5934\u76D4\u7AD9\u9AD8\u4E0E\u811A\u5E95\uFF0C\u4E09\u7EF4\u5251\u4F7F\u7528\u539F\u7EA7\u521A\u4F53\u6E32\u67D3\u4E0E\u540C\u4E00\u65B0\u8EAB\u4F53\u63E1\u624B\u906E\u6321\uFF0C\u5251\u5C3A\u5EA6\u4FDD\u6301\uFF0C\u6BCF\u5E270.6\u79D2\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_IMP_KARL_L1_Movement_A
+      Offset: {x: -1.4375, y: 0.28956687}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2181929
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L1_Movement_B
+      Offset: {x: -1.4375, y: 0.28956687}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2181929
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.6
+    Events: []
+    Dependencies: []
+  GroupId: Empire_Karl_Level1_Movement
+  VisualId: Empire_Karl_Level1
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 0
+    ProjectileSize: 0
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -1,0 +1,1 @@
+complete: 1 effect samples, both facings; body=Empire_Karl_Level5_ActionSurge; effect=Shared_Effects_WhiteColumn

@@ -1,0 +1,1771 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "NoTask",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [
+          "NoTaskCondition0"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NoTaskCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasTask"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "OwnerChanged",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "1"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "InvalidTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "OwnerChangedCondition0"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "OwnerChangedCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskOwnerValid"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "MissingBuilding",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "1"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "InvalidTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "MissingBuildingCondition0",
+          "MissingBuildingCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "MissingBuildingCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasBuildingTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "MissingBuildingCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "BuildingExists"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CaptureFriendlyTarget",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "1"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "InvalidTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "CaptureFriendlyTargetCondition0",
+          "CaptureFriendlyTargetCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CaptureFriendlyTargetCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Capture"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CaptureFriendlyTargetCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "BuildingFriendly"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "AttackFriendlyTarget",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "1"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "InvalidTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "AttackFriendlyTargetCondition0",
+          "AttackFriendlyTargetCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "AttackFriendlyTargetCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Attack"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "AttackFriendlyTargetCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "BuildingFriendly"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FlankFriendlyTarget",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "1"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "InvalidTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "FlankFriendlyTargetCondition0",
+          "FlankFriendlyTargetCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FlankFriendlyTargetCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Flank"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FlankFriendlyTargetCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "BuildingFriendly"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ScoutFriendlyTarget",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "1"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "InvalidTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "ScoutFriendlyTargetCondition0",
+          "ScoutFriendlyTargetCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ScoutFriendlyTargetCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Scout"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ScoutFriendlyTargetCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "BuildingFriendly"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "LostGuardBuilding",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "1"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "InvalidTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "LostGuardBuildingCondition0",
+          "LostGuardBuildingCondition1",
+          "LostGuardBuildingCondition2"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "LostGuardBuildingCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Guard"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "LostGuardBuildingCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasBuildingTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "LostGuardBuildingCondition2",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "BuildingOwned"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ScoutResolved",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "1"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "InvalidTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "ScoutResolvedCondition0",
+          "ScoutResolvedCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ScoutResolvedCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Scout"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ScoutResolvedCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "BuildingKnown"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "EmergencyExpired",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "0"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "InvalidTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "EmergencyExpiredCondition0",
+          "EmergencyExpiredCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "EmergencyExpiredCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskPriorityAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": "100"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "EmergencyExpiredCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "EmergencyResponder"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ReinforcementPartnerLost",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "1"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "InvalidTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "ReinforcementPartnerLostCondition0",
+          "ReinforcementPartnerLostCondition1",
+          "ReinforcementPartnerLostCondition2"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ReinforcementPartnerLostCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Reinforce"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ReinforcementPartnerLostCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasPartner"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ReinforcementPartnerLostCondition2",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "PartnerAlive"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "AdvanceWaypoints",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "AdvanceWaypoints"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FollowPartner",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "FollowPartner"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "FollowPartnerCondition0",
+          "FollowPartnerCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FollowPartnerCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Reinforce"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FollowPartnerCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasPartner"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FollowIfNeededNoChange",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FollowIfNeeded",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "FollowPartner",
+          "FollowIfNeededNoChange"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "BrokenFlankRoute",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonReleasePartner"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "BrokenFlankRouteCondition0",
+          "BrokenFlankRouteCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "BrokenFlankRouteCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Flank"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "BrokenFlankRouteCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "FlankRouteValid"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ReleaseInvalidRouteNoChange",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ReleaseInvalidRoute",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "BrokenFlankRoute",
+          "ReleaseInvalidRouteNoChange"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FlankRendezvous",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonRendezvousRefresh"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "FlankRendezvousCondition0",
+          "FlankRendezvousCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FlankRendezvousCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Flank"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FlankRendezvousCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasPartner"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "AttackRendezvous",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonRendezvousRefresh"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "AttackRendezvousCondition0",
+          "AttackRendezvousCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "AttackRendezvousCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Attack"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "AttackRendezvousCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasPartner"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "NoRendezvous",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "RendezvousKind",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "FlankRendezvous",
+          "AttackRendezvous",
+          "NoRendezvous"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StartCapture",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Rewrite"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Capture"
+        },
+        "Radius": {
+          "Source": "Value",
+          "Value": "0"
+        },
+        "ChangeStance": {
+          "Source": "Value",
+          "Value": "false"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "StartCaptureCondition0",
+          "StartCaptureCondition1",
+          "StartCaptureCondition2",
+          "StartCaptureCondition3",
+          "StartCaptureCondition4",
+          "StartCaptureCondition5"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StartCaptureCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Attack"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StartCaptureCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasPartner"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StartCaptureCondition2",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "CanCapture"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StartCaptureCondition3",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "HasBuildingTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StartCaptureCondition4",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "BuildingFriendly"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StartCaptureCondition5",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskArrived"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CaptureTransitionNoChange",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CaptureTransition",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "StartCapture",
+          "CaptureTransitionNoChange"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "HoldCompletedYield",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "HoldArrival"
+        },
+        "Stance": {
+          "Source": "Value",
+          "Value": "Hold"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "1"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "HoldCompletedYieldCondition0",
+          "HoldCompletedYieldCondition1",
+          "HoldCompletedYieldCondition2"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "HoldCompletedYieldCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Yield"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "HoldCompletedYieldCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskArrived"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "HoldCompletedYieldCondition2",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "AssignedThisTurn"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CompleteYield",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "1"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "Arrived"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "CompleteYieldCondition0",
+          "CompleteYieldCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CompleteYieldCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Yield"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CompleteYieldCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskArrived"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CompleteRetreat",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "1"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "Arrived"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "CompleteRetreatCondition0",
+          "CompleteRetreatCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CompleteRetreatCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Retreat"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CompleteRetreatCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskArrived"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CompleteQuietReinforce",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Value",
+          "Value": "1"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "Arrived"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "CompleteQuietReinforceCondition0",
+          "CompleteQuietReinforceCondition1",
+          "CompleteQuietReinforceCondition2",
+          "CompleteQuietReinforceCondition3"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CompleteQuietReinforceCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskKind"
+        },
+        "Kind": {
+          "Source": "Value",
+          "Value": "Reinforce"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CompleteQuietReinforceCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskPriorityAtLeast"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": "100"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CompleteQuietReinforceCondition2",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskArrived"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CompleteQuietReinforceCondition3",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "EnemyWithinDistance"
+        },
+        "Threshold": {
+          "Source": "Value",
+          "Value": "5"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ObserveProgress",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "ObserveTaskProgress"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "UnreachableTask",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Context",
+          "Value": "StalledTurns"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "InvalidTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "UnreachableTaskCondition0"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "UnreachableTaskCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskReachable"
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": "true"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StalledTask",
+      "Type": "HighLevelWar.TaskOnceCrownTaskMaintenance",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Invalidate"
+        },
+        "Cooldown": {
+          "Source": "Context",
+          "Value": "StalledTurns"
+        },
+        "Outcome": {
+          "Source": "Value",
+          "Value": "InvalidTarget"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "StalledTaskCondition0",
+          "StalledTaskCondition1"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StalledTaskCondition0",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "TaskStalled"
+        },
+        "Threshold": {
+          "Source": "Context",
+          "Value": "StalledTurns"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StalledTaskCondition1",
+      "Type": "HighLevelWar.TaskConditionCrownStrategy",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "ReplanReady"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "KeepTask",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": []
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ProgressResult",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "UnreachableTask",
+          "StalledTask",
+          "KeepTask"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "CheckProgress",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "ObserveProgress",
+          "ProgressResult"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Completion",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "HoldCompletedYield",
+          "CompleteYield",
+          "CompleteRetreat",
+          "CompleteQuietReinforce",
+          "CheckProgress"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Maintain",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "AdvanceWaypoints",
+          "FollowIfNeeded",
+          "ReleaseInvalidRoute",
+          "RendezvousKind",
+          "CaptureTransition",
+          "Completion"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "RefreshTask",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "NoTask",
+          "OwnerChanged",
+          "MissingBuilding",
+          "CaptureFriendlyTarget",
+          "AttackFriendlyTarget",
+          "FlankFriendlyTarget",
+          "ScoutFriendlyTarget",
+          "LostGuardBuilding",
+          "ScoutResolved",
+          "EmergencyExpired",
+          "ReinforcementPartnerLost",
+          "Maintain"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "RefreshTask"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

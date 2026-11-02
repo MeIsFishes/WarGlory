@@ -1,0 +1,299 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSelector_12",
+          "TaskNodeSelector_6"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_2",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonSquadFrontScores"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadFront_3",
+      "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Score"
+        },
+        "Metric": {
+          "Source": "Value",
+          "Value": "Threat"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": -3
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadFront_4",
+      "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Score"
+        },
+        "Metric": {
+          "Source": "Value",
+          "Value": "AssignedSquads"
+        },
+        "Weight": {
+          "Source": "Value",
+          "Value": -80
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadFront_5",
+      "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Select"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_6",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceRunImmediate_7",
+          "TaskNodeSequence_9",
+          "TaskOnceCrownSquadOrder_8"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_7",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiSharedCommonSquadPressure"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadOrder_8",
+      "Type": "HighLevelWar.TaskOnceCrownSquadOrder",
+      "Fields": {
+        "Order": {
+          "Source": "Value",
+          "Value": "Advance"
+        },
+        "Point": {
+          "Source": "Value",
+          "Value": "Objective"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_9",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownSquadTarget_10",
+          "TaskOnceCrownSquadOrder_11"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadTarget_10",
+      "Type": "HighLevelWar.TaskOnceCrownSquadTarget",
+      "Fields": {
+        "Target": {
+          "Source": "Value",
+          "Value": "RangedEnemy"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadOrder_11",
+      "Type": "HighLevelWar.TaskOnceCrownSquadOrder",
+      "Fields": {
+        "Order": {
+          "Source": "Value",
+          "Value": "Advance"
+        },
+        "Point": {
+          "Source": "Value",
+          "Value": "Candidate"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_12",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownSquadFront_13",
+          "TaskNodeSequence_14"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadFront_13",
+      "Type": "HighLevelWar.TaskOnceCrownSquadFront",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "UseAssignment"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskOnceCrownSquadFront_13Unsecured"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_14",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceRunImmediate_2",
+          "TaskOnceCrownSquadFront_3",
+          "TaskOnceCrownSquadFront_4",
+          "TaskOnceCrownSquadFront_5"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSquadFront_13Unsecured",
+      "Type": "HighLevelWar.TaskConditionCrownSquadSituation",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "AssignedObjectiveSecured"
+        },
+        "Range": {
+          "Source": "Value",
+          "Value": 4
+        },
+        "Invert": {
+          "Source": "Value",
+          "Value": true
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

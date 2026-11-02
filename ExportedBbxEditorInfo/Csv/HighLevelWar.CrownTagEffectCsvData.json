@@ -1,0 +1,112 @@
+
+{
+  "TypeName" : "CrownTagEffectCsvData",
+  "FullTypeName" : "HighLevelWar.CrownTagEffectCsvData",
+  "DataGroup"    : "Crown",
+  "DataLoadType" : "Override",
+  "TableNames"   : [
+    "CrownTagEffectCsvData"
+  ],
+  "Columns"      : [
+    {
+      "Name" : "Tag",
+      "BindingMemberName" : "Tag",
+      "DisplayName"       : "Tag",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "Enum",
+        "TypeName" : "HighLevelWar.ECrownUnitTag",
+        "ElementType" : null,
+        "EnumValues"  : [
+          "None",
+          "Infantry",
+          "Polearm",
+          "ShieldBearer",
+          "Armored",
+          "Large",
+          "LandCavalry",
+          "Archer",
+          "Crossbow",
+          "Militia",
+          "Siege",
+          "Hero",
+          "Flying",
+          "FlyingCavalry",
+          "Beast",
+          "Cavalry",
+          "Mage",
+          "ArchersOrMages",
+          "Firearm",
+          "HeroKillRecovery",
+          "HeroBattleExample",
+          "HeroInspire",
+          "HeroBanner",
+          "HeroUnyielding",
+          "HeroHammerKillSp",
+          "Summon"
+        ],
+        "EnumNumericValues" : {
+          "None" : 0,
+          "Infantry" : 16,
+          "Polearm"  : 32,
+          "ShieldBearer" : 64,
+          "Armored"      : 128,
+          "Large"        : 256,
+          "LandCavalry"  : 512,
+          "Archer"       : 1024,
+          "Crossbow"     : 2048,
+          "Militia"      : 4096,
+          "Siege"        : 8192,
+          "Hero"         : 16384,
+          "Flying"       : 32768,
+          "FlyingCavalry" : 65536,
+          "Beast"         : 131072,
+          "Cavalry"       : 262144,
+          "Mage"          : 524288,
+          "ArchersOrMages" : 527360,
+          "Firearm"        : 1048576,
+          "HeroKillRecovery" : 2097152,
+          "HeroBattleExample" : 4194304,
+          "HeroInspire"       : 8388608,
+          "HeroBanner"        : 16777216,
+          "HeroUnyielding"    : 33554432,
+          "HeroHammerKillSp"  : 67108864,
+          "Summon"            : 134217728
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    },
+    {
+      "Name" : "TaskKey",
+      "BindingMemberName" : "TaskKey",
+      "DisplayName"       : "Task Key",
+      "Tooltip"           : "",
+      "Type"              : {
+        "Kind" : "String",
+        "TypeName" : "System.String",
+        "ElementType" : null,
+        "EnumValues"  : [
+        ],
+        "EnumNumericValues" : {
+        }
+      },
+      "Required"          : false,
+      "Unique"            : false,
+      "ReadOnly"          : false,
+      "Minimum"           : null,
+      "Maximum"           : null,
+      "ReferenceTypeName" : "",
+      "ReferenceFieldName" : "",
+      "Fields"             : [
+      ]
+    }
+  ]
+}

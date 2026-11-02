@@ -1,0 +1,42 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskExportInfo"
+    },
+    "TaskTypeName"     : "TaskOnceCrownUnitAction",
+    "TaskFullTypeName" : "HighLevelWar.TaskOnceCrownUnitAction",
+    "Comment"          : "\u5355\u4F4D\u884C\u52A8\uFF1A\u5728\u5DF2\u901A\u8FC7\u6E38\u620F\u89C4\u5219\u4E0E\u4EFB\u52A1\u8FB9\u754C\u7684\u5F53\u524D\u5355\u4F4D\u5019\u9009\u4E2D\u9009\u62E9\uFF0C\u4E0D\u6267\u884C\u547D\u4EE4",
+    "Tags"             : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Action",
+        "1"                : "Once"
+    },
+    "FieldInfos"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            }
+        },
+        "0"                : {
+            "Default.TypeInfo" : {
+                "FullType" : "BbxCommon.Internal.TaskExportFieldInfo"
+            },
+            "FieldName"        : "Policy",
+            "TypeInfo"         : {
+                "Default.TypeInfo" : {
+                    "FullType" : "BbxCommon.Internal.TaskExportTypeInfo"
+                },
+                "TypeName"         : "HighLevelWar.ECrownUnitActionPolicy",
+                "GenericType1"     : "null",
+                "GenericType2"     : "null"
+            },
+            "Comment"          : "null"
+        }
+    }
+}

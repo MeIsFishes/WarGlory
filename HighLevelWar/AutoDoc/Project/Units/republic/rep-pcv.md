@@ -1,0 +1,78 @@
+# 手枪骑兵
+
+## 1. 基本信息与一句话描述
+
+配置ID：`Republic_PistolCavalry`。阵营：共和国。
+
+一句话描述：身披胸甲的共和国精锐骑兵，以短程手枪压制敌人，装填间隙使用马刀近战。
+
+名称键：`CROWN_UNIT_REP_PCV_DISPLAYNAME`；描述键：`CROWN_UNIT_REP_PCV_DESCRIPTION`。
+
+## 2. 单位定位
+
+短程射击与马刀并用的机动骑兵；射后可切近战，主动装填需科技解锁。
+
+## 3. 外观与武装
+
+钢盔胸甲、蓝白制服与棕马；一手持手枪，另一手持定长马刀。射击、装填和近战分别有动作。
+
+### 模型选择
+
+| 模型ID | VisualId / 移动外观 | 条件 / 优先级 | 预览资源 |
+| --- | --- | --- | --- |
+| `Republic_PistolCavalry` | `Republic_PistolCavalry` | 默认；Priority=0 | [Crown_REP_PCV_Preview](../../../../Assets/Resources/Crown/Art/Units/Previews/Crown_REP_PCV_Preview.png) |
+
+## 4. 攻击与特殊行为
+
+| 攻击 | 用途 | 请求动作组 | 限制与差异 |
+| --- | --- | --- | --- |
+| 手枪射击 `Republic_PistolCavalry_PrimaryAttack` | 远程 / 物理 | `Primary` | 仅用于主动攻击，不能反击；射后有装填限制 |
+| 马刀挥砍 `Republic_PistolCavalry_Sabre` | 近战 / 物理 | `Melee` | 可主动攻击及合法近身反击；手枪装填不禁用马刀 |
+
+## 5. 天生技能
+
+无。当前配置未声明此类技能。
+
+## 6. 可获得技能
+
+| 技能 | 类型 | 当前效果 | 来源与触发 |
+| --- | --- | --- | --- |
+| 重装填 `reload` | 主动 | 消耗SP，立即清除装填状态；不消耗攻击动作，须先有装填状态。 | 科技「工业行会」`republic-industrial-guild`研究完成，单位满足筛选条件；主动点击施放；需要AttackBlocked装填状态 |
+| 抵近射击 `technology-republic-close-shot` | 被动 | 手枪攻击陆地骑兵或飞行骑兵时获得优势。 | 科技「抵近射击」`republic-close-shot`研究完成，单位满足筛选条件；获得后自动挂载，不可点击选中 |
+| 践踏 `technology-republic-trampling` | 被动 | 马刀攻击步兵时获得优势。 | 科技「践踏」`republic-trampling`研究完成，单位满足筛选条件；获得后自动挂载，不可点击选中 |
+
+此处列出授予独立技能ID的已实现途径；直接属性科技、英雄升级附加参数和武器自带的装填限制不另虚构为技能。科技来源还受拥有者阵营与研究合法性约束。
+
+## 7. 动画清单
+
+本外观以原待机A核对骑手、马匹、服装及武器；移动使用独立低迈步双帧。
+
+| 用途 | 实际动画ID | 条件Task与播放 |
+| --- | --- | --- |
+| 重受击与致死 | `Republic_PistolCavalry_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用重受击并渐隐 |
+| 轻受击 | `Republic_PistolCavalry_HitReaction_Light` | `CrownAnimationLightHit`；单姿态；致死复用重受击并渐隐 |
+| 双待机 | `Republic_PistolCavalry_Idle` | `CrownAnimationNotMoving`；随机停留交替 |
+| 近战候选 | `Republic_PistolCavalry_MeleeAttack_Heavy` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
+| 近战候选 | `Republic_PistolCavalry_MeleeAttack_Light` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
+| 手枪射击 | `Republic_PistolCavalry_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
+| 装填表现 | `Republic_PistolCavalry_Reload` | `CrownAnimationAlways`；沿原正式表现配置 |
+| 骑乘移动 | `Republic_PistolCavalry_Run` | `CrownAnimationMoving`；独立双帧按移动表现时间循环 |
+
+详见[动画剧本](#8-动画剧本)。
+
+## 8. 动画剧本
+
+待机在相近完整骑乘姿态之间停留交替。移动保持骑手坐姿、衣甲、马具和持械，马匹前腿、后腿两组分别交换近远侧的前后与承重，四蹄低迈步，不高抬膝或扬蹄。腿部从肩/髋经膝/跗关节至蹄连续，蹄毛标记随所属腿保持；骑靴始终在马镫内，缰绳连接握点和笼头。脚步声音沿原事件内容随移动帧触发，移动按每0.6秒的双帧保持稳定步态。
+
+移动时仍一手持马刀、一手持手枪，保持缰绳关系，不随切帧开火。射击采用原单张发射姿态，独立投射物抵达后触发目标反馈；马刀按近战候选选择单姿态，位移、虚影和声音沿原表现配置。装填沿既有独立表现配置，移动切帧不重新结算装填状态。轻重受击使用各自原姿态和声音，致死复用重受击并渐隐。
+
+## 9. 配置与资源索引
+
+| 内容 | 来源 |
+| --- | --- |
+| 单位、攻击、模型 | [CrownUnitCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownUnitCsvData.csv)；[CrownAttackCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownAttackCsvData.csv)；[CrownUnitModelCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownUnitModelCsvData.csv) |
+| 本地化 | [Loc_zh_CN.csv](../../../../Assets/Resources/Crown/Localization/Loc_zh_CN.csv)；[Loc_en_US.csv](../../../../Assets/Resources/Crown/Localization/Loc_en_US.csv) |
+| 技能及科技授予 | [CrownSkillCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownSkillCsvData.csv)；[CrownTechnologyCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv) |
+| 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
+
+移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_PistolCavalry/Movement/`；运行图为对应`Assets/Resources/`目录。[移动作者资产](../../../../Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_Run.asset)保留原ID与动作组，Frame.Scale及模型布局保持原值。

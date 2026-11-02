@@ -1,0 +1,174 @@
+using System;
+using System.Collections.Generic;
+using BbxCommon;
+
+namespace HighLevelWar
+{
+    /// <summary>Capture knowledge when each event occurs; never reconstruct history from the current board.</summary>
+    public static class CrownBattleLog
+    {
+        public sealed class Pending : PooledObject
+        {
+            public CrownActionLog Record;
+            public readonly List<Entry> Entries=new();
+            protected override void OnCollect(){Record=null;Entries.Clear();}
+        }
+        public struct Entry
+        {
+            public CrownBattleEvent Event;
+            public int Visible,ActorKnown;
+            public string Actor,Target;
+        }
+        public static void Begin(CrownBattleState s,CrownAction action)
+        {
+            Abort(s);s.PendingLog=ObjectPool<Pending>.Alloc();
+            s.PendingLog.Record=new CrownActionLog{Round=s.Round,Player=action.Player,Action=ActionName(action.Kind)};
+            s.PendingLog.Record.Observers=new List<CrownPlayerLog>();
+            for(int p=0;p<s.Armies.Length;p++)s.PendingLog.Record.Observers.Add(new CrownPlayerLog());
+        }
+        public static void Abort(CrownBattleState s){s.PendingLog?.CollectToPool();s.PendingLog=null;}
+        internal static void CompletePoseVolley(CrownBattleState state,int first,int pendingFirst,int actor,string attack,int count,float endTime)
+        {
+            CrownBattleEvent Update(CrownBattleEvent value)
+            {
+                if(value.Actor==actor && value.AttackId==attack && value.Pose.Enabled)
+                {value.StrikeCount=count;value.ActionDuration=endTime;}
+                return value;
+            }
+            for(int i=first;i<state.Events.Count;i++)state.Events[i]=Update(state.Events[i]);
+            var entries=state.PendingLog?.Entries;
+            if(entries==null)return;
+            for(int i=pendingFirst;i<entries.Count;i++){var entry=entries[i];entry.Event=Update(entry.Event);entries[i]=entry;}
+        }
+        public static void Add(CrownBattleState s,CrownBattleEvent e)
+        {
+            CrownBoardRules.UpdateVisibility(s);
+            var pending=s.PendingLog;
+            var actor=s.Units.Find(u=>u.Id==e.Actor);var target=s.Units.Find(u=>u.Id==e.Target);
+            var entry=new Entry{Event=e,Actor=Name(actor),Target=Name(target)};
+            var settlement=e.Settlement==null?null:CrownBoardRules.Map(s).Buildings.Find(b=>b.Id==e.Settlement.BuildingId);
+            bool clash=e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射" || e.Kind=="遭遇阻挡";
+            for(int p=0;p<s.Armies.Length;p++)
+            {
+                bool involved=clash && (actor!=null && CrownTeamRules.SameTeam(s,actor.Owner,p) || target!=null && CrownTeamRules.SameTeam(s,target.Owner,p));
+                bool actorKnown=actor!=null && CrownBoardRules.UnitVisible(s,p,actor);
+                bool targetKnown=target!=null && CrownBoardRules.UnitVisible(s,p,target);
+                bool placeVisible=CrownBoardRules.CellVisible(s,p,e.Cell) || settlement!=null && settlement.Members.Exists(c=>CrownBoardRules.CellVisible(s,p,c));
+                bool visible=involved || (clash?actorKnown && targetKnown:e.Kind=="散射落空"?actor?.Owner==p || CrownBoardRules.CellVisible(s,p,e.Cell):
+                    e.Kind=="开始研发" || e.Kind=="研发完成" || e.Kind=="炼金术"?e.Player==p:
+                    e.Kind=="村庄庆典"?e.Player==p || CrownBoardRules.CellVisible(s,p,e.Cell):
+                    e.Kind=="主城升级"?(!string.IsNullOrEmpty(e.SubjectId) && e.Player==p) || CrownBoardRules.CellVisible(s,p,e.Cell):e.Kind=="死亡" || e.Kind=="撤离" || e.Kind=="治疗"?targetKnown:actorKnown);
+                if(e.Area!=null)visible=e.Player==p || placeVisible;
+                if(e.Kind is "区域伤害" or "区域治疗")visible=targetKnown || target?.Owner==p;
+                if(e.Settlement!=null)
+                    visible=e.Player==p || (e.Kind=="建筑完成" || e.Kind=="建筑拆除") && placeVisible;
+                // A lethal strike can remove the observer's last source of forest vision.
+                if(e.Kind=="死亡")foreach(var prior in s.Events)
+                    if(prior.Target==e.Target && (prior.Kind=="攻击" || prior.Kind=="反击" || prior.Kind=="散射" || prior.Kind=="区域伤害") && (prior.ObserverMask&(1<<p))!=0)visible=true;
+                if(visible)entry.Visible|=1<<p;
+                if(actorKnown || involved)entry.ActorKnown|=1<<p;
+                if(targetKnown || involved || e.Kind=="死亡" && visible)e.TargetMask|=1<<p;
+                if(placeVisible)e.CellMask|=1<<p;
+            }
+            e.KnowledgeCaptured=true;e.ObserverMask=entry.Visible;e.ActorMask=entry.ActorKnown;
+            entry.Event=e;s.Events.Add(e);pending?.Entries.Add(entry);
+            CrownPresentation.RecordKnowledge(s,e);
+        }
+        public static void Commit(CrownBattleState s,CrownAction action)
+        {
+            var pending=s.PendingLog;s.PendingLog=null;if(pending==null)return;
+            var record=pending.Record;record.Revision=s.Revision;
+            for(int p=0;p<s.Armies.Length;p++)
+            {
+                var lines=record.ForPlayer(p);
+                for(int i=0;i<pending.Entries.Count;i++)
+                {
+                    var entry=pending.Entries[i];if((entry.Visible&(1<<p))==0)continue;
+                    var e=entry.Event;string actor=(entry.ActorKnown&(1<<p))!=0?entry.Actor:CrownLocalization.Token("CROWN_TEXT_0121");
+                    string cell="（"+e.Cell+"）";
+                    switch(e.Kind)
+                    {
+                        case "开始建造":case "取消建造":case "建筑完成":case "建筑拆除":
+                            lines.Add(CrownLocalization.Token(CrownLocalization.EventKey(e.Kind))+" · "+e.Settlement.BuildingName+
+                                (string.IsNullOrEmpty(e.Settlement.StageName)?"":" / "+LocApi.GetLocText(e.Settlement.StageName))+cell+
+                                (e.Kind=="建筑拆除"?" · "+CrownLocalization.Token(e.Settlement.ClearReason switch
+                                {
+                                    ECrownSettlementClearReason.Captured => "CROWN_CONSTRUCTION_ClearReason_Captured",
+                                    ECrownSettlementClearReason.Destroyed => "CROWN_CONSTRUCTION_ClearReason_Destroyed",
+                                    ECrownSettlementClearReason.Neutralized => "CROWN_CONSTRUCTION_ClearReason_Neutralized",
+                                    ECrownSettlementClearReason.ProsperityLost => "CROWN_CONSTRUCTION_ClearReason_ProsperityLost",
+                                    _ => throw new ArgumentOutOfRangeException(nameof(e.Settlement.ClearReason))
+                                }):""));break;
+                        case "开始研发":case "研发完成":
+                            lines.Add(CrownLocalization.Token(CrownLocalization.EventKey(e.Kind))+" · "+CrownLocalization.Token(DataApi.GetData<CrownTechnologyCsvData>(e.SubjectId).DisplayNameKey)+cell);break;
+                        case "区域创建":case "区域注入":case "区域爆炸":lines.Add(CrownLocalization.Token(CrownLocalization.EventKey(e.Kind))+cell);break;
+                        case "炼金术":lines.Add(actor+CrownLocalization.Token("CROWN_TEXT_0122")+e.GoldDelta+CrownLocalization.Token("CROWN_TEXT_0123"));break;
+                        case "主城升级":lines.Add(CrownLocalization.Token("CROWN_TEXT_0124")+e.HpAfter+CrownLocalization.Token("CROWN_TEXT_0125")+cell);break;
+                        case "区域伤害":case "攻击":case "反击":case "散射":
+                            lines.Add(CrownLocalization.Token(CrownLocalization.EventKey(e.Kind))+" "+e.StrikeIndex+"/"+e.StrikeCount+" · "+actor+" → "+entry.Target+cell+
+                                CrownLocalization.Token("CROWN_TEMP_SHIELD_NAME")+" -"+e.TemporaryShieldLoss+" ("+e.TemporaryShieldAfter+") · "+CrownLocalization.Token("CROWN_TEXT_0126")+e.ShieldLoss+CrownLocalization.Token("CROWN_TEXT_0127")+e.HpLoss+CrownLocalization.Token("CROWN_TEXT_0128")+e.ShieldAfter+CrownLocalization.Token("CROWN_TEXT_0129")+e.HpAfter+CrownLocalization.Token("CROWN_TEXT_0130")+
+                                (e.ShieldLoss>0 && e.ShieldAfter==0?CrownLocalization.Token("CROWN_TEXT_0131"):""));break;
+                        case "散射落空":lines.Add(CrownLocalization.Token("CROWN_TEXT_0132")+e.StrikeIndex+"/"+e.StrikeCount+" · "+cell);break;
+                        case "死亡":lines.Add(entry.Target+cell+CrownLocalization.Token("CROWN_TEXT_0133"));break;
+                        case "撤离":lines.Add(entry.Target+cell+CrownLocalization.Token("CROWN_TEXT_0134"));break;
+                        case "区域治疗":case "治疗":lines.Add(actor+" → "+entry.Target+cell+CrownLocalization.Token("CROWN_TEXT_0135")+(-e.HpLoss)+CrownLocalization.Token("CROWN_TEXT_0128")+e.HpAfter+CrownLocalization.Token("CROWN_TEXT_0130"));break;
+                        case "临时护盾":lines.Add(entry.Target+" · "+CrownLocalization.Token("CROWN_TEMP_SHIELD_NAME")+" "+e.TemporaryShieldAfter);break;
+                        case "临时护盾到期":lines.Add(entry.Target+" · "+CrownLocalization.Token("CROWN_TEMP_SHIELD_EXPIRED"));break;
+                        case "SP恢复":lines.Add(actor+" → "+entry.Target+cell+" +"+e.SpChange+" SP");break;
+                        case "移动":lines.Add(actor+CrownLocalization.Token("CROWN_TEXT_0136")+cell);break;
+                        case "占领进度":lines.Add(actor+cell+CrownLocalization.Token("CROWN_TEXT_0137")+e.HpAfter+"/"+BbxCommon.DataApi.GetData<CrownRulesData>().CaptureThreshold);break;
+                        case "占领完成":lines.Add(actor+cell+CrownLocalization.Token("CROWN_TEXT_0138"));break;
+                        case "遭遇阻挡":lines.Add(actor+cell+CrownLocalization.Token("CROWN_TEXT_0139")+entry.Target+CrownLocalization.Token("CROWN_TEXT_0140"));break;
+                        case "指挥能力":lines.Add(actor+CrownLocalization.Token("CROWN_TEXT_0142"));break;
+                    }
+                }
+                if(lines.Count==0 && (p==record.Player || action.Kind==CrownActionKind.EndTurn || action.Kind==CrownActionKind.Surrender))
+                    lines.Add(record.Action);
+            }
+            if(record.Observers.Exists(o=>o.Lines.Count>0))(s.History??=new List<CrownActionLog>()).Add(record);
+            pending.CollectToPool();
+        }
+        private static string Name(CrownUnitState unit)=>unit==null?CrownLocalization.Token("CROWN_TEXT_0121"):CrownLocalization.Token(DataApi.GetData<CrownUnitCsvData>(unit.UnitId).DisplayNameKey)+" #"+unit.Id;
+        public static string ActionName(CrownActionKind kind)
+        {
+            switch(kind)
+            {
+                case CrownActionKind.Attack:return CrownLocalization.Token("CROWN_TEXT_0112");case CrownActionKind.Scatter:return CrownLocalization.Token("CROWN_TEXT_0114");
+                case CrownActionKind.Wait:return CrownLocalization.Token("CROWN_TEXT_0143");case CrownActionKind.Heal:return CrownLocalization.Token("CROWN_TEXT_0061");
+                case CrownActionKind.Capture:return CrownLocalization.Token("CROWN_TEXT_0144");case CrownActionKind.Command:return CrownLocalization.Token("CROWN_TEXT_0141");
+                case CrownActionKind.Recruit:return CrownLocalization.Token("CROWN_TEXT_0145");case CrownActionKind.Upgrade:return CrownLocalization.Token("CROWN_TEXT_0146");
+                case CrownActionKind.Research:return CrownLocalization.Token("CROWN_TEXT_0147");
+                case CrownActionKind.Construction:return CrownLocalization.Token("CROWN_CONSTRUCTION_Order");
+                case CrownActionKind.AssignUnitBonus:return CrownLocalization.Token("CROWN_BONUS_AssignAction");
+                case CrownActionKind.Deploy:return CrownLocalization.Token("CROWN_TEXT_0148");case CrownActionKind.CancelOrder:return CrownLocalization.Token("CROWN_TEXT_0149");
+                case CrownActionKind.EndTurn:return CrownLocalization.Token("CROWN_TEXT_0150");case CrownActionKind.Surrender:return CrownLocalization.Token("CROWN_TEXT_0151");
+                default:return CrownLocalization.Token("CROWN_TEXT_0152");
+            }
+        }
+        public static void Validate(CrownBattleState s)
+        {
+            int previous=0;
+            foreach(var record in s.History)
+            {
+                if(record==null || record.Player<0 || record.Player>=s.Armies.Length || record.Round<1 || record.Round>s.Round ||
+                    record.Revision<=previous || record.Revision>s.Revision || string.IsNullOrEmpty(record.Action) || record.Action.Length>40 ||
+                    record.Left==null || record.Right==null)throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0153"));
+                if(record.Observers==null)
+                {
+                    if(s.Armies.Length!=2)throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0154"));
+                    record.Observers=new List<CrownPlayerLog>{new CrownPlayerLog{Lines=record.Left},new CrownPlayerLog{Lines=record.Right}};
+                    record.Left=new List<string>();record.Right=new List<string>();
+                }
+                if(record.Observers.Count!=s.Armies.Length)throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0155"));
+                foreach(var observer in record.Observers)
+                {
+                    if(observer?.Lines==null)throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0156"));
+                    foreach(var line in observer.Lines)ValidateLine(line);
+                }
+                previous=record.Revision;
+            }
+        }
+        private static void ValidateLine(string line)
+        {if(string.IsNullOrEmpty(line) || line.Length>1000)throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0157"));}
+    }
+}

@@ -1,0 +1,87 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAi",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Entry"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Entry",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Research",
+          "Upgrade"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Research",
+      "Type": "HighLevelWar.TaskOnceCrownResource",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Research"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Upgrade",
+      "Type": "HighLevelWar.TaskOnceCrownUpgrade",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "UpgradeWeight"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "UpgradeWeight",
+      "Type": "HighLevelWar.TaskConditionCrownDevelopment",
+      "Fields": {
+        "Condition": {
+          "Source": "Value",
+          "Value": "WeightAtLeast"
+        },
+        "Threshold": {
+          "Source": "Blackboard",
+          "Value": "Personality.UpgradePaymentWeight"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

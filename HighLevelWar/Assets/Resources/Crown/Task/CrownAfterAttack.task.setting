@@ -1,0 +1,50 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownBuff",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceCrownBuff_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownBuff_1",
+            "Type": "HighLevelWar.TaskOnceCrownBuff",
+      "Fields": {
+                "Operation": {
+                    "Source": "Value",
+                    "Value": "ApplyReload"
+                },
+                "Kind": {
+                    "Source": "Value",
+                    "Value": "AttackBlocked"
+                },
+        "UseAttackReloadTurns": {
+          "Source": "Value",
+          "Value": true
+        },
+        "Turns": {
+                    "Source": "Value",
+                    "Value": 1
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownSquadMemberRole",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "None",
+        "1"                : "Tank",
+        "2"                : "Assault",
+        "3"                : "Ranged",
+        "4"                : "Healer",
+        "5"                : "Support"
+    }
+}

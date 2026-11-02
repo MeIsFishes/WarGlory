@@ -1,0 +1,318 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using BbxCommon;
+
+namespace HighLevelWar
+{
+    public static partial class CrownAttributeRules
+    {
+        public static CrownUnitStats ForPlayer(CrownBattleState state, int player, string unitId)
+        {
+            var data = DataApi.GetData<CrownUnitCsvData>(unitId);
+            if (data == null) return null;
+            if (player < 0) return BaseStats(data);
+            var army = state.Armies[player];
+            army.Progression.AttributeCache ??= new Dictionary<string, CrownUnitStats>();
+            if (!army.Progression.AttributeCache.TryGetValue(unitId, out var stats))
+            {
+                stats = new CrownUnitStats();
+                army.Progression.AttributeCache.Add(unitId, stats);
+                Rebuild(stats, data, army, null);
+                // Project technology-granted instance passives through the same spawn path, on a pooled subject.
+                var subject=ObjectPool<CrownUnitState>.Alloc();
+                try
+                {
+                    subject.UnitId=unitId;subject.Owner=player;subject.Hp=1;
+                    subject.AttributeArmy=army;subject.Attributes??=new CrownUnitStats();
+                    subject.Attributes.CopyFrom(stats);subject.AttributesReady=true;
+                    CrownTechnologyRules.ApplyOwnedToUnit(state,subject);
+                    stats.CopyFrom(ForUnit(subject));
+                }
+                catch { army.Progression.AttributeCache.Remove(unitId);throw; }
+                finally { subject.CollectToPool(); }
+            }
+            return stats;
+        }
+
+        private static CrownUnitStats BaseStats(CrownUnitCsvData data)
+        {
+            // The immutable CSV owns its reusable base-only projection for its data-group lifetime.
+            if (data.BaseStats == null) { data.BaseStats = new CrownUnitStats(); data.BaseStats.Reset(data); data.BaseStats.SetModel(CrownUnitModelRules.Select(data.Id)); }
+            return data.BaseStats;
+        }
+
+        public static CrownUnitStats ForUnit(CrownUnitState unit)
+        {
+            if (!unit.AttributesReady)
+            {
+                var data = DataApi.GetData<CrownUnitCsvData>(unit.UnitId)
+                    ?? throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0064") + unit.UnitId);
+                unit.Attributes ??= new CrownUnitStats();
+                Rebuild(unit.Attributes, data, unit.AttributeArmy, unit.AttributeSources);
+                unit.Attributes.SelectAttack(unit.Summon?.AttackId);
+                unit.Attributes.SetModel(CrownUnitModelRules.Select(unit.UnitId,unit.AttributeArmy,unit));
+                unit.AttributesReady = true;
+            }
+            return unit.Attributes;
+        }
+
+        public static void Bind(CrownBattleState state, CrownUnitState unit)
+        {
+            if (state == null || unit == null || unit.Owner < -1 || unit.Owner >= state.Armies.Length)
+                throw new ArgumentException("Invalid unit attribute binding");
+            if (unit.AttributeSources == null) throw new ArgumentException("Missing unit attribute sources");
+            if(unit.HeroUpgrades.Count>0)CrownHeroRules.ValidateUpgradeSelection(unit.HeroUpgrades);
+            var data = DataApi.GetData<CrownUnitCsvData>(unit.UnitId)
+                ?? throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0064") + unit.UnitId);
+            var army = unit.Owner >= 0 ? state.Armies[unit.Owner] : null;
+            var projection = SimplePool<CrownUnitStats>.Alloc();
+            try
+            {
+                Rebuild(projection, data, army, unit.AttributeSources);
+                projection.SelectAttack(unit.Summon?.AttackId);
+                projection.SetModel(CrownUnitModelRules.Select(unit.UnitId,army,unit));
+                ValidateSettlementRanges(projection);
+                unit.ResourceState=state;unit.AttributeArmy = army;
+                unit.Attributes ??= new CrownUnitStats();
+                unit.Attributes.CopyFrom(projection);
+                unit.AttributesReady = true;
+                ClampCurrent(unit); // Binding changes eligibility, never heals or grants actions.
+            }
+            finally { projection.Clear(); SimplePool<CrownUnitStats>.Collect(projection); }
+        }
+
+        private static void Rebuild(CrownUnitStats stats, ICrownUnitStats data,
+            CrownArmyState army, List<CrownAttributeSource> temporary, List<CrownAttributeSource> permanentOverride = null)
+        {
+            stats.Reset(data);
+            var permanent=permanentOverride ?? army?.Progression.AttributeSources;
+            if (permanent != null) foreach (var source in permanent) stats.AddTags(source);
+            if (temporary != null) foreach (var source in temporary) stats.AddTags(source);
+            stats.ResolveTagFlags();
+            if (permanent != null) foreach (var source in permanent) stats.Add(source);
+            if (temporary != null) foreach (var source in temporary) stats.Add(source);
+            stats.IncomingDamageListeners=CrownIncomingDamageListeners.Create(army,stats);
+            stats.SetModel(CrownUnitModelRules.Select(data.Id,army));
+        }
+
+        public static void SetPermanent(CrownBattleState state, int player, CrownAttributeSource source)
+        {
+            source.Validate(); source=source.Copy();
+            var army = state.Armies[player];
+            // Capture the old limits before changing the shared authority, including units not yet queried.
+            foreach (var unit in state.Units) if (unit.Owner == player) ForUnit(unit);
+            if(army.Progression.AttributeSources==null)throw new ArgumentException("Missing army attribute sources");
+            int index = army.Progression.AttributeSources.FindIndex(s => s.Id == source.Id);
+            var candidate = SimplePool<List<CrownAttributeSource>>.Alloc();
+            try
+            {
+                candidate.AddRange(army.Progression.AttributeSources);
+                if (index < 0) candidate.Add(source); else candidate[index] = source;
+                if (HasSettlementSources(candidate) || HasSettlementSources(army.Progression.AttributeSources))
+                {
+                    foreach (var unit in state.Units)
+                        if (unit.Owner == player)
+                            ValidateProjection(DataApi.GetData<CrownUnitCsvData>(unit.UnitId), army, unit.AttributeSources, candidate);
+                    foreach (var data in DataApi.GetEnumerator<CrownUnitCsvData>())
+                        ValidateProjection(data, army, null, candidate);
+                }
+                else
+                {
+                    foreach (var unit in state.Units)
+                        if (unit.Owner == player && HasSettlementSources(unit.AttributeSources))
+                            ValidateProjection(DataApi.GetData<CrownUnitCsvData>(unit.UnitId), army, unit.AttributeSources, candidate);
+                }
+            }
+            finally { candidate.CollectToPool(); }
+            if (index < 0) army.Progression.AttributeSources.Add(source); else army.Progression.AttributeSources[index] = source;
+            army.Progression.AttributeCache?.Clear();
+            foreach (var unit in state.Units)
+                if (unit.Owner == player) Refresh(unit, true);
+            CrownResourceRules.Changed(state);
+        }
+
+        public static void SetTemporary(CrownUnitState unit, CrownAttributeSource source, bool fillAddedLimit = false)
+        {
+            source.Validate(); source=source.Copy(); ForUnit(unit);
+            if(unit.AttributeSources==null)throw new ArgumentException("Missing unit attribute sources");
+            int index = unit.AttributeSources.FindIndex(s => s.Id == source.Id);
+            var candidate = SimplePool<List<CrownAttributeSource>>.Alloc();
+            try
+            {
+                candidate.AddRange(unit.AttributeSources);
+                if (index < 0) candidate.Add(source); else candidate[index] = source;
+                if (HasSettlementSources(candidate) || HasSettlementSources(unit.AttributeArmy?.Progression.AttributeSources))
+                    ValidateProjection(DataApi.GetData<CrownUnitCsvData>(unit.UnitId), unit.AttributeArmy, candidate);
+            }
+            finally { candidate.CollectToPool(); }
+            if (index < 0) unit.AttributeSources.Add(source); else unit.AttributeSources[index] = source;
+            Refresh(unit, fillAddedLimit);
+            CrownResourceRules.Changed(unit.ResourceState);
+        }
+
+        public static void RemoveTemporary(CrownUnitState unit, string sourceId)
+        {
+            ForUnit(unit);
+            if (HasSettlementSources(unit.AttributeSources) || HasSettlementSources(unit.AttributeArmy?.Progression.AttributeSources))
+            {
+                var candidate = SimplePool<List<CrownAttributeSource>>.Alloc();
+                try
+                {
+                    foreach (var source in unit.AttributeSources)
+                        if (source.Id != sourceId) candidate.Add(source);
+                    ValidateProjection(DataApi.GetData<CrownUnitCsvData>(unit.UnitId), unit.AttributeArmy, candidate);
+                }
+                finally { candidate.CollectToPool(); }
+            }
+            if (unit.AttributeSources.RemoveAll(s => s.Id == sourceId) > 0)
+            {Refresh(unit, false);CrownResourceRules.Changed(unit.ResourceState);}
+        }
+
+        private static void Refresh(CrownUnitState unit, bool fillAddedLimit)
+        {
+            int hp = unit.Attributes.Hp, shield = unit.Attributes.Shield;
+            unit.AttributesReady = false;
+            var next = ForUnit(unit);
+            if (unit.Hp <= 0) return;
+            if (fillAddedLimit)
+            {
+                unit.Hp = (int)Math.Min(int.MaxValue, (long)unit.Hp + Math.Max(0, next.Hp - hp));
+                unit.Shield = (int)Math.Min(int.MaxValue, (long)unit.Shield + Math.Max(0, next.Shield - shield));
+            }
+            unit.Hp = Math.Min(unit.Hp, next.Hp);
+            unit.Shield = Math.Min(unit.Shield, checked(next.Shield+unit.GrantedShieldRemaining));
+        }
+
+        public static void CopySnapshot(CrownUnitState source, CrownUnitState target)
+        {
+            target.Attributes ??= new CrownUnitStats();
+            target.Attributes.CopyFrom(ForUnit(source));
+            target.AttributesReady = true;
+            target.ResourceState=null;target.AttributeArmy = null;
+        }
+
+
+
+        private static void ValidateSources(List<CrownAttributeSource> sources)
+        {
+            var keys = new HashSet<string>();
+            foreach (var source in sources)
+            {
+                if (source == null || !keys.Add(source.Id)) throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0066"));
+                source.Validate();
+            }
+        }
+
+        public static string Describe(CrownUnitStats stats, ECrownAttribute key,double positionMultiplier=1,int? finalValue=null,bool showFinal=true)
+        {
+            if(stats.HasFixedHeroCosts && (key is ECrownAttribute.Food or ECrownAttribute.Gold or ECrownAttribute.ProductionCount or ECrownAttribute.Supply))
+                return (showFinal?FinalNumber(key==ECrownAttribute.Supply?CrownEconomyRules.SupplyText(stats.Supply):FinalValue(stats,key).ToString())+"\n":"")+LocApi.GetLocText("CROWN_HERO_FIXED_COSTS");
+            var attribute = stats.Attribute(key);
+            var text = new StringBuilder(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0067")).Append(key==ECrownAttribute.Supply?CrownEconomyRules.SupplyText(attribute.BaseValue):attribute.BaseValue.ToString());
+            bool hasSettlement = false;
+            decimal settlementPercent = 0, settlementFlat = 0;
+            foreach (var modifier in attribute.Modifiers)
+                if (modifier.AppliesTo(stats.DefaultAttackTags(key)) && modifier.Layer == ECrownAttributeLayer.HeroBase)
+                    text.Append("\n").Append(modifier.Source).Append(" +")
+                        .Append((((decimal)modifier.Multiplier - 1m) * 100m).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))
+                        .Append("%").Append(Duration(modifier));
+            foreach (var modifier in attribute.Modifiers)
+                if (modifier.AppliesTo(stats.DefaultAttackTags(key)) && modifier.Layer == ECrownAttributeLayer.Legacy && modifier.Flat != 0) text.Append("\n").Append(modifier.Source).Append(" ")
+                    .Append(modifier.Flat > 0 ? "+" : "").Append(modifier.Flat).Append(Duration(modifier));
+            foreach (var modifier in attribute.Modifiers)
+                if (modifier.AppliesTo(stats.DefaultAttackTags(key)) && modifier.Layer == ECrownAttributeLayer.Legacy && modifier.Multiplier != 1)
+                {
+                    text.Append("\n").Append(modifier.Source).Append(" ");
+                    if(key==ECrownAttribute.Supply)
+                        text.Append(((decimal)modifier.Multiplier-1m).ToString("+0%;-0%;0%",System.Globalization.CultureInfo.InvariantCulture));
+                    else text.Append("×").Append(modifier.Multiplier.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture));
+                    text.Append(Duration(modifier));
+                }
+            if(positionMultiplier!=1)text.Append(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0068")).Append(positionMultiplier.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture)).Append(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0069"));
+            foreach (var modifier in attribute.Modifiers)
+            {
+                if (modifier.Layer != ECrownAttributeLayer.Settlement || !modifier.AppliesTo(stats.DefaultAttackTags(key))) continue;
+                hasSettlement = true;
+                decimal percent = ((decimal)modifier.Multiplier - 1m) * 100m;
+                settlementPercent += percent;
+                settlementFlat += modifier.Flat;
+                text.Append("\n").Append(modifier.Source).Append(" +")
+                    .Append(percent.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)).Append("% +")
+                    .Append(modifier.Flat).Append(Duration(modifier));
+            }
+            if (hasSettlement)
+                text.Append(LocApi.GetLocText("CROWN_ATTRIBUTE_SETTLEMENT_TOTAL",
+                    settlementPercent.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture),
+                    settlementFlat.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            int result=finalValue??(positionMultiplier==1?FinalValue(stats,key):attribute.Value(0,positionMultiplier,attackTags:stats.DefaultAttackTags(key)));
+            return (showFinal?FinalNumber(key==ECrownAttribute.Supply?CrownEconomyRules.SupplyText(result):result.ToString())+"\n":"")+text.ToString();
+        }
+
+
+
+        public static int FinalValue(ICrownUnitStats s, ECrownAttribute key) => key switch
+        {
+            ECrownAttribute.Hp=>s.Hp, ECrownAttribute.Shield=>s.Shield,
+            ECrownAttribute.DamageMin=>s.DamageMin, ECrownAttribute.DamageMax=>s.DamageMax,
+            ECrownAttribute.Strikes=>s.Strikes, ECrownAttribute.Armor=>s.Armor,
+            ECrownAttribute.Move=>s.Move, ECrownAttribute.MinRange=>s.MinRange, ECrownAttribute.MaxRange=>s.MaxRange,
+            ECrownAttribute.Vision=>s.Vision, ECrownAttribute.Food=>s.Food, ECrownAttribute.Gold=>s.Gold,
+            ECrownAttribute.Supply=>s.Supply,
+            ECrownAttribute.CounterDamageReduction=>s.CounterDamageReduction,
+            ECrownAttribute.HealMin=>s.HealMin, ECrownAttribute.HealMax=>s.HealMax, ECrownAttribute.HealRange=>s.HealRange,
+            ECrownAttribute.AntiLarge=>s.AntiLarge, ECrownAttribute.AntiArmor=>s.AntiArmor, ECrownAttribute.AntiFlying=>s.AntiFlying,
+            ECrownAttribute.AntiArcher=>s.AntiArcher, ECrownAttribute.AntiArcherOrMage=>s.AntiArcherOrMage, ECrownAttribute.AntiMage=>s.AntiMage, ECrownAttribute.Regeneration=>s.Regeneration, ECrownAttribute.ProductionCount=>s.ProductionCount, 
+            ECrownAttribute.SpMax=>s is CrownUnitStats runtime?runtime.SpMax:(s as CrownUnitCsvData)?.SpMax??20,
+            ECrownAttribute.SpRecovery=>s is CrownUnitStats current?current.SpRecovery:(s as CrownUnitCsvData)?.SpRecovery??5,
+            ECrownAttribute.ScatterCount=>s.ScatterCount, _=>throw new ArgumentOutOfRangeException(nameof(key))
+        };
+        public static string DescribeGroup(CrownUnitStats s,int index)=>index switch
+        {
+            0=>Describe(s,ECrownAttribute.Hp),1=>Describe(s,ECrownAttribute.Shield),
+            2=>DescribeAttacks(s),
+            3=>Describe(s,ECrownAttribute.Strikes),4=>Describe(s,ECrownAttribute.Armor),5=>Describe(s,ECrownAttribute.Move),
+            6=>FinalNumber(s.MinRange==s.MaxRange?s.MinRange.ToString():s.MinRange+"~"+s.MaxRange)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0074")+Describe(s,ECrownAttribute.MinRange,showFinal:false)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0075")+Describe(s,ECrownAttribute.MaxRange,showFinal:false),
+            _=>Tags(s)
+        };
+        private static readonly string[] AttributeNames={"CROWN_TEXT_0076","CROWN_TEXT_0077","CROWN_TEXT_0078","CROWN_TEXT_0079","CROWN_TEXT_0080","CROWN_TEXT_0081","CROWN_TEXT_0018","CROWN_TEXT_0082","CROWN_TEXT_0083","CROWN_TEXT_0084","CROWN_TEXT_0085","CROWN_TEXT_0086",null,null,"CROWN_TEXT_0089","CROWN_TEXT_0090","CROWN_TEXT_0091","CROWN_TEXT_0092","CROWN_TEXT_0093","CROWN_TEXT_0094","CROWN_ATTRIBUTE_ANTI_FLYING","CROWN_ATTRIBUTE_ANTI_ARCHER","CROWN_ATTRIBUTE_ANTI_MAGE",null,"CROWN_ATTRIBUTE_REGENERATION","CROWN_ATTRIBUTE_PRODUCTION_COUNT","CROWN_ATTRIBUTE_ANTI_ARCHER_OR_MAGE","CROWN_ATTRIBUTE_SP_MAX","CROWN_ATTRIBUTE_SP_RECOVERY","CROWN_SUPPLY","CROWN_ATTRIBUTE_COUNTER_DAMAGE_REDUCTION"};
+        public static string AttributeName(ECrownAttribute key)
+        {
+            if (!Enum.IsDefined(typeof(ECrownAttribute), key) || key == ECrownAttribute.Count)
+                throw new ArgumentOutOfRangeException(nameof(key));
+            return LocApi.GetLocText(AttributeNames[(int)key]);
+        }
+
+        private static string Duration(CrownAttributeModifier modifier)
+            => string.IsNullOrEmpty(modifier.Duration) ? "" : "（" + modifier.Duration + "）";
+
+        public static string Tags(ICrownUnitStats stats)
+            =>Tags(stats.Tags);
+        public static string AttackTags(ECrownAttackTag tags)
+        {
+            var text=new StringBuilder();
+            Add(ECrownAttackTag.Melee,"CROWN_TEXT_0095"); Add(ECrownAttackTag.Ranged,"CROWN_TEXT_0096");
+            Add(ECrownAttackTag.Physical,"CROWN_TEXT_0097"); Add(ECrownAttackTag.Magical,"CROWN_TEXT_0098");
+            Add(ECrownAttackTag.Healing,"CROWN_TEXT_0061");
+            return text.ToString();
+            void Add(ECrownAttackTag tag,string key)
+            {if((tags&tag)!=0){if(text.Length>0)text.Append(" / ");text.Append(LocApi.GetLocText(key));}}
+        }
+        public static string Tags(ECrownUnitTag tags)
+        {
+            if(tags==ECrownUnitTag.Ranged)return LocApi.GetLocText("CROWN_TAG_RANGED");
+            var text = new StringBuilder();
+            Add(ECrownUnitTag.Mage,LocApi.GetLocText("CROWN_TAG_MAGE")); Add(ECrownUnitTag.Firearm,LocApi.GetLocText("CROWN_TAG_FIREARM"));
+            Add(ECrownUnitTag.Infantry, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0099")); Add(ECrownUnitTag.Polearm, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0100"));
+            Add(ECrownUnitTag.ShieldBearer, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0101")); Add(ECrownUnitTag.Armored, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0102"));
+            Add(ECrownUnitTag.Large, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0103")); Add(ECrownUnitTag.LandCavalry, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0104")); Add(ECrownUnitTag.Cavalry, BbxCommon.LocApi.GetLocText("CROWN_TAG_CAVALRY"));
+            Add(ECrownUnitTag.Flying,BbxCommon.LocApi.GetLocText("CROWN_TEXT_0105"));Add(ECrownUnitTag.FlyingCavalry,BbxCommon.LocApi.GetLocText("CROWN_TEXT_0106"));
+            Add(ECrownUnitTag.Beast,BbxCommon.LocApi.GetLocText("CROWN_UNIT_TAG_BEAST"));
+            Add(ECrownUnitTag.Archer, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0107")); Add(ECrownUnitTag.Crossbow, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0108"));
+            Add(ECrownUnitTag.Militia, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0109")); Add(ECrownUnitTag.Siege, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0110")); Add(ECrownUnitTag.Hero, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0111")); Add(ECrownUnitTag.Summon,LocApi.GetLocText("CROWN_TAG_SUMMON")); Add(ECrownUnitTag.Building,LocApi.GetLocText("CROWN_TAG_BUILDING"));
+            return text.ToString();
+            void Add(ECrownUnitTag tag, string name)
+            { if ((tags & tag) != 0) { if (text.Length > 0) text.Append("、"); text.Append(name); } }
+        }
+    }
+}

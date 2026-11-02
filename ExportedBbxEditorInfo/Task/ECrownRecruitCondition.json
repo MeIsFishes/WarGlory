@@ -1,0 +1,31 @@
+
+{
+    "Default.TypeInfo" : {
+        "FullType" : "BbxCommon.Internal.TaskEnumExportInfo"
+    },
+    "EnumTypeName"     : "HighLevelWar.ECrownRecruitCondition",
+    "EnumValues"       : {
+        "Default.TypeInfo" : {
+            "SpecialType" : "List",
+            "GenericType1" : {
+                "SpecialType" : "string"
+            }
+        },
+        "0"                : "Emergency",
+        "1"                : "Peaceful",
+        "2"                : "CapturerShortage",
+        "3"                : "FrontlineShortage",
+        "4"                : "UnitShortage",
+        "5"                : "Tier",
+        "6"                : "BelowTarget",
+        "7"                : "ArmorTarget",
+        "8"                : "SiegeTarget",
+        "9"                : "MinimumPhase",
+        "10"               : "DevelopmentPhase",
+        "11"               : "RecruitmentPhase",
+        "12"               : "SquadShortage",
+        "13"               : "SquadMinimumShortage",
+        "14"               : "CandidateIsUnit",
+        "15"               : "ProspectiveRatioAtMost"
+    }
+}

@@ -1,0 +1,5 @@
+Native controller preview; common camera viewport=200, center=(0,20), pixels/map-unit=3, color=0; no per-frame fitting/scaling.
+effect=Shared_Effects_WhiteColumn time=0.25 frame=2 y=76.28365 alpha=0.18 active=True
+2026-10-30T04:25:16.5685586Z clip=Empire_Karl_Level5_ActionSurge logical-time=0 frame=0 left=False key=Crown_IMP_KARL_L5_Rigid_SecondWind scale=1.157408 offset=(-1.44, -0.59) events=
+effect=Shared_Effects_WhiteColumn time=0.25 frame=2 y=76.28365 alpha=0.18 active=True
+2026-10-30T04:25:16.5905000Z clip=Empire_Karl_Level5_ActionSurge logical-time=0 frame=0 left=True key=Crown_IMP_KARL_L5_Rigid_SecondWind scale=1.157408 offset=(-1.44, -0.59) events=

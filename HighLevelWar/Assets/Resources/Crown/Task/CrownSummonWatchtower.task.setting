@@ -1,0 +1,168 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownSummon",
+    "Root": "Root",
+    "Nodes": [
+        {
+            "Name": "Root",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "ChooseAttack"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "ChooseAttack",
+            "Type": "BbxCommon.TaskNodeSelector",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "Arrow",
+                    "Musket",
+                    "GreekFire"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "Arrow",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "SelectArrow",
+                    "AttackArrow"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "SelectArrow",
+            "Type": "HighLevelWar.TaskOnceCrownSummonTarget",
+            "Fields": {
+                "ExpectedAttackId": {
+                    "Source": "Value",
+                    "Value": "Republic_Will_Watchtower_ArrowShot"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "AttackArrow",
+            "Type": "HighLevelWar.TaskOnceCrownSummonAttack",
+            "Fields": {},
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "Musket",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "SelectMusket",
+                    "AttackMusket"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "SelectMusket",
+            "Type": "HighLevelWar.TaskOnceCrownSummonTarget",
+            "Fields": {
+                "ExpectedAttackId": {
+                    "Source": "Value",
+                    "Value": "Republic_Will_Watchtower_MusketShot"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "AttackMusket",
+            "Type": "HighLevelWar.TaskOnceCrownSummonAttack",
+            "Fields": {},
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "GreekFire",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "SelectGreekFire",
+                    "AttackGreekFire"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "SelectGreekFire",
+            "Type": "HighLevelWar.TaskOnceCrownSummonTarget",
+            "Fields": {
+                "ExpectedAttackId": {
+                    "Source": "Value",
+                    "Value": "Republic_Will_Watchtower_GreekFireShot"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "AttackGreekFire",
+            "Type": "HighLevelWar.TaskOnceCrownSummonAttack",
+            "Fields": {},
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

@@ -1,0 +1,54 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Build"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Build",
+      "Type": "HighLevelWar.TaskOnceCrownSkillTargets",
+      "Fields": {
+        "SequenceTask": {
+          "Source": "Value",
+          "Value": "CrownSkillWindmillSequence"
+        },
+        "RecoveryGroup": {
+          "Source": "Value",
+          "Value": "Idle"
+        },
+        "RecoveryTask": {
+          "Source": "Value",
+          "Value": "CrownAnimationRecoveryPresentation"
+        },
+        "RecoveryParameters": {
+          "Source": "Value",
+          "Value": "Echo.Enabled,bool,true;Echo.FromScale,float,1.22;Echo.ToScale,float,1;Echo.FromAlpha,float,0;Echo.ToAlpha,float,1;Echo.Delay,float,0;Echo.Duration,float,0.5"
+        },
+        "RecoverySeconds": {
+          "Source": "Value",
+          "Value": 0.5
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

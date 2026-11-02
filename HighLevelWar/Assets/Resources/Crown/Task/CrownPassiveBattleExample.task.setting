@@ -1,0 +1,24 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownPassive",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": { "Tasks": ["Listen"] },
+      "Conditions": { "Enter": [], "During": [], "Exit": [] }
+    },
+    {
+      "Name": "Listen",
+      "Type": "HighLevelWar.TaskCrownPassiveListener",
+      "Fields": {
+        "Event": { "Source": "Value", "Value": "DeathsSettled" },
+        "EffectTask": { "Source": "Value", "Value": "CrownKillAura" }
+      },
+      "ConnectPoints": {},
+      "Conditions": { "Enter": [], "During": [], "Exit": [] }
+    }
+  ]
+}

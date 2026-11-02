@@ -1,0 +1,46 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Chain"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Chain",
+      "Type": "HighLevelWar.TaskOnceCrownSkillChainTargets",
+      "Fields": {
+        "MaxTargets": {
+          "Source": "Blackboard",
+          "Value": "MaxTargets"
+        },
+        "BounceRange": {
+          "Source": "Blackboard",
+          "Value": "BounceRange"
+        },
+        "Policy": {
+          "Source": "Blackboard",
+          "Value": "Policy"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

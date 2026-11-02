@@ -1,0 +1,42 @@
+{
+  "RoleId": "republic-mayor",
+  "Positions": {
+    "前排": "Tank",
+    "后排": "Ranged",
+    "治疗": "Healer",
+    "机动": "Assault"
+  },
+  "Units": [
+    {
+      "UnitId": "Republic_SpearMilitia",
+      "RecruitScoreTask": "AiMayorRecruitScore",
+      "RecruitBias": 20,
+      "Positions": [
+        "前排"
+      ],
+      "GoldBonus": 0
+    },
+    {
+      "UnitId": "Republic_CrossbowMilitia",
+      "RecruitScoreTask": "AiMayorRecruitScore",
+      "RecruitBias": 20,
+      "Positions": [
+        "后排"
+      ],
+      "GoldBonus": 120
+    },
+    {
+      "UnitId": "Republic_CitizenCavalry",
+      "RecruitScoreTask": "AiMayorRecruitScore",
+      "RecruitBias": 20,
+      "Positions": [
+        "前排",
+        "机动"
+      ],
+      "GoldBonus": 5
+    }
+  ],
+  "ContinueProbability": 0.7,
+  "PopulationWarningRatio": 0.9,
+  "Temperature": 18.0
+}

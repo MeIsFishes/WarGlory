@@ -1,0 +1,10 @@
+{
+ "autoRefreshRestored": true,
+ "isPlaying": true,
+ "isCompiling": false,
+ "isUpdating": false,
+ "activeScene": "Assets/Scenes/Main.unity",
+ "consoleErrorCount": 0,
+ "evidence": "Unity MCP execute_code and read_console after stable cleanup; no play-state change requested or executed",
+ "forcedAssetRefresh": false
+}

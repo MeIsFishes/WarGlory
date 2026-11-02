@@ -1,0 +1,117 @@
+# Task 节点总文档
+
+## 1. Task节点索引
+
+### 底层Task节点索引
+
+| 节点文档 | 节点类全名 | 节点类型 | 用途分类 | 说明 |
+| --- | --- | --- | --- | --- |
+| BbxCommon/TaskNodeWaitForTime.md | BbxCommon.TaskNodeWaitForTime | TaskBase | 流程控制 | 等待指定时长后成功，顺序声明可读取固定等待间隔。 |
+| BbxCommon/TaskOnceFrameAnimationSound.md | BbxCommon.TaskOnceFrameAnimationSound | TaskOnceBase | 通用动画音效 | 经动画输出作用域提交一次音效请求。 |
+| TaskOnceCrownUnitTags.md | HighLevelWar.TaskOnceCrownUnitTags | TaskOnceBase | 单位身份 | 为单位实例登记动态身份标签，可限定召唤定义。 |
+| BbxCommon/TaskBtRoot.md | BbxCommon.TaskBtRoot | TaskBase | 流程控制 | 驱动首个子节点。 |
+| BbxCommon/TaskNodeSelector.md | BbxCommon.TaskNodeSelector | TaskBase | 流程控制 | 顺序尝试分支并选择首个成功项。 |
+| BbxCommon/TaskNodeSequence.md | BbxCommon.TaskNodeSequence | TaskBase | 流程控制 | 顺序执行并要求全部子项成功。 |
+| BbxCommon/TaskConditionCompare.md | BbxCommon.TaskConditionCompare | TaskConditionBase | 数值条件 | 比较两个数值，支持相等、不等与大小关系。 |
+| BbxCommon/TaskOnceBlackboardNumber.md | BbxCommon.TaskOnceBlackboardNumber | TaskOnceBase | Blackboard | 设置、累加或乘算有限浮点数，支持负值减分。 |
+| BbxCommon/TaskOnceRandomInteger.md | BbxCommon.TaskOnceRandomInteger | TaskOnceBase | Blackboard | 在含两端的整数范围随机取值并写入整数黑板键。 |
+| BbxCommon/TaskOnceRandomNumber.md | BbxCommon.TaskOnceRandomNumber | TaskOnceBase | Blackboard | 抽选连续或按步长量化的浮点数并写入黑板。 |
+| BbxCommon/TaskNodeLoop.md | BbxCommon.TaskNodeLoop | TaskBase | 流程控制 | 重复执行首个子节点，可发布每轮迭代编号。 |
+| BbxCommon/TaskOnceRunImmediate.md | BbxCommon.TaskOnceRunImmediate | TaskOnceBase | 流程控制 | 同步调用共享上下文的有限决策子图。 |
+
+| `BbxCommon/TaskNodeParallel.md` | `BbxCommon.TaskNodeParallel` | `TaskBase` | 流程控制 | 并行执行分支，可跳过进入条件不成立的分支。 |
+
+### 业务Task节点索引
+
+| 节点文档 | 节点类全名 | 节点类型 | 用途分类 | 说明 |
+| --- | --- | --- | --- | --- |
+| TaskCrownPassiveListener.md | HighLevelWar.TaskCrownPassiveListener | TaskBase | 单位被动 | 在单位挂载作用域中持续监听事件并执行参数化同步效果。 |
+| TaskOnceCrownPassiveAttributes.md | HighLevelWar.TaskOnceCrownPassiveAttributes | TaskOnceBase | 单位被动 | 一次性登记单位实例属性来源，描述模式只返回来源。 |
+| TaskOnceCrownIncomingDamage.md | HighLevelWar.TaskOnceCrownIncomingDamage | TaskOnceBase | 受击响应 | 根据攻击来源标签累计本次减伤，不修改战局。 |
+| TaskOnceCrownAiBranch.md | HighLevelWar.TaskOnceCrownAiBranch | TaskOnceBase | AI规划 | 按通用属性尝试一种策略分支。 |
+| TaskOnceCrownListenCombatEvent.md | HighLevelWar.TaskOnceCrownListenCombatEvent | TaskOnceBase | 战斗Buff | 本次同步图内监听战斗事件并执行效果图。 |
+| TaskOnceCrownDispatchCombatEvent.md | HighLevelWar.TaskOnceCrownDispatchCombatEvent | TaskOnceBase | 战斗Buff | 同步派发本次战斗事件。 |
+| TaskOnceCrownBuff.md | HighLevelWar.TaskOnceCrownBuff | TaskOnceBase | 战斗Buff | 按固定或实际武器回合数施加装填，或移除到期装填Buff。 |
+| TaskConditionCrownRecruit.md | HighLevelWar.TaskConditionCrownRecruit | TaskConditionBase | AI生产 | 生产阶段、候选身份、数量与整批后比例条件。 |
+| TaskOnceCrownRecruitUnit.md | HighLevelWar.TaskOnceCrownRecruitUnit | TaskOnceBase | AI生产 | 经可选资格子树过滤，指定兵种或按资源比较真实需求候选。 |
+| TaskOnceCrownUpgrade.md | HighLevelWar.TaskOnceCrownUpgrade | TaskOnceBase | AI生产 | 安全且满足门槛的升级候选。 |
+| TaskOnceCrownAssignStrategy.md | HighLevelWar.TaskOnceCrownAssignStrategy | TaskOnceBase | AI战略 | 应用并消费已准备的单位任务。 |
+| TaskOnceCrownFindStrategyTarget.md | HighLevelWar.TaskOnceCrownFindStrategyTarget | TaskOnceBase | AI战略 | 搜索目标候选，保持持久任务不变。 |
+| TaskConditionCrownStrategy.md | HighLevelWar.TaskConditionCrownStrategy | TaskConditionBase | AI战略 | 判断基地危机、成员职责与锚点、小队阶段和驻防需求。 |
+| TaskOnceCrownUnitAction.md | HighLevelWar.TaskOnceCrownUnitAction | TaskOnceBase | 战棋单位AI | Plan逐目标和逐站位调用评分树，返回含路径的单位行动 |
+| TaskOnceCrownAttack.md | HighLevelWar.TaskOnceCrownAttack | TaskOnceBase | 战斗结算 | 按条件伤害抽样规则结算一个主动、反击或散射组。 |
+
+| TaskOnceCrownTechnology.md | HighLevelWar.TaskOnceCrownTechnology | TaskOnceBase | 科技属性 | 登记或描述玩家永久来源，并按配置技能ID赋予受益单位技能。 |
+
+| TaskOnceCrownTechnologyEffect.md | HighLevelWar.TaskOnceCrownTechnologyEffect | TaskOnceBase | 科技事件 | 执行死亡收入、治疗溅射、SP恢复、破甲和出生移动及到期。 |
+
+| TaskOnceCrownResource.md | HighLevelWar.TaskOnceCrownResource | TaskOnceBase | AI资源管理 | 发展图调度、事实与预算计算、研发及储蓄候选。 |
+| TaskOnceCrownDevelopmentGoal.md | HighLevelWar.TaskOnceCrownDevelopmentGoal | TaskOnceBase | AI发展 | 选择指定发展目标并计算未付前置成本。 |
+| TaskOnceCrownDevelopmentWeight.md | HighLevelWar.TaskOnceCrownDevelopmentWeight | TaskOnceBase | AI发展 | 配置目标权重调整及等待回合增长。 |
+| TaskConditionCrownDevelopment.md | HighLevelWar.TaskConditionCrownDevelopment | TaskConditionBase | AI发展 | 查询可见情势、军力及权重阈值。 |
+| TaskOnceCrownSquadSelection.md | HighLevelWar.TaskOnceCrownSquadSelection | TaskOnceBase | 旧AI编成 | 已停用；旧图执行明确报错，当前使用动员节点。 |
+| TaskOnceCrownArmyBudget.md | HighLevelWar.TaskOnceCrownArmyBudget | TaskOnceBase | AI总体战略 | 设置保留已消费金额的回合征兵额度与编成规模。 |
+| TaskOnceCrownArmyPosture.md | HighLevelWar.TaskOnceCrownArmyPosture | TaskOnceBase | AI总体战略 | 应用明确选定的全军态势。 |
+| TaskOnceCrownMilitaryPlanning.md | HighLevelWar.TaskOnceCrownMilitaryPlanning | TaskOnceBase | AI军事 | 执行显式观察、刷新、编成、命令、姿态或成员调度阶段。 |
+| TaskOnceCrownThreatAnalysis.md | HighLevelWar.TaskOnceCrownThreatAnalysis | TaskOnceBase | AI危机 | 显式扫描、观察、标记建筑危机或选择响应总部。 |
+| TaskConditionCrownThreat.md | HighLevelWar.TaskConditionCrownThreat | TaskConditionBase | AI危机 | 查询当前建筑已观察的占领、到达和力量事实。 |
+| TaskOnceCrownEmergencyResponders.md | HighLevelWar.TaskOnceCrownEmergencyResponders | TaskOnceBase | AI危机 | 先按候选图筛资格，再按地形成本和可配置人数选响应名单。 |
+| TaskOnceCrownTaskMaintenance.md | HighLevelWar.TaskOnceCrownTaskMaintenance | TaskOnceBase | AI军事 | 对当前旧任务执行显式维护操作，不选择策略转换。 |
+| TaskOnceCrownGarrison.md | HighLevelWar.TaskOnceCrownGarrison | TaskOnceBase | AI军事 | 按名额、类别和距离偏好选择基地驻守候选。 |
+| TaskOnceCrownMilitaryObjective.md | HighLevelWar.TaskOnceCrownMilitaryObjective | TaskOnceBase | AI军事 | 选择已定战线、最近可达据点或明确无目标。 |
+| TaskOnceCrownDefenseLine.md | HighLevelWar.TaskOnceCrownDefenseLine | TaskOnceBase | AI军事 | 按配置几何、评分与成员职责准备分散防区及前后排槽位。 |
+| TaskOnceCrownFrontCandidates.md | HighLevelWar.TaskOnceCrownFrontCandidates | TaskOnceBase | AI战线 | 收集可达路线、地形、据点及可见军力事实。 |
+| TaskOnceCrownFrontScore.md | HighLevelWar.TaskOnceCrownFrontScore | TaskOnceBase | AI战线 | 按可配置指标权重累加候选评分。 |
+| TaskOnceCrownSelectFronts.md | HighLevelWar.TaskOnceCrownSelectFronts | TaskOnceBase | AI战线 | 选择战线并按重合度与支点距离鼓励分散。 |
+| TaskOnceCrownUnitFlag.md | HighLevelWar.TaskOnceCrownUnitFlag | TaskOnceBase | 标签效果 | 累加单位标签派生能力标志。 |
+| TaskOnceCrownVillageIncome.md | HighLevelWar.TaskOnceCrownVillageIncome | TaskOnceBase | 村庄经济 | 按已完成科技的繁荣门槛修正本次两种资源产出。 |
+| TaskOnceCrownPermanentVillageIncome.md | HighLevelWar.TaskOnceCrownPermanentVillageIncome | TaskOnceBase | 持久经济 | 为玩家按稳定来源登记普通据点持久收益修正。 |
+
+| TaskOnceCrownGlobalIncome.md | HighLevelWar.TaskOnceCrownGlobalIncome | TaskOnceBase | 玩家经济 | 累计本次全局粮金收入。 |
+| TaskOnceCrownModifier.md | HighLevelWar.TaskOnceCrownModifier | TaskOnceBase | 修正查询 | 筛选目标并返回只读参数。 |
+
+| TaskConditionCrownUnitTags.md | HighLevelWar.TaskConditionCrownUnitTags | TaskConditionBase | 单位标签 | 只读指定参与方的任意/全部标签匹配。 |
+| TaskOnceCrownProjectileStyle.md | HighLevelWar.TaskOnceCrownProjectileStyle | TaskOnceBase | 动画投射物 | 提交图片、尺寸与轨迹参数，可由重力、端点及稳定随机时间倍率求解脱手速度、加速度与落地时间。 |
+| TaskOnceCrownSquadFront.md | HighLevelWar.TaskOnceCrownSquadFront | TaskOnceBase | AI战线 | 重置、评分并选择当前小队的战线。 |
+| TaskConditionCrownSquadSituation.md | HighLevelWar.TaskConditionCrownSquadSituation | TaskConditionBase | AI小队 | 判断使命、存活成员职责、健康、受压与掩护容量。 |
+| TaskOnceCrownSquadTarget.md | HighLevelWar.TaskOnceCrownSquadTarget | TaskOnceBase | AI小队 | 搜索可见敌人或友军候选。 |
+| TaskOnceCrownSquadOrder.md | HighLevelWar.TaskOnceCrownSquadOrder | TaskOnceBase | AI小队 | 提交小队命令及目标来源。 |
+| TaskConditionCrownMilitaryTarget.md | HighLevelWar.TaskConditionCrownMilitaryTarget | TaskConditionBase | AI军事 | 在独立候选作用域查询职责、健康、身份和距离事实。 |
+| TaskOnceCrownMilitaryTargetScore.md | HighLevelWar.TaskOnceCrownMilitaryTargetScore | TaskOnceBase | AI军事 | 累加可见候选指标与配置权重，供目标搜索稳定排序。 |
+
+| TaskOnceCrownDispatchFronts.md | HighLevelWar.TaskOnceCrownDispatchFronts | TaskOnceBase | AI战略 | 依战略点优先级派遣距离最近的合格小队。 |
+
+| TaskOnceCrownMobilization.md | HighLevelWar.TaskOnceCrownMobilization | TaskOnceBase | AI动员 | 系统逐点评分与逐模板评分，经softmax提交持久生产编成。 |
+
+| `TaskOnceCrownAiPlan.md` | `HighLevelWar.TaskOnceCrownAiPlan` | `TaskOnceBase` | AI | 运行五层规划并输出一个普通行动。 |
+| `TaskOnceCrownAiScoreLog.md` | `HighLevelWar.TaskOnceCrownAiScoreLog` | `TaskOnceBase` | 评分日志 | 记录因素本地化参数与实际分数变化。 |
+| `TaskOnceCrownAttributeSourceSet.md` | `HighLevelWar.TaskOnceCrownAttributeSourceSet` | `TaskOnceBase` | 属性来源 | 原子替换限定命名空间的来源集，空集合撤回且不补生命护盾。 |
+| TaskOnceCrownSkillAttack.md | HighLevelWar.TaskOnceCrownSkillAttack | TaskOnceBase | 技能效果 | 将既定目标交给共享攻击或治疗结算并派发技能局部死亡回调。 |
+| TaskOnceCrownSkillRemoveBuff.md | HighLevelWar.TaskOnceCrownSkillRemoveBuff | TaskOnceBase | 技能效果 | 实际移除指定Buff才标记技能生效，并请求配置动画。 |
+| `TaskOnceCrownKillReward.md` | `HighLevelWar.TaskOnceCrownKillReward` | `TaskOnceBase` | 击杀奖励 | 整体死亡确定后发放本人回复或队友即时治疗与延期基础伤害。 |
+| TaskOnceCrownModelFacts.md | HighLevelWar.TaskOnceCrownModelFacts | TaskOnceBase | 模型条件 | 读取等级、科技、升级及施工状态，不改游戏状态。 |
+| TaskOnceCrownSummon.md | HighLevelWar.TaskOnceCrownSummon | TaskOnceBase | 持续施工 | 同步登记或取消施工，持久状态由单位拥有。 |
+| TaskOnceCrownSummonTarget.md | HighLevelWar.TaskOnceCrownSummonTarget | TaskOnceBase | 召唤行为 | 在可见合法敌人中等概率选目标。 |
+| TaskOnceCrownSummonAttack.md | HighLevelWar.TaskOnceCrownSummonAttack | TaskOnceBase | 召唤行为 | 将选定目标交给正式攻击结算。 |
+
+| TaskOnceCrownSkillCells.md | HighLevelWar.TaskOnceCrownSkillCells | TaskOnceBase | 技能查询 | 只读查询技能施放范围、提示区域与颜色。 |
+| TaskOnceCrownSkillTargets.md | HighLevelWar.TaskOnceCrownSkillTargets | TaskOnceBase | 技能选取 | 从本次提示区域格子无放回抽取目标集合。 |
+| TaskOnceCrownSkillChainTargets.md | HighLevelWar.TaskOnceCrownSkillChainTargets | TaskOnceBase | 技能选取 | 只读生成确定性单位链规格、Id顺序和命中足迹值。 |
+| TaskOnceCrownAttackBuild.md | HighLevelWar.TaskOnceCrownAttackBuild | TaskOnceBase | 攻击数据 | 纯构建攻击基础数值与护甲策略，不消耗战斗随机数，不改盾血或派发战斗事件。 |
+| TaskOnceCrownAttackFactor.md | HighLevelWar.TaskOnceCrownAttackFactor | TaskOnceBase | 攻击数据 | 向攻击数据追加条件优势或劣势及其本地化键。 |
+| TaskOnceCrownAttackSourceFactors.md | HighLevelWar.TaskOnceCrownAttackSourceFactors | TaskOnceBase | 攻击数据 | 透传攻防来源的条件优势/劣势及生命阈值声明，保存来源ID与科技、升级或技能名称键。 |
+
+| TaskOnceCrownAttackExplanation.md | HighLevelWar.TaskOnceCrownAttackExplanation | TaskOnceBase | 攻击说明 | 仅注册本地化说明与加成、减成或中性颜色，不修改攻击计算。 |
+| TaskOnceCrownSkillRestore.md | HighLevelWar.TaskOnceCrownSkillRestore | TaskOnceBase | 战斗技能 | 恢复自身生命或完整移动及一次攻击机会；没有实际收益时失败，不标记Resolved。 |
+| TaskOnceCrownDamageCritical.md | HighLevelWar.TaskOnceCrownDamageCritical | TaskOnceBase | 战斗技能 | 在本次护甲及减伤后的准备阶段独立判定暴击，修改同一事件伤害和强化显示，不产生第二次命中。 |
+| TaskOnceCrownDamageShield.md | HighLevelWar.TaskOnceCrownDamageShield | TaskOnceBase | 战斗技能 | 合法攻击命中或存活受损且低于生命比例时获得临时盾，触发冷却保存在拥有者技能实例。 |
+
+| TaskOnceCrownDelayedArea.md | HighLevelWar.TaskOnceCrownDelayedArea | TaskOnceBase | 技能效果 | 同步预览或提交可注入的延迟区域。 |
+
+| TaskOnceCrownOperationCandidates.md | HighLevelWar.TaskOnceCrownOperationCandidates | TaskOnceBase | 战线规划 | 根据策略评分图生成尚未提交的多目标与多路线提案。 |
+| TaskOnceCrownCommitOperation.md | HighLevelWar.TaskOnceCrownCommitOperation | TaskOnceBase | 战线规划 | 复核并原子提交军事提案和独立规划随机记忆。 |
+| TaskOnceCrownAnimationMotion.md | HighLevelWar.TaskOnceCrownAnimationMotion | TaskOnceBase | 角色程序表现 | 同步提交方向、距离、时钟、缓动与结束行为可配置的视觉位移。 |
+| TaskOnceCrownAnimationEcho.md | HighLevelWar.TaskOnceCrownAnimationEcho | TaskOnceBase | 角色程序表现 | 同步提交独立比例、透明度、延迟、时长和缓动的虚影。 |
+| TaskNodeCrownChannelAnimation.md | HighLevelWar.TaskNodeCrownChannelAnimation | TaskBase | 持续施法表现 | 按配置间隔轮换双姿态，保持循环相位，无音效或特效。 |
+| TaskCrownMovementModel.md | HighLevelWar.TaskCrownMovementModel | TaskBase | 移动外观表现 | 监听自身移动起止，启用配置移动模型，结束或卸载撤回输出。 |
+| TaskOnceCrownAnimationOverlay.md | HighLevelWar.TaskOnceCrownAnimationOverlay | TaskOnceBase | 独立特效表现 | 同步提交独立特效动画、延迟、速度与透明度。 |
