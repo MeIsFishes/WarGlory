@@ -1,0 +1,10 @@
+[
+  {
+    "v": "Empire_Archer",
+    "p": "Use case: precise-object-edit. Edit target: this exact transparent game sprite. Correct ONLY the archer's bow-gripping hand at the right side of the picture: ALL fingers including the four curled fingers and thumb must be fully covered in the SAME medium brown leather glove material as his other closed hand, no exposed peach skin fingers. Preserve clearly outlined anatomical finger joints wrapping the central bow grip. Brown glove, not bare flesh. Preserve the bow shape, grip point, arms, entire character, original canvas composition, exact scale and exact leg pose pixel positions. Transparent background. No high knee, no extra objects, do not redesign anything."
+  },
+  {
+    "v": "Empire_LongbowGuard",
+    "p": "Use case: precise-object-edit. Edit target: this exact transparent game sprite. Correct the longbow carrying hand: the OUTER NEAR-SIDE arm is the arm on the LEFT OF THE PICTURE with the large prominent silver forearm bracer. It should hang naturally down beside the thigh, and THAT left-of-picture brown gloved hand must close around the EXACT MIDDLE grip of the longbow. The other hand on right of picture must relax empty. Change bow orientation as necessary: carry the complete long wooden bow roughly upright diagonally along the outer LEFT side of his body, with its middle centered in that hanging left-of-picture hand. Keep complete BOTH bow tips and taut string inside the transparent canvas. Correct thumb and all fingers wrap around the bow's central grip, no floating or two hands gripping. Preserve his exact head, helmet, armor design, red-white tunic, quiver, body proportions, original canvas, existing LOW walking legs and feet exactly; no raised knees, do not alter the leg pose. This is a localized hand/arm/bow repair, no other changes. Transparent background."
+  }
+]

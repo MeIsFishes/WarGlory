@@ -1,0 +1,11 @@
+{
+  "job": {
+    "key": "Crown_GOB_SPR_Pose_PrimaryAttack_Light",
+    "source": "ArtSources\\Animations\\Originals\\Crown\\Art\\Units\\FlatFrames\\Goblin_GoblinSpearman\\Crown_GOB_SPR_Pose_PrimaryAttack_Light.png",
+    "visual": "Goblin_GoblinSpearman"
+  },
+  "prompt": "COMPLETE ANATOMY-CORRECT sprite redraw of this grass-loincloth goblin's forward SPEAR THRUST. Image 1 supplies exact body/weapon/design, planted feet and full canvas. Image 2 supplies approved simple shading, larger adult goblin head and short grass loincloth. Redraw exactly TWO arms and TWO hands on ONE rigid straight HORIZONTAL spear, pointing right. The hands MUST be CLEARLY SEPARATED along the shaft: REAR RIGHT HAND near his waist/ribs, its elbow bent back beside the torso; FRONT LEFT HAND a forearm-length farther forward, its left arm extended toward the enemy. Show each natural shoulder -> upper arm -> elbow -> wrist -> closed fist connection. Do not fuse the two forearms into one, stack both fists at one point, hide/miss the rear hand, or attach an arm behind the neck. Spear butt extends straight rearward past the rear fist, steel tip well in front of the front fist; no kink in shaft, no shield. Lean forward into the bent front knee, rear leg braced, keep existing body size and exact foot baseline in original full wide canvas. A short narrow WHITE thrust streak near/just behind the steel spear tip follows the same straight forward path, no sweeping arc or laser beam. Same green adult goblin, modestly larger head, upward ears, clean bold outlines, simple broad painted skin planes, no pores/veins/fine muscle striations. Only opaque SHORT tan grass-skirt briefs fully cover hips/groin, no other garments or wraps. Keep same face, straight spear design and length, transparent margins, no crop/zoom/recentering/background/floor shadow/text.",
+  "generated": "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a17e88-fb0a-7b12-80fc-3a213224a8b3\\exec-1163bea2-2191-4f10-a188-4951de5c7c3c.png",
+  "saved": "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/GoblinBriefs20261028/Final/Crown_GOB_SPR_Pose_PrimaryAttack_Light.png",
+  "repair": "Separate rear and front spear grips"
+}

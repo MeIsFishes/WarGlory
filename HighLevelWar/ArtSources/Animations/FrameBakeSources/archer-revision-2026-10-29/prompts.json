@@ -1,0 +1,170 @@
+﻿{
+    "mode":  "built-in image_gen",
+    "initial":  [
+                    {
+                        "id":  "archer-melee-a",
+                        "refs":  [
+                                     "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW-Single/Crown_IMP_BOW_Single_MeleeA.png",
+                                     "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Primary_Light_Flat_08.png"
+                                 ],
+                        "prompt":  "Production 2D game sprite, a SINGLE full-body character on true transparent background. Match the reference\u0027s hand-painted medieval fantasy style, dark clean outlines, restrained crimson cloth with ivory trim, brown leather, cool steel. Same adult male identity, helmet and equipment; correct continuous shoulder-elbow-wrist anatomy and exactly two arms/two hands. No background, floor, drop shadow, text or watermark. Keep entire boots, bow, arrows, blade and wind trace inside canvas with generous transparent margins. Do not crop. Preserve coherent body proportions and small-game readability. EDIT TARGET Image 1 is the ordinary lightly armored archer, image 2 is his identity reference. Completely redesign MeleeA rather than retouch the faulty pose: face right in three-quarter view, a planted advancing stance and torso twist, right hand clenched naturally around a short dagger making a diagonal downward forehand cut from high-right toward low-right. Show the strike mid-follow-through with the dagger pointing down-right and a restrained white-blue thin arc following that blade path, ending at blade tip. LEFT bow hand must be entirely redesigned: left elbow comfortably bent and close to side, forearm and wrist visible in FRONT of the left waist, fingers and thumb properly wrapped around the central grip of the wooden bow. Keep this bow close to the left hip, roughly upright/slanted to the left, both limbs and its normal straight resting string complete. No arm twisting behind the back, no dislocated shoulder, no hand gripping a bow limb or string. Preserve the ordinary archer\u0027s unarmored crimson tunic, steel cap, simple leather bracers, quiver and boots. Full square 1280px canvas."
+                    },
+                    {
+                        "id":  "archer-lofted-shot",
+                        "refs":  [
+                                     "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Primary_Light_Flat_08.png",
+                                     "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW-Single/Crown_IMP_BOW_Single_MeleeA.png"
+                                 ],
+                        "prompt":  "Production 2D game sprite, a SINGLE full-body character on true transparent background. Match the reference\u0027s hand-painted medieval fantasy style, dark clean outlines, restrained crimson cloth with ivory trim, brown leather, cool steel. Same adult male identity, helmet and equipment; correct continuous shoulder-elbow-wrist anatomy and exactly two arms/two hands. No background, floor, drop shadow, text or watermark. Keep entire boots, bow, arrows, blade and wind trace inside canvas with generous transparent margins. Do not crop. Preserve coherent body proportions and small-game readability. EDIT TARGET image 1 is the ordinary archer\u0027s ranged attack; image 2 is same character only as style reference. Redraw as a clearly LOFTED ARROW SHOT aimed up-right at about 40 degrees, with bow held upward and string FULLY DRAWN just before release. The left arm extends up-right holding the CENTRAL bow grip with a straight wrist; right elbow draws back-left and right fingers pull the nocked bowstring to the jaw. The flexible bow limbs are visibly loaded; draw two taut string segments forming a deep V from the upper and lower limb tips to the nock at the drawing hand. A single nocked arrow points straight up-right through the bow grip, its arrowhead facing up-right. The bow\u0027s long axis is approximately perpendicular to that arrow direction. Braced feet, lifted chest and upward gaze. No sword, no dagger, no wind slash, no open hand release pose, no undrawn straight string. Keep the same ordinary archer identity and unarmored outfit. Full square 1024px canvas, full body with transparent breathing room."
+                    },
+                    {
+                        "id":  "longbow-melee-a",
+                        "refs":  [
+                                     "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Crown_IMP_LBG_Pose_MeleeAttack_Light.png",
+                                     "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Crown_IMP_LBG_Pose_MeleeAttack_Heavy.png"
+                                 ],
+                        "prompt":  "Production 2D game sprite, a SINGLE full-body character on true transparent background. Match the reference\u0027s hand-painted medieval fantasy style, dark clean outlines, restrained crimson cloth with ivory trim, brown leather, cool steel. Same adult male identity, helmet and equipment; correct continuous shoulder-elbow-wrist anatomy and exactly two arms/two hands. No background, floor, drop shadow, text or watermark. Keep entire boots, bow, arrows, blade and wind trace inside canvas with generous transparent margins. Do not crop. Preserve coherent body proportions and small-game readability. EDIT TARGET image 1 is the armored longbow guard. Completely redesign this dagger action with a forward staggered stance and twisting broad armored torso: right hand performs a forceful short diagonal forehand slash down-right, correct closed grip around dagger hilt; blade and a thin pale wind arc clearly follow the downward path. The EMPTY LEFT HAND is a CLOSED FIST held tightly beside the left ribs/waist, elbow bent naturally; do not extend an open palm. The longbow remains properly slung across his back beside the quiver, both bow limbs and string intact, no bow in the empty hand. Preserve the sturdy broad chest, substantial arms/thighs, rounded steel shoulder plates, steel breastplate and vambraces, brass-rimmed helmet, crimson and ivory tunic. Full square 1280px canvas with safe edges."
+                    },
+                    {
+                        "id":  "longbow-melee-b",
+                        "refs":  [
+                                     "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Crown_IMP_LBG_Pose_MeleeAttack_Heavy.png",
+                                     "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Crown_IMP_LBG_Pose_MeleeAttack_Light.png"
+                                 ],
+                        "prompt":  "Production 2D game sprite, a SINGLE full-body character on true transparent background. Match the reference\u0027s hand-painted medieval fantasy style, dark clean outlines, restrained crimson cloth with ivory trim, brown leather, cool steel. Same adult male identity, helmet and equipment; correct continuous shoulder-elbow-wrist anatomy and exactly two arms/two hands. No background, floor, drop shadow, text or watermark. Keep entire boots, bow, arrows, blade and wind trace inside canvas with generous transparent margins. Do not crop. Preserve coherent body proportions and small-game readability. EDIT TARGET image 1 is the armored longbow guard. Redesign as a visibly DIFFERENT reverse-grip dagger RISING CUT: low-to-high upward slash toward the upper right. Right hand firmly holds a short dagger in reverse/ice-pick grip, blade exits the little-finger side of the fist, right elbow bends and raises through the action with a strong wrist and shoulder, torso rises from bent knees. Show the upward blade arc as a clean pale crescent trailing FROM low-right toward the currently raised knife tip, with direction and anatomy unambiguous. The EMPTY LEFT HAND is a CLOSED FIST tucked beside the left waist/ribs, not a forward open palm. Bow and quiver are slung on back; equipment stays attached. Preserve the same broad sturdy armored body and exact crimson/ivory, steel and leather equipment. Do not duplicate the other forward/downward slash pose. Full square 1280px canvas."
+                    },
+                    {
+                        "id":  "longbow-idle-a",
+                        "refs":  [
+                                     "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Idle_Flat_01.png",
+                                     "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Crown_IMP_LBG_Pose_MeleeAttack_Light.png"
+                                 ],
+                        "prompt":  "Production 2D game sprite, a SINGLE full-body character on true transparent background. Match the reference\u0027s hand-painted medieval fantasy style, dark clean outlines, restrained crimson cloth with ivory trim, brown leather, cool steel. Same adult male identity, helmet and equipment; correct continuous shoulder-elbow-wrist anatomy and exactly two arms/two hands. No background, floor, drop shadow, text or watermark. Keep entire boots, bow, arrows, blade and wind trace inside canvas with generous transparent margins. Do not crop. Preserve coherent body proportions and small-game readability. EDIT TARGET image 1 is the standing armored longbow guard; image 2 defines the CORRECT sturdy body build. Redraw the entire neutral standing sprite with the broad chest/shoulders, substantial upper arms, solid waist and thick thighs/calves of image 2, naturally upright and grounded, not a thin elongated figure. Preserve the exact helmet, breastplate, shoulder armor, bracers, crimson cloth and ivory trim, leather boots/quiver/belt. Face right three-quarter view. Left hand properly holds the bow\u0027s central grip low across the front of hips; right hand relaxed in a soft closed fist near side, dagger sheathed on belt. Full intact bow with undrawn string, no arrow in hands and no wind effects. Both legs and boots completely drawn. Keep head size consistent with image2; body is sturdy rather than fat or exaggerated. Full square 1280px canvas, character helmet at about 15% canvas height and boot soles at about 88%, all equipment within 8% margins."
+                    },
+                    {
+                        "id":  "longbow-idle-b",
+                        "refs":  [
+                                     "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Idle_Flat_01.png",
+                                     "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Crown_IMP_LBG_Pose_MeleeAttack_Light.png"
+                                 ],
+                        "prompt":  "Production 2D game sprite, a SINGLE full-body character on true transparent background. Match the reference\u0027s hand-painted medieval fantasy style, dark clean outlines, restrained crimson cloth with ivory trim, brown leather, cool steel. Same adult male identity, helmet and equipment; correct continuous shoulder-elbow-wrist anatomy and exactly two arms/two hands. No background, floor, drop shadow, text or watermark. Keep entire boots, bow, arrows, blade and wind trace inside canvas with generous transparent margins. Do not crop. Preserve coherent body proportions and small-game readability. EDIT TARGET image 1 is the standing armored longbow guard; image 2 defines the CORRECT sturdy broad body build. Create the SECOND independent idle pose of this same sturdy guard: same broad torso, substantial arms and thick legs as image2, slightly straighter knees and slightly raised chest/shoulders than a relaxed standing pose, a small natural weight shift only. Maintain identical head size, body mass, equipment and palette, no whole-image scaling. Face right three-quarter view, left hand naturally holds the central bow grip low in front of hips, right hand softly closed beside body, dagger sheathed; correct wrist/thumb/finger grip and complete normal undrawn bowstring. Both legs and boots fully visible, no missing limbs, no attack effect. Full square 1280px canvas, helmet about15% and boot soles about88% of canvas height; keep all bow tips/equipment within8% margins."
+                    }
+                ],
+    "refinements":  [
+                        {
+                            "id":  "longbow-melee-a",
+                            "refs":  [
+                                         "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-19d38a13-6315-4bb4-aece-11e2990370f5.png"
+                                     ],
+                            "prompt":  "Edit a SINGLE complete transparent-background production game sprite. Keep this exact sturdy adult armored longbow guard, dark outlined hand-painted medieval style, steel breastplate, rounded shoulder armor/bracers, brass-rimmed helmet, subdued crimson tunic and ivory trim, brown leather boots/quiver and dagger. Full body and equipment within transparent margins; no floor, shadows, text or watermark. Correct two arms and two hands. Image1 is the edit target. Preserve its sturdy body proportions, closed empty fist at the ribs, boots, stance, dagger action and blade wind arc. The back-carried bow is WRONG and floats apart from his back. REMOVE that detached long diagonal bow completely and redraw it CARRIED TIGHT AGAINST THE BACK: near-vertical bow held in TWO visible brown leather retaining loops attached to the quiver/back harness, one near shoulder blade and one near lower back. Middle grip is behind/occluded by the torso and quiver; only bow\u0027s top end above rear shoulder and bottom end close behind rear hip are exposed. No isolated full-length bow silhouette standing far to the left, no unsupported floating bow, no bow through the arm. Show clear contact/overlap and straps fastening it. Keep the distinct diagonal downward dagger slash. "
+                        },
+                        {
+                            "id":  "longbow-melee-b",
+                            "refs":  [
+                                         "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-9d115395-f4eb-4c46-bca1-a3430a0276e6.png"
+                                     ],
+                            "prompt":  "Edit a SINGLE complete transparent-background production game sprite. Keep this exact sturdy adult armored longbow guard, dark outlined hand-painted medieval style, steel breastplate, rounded shoulder armor/bracers, brass-rimmed helmet, subdued crimson tunic and ivory trim, brown leather boots/quiver and dagger. Full body and equipment within transparent margins; no floor, shadows, text or watermark. Correct two arms and two hands. Image1 is the edit target. Preserve its sturdy body proportions, closed empty fist at the ribs, boots, stance, dagger action and blade wind arc. The back-carried bow is WRONG and floats apart from his back. REMOVE that detached long diagonal bow completely and redraw it CARRIED TIGHT AGAINST THE BACK: near-vertical bow held in TWO visible brown leather retaining loops attached to the quiver/back harness, one near shoulder blade and one near lower back. Middle grip is behind/occluded by the torso and quiver; only bow\u0027s top end above rear shoulder and bottom end close behind rear hip are exposed. No isolated full-length bow silhouette standing far to the left, no unsupported floating bow, no bow through the arm. Show clear contact/overlap and straps fastening it. The dagger remains a clearly rising low-to-high uppercut. If refining the weapon hand, use an unmistakable reverse grip, with blade leaving little-finger side, wrist naturally rotated through upward slash. "
+                        },
+                        {
+                            "id":  "longbow-idle-a",
+                            "refs":  [
+                                         "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-6f01780f-9511-4fe7-9678-69b20191a17a.png"
+                                     ],
+                            "prompt":  "Edit a SINGLE complete transparent-background production game sprite. Keep this exact sturdy adult armored longbow guard, dark outlined hand-painted medieval style, steel breastplate, rounded shoulder armor/bracers, brass-rimmed helmet, subdued crimson tunic and ivory trim, brown leather boots/quiver and dagger. Full body and equipment within transparent margins; no floor, shadows, text or watermark. Correct two arms and two hands. Image1 is the edit target. Preserve exact sturdy body, head size, standing pose, boots position, costume and canvas. Only fix the bow and its hand grip: The held bow must be fixed: draw a dark leather-wrapped CENTRAL GRIP physically INSIDE the left closed fist, bow rising from between thumb and index finger and exiting below little finger. Thumb opposes four fingers which curl around handle and overlap its front. Wrist straight and continuous with armored forearm. The two wooden limbs extend comparable distances on either side of the gripped center. Do not place fingers next to or on top of a floating bow limb; no empty fist, open palm, disconnected handle, duplicate hand or bow crossing through forearm. Relaxed right hand beside body must not grip the bow or bowstring. Resting bowstring connects both tips cleanly behind the bow. Keep full bow comfortably across low front hips. This remains the relaxed first idle pose."
+                        },
+                        {
+                            "id":  "longbow-idle-b",
+                            "refs":  [
+                                         "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-27c94953-7767-4192-afd4-60a41499826a.png"
+                                     ],
+                            "prompt":  "Edit a SINGLE complete transparent-background production game sprite. Keep this exact sturdy adult armored longbow guard, dark outlined hand-painted medieval style, steel breastplate, rounded shoulder armor/bracers, brass-rimmed helmet, subdued crimson tunic and ivory trim, brown leather boots/quiver and dagger. Full body and equipment within transparent margins; no floor, shadows, text or watermark. Correct two arms and two hands. Image1 is the edit target. Preserve exact sturdy body, head size, standing pose, boots position, costume and canvas. Only fix the bow and its hand grip: The held bow must be fixed: draw a dark leather-wrapped CENTRAL GRIP physically INSIDE the left closed fist, bow rising from between thumb and index finger and exiting below little finger. Thumb opposes four fingers which curl around handle and overlap its front. Wrist straight and continuous with armored forearm. The two wooden limbs extend comparable distances on either side of the gripped center. Do not place fingers next to or on top of a floating bow limb; no empty fist, open palm, disconnected handle, duplicate hand or bow crossing through forearm. Relaxed right hand beside body must not grip the bow or bowstring. Resting bowstring connects both tips cleanly behind the bow. Keep full bow comfortably across low front hips. This remains the slightly straighter second idle pose."
+                        },
+                        {
+                            "id":  "longbow-lofted-shot",
+                            "refs":  [
+                                         "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Primary_Light_Flat_08.png",
+                                         "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-6f01780f-9511-4fe7-9678-69b20191a17a.png"
+                                     ],
+                            "prompt":  "Edit a SINGLE complete transparent-background production game sprite. Keep this exact sturdy adult armored longbow guard, dark outlined hand-painted medieval style, steel breastplate, rounded shoulder armor/bracers, brass-rimmed helmet, subdued crimson tunic and ivory trim, brown leather boots/quiver and dagger. Full body and equipment within transparent margins; no floor, shadows, text or watermark. Correct two arms and two hands. Image1 is the ranged attack edit target; Image2 is the correct sturdy body reference. Entirely redraw the attack as a CLEAR FULL-DRAW LOFTED SHOT aimed up-right 40 degrees. Left arm points up-right with closed fingers gripping the bow\u0027s leather-wrapped center, wrist straight; right elbow draws back-left and drawing fingers anchor the NOCK to the jaw. Two visibly taut bowstring segments form a DEEP V from both limb tips to the drawing fingers beside the cheek. A single nocked arrow lies along the line from the face through the bow grip and points up-right, both arrowhead and fletching visible. Bow limbs flex strongly under tension, its long axis perpendicular to arrow trajectory. Lifted gaze and chest, braced feet; same broad armored torso and substantial limbs as image2. No open release hand, no straight undrawn string, no sword wind or dagger, no second slung bow while bow is held. Keep correct closed center-grip especially visible."
+                        },
+                        {
+                            "id":  "longbow-hit-light",
+                            "refs":  [
+                                         "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Hit_Light_Flat_04.png",
+                                         "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-6f01780f-9511-4fe7-9678-69b20191a17a.png"
+                                     ],
+                            "prompt":  "Edit a SINGLE complete transparent-background production game sprite. Keep this exact sturdy adult armored longbow guard, dark outlined hand-painted medieval style, steel breastplate, rounded shoulder armor/bracers, brass-rimmed helmet, subdued crimson tunic and ivory trim, brown leather boots/quiver and dagger. Full body and equipment within transparent margins; no floor, shadows, text or watermark. Correct two arms and two hands. Image1 is the edit target, Image2 is the sturdy body-size reference. Preserve the slight impact flinch, shoulders hunched and knee bend, keeping exactly the same character mass and equipment as image2. Fix held-bow anatomy with The held bow must be fixed: draw a dark leather-wrapped CENTRAL GRIP physically INSIDE the left closed fist, bow rising from between thumb and index finger and exiting below little finger. Thumb opposes four fingers which curl around handle and overlap its front. Wrist straight and continuous with armored forearm. The two wooden limbs extend comparable distances on either side of the gripped center. Do not place fingers next to or on top of a floating bow limb; no empty fist, open palm, disconnected handle, duplicate hand or bow crossing through forearm. Relaxed right hand beside body must not grip the bow or bowstring. Resting bowstring connects both tips cleanly behind the bow. The left hand retains its central grip during recoil; complete bow is angled down-right naturally with that forearm. Right hand recoils beside body. No attack wind, no dropped/floating bow, no corpse pose. Keep all equipment fully in transparent canvas."
+                        },
+                        {
+                            "id":  "longbow-hit-heavy",
+                            "refs":  [
+                                         "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Hit_Heavy_Flat_04.png",
+                                         "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-6f01780f-9511-4fe7-9678-69b20191a17a.png"
+                                     ],
+                            "prompt":  "Edit a SINGLE complete transparent-background production game sprite. Keep this exact sturdy adult armored longbow guard, dark outlined hand-painted medieval style, steel breastplate, rounded shoulder armor/bracers, brass-rimmed helmet, subdued crimson tunic and ivory trim, brown leather boots/quiver and dagger. Full body and equipment within transparent margins; no floor, shadows, text or watermark. Correct two arms and two hands. Image1 is the edit target, Image2 is the sturdy body-size reference. Preserve the strong recoil with backward arched torso, bent knees and pained grimace, keeping exactly the same character mass and equipment as image2. Fix held-bow anatomy with The held bow must be fixed: draw a dark leather-wrapped CENTRAL GRIP physically INSIDE the left closed fist, bow rising from between thumb and index finger and exiting below little finger. Thumb opposes four fingers which curl around handle and overlap its front. Wrist straight and continuous with armored forearm. The two wooden limbs extend comparable distances on either side of the gripped center. Do not place fingers next to or on top of a floating bow limb; no empty fist, open palm, disconnected handle, duplicate hand or bow crossing through forearm. Relaxed right hand beside body must not grip the bow or bowstring. Resting bowstring connects both tips cleanly behind the bow. The left hand retains its central grip during recoil; complete bow is angled down-right naturally with that forearm. Right hand recoils beside body. No attack wind, no dropped/floating bow, no corpse pose. Keep all equipment fully in transparent canvas."
+                        }
+                    ],
+    "deliveries":  {
+                       "value":  [
+                                     {
+                                         "id":  "archer-melee-a",
+                                         "generated":  "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-a6545e40-d97e-4eb8-a9e8-3e217972c9e4.png",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/IMP-BOW-Single/Crown_IMP_BOW_Single_MeleeA.png",
+                                         "original":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW-Single/Crown_IMP_BOW_Single_MeleeA.png"
+                                     },
+                                     {
+                                         "id":  "archer-lofted-shot",
+                                         "generated":  "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-d32513b5-c759-4f2e-b07e-dbe69b0e3394.png",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Primary_Light_Flat_08.png",
+                                         "original":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Primary_Light_Flat_08.png"
+                                     },
+                                     {
+                                         "id":  "longbow-melee-a",
+                                         "generated":  "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-3400f57e-5759-4db0-a40e-c0ec1bb7046f.png",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Crown_IMP_LBG_Pose_MeleeAttack_Light.png",
+                                         "original":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Crown_IMP_LBG_Pose_MeleeAttack_Light.png"
+                                     },
+                                     {
+                                         "id":  "longbow-melee-b",
+                                         "generated":  "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-03318ecb-0eba-411d-9721-a81015fe491f.png",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Crown_IMP_LBG_Pose_MeleeAttack_Heavy.png",
+                                         "original":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Crown_IMP_LBG_Pose_MeleeAttack_Heavy.png"
+                                     },
+                                     {
+                                         "id":  "longbow-idle-a",
+                                         "generated":  "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-da9a094e-893b-4e07-9089-9516579acce1.png",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Idle_Flat_01.png",
+                                         "original":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Idle_Flat_01.png"
+                                     },
+                                     {
+                                         "id":  "longbow-idle-b",
+                                         "generated":  "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-d2e0a2a4-aff7-4c53-8af7-507f515e38c6.png",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Idle_Flat_04.png",
+                                         "original":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Idle_Flat_04.png"
+                                     },
+                                     {
+                                         "id":  "longbow-lofted-shot",
+                                         "generated":  "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-73077d2c-f056-4ceb-878e-7e334f3c807b.png",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Primary_Light_Flat_08.png",
+                                         "original":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Primary_Light_Flat_08.png"
+                                     },
+                                     {
+                                         "id":  "longbow-hit-light",
+                                         "generated":  "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-d5fcb0a8-0e24-4eba-9f06-77103d783a34.png",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Hit_Light_Flat_04.png",
+                                         "original":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Hit_Light_Flat_04.png"
+                                     },
+                                     {
+                                         "id":  "longbow-hit-heavy",
+                                         "generated":  "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-b92b44bf-7054-47a0-a0ce-f2c237dde6b9.png",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Hit_Heavy_Flat_04.png",
+                                         "original":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Hit_Heavy_Flat_04.png"
+                                     }
+                                 ],
+                       "Count":  9
+                   },
+    "reverseGripRefinement":  {
+                                  "target":  "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-4a471f51-9d42-49ac-8ed3-e809621803bd.png",
+                                  "prompt":  "Precise localized edit of this transparent production sprite. Keep ALL existing body, stance, face, armor colors, boots positions, back-carried bow and its two retaining straps, quiver, closed left fist and canvas EXACTLY unchanged. ONLY correct the raised RIGHT HAND, dagger and attached wind trail to an unmistakable REVERSE / ICE-PICK GRIP during a rising backhand cut. The hand stays raised at its existing location. Round handle POMMEL must be ABOVE the fist beside the THUMB; the dagger GUARD is BELOW the fist at the LITTLE-FINGER end; the entire steel blade comes OUT FROM UNDER THE LITTLE FINGER and points diagonally DOWN-RIGHT. This reversed dagger must NOT project above the thumb/index finger as it currently does. Show thumb at upper handle end and four curled gripping fingers; correct wrist continuity. Although blade points down-right, arm has just swept from low to high: reshape its single pale-blue blade trail to rise from low-right near hip level to the NEW dagger tip below/right of the raised fist. The trail ends exactly at this new blade tip and does not continue above the hand. No extra blade, no second hand, no labels or arrows. Entire blade and trail stay comfortably within transparent margins. Same square full canvas, character size, exact ground registration and mature sturdy proportions. Genuine transparent PNG."
+                              }
+}

@@ -1,0 +1,10 @@
+{
+  "key": "Karl_L3_Body_SecondWind_v2",
+  "dest": "ArtSources\\Animations\\Work\\KarlRigidSwordBodies20261030\\Karl_L3_Body_SecondWind.png",
+  "source": "C:\\\\Users\\\\黄昕玮\\\\.codex\\\\generated_images\\\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\\\exec-270924fc-cd83-45b1-abc5-7fa114a94b6c.png",
+  "prompt": "Full-body Karl LEVEL 3 skill release/raise-sword BODY-only frame. Image1 is same-tier identity, proportions and exact armor reference ONLY, not pose. New pose: face three-quarter RIGHT, stand upright sturdily. Extend RIGHT/front sword arm forward and diagonally upward at shoulder height, one clenched gripping hand clearly separated in front/right of chest at about x72% y38%; elbow slightly bent not locked. ONE HAND ONLY grips a short straight brown placeholder cylinder on a 45-degree UP-RIGHT axis, fingers wrapped with opposing thumb, only 10 pixels of cylinder visible outside fist. His OTHER hand is FREE and forms a relaxed fist at his LEFT HIP/body side, not grabbing the cylinder. It must read clearly as heroic RAISED SWORD skill pose (actual 3D sword added later). Do not copy idle hands at belly and do not put two hands on placeholder. Exact helmet/visor, face/beard, red/cream tabard or plate, shoulder/bracer/glove armor, belt and knee/thigh details as Image1. Both legs complete closed steel WAR BOOTS: articulated steel toes, instep, ankle sides, heel cups and all-around calf shells incl rear, dark soles. No leather feet. Preserve same-tier red knees (only4/5), level4 brown pants, level5 armored thighs. NO Sword blade, crossguard, ricasso, pommel, wind, aura, beam, particles or shadow. Future rigid 3D sword points UP-RIGHT from raised fist. Same sturdy body size/camera and clean painterly outlined style as reference; complete head, fingers and feet with margins. One character, transparent RGBA, no text.",
+  "refs": [
+    "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L3_Body_IdleA.png"
+  ],
+  "adopted": true
+}

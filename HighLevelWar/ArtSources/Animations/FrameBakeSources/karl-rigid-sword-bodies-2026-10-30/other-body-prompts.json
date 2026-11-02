@@ -1,0 +1,305 @@
+{
+  "generator": "built-in image_gen",
+  "jobs": [
+    {
+      "level": 1,
+      "kind": "SecondWind",
+      "key": "Karl_L1_Body_SecondWind",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-KARL-L1/Crown_IMP_KARL_L1_SecondWind_06.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L1_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 1 BODY-only sprite. IMAGE1 is the exact SecondWind POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Preserve same-tier original leather boots and lower-leg equipment as Image2. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword. This is the single SKILL RELEASE raising-sword pose: retain upright body and forward arm raised at chest/shoulder height, future blade aimed UP-RIGHT. Omit all FX. Body should be large and fully visible, not tiny inside a large old sheet canvas. Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 1,
+      "kind": "HitReaction_Heavy",
+      "key": "Karl_L1_Body_HitReaction_Heavy",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Crown_IMP_KARL_L1_Pose_HitReaction_Heavy.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L1_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 1 BODY-only sprite. IMAGE1 is the exact HitReaction_Heavy POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Preserve same-tier original leather boots and lower-leg equipment as Image2. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 1,
+      "kind": "HitReaction_Light",
+      "key": "Karl_L1_Body_HitReaction_Light",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Crown_IMP_KARL_L1_Pose_HitReaction_Light.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L1_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 1 BODY-only sprite. IMAGE1 is the exact HitReaction_Light POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Preserve same-tier original leather boots and lower-leg equipment as Image2. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 1,
+      "kind": "IdleB",
+      "key": "Karl_L1_Body_IdleB",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Crown_IMP_KARL_L1_Pose_IdleB.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L1_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 1 BODY-only sprite. IMAGE1 is the exact IdleB POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Preserve same-tier original leather boots and lower-leg equipment as Image2. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 1,
+      "kind": "PrimaryAttack_Heavy",
+      "key": "Karl_L1_Body_PrimaryAttack_Heavy",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Crown_IMP_KARL_L1_Pose_PrimaryAttack_Heavy.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L1_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 1 BODY-only sprite. IMAGE1 is the exact PrimaryAttack_Heavy POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Preserve same-tier original leather boots and lower-leg equipment as Image2. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 1,
+      "kind": "PrimaryAttack_Light",
+      "key": "Karl_L1_Body_PrimaryAttack_Light",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Crown_IMP_KARL_L1_Pose_PrimaryAttack_Light.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L1_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 1 BODY-only sprite. IMAGE1 is the exact PrimaryAttack_Light POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Preserve same-tier original leather boots and lower-leg equipment as Image2. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 2,
+      "kind": "SecondWind",
+      "key": "Karl_L2_Body_SecondWind",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-KARL-L2/Crown_IMP_KARL_L2_SecondWind_06.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L2_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 2 BODY-only sprite. IMAGE1 is the exact SecondWind POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Preserve same-tier original leather boots and lower-leg equipment as Image2. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword. This is the single SKILL RELEASE raising-sword pose: retain upright body and forward arm raised at chest/shoulder height, future blade aimed UP-RIGHT. Omit all FX. Body should be large and fully visible, not tiny inside a large old sheet canvas. Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 2,
+      "kind": "HitReaction_Heavy",
+      "key": "Karl_L2_Body_HitReaction_Heavy",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Crown_IMP_KARL_L2_Pose_HitReaction_Heavy.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L2_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 2 BODY-only sprite. IMAGE1 is the exact HitReaction_Heavy POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Preserve same-tier original leather boots and lower-leg equipment as Image2. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 2,
+      "kind": "HitReaction_Light",
+      "key": "Karl_L2_Body_HitReaction_Light",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Crown_IMP_KARL_L2_Pose_HitReaction_Light.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L2_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 2 BODY-only sprite. IMAGE1 is the exact HitReaction_Light POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Preserve same-tier original leather boots and lower-leg equipment as Image2. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 2,
+      "kind": "IdleB",
+      "key": "Karl_L2_Body_IdleB",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Crown_IMP_KARL_L2_Pose_IdleB.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L2_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 2 BODY-only sprite. IMAGE1 is the exact IdleB POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Preserve same-tier original leather boots and lower-leg equipment as Image2. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 2,
+      "kind": "PrimaryAttack_Heavy",
+      "key": "Karl_L2_Body_PrimaryAttack_Heavy",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Crown_IMP_KARL_L2_Pose_PrimaryAttack_Heavy.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L2_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 2 BODY-only sprite. IMAGE1 is the exact PrimaryAttack_Heavy POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Preserve same-tier original leather boots and lower-leg equipment as Image2. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 2,
+      "kind": "PrimaryAttack_Light",
+      "key": "Karl_L2_Body_PrimaryAttack_Light",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Crown_IMP_KARL_L2_Pose_PrimaryAttack_Light.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L2_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 2 BODY-only sprite. IMAGE1 is the exact PrimaryAttack_Light POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Preserve same-tier original leather boots and lower-leg equipment as Image2. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 3,
+      "kind": "SecondWind",
+      "key": "Karl_L3_Body_SecondWind",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-KARL-L3/Crown_IMP_KARL_L3_SecondWind_06.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L3_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 3 BODY-only sprite. IMAGE1 is the exact SecondWind POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword. This is the single SKILL RELEASE raising-sword pose: retain upright body and forward arm raised at chest/shoulder height, future blade aimed UP-RIGHT. Omit all FX. Body should be large and fully visible, not tiny inside a large old sheet canvas. Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 3,
+      "kind": "HitReaction_Heavy",
+      "key": "Karl_L3_Body_HitReaction_Heavy",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Crown_IMP_KARL_L3_Pose_HitReaction_Heavy.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L3_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 3 BODY-only sprite. IMAGE1 is the exact HitReaction_Heavy POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 3,
+      "kind": "HitReaction_Light",
+      "key": "Karl_L3_Body_HitReaction_Light",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Crown_IMP_KARL_L3_Pose_HitReaction_Light.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L3_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 3 BODY-only sprite. IMAGE1 is the exact HitReaction_Light POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 3,
+      "kind": "IdleB",
+      "key": "Karl_L3_Body_IdleB",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Crown_IMP_KARL_L3_Pose_IdleB.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L3_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 3 BODY-only sprite. IMAGE1 is the exact IdleB POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 3,
+      "kind": "PrimaryAttack_Heavy",
+      "key": "Karl_L3_Body_PrimaryAttack_Heavy",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Crown_IMP_KARL_L3_Pose_PrimaryAttack_Heavy.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L3_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 3 BODY-only sprite. IMAGE1 is the exact PrimaryAttack_Heavy POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 3,
+      "kind": "PrimaryAttack_Light",
+      "key": "Karl_L3_Body_PrimaryAttack_Light",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Crown_IMP_KARL_L3_Pose_PrimaryAttack_Light.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L3_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 3 BODY-only sprite. IMAGE1 is the exact PrimaryAttack_Light POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 4,
+      "kind": "SecondWind",
+      "key": "Karl_L4_Body_SecondWind",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-KARL-L4/Crown_IMP_KARL_L4_SecondWind_06.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L4_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 4 BODY-only sprite. IMAGE1 is the exact SecondWind POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword. This is the single SKILL RELEASE raising-sword pose: retain upright body and forward arm raised at chest/shoulder height, future blade aimed UP-RIGHT. Omit all FX. Body should be large and fully visible, not tiny inside a large old sheet canvas. Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 4,
+      "kind": "HitReaction_Heavy",
+      "key": "Karl_L4_Body_HitReaction_Heavy",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Crown_IMP_KARL_L4_Pose_HitReaction_Heavy.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L4_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 4 BODY-only sprite. IMAGE1 is the exact HitReaction_Heavy POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 4,
+      "kind": "HitReaction_Light",
+      "key": "Karl_L4_Body_HitReaction_Light",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Crown_IMP_KARL_L4_Pose_HitReaction_Light.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L4_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 4 BODY-only sprite. IMAGE1 is the exact HitReaction_Light POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 4,
+      "kind": "IdleB",
+      "key": "Karl_L4_Body_IdleB",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Crown_IMP_KARL_L4_Pose_IdleB.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L4_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 4 BODY-only sprite. IMAGE1 is the exact IdleB POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 4,
+      "kind": "PrimaryAttack_Heavy",
+      "key": "Karl_L4_Body_PrimaryAttack_Heavy",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Crown_IMP_KARL_L4_Pose_PrimaryAttack_Heavy.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L4_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 4 BODY-only sprite. IMAGE1 is the exact PrimaryAttack_Heavy POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 4,
+      "kind": "PrimaryAttack_Light",
+      "key": "Karl_L4_Body_PrimaryAttack_Light",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Crown_IMP_KARL_L4_Pose_PrimaryAttack_Light.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L4_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 4 BODY-only sprite. IMAGE1 is the exact PrimaryAttack_Light POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 5,
+      "kind": "SecondWind",
+      "key": "Karl_L5_Body_SecondWind",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-KARL-L5/Crown_IMP_KARL_L5_SecondWind_06.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L5_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 5 BODY-only sprite. IMAGE1 is the exact SecondWind POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword. This is the single SKILL RELEASE raising-sword pose: retain upright body and forward arm raised at chest/shoulder height, future blade aimed UP-RIGHT. Omit all FX. Body should be large and fully visible, not tiny inside a large old sheet canvas. Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 5,
+      "kind": "HitReaction_Heavy",
+      "key": "Karl_L5_Body_HitReaction_Heavy",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Crown_IMP_KARL_L5_Pose_HitReaction_Heavy.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L5_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 5 BODY-only sprite. IMAGE1 is the exact HitReaction_Heavy POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 5,
+      "kind": "HitReaction_Light",
+      "key": "Karl_L5_Body_HitReaction_Light",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Crown_IMP_KARL_L5_Pose_HitReaction_Light.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L5_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 5 BODY-only sprite. IMAGE1 is the exact HitReaction_Light POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 5,
+      "kind": "IdleB",
+      "key": "Karl_L5_Body_IdleB",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Crown_IMP_KARL_L5_Pose_IdleB.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L5_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 5 BODY-only sprite. IMAGE1 is the exact IdleB POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 5,
+      "kind": "PrimaryAttack_Heavy",
+      "key": "Karl_L5_Body_PrimaryAttack_Heavy",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Crown_IMP_KARL_L5_Pose_PrimaryAttack_Heavy.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L5_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 5 BODY-only sprite. IMAGE1 is the exact PrimaryAttack_Heavy POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    },
+    {
+      "level": 5,
+      "kind": "PrimaryAttack_Light",
+      "key": "Karl_L5_Body_PrimaryAttack_Light",
+      "refs": [
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Crown_IMP_KARL_L5_Pose_PrimaryAttack_Light.png",
+        "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L5_Body_IdleA.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Paint one full-body Karl LEVEL 5 BODY-only sprite. IMAGE1 is the exact PrimaryAttack_Light POSE to retain: preserve its full skeletal pose, head angle, arm rotations, individual wrist positions, knee angles, body weight and stance, but REMOVE THE ENTIRE SWORD AND ALL WIND. IMAGE2 is the authoritative SAME-LEVEL updated armor/boot/identity reference. Keep exact helmet/visor, face/beard, tabard/plate armor, red colors, cream trim, gloves/gauntlets, shoulder/bracer/knee/thigh armor appropriate to this tier. Update BOTH lower legs to FULL CLOSED STEEL WAR BOOTS exactly like Image2: steel toes, articulated instep, enclosing ankle, steel heel cup and complete rear calf shell, dark sole; no leather foot. Preserve red knees only if Image2 has them; level4 brown pants, level5 fully armored thighs. No blade, crossguard, ricasso, pommel, effects, aura, sword wind, white/blue trails or light beams. Leave ONLY a short STRAIGHT plain brown placeholder cylinder along the original weapon grip axis. Preserve number of gripping hands: if original holds ONE-handed keep its free hand free and natural; if TWO-handed keep both closed at their original positions on ONE axis. Fingers curl naturally around cylinder, opposing thumb, wrist attached to forearm. The actual entire 3D sword will be composited later, DO NOT PAINT a sword.  Same clean painterly outlined game style, exact sturdy body proportions. Full head, hands and feet inside image. Match Image2 full-body framing and body pixel size, not original huge unused canvas. Transparent RGBA only, single complete character, no text, no ground shadow."
+    }
+  ]
+}

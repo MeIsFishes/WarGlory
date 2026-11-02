@@ -1,0 +1,12 @@
+[
+  {
+    "v": "Empire_Archer",
+    "s": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png",
+    "p": "Use case: precise-object-edit. ONE complete low walking contact frame A of exact imperial archer reference, facing right, same body size/canvas. Preserve steel helmet, face, red cream tunic/cape, brown straps/belt/bracers/boots, black trousers, arrow quiver and EXACT curved wooden bow/string and grip. Redraw only lower body from hips for short LOW open V contact stride, one leg gently forward screen-right and partner trails screen-left. Both boot soles/toes almost at same ground line, knees only slightly bent; no high foot/raised knee/running/crouch. Proper continuous hip-knee-ankle, same limb thickness/length. No arrow knocked, no extra gear or changed bow shape. Full bow/tips/quiver/body/boots safe inside transparent RGBA canvas, no labels/panels/shadow/effects."
+  },
+  {
+    "v": "Empire_Swordsman",
+    "s": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-SWD/Crown_IMP_SWD_Idle_Flat_01.png",
+    "p": "Use case: precise-object-edit. ONE complete low walking contact frame A of exact imperial swordsman reference, facing right. Keep steel helmet/face/armor/red cream tunic/straps/scabbard/crown shield and raised steel sword with same shape/grips/proportions and upper-body placement. Only redraw hips/black-trouser legs/brown boots for short LOW open V stride, front foot gently forward to screen-right, back foot to left; both soles/toes almost same floor, knees low and mildly bent. No high foot/high knee/running/crouch/lunge. Same limb width/length and gear, clear joints/weight support. Full sword tip/shield/boots safe inside same transparent canvas, no labels/panels/shadows/effects."
+  }
+]

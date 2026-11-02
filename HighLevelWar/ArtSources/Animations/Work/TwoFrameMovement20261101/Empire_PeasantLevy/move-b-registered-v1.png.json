@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-MIL/Crown_IMP_MIL_Idle_30_Flat_01.png",
+    "Candidate": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_PeasantLevy/move-b-low.png",
+    "Output": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_PeasantLevy/move-b-registered-v1.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.3100000023841858,
+        "y": 0.4000000059604645,
+        "width": 0.33000001311302187,
+        "height": 0.30000001192092898
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.20000000298023225,
+        "y": 0.0,
+        "width": 0.550000011920929,
+        "height": 0.4300000071525574
+    },
+    "Scale": 1.1085937023162842,
+    "X": -0.05000000074505806,
+    "Y": -0.06992187350988388,
+    "Loss": 0.03731842362046538,
+    "Width": 1254,
+    "Height": 1254,
+    "ChangedPixels": 73448
+}

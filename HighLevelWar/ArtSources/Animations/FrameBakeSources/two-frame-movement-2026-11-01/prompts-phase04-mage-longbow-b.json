@@ -1,0 +1,10 @@
+[
+  {
+    "v": "Empire_Mage",
+    "p": "Precise-object-edit. EDIT THIS exact low walking mage sprite, same canvas/composition, preserve hood/head/torso/body size/arms/grips/rigid crystal staff and ALL robe design/colors/length, belt/pouch. Make ONE LOW opposite-foot frame B by changing only hips/legs and natural lower robe folds. NEAR leg from viewer LEFT hip now crosses DOWN-RIGHT IN FRONT to forward broad brown boot at SCREEN RIGHT; FAR leg from viewer RIGHT crosses DOWN-LEFT BEHIND to trailing smaller boot SCREEN LEFT. Show natural opposite overlap of booted ankles under robe hem and cloth folds wrapping the crossing legs; not identical feet with a different robe ripple. Lower hem moves naturally, no added slit and no shortening robe, no exposed knees. Both boots LOW: front sole/back toe almost same baseline, back heel barely lifted, no high foot/high knee/running/crouch. Exact same upper body/staff and scale; no enlarged head, no new gear/limbs. Full sprite alpha transparent, no panels/text/shadows/effects."
+  },
+  {
+    "v": "Empire_LongbowGuard",
+    "p": "Precise-object-edit. EDIT THIS EXACT sprite, same canvas and upper-body pixels/design/position/scale. ONE opposite-foot LOW walking frame B. Keep helmet/head/steel armor/red cream tunic/cape/quiver/pouches/knife, long bow/string and both grips exactly unchanged. Redraw only legs below tunic: NEAR leg with THREE OUTER BOOT BUCKLES currently on screen LEFT goes diagonally DOWN-RIGHT IN FRONT across far thigh and becomes FORWARD leg at SCREEN RIGHT; three-buckle boot now at RIGHT, buckles remain on same physical leg. FAR plain boot leg goes DOWN-LEFT BEHIND to trailing foot at SCREEN LEFT. Clearly visible X-shaped black trouser thigh crossing beneath tunic, correct continuous hip-knee-ankle, preserve thick limb lengths and both boot designs. Both soles/toes close to same LOW floor, no high foot/raised knee/running/crouch/lunge. Don't only swap buckle decorations while keeping V stance. Full bow/tips/gear/boots safe inside same RGBA transparent canvas, no text/panels/shadow/effects."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "job": {
+    "key": "Crown_GOB_OGR_Pose_PrimaryAttack_Heavy",
+    "source": "ArtSources\\Animations\\Originals\\Crown\\Art\\Units\\FlatFrames\\Goblin_Ogre\\Crown_GOB_OGR_Pose_PrimaryAttack_Heavy.png",
+    "visual": "Goblin_Ogre"
+  },
+  "prompt": "One precise game sprite edit. KEEP THE ENTIRE OGRE AND CLUB PIXEL-POSITIONALLY THE SAME: exact body, larger-creature anatomy, two hands/grip, weapon, red clothing, wrappings, colors, simple painted style, feet, original canvas and subject scale. ERASE THE OLD WHITE WIND COMPLETELY. Paint instead ONE MUCH THINNER SHORT DOWNWARD ARC in the empty space ABOVE and slightly BEHIND the club head, ending where it meets the REAR/UPPER edge of the CURRENT club head. Wind is a short trailing path, NOT a loop encircling the wood. DO NOT draw any trail outside or to the right of the wooden club head. Maximum wind extent must remain within the existing club head's horizontal bounds. No U-shaped wind curling beyond the club, no white band down the right edge, no sparks, detached fragments or blue haze. Leave at least 3 percent of the canvas width as completely EMPTY TRANSPARENT SPACE along the RIGHT EDGE. The existing body and wood already fit: change only this wind. All four outer image edges must be fully transparent. Do not crop, pad, zoom, recenter, move, enlarge or shrink the ogre/club; no background, floor shadow, text or extra objects. One complete true-alpha PNG.",
+  "generated": "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a17e88-fb0a-7b12-80fc-3a213224a8b3\\exec-6ac7b96f-7dd5-4eff-828b-40b5cecec16b.png",
+  "saved": "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/GoblinBriefs20261028/Final/Crown_GOB_OGR_Pose_PrimaryAttack_Heavy.png",
+  "repair": "Narrow trailing arc with clear transparent right margin"
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "v": "Empire_Mage",
+    "s": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+    "p": "Precise-object-edit. ONE complete LOW walking contact pose A of exact imperial mage reference facing right. Same hood/face/body proportions, red cream full-length robe with crown chest panel, belt/pouch, brown boots, rigid wooden staff and amber crystal, same grips and upper-body design/placement. Only natural lower robe folds/legs change for short low open contact step, one foot gently forward screen-right, partner trails left; both boot soles/toes almost same ground plane, knees kept LOW under robe. No high foot/high knee/running/crouch. Preserve full robe length and pattern, don't add slit/gear, natural hem movement reveals only enough lower leg/ankle to read stride. Full staff/crystal/boots safe inside same transparent canvas, no text/panels/shadow/effects. Do not enlarge head/torso or change staff length."
+  },
+  {
+    "v": "Empire_LongbowGuard",
+    "s": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Idle_Flat_01.png",
+    "p": "Precise-object-edit. ONE complete LOW walking contact pose A of exact imperial longbow guard facing right. Preserve same steel helmet/face/large sturdy body, steel breastplate/shoulders/bracers, red cream layered tunic/cape, quiver/straps/pouches/knife, and exact long golden-brown bow with string held across waist by both gloved hands. Change ONLY hips/black-trouser legs/brown boots below tunic for short LOW open V contact stride, one boot forward screen-right and other back left, both soles/toes near same baseline, knees low/mild bend. Keep near boot with THREE OUTER BUCKLES on screen-left and far plain boot on screen-right in A; armor/boot design unchanged. No high foot/raised knee/running/crouch/lunge, same thick limb lengths. Full bow/tips/gear/boots safe within transparent canvas, no text/panels/shadow/effects."
+  }
+]

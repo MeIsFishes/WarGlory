@@ -1,0 +1,29 @@
+{
+  "prompts": {
+    "wind": "Use case: stylized-concept.\nAsset type: a SINGLE independent sword-swing wind / motion-trail overlay sprite for a painted medieval strategy game. TRANSPARENT BACKGROUND.\nDraw ONLY one clean pale ice-blue/white crescent SWEEP RIBBON, no sword, no person, no hilt, no text, no ground, no sparkles, no lightning. Imagine an invisible sword rotating clockwise about a pivot near the LEFT edge at mid-height. The invisible blade at the final instant lies horizontally from this pivot toward the RIGHT. The trail occupies the upper-right quadrant: a curved blade-tip path sweeping from HIGH ABOVE the pivot, bulging around the far right, and ending in a very sharp point on the RIGHT near mid-height. A crescent / tapered fan of wind BEHIND that tip, broad earlier at the top, thin toward the sharp terminal point, following a smooth circular arc centered on the invisible left pivot. The lower half is almost entirely transparent. Make the outer edge crisp thin white, inner body semitransparent cool white/cyan with a few nested curved wisps aligned to the same trajectory, no dark black outline and NO opaque blue filling. No complete ring, no more than a quarter-to-third of a circle. Keep the whole crescent in the canvas with generous transparent margins. This will be rotated and optionally mirrored to match each physical sword; retain a simple readable continuous sweep, not smoke, not a beam, not a static glow along a straight blade.",
+    "body3": "Use case: precise-object-edit.\n请以这张现有动作图为基础修改，不要重新发明握剑方式。\n严格保留：双手和手臂的一前一后关系、手指方向、手腕旋转、棕色短握柄的角度和握点。画面左侧的后手靠身体，手背朝外/上，前臂收回发力；画面右侧的前手更向前伸，掌指从下面包握握柄、拇指在上。前手靠未来的护手，后手靠未来的剑首，两手沿短柄前后错开，不能改成上下叠着的两只同向拳头。保持前伸手臂与回收手臂的明显纵深差别。短柄从后手左上延伸到前手右下，但主要是横向前后关系，不是竖杆压地。手腕、拳指和握柄全部保留参考动作。\n需要修改：人物的脸、头盔、胸口和骨盆转为正面朝向观众（面朝画面正前方的敌人），双肩面向镜头，重心向前压；头不要继续看向右边。这是双手剑从上向正前方劈落的动作，保留参考中已经劈下来的肩肘发力，不要改成举剑蓄力、戳刺或向下压竖杆。\n全部衣物、装备、同等级体型材质和配色保持参考一致：银色宽檐盔/颊侧护、棕胡须、银肩、锁甲、红色米白包边罩衣、钢护臂、棕手套、棕带及垂带、灰棕布腿、完整钢战靴。无红肩和红膝甲。原来的两只手、短柄、左右腿、战靴完整。只画身体和短握柄，不画剑刃、护手、剑首、剑风、地面、影子、文字。画布、全身大小、透明留白尽量沿参考保持一致，真正透明底。",
+    "body1": "Use case: precise-object-edit. 图片1是Karl 1级原有的下劈动作，图片2只示范改为正面后的躯干/头朝向与正确握持关系。\n在图1基础上修改，不要重新发明握剑方式。像图片2一样，让脸、头盔、胸口和骨盆正面朝向观众，重心向前压，双脚分开站稳。保留图1原有的衣甲、体型、材质、配色和所有装备。\n最关键：双手一前一后，不要上下叠放！保留图片1/2的手腕与手指旋转：画面左侧的后手靠身体，手背朝外/上、前臂回收发力；画面右侧的前手向前伸、掌指从下面包握握柄、拇指在上。前手靠未来护手，后手靠未来剑首，短棕柄从左后手到右前手沿横向斜下，完整直线贯穿虎口，能看见前伸与后收的纵深区别。这是从头顶向正前方劈落的动作，不是蓄力也不是戳刺，不可把短柄改为竖直压地、两拳上下同向。\n仅把头部和躯干的朝向改为图片2式正面，双手/手指握持与肩肘发力保留图片1。保持一级锁甲肩/臂、棕皮靴；没有钢肩甲护臂或胫甲。\n只画身体和短握柄，不画剑刃、护手、剑首、剑风、魔法、地面或阴影。头盔、双脚和握柄完整，真正透明底，保留与图1相近的完整画布与透明留白。",
+    "body2": "Use case: precise-object-edit. 图片1是Karl 2级原有的下劈动作，图片2只示范改为正面后的躯干/头朝向与正确握持关系。\n在图1基础上修改，不要重新发明握剑方式。像图片2一样，让脸、头盔、胸口和骨盆正面朝向观众，重心向前压，双脚分开站稳。保留图1原有的衣甲、体型、材质、配色和所有装备。\n最关键：双手一前一后，不要上下叠放！保留图片1/2的手腕与手指旋转：画面左侧的后手靠身体，手背朝外/上、前臂回收发力；画面右侧的前手向前伸、掌指从下面包握握柄、拇指在上。前手靠未来护手，后手靠未来剑首，短棕柄从左后手到右前手沿横向斜下，完整直线贯穿虎口，能看见前伸与后收的纵深区别。这是从头顶向正前方劈落的动作，不是蓄力也不是戳刺，不可把短柄改为竖直压地、两拳上下同向。\n仅把头部和躯干的朝向改为图片2式正面，双手/手指握持与肩肘发力保留图片1。保持二级钢肩甲、锁甲臂、棕皮手套、钢胫甲配棕皮靴；不要钢护臂，不要完整钢靴。\n只画身体和短握柄，不画剑刃、护手、剑首、剑风、魔法、地面或阴影。头盔、双脚和握柄完整，真正透明底，保留与图1相近的完整画布与透明留白。",
+    "body4": "Use case: precise-object-edit. 图片1是Karl 4级原有的下劈动作，图片2只示范改为正面后的躯干/头朝向与正确握持关系。\n在图1基础上修改，不要重新发明握剑方式。像图片2一样，让脸、头盔、胸口和骨盆正面朝向观众，重心向前压，双脚分开站稳。保留图1原有的衣甲、体型、材质、配色和所有装备。\n最关键：双手一前一后，不要上下叠放！保留图片1/2的手腕与手指旋转：画面左侧的后手靠身体，手背朝外/上、前臂回收发力；画面右侧的前手向前伸、掌指从下面包握握柄、拇指在上。前手靠未来护手，后手靠未来剑首，短棕柄从左后手到右前手沿横向斜下，完整直线贯穿虎口，能看见前伸与后收的纵深区别。这是从头顶向正前方劈落的动作，不是蓄力也不是戳刺，不可把短柄改为竖直压地、两拳上下同向。\n仅把头部和躯干的朝向改为图片2式正面，双手/手指握持与肩肘发力保留图片1。保持四级开放盔和棕胡须、红肩红膝、银灰半板甲、金属手套、棕布大腿、完整钢战靴；不要封闭面盔或钢大腿甲。\n只画身体和短握柄，不画剑刃、护手、剑首、剑风、魔法、地面或阴影。头盔、双脚和握柄完整，真正透明底，保留与图1相近的完整画布与透明留白。",
+    "body5": "Use case: precise-object-edit. 图片1是Karl 5级原有的下劈动作，图片2只示范改为正面后的躯干/头朝向与正确握持关系。\n在图1基础上修改，不要重新发明握剑方式。像图片2一样，让脸、头盔、胸口和骨盆正面朝向观众，重心向前压，双脚分开站稳。保留图1原有的衣甲、体型、材质、配色和所有装备。\n最关键：双手一前一后，不要上下叠放！保留图片1/2的手腕与手指旋转：画面左侧的后手靠身体，手背朝外/上、前臂回收发力；画面右侧的前手向前伸、掌指从下面包握握柄、拇指在上。前手靠未来护手，后手靠未来剑首，短棕柄从左后手到右前手沿横向斜下，完整直线贯穿虎口，能看见前伸与后收的纵深区别。这是从头顶向正前方劈落的动作，不是蓄力也不是戳刺，不可把短柄改为竖直压地、两拳上下同向。\n仅把头部和躯干的朝向改为图片2式正面，双手/手指握持与肩肘发力保留图片1。保持五级封闭面盔/钢护颈、红肩红膝、银灰全板甲含大腿甲、金属手套和完整钢战靴；不要露出脸或胡须，不要布大腿。\n只画身体和短握柄，不画剑刃、护手、剑首、剑风、魔法、地面或阴影。头盔、双脚和握柄完整，真正透明底，保留与图1相近的完整画布与透明留白。"
+  },
+  "generation": {
+    "mode": "built-in image_gen",
+    "date": "2026-10-31",
+    "sourceReferences": {
+      "body3": [
+        "ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L3_Body_PrimaryAttack_Heavy.png"
+      ],
+      "otherBodies": "Own-tier PrimaryAttack_Heavy body plus adopted level3 frontal body as pose reference",
+      "swords": "ArtSources/Animations/Weapons/Karl/Renders/karl-levelN-sword.png"
+    },
+    "adoptedGeneratedBodies": {
+      "1": "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-1458a952-4aaa-4f50-990d-0bc51e261878.png",
+      "2": "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-16abe66b-9748-44ac-af7e-1aaaa81bec5e.png",
+      "3": "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-03c349e7-882f-42b9-bb87-2dd2789f24ac.png",
+      "4": "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-a9864950-0352-40e3-9d9c-2c40e593cf4a.png",
+      "5": "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-69adb40c-c220-4b6b-bc05-47656daf8552.png"
+    },
+    "wind": "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-8224c255-ef89-4fe0-a950-ddb93f9aa514.png"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "v": "Empire_Archer",
+    "s": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png",
+    "p": "Precise-object-edit. ONE full transparent opposite-foot low walking frame B of exact imperial archer. Image1 identity, image2 open V walking pose A to reverse. Preserve exact head/helmet/red cream tunic/cape/quiver/straps/bracers, wooden bow/string/hand grip, same body proportions and upper-body layout. Redraw legs below hips: NEAR thigh from viewer LEFT hip crosses diagonally DOWN-RIGHT IN FRONT of far thigh to forward knee and broad brown boot at SCREEN RIGHT; FAR thigh from viewer RIGHT goes DOWN-LEFT BEHIND to trailing knee/boot SCREEN LEFT. Visibly X-shaped black-trouser thigh overlap below tunic opening; no repeated V or merely changed toes. Both boots LOW, front sole and back toe at almost same baseline, back heel barely lifted, knees low; NO high foot/raised knee/running/crouch. Same boot design/length, correct joints. Whole bow/tips/quiver/boots safe inside canvas, full alpha, no arrow knocked, text/panels/shadow/effects."
+  },
+  {
+    "v": "Empire_Swordsman",
+    "s": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-SWD/Crown_IMP_SWD_Idle_Flat_01.png",
+    "p": "Precise-object-edit. ONE full transparent opposite-foot LOW walking frame B of exact imperial swordsman. Image1 identity, image2 open V A to reverse. Preserve steel helmet/head, torso/shoulder armor/red cream tunic/straps/scabbard, raised rigid steel sword/grip and red crown shield exactly, same upper body size and placement. NEAR thigh from viewer LEFT hip crosses DOWN-RIGHT IN FRONT of other thigh under tunic to forward knee/broad boot at SCREEN RIGHT; FAR thigh from viewer RIGHT goes DOWN-LEFT BEHIND to trailing knee/boot SCREEN LEFT. Show clear X-shaped black trouser upper-leg occlusion under tunic, actual anatomical foot swap, not V stance with modified boots. Both boot soles/toes almost same LOW floor, small step, knees low/slight bend only. No high foot/high knee/running/crouch/lunge, no extra limb, same leg thickness/length and boot design. Full sword/shield/feet safely inside same canvas, RGBA transparency, no labels/panels/shadow/effects."
+  }
+]

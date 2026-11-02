@@ -1,0 +1,11 @@
+{
+  "job": {
+    "key": "Crown_GOB_BOAR_Hit_Heavy_04",
+    "source": "ArtSources\\Animations\\Originals\\Crown\\Art\\Units\\Additional\\GOB-BOAR\\Crown_GOB_BOAR_Hit_Heavy_04.png",
+    "visual": "Goblin_BoarRider"
+  },
+  "prompt": "Precise style refinement of ONE COMPLETE mounted goblin unit sprite. Image 1 is the complete exact target; image 2 is the approved simple faction style. The RIDER in image 1 is already correct: preserve his larger goblin head, upward ears, face, expression, simple green planes, original exact outfit, hands, weapon, shield if present and pose. Bring the BOAR and the boar's leather/metal parts into the SAME broad illustrated shading style: replace thousands of tiny individual fur hairs, photographic grain and scratch textures with FEW LARGE smooth brown/dark shadow planes and a handful of readable coarse fur clumps, bold clear contour ink, modest painted highlights, comparable detail to the Empire spearman and the goblin in image 2. The whole rider+mount must look like one coherent simple painted game sprite. Change rendering/detail ONLY, not anatomy or design: keep the exact brown boar face, eyes, tusks, ears, muzzle, mane silhouette, four legs/hooves, tail, pose, scale and all existing saddle/bridle/armor straps/forehead plate where present. Do not add or remove equipment. Keep original rider outfit exactly (grass-skirt briefs for ordinary rider; armored clothes/helmet/shield for armored rider), not copy the reference's outfit or club. Preserve every hand-to-weapon and hand-to-boar connection, source wind path, entire original canvas aspect ratio, normalized composition, body volume, foot/hoof coordinates and transparent margins. No background, floor shadow, crop, enlargement, recentering, missing/extra limbs, text or labels. Genuine transparent PNG.",
+  "generated": "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a17e88-fb0a-7b12-80fc-3a213224a8b3\\exec-b4d354c9-1b48-4e8e-bdc8-1221d42172f9.png",
+  "saved": "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/GoblinBriefs20261028/Final/Crown_GOB_BOAR_Hit_Heavy_04.png",
+  "refinement": "Mounted unit whole-frame simplification"
+}

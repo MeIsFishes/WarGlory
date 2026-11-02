@@ -1,0 +1,30 @@
+var cfg=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("ArtSources/Animations/FrameBakeSources/karl-rigid-sword-bodies-2026-10-30/composition-registration.json"));
+var rows=Newtonsoft.Json.Linq.JArray.Parse(System.IO.File.ReadAllText("ArtSources/Animations/Work/KarlRigidSwordBodies20261030/review-body-level"+level+".json"));
+var spec=cfg["levels"]["level"+level][index];var targetRow=rows[index];int sourceIndex=spec.Count()>5?(int)spec[5]:index;var row=rows[sourceIndex];
+string key=(string)targetRow["key"],bodyKey=(string)row["key"],bodySource="ArtSources/Animations/Work/KarlRigidSwordBodies20261030/"+bodyKey+".png";
+float w=(float)row["width"],h=(float)row["height"],ss=(float)row["scale"],bs=220*ss/(float)spec[0];
+bool mirror=(bool)spec[4];
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector2> Point=x=>new UnityEngine.Vector2(w*.5f+((float)x[0]-192)/ss,h*.5f+((float)x[1]-192)/ss);
+System.Func<UnityEngine.Vector2,UnityEngine.Vector2> Bottom=x=>new UnityEngine.Vector2(x.x,h-x.y);
+var foot=(Point(spec[1][0])+Point(spec[1][1]))*.5f;
+var ca=Point(spec[3][0]);var cb=Point(spec[3][1]);var refinement=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("ArtSources/Animations/FrameBakeSources/karl-rigid-sword-bodies-2026-10-30/composition-refinement.json"))[key];if(refinement!=null){ca=new UnityEngine.Vector2((float)refinement["endpoints"][0][0],(float)refinement["endpoints"][0][1]);cb=new UnityEngine.Vector2((float)refinement["endpoints"][1][0],(float)refinement["endpoints"][1][1]);}var axis=(cb-ca).normalized;var normal=new UnityEngine.Vector2(-axis.y,axis.x);
+var hands=spec[2].Select(x=>Point(x)).ToArray();var front=hands[hands.Length-1];front=ca+axis*UnityEngine.Vector2.Dot(front-ca,axis);
+var outAxis=new UnityEngine.Vector2(mirror?-axis.x:axis.x,-axis.y);
+System.Func<UnityEngine.Vector2,UnityEngine.Vector2> Output=x=>new UnityEngine.Vector2(1536+(mirror?-1:1)*(x.x-foot.x)*bs,572-(x.y-foot.y)*bs);
+var cutouts=refinement["cutouts"].Select(poly=>poly.Select(p=>Bottom(new UnityEngine.Vector2((float)p[0],(float)p[1]))).ToArray()).ToArray();var bodyCutouts=refinement["bodyCutouts"].Select(poly=>poly.Select(p=>Bottom(new UnityEngine.Vector2((float)p[0],(float)p[1]))).ToArray()).ToArray();var corePolygons=hands.Select(hand=>{var polygon=new UnityEngine.Vector2[16];for(int j=0;j<16;j++){float a=j*UnityEngine.Mathf.PI/8;polygon[j]=Bottom(hand+axis*(12/ss*UnityEngine.Mathf.Cos(a))+normal*(17/ss*UnityEngine.Mathf.Sin(a)));}return polygon;}).ToArray();var layers=new System.Collections.Generic.List<HighLevelWar.Editor.CrownSpriteRepairAssets.PixelLayer>();
+layers.Add(new HighLevelWar.Editor.CrownSpriteRepairAssets.PixelLayer{Source=bodySource,Pivot=Bottom(foot),Position=new UnityEngine.Vector2(1536,572),Scale=bs,MirrorX=mirror,CutoutPolygons=bodyCutouts,CutoutProtectionPolygons=corePolygons});
+var weapons=Newtonsoft.Json.Linq.JArray.Parse(System.IO.File.ReadAllText("ArtSources/Animations/Weapons/Karl/Renders/registration.json"));var weapon=weapons.Single(x=>(int)x["level"]==level);
+System.Func<Newtonsoft.Json.Linq.JToken,UnityEngine.Vector2> Raw=x=>new UnityEngine.Vector2((float)x[0],(float)x[1]);
+var grip=Raw(weapon["gripPivot"]);var guard=Raw(weapon["mainGuard"]);var weaponAxis=Raw(weapon["axis"]);
+var modelAxis=new UnityEngine.Vector2(weaponAxis.x,-weaponAxis.y);float ws=1.8f;
+var guardPos=Output(front)+outAxis*(14/ss*bs+8);
+var swordPos=guardPos-outAxis*UnityEngine.Vector2.Distance(grip,guard)*ws;if((bool)spec[6]){var back=ca+axis*UnityEngine.Vector2.Dot(hands[0]-ca,axis);var desired=Output(back)-outAxis*(7/ss*bs)+outAxis*UnityEngine.Vector2.Distance(grip,Raw(weapon["pommel"]))*ws;swordPos+=outAxis*UnityEngine.Mathf.Clamp(UnityEngine.Vector2.Dot(desired-swordPos,outAxis),0,55);}
+float angle=(UnityEngine.Mathf.Atan2(outAxis.y,outAxis.x)-UnityEngine.Mathf.Atan2(modelAxis.y,modelAxis.x))*UnityEngine.Mathf.Rad2Deg;
+layers.Add(new HighLevelWar.Editor.CrownSpriteRepairAssets.PixelLayer{Source=(string)weapon["source"],Pivot=new UnityEngine.Vector2(grip.x,(float)weapon["size"][1]-grip.y),Position=swordPos,Scale=ws,Angle=angle});
+foreach(var hand in hands){var polygon=new UnityEngine.Vector2[12];for(int j=0;j<12;j++){float a=j*UnityEngine.Mathf.PI/6;float axial=14/ss*UnityEngine.Mathf.Cos(a);if(hand==hands[0] && (bool)spec[6] && axial<0)axial*=2.2f;polygon[j]=Bottom(hand+axis*axial+normal*(16/ss*UnityEngine.Mathf.Sin(a)));}layers.Add(new HighLevelWar.Editor.CrownSpriteRepairAssets.PixelLayer{Source=bodySource,Pivot=Bottom(foot),Position=new UnityEngine.Vector2(1536,572),Scale=bs,MirrorX=mirror,ClipPolygon=polygon,CutoutPolygons=cutouts,CutoutProtectionPolygons=corePolygons});}
+string output="ArtSources/Animations/Work/KarlRigidSwordComposites20261030/"+key.Replace("Karl_L","Crown_Karl_L").Replace("_Body_","_Rigid_")+".png";
+string result=HighLevelWar.Editor.CrownSpriteRepairAssets.ComposeLayers(output,3072,3072,layers.ToArray());
+var tip=swordPos+outAxis*UnityEngine.Vector2.Distance(Raw(weapon["tip"]),grip)*ws;
+var evidence=new{key,level,index,bodySource,bodyScale=bs,mirror,weaponSource=(string)weapon["source"],weaponScale=ws,angle,swordPosition=new[]{swordPos.x,swordPos.y},tip=new[]{tip.x,tip.y},output,wind=false};
+System.IO.File.WriteAllText(output+".json",Newtonsoft.Json.JsonConvert.SerializeObject(evidence));
+return result;

@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Work/SpearUpswing20261031/militia-registered.png",
+    "Candidate": "ArtSources/Animations/Work/SpearUpswing20261031/militia-clean-rear-generated.png",
+    "Output": "ArtSources/Animations/Work/SpearUpswing20261031/militia-background.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.23000000417232514,
+        "y": 0.10000000149011612,
+        "width": 0.36000001430511477,
+        "height": 0.5199999809265137
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.3070175349712372,
+        "y": 0.370015949010849,
+        "width": 0.0717703327536583,
+        "height": 0.06379584968090058
+    },
+    "Scale": 1.001953125,
+    "X": -0.0007812500116415322,
+    "Y": -0.0009765625,
+    "Loss": 0.012706143298389403,
+    "Width": 1254,
+    "Height": 1254,
+    "ChangedPixels": 4645
+}

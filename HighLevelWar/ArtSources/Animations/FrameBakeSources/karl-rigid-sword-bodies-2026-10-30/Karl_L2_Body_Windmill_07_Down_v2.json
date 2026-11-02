@@ -1,0 +1,10 @@
+{
+  "key": "Karl_L2_Body_Windmill_07_Down_v2",
+  "dest": "ArtSources\\Animations\\Work\\KarlRigidSwordBodies20261030\\Karl_L2_Body_Windmill_07_Down.png",
+  "source": "C:\\\\Users\\\\黄昕玮\\\\.codex\\\\generated_images\\\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\\\exec-6cef3a1f-76e6-4920-8dce-914332b774c7.png",
+  "prompt": "Create one complete Karl LEVEL 2 game BODY-only sprite matching reference exact identity, sturdy anatomy, tier armor, helmet, face/beard or closed visor, gloves/gauntlets, belt, tunic/plate, shoulder/knee/thigh design. This is a NEW FRONTAL downward sword cleave pose. CRITICAL view: character faces DIRECTLY TOWARD VIEWER, front of helmet and chest centered, both shoulders same size and same height, nose straight at viewer (visor at level5), do NOT turn head or torso to the right profile, do not copy reference viewing angle. Both feet face toward viewer in broad crouched stance, knees bent. He has just pulled a greatsword down from overhead in a POWERFUL DOWNWARD SLASH: torso inclines slightly forward, shoulders and arms drive down, both elbows naturally outside torso, two clenched hands stacked VERTICALLY at center in front of lower chest/waist, upper/rear fist at x50% y53%, lower/front fist at x49% y61%. Both grip a SINGLE short straight brown placeholder cylinder pointing DOWN, no long protruding stick; only 10 pixels exposed beyond closed fists. Future blade will extend downward from lower hand, actual whole 3D sword added later. Broad cleaving follow-through, NOT a rigid thrust, no overstraight arms. DO NOT DRAW ANY blade, guard, ricasso, pommel, wind, effects or glow. Exact gear from reference rotated frontally, no added/missing parts. Keep this tier original leather boots and greaves as reference. Full body, clean outlined painterly game style, same body scale and anatomy as reference, enough margins, transparent RGBA, single character only, no text.",
+  "refs": [
+    "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L2_Body_IdleA.png"
+  ],
+  "adopted": true
+}

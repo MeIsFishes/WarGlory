@@ -1,0 +1,13 @@
+var meta=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(metaPath));int index=(int)meta["index"],level=(int)meta["level"];
+var p=new UnityEngine.Vector2((float)meta["swordPosition"][0],(float)meta["swordPosition"][1]);
+var tip=new UnityEngine.Vector2((float)meta["tip"][0],(float)meta["tip"][1]);var axis=tip-p;
+bool rising=index==5 || index>=7&&(index-7)%2==1;bool mirror=rising?axis.x>=0:axis.x<0;
+var sourceAxis=new UnityEngine.Vector2((mirror?-1:1)*(1495-438),1289-675);float scale=axis.magnitude/sourceAxis.magnitude;
+float angle=(UnityEngine.Mathf.Atan2(axis.y,axis.x)-UnityEngine.Mathf.Atan2(sourceAxis.y,sourceAxis.x))*UnityEngine.Mathf.Rad2Deg;
+string body=(string)meta["output"],key=System.IO.Path.GetFileNameWithoutExtension(body),root="ArtSources/Animations/Work/KarlSwordWind20261031/",output=root+"Final/"+key+".png";
+string result=HighLevelWar.Editor.CrownSpriteRepairAssets.ComposeLayers(output,3072,3072,
+new HighLevelWar.Editor.CrownSpriteRepairAssets.PixelLayer{Source=root+"Effects/sword-wind-clockwise.png",Pivot=new UnityEngine.Vector2(438,1024-1289),Position=p,Scale=scale,Angle=angle,MirrorX=mirror},
+new HighLevelWar.Editor.CrownSpriteRepairAssets.PixelLayer{Source=body,Pivot=UnityEngine.Vector2.zero,Position=UnityEngine.Vector2.zero});
+meta["wind"]=true;meta["untrailedSource"]=body;meta["output"]=output;
+meta["trail"]=Newtonsoft.Json.Linq.JObject.FromObject(new{source=root+"Effects/sword-wind-clockwise.png",pivot=new[]{438,-265},tipSource=new[]{1495,675},sweep=rising?"rising":"downward",mirror,scale,angle,position=new[]{p.x,p.y},layerOrder="behind character and rigid sword"});
+System.IO.File.WriteAllText(output+".json",meta.ToString(Newtonsoft.Json.Formatting.None));return result;

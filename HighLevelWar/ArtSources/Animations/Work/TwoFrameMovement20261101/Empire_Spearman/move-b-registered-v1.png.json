@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-SPR/Crown_IMP_SPR_Idle_Flat_01.png",
+    "Candidate": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Spearman/move-b-reference-canvas.png",
+    "Output": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Spearman/move-b-registered-v1.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.3199999928474426,
+        "y": 0.2800000011920929,
+        "width": 0.3499999940395355,
+        "height": 0.36000001430511477
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.20000000298023225,
+        "y": 0.0,
+        "width": 0.6000000238418579,
+        "height": 0.2800000011920929
+    },
+    "Scale": 1.1582032442092896,
+    "X": -0.02910156361758709,
+    "Y": -0.0003906250058207661,
+    "Loss": 0.0736681472125721,
+    "Width": 576,
+    "Height": 512,
+    "ChangedPixels": 13674
+}

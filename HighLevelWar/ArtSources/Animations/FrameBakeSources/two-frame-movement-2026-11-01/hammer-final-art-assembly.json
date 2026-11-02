@@ -1,0 +1,24 @@
+{
+  "purpose": "Artwork provenance only; formal .asset files remain the sole animation parameter source.",
+  "method": "Builtin image_gen complete fresh bodies from character/style references; generic pixel composition and one registration bake. No old realistic character pixels were retained.",
+  "styleReference": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-PMIL/Crown_REP_PMIL_Idle_Flat_01.png",
+  "rawRoot": "ArtSources/Animations/Work/WarhammerRedraw20261101/",
+  "directBodies": ["idle-a-candidate.png", "idle-b-candidate.png", "move-a-candidate.png", "move-b-candidate.png", "hit-light-candidate.png", "hit-heavy-candidate.png"],
+  "upperAttack": {
+    "body": "attack-up-body-candidate.png",
+    "beltCorrection": "attack-up-belt-candidate.png",
+    "beltPatch": {"normalizedBottomLeftRect": [0.398, 0.42, 0.175, 0.065], "fitScale": 1, "fitX": 0, "fitY": 0, "output": "attack-up-body-belt-final.png"},
+    "wind": {"source": "wind-down-right-candidate.png", "pixelScale": 0.5, "mirrorX": true, "angleDegrees": 180, "positionBottomLeft": [780, 1146]},
+    "layerOrder": ["wind", "fresh corrected body"],
+    "output": "attack-up-composed-candidate.png"
+  },
+  "lowerAttack": {
+    "body": "attack-down-body-candidate.png",
+    "wind": {"source": "wind-down-right-candidate.png", "pixelScale": 0.55, "positionBottomLeft": [750, 126]},
+    "layerOrder": ["wind", "fresh body"],
+    "output": "attack-down-composed-candidate.png",
+    "finalDirection": "Upper right follows right-side downward arc into current lower-right hammerhead. Never upper-left diagonal across torso."
+  },
+  "registrationEvidence": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/hammer-redraw/registration-final.json",
+  "currentSourceAndNativeAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/hammer-redraw/audit.json"
+}

@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Archer/move-b-final-source.png",
+    "Candidate": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Archer/move-a-hands-candidate.png",
+    "Output": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Archer/move-b-hands-patch.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.4300000071525574,
+        "y": 0.6200000047683716,
+        "width": 0.15000000596046449,
+        "height": 0.1599999964237213
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.6639999747276306,
+        "y": 0.4869999885559082,
+        "width": 0.07999999821186066,
+        "height": 0.06800000369548798
+    },
+    "Scale": 1.107812523841858,
+    "X": -0.05488281324505806,
+    "Y": -0.05703125149011612,
+    "Loss": 0.10356267269107929,
+    "Width": 1254,
+    "Height": 1254,
+    "ChangedPixels": 7597
+}

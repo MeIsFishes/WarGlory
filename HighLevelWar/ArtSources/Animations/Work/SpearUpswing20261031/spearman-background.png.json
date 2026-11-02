@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Work/SpearUpswing20261031/spearman-registered.png",
+    "Candidate": "ArtSources/Animations/Work/SpearUpswing20261031/spearman-clean-rear-generated.png",
+    "Output": "ArtSources/Animations/Work/SpearUpswing20261031/spearman-background.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.1599999964237213,
+        "y": 0.07999999821186066,
+        "width": 0.4699999988079071,
+        "height": 0.5299999713897705
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.17669172585010529,
+        "y": 0.34433165192604067,
+        "width": 0.11654135584831238,
+        "height": 0.10998307913541794
+    },
+    "Scale": 1.0027343034744263,
+    "X": 0.0,
+    "Y": -0.001757812569849193,
+    "Loss": 0.014766604686748814,
+    "Width": 1330,
+    "Height": 1182,
+    "ChangedPixels": 15164
+}

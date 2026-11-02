@@ -1,0 +1,11 @@
+{
+  "level": 5,
+  "kind": "IdleA",
+  "key": "Karl_L5_Body_IdleA",
+  "refs": [
+    "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Crown_IMP_KARL_L5_Pose_IdleA.png"
+  ],
+  "prompt": "Edit this exact Karl LEVEL 5 full-body game sprite. Preserve his exact identity, tier-specific helmet/visor, head, beard, body proportions, tunic, shoulder plates, bracers, gloves, belt, knees, stance and hand positions. REMOVE THE ENTIRE SWORD: no blade, no crossguards, no ricasso or pommel, no wind, no glow, no motion traces. Leave ONLY a short straight plain brown placeholder grip cylinder captured between the two CLOSED hands; maintain the original hand grip axis and two hand positions, fingers wrapped naturally with thumb opposition. The real 3D sword will be composited later onto this rigid placeholder; do NOT paint any sword. Replace BOTH lower-leg greaves and boots with COMPLETE closed STEEL ARMORED WAR BOOTS: articulated steel toe and instep plates covering the whole foot, wrapped steel ankle protection and heel cups, fully enclosing steel calf shell front AND rear, substantial dark sole. These are full armored boots, not separate front shin plates over brown leather shoes. Keep same-tier existing knee design: no red knee caps at level3, keep red knee caps at level4/5. Preserve brown upper-leg clothing at level4 and full existing thigh armor at level5. No exposed brown leather shoe, toe or heel, no unarmored rear calf; small dark articulation gaps allowed. Keep both feet planted as in original, no recentering, no zoom, same full canvas framing/body scale and clean painterly outlined style. Full transparent RGBA background, complete body safely inside canvas, ONE character only, no text or marks. Deliver the finished painted BODY layer with closed hands and short placeholder grip only, ready for rigid weapon compositing.",
+  "generated": "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-a2d98660-0e75-4249-844c-51e4b3ba028a.png",
+  "body": "ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L5_Body_IdleA.png"
+}

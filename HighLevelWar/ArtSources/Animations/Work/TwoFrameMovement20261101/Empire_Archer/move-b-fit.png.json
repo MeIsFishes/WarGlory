@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png",
+    "Candidate": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Archer/move-b-low-candidate.png",
+    "Output": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Archer/move-b-fit.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.33000001311302187,
+        "y": 0.3499999940395355,
+        "width": 0.3499999940395355,
+        "height": 0.3499999940395355
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.15000000596046449,
+        "y": 0.0,
+        "width": 0.699999988079071,
+        "height": 0.30000001192092898
+    },
+    "Scale": 1.1988282203674317,
+    "X": -0.0771484375,
+    "Y": -0.091796875,
+    "Loss": 0.21439827797378217,
+    "Width": 412,
+    "Height": 412,
+    "ChangedPixels": 5617
+}

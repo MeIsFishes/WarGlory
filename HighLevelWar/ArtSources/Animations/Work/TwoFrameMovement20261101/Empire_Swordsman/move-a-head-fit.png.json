@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-SWD/Crown_IMP_SWD_Idle_Flat_01.png",
+    "Candidate": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Swordsman/move-a-low-candidate.png",
+    "Output": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Swordsman/move-a-head-fit.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.4000000059604645,
+        "y": 0.5199999809265137,
+        "width": 0.15000000596046449,
+        "height": 0.14000000059604646
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.15000000596046449,
+        "y": 0.0,
+        "width": 0.699999988079071,
+        "height": 0.30000001192092898
+    },
+    "Scale": 1.3187499046325684,
+    "X": -0.11562500149011612,
+    "Y": -0.1562500149011612,
+    "Loss": 0.27225077154896318,
+    "Width": 576,
+    "Height": 512,
+    "ChangedPixels": 10514
+}

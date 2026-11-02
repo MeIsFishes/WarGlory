@@ -1,0 +1,3047 @@
+{
+  "Empire_PeasantLevy": {
+    "attempts": [
+      {
+        "file": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_PeasantLevy/attempt-01.png",
+        "status": "rejected",
+        "reason": "A/B use nearly the same leg stance; no credible alternating-foot cycle. Upper body identity mostly matches reference, but second frame needs an actual leg action redraw."
+      },
+      {
+        "file": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_PeasantLevy/attempt-02.png",
+        "status": "rejected",
+        "reason": "Leg exchange remains ambiguous."
+      },
+      {
+        "file": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_PeasantLevy/move-b-candidate.png",
+        "status": "rejected",
+        "reason": "Raised knee/foot conflicts with explicit low-step requirement."
+      },
+      {
+        "file": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_PeasantLevy/move-a-high-step-rejected.png",
+        "status": "rejected",
+        "reason": "Bent leg lifts too high; must redraw both as a genuine low-step opposite-foot pair."
+      },
+      {
+        "file": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_PeasantLevy/attempt-03-guide-rejected.png",
+        "status": "rejected",
+        "reason": "Even with diagram, two-cell output repeats near-forward leg routing and pitchfork tips violate cell boundaries."
+      }
+    ],
+    "status": "complete-art-and-runtime-verified",
+    "currentCandidates": {
+      "A": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_PeasantLevy/move-a-low.png",
+      "B": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_PeasantLevy/move-b-low.png"
+    },
+    "reviewNotes": [
+      "A: near leg routes forward, far leg trails; B: near thigh overlaps and routes backward, far leg forward. Low knees, back toe remains near baseline."
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase02-native/Empire_PeasantLevy/Empire_PeasantLevy_Movement-native-frames.png",
+      "notes": "Existing Compose registers painted lower-body poses to the unchanged idle original; no model layout or idle Frame.Scale/Offset changes. Static body/weapon pixels preserved. Both feet remain low and near ground, near/far thigh routes exchange."
+    },
+    "importedCandidateKeys": [
+      "Crown_IMP_MIL_Movement_A",
+      "Crown_IMP_MIL_Movement_B"
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_PeasantLevy/Movement/Crown_IMP_MIL_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_PeasantLevy/Movement/Crown_IMP_MIL_Movement_B.png"
+    }
+  },
+  "requirements": {
+    "userCorrection": "两帧必须确实交替脚，不要高抬脚",
+    "footMotion": "low stride, no high knees, near/far legs exchange forward/back and supporting role"
+  },
+  "Goblin_GoblinBoy": {
+    "status": "complete-art-and-runtime-verified",
+    "attempts": [
+      {
+        "file": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_GoblinBoy/attempt-01-high-step-rejected.png",
+        "status": "rejected",
+        "reason": "Frame B high knee; frame A/B should swap actual legs at a low stride instead."
+      }
+    ],
+    "currentCandidates": {
+      "A": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_GoblinBoy/move-a-low-v2.png",
+      "B": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_GoblinBoy/move-b-low-candidate.png"
+    },
+    "reviewNotes": [
+      "Original low A and first low B retained the same thigh routing and do not form an acceptable pair.",
+      "Redrawn V-shaped A and crossing-thigh B now distinguish near/far leg routes. Check low-foot source-to-map lift, equipment and native registered size before accepting."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinBoy/Movement/Crown_GOB_BOY_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinBoy/Movement/Crown_GOB_BOY_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase02-native/Goblin_GoblinBoy/Goblin_GoblinBoy_Movement-native-frames.png",
+      "notes": "Reject seam/mask v1-v3. v4 uses complete original equipment over actual drawn opposite-foot legs; no generated shield replacement. Both source support soles measured, per-frame Offset aligns to original actual support baseline; model layout and Frame.Scale untouched."
+    }
+  },
+  "Empire_Spearman": {
+    "status": "complete-art-and-runtime-verified",
+    "attempts": [
+      {
+        "file": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Spearman/move-a-low-candidate.png",
+        "status": "candidate",
+        "reason": "Low feet, full equipment; per-source body registration still pending."
+      },
+      {
+        "file": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Spearman/move-b-same-leg-rejected.png",
+        "status": "rejected",
+        "reason": "B keeps the same V-shaped near-forward leg routing as A. Changes in boot folds do not prove true opposite-foot alternation."
+      }
+    ],
+    "currentCandidates": {
+      "A": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Spearman/move-a-low-candidate.png",
+      "B": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Spearman/move-b-low-v2-candidate.png"
+    },
+    "reviewNotes": [
+      "Second B redraw changes visible thigh routing below tunic, both boots stay close to same baseline. Verify boot identity and actual left/right mapping in enlarged source/native preview, not silhouette similarity alone."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Spearman/Movement/Crown_IMP_SPR_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Spearman/Movement/Crown_IMP_SPR_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase02-native/Empire_Spearman/Empire_Spearman_Movement-native-frames.png",
+      "notes": "Registered same-canvas lower body, original upper body/spear/shield/helmet preserved. Opposite thigh routes and low soles reviewed; per-frame sole offsets only, layout and Frame.Scale unchanged."
+    }
+  },
+  "flyingPairs": {
+    "Empire_WyvernKnight": {
+      "status": "complete-art-and-runtime-verified",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_05.png"
+      ],
+      "notes": "Raised/lowered membrane wings; same knight armor, red crown shield, sword, saddle and wyvern head/body/tail design.",
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_01.png",
+          "sha256": "04c307b3d44edb4f84d6a978b8c0da979a2c9dd496c1905ffc92c43e7c83f7d8",
+          "sourceVisualReview": "reviewed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_05.png",
+          "sha256": "f02c9ba5db41b6806dd36699560834160ed87659a22bf0834dd6a802d8d60c54",
+          "sourceVisualReview": "reviewed",
+          "nativeRegistrationReview": "passed"
+        }
+      ],
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase02-native/flying/Empire_WyvernKnight_Movement-native-frames.png",
+        "notes": "Both native facings reviewed, existing hover registration retained; real raised/lowered wings and matching identity/equipment, .6s per frame."
+      }
+    },
+    "Goblin_Bat": {
+      "status": "complete-art-and-runtime-verified",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BAT/Crown_GOB_BAT_Idle_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BAT/Crown_GOB_BAT_Idle_05.png"
+      ],
+      "notes": "Raised/lowered wings; same fur/ear/nose/tusk palette and membrane/finger anatomy; native body registration must still be checked.",
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BAT/Crown_GOB_BAT_Idle_01.png",
+          "sha256": "96180ccb6fe3c696cb86394cfb45c7f8d877350118123893f050a58821d727cf",
+          "sourceVisualReview": "reviewed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BAT/Crown_GOB_BAT_Idle_05.png",
+          "sha256": "6738f1d195ebf50d2d9197b50acdb579ab1885bddb0551f609c8bc967e761482",
+          "sourceVisualReview": "reviewed",
+          "nativeRegistrationReview": "passed"
+        }
+      ],
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase02-native/flying/Goblin_Bat_Movement-native-frames.png",
+        "notes": "Both native facings reviewed, existing hover registration retained; real raised/lowered wings and matching identity/equipment, .6s per frame."
+      }
+    },
+    "Republic_PegasusKnight": {
+      "status": "complete-art-and-runtime-verified",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-REP-PEG/Crown_FlyingIdle_REP_PEG_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-REP-PEG/Crown_FlyingIdle_REP_PEG_Idle_Flat_05.png"
+      ],
+      "notes": "Raised/lowered feather wings; rider, lance, tack, blue cloth, boots and horse body remain identifiable; registration and source edge artifacts need native review.",
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-REP-PEG/Crown_FlyingIdle_REP_PEG_Idle_Flat_01.png",
+          "sha256": "c6d8a440e604750ba75de398d6419305f9f4095aa3e91db5ad9b26e56130ba3e",
+          "sourceVisualReview": "reviewed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-REP-PEG/Crown_FlyingIdle_REP_PEG_Idle_Flat_05.png",
+          "sha256": "2d08b2032fa4f84675e8351ce44fced47fd3ee612a3308f45169969a46bacf75",
+          "sourceVisualReview": "reviewed",
+          "nativeRegistrationReview": "passed"
+        }
+      ],
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase02-native/flying/Republic_PegasusKnight_Movement-native-frames.png",
+        "notes": "Both native facings reviewed, existing hover registration retained; real raised/lowered wings and matching identity/equipment, .6s per frame."
+      }
+    },
+    "Shared_Falcon": {
+      "status": "complete-art-and-runtime-verified",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/Additional/FALCON/Crown_FALCON_Idle_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/Additional/FALCON/Crown_FALCON_Idle_03.png"
+      ],
+      "notes": "Raised/lowered feather wings; consistent golden eyes, hooked beak, cream chest markings, brown tail and yellow talons.",
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/FALCON/Crown_FALCON_Idle_01.png",
+          "sha256": "60195e0b83398607487ffd1633db68f0385074ef9ed4818c0bb6208852591046",
+          "sourceVisualReview": "reviewed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/FALCON/Crown_FALCON_Idle_03.png",
+          "sha256": "e24697534c4bb493ff978c9212e36180b3b836b6dc552d5ca2b89427eaf00cd3",
+          "sourceVisualReview": "reviewed",
+          "nativeRegistrationReview": "passed"
+        }
+      ],
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase02-native/flying/Shared_Falcon_Movement-native-frames.png",
+        "notes": "Both native facings reviewed, existing hover registration retained; real raised/lowered wings and matching identity/equipment, .6s per frame."
+      }
+    }
+  },
+  "towerPairs": {
+    "Republic_Will_Watchtower_UpgradeCombination00": {
+      "visual": "Republic_Will_Watchtower_UpgradeCombination00",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T00/Crown_REP_WILL_TOWER_T00_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T00/Crown_REP_WILL_TOWER_T00_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_T00_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_T00_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          341,
+          341
+        ],
+        [
+          341,
+          341
+        ]
+      ],
+      "diffBoxTopLeft": [
+        143,
+        214,
+        174,
+        270
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        142,
+        214,
+        175,
+        270
+      ],
+      "changedVisiblePixels": 1616,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_UpgradeCombination00_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T00/Crown_REP_WILL_TOWER_T00_Idle_Flat_01.png",
+          "sha256": "3919223a0541fd8af8959dd80732eaae927d71430bb33f956fc24e3dc8d03804",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T00/Crown_REP_WILL_TOWER_T00_Idle_Flat_03.png",
+          "sha256": "789ccd80134bbd5e146f46c35e525efd5d19816106014166be3aea6294819ea5",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_UpgradeCombination01": {
+      "visual": "Republic_Will_Watchtower_UpgradeCombination01",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T01/Crown_REP_WILL_TOWER_T01_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T01/Crown_REP_WILL_TOWER_T01_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_T01_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_T01_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          368,
+          368
+        ],
+        [
+          368,
+          368
+        ]
+      ],
+      "diffBoxTopLeft": [
+        155,
+        246,
+        189,
+        302
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        155,
+        246,
+        189,
+        302
+      ],
+      "changedVisiblePixels": 1601,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_UpgradeCombination01_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T01/Crown_REP_WILL_TOWER_T01_Idle_Flat_01.png",
+          "sha256": "363b91066d63e4eef0829a28092eb52eb57dae9a68ce4a85ef0fa1cc65720add",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T01/Crown_REP_WILL_TOWER_T01_Idle_Flat_03.png",
+          "sha256": "057b9cdbb60b7f1d314e2dc10f88bea318516ce346b1803b8fac99aa269383b0",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_UpgradeCombination02": {
+      "visual": "Republic_Will_Watchtower_UpgradeCombination02",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T02/Crown_REP_WILL_TOWER_T02_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T02/Crown_REP_WILL_TOWER_T02_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_T02_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_T02_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          338,
+          338
+        ],
+        [
+          338,
+          338
+        ]
+      ],
+      "diffBoxTopLeft": [
+        142,
+        218,
+        172,
+        274
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        140,
+        218,
+        174,
+        274
+      ],
+      "changedVisiblePixels": 1605,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_UpgradeCombination02_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T02/Crown_REP_WILL_TOWER_T02_Idle_Flat_01.png",
+          "sha256": "ff501c7dc40a44c405e340a98689ca10ac4d9dc3c0427c25c868950430672e3d",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T02/Crown_REP_WILL_TOWER_T02_Idle_Flat_03.png",
+          "sha256": "aa1123e151113a05393a3b252f216f99846f8c454303625b8252e6bf550506de",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_UpgradeCombination05": {
+      "visual": "Republic_Will_Watchtower_UpgradeCombination05",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T05/Crown_REP_WILL_TOWER_T05_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T05/Crown_REP_WILL_TOWER_T05_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_T05_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_T05_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          369,
+          369
+        ],
+        [
+          369,
+          369
+        ]
+      ],
+      "diffBoxTopLeft": [
+        157,
+        247,
+        188,
+        303
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        156,
+        247,
+        189,
+        303
+      ],
+      "changedVisiblePixels": 1616,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_UpgradeCombination05_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T05/Crown_REP_WILL_TOWER_T05_Idle_Flat_01.png",
+          "sha256": "bda3e6e1a1a6009ba680cc2ea7ed0018a53922e015ecf8389de8ab59ddd08ac5",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T05/Crown_REP_WILL_TOWER_T05_Idle_Flat_03.png",
+          "sha256": "b2116870f25ba4a2f906482cec361a39f363cfd492ab9d58d748090743096e16",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_UpgradeCombination04": {
+      "visual": "Republic_Will_Watchtower_UpgradeCombination04",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T04/Crown_REP_WILL_TOWER_T04_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T04/Crown_REP_WILL_TOWER_T04_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_T04_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_T04_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          337,
+          337
+        ],
+        [
+          337,
+          337
+        ]
+      ],
+      "diffBoxTopLeft": [
+        144,
+        219,
+        172,
+        270
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        138,
+        214,
+        172,
+        270
+      ],
+      "changedVisiblePixels": 1605,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_UpgradeCombination04_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T04/Crown_REP_WILL_TOWER_T04_Idle_Flat_01.png",
+          "sha256": "9c913ec3e8cf998450bb363fe5d45fed116afa27e075836c656431cc38ee11d1",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T04/Crown_REP_WILL_TOWER_T04_Idle_Flat_03.png",
+          "sha256": "c236af0eace2f6588bdabb97b78018777a5218630992d528d43d28edfdb58ec4",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_UpgradeCombination07": {
+      "visual": "Republic_Will_Watchtower_UpgradeCombination07",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T07/Crown_REP_WILL_TOWER_T07_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T07/Crown_REP_WILL_TOWER_T07_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_T07_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_T07_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          367,
+          367
+        ],
+        [
+          367,
+          367
+        ]
+      ],
+      "diffBoxTopLeft": [
+        156,
+        249,
+        187,
+        305
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        155,
+        249,
+        188,
+        305
+      ],
+      "changedVisiblePixels": 1620,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_UpgradeCombination07_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T07/Crown_REP_WILL_TOWER_T07_Idle_Flat_01.png",
+          "sha256": "2bd62c9fb036d7b6b8d97f86c76e9e652f60b67205f30de5c15ae53cbd682d0f",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T07/Crown_REP_WILL_TOWER_T07_Idle_Flat_03.png",
+          "sha256": "0642de3c1ac725373209eba9bd5e22c35aa21882416898559e666c7b15c974a3",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_UpgradeCombination09": {
+      "visual": "Republic_Will_Watchtower_UpgradeCombination09",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T09/Crown_REP_WILL_TOWER_T09_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T09/Crown_REP_WILL_TOWER_T09_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_T09_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_T09_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          336,
+          336
+        ],
+        [
+          336,
+          336
+        ]
+      ],
+      "diffBoxTopLeft": [
+        149,
+        245,
+        171,
+        270
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        139,
+        214,
+        173,
+        270
+      ],
+      "changedVisiblePixels": 1604,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_UpgradeCombination09_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T09/Crown_REP_WILL_TOWER_T09_Idle_Flat_01.png",
+          "sha256": "34b340046207e19325c9c067080d9f8889cbf54c25ed2934a9f7f38f45d1f10e",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T09/Crown_REP_WILL_TOWER_T09_Idle_Flat_03.png",
+          "sha256": "cadb2a9cba3ca5b806b2de1617e9fd0b33afe9f15798b24bf676e4de529022d9",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_UpgradeCombination12": {
+      "visual": "Republic_Will_Watchtower_UpgradeCombination12",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T12/Crown_REP_WILL_TOWER_T12_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T12/Crown_REP_WILL_TOWER_T12_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_T12_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_T12_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          371,
+          371
+        ],
+        [
+          371,
+          371
+        ]
+      ],
+      "diffBoxTopLeft": [
+        158,
+        255,
+        189,
+        304
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        157,
+        248,
+        190,
+        304
+      ],
+      "changedVisiblePixels": 1625,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_UpgradeCombination12_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T12/Crown_REP_WILL_TOWER_T12_Idle_Flat_01.png",
+          "sha256": "b649182a07ef849120752bd76c586979b9be268108af0e9e7dd064faeaea82c7",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-T12/Crown_REP_WILL_TOWER_T12_Idle_Flat_03.png",
+          "sha256": "4f2d97663d3b70c84a0104594ae4cff9b9e2e009665c5c98e5947849898ffc2c",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_MusketShot": {
+      "visual": "Republic_Will_Watchtower_MusketShot",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET/Crown_REP_WILL_TOWER_MUSKET_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET/Crown_REP_WILL_TOWER_MUSKET_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_MUSKET_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_MUSKET_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          332,
+          332
+        ],
+        [
+          332,
+          332
+        ]
+      ],
+      "diffBoxTopLeft": [
+        137,
+        214,
+        169,
+        270
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        136,
+        214,
+        169,
+        270
+      ],
+      "changedVisiblePixels": 1625,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_MusketShot_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET/Crown_REP_WILL_TOWER_MUSKET_Idle_Flat_01.png",
+          "sha256": "33c3916cda20ce394a2e963a5c7cad484d9174bd9a03b107203c9e5892a0765b",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET/Crown_REP_WILL_TOWER_MUSKET_Idle_Flat_03.png",
+          "sha256": "c159b3d81cca26d53a2dd4a872384d2849befe8c8c044863e493ae1eb4bb187b",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_Musket01": {
+      "visual": "Republic_Will_Watchtower_Musket01",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-01/Crown_REP_WILL_TOWER_MUSKET_01_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-01/Crown_REP_WILL_TOWER_MUSKET_01_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_MUSKET_01_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_MUSKET_01_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          364,
+          364
+        ],
+        [
+          364,
+          364
+        ]
+      ],
+      "diffBoxTopLeft": [
+        153,
+        246,
+        187,
+        302
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        153,
+        246,
+        187,
+        302
+      ],
+      "changedVisiblePixels": 1597,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_Musket01_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-01/Crown_REP_WILL_TOWER_MUSKET_01_Idle_Flat_01.png",
+          "sha256": "27420d925872289bac4a3afc8933fe00f83ba05e16e8a88105608a85e8531a74",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-01/Crown_REP_WILL_TOWER_MUSKET_01_Idle_Flat_03.png",
+          "sha256": "7e10c7dde9448596929135f788c92c1feebb89631f02224c22f98567ea74e825",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_Musket02": {
+      "visual": "Republic_Will_Watchtower_Musket02",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-02/Crown_REP_WILL_TOWER_MUSKET_02_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-02/Crown_REP_WILL_TOWER_MUSKET_02_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_MUSKET_02_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_MUSKET_02_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          336,
+          336
+        ],
+        [
+          336,
+          336
+        ]
+      ],
+      "diffBoxTopLeft": [
+        139,
+        218,
+        173,
+        274
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        139,
+        218,
+        173,
+        274
+      ],
+      "changedVisiblePixels": 1600,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_Musket02_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-02/Crown_REP_WILL_TOWER_MUSKET_02_Idle_Flat_01.png",
+          "sha256": "4d80d5e9aef34617eafc6b3200a6fe3bad42052bd6fe112e1dcb523ddae22a5d",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-02/Crown_REP_WILL_TOWER_MUSKET_02_Idle_Flat_03.png",
+          "sha256": "0d186f4f7302a506c0e2ecfdc535cef9920c577526d4d58a2e95d91295bdd995",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_Musket03": {
+      "visual": "Republic_Will_Watchtower_Musket03",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-03/Crown_REP_WILL_TOWER_MUSKET_03_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-03/Crown_REP_WILL_TOWER_MUSKET_03_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_MUSKET_03_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_MUSKET_03_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          369,
+          369
+        ],
+        [
+          369,
+          369
+        ]
+      ],
+      "diffBoxTopLeft": [
+        157,
+        247,
+        188,
+        303
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        156,
+        247,
+        189,
+        303
+      ],
+      "changedVisiblePixels": 1617,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_Musket03_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-03/Crown_REP_WILL_TOWER_MUSKET_03_Idle_Flat_01.png",
+          "sha256": "3bb6d5a32bd0563e2052844d25af01d5b85bac01112e31e62a6bb1c8d04ae931",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-03/Crown_REP_WILL_TOWER_MUSKET_03_Idle_Flat_03.png",
+          "sha256": "5d720eeafca6603464ce5e90359ed413b34440b80073539eb097ac7cf11e9d8f",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_Musket04": {
+      "visual": "Republic_Will_Watchtower_Musket04",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-04/Crown_REP_WILL_TOWER_MUSKET_04_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-04/Crown_REP_WILL_TOWER_MUSKET_04_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_MUSKET_04_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_MUSKET_04_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          340,
+          340
+        ],
+        [
+          340,
+          340
+        ]
+      ],
+      "diffBoxTopLeft": [
+        142,
+        221,
+        173,
+        270
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        141,
+        214,
+        174,
+        270
+      ],
+      "changedVisiblePixels": 1619,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_Musket04_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-04/Crown_REP_WILL_TOWER_MUSKET_04_Idle_Flat_01.png",
+          "sha256": "f1a633bb1437d59cea745c3715b5fb2bcae6f26a4c29517bcaf41c7d6d12aa31",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-04/Crown_REP_WILL_TOWER_MUSKET_04_Idle_Flat_03.png",
+          "sha256": "c875e2948fd9fba7bf84040818c3902c1e093dbf72e6be43b9e08c11b90686d4",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_Musket05": {
+      "visual": "Republic_Will_Watchtower_Musket05",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-05/Crown_REP_WILL_TOWER_MUSKET_05_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-05/Crown_REP_WILL_TOWER_MUSKET_05_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_MUSKET_05_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_MUSKET_05_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          367,
+          367
+        ],
+        [
+          367,
+          367
+        ]
+      ],
+      "diffBoxTopLeft": [
+        156,
+        256,
+        187,
+        305
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        155,
+        249,
+        188,
+        305
+      ],
+      "changedVisiblePixels": 1620,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_Musket05_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-05/Crown_REP_WILL_TOWER_MUSKET_05_Idle_Flat_01.png",
+          "sha256": "70206c733d6cfcdf85b2cb302c9257892f6f746ef6b75488482cd872461f9682",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-05/Crown_REP_WILL_TOWER_MUSKET_05_Idle_Flat_03.png",
+          "sha256": "6f078ed9bc80e490007faa023b1dfe3c1140d15f6c42026045b76db4dc3c20fb",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_Musket06": {
+      "visual": "Republic_Will_Watchtower_Musket06",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-06/Crown_REP_WILL_TOWER_MUSKET_06_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-06/Crown_REP_WILL_TOWER_MUSKET_06_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_MUSKET_06_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_MUSKET_06_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          332,
+          332
+        ],
+        [
+          332,
+          332
+        ]
+      ],
+      "diffBoxTopLeft": [
+        136,
+        214,
+        169,
+        270
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        136,
+        214,
+        170,
+        270
+      ],
+      "changedVisiblePixels": 1611,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_Musket06_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-06/Crown_REP_WILL_TOWER_MUSKET_06_Idle_Flat_01.png",
+          "sha256": "fbfd5b99492fd6280bffcd58174ab3792f91645e0ab04644ecbe0ce9339fb5d7",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-06/Crown_REP_WILL_TOWER_MUSKET_06_Idle_Flat_03.png",
+          "sha256": "425065fa57a641b12564e12370fcc359dfd5d67cfc052aeae00cb903a490f6bf",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_Musket07": {
+      "visual": "Republic_Will_Watchtower_Musket07",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-07/Crown_REP_WILL_TOWER_MUSKET_07_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-07/Crown_REP_WILL_TOWER_MUSKET_07_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_MUSKET_07_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_MUSKET_07_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          367,
+          367
+        ],
+        [
+          367,
+          367
+        ]
+      ],
+      "diffBoxTopLeft": [
+        156,
+        256,
+        187,
+        305
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        155,
+        249,
+        188,
+        305
+      ],
+      "changedVisiblePixels": 1620,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_Musket07_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-07/Crown_REP_WILL_TOWER_MUSKET_07_Idle_Flat_01.png",
+          "sha256": "ba468300a51e40986d8b8bacdfdefbeeccb901af44b3b86e2af1e6592cfce017",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-MUSKET-07/Crown_REP_WILL_TOWER_MUSKET_07_Idle_Flat_03.png",
+          "sha256": "239c081a4bcf4d3b8db8dd94adcb5d475ad2ae83c169f49a485626bd29a29489",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_GreekFireShot": {
+      "visual": "Republic_Will_Watchtower_GreekFireShot",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE/Crown_REP_WILL_TOWER_GREEK_FIRE_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE/Crown_REP_WILL_TOWER_GREEK_FIRE_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          339,
+          339
+        ],
+        [
+          339,
+          339
+        ]
+      ],
+      "diffBoxTopLeft": [
+        140,
+        214,
+        173,
+        270
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        140,
+        214,
+        174,
+        270
+      ],
+      "changedVisiblePixels": 1612,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_GreekFireShot_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE/Crown_REP_WILL_TOWER_GREEK_FIRE_Idle_Flat_01.png",
+          "sha256": "fc5ea1c37c70c7b0c25f7729649018f9e0863c8e571b431640649f5e1a33edc0",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE/Crown_REP_WILL_TOWER_GREEK_FIRE_Idle_Flat_03.png",
+          "sha256": "7a6bfc4614bcaa1c320804cc20e3bed42e238d27f536f2a557b6fcd6106ece82",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_GreekFire01": {
+      "visual": "Republic_Will_Watchtower_GreekFire01",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-01/Crown_REP_WILL_TOWER_GREEK_FIRE_01_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-01/Crown_REP_WILL_TOWER_GREEK_FIRE_01_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_01_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_01_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          373,
+          373
+        ],
+        [
+          373,
+          373
+        ]
+      ],
+      "diffBoxTopLeft": [
+        157,
+        246,
+        188,
+        302
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        156,
+        246,
+        189,
+        302
+      ],
+      "changedVisiblePixels": 1603,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_GreekFire01_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-01/Crown_REP_WILL_TOWER_GREEK_FIRE_01_Idle_Flat_01.png",
+          "sha256": "5341e29efe08e530dd3e6bc36704a55c2536a5763715d42b76804c110f2e279d",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-01/Crown_REP_WILL_TOWER_GREEK_FIRE_01_Idle_Flat_03.png",
+          "sha256": "45bf9c759813ce5af42feb8b9a5bc03e091d0a5ca5d29f7608b5e39497790598",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_GreekFire02": {
+      "visual": "Republic_Will_Watchtower_GreekFire02",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-02/Crown_REP_WILL_TOWER_GREEK_FIRE_02_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-02/Crown_REP_WILL_TOWER_GREEK_FIRE_02_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_02_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_02_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          346,
+          346
+        ],
+        [
+          346,
+          346
+        ]
+      ],
+      "diffBoxTopLeft": [
+        145,
+        228,
+        176,
+        275
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        144,
+        220,
+        177,
+        276
+      ],
+      "changedVisiblePixels": 1619,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_GreekFire02_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-02/Crown_REP_WILL_TOWER_GREEK_FIRE_02_Idle_Flat_01.png",
+          "sha256": "85c18d6f918e5e1bd32e72061facfd761398c73ee045bbedc727951790c47f34",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-02/Crown_REP_WILL_TOWER_GREEK_FIRE_02_Idle_Flat_03.png",
+          "sha256": "583907c5619096aea9dda533e1962621b0bf05c40ea8581e09aea0c24c879722",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_GreekFire03": {
+      "visual": "Republic_Will_Watchtower_GreekFire03",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-03/Crown_REP_WILL_TOWER_GREEK_FIRE_03_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-03/Crown_REP_WILL_TOWER_GREEK_FIRE_03_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_03_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_03_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          376,
+          376
+        ],
+        [
+          376,
+          376
+        ]
+      ],
+      "diffBoxTopLeft": [
+        161,
+        249,
+        192,
+        305
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        160,
+        249,
+        193,
+        305
+      ],
+      "changedVisiblePixels": 1613,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_GreekFire03_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-03/Crown_REP_WILL_TOWER_GREEK_FIRE_03_Idle_Flat_01.png",
+          "sha256": "d12fce8ebe025cd74a2de3fb398a3c06d2be0661ac247840e7d1158c9fea619b",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-03/Crown_REP_WILL_TOWER_GREEK_FIRE_03_Idle_Flat_03.png",
+          "sha256": "a3b20bb1921ff3b73e10972d961370d881dea4a23fbe4d87366ab731cfe42126",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_GreekFire04": {
+      "visual": "Republic_Will_Watchtower_GreekFire04",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-04/Crown_REP_WILL_TOWER_GREEK_FIRE_04_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-04/Crown_REP_WILL_TOWER_GREEK_FIRE_04_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_04_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_04_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          332,
+          332
+        ],
+        [
+          332,
+          332
+        ]
+      ],
+      "diffBoxTopLeft": [
+        137,
+        214,
+        169,
+        270
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        137,
+        214,
+        171,
+        270
+      ],
+      "changedVisiblePixels": 1612,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_GreekFire04_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-04/Crown_REP_WILL_TOWER_GREEK_FIRE_04_Idle_Flat_01.png",
+          "sha256": "2669a5185adc38a8355cb309a2377c61bcd6b746754746b230717781938c8f91",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-04/Crown_REP_WILL_TOWER_GREEK_FIRE_04_Idle_Flat_03.png",
+          "sha256": "9ffdcd6350f9b68af81247b095a77378bc4437ea5601f4749ccd69c32e8875c3",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_GreekFire05": {
+      "visual": "Republic_Will_Watchtower_GreekFire05",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-05/Crown_REP_WILL_TOWER_GREEK_FIRE_05_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-05/Crown_REP_WILL_TOWER_GREEK_FIRE_05_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_05_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_05_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          367,
+          367
+        ],
+        [
+          367,
+          367
+        ]
+      ],
+      "diffBoxTopLeft": [
+        156,
+        249,
+        188,
+        304
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        155,
+        249,
+        188,
+        305
+      ],
+      "changedVisiblePixels": 1618,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_GreekFire05_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-05/Crown_REP_WILL_TOWER_GREEK_FIRE_05_Idle_Flat_01.png",
+          "sha256": "4969b45bd4314411db4cf92c494e09c9f014a456cdfcb6637dc76daabc690658",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-05/Crown_REP_WILL_TOWER_GREEK_FIRE_05_Idle_Flat_03.png",
+          "sha256": "0d69d59793dc8465d662d475e290766cbd677e8f3576f175ccb095b61604d1a7",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_GreekFire06": {
+      "visual": "Republic_Will_Watchtower_GreekFire06",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-06/Crown_REP_WILL_TOWER_GREEK_FIRE_06_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-06/Crown_REP_WILL_TOWER_GREEK_FIRE_06_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_06_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_06_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          344,
+          344
+        ],
+        [
+          344,
+          344
+        ]
+      ],
+      "diffBoxTopLeft": [
+        144,
+        214,
+        177,
+        270
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        143,
+        214,
+        177,
+        270
+      ],
+      "changedVisiblePixels": 1598,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_GreekFire06_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-06/Crown_REP_WILL_TOWER_GREEK_FIRE_06_Idle_Flat_01.png",
+          "sha256": "5659901c5e3ed93645063f95964dc3ec00873ef5f4aa27ad8c4fa4999c692ec6",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-06/Crown_REP_WILL_TOWER_GREEK_FIRE_06_Idle_Flat_03.png",
+          "sha256": "23d1862074d7af0008f9f16674025d928dc93d80a27777655cec3912a325d0b2",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    },
+    "Republic_Will_Watchtower_GreekFire07": {
+      "visual": "Republic_Will_Watchtower_GreekFire07",
+      "sources": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-07/Crown_REP_WILL_TOWER_GREEK_FIRE_07_Idle_Flat_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-07/Crown_REP_WILL_TOWER_GREEK_FIRE_07_Idle_Flat_03.png"
+      ],
+      "keys": [
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_07_Idle_Flat_01",
+        "Crown_REP_WILL_TOWER_GREEK_FIRE_07_Idle_Flat_03"
+      ],
+      "sizes": [
+        [
+          378,
+          378
+        ],
+        [
+          378,
+          378
+        ]
+      ],
+      "diffBoxTopLeft": [
+        161,
+        252,
+        194,
+        305
+      ],
+      "status": "complete-art-and-runtime-verified",
+      "visibleDifferenceBox": [
+        161,
+        250,
+        195,
+        306
+      ],
+      "changedVisiblePixels": 1614,
+      "nativeReview": {
+        "status": "art-passed",
+        "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/towers/Republic_Will_Watchtower_GreekFire07_Movement-native-frames.png",
+        "notes": "Full A/B source review and production native both facings; flags bend independently; all visible pixels outside recorded flag rectangle identical, structure/weapons/foundations fixed. Movement alias replaced without granting gameplay movement."
+      },
+      "frames": [
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-07/Crown_REP_WILL_TOWER_GREEK_FIRE_07_Idle_Flat_01.png",
+          "sha256": "69cb4997da40a6cdb14b8960f4b7040462d19b6f744481855c1fa9e7dcb10d0a",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        },
+        {
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-TOWER-GREEK-FIRE-07/Crown_REP_WILL_TOWER_GREEK_FIRE_07_Idle_Flat_03.png",
+          "sha256": "9110ae78498e1dd48a4fa876c86c005f712eb2ce2e88873e8ee57bc2a5e4ef17",
+          "sourceVisualReview": "passed",
+          "nativeRegistrationReview": "passed"
+        }
+      ]
+    }
+  },
+  "Goblin_GoblinSpearman": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "Whole drawn poses used; v1-v3 patch composites rejected for hand/cloth seams. A open V, B genuine crossing thighs; same proportions, straight spear, grip and leaf skirt. Both feet low."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinSpearman/Movement/Crown_GOB_SPR_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinSpearman/Movement/Crown_GOB_SPR_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/Goblin_GoblinSpearman/Goblin_GoblinSpearman_Movement-native-frames.png",
+      "notes": "Whole drawn poses used; v1-v3 patch composites rejected for hand/cloth seams. A open V, B genuine crossing thighs; same proportions, straight spear, grip and leaf skirt. Both feet low."
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinSpearman/Movement/Crown_GOB_SPR_Movement_A.png",
+        "sha256": "28b09b5ef355fa48cbc746d3dd140eefc653e86bc0d8c276f7345f80fc6c92af",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinSpearman/Movement/Crown_GOB_SPR_Movement_B.png",
+        "sha256": "39537ac0772b5db8573e82e560739d729cf6e4e50b63168cbae204a4dc886045",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ]
+  },
+  "Goblin_ArmoredGoblin": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "First A/B depth ambiguous and rejected. Accepted A2/B2 show broad near kneecap and narrow far knee switching front/back; low green feet, matching axe/shield/armor."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/Goblin_ArmoredGoblin/Goblin_ArmoredGoblin_Movement-native-frames.png",
+      "notes": "First A/B depth ambiguous and rejected. Accepted A2/B2 show broad near kneecap and narrow far knee switching front/back; low green feet, matching axe/shield/armor."
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_A.png",
+        "sha256": "ac2c75f9ae52ef4dec3a8a6a8574b8afc9cfcad5c6dbd8965a60afd890a8a740",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_B.png",
+        "sha256": "3459c5625403f438b84871e089772f604af899403573a2f0f4c90a13b671c75e",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ],
+    "attempts": [
+      {
+        "file": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_ArmoredGoblin/move-a-low-candidate.png",
+        "status": "rejected",
+        "reason": "No proven full anatomical near/far leg exchange; replaced by accepted redraw."
+      },
+      {
+        "file": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_ArmoredGoblin/move-b-ambiguous-depth-rejected.png",
+        "status": "rejected",
+        "reason": "No proven full anatomical near/far leg exchange; replaced by accepted redraw."
+      }
+    ]
+  },
+  "Goblin_GoblinShaman": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "A open stride/B near thigh crossing over far thigh. Free hand changes naturally from resting on thigh to relaxed at hip. Same feathers/fur/striped sash/forked staff, both feet low."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinShaman/Movement/Crown_GOB_SHM_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinShaman/Movement/Crown_GOB_SHM_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/Goblin_GoblinShaman/Goblin_GoblinShaman_Movement-native-frames.png",
+      "notes": "A open stride/B near thigh crossing over far thigh. Free hand changes naturally from resting on thigh to relaxed at hip. Same feathers/fur/striped sash/forked staff, both feet low."
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinShaman/Movement/Crown_GOB_SHM_Movement_A.png",
+        "sha256": "43a5bd3341781738f0e5afddf0e92184b7b336b180a7e0698c622559e95db275",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinShaman/Movement/Crown_GOB_SHM_Movement_B.png",
+        "sha256": "a961b89306bb4a9ddf22aef4e71e62d511eab521b8de7b78f9252816e2c9b3a1",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ]
+  },
+  "Goblin_GoblinHighPriest": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "Real opposite green leg routes through natural lower robe folds, same robe patterns, fringe, headdress, crystal staff and grips. Low feet, no new slit/equipment."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinHighPriest/Movement/Crown_GOB_HPR_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinHighPriest/Movement/Crown_GOB_HPR_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/priest-javelin/Goblin_GoblinHighPriest_Movement-native-frames.png",
+      "notes": "Real opposite green leg routes through natural lower robe folds, same robe patterns, fringe, headdress, crystal staff and grips. Low feet, no new slit/equipment."
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinHighPriest/Movement/Crown_GOB_HPR_Movement_A.png",
+        "sha256": "849e7c16966481b6c9e2ffec397a71089bd8e2518a6207344ffed4a49aeeda07",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinHighPriest/Movement/Crown_GOB_HPR_Movement_B.png",
+        "sha256": "2c3c6176fe801c7a88880ad1068466c46084ccb273fac8f6d492464be2241303",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ]
+  },
+  "Goblin_GoblinJavelinThrower": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "A open V/B near thigh crosses forward over far thigh. Complete overhead javelin/stone point and rope-bound plank shield match, low knees and soles."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinJavelinThrower/Movement/Crown_GOB_JAV_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinJavelinThrower/Movement/Crown_GOB_JAV_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/priest-javelin/Goblin_GoblinJavelinThrower_Movement-native-frames.png",
+      "notes": "A open V/B near thigh crosses forward over far thigh. Complete overhead javelin/stone point and rope-bound plank shield match, low knees and soles."
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinJavelinThrower/Movement/Crown_GOB_JAV_Movement_A.png",
+        "sha256": "d9ea0805bb97d26c2ba3c4ae4f8e26d61d5501266aaa308417be5a3cbae5278d",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinJavelinThrower/Movement/Crown_GOB_JAV_Movement_B.png",
+        "sha256": "dc1cc6256a0275fb42af4c657e92a85d26edb52950993e1492d3017a22e8370f",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ]
+  },
+  "Goblin_Ogre": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "First B repeated V and was rejected; B2 shows actual crossing thigh occlusion. Same massive green body/faceted shading/strap/cloth/wraps and rigid wood club. Low soles."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/ogres/Goblin_Ogre_Movement-native-frames.png",
+      "notes": "First B repeated V and was rejected; B2 shows actual crossing thigh occlusion. Same massive green body/faceted shading/strap/cloth/wraps and rigid wood club. Low soles."
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_A.png",
+        "sha256": "93d2b688a59ca286a7a11f6595096e6a09373db5498d1c0e983baaae6d1ad854",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_B.png",
+        "sha256": "ea853dc45e6444f8c6a01458bbcd4809e61f80a82b0938abb375b08caf3eb273",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ],
+    "attempts": [
+      {
+        "file": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_Ogre/move-b-same-v-rejected.png",
+        "status": "rejected",
+        "reason": "No proven full anatomical near/far leg exchange; replaced by accepted redraw."
+      }
+    ]
+  },
+  "Goblin_OgreWarrior": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "Plain near kneecap moves from rear left to forward right, spiked far kneecap moves opposite with correct thigh routes. Auto fits rejected; unchanged-size head landmarks used for pixel registration, no Frame.Scale/layout edits. Same club/armor and low boot soles."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/Movement/Crown_GOB_OGW_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/Movement/Crown_GOB_OGW_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/ogres/Goblin_OgreWarrior_Movement-native-frames.png",
+      "notes": "Plain near kneecap moves from rear left to forward right, spiked far kneecap moves opposite with correct thigh routes. Auto fits rejected; unchanged-size head landmarks used for pixel registration, no Frame.Scale/layout edits. Same club/armor and low boot soles."
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/Movement/Crown_GOB_OGW_Movement_A.png",
+        "sha256": "2d6d7fa9548104b966f45dbaf143800b1b13432a20a81408bc8583c31b38792c",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/Movement/Crown_GOB_OGW_Movement_B.png",
+        "sha256": "e5d30037c5a024908f4f30758805117d08f3f9c88dc581fd4d924c7bb3812f2d",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ]
+  },
+  "Goblin_BoarRider": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "First B swapped forelegs but not hindlegs, rejected. B2 clearly swaps near/far hind legs and foreground foreleg routes; exactly four low cloven hooves, stable rider/boar body/raised broad sword."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/boars/Goblin_BoarRider_Movement-native-frames.png",
+      "notes": "First B swapped forelegs but not hindlegs, rejected. B2 clearly swaps near/far hind legs and foreground foreleg routes; exactly four low cloven hooves, stable rider/boar body/raised broad sword."
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_A.png",
+        "sha256": "f9b638400dc8398595aa4fd6c6f6e01365a4afcaf037a3530323dedc4446cdf1",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_B.png",
+        "sha256": "315bd66909998b32e408267634ad55aef06a27ebd8c567a95852cb113a2ffdf7",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ],
+    "attempts": [
+      {
+        "file": "ArtSources/Animations/Work/TwoFrameMovement20261101/Goblin_BoarRider/move-b-hind-pair-rejected.png",
+        "status": "rejected",
+        "reason": "No proven full anatomical near/far leg exchange; replaced by accepted redraw."
+      }
+    ]
+  },
+  "Goblin_ArmoredBoarRider": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "Both fore/hind pairs swap near/far leg routes with correct overlap and four low hooves. Same helmet/scarf/sword/shield/saddle/tack, boar head armor/tusks/body/fur proportions."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/Movement/Crown_GOB_ABR_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/Movement/Crown_GOB_ABR_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase03-native/boars/Goblin_ArmoredBoarRider_Movement-native-frames.png",
+      "notes": "Both fore/hind pairs swap near/far leg routes with correct overlap and four low hooves. Same helmet/scarf/sword/shield/saddle/tack, boar head armor/tusks/body/fur proportions."
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/Movement/Crown_GOB_ABR_Movement_A.png",
+        "sha256": "7a438d4f271b297fa3a7dd6f76d273573b3c245b4488ab3e9beb006f46de1ab9",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/Movement/Crown_GOB_ABR_Movement_B.png",
+        "sha256": "7f4041114c3e2658f7df5ce45201ab62402f5f3426740ea510cf4f5db2e062ed",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ]
+  },
+  "Empire_Archer": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "Bow-gripping fingers corrected to fully covered brown leather glove. Only bounded hand patch differs; entire legs and pixels outside repair are identical to previously accepted true low-step pair. All formal animation fields unchanged; source/native movement and idle both facings reviewed."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Archer/Movement/Crown_IMP_BOW_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Archer/Movement/Crown_IMP_BOW_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/hand-repair/native-archer/Empire_Archer_Movement-native-frames.png",
+      "notes": "Bow-gripping fingers corrected to fully covered brown leather glove. Only bounded hand patch differs; entire legs and pixels outside repair are identical to previously accepted true low-step pair. All formal animation fields unchanged; source/native movement and idle both facings reviewed."
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Archer/Movement/Crown_IMP_BOW_Movement_A.png",
+        "sha256": "d6e5d7e92f8e16cdefa2e6cb29a51f7f7ff9e2583692d60d4309169332bb44f7",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Archer/Movement/Crown_IMP_BOW_Movement_B.png",
+        "sha256": "b9acf04370ef484f641e94495211f459bddaf8e6eefc90cb24a6290b7e5e93d1",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ]
+  },
+  "Empire_Swordsman": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "First B changed body proportions and sword length; rejected and redrawn from A alone. Original upper body, sword/shield and lower tunic restored over newly drawn V/X legs; v1-v4 seams/old boot islands rejected, v5 keeps only upper-connected cloth. Native source canvas remains 576x512, no interpolated upper-body precision claim. Both native facings, actual leg routes and low feet passed."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Swordsman/Movement/Crown_IMP_SWD_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Swordsman/Movement/Crown_IMP_SWD_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase04-native/archer-swordsman/Empire_Swordsman_Movement-native-frames.png",
+      "notes": "First B changed body proportions and sword length; rejected and redrawn from A alone. Original upper body, sword/shield and lower tunic restored over newly drawn V/X legs; v1-v4 seams/old boot islands rejected, v5 keeps only upper-connected cloth. Native source canvas remains 576x512, no interpolated upper-body precision claim. Both native facings, actual leg routes and low feet passed."
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Swordsman/Movement/Crown_IMP_SWD_Movement_A.png",
+        "sha256": "393b93cbb33f504958a8b3415cfbb7020e6c3d9b095ca0dcc83506e2a8da4bb4",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Swordsman/Movement/Crown_IMP_SWD_Movement_B.png",
+        "sha256": "4fd769304809264f10778eaa825aebbe188143d97267141ea0f68d536a8bdaef",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ],
+    "attempts": [
+      {
+        "file": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Swordsman/move-b-low-candidate.png",
+        "status": "rejected",
+        "reason": "Head/body proportion and sword length drift."
+      }
+    ]
+  },
+  "Empire_Mage": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "First B only changed robe; rejected. Fresh low crossing-leg B2 with natural robe folds accepted. Face landmarks register full new 1254 sources to 776 reference. Native movement/idle both facings reviewed."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Mage/Movement/Crown_IMP_MAG_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Mage/Movement/Crown_IMP_MAG_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase04-native/mage-longbow/Empire_Mage_Movement-native-frames.png",
+      "notes": "First B only changed robe; rejected. Fresh low crossing-leg B2 with natural robe folds accepted. Face landmarks register full new 1254 sources to 776 reference. Native movement/idle both facings reviewed."
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Mage/Movement/Crown_IMP_MAG_Movement_A.png",
+        "sha256": "4a70e5e905800ff39ee9f27d4479d0c0a586dc279617d67b58a07e4d99b25f8d",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Mage/Movement/Crown_IMP_MAG_Movement_B.png",
+        "sha256": "6900f6ce3e11fb55b4a0e5d944008c0fd1cadde3eded7567457dc1c94d2a3fdd",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ]
+  },
+  "Empire_LongbowGuard": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "User final correction supersedes prior idle-hand guidance: ALL six non-attack poses freshly redrawn from clear identity/style references. OUTER near hand grips central midpoint of plain horizontal non-recurve longbow, far hand empty. Original attack sources/runtime/assets unchanged (9 files). Near three-buckle boot travels from back-left to front-right, thighs cross; low steps. All seven native clips both facings reviewed. No old pixels patched, source resampling or frame Scale change."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Movement/Crown_IMP_LBG_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Movement/Crown_IMP_LBG_Movement_B.png"
+    },
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/hand-repair/native-longbow/Empire_LongbowGuard_Movement-native-frames.png",
+      "notes": "User final correction supersedes prior idle-hand guidance: ALL six non-attack poses freshly redrawn from clear identity/style references. OUTER near hand grips central midpoint of plain horizontal non-recurve longbow, far hand empty. Original attack sources/runtime/assets unchanged (9 files). Near three-buckle boot travels from back-left to front-right, thighs cross; low steps. All seven native clips both facings reviewed. No old pixels patched, source resampling or frame Scale change."
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Movement/Crown_IMP_LBG_Movement_A.png",
+        "sha256": "a9b1323e970491f8164845fe0d44a1bb455d200dddb037efeef151b80381f669",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_LongbowGuard/Movement/Crown_IMP_LBG_Movement_B.png",
+        "sha256": "c56b58fbde5fcba63be5ec2d5a9ed33d5cbe4e4e1ef500018346ccc24d95d0de",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ],
+    "allNonAttackRepairEvidence": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/hand-repair/audit.json"
+  },
+  "Republic_WarhammerInfantry": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "All 8 complete animation poses freshly repainted in matte militia-like style. Both thumb webs, opposed thumbs/curled fingers, continuous shaft and butt/head checked per frame. Rejected clipped/oversized wind and missing butt on attacks; fresh complete bodies plus separate AI right-side wind baked into PNG, not runtime overlays. Downward direction corrected per user: upper-right to lower-right, not upper-left across torso. Native 6 clips/16 frames both facings actually viewed. True low-step V/X thigh exchange; original formal Scales, nonMove timings/events/action settings and model MapSize/MapOffset unchanged."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_WarhammerInfantry/Movement/Crown_REP_HAM_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_WarhammerInfantry/Movement/Crown_REP_HAM_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_WarhammerInfantry/Movement/Crown_REP_HAM_Movement_A.png",
+        "sha256": "1d1311153fdadaaba1be35561f864c4a8cb88809ac3aed770482a3aaf67246c4",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_WarhammerInfantry/Movement/Crown_REP_HAM_Movement_B.png",
+        "sha256": "f4adc65c13ba8b889e620deb2ac833222de11e996a5bdb0c73e0d28923564067",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ],
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/hammer-redraw/audit.json",
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/hammer-redraw/native/Republic_WarhammerInfantry_Movement-native-frames.png",
+      "notes": "All 8 complete animation poses freshly repainted in matte militia-like style. Both thumb webs, opposed thumbs/curled fingers, continuous shaft and butt/head checked per frame. Rejected clipped/oversized wind and missing butt on attacks; fresh complete bodies plus separate AI right-side wind baked into PNG, not runtime overlays. Downward direction corrected per user: upper-right to lower-right, not upper-left across torso. Native 6 clips/16 frames both facings actually viewed. True low-step V/X thigh exchange; original formal Scales, nonMove timings/events/action settings and model MapSize/MapOffset unchanged."
+    }
+  },
+  "Republic_SpearMilitia": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "钢盔、蓝白布衣、长筒皮手套、蓝圆盾与笔直长矛保持原形制；开步与交叉步交换髋—膝—踝路线，双脚低迈步。",
+      "Full fresh reference-guided paintings. One uniform pixel registration by complete helmet contour, original Frame.Scale preserved; dark boot outline establishes sole baseline. Idle+Move source/native both facings actually reviewed; other nonMove PNGs and author data byte/field-identical to baseline."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SpearMilitia/Movement/Crown_REP_PMIL_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SpearMilitia/Movement/Crown_REP_PMIL_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SpearMilitia/Movement/Crown_REP_PMIL_Movement_A.png",
+        "sha256": "c00f4511f17634d4c60075ce0979f00f317552780d6681179f5db2fd36c40fc0",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SpearMilitia/Movement/Crown_REP_PMIL_Movement_B.png",
+        "sha256": "eae6f4aff3e36745015bf9e066c0c2b144a6f5fcb2e16955057b7a8354ead469",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase05/infantry/native-spear/Republic_SpearMilitia_Movement-native-frames.png",
+      "notes": "钢盔、蓝白布衣、长筒皮手套、蓝圆盾与笔直长矛保持原形制；开步与交叉步交换髋—膝—踝路线，双脚低迈步。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase05/infantry/audit.json"
+  },
+  "Republic_SwordMilitia": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "钢盔、灰胡茬、原半指皮手套、单手剑和圆盾保持一致；拒绝同腿在前且身体/盾牌变大的B1，B2重画后交换整条腿与承重。",
+      "Full fresh reference-guided paintings. One uniform pixel registration by complete helmet contour, original Frame.Scale preserved; dark boot outline establishes sole baseline. Idle+Move source/native both facings actually reviewed; other nonMove PNGs and author data byte/field-identical to baseline."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SwordMilitia/Movement/Crown_REP_SMIL_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SwordMilitia/Movement/Crown_REP_SMIL_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SwordMilitia/Movement/Crown_REP_SMIL_Movement_A.png",
+        "sha256": "c1c0139bd7a132034731513147c6debcf09da7d3f506bbe8fbaabf0d6d5527d0",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SwordMilitia/Movement/Crown_REP_SMIL_Movement_B.png",
+        "sha256": "b2b960dec668ed5b6c639883e6ab52e642007ed2a6f324e27c75451e718fb4ce",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase05/infantry/native-sword/Republic_SwordMilitia_Movement-native-frames.png",
+      "notes": "钢盔、灰胡茬、原半指皮手套、单手剑和圆盾保持一致；拒绝同腿在前且身体/盾牌变大的B1，B2重画后交换整条腿与承重。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase05/infantry/audit.json"
+  },
+  "Republic_Halberdier": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "原锁甲头套、胸甲、护膝及胫甲与蓝白制服保持；两手虎口握直杆，完整戟头与柄尾保留，开步/交叉步交换带甲双腿。",
+      "Full fresh reference-guided paintings. One uniform pixel registration by complete helmet contour, original Frame.Scale preserved; dark boot outline establishes sole baseline. Idle+Move source/native both facings actually reviewed; other nonMove PNGs and author data byte/field-identical to baseline."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Halberdier/Movement/Crown_REP_HAL_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Halberdier/Movement/Crown_REP_HAL_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Halberdier/Movement/Crown_REP_HAL_Movement_A.png",
+        "sha256": "64c1101c023d81a03b1264da7e6428ba6209796ac84b3925dc01027cf831d143",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Halberdier/Movement/Crown_REP_HAL_Movement_B.png",
+        "sha256": "2c344d5165c15b299adcad479d2028979a66e65ad8798871ca1186577e177777",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase05/infantry/native-halberd/Republic_Halberdier_Movement-native-frames.png",
+      "notes": "原锁甲头套、胸甲、护膝及胫甲与蓝白制服保持；两手虎口握直杆，完整戟头与柄尾保留，开步/交叉步交换带甲双腿。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase05/infantry/audit.json"
+  },
+  "Shared_Priest": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "红白祭衣与太阳轮杖、经书保持；长袍下的近远侧承重交换，以左右斜向袍褶、圣带和低位靴子配合表现。",
+      "All new complete reference-guided paintings, one uniform pixel registration, original Frame.Scale and layout preserved. Idle+Movement both facings visually reviewed. NonMove source/runtime PNG and all author fields preserved."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Shared_Priest/Movement/Crown_IMP_PRI_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Shared_Priest/Movement/Crown_IMP_PRI_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Shared_Priest/Movement/Crown_IMP_PRI_Movement_A.png",
+        "sha256": "62b6a06fbdcd2ccf70b0aaed046e41d36d361cf0968867189cc8520995aa58d5",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Shared_Priest/Movement/Crown_IMP_PRI_Movement_B.png",
+        "sha256": "45da6631b6727eef15b46a82359770735a5f2d66d67a1653bd093cd3bbf8b900",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase06/native-priest/Shared_Priest_Movement-native-frames.png",
+      "notes": "红白祭衣与太阳轮杖、经书保持；长袍下的近远侧承重交换，以左右斜向袍褶、圣带和低位靴子配合表现。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase06/audit.json"
+  },
+  "Republic_CrossbowMilitia": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "蓝白兜帽布衣、长护腕与裸手保持；完整弩臂、弦、弩矢和双手持握稳定，近远腿从开步换为清楚的交叉步。",
+      "All new complete reference-guided paintings, one uniform pixel registration, original Frame.Scale and layout preserved. Idle+Movement both facings visually reviewed. NonMove source/runtime PNG and all author fields preserved."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CrossbowMilitia/Movement/Crown_REP_XMIL_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CrossbowMilitia/Movement/Crown_REP_XMIL_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CrossbowMilitia/Movement/Crown_REP_XMIL_Movement_A.png",
+        "sha256": "667775bd85c9a6a5880d194cec890b11c4aba12947a1be0a58bea6dc92dfdf00",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CrossbowMilitia/Movement/Crown_REP_XMIL_Movement_B.png",
+        "sha256": "de050e4bae5e0fb3506d44c6c08152ca0be4f15cf92c0c651008601a6e3cba63",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase06/native-crossbow/Republic_CrossbowMilitia_Movement-native-frames.png",
+      "notes": "蓝白兜帽布衣、长护腕与裸手保持；完整弩臂、弦、弩矢和双手持握稳定，近远腿从开步换为清楚的交叉步。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase06/audit.json"
+  },
+  "Republic_CrossbowMilitia_TowerShield": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "用户纠正后塔盾内侧贴合弩手后背，盾面朝外背离镜头，当前前侧视角主要露窄侧边和遮挡轮廓，不展示宽阔蓝色正面/塔徽或朝外木质盾背；背带承托，双手持续持弩，V/X两腿真实低迈步。",
+      "All new complete reference-guided paintings, one uniform pixel registration, original Frame.Scale and layout preserved. Idle+Movement both facings visually reviewed. NonMove source/runtime PNG and all author fields preserved."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CrossbowMilitia_TowerShield/Movement/Crown_REP_XMIL_TS_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CrossbowMilitia_TowerShield/Movement/Crown_REP_XMIL_TS_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CrossbowMilitia_TowerShield/Movement/Crown_REP_XMIL_TS_Movement_A.png",
+        "sha256": "c9137f31a6e7ede002b639166fd7c5f52fc277adf25769f4098a69c7a37ca827",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CrossbowMilitia_TowerShield/Movement/Crown_REP_XMIL_TS_Movement_B.png",
+        "sha256": "add388ede724d2457b5892aaa2ddce42f0c41156541a7346ca046aa6236ce94d",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase06/native-tower-shield/Republic_CrossbowMilitia_TowerShield_Movement-native-frames.png",
+      "notes": "用户纠正后塔盾内侧贴合弩手后背，盾面朝外背离镜头，当前前侧视角主要露窄侧边和遮挡轮廓，不展示宽阔蓝色正面/塔徽或朝外木质盾背；背带承托，双手持续持弩，V/X两腿真实低迈步。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase06/audit.json"
+  },
+  "Empire_Knight": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "红色披挂、钢盔全甲、长枪/王冠盾及马匹面甲/胸甲保持；新B纠正了原先只换前腿的问题，棕色近侧后腿改向后、暗色远侧后腿改向前，四蹄低迈步。",
+      "All pixels freshly painted from clear reference, one uniform pixel registration. Actual rider top/hoof support measured, rider face and horse skull/torso independently compared. Original Frame.Scale, model layout and nonMove assets unchanged."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Knight/Movement/Crown_IMP_KNT_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Knight/Movement/Crown_IMP_KNT_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Knight/Movement/Crown_IMP_KNT_Movement_A.png",
+        "sha256": "a32285828036156349f08c38a7b8647a528c5596fc0d3e7fabe84d86ba25f437",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "foreAndHindExchangeReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Knight/Movement/Crown_IMP_KNT_Movement_B.png",
+        "sha256": "2a14d50e030342db60667fa20b75187796a68a625fe35c26c76b8731b4c6bc41",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "foreAndHindExchangeReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase07/native-knight/Empire_Knight_Movement-native-frames.png",
+      "notes": "红色披挂、钢盔全甲、长枪/王冠盾及马匹面甲/胸甲保持；新B纠正了原先只换前腿的问题，棕色近侧后腿改向后、暗色远侧后腿改向前，四蹄低迈步。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase07/audit.json"
+  },
+  "Empire_ScoutCavalry": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "红白轻装、直剑、马缰和马具保持；重画骑靴多余粉色突起，靴子完整闭合在马镫内；新B纠正后腿重复，前后两组腿均交换承重。",
+      "All pixels freshly painted from clear reference, one uniform pixel registration. Actual rider top/hoof support measured, rider face and horse skull/torso independently compared. Original Frame.Scale, model layout and nonMove assets unchanged."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_ScoutCavalry/Movement/Crown_IMP_SCT_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_ScoutCavalry/Movement/Crown_IMP_SCT_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_ScoutCavalry/Movement/Crown_IMP_SCT_Movement_A.png",
+        "sha256": "2c065a141b8aead642908630db6073b3a178de9666b370207b3780791c2e5c6f",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "foreAndHindExchangeReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_ScoutCavalry/Movement/Crown_IMP_SCT_Movement_B.png",
+        "sha256": "7ba8377c2ca70d6d3b71903d855fecc92731a51ec987981acc23e8eafc20a4d3",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "foreAndHindExchangeReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase07/native-scout/Empire_ScoutCavalry_Movement-native-frames.png",
+      "notes": "红白轻装、直剑、马缰和马具保持；重画骑靴多余粉色突起，靴子完整闭合在马镫内；新B纠正后腿重复，前后两组腿均交换承重。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase07/audit.json"
+  },
+  "Republic_CitizenCavalry": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "蓝白布衣、长矛、马缰、马鞍和白色后蹄毛保持；重画B的蹄毛跳到前腿问题，前腿深色、后腿白色标记随正确腿路移动，四肢前后交换。",
+      "All pixels freshly painted from clear reference, one uniform pixel registration. Actual rider top/hoof support measured, rider face and horse skull/torso independently compared. Original Frame.Scale, model layout and nonMove assets unchanged."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CitizenCavalry/Movement/Crown_REP_CAV_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CitizenCavalry/Movement/Crown_REP_CAV_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CitizenCavalry/Movement/Crown_REP_CAV_Movement_A.png",
+        "sha256": "bc303fed5cd539c63a73bfe015eaa260cf580f0f8fd166e1db0457fbc55a7351",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "foreAndHindExchangeReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CitizenCavalry/Movement/Crown_REP_CAV_Movement_B.png",
+        "sha256": "da9c5f6a59e4840d9f6b3d15648c01a3f3211ca6ddd4eda315307bfd19ced738",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "foreAndHindExchangeReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase07/native-citizen/Republic_CitizenCavalry_Movement-native-frames.png",
+      "notes": "蓝白布衣、长矛、马缰、马鞍和白色后蹄毛保持；重画B的蹄毛跳到前腿问题，前腿深色、后腿白色标记随正确腿路移动，四肢前后交换。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase07/audit.json"
+  },
+  "Republic_PistolCavalry": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "胸甲/蓝白制服、马刀、手枪与连续缰绳保持；首A五条马腿被拒，A2与B均恰好四腿，后腿白色蹄毛与前腿深色毛色稳定，两组腿真实交换。",
+      "All pixels freshly painted from clear reference, one uniform pixel registration. Actual rider top/hoof support measured, rider face and horse skull/torso independently compared. Original Frame.Scale, model layout and nonMove assets unchanged."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_PistolCavalry/Movement/Crown_REP_PCV_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_PistolCavalry/Movement/Crown_REP_PCV_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_PistolCavalry/Movement/Crown_REP_PCV_Movement_A.png",
+        "sha256": "efd200a4831359720f4523840a47d2d23e2c42c7cf8558a1bcc1067f06fbaafd",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "foreAndHindExchangeReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_PistolCavalry/Movement/Crown_REP_PCV_Movement_B.png",
+        "sha256": "6b84b820bd0d500df9c37af4fe191b1fd25631fc908837d11343ca69aef5438b",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "foreAndHindExchangeReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase07/native-pistol/Republic_PistolCavalry_Run-native-frames.png",
+      "notes": "胸甲/蓝白制服、马刀、手枪与连续缰绳保持；首A五条马腿被拒，A2与B均恰好四腿，后腿白色蹄毛与前腿深色毛色稳定，两组腿真实交换。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase07/audit.json"
+  },
+  "Empire_Catapult": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "三处可见木轮面改变拼板/纹理相位；金属轮缘、轮毂、轴、车架、红旗、绳索、投臂与石弹固定。远轮遮罩收回一像素后轮廓及轮底保持。",
+      "Clear original A reused directly; B uses fresh AI-painted local wheel/material content registered once beneath original stable structure. Original canvas/Scale/Offset/layout retained. Generic exporter matches frame sampling density."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/Breathing/IMP-CAT/Crown_IMP_CAT_Breath01.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Catapult/Movement/Crown_IMP_CAT_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/Breathing/IMP-CAT/Crown_IMP_CAT_Breath01.png",
+        "sha256": "881953fc7e3df56299e72bb835d2c6b8fb04da1683bfe05d4bce414ec803d96a",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "role": "reused-original-A",
+        "lowStepReview": "not-applicable-mechanical-or-static-subject"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Catapult/Movement/Crown_IMP_CAT_Movement_B.png",
+        "sha256": "5abe284eda212f198fb16d4c7a7c0691bb9631da4fb96dc400d5554e8f125b5c",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "role": "new-painted-patch-B",
+        "lowStepReview": "not-applicable-mechanical-or-static-subject"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase08/native-siege/Empire_Catapult_Movement-native-frames.png",
+      "notes": "三处可见木轮面改变拼板/纹理相位；金属轮缘、轮毂、轴、车架、红旗、绳索、投臂与石弹固定。远轮遮罩收回一像素后轮廓及轮底保持。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase08/audit.json"
+  },
+  "Republic_Ballista": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "三处可见木轮面的纹理相位改变，金属轮缘、轮毂、车架、弩臂、弩弦、弩矢与蓝旗保持。",
+      "Clear original A reused directly; B uses fresh AI-painted local wheel/material content registered once beneath original stable structure. Original canvas/Scale/Offset/layout retained. Generic exporter matches frame sampling density."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/Breathing/REP-BAL/Crown_REP_BAL_Breath01.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Ballista/Movement/Crown_REP_BAL_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/Breathing/REP-BAL/Crown_REP_BAL_Breath01.png",
+        "sha256": "989da603c05b1a3392338243caefeea309539e765cfb9fe837098473464a1f0c",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "role": "reused-original-A",
+        "lowStepReview": "not-applicable-mechanical-or-static-subject"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Ballista/Movement/Crown_REP_BAL_Movement_B.png",
+        "sha256": "bb4cd0e4701bcfa75574f8c80165cd0f34dd6ef0cb9ff833736bf0daf30ea1dc",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "role": "new-painted-patch-B",
+        "lowStepReview": "not-applicable-mechanical-or-static-subject"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase08/native-siege/Republic_Ballista_Movement-native-frames.png",
+      "notes": "三处可见木轮面的纹理相位改变，金属轮缘、轮毂、车架、弩臂、弩弦、弩矢与蓝旗保持。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase08/audit.json"
+  },
+  "Republic_Will_Caravan": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "两只可见车轮均为八根轮辐，A为正十字/斜十字，B转为半轮辐角相位；轮心/轮缘、车篷、金属箍、车厢与尾箱保持，没有新增人物或牵引动物。",
+      "Clear original A reused directly; B uses fresh AI-painted local wheel/material content registered once beneath original stable structure. Original canvas/Scale/Offset/layout retained. Generic exporter matches frame sampling density."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-CARAVAN/Crown_REP_WILL_CARAVAN_Move_Flat_01.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Caravan/Movement/Crown_REP_WILL_CARAVAN_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-WILL-CARAVAN/Crown_REP_WILL_CARAVAN_Move_Flat_01.png",
+        "sha256": "3d51ecce0a4ed35e214be3cbd78a50a2ae1f9615f3522d826b68195bedc8e62e",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "role": "reused-original-A",
+        "lowStepReview": "not-applicable-mechanical-or-static-subject"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Caravan/Movement/Crown_REP_WILL_CARAVAN_Movement_B.png",
+        "sha256": "c09208aab91ad052fbdcd61bff439da4f1b956ae3705b4c8cd09b311a46f6788",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "role": "new-painted-patch-B",
+        "lowStepReview": "not-applicable-mechanical-or-static-subject"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase08/native-support/Republic_Will_Caravan_Movement-native-frames.png",
+      "notes": "两只可见车轮均为八根轮辐，A为正十字/斜十字，B转为半轮辐角相位；轮心/轮缘、车篷、金属箍、车厢与尾箱保持，没有新增人物或牵引动物。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase08/audit.json"
+  },
+  "Republic_Will_Watchtower_Site": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "木构架B仅最近木柱面局部材质受光微变；梁柱、交叉撑、金属件和石脚固定，无新增旗帜或粒子，移动预算保持为零。",
+      "Clear original A reused directly; B uses fresh AI-painted local wheel/material content registered once beneath original stable structure. Original canvas/Scale/Offset/layout retained. Generic exporter matches frame sampling density."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/WillSupport/Crown_Will_Support_01.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Watchtower_Site/Movement/Crown_REP_WILL_SITE_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/WillSupport/Crown_Will_Support_01.png",
+        "sha256": "6c6106b3313bbc96663fa6883a30fb1a6999e6d8d2eaae9610b4f3d7fbb70713",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "role": "reused-original-A",
+        "lowStepReview": "not-applicable-mechanical-or-static-subject"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Watchtower_Site/Movement/Crown_REP_WILL_SITE_Movement_B.png",
+        "sha256": "cb2e763d14d381331a91636598365662c53ff93c8edaa67627f011b85065d9f5",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "role": "new-painted-patch-B",
+        "lowStepReview": "not-applicable-mechanical-or-static-subject"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase08/native-support/Republic_Will_Watchtower_Site_Movement-native-frames.png",
+      "notes": "木构架B仅最近木柱面局部材质受光微变；梁柱、交叉撑、金属件和石脚固定，无新增旗帜或粒子，移动预算保持为零。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase08/audit.json"
+  },
+  "Republic_Will_Watchtower_SiteStone": {
+    "status": "complete-art-and-runtime-verified",
+    "reviewNotes": [
+      "石构架B仅最近石柱单块内部局部受光微变；石缝、梁柱、交叉撑和石脚固定，移动预算保持为零。",
+      "Clear original A reused directly; B uses fresh AI-painted local wheel/material content registered once beneath original stable structure. Original canvas/Scale/Offset/layout retained. Generic exporter matches frame sampling density."
+    ],
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/WillSupport/Crown_Will_Support_03.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Watchtower_SiteStone/Movement/Crown_REP_WILL_SITE_STONE_Movement_B.png"
+    },
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/WillSupport/Crown_Will_Support_03.png",
+        "sha256": "c682b3bf65fe4577a7d8528ba035f88d065f4106cfa85e27a7ad1b6fa5cab96c",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "role": "reused-original-A",
+        "lowStepReview": "not-applicable-mechanical-or-static-subject"
+      },
+      {
+        "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Watchtower_SiteStone/Movement/Crown_REP_WILL_SITE_STONE_Movement_B.png",
+        "sha256": "5221d59777a47dd98b148907d46c29dc2d88ef7839f9c1faf2d365da2fb59445",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "role": "new-painted-patch-B",
+        "lowStepReview": "not-applicable-mechanical-or-static-subject"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase08/native-support/Republic_Will_Watchtower_SiteStone_Movement-native-frames.png",
+      "notes": "石构架B仅最近石柱单块内部局部受光微变；石缝、梁柱、交叉撑和石脚固定，移动预算保持为零。"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase08/audit.json"
+  },
+  "Republic_Will_Level1": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level1/Movement/Crown_REP_WILL_L1_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level1/Movement/Crown_REP_WILL_L1_Movement_B.png"
+    },
+    "reviewNotes": [
+      "User correction completed: all ten frames are fresh whole imagegen paintings. Original tier images are identity/style/equipment references only.",
+      "One complete-painting uniform pixel registration per image; no body-part compositing; Scale/Offset/layout unchanged.",
+      "Crossed A/open B exchange near/far leg positions and support, low knees and feet; full body, clothes, gear, thumb-web grips and complete hammer reviewed."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/WillFullRedraw20261101/Republic_Will_Level1/move-a-candidate.png",
+        "sha256": "9859c38d0c934ec4917427b9567adf88bc0ab882e186e1d39dff395fcf5440db",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "trueFootExchangeReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Work/WillFullRedraw20261101/Republic_Will_Level1/move-b-candidate.png",
+        "sha256": "6429b1c8edd8e9eca5aeb0bd1cd642e90a67ef70d6953de37cc3b2ea3674e0d2",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "trueFootExchangeReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/native/Republic_Will_Level1_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/audit.json",
+    "rejectedCompositeHistory": {
+      "formerFormalPaths": {
+        "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level1/Movement/Crown_REP_WILL_L1_Movement_A.png",
+        "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level1/Movement/Crown_REP_WILL_L1_Movement_B.png"
+      },
+      "disposition": "These stable paths now contain accepted fresh whole drawings; the rejected prior pixels are historical baseline evidence only. Ten old stitched Work PNGs were deleted with hashes recorded.",
+      "evidence": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/cleanup.json"
+    }
+  },
+  "Republic_Will_Level2": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level2/Movement/Crown_REP_WILL_L2_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level2/Movement/Crown_REP_WILL_L2_Movement_B.png"
+    },
+    "reviewNotes": [
+      "User correction completed: all ten frames are fresh whole imagegen paintings. Original tier images are identity/style/equipment references only.",
+      "One complete-painting uniform pixel registration per image; no body-part compositing; Scale/Offset/layout unchanged.",
+      "Crossed A/open B exchange near/far leg positions and support, low knees and feet; full body, clothes, gear, thumb-web grips and complete hammer reviewed."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/WillFullRedraw20261101/Republic_Will_Level2/move-a-candidate.png",
+        "sha256": "23147cf3a5444c82cecc93f5756213a1938fec3df45d432e541c0ac41396b544",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "trueFootExchangeReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Work/WillFullRedraw20261101/Republic_Will_Level2/move-b-candidate.png",
+        "sha256": "ca52444510ae6bd6d59c638baabb0bfb0f72da2e5dc9c31488d5f93dab211669",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "trueFootExchangeReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/native/Republic_Will_Level2_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/audit.json",
+    "rejectedCompositeHistory": {
+      "formerFormalPaths": {
+        "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level2/Movement/Crown_REP_WILL_L2_Movement_A.png",
+        "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level2/Movement/Crown_REP_WILL_L2_Movement_B.png"
+      },
+      "disposition": "These stable paths now contain accepted fresh whole drawings; the rejected prior pixels are historical baseline evidence only. Ten old stitched Work PNGs were deleted with hashes recorded.",
+      "evidence": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/cleanup.json"
+    }
+  },
+  "Republic_Will_Level3": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level3/Movement/Crown_REP_WILL_L3_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level3/Movement/Crown_REP_WILL_L3_Movement_B.png"
+    },
+    "reviewNotes": [
+      "User correction completed: all ten frames are fresh whole imagegen paintings. Original tier images are identity/style/equipment references only.",
+      "One complete-painting uniform pixel registration per image; no body-part compositing; Scale/Offset/layout unchanged.",
+      "Crossed A/open B exchange near/far leg positions and support, low knees and feet; full body, clothes, gear, thumb-web grips and complete hammer reviewed."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/WillFullRedraw20261101/Republic_Will_Level3/move-a-candidate.png",
+        "sha256": "9bf41e88ed431519aaf03c2c37740049dfba70b53af693e24dcb5bbd14d731cb",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "trueFootExchangeReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Work/WillFullRedraw20261101/Republic_Will_Level3/move-b-candidate.png",
+        "sha256": "7dd87f70f67c68f5f522ec1e63a03268ff1954f3be940a90b2d49b24dd18cdf0",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "trueFootExchangeReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/native/Republic_Will_Level3_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/audit.json",
+    "rejectedCompositeHistory": {
+      "formerFormalPaths": {
+        "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level3/Movement/Crown_REP_WILL_L3_Movement_A.png",
+        "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level3/Movement/Crown_REP_WILL_L3_Movement_B.png"
+      },
+      "disposition": "These stable paths now contain accepted fresh whole drawings; the rejected prior pixels are historical baseline evidence only. Ten old stitched Work PNGs were deleted with hashes recorded.",
+      "evidence": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/cleanup.json"
+    }
+  },
+  "Republic_Will_Level4": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level4/Movement/Crown_REP_WILL_L4_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level4/Movement/Crown_REP_WILL_L4_Movement_B.png"
+    },
+    "reviewNotes": [
+      "User correction completed: all ten frames are fresh whole imagegen paintings. Original tier images are identity/style/equipment references only.",
+      "One complete-painting uniform pixel registration per image; no body-part compositing; Scale/Offset/layout unchanged.",
+      "Crossed A/open B exchange near/far leg positions and support, low knees and feet; full body, clothes, gear, thumb-web grips and complete hammer reviewed."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/WillFullRedraw20261101/Republic_Will_Level4/move-a-candidate.png",
+        "sha256": "27a754e3869c3d1d92320198bea8c34a90d88c2f2b58a724b38550174001713b",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "trueFootExchangeReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Work/WillFullRedraw20261101/Republic_Will_Level4/move-b-candidate.png",
+        "sha256": "ce7ffacfecec8895168b1987cbddb2ad4e98679c4f82f3cc8b41c88ea18427d0",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "trueFootExchangeReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/native/Republic_Will_Level4_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/audit.json",
+    "rejectedCompositeHistory": {
+      "formerFormalPaths": {
+        "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level4/Movement/Crown_REP_WILL_L4_Movement_A.png",
+        "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level4/Movement/Crown_REP_WILL_L4_Movement_B.png"
+      },
+      "disposition": "These stable paths now contain accepted fresh whole drawings; the rejected prior pixels are historical baseline evidence only. Ten old stitched Work PNGs were deleted with hashes recorded.",
+      "evidence": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/cleanup.json"
+    }
+  },
+  "Republic_Will_Level5": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level5/Movement/Crown_REP_WILL_L5_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level5/Movement/Crown_REP_WILL_L5_Movement_B.png"
+    },
+    "reviewNotes": [
+      "User correction completed: all ten frames are fresh whole imagegen paintings. Original tier images are identity/style/equipment references only.",
+      "One complete-painting uniform pixel registration per image; no body-part compositing; Scale/Offset/layout unchanged.",
+      "Crossed A/open B exchange near/far leg positions and support, low knees and feet; full body, clothes, gear, thumb-web grips and complete hammer reviewed."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/WillFullRedraw20261101/Republic_Will_Level5/move-a-candidate.png",
+        "sha256": "f4af04e4b627b5118af43af53e9036dd1ff2ad67343c0385c7cb405be7b2e16c",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "trueFootExchangeReview": "passed"
+      },
+      {
+        "source": "ArtSources/Animations/Work/WillFullRedraw20261101/Republic_Will_Level5/move-b-candidate.png",
+        "sha256": "1a23ccc0341b5623f312c0219aade38005ce0ed73d1c3f91623d28eb6225f9b5",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings",
+        "lowStepReview": "passed",
+        "trueFootExchangeReview": "passed"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/native/Republic_Will_Level5_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/audit.json",
+    "rejectedCompositeHistory": {
+      "formerFormalPaths": {
+        "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level5/Movement/Crown_REP_WILL_L5_Movement_A.png",
+        "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level5/Movement/Crown_REP_WILL_L5_Movement_B.png"
+      },
+      "disposition": "These stable paths now contain accepted fresh whole drawings; the rejected prior pixels are historical baseline evidence only. Ten old stitched Work PNGs were deleted with hashes recorded.",
+      "evidence": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/will-full-redraw/cleanup.json"
+    }
+  },
+  "Empire_Karl_Level1": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Movement/Crown_IMP_KARL_L1_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Movement/Crown_IMP_KARL_L1_Movement_B.png"
+    },
+    "reviewNotes": [
+      "Complete fresh generated body/character paintings, no old upper/new legs stitching.",
+      "True near/far fore-aft and weight support exchange, low knees and boots, tier gear and grips reviewed.",
+      "Karl exact existing 3D sword render at original 1.8 pixel scale with hand occlusion from same freshly painted body.",
+      "Formal Scale/Offset/UV/layout preserved, whole body registration by helmet height and real soles."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Karl_Level1/move-a-body-candidate.png",
+        "sha256": "1ba5dd621541e5c88a3e3850c94e9ee4b07782d7293e24cedcc9f98e8e318659",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      },
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Karl_Level1/move-b-body-candidate.png",
+        "sha256": "9b296efd7668078116d57a6a35b453fe8b91a19aaca1624ca065f442aa6c8360",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase10/native/Empire_Karl_Level1_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase10/audit.json"
+  },
+  "Empire_Karl_Level2": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Movement/Crown_IMP_KARL_L2_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Movement/Crown_IMP_KARL_L2_Movement_B.png"
+    },
+    "reviewNotes": [
+      "Complete fresh generated body/character paintings, no old upper/new legs stitching.",
+      "True near/far fore-aft and weight support exchange, low knees and boots, tier gear and grips reviewed.",
+      "Karl exact existing 3D sword render at original 1.8 pixel scale with hand occlusion from same freshly painted body.",
+      "Formal Scale/Offset/UV/layout preserved, whole body registration by helmet height and real soles."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Karl_Level2/move-a-body-candidate.png",
+        "sha256": "9606d6b5cacc96290508420bf87733eeb99a2b39fb8d83361ea3e27fca12fbac",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      },
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Karl_Level2/move-b-v2-body-candidate.png",
+        "sha256": "86a0cf645f36dd9a0125a1862f9b5e6aebfb9633e889b10f26116e0591be5403",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase10/native/Empire_Karl_Level2_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase10/audit.json"
+  },
+  "Empire_Karl_Level3": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Movement/Crown_IMP_KARL_L3_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Movement/Crown_IMP_KARL_L3_Movement_B.png"
+    },
+    "reviewNotes": [
+      "Complete fresh generated body/character paintings, no old upper/new legs stitching.",
+      "True near/far fore-aft and weight support exchange, low knees and boots, tier gear and grips reviewed.",
+      "Karl exact existing 3D sword render at original 1.8 pixel scale with hand occlusion from same freshly painted body.",
+      "Formal Scale/Offset/UV/layout preserved, whole body registration by helmet height and real soles."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Karl_Level3/move-a-body-candidate.png",
+        "sha256": "fac95294e4a7f237b7a05b99360fc9aaae850e7690ad7f8839e91d74563bbd6c",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      },
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Karl_Level3/move-b-body-candidate.png",
+        "sha256": "b3b5b6f38c68323196ee9f24b6be49e25c98e63c10f004ed015c6eae22fc0b3d",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase10/native/Empire_Karl_Level3_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase10/audit.json"
+  },
+  "Empire_Karl_Level4": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Movement/Crown_IMP_KARL_L4_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Movement/Crown_IMP_KARL_L4_Movement_B.png"
+    },
+    "reviewNotes": [
+      "Complete fresh generated body/character paintings, no old upper/new legs stitching.",
+      "True near/far fore-aft and weight support exchange, low knees and boots, tier gear and grips reviewed.",
+      "Karl exact existing 3D sword render at original 1.8 pixel scale with hand occlusion from same freshly painted body.",
+      "Formal Scale/Offset/UV/layout preserved, whole body registration by helmet height and real soles."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Karl_Level4/move-a-body-candidate.png",
+        "sha256": "1dd70f77ccf31c9318c912edb36da8658896a8aeb80e2ffdd2fe0783c9078ee3",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      },
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Karl_Level4/move-b-v2-body-candidate.png",
+        "sha256": "645492263c13fb4954f4bb431fce0bd0298b3f652e98dcad3a186650d4b5595e",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase10/native/Empire_Karl_Level4_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase10/audit.json"
+  },
+  "Empire_Karl_Level5": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Movement/Crown_IMP_KARL_L5_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Movement/Crown_IMP_KARL_L5_Movement_B.png"
+    },
+    "reviewNotes": [
+      "Complete fresh generated body/character paintings, no old upper/new legs stitching.",
+      "True near/far fore-aft and weight support exchange, low knees and boots, tier gear and grips reviewed.",
+      "Karl exact existing 3D sword render at original 1.8 pixel scale with hand occlusion from same freshly painted body.",
+      "Formal Scale/Offset/UV/layout preserved, whole body registration by helmet height and real soles."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Karl_Level5/move-a-body-candidate.png",
+        "sha256": "1340150bdc6358e9547158a3522414c89f24dc2e4d222f4646e82193b90fd2af",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      },
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_Karl_Level5/move-b-v2-body-candidate.png",
+        "sha256": "fc37862181251ec9a31d67e34ee292186e983236d6d5a663d42be4959ec0e573",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase10/native/Empire_Karl_Level5_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase10/audit.json"
+  },
+  "Republic_Elliott_Level1": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level1/Movement/Crown_REP_ELLIOTT_L1_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level1/Movement/Crown_REP_ELLIOTT_L1_Movement_B.png"
+    },
+    "reviewNotes": [
+      "Complete fresh generated body/character paintings, no old upper/new legs stitching.",
+      "True near/far fore-aft and weight support exchange, low knees and boots, tier gear and grips reviewed.",
+      "Entire character, sword, shield and cloak freshly generated as one painting. Original tier images are reference only.",
+      "Formal Scale/Offset/UV/layout preserved, whole body registration by helmet height and real soles."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Republic_Elliott_Level1/move-a-candidate.png",
+        "sha256": "db3985f6ff315f99d6a2701870b012b0133825caa5e07c6eed703bdc96223542",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      },
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Republic_Elliott_Level1/move-b-candidate.png",
+        "sha256": "83d13abe2d1ceb4e84bb35baab4b8ab39b3279925392638c04cdcb571c3581bb",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase11/native/Republic_Elliott_Level1_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase11/audit.json"
+  },
+  "Republic_Elliott_Level2": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level2/Movement/Crown_REP_ELLIOTT_L2_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level2/Movement/Crown_REP_ELLIOTT_L2_Movement_B.png"
+    },
+    "reviewNotes": [
+      "Complete fresh generated body/character paintings, no old upper/new legs stitching.",
+      "True near/far fore-aft and weight support exchange, low knees and boots, tier gear and grips reviewed.",
+      "Entire character, sword, shield and cloak freshly generated as one painting. Original tier images are reference only.",
+      "Formal Scale/Offset/UV/layout preserved, whole body registration by helmet height and real soles."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Republic_Elliott_Level2/move-a-candidate.png",
+        "sha256": "86c0aca0296732d5f0d0d0f1eb0a1e68a316dadcea3e89866e46d3bc7f3fadb4",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      },
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Republic_Elliott_Level2/move-b-candidate.png",
+        "sha256": "a5c421953d8215a9b48f723005902d9febaa6a38e27fbe54afa23b2e4cc206dc",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase11/native/Republic_Elliott_Level2_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase11/audit.json"
+  },
+  "Republic_Elliott_Level3": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level3/Movement/Crown_REP_ELLIOTT_L3_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level3/Movement/Crown_REP_ELLIOTT_L3_Movement_B.png"
+    },
+    "reviewNotes": [
+      "Complete fresh generated body/character paintings, no old upper/new legs stitching.",
+      "True near/far fore-aft and weight support exchange, low knees and boots, tier gear and grips reviewed.",
+      "Entire character, sword, shield and cloak freshly generated as one painting. Original tier images are reference only.",
+      "Formal Scale/Offset/UV/layout preserved, whole body registration by helmet height and real soles."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Republic_Elliott_Level3/move-a-candidate.png",
+        "sha256": "2338b4ac5027ed4660ff63283a41b97bd1b683edc200839e877f3e94584666e3",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      },
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Republic_Elliott_Level3/move-b-candidate.png",
+        "sha256": "2b0ff7c75ebe51e6e5158bafd147ba5e0264e32c45007b1db51cf504ac5ab26a",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase11/native/Republic_Elliott_Level3_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase11/audit.json"
+  },
+  "Republic_Elliott_Level4": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level4/Movement/Crown_REP_ELLIOTT_L4_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level4/Movement/Crown_REP_ELLIOTT_L4_Movement_B.png"
+    },
+    "reviewNotes": [
+      "Complete fresh generated body/character paintings, no old upper/new legs stitching.",
+      "True near/far fore-aft and weight support exchange, low knees and boots, tier gear and grips reviewed.",
+      "Entire character, sword, shield and cloak freshly generated as one painting. Original tier images are reference only.",
+      "Formal Scale/Offset/UV/layout preserved, whole body registration by helmet height and real soles."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Republic_Elliott_Level4/move-a-candidate.png",
+        "sha256": "488698493ea4ff179244c95b998cee30ea29da855e63ab67e7354c165f7d663a",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      },
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Republic_Elliott_Level4/move-b-candidate.png",
+        "sha256": "68b836a9a6cb2b5377e0f65067bf6ca318a28c84cad287961453927bef87b22a",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase11/native/Republic_Elliott_Level4_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase11/audit.json"
+  },
+  "Republic_Elliott_Level5": {
+    "status": "complete-art-and-runtime-verified",
+    "acceptedFrames": {
+      "A": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level5/Movement/Crown_REP_ELLIOTT_L5_Movement_A.png",
+      "B": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level5/Movement/Crown_REP_ELLIOTT_L5_Movement_B.png"
+    },
+    "reviewNotes": [
+      "Complete fresh generated body/character paintings, no old upper/new legs stitching.",
+      "True near/far fore-aft and weight support exchange, low knees and boots, tier gear and grips reviewed.",
+      "Entire character, sword, shield and cloak freshly generated as one painting. Original tier images are reference only.",
+      "Formal Scale/Offset/UV/layout preserved, whole body registration by helmet height and real soles."
+    ],
+    "frames": [
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Republic_Elliott_Level5/move-a-candidate.png",
+        "sha256": "283c493c389f3c0830c8f8e3548c4e2eaadb6241d24613c1046f1f43b9dfab4d",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      },
+      {
+        "source": "ArtSources/Animations/Work/TwoFrameMovement20261101/Republic_Elliott_Level5/move-b-candidate.png",
+        "sha256": "53d07295ce05ec5c6606a5f8f442eef9a2a6f36905f03590f90312e2a2335472",
+        "sourceVisualReview": "passed",
+        "nativeRegistrationReview": "passed-both-facings"
+      }
+    ],
+    "nativeReview": {
+      "status": "art-passed",
+      "comparison": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase11/native/Republic_Elliott_Level5_Movement-native-frames.png"
+    },
+    "allPoseAudit": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase11/audit.json"
+  },
+  "finalRuntimeReview": {
+    "status": "passed",
+    "visuals": 75,
+    "fixedFrames": 2,
+    "frameSeconds": 0.6,
+    "evidence": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase12/audit.json",
+    "nativeReview": "AutoDoc/Temp/AllUnitTwoFrameMovement-20261101/phase12/native-final-review.json"
+  }
+}

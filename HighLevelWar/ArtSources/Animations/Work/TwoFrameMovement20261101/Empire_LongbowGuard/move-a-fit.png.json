@@ -1,0 +1,26 @@
+{
+    "Baseline": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Idle_Flat_01.png",
+    "Candidate": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_LongbowGuard/move-a-low-candidate.png",
+    "Output": "ArtSources/Animations/Work/TwoFrameMovement20261101/Empire_LongbowGuard/move-a-fit.png",
+    "FitRegion": {
+        "serializedVersion": "2",
+        "x": 0.23999999463558198,
+        "y": 0.4000000059604645,
+        "width": 0.4000000059604645,
+        "height": 0.4300000071525574
+    },
+    "PatchRegion": {
+        "serializedVersion": "2",
+        "x": 0.10000000149011612,
+        "y": 0.0,
+        "width": 0.800000011920929,
+        "height": 0.20000000298023225
+    },
+    "Scale": 0.6550782322883606,
+    "X": 0.22578124701976777,
+    "Y": 0.2177734375,
+    "Loss": 0.4461361338190103,
+    "Width": 1254,
+    "Height": 1254,
+    "ChangedPixels": 143278
+}

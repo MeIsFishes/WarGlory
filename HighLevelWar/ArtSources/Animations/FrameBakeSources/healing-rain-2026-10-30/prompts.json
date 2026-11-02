@@ -1,0 +1,9 @@
+{
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Production 2D fantasy strategy game VFX sprite, first frame of a four-frame healing effect. A sparse small shower of luminous emerald-green motes falling straight DOWN from above. Transparent RGBA background, square canvas. No character, no weapon, no UI, no symbols, no letters, no crosses, no circle, no ring, no floor, no smoke and no solid beam. About 14 distinct tiny green light particles in 5 loose vertical lanes, clean soft green glow tightly around each bright speck; short faint trails extend UPWARD behind the descending particles to make downward motion unmistakable. Keep particles concentrated in the UPPER QUARTER of the otherwise empty square canvas (y 12%-34% from top, x 28%-72%); lower two thirds completely transparent. Rich green not yellow or cyan, restrained glow, readable at tiny in-game size. Entire canvas transparent between particles. All particles wholly inside canvas with safe margins. A polished hand-painted game effect texture, only the green falling motes.",
+  "generatedSource": "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a18535-1950-7420-bfdd-4ca9ffe34a5c\\exec-32dd6df1-38ac-4564-8fd5-a81fcf1ee454.png",
+  "runtime": "Assets/Resources/Crown/Art/Effects/Shared/Crown_Healing_Rain.png",
+  "original": "ArtSources/Animations/Originals/Crown/Art/Effects/Shared/Crown_Healing_Rain.png",
+  "animation": "Discarded style study only. Superseded by skill-effects-12-2026-10-30: twelve independently drawn staggered particle fields; no runtime use or whole-image translation."
+}

@@ -1,0 +1,11 @@
+{
+  "job": {
+    "key": "Crown_GOB_ARM_Pose_PrimaryAttack_Heavy",
+    "source": "ArtSources\\Animations\\Originals\\Crown\\Art\\Units\\FlatFrames\\Goblin_ArmoredGoblin\\Crown_GOB_ARM_Pose_PrimaryAttack_Heavy.png",
+    "visual": "Goblin_ArmoredGoblin"
+  },
+  "prompt": "Precise transparent game sprite cleanup. Preserve this EXACT whole armored goblin, larger head, upward ears, simplified paint style, pose, all armor/clothes, hand-to-axe grip, shield, weapon geometry, feet, source coordinates, body scale and complete original canvas aspect ratio. Correct ONLY the WHITE AXE WIND and stray edge pixels. Keep a clean narrow downstroke trail following the axe HEAD's motion from upper-left toward the current lower-right blade, ending at the cutting edge. Remove the little detached wisps/dots, and draw the lower-right terminal wind tighter around the axe blade so it stays comfortably INSIDE the canvas, with CLEAR EMPTY TRANSPARENT SPACE at every image edge. No white/cyan pixel may touch any outer border. Do not enlarge or shrink the goblin, crop, pad, recenter or move any body/weapon part. Remove colored haze and tiny fringe artifacts, keep true alpha. One whole frame, no background, text, ground shadow or additional effects.",
+  "generated": "C:\\Users\\黄昕玮\\.codex\\generated_images\\01a17e88-fb0a-7b12-80fc-3a213224a8b3\\exec-33075462-1872-4b51-97c3-51c91f9ed07b.png",
+  "saved": "D:/Git/HighLevelWar/HighLevelWar/ArtSources/Animations/Work/GoblinBriefs20261028/Final/Crown_GOB_ARM_Pose_PrimaryAttack_Heavy.png",
+  "repair": "armoredMarginRepair"
+}
