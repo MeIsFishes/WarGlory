@@ -1,6 +1,8 @@
 title: 北境严寒疆域
-state: In Progress
+state: Completed
 priority: P1
+plan: AutoDoc/DesignPlan/Plan/northern-winter-territory-plan.md
+review: AutoDoc/DesignPlan/Review/northern-winter-territory-review.md
 
 ## 1. 需求简述
 

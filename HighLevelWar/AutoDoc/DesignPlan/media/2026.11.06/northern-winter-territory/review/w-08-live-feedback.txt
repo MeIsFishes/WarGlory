@@ -1,0 +1,7 @@
+持续施法 target2 text= enabled=False flash=False sprite=Crown_NOR_OPR_Idle_A
+疆域伤害 target1 text= enabled=False flash=False sprite=Crown_NOR_OPR_Idle_A
+疆域伤害 target1 text=严寒 −2 enabled=True flash=False sprite=Crown_NOR_OPR_Idle_A
+疆域伤害 target2 text= enabled=False flash=False sprite=Crown_NOR_OPR_Idle_A
+疆域伤害 target2 text=严寒 −2 enabled=True flash=False sprite=Crown_NOR_OPR_Idle_A
+死亡 target2 text= enabled=False flash=False sprite=Crown_NOR_OPR_Idle_A
+死亡 target2 text= enabled=False flash=False sprite=Crown_NOR_OPR_Hit_Heavy
