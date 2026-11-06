@@ -15,53 +15,53 @@ MonoBehaviour:
   LoadingItemTimeDic:
     m_Items:
     - Key: Game Engine Stage.Load.InitReflectionAndResource
-      Value: 318602900
+      Value: 295899800
     - Key: Game Engine Stage.Load.Scene
-      Value: 122600
+      Value: 103300
     - Key: Game Engine Stage.Load.UI
-      Value: 47800
+      Value: 52300
     - Key: Game Engine Stage.Load.Data
-      Value: 75078800
+      Value: 72119100
     - Key: Game Engine Stage.Load.Other
-      Value: 1413600
+      Value: 1472200
     - Key: Game Engine Stage.Load.LoadLocTranslations
-      Value: 8086000
+      Value: 8516600
     - Key: CrownBaseStage.Load.Scene
       Value: 500
     - Key: CrownBaseStage.Load.UI
-      Value: 200
+      Value: 300
     - Key: CrownBaseStage.Load.Data
-      Value: 229930300
+      Value: 215121700
     - Key: CrownBaseStage.Load.Other
-      Value: 26400
+      Value: 29900
     - Key: CrownBattleStage.Load.Scene
-      Value: 400
+      Value: 600
     - Key: CrownBattleStage.Load.UI
-      Value: 6962300
+      Value: 67508900
     - Key: CrownBattleStage.Load.Data
-      Value: 9600
+      Value: 10900
     - Key: CrownBattleStage.Load.Other
-      Value: 53300
+      Value: 930700
     - Key: CrownBattleStage.Load.InitializeBattle
-      Value: 1634190600
+      Value: 311073400
     - Key: CrownBattleStage.Unload
       Value: 24106800
     - Key: CrownBaseStage.Load.InitializeFrontEnd
-      Value: 537401100
+      Value: 456764300
     - Key: CrownMenuStage.Load.Scene
-      Value: 1000
+      Value: 800
     - Key: CrownMenuStage.Load.UI
-      Value: 28733100
+      Value: 26179400
     - Key: CrownMenuStage.Load.Data
-      Value: 11000
+      Value: 10700
     - Key: CrownMenuStage.Load.Other
-      Value: 26200
+      Value: 23600
     - Key: CrownMenuStage.Unload
-      Value: 969800
+      Value: 4488600
     - Key: CrownBaseStage.Unload
       Value: 2237800
     - Key: CrownBattleStage.Load.PrepareBattleRendering
-      Value: 2170520500
+      Value: 2224275500
     - Key: CrownMapEditorStage.Load.Scene
       Value: 800
     - Key: CrownMapEditorStage.Load.UI
@@ -77,8 +77,8 @@ MonoBehaviour:
     - Key: CrownMapEditorStage.Unload
       Value: 43187600
     - Key: CrownBattleStage.Load.PrepareFrontTopology
-      Value: 2902700
+      Value: 6859000
     - Key: CrownBaseStage.Load.PrepareShaders
-      Value: 176668900
+      Value: 216465100
     - Key: CrownBattleStage.Load.AllocateBattle
-      Value: 60200
+      Value: 4982600
