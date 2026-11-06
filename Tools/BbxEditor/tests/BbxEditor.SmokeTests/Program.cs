@@ -410,6 +410,7 @@ static void TestMarkdownPreviewNavigationAndFiles(string root)
            MarkdownPreviewNavigationKind.DocumentLink,
         "Raw local Markdown links must use the workspace document router.");
     foreach (var external in new[] { "https://example.com/docs#section", "mailto:editor@example.com",
+                 "ftp://example.com/reference.txt", "vscode://file/C:/Example/readme.md", "tel:+1234567890",
                  new Uri(Path.Combine(Path.GetDirectoryName(documentPath)!, "reference.pdf")).AbsoluteUri })
         Assert(MarkdownPreviewNavigation.Classify(contentUri, external, documentPath).Kind == MarkdownPreviewNavigationKind.External,
             "External URLs and non-Markdown local documents must retain their system-shell routing.");

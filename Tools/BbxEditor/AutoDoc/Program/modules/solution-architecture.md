@@ -2,9 +2,9 @@
 
 ## 1. 模块说明
 
-解决方案直接位于项目一级目录，分为 `BbxEditor.Core`、`BbxEditor.Wpf` 和 `BbxEditor.SmokeTests`：Core 保存通用元数据契约、文档模型、Task 兼容读写、CSV/Unity YAML codec、验证和导出；WPF 提供应用外壳及四种文档视图；SmokeTests 验证编辑器侧格式兼容。源码、测试和发布产物分别位于 `src/`、`tests/`、`artifacts/`。
+解决方案直接位于项目一级目录，分为 `BbxEditor.Core`、`BbxEditor.Wpf` 和 `BbxEditor.SmokeTests`：Core 保存通用元数据契约、文档模型、Task 兼容读写、CSV/Unity YAML codec、验证和导出；WPF 提供应用外壳、任务与数据编辑视图及只读 Markdown 阅读器；SmokeTests 验证编辑器侧格式兼容。源码、测试和发布产物分别位于 `src/`、`tests/`、`artifacts/`。
 
-当前使用 .NET SDK 10.0.302，项目统一目标为 `net10.0`/`net10.0-windows`。桌面 UI 保持 Windows WPF；Timeline 与行为树拥有不同的文档、ViewModel 和视图，只有工作区、节点类型选择器、Inspector 和文件服务共享。首版不实现撤销/重做。
+项目统一目标为 `net10.0`/`net10.0-windows`，本轮构建验证使用 .NET SDK 10.0.403。桌面 UI 保持 Windows WPF；Timeline 与行为树拥有不同的文档、ViewModel 和视图，只有工作区、节点类型选择器、Inspector 和文件服务共享。只读 Markdown 使用 WebView2，不再依赖 ActiveX/IE 浏览器；任务和数据格式不受浏览器技术迁移影响。首版不实现撤销/重做。
 
 ## 2. 对外接口
 
@@ -21,11 +21,13 @@
 
 ## 3. 调用链路
 
-程序启动时，`MainViewModel` 从本机 AppData 加载设置，随后 `TaskCatalog` 和 `BbxMetadataCatalog` 导入类信息。用户打开文件后，`WorkspaceDocumentService` 根据扩展名和文件内容创建 Timeline、BehaviorTree、CSV 或 ScriptableObject 文档，主窗口再通过具体 ViewModel 的 DataTemplate 选择视图。
+程序启动时，`MainViewModel` 从程序目录的 `settings.json` 加载工作区设置；源码运行时向上定位 `BbxEditor.Net.sln` 所在根目录。共享模型设置独立位于 `%LocalAppData%/BbxCommon/settings.json`。随后 `TaskCatalog` 和 `BbxMetadataCatalog` 导入类信息。用户打开文件后，`WorkspaceDocumentService` 根据扩展名和文件内容创建 Timeline、BehaviorTree、CSV 或 ScriptableObject 文档，主窗口再通过具体 ViewModel 的 DataTemplate 选择视图。
 
 字段选择通过 Inspector 直接更新 `TaskInstance`；List/Dictionary 使用可增删排序的结构化控件，类对象和复杂集合嵌套会阻止导出。Timeline 操作维护有序时间项和三组条件，时间条支持拖动开始位置及右端调整时长。各添加入口按场景筛选 TaskCatalog 并弹出节点类型选择器；行为树画布维护节点位置及带端口、顺序的 Edge，支持端口拖线到节点，或在空白落点选择兼容类型后创建并连接节点。
 
 行为树连接统一执行唯一根、根无父节点、单父、Single 输出上限、Condition 端口匹配和无环校验；导出按节点实际顺序分配唯一 TaskId，RootTaskId 指向实际根节点而不要求根排在首位。Context 读取兼容短名和完整名；元数据升级为完整名后保存完整名，UI 显示仍去掉命名空间与 `TaskContext` 前缀。保存时先协调字段并验证，再将旧 editor 与旧 runtime JSON 写入临时文件；两份文件都成功后才替换目标，失败时恢复备份。
+
+Design Plan 和 Goal 只读页签将 Markdig HTML 写入活动视图的临时文件，通过 WebView2 的 `file:` 导航显示。视图复用应用级 Environment，但每次加载创建自己的浏览器实例并在卸载时显式释放；数据目录位于 LocalAppData，临时 HTML 在视图关闭后删除。内部 Markdown、关联文档、页内锚点与外部链接由预览路由交回工作区或系统默认程序。Release 仍为 win-x64、自包含单文件，`IncludeNativeLibrariesForSelfExtract` 使本机原生依赖（包括 WebView2Loader）随 bundle 自解压；WebView2 Evergreen Runtime 独立安装，不包含在 .NET 自包含运行时中。
 
 ## 4. 数据来源
 
@@ -35,7 +37,8 @@
 - Unity 导出的 CSV/BbxScriptableObject 元数据与资产索引。
 - 内存中的 TimelineDocument、BehaviorTreeDocument、CsvDocument、ScriptableObjectDocument、TaskCatalog 和 BbxMetadataCatalog。
 - 运行时输出仍使用旧 `TaskGroupInfo` JSON 协议。
+- 只读预览依赖本地临时 HTML、`%LocalAppData%/BbxEditor/WebView2` 用户数据，以及已安装的 WebView2 Evergreen Runtime。
 
 ## 5. 与其他模块的依赖
 
-Core 只依赖 .NET 基础库，不依赖 Unity 或 WPF。WPF 项目依赖 Core，并使用 Windows Presentation Foundation；SmokeTests 依赖 Core，当前验证编辑器侧 Task、CSV、元数据、Unity YAML 和设置行为。Unity 导出端完成后，应恢复真实 CrossLibrary Dictionary 与 Unity 资产重导入的端到端约束。
+Core 只依赖 .NET 基础库，不依赖 Unity、WPF 或 WebView2。WPF 项目依赖 Core、Windows Presentation Foundation、Markdig 和 `Microsoft.Web.WebView2`；预览使用 Evergreen Runtime，而不是要求普通 Edge 浏览器提供宿主。SmokeTests 验证编辑器侧 Task、CSV、元数据、Unity YAML、设置及 Markdown 内容/导航规则；原生浏览器的卸载回收还需真实 WPF 生命周期与浏览器进程资源压力验证。

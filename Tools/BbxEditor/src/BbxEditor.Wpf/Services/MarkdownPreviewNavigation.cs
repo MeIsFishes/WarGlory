@@ -49,7 +49,8 @@ internal static class MarkdownPreviewNavigation
             return new(MarkdownPreviewNavigationKind.DocumentLink, documentUri);
         if (target.IsFile && Path.GetExtension(target.LocalPath).Equals(".md", StringComparison.OrdinalIgnoreCase))
             return new(MarkdownPreviewNavigationKind.DocumentLink, target);
-        if (target.Scheme is "http" or "https" or "file" or "mailto")
+        // Registered application protocols retain the previous system-shell routing behavior.
+        if (target.Scheme is not ("javascript" or "data" or "about" or "blob"))
             return new(MarkdownPreviewNavigationKind.External, target);
         return new(MarkdownPreviewNavigationKind.Invalid, null);
     }

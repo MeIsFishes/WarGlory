@@ -12,6 +12,7 @@ BbxEditor 是面向 BbxCommon 数据体系的 `.NET 10 + WPF` 多文档桌面编
 - CSV 和 BbxScriptableObject 编辑器使用高对比暗色表头、正文、输入框和选中状态。
 - 多文档工作区、最近文件、Task Inspector 和按文档类型变化的辅助信息区。
 - 加宽的左侧 Explorer、中央多文档编辑区和右侧 Inspector；Explorer 支持字面与向量搜索，在后台索引可编辑文件并通过 FileSystemWatcher 持续刷新。
+- Design Plan 与 Goal 的只读 Markdown 预览使用 WebView2，支持暗色高级 Markdown、本地/远程图片、页内锚点和关联文档跳转；视图卸载时显式释放浏览器资源，重新加载时重建实例。
 
 Unity 游戏工程通过 `BbxCommon/ExportMetaData` 导出 BbxEditor 使用的统一目录：
 
@@ -26,6 +27,8 @@ ExportedBbxEditorInfo/
 未提供 ScriptableObject 元数据时，`.asset` 不会以可编辑模式打开；普通 CSV 仍可使用无类型表格模式打开。
 
 ## 构建与运行
+
+构建需要 .NET 10 SDK。运行 Markdown 预览还需要 [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。多数 Windows 11 设备已安装；缺少 Runtime 时，预览显示英文安装说明和 `Retry`，其他编辑功能仍可使用。普通 Microsoft Edge 浏览器不替代 WebView2 Runtime。
 
 ```powershell
 dotnet build BbxEditor.Net.sln
@@ -42,6 +45,8 @@ dotnet run --project tests/BbxEditor.SmokeTests/BbxEditor.SmokeTests.csproj
 SmokeTests 当前验证 Task 文件往返、CSV 解析/保存/校验、TaskBlackboardInjection 结构化读写、元数据目录读取、真实游戏 CSV 绑定、受限 Unity YAML 编辑和设置持久化。
 
 Release 发布会在工程根目录生成单文件、自包含的 `BbxEditor.exe`。应用设置保存到该可执行文件同目录的 `settings.json`；从源码运行时同样定位到 BbxEditor 工程根目录。
+
+单文件包含 .NET 运行时和原生 loader 等应用依赖，原生库启动时自动解压；WebView2 Evergreen Runtime 是独立系统组件，不随该 exe 打包。预览浏览器数据保存在 `%LocalAppData%/BbxEditor/WebView2`，临时 HTML 保存在系统临时目录 `BbxEditor/Preview` 并随视图释放清理，不要求程序安装目录可写。该浏览器目录与 `%LocalAppData%/BbxCommon/settings.json` 的共享模型配置相互独立。
 
 `settings.json` 的 `gameProjectPath` 指向 Unity 工程，`explorerDirectories` 配置需要索引的工程内相对目录，默认是 `Assets/Resources` 和 `Mods`。Explorer 将 `Assets/Resources/**` 与 `Mods/Native/**` 都归入官方 `Native` 模组，将 `Mods/<ModName>/**` 归入对应模组；右上角 `⋯` 可按模组过滤。
 

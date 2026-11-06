@@ -15,6 +15,7 @@
 - `BehaviorTreeCanvas`：行为树节点、端口、连线、平移和缩放交互。
 - `InspectorControl.FieldChanged`：字段编辑变化通知。
 - `MainViewModel.CurrentDocument`、`SelectedExplorerFile`：中央活动文档与 Explorer 文件高亮的双向入口；内部页签同步不触发文件预览。
+- `DesignPlanViewerControl`：以 WebView2 显示只读 Markdown，提供英文加载、失败和 `Retry` 状态；保留 Plan/Review/Goal 导航按钮。
 - `App.xaml` 合并的 `Themes/GrayTheme.xaml`：全局颜色、字体、圆角、控件模板及悬停、按下、选中、禁用状态入口。
 
 ## 3. 调用链路
@@ -25,13 +26,16 @@
 
 用户可见文字可能来自 WPF XAML、动态控件 C#、ViewModel 状态消息、对话服务和 Core 诊断。新增或修改这些入口时必须使用英文；发布前通过扫描 `src/` 中的中文字符检查静态界面与运行时提示，外部 Unity 元数据中的业务名称和说明不由 UI 基础设施翻译。
 
+只读 Markdown 预览已从 ActiveX/IE `WebBrowser` 迁移到 WebView2。视图 Loaded 时异步初始化、读取当前文档，Unloaded 时解除事件并显式 Dispose 原生浏览器；同一视图再次加载会创建新实例，不复用已释放控件。应用复用同一浏览器 Environment，初始化代次防止过期异步回调更新新视图。浏览器初始化及导航始终使用 UI Dispatcher 的异步消息泵，链接操作延后到原生回调结束后执行。WebView2 属于 HWND host，因此加载或失败状态显示时同时隐藏原生浏览器，避免 WPF 覆盖层被原生窗口遮挡；成功后隐藏状态层并显示页面。浏览器进程异常及缺少 Runtime 时保留其他编辑功能，预览页给出英文说明和重试入口。
+
 ## 4. 数据来源
 
 - MainViewModel、DocumentViewModel、当前活动文档路径和 Explorer 文件索引。
 - WPF 输入事件、依赖属性、系统文件/目录对话框。
 - TimelineItems、BehaviorNodes、BehaviorEdges 等可观察集合。
 - `GrayTheme.xaml` 的语义画刷、控件模板，以及各视图 XAML 中的布局和数据绑定。
+- 只读预览的当前 Markdown、临时 HTML、浏览器初始化/导航/进程事件，以及 `%LocalAppData%/BbxEditor/WebView2` 浏览器数据。
 
 ## 5. 与其他模块的依赖
 
-本模块依赖 Windows Presentation Foundation 和 Core 的可观察模型；工作区、Timeline、行为树和 Inspector 均依赖它。Core 不反向依赖 WPF。
+本模块依赖 Windows Presentation Foundation 和 Core 的可观察模型；只读 Markdown 的原生浏览器宿主额外依赖 `Microsoft.Web.WebView2` SDK 与 Microsoft Edge WebView2 Evergreen Runtime。工作区、Timeline、行为树和 Inspector 均依赖 UI 基础设施；Core 不反向依赖 WPF 或 WebView2。

@@ -37,7 +37,8 @@ Goal 页签读取当前配置的游戏工程 `AutoDoc/FinalGoal/`，提供可折
 - `MainViewModel.OpenAssociatedDesignPlan`：接收解析后的 Plan/Review 本地路径及 `Plan: <策划案名>` 或 `Review: <策划案名>` 页签标题，绕过日期索引并通过非 preview 打开链路创建或切换到固定只读页签。
 - `DesignPlanIndexService.FindLinkedDocument`、`MainViewModel.TryOpenDesignPlanLink`：按本地文件 URI 在完整策划案索引中定位 Markdown 链接目标，并以固定页签打开。
 - `DesignPlanDirectoryWatch`：监听固定策划案目录中的新增、修改、删除和重命名，防抖后重建树、搜索候选与共享向量语料。
-- `MarkdownRenderService`：以 Markdig CommonMark/GFM 与高级扩展生成完整 HTML，并把相对图片链接按 Markdown 文件目录解析为本地 URI。
+- `MarkdownRenderService`：以 Markdig CommonMark/GFM 与高级扩展生成完整 HTML，把相对图片链接按 Markdown 文件目录解析为本地 URI，并可把页内锚点绑定到当前预览页面。
+- `DesignPlanViewerControl`：承载 WebView2 只读预览与关联文档按钮；视图加载时异步创建浏览器，卸载时显式释放，重新加载时创建新的浏览器实例。
 - `OpenDocumentFileWatch`：为每个已有磁盘文件的打开页签监听创建、写入、删除与重命名，并生成内容指纹用于去重。
 - `DocumentViewModel.OnPinned`、`Dispose`：页签从预览转为固化时启动页签级功能，并在关闭、替换或退出时释放对应运行时资源。
 - `ApplicationLog.Entries`、`SummaryText`：按 Info、Warning、Error 保存进程内日志，并生成固定单行的 `logs, warnings, errors` 计数。
@@ -61,7 +62,13 @@ Explorer 左侧分为 Files 与 Design Plan 两个页签。Design Plan 只接受
 
 Design Plan 搜索框为空时使用日期分组以及状态、优先级排序。输入搜索词后切换为不带日期分组的扁平结果列表，先按 title 精确、文件名精确、title 包含、文件名包含排列 literal 候选，再按向量相关度补充最多 5 个未被 literal 命中的候选；原有日期、状态与优先级排序在搜索期间不参与结果顺序，清空搜索框后恢复。向量语义名优先使用 title；缺失合法 title 时，索引器回退的文件名成为语义名。Files、Task 和 Design Plan 的名称每次共同提交给 `VectorSearchCoordinator.SynchronizeNames`，所以目录 watcher 发现新增时建立缺失向量，删除或改名时移除不再属于任一来源的缓存项。
 
-`DesignPlanViewerControl` 在 Markdown 浏览器上方按关联字段条件显示暗蓝色 `Open Plan` 与 `Open Review` 按钮；点击后用当前策划案 title 生成 `Plan: <策划案名>` 或 `Review: <策划案名>`，再调用 `OpenAssociatedDesignPlan`。不属于日期索引的 Plan/Review Markdown 也通过 `OpenDesignPlan(..., preview: false)` 创建固定只读页签；`TabTitleOverride` 在文件 watcher 重载时保留关联页签名，已打开目标只切换页签，预览目标先固定，失效路径或读取失败通过工作区状态记录。浏览器将 Markdown 交给 `MarkdownRenderService`，支持标题、列表、任务项、表格、引用、代码、脚注、删除线、自动链接和内嵌 HTML 等 Markdig 扩展。标准图片语法中的相对路径以策划案文件所在目录为基准解析，因此可访问主端 `AutoDoc/media/design-plan`；绝对、`file:`、`http:`、`https:` 与数据 URI 保持原义。由于 `NavigateToString` 页面会阻止 `file:` 链接发出导航事件，渲染器将本地 Markdown 链接包装为内部 HTTPS 导航 URI；点击后由浏览视图还原真实本地 URI。若路径存在于完整策划案索引中，则通过工作区固定打开对应只读页签；普通正文中未索引的本地文件仍交给系统默认程序，网络链接保持原地址并交给系统默认程序。
+`DesignPlanViewerControl` 在 Markdown 浏览器上方按关联字段条件显示暗蓝色 `Open Plan` 与 `Open Review` 按钮；点击后用当前策划案 title 生成 `Plan: <策划案名>` 或 `Review: <策划案名>`，再调用 `OpenAssociatedDesignPlan`。不属于日期索引的 Plan/Review Markdown 也通过 `OpenDesignPlan(..., preview: false)` 创建固定只读页签；`TabTitleOverride` 在文件 watcher 重载时保留关联页签名，已打开目标只切换页签，预览目标先固定，失效路径或读取失败通过工作区状态记录。
+
+Markdown 阅读器使用 `Microsoft.Web.WebView2.Wpf.WebView2`，不再使用 ActiveX/IE `WebBrowser`。`MarkdownRenderService` 继续提供标题、列表、任务项、表格、引用、代码、脚注、删除线、自动链接和内嵌 HTML 等 Markdig 扩展及暗色 HTML 样式。`MarkdownPreviewDocument` 为每个活动视图维护一个有界临时 HTML 文件，更新时复用同一文件并递增页面修订参数，通过 `file:` URL 导航，避开 `NavigateToString` 的字符串长度和本地附加资源限制。标准图片语法的相对路径仍以原 Markdown 文件目录解析，支持父目录、空格和中文路径；绝对、`file:`、`http:`、`https:` 与数据 URI 保持原义。临时文件位于系统临时目录 `BbxEditor/Preview`，浏览器释放后删除，不写入游戏文档目录。
+
+Loaded 时视图复用应用级 `MarkdownPreviewEnvironment` 异步初始化浏览器，读取最新 DataContext 后渲染；相同文件路径及正文不重复导航。生命周期代次和浏览器实例检查隔离初始化期间的卸载、再次加载与过期回调。Unloaded 或 DataContext 不再是只读文档时，解除 Core 事件、移除原生控件、显式 Dispose 并清除临时文档；再次 Loaded 创建新实例。加载、初始化失败、页面失败和浏览器进程失败均提供英文状态，失败时可选 `Retry`，没有重新启用旧 ActiveX 的回退路径。
+
+`MarkdownPreviewNavigation` 统一区分当前预览、页内锚点、文档链接与外部链接。渲染器仍把本地 Markdown 链接包装为内部 HTTPS URI；浏览视图还原目标后，通过原工作区链路打开已索引的策划案或 FinalGoal 内文档，其他本地文件、网络链接及已注册的外部协议沿用系统默认程序，保留 `mailto:`、`ftp:`、`vscode:`、`tel:` 等系统链接路由。页面执行类 `javascript:`、`data:`、`about:`、`blob:` 不作为外部程序启动入口，图片中的数据 URI 不受该导航规则影响。普通页内锚点在当前页面滚动，不打开系统程序。导航和新窗口请求先取消浏览器默认跳转，再经 Dispatcher 路由，避免在 WebView2 回调内替换页签或显示对话框造成重入。
 
 创建或显式打开的文档在加入工作区时直接调用 `OnPinned`；预览文档只在用户固化后调用。行为树利用该入口启动页签级临时节点向量索引。关闭文档、替换预览、外部重载替换旧 ViewModel 或应用退出时统一调用 `Dispose`，确保页签级取消令牌和内存索引不会越过文档生命周期。
 
@@ -84,12 +91,13 @@ Goal 正文中的 FinalGoal 内 Markdown 链接在编辑器中打开，其他链
 - 打开文件当前磁盘内容的长度与 SHA-256 指纹，仅保存在对应页签的运行时 watcher 状态中。
 - Explorer 的异步索引快照和本地 `vector-index.json` 向量缓存。
 - 当前游戏项目 `AutoDoc/DesignPlan/YYYY.MM.DD/*.md` 的严格 `title/state/priority` 基础头、可选 `plan/review` 关联头、正文、目录变更事件，以及正文直接引用的本地或远程图片；关联头中的主端 `AutoDoc/...` 路径以当前游戏工程根目录为基准。
+- `%LocalAppData%/BbxEditor/WebView2` 中的 WebView2 用户数据与系统临时目录 `BbxEditor/Preview` 中的活动 HTML；前者是浏览器数据目录，后者随视图释放清理，均不替代工作区设置或游戏文档。
 - `ApplicationLog` 的进程内日志条目；日志在本次应用运行期间累计，不持久化到磁盘。
 - 固化行为树页签持有的临时节点搜索向量；预览页签不创建，关闭后释放，不持久化。
 
 ## 5. 与其他模块的依赖
 
-本模块依赖 Core 的 `TaskCatalog`、`Diagnostic`、领域文档、`DocumentFileService` 和 `DesignPlanIndexService`，依赖 WPF 的命令、数据绑定、Dispatcher、FileSystemWatcher、只读 `WebBrowser`、系统默认文件关联和系统对话框；Markdown 到 HTML 的转换依赖 Markdig。Plan/Review 按钮复用工作区 Design Plan 页签与文件 watcher，不依赖 Explorer 日期索引；普通正文中的未索引链接仍依赖系统默认文件关联。Timeline、行为树和 Inspector 依赖工作区提供当前文档、任务定义和 Context，但彼此不直接依赖。`LogDetailsWindow` 只依赖 `ApplicationLog` 的可观察集合，不接管业务诊断的生成。
+本模块依赖 Core 的 `TaskCatalog`、`Diagnostic`、领域文档、`DocumentFileService` 和 `DesignPlanIndexService`，依赖 WPF 的命令、数据绑定、Dispatcher、FileSystemWatcher、WebView2、系统默认文件关联和系统对话框；Markdown 到 HTML 的转换依赖 Markdig，实际预览需要已安装的 Microsoft Edge WebView2 Evergreen Runtime。浏览器用户数据目录不依赖编辑器安装目录可写，也不修改 BbxCommon 的共享模型设置。Plan/Review 按钮复用工作区 Design Plan 页签与文件 watcher，不依赖 Explorer 日期索引；普通正文中的未索引链接仍依赖系统默认文件关联。Timeline、行为树和 Inspector 依赖工作区提供当前文档、任务定义和 Context，但彼此不直接依赖。`LogDetailsWindow` 只依赖 `ApplicationLog` 的可观察集合，不接管业务诊断的生成。
 
 `ProjectFileIndexService.StartAsync` 接收游戏工程根目录、`AppSettings.ExplorerDirectories` 和文件分类函数。当前配置只包含 `Assets/Resources` 与 `Mods`；索引器在这些根目录下分别使用 `*.editor.json`、`*.csv`、`*.asset` 搜索模式，不再先枚举图片、音频、`.meta` 等无关文件。候选文件在后台交给 `WorkspaceDocumentService.Open` 做真实解析，只有可打开的 Task、CSV 和 BbxScriptableObject 才进入 `ExplorerFiles`。
 
