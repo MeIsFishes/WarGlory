@@ -18,14 +18,16 @@ public static class MarkdownRenderService
         .UseSoftlineBreakAsHardlineBreak()
         .Build();
 
-    public static string RenderDocument(string markdown, string documentPath)
+    public static string RenderDocument(string markdown, string documentPath, Uri? renderedDocumentUri = null)
     {
         var syntax = Markdown.Parse(markdown ?? string.Empty, Pipeline);
         foreach (var link in syntax.Descendants<LinkInline>().Where(link => !string.IsNullOrWhiteSpace(link.Url)))
         {
             link.Url = link.IsImage
                 ? ResolveImageUrl(documentPath, link.Url!)
-                : ResolveDocumentLinkUrl(documentPath, link.Url!);
+                : renderedDocumentUri is not null && link.Url!.StartsWith('#')
+                    ? new UriBuilder(renderedDocumentUri) { Fragment = link.Url[1..] }.Uri.AbsoluteUri
+                    : ResolveDocumentLinkUrl(documentPath, link.Url!);
         }
 
         var body = Markdown.ToHtml(syntax, Pipeline);
@@ -39,12 +41,11 @@ public static class MarkdownRenderService
             <html>
             <head>
               <meta charset="utf-8">
-              <meta http-equiv="X-UA-Compatible" content="IE=edge">
               <base href="{{WebUtility.HtmlEncode(baseUri.AbsoluteUri)}}">
               <style>
                 :root { color-scheme: dark; }
                 html { background: #232528; }
-                html, body { scrollbar-face-color: #626972; scrollbar-track-color: #232528; scrollbar-arrow-color: #f0f1f3; scrollbar-shadow-color: #232528; }
+                html, body { scrollbar-color: #626972 #232528; scrollbar-width: thin; }
                 body { max-width: 1080px; margin: 0 auto; padding: 32px 42px 64px; color: #f0f1f3; background: #292c30; font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif; font-size: 15px; line-height: 1.65; overflow-wrap: break-word; }
                 ::selection { color: #f0f1f3; background: #4a5d6d; }
                 h1, h2, h3, h4, h5, h6 { color: #f0f1f3; line-height: 1.3; margin: 1.45em 0 .65em; }

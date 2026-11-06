@@ -48,6 +48,17 @@
                         Click="ReviewButton_Click" />
             </StackPanel>
         </Border>
-        <WebBrowser x:Name="Browser" Grid.Row="1" Navigating="Browser_Navigating" />
+        <Grid Grid.Row="1">
+            <Grid x:Name="BrowserHost" />
+            <Border x:Name="LoadingOverlay" Background="{StaticResource AppBackgroundBrush}" Padding="24">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="560">
+                    <TextBlock x:Name="PreviewStatusText" Text="Loading preview..."
+                               Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"
+                               TextAlignment="Center" />
+                    <Button x:Name="RetryButton" Content="Retry" Click="RetryButton_Click"
+                            HorizontalAlignment="Center" Margin="0,12,0,0" Visibility="Collapsed" />
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>

@@ -1,4 +1,4 @@
-# 半猛犸
+﻿# 半猛犸
 
 ## 1. 基本信息与一句话描述
 
@@ -18,7 +18,7 @@
 
 ## 5. 天生技能
 
-当前单位技能表为空。
+天生主动技能：巨角抛物（northern-horn-toss）。消耗20SP并占攻击行动，从一侧两格抓取区选一名友/敌单位，将完整占地沿半猛犸相应中轴线镜像到对侧，保持朝向；可抛飞行及多格。落地一次12～20物理伤害，非法完整落点不消费。普通长矛不附加到技能。
 
 ## 6. 可获得技能
 
@@ -33,6 +33,7 @@
 | 待机 | Northern_HalfMammoth_Idle | NotMoving，双帧2～3秒交替 |
 | 移动 | Northern_HalfMammoth_Movement | Moving，双帧各0.6秒 |
 | 长矛 | Northern_HalfMammoth_PrimaryAttack_A、B | NotMoving，两个单帧候选 |
+| 巨角抛物 | Northern_HalfMammoth_HornToss | 单次抬角姿态，目标沿独立位移事件飞行 |
 | 受击 | Northern_HalfMammoth_HitReaction_Light、Heavy | LightHit/HeavyHit，死亡复用Heavy |
 
 ## 8. 动画剧本
@@ -42,3 +43,4 @@
 ## 9. 配置与资源索引
 
 单位/攻击/模型见同名CSV，仪式`northern-half-mammoth`见`CrownMythicRitualCsvData.csv`；不属于普通招募名单，SupportsFaction识别北境归属。主体`Crown/Art/Units/FlatFrames/Northern_HalfMammoth/`，头像`Crown_NOR_MAM_Portrait`、预览`Crown_NOR_MAM_Preview`，双语`CROWN_NOR_MAM_NAME/DESC`。
+

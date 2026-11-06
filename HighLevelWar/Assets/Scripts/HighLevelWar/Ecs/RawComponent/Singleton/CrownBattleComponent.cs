@@ -213,6 +213,8 @@ namespace HighLevelWar
         public string Kind; public int Actor,Target,ShieldLoss,HpLoss,HpAfter,ShieldAfter;
         public int TemporaryShieldLoss,TemporaryShieldAfter;
         public bool EmpoweredDamage;
+        // Inverse transport of CrownDamageEvent.PlayHitReaction; default false preserves older journals.
+        public bool SuppressHitReaction;
         public float FixedImpactTime,ActionDuration;
         public CrownActionPose Pose;
         public string SubjectId,AttackId;

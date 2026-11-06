@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using BbxCommon;
 
@@ -83,6 +83,11 @@ namespace HighLevelWar
                 Prepare(CrownPresentation.Style(battle,action,e,actor,target).Overlay.Animation);
             }
             if(actor!=null && e.Kind=="移动")_ =Event(battle,"Move",CrownBoardRules.UnitData(actor).VisualId,e);
+            if(actor!=null && e.Kind=="区域伤害" && !string.IsNullOrEmpty(e.AttackId))
+            {
+                string impact=CrownAnimationRules.AttackDefinition(e,CrownBoardRules.UnitData(actor)).ImpactAnimationGroupId;
+                if(!string.IsNullOrEmpty(impact))_=Event(battle,impact,CrownBoardRules.UnitData(actor).VisualId,e);
+            }
             if(actor!=null && CrownProjectileSystem.IsAttack(e))
             {
                 var attack=CrownAnimationRules.AttackDefinition(e,CrownBoardRules.UnitData(actor));
@@ -91,7 +96,7 @@ namespace HighLevelWar
                 if(!string.IsNullOrEmpty(attack.ImpactAnimationGroupId))
                     _=Event(battle,attack.ImpactAnimationGroupId,CrownBoardRules.UnitData(actor).VisualId,e);
             }
-            if(target!=null && (e.Kind=="死亡" || (e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射") && (e.HpLoss+e.ShieldLoss+e.TemporaryShieldLoss>0 || CrownPresentation.PoseAttack(battle,e))))
+            if(target!=null && (e.Kind=="死亡" || (e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射" || e.Kind=="区域伤害") && (e.HpLoss+e.ShieldLoss+e.TemporaryShieldLoss>0 || CrownPresentation.PoseAttack(battle,e))))
             {
                 var stats=CrownBoardRules.UnitData(target);
                 _=Event(battle,"Hit",stats.VisualId,e,stats.Hp);
@@ -216,3 +221,4 @@ namespace HighLevelWar
             =>new CrownAttackProfile(stats,e.AttackId).Definition;
     }
 }
+

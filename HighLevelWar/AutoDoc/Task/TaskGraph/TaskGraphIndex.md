@@ -76,7 +76,7 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownSkillDelayedArea.md | CrownSkillDelayedArea | CrownSkillRules.Execute，延迟区域正式效果。 |
 | CrownAnimationActionPresentation.md | CrownAnimationActionPresentation | CrownAnimationData.PresentationTaskKey，普通攻击与显式配置的技能动作；同资产PresentationTaskParameters注入。 |
 | CrownAnimationHitPresentation.md | CrownAnimationHitPresentation | CrownAnimationData.PresentationTaskKey，轻重受击及致死共用重受击；同资产参数注入。 |
-| CrownChannelAnimation.md | CrownChannelAnimation | CSV配置：CrownSkillCsvData.csv / Id=will-build / ChannelTask；持续施法期间由单位独立持有的双姿态图。 |
+| CrownChannelAnimation.md | CrownChannelAnimation | CSV配置：CrownSkillCsvData.csv / Id=will-build、northern-prayer / ChannelTask；单位独立持有持续施法图，单帧保持、多帧轮换。 |
 | CrownPassiveMovementModel.md | CrownPassiveMovementModel | CSV配置：CrownSkillCsvData.csv / Id=will-caravan / PassiveTask；由WILL-CARAVAN升级授予的自身移动外观监听。 |
 | CrownAnimationOverlayPresentation.md | CrownAnimationOverlayPresentation | 配置引用：Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_ActionSurge.asset至Level5同名资产 / PresentationTaskKey；独立白色光束样式。 |
 | CrownAnimationAimedOverlayPresentation.md | CrownAnimationAimedOverlayPresentation | 冰霜巨龙普通/主动龙息，七字段黑板定向叠层；旧四字段入口保持兼容。 |
@@ -85,3 +85,4 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 
 | CrownSkillTimedAttributes.md | CrownSkillTimedAttributes | CrownSkillCsvData.csv的EffectTask，经统一技能执行入口施加自身限时标准属性来源。 |
 | CrownSkillPrayer.md | CrownSkillPrayer | CrownSkillCsvData / northern-prayer / EffectTask |
+| [CrownSkillHornToss](CrownSkillHornToss.md) | CrownSkillHornCells / CrownSkillHornToss | northern-horn-toss CastCellTask / EffectTask |

@@ -27,6 +27,7 @@ try
     TestGameProjectDiscovery(tempRoot);
     TestDesignPlanSearchAndPresentation();
     TestMarkdownRendering(tempRoot);
+    TestMarkdownPreviewNavigationAndFiles(tempRoot);
     TestVectorSearchInfrastructure(tempRoot);
     TestTaskSelectionVectorOrdering();
     TestCsvColumnSearchOrdering();
@@ -287,7 +288,7 @@ static void TestDesignPlanSearchAndPresentation()
            viewer.Contains("Content=\"Open Plan\"", StringComparison.Ordinal) &&
            viewer.Contains("Content=\"Open Review\"", StringComparison.Ordinal) &&
            viewer.Split("Style=\"{StaticResource AssociatedDocumentButtonStyle}\"", StringSplitOptions.None).Length == 3 &&
-           viewer.IndexOf("AssociatedDocumentsBar", StringComparison.Ordinal) < viewer.IndexOf("x:Name=\"Browser\"", StringComparison.Ordinal),
+           viewer.IndexOf("AssociatedDocumentsBar", StringComparison.Ordinal) < viewer.IndexOf("x:Name=\"BrowserHost\"", StringComparison.Ordinal),
         "The design plan viewer does not place both dark-blue Plan and Review buttons above the Markdown browser.");
     var viewerCode = File.ReadAllText(Path.Combine(FindRepositoryRoot(), "src", "BbxEditor.Wpf", "Views", "DesignPlanViewerControl.xaml.cs"));
     var mainViewModel = File.ReadAllText(Path.Combine(FindRepositoryRoot(), "src", "BbxEditor.Wpf", "ViewModels", "MainViewModel.cs"));
@@ -369,6 +370,73 @@ static void TestMarkdownRendering(string root)
            html.Contains("color-scheme: dark", StringComparison.Ordinal) &&
            html.Contains("background: #292c30", StringComparison.Ordinal),
         "The Markdown viewer did not render advanced Markdown, the linked local image, and the dark document theme into HTML.");
+}
+
+static void TestMarkdownPreviewNavigationAndFiles(string root)
+{
+    var directory = Path.Combine(root, "Preview temp space");
+    Directory.CreateDirectory(directory);
+    var sentinel = Path.Combine(directory, "preserved.txt");
+    File.WriteAllText(sentinel, "Keep other files.");
+    var documentPath = Path.Combine(root, "MarkdownProject", "AutoDoc", "DesignPlan", "2026.08.10", "viewer-test.md");
+    var preview = new MarkdownPreviewDocument(directory);
+    var filePath = preview.FilePath;
+    var contentUri = preview.Update("# Preview\n\nLatest content.\n\n[Section](#preview)", documentPath);
+    Assert(contentUri.IsFile && contentUri.LocalPath == filePath && File.Exists(filePath),
+        "The preview must load its generated HTML by file URL.");
+    Assert(MarkdownPreviewNavigation.Classify(contentUri, contentUri.AbsoluteUri, documentPath).Kind ==
+           MarkdownPreviewNavigationKind.PreviewDocument,
+        "The generated preview page must remain inside the embedded browser.");
+    Assert(MarkdownPreviewNavigation.Classify(contentUri,
+               new UriBuilder(contentUri) { Query = "revision=0" }.Uri.AbsoluteUri, documentPath).Kind ==
+           MarkdownPreviewNavigationKind.Invalid,
+        "An outdated generated-page revision must not replace the latest document preview.");
+
+    var anchorUri = new UriBuilder(contentUri) { Fragment = "preview" }.Uri;
+    var anchor = MarkdownPreviewNavigation.Classify(contentUri, anchorUri.AbsoluteUri, documentPath);
+    Assert(anchor.Kind == MarkdownPreviewNavigationKind.Anchor && anchor.TargetUri == anchorUri,
+        "In-page anchors must preserve the preview URL and navigate within the current page.");
+    var html = File.ReadAllText(filePath);
+    Assert(html.Contains(System.Net.WebUtility.HtmlEncode(anchorUri.AbsoluteUri), StringComparison.Ordinal),
+        "Markdown anchors must use the preview URL rather than the source directory base URL.");
+
+    var encodedLink = MarkdownRenderService.ResolveDocumentLinkUrl(documentPath, "related-plan.md#details");
+    var related = MarkdownPreviewNavigation.Classify(contentUri, encodedLink, documentPath);
+    var relatedUri = new UriBuilder(new Uri(Path.Combine(Path.GetDirectoryName(documentPath)!, "related-plan.md")))
+        { Fragment = "details" }.Uri;
+    Assert(related.Kind == MarkdownPreviewNavigationKind.DocumentLink && related.TargetUri == relatedUri,
+        "Encoded Markdown links must preserve the target document path and fragment for the workspace router.");
+    Assert(MarkdownPreviewNavigation.Classify(contentUri, relatedUri.AbsoluteUri, documentPath).Kind ==
+           MarkdownPreviewNavigationKind.DocumentLink,
+        "Raw local Markdown links must use the workspace document router.");
+    foreach (var external in new[] { "https://example.com/docs#section", "mailto:editor@example.com",
+                 new Uri(Path.Combine(Path.GetDirectoryName(documentPath)!, "reference.pdf")).AbsoluteUri })
+        Assert(MarkdownPreviewNavigation.Classify(contentUri, external, documentPath).Kind == MarkdownPreviewNavigationKind.External,
+            "External URLs and non-Markdown local documents must retain their system-shell routing.");
+    Assert(MarkdownPreviewNavigation.Classify(contentUri, null, documentPath).Kind == MarkdownPreviewNavigationKind.Invalid &&
+           MarkdownPreviewNavigation.Classify(contentUri, "javascript:alert(1)", documentPath).Kind == MarkdownPreviewNavigationKind.Invalid &&
+           MarkdownPreviewNavigation.Classify(contentUri, "file:///C:/bad%00name.md", documentPath).Kind == MarkdownPreviewNavigationKind.Invalid,
+        "Missing and script navigation targets must not launch a shell command or replace the preview.");
+    Assert(MarkdownPreviewNavigation.Classify(contentUri, "https://bbx-design-plan.local.example.com/open?target=test", documentPath).Kind ==
+           MarkdownPreviewNavigationKind.External,
+        "A different host containing the internal-link hostname must not be treated as an internal document route.");
+
+    var latestUri = preview.Update("# Updated\n\nUpdated body.", documentPath);
+    Assert(latestUri.LocalPath == filePath && Directory.GetFiles(directory, "*.html").Length == 1 &&
+           File.ReadAllText(filePath).Contains("Updated body.", StringComparison.Ordinal),
+        "Refreshing a preview must replace one bounded HTML file rather than accumulate historical pages.");
+    preview.Update("# Large preview\n\n" + new string('x', 2 * 1024 * 1024 + 1024), documentPath);
+    Assert(new FileInfo(filePath).Length > 2 * 1024 * 1024,
+        "The file-backed renderer must support documents larger than NavigateToString's 2 MB limit.");
+    preview.Dispose();
+    preview.Dispose();
+    Assert(!File.Exists(filePath) && File.Exists(sentinel) && preview.ContentUri is null,
+        "Disposing a preview must remove only its own HTML file and clear its current navigation URI.");
+    var disposedRejected = false;
+    try { preview.Update("# Closed", documentPath); }
+    catch (ObjectDisposedException) { disposedRejected = true; }
+    Assert(disposedRejected, "An unloaded preview file owner must not be reused after disposal.");
+    Console.WriteLine("PASS preview navigation, anchor preservation, bounded HTML files, large documents, and cleanup");
 }
 
 static void TestTaskMetadataDiscovery(string root)

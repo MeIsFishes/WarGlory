@@ -31,10 +31,11 @@ namespace HighLevelWar
             target=null;landing=default;
             if(caster==null || caster.Hp<=0)return LocApi.GetLocText("CROWN_SKILL_INVALID");
             int side=Side(caster,selected);
-            if(side<0)return LocApi.GetLocText("CROWN_SKILL_OUT_OF_RANGE");
-            target=CrownBoardRules.UnitAt(state,selected);
-            if(target==null || target==caster || target.Hp<=0 || (CrownBoardRules.UnitData(target).Tags&ECrownUnitTag.Building)!=0 ||
-                !CrownBoardRules.UnitVisible(state,caster.Owner,target))return LocApi.GetLocText("CROWN_TOSS_NO_TARGET");
+            if(side<0 || !CrownBoardRules.CellVisible(state,caster.Owner,selected))return LocApi.GetLocText("CROWN_SKILL_OUT_OF_RANGE");
+            var candidate=CrownBoardRules.UnitAt(state,selected);
+            if(candidate==null || candidate==caster || candidate.Hp<=0 || (CrownBoardRules.UnitData(candidate).Tags&ECrownUnitTag.Building)!=0 ||
+                !CrownBoardRules.UnitVisible(state,caster.Owner,candidate))return LocApi.GetLocText("CROWN_TOSS_NO_TARGET");
+            target=candidate;
             landing=Reflect(CrownBoardRules.Footprint(caster),CrownBoardRules.Footprint(target),side);
             var footprint=CrownBoardRules.Footprint(target,landing);var map=CrownBoardRules.Map(state);
             if(!footprint.InBounds(map) || CrownBoardRules.FootprintCost(state,CrownBoardRules.UnitData(target),landing)<0 ||

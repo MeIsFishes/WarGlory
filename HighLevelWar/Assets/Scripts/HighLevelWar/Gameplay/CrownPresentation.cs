@@ -289,10 +289,11 @@ namespace HighLevelWar
             var clip=CrownAnimationRules.Action(component,e,actor);
             return clip.Kind==CrownAnimationKind.Action;
         }
-        public static bool IsFatalImpact(CrownBattleEvent e)=>(e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射") && e.Target>=0 && e.HpAfter<=0 && e.HpLoss>0;
+        public static bool IsFatalImpact(CrownBattleEvent e)=>!e.SuppressHitReaction && (e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射") && e.Target>=0 && e.HpAfter<=0 && e.HpLoss>0;
         private static float ReactionSeconds(CrownBattleComponent component,CrownBattleEvent e)
         {
             float duration=FeedbackSeconds;
+            if(e.SuppressHitReaction)return duration;
             var source=component.VisualUnits.Find(u=>u.Id==e.Actor)??component.State.Units.Find(u=>u.Id==e.Actor);
             if(source!=null && CrownProjectileSystem.IsAttack(e))
             {

@@ -66,3 +66,5 @@
 冰女巫与半猛犸旧 v1 提示词分别误加兜帽和象鼻/象牙/铠甲，与本体不一致。本轮按正式 Pose_01 重绘；女巫披发、毛领和木质水晶杖，半猛犸短吻、白毛与单额角。v1 提取图保留为 ProductionSheets/NorthernTierThree/*-portrait-v1-extracted.png；完整新原图为同目录 *-portrait-v2.png，完整提示词归 General/Prompts/NorthernTierThree/。原始生成 SHA256：WIT 731a426c9658b8b8ef33bcc49f6b50163a423b2f5f0b6d5cb9aaa2cd101b68ee；MAM cfeea3da19349e675591d458a05d6becf224eb0f90fabbcb74677c2617bd4870。
 
 经既有 CleanSpecks 清理后完整正式源保存在 General/Originals/Crown/Art/Units/Portraits/，运行导出236²。正式 manifest 保存源/派生 hash；资源键及GUID保持原值。刷新后两项实际导入验证0失败，均RGBA32、8Mip、不可读；原生运行PNG已逐图检视。其余三头像沿原版。详见 northern-portrait-v2-import-verification.txt；整名册同尺度检视见 northern-roster-art-final-evidence.md，不据此替代功能验收。
+
+落地尘土独立6帧：horn-impact-v1.png为内置imagegen完整3×2源表，通用Extract无损分配237714像素、无SourceEdgeFrames，原始散点候选留Work/NorthernHorn/Unclean。CleanSpecks后标准源与运行图分离，运行432²来自72显示像素×6，无插值放大。正式动画Northern_HornToss_Impact由Editor直接序列化，6帧×0.1秒，EffectSize72/GroundAnchor(.5,.25)，通用源/导出/index/Verify6项0失败。图不是冰霜/魔法替代物；六姿态从压缩、扩张到消散，落地角色本体不烘入。

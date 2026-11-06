@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Action = System.Action;
 using System.Text;
 using BbxCommon;
@@ -846,6 +846,7 @@ namespace HighLevelWar
                 }
                 float alpha=e.Kind=="撤离"?1-t:e.Kind is "召唤" or "召唤完成"?t:1;
                 bool damaging=e.Kind=="疆域伤害" || e.Kind=="区域伤害" || e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射";
+                bool reacting=damaging && !e.SuppressHitReaction;
                 var strikeMotion=Vector2.zero;
                 if(e.HasDisplacement)
                 {
@@ -853,7 +854,7 @@ namespace HighLevelWar
                     var position=Vector2.Lerp(new Vector2(e.DisplacementOrigin.X,-e.DisplacementOrigin.Y),new Vector2(e.Cell.X,-e.Cell.Y),flight);
                     strikeMotion=(position-new Vector2(target.Cell.X,-target.Cell.Y))*48+Vector2.up*(Mathf.Sin(flight*Mathf.PI)*80);
                 }
-                UnitDrawing(animatedTarget).Animate(strikeMotion,alpha,feedback,Mathf.Clamp01((seconds-impact)/CrownPresentation.FeedbackSeconds),damaging && seconds>=impact && seconds<impact+.12f,empowered:e.EmpoweredDamage && damaging && (e.HpLoss+e.ShieldLoss+e.TemporaryShieldLoss)>0);
+                UnitDrawing(animatedTarget).Animate(strikeMotion,alpha,feedback,Mathf.Clamp01((seconds-impact)/CrownPresentation.FeedbackSeconds),reacting && seconds>=impact && seconds<impact+.12f,empowered:e.EmpoweredDamage && damaging && (e.HpLoss+e.ShieldLoss+e.TemporaryShieldLoss)>0);
                 if(target==actor && CrownProjectileSystem.IsAttack(e) && art!=null && e.ChainIndex<=1)
                     ApplyActionPose(UnitDrawing(animatedTarget),actor,e,seconds);
                 if(art!=null)
@@ -861,7 +862,7 @@ namespace HighLevelWar
                     var stats=CrownBoardRules.UnitData(target);var poses=art.Find(stats.VisualId);
                     CrownAnimationData reactionClip=null;float reactionTime=0;
                     bool dying=e.Kind=="死亡" || CrownPresentation.IsFatalImpact(e);
-                    if(e.Kind=="死亡" || damaging && (e.HpLoss>0 || (e.ShieldLoss+e.TemporaryShieldLoss)>0 || CrownPresentation.PoseAttack(component,e)) && seconds>=impact)
+                    if(e.Kind=="死亡" || reacting && (e.HpLoss>0 || (e.ShieldLoss+e.TemporaryShieldLoss)>0 || CrownPresentation.PoseAttack(component,e)) && seconds>=impact)
                     {reactionClip=component.Animations.Event(component,"Hit",stats.VisualId,e,stats.Hp);reactionTime=e.Kind=="死亡"?seconds:seconds-impact;}
                     if(reactionClip!=null)
                     {
@@ -892,7 +893,7 @@ namespace HighLevelWar
                     RunAnimationEvents(effectClip,impactSoundFrame,frame,false,target,actor,e);impactSoundFrame=frame;
                     UnitDrawing(animatedTarget).AnimationEffect(effectSeconds<effectClip.Duration?Sprite(effectClip.Frames[frame].SpriteKey):null,effectClip,effectSeconds,healing:e.Kind=="治疗" || e.Kind=="区域治疗");
                 }
-                if(art!=null && seconds>=impact && string.IsNullOrEmpty(impactGroup) && !CrownPresentation.PoseAttack(component,e) && (damaging || e.Kind=="散射落空" || e.Kind=="指挥能力"))
+                if(art!=null && !e.SuppressHitReaction && seconds>=impact && string.IsNullOrEmpty(impactGroup) && !CrownPresentation.PoseAttack(component,e) && (damaging || e.Kind=="散射落空" || e.Kind=="指挥能力"))
                 {
                     var direction=actor==null?Vector2.right:MapPoint(e.Cell,map)-UnitPoint(actor,map);
                     var selectedAction=actor!=null && damaging?CrownAnimationRules.Action(component,e,actor).ActionSettings:null;
@@ -1505,13 +1506,13 @@ namespace HighLevelWar
             }
             pending=action;Refresh();ShowConfirmation(text,destination.X<CrownBoardRules.Map(s).Width*.5f?450:-450);
         }
-        private void ShowConfirmation(string text,float horizontal)
+        private void ShowConfirmation(string text,float horizontal,bool forceHorizontal=false)
         {
             m_View.Confirm.interactable=true;
             float bodyHeight=Mathf.Clamp(m_View.Preview.GetPreferredValues(text,750,Mathf.Infinity).y+16,110,610);
             float height=bodyHeight+180;
             m_View.ConfirmationCard.sizeDelta=new Vector2(860,height);
-            m_View.ConfirmationCard.anchoredPosition=new Vector2(height<400?0:horizontal,0);
+            m_View.ConfirmationCard.anchoredPosition=new Vector2(height<400 && !forceHorizontal?0:horizontal,0);
             m_View.Preview.rectTransform.sizeDelta=new Vector2(750,bodyHeight);
             ((RectTransform)m_View.Confirm.transform).anchoredPosition=new Vector2(170,-height*.5f+60);
             ((RectTransform)m_View.Cancel.transform).anchoredPosition=new Vector2(-170,-height*.5f+60);
@@ -1522,7 +1523,7 @@ namespace HighLevelWar
         {
             if(!pending.HasValue)return;
             var action=pending.Value;
-            if(action.Kind!=CrownActionKind.Attack && action.Kind!=CrownActionKind.Scatter && action.Kind!=CrownActionKind.Heal && !IsChainPending)return;
+            if(action.Kind!=CrownActionKind.Attack && action.Kind!=CrownActionKind.Scatter && action.Kind!=CrownActionKind.Heal && !IsChainPending && !IsTossPending)return;
             var state=component.State;var map=CrownBoardRules.Map(state);
             var unit=state.Units.Find(x=>x.Id==action.Unit);if(unit==null)return;
             Canvas.ForceUpdateCanvases();
@@ -1530,7 +1531,18 @@ namespace HighLevelWar
             var max=new Vector2(float.NegativeInfinity,float.NegativeInfinity);
             IncludeConfirmationCell(unit.Cell,ref min,ref max);
             IncludeConfirmationCell(action.Destination,ref min,ref max);
-            if(IsChainPending)
+            if(IsTossPending)
+            {
+                var casterFootprint=CrownBoardRules.Footprint(unit);
+                for(int i=0;i<casterFootprint.Width*casterFootprint.Height;i++)IncludeConfirmationCell(casterFootprint.CellAt(i),ref min,ref max);
+                CrownSkillTossRules.Problem(state,unit,action.Destination,out var target,out var landing);
+                if(target!=null)
+                {
+                    var from=CrownBoardRules.Footprint(target);var to=CrownBoardRules.Footprint(target,landing);
+                    for(int i=0;i<from.Width*from.Height;i++){IncludeConfirmationCell(from.CellAt(i),ref min,ref max);IncludeConfirmationCell(to.CellAt(i),ref min,ref max);}
+                }
+            }
+            else if(IsChainPending)
             {
                 var skill=DataApi.GetData<CrownSkillCsvData>(action.SkillId);
                 var target=state.Units.Find(x=>x.Id==action.Target);
@@ -1573,6 +1585,7 @@ namespace HighLevelWar
         }
         public void Cancel()
         {
+            if(IsTossSelection)selectedSkill=null;
             tossSide=-1;
             m_AreaConfirmationStamp=null;
             chainConfirmationStamp=null;
@@ -1594,6 +1607,7 @@ namespace HighLevelWar
             bool ending=pending.Value.Kind==CrownActionKind.EndTurn;
             TraceInput("confirm-"+pending.Value.Kind,destination);component.Commands.Enqueue(pending.Value);pending=null;chainConfirmationStamp=null;m_View.ConfirmPanel.SetActive(false);
             if(chain || area || toss){selectedSkill=null;hovered=null;tossSide=-1;}
+            if(toss){ClearSelection();Refresh();}
             if(ending){ClearSelection();Refresh();}
             CrownAudio.Play("Confirm");
         }
@@ -1818,7 +1832,7 @@ namespace HighLevelWar
                 UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor((RectTransform)m_View.UnitTagHover.transform);
             }
             m_View.Details.gameObject.SetActive(false);
-            m_View.UnitPanel.SetActive(show);
+            m_View.UnitPanel.SetActive(show && !IsTossSelection && !IsTossPending);
             if(show)
             {
                 var d=CrownBoardRules.UnitData(selectedUnit);m_View.Portrait.sprite=Sprite(CrownUnitPortrait.HeadKey(d));

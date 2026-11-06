@@ -113,8 +113,10 @@
 | TaskOnceCrownCommitOperation.md | HighLevelWar.TaskOnceCrownCommitOperation | TaskOnceBase | 战线规划 | 复核并原子提交军事提案和独立规划随机记忆。 |
 | TaskOnceCrownAnimationMotion.md | HighLevelWar.TaskOnceCrownAnimationMotion | TaskOnceBase | 角色程序表现 | 同步提交方向、距离、时钟、缓动与结束行为可配置的视觉位移。 |
 | TaskOnceCrownAnimationEcho.md | HighLevelWar.TaskOnceCrownAnimationEcho | TaskOnceBase | 角色程序表现 | 同步提交独立比例、透明度、延迟、时长和缓动的虚影。 |
-| TaskNodeCrownChannelAnimation.md | HighLevelWar.TaskNodeCrownChannelAnimation | TaskBase | 持续施法表现 | 按配置间隔轮换双姿态，保持循环相位，无音效或特效。 |
+| TaskNodeCrownChannelAnimation.md | HighLevelWar.TaskNodeCrownChannelAnimation | TaskBase | 持续施法表现 | 单帧保持、多帧按配置间隔轮换，保持循环相位，无音效或特效。 |
 | TaskCrownMovementModel.md | HighLevelWar.TaskCrownMovementModel | TaskBase | 移动外观表现 | 监听自身移动起止，启用配置移动模型，结束或卸载撤回输出。 |
 | TaskOnceCrownAnimationOverlay.md | HighLevelWar.TaskOnceCrownAnimationOverlay | TaskOnceBase | 独立特效表现 | 同步提交独立特效动画、延迟、速度与透明度。 |
 | TaskOnceCrownSkillTimedAttributes.md | HighLevelWar.TaskOnceCrownSkillTimedAttributes | TaskOnceBase | 主动限时属性 | 为自身登记标准属性来源并按所属回合配对到期。 |
 | TaskOnceCrownPrayer.md | HighLevelWar.TaskOnceCrownPrayer | TaskOnceBase | 持续治疗 | 同步登记友方单体祷告，跨回合由单位Channel维护。 |
+| [TaskOnceCrownSkillHornCells](TaskOnceCrownSkillHornCells.md) | HighLevelWar.TaskOnceCrownSkillHornCells | TaskOnceBase | 技能查询 | 只读抓取区与完整轴对称落点。 |
+| [TaskOnceCrownSkillHornToss](TaskOnceCrownSkillHornToss.md) | HighLevelWar.TaskOnceCrownSkillHornToss | TaskOnceBase | 技能效果 | 重验后提交强制位移与一次冲击。 |

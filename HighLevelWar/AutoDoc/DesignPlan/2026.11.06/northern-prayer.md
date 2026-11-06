@@ -1,6 +1,8 @@
-title: 正教牧师祷告
-state: In Progress
+﻿title: 正教牧师祷告
+state: Completed
 priority: P1
+plan: AutoDoc/DesignPlan/Plan/northern-prayer-plan.md
+review: AutoDoc/DesignPlan/Review/northern-prayer-review.md
 
 ## 1. 需求简述
 
@@ -65,4 +67,5 @@ priority: P1
 | FUNC-03 | 牧师被位移或目标死亡转敌 | 触发对应变化 | 中止并按规则退款 | 不继续治疗不合法对象 |
 | FUNC-04 | 牧师单纯受伤且仍存活 | 完成吟唱 | 不因受伤取消 | 吟唱期间不恢复SP，完成当次也不额外恢复 |
 | FUNC-05 | 牧师死亡 | 推进结算 | 无治疗且无可用退款载体 | 不为死者产生可使用SP |
+
 

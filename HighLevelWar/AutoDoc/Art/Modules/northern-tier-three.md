@@ -18,3 +18,5 @@
 
 来源和未选用版本见`ArtSources/Animations/ProductionSheets/NorthernTierThree/source-index.md`。像素处理复用CrownSpriteSheetComponents/CleanSpecks与正式动画精度工具，不使用角色专用参数生成脚本。
 
+
+巨角抛物使用本体HornToss单独抬角姿态，目标保留自身比例和朝向，弧线与尘土由独立事件表现。落地Northern_HornToss_Impact为6张中性灰褐尘土/碎石，72显示尺寸、运行432²，帧间0.1秒，GroundAnchor(.5,.25)；不以冰霜或魔法光效替代物理落地。完整源表与提示词保留，原图和运行派生分离。确认阶段使用既有右侧卡片，单位详情临时让出完整抓取/目标/落点；技能栏继续可见。

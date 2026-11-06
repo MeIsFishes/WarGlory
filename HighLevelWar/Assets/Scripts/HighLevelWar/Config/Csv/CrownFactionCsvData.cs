@@ -58,7 +58,7 @@ namespace HighLevelWar
             TributeGoldPercent=ParseIntFromKey(nameof(TributeGoldPercent),0);
             OutsideTributePercent=ParseIntFromKey(nameof(OutsideTributePercent),150);
             TerritoryEndTurnLifeLoss=ParseIntFromKey(nameof(TerritoryEndTurnLifeLoss),0);
-            TerritoryDamageNameKey=GetStringFromKey(nameof(TerritoryDamageNameKey));
+            TerritoryDamageNameKey=GetStringFromKey(nameof(TerritoryDamageNameKey),string.Empty);
             if(TerritoryEndTurnLifeLoss<0 || TerritoryEndTurnLifeLoss>0 && string.IsNullOrWhiteSpace(TerritoryDamageNameKey))
                 throw new ArgumentException("Invalid territory life loss: "+Id);
             if(TributeFoodPercent<0 || TributeGoldPercent<0 || OutsideTributePercent<100)throw new ArgumentException("Invalid tribute economy: "+Id);

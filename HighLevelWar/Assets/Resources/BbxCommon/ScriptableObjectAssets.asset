@@ -810,6 +810,7 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_MeleeAttack_B.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_PrimaryAttack_Release.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_HornToss_Impact.asset
     - Key: GameEngineDefault
       Value:
         m_Items:

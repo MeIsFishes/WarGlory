@@ -1,6 +1,8 @@
 ﻿title: 半猛犸巨角抛物
-state: In Progress
+state: Completed
 priority: P1
+plan: AutoDoc/DesignPlan/Plan/northern-horn-toss-plan.md
+review: AutoDoc/DesignPlan/Review/northern-horn-toss-review.md
 
 ## 1. 需求简述
 
@@ -12,9 +14,15 @@ priority: P1
 
 ## 3. 玩法原型图
 
-![半猛犸巨角抛物玩法原型](../media/2026.11.06/northern-horn-toss/gameplay-prototype.png)
+```text
+上方抓取区： [目标A][目标B]
+半猛犸占地： [ 本体 ][ 本体 ]
+水平中轴线： ───────────
+半猛犸占地： [ 本体 ][ 本体 ]
+下方落点区： [ A落点][ B落点]
+```
 
-图：方向选择 · 朝上、轴对称落点、确认前看完整占地。为玩法示意，非游戏现状截图。
+图：上方抓取沿水平中轴线镜像，X保持不变；左右抓取沿竖直中轴线镜像，Y保持不变。图示为玩法示意，非运行截图；旧中心对称原型不再作为当前口径。
 
 ## 4. 玩法详细设计
 
@@ -64,6 +72,8 @@ priority: P1
 | FUNC-03 | 落点被占或越界 | 尝试确认 | 不可施放且无消耗 | 不先伤害后失败 |
 | FUNC-04 | 友军或飞行单位在抓取区 | 选择并抛投 | 允许并适用对应落地规则 | 友军仍承受12～20 |
 | FUNC-05 | 跨方向且路径有障碍 | 预览并确认合法落点 | 可越过路径障碍 | 不撞伤沿途单位，不重叠半猛犸 |
+
+
 
 
 

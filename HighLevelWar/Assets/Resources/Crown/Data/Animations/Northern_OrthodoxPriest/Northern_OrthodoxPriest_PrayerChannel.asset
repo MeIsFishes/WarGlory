@@ -15,21 +15,10 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_OrthodoxPriest_PrayerChannel
-  Script: "\u6301\u7EED\u7977\u544A\uFF1A\u5B8C\u6574\u4EBA\u7269\u53CC\u59FF\u6001\u6309\u516C\u5171\u6301\u7EED\u65BD\u6CD5\u65F6\u949F\u6BCF1.5\u79D2\u8F6E\u6362\uFF1B\u4EBA\u7269\u5185\u4E0D\u70D8\u7119\u6CBB\u7597\u6548\u679C\uFF1B\u5B8C\u6210\u65F6\u5728\u76EE\u6807\u72EC\u7ACB\u64AD\u653E\u6CBB\u7597\u6548\u679C\u3002"
+  Script: "\u7977\u544A\u4FDD\u6301\u5355\u5F20\u5B8C\u6574\u4EBA\u7269\u59FF\u6001\uFF1B\u6301\u7EED\u5230Channel\u5B8C\u6210\u6216\u4E2D\u65AD\u3002\u76EE\u6807\u6CBB\u7597\u6548\u679C\u72EC\u7ACB\u663E\u793A\uFF0C\u539F\u65BD\u5DE5\u4ECD\u4F7F\u7528\u53CC\u5E27\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_OPR_Channel_A
-      Offset: {x: 0, y: 0}
-      GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 1.5
-      SourceUv:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1
-        height: 1
-    - SpriteKey: Crown_NOR_OPR_Channel_B
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1

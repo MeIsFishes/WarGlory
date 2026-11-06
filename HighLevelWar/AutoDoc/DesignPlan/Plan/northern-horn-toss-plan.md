@@ -1,5 +1,7 @@
 ﻿# 半猛犸巨角抛物实施 Plan
 
+> 最终状态：本篇主干ART/FUNC与必要共享回归已实际通过，正式Review为AutoDoc/DesignPlan/Review/northern-horn-toss-review.md。原失败、修正次数及阶段记录保留，以正式Review终态为准；Git按用户整体提交授权收尾。
+
 ## 1. 需求明确
 
 1. 用户已明确授权将In Design纳入实施；2026-11-06切换In Progress。用户现已明确“非中心对称，轴对称”，两格仍为抓取区、单目标；上下保留X、左右保留Y，沿半猛犸对应中轴线镜像完整占地且保持朝向。20SP，占一次攻击，不附加长矛攻击；允许友敌、飞行、多格，禁止自身与建筑。
@@ -12,7 +14,7 @@
 
 | 数据 | 改动与唯一来源 |
 | --- | --- |
-| CrownSkillCsvData / CrownAttackCsvData行 | northern-horn-toss，Other类型，20SP/UsesAttackAction，IconKey=Crown_Skill_NorthernHornToss；Other的AttackId/TargetTask/PreviewTargetTask保持空，EffectBlackboard提供ImpactAttackId=Northern_HalfMammoth_HornImpact；该载荷SkillOnly、物理12～20，禁止作为普通攻击候选 |
+| CrownSkillCsvData / CrownAttackCsvData行 | northern-horn-toss，Other类型，20SP/UsesAttackAction，IconKey=Crown_Skill_NorthernHornToss；Other的AttackId/TargetTask/PreviewTargetTask保持空，EffectBlackboard提供TossImpactAttackId=Northern_HalfMammoth_HornImpact；该载荷SkillOnly、物理12～20，禁止作为普通攻击候选 |
 | TaskContextCrownSkill | 方向及落点由所选Cell与完整Footprint即时推导，查询、预览、确认分别重算；池回收清除，不在UI存第二份权威结果 |
 | CrownBattleEvent | 增加通用位移起止格及是否抛物标记，既有事件复制/清理路径同步；默认无位移，旧事件表现不变 |
 | Loc双语表 / 模型行 | 四向、无可抓目标、无落点原因；Northern_HalfMammoth_HornToss映射正式技能动作组 |
@@ -23,7 +25,7 @@
 
 | 入口 | 确定实现 |
 | --- | --- |
-| CrownSkillRules及技能Task | 保留Other现有不运行目标Task契约：专用CastCell节点共用四向邻接查询，并按所选交叉格执行纯只读目标/落点校验，通过Problem与HintCells返回；UI调用同一只读规则取得完整目标和落点。Effect节点用EffectBlackboard冲击ID重新校验后提交。新增最小节点前交task_checker。AiAction对非Instant Other新增通用CastCells候选格枚举，每格调用Error，合法才执行，去掉无条件跳过，不特判技能ID；原Other/Instant技能回归 |
+| CrownSkillRules及技能Task | 保留Other现有不运行目标Task契约：专用CastCell节点共用四向邻接查询，并按所选交叉格执行纯只读目标/落点校验，通过Problem与HintCells返回；UI调用同一只读规则取得完整目标和落点。Effect节点用EffectBlackboard的TossImpactAttackId重新校验后提交。新增两最小节点已由task_checker确认现有节点不足，主代理核对并采用Cell语义。AiAction当前已有通用CastCells候选格枚举，每格调用Error，合法才执行，直接复用，不特判技能ID；原Other/Instant技能回归 |
 | CrownBoardRules.Footprint / FootprintCost / Occupant | 完整矩形抓取与落点校验，包含地图、地形、建筑、其他单位及施法者；仅忽略目标原位置，保留朝向。项目Y向下、锚点为左下，左右镜像锚点为(2*cx+cw-tx-tw, ty)，上下为(tx, 2*cy-ch-ty+th)，验收文档Y向上坐标先转换至图内 |
 | CrownCombatRules | 增加通用技能冲击入口，以CrownAttackData.Acquire/Process结算既有物理载荷、护甲/盾/骰子/死亡事件；不走普通攻击射程、阵营过滤或反击，不复制伤害公式。只有确认所有条件后，先提交位置并Notify(Position)，再冲击伤害及CollectDead |
 | CrownUnitChanges / CrownChannelRules | 使用现有Position通知立即重验祷告及施工，保留对应退款；不直接改Owner或跳过资源/位置通知 |
@@ -59,12 +61,12 @@
 
 ## 6. 实现顺序与Todo
 
-1. [ ] 扩展位移事件/Context生命周期，兼容旧事件与对象池。
-2. [ ] 配置技能、SkillOnly冲击载荷、双语文本及Task图；独立Task复用检查与正式转换。
-3. [ ] 实现完整占地镜像/原子确认、通用冲击、Notify及现有AI接入。
-4. [ ] 修改既有Controller两阶段方向/目标选择与全占地确认提示。
-5. [ ] 接入巨角正式动作、目标弧线、新增图标及六帧物理落地效果；主代理完整编排和多帧检查，覆盖暂停/跳过/目标死亡/战局卸载/回池，结束位置及朝向一致。
-6. [ ] 编译与独立代码审查；主代理正式StageGroup合并验收，更新技能CSV约束、Task节点/Context/图集及半猛犸正式单位文档、Program/Design/Art现状，删除临时验收脚本及专用附属文件。
+1. [x] 扩展位移事件/Context生命周期，兼容旧事件与对象池。
+2. [x] 配置技能、SkillOnly冲击载荷、双语文本及Task图；独立Task复用检查与正式转换。
+3. [x] 实现完整占地镜像/原子确认、通用冲击、Notify及现有AI接入。
+4. [x] 修改既有Controller两阶段方向/目标选择与全占地确认提示。
+5. [x] 接入巨角正式动作、目标弧线、新增图标及六帧物理落地效果；主代理完整编排和多帧检查，覆盖暂停/跳过/目标死亡/战局卸载/回池，结束位置及朝向一致。
+6. [x] 编译与独立代码审查；主代理正式StageGroup合并验收，更新技能CSV约束、Task节点/Context/图集及半猛犸正式单位文档、Program/Design/Art现状，删除临时验收脚本及专用附属文件。
 
 ## 7. 分类验收覆盖
 
@@ -84,4 +86,10 @@
 | FUNC-04、05 | HORN-RELATIONS | 四方向友敌/飞行/多格，跨障碍，无路径单位伤害，友军受同一冲击；祷告位移即时取消退款，正常移动/攻击回归 |
 
 正式入口GameStageEntryLauncher→CrownMenuStageEntry→CrownBattleStageGroup；与其他已通过a～d篇共享会话及日志，每篇保留原编号。无长期测试模块，正式Review独立记录两类结论与框架变更。
+
+
+
+首次正式验收加载失败：HornImpact非治疗MinRange错误填0，被标准Validate拒绝未注册；修正1改1，代码round2后从正式入口重验。冲击入口不依据该射程筛选，玩法轴对称范围仍只由抓取规则决定，不改通用CSV约束。
+
+验收修正趟次2：retry1录像中原单位详情挡住左侧完整落点/落地，本趟复用既有UnitPanel，抛投选择或待确认时暂隐藏（技能栏是Viewport独立子树，保留）；确认卡强制沿原horizontal450右侧编排，其他调用默认仍原布局；确认后清除选择以让完整飞行/落地可见；取消回正常详情。仅两个Controller差异，基线NorthernHornRetry2Baseline，code round3后复验，不新建静态UI或另一取景机制，不改规则数值，不追加第三趟。
 

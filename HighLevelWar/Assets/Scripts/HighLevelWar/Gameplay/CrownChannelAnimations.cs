@@ -27,8 +27,8 @@ namespace HighLevelWar
         protected override void OnEnter()
         {
             var c=(TaskContextCrownChannelAnimation)TaskContext;
-            if(c.Unit?.Channel==null || c.Animation==null || c.Animation.FrameCount!=2 ||
-                !CrownUnitPoses.PositiveFinite(FrameInterval))throw new InvalidOperationException("Channel Task requires its owner, two prepared poses and a positive interval");
+            if(c.Unit?.Channel==null || c.Animation==null || c.Animation.FrameCount<1 ||
+                !CrownUnitPoses.PositiveFinite(FrameInterval))throw new InvalidOperationException("Channel Task requires its owner, at least one prepared pose and a positive interval");
             phase=0;c.Frame=0;
         }
         protected override ETaskRunState OnUpdate(float deltaTime)
@@ -36,10 +36,10 @@ namespace HighLevelWar
             var c=(TaskContextCrownChannelAnimation)TaskContext;
             if(c.Unit?.Channel==null || c.Unit.Hp<=0)return ETaskRunState.Succeeded;
             if(!CrownProjectileStyle.Finite(deltaTime))throw new InvalidOperationException("Invalid channel Task time step");
-            double period=2d*FrameInterval;
+            double period=(double)c.Animation.FrameCount*FrameInterval;
             phase=(phase+Math.Max(0,deltaTime))%period;
             // Float frame deltas can sum infinitesimally below an exact boundary.
-            c.Frame=(int)Math.Floor((phase+FrameInterval*1e-6)/FrameInterval)%2;
+            c.Frame=(int)Math.Floor((phase+FrameInterval*1e-6)/FrameInterval)%c.Animation.FrameCount;
             return ETaskRunState.Running;
         }
         protected override void OnExit(){((TaskContextCrownChannelAnimation)TaskContext).Frame=-1;}
@@ -73,9 +73,9 @@ namespace HighLevelWar
             skillId=skill.Id;definitionId=channel.DefinitionId;targetId=channel.TargetUnitId;readyTurn=channel.ReadyOwnTurn;origin=channel.OriginCell;
             visual=CrownBoardRules.UnitData(owner).VisualId;
             Clip=CrownAnimationRules.Select(skill.ChannelAnimationGroup,visual);
-            if(Clip.Kind!=CrownAnimationKind.SkillAction || Clip.Frames.Length!=2 || Clip.Events.Length!=0 ||
+            if(Clip.Kind!=CrownAnimationKind.SkillAction || Clip.Frames.Length<1 || Clip.Events.Length!=0 ||
                 !string.IsNullOrEmpty(Clip.PresentationTaskKey) || !string.IsNullOrEmpty(Clip.ActionSettings.ProjectileKey))
-                throw new InvalidOperationException("Channel Task requires exactly two silent, effect-free authored poses: "+Clip.Id);
+                throw new InvalidOperationException("Channel Task requires at least one silent, effect-free authored pose: "+Clip.Id);
             resources=new FrameAnimationResourceScope();context=TaskApi.CreateContext<TaskContextCrownChannelAnimation>();context.Unit=owner;
         }
         public void Tick(CrownUnitState owner,float seconds)
@@ -85,7 +85,7 @@ namespace HighLevelWar
             {
                 var prepared=resources.Get(Clip);
                 if(prepared==null)return;
-                if(prepared.FrameCount!=2 || prepared.Sequence.Events.Length!=0)throw new InvalidOperationException("Prepared channel poses must remain silent and two-frame");
+                if(prepared.FrameCount<1 || prepared.Sequence.Events.Length!=0)throw new InvalidOperationException("Prepared channel poses must remain silent and non-empty");
                 context.Animation=prepared;
                 var skill=DataApi.GetData<CrownSkillCsvData>(skillId);
                 task=TaskApi.CreateScopedTask(skill.ChannelTask,context);

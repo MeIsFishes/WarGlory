@@ -144,10 +144,10 @@ namespace HighLevelWar
                 CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamagePreparing,attacker,target:target,attackId:damage.AttackId,damage:damage);
                 decimal preparationScale=baseAmount>0?damage.Amount/baseAmount:1;
                 damage.Amount=CrownCombatRules.CounterAmount(damage.Amount,Profile.Unit,context.Counter);
-                LastRoll=(int)Math.Min(int.MaxValue,Math.Max(0,decimal.Floor(damage.Amount)));
-                var loss=CrownTemporaryShieldRules.Absorb(target,LastRoll);
+                var loss=CrownCombatRules.ApplyDamage(damage);
+                LastRoll=loss.DamageRoll;
                 var hit=new CrownBattleEvent{Kind=kind,Actor=attacker.Id,Target=target.Id,Cell=cell,HpLoss=loss.HpLoss,ShieldLoss=loss.ShieldLoss,HpAfter=loss.HpAfter,ShieldAfter=loss.ShieldAfter,
-                    TemporaryShieldLoss=loss.TemporaryShieldLoss,TemporaryShieldAfter=loss.TemporaryShieldAfter,EmpoweredDamage=damage.Empowered,
+                    TemporaryShieldLoss=loss.TemporaryShieldLoss,TemporaryShieldAfter=loss.TemporaryShieldAfter,EmpoweredDamage=damage.Empowered,SuppressHitReaction=loss.SuppressHitReaction,
                     AttackId=Profile.Definition.Id,RollMode=rollInfo.Mode,AdvantageLayers=rollInfo.Advantage,DisadvantageLayers=rollInfo.Disadvantage,
                     HasDamageRoll=true,DamageRoll=LastRoll,DamageMinimum=(int)Math.Min(int.MaxValue,decimal.Floor(CrownCombatRules.CounterAmount(PostMitigation(Minimum,context.DamageScale)*preparationScale,Profile.Unit,context.Counter))),
                     DamageMaximum=(int)Math.Min(int.MaxValue,decimal.Floor(CrownCombatRules.CounterAmount(PostMitigation(Maximum,context.DamageScale)*preparationScale,Profile.Unit,context.Counter))),

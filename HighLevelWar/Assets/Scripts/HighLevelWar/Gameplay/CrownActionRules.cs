@@ -334,6 +334,8 @@ namespace HighLevelWar
             {
                 CrownBuffRules.Dispatch(s,CrownCombatEventKind.OwnTurnEnded,player:s.CurrentPlayer);
                 CrownTerritoryRules.ResolveEndTurnHazards(s);
+                RefreshVillagePresence(s);
+                CheckVictory(s);if(s.Winner!=-2)return;
             }
             foreach(var u in s.Units)if(u.Owner==s.CurrentPlayer)u.TemporaryMove=0;
             int next=CrownSetupRules.NextPlayer(s,s.CurrentPlayer);

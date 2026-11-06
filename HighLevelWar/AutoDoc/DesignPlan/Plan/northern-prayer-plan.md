@@ -1,4 +1,6 @@
-# 正教牧师祷告实施 Plan
+﻿# 正教牧师祷告实施 Plan
+
+> 最终状态：本篇主干ART/FUNC与必要共享回归已实际通过，正式Review为AutoDoc/DesignPlan/Review/northern-prayer-review.md。原失败、修正次数及阶段记录保留，以正式Review终态为准；Git按用户整体提交授权收尾。
 
 ## 1. 需求明确
 
@@ -55,22 +57,22 @@ CrownBoardView/CrownCellHintView不变，无新增静态控件、Prefab或UiScen
 
 | 资产组 | 候选实际路径 | 判断与处理 |
 | --- | --- | --- |
-| 牧师身份与姿态 | DesignPlan/media/2026.11.06/northern-unit-roster/orthodox-priest-idle-v1.png | 仅原画、缺正式帧；随名册制作双吟唱姿态，深蓝袍、高冠、十字架法器、紧凑比例 |
+| 牧师身份与姿态 | DesignPlan/media/2026.11.06/northern-unit-roster/orthodox-priest-idle-v1.png | 仅原画、缺正式帧；复用单张完整吟唱姿态（用户最新要求），深蓝袍、高冠、十字架法器、紧凑比例 |
 | 治疗特效 | 正式Shared_Effects_HealingImpact动画；当前无语义相符的祷告图标 | 治疗Impact沿实际现有资源复用，检查十二帧流动及目标Impact，不烘入人物；图标新增Crown_Skill_NorthernPrayer（源图ArtSources/General/Originals/Crown/Art/Skills/，运行Resources同镜像） |
 | 范围/单体目标/连线 | 现有技能范围和Board绘制 | 复用既有颜色与线段入口，明确一条施法者到目标，不误示群疗；自身目标用单体标识 |
 
 ### 5.2 新增人物资产
 
-两张完整透明吟唱姿态，和牧师待机同角色/画布/服饰/武器/透视；源图ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_OrthodoxPriest/，正式运行同Resources镜像。PrayerChannel正式SkillAction双帧无事件/投射物/运动Task，CrownChannelAnimation沿其已有FrameInterval=1.5秒轮换，移动0.6秒不套到吟唱。由官方Editor直接序列化正式.asset，导出器生成运行帧，所有姿态及镜像同尺度检视。
+单张完整透明吟唱姿态，和牧师待机同角色/画布/服饰/武器/透视；源图ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_OrthodoxPriest/，正式运行同Resources镜像。PrayerChannel正式SkillAction单帧，无事件/投射物/运动Task；CrownChannelAnimation支持任意非空帧序列，祷告保持Frame=0，原施工双帧节奏不变。由官方Editor直接序列化正式.asset，导出器生成运行帧，所有姿态及镜像同尺度检视。
 
 ## 6. 实现顺序与Todo
 
-1. [ ] 扩展Channel状态与单位SP恢复阻塞字段及Copy/旧施工兼容。
-2. [ ] 配置祷告技能/载荷/双语文本及Task图方案，经Task checker后创建最小节点与正式转换产物。
-3. [ ] 接入Begin/Validate/Cancel/回合完成与实际变化通知，复用治疗结算、消费和原AI技能入口。
-4. [ ] 既有Controller只读显示祷告目标/范围/连线/退款提示。
-5. [ ] 制作双吟唱姿态并官方序列化动画/模型映射，复用治疗Impact/图标；正式导出及检视。
-6. [ ] 编译、代码审查、主代理正式StageGroup合并验收，更新Task/单位及Program/Design/Art现状文档，删除一次性验收脚本。
+1. [x] 扩展Channel状态与单位SP恢复阻塞字段及Copy/旧施工兼容。
+2. [x] 配置祷告技能/载荷/双语文本及Task图方案，经Task checker后创建最小节点与正式转换产物。
+3. [x] 接入Begin/Validate/Cancel/回合完成与实际变化通知，复用治疗结算、消费和原AI技能入口。
+4. [x] 既有Controller只读显示祷告目标/范围/连线/退款提示。
+5. [x] 复用单张吟唱姿态并官方序列化动画/模型映射，复用治疗Impact/图标；正式导出及检视。
+6. [x] 编译、代码审查、主代理正式StageGroup合并验收，更新Task/单位及Program/Design/Art现状文档，删除一次性验收脚本。
 
 ## 7. 分类验收覆盖
 
@@ -78,7 +80,7 @@ CrownBoardView/CrownCellHintView不变，无新增静态控件、Prefab或UiScen
 
 | 原编号 | 主干case | 资产/编排与通过条件 |
 | --- | --- | --- |
-| ART-01 | PRAYER-ART | 牧师双吟唱帧、PrayerChannel正式映射、单体连线/范围/头像提示、成功治疗Impact及中断文本；统一尺度及镜像检查完整身份与握持，完整目标标记非群疗，特效多帧独立流动 |
+| ART-01 | PRAYER-ART | 牧师单张吟唱帧、PrayerChannel正式映射、单体连线/范围/头像提示、成功治疗Impact及中断文本；统一尺度及镜像检查完整身份与握持，完整目标标记非群疗，特效多帧独立流动 |
 
 ### 7.2 程序功能
 
@@ -95,3 +97,12 @@ CrownBoardView/CrownCellHintView不变，无新增静态控件、Prefab或UiScen
 验收修正趟次1（共享施工回归）：两个动画并发等待同一未加载Sprite时，既有UniTask.Preserve只缓存完成结果而不支持挂多个未完成continuation。ResourceManager.FrameAnimation以既有UniTaskCompletionSource扇出同一加载结果，公开ResourceApi/租约/格式不改，保留失败与取消、代次和临时持有。既有FrameAnimationVerification新增确定未完成状态的双消费者回归；round2一次复审后重验Prayer+Will施工和资源回归。基线两源码另存NorthernTierThree-SourceBaseline。祷告单位JsonUtility序列化往返与深Copy不等同完整存档系统，后者项目无现成保存入口，不虚构。
 
 验收修正趟次2（ART-01）：选中牧师的实际金色范围和单体连线已显示，离开后退款与断线也成立，但旧浮字仅+20SP，状态LastMessage中的“祷告中止”解释未呈现。复用SP恢复事件和原单位浮字：新增可选SpFeedbackLocKey，Cancel填已有CROWN_PRAYER_INTERRUPTED，原浮字按键格式化数值；旧事件不填仍+N SP。无单位/技能ID分支，无新UI控件/监听，不改退款数值与生命周期。基线NorthernPrayerRetry2Baseline，代码round3及正式复验后结案；不自动启动第三趟。
+
+独立一致性候选（未应用）：只读追踪发现CrownPlayerUnitsListener消费UnitChanges，但CrownPlayerEntities.UpdateUnits过滤中不含Ownership。AutoDoc/Temp/2026-11-06-Northern-Ownership-Index.patch为两行候选，git apply --check通过，生产源码未改。现有运行消费者检索显示该派生列表没有直接战斗规则读取方；权威State.Units/Owner与本篇退款判断独立，不将其当作已实测的祷告失败。保留原验收修正1/2，不自动开启第三趟；待有编辑器窗口时按实际影响独立核对。
+
+
+用户新增要求（2026-11-06）：祷告不需要双姿态，改为单一持续姿态。修订已应用：正式asset经官方Editor保留Channel_A单帧，Channel_B运行图与独立源图及派生登记已清理。编译0错误；原施工五等级141项检查通过；祷告单帧四个时间步均保持Frame0。取消回收探针8项通过；W-06正式玩家命令验证目标转属即时取消退款且行动不返、转回不续唱，其他玩家流程仍待补证。原施工双帧及既有retry1/2历史不变。本轮是明确需求变更，不把旧失败回路重置或自动追加第三趟。
+
+
+W-07合并实测补证：实际完整Skill命令支付20SP，非北境回合严寒伤害不取消、SP仍0；同盟目标在己方回合沿生产Path和Wait命令从8,7移到8,10，首次距离4立刻取消并退20SP，牧师Acted仍true；使用剩余移动返回8,9（距离3）仍Channel=null、无额外SP。覆盖FUNC-02；与W-06目标转属取消共同补FUNC-03，不代替施法者强制位移、死亡或完成时序。共享证据见严寒review/w-07-flow-log.md。后续完整治疗补验脚本进入前发现原对局已切换，未执行其操作，不将此视为功能失败或第三趟修正。
+最终合并验收结案：其余完成、自疗、死亡、受伤/SP、施法者强制位移及AI流程已由本任务补齐，详见正式northern-prayer-review.md；Prayer标Completed。上文各阶段待补证文字保留为历史时点，不表示最终仍缺验。单姿态8项及施工141项沿既有证据复核，无生产改动。

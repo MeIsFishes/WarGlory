@@ -23,16 +23,16 @@ namespace HighLevelWar
         public static void Clear(CrownUnitState unit)
         {unit.TemporaryShield=unit.TemporaryShieldExpiresOnOwnTurn=0;}
         // This is shared by authoritative hits and isolated previews, after armor exactly once.
-        public static CrownBattleEvent Absorb(CrownUnitState target,int damage)
+        public static CrownBattleEvent Absorb(CrownUnitState target,int damage,bool bypassShields=false)
         {
             if(damage<0)throw new ArgumentOutOfRangeException(nameof(damage));
-            int temporary=Math.Min(target.TemporaryShield,damage);
-            int shield=Math.Min(target.Shield,damage-temporary);
+            int temporary=bypassShields?0:Math.Min(target.TemporaryShield,damage);
+            int shield=bypassShields?0:Math.Min(target.Shield,damage-temporary);
             int hp=Math.Min(target.Hp,damage-temporary-shield);
             target.TemporaryShield-=temporary;target.Shield-=shield;target.Hp-=hp;
             target.GrantedShieldRemaining=Math.Max(0,target.GrantedShieldRemaining-shield);
             CrownFormationRules.ShieldDamaged(target,shield);
-            if(target.Hp<=0){Clear(target);if(hp>0)CrownUnitChanges.Notify(target.ResourceState,CrownUnitChangeKind.Died,target);}
+            if(target.Hp<=0){if(!bypassShields)Clear(target);if(hp>0)CrownUnitChanges.Notify(target.ResourceState,CrownUnitChangeKind.Died,target);}
             return new CrownBattleEvent{TemporaryShieldLoss=temporary,ShieldLoss=shield,HpLoss=hp,
                 TemporaryShieldAfter=target.TemporaryShield,ShieldAfter=target.Shield,HpAfter=target.Hp};
         }

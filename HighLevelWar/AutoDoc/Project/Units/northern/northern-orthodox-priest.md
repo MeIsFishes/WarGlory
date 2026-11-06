@@ -26,18 +26,18 @@ Northern_OrthodoxPriest_HolyBolt沿Primary发射圣光；Northern_OrthodoxPriest
 
 ## 7. 动画清单
 
-正式路径`Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/`；完整人物帧共11张。
+正式路径`Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/`；完整人物帧共10张。
 
 | 动画ID（统一前缀`Northern_OrthodoxPriest_`） | 条件、循环与姿态 |
 | --- | --- |
 | Idle | CrownAnimationNotMoving；双待机，2～3秒随机停留 |
 | Movement | CrownAnimationMoving；两不同完整帧各0.6秒，连续移动保持相位 |
-| PrimaryAttack_Release；MeleeAttack_A / MeleeAttack_B；PrayerChannel | 普通攻击CrownAnimationNotMoving；近战两候选、远程单发射姿态；PrayerChannel为CrownAnimationAlways、SkillAction双帧 |
+| PrimaryAttack_Release；MeleeAttack_A / MeleeAttack_B；PrayerChannel | 普通攻击CrownAnimationNotMoving；近战两候选、远程单发射姿态；PrayerChannel为CrownAnimationAlways、SkillAction单帧 |
 | HitReaction_Light / HitReaction_Heavy | CrownAnimationLightHit / CrownAnimationHeavyHit；死亡复用重受击 |
 
 ## 8. 动画剧本
 
-待机在同一角色双姿态间小幅交替。移动为前后腿交替的完整步态，沿公共移动时钟与脚步事件运行，结束或中断释放旧序列。近战在动作零时刻结算接触，按CrownAnimationActionPresentation的正式Motion/Echo配置表现前探与虚影；远程沿CrownProjectileStyle的正式释放点、弹体和速度抵达后命中，无近战剑风。受击按轻重条件切换，沿CrownAnimationHitPresentation位移和虚影配置，致死复用重受击渐隐。祷告双姿态由CrownChannelAnimation按1.5秒轮换，无人物内烘焙特效；治疗沿目标Shared_Effects_HealingImpact独立叠层。
+待机在同一角色双姿态间小幅交替。移动为前后腿交替的完整步态，沿公共移动时钟与脚步事件运行，结束或中断释放旧序列。近战在动作零时刻结算接触，按CrownAnimationActionPresentation的正式Motion/Echo配置表现前探与虚影；远程沿CrownProjectileStyle的正式释放点、弹体和速度抵达后命中，无近战剑风。受击按轻重条件切换，沿CrownAnimationHitPresentation位移和虚影配置，致死复用重受击渐隐。祷告由CrownChannelAnimation保持单张持续姿态，无人物内烘焙特效；治疗沿目标Shared_Effects_HealingImpact独立叠层。
 
 ## 9. 配置与资源索引
 
