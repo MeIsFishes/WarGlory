@@ -1,0 +1,232 @@
+{
+  "Version": 1,
+  "Faction": "Northern",
+  "GrassDetailOpacity": 0,
+  "Forest": {
+    "Version": 1,
+    "AtlasSpriteKey": "Crown_ForestTemplates_Northern",
+    "OutlinePixels": 4,
+    "Templates": [
+      {
+        "Id": "snow-grove-01",
+        "Weight": 1,
+        "AllowBoundary": true,
+        "SourceUv": {
+          "x": 0,
+          "y": 0.5,
+          "width": 0.25,
+          "height": 0.5
+        },
+        "ContentBounds": {
+          "x": 0.09409888,
+          "y": 0.0606060624,
+          "width": 0.795853257,
+          "height": 0.803827763
+        },
+        "DrawSize": {
+          "y": 1.4,
+          "x": 1.4
+        },
+        "DrawOffset": {
+          "y": -0.2,
+          "x": -0.2
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "snow-grove-02",
+        "Weight": 1,
+        "AllowBoundary": true,
+        "SourceUv": {
+          "x": 0.25,
+          "y": 0.5,
+          "width": 0.25,
+          "height": 0.5
+        },
+        "ContentBounds": {
+          "x": 0.062200956,
+          "y": 0.122807018,
+          "width": 0.8580542,
+          "height": 0.7400319
+        },
+        "DrawSize": {
+          "y": 1.4,
+          "x": 1.4
+        },
+        "DrawOffset": {
+          "y": -0.2,
+          "x": -0.2
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "snow-grove-03",
+        "Weight": 1,
+        "AllowBoundary": true,
+        "SourceUv": {
+          "x": 0.5,
+          "y": 0.5,
+          "width": 0.25,
+          "height": 0.5
+        },
+        "ContentBounds": {
+          "x": 0.339712918,
+          "y": 0.105263159,
+          "width": 0.5661882,
+          "height": 0.784689
+        },
+        "DrawSize": {
+          "y": 1.4,
+          "x": 1.4
+        },
+        "DrawOffset": {
+          "y": -0.2,
+          "x": -0.2
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "snow-grove-04",
+        "Weight": 1,
+        "AllowBoundary": true,
+        "SourceUv": {
+          "x": 0.75,
+          "y": 0.5,
+          "width": 0.25,
+          "height": 0.5
+        },
+        "ContentBounds": {
+          "x": 0.0143540669,
+          "y": 0.16427432,
+          "width": 0.907496035,
+          "height": 0.681020737
+        },
+        "DrawSize": {
+          "y": 1.4,
+          "x": 1.4
+        },
+        "DrawOffset": {
+          "y": -0.2,
+          "x": -0.2
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "snow-grove-05",
+        "Weight": 1,
+        "AllowBoundary": true,
+        "SourceUv": {
+          "x": 0,
+          "y": 0,
+          "width": 0.25,
+          "height": 0.5
+        },
+        "ContentBounds": {
+          "x": 0.05263158,
+          "y": 0.108452953,
+          "width": 0.8883573,
+          "height": 0.7799043
+        },
+        "DrawSize": {
+          "y": 1.4,
+          "x": 1.4
+        },
+        "DrawOffset": {
+          "y": -0.2,
+          "x": -0.2
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "snow-grove-06",
+        "Weight": 1,
+        "AllowBoundary": true,
+        "SourceUv": {
+          "x": 0.25,
+          "y": 0,
+          "width": 0.25,
+          "height": 0.5
+        },
+        "ContentBounds": {
+          "x": 0.06379585,
+          "y": 0.10047847,
+          "width": 0.8851675,
+          "height": 0.7783094
+        },
+        "DrawSize": {
+          "y": 1.4,
+          "x": 1.4
+        },
+        "DrawOffset": {
+          "y": -0.2,
+          "x": -0.2
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "snow-grove-07",
+        "Weight": 1,
+        "AllowBoundary": true,
+        "SourceUv": {
+          "x": 0.5,
+          "y": 0,
+          "width": 0.25,
+          "height": 0.5
+        },
+        "ContentBounds": {
+          "x": 0.0494417846,
+          "y": 0.215311,
+          "width": 0.94258374,
+          "height": 0.6395534
+        },
+        "DrawSize": {
+          "y": 1.4,
+          "x": 1.4
+        },
+        "DrawOffset": {
+          "y": -0.2,
+          "x": -0.2
+        },
+        "RequiredCells": []
+      },
+      {
+        "Id": "snow-grove-08",
+        "Weight": 1,
+        "AllowBoundary": true,
+        "SourceUv": {
+          "x": 0.75,
+          "y": 0,
+          "width": 0.25,
+          "height": 0.5
+        },
+        "ContentBounds": {
+          "x": 0.07814992,
+          "y": 0.08931419,
+          "width": 0.8724083,
+          "height": 0.784689
+        },
+        "DrawSize": {
+          "y": 1.4,
+          "x": 1.4
+        },
+        "DrawOffset": {
+          "y": -0.2,
+          "x": -0.2
+        },
+        "RequiredCells": []
+      }
+    ]
+  },
+  "Textures": [
+    {
+      "Terrain": "Plain",
+      "FieldScale": 4,
+      "SpriteKey": "Crown_Terrain_Faction_Northern_Snow"
+    },
+    {
+      "Terrain": "Road",
+      "FieldScale": 1,
+      "SpriteKey": "Crown_Terrain_Faction_Empire_RoadLight"
+    }
+  ]
+}

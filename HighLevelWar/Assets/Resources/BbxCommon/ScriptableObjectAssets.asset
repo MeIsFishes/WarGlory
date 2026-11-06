@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -626,32 +626,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseFaction_Armorer_Republic_Upgrade.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseFaction_Armorer_Goblin_Build.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseFaction_Armorer_Goblin_Upgrade.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination00_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination01_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination02_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination05_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination04_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination07_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination09_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination12_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_MusketShot_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket01_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket02_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket03_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket04_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket05_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket06_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket07_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFireShot_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire01_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire02_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire03_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire04_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire05_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire06_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire07_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Site_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_SiteStone_Movement.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseVillage_South_Empire_Farm_Build.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseVillage_South_Empire_Farm_Demolish.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseVillage_South_Empire_Farm_Cancel.asset
@@ -706,6 +680,136 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseVillage_West_Goblin_Trade_Build.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseVillage_West_Goblin_Trade_Demolish.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseVillage_West_Goblin_Trade_Cancel.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_MeleeAttack_Thrust.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_MeleeAttack_Slash.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_MeleeAttack_Thrust.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_MeleeAttack_Slash.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_MeleeAttack_Thrust.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_MeleeAttack_Slash.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_MeleeAttack_Thrust.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_MeleeAttack_Slash.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_MeleeAttack_Thrust.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_MeleeAttack_Slash.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_MeleeAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_MeleeAttack_B.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_PrimaryAttack_Release.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_PrimaryAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_PrimaryAttack_B.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_Fanaticism.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_VikingWarrior/Northern_VikingWarrior_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_VikingWarrior/Northern_VikingWarrior_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_VikingWarrior/Northern_VikingWarrior_PrimaryAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_VikingWarrior/Northern_VikingWarrior_PrimaryAttack_B.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_VikingWarrior/Northern_VikingWarrior_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_VikingWarrior/Northern_VikingWarrior_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_VikingAxeman/Northern_VikingAxeman_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_VikingAxeman/Northern_VikingAxeman_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_VikingAxeman/Northern_VikingAxeman_PrimaryAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_VikingAxeman/Northern_VikingAxeman_PrimaryAttack_B.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_VikingAxeman/Northern_VikingAxeman_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_VikingAxeman/Northern_VikingAxeman_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_HQUpgrade_Northern_1_2.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_HQUpgrade_Northern_2_3.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_PrimaryAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_PrimaryAttack_B.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_HornToss.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostDragon/Northern_FrostDragon_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BorderGuard/Northern_BorderGuard_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BorderGuard/Northern_BorderGuard_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_WarriorMonk/Northern_WarriorMonk_PrimaryAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostWyvern/Northern_FrostWyvern_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_MeleeAttack_B.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_WarriorMonk/Northern_WarriorMonk_PrimaryAttack_B.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostWyvern/Northern_FrostWyvern_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostWyvern/Northern_FrostWyvern_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_PrayerChannel.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_PrimaryAttack_B.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostWyvern/Northern_FrostWyvern_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_WarriorMonk/Northern_WarriorMonk_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BorderGuard/Northern_BorderGuard_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_MeleeAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_PrimaryAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostWyvern/Northern_FrostWyvern_PrimaryAttack_Release.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_PrimaryAttack_Release.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BorderGuard/Northern_BorderGuard_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BorderGuard/Northern_BorderGuard_PrimaryAttack_Release.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_WarriorMonk/Northern_WarriorMonk_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BorderGuard/Northern_BorderGuard_MeleeAttack_B.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BorderGuard/Northern_BorderGuard_MeleeAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_WarriorMonk/Northern_WarriorMonk_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_WarriorMonk/Northern_WarriorMonk_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_PolarBear/Northern_PolarBear_PrimaryAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_PolarBear/Northern_PolarBear_PrimaryAttack_B.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_PolarBear/Northern_PolarBear_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_PolarBear/Northern_PolarBear_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_PolarBear/Northern_PolarBear_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_PolarBear/Northern_PolarBear_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostBreath_Stream.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostBreath_Impact.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostDragon/Northern_FrostDragon_PrimaryAttack_Release.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostDragon/Northern_FrostDragon_FrostBreath.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_PrimaryAttack_Release.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostDragon/Northern_FrostDragon_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostDragon/Northern_FrostDragon_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostDragon/Northern_FrostDragon_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_MeleeAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_MeleeAttack_B.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_MeleeAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_MeleeAttack_B.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_PrimaryAttack_Release.asset
     - Key: GameEngineDefault
       Value:
         m_Items:

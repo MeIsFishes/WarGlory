@@ -14,7 +14,7 @@
 
 ## 3. 外观与武装
 
-蓝白布衣与钢盔，圆盾配单手剑，保持轻步兵轮廓。
+亮蓝布衣与围巾、米白镶边、钢灰头盔与盾框，圆盾配单手剑，保持原有结实体型与轻步兵轮廓。棕色皮手套完整包覆手指、拇指与手掌；全部姿态采用与持矛民兵一致的简洁绘画明暗和配色。
 
 ### 模型选择
 
@@ -40,14 +40,14 @@
 
 ## 7. 动画清单
 
-本外观以原待机A作为体型、配色和装备基准。
+本外观以待机A `Crown_REP_SMIL_Idle_Flat_01` 作为体型、配色和装备基准；双待机、双移动、两种攻击及轻重受击均为同风格完整透明帧，保留既有身形与动作配准。
 
 | 用途 | 实际动画ID | 条件Task及播放 |
 | --- | --- | --- |
 | 重受击与致死 | `Republic_SwordMilitia_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单帧；致死复用并渐隐 |
 | 轻受击 | `Republic_SwordMilitia_HitReaction_Light` | `CrownAnimationLightHit`；单帧 |
 | 双待机 | `Republic_SwordMilitia_Idle` | `CrownAnimationNotMoving`；双姿态按随机停留间隔交替 |
-| 移动 | `Republic_SwordMilitia_Movement` | `CrownAnimationMoving`；独立低迈步双帧按移动表现时间循环 |
+| 移动 | `Republic_SwordMilitia_Movement` | `CrownAnimationMoving`；独立低迈步四帧按移动表现时间循环 |
 | 近战攻击候选 | `Republic_SwordMilitia_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单帧；非循环 |
 | 近战攻击候选 | `Republic_SwordMilitia_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单帧；非循环 |
 
@@ -55,7 +55,7 @@
 
 ## 8. 动画剧本
 
-待机双姿态保持相近站姿，按停留间隔交替。移动使用开步与交叉步，交换整条腿的前后与承重，低迈步且不抬膝；钢盔、灰胡茬、半指皮手套、单手剑和圆盾保持一致。脚步声音沿原事件内容随移动帧触发。移动按每0.6秒的双帧保持稳定步态。
+待机双姿态保持相近站姿，按停留间隔交替。移动使用开步与交叉步，交换整条腿的前后与承重，低迈步且不抬膝；钢盔、灰胡茬、闭指皮手套、单手剑和圆盾保持一致。脚步声音沿原事件内容随移动帧触发。移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
 近战接触时按正式条件从攻击候选选择一个完整姿态，位移与虚影沿已有表现配置；声音沿帧事件触发，结束恢复当前站立状态。轻重受击使用各自姿态、声音和位移/虚影，致死复用重受击并渐隐。
 
@@ -69,4 +69,10 @@
 | 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
 | 初始头像 | [Crown_REP_SMIL](../../../../Assets/Resources/Crown/Art/Units/Crown_REP_SMIL.png) |
 
-移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SwordMilitia/Movement/`；运行图为对应`Assets/Resources/`目录，作者资产为`Republic_SwordMilitia_Movement.asset`。整帧参考原外观重新绘制，按完整头盔与靴底配准，Frame.Scale及模型布局保持原值。
+移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SwordMilitia/Movement/`；运行图为对应`Assets/Resources/`目录，作者资产为`Republic_SwordMilitia_Movement.asset`。整帧参考原外观重新绘制，按完整头盔与靴底配准，模型布局保持原值，新增帧单独按身体地标配准。
+
+双待机与受击原图位于 `ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-SMIL/`，攻击原图位于相邻 `Republic_SwordMilitia/`；运行帧保持各自原资源键。当前[全姿态](../../../media/art/sword-militia-style/all-poses.png)与[镜像对照](../../../media/art/sword-militia-style/mirrored-poses.png)来自生产Controller的统一镜头 Edit Mode 预览，非游戏截图。
+
+
+四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_SwordMilitia](../../../media/art/unit-four-frame-movement/republic-swordmilitia.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
+

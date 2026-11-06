@@ -34,3 +34,7 @@
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Machine-local Codely bridge cache and transient art iterations
+/HighLevelWar/.codely-cli/
+/HighLevelWar/ArtSources/Animations/Work/

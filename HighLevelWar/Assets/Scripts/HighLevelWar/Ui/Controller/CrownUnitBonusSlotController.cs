@@ -18,18 +18,18 @@ namespace HighLevelWar
             m_View.Hover.AddCallback(EUiEvent.PointerExit,_=>{m_Hovered=false;if(!m_Focused)CloseTooltip();});
             m_View.Focus.onClick.AddListener(OpenTooltip);
         }
-        public void Bind(CrownBattleComponent battle,CrownBuildingState source,string unitId,int index)
+        public void Bind(CrownBattleComponent battle,CrownBuildingState source,string unitId,int index,CrownSettlementStageDefinition previewStage=null)
         {
             bool changed=!ReferenceEquals(m_Battle,battle) || m_Source!=source?.Id || m_Unit!=unitId;
             if(changed){CloseTooltip();m_Hovered=m_Focused=false;}
-            m_Battle=battle;m_Source=source?.Id;m_Unit=unitId;
+            m_Battle=battle;m_Source=previewStage==null?source?.Id:null;m_Unit=unitId;
             var rect=(RectTransform)m_View.transform;var content=(RectTransform)transform.parent;
             rect.position=content.TransformPoint(new Vector3(content.rect.xMin+Pitch*.5f+index*Pitch,0,0));rect.localScale=Vector3.one;
-            var stage=CrownUnitBonusRules.CurrentStage(battle.State,source);
+            var stage=previewStage??CrownUnitBonusRules.CurrentStage(battle.State,source);
             bool filled=stage!=null;
             m_View.Icon.enabled=filled;m_View.Empty.gameObject.SetActive(!filled);m_View.Level.gameObject.SetActive(filled);
             m_View.Background.color=filled?CrownUiColors.Panel:new Color(.44f,.42f,.37f,.65f);
-            m_View.Focus.interactable=filled;
+            m_View.Focus.interactable=filled && previewStage==null;
             if(filled)
             {
                 m_View.Icon.sprite=ResourceApi.LoadSprite(CrownUnitBonusRules.Icon(CrownUnitBonusRules.Kind(CrownSettlementConstructionRules.Definition(battle.State,source))));
@@ -51,7 +51,7 @@ namespace HighLevelWar
         protected override void OnUiHide(){CloseTooltip();m_Hovered=m_Focused=false;}
         protected override void OnUiClose(){CloseTooltip();m_Battle=null;m_Source=m_Unit=null;m_Hovered=m_Focused=false;}
 
-        public static void Populate(UiList list,ScrollRect scroll,CrownBattleComponent battle,int player,string unitId,CrownBuildingState preview=null)
+        public static void Populate(UiList list,ScrollRect scroll,CrownBattleComponent battle,int player,string unitId,CrownBuildingState preview=null,CrownSettlementStageDefinition previewStage=null)
         {
             var sources=SimplePool<List<CrownBuildingState>>.Alloc();
             try
@@ -65,7 +65,7 @@ namespace HighLevelWar
                 scroll.horizontal=overflow;
                 if(scroll.horizontalScrollbar!=null)scroll.horizontalScrollbar.gameObject.SetActive(overflow);
                 if(!overflow)scroll.horizontalNormalizedPosition=0;
-                for(int i=0;i<count;i++)list.GetItem<CrownUnitBonusSlotController>(i).Bind(battle,i<sources.Count?sources[i]:i==sources.Count?preview:null,unitId,i);
+                for(int i=0;i<count;i++)list.GetItem<CrownUnitBonusSlotController>(i).Bind(battle,i<sources.Count?sources[i]:i==sources.Count?preview:null,unitId,i,i==sources.Count && preview!=null?previewStage:null);
             }
             finally{sources.CollectToPool();}
         }

@@ -45,7 +45,7 @@
 | 用途 | 实际动画ID | 条件Task及播放 |
 | --- | --- | --- |
 | 双待机 | `Republic_SpearMilitia_Idle` | `CrownAnimationNotMoving`；双姿态循环 |
-| 移动 | `Republic_SpearMilitia_Movement` | `CrownAnimationMoving`；独立低迈步双帧按移动表现时间循环 |
+| 移动 | `Republic_SpearMilitia_Movement` | `CrownAnimationMoving`；独立低迈步四帧按移动表现时间循环 |
 | 前伸刺击 | `Republic_SpearMilitia_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单帧，不循环 |
 | 持盾上挑 | `Republic_SpearMilitia_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单帧，不循环 |
 | 轻受击 | `Republic_SpearMilitia_HitReaction_Light` | `CrownAnimationLightHit`；单帧 |
@@ -55,7 +55,7 @@
 
 ## 8. 动画剧本
 
-待机保持一手握矛、另一臂持蓝色圆盾，两张独立姿态交替；移动使用独立的开步与交叉步，交换近远腿的前后与承重，双脚贴近地面；手套、盾牌与长矛沿待机保持，脚步声随帧触发。移动按每0.6秒的双帧保持稳定步态。
+待机保持一手握矛、另一臂持蓝色圆盾，两张独立姿态交替；移动使用独立的开步与交叉步，交换近远腿的前后与承重，双脚贴近地面；手套、盾牌与长矛沿待机保持，脚步声随帧触发。移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
 前刺屈膝前探，持矛手随手臂伸向前方，握点超过盾面，另一臂弯曲并在盾后握持；矛杆从柄尾经唯一握点至金属矛尖保持同一直线，尖端有沿刺出方向的短剑风。上挑转肩侧身、自然前伸持矛臂，以正常臂长把矛挑向前上方，另一手持续持盾。矛后段位于近侧抬臂下方，从腋下外侧向后露出；上臂与杆身具有明确前后关系，杆不横贴在上臂表面，也不穿入躯干。武器保持待机的尺度，矛尖带沿向上路径的淡蓝白风痕。上挑采用全新完整绘制的单帧，一手握矛、一手握盾后把手。[待机与上挑双向对照](../../../media/art/spear-upswing/republic-spear-militia-idle-upswing.png)采用同一镜头和地图尺度。
 
@@ -74,4 +74,8 @@
 | 攻击作者资产 | [前刺候选](../../../../Assets/Resources/Crown/Data/Animations/Republic_SpearMilitia_PrimaryAttack_Light.asset)；[上挑候选](../../../../Assets/Resources/Crown/Data/Animations/Republic_SpearMilitia_PrimaryAttack_Heavy.asset) |
 | 初始头像 | [Crown_REP_PMIL](../../../../Assets/Resources/Crown/Art/Units/Crown_REP_PMIL.png) |
 
-移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SpearMilitia/Movement/`；运行图为对应`Assets/Resources/`目录，作者资产为`Republic_SpearMilitia_Movement.asset`。整帧参考原外观重新绘制，按完整头盔与靴底配准，Frame.Scale及模型布局保持原值。
+移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SpearMilitia/Movement/`；运行图为对应`Assets/Resources/`目录，作者资产为`Republic_SpearMilitia_Movement.asset`。整帧参考原外观重新绘制，按完整头盔与靴底配准，模型布局保持原值，新增帧单独按身体地标配准。
+
+
+四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_SpearMilitia](../../../media/art/unit-four-frame-movement/republic-spearmilitia.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
+

@@ -24,6 +24,7 @@ namespace HighLevelWar
         public RenderTexture Surface {get;private set;}
         private int surfaceRevision=-1;
         private int factionRevision=-1;
+        private RenderTexture transitionSource;
         public bool HasAuthoredDecoration {get;}
         public int BakeCount {get;private set;}
         internal CrownTerrainLayout(int width,int height,CrownTerrainDrawing[] drawings,Color32[] pixels)
@@ -52,10 +53,30 @@ namespace HighLevelWar
             if(Topology==null)throw new ObjectDisposedException(nameof(CrownTerrainLayout));
             // Authored per-cell sprites and rotations require the original compositing
             // order. Keep that path rather than baking them as an unrelated white texel.
-            if(HasAuthoredDecoration){material.SetFloat("_UseBakedSurface",0);return;}
+            if(HasAuthoredDecoration){material.SetFloat("_UseBakedSurface",0);material.SetFloat("_UseFactionTransition",0);return;}
+            bool transitioning=Factions?.IsTransitioning==true;
             int revision=BuildingRoads?.Revision??0;
             if(Surface==null || !Surface.IsCreated() || surfaceRevision!=revision || factionRevision!=(Factions?.Revision??0))
             {
+                if(transitioning && Surface!=null && Surface.IsCreated())
+                {
+                    if(transitionSource==null)
+                    {transitionSource=RenderTexture.GetTemporary(Surface.descriptor);transitionSource.name="Crown preserved terrain";transitionSource.filterMode=Surface.filterMode;transitionSource.wrapMode=Surface.wrapMode;}
+                    // Snapshot the currently displayed blend before replacing either endpoint on interruption.
+                    var snapshot=RenderTexture.GetTemporary(Surface.descriptor);
+                    var capture=new Material(material){hideFlags=HideFlags.DontSave};var prior=RenderTexture.active;bool writeSrgb=GL.sRGBWrite;
+                    try
+                    {
+                        capture.SetVector("_PreviewCell",new Vector4(0,0,0,2));capture.SetColor("_Color",Color.white);
+                        capture.DisableKeyword("UNITY_UI_CLIP_RECT");capture.DisableKeyword("UNITY_UI_ALPHACLIP");
+                        capture.SetFloat("_StencilComp",8);capture.SetFloat("_Stencil",0);capture.SetFloat("_ColorMask",15);
+                        GL.sRGBWrite=QualitySettings.activeColorSpace==ColorSpace.Linear;
+                        Graphics.Blit(Texture2D.whiteTexture,snapshot,capture);Graphics.Blit(snapshot,transitionSource);
+                    }
+                    finally
+                    {RenderTexture.active=prior;GL.sRGBWrite=writeSrgb;RenderTexture.ReleaseTemporary(snapshot);if(Application.isPlaying)UnityEngine.Object.Destroy(capture);else UnityEngine.Object.DestroyImmediate(capture);}
+                    Factions.PrepareCachedTransition(material);
+                }
                 if(Surface==null)
                 {
                     float scale=Mathf.Min(CrownMapZoom.CellPixels*CrownMapZoom.ArtResolutionZoom,4096f/Mathf.Max(Width,Height));
@@ -68,7 +89,8 @@ namespace HighLevelWar
                 bool srgb=GL.sRGBWrite;var active=RenderTexture.active;
                 try
                 {
-                    Bind(bake);bake.SetTexture("_BakedSurface",Texture2D.blackTexture);
+                    Bind(bake);bake.SetFloat("_UseFactionTransition",0);bake.SetTexture("_BakedSurface",Texture2D.blackTexture);
+                    if(transitioning && transitionSource!=null)Factions.BindTransitionTarget(bake);
                     bake.SetVector("_PreviewCell",new Vector4(0,0,0,2));bake.SetColor("_Color",Color.white);
                     bake.DisableKeyword("UNITY_UI_CLIP_RECT");bake.DisableKeyword("UNITY_UI_ALPHACLIP");
                     bake.SetFloat("_StencilComp",8);bake.SetFloat("_Stencil",0);bake.SetFloat("_ColorMask",15);
@@ -83,6 +105,10 @@ namespace HighLevelWar
                 }
             }
             material.SetTexture("_BakedSurface",Surface);material.SetFloat("_UseBakedSurface",1);
+            material.SetTexture("_FactionSourceSurface",transitionSource);
+            material.SetFloat("_UseFactionTransition",transitioning && transitionSource!=null?1:0);
+            if(!transitioning && transitionSource!=null)
+            {material.SetTexture("_FactionSourceSurface",null);RenderTexture.ReleaseTemporary(transitionSource);transitionSource=null;}
         }
         public void Dispose()
         {
@@ -90,6 +116,8 @@ namespace HighLevelWar
             Topology=null;BuildingRoads?.Dispose();BuildingRoads=null;Forests?.Dispose();Forests=null;Factions?.Dispose();Factions=null;
             if(Surface!=null){Surface.Release();if(Application.isPlaying)UnityEngine.Object.Destroy(Surface);else UnityEngine.Object.DestroyImmediate(Surface);}
             Surface=null;surfaceRevision=-1;
+            if(transitionSource!=null)RenderTexture.ReleaseTemporary(transitionSource);
+            transitionSource=null;
         }
     }
 
@@ -97,7 +125,7 @@ namespace HighLevelWar
     public static class CrownTerrainAdapter
     {
         private static readonly string[] TextureProperties={"_GroundTex","_WaterTex","_ShoalTex","_BridgeTex",
-            "_RoadDirtTex","_RoadGravelTex","_RoadCobbleTex","_DetailTex","_ForestTex","_RockTex","_ShoreTex"};
+            "_RoadDirtTex","_RoadGravelTex","_RoadCobbleTex","_DetailTex","_RockTex","_ShoreTex"};
         public static void ValidateMaterial(Material material)
         {
             if(material==null)throw new ArgumentException("Missing terrain material");
@@ -198,3 +226,4 @@ namespace HighLevelWar
         }
     }
 }
+

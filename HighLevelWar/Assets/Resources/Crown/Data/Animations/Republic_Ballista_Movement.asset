@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,14 +15,25 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Republic_Ballista_Movement
-  Script: "\u5B8C\u6574\u8F66\u4F53\u53CC\u5E27\u6309\u79FB\u52A8\u8868\u73B0\u65F6\u95F4\u5FAA\u73AF\uFF0C\u6BCF\u5E270.6\u79D2\uFF1B\u8F6E\u9762\u6728\u7EB9\u6216\u8F6E\u8F90\u4EA4\u66FF\u76F8\u4F4D\uFF0C\u8F6E\u5FC3\u3001\u5916\u5F84\u3001\u8F66\u67B6\u53CA\u6B66\u5668\u4FDD\u6301\u7A33\u5B9A\u3002"
+  Script: "\u56DB\u5F20\u5B8C\u6574\u5668\u68B0\u8F6E\u76F8\u4F4D\u59FF\u6001\uFF0C\u8F66\u67B6\u4E0E\u6295\u81C2\u6216\u5F13\u67B6\u4FDD\u6301\uFF0C\u8F6E\u9762\u6728\u7EB9\u76F8\u4F4D\u4F9D\u65E2\u6709\u79FB\u52A8\u8868\u73B0\u79D2\u6570\u5FAA\u73AF\uFF1B\u6BCF\u5E270.3\u79D2\uFF0C\u603B\u957F1.2\u79D2\uFF0C\u539F\u58F0\u97F3\u65F6\u523B\u4E0E\u6A21\u578B\u5E03\u5C40\u4FDD\u6301\uFF0C\u5B8C\u6574\u8F66\u4F53\u751F\u56FE\uFF0C\u65E0\u8F66\u67B6\u6216\u8F6E\u7EC4\u62FC\u63A5\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_BAL_Breath01
       Offset: {x: -0.02579121, y: -0.5590092}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9058027
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_REP_BAL_Movement_PassingA
+      Offset: {x: -0.04970844, y: -0.9214947}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9223733
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,14 +44,25 @@ MonoBehaviour:
       Offset: {x: -0.02579121, y: -0.5590092}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9058027
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_REP_BAL_Movement_PassingB
+      Offset: {x: -0.04970844, y: -0.9214947}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9223733
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
@@ -51,7 +73,7 @@ MonoBehaviour:
         - creak1
         - creak2
         - creak3
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,creak1;Audio.Volume,float,0.35
       RandomStrings:

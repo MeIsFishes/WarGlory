@@ -42,8 +42,9 @@ namespace HighLevelWar
             {
                 case CrownActionKind.AssignUnitBonus:error=CrownUnitBonusRules.Assign(s,b,action.RecruitId);break;
                 case CrownActionKind.Recruit:error=CrownEconomyRules.Recruit(s,b,action.RecruitId);break;
+                case CrownActionKind.BeginRitual:error=CrownMythicRitualRules.Start(s,b,action.RecruitId);break;
                 case CrownActionKind.Research:error=CrownTechnologyRules.Start(s,b,action.TechnologyId);break;
-                case CrownActionKind.Construction:error=CrownSettlementConstructionRules.Start(s,b,action.ConstructionStageId);break;
+                case CrownActionKind.Construction:error=CrownSettlementConstructionRules.Start(s,b,action.ConstructionStageId,action.RecruitId);break;
                 case CrownActionKind.Upgrade:error=CrownEconomyRules.Upgrade(s,b);break;
                 case CrownActionKind.Deploy:error=CrownEconomyRules.Deploy(s,b,action.Destination);break;
                 case CrownActionKind.CancelOrder:
@@ -52,6 +53,7 @@ namespace HighLevelWar
                     if(error==null)
                     {
                         if(b.Order==CrownOrderKind.Construction)error=CrownSettlementConstructionRules.Cancel(s,b);
+                        else if(b.Order==CrownOrderKind.Ritual)error=CrownMythicRitualRules.Cancel(s,b);
                         else CrownEconomyRules.ClearOrder(s,b);
                     }
                     break;
@@ -211,9 +213,37 @@ namespace HighLevelWar
             {
                 var b=CrownBoardRules.Building(s,def.Id);
                 var first=b.CaptureOwner<0?null:FirstResident(s,def,b.CaptureOwner,false);
-                if(first==null || first.Owner!=b.CaptureOwner){b.CaptureOwner=-1;b.CapturePoints=0;continue;}
-                first.CaptureProgress=b.CapturePoints;first.CaptureBuilding=b.Id;
+                // Presence refreshes are also called during movement and combat. Only the
+                // turn-start settlement may discard the building's accumulated progress.
+                if(first==null || first.Owner!=b.CaptureOwner)continue;
+                foreach(var unit in s.Units)
+                    if(unit.Hp>0 && unit.Owner==b.CaptureOwner && CrownBoardRules.Footprint(unit).Intersects(def))
+                    {unit.CaptureProgress=b.CapturePoints;unit.CaptureBuilding=b.Id;}
             }
+        }
+        private static int SettledProsperity(int prosperity,bool enemy)=>enemy?Math.Max(0,prosperity-1):Math.Min(3,prosperity+1);
+        // A read-only next-own-turn projection. Hidden occupiers never enter an observer's forecast.
+        public static (int Owner,int Prosperity,bool ClearConstruction) NextHolding(CrownBattleState s,CrownBuildingDefinition def,int player,bool knownOnly)
+        {
+            var b=CrownBoardRules.Building(s,def.Id);int index=CrownBoardRules.Map(s).Buildings.IndexOf(def);
+            int owner=knownOnly?s.Intel[player].BuildingOwners[index]:b.Owner;
+            int prosperity=knownOnly?s.Intel[player].Prosperity[index]:b.Prosperity;bool clear=false;
+            if(!def.Headquarters && owner==player)
+            {
+                bool Visible(CrownUnitState u)=>!knownOnly || CrownBoardRules.UnitVisible(s,player,u);
+                bool enemy=s.Units.Exists(u=>u.Hp>0 && CrownTeamRules.IsEnemy(s,u.Owner,player) && Visible(u) && CrownBoardRules.Footprint(u).Intersects(def));
+                int previous=prosperity;prosperity=SettledProsperity(prosperity,enemy);
+                clear=enemy && previous>0 && prosperity==0;
+                bool friendly=s.Units.Exists(u=>u.Hp>0 && CrownTeamRules.SameTeam(s,u.Owner,player) && Visible(u) && CrownBoardRules.Footprint(u).Intersects(def));
+                if(enemy && prosperity==0 && !friendly){owner=-1;clear=true;}
+            }
+            if(owner!=player)
+            {
+                var candidate=CaptureCandidate(s,def,player,knownOnly);
+                if(candidate?.Owner==player && (b.CaptureOwner==player?b.CapturePoints:0)+1>=3)
+                {owner=player;prosperity=0;clear=true;}
+            }
+            return (owner,Math.Max(0,prosperity),clear);
         }
         public static void SettleVillageProsperity(CrownBattleState s,int player)
         {
@@ -223,7 +253,7 @@ namespace HighLevelWar
                 if(def.Headquarters)continue;var b=CrownBoardRules.Building(s,def.Id);if(b.Owner!=player)continue;
                 bool enemy=s.Units.Exists(u=>u.Hp>0 && CrownTeamRules.IsEnemy(s,u.Owner,player) && CrownBoardRules.Footprint(u).Intersects(def));
                 int previousProsperity=b.Prosperity;
-                CrownSettlementChanges.Set(s,b,b.Owner,enemy?Math.Max(0,b.Prosperity-1):Math.Min(3,b.Prosperity+1));
+                CrownSettlementChanges.Set(s,b,b.Owner,SettledProsperity(b.Prosperity,enemy));
                 if(enemy && previousProsperity>0 && b.Prosperity==0)
                     CrownSettlementConstructionRules.Clear(s,b,ECrownSettlementClearReason.ProsperityLost);
                 bool friendly=s.Units.Exists(u=>u.Hp>0 && CrownTeamRules.SameTeam(s,u.Owner,player) && CrownBoardRules.Footprint(u).Intersects(def));
@@ -277,20 +307,34 @@ namespace HighLevelWar
             RefreshVillagePresence(s);
             foreach(var village in CrownBoardRules.Map(s).Buildings)
             {
+                var building=CrownBoardRules.Building(s,village.Id);
+                if(building.CaptureOwner>=0 && FirstResident(s,village,building.CaptureOwner,false)==null)
+                {building.CaptureOwner=-1;building.CapturePoints=0;}
                 var chosen=CaptureCandidate(s,village,s.CurrentPlayer);
                 if(chosen!=null)Capture(s,chosen,village);
+                if(building.Owner==s.CurrentPlayer && building.CaptureCelebration)
+                {
+                    building.CaptureCelebration=false;
+                    CrownBattleLog.Add(s,new CrownBattleEvent{Kind="村庄庆典",Cell=village.Anchor,SubjectId=building.Id,Player=s.CurrentPlayer});
+                }
             }
+            RefreshVillagePresence(s);
         }
         private static void EndTurn(CrownBattleState s)
         {
             CrownBuffRules.Dispatch(s,CrownCombatEventKind.OwnTurnEnded,player:s.CurrentPlayer);
-            RefreshVillagePresence(s);SettleVillageProsperity(s,s.CurrentPlayer);
+            CrownTerritoryRules.ResolveEndTurnHazards(s);
+            RefreshVillagePresence(s);
             CheckVictory(s);if(s.Winner!=-2)return;
             AdvanceTurn(s,true);
         }
         private static void AdvanceTurn(CrownBattleState s,bool alreadyEnded=false)
         {
-            if(!alreadyEnded)CrownBuffRules.Dispatch(s,CrownCombatEventKind.OwnTurnEnded,player:s.CurrentPlayer);
+            if(!alreadyEnded)
+            {
+                CrownBuffRules.Dispatch(s,CrownCombatEventKind.OwnTurnEnded,player:s.CurrentPlayer);
+                CrownTerritoryRules.ResolveEndTurnHazards(s);
+            }
             foreach(var u in s.Units)if(u.Owner==s.CurrentPlayer)u.TemporaryMove=0;
             int next=CrownSetupRules.NextPlayer(s,s.CurrentPlayer);
             int currentOrder=(s.CurrentPlayer-s.FirstPlayer+s.Armies.Length)%s.Armies.Length;

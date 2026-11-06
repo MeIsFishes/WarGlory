@@ -41,7 +41,7 @@
 - View/Controller 配对，Model 指向 ECS/Data；
 - 已通读 `.codex/agents/` 与 `.codex/project-files/agents/` 下的全部 subagent TOML；底层 subagent 没有越过 extension 直接关联项目 skill，所有项目 skill 与 extension 路径均存在；
 - 新 skill/文档中的所有相对链接存在。
-- `Packages/manifest.json` 包含初始化基线指定的 `com.coplaydev.unity-mcp`，且 Unity 已把同一来源解析进 `packages-lock.json`；这只作为 Editor 包下载证据，不替代 MCP 端到端验证。
+- `Packages/manifest.json` 包含初始化基线指定的官方 `cn.tuanjie.codely.bridge`，且目标编辑器已从官方包源解析进 `packages-lock.json`；这只作为 Editor 包安装证据，不替代 MCP 端到端验证。不把 Cursor 或其他 MCP 实现作为默认初始化依赖。
 
 可再次运行 `inspect-unity-project.ps1`，比较初始化前后的信号。脚本建议状态只作提示，必须人工确认完整运行流程。
 
@@ -117,7 +117,7 @@
 
 ### 已完成
 
-列出创建/修改的目录、占位脚本、asmdef、manifest 和 Stage 注册；单列 Unity MCP Editor 包的添加或既存状态与解析证据；同时列出已读取的全部 subagent TOML，以及被解除的无效项目级 skill 关联和原因。没有移除项时明确记录“未发现无效关联”。
+列出创建/修改的目录、占位脚本、asmdef、manifest 和 Stage 注册；单列官方 Codely Bridge Editor 包的添加或既存状态与解析证据；同时列出已读取的全部 subagent TOML，以及被解除的无效项目级 skill 关联和原因。没有移除项时明确记录“未发现无效关联”。
 
 ### 已验证
 

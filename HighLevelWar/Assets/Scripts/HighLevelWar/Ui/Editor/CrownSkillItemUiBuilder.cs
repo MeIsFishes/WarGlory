@@ -30,6 +30,10 @@ namespace HighLevelWar
                 v.SpCostText.font=CrownUiEditor.SerifFont();v.SpCostText.fontSharedMaterial=CrownUiEditor.FeedbackTextMaterial();
                 v.SpCostText.color=Color.white;v.SpCostText.alignment=TMPro.TextAlignmentOptions.Center;v.SpCostText.enableWordWrapping=false;
                 v.SpCostText.enableAutoSizing=true;v.SpCostText.fontSizeMin=8;v.SpCostText.fontSizeMax=18;v.SpCostText.UpdateMeshPadding();
+                v.DurationBackground=CrownUiEditor.Image("DurationBadge",v.Select.transform,30,30,36,26,new Color(.08f,.14f,.25f,.96f));
+                v.DurationBackground.raycastTarget=false;
+                v.DurationText=CrownUiEditor.Text("Duration",v.DurationBackground.transform,"",0,0,34,24,16);
+                v.DurationText.alignment=TMPro.TextAlignmentOptions.Center;v.DurationText.enableWordWrapping=false;v.DurationBackground.gameObject.SetActive(false);
                 v.Hover=v.Select.gameObject.AddComponent<BbxCommon.Ui.UiEventListener>();CrownUiEditor.Save(v,"CrownSkillItem",true);
             }
             finally

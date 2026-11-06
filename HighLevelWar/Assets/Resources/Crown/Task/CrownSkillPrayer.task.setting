@@ -1,0 +1,9 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    { "Name": "Root", "Type": "BbxCommon.TaskBtRoot", "Fields": {}, "ConnectPoints": { "Tasks": ["BeginPrayer"] }, "Conditions": { "Enter": [], "During": [], "Exit": [] } },
+    { "Name": "BeginPrayer", "Type": "HighLevelWar.TaskOnceCrownPrayer", "Fields": {}, "ConnectPoints": {}, "Conditions": { "Enter": [], "During": [], "Exit": [] } }
+  ]
+}

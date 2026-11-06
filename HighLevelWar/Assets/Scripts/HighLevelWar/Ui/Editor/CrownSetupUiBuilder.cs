@@ -36,7 +36,6 @@ namespace HighLevelWar
             var left=CrownUiEditor.Image("PlayerPaper",root,-340,0,1184,856,Color.white,true);left.sprite=paper;left.pixelsPerUnitMultiplier=8;
             var right=CrownUiEditor.Image("MapPaper",root,596,0,660,856,Color.white,true);right.sprite=paper;right.pixelsPerUnitMultiplier=8;
             Header("PlayersHeader",left.transform,"CROWN_TEXT_0941",0,386,1136);
-            v.Count=CrownUiEditor.Text("Count",left.transform,"CROWN_TEXT_0942",342,386,390,38,24);v.Count.alignment=TextAlignmentOptions.MidlineRight;
             var labels=new[]{"CROWN_TEXT_0024","CROWN_TEXT_0943","CROWN_TEXT_0944","CROWN_TEXT_0945","CROWN_TEXT_0774","CROWN_TEXT_0946"};var columns=new[]{-504f,-338,-100,138,345,490};
             for(int i=0;i<labels.Length;i++){var text=CrownUiEditor.Text("Column"+i,left.transform,labels[i],columns[i],324,i==0?100:150,38,24);text.color=CrownUiEditor.Ink;text.alignment=i==0?TextAlignmentOptions.MidlineLeft:TextAlignmentOptions.Center;}
             RectTransform players;v.PlayerScroll=CrownChoiceUiEditor.Scroll("Players",left.transform,0,62,1120,464,out players);v.Players=players.gameObject.AddComponent<UiList>();v.Players.ArragementType=UiList.EArrangement.Manual;
@@ -95,7 +94,9 @@ namespace HighLevelWar
             v.Popup=overlay.gameObject.AddComponent<UiChoicePopup>();v.Popup.Overlay=overlay.gameObject;v.Popup.Bounds=overlay;
             var shade=CrownUiEditor.Image("Dismiss",overlay,0,0,1920,1080,Color.clear);shade.raycastTarget=true;shade.rectTransform.anchorMin=Vector2.zero;shade.rectTransform.anchorMax=Vector2.one;shade.rectTransform.sizeDelta=Vector2.zero;
             v.Popup.Dismiss=shade.gameObject.AddComponent<Button>();v.Popup.Dismiss.targetGraphic=shade;v.Popup.Dismiss.transition=Selectable.Transition.None;
-            var dropdown=CrownUiEditor.Image("Panel",overlay,0,0,330,330,Color.white,true);dropdown.pixelsPerUnitMultiplier=24;dropdown.raycastTarget=true;v.Popup.Panel=dropdown.rectTransform;
+            var dropdown=CrownUiEditor.Image("Panel",overlay,0,0,330,330,gold);dropdown.raycastTarget=true;v.Popup.Panel=dropdown.rectTransform;
+            var dropdownInset=CrownUiEditor.Image("Inset",dropdown.transform,0,0,328,328,CrownUiColors.ChoiceBackground);
+            dropdownInset.rectTransform.anchorMin=Vector2.zero;dropdownInset.rectTransform.anchorMax=Vector2.one;dropdownInset.rectTransform.offsetMin=Vector2.one;dropdownInset.rectTransform.offsetMax=-Vector2.one;
             RectTransform options;v.Popup.Scroll=CrownChoiceUiEditor.Scroll("Scroll",dropdown.transform,0,0,306,314,out options);
             var scrollRect=(RectTransform)v.Popup.Scroll.transform;scrollRect.anchorMin=Vector2.zero;scrollRect.anchorMax=Vector2.one;scrollRect.offsetMin=new Vector2(12,8);scrollRect.offsetMax=new Vector2(-12,-8);
             v.Popup.Options=options.gameObject.AddComponent<UiList>();v.Popup.Options.ArragementType=UiList.EArrangement.Manual;

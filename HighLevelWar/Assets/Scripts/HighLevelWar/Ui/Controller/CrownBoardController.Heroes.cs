@@ -5,7 +5,7 @@ namespace HighLevelWar
 {
     public sealed partial class CrownBoardController
     {
-        private float m_HeroOutsideSeconds;
+        private readonly CrownDropdownController heroDropdown=new();
         private int m_HeroMenuPlayer=-1;
         private int m_HeroMenuTurn=-1;
         private void InitHeroRecruitment()
@@ -22,7 +22,7 @@ namespace HighLevelWar
             if(!CrownObserver.IsLocal(state,player))return;
             UiApi.GetUiController<CrownUnitOverviewController>().Hide();
             UiApi.GetUiController<CrownUpgradeController>().Dismiss();UiApi.GetUiController<CrownTechnologyController>().Dismiss();CloseVillageActions();
-            m_HeroMenuPlayer=player;m_HeroMenuTurn=state.CurrentPlayer;m_HeroOutsideSeconds=0;m_View.HeroMenu.gameObject.SetActive(true);
+            bool opening=!m_View.HeroMenu.gameObject.activeSelf;heroDropdown.Open(opening);m_HeroMenuPlayer=player;m_HeroMenuTurn=state.CurrentPlayer;m_View.HeroMenu.gameObject.SetActive(true);
             m_View.HeroMenu.SetAsLastSibling();RefreshHeroRecruitment();PositionHeroMenu();
         }
         private void RefreshHeroRecruitment()
@@ -78,7 +78,7 @@ namespace HighLevelWar
             var trigger=(RectTransform)m_View.Hero.transform;
             var point=parent.InverseTransformPoint(trigger.TransformPoint(new Vector3(trigger.rect.xMin,trigger.rect.yMin,0)));
             float half=m_View.HeroMenu.rect.width*.5f;
-            m_View.HeroMenu.anchoredPosition=new Vector2(Mathf.Clamp(point.x+half,bounds.xMin+half+8,bounds.xMax-half-8),point.y-8-m_View.HeroMenu.rect.height*.5f);
+            heroDropdown.Apply(m_View.HeroMenu,new Vector2(Mathf.Clamp(point.x+half,bounds.xMin+half+8,bounds.xMax-half-8),point.y-8-m_View.HeroMenu.rect.height*.5f));
         }
         private void UpdateHeroMenu(float deltaTime)
         {
@@ -101,19 +101,18 @@ namespace HighLevelWar
                 inside=groupBounds.Contains(pointer);
                 void Encapsulate(RectTransform rect){rect.GetWorldCorners(framingCorners);for(int i=0;i<4;i++)groupBounds.Encapsulate(framingCorners[i]);}
             }
-            m_HeroOutsideSeconds=inside?0:m_HeroOutsideSeconds+deltaTime;
-            if(m_HeroOutsideSeconds>=.15f)CloseHeroMenu();
+            if(heroDropdown.Update(deltaTime,inside,true))CloseHeroMenu();else PositionHeroMenu();
         }
         private void CloseHeroMenu()
         {
-            m_View.HeroMenu.gameObject.SetActive(false);m_View.HeroRoster.ClearItems();m_View.HeroRecruitRoster.ClearItems();m_HeroMenuPlayer=m_HeroMenuTurn=-1;m_HeroOutsideSeconds=0;
+            m_View.HeroMenu.gameObject.SetActive(false);m_View.HeroRoster.ClearItems();m_View.HeroRecruitRoster.ClearItems();m_HeroMenuPlayer=m_HeroMenuTurn=-1;heroDropdown.Reset();CrownDropdownController.Restore(m_View.HeroMenu);
             UiApi.GetUiController<CrownHeroPreviewController>()?.Hide();
         }
         public bool CancelHeroMenu()
         {
             if(!m_View.HeroMenu.gameObject.activeSelf)return false;
             if(UiApi.GetUiController<CrownHeroPreviewController>().CancelAbility())return true;
-            CloseHeroMenu();return true;
+            heroDropdown.Dismiss();return true;
         }
     }
 }

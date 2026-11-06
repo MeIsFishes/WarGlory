@@ -6,7 +6,7 @@
 
 CrownBuildingController 读取 CrownBattleComponent，显示/隐藏配对管理 UiBlockers，不保存第二份玩法状态。建筑页演出期间使用 VisualKnowledge.State，其余使用 State。DescribeBuilding 按建筑 ID 和观察者投影最后情报，所属、总部等级及已建建筑均使用 Intel，生产资格读取玩法模板的RecruitmentEnabled布尔值；仅当前可见且已知己方读取所展示状态的订单。敌军阻挡只统计存活、占地相交且 UnitVisible 的单位；部分视野不承诺整村无人。
 
-筑筑效果列表读取Intel.Settlements的Completed、UsedBuilds与ConstructionStageId，按配置阶段生成名称、等级、完整资源与单位属性效果和筛选范围。施工期间列出目标，但收益说明保持旧等级；情报更新为拆除状态后来源说明消失，未观察到的拆除保持最后情报。效果描述由CrownSettlementEffectText按当前语言拼接，作者名称保留原文；正文关闭富文本，未知筑筑情报明确提示。
+筑筑效果列表读取Intel.Settlements的Completed、UsedBuilds与ConstructionStageId，按配置阶段生成名称、等级、完整资源与单位属性效果和筛选范围。据点建设提交后立即显示完成阶段与对应收益；旧施工订单仍列出目标与旧阶段收益；情报更新为拆除状态后来源说明消失，未观察到的拆除保持最后情报。效果描述由CrownSettlementEffectText按当前语言拼接，作者名称保留原文；正文关闭富文本，未知筑筑情报明确提示。
 
 ### 1.2 Csv和ScriptableObject配置项
 
@@ -35,5 +35,9 @@ CrownBoardController在CrownBoardView的静态VillageActions子面板呈现村�
 建筑详情仅在建筑当前可见且已知己方、可控制、处于 Ready 且命令队列为空时开放管理；生产按钮先关闭当前页再打开 CrownProductionController，“建造与升级”先关闭再通过 CrownBoardController.ShowVillageActions 打开分栏菜单。
 
 ## 3. 所属GameStage
+
+### 北境资源说明
+
+北境据点说明使用阵营UsesTribute和实际BuildingIncome，区分基础食物/黄金、科技/筑筑来源与贡品转换。Board资源栏显示食物、黄金、贡品及人口，其他阵营隐藏贡品并重排；黄金预测扣除维护和修理。具体结算与确认生命周期见[北境基础机制](../../northern-foundation-mechanics.md)。
 
 CrownBattleStage通过CrownBattleUI加载，依赖CrownBaseStage的Crown数据组。无新增Stage、Task、配置格式或运行时静态界面构筑。

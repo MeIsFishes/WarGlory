@@ -1,4 +1,4 @@
-# CrownBaseStage
+﻿# CrownBaseStage
 
 ## 1. 该GameStage所代表的逻辑含义
 
@@ -11,6 +11,8 @@
 ## 3. 在何时加载、卸载
 
 HighLevelWarGameEngine.OnAwake调用EnterInitialStageGroup创建并缓存Base；菜单与战场切换保留它。完整活跃组合不包含Base时由框架卸载；重新启用同一Stage会重新建立前端状态。
+
+Main场景只保留配置完整的CrownBootstrap作为启动引擎，UiCanvasProto指向CrownCanvas。Editor非Play状态下，MonoSingleton.Instance只查找现有对象（含未激活对象），没有对象时返回空，不会在查询时创建无配置的场景对象；运行时仍沿原单例初始化与按需创建入口。
 
 GameEngineBase在单例登记后检查当前引擎身份；被拒绝的重复对象直接退出Awake，不再创建ECS单例Entity、UI场景或初始Stage。重复对象销毁时也不清空GameStage窗口正在使用的有效引擎引用。编辑器单位预览通过查找场景内已配置的HighLevelWarGameEngine临时使用染色材质，不通过Instance访问器自动创建空引擎；材质引用在验证结束后恢复。GameStage entry仍由框架GameStageEntryLauncher派发到正式组合入口。
 
@@ -45,3 +47,4 @@ Base本身不登记UiScene；菜单与战场页面分别由对应Stage加载。�
 加载Crown数据组，包含CrownUnitCsvData、CrownRulesData、CrownMapCatalogData及CrownPresentationData。设置经CrownPreferences独立存入PlayerPrefs；音频通过AudioApi，图像通过ResourceApi使用。
 
 GameStage.OnLoadStageData 在实例化 BbxScriptableObject 后、调用 Load 前保留作者资产名称。逐帧动画的 ResourceKey 因此继续对应资源索引中的文件名，不携带 Unity 自动添加的 `(Clone)`；定义登记、准备租约和卸载仍由既有 FrameAnimationAsset/ResourceApi 生命周期处理，作者资产不被修改。
+

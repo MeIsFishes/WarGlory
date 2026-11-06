@@ -36,14 +36,14 @@ ID：`Goblin_GoblinHighPriest`；阵营：哥布林；三本普通兵种。持�
 | 重受击与致死 | `Goblin_GoblinHighPriest_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用并渐隐 |
 | 轻受击 | `Goblin_GoblinHighPriest_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
 | 双待机 | `Goblin_GoblinHighPriest_Idle` | `CrownAnimationNotMoving`；双姿态按待机停留区间循环 |
-| 移动 | `Goblin_GoblinHighPriest_Movement` | `CrownAnimationMoving`；双帧按移动表现时间循环 |
+| 移动 | `Goblin_GoblinHighPriest_Movement` | `CrownAnimationMoving`；四帧按移动表现时间循环 |
 | 技能姿态 | `Goblin_GoblinHighPriest_Cast_Chaos` | `CrownAnimationNotMoving`；由对应技能表现入口选取姿态 |
 
 ## 8. 动画剧本
 
-移动使用独立绘制的两张低迈步姿态，近远侧腿交换前后位置与承重关系；脚贴近地面，不高抬脚或高抬膝，保持同一体型、服装和武器。
+移动使用独立绘制的四张低迈步姿态，近远侧腿交换前后位置与承重关系；脚贴近地面，不高抬脚或高抬膝，保持同一体型、服装和武器。
 
-闲置在双待机之间停留交替。移动以每0.6秒的两张完整姿态交替；动作与受击结束后沿当前状态恢复姿态。普通攻击使用条件允许的单姿态候选，声音沿正式动画事件触发；技能和命中表现见本单位攻击与技能章节。致死复用重受击并渐隐，主体图片不烘焙程序位移或虚影。
+闲置在双待机之间停留交替。移动以每帧0.3秒的四张完整姿态循环，总长仍为1.2秒；动作与受击结束后沿当前状态恢复姿态。普通攻击使用条件允许的单姿态候选，声音沿正式动画事件触发；技能和命中表现见本单位攻击与技能章节。致死复用重受击并渐隐，主体图片不烘焙程序位移或虚影。
 
 ## 9. 配置与资源索引
 
@@ -52,3 +52,7 @@ ID：`Goblin_GoblinHighPriest`；阵营：哥布林；三本普通兵种。持�
 正式动画：`Assets/Resources/Crown/Data/Animations/Goblin_GoblinHighPriest_*.asset`；布局为`CrownPresentationData.asset`中的`Goblin_GoblinHighPriest`，预览键`Crown_GOB_HPR_Preview`。完整源图：`ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-HPR/`；运行图：`Assets/Resources/Crown/Art/Units/Additional/GOB-HPR/`。精度映射：`ArtSources/Animations/manifest.json`。
 
 移动原图与运行图分别位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinHighPriest/Movement/`及`Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinHighPriest/Movement/`，与同外观其他动作共用模型布局和运行精度流程。
+
+
+四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Goblin_GoblinHighPriest](../../../media/art/unit-four-frame-movement/goblin-goblinhighpriest.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
+

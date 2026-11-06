@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Empire_RobinHood_Level3_Movement
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_RobinHood_Level3_Movement
+  Script: "\u4F4E\u8FC8\u6B65\u53CC\u5E27\uFF0C\u8FD1\u8FDC\u817F\u4EA4\u66FF\u627F\u91CD\uFF0C\u6BCF\u5E270.6\u79D2\uFF1B\u6A2A\u6301\u957F\u5F13\uFF0C\u4F69\u5251\u5165\u9798\uFF0C\u6309\u6B63\u5F0F\u79FB\u52A8\u8868\u73B0\u65F6\u949F\u5FAA\u73AF\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_IMP_ROBINHOOD_L3_MoveA
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_ROBINHOOD_L3_MoveB
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.6
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
+      RandomStrings:
+      - Key: Audio.Key
+        Values:
+        - footstep_grass_000
+        - footstep_grass_001
+        - footstep_grass_002
+        - footstep_grass_003
+        - footstep_grass_004
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
+      RandomStrings:
+      - Key: Audio.Key
+        Values:
+        - footstep_grass_000
+        - footstep_grass_001
+        - footstep_grass_002
+        - footstep_grass_003
+        - footstep_grass_004
+    Dependencies: []
+  GroupId: Empire_RobinHood_Level3_Movement
+  VisualId: Empire_RobinHood_Level3
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 7
+    ProjectileSize: 32
+    ArcHeight: 0.25
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

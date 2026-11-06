@@ -7,6 +7,7 @@ namespace HighLevelWar
     public sealed partial class CrownUnitController : CrownUiControllerBase<CrownUnitView>
     {
         private Sprite standing;
+        private Sprite m_ReloadStatusSprite;
         private AnimationSpriteLease standingLease;
         private int playerColor;
         private bool dimmed;
@@ -44,7 +45,7 @@ namespace HighLevelWar
         private Vector3 copiedScale;
         private Quaternion copiedRotation;
         private bool copiedEnabled,copiedForeground;
-        private bool facingLeft,spriteFacesLeft;
+        private bool facingLeft,spriteFacesLeft,canTurn=true;
         private Vector2 motion,modelOffset=new(0,3);
         private float modelSize=46;
         private float healingEffectOpacity=1;
@@ -78,7 +79,7 @@ namespace HighLevelWar
         public bool HasHeroDrawing=>m_Hero;
         public Vector2 DrawPosition=>m_View.UnitLayer.anchoredPosition+motion;
         protected override void OnCrownInit()
-        {m_View.Status.enabled=m_View.Feedback.enabled=false;}
+        {m_View.Status.enabled=m_View.Feedback.enabled=false;m_ReloadStatusSprite=m_View.ReloadIcon.sprite;}
 
         public void ShowShieldPulse(bool breaking)
         {
@@ -155,6 +156,7 @@ namespace HighLevelWar
         }
         public void Bind()
         {
+            m_View.ReloadIcon.sprite=m_ReloadStatusSprite;m_View.ReloadIcon.enabled=false;
             m_FeedbackWorld=null;
             ReleaseForeground();normalOverlayParent=null;DepthChanged=VisualChanged=null;lastDepthUnit=-1;buildingOcclusion=true;
             ClearPoseEcho();
@@ -166,7 +168,7 @@ namespace HighLevelWar
             breathingActive=false;
             standing=null;DrawnUnitId=-1;m_View.Unit.enabled=false;m_View.Effect.enabled=false;motion=Vector2.zero;modelOffset=new Vector2(0,3);modelSize=46;
             healingEffectOpacity=1;
-            facingLeft=false;spriteFacesLeft=false;facingCenterX=0;poseScale=1;poseOffset=Vector2.zero;ClearShieldPulse();
+            facingLeft=false;spriteFacesLeft=false;canTurn=true;facingCenterX=0;poseScale=1;poseOffset=Vector2.zero;ClearShieldPulse();
             m_View.Unit.rectTransform.localScale=Vector3.one;m_View.Unit.color=Color.white;
             SetStatusLayout(new CrownUnitFootprint(default));m_View.HitFlash.enabled=false;
         }
@@ -375,7 +377,9 @@ namespace HighLevelWar
             UpdateHeroHalo(0);
             m_View.HealthTrack.enabled=m_View.HealthFill.enabled=visible;m_View.StatusBacking.enabled=false;
             m_View.HealthTrack.gameObject.SetActive(visible);
-            m_View.ReloadIcon.enabled=visible && reloading;
+            bool frozen=visible && unit.Hp>0 && CrownBuffRules.IsFrozen(unit);
+            m_View.ReloadIcon.sprite=frozen?ResourceApi.LoadSprite("Crown_Status_Frozen"):m_ReloadStatusSprite;
+            m_View.ReloadIcon.enabled=visible && unit.Hp>0 && (frozen || reloading);
             int maxShield=visible?checked(CrownBoardRules.UnitData(unit).Shield+unit.GrantedShieldCapacity):0;
             m_View.ShieldTrack.enabled=m_View.ShieldFill.enabled=visible && maxShield>0;
             // Keep the Graphic's eligibility for the separate shield pulse; empty bars take no list space.
@@ -463,6 +467,7 @@ namespace HighLevelWar
             modelOffset=layout?.MapOffset??new Vector2(0,3);
             facingCenterX=layout?.FacingCenterX??0;
             spriteFacesLeft=layout?.SpriteFacesLeft??false;
+            canTurn=layout?.CanTurn??true;
             m_View.Unit.rectTransform.sizeDelta=Vector2.one*modelSize;
             m_View.HitFlash.rectTransform.sizeDelta=Vector2.one*modelSize;
             ApplyRegistration(facingLeft,poseScale,poseOffset);
@@ -472,7 +477,7 @@ namespace HighLevelWar
             if(sprite==null || frame==null)return;
             m_View.Unit.rectTransform.localRotation=Quaternion.identity;
             // Animated poses and subsequent idle/feedback must share one facing state.
-            facingLeft=left;
+            facingLeft=canTurn?left:spriteFacesLeft;
             m_GroundMotion=frame.GroundMotion;
             animationImages.Bind(m_View.Unit,sprite);CrownPlayerColors.Apply(m_View.Unit,playerColor,dimmed,CrownDyePass.WorldUnit);
             ApplyRegistration(left,frame.Scale,frame.Offset);
@@ -484,6 +489,7 @@ namespace HighLevelWar
         public void Face(bool left)
         {
             if(!HasDrawnUnit)return;
+            left=canTurn?left:spriteFacesLeft;
             bool changed=facingLeft!=left;facingLeft=left;
             if(ApplyRegistration(left,poseScale,poseOffset)||changed){idlePoseDirty=true;SyncUnitParts();}
         }
@@ -554,6 +560,7 @@ namespace HighLevelWar
         private int breathingResourceRevision;
         private bool ApplyRegistration(bool left,float scale,Vector2 offset)
         {
+            left=canTurn?left:spriteFacesLeft;facingLeft=left;
             // Mirror both canvas and registration about the authored body centre.
             // The footer and logical cell are independent of sprite margins and gait.
             poseScale=scale;poseOffset=offset;
@@ -577,6 +584,14 @@ namespace HighLevelWar
         }
         public void ClearAnimationEffect()
         {animationImages.Bind(m_View.Effect,null);m_View.Effect.enabled=false;}
+        public void PlaceAnimationEffect(Vector2 origin,float angle)
+        {
+            var image=m_View.Effect;if(!image.enabled)return;
+            if(facingLeft!=spriteFacesLeft)origin.x=2*facingCenterX-origin.x;
+            var rotation=Quaternion.Euler(0,0,angle);
+            image.rectTransform.anchoredPosition=origin+(Vector2)(rotation*(image.rectTransform.anchoredPosition-new Vector2(0,-19)));
+            image.rectTransform.localRotation=rotation;image.Refresh();
+        }
         public void AnimationEffect(Sprite sprite,CrownAnimationData effect,float seconds,float opacity=1,bool healing=false)
         {
             if(sprite==null || opacity<=0){ClearAnimationEffect();return;}
@@ -591,6 +606,8 @@ namespace HighLevelWar
             image.rectTransform.anchoredPosition=new Vector2(0,-19)+(Vector2.one*.5f-effect.GroundAnchor)*size+
                 Vector2.Lerp(frame.Offset,next.Offset,phase)*(effect.EffectSize*layoutScale/46);
             image.rectTransform.localScale=Vector3.one;image.rectTransform.localRotation=Quaternion.identity;
+            // Native sprite geometry must follow layout changes made after the frame was bound.
+            image.Refresh();
             float fade=index==effect.Frames.Length-1?1-phase:1;
             image.color=new Color(1,1,1,Mathf.Lerp(.3f,1,CrownPreferences.Current.Flash)*(healing?healingEffectOpacity:1)*opacity*fade);
         }

@@ -94,9 +94,15 @@ CrownBoardRenderPreparation.Batch复用加载离屏目标，多次Render提交�
 
 据点静态刷新保留WholeModel，不再因观察者知识中的ConstructionStage额外绘制SiteDemolition首帧。建筑菜单和待完成订单不叠加未建地基；实际建设、取消及拆除仍走既有表现事件。安塞列岛复用原模板与模型CSV，东西空置模型使用Crown_Anse_MilitaryEW；中央模板anse-mercenary-cross-20在6×6范围内由两格宽的横纵臂构成20格十字，地图锚点按当前地图中心及模板偏移定位，模型Offset与占地中心一致。
 
+战斗下拉表现由 CrownDropdownController 统一管理开合进度、平滑曲线、悬停离开容错、主动关闭与中途重开。CrownDropdownControllerBase<TView> 接入既有 Show/Hide 生命周期，科技、大本营和单位总览 Controller 继承该基类；棋盘内部英雄名单和工具菜单持有同一表现控制器，仍由 CrownBoardController 管理已有 View 引用与清理，不创建第二套页面或对象池。关键入口为 CrownDropdownController.Open/Update/Reset、CrownDropdownControllerBase.OnCrownShow/OnUiHide 和 CrownBoardController.Dropdowns。科技与大本营保留 SlideClip 内位移，其他下拉按固定上沿展开；布局每帧提供完整展开位置，关闭清理恢复缩放，不累加位移。取消和外点走收起动效，战局失效与页面隐藏立即清理。Model 监听仍经 ModelWrapper 在 Show 期间生效；按钮与 View 同寿命，仅在初始化注册一次并读取当前绑定目标。
+
+据点首阶加成建设由 CrownBoardController.SubmitVillageConstruction 打开 CrownUnitBonusAssignmentController.OpenConstruction；View 保存来源、费用、名单、肖像、前后槽位与独立底部操作引用。候选切换仅刷新预览，确认把 ConstructionStageId 与 RecruitId 放在同一 Construction 命令中，重复提交由队列与修订保护；取消不产生命令，升级沿原目标。Controller 的 Changed/Invalid 监听仅在 Show 生效，隐藏释放列表、提示和 blocker；SyncMandatoryUnitBonus 不干扰已经打开的建造前选择页，仅为已完成未分配来源保留补选。候选不合法时预览后槽位保持当前计数，未选时隐藏槽位滚动条。新建来源的预览槽显示阶段图标但不打开尚未生效来源的悬浮说明。
+
 ### 2.1 关联界面Controller列表
 
 战场地形、单位、建筑主体、虚影、光环、施工、范围特效和弹道使用原生 SpriteRenderer；CrownSpriteVisual 保留作者 RectTransform 的位置、尺寸与镜像配准，不包含 Graphic 或 CanvasRenderer，也没有逐帧镜像绘制。血条、文字、旗帜、路径及操作控件继续使用 UGUI。
+
+树林由独立MapForest沿CrownForestLayout的整格模板缓存显示，地表材质以_ForestOpacity关闭重复贡献。CrownBoardController.Depth将建筑主体放在BuildingBase起始的负数格深度，树林使用独立层，所有普通单位保持正数格深度，因此据点/总部在树林下、单位在树林上；虚影、迷雾及前景反馈继续沿原层级。CrownBoardUiBuilder与CrownSpriteEditor保存相同静态设置，UiScene的Group和导出位置不变。
 
 CrownBattleSpriteViewport 通过 Pan、Zoom 驱动正交相机，拖拽、键盘及边缘平移、滚轮及按钮缩放、聚焦和事件取景均保持地图内容节点固定。普通与前景世界分别使用 CrownBattleSprites、CrownBattleForeground；Sprite 和对应的状态 UI 在各自世界 Canvas 中一起绘制，再通过两张固定合成面板显示到 MapViewport。前景单位或据点标记存在时才启用前景通道。输入、框选及安全区域取景经 MapToViewport、ViewportToMap、MapToScreen 和 ScreenToMap 转换；单位反馈按同一地图坐标限制边缘，不逐帧投影全体单位。
 
@@ -248,7 +254,7 @@ CrownSkillItemUiBuilder复用CrownTechnologyGrayscale材质与Crown_SpDroplet纹
 英雄经验由CrownBoardUiBuilder.UnitInfo静态构建HeroExperienceRoot，位于上移后的头像下方，包含等级圆框、Sliced底槽、Filled填充与独立数字。组件矩形和文字直接以紧凑尺寸序列化，Transform缩放保持1。RefreshHeroProgression只在单选英雄且肖像可见时显示，NextThreshold决定填充比例及“当前值 / 阈值”，无下一档显示CROWN_HERO_XP_MAX与满条；升级点继续在升级栏。三张_Dark图片经ImportExperienceArt读取alpha边界，并按导入缩小比例保留透明滤波留边；Sprite采用FullRect、圆框/条分别限制导入尺寸，保留alpha并关闭有损压缩，开启多级贴图及三线性采样。底槽设置切片边，pixelsPerUnitMultiplier同时补偿导入后Sprite PPU变化，保持圆端比例。通用CrownUiEditor.ImportArt跳过这组三张多Sprite图片的通用配置，再统一委托ImportExperienceArt，避免后续导入覆盖采样与切片。Image均为白色原色；生成图不在运行时压暗。紧凑信息卡隐藏肖像经验组件，生命/护盾仍采用带空格的斜杠格式且无盾省略。CrownUnitAttribute.prefab由独立Builder保存并经UiApi.EditorOperation.ExportPreloadedView导出，Board重建沿原入口，UiScene分组不变。
 
 
-动画帧、事件、纯时间查询与资源准备使用 [BbxCommon 逐帧动画](../../Gameplay/frame-animation/frame-animation.md)。Board、单位待机、移动与聚落继续管理各自播放时钟；事件准备完成后再推进当前事件，独立移动分别准备。Image、RawImage、遮挡副本和聚落施工材质持有显示帧租约，替换或清空显示后释放；隐藏和静态末帧继续持有，关闭清理显示引用及作用域。主体独立特效由DrawActorOverlay按原事件秒数采样，目标治疗由DrawEventTarget调用AnimationEffect，二者复用既有Effect层；自疗只绘制目标治疗一次。AnimationEffect读取正式效果的尺寸空间、地面锚点、帧配准与透明度，保持人物姿态独立；ResetReaction、Bind、结束及关闭清空效果图片和引用，暂停沿原事件时钟冻结。
+动画帧、事件、纯时间查询与资源准备使用 [BbxCommon 逐帧动画](../../Gameplay/frame-animation/frame-animation.md)。Board、单位待机、移动与聚落继续管理各自播放时钟；事件准备完成后再推进当前事件，独立移动分别准备。Image、RawImage、遮挡副本和聚落施工材质持有显示帧租约，替换或清空显示后释放；隐藏和静态末帧继续持有，关闭清理显示引用及作用域。主体独立特效由DrawActorOverlay按原事件秒数采样，目标治疗由DrawEventTarget调用AnimationEffect，二者复用既有Effect层；自疗只绘制目标治疗一次。AnimationEffect读取正式效果的尺寸空间、地面锚点、帧配准与透明度，保持人物姿态独立；绑定帧并写入本次布局后调用CrownSpriteVisual.Refresh，使SpriteRenderer几何立即同步到正式矩形，首次绑定及复用同帧改变模型布局都沿此入口更新；ResetReaction、Bind、结束及关闭清空效果图片和引用，暂停沿原事件时钟冻结。
 
 
 

@@ -9,7 +9,8 @@ namespace HighLevelWar
         {
             foreach(var row in DataApi.GetEnumerator<CrownUnitModelCsvData>())
             {
-                if(DataApi.GetData<CrownUnitCsvData>(row.UnitId)==null)
+                var unit=DataApi.GetData<CrownUnitCsvData>(row.UnitId);
+                if(unit==null)
                     throw new InvalidOperationException("Invalid model unit: "+row.Id);
                 var layout=DataApi.GetData<CrownPresentationData>()?.Find(row.VisualId);
                 if(layout==null)throw new InvalidOperationException("Missing unit model layout: "+row.Id);
@@ -21,7 +22,11 @@ namespace HighLevelWar
                 foreach(string group in new[]{row.IdleGroup,row.HitGroup})RequireGroup(row,group);
                 if(!string.IsNullOrEmpty(row.MoveVisualId) && DataApi.GetData<CrownPresentationData>().Find(row.MoveVisualId)==null)
                     throw new InvalidOperationException("Missing movement model layout: "+row.Id);
-                RequireGroup(row,row.MoveGroup,true);
+                if(!string.IsNullOrEmpty(row.MoveGroup))RequireGroup(row,row.MoveGroup,true);
+                else if(!string.IsNullOrEmpty(row.MoveVisualId))
+                    throw new InvalidOperationException("Movement model requires a movement group: "+row.Id);
+                else if(unit.Move>0)
+                    throw new InvalidOperationException("Mobile model requires a movement group: "+row.Id);
                 foreach(var mapping in row.ActionGroups)RequireGroup(row,mapping.Value);
             }
             foreach(var unit in DataApi.GetEnumerator<CrownUnitCsvData>())

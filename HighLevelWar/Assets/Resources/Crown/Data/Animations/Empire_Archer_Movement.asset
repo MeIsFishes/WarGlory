@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,14 +15,25 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Empire_Archer_Movement
-  Script: "\u72EC\u7ACB\u4F4E\u8FC8\u6B65\u5F00\u6B65\u4E0E\u4EA4\u53C9\u6B65\u4E24\u5E27\u6BCF0.6\u79D2\u4EA4\u66FF\uFF0C\u8FD1\u8FDC\u817F\u4EA4\u6362\u524D\u540E\u4E0E\u652F\u6491\uFF0C\u53CC\u811A\u8D34\u8FD1\u5730\u9762\uFF1B\u4FDD\u6301\u539F\u4F53\u578B\u3001\u8863\u7532\u53CA\u6B66\u5668\uFF0C\u4E0D\u9AD8\u62AC\u811A\u6216\u62AC\u819D\u3002"
+  Script: "\u56DB\u5F20\u5B8C\u6574\u59FF\u6001\u4F9D\u65E2\u6709\u79FB\u52A8\u8868\u73B0\u79D2\u6570\u5FAA\u73AF\uFF0C\u6BCF\u5E270.3\u79D2\u3001\u603B\u957F1.2\u79D2\uFF1B\u5F00\u6B65\u3001\u8FD1\u8FDC\u817F\u8FC7\u6B65\u53CA\u53CD\u5411\u5F00\u6B65\u8FDE\u7EED\u6362\u811A\uFF0C\u4FDD\u6301\u8863\u7532\u3001\u914D\u8272\u3001\u6B66\u5668\u4E0E\u539F\u58F0\u97F3\u89E6\u53D1\u65F6\u523B\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_IMP_BOW_Movement_A
       Offset: {x: -0.5865536, y: -1.6003537}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1864946
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_BOW_Movement_PassingA
+      Offset: {x: -0.8630884, y: -3.2675252}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.8536973
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,14 +44,25 @@ MonoBehaviour:
       Offset: {x: -0.5865536, y: -1.9050198}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1864946
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_IMP_BOW_Movement_PassingB
+      Offset: {x: -0.86005604, y: -3.145527}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.8473383
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
@@ -53,7 +75,7 @@ MonoBehaviour:
         - footstep_grass_002
         - footstep_grass_003
         - footstep_grass_004
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings:

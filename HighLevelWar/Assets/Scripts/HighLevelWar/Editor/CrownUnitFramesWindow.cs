@@ -288,7 +288,7 @@ namespace HighLevelWar.Editor
                     // Only the authored frame transform scales; the preview bounds stay fixed.
                     float pixels=previewZoom;
                     var registration=layout.MapOffset+frame.Offset*(layout.MapSize/46);
-                    bool flip=mirror!=layout.SpriteFacesLeft;
+                    bool flip=layout.MirrorForFacing(mirror);
                     if(flip)registration.x=2*layout.FacingCenterX-registration.x;
                     Vector2 size=sprite.rect.size*frame.SourceUv.size;
                     size*=layout.MapSize*frame.Scale/Mathf.Max(size.x,size.y)*pixels;

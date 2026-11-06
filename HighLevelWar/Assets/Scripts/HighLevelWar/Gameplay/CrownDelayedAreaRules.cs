@@ -123,6 +123,24 @@ namespace HighLevelWar
             var area=existing??new CrownDelayedAreaState{Owner=state.CurrentPlayer,Cell=cell,ReadyOwnTurn=checked(state.Armies[state.CurrentPlayer].Info.OwnTurn+skill.DelayedArea.Delay),Spec=skill.DelayedArea};
             return LocApi.GetLocText(existing==null?"CROWN_AREA_CREATE":"CROWN_AREA_INJECT")+"\n"+Summary(state,area,existing!=null);
         }
+        public static int NextTurnHp(CrownBattleState state,CrownUnitState unit,int hp)
+        {
+            if(state.Winner!=-2 || !Eligible(unit) || !CrownTeamRules.IsAlive(state,unit.Owner))return hp;
+            int maximum=CrownBoardRules.UnitData(unit).Hp;
+            var footprint=CrownBoardRules.Footprint(unit);
+            foreach(var area in state.DelayedAreas)
+            {
+                if(area.Owner!=unit.Owner || area.ReadyOwnTurn>state.Armies[unit.Owner].Info.OwnTurn+1 || area.Healing<=0)continue;
+                var stage=area.Spec.Stage(area.Injections);bool intersects=false;
+                for(int i=0;i<footprint.Width*footprint.Height;i++)
+                {
+                    var cell=footprint.CellAt(i);int x=Math.Abs(cell.X-area.Cell.X),y=Math.Abs(cell.Y-area.Cell.Y);
+                    if(stage.Square?Math.Max(x,y)<=stage.Radius:x+y<=stage.Radius){intersects=true;break;}
+                }
+                if(intersects)hp=(int)Math.Min(maximum,(long)hp+CrownHealingRules.ReceivedHealing(unit,area.Healing));
+            }
+            return hp;
+        }
         public static void OwnTurnStarted(CrownBattleState state)
         {
             if(state.Winner!=-2){Clear(state);return;}

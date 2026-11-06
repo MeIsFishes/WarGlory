@@ -9,7 +9,7 @@ Shader "Crown/UnitDye"
         [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
         _TeamColor ("Player color", Color) = (0.66,0.2,0.28,1)
-        _SourceProfile ("Source palette: red / teal / blue / flash / HQ cyan / goblin flags / saturated red", Float) = 0
+        _SourceProfile ("Source palette: red / teal / blue / flash / HQ cyan / goblin flags / saturated red / muted blue", Float) = 0
         _Desaturation ("Acted desaturation", Range(0,1)) = 0
         _PriestWhite ("Priest ivory vestments", Range(0,1)) = 0
         _StencilComp ("Stencil Comparison", Float) = 8
@@ -79,7 +79,10 @@ Shader "Crown/UnitDye"
                 if(_SourceProfile>4.5 && _SourceProfile<5.5)mask=smoothstep(-.04,.015,(rgb.g-max(rgb.r,rgb.b))/scale)*
                     smoothstep(.12,.32,(min(rgb.r,rgb.g)-rgb.b)/scale);
                 // Saturated red textiles share a hue with pink skin. Keep pale skin out of this palette.
-                if(_SourceProfile>5.5)mask=red*smoothstep(.54,.68,chroma/scale);
+                if(_SourceProfile>5.5 && _SourceProfile<6.5)mask=red*smoothstep(.54,.68,chroma/scale);
+                // Muted blue textiles retain their hue while excluding near-neutral steel and fur.
+                if(_SourceProfile>6.5)mask=smoothstep(.035,.08,(rgb.b-rgb.r)/scale)*
+                    smoothstep(.025,.065,(rgb.b-rgb.g)/scale)*smoothstep(.085,.13,chroma/scale);
                 float3 target=_TeamColor.rgb;
                 #ifndef UNITY_COLORSPACE_GAMMA
                 target=LinearToGammaSpace(target);

@@ -40,7 +40,7 @@
 | 用途 | 正式动画ID | 条件与循环 |
 | --- | --- | --- |
 | 双待机 | Empire_Archer_Idle | CrownAnimationNotMoving；两张待机交替，进入行动后重置 |
-| 移动 | Empire_Archer_Movement | CrownAnimationMoving；独立低迈步双帧，按移动表现时间交替 |
+| 移动 | Empire_Archer_Movement | CrownAnimationMoving；四帧低迈步，按移动表现时间循环 |
 | 满弦抛射 | Empire_Archer_PrimaryAttack_Light | CrownAnimationNotMoving；单帧发射 |
 | 近战候选 | Empire_Archer_MeleeAttack_Light、Empire_Archer_MeleeAttack_Heavy | CrownAnimationNotMoving；两候选随机，单次动作 |
 | 轻受击 | Empire_Archer_HitReaction_Light | CrownAnimationLightHit；单次反应 |
@@ -48,7 +48,7 @@
 
 ## 8. 动画剧本
 
-- 待机与移动：双待机保持同一体型与装备，移动以低迈步双帧交换前后腿，双脚贴近地面，每0.6秒交替移动双帧；持弓手与另一手均为完整棕色皮手套，手指包握弓把；原图与正式帧共同决定脚底配准。
+- 待机与移动：双待机保持同一体型与装备，移动以接触、过步、对侧接触、对侧过步四帧交换前后腿，双脚贴近地面，每帧0.3秒，循环仍为1.2秒；持弓手与另一手均为完整棕色皮手套，手指包握弓把；原图与正式帧共同决定脚底配准。原脚步声保留在0与0.6秒。[四帧双向对照](../../../media/art/unit-four-frame-movement/empire-archer.png)为Edit Mode生产Controller采样。
 - 远程：触发Primary后显示抬弓满弦姿态，箭矢沿弓把发射口进入正式投射物流程；射手不前移，目标在实际抵达后才播放受击、位移与虚影。发射姿态没有剑风，声音来自该动作的正式事件。
 - 近战：从两个合法候选中抽取同一事件内稳定的姿态；MeleeA闭握弓把并斜切，刀风沿实际刃尖路径；使用原近战位移、同步反应和扩大渐隐攻击虚影。
 - 受击与结束：轻重按受创状态选择；致死强制使用同一重受击，在反应过程中渐隐并清除受击虚影。轻重受击分别播放统一反应声音，存活者回到待机，结束按原流程清理帧资源引用。
@@ -67,4 +67,4 @@
 | 受击声音 | Assets/Resources/Sound/UnitReactions/中的Crown_Hit_Light与Crown_Hit_Heavy；致死直接复用重受击事件 |
 | 帧查看 | Crown/单位帧预览，输入弓箭手或Empire_Archer；可看全部姿态、独立动作、镜像和正式配准 |
 
-移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Archer/Movement/`；运行帧为对应`Assets/Resources/`目录。头盔与身体地标沿待机配准，Frame.Scale与模型布局保留。
+移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Archer/Movement/`；运行帧为对应`Assets/Resources/`目录。新增过步由完整人物生图提取整格，无肢体拼接；按头盔与实际支撑脚底设置新帧Scale/Offset，模型布局保留。

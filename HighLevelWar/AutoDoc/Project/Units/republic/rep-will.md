@@ -74,7 +74,7 @@
 | 外观 | 动画ID | 条件Task | 循环与剧本 |
 | --- | --- | --- | --- |
 | 等级1 | [Republic_Will_Level1_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_Idle.asset) | `CrownAnimationAlways` | 双待机交替；见第8章 |
-| 等级1 | [Republic_Will_Level1_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_Movement.asset) | `CrownAnimationAlways` | 独立低迈步双帧按表现时间循环；车队行见下 |
+| 等级1 | [Republic_Will_Level1_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_Movement.asset) | `CrownAnimationAlways` | 独立低迈步四帧按表现时间循环；车队行见下 |
 | 等级1 | [Republic_Will_Level1_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级1 | [Republic_Will_Level1_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级1 | [Republic_Will_Level1_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_HitReaction_Light.asset) | `CrownAnimationLightHit` | 轻受击；见第8章 |
@@ -82,7 +82,7 @@
 | 等级1 | [Republic_Will_Level1_FlyingHammer](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_FlyingHammer.asset) | `CrownAnimationAlways` | 单张脱手姿态；投射物独立往返，见第8章 |
 | 等级1 | [Republic_Will_Level1_ConstructionPoses](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_ConstructionPoses.asset) | `CrownAnimationAlways` | Task控制举锤/落锤循环；见第8章 |
 | 等级2 | [Republic_Will_Level2_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_Idle.asset) | `CrownAnimationAlways` | 双待机交替；见第8章 |
-| 等级2 | [Republic_Will_Level2_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_Movement.asset) | `CrownAnimationAlways` | 独立低迈步双帧按表现时间循环；车队行见下 |
+| 等级2 | [Republic_Will_Level2_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_Movement.asset) | `CrownAnimationAlways` | 独立低迈步四帧按表现时间循环；车队行见下 |
 | 等级2 | [Republic_Will_Level2_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级2 | [Republic_Will_Level2_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级2 | [Republic_Will_Level2_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_HitReaction_Light.asset) | `CrownAnimationLightHit` | 轻受击；见第8章 |
@@ -90,7 +90,7 @@
 | 等级2 | [Republic_Will_Level2_FlyingHammer](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_FlyingHammer.asset) | `CrownAnimationAlways` | 单张脱手姿态；投射物独立往返，见第8章 |
 | 等级2 | [Republic_Will_Level2_ConstructionPoses](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_ConstructionPoses.asset) | `CrownAnimationAlways` | Task控制举锤/落锤循环；见第8章 |
 | 等级3 | [Republic_Will_Level3_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_Idle.asset) | `CrownAnimationAlways` | 双待机交替；见第8章 |
-| 等级3 | [Republic_Will_Level3_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_Movement.asset) | `CrownAnimationAlways` | 独立低迈步双帧按表现时间循环；车队行见下 |
+| 等级3 | [Republic_Will_Level3_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_Movement.asset) | `CrownAnimationAlways` | 独立低迈步四帧按表现时间循环；车队行见下 |
 | 等级3 | [Republic_Will_Level3_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级3 | [Republic_Will_Level3_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级3 | [Republic_Will_Level3_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_HitReaction_Light.asset) | `CrownAnimationLightHit` | 轻受击；见第8章 |
@@ -98,7 +98,7 @@
 | 等级3 | [Republic_Will_Level3_FlyingHammer](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_FlyingHammer.asset) | `CrownAnimationAlways` | 单张脱手姿态；投射物独立往返，见第8章 |
 | 等级3 | [Republic_Will_Level3_ConstructionPoses](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_ConstructionPoses.asset) | `CrownAnimationAlways` | Task控制举锤/落锤循环；见第8章 |
 | 等级4 | [Republic_Will_Level4_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_Idle.asset) | `CrownAnimationAlways` | 双待机交替；见第8章 |
-| 等级4 | [Republic_Will_Level4_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_Movement.asset) | `CrownAnimationAlways` | 独立低迈步双帧按表现时间循环；车队行见下 |
+| 等级4 | [Republic_Will_Level4_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_Movement.asset) | `CrownAnimationAlways` | 独立低迈步四帧按表现时间循环；车队行见下 |
 | 等级4 | [Republic_Will_Level4_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级4 | [Republic_Will_Level4_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级4 | [Republic_Will_Level4_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_HitReaction_Light.asset) | `CrownAnimationLightHit` | 轻受击；见第8章 |
@@ -106,18 +106,18 @@
 | 等级4 | [Republic_Will_Level4_FlyingHammer](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_FlyingHammer.asset) | `CrownAnimationAlways` | 单张脱手姿态；投射物独立往返，见第8章 |
 | 等级4 | [Republic_Will_Level4_ConstructionPoses](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_ConstructionPoses.asset) | `CrownAnimationAlways` | Task控制举锤/落锤循环；见第8章 |
 | 等级5 | [Republic_Will_Level5_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_Idle.asset) | `CrownAnimationAlways` | 双待机交替；见第8章 |
-| 等级5 | [Republic_Will_Level5_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_Movement.asset) | `CrownAnimationAlways` | 独立低迈步双帧按表现时间循环；车队行见下 |
+| 等级5 | [Republic_Will_Level5_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_Movement.asset) | `CrownAnimationAlways` | 独立低迈步四帧按表现时间循环；车队行见下 |
 | 等级5 | [Republic_Will_Level5_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级5 | [Republic_Will_Level5_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级5 | [Republic_Will_Level5_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_HitReaction_Light.asset) | `CrownAnimationLightHit` | 轻受击；见第8章 |
 | 等级5 | [Republic_Will_Level5_HitReaction_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_HitReaction_Heavy.asset) | `CrownAnimationHeavyHit` | 重受击及死亡复用；见第8章 |
 | 等级5 | [Republic_Will_Level5_FlyingHammer](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_FlyingHammer.asset) | `CrownAnimationAlways` | 单张脱手姿态；投射物独立往返，见第8章 |
 | 等级5 | [Republic_Will_Level5_ConstructionPoses](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_ConstructionPoses.asset) | `CrownAnimationAlways` | Task控制举锤/落锤循环；见第8章 |
-| 车队 | [Republic_Will_Caravan_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Caravan_Movement.asset) | `CrownAnimationAlways` | Task监听移动起止，显示轮辐相位双帧并恢复当级人物 |
+| 车队 | [Republic_Will_Caravan_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Caravan_Movement.asset) | `CrownAnimationAlways` | Task监听移动起止，显示轮辐相位四帧并恢复当级人物 |
 
 ## 8. 动画剧本
 
-- 待机与移动：闲置在两张横持锤姿态间停留交替；移动以交叉步/开步交换近远腿的前后与承重，双脚贴近地面、膝盖保持低位，每0.6秒交替；车队升级授予will-caravan自身监听Task，开始移动才启用完整车体双帧、停止后撤回；两轮始终各八辐，轮辐在正十字/斜十字与半轮辐相位间交替，车篷、箍带、车厢、轮缘和轮心保持，原单帧A直接复用。五级人物移动共十张完整重新生成的画稿，以原级待机为角色、画风和装备参考，整帧包含身体、衣甲、双手与横持锤；经整图均匀像素配准对齐站高与靴底。原待机、攻击、飞锤和施工图保持。身体尺度与落脚基线沿同一模型布局。
+- 待机与移动：闲置在两张横持锤姿态间停留交替；移动以交叉步/开步交换近远腿的前后与承重，双脚贴近地面、膝盖保持低位，每帧0.3秒循环；车队升级授予will-caravan自身监听Task，开始移动才启用完整车体四帧、停止后撤回；两轮始终各八辐，轮辐在正十字/斜十字与半轮辐相位间交替，车篷、箍带、车厢、轮缘和轮心保持，原单帧A直接复用。五级人物移动共二十张完整重新生成的画稿，以原级待机为角色、画风和装备参考，整帧包含身体、衣甲、双手与横持锤；经整图均匀像素配准对齐站高与靴底。原待机、攻击、飞锤和施工图保持。身体尺度与落脚基线沿同一模型布局。
 - 普通攻击：合法近战触发，从符合条件的两张重锤姿态中选取；首帧接触，目标受击同时出现。位移与虚影由正式表现Task配置，攻击者前移、受击者推远且不改逻辑格；接触声音随事件执行，结束后回待机。
 - 受击与死亡：按实际受创选择轻、重反应，死亡直接使用同一重受击帧和声音并渐隐；存活受击显示配置虚影并恢复站位。
 - 飞锤：获得独立技能后显示当级FlyingHammer的单张脱手姿态；投射物按独立弹道飞出、命中并返回，目标等待实际抵达才受击。往返期间保持空手，返回后直接恢复当级待机；没有起手、接取或收势序列。
@@ -132,6 +132,10 @@
 | 技能及科技授予 | [CrownSkillCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownSkillCsvData.csv)；[CrownTechnologyCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv) |
 | 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
 | 英雄身份、升级与成长 | [CrownHeroCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownHeroCsvData.csv)；[CrownHeroUpgradeCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownHeroUpgradeCsvData.csv)；[CrownHeroProgression.asset](../../../../Assets/Resources/Crown/Data/CrownHeroProgression.asset) |
+
+
+
+四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_Will_Caravan](../../../media/art/unit-four-frame-movement/republic-will-caravan.png)、[Republic_Will_Level1](../../../media/art/unit-four-frame-movement/republic-will-level1.png)、[Republic_Will_Level2](../../../media/art/unit-four-frame-movement/republic-will-level2.png)、[Republic_Will_Level3](../../../media/art/unit-four-frame-movement/republic-will-level3.png)、[Republic_Will_Level4](../../../media/art/unit-four-frame-movement/republic-will-level4.png)、[Republic_Will_Level5](../../../media/art/unit-four-frame-movement/republic-will-level5.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 
 ## 10. 升级项
 
@@ -148,6 +152,6 @@
 | 希腊火 `WILL-GREEK-FIRE` | 塔改用希腊火，移除物理标签、无视护甲，对林地敌人具有优势；与火枪互斥。 | 1点；前置：无；互斥：WILL-MUSKET | Attributes → CrownTechnologyApply |
 | 加固建筑 `WILL-REINFORCE` | 提高塔生命、护甲并延长持续时间，同时切换石质模型。 | 1点；前置：无；互斥：无 | Attributes;SummonAttributes;UnitModifiers → CrownTechnologyApply;CrownHeroSummonAttributes;CrownTechnologyModifier |
 | 工程精熟 `WILL-MASTERY` | 降低建塔SP消耗。 | 1点；前置：无；互斥：无 | Attributes;UnitModifiers → CrownTechnologyApply;CrownTechnologyModifier |
-| 大篷车 `WILL-CARAVAN` | 提高移动力，采用骑乘地形消耗；授予`will-caravan`被动，移动期间启用双帧车队外形，结束恢复当级人物。 | 1点；前置：无；互斥：无 | Attributes → CrownTechnologyApply |
+| 大篷车 `WILL-CARAVAN` | 提高移动力，采用骑乘地形消耗；授予`will-caravan`被动，移动期间启用四帧车队外形，结束恢复当级人物。 | 1点；前置：无；互斥：无 | Attributes → CrownTechnologyApply |
 
 升级入口只应用当前英雄实例的效果与授予；点数、前置、互斥和已学状态由英雄升级动作统一维护。未授予技能ID的升级效果仍在本章列出，不混入技能表。

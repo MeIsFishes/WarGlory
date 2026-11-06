@@ -152,7 +152,8 @@ namespace HighLevelWar
                     HasDamageRoll=true,DamageRoll=LastRoll,DamageMinimum=(int)Math.Min(int.MaxValue,decimal.Floor(CrownCombatRules.CounterAmount(PostMitigation(Minimum,context.DamageScale)*preparationScale,Profile.Unit,context.Counter))),
                     DamageMaximum=(int)Math.Min(int.MaxValue,decimal.Floor(CrownCombatRules.CounterAmount(PostMitigation(Maximum,context.DamageScale)*preparationScale,Profile.Unit,context.Counter))),
                     StrikeIndex=index,StrikeCount=count,VolleyInterval=Profile.Definition.VolleyInterval,
-                    FixedImpactTime=context.PoseTime,Pose=context.Pose};
+                    FixedImpactTime=context.PoseTime,Pose=context.Pose,HasAimCell=true,AimCell=context.Scatter?context.Center:target.Cell,
+                    AimOrigin=CrownBoardRules.Footprint(attacker).Center};
                 damage.Loss=hit;CrownBattleLog.Add(state,hit);
                 if(wasAlive && target.Hp<=0)
                 {

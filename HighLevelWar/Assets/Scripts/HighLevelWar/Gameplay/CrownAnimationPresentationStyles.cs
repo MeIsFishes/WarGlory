@@ -6,6 +6,7 @@ namespace HighLevelWar
 {
     public enum ECrownAnimationEase { Linear,InCubic,OutCubic,InOutCubic,SmoothStep }
     public enum ECrownAnimationDirection { Facing,OppositeFacing,TowardInteraction,AwayFromInteraction,Right,Left,Up,Down }
+    public enum ECrownOverlayAimMode { None,AtCell,CardinalToCell }
 
     public struct CrownAnimationMotion
     {
@@ -83,13 +84,16 @@ namespace HighLevelWar
     {
         public CrownAnimationData Animation;
         public float Delay,PlaybackRate,Opacity;
+        public ECrownOverlayAimMode AimMode;
+        public Vector2 OriginOffset;
         public float Duration=>Animation==null?0:Delay+Animation.Duration/PlaybackRate;
         public void Validate()
         {
             if(Animation==null)return;
             if(Animation.Kind!=CrownAnimationKind.Impact || !string.IsNullOrEmpty(Animation.PresentationTaskKey) ||
                 !CrownProjectileStyle.Finite(Delay) || Delay<0 || !CrownUnitPoses.PositiveFinite(PlaybackRate) ||
-                !CrownProjectileStyle.Finite(Opacity) || Opacity<0 || Opacity>1 || !CrownUnitPoses.PositiveFinite(Duration))
+                !CrownProjectileStyle.Finite(Opacity) || Opacity<0 || Opacity>1 || !CrownUnitPoses.PositiveFinite(Duration) ||
+                !Enum.IsDefined(typeof(ECrownOverlayAimMode),AimMode) || !CrownProjectileStyle.Finite(OriginOffset.x) || !CrownProjectileStyle.Finite(OriginOffset.y))
                 throw new InvalidOperationException("Invalid independent animation overlay");
         }
         public bool Sample(float seconds,out float localTime)
@@ -104,13 +108,18 @@ namespace HighLevelWar
     {
         public string AnimationKey;
         public float Delay,PlaybackRate=1,Opacity=1;
-        public enum EField { AnimationKey,Delay,PlaybackRate,Opacity }
+        public ECrownOverlayAimMode AimMode;
+        public float OriginOffsetX,OriginOffsetY;
+        public enum EField { AnimationKey,Delay,PlaybackRate,Opacity,AimMode,OriginOffsetX,OriginOffsetY }
         protected override void RegisterFields()
         {
             RegisterField(EField.AnimationKey,AnimationKey,(f,c)=>AnimationKey=ReadString(f,c));
             RegisterField(EField.Delay,Delay,(f,c)=>Delay=ReadFloat(f,c));
             RegisterField(EField.PlaybackRate,PlaybackRate,(f,c)=>PlaybackRate=ReadFloat(f,c));
             RegisterField(EField.Opacity,Opacity,(f,c)=>Opacity=ReadFloat(f,c));
+            RegisterField(EField.AimMode,AimMode,(f,c)=>AimMode=ReadEnum<ECrownOverlayAimMode>(f,c));
+            RegisterField(EField.OriginOffsetX,OriginOffsetX,(f,c)=>OriginOffsetX=ReadFloat(f,c));
+            RegisterField(EField.OriginOffsetY,OriginOffsetY,(f,c)=>OriginOffsetY=ReadFloat(f,c));
         }
         protected override EOnceState OnExecute()
         {
@@ -119,10 +128,10 @@ namespace HighLevelWar
             var effect=DataApi.GetData<CrownAnimationData>(AnimationKey)
                 ??throw new InvalidOperationException("Missing independent effect: "+AnimationKey);
             if(ReferenceEquals(effect,c.Animation))throw new InvalidOperationException("An overlay cannot reference its actor animation");
-            var overlay=new CrownAnimationOverlay{Animation=effect,Delay=Delay,PlaybackRate=PlaybackRate,Opacity=Opacity};
+            var overlay=new CrownAnimationOverlay{Animation=effect,Delay=Delay,PlaybackRate=PlaybackRate,Opacity=Opacity,AimMode=AimMode,OriginOffset=new Vector2(OriginOffsetX,OriginOffsetY)};
             overlay.Validate();c.PresentationStyle.Overlay=overlay;c.HasOverlay=true;return EOnceState.Succeeded;
         }
-        protected override void OnTaskCollect(){AnimationKey=null;Delay=0;PlaybackRate=Opacity=1;}
+        protected override void OnTaskCollect(){AnimationKey=null;Delay=0;PlaybackRate=Opacity=1;AimMode=default;OriginOffsetX=OriginOffsetY=0;}
     }
 
     [TaskComment("同步提交当前动画所属单位的纯视觉位移，不改变棋盘格或持有UI")]

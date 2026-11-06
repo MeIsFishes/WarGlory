@@ -26,6 +26,21 @@ namespace HighLevelWar
         private bool waving;
         private float headquartersPipsY;
         private float busyTime;
+        private Vector2 flagGroundPosition;
+        private bool captureDropping;
+        public void ShowCaptureDrop(Sprite sprite,int color,float seconds)
+        {
+            ShowCapture(sprite,color,0,0,true,true);
+            m_View.CapturePips.gameObject.SetActive(false);m_View.ProsperityPips.gameObject.SetActive(false);
+            float t=Mathf.Clamp01(seconds/CrownPresentation.CaptureFlagDropSeconds);
+            float height=BbxCommon.DataApi.GetData<CrownPresentationData>()?.CaptureFlagDropHeight??120;
+            FlagDrawRoot.anchoredPosition=flagGroundPosition+Vector2.up*(height*(1-t*t));captureDropping=true;
+        }
+        public void ResetCaptureDrop()
+        {
+            if(!captureDropping)return;
+            FlagDrawRoot.anchoredPosition=flagGroundPosition;captureDropping=false;
+        }
         public int FlagFrame=>windFrame;
         public float WindWait=>windWait;
         protected override void OnCrownUpdate(float seconds)
@@ -70,10 +85,13 @@ namespace HighLevelWar
             SyncWholeMaterial();
         }
         private Vector2 wholeFrameSize,wholeFrameCenter;
+        private CrownSettlementLayoutDocument wholeDocument;
+        private CrownWholeSettlementAppearance wholeAppearance;
         private int wholeConstructionPalette;
         public void WholeAppearance(CrownSettlementLayoutCsvData layout,CrownBuildingTemplate model,CrownWholeSettlementAppearance appearance,Vector2 center)
         {
             var document=layout.Document;
+            wholeDocument=document;wholeAppearance=appearance;
             groundMaterial.SetFloat("_ClothBrightness",model.ClothBrightness);
             DrawRoot.sizeDelta=document.Size(model,appearance)*48;
             groundMaterial.SetVector("_MatteFeatherUv",new Vector4(4/DrawRoot.sizeDelta.x,4/DrawRoot.sizeDelta.y,0,0));
@@ -91,8 +109,11 @@ namespace HighLevelWar
             if(!BbxCommon.ResourceApi.TryGetPreparedAnimationSprite(frame.SpriteKey,out var sprite)||sprite==null)throw new System.InvalidOperationException("Whole headquarters animation is not prepared: "+frame.SpriteKey);
             if(upgradeFrameLease?.Sprite!=sprite)
             {WholeModel(sprite);upgradeFrameLease=BbxCommon.ResourceApi.RetainAnimationSprite(sprite);}
-            var uv=frame.SourceUv;groundMaterial.SetVector("_ArchitectureUv",new Vector4(uv.x,uv.y,uv.width,uv.height));
-            groundMaterial.SetFloat("_WholeAccentPalette",wholeConstructionPalette);
+            var uv=frame.SourceUv;
+            var frameAppearance=wholeDocument!=null && frame.SourceUv==new Rect(0,0,1,1)?System.Array.Find(wholeDocument.Models,a=>a.ModelSpriteKey==frame.SpriteKey):null;
+            CrownWholeSettlementRules.Configure(groundMaterial,frameAppearance??wholeAppearance);
+            groundMaterial.SetFloat("_WholeAccentPalette",frameAppearance?.TintPalette??wholeConstructionPalette);
+            groundMaterial.SetVector("_ArchitectureUv",new Vector4(uv.x,uv.y,uv.width,uv.height));
             var size=new Vector2(wholeFrameSize.x,wholeFrameSize.x*sprite.texture.height*uv.height/(sprite.texture.width*uv.width));
             DrawRoot.sizeDelta=size*(48*frame.Scale);DrawRoot.anchoredPosition=wholeFrameCenter+Vector2.Scale(frame.Offset,size)*48;
             SyncWholeMaterial();
@@ -216,6 +237,7 @@ namespace HighLevelWar
         protected override void OnCrownInit(){surface=m_View.Ground.material;}
         public void Bind(CrownBuildingTemplate template,Sprite sprite,Vector2 center,RectTransform front)
         {
+            wholeDocument=null;wholeAppearance=null;
             template.Validate();
             if(sprite==null)throw new System.InvalidOperationException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0851")+template.SpriteKey);
             if(groundMaterial!=null){groundMaterial.SetTexture("_SettlementFrame",null);ReleaseMaterial(groundMaterial);}
@@ -235,6 +257,7 @@ namespace HighLevelWar
         }
         public void PlaceFlag(Vector2 position,RectTransform layer)
         {
+            flagGroundPosition=position;captureDropping=false;
             m_View.Flag.rectTransform.SetParent(layer,false);m_View.Flag.rectTransform.anchoredPosition=position;
             BusyDrawRoot.SetParent(layer,false);
             CaptureDrawRoot.SetParent(layer,false);ProsperityDrawRoot.SetParent(layer,false);
@@ -278,6 +301,7 @@ namespace HighLevelWar
         }
         protected override void OnUiClose()
         {
+            ResetCaptureDrop();
             RenderingChanged=null;
             // Normal Close restores the reusable View. During destruction the board
             // may already have destroyed these detached nodes; only release resources.
@@ -296,6 +320,7 @@ namespace HighLevelWar
                 m_View.Ground.material=surface;
             }
             busyTime=0;
+            wholeDocument=null;wholeAppearance=null;
             flagFrames=null;windTime=0;windFrame=0;waving=false;
             if(captureMaterial!=null){ReleaseMaterial(captureMaterial);captureMaterial=null;}
             if(groundMaterial!=null){groundMaterial.SetTexture("_SettlementFrame",null);ReleaseMaterial(groundMaterial);groundMaterial=null;}

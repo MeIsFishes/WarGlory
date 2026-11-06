@@ -3,7 +3,7 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    public enum CrownFaction { Empire, Republic, Goblin }
+    public enum CrownFaction { Empire=0, Republic=1, Goblin=2, Northern=3 }
     public enum CrownMovement { Foot, Mounted }
     public enum CrownTerrain { Plain, Road, Forest, Hill, Mountain, Shoal, Water, Bridge }
 
@@ -20,9 +20,11 @@ namespace HighLevelWar
         public int Tier, Hp, Shield, Armor, Move, Vision;
         public int BonusCapacity = -1;
         public int Food, Gold, Supply;
+        public int Tribute,GoldUpkeep;
         public int ProductionCount=1;
         public int SpMax=20,SpRecovery=5;
-        public int InitialSp;
+        public bool StartWithZeroSp;
+        public int? KillExperience;
         public bool IsSummon;
         public string[] SkillIds=Array.Empty<string>();
         public bool Large;
@@ -53,7 +55,8 @@ namespace HighLevelWar
         public int HealMin=>HealingAttack?.DamageMin??0;
         public int HealMax=>HealingAttack?.DamageMax??0;
         public int HealRange=>HealingAttack?.MaxRange??0;
-        public bool SupportsFaction(CrownFaction faction)=>Array.IndexOf(CrownFactionCsvData.Get(faction).UnitIds,Id)>=0;
+        public bool SupportsFaction(CrownFaction faction)=>Array.IndexOf(CrownFactionCsvData.Get(faction).UnitIds,Id)>=0 ||
+            faction==CrownFaction.Northern && CrownMythicRitualRules.Candidate(Id)!=null;
         public ECrownUnitTag Tags;
         [NonSerialized] internal CrownUnitStats BaseStats;
         public int Attack => (DamageMin+DamageMax)/2;
@@ -70,12 +73,16 @@ namespace HighLevelWar
             BonusCapacity=ParseIntFromKey(nameof(BonusCapacity),-1);
             Armor=ParseIntFromKey(nameof(Armor)); Move=ParseIntFromKey(nameof(Move));
             Vision=ParseIntFromKey(nameof(Vision)); Food=ParseIntFromKey(nameof(Food)); Gold=ParseIntFromKey(nameof(Gold));
+            Tribute=ParseIntFromKey(nameof(Tribute),0);
+            GoldUpkeep=ParseIntFromKey(nameof(GoldUpkeep),0);
             ProductionCount=ParseIntFromKey(nameof(ProductionCount),1);
             Supply=int.Parse(GetStringFromKey(nameof(Supply)),System.Globalization.NumberStyles.Integer,System.Globalization.CultureInfo.InvariantCulture);
             Large=ParseIntFromKey(nameof(Large))==1;
             FootprintWidth=ParseIntFromKey(nameof(FootprintWidth),1);FootprintHeight=ParseIntFromKey(nameof(FootprintHeight),1);
             SpMax=ParseIntFromKey(nameof(SpMax),20);SpRecovery=ParseIntFromKey(nameof(SpRecovery),5);
-            InitialSp=ParseIntFromKey(nameof(InitialSp),0);IsSummon=ParseIntFromKey(nameof(IsSummon),0)!=0;
+            StartWithZeroSp=ParseIntFromKey(nameof(StartWithZeroSp),0)!=0;IsSummon=ParseIntFromKey(nameof(IsSummon),0)!=0;
+            string killExperience=GetStringFromKey(nameof(KillExperience));
+            KillExperience=string.IsNullOrWhiteSpace(killExperience)?(int?)null:int.Parse(killExperience,System.Globalization.NumberStyles.Integer,System.Globalization.CultureInfo.InvariantCulture);
             SkillIds=GetStringFromKey(nameof(SkillIds)).Split(new[]{';'},StringSplitOptions.RemoveEmptyEntries);
             AttackIds=GetStringFromKey(nameof(AttackIds)).Split(';');
             Tags=ECrownUnitTag.None;
@@ -131,7 +138,7 @@ namespace HighLevelWar
             // Balance values belong to the table; validate only usable data and supported structure.
             if (string.IsNullOrWhiteSpace(Id) || BonusCapacity < -1 || FootprintWidth<1 || FootprintHeight<1 || Tier<1 || Tier>3 || Hp<1 ||
                 Armor<0 || Shield<0 || Move<0 || Vision<0 || SpMax<0 || SpRecovery<0 ||
-                InitialSp<0 || InitialSp>SpMax || ProductionCount<1 || Food<0 || Gold<0 || Supply<0 || !IsSummon && Supply==0 || AttackIds==null || AttackIds.Length==0)
+                GoldUpkeep<0 || Tribute<0 || KillExperience<0 || ProductionCount<1 || Food<0 || Gold<0 || Supply<0 || !IsSummon && Supply==0 || AttackIds==null || AttackIds.Length==0)
                 throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0481") + Id);
             var ids=new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
             foreach(var id in AttackIds)if(string.IsNullOrWhiteSpace(id) || !ids.Add(id))throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0482")+Id);

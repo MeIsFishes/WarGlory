@@ -137,6 +137,9 @@ namespace HighLevelWar
                 cells.RemoveAll(cell=>!actionPaths.ContainsKey(cell));
                 var map=CrownBoardRules.Map(s);var distances=duty.Kind==ECrownStrategicTask.None?null:CrownAiStrategy.DistanceField(s,u);
                 var objective=map.Buildings.Find(b=>b.Id==duty.TargetBuilding);var originFootprint=CrownBoardRules.Footprint(u);
+                bool captureDuty=duty.Kind==ECrownStrategicTask.Capture && objective!=null &&
+                    s.Intel[u.Owner].BuildingOwners[map.Buildings.IndexOf(objective)]==-1;
+                bool holdingCapture=captureDuty && originFootprint.Intersects(objective);
                 int objectiveDistance=duty.Kind==ECrownStrategicTask.None?int.MaxValue:originFootprint.DistanceTo(duty.Destination);
                 if(objective!=null)
                 {
@@ -153,13 +156,13 @@ namespace HighLevelWar
                 TacticalFact(c,"Retreat",duty.Kind==ECrownStrategicTask.Retreat?1:0);TacticalFact(c,"Medical",squad!=null && CrownAiSquads.Template(squad).AvoidCombat?1:0);
                 TacticalFact(c,"ActorHp",u.Hp);TacticalFact(c,"ActorPower",CrownCombatPowerRules.Evaluate(data,u.Hp,u.Shield,CrownCombatRules.Armor(s,u)));
                 TacticalFact(c,"GoalDistance",from);TacticalFact(c,"Assembling",squad!=null && squad.Phase!=ECrownSquadPhase.Active?1:0);
-                TacticalFact(c,"Capturing",u.CaptureProgress>0?1:0);
+                TacticalFact(c,"Capturing",holdingCapture || u.CaptureProgress>0?1:0);
                 TacticalFact(c,"HoldingDuty",duty.Kind==ECrownStrategicTask.Guard && CrownAiStrategy.Arrived(s,u,u.Cell)?1:0);
                 if(!Array.Exists(data.AttackIds,id=>id==row.PrimaryAttackId))throw new InvalidOperationException("Invalid primary attack: "+u.UnitId);
                 attackIds.Add(row.PrimaryAttackId);foreach(string id in data.AttackIds)if(id!=row.PrimaryAttackId)attackIds.Add(id);
                 bool formingAssembly=duty.OperationId>0 && squad?.Phase==ECrownSquadPhase.Assembling && !duty.Reconnaissance;
                 bool KeepsAssemblyProgress(CrownCell cell)=>CrownFrontOperations.AssemblyAreaContains(s,u,cell) || Goal(cell)<=bestGoal;
-                void TargetFacts(CrownUnitState target,CrownAttackProfile attack,TacticalOption best,bool disruptAssembly)
+                void TargetFacts(CrownUnitState target,CrownAttackProfile attack,TacticalOption best,bool disruptAssembly,bool leavesCapture)
                 {
                     TacticalFact(c,"ActorMelee",(attack.Definition.Tags&ECrownAttackTag.Melee)!=0?1:0);
                     bool healing=attack.Definition.IsHealing;string attackId=attack.Definition.Id;
@@ -180,6 +183,7 @@ namespace HighLevelWar
                     TacticalFact(c,"FreeAttack",!healing && best.Damage>0 && best.Counter<=0?1:0);
                     TacticalFact(c,"AdvantageAttack",!healing && best.Survives && best.Damage>best.Counter?1:0);
                     TacticalFact(c,"AssemblyDisruption",!healing && disruptAssembly?1:0);
+                    TacticalFact(c,"TargetLeavesCaptureSite",!healing && leavesCapture?1:0);
                     TacticalFact(c,"Damage",best.Damage);TacticalFact(c,"Healing",best.Healing);TacticalFact(c,"IsHealing",healing?1:0);
                     TacticalFact(c,"TargetShieldBroken",td.Shield>0 && target.Shield<=0?1:0);
                     TacticalFact(c,"KillProbability",best.KillProbability);TacticalFact(c,"ReloadMelee",new CrownAttackProfile(data,row.PrimaryAttackId).Definition.Reload && new CrownAttackProfile(data,row.PrimaryAttackId).MaxRange>1 && attack.MaxRange==1?1:0);
@@ -191,6 +195,9 @@ namespace HighLevelWar
                     TacticalFact(c,"TargetValue",targetValue);TacticalFact(c,"DamageFraction",damageFraction);TacticalFact(c,"EffectivePower",targetValue*damageFraction);
                     TacticalFact(c,"CounterBonus",healing?0:CrownAttackRules.Bonus(attack,td));
                     TacticalFact(c,"DutyDeviation",Math.Max(0,Goal(target.Cell)-from));
+                    int targetGoal=Goal(target.Cell);
+                    if(targetGoal>=map.Width*map.Height)targetGoal=Goal(best.Cell);
+                    TacticalFact(c,"TargetGoalProgress",healing || duty.Kind==ECrownStrategicTask.None || from>=map.Width*map.Height?0:Math.Clamp((from-targetGoal)/(double)Math.Max(1,data.Move),0,1));
                     foreach(var tag in CrownAttackRules.BonusTagKinds)TacticalFact(c,"TargetTag."+tag,tag!=ECrownUnitTag.None && (td.Tags&tag)!=0?1:0);
                 }
                 string chosenAttack=null;CrownUnitState chosenTarget=null;double targetScore=0;
@@ -213,7 +220,8 @@ namespace HighLevelWar
                         bool disruptAssembly=formingAssembly;
                         if(disruptAssembly)foreach(var option in options)
                             if(KeepsAssemblyProgress(option.Cell)){disruptAssembly=false;break;}
-                        TargetFacts(target,attack,best,disruptAssembly);
+                        bool leavesCapture=holdingCapture && !options.Exists(option=>CrownBoardRules.Footprint(u,option.Cell).Intersects(objective));
+                        TargetFacts(target,attack,best,disruptAssembly,leavesCapture);
                         double value=CrownAiScoring.Evaluate(c,row.TargetTask,"target",u.Id+"/"+attackId+"/"+target.Id,"Tactics.Score");
                         if(value>-999){targets.Add(new TacticalTarget{Unit=target,Attack=attackId,AttackRank=attackIds.IndexOf(attackId),Score=value});}
                     }
@@ -256,7 +264,7 @@ namespace HighLevelWar
                     {
                         var option=options[i];int to=Goal(option.Cell);double allies=0;int adjacentAllies=0;
                         if(chosenTarget!=null)TargetFacts(chosenTarget,selectedAttack.Value,option,
-                            formingAssembly && !KeepsAssemblyProgress(option.Cell));
+                            formingAssembly && !KeepsAssemblyProgress(option.Cell),holdingCapture && !CrownBoardRules.Footprint(u,option.Cell).Intersects(objective));
                         int adjacentEnemies=0;var footprint=CrownBoardRules.Footprint(u,option.Cell);
                         foreach(var ally in source.TeamSupport)
                         {
@@ -269,7 +277,7 @@ namespace HighLevelWar
                         }
                         foreach(var enemy in source.Enemies)if(enemy.Hp>0 && enemy.Footprint.DistanceTo(footprint)<=1)adjacentEnemies++;
                         TacticalFact(c,"AdjacentEnemies",adjacentEnemies);
-                        TacticalFact(c,"CaptureObjectiveCell",duty.Kind==ECrownStrategicTask.Capture && objective!=null && !objective.Headquarters && footprint.Intersects(objective)?1:0);
+                        TacticalFact(c,"CaptureObjectiveCell",captureDuty && footprint.Intersects(objective)?1:0);
                         int approachDistance=approachDistances.TryGetValue(option.Cell,out int distance)?distance:-1;
                         TacticalFact(c,"BStarApproachDistance",approachDistance);
                         TacticalFact(c,"BStarApproach",approachDistance>=0?Math.Pow(approachDecay,approachDistance):0);
@@ -309,7 +317,7 @@ namespace HighLevelWar
                             foreach(var target in candidates)
                             {
                                 if(!TryTacticalOption(source,u,target,attack,destination,out var option))continue;
-                                TargetFacts(target,attack,option,formingAssembly && !KeepsAssemblyProgress(option.Cell));
+                                TargetFacts(target,attack,option,formingAssembly && !KeepsAssemblyProgress(option.Cell),holdingCapture && !CrownBoardRules.Footprint(u,option.Cell).Intersects(objective));
                                 double value=CrownAiScoring.Evaluate(c,row.AfterMarchAttackTask,"after-march",u.Id+"/"+attackId+"/"+target.Id,"Tactics.Score");
                                 targets.Add(new TacticalTarget{Unit=target,Attack=attackId,Score=value});scores.Add(value);optionIds.Add(u.Id+"/"+attackId+"/"+target.Id);
                             }

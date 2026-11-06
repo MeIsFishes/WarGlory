@@ -13,13 +13,17 @@ Shader "Crown/TerrainSurface"
         _RoadGravelTex ("Road gravel", 2D) = "white" {}
         _RoadCobbleTex ("Road paving", 2D) = "white" {}
         _DetailTex ("Meadow detail atlas (2 by 2)", 2D) = "black" {}
-        _ForestTex ("Individual trees (4 by 2)", 2D) = "black" {}
         _RockTex ("Mountain and hill atlas (2 by 2)", 2D) = "black" {}
         _ShoreTex ("River stone atlas (2 by 2)", 2D) = "black" {}
         _WetCells ("Derived water topology", 2D) = "black" {}
         _ForestSurface ("Cached individual forest", 2D) = "black" {}
+        _ForestOpacity ("Forest contribution",Float)=1
         _BakedSurface ("Cached continuous terrain", 2D) = "black" {}
         _UseBakedSurface ("Use cached terrain", Float) = 0
+        [HideInInspector] _UseFactionTransition ("Blend terrain caches", Float) = 0
+        [HideInInspector] _FactionSourceSurface ("Preserved terrain", 2D) = "black" {}
+        [HideInInspector] _FactionFromCells ("Source weights", 2D) = "black" {}
+        [HideInInspector] _FactionToCells ("Target weights", 2D) = "black" {}
         _FactionCells ("Derived faction ownership", 2D) = "black" {}
         _FactionTextures ("Faction texture palette", 2DArray) = "" {}
         _MapSize ("Map cells", Vector) = (1,1,0,0)
@@ -57,8 +61,14 @@ Shader "Crown/TerrainSurface"
             struct v2f { float4 vertex:SV_POSITION; fixed4 color:COLOR; float2 uv:TEXCOORD0; float2 local:TEXCOORD1; float2 map:TEXCOORD2; UNITY_VERTEX_OUTPUT_STEREO };
             sampler2D _MainTex,_GroundTex,_WaterTex,_DetailTex,_RockTex,_ShoreTex,_WetCells;
             sampler2D _BuildingRoads;
-            sampler2D _BakedSurface,_ForestSurface;
+            UNITY_DECLARE_TEX2D(_BakedSurface);
+            UNITY_DECLARE_TEX2D_NOSAMPLER(_FactionSourceSurface);
+            UNITY_DECLARE_TEX2D_NOSAMPLER(_FactionFromCells);
+            UNITY_DECLARE_TEX2D_NOSAMPLER(_FactionToCells);
+            sampler2D _ForestSurface;
+            float _UseFactionTransition;
             float _UseBakedSurface;
+            float _ForestOpacity;
             sampler2D _RoadDirtTex,_RoadGravelTex,_RoadCobbleTex,_ShoalTex,_BridgeTex;
             float4 _MapSize;
             float4 _PreviewCell;
@@ -127,7 +137,21 @@ Shader "Crown/TerrainSurface"
                 if(_PreviewCell.w>.5){q=_PreviewCell.xy+i.uv*(_PreviewCell.w>1.5?_MapSize.xy:float2(1,1));i.map=q-_MapSize.xy*.5;}
                 [branch] if(_UseBakedSurface>.5)
                 {
-                    fixed4 cached=tex2D(_BakedSurface,q/_MapSize.xy)*i.color;
+                    float2 uv=q/_MapSize.xy;
+                    fixed4 cached=UNITY_SAMPLE_TEX2D(_BakedSurface,uv);
+                    [branch] if(_UseFactionTransition>.5)
+                    {
+                        float2 drift=float2(noise(q*2.1+13),noise(q*2.1+57))-.5;
+                        float2 cellUv=(q+drift*.16)/_MapSize.xy;
+                        float4 from=UNITY_SAMPLE_TEX2D_SAMPLER(_FactionFromCells,_FactionTextures,cellUv);
+                        float4 to=UNITY_SAMPLE_TEX2D_SAMPLER(_FactionToCells,_FactionTextures,cellUv);
+                        float4 current=UNITY_SAMPLE_TEX2D_SAMPLER(_FactionCells,_FactionTextures,cellUv);
+                        float4 delta=to-from;
+                        float magnitude=dot(delta,delta);
+                        float progress=magnitude>.00001?saturate(dot(current-from,delta)/magnitude):1;
+                        cached=lerp(UNITY_SAMPLE_TEX2D_SAMPLER(_FactionSourceSurface,_BakedSurface,uv),cached,progress);
+                    }
+                    cached*=i.color;
                     #ifdef UNITY_UI_CLIP_RECT
                     cached.a*=UnityGet2DClipping(i.local,_ClipRect);
                     #endif
@@ -184,7 +208,7 @@ Shader "Crown/TerrainSurface"
                             (quadrant+clamp(uv,.002,.998))*.5;
                         fixed4 detail=tex2D(_DetailTex,detailUv);
                         if(variant>2.5)
-                        {detail.rgb=factionField(detail.rgb,i.map*2.8,0,factionBlend);detail.a*=dot(factionWeights(origin+.5),_FactionGrassDetails);}
+                        {detail.rgb=factionField(detail.rgb,i.map*2.8,0,factionBlend);float4 detailWeights=factionWeights(origin+.5);detail.a*=dot(detailWeights,_FactionGrassDetails)+saturate(1-dot(detailWeights,1));}
                         if(variant<2.5)
                         {
                             // Five existing rock silhouettes: the angular meadow cluster
@@ -283,7 +307,7 @@ Shader "Crown/TerrainSurface"
                     }
                 }
                 // Individual trees are assembled once and shared by every receiving cell.
-                fixed4 forest=tex2D(_ForestSurface,q/_MapSize.xy);
+                fixed4 forest=tex2D(_ForestSurface,q/_MapSize.xy)*_ForestOpacity;
                 source.rgb=forest.rgb+source.rgb*(1-forest.a);
                 source*=i.color;
                 #ifdef UNITY_UI_CLIP_RECT

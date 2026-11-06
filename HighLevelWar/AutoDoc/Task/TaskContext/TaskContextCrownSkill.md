@@ -25,8 +25,10 @@ TaskContextCrownSkill；HighLevelWar.TaskContextCrownSkill。
 - HintCells，List<CrownCell>，悬停位置对应的地图内区域格；不可空，默认空集合。
 - TargetCells，List<CrownCell>，本次正式效果已经确定的目标格；不可空，默认空集合，其他类技能允许为空。
 - CombatEvents，TaskContextCrownBuff，本次技能效果的同步事件通道及回调输入；条件可空，查询和选取阶段为空，效果阶段有效，默认 null。
+- EffectEventStart，int，本次即时效果的战斗事件起始位置；条件可空，读取本次真实命中时不可省略，默认0，必须在当前State.Events范围内；回池归零，不表示同步事件通道的计数。
 
 - PoseSteps，List<CrownSkillPoseStep>，有序的目标格、动作请求组、正式帧、保持时间及恢复规格；不可空，默认空表示普通选格，回池清空；实际命中时跳过无效目标并压紧开始时刻。
+- PoseSteps中的AlternateFrame，int?，每项可选的第二候选帧；可空，默认null保留固定帧；非空时按本次有效挥击序号交替，首击使用原Pose.Frame，候选必须位于同一正式姿态库内。无效目标不推进相位，最终事件仅保留选定的单一帧。
 - Recovery，CrownPoseRecovery，本次姿态序列的恢复组、表现图、类型化参数及保持时间；条件可空，姿态序列必须有效，默认空规格，回池清空。
 - FacingLeft，bool，施放时实际显示朝向；可空，默认false表示朝右，true表示横向镜像；不随首个命中目标重算，回池清零。
 - DeclaringPoses，bool，当前为姿态声明子Context；可空，默认false，true只允许追加纯声明，拒绝随机选格与递归构建，回池清零。

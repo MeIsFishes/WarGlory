@@ -1,0 +1,37 @@
+{
+  "mode": "built-in image_gen",
+  "request": "参考持矛民兵画风和颜色重绘全部帧，严格保留持剑民兵原身形、头身比例、姿态、武装和构图",
+  "basePrompt": "Use case: style-transfer. Edit target image1, reference style/color image2. CRITICAL user requirement: preserve EXACTLY image1 stocky broad-bodied sword militia man, original head-to-body proportions, shoulder/torso width, limb thickness, pose, sword/shield geometry, equipment, scarf, canvas composition and silhouette. Do not copy image2 character or body shape. Do NOT make him slimmer, smaller, taller, younger or redesign him. Repaint ONLY surface colors and rendering style to match image2: brighter saturated medium cobalt blue cloth and shield, cream/off-white existing trim, warm brown leather, dark gray trousers, muted matte steel, warm skin; use image2 confident dark outlines and simplified readable painterly shadow blocks, less tiny weathering scratches and less photographic metal/gloss. Preserve the original blue scarf, original blue sleeves, original sword and original visible fingers and all clothing design details of image1, merely recolor/re-render surfaces. Keep original EXACT pose, facial identity, closed stance, elbow position, blade angle, feet position. Entire silhouette must align with input1 as closely as possible. Transparent PNG, retain transparent padding and full canvas, no floor/no cast shadow/no text/no spear. One full-body sprite only.",
+  "poseOverrides": [
+    [
+      "idle-b",
+      "REP-SMIL/Crown_REP_SMIL_Idle_Flat_04.png"
+    ],
+    [
+      "move-a",
+      "Republic_SwordMilitia/Movement/Crown_REP_SMIL_Movement_A.png"
+    ],
+    [
+      "move-b",
+      "Republic_SwordMilitia/Movement/Crown_REP_SMIL_Movement_B.png"
+    ],
+    [
+      "attack-up",
+      "Republic_SwordMilitia/Crown_REP_SMIL_Pose_PrimaryAttack_Light.png"
+    ],
+    [
+      "attack-down",
+      "Republic_SwordMilitia/Crown_REP_SMIL_Pose_PrimaryAttack_Heavy.png"
+    ],
+    [
+      "hit-light",
+      "REP-SMIL/Crown_REP_SMIL_Hit_Light_Flat_04.png"
+    ],
+    [
+      "hit-heavy",
+      "REP-SMIL/Crown_REP_SMIL_Hit_Heavy_Flat_04.png"
+    ]
+  ],
+  "correction": "轻受击盾框与盾心改回中性钢灰色。首轮改变体型的图集与移动图废弃，未导入。",
+  "registration": "Whole-frame uniform downscale and translation using head and foot landmarks, no body-part compositing, no changes to animation Scale/Offset."
+}

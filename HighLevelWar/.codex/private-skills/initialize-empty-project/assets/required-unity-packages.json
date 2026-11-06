@@ -1,8 +1,8 @@
 {
   "dependencies": {
-    "com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#v10.0.0",
+    "cn.tuanjie.codely.bridge": "1.0.88",
     "com.unity.entities": "1.0.0-pre.65",
-    "com.unity.textmeshpro": "3.0.6",
+    "com.unity.textmeshpro": "3.0.9",
     "com.unity.ugui": "1.0.0"
   }
 }

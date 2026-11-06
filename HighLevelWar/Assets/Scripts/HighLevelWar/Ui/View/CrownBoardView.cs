@@ -8,7 +8,7 @@ namespace HighLevelWar
     public sealed class CrownBoardView : UiViewBase
     {
         public UiList Tiles,Units,CellHints,AreaEffects,CombatEffects;
-        public CrownSpriteVisual MapTerrain,MapFog;
+        public CrownSpriteVisual MapTerrain,MapForest,MapFog;
         public CrownSpriteVisual MapImpact;
         public TextMeshProUGUI MapFeedback;
         public CrownSpriteVisual[] ScatterImpacts;
@@ -41,6 +41,7 @@ namespace HighLevelWar
         public UnityEngine.EventSystems.EventTrigger MapInput;
         public Image[] FactionFlags;
         public Button Tools;
+        public Button MythicRitual;
         public Button Technology,Headquarters,UnitOverview;
         public Button Hero,VillageHeroRecruit;
         public UiEventListener HeroHover;
@@ -52,9 +53,11 @@ namespace HighLevelWar
         public ScrollRect HeroRecruitScroll;
         public RectTransform HeroDivider;
         public UiEventListener TechnologyHover,HeadquartersHover;
+        public UiEventListener MythicRitualHover;
         public GameObject ToolPanel;
         public TextMeshProUGUI Resources,Details,Preview,EndLabel;
         public RectTransform[] ResourceGroups;
+        public UiEventListener[] ResourceHover;
         public TextMeshProUGUI[] ResourceValues,ResourceFlows;
         public Button Cancel,Confirm,EndTurn,Pause,ZoomIn,ZoomOut;
         public Image Portrait;

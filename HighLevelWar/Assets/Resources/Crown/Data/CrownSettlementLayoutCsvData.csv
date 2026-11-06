@@ -71,3 +71,6 @@ anse-islands:anse-village-north-4,anse-islands,anse-village-north-4,CrownSettlem
 anse-islands:anse-village-west-4,anse-islands,anse-village-west-4,CrownSettlementLayout_anse_village_west
 *:anse-village-east-4,*,anse-village-east-4,CrownSettlementLayout_anse_village_east
 anse-islands:anse-village-east-4,anse-islands,anse-village-east-4,CrownSettlementLayout_anse_village_east
+*:hq-northern-1,*,hq-northern-1,CrownSettlementLayout_headquarters
+*:hq-northern-2,*,hq-northern-2,CrownSettlementLayout_headquarters
+*:hq-northern-3,*,hq-northern-3,CrownSettlementLayout_headquarters

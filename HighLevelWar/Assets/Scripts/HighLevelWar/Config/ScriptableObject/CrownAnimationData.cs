@@ -92,10 +92,14 @@ namespace HighLevelWar
             if((Kind==CrownAnimationKind.Action || Kind==CrownAnimationKind.Hit) && count!=1 ||
                 Kind==CrownAnimationKind.Idle && count!=2)
                 throw new ArgumentException(Id+": animation does not match its required pose count");
-            if(Kind==CrownAnimationKind.Move && (count!=2 || sequence.DefaultFrameSeconds!=.6f ||
-                sequence.Frames[0].Seconds!=.6f || sequence.Frames[1].Seconds!=.6f ||
-                sequence.Frames[0].SpriteKey==sequence.Frames[1].SpriteKey))
-                throw new ArgumentException(Id+": movement requires two distinct frames at 0.6 seconds each");
+            if(Kind==CrownAnimationKind.Move)
+            {
+                if(count<2)throw new ArgumentException(Id+": movement requires distinct poses");
+                for(int i=0;i<count;i++)
+                    for(int j=0;j<i;j++)
+                        if(sequence.Frames[i].SpriteKey==sequence.Frames[j].SpriteKey)
+                            throw new ArgumentException(Id+": movement repeats a pose");
+            }
         }
         public float PoseSeconds(int frame=0)
         {

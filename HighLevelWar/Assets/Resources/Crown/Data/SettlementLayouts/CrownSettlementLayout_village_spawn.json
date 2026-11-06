@@ -156,6 +156,21 @@
           "height": 1
         }
       ]
+    },
+    {
+      "Faction": 3,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Whole_Spawn_Empire",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
     }
   ],
   "SharedGrassEdges": true,

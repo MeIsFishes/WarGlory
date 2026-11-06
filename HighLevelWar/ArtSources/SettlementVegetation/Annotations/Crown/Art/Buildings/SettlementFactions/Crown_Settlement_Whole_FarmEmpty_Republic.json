@@ -1,0 +1,14 @@
+{
+ "Version":1,
+ "SpriteKey":"Crown_Settlement_Whole_FarmEmpty_Republic",
+ "Width":1254, "Height":1254,
+ "SourceHash":"5f6fe4dd8b0152bf1a5bade874cdb1abde62eb2471e4a798d4602546b13eda72",
+ "LayoutPath":"Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
+ "LayoutHash":"6ae2e614aaca449d70683c98b0ee2f8949da429050012ce1975a938011cad290",
+ "GroundAnnotation":"ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_Whole_FarmEmpty_Republic.png",
+ "AtlasColumns":1, "AtlasRows":1,
+ "Roads":"Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths",
+ "Vegetation":"White labels grass and green leaves; entities mask protects source-aligned bushes and crops; golden wheat and red fruits are protected materials.",
+ "Ground":"Opaque grayscale; source-aligned per-cell contact feather only; plants/buildings/props/blank gutters protected.",
+ "ManualProtectionBoxesTopLeft1254":"420,250,145,140;750,250,160,180;10,440,220,320;325,425,170,135;500,500,80,105;830,525,145,95;1140,550,110,240;830,720,330,145;415,850,150,135;650,910,240,250"
+}

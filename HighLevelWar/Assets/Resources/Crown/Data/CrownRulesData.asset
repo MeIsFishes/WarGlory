@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23,6 +23,7 @@ MonoBehaviour:
   ProsperityIncomePercent: 20
   SettlementVision: 3
   RepairPercent: 20
+  UpkeepHpLossPercent: 20
   ScatterCells: 5
   InitialFood: 100
   InitialGold: 50

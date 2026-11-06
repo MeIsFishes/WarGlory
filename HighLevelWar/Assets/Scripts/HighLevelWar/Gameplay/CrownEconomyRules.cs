@@ -29,11 +29,22 @@ namespace HighLevelWar
             foreach(var building in s.Buildings)
                 if(building.Owner==player && building.Order==CrownOrderKind.Recruit)
                     used+=(long)PendingUnits(building)*CrownAttributeRules.ForPlayer(s,player,building.UnitId).Supply;
+                else if(building.Owner==player && building.Order==CrownOrderKind.Ritual)
+                    used+=CrownAttributeRules.ForPlayer(s,player,building.UnitId).Supply;
             return used;
         }
         public static bool SupplyAllowed(CrownBattleState s,int player,ICrownUnitStats unit)
             =>SupplyUsed(s,player)+(long)unit.Supply*unit.ProductionCount<=SupplyCapacity(s,player);
         public static int RecruitTurns(ICrownUnitStats unit) => 0;
+        public static int RecruitTributeCost(CrownBattleState state,CrownBuildingState building,string unitId)
+        {
+            int basis=DataApi.GetData<CrownUnitCsvData>(unitId)?.Tribute??0;
+            if(basis==0)return 0;
+            if(state==null || building==null || building.Owner<0 || building.Owner>=state.Armies.Length)throw new ArgumentException("Recruitment location required for tribute cost.");
+            var faction=CrownFactionCsvData.Get(state.Armies[building.Owner].Info.Faction);
+            return CrownTechnologyRules.Headquarters(state,building.Owner)==building?basis:
+                checked((int)(((long)basis*faction.OutsideTributePercent+99)/100));
+        }
         public static int FoodIncome(CrownBuildingDefinition building,int tier,int prosperity=0)
             => BaseIncome(building,tier,prosperity).Food;
         public static int GoldIncome(CrownBuildingDefinition building,int tier,int prosperity=0)
@@ -55,12 +66,13 @@ namespace HighLevelWar
             var errors=new System.Collections.Generic.List<string>();
             if(b==null || b.Owner!=s.CurrentPlayer || d==null){errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0180"));return errors;}
             d=CrownAttributeRules.ForPlayer(s,b.Owner,d.Id);
+            if(CrownMythicRitualRules.Candidate(d.Id)!=null)errors.Add(LocApi.GetLocText("CROWN_RITUAL_ONLY"));
             var heroProblem=CrownHeroRules.RecruitProblem(s,b,d.Id);
             if(heroProblem!=null)errors.Add(heroProblem);
             var a=s.Armies[b.Owner];
             if(Array.IndexOf(CrownFactionCsvData.Get(a.Info.Faction).UnitIds,d.Id)<0)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0181"));
             if(a.Info.Control==CrownPlayerControl.RoleAi && !CrownAiRecruitment.CanRecruit(s,b.Owner,d.Id))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0182"));
-            if(b.Order!=CrownOrderKind.None)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0185"));
+            if(b.Order==CrownOrderKind.Recruit)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0185"));
             if(b.RecruitmentUsedThisTurn)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_RECRUIT_TURN_LIMIT"));
             var def=CrownBoardRules.Map(s).Buildings.Find(x=>x.Id==b.Id);
             if(s.Units.Exists(u=>CrownTeamRules.IsEnemy(s,u.Owner,b.Owner) && CrownBoardRules.Footprint(u).Intersects(def) && CrownBoardRules.UnitVisible(s,b.Owner,u)))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0186"));
@@ -70,6 +82,7 @@ namespace HighLevelWar
             if(!RecruitCellAvailable(s,b,d,true))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0191"));
             CrownAiFiveLayers.RecruitResources(s,b.Owner,out long recruitFood,out long recruitGold);
             if(includeResources && recruitFood<d.Food)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0192"));if(includeResources && recruitGold<d.Gold)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0193"));
+            if(includeResources && a.Economy.Tribute<RecruitTributeCost(s,b,d.Id))errors.Add(LocApi.GetLocText("CROWN_TRIBUTE_INSUFFICIENT"));
             return errors;
         }
         public static int HeadquartersTier(CrownBattleState s,int player)
@@ -101,15 +114,17 @@ namespace HighLevelWar
         {
             if(b==null || b.Owner!=s.CurrentPlayer) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0197");
             if(occupiedSlot && b.Order!=CrownOrderKind.None) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0185");
-            if(occupiedSlot && b.RecruitmentUsedThisTurn)return BbxCommon.LocApi.GetLocText("CROWN_RECRUIT_TURN_LIMIT");
             if(Blocked(s,b,reveal,knownOnly)) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0186");
             return null;
         }
         public static string Recruit(CrownBattleState s,CrownBuildingState b,string id)
         {
             using var resources=CrownResourceRules.Batch(s);
-            string error=BuildingError(s,b,true,true); if(error!=null) return error;
+            string error=BuildingError(s,b,false,true); if(error!=null) return error;
+            if(b.Order==CrownOrderKind.Recruit)return LocApi.GetLocText("CROWN_TEXT_0185");
+            if(b.RecruitmentUsedThisTurn)return LocApi.GetLocText("CROWN_RECRUIT_TURN_LIMIT");
             var d=CrownAttributeRules.ForPlayer(s,b.Owner,id); var a=s.Armies[b.Owner];
+            if(CrownMythicRitualRules.Candidate(id)!=null)return LocApi.GetLocText("CROWN_RITUAL_ONLY");
             if(DataApi.GetData<CrownUnitCsvData>(id)?.IsSummon==true)return LocApi.GetLocText("CROWN_CHANNEL_BUSY");
             var heroProblem=CrownHeroRules.RecruitProblem(s,b,id);if(heroProblem!=null)return heroProblem;
             if(d==null || Array.IndexOf(CrownFactionCsvData.Get(a.Info.Faction).UnitIds,d.Id)<0) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0181");
@@ -121,13 +136,27 @@ namespace HighLevelWar
             if(!RecruitCellAvailable(s,b,d,false))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0191");
             CrownAiFiveLayers.RecruitResources(s,b.Owner,out long recruitFood,out long recruitGold);
             if(recruitFood<d.Food || recruitGold<d.Gold) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0200");
-            a.Economy.Food-=d.Food; a.Economy.Gold-=d.Gold;
-            CrownAiFiveLayers.Paid(s,b,d);
-            b.Order=CrownOrderKind.Recruit; b.UnitId=id; b.Remaining=RecruitTurns(d); b.SubmittedTurn=a.Info.OwnTurn;
-            b.ProductionTotal=b.ProductionRemaining=count;
-            b.RecruitmentUsedThisTurn=true;
-            b.PaidFood=d.Food; b.PaidGold=d.Gold; b.PauseReason=null;
-            if(b.Remaining==0)DeployCompleted(s);
+            int tribute=RecruitTributeCost(s,b,id);
+            if(a.Economy.Tribute<tribute)return LocApi.GetLocText("CROWN_TRIBUTE_INSUFFICIENT");
+            // Plan the complete batch before paying; recruitment never borrows or overwrites a development order.
+            var cells=SimplePool<List<CrownCell>>.Alloc();
+            try
+            {
+                for(int i=0;i<count;i++)
+                {
+                    if(!DeploymentCell(s,b,out var cell,false,d,cells))return LocApi.GetLocText("CROWN_TEXT_0191");
+                    cells.Add(cell);
+                }
+                a.Economy.Food-=d.Food;a.Economy.Gold-=d.Gold;a.Economy.Tribute-=tribute;
+                CrownAiFiveLayers.Paid(s,b,d);
+                b.RecruitmentUsedThisTurn=true;
+                foreach(var cell in cells)
+                {
+                    var produced=AddUnit(s,id,b.Owner,cell,true);
+                    CrownAiFiveLayers.AttachProduced(s,b,produced);a.Info.Recruited++;
+                }
+            }
+            finally{cells.Clear();cells.CollectToPool();}
             CrownResourceRules.Changed(s);
             return null;
         }
@@ -148,15 +177,16 @@ namespace HighLevelWar
             string error=UpgradeProblem(s,b,true);if(error!=null)return error;
             var r=DataApi.GetData<CrownRulesData>();var a=s.Armies[b.Owner];int i=b.Tier-1;
             a.Economy.Food-=r.UpgradeFood[i]; a.Economy.Gold-=r.UpgradeGold[i];
-            CrownAiFiveLayers.PaidDevelopment(s,b.Owner,r.UpgradeFood[i],r.UpgradeGold[i]);
             b.Order=CrownOrderKind.Upgrade; b.Remaining=r.UpgradeTurns[i]; b.SubmittedTurn=a.Info.OwnTurn;
+            CrownAiFiveLayers.PaidDevelopment(s,b.Owner);
             b.PaidFood=r.UpgradeFood[i]; b.PaidGold=r.UpgradeGold[i]; b.PauseReason=null;
             CrownResourceRules.Changed(s);return null;
         }
         public static void ClearOrder(CrownBattleState s,CrownBuildingState b)
         {
             b.Order=CrownOrderKind.None; b.UnitId=b.PauseReason=b.ConstructionStageId=null;
-            b.SubmittedTurn=b.Remaining=b.PaidFood=b.PaidGold=b.ProductionTotal=b.ProductionRemaining=0;
+            b.SubmittedTurn=b.Remaining=b.PaidFood=b.PaidGold=b.PaidTribute=b.ProductionTotal=b.ProductionRemaining=0;
+            b.SubmittedOwner=-1;
             b.AiMobilizationId=0;
             b.AiObjective=null;b.AiObjectiveKind=ECrownStrategicTask.None;
             CrownResourceRules.Changed(s);
@@ -209,7 +239,7 @@ namespace HighLevelWar
             }
             return false;
         }
-        public static bool DeploymentCell(CrownBattleState s,CrownBuildingState b,out CrownCell result,bool knownOnly=false,ICrownUnitStats unitData=null)
+        public static bool DeploymentCell(CrownBattleState s,CrownBuildingState b,out CrownCell result,bool knownOnly=false,ICrownUnitStats unitData=null,IReadOnlyList<CrownCell> reservedCells=null)
         {
             var map=CrownBoardRules.Map(s);var def=map.Buildings.Find(d=>d.Id==b.Id);
             var data=unitData??DataApi.GetData<CrownUnitCsvData>(b.UnitId);
@@ -222,7 +252,7 @@ namespace HighLevelWar
                 var cell=i<0?def.Anchor:def.Members[i];
                 if(CrownBoardRules.FootprintCost(s,data,cell)<0)continue;
                 if(!hasCenter || Farther(cell,center,origin)){center=cell;hasCenter=true;}
-                if(!new CrownUnitFootprint(cell,data).Fits(def) || SpawnFootprintError(s,b,data,cell,knownOnly)!=null)continue;
+                if(!new CrownUnitFootprint(cell,data).Fits(def) || SpawnFootprintError(s,b,data,cell,knownOnly,reservedCells)!=null)continue;
                 if(!found || Farther(cell,result,origin)){result=cell;found=true;}
             }
             if(found)return true;
@@ -246,7 +276,7 @@ namespace HighLevelWar
                     for(int i=0;i<ring;i++)
                     {
                         var cell=pending.Dequeue();
-                        if(SpawnFootprintError(s,b,data,cell,knownOnly)==null && (!found || Farther(cell,result,origin)))
+                        if(SpawnFootprintError(s,b,data,cell,knownOnly,reservedCells)==null && (!found || Farther(cell,result,origin)))
                         {result=cell;found=true;}
                         for(int n=0;n<4;n++)
                         {
@@ -269,6 +299,7 @@ namespace HighLevelWar
         public static void DeployCompleted(CrownBattleState s)
         {
             using var resources=CrownResourceRules.Batch(s);
+            CrownMythicRitualRules.DeployCompleted(s);
             foreach(var b in s.Buildings)
             {
                 if(b.Owner!=s.CurrentPlayer || b.Order!=CrownOrderKind.Recruit || b.Remaining!=0)continue;
@@ -279,15 +310,35 @@ namespace HighLevelWar
         }
         public static string DeployFootprintError(CrownBattleState s,CrownBuildingState b,CrownCell cell,bool knownOnly=false)
             =>SpawnFootprintError(s,b,DataApi.GetData<CrownUnitCsvData>(b.UnitId),cell,knownOnly);
-        private static string SpawnFootprintError(CrownBattleState s,CrownBuildingState b,ICrownUnitStats data,CrownCell cell,bool knownOnly)
+        private static string SpawnFootprintError(CrownBattleState s,CrownBuildingState b,ICrownUnitStats data,CrownCell cell,bool knownOnly,IReadOnlyList<CrownCell> reservedCells=null)
         {
             if(data==null || CrownBoardRules.FootprintCost(s,data,cell)<0)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0207");
             var footprint=new CrownUnitFootprint(cell,data);
+            if(reservedCells!=null)foreach(var reserved in reservedCells)
+                if(footprint.Overlaps(new CrownUnitFootprint(reserved,data)))return LocApi.GetLocText("CROWN_TEXT_0209");
             foreach(var building in CrownBoardRules.Map(s).Buildings)
                 if(building.Id!=b.Id && footprint.Intersects(building))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0208");
             foreach(var other in s.Units)
                 if(other.Hp>0 && footprint.Overlaps(CrownBoardRules.Footprint(other)) && (!knownOnly || other.Owner==b.Owner || CrownBoardRules.UnitVisible(s,b.Owner,other)))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0209");
             return null;
+        }
+        public static bool LocalDeploymentCell(CrownBattleState state,CrownBuildingState building,ICrownUnitStats data,out CrownCell result,bool knownOnly=false)
+        {
+            result=default;if(data==null)return false;
+            var map=CrownBoardRules.Map(state);var home=map.Buildings.Find(x=>x.Id==building.Id);if(home==null)return false;
+            int left=home.Anchor.X,right=left,top=home.Anchor.Y,bottom=top;
+            foreach(var cell in home.Members){left=Math.Min(left,cell.X);right=Math.Max(right,cell.X);top=Math.Min(top,cell.Y);bottom=Math.Max(bottom,cell.Y);}
+            for(int ring=0;ring<=1;ring++)
+            for(int y=Math.Max(0,top-1);y<=Math.Min(map.Height-1,bottom+data.FootprintHeight);y++)
+            for(int x=Math.Max(0,left-data.FootprintWidth);x<=Math.Min(map.Width-1,right+1);x++)
+            {
+                var cell=new CrownCell(x,y);var footprint=new CrownUnitFootprint(cell,data);
+                int gap=footprint.DistanceTo(home.Anchor);
+                foreach(var member in home.Members)gap=Math.Min(gap,footprint.DistanceTo(member));
+                if(gap!=ring || SpawnFootprintError(state,building,data,cell,knownOnly)!=null)continue;
+                result=cell;return true;
+            }
+            return false;
         }
         public static CrownUnitState AddUnit(CrownBattleState s,string id,int owner,CrownCell cell,bool acted,int hp=-1,int shield=-1,CrownUnitStartupData startup=null)
         {
@@ -301,13 +352,8 @@ namespace HighLevelWar
                 CrownHeroRules.Initialize(u);
                 if(startup!=null)CrownHeroRules.ApplyStartup(u,startup);
                 foreach(string skillId in d.SkillIds)CrownSkillRules.Grant(u,skillId);
-                u.Sp=d.InitialSp;CrownTechnologyRules.ApplyOwnedToUnit(s,u);
+                CrownTechnologyRules.ApplyOwnedToUnit(s,u);
                 CrownAttributeRules.Bind(s,u); var stats=CrownBoardRules.UnitData(u);
-                if(startup!=null)
-                {
-                    if(startup.Sp< -1 || startup.Sp>stats.SpMax)throw new ArgumentException("Initial SP exceeds the configured final maximum.");
-                    if(startup.Sp>=0)u.Sp=startup.Sp;
-                }
                 foreach(string upgradeId in u.HeroUpgrades)
                 {
                     var context=TaskApi.CreateContext<TaskContextCrownTechnology>();
@@ -318,6 +364,12 @@ namespace HighLevelWar
                     }
                     finally{context.CollectToPool();}
                 }
+                // Spawn responses may change the maximum; initialize SP only after every modifier.
+                stats=CrownBoardRules.UnitData(u);
+                var birthSpMode=startup?.BirthSpMode??CrownBirthSpMode.Default;
+                if(!Enum.IsDefined(typeof(CrownBirthSpMode),birthSpMode))throw new ArgumentException("Invalid birth SP mode.");
+                bool zeroSp=birthSpMode==CrownBirthSpMode.Zero || birthSpMode==CrownBirthSpMode.Default && d.StartWithZeroSp;
+                u.Sp=zeroSp?0:stats.SpMax;
                 int granted=CrownHeroRules.ModifierAmount(u,"InitialShield");
                 int maximumShield=checked(stats.Shield+granted);
                 u.GrantedShieldCapacity=granted;
@@ -335,16 +387,15 @@ namespace HighLevelWar
             using var resources=CrownResourceRules.Batch(s);
             int p=s.CurrentPlayer; var a=s.Armies[p]; var r=DataApi.GetData<CrownRulesData>();
             a.Info.OwnTurn++; a.Info.AbilityUsed=false;
-            CrownDelayedAreaRules.OwnTurnStarted(s);
+            // Settle existing holdings before capture so newly captured villages start at zero prosperity.
+            CrownActionRules.SettleVillageProsperity(s,p);
             CrownActionRules.SettleVillageCapture(s);
             foreach(var building in s.Buildings)
                 if(building.Owner==p)building.RecruitmentUsedThisTurn=false;
-            foreach(var building in s.Buildings)
-                if(building.Owner==p && building.CaptureCelebration)
-                {
-                    building.CaptureCelebration=false;
-                    CrownBattleLog.Add(s,new CrownBattleEvent{Kind="村庄庆典",Cell=CrownBoardRules.Map(s).Buildings.Find(d=>d.Id==building.Id).Anchor,SubjectId=building.Id,Player=p});
-                }
+            // Credit holdings first, then pay existing allies before turn-start recovery effects.
+            var settlement=SettleResources(s,p,true,settleRepairs:false,grantIncome:a.Info.OwnTurn>1);
+            a.Economy.Food=settlement.Food;a.Economy.Gold=settlement.Gold;a.Economy.Tribute=settlement.Tribute;
+            CrownDelayedAreaRules.OwnTurnStarted(s);
             foreach(var unit in s.Units)if(unit.Owner==p)CrownTemporaryShieldRules.Expire(s,unit);
             CrownBuffRules.Dispatch(s,CrownCombatEventKind.OwnTurnStarted,player:p);
             CrownFormationRules.Refresh(s);
@@ -359,10 +410,16 @@ namespace HighLevelWar
                 if(regeneration>0 && u.Hp<stats.Hp)
                     CrownHealingRules.ApplySingle(s,u,u,regeneration,regeneration:true);
             }
-            // Each player starts with the configured stock; their first income and repair settlement is turn two.
-            var settlement=a.Info.OwnTurn==1?new SettlementPreview{Food=a.Economy.Food,Gold=a.Economy.Gold}:SettleResources(s,p,true);
+            // Repair only after recovery; never credit income or charge upkeep a second time.
+            if(a.Info.OwnTurn>1)
+            {
+                var repair=SettleResources(s,p,true,settleIncomeAndUpkeep:false);
+                settlement.Food=repair.Food;settlement.Gold=repair.Gold;
+                settlement.RepairFood=repair.RepairFood;settlement.RepairGold=repair.RepairGold;
+            }
             a.Economy.IncomeFood=settlement.IncomeFood;a.Economy.IncomeGold=settlement.IncomeGold;
             a.Economy.Food=settlement.Food;a.Economy.Gold=settlement.Gold;
+            a.Economy.IncomeTribute=settlement.IncomeTribute;a.Economy.Tribute=settlement.Tribute;
             CrownSettlementConstructionRules.CompleteDue(s);
             // Upgrades and research complete after settlement and before any recruit deployment.
             for(int phase=0;phase<2;phase++)
@@ -383,7 +440,9 @@ namespace HighLevelWar
                 }
             }
             CrownAiFiveLayers.ReserveDevelopment(s);
-            foreach(var u in s.Units)if(u.Owner==p && u.Hp>0){u.Acted=false;u.Moved=false;u.MovementSpent=0;if(a.Info.OwnTurn>1)CrownSkillRules.Restore(u,CrownBoardRules.UnitData(u).SpRecovery);}
+            CrownChannelRules.CompletePrayers(s);
+            foreach(var u in s.Units)if(u.Owner==p && u.Hp>0){u.Acted=false;u.Moved=false;u.MovementSpent=0;if(a.Info.OwnTurn>1 && u.Channel?.Kind!=ECrownChannelKind.Prayer && u.SpRecoveryBlockedOwnTurn!=a.Info.OwnTurn)CrownSkillRules.Restore(u,CrownBoardRules.UnitData(u).SpRecovery);}
+            CrownMythicRitualRules.Advance(s);
             DeployCompleted(s);
             CrownBoardRules.UpdateVisibility(s);
             CrownSummonRules.OwnTurnStarted(s);
@@ -396,33 +455,56 @@ namespace HighLevelWar
         }
         public struct SettlementPreview
         {
-            public int IncomeFood,IncomeGold,RepairFood,RepairGold,Food,Gold;
+            public int IncomeFood,IncomeGold,IncomeTribute,RepairFood,RepairGold,Food,Gold,Tribute;
+            public int UpkeepGold,PaidUpkeepGold;
         }
         public readonly struct BuildingYield
         {
-            public readonly int Food,Gold;
-            public BuildingYield(int food,int gold){Food=food;Gold=gold;}
+            public readonly int Food,Gold,Tribute;
+            public BuildingYield(int food,int gold,int tribute=0){Food=food;Gold=gold;Tribute=tribute;}
         }
         // One callback carries both resources. Forecasts use identical math without committing state.
-        public static BuildingYield BuildingIncome(CrownBattleState state,int player,CrownBuildingDefinition building,int tier,int prosperity,bool preview=true)
+        public static BuildingYield BuildingIncome(CrownBattleState state,int player,CrownBuildingDefinition building,int tier,int prosperity,bool preview=true,bool clearConstruction=false)
         {
-            var income=ProjectBuildingIncome(building,tier,prosperity,building.Headquarters || player<0?null:Technologies(state.Armies[player]),state,player,preview);
+            bool tribute=player>=0 && CrownFactionCsvData.Get(state.Armies[player].Info.Faction).UsesTribute;
+            var income=ProjectBuildingIncome(building,tier,prosperity,building.Headquarters || player<0?null:Technologies(state.Armies[player]),state,player,preview,tribute);
             var current=state?.Buildings.Find(b=>b.Id==building.Id);
-            var extra=CrownSettlementEffectRules.Income(player,building,current?.Owner==player?current.CompletedConstruction:null,preview);
-            return ApplyVillageIncomeSources(state,player,building,prosperity,
+            var extra=CrownSettlementEffectRules.Income(player,building,current?.Owner==player && !clearConstruction?current.CompletedConstruction:null,preview);
+            var total=ApplyVillageIncomeSources(state,player,building,prosperity,
                 new BuildingYield(checked(income.Food+extra.Food),checked(income.Gold+extra.Gold)),preview);
+            return WithTribute(state,player,prosperity,total);
         }
 
-        public static BuildingYield KnownBuildingIncome(CrownBattleState state,int observer,CrownBuildingDefinition building)
+        public static BuildingYield KnownBuildingIncome(CrownBattleState state,int observer,CrownBuildingDefinition building,
+            int? projectedOwner=null,int? projectedProsperity=null,bool clearConstruction=false)
         {
             int index=CrownBoardRules.Map(state).Buildings.IndexOf(building);
-            var intel=state.Intel[observer];int owner=intel.BuildingOwners[index];
-            int tier=Math.Max(1,intel.HeadquartersTiers[index]),prosperity=Math.Max(0,intel.Prosperity[index]);
+            var intel=state.Intel[observer];int owner=projectedOwner??intel.BuildingOwners[index];
+            int tier=Math.Max(1,intel.HeadquartersTiers[index]),prosperity=Math.Max(0,projectedProsperity??intel.Prosperity[index]);
             // No live enemy technology, construction, or ownership is consulted through stale intelligence.
-            var income=ProjectBuildingIncome(building,tier,prosperity,owner==observer?Technologies(state.Armies[observer]):null,state,owner);
-            var extra=CrownSettlementEffectRules.Income(owner,building,index<intel.Settlements.Count?intel.Settlements[index].Completed:null);
+            bool tribute=owner>=0 && CrownFactionCsvData.Get(state.Armies[owner].Info.Faction).UsesTribute;
+            var income=ProjectBuildingIncome(building,tier,prosperity,owner==observer?Technologies(state.Armies[observer]):null,state,owner,true,tribute);
+            var extra=CrownSettlementEffectRules.Income(owner,building,!clearConstruction && index<intel.Settlements.Count?intel.Settlements[index].Completed:null);
             var total=new BuildingYield(checked(income.Food+extra.Food),checked(income.Gold+extra.Gold));
-            return owner==observer?ApplyVillageIncomeSources(state,owner,building,prosperity,total,true):total;
+            total=owner==observer?ApplyVillageIncomeSources(state,owner,building,prosperity,total,true):total;
+            return WithTribute(state,owner,prosperity,total);
+        }
+
+        public static BuildingYield NextTurnBuildingIncome(CrownBattleState state,int player,CrownBuildingDefinition building)
+        {
+            var projected=CrownActionRules.NextHolding(state,building,player,state.Fog);
+            if(projected.Owner!=player)return default;
+            return state.Fog?KnownBuildingIncome(state,player,building,projected.Owner,projected.Prosperity,projected.ClearConstruction):
+                BuildingIncome(state,player,building,CrownBoardRules.Building(state,building.Id).Tier,projected.Prosperity,true,projected.ClearConstruction);
+        }
+
+        private static BuildingYield WithTribute(CrownBattleState state,int player,int prosperity,BuildingYield income)
+        {
+            if(player<0)return income;
+            var faction=CrownFactionCsvData.Get(state.Armies[player].Info.Faction);
+            if(!faction.UsesTribute)return income;
+            long contribution=checked((long)income.Food*faction.TributeFoodPercent+(long)income.Gold*faction.TributeGoldPercent);
+            return new BuildingYield(income.Food,income.Gold,checked((int)(Math.Clamp(prosperity,0,3)*contribution/100)));
         }
 
         public static void SetVillageIncomeSource(CrownBattleState state,int player,CrownVillageIncomeSource source)
@@ -455,9 +537,9 @@ namespace HighLevelWar
 
         // Publication and runtime execute the same read-only income response, without a synthetic battle.
         internal static BuildingYield ProjectBuildingIncome(CrownBuildingDefinition building,int tier,int prosperity,
-            IEnumerable<CrownTechnologyCsvData> technologies,CrownBattleState state=null,int player=-1,bool preview=true)
+            IEnumerable<CrownTechnologyCsvData> technologies,CrownBattleState state=null,int player=-1,bool preview=true,bool suppressProsperity=false)
         {
-            var income=BaseIncome(building,tier,prosperity);
+            var income=BaseIncome(building,tier,suppressProsperity?0:prosperity);
             if(building.Headquarters || technologies==null)return income;
             var context=TaskApi.CreateContext<TaskContextCrownVillageIncome>();
             try
@@ -490,21 +572,23 @@ namespace HighLevelWar
         public static double BuildingIncomeValue(CrownBattleState state,int observer,CrownBuildingDefinition building)
         {
             var income=KnownBuildingIncome(state,observer,building);
-            return (double)income.Food+2d*income.Gold;
+            return (double)income.Food+2d*income.Gold+2d*income.Tribute;
         }
         // Forecast assumes no further actions. It never advances orders, vision, or RNG.
         public static SettlementPreview PreviewNextTurn(CrownBattleState s,int player)
             =>CrownResourceRules.CanRead(s)?s.Armies[player].Economy.Resources.Value.Forecast:CalculateNextTurn(s,player);
         internal static SettlementPreview CalculateNextTurn(CrownBattleState s,int player)=>SettleResources(s,player,false);
-        private static SettlementPreview SettleResources(CrownBattleState s,int player,bool applyRepairs)
+        private static SettlementPreview SettleResources(CrownBattleState s,int player,bool applyRepairs,
+            bool settleIncomeAndUpkeep=true,bool settleRepairs=true,bool grantIncome=true)
         {
             var a=s.Armies[player];var map=CrownBoardRules.Map(s);var r=DataApi.GetData<CrownRulesData>();
-            var result=new SettlementPreview{Food=a.Economy.Food,Gold=a.Economy.Gold};
+            var result=new SettlementPreview{Food=a.Economy.Food,Gold=a.Economy.Gold,Tribute=a.Economy.Tribute};
             var ordered=SimplePool<System.Collections.Generic.List<CrownUnitState>>.Alloc();
             var repairs=SimplePool<List<(CrownUnitState Unit,int Hp)>>.Alloc();
+            var unpaid=SimplePool<HashSet<int>>.Alloc();
             try
             {
-                long incomeFood=0,incomeGold=0;
+                long incomeFood=0,incomeGold=0,incomeTribute=0;
                 foreach(var u in s.Units)
                 {
                     if(u.Owner!=player || u.Hp<=0)continue;
@@ -514,25 +598,53 @@ namespace HighLevelWar
                 {
                     var b=s.Buildings[i];
                     int owner=!applyRepairs && s.Fog?s.Intel[player].BuildingOwners[i]:b.Owner;
-                    if(owner!=player)continue;
+                    if((applyRepairs && owner!=player) || !settleIncomeAndUpkeep || !grantIncome)continue;
                     int tier=!applyRepairs && s.Fog?s.Intel[player].HeadquartersTiers[i]:b.Tier;
                     var def=map.Buildings.Find(d=>d.Id==b.Id);int prosperity=!applyRepairs && s.Fog && i<s.Intel[player].Prosperity.Count?s.Intel[player].Prosperity[i]:b.Prosperity;
-                    var income=!applyRepairs && s.Fog?KnownBuildingIncome(s,player,def):BuildingIncome(s,player,def,tier,prosperity,!applyRepairs);
+                    var income=!applyRepairs?NextTurnBuildingIncome(s,player,def):BuildingIncome(s,player,def,tier,prosperity,false);
                     incomeFood=checked(incomeFood+income.Food);incomeGold=checked(incomeGold+income.Gold);
+                    incomeTribute=checked(incomeTribute+income.Tribute);
                 }
-                var global=ProjectGlobalIncome(Technologies(a),player,!applyRepairs);
+                var global=settleIncomeAndUpkeep && grantIncome?ProjectGlobalIncome(Technologies(a),player,!applyRepairs):default;
                 // Invalid income must fail before any repairs or army balances are committed.
                 result.IncomeFood=checked((int)(incomeFood+global.Food));result.IncomeGold=checked((int)(incomeGold+global.Gold));
                 result.IncomeFood=Credit(ref result.Food,result.IncomeFood);result.IncomeGold=Credit(ref result.Gold,result.IncomeGold);
-                
+                result.IncomeTribute=Credit(ref result.Tribute,checked((int)incomeTribute));
+                // Id is assigned on joining the army and remains stable through save/load and movement.
+                ordered.Sort((x,y)=>x.Id.CompareTo(y.Id));
+                if(settleIncomeAndUpkeep)foreach(var unit in ordered)
+                {
+                    int upkeep=DataApi.GetData<CrownUnitCsvData>(unit.UnitId).GoldUpkeep;
+                    if(upkeep==0)continue;
+                    result.UpkeepGold=checked(result.UpkeepGold+upkeep);
+                    if(result.Gold>=upkeep)
+                    {
+                        result.Gold-=upkeep;result.PaidUpkeepGold=checked(result.PaidUpkeepGold+upkeep);
+                        if(applyRepairs)unit.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.Arrears);
+                    }
+                    else
+                    {
+                        unpaid.Add(unit.Id);
+                        if(applyRepairs)
+                        {
+                            unit.Hp=UnpaidHp(unit,r);
+                            CrownBuffRules.Apply(unit,CrownBuffKind.Arrears,int.MaxValue);
+                        }
+                    }
+                }
+                if(!settleRepairs)return result;
+                // Preserve the established repair priority, independent of upkeep payment order.
                 ordered.Sort((x,y)=>x.Cell.Y!=y.Cell.Y?x.Cell.Y.CompareTo(y.Cell.Y):x.Cell.X.CompareTo(y.Cell.X));
                 foreach(var u in ordered)
                 {
-                    var repairBuilding=CrownBoardRules.Map(s).Buildings.Find(b=>CrownBoardRules.Footprint(u).Intersects(b) && CrownBoardRules.Building(s,b.Id)?.Owner==player);
-                    if(repairBuilding==null || CrownBoardRules.Building(s,repairBuilding.Id).Owner!=player)continue;
+                    var repairBuilding=map.Buildings.Find(b=>CrownBoardRules.Footprint(u).Intersects(b) &&
+                        (applyRepairs?CrownBoardRules.Building(s,b.Id).Owner:CrownActionRules.NextHolding(s,b,player,s.Fog).Owner)==player);
+                    if(repairBuilding==null)continue;
                     var d=CrownBoardRules.UnitData(u);long limit=((long)d.Hp*r.RepairPercent+99)/100;
                     int food=(int)(((long)d.Food+d.Hp-1)/d.Hp),gold=(int)(((long)d.Gold+d.Hp-1)/d.Hp),hp=u.Hp;
-                    if(!applyRepairs)hp=(int)Math.Min(d.Hp,(long)hp+d.Regeneration+CrownBoardRules.AreaRegeneration(s,u));
+                    if(!applyRepairs && unpaid.Contains(u.Id))hp=UnpaidHp(u,r);
+                    if(!applyRepairs)hp=CrownDelayedAreaRules.NextTurnHp(s,u,hp);
+                    if(!applyRepairs)hp=(int)Math.Min(d.Hp,(long)hp+d.Regeneration+CrownBoardRules.AreaRegeneration(s,u,true));
                     long count=Math.Max(0,Math.Min(limit,(long)d.Hp-hp));
                     if(food>0)count=Math.Min(count,result.Food/food);
                     if(gold>0)count=Math.Min(count,result.Gold/gold);
@@ -544,26 +656,34 @@ namespace HighLevelWar
                 foreach(var repair in repairs)repair.Unit.Hp=repair.Hp;
                 return result;
             }
-            finally {ordered.CollectToPool();repairs.CollectToPool();}
+            finally {ordered.Clear();ordered.CollectToPool();repairs.Clear();repairs.CollectToPool();unpaid.Clear();unpaid.CollectToPool();}
         }
         private static int Credit(ref int balance,int income)
         {int before=balance;balance=(int)Math.Min(int.MaxValue,(long)balance+income);return balance-before;}
+        private static int UnpaidHp(CrownUnitState unit,CrownRulesData rules)
+        {
+            long loss=((long)CrownBoardRules.UnitData(unit).Hp*rules.UpkeepHpLossPercent+99)/100;
+            return (int)Math.Max(1,(long)unit.Hp-loss);
+        }
     }
     public readonly struct CrownResourceTotals : IEquatable<CrownResourceTotals>
     {
-        public readonly int Food,Gold,SupplyUsed,SupplyCapacity;
+        public readonly int Food,Gold,Tribute,SupplyUsed,SupplyCapacity;
         public readonly CrownEconomyRules.SettlementPreview Forecast;
         public int NetFood=>Forecast.IncomeFood-Forecast.RepairFood;
-        public int NetGold=>Forecast.IncomeGold-Forecast.RepairGold;
-        public CrownResourceTotals(int food,int gold,int used,int capacity,CrownEconomyRules.SettlementPreview forecast)
-        {Food=food;Gold=gold;SupplyUsed=used;SupplyCapacity=capacity;Forecast=forecast;}
-        public bool Equals(CrownResourceTotals other)=>Food==other.Food && Gold==other.Gold &&
+        public int NetGold=>Forecast.IncomeGold-Forecast.RepairGold-Forecast.UpkeepGold;
+        public int NetTribute=>Forecast.IncomeTribute;
+        public CrownResourceTotals(int food,int gold,int used,int capacity,CrownEconomyRules.SettlementPreview forecast,int tribute=0)
+        {Food=food;Gold=gold;Tribute=tribute;SupplyUsed=used;SupplyCapacity=capacity;Forecast=forecast;}
+        public bool Equals(CrownResourceTotals other)=>Food==other.Food && Gold==other.Gold && Tribute==other.Tribute &&
             SupplyUsed==other.SupplyUsed && SupplyCapacity==other.SupplyCapacity &&
             Forecast.Food==other.Forecast.Food && Forecast.Gold==other.Forecast.Gold &&
             Forecast.IncomeFood==other.Forecast.IncomeFood && Forecast.IncomeGold==other.Forecast.IncomeGold &&
-            Forecast.RepairFood==other.Forecast.RepairFood && Forecast.RepairGold==other.Forecast.RepairGold;
+            Forecast.RepairFood==other.Forecast.RepairFood && Forecast.RepairGold==other.Forecast.RepairGold &&
+            Forecast.Tribute==other.Forecast.Tribute && Forecast.IncomeTribute==other.Forecast.IncomeTribute &&
+            Forecast.UpkeepGold==other.Forecast.UpkeepGold && Forecast.PaidUpkeepGold==other.Forecast.PaidUpkeepGold;
         public override bool Equals(object obj)=>obj is CrownResourceTotals other && Equals(other);
-        public override int GetHashCode()=>HashCode.Combine(Food,Gold,SupplyUsed,SupplyCapacity);
+        public override int GetHashCode()=>HashCode.Combine(Food,Gold,Tribute,SupplyUsed,SupplyCapacity);
     }
 
     /// <summary>Publishes committed resources only from gameplay changes, independently of presentation refreshes.</summary>
@@ -608,7 +728,7 @@ namespace HighLevelWar
                         values.Add(new CrownResourceTotals(army.Economy.Food,army.Economy.Gold,
                             checked((int)CrownEconomyRules.CalculateSupplyUsed(state,p)),
                             checked((int)CrownEconomyRules.CalculateSupplyCapacity(state,p)),
-                            CrownEconomyRules.CalculateNextTurn(state,p)));
+                            CrownEconomyRules.CalculateNextTurn(state,p),army.Economy.Tribute));
                     }
                     for(int p=0;p<values.Count;p++)state.Armies[p].Economy.Resources.SetValue(values[p]);
                     state.ResourcesDirty=false;

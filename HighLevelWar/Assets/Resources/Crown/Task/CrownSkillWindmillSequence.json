@@ -224,6 +224,19 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "1"
                 }
             },
             "EnterConditionReferences": {
@@ -335,7 +348,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "1"
+                    "Value": "2"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -349,6 +362,19 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "3"
                 }
             },
             "EnterConditionReferences": {
@@ -460,7 +486,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "2"
+                    "Value": "4"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -474,6 +500,19 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "5"
                 }
             },
             "EnterConditionReferences": {
@@ -585,7 +624,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "3"
+                    "Value": "6"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -599,6 +638,19 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "7"
                 }
             },
             "EnterConditionReferences": {
@@ -710,7 +762,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "4"
+                    "Value": "8"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -724,6 +776,19 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "9"
                 }
             },
             "EnterConditionReferences": {
@@ -835,7 +900,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "5"
+                    "Value": "10"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -849,6 +914,19 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "11"
                 }
             },
             "EnterConditionReferences": {
@@ -960,7 +1038,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "6"
+                    "Value": "12"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -974,6 +1052,19 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "13"
                 }
             },
             "EnterConditionReferences": {
@@ -1085,7 +1176,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "7"
+                    "Value": "14"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -1099,6 +1190,19 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "15"
                 }
             },
             "EnterConditionReferences": {

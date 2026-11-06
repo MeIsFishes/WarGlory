@@ -1,332 +1,444 @@
-{
-  "TaskType": "BehaviorTree",
-  "BindingContext": "TaskContextCrownSkill",
-  "Root": "Root",
-  "Nodes": [
-    {
-      "Name": "Root",
-      "Type": "BbxCommon.TaskBtRoot",
-      "Fields": {},
-      "ConnectPoints": {
-        "Tasks": [
-          "Steps"
-        ]
-      },
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Steps",
-      "Type": "BbxCommon.TaskNodeSequence",
-      "Fields": {},
-      "ConnectPoints": {
-        "Tasks": [
-          "Hit1",
-          "Hit2",
-          "Hit3",
-          "Hit4",
-          "Hit5",
-          "Hit6",
-          "Hit7",
-          "Hit8"
-        ]
-      },
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Hit1",
-      "Type": "HighLevelWar.TaskOnceCrownSkillTargets",
-      "Fields": {
-        "AppendPose": {
-          "Source": "Value",
-          "Value": true
-        },
-        "OffsetX": {
-          "Source": "Value",
-          "Value": 1
-        },
-        "OffsetY": {
-          "Source": "Value",
-          "Value": 0
-        },
-        "AnimationGroup": {
-          "Source": "Value",
-          "Value": "Windmill"
-        },
-        "Frame": {
-          "Source": "Value",
-          "Value": 0
-        },
-        "Seconds": {
-          "Source": "Value",
-          "Value": 0.5
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Hit2",
-      "Type": "HighLevelWar.TaskOnceCrownSkillTargets",
-      "Fields": {
-        "AppendPose": {
-          "Source": "Value",
-          "Value": true
-        },
-        "OffsetX": {
-          "Source": "Value",
-          "Value": 1
-        },
-        "OffsetY": {
-          "Source": "Value",
-          "Value": 1
-        },
-        "AnimationGroup": {
-          "Source": "Value",
-          "Value": "Windmill"
-        },
-        "Frame": {
-          "Source": "Value",
-          "Value": 1
-        },
-        "Seconds": {
-          "Source": "Value",
-          "Value": 0.5
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Hit3",
-      "Type": "HighLevelWar.TaskOnceCrownSkillTargets",
-      "Fields": {
-        "AppendPose": {
-          "Source": "Value",
-          "Value": true
-        },
-        "OffsetX": {
-          "Source": "Value",
-          "Value": 0
-        },
-        "OffsetY": {
-          "Source": "Value",
-          "Value": 1
-        },
-        "AnimationGroup": {
-          "Source": "Value",
-          "Value": "Windmill"
-        },
-        "Frame": {
-          "Source": "Value",
-          "Value": 2
-        },
-        "Seconds": {
-          "Source": "Value",
-          "Value": 0.5
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Hit4",
-      "Type": "HighLevelWar.TaskOnceCrownSkillTargets",
-      "Fields": {
-        "AppendPose": {
-          "Source": "Value",
-          "Value": true
-        },
-        "OffsetX": {
-          "Source": "Value",
-          "Value": -1
-        },
-        "OffsetY": {
-          "Source": "Value",
-          "Value": 1
-        },
-        "AnimationGroup": {
-          "Source": "Value",
-          "Value": "Windmill"
-        },
-        "Frame": {
-          "Source": "Value",
-          "Value": 3
-        },
-        "Seconds": {
-          "Source": "Value",
-          "Value": 0.5
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Hit5",
-      "Type": "HighLevelWar.TaskOnceCrownSkillTargets",
-      "Fields": {
-        "AppendPose": {
-          "Source": "Value",
-          "Value": true
-        },
-        "OffsetX": {
-          "Source": "Value",
-          "Value": -1
-        },
-        "OffsetY": {
-          "Source": "Value",
-          "Value": 0
-        },
-        "AnimationGroup": {
-          "Source": "Value",
-          "Value": "Windmill"
-        },
-        "Frame": {
-          "Source": "Value",
-          "Value": 4
-        },
-        "Seconds": {
-          "Source": "Value",
-          "Value": 0.5
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Hit6",
-      "Type": "HighLevelWar.TaskOnceCrownSkillTargets",
-      "Fields": {
-        "AppendPose": {
-          "Source": "Value",
-          "Value": true
-        },
-        "OffsetX": {
-          "Source": "Value",
-          "Value": -1
-        },
-        "OffsetY": {
-          "Source": "Value",
-          "Value": -1
-        },
-        "AnimationGroup": {
-          "Source": "Value",
-          "Value": "Windmill"
-        },
-        "Frame": {
-          "Source": "Value",
-          "Value": 5
-        },
-        "Seconds": {
-          "Source": "Value",
-          "Value": 0.5
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Hit7",
-      "Type": "HighLevelWar.TaskOnceCrownSkillTargets",
-      "Fields": {
-        "AppendPose": {
-          "Source": "Value",
-          "Value": true
-        },
-        "OffsetX": {
-          "Source": "Value",
-          "Value": 0
-        },
-        "OffsetY": {
-          "Source": "Value",
-          "Value": -1
-        },
-        "AnimationGroup": {
-          "Source": "Value",
-          "Value": "Windmill"
-        },
-        "Frame": {
-          "Source": "Value",
-          "Value": 6
-        },
-        "Seconds": {
-          "Source": "Value",
-          "Value": 0.5
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    },
-    {
-      "Name": "Hit8",
-      "Type": "HighLevelWar.TaskOnceCrownSkillTargets",
-      "Fields": {
-        "AppendPose": {
-          "Source": "Value",
-          "Value": true
-        },
-        "OffsetX": {
-          "Source": "Value",
-          "Value": 1
-        },
-        "OffsetY": {
-          "Source": "Value",
-          "Value": -1
-        },
-        "AnimationGroup": {
-          "Source": "Value",
-          "Value": "Windmill"
-        },
-        "Frame": {
-          "Source": "Value",
-          "Value": 7
-        },
-        "Seconds": {
-          "Source": "Value",
-          "Value": 0.5
-        }
-      },
-      "ConnectPoints": {},
-      "Conditions": {
-        "Enter": [],
-        "During": [],
-        "Exit": []
-      }
-    }
-  ]
+﻿{
+    "TaskType":  "BehaviorTree",
+    "BindingContext":  "TaskContextCrownSkill",
+    "Root":  "TaskBtRoot_0",
+    "Nodes":  [
+                  {
+                      "Name":  "TaskBtRoot_0",
+                      "Type":  "BbxCommon.TaskBtRoot",
+                      "Fields":  {
+
+                                 },
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "TaskNodeSequence_1"
+                                                      ]
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskNodeSequence_1",
+                      "Type":  "BbxCommon.TaskNodeSequence",
+                      "Fields":  {
+
+                                 },
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "TaskOnceCrownSkillTargets_2",
+                                                          "TaskOnceCrownSkillTargets_3",
+                                                          "TaskOnceCrownSkillTargets_4",
+                                                          "TaskOnceCrownSkillTargets_5",
+                                                          "TaskOnceCrownSkillTargets_6",
+                                                          "TaskOnceCrownSkillTargets_7",
+                                                          "TaskOnceCrownSkillTargets_8",
+                                                          "TaskOnceCrownSkillTargets_9"
+                                                      ]
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskOnceCrownSkillTargets_2",
+                      "Type":  "HighLevelWar.TaskOnceCrownSkillTargets",
+                      "Fields":  {
+                                     "AppendPose":  {
+                                                        "Source":  "Value",
+                                                        "Value":  true
+                                                    },
+                                     "OffsetX":  {
+                                                     "Source":  "Value",
+                                                     "Value":  1
+                                                 },
+                                     "OffsetY":  {
+                                                     "Source":  "Value",
+                                                     "Value":  0
+                                                 },
+                                     "AnimationGroup":  {
+                                                            "Source":  "Value",
+                                                            "Value":  "Windmill"
+                                                        },
+                                     "Frame":  {
+                                                   "Source":  "Value",
+                                                   "Value":  0
+                                               },
+                                     "Seconds":  {
+                                                     "Source":  "Value",
+                                                     "Value":  0.5
+                                                 },
+                                     "AlternateFrame":  {
+                                                            "Source":  "Value",
+                                                            "Value":  1
+                                                        }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskOnceCrownSkillTargets_3",
+                      "Type":  "HighLevelWar.TaskOnceCrownSkillTargets",
+                      "Fields":  {
+                                     "AppendPose":  {
+                                                        "Source":  "Value",
+                                                        "Value":  true
+                                                    },
+                                     "OffsetX":  {
+                                                     "Source":  "Value",
+                                                     "Value":  1
+                                                 },
+                                     "OffsetY":  {
+                                                     "Source":  "Value",
+                                                     "Value":  1
+                                                 },
+                                     "AnimationGroup":  {
+                                                            "Source":  "Value",
+                                                            "Value":  "Windmill"
+                                                        },
+                                     "Frame":  {
+                                                   "Source":  "Value",
+                                                   "Value":  2
+                                               },
+                                     "Seconds":  {
+                                                     "Source":  "Value",
+                                                     "Value":  0.5
+                                                 },
+                                     "AlternateFrame":  {
+                                                            "Source":  "Value",
+                                                            "Value":  3
+                                                        }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskOnceCrownSkillTargets_4",
+                      "Type":  "HighLevelWar.TaskOnceCrownSkillTargets",
+                      "Fields":  {
+                                     "AppendPose":  {
+                                                        "Source":  "Value",
+                                                        "Value":  true
+                                                    },
+                                     "OffsetX":  {
+                                                     "Source":  "Value",
+                                                     "Value":  0
+                                                 },
+                                     "OffsetY":  {
+                                                     "Source":  "Value",
+                                                     "Value":  1
+                                                 },
+                                     "AnimationGroup":  {
+                                                            "Source":  "Value",
+                                                            "Value":  "Windmill"
+                                                        },
+                                     "Frame":  {
+                                                   "Source":  "Value",
+                                                   "Value":  4
+                                               },
+                                     "Seconds":  {
+                                                     "Source":  "Value",
+                                                     "Value":  0.5
+                                                 },
+                                     "AlternateFrame":  {
+                                                            "Source":  "Value",
+                                                            "Value":  5
+                                                        }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskOnceCrownSkillTargets_5",
+                      "Type":  "HighLevelWar.TaskOnceCrownSkillTargets",
+                      "Fields":  {
+                                     "AppendPose":  {
+                                                        "Source":  "Value",
+                                                        "Value":  true
+                                                    },
+                                     "OffsetX":  {
+                                                     "Source":  "Value",
+                                                     "Value":  -1
+                                                 },
+                                     "OffsetY":  {
+                                                     "Source":  "Value",
+                                                     "Value":  1
+                                                 },
+                                     "AnimationGroup":  {
+                                                            "Source":  "Value",
+                                                            "Value":  "Windmill"
+                                                        },
+                                     "Frame":  {
+                                                   "Source":  "Value",
+                                                   "Value":  6
+                                               },
+                                     "Seconds":  {
+                                                     "Source":  "Value",
+                                                     "Value":  0.5
+                                                 },
+                                     "AlternateFrame":  {
+                                                            "Source":  "Value",
+                                                            "Value":  7
+                                                        }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskOnceCrownSkillTargets_6",
+                      "Type":  "HighLevelWar.TaskOnceCrownSkillTargets",
+                      "Fields":  {
+                                     "AppendPose":  {
+                                                        "Source":  "Value",
+                                                        "Value":  true
+                                                    },
+                                     "OffsetX":  {
+                                                     "Source":  "Value",
+                                                     "Value":  -1
+                                                 },
+                                     "OffsetY":  {
+                                                     "Source":  "Value",
+                                                     "Value":  0
+                                                 },
+                                     "AnimationGroup":  {
+                                                            "Source":  "Value",
+                                                            "Value":  "Windmill"
+                                                        },
+                                     "Frame":  {
+                                                   "Source":  "Value",
+                                                   "Value":  8
+                                               },
+                                     "Seconds":  {
+                                                     "Source":  "Value",
+                                                     "Value":  0.5
+                                                 },
+                                     "AlternateFrame":  {
+                                                            "Source":  "Value",
+                                                            "Value":  9
+                                                        }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskOnceCrownSkillTargets_7",
+                      "Type":  "HighLevelWar.TaskOnceCrownSkillTargets",
+                      "Fields":  {
+                                     "AppendPose":  {
+                                                        "Source":  "Value",
+                                                        "Value":  true
+                                                    },
+                                     "OffsetX":  {
+                                                     "Source":  "Value",
+                                                     "Value":  -1
+                                                 },
+                                     "OffsetY":  {
+                                                     "Source":  "Value",
+                                                     "Value":  -1
+                                                 },
+                                     "AnimationGroup":  {
+                                                            "Source":  "Value",
+                                                            "Value":  "Windmill"
+                                                        },
+                                     "Frame":  {
+                                                   "Source":  "Value",
+                                                   "Value":  10
+                                               },
+                                     "Seconds":  {
+                                                     "Source":  "Value",
+                                                     "Value":  0.5
+                                                 },
+                                     "AlternateFrame":  {
+                                                            "Source":  "Value",
+                                                            "Value":  11
+                                                        }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskOnceCrownSkillTargets_8",
+                      "Type":  "HighLevelWar.TaskOnceCrownSkillTargets",
+                      "Fields":  {
+                                     "AppendPose":  {
+                                                        "Source":  "Value",
+                                                        "Value":  true
+                                                    },
+                                     "OffsetX":  {
+                                                     "Source":  "Value",
+                                                     "Value":  0
+                                                 },
+                                     "OffsetY":  {
+                                                     "Source":  "Value",
+                                                     "Value":  -1
+                                                 },
+                                     "AnimationGroup":  {
+                                                            "Source":  "Value",
+                                                            "Value":  "Windmill"
+                                                        },
+                                     "Frame":  {
+                                                   "Source":  "Value",
+                                                   "Value":  12
+                                               },
+                                     "Seconds":  {
+                                                     "Source":  "Value",
+                                                     "Value":  0.5
+                                                 },
+                                     "AlternateFrame":  {
+                                                            "Source":  "Value",
+                                                            "Value":  13
+                                                        }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskOnceCrownSkillTargets_9",
+                      "Type":  "HighLevelWar.TaskOnceCrownSkillTargets",
+                      "Fields":  {
+                                     "AppendPose":  {
+                                                        "Source":  "Value",
+                                                        "Value":  true
+                                                    },
+                                     "OffsetX":  {
+                                                     "Source":  "Value",
+                                                     "Value":  1
+                                                 },
+                                     "OffsetY":  {
+                                                     "Source":  "Value",
+                                                     "Value":  -1
+                                                 },
+                                     "AnimationGroup":  {
+                                                            "Source":  "Value",
+                                                            "Value":  "Windmill"
+                                                        },
+                                     "Frame":  {
+                                                   "Source":  "Value",
+                                                   "Value":  14
+                                               },
+                                     "Seconds":  {
+                                                     "Source":  "Value",
+                                                     "Value":  0.5
+                                                 },
+                                     "AlternateFrame":  {
+                                                            "Source":  "Value",
+                                                            "Value":  15
+                                                        }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  }
+              ]
 }

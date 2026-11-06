@@ -1,6 +1,6 @@
 # 单位文档索引
 
-以当前CrownUnitCsvData.csv的36个单位定义为范围：32个普通单位、3位英雄和1个召唤结构；按empire、republic、goblin分目录，共享兵种归shared且只维护一篇；阵营归属按阵营表核对。
+以当前CrownUnitCsvData.csv的41个单位定义为范围：36个普通单位、4位英雄和1个召唤结构；按empire、republic、goblin、northern分目录，共享兵种归shared且只维护一篇；阵营归属按阵营表核对。
 
 单位ID使用英文阵营名和完整单位名，例如`Empire_Archer`。模型在其后附加完整变体名，例如`Republic_Elliott_Level1`；动画继续附加动作与候选名，例如`Empire_Archer_PrimaryAttack_Light`。致死直接使用重受击动画。多阵营共用单位使用`Shared`前缀。文档文件路径沿用原索引，正文配置ID与实际资产一致。
 
@@ -31,6 +31,7 @@
 | [威尔](republic/rep-will.md) | Republic_Will | 英雄 | 共和国 |
 | [瞭望塔](republic/rep-will-tower.md) | Republic_Will_Watchtower | 召唤结构 | 由威尔召唤 |
 | [卡尔](empire/imp-karl.md) | Empire_Karl | 英雄 | 帝国 |
+| [罗宾汉](empire/imp-robinhood.md) | Empire_RobinHood | 英雄 | 帝国 |
 | [哥布林小子](goblin/gob-boy.md) | Goblin_GoblinBoy | 普通单位 | 哥布林 |
 | [哥布林长矛手](goblin/gob-spr.md) | Goblin_GoblinSpearman | 普通单位 | 哥布林 |
 | [哥布林掷矛兵](goblin/gob-jav.md) | Goblin_GoblinJavelinThrower | 普通单位 | 哥布林 |
@@ -42,3 +43,15 @@
 | [野猪骑士](goblin/gob-boar.md) | Goblin_BoarRider | 普通单位 | 哥布林 |
 | [食人魔](goblin/gob-ogr.md) | Goblin_Ogre | 普通单位 | 哥布林 |
 | [哥布林萨满](goblin/gob-shm.md) | Goblin_GoblinShaman | 普通单位 | 哥布林 |
+| [猎人](northern/northern-hunter.md) | Northern_Hunter | 普通单位 | 北境之民 |
+| [苦修士](northern/northern-ascetic.md) | Northern_Ascetic | 普通单位 | 北境之民 |
+| [维京人战士](northern/northern-viking-warrior.md) | Northern_VikingWarrior | 普通单位 | 北境之民 |
+| [维京人斧战士](northern/northern-viking-axeman.md) | Northern_VikingAxeman | 普通单位 | 北境之民 |
+
+## 北境二本
+
+- [边防军](northern/northern-border-guard.md)
+- [僧侣战士](northern/northern-warrior-monk.md)
+- [正教牧师](northern/northern-orthodox-priest.md)
+- [冰霜双足飞龙](northern/northern-frost-wyvern.md)
+- [熊骑兵](northern/northern-bear-cavalry.md)

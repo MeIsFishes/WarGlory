@@ -1,17 +1,20 @@
-# TaskContextCrownAi
+﻿# TaskContextCrownAi
 
 ## 1. TaskContext声明
 TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 
 ## 2. 使用场景
 
-承载一次分层 AI 规划的观察信息、候选分数及普通行动输出。评分作用域区分层级、候选和因素；日志记录是独立快照，Context 回池不影响已记录内容。发展目标、累计科技资金、储蓄回合标记与待生产决定保存在军队规划状态，随军队快照保存；单位职责保存在单位状态。候选集合按单次规划复用并清理。科技资金保护征兵预算，不限制研发或升本使用总库存支付。
+承载一次AI规划的观察信息、候选分数及普通行动输出。评分作用域区分层级、候选和因素；日志记录是独立快照，Context回池不影响已记录内容。默认支点、指派、生产目标和规划随机记忆保存在军队AiPlan.Points，单位职责保存在单位状态；候选集合按单次规划复用并清理。默认发展和征兵共用真实库存，不再累计保护科技资金。
 
-当前角色入口使用进攻批次规划。下列旧 FrontCandidates、Mobilization、Military*、Strategy* 等字段仍服务兼容图与独立查询，不再作为当前入口的第二套军事目标或预算来源；长期作战状态以 AiCampaign.Operations 和原小队名单为准。
+当前角色入口使用独立战略支点和岛间通路规划。下列旧FrontCandidates、Mobilization、Military*、Strategy*等字段仍服务兼容图与独立查询，不作为默认入口的第二套目标或预算来源；旧批次与小队在首次进入新规划时清理。
 
 ## 3. 字段列表
 
 业务入口调用Initialize(state)，绑定当前战局后将角色 JSON 的 Blackboard通过ApplyBlackBoardInjection一次注入；重复Initialize报错。Planner.Next、战术诊断均使用此入口，独立测试子图也须显式初始化或注入。Personality.*为静态个性参数，Ai.*为图内运行评分；同步子图共用同一Context，不重新覆盖参数。Context归池由框架清理各类型黑板，每次决策从当前角色配置重建参数。
+- Ai.Fact.CompletedTechnologies/CompletedCurrentTierTechnologies/RequiredCurrentTierTechnologies，double；升本候选评分前覆盖；分别为本方有效已完成科技总数、当前主城时代完成数和角色该时代目标数。
+- Ai.Fact.Affordable/IncomeGold/OwnTurn/Emergency，double；升本候选评分前覆盖；分别为正式升级费用是否可支付、黄金净收入、己方回合和可见主城附近敌军威胁；无费用时仍允许选择升本并开始储备。
+- Ai.Fact.NeutralCaptureShortage，double；升本候选评分前覆盖，默认零；附近已知中立据点的派遣 Capture 战力相对可见守军优势需求的最大不足比例，裁剪至零到一；不可达、未知或无可见守军不贡献，升本图按此扣分。
 - TargetCandidate，CrownAiTargetCandidate；条件可空，默认无效，仅军事目标子图查询期间有效；Unit/Building互斥标识当前候选，Reference为显式选择的评分参考格，Score为本候选累计分数。StrategyUnit仍是发起者，候选退出/异常恢复原值，回池清空；不注册配置字段、不持久化。
 - RecruitCandidateTask/RecruitCandidateId，string/string；条件可空，默认null；前者为当前生产叶选择的资格图，后者仅在逐候选资格查询期间有效。均为内部借用状态，不注册配置字段、不保存；嵌套调用和异常退出恢复外层值，回收清空。
 - StrategyDestinations，Dictionary<int,CrownCell>；可空集合，默认空；本次军事规划已提交的单位目的格，用于医疗成员位置避让；每次军事更新和回收时清空，目标搜索失败不写入。
@@ -43,6 +46,9 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 - Front.Config.*，double 黑板参数；条件可空，默认零；当前策略的因素权重和资格参数；不持有单局抽样记忆。
 - Front.Value/Front.Score/Front.PopulationWeight/Front.DepartAllowed，double；条件可空，默认零；分别为价值、决策分数、正人口基准份额及出征资格输出。
 - Tactics.Fact.BStarApproachDistance/BStarApproach，double；落点评分时覆盖；分别为候选锚点到反向 B* 基准格的曼哈顿距离、配置衰减率的距离次幂。无合法基准时分别为负一、零；所有合法赶路落点参与，基准格的归一化事实为一，不再发布少数落点的名次。
+- Tactics.Fact.CaptureObjectiveCell，double；位置候选逐格覆盖，默认零；中立 Capture 职责的候选完整占地与目标任一实际占地格相交时为真，供各兵种落点图增加驻留奖励。
+- Tactics.Fact.TargetLeavesCaptureSite，double；攻击候选逐次覆盖，默认零；当前处于中立 Capture 目标内，且该目标没有保留据点驻留的合法攻击落点时为真。位置及赶路后阶段按实际候选格覆盖；治疗和非中立占领职责为零，通用方向子图消费。
+- Tactics.Fact.TargetGoalProgress，double；目标及赶路后攻击评分前由TargetFacts逐候选覆盖；目标相对行动单位在职责导航距离场中的前进量，按行动单位有效移动力归一，裁剪至零到一。治疗、无职责或行动单位到职责目标不可达时为零；目标格不可达时取合法攻击落点的距离。由正式目标及赶路后评分图调用通用方向子图消费，方向权重来自兵种战术黑板；权重关闭时保留原有评分。
 - Tactics.Fact.OperationAdvancing/AssemblyHolding/FreeAttack/AdvantageAttack，double；条件可空，默认零；当前单位未完成职责且不处于来源集结区的赶路状态、集结保持状态，或当前合法攻击的无反击与优势交换事实。已到目标、集结到位或有攻击/治疗目标时不计指数赶路奖励。Front.Config.BStarApproachBonus/BStarApproachDecay 经角色战线 JSON 注入，分别为有限正奖励和严格介于零与一之间的衰减率。
 - Tactics.Fact.AssemblyDisruption，double；条件可空，默认零；未出发且非侦察的成员，其目标没有任何保持集结推进的合法攻击落点时为一；落点评分逐格检查。来源集结区内或不劣于当回合可达最佳集结目标距离的格子视为保持推进。治疗、已出发单位为零；用作配置的有限代价，不替代B*排名或路径。
 - State，CrownBattleState；不可空，默认null；本次正式规则查询状态。
@@ -54,7 +60,7 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 - CandidatesReady，bool；可空，默认false；true表示已计算单位候选，false表示尚未计算。
 - HasResult，bool；可空，默认false；true表示选定命令有效，false表示尚未选中。
 - SelectedBranch，CrownAiBranch；条件可空，HasResult为false时无效；选中分支，默认Deploy。
-- ProductionRole，CrownAiRoleCsvData；不可空，默认null；Construction按军队身份设置的角色。
+- ProductionRole，CrownAiRoleData；不可空，默认null；Construction按军队身份设置的角色。
 - ProductionBuilding，CrownBuildingState；不可空，默认null；生产子图当前建设位。
 - ProductionCounts，Dictionary<string,int>；可空集合，默认空；活军及全部未部署招募订单按兵种计数，回收清空。
 - ProductionTotal/ProductionCapturers/ProductionFrontline，int；可空，默认0；总数、占领数、近战占领前排数，含订单。
@@ -180,3 +186,9 @@ TaskContextCrownAi；HighLevelWar.TaskContextCrownAi。
 - `Ai.Fact.RequiredCurrentTierTechnologies`，double；条件可空，升本评分时不可空，默认零；本时代期望积累数量，不超过本时代允许的正式科技数量。
 - `Tactics.Fact.KillMargin`，double；条件可空，有合法攻击或治疗候选时不可空，默认零；实际补刀概率减当前兵种 FinishThreshold 的差值，严格正值表示超过阈值，空目标时清零。
 - `Tactics.Unit.FinishThreshold`，double；条件可空，牧师补刀评分时不可空，默认零；牧师允许追加补刀偏好的概率阈值，不作为正式攻击资格。
+
+当前默认AiFiveLayerDecision使用AiPlan.Points保存长期支点/指派/生产目标；旧批次、预算和编制事实继续供兼容配置库使用，不由默认支点规划发布。
+
+- Tactics.Unit.TargetGoalProgressWeight，double；兵种Parameters.Double注入的有限非负权重，零关闭方向奖励；该键不是Context枚举字段。
+
+

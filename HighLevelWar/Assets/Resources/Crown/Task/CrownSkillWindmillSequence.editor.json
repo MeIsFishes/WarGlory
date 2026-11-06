@@ -15,7 +15,7 @@
                 }
             }
         },
-        "0, Key": "Root.Tasks",
+        "0, Key": "TaskBtRoot_0.Tasks",
         "0, Value": {
             "Default.TypeInfo": {
                 "SpecialType": "List",
@@ -27,9 +27,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Root",
+                "FromTask": "TaskBtRoot_0",
                 "FromPort": 3,
-                "ToTask": "Steps",
+                "ToTask": "TaskNodeSequence_1",
                 "FieldName": "Tasks",
                 "Index": 0,
                 "TaskType": "null",
@@ -43,7 +43,7 @@
                 }
             }
         },
-        "1, Key": "Steps.Tasks",
+        "1, Key": "TaskNodeSequence_1.Tasks",
         "1, Value": {
             "Default.TypeInfo": {
                 "SpecialType": "List",
@@ -55,9 +55,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Steps",
+                "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "Hit1",
+                "ToTask": "TaskOnceCrownSkillTargets_2",
                 "FieldName": "Tasks",
                 "Index": 0,
                 "TaskType": "null",
@@ -74,9 +74,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Steps",
+                "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "Hit2",
+                "ToTask": "TaskOnceCrownSkillTargets_3",
                 "FieldName": "Tasks",
                 "Index": 1,
                 "TaskType": "null",
@@ -93,9 +93,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Steps",
+                "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "Hit3",
+                "ToTask": "TaskOnceCrownSkillTargets_4",
                 "FieldName": "Tasks",
                 "Index": 2,
                 "TaskType": "null",
@@ -112,9 +112,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Steps",
+                "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "Hit4",
+                "ToTask": "TaskOnceCrownSkillTargets_5",
                 "FieldName": "Tasks",
                 "Index": 3,
                 "TaskType": "null",
@@ -131,9 +131,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Steps",
+                "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "Hit5",
+                "ToTask": "TaskOnceCrownSkillTargets_6",
                 "FieldName": "Tasks",
                 "Index": 4,
                 "TaskType": "null",
@@ -150,9 +150,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Steps",
+                "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "Hit6",
+                "ToTask": "TaskOnceCrownSkillTargets_7",
                 "FieldName": "Tasks",
                 "Index": 5,
                 "TaskType": "null",
@@ -169,9 +169,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Steps",
+                "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "Hit7",
+                "ToTask": "TaskOnceCrownSkillTargets_8",
                 "FieldName": "Tasks",
                 "Index": 6,
                 "TaskType": "null",
@@ -188,9 +188,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Steps",
+                "FromTask": "TaskNodeSequence_1",
                 "FromPort": 3,
-                "ToTask": "Hit8",
+                "ToTask": "TaskOnceCrownSkillTargets_9",
                 "FieldName": "Tasks",
                 "Index": 7,
                 "TaskType": "null",
@@ -215,12 +215,12 @@
                 "FullType": "BbxCommon.GraphNodeEditData"
             }
         },
-        "0, Key": "Root",
+        "0, Key": "TaskBtRoot_0",
         "0, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Root",
+            "Name": "TaskBtRoot_0",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -278,12 +278,12 @@
                 }
             }
         },
-        "1, Key": "Steps",
+        "1, Key": "TaskNodeSequence_1",
         "1, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Steps",
+            "Name": "TaskNodeSequence_1",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -341,12 +341,12 @@
                 }
             }
         },
-        "2, Key": "Hit1",
+        "2, Key": "TaskOnceCrownSkillTargets_2",
         "2, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Hit1",
+            "Name": "TaskOnceCrownSkillTargets_2",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -504,15 +504,36 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "int",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "1"
                 }
             }
         },
-        "3, Key": "Hit2",
+        "3, Key": "TaskOnceCrownSkillTargets_3",
         "3, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Hit2",
+            "Name": "TaskOnceCrownSkillTargets_3",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -648,7 +669,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "1"
+                    "Value": "2"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -670,15 +691,36 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "int",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "3"
                 }
             }
         },
-        "4, Key": "Hit3",
+        "4, Key": "TaskOnceCrownSkillTargets_4",
         "4, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Hit3",
+            "Name": "TaskOnceCrownSkillTargets_4",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -814,7 +856,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "2"
+                    "Value": "4"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -836,15 +878,36 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "int",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "5"
                 }
             }
         },
-        "5, Key": "Hit4",
+        "5, Key": "TaskOnceCrownSkillTargets_5",
         "5, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Hit4",
+            "Name": "TaskOnceCrownSkillTargets_5",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -980,7 +1043,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "3"
+                    "Value": "6"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -1002,15 +1065,36 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "int",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "7"
                 }
             }
         },
-        "6, Key": "Hit5",
+        "6, Key": "TaskOnceCrownSkillTargets_6",
         "6, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Hit5",
+            "Name": "TaskOnceCrownSkillTargets_6",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -1146,7 +1230,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "4"
+                    "Value": "8"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -1168,15 +1252,36 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "int",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "9"
                 }
             }
         },
-        "7, Key": "Hit6",
+        "7, Key": "TaskOnceCrownSkillTargets_7",
         "7, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Hit6",
+            "Name": "TaskOnceCrownSkillTargets_7",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -1312,7 +1417,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "5"
+                    "Value": "10"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -1334,15 +1439,36 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "int",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "11"
                 }
             }
         },
-        "8, Key": "Hit7",
+        "8, Key": "TaskOnceCrownSkillTargets_8",
         "8, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Hit7",
+            "Name": "TaskOnceCrownSkillTargets_8",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -1478,7 +1604,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "6"
+                    "Value": "12"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -1500,15 +1626,36 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "int",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "13"
                 }
             }
         },
-        "9, Key": "Hit8",
+        "9, Key": "TaskOnceCrownSkillTargets_9",
         "9, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Hit8",
+            "Name": "TaskOnceCrownSkillTargets_9",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -1644,7 +1791,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "7"
+                    "Value": "14"
                 },
                 "5": {
                     "Default.TypeInfo": {
@@ -1666,10 +1813,31 @@
                         "Value": "Value"
                     },
                     "Value": "0.5"
+                },
+                "6": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "AlternateFrame",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "int",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "15"
                 }
             }
         }
     },
-    "m_FilePath": "D:\\Git\\HighLevelWar\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\CrownSkillWindmillSequence",
+    "m_FilePath": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\CrownSkillWindmillSequence",
     "m_BindingContextType": "TaskContextCrownSkill"
 }

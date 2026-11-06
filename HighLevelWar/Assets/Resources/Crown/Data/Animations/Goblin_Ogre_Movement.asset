@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,14 +15,25 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_Ogre_Movement
-  Script: "\u4E24\u5F20\u4F4E\u8FC8\u6B65\u59FF\u6001\u6BCF0.6\u79D2\u4EA4\u66FF\uFF0C\u5DE6\u53F3\u817F\u4EA4\u6362\u524D\u540E\u4E0E\u627F\u91CD\uFF1B\u8FD1\u8FDC\u817F\u53CA\u6218\u58EB\u5404\u81EA\u7684\u62A4\u819D\u968F\u817F\u4FDD\u6301\u8EAB\u4EFD\uFF0C\u53CC\u811A\u8D34\u5730\uFF0C\u4E0D\u9AD8\u62AC\u819D\uFF0C\u6728\u68D2\u3001\u8863\u7532\u4E0E\u4F53\u578B\u4E00\u81F4\u3002"
+  Script: "\u56DB\u5F20\u5B8C\u6574\u4F4E\u8FC8\u6B65\u59FF\u6001\uFF0C\u63A5\u89E6/\u8FC7\u6B65/\u5BF9\u4FA7\u63A5\u89E6/\u5BF9\u4FA7\u8FC7\u6B65\u4F9D\u65E2\u6709\u79FB\u52A8\u8868\u73B0\u79D2\u6570\u5FAA\u73AF\uFF1B\u6BCF\u5E270.3\u79D2\uFF0C\u603B\u957F1.2\u79D2\uFF0C\u539F\u58F0\u97F3\u65F6\u523B\u4E0E\u6A21\u578B\u5E03\u5C40\u4FDD\u6301\uFF0C\u8FD1\u8FDC\u817F\u4EA4\u6362\u627F\u91CD\uFF0C\u65E0\u80A2\u4F53\u62FC\u63A5\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_OGR_Movement_A
       Offset: {x: 3.9, y: 12.717746}
       GroundMotion: {x: 0, y: 0}
       Scale: 2.25
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_OGR_Movement_PassingA
+      Offset: {x: 3.8204653, y: 10.171141}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 2.0834277
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,14 +44,25 @@ MonoBehaviour:
       Offset: {x: 3.9, y: 14.533535}
       GroundMotion: {x: 0, y: 0}
       Scale: 2.25
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_GOB_OGR_Movement_PassingB
+      Offset: {x: 7.60211, y: 10.171141}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 2.0834277
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: Goblin_Ogre_Movement

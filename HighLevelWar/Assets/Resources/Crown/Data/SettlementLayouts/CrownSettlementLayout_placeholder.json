@@ -78,6 +78,30 @@
         "y": 0.332899123
       },
       "TintPalette": 2
+    },
+    {
+      "Faction": 3,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Placeholder_Empire",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "DrawSize": {
+        "x": 0.824,
+        "y": 0.65113163
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.416302025
+      },
+      "TintPalette": 2
     }
   ],
   "SharedGrassEdges": false,

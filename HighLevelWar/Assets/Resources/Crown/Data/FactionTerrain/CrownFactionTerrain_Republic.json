@@ -1,165 +1,232 @@
 {
-  "Version": 1,
-  "Faction": "Republic",
-  "ForestScale": 1.43,
-  "Textures": [
-    {
-      "Terrain": "Plain",
-      "SpriteKey": "Crown_Terrain_Faction_Republic_Grass"
-    },
-    {
-      "Terrain": "Road",
-      "SpriteKey": "Crown_Terrain_Faction_Republic_RoadBrick",
-      "FieldScale": 2
-    },
-    {
-      "Terrain": "Forest",
-      "SpriteKey": "Crown_Terrain_Faction_Republic_StonePineForestAtlas"
-    }
-  ],
-  "GrassDetailOpacity": 0,
-  "Forest": {
     "Version": 1,
-    "Trees": [
-      {
-        "Id": "stone-pine-01",
-        "Weight": 1,
-        "MinSize": 0.66,
-        "MaxSize": 0.78,
-        "MinSpacing": 0.24,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "stone-pine-02",
-        "Weight": 1,
-        "MinSize": 0.675,
-        "MaxSize": 0.8,
-        "MinSpacing": 0.255,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "stone-pine-03",
-        "Weight": 1,
-        "MinSize": 0.6900000000000001,
-        "MaxSize": 0.78,
-        "MinSpacing": 0.27,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "stone-pine-04",
-        "Weight": 1,
-        "MinSize": 0.66,
-        "MaxSize": 0.8,
-        "MinSpacing": 0.24,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "stone-pine-05",
-        "Weight": 1,
-        "MinSize": 0.675,
-        "MaxSize": 0.78,
-        "MinSpacing": 0.255,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "stone-pine-06",
-        "Weight": 1,
-        "MinSize": 0.6900000000000001,
-        "MaxSize": 0.8,
-        "MinSpacing": 0.27,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "italian-cypress-07",
-        "Weight": 0.55,
-        "MinSize": 0.76,
-        "MaxSize": 0.9,
-        "MinSpacing": 0.22,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "ancient-holm-oak-08",
-        "Weight": 0.04,
-        "MinSize": 1.03333333,
-        "MaxSize": 1.2,
-        "MinSpacing": 0.41333333,
-        "Priority": 1,
-        "AnchorOffset": {
-          "x": 0.4,
-          "y": 0.5
-        },
-        "RequiredCells": [
-          {
-            "Offset": {
-              "x": 0,
-              "y": 0
+    "Faction": "Republic",
+    "GrassDetailOpacity": 0.0,
+    "Forest": {
+        "Version": 1,
+        "AtlasSpriteKey": "Crown_ForestTemplates_Republic",
+        "OutlinePixels": 4.0,
+        "Templates": [
+            {
+                "Id": "grove-01",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.0,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.07168207317590714,
+                    "y": 0.08521082252264023,
+                    "width": 0.9283179044723511,
+                    "height": 0.8464893102645874
+                },
+                "DrawSize": {
+                    "x": 1.4259999990463257,
+                    "y": 1.4259999990463257
+                },
+                "DrawOffset": {
+                    "x": -0.21299999952316285,
+                    "y": -0.21299999952316285
+                },
+                "RequiredCells": []
             },
-            "Terrain": "Forest"
-          },
-          {
-            "Offset": {
-              "x": 1,
-              "y": 0
+            {
+                "Id": "grove-02",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.25,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.007420517969876528,
+                    "y": 0.10775873810052872,
+                    "width": 0.9840315580368042,
+                    "height": 0.8374701142311096
+                },
+                "DrawSize": {
+                    "x": 1.4605000019073487,
+                    "y": 1.4605000019073487
+                },
+                "DrawOffset": {
+                    "x": -0.23025000095367433,
+                    "y": -0.23025000095367433
+                },
+                "RequiredCells": []
             },
-            "Terrain": "Forest"
-          },
-          {
-            "Offset": {
-              "x": 0,
-              "y": 1
+            {
+                "Id": "grove-03",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.5,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.033350620418787,
+                    "y": 0.11001352965831757,
+                    "width": 0.9666493535041809,
+                    "height": 0.8036482334136963
+                },
+                "DrawSize": {
+                    "x": 1.4950000047683716,
+                    "y": 1.4950000047683716
+                },
+                "DrawOffset": {
+                    "x": -0.2475000023841858,
+                    "y": -0.2475000023841858
+                },
+                "RequiredCells": []
             },
-            "Terrain": "Forest"
-          },
-          {
-            "Offset": {
-              "x": 1,
-              "y": 1
+            {
+                "Id": "grove-04",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.75,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.0,
+                    "y": 0.08746561408042908,
+                    "width": 0.9756685495376587,
+                    "height": 0.8667824268341065
+                },
+                "DrawSize": {
+                    "x": 1.4259999990463257,
+                    "y": 1.4259999990463257
+                },
+                "DrawOffset": {
+                    "x": -0.21299999952316285,
+                    "y": -0.21299999952316285
+                },
+                "RequiredCells": []
             },
-            "Terrain": "Forest"
-          }
-        ],
-        "SpacingRules": [
-          {
-            "OtherId": "ancient-holm-oak-08",
-            "Distance": 2.33333333
-          }
+            {
+                "Id": "grove-05",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.006293122656643391,
+                    "y": 0.07055468112230301,
+                    "width": 0.9937068819999695,
+                    "height": 0.8194317817687988
+                },
+                "DrawSize": {
+                    "x": 1.4605000019073487,
+                    "y": 1.4605000019073487
+                },
+                "DrawOffset": {
+                    "x": -0.23025000095367433,
+                    "y": -0.23025000095367433
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "grove-06",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.25,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.0,
+                    "y": 0.06379030644893646,
+                    "width": 0.9711589813232422,
+                    "height": 0.8509988784790039
+                },
+                "DrawSize": {
+                    "x": 1.4950000047683716,
+                    "y": 1.4950000047683716
+                },
+                "DrawOffset": {
+                    "x": -0.2475000023841858,
+                    "y": -0.2475000023841858
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "grove-07",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.5,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.0,
+                    "y": 0.06829988956451416,
+                    "width": 1.0,
+                    "height": 0.8419796824455261
+                },
+                "DrawSize": {
+                    "x": 1.4259999990463257,
+                    "y": 1.4259999990463257
+                },
+                "DrawOffset": {
+                    "x": -0.21299999952316285,
+                    "y": -0.21299999952316285
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "grove-08",
+                "Weight": 0.6499999761581421,
+                "AllowBoundary": false,
+                "SourceUv": {
+                    "x": 0.75,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.0,
+                    "y": 0.11339571326971054,
+                    "width": 1.0,
+                    "height": 0.7675716280937195
+                },
+                "DrawSize": {
+                    "x": 1.4605000019073487,
+                    "y": 1.4605000019073487
+                },
+                "DrawOffset": {
+                    "x": -0.23025000095367433,
+                    "y": -0.23025000095367433
+                },
+                "RequiredCells": []
+            }
         ]
-      }
+    },
+    "Textures": [
+        {
+            "Terrain": "Plain",
+            "SpriteKey": "Crown_Terrain_Faction_Republic_Grass",
+            "FieldScale": 1.0
+        },
+        {
+            "Terrain": "Road",
+            "SpriteKey": "Crown_Terrain_Faction_Republic_RoadBrick",
+            "FieldScale": 2.0
+        }
     ]
-  }
 }

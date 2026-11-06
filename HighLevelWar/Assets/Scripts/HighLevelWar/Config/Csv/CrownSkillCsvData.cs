@@ -12,6 +12,7 @@ namespace HighLevelWar
         public string Id,NameKey,DescriptionKey,IconKey,CastCellTask,TargetTask,EffectTask,AttackId,AnimationGroup;
         public string RequiredBuff,SummonId,SpCostModifier;
         public string ChannelTask,ChannelAnimationGroup;
+        public bool ChannelHealing=>SkillType==ECrownSkillType.Heal && !string.IsNullOrWhiteSpace(ChannelTask);
         public string PreviewTargetTask;
         public TaskBlackboardInjection PreviewTargetBlackboard=TaskBlackboardInjection.Empty;
         public ECrownSkillActivation Activation;

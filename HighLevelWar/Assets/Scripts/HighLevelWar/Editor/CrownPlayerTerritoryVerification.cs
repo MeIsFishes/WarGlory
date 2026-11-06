@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -56,12 +56,14 @@ namespace HighLevelWar.Editor
                     "same-faction roles retain separate player-slot ownership, including slots beyond faction count");
                 Check(state.Territory.OwnerAt(new CrownCell(4,2))==-1,"cells outside settlement reach remain unowned");
                 AssertProjection(battle,Check);
+                void Flush()=>battle.PresentationCompleted.SetValue(battle.PresentationCompleted.Value+1);
                 int revision=state.Territory.Revision;uint random=state.RandomState;
                 CrownSettlementChanges.Set(state,state.Buildings[0],0,1);
-                Check(state.Territory.Revision==revision+1 && state.Territory.OwnerAt(new CrownCell(4,2))==0,"prosperity event immediately expands player territory");
+                Check(state.Territory.Revision==revision && state.Territory.DirtyCells.Count>0,"prosperity marks cells without recomputing before playlist completion");Flush();
+                Check(state.Territory.Revision==revision+1 && state.Territory.OwnerAt(new CrownCell(4,2))==0,"playlist completion expands player territory");
                 revision=state.Territory.Revision;CrownSettlementChanges.Set(state,state.Buildings[0],0,1);
                 Check(state.Territory.Revision==revision,"unchanged settlement values do not rebuild territory");
-                CrownSettlementChanges.Set(state,state.Buildings[1],0,0);
+                CrownSettlementChanges.Set(state,state.Buildings[1],0,0);Flush();
                 Check(state.Territory.OwnerAt(new CrownCell(8,2))==0 && owner.GetRawComponent<CrownPlayerTerritoryComponent>().Cells.Count==0,
                     "capture removes former owner cells and assigns the new player even within one faction");
                 AssertProjection(battle,Check);
@@ -69,14 +71,14 @@ namespace HighLevelWar.Editor
                 try
                 {
                     snapshot.Read(state,0);int captured=snapshot.State.Territory.OwnerAt(new CrownCell(8,2));
-                    CrownSettlementChanges.Set(state,state.Buildings[1],4,0);
+                    CrownSettlementChanges.Set(state,state.Buildings[1],4,0);Flush();
                     Check(snapshot.State.Territory.OwnerAt(new CrownCell(8,2))==captured && state.Territory.OwnerAt(new CrownCell(8,2))==4,
                         "presentation snapshots retain their own territory after live ownership changes");
                 }
                 finally{snapshot.CollectToPool();}
                 state.Fog=true;state.Intel[0].BuildingOwners[1]=-2;CrownUnitChanges.Notify(state,CrownUnitChangeKind.Visibility);
                 int knownRevision=state.Territory.InfluenceFor(0,true).Revision;
-                CrownSettlementChanges.Set(state,state.Buildings[1],1,3);
+                CrownSettlementChanges.Set(state,state.Buildings[1],1,3);Flush();
                 Check(state.Territory.InfluenceFor(0,true).Revision==knownRevision,"hidden ownership and prosperity do not update observed terrain");
                 state.Intel[0].BuildingOwners[1]=1;state.Intel[0].Prosperity[1]=3;CrownUnitChanges.Notify(state,CrownUnitChangeKind.Visibility);
                 Check(state.Territory.InfluenceFor(0,true).Revision>knownRevision,"new settlement intelligence updates its observer projection by event");
@@ -91,19 +93,19 @@ namespace HighLevelWar.Editor
                 CrownUnitChanges.Notify(state,CrownUnitChangeKind.Removed,unit);state.Units.Remove(unit);unit.CollectToPool();
                 Check(units.Units.Count==0,"withdrawal removes roster references before the pooled unit is collected");
                 unit=CrownEconomyRules.AddUnit(state,"Empire_Spearman",1,new CrownCell(10,5),false);
-                CrownActionRules.Retire(state,1);
+                CrownActionRules.Retire(state,1);Flush();
                 Check(state.Territory.CellOwners.All(p=>p!=1) && battle.Players[1].GetRawComponent<CrownPlayerTerritoryComponent>().Cells.Count==0,
                     "ordinary retirement neutralizes every territory cell of that role");
                 Check(battle.Players[1].GetRawComponent<CrownPlayerUnitsComponent>().Units.Count==0,"ordinary retirement clears the player's unit roster");
-                revision=state.Territory.Revision;CrownActionRules.SettleVillageProsperity(state,0);
+                revision=state.Territory.Revision;CrownActionRules.SettleVillageProsperity(state,0);Flush();
                 Check(state.Buildings[0].Prosperity==2 && state.Territory.Revision==revision+1,
                     "ordinary prosperity settlement publishes its territory event");
                 var capturer=CrownEconomyRules.AddUnit(state,"Empire_Spearman",4,map.Buildings[1].Anchor,false);state.CurrentPlayer=4;
-                for(int turn=0;turn<3;turn++)CrownActionRules.SettleVillageCapture(state);
+                for(int turn=0;turn<3;turn++)CrownActionRules.SettleVillageCapture(state);Flush();
                 Check(state.Buildings[1].Owner==4 && state.Territory.OwnerAt(map.Buildings[1].Anchor)==4,
                     "ordinary completed capture updates territory and the role's cell list");
                 capturer.Cell=new CrownCell(10,5);CrownEconomyRules.AddUnit(state,"Empire_Spearman",3,map.Buildings[1].Anchor,false);
-                CrownActionRules.SettleVillageProsperity(state,4);
+                CrownActionRules.SettleVillageProsperity(state,4);Flush();
                 Check(state.Buildings[1].Owner==-1 && state.Territory.OwnerAt(map.Buildings[1].Anchor)==-1,
                     "ordinary hostile pressure neutralizes territory through the ownership event");
                 Check(state.RandomState==random,"territory and roster maintenance never consume battle randomness");
@@ -111,7 +113,7 @@ namespace HighLevelWar.Editor
                 revision=state.Territory.Revision;Lifecycle("OnUnload");listening=false;
                 CrownSettlementChanges.Set(state,state.Buildings[0],0,3);
                 Check(state.Territory.Revision==revision,"Stage listener unload detaches change subscriptions");
-                Lifecycle("OnLoad");listening=true;CrownSettlementChanges.Set(state,state.Buildings[0],0,2);
+                Lifecycle("OnLoad");listening=true;CrownSettlementChanges.Set(state,state.Buildings[0],0,2);Flush();
                 Check(state.Territory.Revision==revision+1,"reloaded listener observes each mutation once");
                 var entities=battle.Players.Values.ToArray();
                 Lifecycle("OnUnload");listening=false;host.Destroy();host=Entity.Null;
@@ -136,6 +138,97 @@ namespace HighLevelWar.Editor
                 Directory.CreateDirectory(Path.GetDirectoryName(Output));File.WriteAllLines(Output,records);
             }
         }
+        public static string RunIncremental()
+        {
+            if(EditorApplication.isPlaying || EcsApi.GetSingletonRawComponent<CrownBattleComponent>()!=null)
+                throw new InvalidOperationException("Requires Edit Mode without an active battle");
+            ResourceApi.Initialize();using var data=new CrownVerificationDataScope();
+            var previous=World.DefaultGameObjectInjectionWorld;
+            using var world=new World("Incremental territory verification");World.DefaultGameObjectInjectionWorld=world;
+            var host=Entity.Null;var listener=new CrownTerritoryListener();bool listening=false;
+            var records=new List<string>();
+            void Check(bool condition,string message){if(!condition)throw new InvalidOperationException(message);records.Add("PASS "+message);}
+            void Lifecycle(string method)=>typeof(StageListenerBase).GetMethod(method,BindingFlags.NonPublic|BindingFlags.Instance).Invoke(listener,null);
+            try
+            {
+                var map=new CrownMapDefinition{Id="incremental-proof",Width=40,Height=24};
+                map.Buildings.Add(new CrownBuildingDefinition{Id="a",Anchor=new CrownCell(1,1),Members=new(){new(2,1),new(2,2)}});
+                map.Buildings.Add(new CrownBuildingDefinition{Id="b",Anchor=new CrownCell(10,6)});
+                map.Buildings.Add(new CrownBuildingDefinition{Id="c",Anchor=new CrownCell(33,19),Headquarters=true});
+                var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,Armies=new CrownArmyState[3],Intel=new CrownIntel[3]};
+                for(int p=0;p<3;p++)
+                {
+                    state.Armies[p]=new CrownArmyState{Info={Faction=(CrownFaction)p,Control=CrownPlayerControl.Local}};
+                    state.Intel[p]=new CrownIntel{BuildingOwners=new(){0,1,2},Prosperity=new(){0,0,0}};
+                    state.Buildings.Add(new CrownBuildingState{Id=map.Buildings[p].Id,Owner=p});
+                }
+                host=EcsApi.CreateEntity("IncrementalTerritoryProof");var battle=host.AddRawComponent<CrownBattleComponent>();battle.State=state;
+                CrownPlayerEntities.Initialize(battle);Lifecycle("OnLoad");listening=true;state.TerritoryInitialized.SetValue(1);
+                void Finish()=>battle.PresentationCompleted.SetValue(battle.PresentationCompleted.Value+1);
+                void Compare()
+                {
+                    var owners=state.Buildings.Select(b=>b.Owner).ToArray();var prosperity=state.Buildings.Select(b=>b.Prosperity).ToArray();
+                    var expected=new int[map.Width*map.Height];CrownTerritoryRules.Fill(map,owners,prosperity,3,expected);
+                    if(!expected.SequenceEqual(state.Territory.CellOwners))throw new InvalidOperationException("incremental/full owner mismatch");
+                    CrownFactionTerrainRules.Fill(map,owners,prosperity,expected);
+                    if(!expected.SequenceEqual(state.Territory.InfluenceFor(-1,false).Cells))throw new InvalidOperationException("incremental/full influence mismatch");
+                }
+                int revision=state.Territory.Revision;
+                CrownSettlementChanges.Set(state,state.Buildings[0],1,3);
+                var expectedDirty=Enumerable.Range(0,map.Width*map.Height).Where(i=>CrownFactionTerrainRules.Distance(new CrownCell(i%map.Width,i/map.Width),map.Buildings[0])<=7).ToHashSet();
+                Check(expectedDirty.SetEquals(state.Territory.DirtyCells) && state.Territory.Revision==revision,"exact footprint distance, clipped map edges, deferred calculation");
+                CrownSettlementChanges.Set(state,state.Buildings[0],2,1);
+                Check(expectedDirty.SetEquals(state.Territory.DirtyCells),"repeated settlement changes deduplicate dirty cells");
+                CrownSettlementChanges.Set(state,state.Buildings[1],0,3);
+                var allDirty=state.Territory.DirtyCells.ToHashSet();
+                CrownTerritoryListener.Flush(battle,map.Buildings[0]);
+                allDirty.ExceptWith(expectedDirty);
+                Check(allDirty.SetEquals(state.Territory.DirtyCells),"immediate settlement commit removes overlaps and preserves unrelated dirty cells");
+                Finish();Compare();AssertProjection(battle,Check);
+                revision=state.Territory.Revision;Finish();Check(state.Territory.Revision==revision,"empty playback completion performs no ownership calculation");
+                var random=new Random(7329);
+                for(int round=0;round<150;round++)
+                {
+                    for(int change=0;change<5;change++)
+                    {int b=random.Next(3);CrownSettlementChanges.Set(state,state.Buildings[b],random.Next(-1,3),random.Next(4));}
+                    Finish();Compare();
+                }
+                Check(true,"150 batches of mixed ownership/prosperity changes equal full calculation");AssertProjection(battle,Check);
+                // Exercise the actual journal and clock rather than directly calling the landing hook.
+                CrownSettlementChanges.Set(state,state.Buildings[0],0,0);Finish();state.Events.Clear();
+                CrownPresentation.Capture(battle);
+                CrownSettlementChanges.Set(state,state.Buildings[0],1,0);
+                var entry=new CrownBattleEvent{Kind="占领完成",SubjectId="a",Player=1,Cell=map.Buildings[0].Anchor};
+                state.Events.Add(entry);CrownPresentation.RecordKnowledge(state,entry);
+                state.Phase=CrownPhase.Presenting;state.PhaseAfterPresentation=CrownPhase.Ready;state.Winner=-2;
+                revision=state.Territory.Revision;
+                CrownPresentation.Tick(battle,CrownPresentation.CaptureFlagDropSeconds*.5f,1,false,true);
+                Check(state.Territory.Revision==revision,"capture does not convert territory before the flag lands");
+                CrownPresentation.Tick(battle,CrownPresentation.CaptureFlagDropSeconds*.6f,1,false,true);
+                Check(state.Territory.Revision==revision+1 && state.Territory.DirtyCells.Count==0,"landing immediately commits and clears the settlement region");
+                Check(state.Territory.OwnerAt(map.Buildings[0].Anchor)==1 && battle.VisualKnowledge.State.Territory.OwnerAt(map.Buildings[0].Anchor)==1,"landing synchronizes authoritative and visual knowledge territory");
+                revision=state.Territory.Revision;
+                CrownPresentation.Tick(battle,10,1,false,true);
+                Check(state.Phase==CrownPhase.Ready && state.Territory.Revision==revision && battle.PresentationCompleted.Value>0,"actual playlist completion publishes the flush boundary without duplicate capture calculation");
+                Compare();AssertProjection(battle,Check);
+                state.Events.Clear();CrownPresentation.Capture(battle);
+                CrownSettlementChanges.Set(state,state.Buildings[0],2,0);
+                entry=new CrownBattleEvent{Kind="占领完成",SubjectId="a",Player=2,Cell=map.Buildings[0].Anchor};
+                state.Events.Add(entry);CrownPresentation.RecordKnowledge(state,entry);
+                state.Phase=CrownPhase.Presenting;state.PhaseAfterPresentation=CrownPhase.Ready;battle.ImpactShown=true;
+                CrownPresentation.Tick(battle,0,1,true,true);
+                Check(state.Phase==CrownPhase.Ready && state.Territory.OwnerAt(map.Buildings[0].Anchor)==2 && state.Territory.DirtyCells.Count==0 && battle.CaptureFlagLanded.Value.Player==1,
+                    "skip commits capture even after an earlier impact and suppresses the landing sound event");
+                Compare();AssertProjection(battle,Check);
+                return string.Join("\n",records);
+            }
+            catch(Exception error){records.Add("FAIL "+error);throw;}
+            finally
+            {
+                if(listening)Lifecycle("OnUnload");if(host!=Entity.Null)host.Destroy();World.DefaultGameObjectInjectionWorld=previous;
+                File.WriteAllLines("AutoDoc/Temp/TerritoryTransition-IncrementalVerification.txt",records);
+            }
+        }
         private static void AssertProjection(CrownBattleComponent battle,Action<bool,string> check)
         {
             var state=battle.State;var found=new HashSet<CrownCell>();
@@ -146,3 +239,4 @@ namespace HighLevelWar.Editor
         }
     }
 }
+

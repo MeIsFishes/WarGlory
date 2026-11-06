@@ -66,7 +66,10 @@ namespace HighLevelWar
         public float HealingEffectOpacity=1;
         [Tooltip("Whether the unmirrored unit artwork faces left; includes all poses and launch offsets.")]
         public bool SpriteFacesLeft;
-        public bool MirrorForFacing(bool left)=>left!=SpriteFacesLeft;
+        [Tooltip("模型是否允许随目标转向；关闭时始终保持原画的初始方向。")]
+        public bool CanTurn=true;
+        public bool ResolveFacing(bool left)=>CanTurn?left:SpriteFacesLeft;
+        public bool MirrorForFacing(bool left)=>ResolveFacing(left)!=SpriteFacesLeft;
         [Tooltip("信息卡取景：归一化坐标，原点左下；宽高为零时完整显示。")]
         public Rect InfoPortrait;
         public static bool PositiveFinite(float value)=>value>0 && !float.IsNaN(value) && !float.IsInfinity(value);
@@ -81,6 +84,12 @@ namespace HighLevelWar
     [CreateAssetMenu(fileName="CrownPresentationData",menuName="HighLevelWar/Crown Presentation")]
     public sealed class CrownPresentationData : BbxScriptableObject
     {
+        [UnityEngine.Serialization.FormerlySerializedAs("TerritoryTransitionSeconds")]
+        [Min(.01f), Tooltip("疆域蔓延每个地图格距离所需秒数；变化范围越大，总耗时越长。")]
+        public float TerritorySecondsPerCell=.8f;
+        [Min(.01f)] public float CaptureFlagDropSeconds=.45f;
+        [Min(0)] public float CaptureFlagDropHeight=120;
+        public string CaptureFlagLandSound="impactWood_heavy_000";
         public string Slash="Crown_FX_Slash",Spear="Crown_FX_Spear",Arrow="Crown_FX_Arrow",Spell="Crown_FX_Spell",Smash="Crown_FX_Smash";
         public string Stone="Crown_Projectile_Stone";
         [Min(1), Tooltip("飞行箭矢的画布尺寸，单位为地图逻辑像素；保持素材宽高比。")]
@@ -134,6 +143,9 @@ namespace HighLevelWar
         }
         protected override void OnLoad()
         {
+            if(!CrownUnitPoses.PositiveFinite(TerritorySecondsPerCell) || !CrownUnitPoses.PositiveFinite(CaptureFlagDropSeconds) ||
+                float.IsNaN(CaptureFlagDropHeight) || float.IsInfinity(CaptureFlagDropHeight) || CaptureFlagDropHeight<0)
+                throw new InvalidOperationException("Invalid territory transition or capture flag timing");
             ValidateHeroHalo();
             // Unit animation frames, timing, sounds and conditions are owned by CrownAnimationData assets.
             foreach(var unit in Units)

@@ -164,7 +164,7 @@ namespace HighLevelWar
             {
                 if(ColorOwner(input,rgb,slot)>=0)continue;
                 row.ColorRgb=rgb;
-                return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0024")+(slot+1)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0315");
+                return null;
             }
             throw new InvalidOperationException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0316"));
         }
@@ -172,7 +172,9 @@ namespace HighLevelWar
         public static bool SetColor(CrownBattleStageStartupData input,int slot,int rgb)
         {
             var row=Row(input,slot);
-            if(!row.Enabled || Array.IndexOf(CrownPlayerColors.Presets,rgb)<0 || ColorOwner(input,rgb,slot)>=0)return false;
+            if(!row.Enabled || Array.IndexOf(CrownPlayerColors.Presets,rgb)<0)return false;
+            int owner=ColorOwner(input,rgb,slot);
+            if(owner>=0)input.Players[owner].ColorRgb=row.ColorRgb;
             row.ColorRgb=rgb;return true;
         }
 

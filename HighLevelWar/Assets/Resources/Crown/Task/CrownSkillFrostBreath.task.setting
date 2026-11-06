@@ -1,0 +1,11 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {"Name":"Root","Type":"BbxCommon.TaskBtRoot","Fields":{},"ConnectPoints":{"Tasks":["Sequence"]},"Conditions":{"Enter":[],"During":[],"Exit":[]}},
+    {"Name":"Sequence","Type":"BbxCommon.TaskNodeSequence","Fields":{},"ConnectPoints":{"Tasks":["Attack","Freeze"]},"Conditions":{"Enter":[],"During":[],"Exit":[]}},
+    {"Name":"Attack","Type":"HighLevelWar.TaskOnceCrownSkillAttack","Fields":{},"ConnectPoints":{},"Conditions":{"Enter":[],"During":[],"Exit":[]}},
+    {"Name":"Freeze","Type":"HighLevelWar.TaskOnceCrownSkillFreezeHits","Fields":{},"ConnectPoints":{},"Conditions":{"Enter":[],"During":[],"Exit":[]}}
+  ]
+}

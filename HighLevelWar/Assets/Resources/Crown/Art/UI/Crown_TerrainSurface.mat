@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -43,12 +43,24 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _FactionFromCells:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FactionSourceSurface:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _FactionTextures:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _ForestTex:
-        m_Texture: {fileID: 2800000, guid: 6d1e48e9727c3c24495e2b4915406409, type: 3}
+    - _FactionToCells:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ForestSurface:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _GroundTex:
@@ -94,17 +106,18 @@ Material:
     m_Ints: []
     m_Floats:
     - _ColorMask: 15
+    - _ForestOpacity: 1
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0
     - _StencilReadMask: 255
     - _StencilWriteMask: 255
     - _UseBakedSurface: 0
+    - _UseFactionTransition: 0
     - _UseUIAlphaClip: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _CrownUvRect: {r: 0, g: 0, b: 1, a: 1}
-    - _FactionForestScales: {r: 1, g: 1, b: 1, a: 1}
     - _MapSize: {r: 1, g: 1, b: 0, a: 0}
     - _PreviewCell: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

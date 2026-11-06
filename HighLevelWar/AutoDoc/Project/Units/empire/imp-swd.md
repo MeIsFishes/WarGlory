@@ -45,7 +45,7 @@
 | 重受击与致死 | `Empire_Swordsman_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用重受击并渐隐 |
 | 轻受击 | `Empire_Swordsman_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
 | 双待机 | `Empire_Swordsman_Idle` | `CrownAnimationNotMoving`；双姿态按停留间隔交替 |
-| 移动 | `Empire_Swordsman_Movement` | `CrownAnimationMoving`；独立低迈步双帧按移动表现时间循环 |
+| 移动 | `Empire_Swordsman_Movement` | `CrownAnimationMoving`；四帧低迈步按移动表现时间循环 |
 | 攻击候选 | `Empire_Swordsman_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单姿态候选 |
 | 攻击候选 | `Empire_Swordsman_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
 
@@ -53,7 +53,7 @@
 
 ## 8. 动画剧本
 
-待机在相近姿态之间停留交替。移动使用开步和交叉步两张低迈步姿态，近远侧腿交换前后与支撑，双脚贴近地面；保留原头身、剑盾、衣甲与配准，移动按每0.6秒的双帧保持稳定步态。
+待机在相近姿态之间停留交替。移动使用接触、过步、对侧接触、对侧过步四张姿态，近远侧腿交换前后与支撑，双脚贴近地面；保留原头身、剑盾和衣甲。每帧0.3秒，循环仍为1.2秒，原脚步声保留在0与0.6秒。[四帧双向对照](../../../media/art/unit-four-frame-movement/empire-swordsman.png)为Edit Mode生产Controller采样。
 
 近战按正式条件选取完整攻击姿态，命中、位移、虚影和声音沿现有表现配置；结束恢复当前站立状态。轻重受击按条件选择，致死复用重受击并渐隐。
 
@@ -67,4 +67,4 @@
 | 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
 | 初始头像 | [Crown_IMP_SWD](../../../../Assets/Resources/Crown/Art/Units/Crown_IMP_SWD.png) |
 
-移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Swordsman/Movement/`；运行图为对应`Assets/Resources/`目录。新帧保留原上半身、剑盾及衣料，只替换低迈步腿部；沿原画布精度导入。
+移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Swordsman/Movement/`；运行图为对应`Assets/Resources/`目录。新增过步为完整人物生图，无身体或肢体拼接；按原画真实长宽、头盔与支撑脚底设置新帧Scale/Offset，模型布局保留。

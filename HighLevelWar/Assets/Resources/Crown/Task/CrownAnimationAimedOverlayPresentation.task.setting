@@ -1,0 +1,17 @@
+{
+  "TaskType":"BehaviorTree",
+  "BindingContext":"TaskContextCrownAnimationEvent",
+  "Root":"Root",
+  "Nodes":[
+    {"Name":"Root","Type":"BbxCommon.TaskBtRoot","Fields":{},"ConnectPoints":{"Tasks":["Overlay"]},"Conditions":{"Enter":[],"During":[],"Exit":[]}},
+    {"Name":"Overlay","Type":"HighLevelWar.TaskOnceCrownAnimationOverlay","Fields":{
+      "AnimationKey":{"Source":"Blackboard","Value":"Overlay.AnimationKey"},
+      "Delay":{"Source":"Blackboard","Value":"Overlay.Delay"},
+      "PlaybackRate":{"Source":"Blackboard","Value":"Overlay.PlaybackRate"},
+      "Opacity":{"Source":"Blackboard","Value":"Overlay.Opacity"},
+      "AimMode":{"Source":"Blackboard","Value":"Overlay.AimMode"},
+      "OriginOffsetX":{"Source":"Blackboard","Value":"Overlay.OriginOffsetX"},
+      "OriginOffsetY":{"Source":"Blackboard","Value":"Overlay.OriginOffsetY"}
+    },"ConnectPoints":{},"Conditions":{"Enter":[],"During":[],"Exit":[]}}
+  ]
+}

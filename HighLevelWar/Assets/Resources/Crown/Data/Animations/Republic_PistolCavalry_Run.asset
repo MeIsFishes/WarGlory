@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,14 +15,25 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Republic_PistolCavalry_Run
-  Script: "\u72EC\u7ACB\u9A91\u4E58\u4F4E\u8FC8\u6B65\u53CC\u5E27\uFF0C\u9A6C\u5339\u524D\u540E\u4E24\u7EC4\u817F\u5747\u4EA4\u6362\u8FD1\u8FDC\u4FA7\u524D\u540E\u4E0E\u627F\u91CD\uFF0C\u56DB\u8E44\u4F4E\u4F4D\uFF0C\u4E0D\u9AD8\u62AC\u819D\uFF1B\u9A91\u624B\u3001\u9A6C\u5177\u3001\u6B66\u5668\u548C\u4F53\u91CF\u4FDD\u6301\uFF0C\u6309\u65E2\u6709\u79FB\u52A8\u65F6\u95F4\u6BCF\u5E270.6\u79D2\u4EA4\u66FF\u3002"
+  Script: "\u56DB\u5F20\u5B8C\u6574\u9A91\u4E58\u59FF\u6001\u6309\u539F\u8868\u73B0\u79D2\u6570\u5FAA\u73AF\uFF0C\u6BCF\u5E270.3\u79D2\u3001\u603B\u957F1.2\u79D2\uFF1B\u5168\u8EAB\u751F\u56FE\u6362\u8E44\u4FDD\u6301\u9A91\u624B\u3001\u9A6C\u5339\u3001\u8863\u7532\u3001\u9A6C\u5177\u3001\u6B66\u5668\u548C\u539F\u58F0\u97F3\u65F6\u523B\uFF1B\u9A91\u624B\u5934\u90E8\u53CA\u8E44\u5E95\u6CBF\u751F\u4EA7Controller\u57FA\u51C6\u914D\u51C6\uFF0C\u65E0\u9A91\u624B\u3001\u9A6C\u8EAB\u3001\u80A2\u4F53\u6216\u6B66\u5668\u62FC\u63A5\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_PCV_Movement_A
       Offset: {x: 1.0821736, y: -1.3003745}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.5789523
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_REP_PCV_Movement_PassingA
+      Offset: {x: 2.0755765, y: -1.495734}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.5614013
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,20 +44,31 @@ MonoBehaviour:
       Offset: {x: 1.0821736, y: -1.279137}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.5789523
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_REP_PCV_Movement_PassingB
+      Offset: {x: 2.0755765, y: -1.495734}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.5614013
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.55
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.55
       RandomStrings: []

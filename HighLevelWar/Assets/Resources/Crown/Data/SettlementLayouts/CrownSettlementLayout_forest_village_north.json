@@ -296,6 +296,69 @@
         "width": 1,
         "height": 1
       }
+    },
+    {
+      "Faction": 3,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Whole_Village_Empire",
+      "ConstructionAnimationId": "",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0.01,
+        "y": 0.435,
+        "width": 0.47,
+        "height": 0.48
+      }
+    },
+    {
+      "Faction": 3,
+      "State": "granary",
+      "ModelSpriteKey": "Crown_Settlement_Whole_VillageGranary_Empire",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Village_Granary_Empire",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "Faction": 3,
+      "State": "market",
+      "ModelSpriteKey": "Crown_Settlement_Whole_VillageMarket_Empire",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Village_Market_Empire",
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
     }
   ],
   "SharedGrassEdges": true,

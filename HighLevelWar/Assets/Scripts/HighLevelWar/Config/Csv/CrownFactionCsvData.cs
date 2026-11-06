@@ -11,6 +11,10 @@ namespace HighLevelWar
         public string EmblemKey,HeaderFlagKey,StartingUnitId,HeadquartersId;
         public string DisplayNameKey;
         public string TerrainJsonKey;
+        public bool UsesTribute;
+        public int TributeFoodPercent,TributeGoldPercent,OutsideTributePercent=150;
+        public int TerritoryEndTurnLifeLoss;
+        public string TerritoryDamageNameKey;
         private CrownFactionTerrainDocument terrainDocument;
         public CrownFactionTerrainDocument TerrainDocument
         {
@@ -49,6 +53,15 @@ namespace HighLevelWar
             UnitIds=GetStringFromKey(nameof(UnitIds)).Split(';');HeadquartersId=GetStringFromKey(nameof(HeadquartersId)).Trim();
             StartingUnitId=GetStringFromKey(nameof(StartingUnitId));
             TerrainJsonKey=GetStringFromKey(nameof(TerrainJsonKey));
+            UsesTribute=ParseIntFromKey(nameof(UsesTribute),0)!=0;
+            TributeFoodPercent=ParseIntFromKey(nameof(TributeFoodPercent),0);
+            TributeGoldPercent=ParseIntFromKey(nameof(TributeGoldPercent),0);
+            OutsideTributePercent=ParseIntFromKey(nameof(OutsideTributePercent),150);
+            TerritoryEndTurnLifeLoss=ParseIntFromKey(nameof(TerritoryEndTurnLifeLoss),0);
+            TerritoryDamageNameKey=GetStringFromKey(nameof(TerritoryDamageNameKey));
+            if(TerritoryEndTurnLifeLoss<0 || TerritoryEndTurnLifeLoss>0 && string.IsNullOrWhiteSpace(TerritoryDamageNameKey))
+                throw new ArgumentException("Invalid territory life loss: "+Id);
+            if(TributeFoodPercent<0 || TributeGoldPercent<0 || OutsideTributePercent<100)throw new ArgumentException("Invalid tribute economy: "+Id);
             if(string.IsNullOrWhiteSpace(TerrainJsonKey))throw new ArgumentException("Faction terrain JSON required: "+Id);
             if(string.IsNullOrWhiteSpace(StartingUnitId) || Array.IndexOf(UnitIds,StartingUnitId)<0)
                 throw new ArgumentException("Faction starting unit must belong to its roster: "+Id);

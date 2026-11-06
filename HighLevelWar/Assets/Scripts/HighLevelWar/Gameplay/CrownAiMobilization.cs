@@ -16,7 +16,7 @@ namespace HighLevelWar
             return false;
         }
         internal static bool Busy(CrownBattleState s,CrownBuildingState b)
-            =>b==null || b.Order!=CrownOrderKind.None || b.RecruitmentUsedThisTurn ||
+            =>b==null || b.Order==CrownOrderKind.Recruit || b.RecruitmentUsedThisTurn ||
                 s.Armies[s.CurrentPlayer].Ai.Squads.Exists(q=>q.ProductionBuilding==b.Id && NeedsProduction(s,q));
         internal static int Pending(CrownBattleState s,CrownSquadState q,string id)
         {
@@ -161,7 +161,7 @@ namespace HighLevelWar
             var b=s.Buildings.Find(x=>x.Id==q.ProductionBuilding && x.Owner==s.CurrentPlayer);
             if(b==null)return 0;
             var source=CrownBoardRules.Map(s).Buildings.Find(x=>x.Id==b.Id);
-            int queue=b.Order!=CrownOrderKind.None?Math.Max(1,b.Remaining):b.RecruitmentUsedThisTurn?1:0,finish=0;
+            int queue=b.Order==CrownOrderKind.Recruit?Math.Max(1,b.Remaining):b.RecruitmentUsedThisTurn?1:0,finish=0;
             for(int i=0;i<q.Desired.Length;i++)
             {
                 int missing=Missing(s,q,i);if(missing==0)continue;
@@ -186,7 +186,7 @@ namespace HighLevelWar
             int bestArrival=int.MaxValue;bool bestPrimary=false;
             foreach(var b in s.Buildings)
             {
-                if(b.Owner!=s.CurrentPlayer || b.Order!=CrownOrderKind.None || b.RecruitmentUsedThisTurn)continue;
+                if(b.Owner!=s.CurrentPlayer || b.Order==CrownOrderKind.Recruit || b.RecruitmentUsedThisTurn)continue;
                 var source=CrownBoardRules.Map(s).Buildings.Find(x=>x.Id==b.Id);
                 if(c.Enemies.Exists(e=>e.Footprint.Intersects(source)))continue;
                 var dedicated=a.Ai.Squads.Find(q=>q.ProductionBuilding==b.Id && NeedsProduction(s,q));

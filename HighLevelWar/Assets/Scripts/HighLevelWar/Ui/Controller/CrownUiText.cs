@@ -36,7 +36,7 @@ namespace HighLevelWar
             if(definition!=null)foreach(var id in definition.SkillIds)
             {
                 var skill=BbxCommon.DataApi.GetData<CrownSkillCsvData>(id);
-                if(skill?.IsPassive==true)ability+="\n"+skill.DisplayName+"："+skill.Description;
+                if(skill?.IsPassive==true)ability+="\n"+skill.DisplayName+"："+CrownSkillRules.Description(skill,d.Id);
             }
             return ability;
         }

@@ -15,7 +15,7 @@
                 }
             }
         },
-        "0, Key": "Root.Tasks",
+        "0, Key": "TaskBtRoot_0.Tasks",
         "0, Value": {
             "Default.TypeInfo": {
                 "SpecialType": "List",
@@ -27,9 +27,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Root",
+                "FromTask": "TaskBtRoot_0",
                 "FromPort": 3,
-                "ToTask": "Overlay",
+                "ToTask": "TaskOnceCrownAnimationOverlay_1",
                 "FieldName": "Tasks",
                 "Index": 0,
                 "TaskType": "null",
@@ -54,12 +54,12 @@
                 "FullType": "BbxCommon.GraphNodeEditData"
             }
         },
-        "0, Key": "Root",
+        "0, Key": "TaskBtRoot_0",
         "0, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Root",
+            "Name": "TaskBtRoot_0",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -117,12 +117,12 @@
                 }
             }
         },
-        "1, Key": "Overlay",
+        "1, Key": "TaskOnceCrownAnimationOverlay_1",
         "1, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Overlay",
+            "Name": "TaskOnceCrownAnimationOverlay_1",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -242,6 +242,6 @@
             }
         }
     },
-    "m_FilePath": "D:\\Git\\HighLevelWar\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\CrownAnimationOverlayPresentation",
+    "m_FilePath": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\CrownAnimationOverlayPresentation",
     "m_BindingContextType": "TaskContextCrownAnimationEvent"
 }

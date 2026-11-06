@@ -54,6 +54,7 @@ namespace HighLevelWar.Editor
                 DataApi.SetData(AssetDatabase.LoadAssetAtPath<CrownMapCatalogData>("Assets/Resources/Crown/Data/CrownMapCatalogData.asset"));
                 DataApi.SetData(AssetDatabase.LoadAssetAtPath<CrownPresentationData>("Assets/Resources/Crown/Data/CrownPresentationData.asset"));
                 LoadArchitecture<CrownSettlementLayoutCsvData>(x=>x.Id);
+                LoadArchitecture<CrownMythicRitualCsvData>(x=>x.Id);
                 DataApi.ReleaseAllData<CrownAiRoleData>();DataApi.ReleaseAllData<CrownAiRoleCsvData>();DataApi.ReleaseAllData<CrownAiSquadData>();DataApi.ReleaseAllData<CrownAiFrontPolicyData>();
                 new CrownAiRoleCsvData().ReadFromString("CrownAiRoleCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownAiRoleCsvData.csv"));
                 new CrownSettlementTemplateCsvData().ReadFromString("CrownSettlementTemplateCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownSettlementTemplateCsvData.csv"));

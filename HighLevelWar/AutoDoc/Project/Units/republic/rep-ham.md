@@ -47,7 +47,7 @@
 | 重受击与致死 | `Republic_WarhammerInfantry_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用并渐隐 |
 | 轻受击 | `Republic_WarhammerInfantry_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
 | 双待机 | `Republic_WarhammerInfantry_Idle` | `CrownAnimationNotMoving`；两张自然站姿按停留间隔交替 |
-| 移动 | `Republic_WarhammerInfantry_Movement` | `CrownAnimationMoving`；两张独立低迈步姿态按表现时间循环 |
+| 移动 | `Republic_WarhammerInfantry_Movement` | `CrownAnimationMoving`；四张独立低迈步姿态按表现时间循环 |
 | 下劈候选 | `Republic_WarhammerInfantry_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单姿态；在同一Primary组内按合法条件选取 |
 | 上挑候选 | `Republic_WarhammerInfantry_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态；在同一Primary组内按合法条件选取 |
 
@@ -56,7 +56,7 @@
 ## 8. 动画剧本
 
 - 待机：两张持锤站姿交替，一张屈膝待战，另一张稍站直；保持同一体型、衣甲和哑光材质，双手持续虎口包握直柄。
-- 移动：近远腿和膝胫甲真实交换前后与承重，短步贴地、不高抬脚或抬膝，双手与战锤稳定；移动按每0.6秒的双帧保持稳定步态。
+- 移动：近远腿和膝胫甲真实交换前后与承重，短步贴地、不高抬脚或抬膝，双手与战锤稳定；移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 - 攻击：上挑结束于右上，细风痕沿身体右侧向上收束到锤头；下劈结束于右下，风痕由右上沿右侧向下收束到锤头，不从左上斜穿身体。两手虎口包握，后手外保留完整柄尾，锤头、直柄及风痕不遮住握点。命中、双方位移、图层、声音和攻击虚影沿原近战表现配置，结束恢复当前站立。
 - 受击与结束：轻重受击以不同后仰和屈膝表达受创，双手不松脱；致死复用重受击并渐隐，受击声音、虚影及回收沿原表现配置。
 
@@ -70,4 +70,8 @@
 | 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
 | 初始头像 | [Crown_REP_HAM](../../../../Assets/Resources/Crown/Art/Units/Crown_REP_HAM.png) |
 
-完整原图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/HammerPolish/`与`Republic_WarhammerInfantry/`，运行帧为对应`Assets/Resources/`路径；`Movement/`保存独立双移动帧。动画参数仍由正式.asset维护，Frame.Scale与模型MapSize/MapOffset保留，原图按身体地标和原支撑脚底登记。完整重绘与风痕提示词保存在`ArtSources/Animations/FrameBakeSources/two-frame-movement-2026-11-01/hammer-all-redraw-idle-a-prompt.txt`、`hammer-all-redraw-prompts.json`、`hammer-attack-body-prompts.json`和`hammer-down-right-wind-prompt.txt`。
+完整原图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/HammerPolish/`与`Republic_WarhammerInfantry/`，运行帧为对应`Assets/Resources/`路径；`Movement/`保存独立四移动帧。动画参数仍由正式.asset维护，模型MapSize/MapOffset保留，新增帧单独按身体地标配准，原图按身体地标和原支撑脚底登记。完整重绘与风痕提示词保存在`ArtSources/Animations/FrameBakeSources/two-frame-movement-2026-11-01/hammer-all-redraw-idle-a-prompt.txt`、`hammer-all-redraw-prompts.json`、`hammer-attack-body-prompts.json`和`hammer-down-right-wind-prompt.txt`。
+
+
+四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_WarhammerInfantry](../../../media/art/unit-four-frame-movement/republic-warhammerinfantry.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
+

@@ -38,11 +38,37 @@ namespace HighLevelWar
             id=data.Id;Tier=data.Tier;select=clicked;hover=hovering;recruit=doubleClicked;((RectTransform)m_View.transform).anchoredPosition=new Vector2(0,-44-index*92);
             m_View.transform.localScale=Vector3.one;
             SetSelected(null);
-            m_View.Portrait.sprite=ResourceApi.LoadSprite(CrownUnitPortrait.Key(data));CrownPlayerColors.Apply(m_View.Portrait,playerColor);
+            m_View.Portrait.sprite=ResourceApi.LoadSprite(CrownUnitPortrait.HeadKey(data));CrownPlayerColors.Apply(m_View.Portrait,playerColor);
             m_View.Name.text=data.DisplayName;
             SetLocked(locked);
             m_View.Cost.gameObject.SetActive(false);m_View.ResourceRow.SetActive(true);
             m_View.ResourceValues[0].text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0702")+data.Food;m_View.ResourceValues[1].text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0703")+data.Gold;
+            SetResourceLayout(false);
+        }
+        public void SetRecruitCost(CrownBattleState state,CrownBuildingState building)
+        {
+            var unit=BbxCommon.DataApi.GetData<CrownUnitCsvData>(id);
+            bool tribute=CrownFactionCsvData.Get(state.Armies[building.Owner].Info.Faction).UsesTribute;
+            int cost=CrownEconomyRules.RecruitTributeCost(state,building,id);
+            var stats=CrownAttributeRules.ForPlayer(state,building.Owner,id);
+            m_View.ResourceValues[2].text=cost.ToString();
+            bool outside=cost>unit.Tribute;
+            m_View.Name.text=unit.DisplayName+(outside?" <size=60%>"+LocApi.GetLocText("CROWN_TRIBUTE_OUTSIDE")+"</size>":string.Empty);
+            m_View.ResourceValues[0].text=stats.Food.ToString();m_View.ResourceValues[1].text=stats.Gold.ToString();
+            SetResourceLayout(tribute);
+        }
+        private void SetResourceLayout(bool tribute)
+        {
+            int count=tribute?3:2;
+            for(int i=0;i<3;i++)
+            {
+                bool active=i<count;m_View.ResourceIcons[i].gameObject.SetActive(active);m_View.ResourceValues[i].gameObject.SetActive(active);
+                if(!active)continue;
+                float stride=tribute?90:134,x=-84+i*stride;
+                m_View.ResourceIcons[i].rectTransform.anchoredPosition=new Vector2(x,0);
+                m_View.ResourceValues[i].rectTransform.anchoredPosition=new Vector2(x+(tribute?46:66),0);
+                m_View.ResourceValues[i].rectTransform.sizeDelta=new Vector2(tribute?64:108,30);
+            }
         }
         protected override void OnUiClose(){hover?.Invoke(id,false);id=null;Tier=0;select=null;hover=null;recruit=null;}
         public void SetSelected(string selectedId)

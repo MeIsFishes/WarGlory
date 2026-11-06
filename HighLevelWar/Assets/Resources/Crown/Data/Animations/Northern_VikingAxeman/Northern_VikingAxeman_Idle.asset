@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Northern_VikingAxeman_Idle
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Northern_VikingAxeman_Idle
+  Script: "\u4E24\u5F20\u72EC\u7ACB\u5B8C\u6574\u5F85\u673A\uFF1A\u547C\u5438\u65F6\u80A9\u624B\u8F7B\u53D8\uFF0C\u670D\u88C5\u3001\u6301\u68B0\u4E0E\u8EAB\u4F53\u6BD4\u4F8B\u4FDD\u6301\u4E00\u81F4\uFF1B\u6309\u4EBA\u4F53\u8F74\u4E0E\u652F\u6491\u8DB3\u5E95\u914D\u51C6\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_NOR_VKA_Idle_A
+      Offset: {x: 0.4401914, y: -0.5126532}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_VKA_Idle_B
+      Offset: {x: 0.4401914, y: -1.3930355}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2.5
+    Events: []
+    Dependencies: []
+  GroupId: Northern_VikingAxeman_Idle
+  VisualId: Northern_VikingAxeman
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 0
+    ProjectileSize: 0
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

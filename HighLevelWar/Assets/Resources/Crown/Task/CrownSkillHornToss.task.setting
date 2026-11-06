@@ -1,0 +1,54 @@
+﻿{
+    "TaskType":  "BehaviorTree",
+    "Root":  "Root",
+    "BindingContext":  "TaskContextCrownSkill",
+    "Nodes":  [
+                  {
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "Execute"
+                                                      ]
+                                        },
+                      "Fields":  {
+
+                                 },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     },
+                      "Name":  "Root",
+                      "Type":  "BbxCommon.TaskBtRoot"
+                  },
+                  {
+                      "ConnectPoints":  {
+
+                                        },
+                      "Fields":  {
+                                     "TossImpactAttackId":  {
+                                                                "Value":  "TossImpactAttackId",
+                                                                "Source":  "Blackboard"
+                                                            }
+                                 },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     },
+                      "Name":  "Execute",
+                      "Type":  "HighLevelWar.TaskOnceCrownSkillHornToss"
+                  }
+              ]
+}

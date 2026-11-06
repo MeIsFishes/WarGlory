@@ -167,7 +167,14 @@ namespace HighLevelWar.Editor
             int Read(int i)=>(header[i]<<24)|(header[i+1]<<16)|(header[i+2]<<8)|header[i+3];
             return new Vector2Int(Read(16),Read(20));
         }
-        public static string OriginalPath(string runtimePath)=>SourceRoot+"Originals/"+runtimePath.Substring("Assets/Resources/".Length);
+        public static string OriginalPath(string runtimePath)
+        {
+            string relative=runtimePath.Substring("Assets/Resources/".Length);
+            string general=GeneralSourceRoot+relative;
+            // Static UI/effect originals have their own canonical archive. Never replace a complete
+            // existing General original with its smaller runtime derivative or duplicate it under Animations.
+            return File.Exists(general)?general:SourceRoot+"Originals/"+relative;
+        }
         public static string FindOriginal(string key)
         {
             if(sourceFiles==null)

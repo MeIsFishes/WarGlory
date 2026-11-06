@@ -36,7 +36,7 @@
 | ![主城](../../../Assets/Resources/Crown/Art/Buildings/Crown_HQ_2.png) | Assets/Resources/Crown/Art/Buildings/Crown_HQ_2.png | 石墙、木构与旗布分材质，斜俯视建筑体量 |
 | ![据点村庄](../../../Assets/Resources/Crown/Art/Buildings/Crown_Village_Cross5.png) | Assets/Resources/Crown/Art/Buildings/Crown_Village_Cross5.png | 开放庭院、屋舍组合与透明外轮廓 |
 | ![草地](../../../Assets/Resources/Crown/Art/Terrain/Crown_Terrain_Plain_Quiet.png) | Assets/Resources/Crown/Art/Terrain/Crown_Terrain_Plain_Quiet.png | 低对比草绿底纹与地表色彩 |
-| ![森林](../../../Assets/Resources/Crown/Art/Terrain/Crown_Terrain_ForestAtlas.png) | Assets/Resources/Crown/Art/Terrain/Crown_Terrain_ForestAtlas.png | 深浅绿色树冠组合、疏密变化与透明树脚 |
+| ![森林](../../../Assets/Resources/Crown/Art/Terrain/Factions/Crown_ForestTemplates_Empire.png) | Assets/Resources/Crown/Art/Terrain/Factions/Crown_ForestTemplates_Empire.png | 深浅绿色树冠组合、疏密变化与透明树脚 |
 
 ## 5. UI设计风格
 全项目使用同一套海军蓝黄铜界面，普通窗口压暗绘画底纹，操作按钮复用结束回合的蓝金图片，均用九宫格保留边角。正文信息区使用降低亮度的暖羊皮纸与深墨字，纸面保留纹理。悬停/选择偏暖，按下偏暗，禁用灰暗；正文使用Noto Serif CJK SC，符号回退至Noto Sans，授权文件随字体保存。按钮文字与可见金边保留间距。生产页使用纵向列表和右侧立绘。

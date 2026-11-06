@@ -109,13 +109,22 @@ namespace HighLevelWar
             return CanComplete(state, building.Owner, null, null, Kind(definition)) ? null : BbxCommon.LocApi.GetLocText("CROWN_BONUS_NoCandidate");
         }
 
-        public static string CandidateProblem(CrownBattleState state, CrownBuildingState building, string unitId)
+        public static bool RequiresConstructionSelection(CrownBattleState state,CrownBuildingState building,string stageId)
+        {
+            if(state==null || building==null || !state.Buildings.Contains(building))return false;
+            var definition=CrownSettlementConstructionRules.Definition(state,building);
+            return Kind(definition)!=ECrownUnitBonusKind.None && building.CompletedConstruction.Count==0 &&
+                CrownSettlementConstructionRules.Stage(definition,stageId,out _)?.Level==1;
+        }
+
+        public static string CandidateProblem(CrownBattleState state, CrownBuildingState building, string unitId,string constructionStageId=null)
         {
             if (state == null || building == null || building.Owner < 0 || building.Owner >= state.Armies.Length ||
                 !state.Buildings.Contains(building)) return BbxCommon.LocApi.GetLocText("CROWN_BONUS_InvalidSource");
             var definition = CrownSettlementConstructionRules.Definition(state, building);
             var kind = Kind(definition);
-            if (kind == ECrownUnitBonusKind.None || building.CompletedConstruction.Count == 0) return BbxCommon.LocApi.GetLocText("CROWN_BONUS_InvalidSource");
+            if (kind == ECrownUnitBonusKind.None || (constructionStageId==null?building.CompletedConstruction.Count==0:
+                !RequiresConstructionSelection(state,building,constructionStageId))) return BbxCommon.LocApi.GetLocText("CROWN_BONUS_InvalidSource");
             if (!string.IsNullOrEmpty(building.AssignedBonusUnitId)) return BbxCommon.LocApi.GetLocText("CROWN_BONUS_AlreadyAssigned");
             if (string.IsNullOrEmpty(unitId)) return BbxCommon.LocApi.GetLocText("CROWN_BONUS_InvalidUnit");
             var unit = DataApi.GetData<CrownUnitCsvData>(unitId);

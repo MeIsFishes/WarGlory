@@ -140,6 +140,8 @@ namespace HighLevelWar
             {if(!ids.Contains(item.Key))throw new ArgumentException("AI behavior override outside roster: "+item.Key);RequireTask(item.Value);overrides.Add(item.Key);tasks.Add(item.Value);}
             role.UnitOverrideIds=overrides.ToArray();role.UnitOverrideTasks=tasks.ToArray();
             string problem=role.BlackboardProblem();if(problem!=null)throw new ArgumentException(problem);
+            problem=role.StrategicPoints?.Problem()??(role.StrategicPoints==null?"Missing strategic point policy":null);
+            if(problem!=null)throw new ArgumentException(problem);
             if(!Enum.IsDefined(typeof(CrownFaction),role.Faction) || role.MaxBaseTier<1 || role.MaxBaseTier>3 || role.ResearchOrder==null ||
                 role.CautiousRiskPercent<1 || role.AggressiveRiskPercent>100 || role.CautiousRiskPercent>role.AggressiveRiskPercent ||
                 role.MaxWaitTurns<0 || role.StalledTurns<0 || role.MaxFlanks<0 ||

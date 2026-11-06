@@ -158,6 +158,18 @@ namespace HighLevelWar.Editor
                     return view;
                 }
                 var back=Make(Color.red,100);var front=Make(Color.green,101);
+                var white=DataApi.GetData<CrownAnimationData>("Shared_Effects_WhiteColumn");
+                var whiteSprite=AssetDatabase.LoadAssetAtPath<Sprite>(CrownAnimationResolutionAssets.RuntimePath(white.Frames[0].SpriteKey));
+                back.OverlayLayer.gameObject.SetActive(true);
+                foreach(var layout in new CrownUnitPoses[]{null,DataApi.GetData<CrownPresentationData>().Units.Find(u=>u.UnitId=="Empire_Karl_Level5")})
+                {
+                    units[0].SetPoseLayout(layout);units[0].AnimationEffect(whiteSprite,white,0,.18f);
+                    Canvas.ForceUpdateCanvases();
+                    var expected=back.Effect.rectTransform.rect.size;var actual=back.Effect.Renderer.bounds.size;
+                    Check(Mathf.Abs(expected.x-actual.x)<.01f && Mathf.Abs(expected.y-actual.y)<.01f,
+                        "native effect geometry follows its authored rectangle after binding and after model layout changes");
+                }
+                units[0].ClearAnimationEffect();units[0].SetPoseLayout(null);back.OverlayLayer.gameObject.SetActive(false);
                 back.Unit.sprite=front.Unit.sprite=Sprite.Create(Texture2D.whiteTexture,new Rect(0,0,1,1),Vector2.one*.5f,1);owned.Add(back.Unit.sprite);
                 var higher=Capture("cell-sort");Check(higher.g>.9f && higher.r<.01f,"cached cell order wins independently of sibling order");
                 units[0].SetForeground((RectTransform)root.transform,(RectTransform)root.transform,(RectTransform)root.transform,true,5);
@@ -179,8 +191,12 @@ namespace HighLevelWar.Editor
                 Check(world.Camera.enabled && world.Camera.targetTexture!=null && world.Surface.texture==world.Camera.targetTexture,"board show owns a live native camera and composite target");
                 using(var boardTerrain=CrownTerrainAdapter.Build(new CrownMapDefinition{Width=24,Height=18},DataApi.GetData<CrownMapCatalogData>()))
                 {
-                    var boardMaterial=new Material(boardSource.TerrainSurfaceMaterial);owned.Add(boardMaterial);
+                    var boardMaterial=boardView.MapTerrain.material;
                     boardTerrain.Bind(boardMaterial);boardTerrain.PrepareSurface(boardMaterial);
+                    // No battle has initialized the other full-map texture carriers in this fixture.
+                    var boardRenderers=boardView.Board.GetComponentsInChildren<SpriteRenderer>(true);
+                    var boardVisibility=Array.ConvertAll(boardRenderers,r=>r.enabled);
+                    foreach(var r in boardRenderers)if(r!=boardView.MapTerrain.Renderer)r.enabled=false;
                     boardView.MapTerrain.texture=boardTerrain.Surface;world.Zoom=1;world.Pan=Vector2.zero;
                     Canvas.ForceUpdateCanvases();world.Camera.Render();Graphics.Blit(world.Camera.targetTexture,target);
                     RenderTexture.active=target;pixels.ReadPixels(new Rect(0,0,256,256),0,0);pixels.Apply();
@@ -188,6 +204,7 @@ namespace HighLevelWar.Editor
                     var boardGround=pixels.GetPixel(137,133);
                     Check(boardGround.a>.99f && boardGround.r<.9f && boardGround.g<.9f && boardGround.b<.9f,"official board prefab renders its cached ground: "+boardGround);
                     boardView.MapTerrain.texture=null;
+                    for(int i=0;i<boardRenderers.Length;i++)boardRenderers[i].enabled=boardVisibility[i];
                 }
                 Check(!world.ForegroundCamera.enabled && !world.ForegroundSurface.enabled && world.ForegroundCamera.targetTexture==null,"no foreground request allocates or renders a second target");
                 world.SetForegroundVisible(true);
@@ -261,10 +278,16 @@ namespace HighLevelWar.Editor
                 var battleField=typeof(CrownBoardController).GetField("component",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
                 var finalMap=new CrownMapDefinition{Width=16,Height=12};battleField.SetValue(board,new CrownBattleComponent{State=new CrownBattleState{ActiveMap=finalMap,Phase=CrownPhase.Finished}});
                 var result=(RectTransform)new GameObject("Result viewport",typeof(RectTransform)).transform;result.SetParent(root.transform,false);result.sizeDelta=new Vector2(320,180);
+                RenderTexture.active=world.Camera.targetTexture;
                 board.ShowFinalMap(result);Check(world.Viewport==result && world.Surface.transform.parent==result && boardView.Board.parent==null && boardView.Board.localToWorldMatrix==fixedWorld,"result map transfers the viewport without moving content");
+                Check(RenderTexture.active==null,"replacing the active battlefield target clears its binding before release");
+                RenderTexture.active=target;
                 board.RestoreFinalMap();Check(world.Viewport==boardView.MapViewport && world.Surface.transform.parent==boardView.MapViewport,"returning from results restores the normal sprite viewport");
+                Check(RenderTexture.active==target,"replacing battlefield targets preserves an unrelated active render target");
                 board.Hide();Check(!world.Camera.enabled && !world.Surface.enabled,"hidden board does not render its sprite camera");
+                RenderTexture.active=world.ForegroundCamera.targetTexture;
                 board.Close();Check(boardView.Board.parent==boardView.MapViewport && world.ForegroundWorld.parent==boardView.transform,"close restores ownership of both world roots");Check(world.Camera.targetTexture==null && world.Surface.texture==null && world.ForegroundCamera.targetTexture==null && world.ForegroundSurface.texture==null,"close releases both board render targets");
+                Check(RenderTexture.active==null,"closing the active foreground target clears its binding before release");
                 world.SetForegroundVisible(true);Check(world.ForegroundCamera.targetTexture==null && !world.ForegroundCamera.enabled,"hidden foreground requests do not allocate or render a target");world.SetForegroundVisible(false);
                 board=(CrownBoardController)UiApi.OpenUiController(boardSource,UiApi.GetUiControllerTypeId(boardSource),root.transform,true);board.Show();
                 var reused=board.GetComponentInChildren<CrownBoardView>(true);

@@ -42,14 +42,14 @@
 
 ## 7. 动画清单
 
-本外观以原待机A核对骑手、马匹、服装及武器；移动使用独立低迈步双帧。
+本外观以原待机A核对骑手、马匹、服装及武器；移动使用独立低迈步四帧。
 
 | 用途 | 实际动画ID | 条件Task与播放 |
 | --- | --- | --- |
 | 重受击与致死 | `Empire_Knight_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用重受击并渐隐 |
 | 轻受击 | `Empire_Knight_HitReaction_Light` | `CrownAnimationLightHit`；单姿态；致死复用重受击并渐隐 |
 | 双待机 | `Empire_Knight_Idle` | `CrownAnimationNotMoving`；随机停留交替 |
-| 骑乘移动 | `Empire_Knight_Movement` | `CrownAnimationMoving`；独立双帧按移动表现时间循环 |
+| 骑乘移动 | `Empire_Knight_Movement` | `CrownAnimationMoving`；独立四帧按移动表现时间循环 |
 | 近战候选 | `Empire_Knight_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
 | 近战候选 | `Empire_Knight_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
 
@@ -57,7 +57,7 @@
 
 ## 8. 动画剧本
 
-待机在相近完整骑乘姿态之间停留交替。移动保持骑手坐姿、衣甲、马具和持械，马匹前腿、后腿两组分别交换近远侧的前后与承重，四蹄低迈步，不高抬膝或扬蹄。腿部从肩/髋经膝/跗关节至蹄连续，蹄毛标记随所属腿保持；骑靴始终在马镫内，缰绳连接握点和笼头。脚步声音沿原事件内容随移动帧触发，移动按每0.6秒的双帧保持稳定步态。
+待机在相近完整骑乘姿态之间停留交替。移动保持骑手坐姿、衣甲、马具和持械，马匹前腿、后腿两组分别交换近远侧的前后与承重，四蹄低迈步，不高抬膝或扬蹄。腿部从肩/髋经膝/跗关节至蹄连续，蹄毛标记随所属腿保持；骑靴始终在马镫内，缰绳连接握点和笼头。脚步声音沿原事件内容随移动帧触发，移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
 近战接触时按正式条件从攻击组选择原有完整姿态；候选名称不划分伤害轻重。前探位移、虚影及声音沿已有配置，结束恢复当前站立状态。轻重受击使用各自原姿态和声音，致死复用重受击并渐隐。
 
@@ -71,4 +71,8 @@
 | 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
 | 初始头像 | [Crown_IMP_KNT](../../../../Assets/Resources/Crown/Art/Units/Crown_IMP_KNT.png) |
 
-移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Knight/Movement/`；运行图为对应`Assets/Resources/`目录。[移动作者资产](../../../../Assets/Resources/Crown/Data/Animations/Empire_Knight_Movement.asset)保留原ID与动作组，Frame.Scale及模型布局保持原值。
+移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Knight/Movement/`；运行图为对应`Assets/Resources/`目录。[移动作者资产](../../../../Assets/Resources/Crown/Data/Animations/Empire_Knight_Movement.asset)保留原ID与动作组，模型布局保持原值，新增帧单独按身体地标配准。
+
+
+四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Empire_Knight](../../../media/art/unit-four-frame-movement/empire-knight.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
+

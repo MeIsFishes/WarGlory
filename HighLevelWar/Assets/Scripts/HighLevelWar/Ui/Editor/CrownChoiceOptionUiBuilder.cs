@@ -12,7 +12,7 @@ namespace HighLevelWar
             v.Label=v.Button.GetComponentInChildren<TextMeshProUGUI>();v.Label.text="CROWN_TEXT_0881";v.Label.fontSize=22;v.Label.alignment=TextAlignmentOptions.MidlineLeft;
             v.Label.name="Name";
             var background=(Image)v.Button.targetGraphic;background.sprite=null;background.type=Image.Type.Simple;
-            background.color=new Color(.10f,.16f,.20f,1);
+            background.color=CrownUiColors.ChoiceBackground;
             var separator=CrownUiEditor.Image("Separator",root,0,-26,296,1,new Color(.63f,.57f,.40f,.25f));
             separator.rectTransform.anchorMin=new Vector2(0,0);separator.rectTransform.anchorMax=new Vector2(1,0);
             separator.rectTransform.offsetMin=new Vector2(8,0);separator.rectTransform.offsetMax=new Vector2(-8,1);
@@ -22,6 +22,11 @@ namespace HighLevelWar
             v.Reason=CrownUiEditor.Text("Reason",root,"",0,-15,240,20,16);v.Reason.alignment=TextAlignmentOptions.MidlineLeft;
             v.Reason.rectTransform.anchorMin=new Vector2(0,.5f);v.Reason.rectTransform.anchorMax=new Vector2(1,.5f);v.Reason.rectTransform.offsetMin=new Vector2(152,-12);v.Reason.rectTransform.offsetMax=new Vector2(-34,12);
             v.Selected=CrownUiEditor.Image("Selected",root,140,0,20,20,new Color(.86f,.69f,.33f));v.Selected.sprite=UnityEditor.AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Checkmark.psd");v.Selected.preserveAspect=true;v.Selected.rectTransform.anchorMin=v.Selected.rectTransform.anchorMax=new Vector2(1,.5f);v.Selected.rectTransform.anchoredPosition=new Vector2(-20,0);
+            var highlight=CrownUiEditor.Image("Highlight",root,0,0,320,52,Color.white);
+            highlight.rectTransform.anchorMin=Vector2.zero;highlight.rectTransform.anchorMax=Vector2.one;highlight.rectTransform.offsetMin=highlight.rectTransform.offsetMax=Vector2.zero;
+            v.Button.targetGraphic=highlight;
+            var colors=v.Button.colors;colors.normalColor=colors.disabledColor=Color.clear;colors.highlightedColor=colors.selectedColor=CrownUiColors.ChoiceHighlight;
+            colors.pressedColor=new Color(1,1,1,.28f);colors.fadeDuration=0;v.Button.colors=colors;v.Button.transition=Selectable.Transition.ColorTint;
             var navigation=v.Button.navigation;navigation.mode=Navigation.Mode.None;v.Button.navigation=navigation;
             CrownUiEditor.Save(v,"CrownChoiceOption",true);
         }

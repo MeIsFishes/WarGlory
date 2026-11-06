@@ -1360,7 +1360,7 @@
         },
         "Value": {
           "Source": "Value",
-          "Value": 60
+          "Value": 120
         },
         "Scale": {
           "Source": "Value",

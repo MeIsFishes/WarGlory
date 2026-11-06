@@ -735,6 +735,214 @@
           "height": 1
         }
       ]
+    },
+    {
+      "Faction": 3,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_SettlementWhole_Square_Empty",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "State": "granary",
+      "ModelSpriteKey": "Crown_SettlementWhole_Square_Granary",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "State": "market",
+      "ModelSpriteKey": "Crown_SettlementWhole_Square_Market",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "State": "stable",
+      "ModelSpriteKey": "Crown_SettlementWhole_Square_Stable",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "State": "smithy",
+      "ModelSpriteKey": "Crown_SettlementWhole_Square_Smithy",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "State": "stable-2",
+      "ModelSpriteKey": "Crown_SettlementWhole_Square_Stable2",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "State": "smithy-2",
+      "ModelSpriteKey": "Crown_SettlementWhole_Square_Smithy2",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "State": "granary+market",
+      "ModelSpriteKey": "Crown_SettlementWhole_Square_GranaryMarket",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "State": "granary+smithy",
+      "ModelSpriteKey": "Crown_SettlementWhole_Square_GranarySmithy",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "State": "market+stable",
+      "ModelSpriteKey": "Crown_SettlementWhole_Square_MarketStable",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "State": "smithy+stable",
+      "ModelSpriteKey": "Crown_SettlementWhole_Square_SmithyStable",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "State": "granary+stable",
+      "ModelSpriteKey": "Crown_SettlementWhole_Square_GranaryStable",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "State": "market+smithy",
+      "ModelSpriteKey": "Crown_SettlementWhole_Square_MarketSmithy",
+      "ConstructionAnimationId": "",
+      "TintPalette": 2,
+      "SolidAccents": false,
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
     }
   ],
   "SharedGrassEdges": true,

@@ -77,6 +77,8 @@ namespace HighLevelWar
             v.MapBorder.type=Image.Type.Tiled;v.MapBorder.fillCenter=false;v.MapBorder.pixelsPerUnitMultiplier=8;v.MapBorder.raycastTarget=false;
             var ground=CrownUiEditor.Rect("Tiles",v.Board,0,0,1152,864);v.Tiles=ground.gameObject.AddComponent<UiList>();v.Tiles.ArragementType=UiList.EArrangement.Manual;
             v.MapTerrain=CrownUiEditor.Rect("TerrainSurface",ground,0,0,1152,864).gameObject.AddComponent<CrownSpriteVisual>();
+            v.MapForest=CrownUiEditor.Rect("ForestSurface",v.Board,0,0,1152,864).gameObject.AddComponent<CrownSpriteVisual>();
+            v.MapForest.PremultipliedTexture=true;
             var unitItems=CrownUiEditor.Rect("UnitItems",v.Board,0,0,1152,864);v.Units=unitItems.gameObject.AddComponent<UiList>();v.Units.ArragementType=UiList.EArrangement.Manual;
             v.MapGrid=CrownUiEditor.Rect("MapGrid",v.Board,0,0,1152,864).gameObject.AddComponent<CrownSpriteVisual>();
             v.MapGrid.color=new Color(.12f,.17f,.12f,.6f);
@@ -106,7 +108,6 @@ namespace HighLevelWar
             terrainSurface.SetTexture("_RoadGravelTex",UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/Terrain/Crown_Terrain_Road_Gravel.png"));
             terrainSurface.SetTexture("_RoadCobbleTex",UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/Terrain/Crown_Terrain_Road_Cobble.png"));
             terrainSurface.SetTexture("_DetailTex",UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/Terrain/Crown_Terrain_DetailAtlas.png"));
-            terrainSurface.SetTexture("_ForestTex",UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/Terrain/Crown_Terrain_Neutral_ForestAtlas.png"));
             HighLevelWar.Editor.CrownTerrainAssets.ConfigureShoreMaterial(terrainSurface);
             HighLevelWar.Editor.CrownTerrainAssets.ConfigureRockMaterial(terrainSurface);
             UnityEditor.EditorUtility.SetDirty(terrainSurface);v.TerrainSurfaceMaterial=terrainSurface;
@@ -146,13 +147,16 @@ namespace HighLevelWar
             var resourceRect=resourcePanel.rectTransform;resourceRect.anchorMin=new Vector2(0,1);resourceRect.anchorMax=Vector2.one;resourceRect.sizeDelta=new Vector2(0,72);resourceRect.anchoredPosition=new Vector2(0,-36);
             v.ResourcePanel=resourceRect;
             v.Resources=CrownUiEditor.Text("Resources",resourcePanel.transform,"",-24,0,1580,62,24);
-            v.ResourceGroups=new RectTransform[3];v.ResourceValues=new TMPro.TextMeshProUGUI[3];v.ResourceFlows=new TMPro.TextMeshProUGUI[3];
+            v.ResourceGroups=new RectTransform[4];v.ResourceValues=new TMPro.TextMeshProUGUI[4];v.ResourceFlows=new TMPro.TextMeshProUGUI[4];v.ResourceHover=new UiEventListener[4];
             var resourceAtlas=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_ResourceIcons.png");
             if(resourceAtlas==null)throw new System.InvalidOperationException("Missing Crown resource icons");
-            for(int i=0;i<3;i++)
+            for(int i=0;i<4;i++)
             {
                 var group=CrownUiEditor.Rect("ResourceGroup"+i,resourcePanel.transform,0,0,236,68);v.ResourceGroups[i]=group;
+                var hoverSurface=group.gameObject.AddComponent<Image>();hoverSurface.color=Color.clear;hoverSurface.raycastTarget=true;
+                v.ResourceHover[i]=group.gameObject.AddComponent<UiEventListener>();
                 var icon=CrownUiEditor.Rect("Icon",group,-92,0,48,48).gameObject.AddComponent<RawImage>();icon.texture=i==2?UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_SupplyIcon.png"):resourceAtlas;icon.uvRect=i==2?new Rect(0,0,1,1):new Rect(i/3f,0,1/3f,1);if(i==2)icon.rectTransform.sizeDelta=new Vector2(48,48f*icon.texture.height/icon.texture.width);icon.raycastTarget=false;
+                if(i==3){icon.texture=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_TributeIcon.png");icon.uvRect=new Rect(0,0,1,1);}
                 v.ResourceValues[i]=CrownUiEditor.Text("Value",group,"",56,11,232,48,30);
                 v.ResourceValues[i].fontStyle=TMPro.FontStyles.Normal;
                 v.ResourceValues[i].enableWordWrapping=false;v.ResourceValues[i].enableAutoSizing=true;v.ResourceValues[i].fontSizeMin=18;v.ResourceValues[i].fontSizeMax=30;v.ResourceValues[i].richText=true;
@@ -164,15 +168,8 @@ namespace HighLevelWar
             v.Headquarters=CrownUiEditor.Button("Headquarters",resourcePanel.transform,"",-714,0,64);
             v.UnitOverview=CrownUiEditor.Button("UnitOverview",resourcePanel.transform,"",-474,0,64);
             ((RectTransform)v.UnitOverview.transform).sizeDelta=new Vector2(64,56);
-            for(int soldier=0;soldier<3;soldier++)
-            {
-                float x=(soldier-1)*16,y=soldier==1?5:-4;
-                var helmet=CrownUiEditor.Image("SoldierHead"+soldier,v.UnitOverview.transform,x,y+9,13,13,new Color(.96f,.77f,.4f));
-                helmet.gameObject.AddComponent<UiHelmetIcon>();
-                CrownUiEditor.Image("SoldierBody"+soldier,v.UnitOverview.transform,x,y-6,12,17,new Color(.96f,.77f,.4f));
-                CrownUiEditor.Image("SoldierLeg"+soldier,v.UnitOverview.transform,x-4,y-17,3,9,new Color(.96f,.77f,.4f));
-                CrownUiEditor.Image("SoldierLegR"+soldier,v.UnitOverview.transform,x+4,y-17,3,9,new Color(.96f,.77f,.4f));
-            }
+            var unitInfo=CrownUiEditor.Image("UnitInfoIcon",v.UnitOverview.transform,0,0,32,40,new Color(.96f,.77f,.4f));
+            unitInfo.gameObject.AddComponent<UiUnitInfoIcon>();
             ((RectTransform)v.Technology.transform).sizeDelta=((RectTransform)v.Headquarters.transform).sizeDelta=new Vector2(64,56);
             v.TechnologyHover=v.Technology.gameObject.AddComponent<UiEventListener>();
             v.HeadquartersHover=v.Headquarters.gameObject.AddComponent<UiEventListener>();
@@ -224,15 +221,17 @@ namespace HighLevelWar
             ((RectTransform)v.Tools.transform).sizeDelta=new Vector2(56,56);
             var gear=CrownUiEditor.Image("Gear",v.Tools.transform,0,0,30,30,new Color(.82f,.74f,.53f));
             gear.gameObject.AddComponent<UiGearIcon>();
-            var toolImage=CrownUiEditor.Image("ToolPanel",root,0,0,380,448,Color.white,true);Pin(toolImage.transform,new Vector2(1,1),new Vector2(-214,-492));toolImage.raycastTarget=true;v.ToolPanel=toolImage.gameObject;
-            v.FullMap=CrownUiEditor.Button("FullMap",toolImage.transform,"CROWN_TEXT_0863",0,241,280);
-            v.Objective=CrownUiEditor.Button("Objective",toolImage.transform,"CROWN_TEXT_0864",0,174,280);
-            v.Threat=CrownUiEditor.Button("Threat",toolImage.transform,"CROWN_TEXT_0865",0,107,280);
+            var toolImage=CrownUiEditor.Image("ToolPanel",root,0,0,380,512,Color.white,true);Pin(toolImage.transform,new Vector2(1,1),new Vector2(-214,-524));toolImage.raycastTarget=true;v.ToolPanel=toolImage.gameObject;
+            v.FullMap=CrownUiEditor.Button("FullMap",toolImage.transform,"CROWN_TEXT_0863",0,194,280);
+            v.Objective=CrownUiEditor.Button("Objective",toolImage.transform,"CROWN_TEXT_0864",0,130,280);
+            v.Threat=CrownUiEditor.Button("Threat",toolImage.transform,"CROWN_TEXT_0865",0,66,280);
             v.ThreatLegend=CrownUiEditor.Text("ThreatLegend",toolImage.transform,"",0,12,280,110,18);
-            v.Log=CrownUiEditor.Button("Log",toolImage.transform,"CROWN_TEXT_0866",0,-89,280);
-            v.ToggleInfo=CrownUiEditor.Button("ToggleInfo",toolImage.transform,"CROWN_TEXT_0867",0,-156,280);
-            v.Pause=CrownUiEditor.Button("Pause",toolImage.transform,"CROWN_TEXT_0398",0,-223,280);v.ToolPanel.SetActive(false);
-            foreach(var tool in new[]{v.FullMap,v.Objective,v.Threat,v.Log,v.ToggleInfo,v.Pause})
+            v.Log=CrownUiEditor.Button("Log",toolImage.transform,"CROWN_TEXT_0866",0,2,280);
+            v.ToggleInfo=CrownUiEditor.Button("ToggleInfo",toolImage.transform,"CROWN_TEXT_0867",0,-62,280);
+            v.Pause=CrownUiEditor.Button("Pause",toolImage.transform,"CROWN_TEXT_0398",0,-126,280);v.ToolPanel.SetActive(false);
+            v.MythicRitual=CrownUiEditor.Button("MythicRitual",toolImage.transform,"CROWN_RITUAL_TITLE",0,-190,280);
+            v.MythicRitualHover=v.MythicRitual.gameObject.AddComponent<UiEventListener>();
+            foreach(var tool in new[]{v.FullMap,v.Objective,v.Threat,v.Log,v.ToggleInfo,v.Pause,v.MythicRitual})
             {
                 ((RectTransform)tool.transform).sizeDelta=new Vector2(300,56);
                 var label=tool.GetComponentInChildren<TMPro.TextMeshProUGUI>();label.fontSize=24;label.rectTransform.sizeDelta=new Vector2(276,50);

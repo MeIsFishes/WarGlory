@@ -1,6 +1,11 @@
-Key,Text
+﻿Key,Text
 // Localization key,Localized text or format template
 // Associated: None
+CROWN_HERO_ROBINHOOD_NAME,Robin Hood
+CROWN_HERO_ROBINHOOD_TITLE,Greenwood Archer
+CROWN_HERO_ROBINHOOD_DESCRIPTION,A country-born Empire ranger. Shoots enemies at range with an English longbow and draws his sword to thrust or slash in close combat.
+CROWN_ATTACK_ROBINHOOD_LONGBOW,English Longbow
+CROWN_ATTACK_ROBINHOOD_SWORD,Sword
 CROWN_UNIT_TAG_BEAST,Beast
 CROWN_TEXT_0000,Missing battle configuration
 CROWN_TEXT_0001,Map not found: 
@@ -1114,6 +1119,7 @@ CROWN_BUILD_OPTION_CurrentEffects,Current effects:
 CROWN_BUILD_OPTION_BuildingTarget,Under construction: {0}
 CROWN_BUILD_OPTION_UpgradeTarget,Upgrade to {0}
 CROWN_BUILD_OPTION_Cost,Food {0}   Gold {1}   Owner turns: {2}
+CROWN_BUILD_OPTION_ImmediateCost,Food {0}   Gold {1}   Complete immediately this turn
 CROWN_BUILD_OPTION_Allowance,Uses one additional construction allowance
 CROWN_BUILD_OPTION_ReadOnly,Read only. Orders require your active turn and ownership.
 CROWN_BUILD_OPTION_Queued,An order is awaiting execution
@@ -1497,6 +1503,9 @@ CROWN_WILL_HAMMER_NAME,Flying Hammer
 CROWN_WILL_HAMMER_DESC,Base range {Cast.Range} tiles; deals {Attack.DamageMultiplier:0%} of normal attack damage. Costs {SpCost} SP; cooldown {Cooldown} turn(s). Uses the attack action.
 CROWN_CHANNEL_INVALID_SITE,Construction requires a visible adjacent empty cell on plains roads forest or hills outside settlement footprints.
 CROWN_CHANNEL_BUSY,This action is unavailable while channeling or for summoned units.
+CROWN_STATUS_FROZEN,Frozen
+status:frozen,Frozen
+CROWN_STATUS_FROZEN_DESC,Frozen until the end of your next turn: cannot move or use normal attacks or counters or active skills. Attackers gain one advantage against you. Taking damage does not remove Frozen.
 CROWN_CHANNEL_NOT_ACTIVE,There is no active construction to cancel.
 CROWN_CHANNEL_PROGRESS,Building: {0} own turns remaining
 CROWN_SUMMON_LIFETIME,{0} own turns remaining
@@ -1756,3 +1765,105 @@ CROWN_ANSE_VARIANT_NORTH,Village - North gate
 CROWN_ANSE_VARIANT_WEST,Village - West gate
 CROWN_ANSE_VARIANT_EAST,Village - East gate
 CROWN_EDITOR_Terrain4,Mountain
+CROWN_AI_FACTOR_UPGRADE_NEUTRAL_SHORTAGE,Insufficient forces assigned to nearby neutral settlements
+CROWN_AI_FACTOR_CAPTURE_LEAVE_SITE,Attack requires leaving the neutral settlement being captured
+CROWN_BONUS_UI_PlanTitle,"Choose a unit type before building"
+CROWN_BONUS_UI_BuildCost,"Construction cost: {0} food · {1} gold"
+CROWN_BONUS_UI_PlanInstruction,"Choose a unit type, review its bonus and slots, then confirm."
+CROWN_BONUS_UI_BuildConfirm,"Confirm and build"
+CROWN_BONUS_UI_PlanReady,"Resources are spent only after confirmation."
+
+CROWN_TRIBUTE_INSUFFICIENT,"Insufficient tribute"
+CROWN_TRIBUTE_STOCK,"Tribute {0}"
+CROWN_TRIBUTE_BREAKDOWN,"Next-turn tribute contributions (rounded per settlement)"
+CROWN_TRIBUTE_BUILDING,"\nProsperity {0}: +{1} tribute; food and gold retain gross yields."
+CROWN_TRIBUTE_OUTSIDE,"Overseas covenant +50%"
+CROWN_GOLD_UPKEEP_FLOW,"Gross gold {0} - ally upkeep {1} - repairs {2} = net {3}"
+CROWN_UPKEEP_WARNING,"Insufficient gold: allies are paid in joining order; unpaid allies suffer arrears."
+CROWN_UPKEEP_UNIT_RATE,"the unit rate"
+CROWN_UPKEEP_NAME,"Covenant Upkeep"
+CROWN_UPKEEP_DESC,"Pay {Unit.GoldUpkeep} gold each own turn; unpaid allies lose {Rules.UpkeepHpLossPercent}% maximum HP down to a minimum of 1."
+CROWN_UPKEEP_ARREARS,"Unpaid"
+CROWN_UPKEEP_ARREARS_DESC,"Unpaid: {0} gold due each own turn. Paid in joining order; full payment clears this status. HP loss leaves at least 1 HP; actions remain available."
+CROWN_RECRUIT_CONFIRM,"Recruit {0}?\nCost: {1} food · {2} gold"
+CROWN_RECRUIT_CONFIRM_TRIBUTE,"Recruit {0}?\nCost: {1} food · {2} gold · {3} tribute"
+CROWN_FANATICISM_NAME,"Fanaticism"
+CROWN_FANATICISM_DESC,"Spend {SpCost} SP to gain {RollRules.Advantage} advantage layer on attacks for {DurationOwnTurns} own turns. Does not spend the attack action."
+CROWN_SKILL_ALREADY_ACTIVE,"Effect already active"
+CROWN_SKILL_UNTIL_OWN_END,"Until the end of own turn {0}"
+CROWN_SKILL_DURATION,"{0} own attack windows remaining"
+CROWN_SKILL_DURATION_BADGE,"{0}T"
+CROWN_FACTION_NORTHERN_NAME,"Northern People"
+CROWN_HEADQUARTERS_NORTHERN_1_NAME,"Frontier Outpost"
+CROWN_HEADQUARTERS_NORTHERN_2_NAME,"Lord's Stronghold"
+CROWN_HEADQUARTERS_NORTHERN_3_NAME,"Tsar's Palace"
+CROWN_UNIT_NOR_HUN_NAME,"Hunter"
+CROWN_UNIT_NOR_HUN_DESC,"A northern hunter in a padded coat who fights at range with a bow and up close with a hand axe."
+CROWN_UNIT_NOR_ASC_NAME,"Ascetic"
+CROWN_UNIT_NOR_ASC_DESC,"A staff-bearing ascetic whose growing faith grants advantage to his unpredictable strikes."
+CROWN_UNIT_NOR_VKW_NAME,"Viking Warrior"
+CROWN_UNIT_NOR_VKW_DESC,"A sword-and-shield ally recruited with tribute who anchors the front with armor and a broad round shield."
+CROWN_UNIT_NOR_VKA_NAME,"Viking Axeman"
+CROWN_UNIT_NOR_VKA_DESC,"A tribute-recruited ally wielding a great two-handed axe for powerful assaults."
+CROWN_NOR_ATTACK_BOW,"Hunting Bow"
+CROWN_NOR_ATTACK_AXE,"Hand Axe"
+CROWN_NOR_ATTACK_STAFF,"Wooden Staff"
+CROWN_NOR_ATTACK_SWORD,"Sword"
+CROWN_NOR_ATTACK_GREATAXE,"Great Axe"
+CROWN_AI_NORTHERN_VOIVODE_NAME,"Northern Voivode"
+CROWN_AI_NORTHERN_VOIVODE_ROSTER,"Hunters and ascetics with Viking allies"
+CROWN_AI_NORTHERN_VOIVODE_SUMMARY,"Build prosperity for tribute and maintain elite allies with gold."
+CROWN_AI_NORTHERN_VOIVODE_BIO,"A frontier commander who holds the snowlands with hunters and ascetics and secures Viking covenants through tribute."
+"CROWN_UNIT_NOR_BDG_NAME","Border Guard"
+"CROWN_UNIT_NOR_BDG_DESC","A quilted border guard combines a back-slung bow with an anti-beast spear."
+"CROWN_UNIT_NOR_WMK_NAME","Warrior Monk"
+"CROWN_UNIT_NOR_WMK_DESC","An armored mounted monk counters beasts and fliers with a mobile lance."
+"CROWN_UNIT_NOR_OPR_NAME","Orthodox Priest"
+"CROWN_UNIT_NOR_OPR_DESC","An Orthodox priest fights with holy light and channels prayer to heal one ally."
+"CROWN_UNIT_NOR_FWY_NAME","Frost Wyvern"
+"CROWN_UNIT_NOR_FWY_DESC","A light airborne wyvern brings magical firepower with frost breath."
+"CROWN_UNIT_NOR_BRC_NAME","Bear Cavalry"
+"CROWN_UNIT_NOR_BRC_DESC","A tribute-bound armored bear rider cuts through infantry with a crescent axe."
+"CROWN_NOR_ATTACK_SPEAR","Spear"
+"CROWN_NOR_ATTACK_LANCE","Lance"
+"CROWN_NOR_ATTACK_HOLY","Holy Light"
+"CROWN_NOR_ATTACK_PRIEST_STAFF","Wooden Staff"
+"CROWN_NOR_ATTACK_FROST_BREATH","Frost Breath"
+"CROWN_NOR_ATTACK_MOON_AXE","Crescent Axe"
+"CROWN_PRAYER_NAME","Prayer"
+"CROWN_PRAYER_DESC","Spend {SpCost} SP to channel for one own turn and heal one ally within {Cast.Range} cells for {Attack.DamageMin}–{Attack.DamageMax} HP. Uses the attack action and locks movement. Leaving range interrupts the prayer and refunds SP."
+"CROWN_PRAYER_INTERRUPTED","Prayer interrupted; refunded {0} SP."
+"CROWN_PRAYER_PROGRESS","Prayer: {0} · {1} turn(s); leaving {2} cells interrupts and refunds SP"
+CROWN_NOR_STR_NAME,"Streltsy"
+CROWN_NOR_STR_DESC,"Northern musketeers use powerful ranged volleys and switch to axes at close quarters."
+CROWN_NOR_WIT_NAME,"Ice Witch"
+CROWN_NOR_WIT_DESC,"An allied northern spellcaster who hurls ice spears and defends herself with a staff."
+CROWN_NOR_MAM_NAME,"Half-Mammoth"
+CROWN_NOR_MAM_DESC,"A massive mythic spearman who anchors the northern battle line."
+CROWN_NOR_FDR_NAME,"Frost Dragon"
+CROWN_NOR_FDR_DESC,"A flying northern mythic dragon whose magical breath and freezing gusts control the nearby battle line."
+CROWN_NOR_PBR_NAME,"Polar Bear"
+CROWN_NOR_PBR_DESC,"A huge white mythic beast that breaks enemy lines with claws and bites."
+CROWN_NOR_ATTACK_MUSKET,"Musket"
+CROWN_NOR_ATTACK_ICE_SPEAR,"Ice Spear"
+CROWN_NOR_ATTACK_BEAR_CLAWS,"Bite and Claws"
+CROWN_FROST_BREATH_NAME,"Frost Breath"
+CROWN_FROST_BREATH_DESC,"Spend {SpCost} SP to deal {Attack.DamageMin}–{Attack.DamageMax} magical damage to enemies in the fixed adjacent 2×2 area on the chosen side and freeze them until the end of their next own turn. Uses the attack action."
+CROWN_RITUAL_TITLE,"Mythic Summoning"
+CROWN_RITUAL_START,"Begin Ritual"
+CROWN_RITUAL_NORTHERN_ONLY,"Only the Northern People can perform mythic rituals."
+CROWN_RITUAL_CAPITAL_ONLY,"The ritual requires your current effective capital."
+CROWN_RITUAL_UNIQUE,"You may have one living mythic unit or one ritual in progress."
+CROWN_RITUAL_ONLY,"This unit can only be acquired through a capital mythic ritual."
+CROWN_RITUAL_BLOCKED,"Enemy blockade: ritual progress and deployment paused."
+CROWN_RITUAL_WAITING,"Waiting for deployment: no complete legal footprint near the capital."
+CROWN_RITUAL_PROGRESS,"Ritual progress {0}/{1}"
+CROWN_RITUAL_CANCEL_CONFIRM,"Cancel this ritual? Refund 50% of food paid and release reserved population and the mythic slot."
+CROWN_RITUAL_CONFIRM,"Summon {0}: pay {1} food and reserve {2} population. Complete after {3} subsequent own-turn starts. Begin the ritual?"
+CROWN_RITUAL_RULES,"All three mythic types share one living-unit or ritual slot. Rituals occupy the capital development order while normal recruitment stays independent. Blockades pause progress. Deployment waits for nearby space. Cancellation refunds half the food paid; losing the capital ends the ritual without a refund."
+"CROWN_TOSS_CONFIRM","Confirm {0}? Spend {1} SP and the attack action.\nTarget: {2}\nAxially reflected landing: {3}\nThe target takes 12–20 physical damage, including allies."
+"CROWN_HORN_TOSS_DESC","Spend 20 SP and the attack action. Choose one unit in the two adjacent cells on a side and reflect its entire footprint across the caster axis to the opposite side. The target takes 12–20 physical damage on landing, including allies. Flying and large units are allowed; an invalid landing prevents casting."
+"CROWN_HORN_TOSS_NAME","Horn Toss"
+"CROWN_TOSS_NO_LANDING","The target has no complete legal visible landing."
+"CROWN_TOSS_NO_TARGET","There is no throwable unit in this grab cell."
+CROWN_NORTHERN_WINTER,Winter chill

@@ -1,0 +1,6 @@
+Id,UnitId,Turns
+// Stable ritual identifier,Owned permanent unit definition from CrownUnitCsvData,Owner turn starts required after submission
+// Associated: CrownUnitCsvData
+northern-polar-bear,Northern_PolarBear,2
+northern-half-mammoth,Northern_HalfMammoth,2
+northern-frost-dragon,Northern_FrostDragon,2

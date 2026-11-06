@@ -1,6 +1,6 @@
 # 地形配置入口
 
-修改配置遵循[配置数据设计](../../../private-skills/config-data-design/SKILL.md)，需 Unity 序列化或导入的操作遵循[Unity 操作](../../../private-skills/operate-unity/SKILL.md)。
+修改配置遵循[配置数据设计](../../../private-skills/config-data-design/SKILL.md)，需 Unity 序列化或导入的操作遵循[编辑器与官方MCP规则](../../../agents/MainAgent/MAIN_AGENT.md#团结编辑器与官方-mcp)。
 
 - `CrownFactionCsvData.TerrainJsonKey` 关联 `Assets/Resources/Crown/Data/FactionTerrain/` 下的地表配置；按本次配置选择覆盖范围，不在 skill 中列举阵营。
 - 地表 JSON 以 `Version/Faction/Textures` 描述身份和纹理映射，纹理项为 `Terrain/SpriteKey`，地形标识沿当前 `CrownTerrain`。同类型不重复配置，未覆盖项及中立地表沿现有默认回退，已配置资源必须存在。

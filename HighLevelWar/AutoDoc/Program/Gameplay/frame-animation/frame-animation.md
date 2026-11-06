@@ -1,5 +1,7 @@
 # 逐帧动画资源与事件
 
+同一来源代次的在途精灵加载由资源层使用多等待者完成源共享。多个动画同时等待同一未完成精灵时，各自取得引用；加载只执行一次，失败与取消向等待者传播，临时持有在等待者建立引用后归还。公开ResourceApi、动画序列格式与业务表现时钟不变。
+
 ## 1. 核心数据来源
 
 ### 1.1 Component
@@ -16,7 +18,7 @@ FrameAnimationAsset 定义通用 Sequence：完整帧图片 Key、时长、配�
 
 Hit组分别保存轻、重受击姿态，覆盖英雄、科技外观、召唤塔与施工态。受击开始时点沿实际命中计算；位移、虚影及反应跨度来自正式表现Task，结束后沿原反应绘制逻辑回到待机。
 
-Action、Hit的角色姿态保持单帧；Move可配置单帧或多帧，独立Impact效果分别维护帧数。角色单帧不限制特效序列长度，当前白光束与治疗粒子分别读取十二张独立绘制帧。所有单位的致死反应直接使用Hit组的重受击候选，沿同一Sequence、资源准备和声音事件执行，再由表现控制器渐隐。
+Action、Hit的角色姿态保持单帧；Move由正式Sequence配置至少两张不同图片，独立Impact效果分别维护帧数。角色单帧不限制特效序列长度，当前白光束与治疗粒子分别读取十二张独立绘制帧。所有单位的致死反应直接使用Hit组的重受击候选，沿同一Sequence、资源准备和声音事件执行，再由表现控制器渐隐。
 
 正式投射动作均通过ProjectileTaskKey与类型化ProjectileTaskParameters调用独立CrownProjectileStyle图，生成样式和可选端点弹道解；投射物仍由原飞行系统持有、复用并沿原事件时钟推进。补接Task的动作两分支使用相同原始参数，保留速度、尺寸、弧高、光束及回旋规则；此前已有Task的动作保留原参数。英雄投射动作同样接入Task，但其Sequence与动作标记保持原配置。具体职责见[投射物Task图集](../../../Task/TaskGraph/CrownProjectilePresentation.md)。
 
@@ -34,9 +36,9 @@ FrameAnimationCacheSettings 提供视觉缓存预算、水位与准备批量。C
 
 动作主体比例校正也沿该通用图片入口处理完整源图，然后由ImportSprite捕获原图、重新导出并导入运行PNG。主体比例依据同外观待机的身体地标量测，不用整图alpha包围框归一化。扩展透明画布时，正式帧Scale与Offset只补偿画布长边和中心变化，维持原图像素到地图单位的映射；不改变GroundMotion、UV、时长、事件、条件或表现Task。该处理不新增运行时缩放分支，也不把审图记录作为动画配置来源。
 
-CrownPresentationData 的模型布局统一维护 MapSize、MapOffset 与 FacingCenterX，CrownUnitController.Pose 将其与原帧 Scale、Offset 共同应用；整套动作的尺度校正直接维护布局，原序列与事件保持独立。模型落脚基线按实际逻辑占地底边登记，属性条由 CrownUnitController 统一按占地宽高适配，具体契约见[战场单位操作](../../UI/crown-board/crown-board.md)。CrownUnitPreviewAssets.Build 支持按单个模型或模型集合筛选预览，共用既有原图读取与资源索引更新流程。CrownAnimationReviewAssets.Start 可指定统一取景范围，扩大取景时按 pixelsPerUnit 同步增加渲染像素，保持真实模型尺度与原帧配准。
+CrownPresentationData 的模型布局统一维护 MapSize、MapOffset 与 FacingCenterX，CrownUnitController.Pose 将其与原帧 Scale、Offset 共同应用；整套动作的尺度校正直接维护布局，原序列与事件保持独立。模型落脚基线按实际逻辑占地底边登记，属性条由 CrownUnitController 统一按占地宽高适配，具体契约见[战场单位操作](../../UI/crown-board/crown-board.md)。CrownUnitPreviewAssets.Build 支持按单个模型或模型集合筛选预览，共用既有原图读取与资源索引更新流程；导出在独立PreviewScene中创建相机、灯光和画布，完成后关闭该预览场景，不要求用户先保存未命名场景。CrownAnimationReviewAssets.Start 可指定统一取景范围，扩大取景时按 pixelsPerUnit 同步增加渲染像素，保持真实模型尺度与原帧配准。
 
-移动姿态与脚步事件共用正式Sequence，唯一合法配置为两张不同图片、每帧及默认时长均为0.6秒；作者资产和准备后的序列共同校验，模型移动组必须引用Move类型。统一按既有移动表现秒数采样，使用同一绝对帧游标驱动循环事件；原程序摇晃、距离模式及布局循环距离参数已删除。
+移动姿态与脚步事件共用正式Sequence，帧数、各帧时长及默认时长由资产配置；作者资产和准备后的序列均拒绝单帧、重复图片和非法时长，模型移动组必须引用Move类型。统一按既有移动表现秒数采样，使用同一绝对帧游标驱动循环事件；原程序摇晃、距离模式及布局循环距离参数已删除。
 
 CrownAnimationReviewAssets.Capture 在一次受控调用中完成有界的原生帧采样，适用于跨Editor update的预览被脚本域重载中断的情况。它与Start共用同一个Session、Sequence.FrameAt、CrownUnitController.Pose、固定相机和PNG/事件日志输出；时间步小于当前动作的最短帧时长，逐帧覆盖校验保持不变，不执行声音或事件Task。开始时将回执标为running，失败标为failed，成功释放资源并恢复原场景后才写入complete；读取时核对状态，避免复用目录时误认旧回执。异常和采样预算耗尽也沿同一Dispose释放临时场景、纹理和数据作用域。此入口只生成AutoDoc中的预览证据，不修改单位作者参数或运行时播放时钟。
 
@@ -44,9 +46,11 @@ CrownAnimationReviewAssets.Capture 在一次受控调用中完成有界的原生
 
 CrownBoardController 的自目标技能动画由Actor绘制一次，随后不执行同体空目标反馈，避免CrownUnitController.Animate将已绘制动作重置为待机。普通攻击与自疗沿DrawEventTarget的ApplyActionPose与AnimationEffect；异体目标与召唤使用原分支。独立主体叠层沿DrawActorOverlay采样；治疗只在目标Impact层绘制一次。animatedActor参与原Breathe抑制及结束清理。
 
-CrownUnitPoses.HealingEffectOpacity为治疗叠层透明度，SetPoseLayout读取并校验，与Flash及显式效果透明度共同作用于AnimationEffect。效果按正式Sequence采样图片、Scale与Offset；EffectScaleWithModel决定EffectSize是否随模型画布尺寸缩放，GroundAnchor决定落地基准，结束清除图片租约。当前治疗粒子保持整场Offset固定，流动来自各张图中不同年龄粒子的绘制，不以整图平移替代。
+CrownUnitPoses.HealingEffectOpacity为治疗叠层透明度，SetPoseLayout读取并校验，与Flash及显式效果透明度共同作用于AnimationEffect。效果按正式Sequence采样图片、Scale与Offset；AnimationEffect在绑定帧并写入本次布局后调用CrownSpriteVisual.Refresh，同步原生SpriteRenderer几何，首次绑定及复用同帧改变模型布局均立即生效，不依赖后续重绑；EffectScaleWithModel决定EffectSize是否随模型画布尺寸缩放，GroundAnchor决定落地基准，结束清除图片租约。当前治疗粒子保持整场Offset固定，流动来自各张图中不同年龄粒子的绘制，不以整图平移替代。
 
 独立主体特效由PresentationTaskKey及类型化参数解析为CrownAnimationPresentationStyle.Overlay；TaskOnceCrownAnimationOverlay只提交正式Impact资产、Delay、PlaybackRate与Opacity，拒绝自引用及递归表现图。资源由CrownAnimationRules.PrepareCurrent在原事件作用域准备，跨度计入原表现时长，Board按同一时钟采样既有Effect层，暂停不另起时钟。治疗反应跨度覆盖实际效果序列，防止尾部帧被固定反馈时长截断。
+
+CrownAnimationReviewAssets.Capture可用candidateSources按已选正式帧键替换离线PNG像素，在相同生产Controller、正式布局/帧参数和固定镜头下检查候选；源图须位于ArtSources，日志保存来源、尺寸及SHA256。候选Sprite/Texture只存在于预览会话并在结束或异常时释放，不导入图片、不修改正式资产或资源索引；未提供替换时继续采样运行Sprite。
 
 CrownAnimationReviewAssets.CaptureEffect在隔离Edit Mode场景使用生产CrownUnitController采样固定人物姿态及独立特效，输出双向PNG、联系图与效果帧/位置/透明度日志；不执行战斗或新增运行时播放器。
 
@@ -58,7 +62,7 @@ CrownAnimationReviewAssets.CaptureEffect在隔离Edit Mode场景使用生产Crow
 
 ## 2. 逻辑驱动
 
-巨盾持弩民兵的移动背盾由正式Move图片表达，盾内侧贴背与当前视角的窄侧边已烘焙在完整新人物原图中；两帧沿同一Sequence采样。待机、攻击和受击沿原图片，不添加控制器持盾分支、第二播放器或运行时盾叠层。
+巨盾持弩民兵的移动背盾由正式Move图片表达，盾内侧贴背与当前视角的窄侧边已烘焙在完整新人物原图中；四帧沿同一Sequence采样。待机、攻击和受击沿原图片，不添加控制器持盾分支、第二播放器或运行时盾叠层。
 
 ### 2.1 System
 
@@ -96,11 +100,17 @@ Sequence.Events 通过 TaskKey 引用同步事件图。FrameAnimationEventInvoke
 
 持续施法状态沿单位作用域准备正式双帧、驱动配置Task并把当前姿态交给Board；关键入口为CrownChannelAnimations.Tick、TaskNodeCrownChannelAnimation、CrownBoardController.AnimateBreathing。开始与结束只记录零跨度的状态事件，供快照呈现施工关系；不播放独立起手/收势、不延迟实际施工结算。
 
-帝国长矛兵使用双待机、独立低迈步双帧、两种Primary姿态和轻重受击；Move按表现时间交替。攻击候选沿条件Task与事件内随机缓存运行，命中在首姿态零时刻。Hit的轻重候选服务普通反应与致死渐隐；文件名中的Light/Heavy保留候选稳定ID，攻击图不按伤害轻重固定选择。
+帝国长矛兵使用双待机、独立低迈步四帧、两种Primary姿态和轻重受击；Move按表现时间交替。攻击候选沿条件Task与事件内随机缓存运行，命中在首姿态零时刻。Hit的轻重候选服务普通反应与致死渐隐；文件名中的Light/Heavy保留候选稳定ID，攻击图不按伤害轻重固定选择。
 
 CrownPresentation.PoseAttack提供普通攻击或显式攻击姿态的事实；位移与虚影本身由正式动画的PresentationTaskKey和PresentationTaskParameters声明。CrownAnimationChoices在当前事件作用域缓存同步Task输出，CrownPresentation.PoseDuration将配置延迟与持续时间纳入演出跨度，Board与UnitController只按动作/实际命中时钟采样。近战默认沿双方占地中心连线朝受击者移动，支持上下、左右及斜向，不受人物左右朝向影响，中心重合时位移为零；受击默认远离攻击者，均为视觉偏移、不回写棋盘格。条件、方向、起止距离、时长和结束保持均可在图及资产参数中修改。致死沿同一Hit重受击候选渐隐，虚影是否显示由正式受击图条件控制。
 
-模型通过IdleGroup与MoveGroup关联待机及移动作者资产。IdleFrameInterval在CrownAnimationData配置每帧停留的最小/最大秒数，Controller在区间内独立抽取，相同端点采用固定停留；飞行与地面共用。行动打断后从第一帧重新计时，闲置停留由Controller的原表现时钟推进。Move的Sequence固定两张不同图片、各0.6秒；并行移动沿CrownMoveFlight.Time，逐格日志沿已完成移动秒数与当前PresentationTime，由CrownAnimationRules.MovementFrameAt共用连续游标。跨格累计实际已完成表现时长，暂停/资源等待不推进原时钟；结束、死亡/中断及回收释放资源与相位，活动模型切换释放旧银行并沿同一时钟继续，不重播已过的事件。飞行单位复用原上下翼图片并使用独立移动帧间隔；全部普通步行与地面骑乘外观已配置独立时间双帧。完成态瞭望塔的MoveGroup已从Idle别名改为各自Movement，复用真正不同的旗布帧而不授予移动能力；施工态也使用专用Movement双帧，仅局部材质受光微变，原移动预算保持。投石车、弩车与车队已配置时间双帧，轮面相位交替且车架/武器固定；威尔各级已导入完整重新生成并整图配准的低迈步时间双帧，人物与车队的选择和恢复仍沿原移动模型作用域；卡尔与艾略特各级也已配置独立低迈步时间双帧；全部75条移动外观现为不同双键、每帧0.6秒。
+模型通过IdleGroup与可选MoveGroup关联待机及移动作者资产。可移动单位必须配置MoveGroup，MoveVisualId也必须配套移动组；不移动的模型可以留空。瞭望塔24个完成态和两个施工态均不配置移动组，没有移动动画资产；待机、射击、出场、离场及受击仍沿各自正式组。
+
+模型布局位于CrownPresentationData.Units。CanTurn默认为true；false时，ResolveFacing始终返回SpriteFacesLeft所定义的原画初始方向，MirrorForFacing始终不镜像。生产Controller的Face、Pose、布局切换与配准均遵守该开关，单位帧窗口、目标虚影及出手偏移共用相同镜像判定。全部瞭望塔外观关闭转向，其余模型保留默认转向；这一开关控制模型表现，不改变攻击目标和命中规则。
+
+IdleFrameInterval在CrownAnimationData配置每帧停留的最小/最大秒数，Controller在区间内独立抽取，相同端点采用固定停留；飞行与地面共用。行动打断后从第一帧重新计时，闲置停留由Controller的原表现时钟推进。Move按正式Sequence采样；并行移动沿CrownMoveFlight.Time，逐格日志沿已完成移动秒数与当前PresentationTime，由CrownAnimationRules.MovementFrameAt共用连续游标。跨格累计实际秒数，暂停/资源等待不推进；结束、死亡/中断及回收释放资源与相位，活动模型切换沿同一时钟继续，不重播已过的事件。
+
+当前49组移动外观中，45组非飞行外观使用四张独立完整图片，四组飞行外观保持原上下翼图和配准。新增过步分担原帧停留时间，总循环时长与原声音事件时刻保持；声音帧游标相应移到接触姿态。轮式外观以轮面相位表达移动，车架和武器固定；威尔各级与车队仍沿原移动模型作用域选择和恢复。模型目录、四相边界与循环事件由CrownUnitModelAssets.VerifyAnimationPlayback验证，资源等待与释放沿生产Controller及原移动作用域核验。
 
 动作与受击虚影由TaskOnceCrownAnimationEcho显式提交；FromScale到ToScale决定向外/向内/固定大小，FromAlpha到ToAlpha决定淡入淡出，Delay、Duration、Ease、AlphaEase分别控制延迟、时间、比例缓动和透明度缓动。Enabled=false或无表现图时不生成虚影，也没有控制器默认补充。副本由Prefab预建PoseEcho承接，与当前主体共享图片、材质、配准和镜像；结束、换事件、隐藏、换绑、回池时清理引用。姿态Task只提交Frame，原Echo开关已移除。
 

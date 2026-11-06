@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using BbxCommon;
 
@@ -8,519 +9,1420 @@ namespace HighLevelWar
     [Serializable]
     public sealed class CrownAiPlanState
     {
-        public int BudgetTurn=-1,DecisionTurn=-1,GoalTier;
-        public string Technology,PendingUnit,PendingObjective;
+        public CrownAiPointPlan Points = new();
+        public int BudgetTurn = -1, DecisionTurn = -1, GoalTier;
+        public string Technology, PendingUnit, PendingObjective;
         public int PendingSquadId;
         public string PendingFormationPosition;
         public uint PendingFormationRandom;
-        public int PendingTurn=-1;
+        public int PendingTurn = -1;
         public ECrownStrategicTask PendingKind;
-        public long ReserveFood,ReserveGold,SavedFood,SavedGold;
-        public bool HasGoal,HomeEmergency,Emergency;
+        public long ReserveFood, ReserveGold, SavedFood, SavedGold;
+        public bool HasGoal, HomeEmergency, Emergency;
         public double Pressure;
         public uint Random;
         public int NextEvaluation;
-        public readonly List<CrownAiScoreRecord> Trace=new();
+        public readonly List<CrownAiScoreRecord> Trace = new();
+    }
+
+    [Serializable]
+    public sealed class CrownAiStrategicPoint
+    {
+        public string Id, Target, Route;
+        public CrownCell Cell;
+        public bool Front, Temporary;
+        public double Friendly, Enemy, Score, Committed, Desired;
+        public int EnemyDistance;
+        [NonSerialized]
+        public int[] Field;
+        public List<string> Neighbors = new();
+    }
+
+    [Serializable]
+    public sealed class CrownAiPointMember
+    {
+        public int Unit, Turn;
+        public string PointId, Neutral;
+    }
+
+    [Serializable]
+    public sealed class CrownAiPointOrder
+    {
+        public string Building, PointId;
+    }
+
+    [Serializable]
+    public sealed class CrownAiPointPlan
+    {
+        public bool Initialized, Attack;
+        public int Turn = -1, AttackSince = -1, DevelopedTurn = -1;
+        public string Objective;
+        public uint Random;
+        public List<CrownAiStrategicPoint> Points = new();
+        public List<CrownAiPointMember> Members = new();
+        public List<CrownAiPointOrder> Orders = new();
+        public int Changes, AttackTurns, NoFrontTurns, Unreachable;
+        [NonSerialized]
+        public List<CrownAiStrategicPoint> Spare = new();
+        [NonSerialized]
+        public int[] IslandByCell;
+        [NonSerialized]
+        public List<CrownAiIslandRoute> IslandRoutes;
+        [NonSerialized] internal int[] NeutralClaims, NeutralProjectedOwners, NeutralActualOwners;
+    }
+
+    public sealed class CrownAiIslandRoute
+    {
+        public string Id;
+        public int A, B;
+        public CrownCell ShoreA, ShoreB, Center;
+        public List<CrownCell> Cells = new();
     }
 
     internal static class CrownAiFiveLayers
     {
-        private sealed class Point : PooledObject
+        // Roughly two full-strength peasant levies; AI commitment only, not a capture rule.
+        const double MinimumCapturePower = 175;
+        static CrownAiPointSettings Settings(CrownBattleState s) => CrownSetupRules.Role(s.Armies[s.CurrentPlayer].Info.RoleId).StrategicPoints;
+        static int Index(CrownBattleState s, CrownCell c) => c.Y * s.ActiveMap.Width + c.X;
+        static int Owner(CrownBattleState s, int p, string id)
         {
-            public CrownBuildingDefinition Building;
-            public bool Guard,Defend,FriendlyOwned,Neutral,EnemyVillage;
-            public double Friendly,LocalFriendly,Enemy,Melee,Ranged,Flying,Cavalry,Value,Weight,AssignedPower,NeutralGuardPower;
-            public int Count,Capacity,Distance,FrontDistance,HalberdCount,PriestCount,MeleeCount,HammerCount,BallistaCount,AssignedCount;
-            protected override void OnCollect(){Building=null;Guard=Defend=FriendlyOwned=Neutral=EnemyVillage=false;Friendly=LocalFriendly=Enemy=Melee=Ranged=Flying=Cavalry=Value=Weight=AssignedPower=NeutralGuardPower=0;Count=Capacity=Distance=FrontDistance=HalberdCount=PriestCount=MeleeCount=HammerCount=BallistaCount=AssignedCount=0;}
+            int index = s.ActiveMap.Buildings.FindIndex(x => x.Id == id);
+            return index >= 0 && index < s.Intel[p].BuildingOwners.Count ? s.Intel[p].BuildingOwners[index] : -2;
         }
-        private static void Fact(TaskContextCrownAi c,string name,double value)=>c.SetBlackBoardDoubleValue("Ai.Fact."+name,value);
-        private static CrownAction Action(CrownBattleState s,CrownActionKind kind)=>new(){Kind=kind,Player=s.CurrentPlayer,Revision=s.Revision};
-        private static double Power(CrownBattleState s,CrownUnitState u)=>CrownCombatPowerRules.Evaluate(CrownBoardRules.UnitData(u),u.Hp,u.Shield,CrownCombatRules.Armor(s,u));
-        private static int Gap(CrownUnitFootprint f,CrownBuildingDefinition b)
-        {int d=f.DistanceTo(b.Anchor);foreach(var cell in b.Members)d=Math.Min(d,f.DistanceTo(cell));return d;}
-        private static int Gap(CrownBuildingDefinition a,CrownBuildingDefinition b)
-        {int d=Gap(new CrownUnitFootprint(a.Anchor),b);foreach(var cell in a.Members)d=Math.Min(d,Gap(new CrownUnitFootprint(cell),b));return d;}
 
+        static bool Enemy(CrownBattleState s, int p, CrownUnitState u) => u.Hp > 0 && CrownTeamRules.IsEnemy(s, p, u.Owner) && CrownBoardRules.UnitVisible(s, p, u);
+        static double Power(CrownBattleState s, CrownUnitState u) => CrownCombatPowerRules.Evaluate(CrownBoardRules.UnitData(u), u.Hp, checked(u.Shield + u.TemporaryShield), CrownCombatRules.Armor(s, u));
+        static bool NearbyNeutral(CrownBattleState s, CrownBuildingDefinition site) => Owner(s, s.CurrentPlayer, site.Id) == -1 &&
+            CrownNavigationCache.For(s).NearestBuildingDistance(s, s.ActiveMap.Buildings.IndexOf(site), s.CurrentPlayer) <= Settings(s).LocalRadius;
+
+        internal static bool FrontNeutral(CrownBattleState s, CrownBuildingDefinition site)
+        {
+            int player = s.CurrentPlayer;
+            if (Owner(s, player, site.Id) != -1)
+                return false;
+            var nav = CrownNavigationCache.For(s);
+            int target = s.ActiveMap.Buildings.IndexOf(site);
+            if (nav.NearestBuildingDistance(s, target, player) == int.MaxValue)
+                return false;
+            if (s.FrontTopology == null || !s.FrontTopology.Ready)
+                CrownFrontTopology.Initialize(s);
+            var sites = s.ActiveMap.Buildings;
+            var claims = SimplePool<List<int>>.Alloc();
+            var memory = s.Armies[player].Ai.AiPlan.Points;
+            if (memory.NeutralClaims == null || memory.NeutralClaims.Length != sites.Count)
+            {memory.NeutralClaims = new int[sites.Count];memory.NeutralProjectedOwners = new int[sites.Count];memory.NeutralActualOwners = new int[sites.Count];}
+            var projected = memory.NeutralProjectedOwners;
+            claims.Clear();
+            try
+            {
+                foreach (var building in sites)
+                {
+                    int owner = s.Buildings.Find(b => b.Id == building.Id).Owner;
+                    claims.Add(owner >= 0 ? 1 << owner : 0);
+                }
+                // Strategic forecast: every AI's dispatched capture forces count as
+                // future ownership, including opponents that have not reached the site.
+                foreach (var unit in s.Units)
+                {
+                    if (unit.Hp <= 0 || unit.Owner < 0 || s.Armies[unit.Owner].Info.Control != CrownPlayerControl.RoleAi ||
+                        s.Armies[unit.Owner].Info.Defeated)
+                        continue;
+                    string goal = unit.Strategy.Kind == ECrownStrategicTask.Capture ? unit.Strategy.TargetBuilding :
+                        s.Armies[unit.Owner].Ai.AiPlan.Points.Members.Find(member => member.Unit == unit.Id)?.Neutral;
+                    int index = sites.FindIndex(b => b.Id == goal);
+                    if (index >= 0 && s.Buildings.Find(b => b.Id == goal).Owner == -1)
+                        claims[index] |= 1 << unit.Owner;
+                }
+                // Merge vacant route segments into their nearest projected territory.
+                // This also avoids turn-order bias before every AI has planned its opening.
+                bool changed = false;
+                for (int i = 0; i < sites.Count; i++)
+                    if (claims[i] != memory.NeutralClaims[i] || s.Buildings.Find(b => b.Id == sites[i].Id).Owner != memory.NeutralActualOwners[i])
+                    {changed = true;break;}
+                if (changed)for (int i = 0; i < sites.Count; i++)
+                {
+                    if (claims[i] != 0){projected[i] = claims[i];continue;}
+                    int nearest = int.MaxValue, mask = 0;
+                    for (int source = 0; source < sites.Count; source++)
+                    {
+                        int sourceOwner = s.Buildings.Find(b => b.Id == sites[source].Id).Owner;
+                        if (sourceOwner < 0)continue;
+                        int distance = nav.BuildingDistance(source, i);
+                        if (distance == int.MaxValue || distance > nearest)continue;
+                        if (distance < nearest){nearest = distance;mask = 0;}
+                        mask |= 1 << sourceOwner;
+                    }
+                    projected[i] = mask;
+                }
+                if (changed)
+                {
+                    claims.CopyTo(memory.NeutralClaims);
+                    for (int i = 0; i < sites.Count; i++)memory.NeutralActualOwners[i] = s.Buildings.Find(b => b.Id == sites[i].Id).Owner;
+                }
+                bool Opposing(int mask)
+                {
+                    for (int p = 0; p < s.Armies.Length; p++)
+                        if ((mask & (1 << p)) != 0 && CrownTeamRules.IsEnemy(s, player, p))return true;
+                    return false;
+                }
+                if (Opposing(projected[target]))return true;
+                if (s.FrontTopology.Neighbors.TryGetValue(site.Id, out var neighbors))
+                    foreach (var neighbor in neighbors)
+                    {
+                        int index = sites.FindIndex(b => b.Id == neighbor);
+                        if (index >= 0 && Opposing(projected[index]))return true;
+                    }
+                return false;
+            }
+            finally{claims.Clear();claims.CollectToPool();}
+        }
+
+        static bool RearNeutralCovered(CrownBattleState s, CrownAiStrategicPoint point, int except = 0)
+        {
+            if (point?.Target == null || Owner(s, s.CurrentPlayer, point.Target) != -1)return false;
+            var site = s.ActiveMap.Buildings.Find(b => b.Id == point.Target);
+            return !FrontNeutral(s, site) && s.Units.Any(u => u.Id != except && u.Owner == s.CurrentPlayer && u.Hp > 0 &&
+                u.Strategy.Kind == ECrownStrategicTask.Capture && u.Strategy.TargetBuilding == site.Id);
+        }
+
+        static void NeutralPower(CrownBattleState s, CrownBuildingDefinition site, out double guards, out double sent)
+        {
+            guards = sent = 0;
+            foreach (var u in s.Units)
+            {
+                if (u.Hp <= 0)
+                    continue;
+                if (u.Owner == -1 && CrownBoardRules.UnitVisible(s, s.CurrentPlayer, u) && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), site) <= 1)
+                    guards += Power(s, u);
+                else if (u.Owner == s.CurrentPlayer && u.Strategy.Kind == ECrownStrategicTask.Capture && u.Strategy.TargetBuilding == site.Id)
+                    sent += Power(s, u);
+            }
+        }
+
+        static double NeutralCaptureShortage(CrownBattleState s)
+        {
+            double shortage = 0;
+            foreach (var site in s.ActiveMap.Buildings)
+            {
+                if (!NearbyNeutral(s, site))
+                    continue;
+                NeutralPower(s, site, out double guards, out double sent);
+                if (guards > 0)
+                    shortage = Math.Max(shortage, Math.Clamp(1 - sent / (guards * 1.5), 0, 1));
+            }
+            return shortage;
+        }
+
+        static bool ChooseUpgrade(TaskContextCrownAi c, CrownAiPointPlan br, CrownBuildingState home, CrownAiRoleData role)
+        {
+            var s = c.State;
+            var army = s.Armies[s.CurrentPlayer];
+            int completed = 0, current = 0;
+            foreach (var id in army.Progression.CompletedTechnologies)
+            {
+                var technology = DataApi.GetData<CrownTechnologyCsvData>(id);
+                if (technology == null || technology.Placeholder || technology.Faction != army.Info.Faction)
+                    continue;
+                completed++;
+                if (technology.Tier == home.Tier)
+                    current++;
+            }
+            var rules = DataApi.GetData<CrownRulesData>();
+            c.SetBlackBoardDoubleValue("Ai.Fact.CompletedTechnologies", completed);
+            c.SetBlackBoardDoubleValue("Ai.Fact.CompletedCurrentTierTechnologies", current);
+            c.SetBlackBoardDoubleValue("Ai.Fact.RequiredCurrentTierTechnologies", role.UpgradeTechnologyTargets[home.Tier - 1]);
+            c.SetBlackBoardDoubleValue("Ai.Fact.Affordable", army.Economy.Food >= rules.UpgradeFood[home.Tier - 1] && army.Economy.Gold >= rules.UpgradeGold[home.Tier - 1] ? 1 : 0);
+            c.SetBlackBoardDoubleValue("Ai.Fact.IncomeGold", army.Economy.IncomeGold-CrownEconomyRules.PreviewNextTurn(c.State,c.State.CurrentPlayer).UpkeepGold);
+            c.SetBlackBoardDoubleValue("Ai.Fact.OwnTurn", army.Info.OwnTurn);
+            var site = s.ActiveMap.Buildings.Find(x => x.Id == home.Id);
+            c.SetBlackBoardDoubleValue("Ai.Fact.Emergency", s.Units.Any(u => u.Owner >= 0 && Enemy(s, s.CurrentPlayer, u) && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), site) <= Settings(s).LocalRadius) ? 1 : 0);
+            c.SetBlackBoardDoubleValue("Ai.Fact.NeutralCaptureShortage", NeutralCaptureShortage(s));
+            var scores = SimplePool<List<double>>.Alloc();
+            var ids = SimplePool<List<string>>.Alloc();
+            scores.Clear();
+            ids.Clear();
+            try
+            {
+                ids.Add("tier:" + (home.Tier + 1));
+                ids.Add("skip");
+                scores.Add(CrownAiScoring.Evaluate(c, role.UpgradeScoreTask, "development", ids[0]));
+                scores.Add(CrownAiScoring.Evaluate(c, "AiSkipDevelopmentScore", "development", ids[1]));
+                return CrownAiScoring.Choose(c, scores, ids, "development", role.DevelopmentTemperature, ref br.Random) == 0;
+            }
+            finally
+            {
+                scores.Clear();
+                scores.CollectToPool();
+                ids.Clear();
+                ids.CollectToPool();
+            }
+        }
+
+        static bool NeutralNeedsReinforcement(CrownBattleState s, CrownAiStrategicPoint pt)
+        {
+            if (!pt.Id.StartsWith("N:", StringComparison.Ordinal))
+                return false;
+            var site = s.ActiveMap.Buildings.Find(x => x.Id == pt.Target);
+            if (site == null || Owner(s, s.CurrentPlayer, site.Id) != -1)
+                return false;
+            RefreshNeutralPoint(s, pt);
+            NeutralPower(s, site, out _, out double sent);
+            return pt.Front ? sent < pt.Desired : sent <= 0;
+        }
+
+        static void EnsureNeutralPoint(CrownBattleState s, CrownAiPointPlan br, CrownBuildingDefinition site)
+        {
+            if (br.Points.Any(pt => pt.Id == "N:" + site.Id))
+                return;
+            var point = NewPoint(br, "N:" + site.Id, site.Anchor, false, true, site.Id);
+            point.Field = CrownAiPlanner.InfantryGField(s, site.Anchor);
+            RefreshNeutralPoint(s, point);
+            br.Points.Add(point);
+        }
+
+        static void RefreshNeutralPoint(CrownBattleState s, CrownAiStrategicPoint point)
+        {
+            var site = s.ActiveMap.Buildings.Find(b => b.Id == point.Target);
+            point.Front = FrontNeutral(s, site);
+            NeutralPower(s, site, out double guards, out _);
+            point.Desired = point.Front ? Math.Max(MinimumCapturePower, guards * 1.5) : 0;
+            point.Score = Settings(s).PointBase + Settings(s).TargetBonus;
+        }
+        static double LocalWeight(int d, CrownAiPointSettings settings) => d > settings.LocalRadius ? 0 : (settings.LocalRadius + 1 - d) / (double)(settings.LocalRadius + 1);
+        static int Pick(CrownAiPointPlan br, List<double> scores, double temperature) => CrownAiSystem.Softmax(scores, temperature, double.MinValue, ref br.Random, retention: 1);
+        static CrownAction Action(CrownBattleState s, CrownActionKind k) => new()
+        {
+            Kind = k,
+            Player = s.CurrentPlayer,
+            Revision = s.Revision
+        };
+        static CrownAiPointMember Memory(CrownAiPointPlan br, int unit)
+        {
+            var m = br.Members.Find(x => x.Unit == unit);
+            if (m == null)
+            {
+                m = new()
+                {
+                    Unit = unit
+                };
+                br.Members.Add(m);
+            }
+
+            return m;
+        }
+
+        static void RecyclePoints(CrownAiPointPlan br)
+        {
+            br.Spare ??= new();
+            br.Spare.AddRange(br.Points);
+            br.Points.Clear();
+        }
+
+        static CrownAiStrategicPoint NewPoint(CrownAiPointPlan br, string id, CrownCell cell, bool front, bool temporary = false, string target = null, string route = null)
+        {
+            var pt = br.Spare.Count > 0 ? br.Spare[br.Spare.Count - 1] : new CrownAiStrategicPoint();
+            if (br.Spare.Count > 0)
+                br.Spare.RemoveAt(br.Spare.Count - 1);
+            pt.Id = id;
+            pt.Cell = cell;
+            pt.Front = front;
+            pt.Temporary = temporary;
+            pt.Target = target;
+            pt.Route = route;
+            pt.Friendly = pt.Enemy = pt.Score = pt.Committed = pt.Desired = 0;
+            pt.Field = null;
+            pt.Neighbors.Clear();
+            return pt;
+        }
+
+        static double CommittedPower(CrownBattleState s, CrownAiPointPlan br, CrownAiStrategicPoint point, int except = 0)
+        {
+            double total = 0;
+            foreach (var m in br.Members)
+            {
+                if (m.Unit == except)
+                    continue;
+                var assigned = br.Points.Find(x => x.Id == m.PointId);
+                if (assigned == null || (point.Route == null ? assigned.Id != point.Id : assigned.Route != point.Route))
+                    continue;
+                var u = s.Units.Find(x => x.Id == m.Unit && x.Hp > 0);
+                if (u != null)
+                    total += Power(s, u);
+            }
+
+            return total;
+        }
+
+        static double CommitmentScore(CrownBattleState s, CrownAiStrategicPoint pt, double committed)
+        {
+            double ratio = committed / Math.Max(1, pt.Desired);
+            return Settings(s).NeedReward * Math.Clamp(1 - ratio, -1, 1) - Settings(s).ExcessPenalty * Math.Clamp(ratio - 1, 0, 2);
+        }
+
+        static double ForwardBonus(CrownBattleState s, CrownAiStrategicPoint current, CrownAiStrategicPoint next) => current == null || current == next || current.EnemyDistance == int.MaxValue || next.EnemyDistance == int.MaxValue ? 0 : Settings(s).AdjacentDirectionWeight * Math.Clamp((current.EnemyDistance - next.EnemyDistance) / 3d, 0, 1);
         internal static void Plan(TaskContextCrownAi c)
         {
-            // During an exchange only unit tactics may be proposed. Global planning and
-            // economic choices keep their normal once-ready lifecycle and random state.
-            if(c.Scheduling!=null && (c.Scheduling.Commands.Count>0 || c.Scheduling.Movements.Count>0 || c.State.Phase==CrownPhase.Presenting))
+            var s = c.State;
+            var ai = s.Armies[s.CurrentPlayer].Ai;
+            var br = ai.AiPlan.Points ??= new();
+            if (c.Scheduling != null && (c.Scheduling.Commands.Count > 0 || c.Scheduling.Movements.Count > 0 || s.Phase == CrownPhase.Presenting))
             {
-                CrownAiSystem.BuildUnitActions(c);
-                if(CrownAiPlanner.TryBranch(c,CrownAiBranch.Tactical))return;
-                if(CrownAiPlanner.TryBranch(c,CrownAiBranch.Movement))return;
-                CrownAiPlanner.TryBranch(c,CrownAiBranch.EndTurn);return;
+                Tactics(c);
+                return;
             }
-            var s=c.State;var a=s.Armies[s.CurrentPlayer];var p=a.Ai.AiPlan;var role=CrownSetupRules.Role(a.Info.RoleId);
-            if(p.Random==0)p.Random=unchecked(s.InitialSeed^(uint)(s.CurrentPlayer+1)*2654435761u);
-            var points=SimplePool<List<Point>>.Alloc();points.Clear();
-            try
+
+            Initialize(s, br);
+            if (br.IslandByCell == null)
             {
-                CollectPoints(c,role,points);
-                Development(c,role,points);
-                PrepareAssemblyMembers(c,points);
-                CrownFrontOperations.Maintain(c);
-                var policy=CrownFrontOperations.Policy(s,s.CurrentPlayer);
-                while(a.Ai.AiCampaign.PlanningTurn!=a.Info.OwnTurn)
+                // Unity snapshots restore optional null strings as empty strings.
+                // Normalize memory before rebuilding derived navigation, without drawing RNG.
+                if (string.IsNullOrEmpty(br.Objective))
+                    br.Objective = null;
+                foreach (var member in br.Members)
                 {
-                    if(TaskApi.RunImmediate(policy.PlanningTask,c)!=ETaskRunState.Succeeded)
-                        throw new InvalidOperationException("Front operation planning failed");
+                    if (string.IsNullOrEmpty(member.Neutral))
+                        member.Neutral = null;
+                    if (string.IsNullOrEmpty(member.PointId))
+                        member.PointId = null;
                 }
-                AssignReserve(c,role,points);
-                if(CrownAiPlanner.TryBranch(c,CrownAiBranch.Deploy))return;
-                var recruit=RecruitDefense(c,role,points);
-                if(recruit.HasValue){c.Result=recruit.Value;c.HasResult=true;c.SelectedBranch=CrownAiBranch.Construction;return;}
-                var development=PayDevelopment(c);
-                if(development.HasValue){c.Result=development.Value;c.HasResult=true;c.SelectedBranch=CrownAiBranch.Construction;return;}
-                recruit=CrownFrontOperations.Recruit(c);
-                if(recruit.HasValue){c.Result=recruit.Value;c.HasResult=true;c.SelectedBranch=CrownAiBranch.Construction;return;}
-                CrownAiSystem.BuildUnitActions(c);
-                if(CrownAiPlanner.TryBranch(c,CrownAiBranch.Tactical))return;
-                if(CrownAiPlanner.TryBranch(c,CrownAiBranch.Movement))return;
-                CrownAiPlanner.TryBranch(c,CrownAiBranch.EndTurn);
+
+                foreach (var point in br.Points)
+                {
+                    if (string.IsNullOrEmpty(point.Target))
+                        point.Target = null;
+                    if (string.IsNullOrEmpty(point.Route))
+                        point.Route = null;
+                }
+
+                foreach (var unit in s.Units)
+                    if (unit.Owner == s.CurrentPlayer)
+                        CrownAiStrategy.Validate(s, unit);
+                BuildIslandRoutes(s, br);
             }
-            finally{foreach(var point in points)point.CollectToPool();points.Clear();points.CollectToPool();}
+
+            if (br.Turn != s.Armies[s.CurrentPlayer].Info.OwnTurn)
+                PlanPoints(s, br);
+            else
+                foreach (var pt in br.Points)
+                    pt.Field ??= CrownAiPlanner.InfantryGField(s, pt.Cell);
+            if (CrownAiPlanner.TryBranch(c, CrownAiBranch.Deploy))
+                return;
+            var action = Economy(c, br);
+            if (action.HasValue)
+            {
+                c.Result = action.Value;
+                c.HasResult = true;
+                c.SelectedBranch = CrownAiBranch.Construction;
+                return;
+            }
+
+            Tactics(c);
         }
 
-        private static void Development(TaskContextCrownAi c,CrownAiRoleData role,List<Point> points)
+        static void Tactics(TaskContextCrownAi c)
         {
-            var s=c.State;var a=s.Armies[s.CurrentPlayer];var p=a.Ai.AiPlan;var home=CrownTechnologyRules.Headquarters(s,s.CurrentPlayer);
-            bool wasEmergency=p.Emergency;p.Pressure=0;p.HomeEmergency=false;
-            foreach(var point in points)
-            {
-                if(CrownBoardRules.Building(s,point.Building.Id).Owner!=s.CurrentPlayer || point.Enemy<=point.LocalFriendly)continue;
-                double disadvantage=(point.Enemy-point.LocalFriendly)/Math.Max(1,point.Enemy);
-                p.Pressure=Math.Max(p.Pressure,Math.Min(1,point.Weight/role.HeadquartersWeight)*disadvantage);
-                if(point.Building.Headquarters)p.HomeEmergency=true;
-            }
-            p.Emergency=p.Pressure>0;Fact(c,"Emergency",p.Emergency?1:0);
-            if(wasEmergency && !p.Emergency)p.DecisionTurn=-1;
-            if(home==null){p.HasGoal=false;p.Technology=null;p.GoalTier=0;ReserveDevelopment(s);return;}
-            if(p.HasGoal)
-            {
-                bool valid=p.Technology!=null?Array.IndexOf(role.ResearchOrder,p.Technology)>=0 && !CrownTechnologyRules.Completed(a,p.Technology):home.Tier<p.GoalTier;
-                if(valid){ReserveDevelopment(s);return;}
-                p.HasGoal=false;p.Technology=null;p.GoalTier=0;p.DecisionTurn=-1;
-            }
-            // A queued military purchase also keeps its funding priority until it is resolved.
-            if(p.PendingUnit!=null){p.DecisionTurn=a.Info.OwnTurn;ReserveDevelopment(s);return;}
-            if(p.DecisionTurn==a.Info.OwnTurn){ReserveDevelopment(s);return;}
-            p.DecisionTurn=a.Info.OwnTurn;p.HasGoal=false;p.Technology=null;p.GoalTier=0;
-            var ids=SimplePool<List<string>>.Alloc();ids.Clear();var scores=SimplePool<List<double>>.Alloc();scores.Clear();
-            try
-            {
-                ids.Add("skip-research");scores.Add(CrownAiScoring.Evaluate(c,"AiSkipDevelopmentScore","research",ids[0]));
-                foreach(string id in role.ResearchOrder)
-                {
-                    var tech=DataApi.GetData<CrownTechnologyCsvData>(id);
-                    if(tech==null || tech.Placeholder || tech.Faction!=a.Info.Faction || tech.Tier>home.Tier || CrownTechnologyRules.Completed(a,id))continue;
-                    DevelopmentFacts(c,tech.Food,tech.Gold,tech);
-                    Fact(c,"TechnologyPriority",role.ResearchPriorities.TryGetValue(id,out double priority)?priority:0);
-                    ids.Add(id);scores.Add(CrownAiScoring.Evaluate(c,role.ResearchScores[id],"research",id));
-                }
-                int pick=CrownAiScoring.Choose(c,scores,ids,"research",role.DevelopmentTemperature,ref p.Random);
-                if(pick>0){p.HasGoal=true;p.Technology=ids[pick];return;}
-                ids.Clear();scores.Clear();
-                ids.Add("skip-upgrade");scores.Add(CrownAiScoring.Evaluate(c,"AiSkipDevelopmentScore","upgrade",ids[0]));
-                if(home.Tier<role.MaxBaseTier && home.Tier<3)
-                {
-                    var r=DataApi.GetData<CrownRulesData>();DevelopmentFacts(c,r.UpgradeFood[home.Tier-1],r.UpgradeGold[home.Tier-1],null);
-                    int completed=0,currentCompleted=0,currentAvailable=0;
-                    foreach(string id in role.ResearchOrder)
-                    {
-                        var tech=DataApi.GetData<CrownTechnologyCsvData>(id);
-                        if(tech==null || tech.Placeholder || tech.Faction!=a.Info.Faction || tech.Tier>home.Tier)continue;
-                        bool researched=CrownTechnologyRules.Completed(a,id);
-                        if(researched)completed++;
-                        if(tech.Tier==home.Tier){currentAvailable++;if(researched)currentCompleted++;}
-                    }
-                    Fact(c,"NextTier",home.Tier+1);Fact(c,"OwnTurn",a.Info.OwnTurn);Fact(c,"CompletedTechnologies",completed);
-                    Fact(c,"CompletedCurrentTierTechnologies",currentCompleted);
-                    Fact(c,"RequiredCurrentTierTechnologies",Math.Min(currentAvailable,role.UpgradeTechnologyTargets[home.Tier-1]));
-                    bool nearNeutral=false;
-                    foreach(var neutral in points)
-                    {
-                        if(!neutral.Neutral || neutral.Building.Headquarters)continue;
-                        foreach(var own in points)if(CrownBoardRules.Building(s,own.Building.Id).Owner==s.CurrentPlayer && Gap(own.Building,neutral.Building)<=6){nearNeutral=true;break;}
-                        if(nearNeutral)break;
-                    }
-                    Fact(c,"NearNeutral",nearNeutral?1:0);
-                    ids.Add("tier:"+(home.Tier+1));scores.Add(CrownAiScoring.Evaluate(c,role.UpgradeScoreTask,"upgrade",ids[1]));
-                }
-                pick=CrownAiScoring.Choose(c,scores,ids,"upgrade",role.DevelopmentTemperature,ref p.Random);
-                if(pick>0){p.HasGoal=true;p.GoalTier=home.Tier+1;}
-            }
-            finally{ids.Clear();ids.CollectToPool();scores.Clear();scores.CollectToPool();ReserveDevelopment(s);}
-        }
-        private static void DevelopmentFacts(TaskContextCrownAi c,int food,int gold,CrownTechnologyCsvData tech)
-        {
-            var s=c.State;var a=s.Armies[s.CurrentPlayer];var forecast=CrownEconomyRules.PreviewNextTurn(s,s.CurrentPlayer);
-            int units=0,villages=0;
-            bool villageIncome=tech!=null && tech.Responses.Has(ECrownTaskResponse.VillageIncome);
-            bool affectsUnits=tech==null || !villageIncome && Array.Exists(tech.Responses.Targets,response=>response!=ECrownTaskResponse.GlobalIncome && response!=ECrownTaskResponse.VillageIncome);
-            if(affectsUnits)foreach(var u in c.Friendly)if(u.Hp>0 && (tech==null || tech.Applies(CrownBoardRules.UnitData(u))))units++;
-            if(tech==null || villageIncome)
-            {
-                var incomeContext=villageIncome?TaskApi.CreateContext<TaskContextCrownVillageIncome>():null;
-                try
-                {
-                    foreach(var b in CrownBoardRules.Map(s).Buildings)
-                    {
-                        var building=CrownBoardRules.Building(s,b.Id);
-                        if(b.Headquarters || building.Owner!=s.CurrentPlayer)continue;
-                        if(incomeContext==null){villages++;continue;}
-                        incomeContext.State=s;incomeContext.Building=b;incomeContext.Player=s.CurrentPlayer;
-                        incomeContext.Prosperity=building.Prosperity;incomeContext.IsPreview=true;
-                        incomeContext.FoodMultiplier=incomeContext.GoldMultiplier=1;
-                        incomeContext.FoodBonus=incomeContext.GoldBonus=0;
-                        tech.Responses.Run(ECrownTaskResponse.VillageIncome,incomeContext);
-                        if(incomeContext.FoodMultiplier>1 || incomeContext.GoldMultiplier>1 || incomeContext.FoodBonus>0 || incomeContext.GoldBonus>0)villages++;
-                    }
-                }
-                finally{incomeContext?.CollectToPool();}
-            }
-            double fi=Math.Max(0,forecast.IncomeFood-forecast.RepairFood),gi=Math.Max(0,forecast.IncomeGold-forecast.RepairGold);
-            // Global income affects the army itself even if there are no units or villages.
-            int beneficiaries=units+villages+(tech!=null && tech.Responses.Has(ECrownTaskResponse.GlobalIncome)?1:0);
-            Fact(c,"Beneficiaries",beneficiaries);Fact(c,"BenefitScale",beneficiaries/(double)(beneficiaries+2));
-            Fact(c,"CostEfficiency",1/(1+Math.Max(food/Math.Max(1,fi),gold/Math.Max(1,gi))));
-            Fact(c,"AffectedUnits",units);Fact(c,"AffectedVillages",villages);Fact(c,"CostFood",food);Fact(c,"CostGold",gold);
-            Fact(c,"IncomeFood",fi);Fact(c,"IncomeGold",gi);Fact(c,"FoodShare",fi/Math.Max(1,fi+gi));
-            double foodTurns=food<=0?0:fi>0?Math.Ceiling(food/fi):double.PositiveInfinity;
-            double goldTurns=gold<=0?0:gi>0?Math.Ceiling(gold/gi):double.PositiveInfinity;
-            double coverageTurns=Math.Max(foodTurns,goldTurns);
-            bool incomeCoversCost=!double.IsInfinity(coverageTurns);
-            Fact(c,"IncomeCoverageTurns",incomeCoversCost?coverageTurns:-1);
-            Fact(c,"IncomeCoverageSpeed",incomeCoversCost?1/Math.Max(1,coverageTurns):0);
-            Fact(c,"ElapsedOwnTurns",Math.Max(0,a.Info.OwnTurn-1));
-            Fact(c,"CostBurden",Math.Max(food/Math.Max(1,fi),gold/Math.Max(1,gi)));
-            Fact(c,"ResourceFit",1-Math.Abs(food/(double)Math.Max(1,food+gold)-fi/Math.Max(1,fi+gi)));
-            Fact(c,"Affordable",a.Economy.Food>=food && a.Economy.Gold>=gold?1:0);
-        }
-        private static void GoalCost(CrownBattleState s,out int food,out int gold)
-        {
-            var p=s.Armies[s.CurrentPlayer].Ai.AiPlan;food=gold=0;
-            if(!p.HasGoal)return;
-            var home=CrownTechnologyRules.Headquarters(s,s.CurrentPlayer);if(home==null)return;
-            if(p.Technology!=null)
-            {if(s.Armies[s.CurrentPlayer].Progression.Research.TechnologyId==p.Technology)return;var t=DataApi.GetData<CrownTechnologyCsvData>(p.Technology);food=t.Food;gold=t.Gold;}
-            else if(home.Order!=CrownOrderKind.Upgrade && home.Tier<p.GoalTier)
-            {var r=DataApi.GetData<CrownRulesData>();food=r.UpgradeFood[home.Tier-1];gold=r.UpgradeGold[home.Tier-1];}
-        }
-        internal static void ReserveDevelopment(CrownBattleState s)
-        {
-            var a=s.Armies[s.CurrentPlayer];if(a.Info.Control!=CrownPlayerControl.RoleAi)return;
-            var p=a.Ai.AiPlan;var role=CrownSetupRules.Role(a.Info.RoleId);var home=CrownTechnologyRules.Headquarters(s,s.CurrentPlayer);
-            long previousFood=p.ReserveFood,previousGold=p.ReserveGold;
-            bool unfinished=role!=null && home!=null && home.Tier<role.MaxBaseTier;
-            if(role!=null && home!=null && !unfinished)foreach(string id in role.ResearchOrder)
-            {
-                var technology=DataApi.GetData<CrownTechnologyCsvData>(id);
-                if(technology!=null && !technology.Placeholder && technology.Faction==a.Info.Faction && technology.Tier<=role.MaxBaseTier && !CrownTechnologyRules.Completed(a,id))
-                {unfinished=true;break;}
-            }
-            p.ReserveFood=Math.Min(Math.Max(0,a.Economy.Food),Math.Max(0,p.ReserveFood));
-            p.ReserveGold=Math.Min(Math.Max(0,a.Economy.Gold),Math.Max(0,p.ReserveGold));
-            if(!unfinished){p.ReserveFood=p.ReserveGold=0;p.BudgetTurn=a.Info.OwnTurn;}
-            else if(p.BudgetTurn!=a.Info.OwnTurn)
-            {
-                p.ReserveFood+=Math.Min(role.TechnologyFundFoodPerTurn,Math.Max(0,(long)a.Economy.Food-p.ReserveFood));
-                p.ReserveGold+=Math.Min(role.TechnologyFundGoldPerTurn,Math.Max(0,(long)a.Economy.Gold-p.ReserveGold));
-                p.BudgetTurn=a.Info.OwnTurn;
-            }
-            p.SavedFood=p.ReserveFood-previousFood;p.SavedGold=p.ReserveGold-previousGold;
-        }
-        internal static void PaidDevelopment(CrownBattleState s,int player,int food,int gold)
-        {
-            var a=s.Armies[player];if(a.Info.Control!=CrownPlayerControl.RoleAi)return;
-            var p=a.Ai.AiPlan;
-            p.SavedFood=-Math.Min(p.ReserveFood,food);p.SavedGold=-Math.Min(p.ReserveGold,gold);
-            p.ReserveFood=Math.Max(0,p.ReserveFood-food);p.ReserveGold=Math.Max(0,p.ReserveGold-gold);
-        }
-        internal static void RecruitResources(CrownBattleState s,int player,out long food,out long gold)
-        {
-            var a=s.Armies[player];bool ai=a.Info.Control==CrownPlayerControl.RoleAi;
-            food=Math.Max(0,(long)a.Economy.Food-(ai?a.Ai.AiPlan.ReserveFood:0));
-            gold=Math.Max(0,(long)a.Economy.Gold-(ai?a.Ai.AiPlan.ReserveGold:0));
-        }
-        private static CrownAction? PayDevelopment(TaskContextCrownAi c)
-        {
-            var s=c.State;var a=s.Armies[s.CurrentPlayer];var p=a.Ai.AiPlan;var home=CrownTechnologyRules.Headquarters(s,s.CurrentPlayer);
-            if(!p.HasGoal || p.Emergency || home==null)return null;
-            if(p.Technology==null && (home.Order!=CrownOrderKind.None || home.RecruitmentUsedThisTurn))return null;
-            GoalCost(s,out int food,out int gold);
-            if(a.Economy.Food<food || a.Economy.Gold<gold)return null;
-            if(p.Technology!=null && CrownTechnologyRules.Problems(s,s.CurrentPlayer,DataApi.GetData<CrownTechnologyCsvData>(p.Technology)).Count>0)return null;
-            if(c.Enemies.Exists(e=>e.Hp>0 && e.Footprint.Intersects(CrownBoardRules.Map(s).Buildings.Find(b=>b.Id==home.Id))))return null;
-            var action=Action(s,p.Technology==null?CrownActionKind.Upgrade:CrownActionKind.Research);action.Building=home.Id;action.TechnologyId=p.Technology;return action;
+            CrownAiSystem.BuildUnitActions(c);
+            if (CrownAiPlanner.TryBranch(c, CrownAiBranch.Tactical))
+                return;
+            if (CrownAiPlanner.TryBranch(c, CrownAiBranch.Movement))
+                return;
+            CrownAiPlanner.TryBranch(c, CrownAiBranch.EndTurn);
         }
 
-        private static void CollectPoints(TaskContextCrownAi c,CrownAiRoleData role,List<Point> points)
+        static void Initialize(CrownBattleState s, CrownAiPointPlan br)
         {
-            foreach(var b in CrownBoardRules.Map(c.State).Buildings)
-            {var point=ObjectPool<Point>.Alloc();point.Building=b;RefreshPoint(c,role,point);points.Add(point);}
+            if (br.Initialized)
+                return;
+            int p = s.CurrentPlayer;
+            var ai = s.Armies[p].Ai;
+            ai.Squads.Clear();
+            ai.AiCampaign = new();
+            foreach (var u in s.Units)
+                if (u.Owner == p)
+                {
+                    u.Strategy.Clear();
+                    u.SquadRole = ECrownSquadMemberRole.None;
+                }
+
+            foreach (var b in s.Buildings)
+                if (b.Owner == p)
+                {
+                    b.AiMobilizationId = 0;
+                    b.AiObjective = null;
+                    b.AiObjectiveKind = ECrownStrategicTask.None;
+                }
+
+            ai.AiPlan.ReserveFood = ai.AiPlan.ReserveGold = ai.AiPlan.SavedFood = ai.AiPlan.SavedGold = 0;
+            ai.AiPlan.PendingUnit = ai.AiPlan.PendingObjective = null;
+            ai.AiPlan.HasGoal = false;
+            ai.AiPlan.GoalTier = 0;
+            ai.AiPlan.DecisionTurn = -1;
+            br.Initialized = true;
+            br.Random = unchecked(s.InitialSeed ^ (uint)(p + 1) * 2654435761u);
+            br.Turn = -1;
         }
-        private static void RefreshPoint(TaskContextCrownAi c,CrownAiRoleData role,Point point)
+
+        static void PlanPoints(CrownBattleState s, CrownAiPointPlan br)
         {
-            var s=c.State;var map=CrownBoardRules.Map(s);var b=point.Building;int owner=s.Intel[s.CurrentPlayer].BuildingOwners[map.Buildings.IndexOf(b)];
-            point.FriendlyOwned=CrownTeamRules.SameTeam(s,owner,s.CurrentPlayer);point.Friendly=point.LocalFriendly=point.Enemy=point.Melee=point.Ranged=point.Flying=point.Cavalry=point.AssignedPower=point.NeutralGuardPower=0;point.Count=point.HalberdCount=point.PriestCount=point.MeleeCount=point.HammerCount=point.BallistaCount=point.AssignedCount=0;
-            point.Neutral=owner==-1;point.EnemyVillage=owner>=0 && !b.Headquarters && CrownTeamRules.IsEnemy(s,owner,s.CurrentPlayer);
-            foreach(var u in c.TeamSupport)
-            {
-                if(u.Hp<=0 || Gap(CrownBoardRules.Footprint(u),b)>5 && u.Strategy.TargetBuilding!=b.Id)continue;
-                double power=Power(s,u);point.Friendly+=power;point.Count++;Tags(CrownBoardRules.UnitData(u),power);
-                if(u.Strategy.TargetBuilding==b.Id){point.AssignedPower+=power;point.AssignedCount++;}
-                if(Gap(CrownBoardRules.Footprint(u),b)<=5)point.LocalFriendly+=power;
-            }
-            foreach(var e in c.Enemies)if(e.Hp>0 && Gap(e.Footprint,b)<=5)
-            {
-                point.Enemy+=e.CombatPower;
-                if(e.Owner==-1 && e.Footprint.Intersects(b))point.NeutralGuardPower+=e.CombatPower;
-                if((e.Tags&(ECrownUnitTag.LandCavalry|ECrownUnitTag.FlyingCavalry|ECrownUnitTag.Cavalry))!=0)point.Cavalry+=e.CombatPower;
-            }
-            point.Defend=point.FriendlyOwned && !AbsoluteAdvantage(point.LocalFriendly,point.Enemy,role.DefenseVictoryRatio);
-            point.Guard=point.FriendlyOwned && !point.Defend;
-            foreach(var producer in s.Buildings)if(producer.Owner==s.CurrentPlayer && producer.Order==CrownOrderKind.Recruit && producer.AiObjective==b.Id)
-            {
-                var d=CrownAttributeRules.ForPlayer(s,producer.Owner,producer.UnitId);int count=CrownEconomyRules.PendingUnits(producer);
-                double power=CrownCombatPowerRules.Evaluate(d,d.Hp,d.Shield,d.Armor)*.5*count;point.Friendly+=power;point.Count+=count;Tags(d,power,count);
-                point.AssignedPower+=power;point.AssignedCount+=count;
-            }
-            var income=CrownEconomyRules.KnownBuildingIncome(s,s.CurrentPlayer,b);
-            point.Value=(double)income.Food+income.Gold*2d;point.Weight=b.Headquarters?role.HeadquartersWeight:point.Value+Math.Sqrt(b.Members.Count+1)*5;
-            point.FrontDistance=map.Width+map.Height;
-            foreach(var other in map.Buildings)
-            {
-                int known=s.Intel[s.CurrentPlayer].BuildingOwners[map.Buildings.IndexOf(other)];
-                if(!CrownTeamRules.SameTeam(s,known,s.CurrentPlayer))point.FrontDistance=Math.Min(point.FrontDistance,Gap(b,other));
-            }
-            Fact(c,"Cells",b.Members.Count+1);Fact(c,"Value",point.Value);Fact(c,"FrontDistance",point.FrontDistance);
-            point.Capacity=Math.Max(1,(int)Math.Ceiling(CrownAiScoring.Evaluate(c,role.GarrisonCapacityTask,"capacity",b.Id)));
-            void Tags(ICrownUnitStats d,double power,int count=1)
-            {
-                bool flying=(d.Tags&ECrownUnitTag.Flying)!=0;
-                if(flying)point.Flying+=power;else if(d.MaxRange>1)point.Ranged+=power;else point.Melee+=power;
-                if(!flying && d.MaxRange<=1 && !d.Healer)point.MeleeCount+=count;
-                if(d.Id=="Republic_Halberdier")point.HalberdCount+=count;
-                if(d.Id=="Shared_Priest")point.PriestCount+=count;
-                if(d.Id=="Republic_WarhammerInfantry")point.HammerCount+=count;
-                if(d.Id=="Republic_Ballista")point.BallistaCount+=count;
-            }
-        }
-        private static void PointFacts(TaskContextCrownAi c,Point p)
-        {
-            Fact(c,"Defend",p.Defend?1:0);Fact(c,"FriendlyOwned",p.FriendlyOwned?1:0);
-            Fact(c,"Neutral",p.Neutral?1:0);Fact(c,"EnemyVillage",p.EnemyVillage?1:0);Fact(c,"HalberdCount",p.HalberdCount);
-            Fact(c,"PriestCount",p.PriestCount);Fact(c,"MeleeCount",p.MeleeCount);
-            Fact(c,"HammerCount",p.HammerCount);Fact(c,"BallistaCount",p.BallistaCount);
-            Fact(c,"MeleeCountShare",p.MeleeCount/(double)Math.Max(1,p.Count));
-            Fact(c,"AssignedCount",p.AssignedCount);Fact(c,"AssignedPower",p.AssignedPower);Fact(c,"NeutralGuardPower",p.NeutralGuardPower);
-            Fact(c,"AssignedGuardRatio",p.AssignedPower/Math.Max(1,p.NeutralGuardPower));
-            Fact(c,"Guard",p.Guard?1:0);Fact(c,"Distance",p.Distance);Fact(c,"Value",p.Value);Fact(c,"Cells",p.Building.Members.Count+1);
-            Fact(c,"FrontDistance",p.FrontDistance);Fact(c,"GarrisonCount",p.Count);Fact(c,"GarrisonCapacity",p.Capacity);
-            Fact(c,"Full",p.Guard && p.Count>=p.Capacity?1:0);Fact(c,"FriendlyPower",p.Friendly);Fact(c,"EnemyPower",p.Enemy);
-            double ratio=p.Enemy>0?p.Friendly/p.Enemy:p.Friendly>0?100:1;
-            Fact(c,"Balanced",ratio>=.75 && ratio<=1.33?1:0);Fact(c,"Disadvantage",ratio<.75?1:0);Fact(c,"Advantage",ratio>1.33?1:0);
-            Fact(c,"MeleeShare",p.Melee/Math.Max(1,p.Friendly));Fact(c,"RangedShare",p.Ranged/Math.Max(1,p.Friendly));Fact(c,"FlyingShare",p.Flying/Math.Max(1,p.Friendly));
-            Fact(c,"EnemyCavalryShare",p.Cavalry/Math.Max(1,p.Enemy));
-        }
-        private static int[] Field(CrownBattleState s,CrownBuildingDefinition target)
-        {
-            var goals=SimplePool<List<CrownCell>>.Alloc();goals.Clear();goals.Add(target.Anchor);goals.AddRange(target.Members);
-            try{return CrownAiPlanner.Distances(s,goals);}finally{goals.Clear();goals.CollectToPool();}
-        }
-        private static Point SelectPoint(TaskContextCrownAi c,CrownAiRoleData role,List<Point> points)
-        {
-            var s=c.State;var a=s.Armies[s.CurrentPlayer];var eligible=SimplePool<List<Point>>.Alloc();eligible.Clear();
-            var ids=SimplePool<List<string>>.Alloc();ids.Clear();var scores=SimplePool<List<double>>.Alloc();scores.Clear();
+            int p = s.CurrentPlayer, turn = s.Armies[p].Info.OwnTurn;
+            br.Turn = turn;
+            BuildPoints(s, br);
+            var friends = SimplePool<List<CrownUnitState>>.Alloc();
+            friends.Clear();
+            var guards = SimplePool<HashSet<int>>.Alloc();
+            guards.Clear();
+            var used = SimplePool<HashSet<string>>.Alloc();
+            used.Clear();
             try
             {
-                int nearest=int.MaxValue;
-                foreach(var point in points)
+                foreach (var u in s.Units)
+                    if (u.Owner == p && u.Hp > 0)
+                        friends.Add(u);
+                friends.Sort((a, b) => a.Id.CompareTo(b.Id));
+                br.Members.RemoveAll(m => !friends.Exists(u => u.Id == m.Unit));
+                // Restore all still-valid capture commitments, including newly produced
+                // units and old snapshots that only stored Strategy/PointId.
+                foreach (var u in friends)
                 {
-                    point.Distance=CrownNavigationCache.For(s).NearestBuildingDistance(s,CrownBoardRules.Map(s).Buildings.IndexOf(point.Building),s.CurrentPlayer);
-                    if(point.Distance==int.MaxValue)continue;
-                    eligible.Add(point);
-                    if(point.Neutral || CrownTeamRules.IsEnemy(s,s.Intel[s.CurrentPlayer].BuildingOwners[CrownBoardRules.Map(s).Buildings.IndexOf(point.Building)],s.CurrentPlayer))nearest=Math.Min(nearest,point.Distance);
+                    var member = Memory(br, u.Id);
+                    if (member.Neutral != null && Owner(s, p, member.Neutral) != -1)
+                        member.Neutral = null;
+                    if (member.Neutral == null && u.Strategy.Kind == ECrownStrategicTask.Capture &&
+                        Owner(s, p, u.Strategy.TargetBuilding) == -1)
+                        member.Neutral = u.Strategy.TargetBuilding;
                 }
-                foreach(var point in eligible)
+                foreach (var site in s.ActiveMap.Buildings.Where(x => Owner(s, p, x.Id) == p && (x.Headquarters || s.Units.Any(u => Enemy(s, p, u) && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), x) <= 5))))
                 {
-                    bool contested=point.Neutral || CrownTeamRules.IsEnemy(s,s.Intel[s.CurrentPlayer].BuildingOwners[CrownBoardRules.Map(s).Buildings.IndexOf(point.Building)],s.CurrentPlayer);
-                    Fact(c,"NearestContested",contested && point.Distance==nearest?1:0);
-                    PointFacts(c,point);double score=CrownAiScoring.Evaluate(c,role.PointScoreTask,"point",point.Building.Id);
-                    if(point.Guard && point.Count>=point.Capacity)score=-1000;
-                    ids.Add(point.Building.Id);scores.Add(score);
+                    var guard = friends.Where(u => !guards.Contains(u.Id) && Memory(br, u.Id).Neutral == null && CrownBoardRules.UnitData(u).MinRange <= 1 && u.CaptureProgress == 0).OrderBy(u => CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), site)).FirstOrDefault();
+                    if (guard != null)
+                    {
+                        guards.Add(guard.Id);
+                        Memory(br, guard.Id).PointId = null;
+                        Duty(s, guard, site.Anchor, site.Id, ECrownStrategicTask.Guard, 0);
+                    }
                 }
-                int pick=CrownAiScoring.Choose(c,scores,ids,"point",role.PointTemperature,ref a.Ai.AiPlan.Random);
-                return pick<0?null:eligible[pick];
+
+                foreach (var u in friends)
+                {
+                    var m = Memory(br, u.Id);
+                    if (m.Neutral == null)
+                        continue;
+                    if (Owner(s, p, m.Neutral) != -1)
+                    {
+                        m.Neutral = null;
+                        continue;
+                    }
+
+                    used.Add(m.Neutral);
+                    if (!guards.Contains(u.Id))
+                        Duty(s, u, s.ActiveMap.Buildings.Find(x => x.Id == m.Neutral).Anchor, m.Neutral, ECrownStrategicTask.Capture, 0);
+                }
+
+                foreach (var site in s.ActiveMap.Buildings.Where(x => Owner(s, p, x.Id) == -1 && !used.Contains(x.Id)).OrderBy(x => CrownNavigationCache.For(s).NearestBuildingDistance(s, s.ActiveMap.Buildings.IndexOf(x), p)))
+                {
+                    if (used.Count >= Settings(s).NeutralSlots)
+                        break;
+                    var field = CrownNavigationCache.For(s).BuildingField(s.ActiveMap.Buildings.IndexOf(site));
+                    var u = friends.Where(x => !guards.Contains(x.Id) && Memory(br, x.Id).Neutral == null).OrderBy(x => field[Index(s, x.Cell)]).FirstOrDefault();
+                    if (u == null || field[Index(s, u.Cell)] == int.MaxValue)
+                        continue;
+                    Memory(br, u.Id).Neutral = site.Id;
+                    used.Add(site.Id);
+                    Duty(s, u, site.Anchor, site.Id, ECrownStrategicTask.Capture, 0);
+                }
+
+                foreach (var site in s.ActiveMap.Buildings)
+                    if (used.Contains(site.Id))
+                        EnsureNeutralPoint(s, br, site);
+
+                foreach (var u in friends)
+                {
+                    var m = Memory(br, u.Id);
+                    if (guards.Contains(u.Id) || m.Neutral != null || u.CaptureProgress > 0)
+                    {
+                        m.PointId = null;
+                        continue;
+                    }
+
+                    // A nearby neutral's force deficit takes precedence over ordinary points.
+                    var neutral = br.Points.Where(pt => NeutralNeedsReinforcement(s, pt) && pt.Field[Index(s, u.Cell)] != int.MaxValue)
+                        .OrderBy(pt => pt.Field[Index(s, u.Cell)]).FirstOrDefault();
+                    if (neutral != null)
+                    {
+                        m.Neutral = neutral.Target;
+                        m.PointId = null;
+                        Duty(s, u, neutral.Cell, neutral.Target, ECrownStrategicTask.Capture, 0);
+                        continue;
+                    }
+
+                    var current = br.Points.Find(x => x.Id == m.PointId);
+                    if (RearNeutralCovered(s, current, u.Id))current = null;
+                    bool arrived = current != null && CrownBoardRules.Footprint(u).DistanceTo(current.Cell) <= 1;
+                    if (current == null || arrived && turn - m.Turn >= 2)
+                    {
+                        var possible = SimplePool<List<CrownAiStrategicPoint>>.Alloc();
+                        possible.Clear();
+                        var scores = SimplePool<List<double>>.Alloc();
+                        scores.Clear();
+                        try
+                        {
+                            foreach (var pt in br.Points)
+                            {
+                                if (pt.Id.StartsWith("N:", StringComparison.Ordinal))
+                                    continue;
+                                if (RearNeutralCovered(s, pt, u.Id))continue;
+                                if (current != null && arrived && pt.Id != current.Id && !current.Neighbors.Contains(pt.Id))
+                                    continue;
+                                int g = pt.Field[Index(s, u.Cell)];
+                                if (g == int.MaxValue)
+                                    continue;
+                                double score = pt.Score - g * Settings(s).DistancePenalty + ForwardBonus(s, current, pt) + CommitmentScore(s, pt, CommittedPower(s, br, pt, u.Id));
+                                if (current == pt)
+                                    score += Settings(s).StayBonus;
+                                possible.Add(pt);
+                                scores.Add(score);
+                            }
+
+                            int pick = Pick(br, scores, Settings(s).Temperature);
+                            if (pick >= 0)
+                                current = possible[pick];
+                            else
+                                br.Unreachable++;
+                        }
+                        finally
+                        {
+                            possible.Clear();
+                            possible.CollectToPool();
+                            scores.Clear();
+                            scores.CollectToPool();
+                        }
+                    }
+
+                    if (current != null)
+                        Assign(s, br, u, current);
+                }
+                foreach (var point in br.Points)
+                    if (point.Id.StartsWith("N:", StringComparison.Ordinal))RefreshNeutralPoint(s, point);
             }
-            finally{eligible.Clear();eligible.CollectToPool();ids.Clear();ids.CollectToPool();scores.Clear();scores.CollectToPool();}
-        }
-        private static CrownBuildingState Producer(TaskContextCrownAi c,Point point,ICrownUnitStats d)
-        {
-            var s=c.State;CrownBuildingState best=null;int minimum=int.MaxValue;
-            foreach(var b in s.Buildings)
+            finally
             {
-                if(b.Owner!=s.CurrentPlayer || CrownEconomyRules.RecruitProblems(s,b,d,false).Count>0)continue;
-                var def=CrownBoardRules.Map(s).Buildings.Find(x=>x.Id==b.Id);
-                if(!CrownAiRecruitment.FullyVisible(s,new CrownUnitFootprint(def.Anchor)) || def.Members.Exists(x=>!CrownBoardRules.CellVisible(s,s.CurrentPlayer,x)))continue;
-                int distance=CrownNavigationCache.For(s).BuildingDistance(CrownBoardRules.Map(s).Buildings.IndexOf(def),CrownBoardRules.Map(s).Buildings.IndexOf(point.Building));
-                if(distance<minimum || distance==minimum && best!=null && string.CompareOrdinal(b.Id,best.Id)<0){minimum=distance;best=b;}
+                friends.Clear();
+                friends.CollectToPool();
+                guards.Clear();
+                guards.CollectToPool();
+                used.Clear();
+                used.CollectToPool();
             }
+        }
+
+        static void Assign(CrownBattleState s, CrownAiPointPlan br, CrownUnitState u, CrownAiStrategicPoint pt)
+        {
+            if (RearNeutralCovered(s, pt, u.Id))return;
+            var m = Memory(br, u.Id);
+            if (m.PointId != pt.Id)
+            {
+                br.Changes++;
+                m.Turn = s.Armies[u.Owner].Info.OwnTurn;
+            }
+
+            m.PointId = pt.Id;
+            if (pt.Target != null && Owner(s, u.Owner, pt.Target) == -1)
+                m.Neutral = pt.Target;
+            if (pt.Target != null && Owner(s, u.Owner, pt.Target) != -1 && CrownBoardRules.Footprint(u).DistanceTo(pt.Cell) > 2 && pt.Friendly < pt.Desired * Settings(s).StageRatio)
+            {
+                var path = CrownBoardRules.PathAStarQuery(s, CrownBoardRules.UnitData(u), new[] { u.Cell }, new[] { pt.Cell });
+                if (path != null && path.Count > 0)
+                {
+                    Duty(s, u, path[Math.Max(0, path.Count - 5)], null, ECrownStrategicTask.Reinforce, 1);
+                    return;
+                }
+            }
+
+            Duty(s, u, pt.Cell, pt.Target, pt.Target == null ? ECrownStrategicTask.Reinforce : ECrownStrategicTask.Capture, pt.Target == null ? 1 : 0);
+        }
+
+        static void Duty(CrownBattleState s, CrownUnitState u, CrownCell cell, string target, ECrownStrategicTask kind, int radius)
+        {
+            var d = u.Strategy;
+            int priority = target != null && Owner(s, u.Owner, target) == -1 ? 45 : kind == ECrownStrategicTask.Guard ? 50 : 35;
+            if (d.Destination.Equals(cell) && d.TargetBuilding == target && d.Kind == kind)
+            {
+                d.Priority = priority;
+                return;
+            }
+            d.Clear();
+            d.Priority = priority;
+            d.Owner = u.Owner;
+            d.Kind = kind;
+            d.Stance = ECrownBattleStance.Hurry;
+            d.Destination = cell;
+            d.TargetBuilding = target;
+            d.Radius = radius;
+            d.AssignedTurn = d.LastProgressTurn = s.Armies[u.Owner].Info.OwnTurn;
+            u.SquadRole = ECrownSquadMemberRole.None;
+        }
+
+        static CrownAction? Economy(TaskContextCrownAi c, CrownAiPointPlan br)
+        {
+            var s = c.State;
+            int p = s.CurrentPlayer;
+            var role = CrownSetupRules.Role(s.Armies[p].Info.RoleId);
+            ReserveDevelopment(s);
+            if (br.DevelopedTurn != br.Turn)
+            {
+                br.DevelopedTurn = br.Turn;
+                var home = CrownTechnologyRules.Headquarters(s, p);
+                var plan = s.Armies[p].Ai.AiPlan;
+                plan.DecisionTurn = br.Turn;
+                // Score only uncommitted goals; an accepted upgrade keeps saving across turns.
+                if (!plan.HasGoal && home != null && home.Order != CrownOrderKind.Upgrade && home.Tier < Math.Min(3, role.MaxBaseTier) && ChooseUpgrade(c, br, home, role))
+                {
+                    plan.HasGoal = true;
+                    plan.GoalTier = home.Tier + 1;
+                }
+                ReserveDevelopment(s);
+                if (plan.HasGoal && CrownEconomyRules.UpgradeProblem(s, home) == null)
+                {
+                    var a = Action(s, CrownActionKind.Upgrade);
+                    a.Building = home.Id;
+                    return a;
+                }
+
+                CrownMythicRitualCsvData mythic=null;
+                if(home!=null && s.Armies[p].Info.Faction==CrownFaction.Northern)
+                    foreach(var candidate in DataApi.GetEnumerator<CrownMythicRitualCsvData>())
+                    {
+                        if(CrownMythicRitualRules.Problem(s,home,candidate.UnitId)!=null)continue;
+                        var data=DataApi.GetData<CrownUnitCsvData>(candidate.UnitId);
+                        var prior=mythic==null?null:DataApi.GetData<CrownUnitCsvData>(mythic.UnitId);
+                        if(prior==null || data.Tier>prior.Tier || data.Tier==prior.Tier && data.Food>prior.Food)mythic=candidate;
+                    }
+                if(mythic!=null)
+                {
+                    var ritual=Action(s,CrownActionKind.BeginRitual);ritual.Building=home.Id;ritual.RecruitId=mythic.UnitId;return ritual;
+                }
+                RecruitResources(s, p, out long availableFood, out long availableGold);
+                if (home != null && availableFood > 250 && availableGold > 100 && br.Turn % 4 == 0)
+                    foreach (var id in role.ResearchOrder)
+                    {
+                        var tech = DataApi.GetData<CrownTechnologyCsvData>(id);
+                        if (tech == null || tech.Food > availableFood || tech.Gold > availableGold || CrownTechnologyRules.Problems(s, p, tech).Count != 0)
+                            continue;
+                        var a = Action(s, CrownActionKind.Research);
+                        a.Building = home.Id;
+                        a.TechnologyId = id;
+                        return a;
+                    }
+            }
+
+            var bids = SimplePool<List<(CrownBuildingState site, CrownAiStrategicPoint point, string unit, double score)>>.Alloc();
+            bids.Clear();
+            var scores = SimplePool<List<double>>.Alloc();
+            scores.Clear();
+            try
+            {
+                bool neutralBids = false;
+                foreach (var site in s.Buildings)
+                {
+                    if (site.Owner != p || site.Order == CrownOrderKind.Recruit || site.RecruitmentUsedThisTurn || !CrownEconomyRules.RecruitmentEnabled(s.ActiveMap.Buildings.Find(v => v.Id == site.Id)))
+                        continue;
+                    CrownAiStrategicPoint best = null;
+                    double bestScore = double.NegativeInfinity;
+                    int minimum = int.MaxValue;
+                    bool neutralPriority = false;
+                    var anchor = s.ActiveMap.Buildings.Find(v => v.Id == site.Id).Anchor;
+                    foreach (var pt in br.Points)
+                    {
+                        if (RearNeutralCovered(s, pt))continue;
+                        int g = pt.Field[Index(s, anchor)];
+                        if (pt.Front)
+                            minimum = Math.Min(minimum, g);
+                        if (g == int.MaxValue)
+                            continue;
+                        bool needsNeutral = NeutralNeedsReinforcement(s, pt);
+                        if (pt.Id.StartsWith("N:", StringComparison.Ordinal) && !needsNeutral)
+                            continue;
+                        if (neutralPriority && !needsNeutral)
+                            continue;
+                        double score = pt.Score - g * Settings(s).DistancePenalty + CommitmentScore(s, pt, CommittedPower(s, br, pt));
+                        if (needsNeutral && !neutralPriority || score > bestScore)
+                        {
+                            best = pt;
+                            bestScore = score;
+                            neutralPriority = needsNeutral;
+                        }
+                    }
+
+                    if (best == null)
+                        continue;
+                    string unit = ChooseUnit(s, br, site, best);
+                    if (unit != null)
+                    {
+                        if (neutralBids && !neutralPriority)
+                            continue;
+                        if (neutralPriority && !neutralBids)
+                        {
+                            bids.Clear();
+                            scores.Clear();
+                            neutralBids = true;
+                        }
+                        double score = bestScore + (minimum <= 6 ? 10 : 0);
+                        bids.Add((site, best, unit, score));
+                        scores.Add(score);
+                    }
+                }
+
+                int pick = Pick(br, scores, Settings(s).Temperature);
+                if (pick < 0)
+                    return null;
+                var bid = bids[pick];
+                var order = br.Orders.Find(x => x.Building == bid.site.Id);
+                if (order == null)
+                {
+                    order = new()
+                    {
+                        Building = bid.site.Id
+                    };
+                    br.Orders.Add(order);
+                }
+
+                order.PointId = bid.point.Id;
+                var a = Action(s, CrownActionKind.Recruit);
+                a.Building = bid.site.Id;
+                a.RecruitId = bid.unit;
+                return a;
+            }
+            finally
+            {
+                bids.Clear();
+                bids.CollectToPool();
+                scores.Clear();
+                scores.CollectToPool();
+            }
+        }
+
+        internal static void RecruitResources(CrownBattleState s, int player, out long food, out long gold)
+        {
+            var army = s.Armies[player];
+            bool reserve = army.Info.Control == CrownPlayerControl.RoleAi && army.Ai.AiPlan.HasGoal;
+            food = Math.Max(0, (long)army.Economy.Food - (reserve ? army.Ai.AiPlan.ReserveFood : 0));
+            gold = Math.Max(0, (long)army.Economy.Gold - (reserve ? army.Ai.AiPlan.ReserveGold : 0));
+        }
+
+        internal static void ReserveDevelopment(CrownBattleState s) => RefreshUpgradeReserve(s, s.CurrentPlayer);
+
+        static void RefreshUpgradeReserve(CrownBattleState s, int player)
+        {
+            var army = s.Armies[player];
+            var p = army.Ai.AiPlan;
+            p.ReserveFood = p.ReserveGold = p.SavedFood = p.SavedGold = 0;
+            var home = CrownTechnologyRules.Headquarters(s, player);
+            var role = army.Info.Control == CrownPlayerControl.RoleAi ? CrownSetupRules.Role(army.Info.RoleId) : null;
+            if (!p.HasGoal || role == null || home == null || home.Order == CrownOrderKind.Upgrade ||
+                p.GoalTier != home.Tier + 1 || p.GoalTier > Math.Min(3, role.MaxBaseTier))
+            {
+                p.HasGoal = false;
+                p.GoalTier = 0;
+                return;
+            }
+            var rules = DataApi.GetData<CrownRulesData>();
+            p.ReserveFood = rules.UpgradeFood[home.Tier - 1];
+            p.ReserveGold = rules.UpgradeGold[home.Tier - 1];
+        }
+
+        internal static void PaidDevelopment(CrownBattleState s, int player) => RefreshUpgradeReserve(s, player);
+
+        internal static void Paid(CrownBattleState s, CrownBuildingState b, ICrownUnitStats d)
+        {
+            b.AiMobilizationId = 0;
+            b.AiObjective = null;
+            b.AiObjectiveKind = ECrownStrategicTask.None;
+        }
+
+        internal static void AttachProduced(CrownBattleState s, CrownBuildingState b, CrownUnitState u)
+        {
+            var br = s.Armies[b.Owner].Ai.AiPlan.Points;
+            if (br == null || !br.Initialized)
+                return;
+            var order = br.Orders.Find(x => x.Building == b.Id);
+            var point = br.Points.Find(x => x.Id == order?.PointId);
+            if (point != null)
+                Assign(s, br, u, point);
+        }
+
+        static CrownCell Legal(CrownBattleState s, CrownCell goal)
+        {
+            var nav = CrownNavigationCache.For(s);
+            if (nav.TerrainCost(CrownMovement.Foot, goal) >= 0)
+                return goal;
+            var m = s.ActiveMap;
+            CrownCell best = default;
+            int distance = int.MaxValue;
+            for (int y = 0; y < m.Height; y++)
+                for (int x = 0; x < m.Width; x++)
+                {
+                    var c = new CrownCell(x, y);
+                    int d = c.Distance(goal);
+                    if (d < distance && nav.TerrainCost(CrownMovement.Foot, c) >= 0)
+                    {
+                        best = c;
+                        distance = d;
+                    }
+                }
+
             return best;
         }
-        private static CrownAction? RecruitDefense(TaskContextCrownAi c,CrownAiRoleData role,List<Point> points)
+
+        static List<CrownCell> Path(CrownBattleState s, CrownCell a, CrownCell z) => CrownBoardRules.PathAStarQuery(s, CrownNavigationQuery.Foot, new[] { a }, new[] { z });
+        static void BuildPoints(CrownBattleState s, CrownAiPointPlan br)
         {
-            var s=c.State;var a=s.Armies[s.CurrentPlayer];var p=a.Ai.AiPlan;
-            if(a.Economy.Food<=p.ReserveFood && a.Economy.Gold<=p.ReserveGold)return null;
-            Fact(c,"BaseTier",CrownTechnologyRules.Headquarters(s,s.CurrentPlayer)?.Tier??1);
-            Point point=null;ICrownUnitStats chosen=null;
-            RecruitResources(s,s.CurrentPlayer,out long availableFood,out long availableGold);
-            long committed=CrownEconomyRules.SupplyUsed(s,s.CurrentPlayer)+CrownFrontOperations.MissingPopulation(s,s.CurrentPlayer);
-            long capacity=CrownEconomyRules.SupplyCapacity(s,s.CurrentPlayer);
-            var remaining=SimplePool<List<Point>>.Alloc();remaining.Clear();
-            foreach(var pointCandidate in points)
-                if(pointCandidate.Defend && pointCandidate.Enemy>0 && CrownBoardRules.Building(s,pointCandidate.Building.Id).Owner==s.CurrentPlayer)remaining.Add(pointCandidate);
-            var ids=SimplePool<List<string>>.Alloc();ids.Clear();var scores=SimplePool<List<double>>.Alloc();scores.Clear();
-            var candidates=SimplePool<List<string>>.Alloc();candidates.Clear();
+            RecyclePoints(br);
+            int p = s.CurrentPlayer;
+            var m = s.ActiveMap;
+            var nav = CrownNavigationCache.For(s);
+            var own = SimplePool<List<CrownCell>>.Alloc();
+            own.Clear();
+            var hostile = SimplePool<List<CrownCell>>.Alloc();
+            hostile.Clear();
+            var known = SimplePool<List<int>>.Alloc();
+            known.Clear();
+            var candidates = SimplePool<List<CrownCell>>.Alloc();
+            candidates.Clear();
+            var frontCells = SimplePool<HashSet<CrownCell>>.Alloc();
+            frontCells.Clear();
             try
             {
-                while(remaining.Count>0)
+                for (int i = 0; i < m.Buildings.Count; i++)
                 {
-                    point=SelectPoint(c,role,remaining);if(point==null)break;remaining.Remove(point);PointFacts(c,point);ids.Clear();scores.Clear();candidates.Clear();
-                    for(int i=0;i<role.AllowedUnits.Length;i++)
+                    int owner = s.Intel[p].BuildingOwners[i];
+                    known.Add(owner);
+                    if (owner == p)
                     {
-                        var d=CrownAttributeRules.ForPlayer(s,s.CurrentPlayer,role.AllowedUnits[i]);
-                        if(committed+(long)d.Supply*d.ProductionCount>capacity || availableFood<d.Food || availableGold<d.Gold || Producer(c,point,d)==null)continue;
-                        ids.Add(d.Id);candidates.Add(point.Building.Id+"/"+d.Id);
-                        scores.Add(CrownAiRecruitment.ScoreCandidate(c,role.Roster[i],d,availableGold,"recruit",candidates[candidates.Count-1]));
+                        own.Add(m.Buildings[i].Anchor);
+                        own.AddRange(m.Buildings[i].Members);
                     }
-                    int pick=CrownAiScoring.Choose(c,scores,candidates,"recruit",role.RecruitTemperature,ref p.Random,minimum:double.MinValue,retention:1);
-                    if(pick<0)continue;
-                    chosen=CrownAttributeRules.ForPlayer(s,s.CurrentPlayer,ids[pick]);p.PendingUnit=chosen.Id;p.PendingObjective=point.Building.Id;
-                    p.PendingKind=ECrownStrategicTask.Defend;p.PendingSquadId=0;p.PendingFormationPosition=null;p.PendingTurn=a.Info.OwnTurn;break;
-                }
-            }
-            finally{remaining.Clear();remaining.CollectToPool();ids.Clear();ids.CollectToPool();scores.Clear();scores.CollectToPool();candidates.Clear();candidates.CollectToPool();}
-            if(chosen==null || a.Economy.Food-p.ReserveFood<chosen.Food || a.Economy.Gold-p.ReserveGold<chosen.Gold)return null;
-            var producer=Producer(c,point,chosen);if(producer==null)return null;
-            var action=Action(s,CrownActionKind.Recruit);action.Building=producer.Id;action.RecruitId=chosen.Id;return action;
-        }
-        internal static void Paid(CrownBattleState s,CrownBuildingState building,ICrownUnitStats d)
-        {
-            var a=s.Armies[building.Owner];var p=a.Ai.AiPlan;
-            building.AiMobilizationId=p.PendingUnit==d.Id?p.PendingSquadId:0;
-            CrownFrontOperations.PaidFormation(s,building,d);p.PendingSquadId=0;
-            building.AiObjective=a.Info.Control==CrownPlayerControl.RoleAi && p.PendingUnit==d.Id?p.PendingObjective:null;
-            building.AiObjectiveKind=building.AiObjective==null?ECrownStrategicTask.None:p.PendingKind;
-            if(building.AiObjective!=null){p.PendingUnit=p.PendingObjective=null;p.PendingTurn=-1;}
-        }
-        internal static void AttachProduced(CrownBattleState s,CrownBuildingState building,CrownUnitState u)
-        {
-            if(CrownFrontOperations.AttachProduced(s,building,u))return;
-            if(building.AiMobilizationId>0 || building.AiObjective==null)return;
-            var target=CrownBoardRules.Map(s).Buildings.Find(b=>b.Id==building.AiObjective);if(target!=null)Assign(s,u,target,building.AiObjectiveKind);
-        }
-        private static void PrepareAssemblyMembers(TaskContextCrownAi c,List<Point> points)
-        {
-            var s=c.State;var role=CrownSetupRules.Role(s.Armies[s.CurrentPlayer].Info.RoleId);var policy=role.FrontPolicy;
-            c.StrategyRole=role;c.StrategyHome=CrownBoardRules.Map(s).Buildings.Find(b=>b.Headquarters && CrownBoardRules.Building(s,b.Id).Owner==s.CurrentPlayer);
-            c.AssemblyProtectedUnits.Clear();c.EmergencyUnitIds.Clear();
-            c.GuardUnitIds.Clear();
-            // Count committed local forces first, then borrow only the missing response.
-            // An unrelated threat must not reserve the entire army or interrupt paid formations.
-            points.Sort((a,b)=>b.Building.Headquarters.CompareTo(a.Building.Headquarters));
-            foreach(var point in points)
-            {
-                if(!point.FriendlyOwned || point.Enemy<=0)continue;
-                double covered=0;
-                foreach(var unit in c.Friendly)
-                    if(unit.Hp>0 && Gap(CrownBoardRules.Footprint(unit),point.Building)<=5 &&
-                        (CrownAiSquads.Find(s,unit)!=null || c.AssemblyProtectedUnits.Contains(unit.Id)))covered+=Power(s,unit);
-                var field=Field(s,point.Building);
-                while(covered<point.Enemy*role.DefenseVictoryRatio)
-                {
-                    CrownUnitState best=null;int minimum=int.MaxValue;var map=CrownBoardRules.Map(s);
-                    foreach(var unit in c.Friendly)
+                    else if (owner >= 0 && CrownTeamRules.IsEnemy(s, p, owner))
                     {
-                        if(unit.Hp<=0 || CrownAiSquads.Find(s,unit)!=null || c.AssemblyProtectedUnits.Contains(unit.Id))continue;
-                        int distance=field[unit.Cell.Y*map.Width+unit.Cell.X];
-                        if(distance>policy.DefenseResponseG*c.GetBlackBoardDoubleValue("Front.Fact.InfantryPlainG"))continue;
-                        if(distance<minimum || distance==minimum && (best==null || unit.Id<best.Id)){minimum=distance;best=unit;}
+                        hostile.Add(m.Buildings[i].Anchor);
+                        hostile.AddRange(m.Buildings[i].Members);
                     }
-                    if(best==null)break;
-                    c.AssemblyProtectedUnits.Add(best.Id);c.EmergencyUnitIds.Add(best.Id);covered+=Power(s,best);
-                    if(best.Strategy.Kind!=ECrownStrategicTask.Defend || best.Strategy.TargetBuilding!=point.Building.Id)Assign(s,best,point.Building,ECrownStrategicTask.Defend);
                 }
+
+                if (hostile.Count == 0)
+                    for (int i = 0; i < m.Buildings.Count; i++)
+                        if (known[i] == -1)
+                            hostile.Add(m.Buildings[i].Anchor);
+                var friendField = nav.FootDistances(own);
+                var enemyField = nav.FootDistances(hostile);
+                for (int y = 0; y < m.Height; y++)
+                    for (int x = 0; x < m.Width; x++)
+                    {
+                        var c = new CrownCell(x, y);
+                        int ix = Index(s, c);
+                        if (nav.TerrainCost(CrownMovement.Foot, c) < 0)
+                            continue;
+                        bool edge = false, front = false;
+                        {
+                            if (friendField[ix] == int.MaxValue || enemyField[ix] == int.MaxValue || friendField[ix] > enemyField[ix])
+                                continue;
+                            for (int n = 0; n < 4; n++)
+                            {
+                                var a = CrownBoardRules.Neighbor(c, n);
+                                if (!m.InBounds(a) || nav.TerrainCost(CrownMovement.Foot, a) < 0)
+                                    continue;
+                                int j = Index(s, a);
+                                if (friendField[j] > enemyField[j])
+                                {
+                                    edge = front = true;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (edge)
+                        {
+                            candidates.Add(c);
+                            if (front)
+                                frontCells.Add(c);
+                        }
+                    }
+
+                candidates.Sort((a, b) => a.Y != b.Y ? a.Y.CompareTo(b.Y) : a.X.CompareTo(b.X));
+                var points = br.Points;
+                foreach (var cell in candidates)
+                {
+                    if (points.Any(x => x.Cell.Distance(cell) < 3))
+                        continue;
+                    bool front = frontCells.Contains(cell) || frontCells.Any(x => x.Distance(cell) <= 1);
+                    points.Add(NewPoint(br, "B:" + cell.X + ":" + cell.Y, cell, front));
+                }
+
+                if (!points.Any(x => x.Front))
+                    br.NoFrontTurns++;
+                var astate = s.Armies[p];
+                var forecast = CrownEconomyRules.PreviewNextTurn(s, p);
+                double fill = (double)CrownEconomyRules.SupplyUsed(s, p) / Math.Max(1, CrownEconomyRules.SupplyCapacity(s, p));
+                bool enough = fill > .60 && forecast.IncomeFood > forecast.RepairFood && forecast.IncomeGold >= forecast.RepairGold+forecast.UpkeepGold && astate.Economy.Food >= 60;
+                bool dangerous = s.Units.Any(u => Enemy(s, p, u) && m.Buildings.Any(b => b.Headquarters && Owner(s, p, b.Id) == p && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), b) <= 5));
+                br.Attack = enough && !dangerous || br.Attack && !dangerous && fill > .42 && astate.Info.OwnTurn - br.AttackSince < 8;
+                if (br.Attack)
+                {
+                    if (br.AttackSince < 0)
+                        br.AttackSince = astate.Info.OwnTurn;
+                    br.AttackTurns++;
+                    Stretch(s, br);
+                }
+                else
+                {
+                    br.AttackSince = -1;
+                    br.Objective = null;
+                }
+
+                double referencePower = 160;
+                {
+                    var basic = CrownSetupRules.Role(astate.Info.RoleId).AllowedUnits.Select(id => CrownAttributeRules.ForPlayer(s, p, id)).Where(d => d != null && d.Tier == 1 && !d.Healer).ToList();
+                    if (basic.Count > 0)
+                        referencePower = basic.Average(d => CrownCombatPowerRules.Evaluate(d, d.Hp, d.Shield, d.Armor));
+                }
+
+                if (Settings(s).MultiRoute && br.Attack)
+                    AddRoutePoints(s, br);
+                foreach (var site in m.Buildings)
+                    if (NearbyNeutral(s, site) || Owner(s, p, site.Id) == -1 && br.Members.Any(member => member.Neutral == site.Id))
+                        EnsureNeutralPoint(s, br, site);
+                foreach (var pt in br.Points)
+                {
+                    pt.Field = CrownAiPlanner.InfantryGField(s, pt.Cell);
+                    pt.EnemyDistance = enemyField[Index(s, pt.Cell)];
+                    pt.Friendly = pt.Enemy = pt.Committed = 0;
+                    foreach (var u in s.Units)
+                    {
+                        if (u.Hp <= 0)
+                            continue;
+                        int d = CrownBoardRules.Footprint(u).DistanceTo(pt.Cell);
+                        double weight = LocalWeight(d, Settings(s));
+                        if (weight <= 0)
+                            continue;
+                        if (CrownTeamRules.SameTeam(s, p, u.Owner) && (u.Owner == p || CrownBoardRules.UnitVisible(s, p, u)))
+                            pt.Friendly += Power(s, u) * weight;
+                        else if (Enemy(s, p, u))
+                            pt.Enemy += Power(s, u) * weight;
+                    }
+
+                    double ratio = pt.Enemy > 0 ? pt.Friendly / pt.Enemy : 99;
+                    double stance = pt.Enemy <= 0 ? 0 : ratio <= 1 ? 8 + 10 * ratio : 18 / (1 + 1.25 * (ratio - 1));
+                    int boundary = Math.Min(Math.Min(pt.Cell.X, m.Width - 1 - pt.Cell.X), Math.Min(pt.Cell.Y, m.Height - 1 - pt.Cell.Y));
+                    pt.Desired = Math.Max(80, pt.Enemy * 1.25);
+                    if (pt.Target != null)
+                    {
+                        pt.Desired = Math.Max(referencePower * 3, pt.Enemy * 1.35);
+                    }
+
+                    {
+                        pt.Score = Settings(s).PointBase + stance + (pt.Target != null ? Settings(s).TargetBonus : 0) - (boundary < 2 ? Settings(s).BoundaryPenalty : 0) - (pt.Front ? 0 : 1000);
+                        if (pt.Route != null)
+                        {
+                            pt.Desired = Math.Max(referencePower * 2, pt.Enemy * 1.25);
+                            double reserved = CommittedPower(s, br, pt);
+                            pt.Score += Settings(s).RouteNeedBonus * Math.Clamp(1 - reserved / Math.Max(1, pt.Desired), 0, 1);
+                        }
+                    }
+
+                    if (pt.Id.StartsWith("N:", StringComparison.Ordinal))
+                        RefreshNeutralPoint(s, pt);
+                }
+
+                foreach (var a in br.Points)
+                    foreach (var b in br.Points)
+                    {
+                        if (a == b || a.Cell.Distance(b.Cell) > 6)
+                            continue;
+                        if (a.Field[Index(s, b.Cell)] <= 6)
+                            a.Neighbors.Add(b.Id);
+                    }
             }
-            foreach(var unit in c.Friendly)
+            finally
             {
-                if(unit.Hp<=0 || CrownAiSquads.Find(s,unit)!=null || c.EmergencyUnitIds.Contains(unit.Id))continue;
-                if(unit.Strategy.Kind==ECrownStrategicTask.Defend || unit.Strategy.Kind==ECrownStrategicTask.Guard || unit.Strategy.Kind==ECrownStrategicTask.Reinforce)unit.Strategy.Clear();
+                own.Clear();
+                own.CollectToPool();
+                hostile.Clear();
+                hostile.CollectToPool();
+                known.Clear();
+                known.CollectToPool();
+                candidates.Clear();
+                candidates.CollectToPool();
+                frontCells.Clear();
+                frontCells.CollectToPool();
             }
         }
-        private static void AssignReserve(TaskContextCrownAi c,CrownAiRoleData role,List<Point> points)
+
+        static void Stretch(CrownBattleState s, CrownAiPointPlan br)
         {
-            var s=c.State;
-            CrownUnitState scout=null;CrownBuildingDefinition destination=null;int bestTurns=int.MaxValue,bestCost=int.MaxValue;
-            foreach(var u in c.Friendly)
+            int p = s.CurrentPlayer;
+            var m = s.ActiveMap;
+            var nav = CrownNavigationCache.For(s);
+            var candidates = SimplePool<List<CrownBuildingDefinition>>.Alloc();
+            candidates.Clear();
+            var scores = SimplePool<List<double>>.Alloc();
+            scores.Clear();
+            var affected = SimplePool<List<CrownAiStrategicPoint>>.Alloc();
+            affected.Clear();
+            try
             {
-                if(u.Hp<=0 || CrownAiSquads.Find(s,u)!=null || c.AssemblyProtectedUnits.Contains(u.Id))continue;
-                foreach(var front in s.Armies[s.CurrentPlayer].Ai.AiCampaign.ObservedFronts)
+                foreach (var site in m.Buildings)
                 {
-                    // Probe unknown ownership and stale neutral memories. Known hostile objectives
-                    // already have an attack-planning entry and do not consume the boundary scout.
-                    if(!front.Unknown && !front.Neutral)continue;
-                    var target=CrownFrontOperations.Building(s,front.Target);
-                    bool visible=CrownBoardRules.CellVisible(s,s.CurrentPlayer,target.Anchor);
-                    foreach(var cell in target.Members)visible&=CrownBoardRules.CellVisible(s,s.CurrentPlayer,cell);
-                    if(visible)continue;
-                    int index=CrownBoardRules.Map(s).Buildings.IndexOf(target);
-                    var data=CrownBoardRules.UnitData(u);
-                    int distance=CrownNavigationCache.For(s).BuildingField(index)[u.Cell.Y*CrownBoardRules.Map(s).Width+u.Cell.X];if(distance==int.MaxValue)continue;
-                    int turns=(int)(((long)distance+Math.Max(1,data.Move)-1)/Math.Max(1,data.Move))+(u.Acted || u.Moved?1:0);
-                    if(scout==null || turns<bestTurns || turns==bestTurns && (distance<bestCost || distance==bestCost &&
-                        (u.Id<scout.Id || u.Id==scout.Id && string.CompareOrdinal(target.Id,destination.Id)<0)))
-                    {scout=u;destination=target;bestTurns=turns;bestCost=distance;}
+                    int owner = Owner(s, p, site.Id);
+                    if (owner < 0 || !CrownTeamRules.IsEnemy(s, p, owner))
+                        continue;
+                    double distance = double.MaxValue;
+                    foreach (var pt in br.Points.Where(x => x.Front))
+                        distance = Math.Min(distance, nav.BuildingField(m.Buildings.IndexOf(site))[Index(s, pt.Cell)]);
+                    if (distance >= int.MaxValue)
+                        continue;
+                    var income = CrownEconomyRules.KnownBuildingIncome(s, p, site);
+                    double score = (site.Headquarters ? 100 : 30) + income.Food * .3 + income.Gold * .6 + income.Tribute*.6 - distance * .7;
+                    if (br.Objective == site.Id)
+                        score += 50;
+                    candidates.Add(site);
+                    scores.Add(score);
                 }
+
+                int selected = Pick(br, scores, Settings(s).Temperature);
+                if (selected < 0)
+                    return;
+                var target = candidates[selected];
+                br.Objective = target.Id;
+                var field = nav.BuildingField(m.Buildings.IndexOf(target));
+                var root = br.Points.Where(x => x.Front).OrderBy(x => field[Index(s, x.Cell)]).FirstOrDefault();
+                if (root == null)
+                    return;
+                var before = root.Cell;
+                root.Target = target.Id;
+                root.Cell = Legal(s, target.Anchor);
+                root.Id = "A:" + target.Id;
+                root.Front = true;
+                foreach (var point in br.Points)
+                    if (point != root && point.Cell.Distance(before) <= 6)
+                        affected.Add(point);
+                foreach (var neighbor in affected)
+                {
+                    var old = neighbor.Cell;
+                    var route = Path(s, old, root.Cell);
+                    if (route != null && route.Count > 1)
+                        neighbor.Cell = route[Math.Min(route.Count - 1, (route.Count - 1) / 2)];
+                    neighbor.Temporary = true;
+                    neighbor.Front = true;
+                    neighbor.Id = "S:" + old.X + ":" + old.Y;
+                    AddSide(s, br, neighbor.Cell, root.Cell, target.Id);
+                    AddSide(s, br, old, neighbor.Cell, null);
+                }
+
+                if (affected.Count == 0)
+                    AddSide(s, br, before, root.Cell, target.Id);
             }
-            foreach(var u in c.Friendly)
+            finally
             {
-                if(u.Hp<=0 || CrownAiSquads.Find(s,u)!=null || c.AssemblyProtectedUnits.Contains(u.Id))continue;
-                if(u==scout)
-                {
-                    if(u.Strategy.Kind!=ECrownStrategicTask.Scout || u.Strategy.TargetBuilding!=destination.Id || u.Strategy.Waypoints.Count>0)
-                        Assign(s,u,destination,ECrownStrategicTask.Scout);
-                }
-                else if(u.Strategy.OperationId!=0 || u.Strategy.Kind==ECrownStrategicTask.Defend || u.Strategy.Kind==ECrownStrategicTask.Scout ||
-                    u.Strategy.Kind==ECrownStrategicTask.Guard || u.Strategy.Kind==ECrownStrategicTask.Reinforce)u.Strategy.Clear();
+                candidates.Clear();
+                candidates.CollectToPool();
+                scores.Clear();
+                scores.CollectToPool();
+                affected.Clear();
+                affected.CollectToPool();
             }
         }
-        internal static bool AbsoluteAdvantage(double friendly,double enemy,double ratio)=>enemy<=0 || friendly>=enemy*ratio;
-        private static void Assign(CrownBattleState s,CrownUnitState u,CrownBuildingDefinition target,ECrownStrategicTask kind)
+
+        static void AddSide(CrownBattleState s, CrownAiPointPlan br, CrownCell from, CrownCell to, string target)
         {
-            var t=u.Strategy;t.Clear();t.Owner=u.Owner;t.TargetBuilding=target.Id;t.Destination=target.Anchor;
-            t.Kind=kind;
-            t.Stance=ECrownBattleStance.Hurry;t.Priority=t.Kind==ECrownStrategicTask.Guard?50:60;t.Radius=0;
-            t.AssignedTurn=t.LastProgressTurn=s.Armies[u.Owner].Info.OwnTurn;
-            if(kind==ECrownStrategicTask.Scout)return;
-            var field=Field(s,target);var map=CrownBoardRules.Map(s);var cell=u.Cell;
-            for(int step=0;step<map.Width*map.Height;step++)
+            var cells = Path(s, from, to);
+            if (cells == null)
+                return;
+            for (int i = 3; i < cells.Count - 1; i += 3)
             {
-                int current=field[cell.Y*map.Width+cell.X];if(current==0 || current==int.MaxValue)break;
-                CrownCell next=cell;int best=current;
-                for(int i=0;i<4;i++){var n=CrownBoardRules.Neighbor(cell,i);if(map.InBounds(n) && field[n.Y*map.Width+n.X]<best){best=field[n.Y*map.Width+n.X];next=n;}}
-                if(next.Equals(cell))break;cell=next;
-                if((step+1)%Math.Max(1,CrownBoardRules.UnitData(u).Move)==0 || best==0)t.Waypoints.Add(cell);
+                var c = cells[i];
+                if (br.Points.Any(x => x.Cell.Distance(c) < 2))
+                    continue;
+                br.Points.Add(NewPoint(br, "T:" + c.X + ":" + c.Y, c, true, true));
+            }
+        }
+
+        static void BuildIslandRoutes(CrownBattleState s, CrownAiPointPlan br)
+        {
+            var m = s.ActiveMap;
+            var nav = CrownNavigationCache.For(s);
+            int size = m.Width * m.Height;
+            br.IslandByCell = Enumerable.Repeat(-1, size).ToArray();
+            br.IslandRoutes = new List<CrownAiIslandRoute>();
+            var bridge = new bool[size];
+            foreach (var terrain in m.Terrain)
+                if ((int)terrain.Terrain == 7)
+                    bridge[Index(s, terrain.Cell)] = true;
+            var queue = new Queue<int>();
+            int island = 0;
+            for (int first = 0; first < size; first++)
+            {
+                var origin = new CrownCell(first % m.Width, first / m.Width);
+                if (bridge[first] || br.IslandByCell[first] >= 0 || nav.TerrainCost(CrownMovement.Foot, origin) < 0)
+                    continue;
+                br.IslandByCell[first] = island;
+                queue.Enqueue(first);
+                while (queue.Count > 0)
+                {
+                    int ix = queue.Dequeue();
+                    var c = new CrownCell(ix % m.Width, ix / m.Width);
+                    for (int n = 0; n < 4; n++)
+                    {
+                        var next = CrownBoardRules.Neighbor(c, n);
+                        if (!m.InBounds(next))
+                            continue;
+                        int j = Index(s, next);
+                        if (!bridge[j] && br.IslandByCell[j] < 0 && nav.TerrainCost(CrownMovement.Foot, next) >= 0)
+                        {
+                            br.IslandByCell[j] = island;
+                            queue.Enqueue(j);
+                        }
+                    }
+                }
+
+                island++;
+            }
+
+            var visited = new bool[size];
+            for (int first = 0; first < size; first++)
+            {
+                if (!bridge[first] || visited[first])
+                    continue;
+                visited[first] = true;
+                queue.Enqueue(first);
+                var route = new CrownAiIslandRoute();
+                var shores = new Dictionary<int, CrownCell>();
+                while (queue.Count > 0)
+                {
+                    int ix = queue.Dequeue();
+                    var c = new CrownCell(ix % m.Width, ix / m.Width);
+                    route.Cells.Add(c);
+                    for (int n = 0; n < 4; n++)
+                    {
+                        var next = CrownBoardRules.Neighbor(c, n);
+                        if (!m.InBounds(next))
+                            continue;
+                        int j = Index(s, next);
+                        if (bridge[j] && !visited[j])
+                        {
+                            visited[j] = true;
+                            queue.Enqueue(j);
+                        }
+                        else if (!bridge[j] && br.IslandByCell[j] >= 0 && !shores.ContainsKey(br.IslandByCell[j]))
+                            shores[br.IslandByCell[j]] = next;
+                    }
+                }
+
+                if (shores.Count != 2)
+                    continue;
+                var ids = shores.Keys.OrderBy(x => x).ToArray();
+                route.A = ids[0];
+                route.B = ids[1];
+                route.Id = "bridge-" + route.A + "-" + route.B;
+                route.ShoreA = shores[route.A];
+                route.ShoreB = shores[route.B];
+                double x = route.Cells.Average(c => c.X), y = route.Cells.Average(c => c.Y);
+                route.Center = route.Cells.OrderBy(c => Math.Abs(c.X - x) + Math.Abs(c.Y - y)).ThenBy(c => c.Y).ThenBy(c => c.X).First();
+                br.IslandRoutes.Add(route);
+            }
+        }
+
+        static void AddRoutePoints(CrownBattleState s, CrownAiPointPlan br)
+        {
+            if (br.IslandRoutes == null || br.IslandRoutes.Count == 0)
+                return;
+            int p = s.CurrentPlayer;
+            var m = s.ActiveMap;
+            var own = SimplePool<HashSet<int>>.Alloc();
+            own.Clear();
+            var hostile = SimplePool<HashSet<int>>.Alloc();
+            hostile.Clear();
+            var candidates = SimplePool<List<CrownBuildingDefinition>>.Alloc();
+            candidates.Clear();
+            try
+            {
+                for (int i = 0; i < m.Buildings.Count; i++)
+                {
+                    int region = br.IslandByCell[Index(s, m.Buildings[i].Anchor)], owner = s.Intel[p].BuildingOwners[i];
+                    if (region < 0)
+                        continue;
+                    if (owner == p)
+                        own.Add(region);
+                    else if (owner >= 0 && CrownTeamRules.IsEnemy(s, p, owner))
+                        hostile.Add(region);
+                }
+
+                foreach (var route in br.IslandRoutes)
+                    foreach (bool reverse in new[]
+                    {
+                        false,
+                        true
+                    }
+
+                    )
+                    {
+                        int from = reverse ? route.B : route.A, to = reverse ? route.A : route.B;
+                        if (!own.Contains(from) || own.Contains(to) && !hostile.Contains(to))
+                            continue;
+                        var shore = reverse ? route.ShoreB : route.ShoreA;
+                        candidates.Clear();
+                        foreach (var site in m.Buildings)
+                        {
+                            int owner = Owner(s, p, site.Id);
+                            if (br.IslandByCell[Index(s, site.Anchor)] == to && owner != p && (owner == -1 || owner >= 0 && CrownTeamRules.IsEnemy(s, p, owner)))
+                                candidates.Add(site);
+                        }
+
+                        var target = candidates.OrderBy(site =>
+                        {
+                            int ix = m.Buildings.IndexOf(site), g = CrownNavigationCache.For(s).BuildingField(ix)[Index(s, shore)];
+                            int owner = s.Intel[p].BuildingOwners[ix];
+                            return g + (owner >= 0 ? -4 : 0);
+                        }).FirstOrDefault();
+                        if (target == null)
+                            continue;
+                        var pt = NewPoint(br, "L:" + route.Id + ":" + to, Legal(s, target.Anchor), true, true, target.Id, route.Id);
+                        br.Points.Add(pt);
+                        int start = br.Points.Count;
+                        AddSide(s, br, shore, pt.Cell, null);
+                        for (int j = start; j < br.Points.Count; j++)
+                            br.Points[j].Route = route.Id;
+                    }
+            }
+            finally
+            {
+                own.Clear();
+                own.CollectToPool();
+                hostile.Clear();
+                hostile.CollectToPool();
+                candidates.Clear();
+                candidates.CollectToPool();
+            }
+        }
+
+        static string ChooseUnit(CrownBattleState s, CrownAiPointPlan br, CrownBuildingState site, CrownAiStrategicPoint pt)
+        {
+            var role = CrownSetupRules.Role(s.Armies[s.CurrentPlayer].Info.RoleId);
+            var ids = SimplePool<List<string>>.Alloc();
+            ids.Clear();
+            var scores = SimplePool<List<double>>.Alloc();
+            scores.Clear();
+            var threats = SimplePool<List<CrownUnitState>>.Alloc();
+            threats.Clear();
+            var goals = SimplePool<List<CrownCell>>.Alloc();
+            goals.Clear();
+            goals.Add(pt.Cell);
+            try
+            {
+                double threatWeight = 0;
+                int ranged = 0, living = 0;
+                foreach (var u in s.Units)
+                {
+                    if (u.Owner == s.CurrentPlayer)
+                    {
+                        living++;
+                        if (CrownBoardRules.UnitData(u).MaxRange > 1)
+                            ranged++;
+                    }
+
+                    if (Enemy(s, s.CurrentPlayer, u))
+                    {
+                        double w = LocalWeight(CrownBoardRules.Footprint(u).DistanceTo(pt.Cell), Settings(s));
+                        if (w > 0)
+                        {
+                            threats.Add(u);
+                            threatWeight += w;
+                        }
+                    }
+                }
+
+                var anchor = s.ActiveMap.Buildings.Find(b => b.Id == site.Id).Anchor;
+                var economy = s.Armies[s.CurrentPlayer].Economy;
+                var forecast = CrownEconomyRules.PreviewNextTurn(s, s.CurrentPlayer);
+                foreach (string id in role.AllowedUnits)
+                {
+                    var data = DataApi.GetData<CrownUnitCsvData>(id);
+                    if (data == null || CrownEconomyRules.RecruitProblems(s, site, data).Count != 0)
+                        continue;
+                    var d = CrownAttributeRules.ForPlayer(s, s.CurrentPlayer, id);
+                    int travel = CrownNavigationCache.For(s).Distances(d, goals, false)[Index(s, anchor)];
+                    if (travel == int.MaxValue)
+                        continue;
+                    double power = CrownCombatPowerRules.Evaluate(d, d.Hp, d.Shield, d.Armor), reload = d.Reload ? 1.5 : 1;
+                    double score = power / Math.Max(1, d.Supply) * (threats.Count > 0 ? .35 : 1) + d.Move * 1.5 - travel / (double)Math.Max(1, d.Move) * 2;
+                    score -= 40d * d.Food / Math.Max(100, economy.Food + 2 * Math.Max(0, forecast.IncomeFood - forecast.RepairFood) + 100);
+                    score -= 40d * d.Gold / Math.Max(60, economy.Gold + 2 * Math.Max(0, forecast.IncomeGold - forecast.RepairGold-forecast.UpkeepGold) + 60);
+                    var recruitDefinition=DataApi.GetData<CrownUnitCsvData>(d.Id);
+                    score -= 40d * CrownEconomyRules.RecruitTributeCost(s,site,id) / Math.Max(60,economy.Tribute+2*Math.Max(0,forecast.IncomeTribute)+60);
+                    score -= 40d * recruitDefinition.GoldUpkeep / Math.Max(25,economy.Gold+2*Math.Max(0,forecast.IncomeGold-forecast.UpkeepGold-forecast.RepairGold)+25);
+                    if (threats.Count > 0)
+                    {
+                        double output = 0, incoming = 0;
+                        foreach (var enemy in threats)
+                        {
+                            double w = LocalWeight(CrownBoardRules.Footprint(enemy).DistanceTo(pt.Cell), Settings(s));
+                            output += CrownCombatRules.Damage(s, d, enemy) * Math.Max(1, d.Strikes) / reload * w;
+                            var e = CrownBoardRules.UnitData(enemy);
+                            incoming += CrownCombatRules.BaseDamage(e, d) * Math.Max(1, e.Strikes) / (e.Reload ? 1.5 : 1) * w;
+                        }
+
+                        output /= threatWeight;
+                        incoming /= threatWeight;
+                        score += output / Math.Max(1, d.Supply) * 14 + Math.Min(5, d.Hp / Math.Max(1, incoming)) * 6;
+                    }
+
+                    double share = (ranged + (d.MaxRange > 1 ? 1 : 0)) / (double)Math.Max(1, living + 1);
+                    if (d.MaxRange > 1)
+                        score -= Math.Max(0, share - .4) * 80;
+                    if (d.Healer)
+                    {
+                        int wounded = 0;
+                        foreach (var u in s.Units)
+                            if (u.Owner == s.CurrentPlayer && u.Hp < CrownBoardRules.UnitData(u).Hp && CrownBoardRules.Footprint(u).DistanceTo(pt.Cell) <= Settings(s).LocalRadius)
+                                wounded++;
+                        score += wounded * 12 - 20;
+                    }
+
+                    ids.Add(id);
+                    scores.Add(score);
+                }
+
+                int pick = Pick(br, scores, Settings(s).RecruitTemperature);
+                return pick < 0 ? null : ids[pick];
+            }
+            finally
+            {
+                ids.Clear();
+                ids.CollectToPool();
+                scores.Clear();
+                scores.CollectToPool();
+                threats.Clear();
+                threats.CollectToPool();
+                goals.Clear();
+                goals.CollectToPool();
             }
         }
     }
-    [TaskComment("Plan development and reserves; choose a strategic point and recruit; otherwise issue one unit action.")]
+
+    [TaskComment("Plan independent strategic points and island routes, spend on development/recruitment, then issue one unit action.")]
     public sealed class TaskOnceCrownAiPlan : TaskOnceBase
     {
-        public enum EField { }
-        protected override void RegisterFields() { }
-        protected override EOnceState OnExecute(){CrownAiFiveLayers.Plan((TaskContextCrownAi)TaskContext);return EOnceState.Succeeded;}
+        public enum EField
+        {
+        }
+
+        protected override void RegisterFields()
+        {
+        }
+
+        protected override EOnceState OnExecute()
+        {
+            CrownAiFiveLayers.Plan((TaskContextCrownAi)TaskContext);
+            return EOnceState.Succeeded;
+        }
     }
 }

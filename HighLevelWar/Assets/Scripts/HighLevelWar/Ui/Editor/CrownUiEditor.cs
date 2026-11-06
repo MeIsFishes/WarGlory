@@ -163,7 +163,6 @@ namespace HighLevelWar
                 importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;importer.alphaIsTransparency=true;
                 importer.mipmapEnabled=false;importer.maxTextureSize=1024;importer.spritePixelsPerUnit=100;
                 if(path.EndsWith("Crown_UI_Panel.png") || path.EndsWith("Crown_UI_Parchment.png"))importer.spriteBorder=new Vector4(170,170,170,170);
-                ConfigureWaitIconSampling(importer);
                 ConfigureLockIconSampling(importer);
                 ConfigurePrimaryButtonSampling(importer);
                 ConfigureSideTabSampling(importer);
@@ -262,15 +261,6 @@ namespace HighLevelWar
             importer.spritePixelsPerUnit=100;importer.spriteBorder=new Vector4(310,310,310,310);
             importer.maxTextureSize=1024;importer.mipmapEnabled=true;importer.mipmapFilter=TextureImporterMipFilter.KaiserFilter;
             importer.filterMode=FilterMode.Trilinear;importer.wrapMode=TextureWrapMode.Clamp;importer.npotScale=TextureImporterNPOTScale.None;
-        }
-        public static void ConfigureWaitIconSampling(TextureImporter importer)
-        {
-            if(!importer.assetPath.EndsWith("/Crown_Icon_Wait.png",StringComparison.Ordinal))return;
-            importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;
-            importer.alphaIsTransparency=true;importer.textureCompression=TextureImporterCompression.Uncompressed;
-            importer.maxTextureSize=256;importer.mipmapEnabled=true;
-            importer.mipmapFilter=TextureImporterMipFilter.KaiserFilter;importer.filterMode=FilterMode.Trilinear;
-            importer.wrapMode=TextureWrapMode.Clamp;importer.npotScale=TextureImporterNPOTScale.None;
         }
         public static void ConfigureLockIconSampling(TextureImporter importer)
         {

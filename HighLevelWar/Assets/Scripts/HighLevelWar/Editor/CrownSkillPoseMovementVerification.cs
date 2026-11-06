@@ -19,7 +19,7 @@ namespace HighLevelWar.Editor
             CrownSummonRules.ValidateCatalog();CrownHeroRules.ValidateCatalog();CrownUnitModelRules.ValidateCatalog();
             Check(true,"catalogs and passive Describe validate without subscriptions");
             var bank=DataApi.GetData<CrownAnimationData>("Republic_Will_Caravan_Movement");
-            Check(bank.Frames.Length==2 && bank.Frames[0].SpriteKey!=bank.Frames[1].SpriteKey && bank.Frames.All(f=>f.Seconds==.6f),"caravan contains the fixed pair of complete wheel-phase poses");
+            Check(bank.Frames.Length==4 && bank.Frames.Select(f=>f.SpriteKey).Distinct().Count()==4 && Mathf.Abs(bank.Duration-1.2f)<.00001f,"caravan contains four distinct complete wheel-phase poses within the original cycle");
             for(int level=1;level<=5;level++)
             {
                 foreach(string action in new[]{"SecondWind","ActionSurge","FlyingHammer"})
@@ -103,16 +103,16 @@ namespace HighLevelWar.Editor
                     battle.UiBlockers=1;CrownBattleSystem.TickCommands(battle,.8f);battle.UiBlockers=0;
                     Check(moving.Time==before,"modal pause freezes the existing movement clock");
                     CrownMovementRules.Tick(battle,.62f);
-                    Check(CrownAnimationRules.MovementFrameAt(moving.Animation,moving.Time)==1 && moving.Distance>1,
+                    Check(CrownAnimationRules.MovementFrameAt(moving.Animation,moving.Time)==2 && moving.Distance>1,
                         "continuous movement crosses a cell and the .6 second frame boundary without resetting");
-                    Check(CrownAnimationRules.MovementFrameAt(otherMove.Animation,otherMove.Time)==1 && Mathf.Abs(moving.Time-otherMove.Time-.01f)<.00001f,
+                    Check(CrownAnimationRules.MovementFrameAt(otherMove.Animation,otherMove.Time)==2 && Mathf.Abs(moving.Time-otherMove.Time-.01f)<.00001f,
                         "parallel movements retain independent starting phases on the same sampler");
                     plain.Hp=0;CrownMovementRules.Tick(battle,0);
                     Check(battle.Movements.Count==1 && !CrownMovementPresentation.UsesMovementModel(plain) && otherMove.Animation==null && otherMove.AnimationResources==null,
                         "death cancels only its own movement and releases the old bank");
                     CrownMovementPresentation.End(owner,moving.PresentationOperation);
                     float phase=moving.Time;CrownMovementRules.Tick(battle,0);
-                    Check(moving.Time==phase && moving.Animation.VisualId=="Republic_Will_Level"+level && moving.SoundFrame==0,
+                    Check(moving.Time==phase && moving.Animation.VisualId=="Republic_Will_Level"+level && moving.SoundFrame==1,
                         "active model change releases old bank and preserves clock without replaying past cues");
                     CrownMovementRules.Tick(battle,10);
                     Check(battle.Movements.Count==0 && !CrownMovementPresentation.UsesMovementModel(owner),"real arrival restores body and releases movement");
@@ -128,7 +128,7 @@ namespace HighLevelWar.Editor
                     Check(CrownMovementPresentation.UsesMovementModel(visual) && !CrownMovementPresentation.UsesMovementModel(owner),"journal movement belongs to snapshot and leaves authority unchanged");
                     CrownPresentation.Tick(battle,.63f,1,false);
                     Check(battle.PresentationIndex==1 && Mathf.Abs(battle.CompletedMoveSeconds-.4f)<.00001f &&
-                        CrownAnimationRules.MovementFrameAt(bank,battle.CompletedMoveSeconds+battle.PresentationTime)==1,
+                        CrownAnimationRules.MovementFrameAt(bank,battle.CompletedMoveSeconds+battle.PresentationTime)==2,
                         "per-cell journal accumulates real seconds and retains the alternating phase");
                     float held=battle.PresentationTime;battle.UiBlockers=1;CrownPresentation.Tick(battle,.5f,1,false);battle.UiBlockers=0;
                     Check(battle.PresentationTime==held,"modal pause freezes per-cell presentation time");

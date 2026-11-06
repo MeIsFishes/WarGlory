@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using BbxCommon;
@@ -287,8 +288,9 @@ namespace HighLevelWar.Editor
                     controller.Pose(idleSprite,idle.Frames[0],false);float right=view.Unit.rectTransform.anchoredPosition.x;
                     bool rightMirror=view.Unit.rectTransform.localScale.x<0;
                     controller.Pose(idleSprite,idle.Frames[0],true);float left=view.Unit.rectTransform.anchoredPosition.x;
-                    Check(Mathf.Abs(right+left-2*(layout.MapOffset.x+layout.FacingCenterX*layout.MapSize/46))<.001f &&
-                        rightMirror==layout.MirrorForFacing(false) && (view.Unit.rectTransform.localScale.x<0)==layout.MirrorForFacing(true),"native facing and registration mirror together "+expected);
+                    Check(!layout.CanTurn && Mathf.Abs(right-left)<.001f && !rightMirror &&
+                        view.Unit.rectTransform.localScale.x>0 && !layout.MirrorForFacing(false) && !layout.MirrorForFacing(true),"tower preserves its initial direction and registration "+expected);
+                    Check(string.IsNullOrEmpty(CrownUnitModelRules.ForVisual(expected).MoveGroup),"tower has no movement animation route "+expected);
                     controller.UnitStatus(null,false);
                     foreach(string group in new[]{"Idle","TowerShot","Hit","Spawn","Departure"})
                     {
@@ -504,6 +506,8 @@ namespace HighLevelWar.Editor
                     if(frontSample!=null)frontObservation.After(s,frontSample,error);
                     if(balance!=null){CrownBalanceObservation.After(s,action,balance);(report.Balance??=new()).Add(balance);}
                     if(error!=null || s.Revision<=revision){report.Error=(error??"未推进Revision")+" "+JsonUtility.ToJson(action);break;}
+                    // Rule-only matches have no UI to complete the incoming turn banner.
+                    battle.AnnouncedTurnPlayer=s.CurrentPlayer;battle.AnnouncedOwnTurn=s.Armies[s.CurrentPlayer].Info.OwnTurn;
                     if(s.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,1,true);
                     if(action.Kind==CrownActionKind.EndTurn){report.Turns++;report.MaxTurnThinkMs=Math.Max(report.MaxTurnThinkMs,turnMs);turnMs=0;}
                     yield return true;
@@ -935,10 +939,17 @@ namespace HighLevelWar.Editor
                     foreach(var stage in route.Stages)
                     {
                         if(CrownSettlementConstructionRules.Problems(state,building,stage.Id).Count>0)continue;
+                        string bonusUnitId=null;
+                        if(CrownUnitBonusRules.RequiresConstructionSelection(state,building,stage.Id))
+                        {
+                            var roster=new List<CrownUnitCsvData>();CrownUnitBonusRules.FillRoster(state.Armies[state.CurrentPlayer].Info.Faction,roster);
+                            bonusUnitId=roster.FirstOrDefault(unit=>CrownUnitBonusRules.CandidateProblem(state,building,unit.Id,stage.Id)==null)?.Id;
+                            if(bonusUnitId==null)continue;
+                        }
                         Execute(battle,new CrownAction{Kind=CrownActionKind.Construction,Building=building.Id,
-                            ConstructionStageId=stage.Id},"configured construction accepted");
-                        Check(building.Order==CrownOrderKind.Construction && building.ConstructionStageId==stage.Id,
-                            "construction records the selected stage");
+                            ConstructionStageId=stage.Id,RecruitId=bonusUnitId},"configured construction accepted");
+                        Check(building.Order==CrownOrderKind.None && building.CompletedConstruction.Exists(x=>x.StageId==stage.Id),
+                            "construction completes the selected stage immediately");
                         return;
                     }
                 }
@@ -1224,6 +1235,55 @@ namespace HighLevelWar.Editor
             Scenario("Goblin_GoblinShaman",1,null);
             Scenario("Empire_Spearman",1,"Empire_Spearman_PrimaryAttack");
             return records.Count+" counterattack checks passed\n"+string.Join("\n",records);
+        }
+
+        public static string RunRobinHood(string output="AutoDoc/Temp/2026-11-05-RobinHood-Validation.txt")
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
+            var rows=new List<string>();
+            void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);rows.Add("PASS "+label);}
+            var unit=DataApi.GetData<CrownUnitCsvData>("Empire_RobinHood");
+            var hero=DataApi.GetData<CrownHeroCsvData>("ROBINHOOD");
+            Check(unit!=null && hero!=null && hero.UnitId==unit.Id && hero.Faction==CrownFaction.Empire,"hero identity links to Empire unit");
+            Check(unit.Hp==35 && unit.Shield==0 && unit.Armor==0,"authored base health and armor");
+            Check(CrownHeroRules.IsHero(unit) && unit.SupportsFaction(CrownFaction.Empire),"hero tag and recruitment faction");
+            var ranged=unit.AttackDefinition("Empire_RobinHood_PrimaryAttack");
+            var melee=unit.AttackDefinition("Empire_RobinHood_MeleeAttack");
+            Check(ranged.DamageMin==8 && ranged.DamageMax==18 && ranged.MinRange==2 && ranged.MaxRange==3 && ranged.Indirect,"longbow damage and range");
+            Check(melee.DamageMin==7 && melee.DamageMax==14 && melee.MinRange==1 && melee.MaxRange==1 && !melee.Indirect,"sword damage and adjacent range");
+            Check(unit.AttackIds.Length==2 && hero.UpgradeIds.Length==0 && unit.SkillIds.Length==0,"base hero has only the requested ordinary attacks");
+            CrownHeroRules.ValidateCatalog();CrownUnitModelRules.ValidateCatalog();
+            var art=DataApi.GetData<CrownPresentationData>();
+            var all=new List<CrownAnimationData>(DataApi.GetEnumerator<CrownAnimationData>());
+            for(int level=1;level<=5;level++)
+            {
+                string visual="Empire_RobinHood_Level"+level;
+                var state=new CrownUnitState{UnitId=unit.Id,HeroLevel=level};
+                var model=CrownUnitModelRules.Select(unit.Id,null,state);
+                Check(model.Id==visual && model.VisualId==visual,"level "+level+" selects unique matching visual");
+                var layout=art.Find(visual);Check(layout!=null && layout.CanTurn && !layout.SpriteFacesLeft,"level "+level+" has turnable layout");
+                int frames=0,meleeCandidates=0;
+                foreach(var clip in all)
+                {
+                    if(clip.VisualId!=visual)continue;
+                    clip.Validate();frames+=clip.Sequence.Frames.Length;
+                    if(clip.GroupId==model.ActionGroups["Melee"])meleeCandidates++;
+                    if(clip.Kind==CrownAnimationKind.Move)
+                        Check(clip.Sequence.Frames.Length==2 && clip.Sequence.Frames[0].SpriteKey!=clip.Sequence.Frames[1].SpriteKey &&
+                            Mathf.Approximately(clip.Sequence.Frames[0].Seconds,.6f) && Mathf.Approximately(clip.Sequence.Frames[1].Seconds,.6f),"level "+level+" has distinct 0.6 second movement pair");
+                    foreach(var frame in clip.Sequence.Frames)
+                    {
+                        string path=CrownAnimationResolutionAssets.RuntimePath(frame.SpriteKey);
+                        Check(AssetDatabase.LoadAssetAtPath<Sprite>(path)!=null && File.Exists(CrownAnimationResolutionAssets.SourcePath(frame.SpriteKey)),"source and runtime resolve: "+frame.SpriteKey);
+                    }
+                    if(clip.Kind==CrownAnimationKind.Action && clip.GroupId==model.ActionGroups["Primary"])
+                        Check(clip.ActionSettings.ProjectileTaskKey=="CrownProjectileStyle" && !string.IsNullOrEmpty(clip.ActionSettings.ProjectileKey),"level "+level+" arrow uses existing projectile Task");
+                }
+                Check(frames==9 && meleeCandidates==2,"level "+level+" has all nine poses and two sword candidates");
+            }
+            Check(AssetDatabase.LoadAssetAtPath<Sprite>(CrownAnimationResolutionAssets.RuntimePath(hero.PortraitKey))!=null,"dedicated identity portrait resolves");
+            Directory.CreateDirectory(Path.GetDirectoryName(output));File.WriteAllLines(output,rows);return string.Join("\n",rows);
         }
 
         public static string RunAttackData()

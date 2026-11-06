@@ -36,6 +36,7 @@ namespace HighLevelWar
     {
         public CrownCell Cell;
         public CrownActionPose Pose;
+        public int? AlternateFrame;
     }
 
     public struct CrownActionPoseSample

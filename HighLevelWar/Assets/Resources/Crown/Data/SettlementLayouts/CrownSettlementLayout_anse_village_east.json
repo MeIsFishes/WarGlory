@@ -1,406 +1,514 @@
 {
-    "Version": 2,
-    "LayoutId": "anse-village-east",
-    "Placeholder": false,
-    "SharedGrassEdges": true,
-    "UseSharedTransitions": false,
-    "RoadWidth": 0.23999999463558198,
-    "DrawSize": {
-        "x": 2.5999999046325685,
-        "y": 2.5999999046325685
-    },
-    "DrawOffset": {
+  "Version": 2,
+  "LayoutId": "anse-village-east",
+  "Placeholder": false,
+  "SharedGrassEdges": true,
+  "UseSharedTransitions": false,
+  "RoadWidth": 0.23999999463558197,
+  "DrawSize": {
+    "x": 2.5999999046325684,
+    "y": 2.5999999046325684
+  },
+  "DrawOffset": {
+    "x": 0.5,
+    "y": 0.20000000298023224
+  },
+  "Models": [
+    {
+      "Faction": 0,
+      "TemplateId": "anse-village-east-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Village_West_Empire_Frame_01",
+      "ConstructionAnimationId": "",
+      "DemolitionAnimationId": "",
+      "CancelAnimationId": "",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "ConstructionFullFrame": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "DrawSize": {
+        "x": 2.5999999046325684,
+        "y": 2.5999999046325684
+      },
+      "DrawOffset": {
         "x": 0.5,
-        "y": 0.20000000298023225
+        "y": 0.25
+      },
+      "ConstructionRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "TintRegions": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
+        }
+      ]
     },
-    "Models": [
+    {
+      "Faction": 0,
+      "TemplateId": "anse-village-east-4",
+      "State": "anse-farm",
+      "ModelSpriteKey": "Crown_Anse_Village_West_Empire_Frame_05",
+      "ConstructionAnimationId": "AnseVillage-West-Empire-Farm-Build",
+      "DemolitionAnimationId": "AnseVillage-West-Empire-Farm-Demolish",
+      "CancelAnimationId": "AnseVillage-West-Empire-Farm-Cancel",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "ConstructionFullFrame": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "DrawSize": {
+        "x": 2.5999999046325684,
+        "y": 2.5999999046325684
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "ConstructionRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "TintRegions": [
         {
-            "Faction": 0,
-            "TemplateId": "anse-village-east-4",
-            "State": "empty",
-            "ModelSpriteKey": "Crown_Anse_Village_West_Empire_Frame_01",
-            "ConstructionAnimationId": "",
-            "DemolitionAnimationId": "",
-            "CancelAnimationId": "",
-            "MirrorX": true,
-            "SolidAccents": false,
-            "ConstructionFullFrame": true,
-            "TintPalette": 2,
-            "ConstructionTintPalette": 2,
-            "DrawSize": {
-                "x": 2.5999999046325685,
-                "y": 2.5999999046325685
-            },
-            "DrawOffset": {
-                "x": 0.5,
-                "y": 0.25
-            },
-            "ConstructionRegion": {
-                "x": 0.0,
-                "y": 0.0,
-                "width": 1.0,
-                "height": 1.0
-            },
-            "TintRegions": [
-                {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "width": 1.0,
-                    "height": 1.0
-                }
-            ]
-        },
-        {
-            "Faction": 0,
-            "TemplateId": "anse-village-east-4",
-            "State": "anse-farm",
-            "ModelSpriteKey": "Crown_Anse_Village_West_Empire_Frame_05",
-            "ConstructionAnimationId": "AnseVillage-West-Empire-Farm-Build",
-            "DemolitionAnimationId": "AnseVillage-West-Empire-Farm-Demolish",
-            "CancelAnimationId": "AnseVillage-West-Empire-Farm-Cancel",
-            "MirrorX": true,
-            "SolidAccents": false,
-            "ConstructionFullFrame": true,
-            "TintPalette": 2,
-            "ConstructionTintPalette": 2,
-            "DrawSize": {
-                "x": 2.5999999046325685,
-                "y": 2.5999999046325685
-            },
-            "DrawOffset": {
-                "x": 0.5,
-                "y": 0.25
-            },
-            "ConstructionRegion": {
-                "x": 0.0,
-                "y": 0.0,
-                "width": 1.0,
-                "height": 1.0
-            },
-            "TintRegions": [
-                {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "width": 1.0,
-                    "height": 1.0
-                }
-            ]
-        },
-        {
-            "Faction": 0,
-            "TemplateId": "anse-village-east-4",
-            "State": "anse-trade",
-            "ModelSpriteKey": "Crown_Anse_Village_West_Empire_Frame_09",
-            "ConstructionAnimationId": "AnseVillage-West-Empire-Trade-Build",
-            "DemolitionAnimationId": "AnseVillage-West-Empire-Trade-Demolish",
-            "CancelAnimationId": "AnseVillage-West-Empire-Trade-Cancel",
-            "MirrorX": true,
-            "SolidAccents": false,
-            "ConstructionFullFrame": true,
-            "TintPalette": 2,
-            "ConstructionTintPalette": 2,
-            "DrawSize": {
-                "x": 2.5999999046325685,
-                "y": 2.5999999046325685
-            },
-            "DrawOffset": {
-                "x": 0.5,
-                "y": 0.25
-            },
-            "ConstructionRegion": {
-                "x": 0.0,
-                "y": 0.0,
-                "width": 1.0,
-                "height": 1.0
-            },
-            "TintRegions": [
-                {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "width": 1.0,
-                    "height": 1.0
-                }
-            ]
-        },
-        {
-            "Faction": 1,
-            "TemplateId": "anse-village-east-4",
-            "State": "empty",
-            "ModelSpriteKey": "Crown_Anse_Village_West_Republic_Frame_01",
-            "ConstructionAnimationId": "",
-            "DemolitionAnimationId": "",
-            "CancelAnimationId": "",
-            "MirrorX": true,
-            "SolidAccents": false,
-            "ConstructionFullFrame": true,
-            "TintPalette": 2,
-            "ConstructionTintPalette": 2,
-            "DrawSize": {
-                "x": 2.5999999046325685,
-                "y": 2.5999999046325685
-            },
-            "DrawOffset": {
-                "x": 0.5,
-                "y": 0.05000000074505806
-            },
-            "ConstructionRegion": {
-                "x": 0.0,
-                "y": 0.0,
-                "width": 1.0,
-                "height": 1.0
-            },
-            "TintRegions": [
-                {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "width": 1.0,
-                    "height": 1.0
-                }
-            ]
-        },
-        {
-            "Faction": 1,
-            "TemplateId": "anse-village-east-4",
-            "State": "anse-farm",
-            "ModelSpriteKey": "Crown_Anse_Village_West_Republic_Frame_05",
-            "ConstructionAnimationId": "AnseVillage-West-Republic-Farm-Build",
-            "DemolitionAnimationId": "AnseVillage-West-Republic-Farm-Demolish",
-            "CancelAnimationId": "AnseVillage-West-Republic-Farm-Cancel",
-            "MirrorX": true,
-            "SolidAccents": false,
-            "ConstructionFullFrame": true,
-            "TintPalette": 2,
-            "ConstructionTintPalette": 2,
-            "DrawSize": {
-                "x": 2.5999999046325685,
-                "y": 2.5999999046325685
-            },
-            "DrawOffset": {
-                "x": 0.5,
-                "y": 0.05000000074505806
-            },
-            "ConstructionRegion": {
-                "x": 0.0,
-                "y": 0.0,
-                "width": 1.0,
-                "height": 1.0
-            },
-            "TintRegions": [
-                {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "width": 1.0,
-                    "height": 1.0
-                }
-            ]
-        },
-        {
-            "Faction": 1,
-            "TemplateId": "anse-village-east-4",
-            "State": "anse-trade",
-            "ModelSpriteKey": "Crown_Anse_Village_West_Republic_Frame_09",
-            "ConstructionAnimationId": "AnseVillage-West-Republic-Trade-Build",
-            "DemolitionAnimationId": "AnseVillage-West-Republic-Trade-Demolish",
-            "CancelAnimationId": "AnseVillage-West-Republic-Trade-Cancel",
-            "MirrorX": true,
-            "SolidAccents": false,
-            "ConstructionFullFrame": true,
-            "TintPalette": 2,
-            "ConstructionTintPalette": 2,
-            "DrawSize": {
-                "x": 2.5999999046325685,
-                "y": 2.5999999046325685
-            },
-            "DrawOffset": {
-                "x": 0.5,
-                "y": 0.05000000074505806
-            },
-            "ConstructionRegion": {
-                "x": 0.0,
-                "y": 0.0,
-                "width": 1.0,
-                "height": 1.0
-            },
-            "TintRegions": [
-                {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "width": 1.0,
-                    "height": 1.0
-                }
-            ]
-        },
-        {
-            "Faction": 2,
-            "TemplateId": "anse-village-east-4",
-            "State": "empty",
-            "ModelSpriteKey": "Crown_Anse_Village_West_Goblin_Frame_01",
-            "ConstructionAnimationId": "",
-            "DemolitionAnimationId": "",
-            "CancelAnimationId": "",
-            "MirrorX": true,
-            "SolidAccents": false,
-            "ConstructionFullFrame": true,
-            "TintPalette": 2,
-            "ConstructionTintPalette": 2,
-            "DrawSize": {
-                "x": 2.5999999046325685,
-                "y": 2.5999999046325685
-            },
-            "DrawOffset": {
-                "x": 0.5,
-                "y": 0.05000000074505806
-            },
-            "ConstructionRegion": {
-                "x": 0.0,
-                "y": 0.0,
-                "width": 1.0,
-                "height": 1.0
-            },
-            "TintRegions": [
-                {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "width": 1.0,
-                    "height": 1.0
-                }
-            ]
-        },
-        {
-            "Faction": 2,
-            "TemplateId": "anse-village-east-4",
-            "State": "anse-farm",
-            "ModelSpriteKey": "Crown_Anse_Village_West_Goblin_Frame_05",
-            "ConstructionAnimationId": "AnseVillage-West-Goblin-Farm-Build",
-            "DemolitionAnimationId": "AnseVillage-West-Goblin-Farm-Demolish",
-            "CancelAnimationId": "AnseVillage-West-Goblin-Farm-Cancel",
-            "MirrorX": true,
-            "SolidAccents": false,
-            "ConstructionFullFrame": true,
-            "TintPalette": 2,
-            "ConstructionTintPalette": 2,
-            "DrawSize": {
-                "x": 2.5999999046325685,
-                "y": 2.5999999046325685
-            },
-            "DrawOffset": {
-                "x": 0.5,
-                "y": 0.05000000074505806
-            },
-            "ConstructionRegion": {
-                "x": 0.0,
-                "y": 0.0,
-                "width": 1.0,
-                "height": 1.0
-            },
-            "TintRegions": [
-                {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "width": 1.0,
-                    "height": 1.0
-                }
-            ]
-        },
-        {
-            "Faction": 2,
-            "TemplateId": "anse-village-east-4",
-            "State": "anse-trade",
-            "ModelSpriteKey": "Crown_Anse_Village_West_Goblin_Frame_09",
-            "ConstructionAnimationId": "AnseVillage-West-Goblin-Trade-Build",
-            "DemolitionAnimationId": "AnseVillage-West-Goblin-Trade-Demolish",
-            "CancelAnimationId": "AnseVillage-West-Goblin-Trade-Cancel",
-            "MirrorX": true,
-            "SolidAccents": false,
-            "ConstructionFullFrame": true,
-            "TintPalette": 2,
-            "ConstructionTintPalette": 2,
-            "DrawSize": {
-                "x": 2.5999999046325685,
-                "y": 2.5999999046325685
-            },
-            "DrawOffset": {
-                "x": 0.5,
-                "y": 0.05000000074505806
-            },
-            "ConstructionRegion": {
-                "x": 0.0,
-                "y": 0.0,
-                "width": 1.0,
-                "height": 1.0
-            },
-            "TintRegions": [
-                {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "width": 1.0,
-                    "height": 1.0
-                }
-            ]
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
         }
-    ],
-    "UnoccupiedModels": [
+      ]
+    },
+    {
+      "Faction": 0,
+      "TemplateId": "anse-village-east-4",
+      "State": "anse-trade",
+      "ModelSpriteKey": "Crown_Anse_Village_West_Empire_Frame_09",
+      "ConstructionAnimationId": "AnseVillage-West-Empire-Trade-Build",
+      "DemolitionAnimationId": "AnseVillage-West-Empire-Trade-Demolish",
+      "CancelAnimationId": "AnseVillage-West-Empire-Trade-Cancel",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "ConstructionFullFrame": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "DrawSize": {
+        "x": 2.5999999046325684,
+        "y": 2.5999999046325684
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "ConstructionRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "TintRegions": [
         {
-            "Faction": 0,
-            "TemplateId": "anse-village-east-4",
-            "State": "empty",
-            "ModelSpriteKey": "Crown_Settlement_Unoccupied_AnseVillageWest",
-            "ConstructionAnimationId": "",
-            "DemolitionAnimationId": "",
-            "CancelAnimationId": "",
-            "MirrorX": true,
-            "SolidAccents": false,
-            "ConstructionFullFrame": false,
-            "TintPalette": 2,
-            "ConstructionTintPalette": 2,
-            "DrawSize": {
-                "x": 2.5999999046325685,
-                "y": 2.5999999046325685
-            },
-            "DrawOffset": {
-                "x": 0.5,
-                "y": 0.3700000047683716
-            },
-            "ConstructionRegion": {
-                "x": 0.0,
-                "y": 0.0,
-                "width": 1.0,
-                "height": 1.0
-            },
-            "TintRegions": [
-                {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "width": 1.0,
-                    "height": 1.0
-                }
-            ]
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
         }
-    ],
-    "RoadNodes": [
+      ]
+    },
+    {
+      "Faction": 1,
+      "TemplateId": "anse-village-east-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Village_West_Republic_Frame_01",
+      "ConstructionAnimationId": "",
+      "DemolitionAnimationId": "",
+      "CancelAnimationId": "",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "ConstructionFullFrame": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "DrawSize": {
+        "x": 2.5999999046325684,
+        "y": 2.5999999046325684
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.05000000074505806
+      },
+      "ConstructionRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "TintRegions": [
         {
-            "NodeId": "yard",
-            "Position": {
-                "x": 0.5,
-                "y": 0.5
-            },
-            "ConnectExternal": false
-        },
-        {
-            "NodeId": "side-entry",
-            "Position": {
-                "x": 1.75,
-                "y": 0.5
-            },
-            "ConnectExternal": true
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
         }
-    ],
-    "RoadLinks": [
+      ]
+    },
+    {
+      "Faction": 1,
+      "TemplateId": "anse-village-east-4",
+      "State": "anse-farm",
+      "ModelSpriteKey": "Crown_Anse_Village_West_Republic_Frame_05",
+      "ConstructionAnimationId": "AnseVillage-West-Republic-Farm-Build",
+      "DemolitionAnimationId": "AnseVillage-West-Republic-Farm-Demolish",
+      "CancelAnimationId": "AnseVillage-West-Republic-Farm-Cancel",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "ConstructionFullFrame": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "DrawSize": {
+        "x": 2.5999999046325684,
+        "y": 2.5999999046325684
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.05000000074505806
+      },
+      "ConstructionRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "TintRegions": [
         {
-            "Id": "yard-side",
-            "FromNodeId": "yard",
-            "ToNodeId": "side-entry"
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
         }
-    ],
-    "RoadPaths": []
+      ]
+    },
+    {
+      "Faction": 1,
+      "TemplateId": "anse-village-east-4",
+      "State": "anse-trade",
+      "ModelSpriteKey": "Crown_Anse_Village_West_Republic_Frame_09",
+      "ConstructionAnimationId": "AnseVillage-West-Republic-Trade-Build",
+      "DemolitionAnimationId": "AnseVillage-West-Republic-Trade-Demolish",
+      "CancelAnimationId": "AnseVillage-West-Republic-Trade-Cancel",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "ConstructionFullFrame": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "DrawSize": {
+        "x": 2.5999999046325684,
+        "y": 2.5999999046325684
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.05000000074505806
+      },
+      "ConstructionRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "TintRegions": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
+        }
+      ]
+    },
+    {
+      "Faction": 2,
+      "TemplateId": "anse-village-east-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Village_West_Goblin_Frame_01",
+      "ConstructionAnimationId": "",
+      "DemolitionAnimationId": "",
+      "CancelAnimationId": "",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "ConstructionFullFrame": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "DrawSize": {
+        "x": 2.5999999046325684,
+        "y": 2.5999999046325684
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.05000000074505806
+      },
+      "ConstructionRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "TintRegions": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
+        }
+      ]
+    },
+    {
+      "Faction": 2,
+      "TemplateId": "anse-village-east-4",
+      "State": "anse-farm",
+      "ModelSpriteKey": "Crown_Anse_Village_West_Goblin_Frame_05",
+      "ConstructionAnimationId": "AnseVillage-West-Goblin-Farm-Build",
+      "DemolitionAnimationId": "AnseVillage-West-Goblin-Farm-Demolish",
+      "CancelAnimationId": "AnseVillage-West-Goblin-Farm-Cancel",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "ConstructionFullFrame": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "DrawSize": {
+        "x": 2.5999999046325684,
+        "y": 2.5999999046325684
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.05000000074505806
+      },
+      "ConstructionRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "TintRegions": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
+        }
+      ]
+    },
+    {
+      "Faction": 2,
+      "TemplateId": "anse-village-east-4",
+      "State": "anse-trade",
+      "ModelSpriteKey": "Crown_Anse_Village_West_Goblin_Frame_09",
+      "ConstructionAnimationId": "AnseVillage-West-Goblin-Trade-Build",
+      "DemolitionAnimationId": "AnseVillage-West-Goblin-Trade-Demolish",
+      "CancelAnimationId": "AnseVillage-West-Goblin-Trade-Cancel",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "ConstructionFullFrame": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "DrawSize": {
+        "x": 2.5999999046325684,
+        "y": 2.5999999046325684
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.05000000074505806
+      },
+      "ConstructionRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "TintRegions": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "TemplateId": "anse-village-east-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Village_West_Empire_Frame_01",
+      "ConstructionAnimationId": "",
+      "DemolitionAnimationId": "",
+      "CancelAnimationId": "",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "ConstructionFullFrame": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "DrawSize": {
+        "x": 2.5999999046325684,
+        "y": 2.5999999046325684
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "ConstructionRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "TintRegions": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "TemplateId": "anse-village-east-4",
+      "State": "anse-farm",
+      "ModelSpriteKey": "Crown_Anse_Village_West_Empire_Frame_05",
+      "ConstructionAnimationId": "AnseVillage-West-Empire-Farm-Build",
+      "DemolitionAnimationId": "AnseVillage-West-Empire-Farm-Demolish",
+      "CancelAnimationId": "AnseVillage-West-Empire-Farm-Cancel",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "ConstructionFullFrame": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "DrawSize": {
+        "x": 2.5999999046325684,
+        "y": 2.5999999046325684
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "ConstructionRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "TintRegions": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "TemplateId": "anse-village-east-4",
+      "State": "anse-trade",
+      "ModelSpriteKey": "Crown_Anse_Village_West_Empire_Frame_09",
+      "ConstructionAnimationId": "AnseVillage-West-Empire-Trade-Build",
+      "DemolitionAnimationId": "AnseVillage-West-Empire-Trade-Demolish",
+      "CancelAnimationId": "AnseVillage-West-Empire-Trade-Cancel",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "ConstructionFullFrame": true,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "DrawSize": {
+        "x": 2.5999999046325684,
+        "y": 2.5999999046325684
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "ConstructionRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "TintRegions": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
+        }
+      ]
+    }
+  ],
+  "UnoccupiedModels": [
+    {
+      "Faction": 0,
+      "TemplateId": "anse-village-east-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_AnseVillageWest",
+      "ConstructionAnimationId": "",
+      "DemolitionAnimationId": "",
+      "CancelAnimationId": "",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "ConstructionFullFrame": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "DrawSize": {
+        "x": 2.5999999046325684,
+        "y": 2.5999999046325684
+      },
+      "DrawOffset": {
+        "x": 0.5,
+        "y": 0.37000000476837158
+      },
+      "ConstructionRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+      },
+      "TintRegions": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
+        }
+      ]
+    }
+  ],
+  "RoadNodes": [
+    {
+      "NodeId": "yard",
+      "Position": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "ConnectExternal": false
+    },
+    {
+      "NodeId": "side-entry",
+      "Position": {
+        "x": 1.75,
+        "y": 0.5
+      },
+      "ConnectExternal": true
+    }
+  ],
+  "RoadLinks": [
+    {
+      "Id": "yard-side",
+      "FromNodeId": "yard",
+      "ToNodeId": "side-entry"
+    }
+  ],
+  "RoadPaths": []
 }

@@ -74,7 +74,7 @@ namespace HighLevelWar
         {
             snapshot.After=Parts(definition,building);
             CrownBattleLog.Add(state,new CrownBattleEvent{Kind=kind,Player=snapshot.PreviousOwner,SubjectId=definition.Id,
-                Cell=definition.Anchor,Settlement=snapshot});
+                Cell=definition.Anchor,Settlement=snapshot},present:kind!="建筑完成");
             CrownRuleDiagnostics.Settlement(state,building,snapshot,kind);
         }
 

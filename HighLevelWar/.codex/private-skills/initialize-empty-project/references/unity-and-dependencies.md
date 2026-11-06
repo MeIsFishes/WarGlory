@@ -3,7 +3,7 @@
 ## 目录
 
 1. Unity 根校验
-2. 明确依赖的 Unity 包与 Unity MCP Editor 包
+2. 明确依赖的 Unity 包与官方 Codely Bridge Editor 包
 3. 自动补包流程
 4. BbxCommon 与外部资产
 5. asmdef 策略
@@ -19,25 +19,29 @@
 
 缺少任一关键标记时，先确认工作目录。不要由本 skill 创建 Unity 项目根、`manifest.json` 或 ProjectSettings；让用户通过 Unity Hub/Editor 创建正确版本的项目后再继续。
 
-当前 BbxCommon 基线来自 Unity `2022.2.7f1c1` 工程。遇到不同 Unity 大版本时，仍先使用本基线做冲突检查，但不要强制覆盖已有包版本；应在目标 Unity 中验证兼容性。
+当前项目已验证环境为团结引擎 `1.11.0`（Unity 兼容版本 `2022.3.62t17`）。初始化基线与此环境对齐；遇到其他编辑器版本时，先检查包兼容性与已有依赖，不强制覆盖版本，并在目标编辑器中实际验证编译。
 
-## 2. 明确依赖的 Unity 包与 Unity MCP Editor 包
+## 2. 明确依赖的 Unity 包与官方 Codely Bridge Editor 包
 
 从当前 `BbxCommon.asmdef` 的实际引用、BbxCommon 源码和已解析的 `packages-lock.json` 可确认以下直接依赖：
 
 | manifest 依赖 | 基线版本 | 直接证据 |
 |---|---:|---|
 | `com.unity.entities` | `1.0.0-pre.65` | 引用 `Unity.Entities`、`Unity.Transforms`；ECS API 和 System 直接使用 |
-| `com.unity.textmeshpro` | `3.0.6` | asmdef 引用 `Unity.TextMeshPro`；UI 代码直接使用 `TMPro` |
+| `com.unity.textmeshpro` | `3.0.9` | asmdef 引用 `Unity.TextMeshPro`；UI 代码直接使用 `TMPro` |
 | `com.unity.ugui` | `1.0.0` | UI 代码直接使用 `UnityEngine.UI` 和 `UnityEngine.EventSystems`；TextMeshPro 也依赖 UGUI |
 
-首次初始化还必须下载当前项目验证过的 Unity MCP Editor 包：
+首次初始化还必须下载当前项目验证过的官方 Codely Bridge Editor 包：
 
 | manifest 依赖 | 基线来源 | 初始化用途 |
 |---|---|---|
-| `com.coplaydev.unity-mcp` | `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#v10.0.0` | 向 Unity Editor 提供 MCP for Unity Bridge；作为首次初始化基础工具安装 |
+| `cn.tuanjie.codely.bridge` | 团结官方 UPM 仓库，版本 `1.0.88` | 官方 Codely Editor Bridge；配合官方 Codely CLI 提供标准 MCP 服务 |
 
-Unity MCP Editor 包不是 BbxCommon 的编译依赖，但属于首次初始化的强制工具依赖。若 manifest 已存在同名包且来源或版本不同，按版本冲突停止并报告，不得覆盖、并装另一套实现或擅自升级。把包解析进 Unity 只证明 Editor 侧包已下载，不能据此声称 Codex MCP 服务已注册、当前会话已获得工具或端到端链路可用；用户没有明确要求配置、诊断或恢复 Unity MCP 时，不进入 `recover-unity-mcp` 流程。
+官方 Codely Bridge 不是 BbxCommon 的编译依赖，但属于首次初始化的工具依赖，使用项目已验证版本，不默认安装 Cursor 或其他 MCP 实现。先确认目标编辑器可从团结官方包源解析该包；无法解析时报告包源或版本问题，不改用非官方实现。已有同名包版本不同时，按版本冲突停止并报告；已有其他 MCP 实现时先核对用户授权，不静默并装或替换。
+
+Editor 包安装与客户端注册分开处理：只有用户已要求配置或修复连接时，才使用机器实际安装的官方 Codely CLI，并从其帮助核对 `serve unity-mcp --stdio --unity-project-path <项目绝对路径>`，通过客户端支持的入口注册。Bridge 的 TCP 端口不是 MCP HTTP 地址，不直接把它注册给客户端。包已解析、服务已注册都不能代替端到端验收；必须由当前会话的官方工具成功读取编辑器状态和控制台后，才记录连接可用。工具发现与编辑器边界遵循[主代理规则](../../../agents/MainAgent/MAIN_AGENT.md#团结编辑器与官方-mcp)。
+
+项目脚本若直接使用 `Newtonsoft.Json`，应显式添加 `com.unity.nuget.newtonsoft-json`（本项目已验证版本 `3.2.1`），不要依赖 MCP 工具包间接带入。默认占位模板未使用 Json.NET 时不强制添加。
 
 `com.unity.entities` 会由 Unity Package Manager 传递安装与该版本匹配的：
 
@@ -80,7 +84,7 @@ python .codex/private-skills/initialize-empty-project/scripts/ensure-unity-packa
 5. 不创建或修改 `packages-lock.json`；
 6. 使用临时文件替换 manifest，避免写入半截 JSON。
 
-实际执行后让 Unity 打开项目并等待 Package Manager 解析。由 Unity 自动生成/更新 `packages-lock.json`，再检查 Unity MCP Editor 包、Entities、Collections、Mathematics、Burst、TextMeshPro 和 UGUI 都已解析。
+实际执行后让 Unity 打开项目并等待 Package Manager 解析。由 Unity 自动生成/更新 `packages-lock.json`，再检查 官方 Codely Bridge Editor 包、Entities、Collections、Mathematics、Burst、TextMeshPro 和 UGUI 都已解析。
 
 不要在初始化过程中顺手升级到“最新版本”。本 skill 保存的是当前项目已验证的初始化基线；版本升级是独立任务。
 
@@ -146,7 +150,7 @@ python .codex/private-skills/initialize-empty-project/scripts/ensure-unity-packa
 按顺序检查：
 
 1. Unity Package Manager 完成解析且 Console 没有包错误；
-2. `com.coplaydev.unity-mcp` 已按初始化基线解析进 `packages-lock.json`；只把这一项记录为 Editor 包下载完成，不把它等同于 MCP 链路可用；
+2. `cn.tuanjie.codely.bridge` 已按官方初始化基线解析进 `packages-lock.json`；只把这一项记录为 Editor 包下载完成，不把它等同于 MCP 链路可用；
 3. BbxCommon、CrossLibrary、UniTask 和 Odin 编译；
 4. 按业务源码与公开类型链核对业务 asmdef 的全部直接程序集依赖；默认模板至少包含 BbxCommon、CrossLibrary、Unity.Entities、Unity.Collections 和 Unity.TextMeshPro；
 5. GameEngine/Stage 编译；

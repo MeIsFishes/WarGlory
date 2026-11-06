@@ -15,6 +15,7 @@ namespace HighLevelWar
         public Vector2 IconSize=new Vector2(24,32);
         public Color Color=Color.clear;
         public bool Enabled=true;
+        public bool IsColorOnly=>string.IsNullOrEmpty(Label) && string.IsNullOrEmpty(Reason) && string.IsNullOrEmpty(Description) && Icon==null && Color.a>0;
         public UiChoiceOption(string label){Label=label;}
     }
 
@@ -39,6 +40,7 @@ namespace HighLevelWar
         private Action<int> m_Submit;
         private UiChoiceButton m_Owner;
         private int m_Focus;
+        private float m_RowStep=54;
         private int m_Preview=-1;
         private UiHoverDelay<int> m_HoverDelay;
         private float m_ExitTime;
@@ -68,10 +70,15 @@ namespace HighLevelWar
             if(PreviewPanel!=null)PreviewPanel.gameObject.SetActive(false);
             var origin=(RectTransform)owner.Button.transform;origin.GetWorldCorners(m_Corners);
             Vector2 lower=Bounds.InverseTransformPoint(m_Corners[0]),upper=Bounds.InverseTransformPoint(m_Corners[2]);
-            Rect area=Bounds.rect;float width=Mathf.Min(area.width-24,Mathf.Max(MinimumWidth,upper.x-lower.x));
-            float height=Mathf.Min(MaximumHeight,options.Count*54+16);
+            float inset=Mathf.Clamp(owner.PopupHorizontalInset,0,Mathf.Max(0,origin.rect.width*.5f-1));
+            float edge=(upper.x-lower.x)*inset/Mathf.Max(1,origin.rect.width);lower.x+=edge;upper.x-=edge;
+            bool colorsOnly=true;float colorSize=0;foreach(var option in options){if(!option.IsColorOnly)colorsOnly=false;colorSize=Mathf.Max(colorSize,Mathf.Min(40,option.IconSize.y));}
+            Rect area=Bounds.rect;float width=Mathf.Min(area.width-24,colorsOnly?upper.x-lower.x:Mathf.Max(MinimumWidth,upper.x-lower.x));
+            float padding=colorsOnly?1:12;m_RowStep=colorsOnly?colorSize+12:54;
+            var scrollRect=(RectTransform)Scroll.transform;scrollRect.offsetMin=new Vector2(padding,8);scrollRect.offsetMax=new Vector2(-padding,-8);
+            float height=Mathf.Min(MaximumHeight,options.Count*m_RowStep+16);
             float below=lower.y-area.yMin-12,above=area.yMax-upper.y-12;
-            bool upwards=below<height && above>below;height=Mathf.Min(height,Mathf.Max(54,upwards?above:below));
+            bool upwards=below<height && above>below;height=Mathf.Min(height,Mathf.Max(m_RowStep,upwards?above:below));
             Panel.anchorMin=Panel.anchorMax=new Vector2(.5f,.5f);Panel.pivot=new Vector2(0,upwards?0:1);
             Panel.sizeDelta=new Vector2(width,height);
             Panel.anchoredPosition=new Vector2(Mathf.Clamp(lower.x,area.xMin+12,area.xMax-width-12),upwards?upper.y+2:lower.y-2);
@@ -81,10 +88,11 @@ namespace HighLevelWar
                 float right=previewArea.xMax-width-previewWidth-PreviewGap;
                 Panel.anchoredPosition=new Vector2(Mathf.Clamp(Panel.anchoredPosition.x,previewArea.xMin,Mathf.Max(previewArea.xMin,right)),Panel.anchoredPosition.y);
             }
-            Scroll.content.sizeDelta=new Vector2(0,options.Count*54);
+            Scroll.content.sizeDelta=new Vector2(0,options.Count*m_RowStep);
             Options.ModifyCount<CrownChoiceOptionController>(options.Count);
-            for(int i=0;i<options.Count;i++)Options.GetItem<CrownChoiceOptionController>(i).Bind(options[i],i,i==selected,width-24,Submit);
+            for(int i=0;i<options.Count;i++)Options.GetItem<CrownChoiceOptionController>(i).Bind(options[i],i,i==selected,width-padding*2,Submit,colorsOnly,m_RowStep);
             Scroll.verticalNormalizedPosition=1;
+            Canvas.ForceUpdateCanvases();
             Focus(false);
         }
         public bool Cancel(bool restoreFocus=true)
@@ -115,7 +123,7 @@ namespace HighLevelWar
         {
             Options.GetItem<CrownChoiceOptionController>(m_Focus).Focus();
             float viewport=Scroll.viewport.rect.height,content=Scroll.content.rect.height;
-            float offset=Mathf.Clamp(m_Focus*54-(viewport-54)*.5f,0,Mathf.Max(0,content-viewport));
+            float offset=Mathf.Clamp(m_Focus*m_RowStep-(viewport-m_RowStep)*.5f,0,Mathf.Max(0,content-viewport));
             Scroll.content.anchoredPosition=new Vector2(0,offset);
             if(preview){m_KeyboardPreview=true;ShowPreview(m_Focus);}
         }

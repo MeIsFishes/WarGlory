@@ -83,10 +83,11 @@
 
 | TaskOnceCrownMobilization.md | HighLevelWar.TaskOnceCrownMobilization | TaskOnceBase | AI动员 | 系统逐点评分与逐模板评分，经softmax提交持久生产编成。 |
 
-| `TaskOnceCrownAiPlan.md` | `HighLevelWar.TaskOnceCrownAiPlan` | `TaskOnceBase` | AI | 运行五层规划并输出一个普通行动。 |
+| `TaskOnceCrownAiPlan.md` | `HighLevelWar.TaskOnceCrownAiPlan` | `TaskOnceBase` | AI | 运行独立战略支点规划并输出一个普通行动。 |
 | `TaskOnceCrownAiScoreLog.md` | `HighLevelWar.TaskOnceCrownAiScoreLog` | `TaskOnceBase` | 评分日志 | 记录因素本地化参数与实际分数变化。 |
 | `TaskOnceCrownAttributeSourceSet.md` | `HighLevelWar.TaskOnceCrownAttributeSourceSet` | `TaskOnceBase` | 属性来源 | 原子替换限定命名空间的来源集，空集合撤回且不补生命护盾。 |
 | TaskOnceCrownSkillAttack.md | HighLevelWar.TaskOnceCrownSkillAttack | TaskOnceBase | 技能效果 | 将既定目标交给共享攻击或治疗结算并派发技能局部死亡回调。 |
+| TaskOnceCrownSkillFreezeHits.md | HighLevelWar.TaskOnceCrownSkillFreezeHits | TaskOnceBase | 技能效果 | 为本次真实命中的存活敌人去重附加标准冰冻。 |
 | TaskOnceCrownSkillRemoveBuff.md | HighLevelWar.TaskOnceCrownSkillRemoveBuff | TaskOnceBase | 技能效果 | 实际移除指定Buff才标记技能生效，并请求配置动画。 |
 | `TaskOnceCrownKillReward.md` | `HighLevelWar.TaskOnceCrownKillReward` | `TaskOnceBase` | 击杀奖励 | 整体死亡确定后发放本人回复或队友即时治疗与延期基础伤害。 |
 | TaskOnceCrownModelFacts.md | HighLevelWar.TaskOnceCrownModelFacts | TaskOnceBase | 模型条件 | 读取等级、科技、升级及施工状态，不改游戏状态。 |
@@ -95,7 +96,7 @@
 | TaskOnceCrownSummonAttack.md | HighLevelWar.TaskOnceCrownSummonAttack | TaskOnceBase | 召唤行为 | 将选定目标交给正式攻击结算。 |
 
 | TaskOnceCrownSkillCells.md | HighLevelWar.TaskOnceCrownSkillCells | TaskOnceBase | 技能查询 | 只读查询技能施放范围、提示区域与颜色。 |
-| TaskOnceCrownSkillTargets.md | HighLevelWar.TaskOnceCrownSkillTargets | TaskOnceBase | 技能选取 | 从本次提示区域格子无放回抽取目标集合。 |
+| TaskOnceCrownSkillTargets.md | HighLevelWar.TaskOnceCrownSkillTargets | TaskOnceBase | 技能选取 | 抽取目标格或构建含可选交替帧的有限姿态声明。 |
 | TaskOnceCrownSkillChainTargets.md | HighLevelWar.TaskOnceCrownSkillChainTargets | TaskOnceBase | 技能选取 | 只读生成确定性单位链规格、Id顺序和命中足迹值。 |
 | TaskOnceCrownAttackBuild.md | HighLevelWar.TaskOnceCrownAttackBuild | TaskOnceBase | 攻击数据 | 纯构建攻击基础数值与护甲策略，不消耗战斗随机数，不改盾血或派发战斗事件。 |
 | TaskOnceCrownAttackFactor.md | HighLevelWar.TaskOnceCrownAttackFactor | TaskOnceBase | 攻击数据 | 向攻击数据追加条件优势或劣势及其本地化键。 |
@@ -115,3 +116,5 @@
 | TaskNodeCrownChannelAnimation.md | HighLevelWar.TaskNodeCrownChannelAnimation | TaskBase | 持续施法表现 | 按配置间隔轮换双姿态，保持循环相位，无音效或特效。 |
 | TaskCrownMovementModel.md | HighLevelWar.TaskCrownMovementModel | TaskBase | 移动外观表现 | 监听自身移动起止，启用配置移动模型，结束或卸载撤回输出。 |
 | TaskOnceCrownAnimationOverlay.md | HighLevelWar.TaskOnceCrownAnimationOverlay | TaskOnceBase | 独立特效表现 | 同步提交独立特效动画、延迟、速度与透明度。 |
+| TaskOnceCrownSkillTimedAttributes.md | HighLevelWar.TaskOnceCrownSkillTimedAttributes | TaskOnceBase | 主动限时属性 | 为自身登记标准属性来源并按所属回合配对到期。 |
+| TaskOnceCrownPrayer.md | HighLevelWar.TaskOnceCrownPrayer | TaskOnceBase | 持续治疗 | 同步登记友方单体祷告，跨回合由单位Channel维护。 |

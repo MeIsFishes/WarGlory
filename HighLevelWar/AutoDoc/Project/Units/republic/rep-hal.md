@@ -47,7 +47,7 @@
 | 重受击与致死 | `Republic_Halberdier_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单帧；致死复用并渐隐 |
 | 轻受击 | `Republic_Halberdier_HitReaction_Light` | `CrownAnimationLightHit`；单帧 |
 | 双待机 | `Republic_Halberdier_Idle` | `CrownAnimationNotMoving`；双姿态按随机停留间隔交替 |
-| 移动 | `Republic_Halberdier_Movement` | `CrownAnimationMoving`；独立低迈步双帧按移动表现时间循环 |
+| 移动 | `Republic_Halberdier_Movement` | `CrownAnimationMoving`；独立低迈步四帧按移动表现时间循环 |
 | 近战攻击候选 | `Republic_Halberdier_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单帧；非循环 |
 | 近战攻击候选 | `Republic_Halberdier_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单帧；非循环 |
 
@@ -55,7 +55,7 @@
 
 ## 8. 动画剧本
 
-待机双姿态保持相近站姿，按停留间隔交替。移动使用新绘的开步与交叉步，交换整条腿的前后与承重，低迈步且不抬膝；原锁甲头套、胸甲、护膝及胫甲与蓝白制服保持；两手虎口握直杆，完整戟头与柄尾保留，开步/交叉步交换带甲双腿。脚步声音保持原事件内容并随移动帧触发。移动按每0.6秒的双帧保持稳定步态。
+待机双姿态保持相近站姿，按停留间隔交替。移动使用新绘的开步与交叉步，交换整条腿的前后与承重，低迈步且不抬膝；原锁甲头套、胸甲、护膝及胫甲与蓝白制服保持；两手虎口握直杆，完整戟头与柄尾保留，开步/交叉步交换带甲双腿。脚步声音保持原事件内容并随移动帧触发。移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
 近战接触时按正式条件从攻击候选选择一个完整姿态，位移与虚影沿已有表现配置；声音沿帧事件触发，结束恢复当前站立状态。轻重受击使用各自姿态、声音和位移/虚影，致死复用重受击并渐隐。
 
@@ -69,4 +69,8 @@
 | 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
 | 初始头像 | [Crown_REP_HAL](../../../../Assets/Resources/Crown/Art/Units/Crown_REP_HAL.png) |
 
-移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Halberdier/Movement/`；运行图为对应`Assets/Resources/`目录，作者资产为`Republic_Halberdier_Movement.asset`。整帧参考原外观重新绘制，按完整头盔与靴底配准，Frame.Scale及模型布局保持原值。
+移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Halberdier/Movement/`；运行图为对应`Assets/Resources/`目录，作者资产为`Republic_Halberdier_Movement.asset`。整帧参考原外观重新绘制，按完整头盔与靴底配准，模型布局保持原值，新增帧单独按身体地标配准。
+
+
+四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_Halberdier](../../../media/art/unit-four-frame-movement/republic-halberdier.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
+

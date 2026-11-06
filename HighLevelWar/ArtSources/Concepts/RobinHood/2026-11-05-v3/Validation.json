@@ -1,0 +1,47 @@
+﻿[
+    {
+        "Name":  "RobinHood-Level1.png",
+        "Width":  1312,
+        "Height":  1199,
+        "PixelFormat":  "Format32bppArgb",
+        "CornerAlpha":  0,
+        "Bytes":  1015693,
+        "SHA256":  "B748FF9247750E94F20424BECD1FBC1B8C0E721A7B4B4A481973C9C91230CA69"
+    },
+    {
+        "Name":  "RobinHood-Level2.png",
+        "Width":  1312,
+        "Height":  1199,
+        "PixelFormat":  "Format32bppArgb",
+        "CornerAlpha":  0,
+        "Bytes":  995602,
+        "SHA256":  "D8AA46BDD97BB7ADA4512705B0F1CA376805BDB903E270E84A022619B77C2BB2"
+    },
+    {
+        "Name":  "RobinHood-Level3.png",
+        "Width":  1312,
+        "Height":  1199,
+        "PixelFormat":  "Format32bppArgb",
+        "CornerAlpha":  0,
+        "Bytes":  1084626,
+        "SHA256":  "39475BBF544DCE61B4F9B2E0FB2CCA72866FF4FA90B88C4A29F2D27A57171166"
+    },
+    {
+        "Name":  "RobinHood-Level4.png",
+        "Width":  1312,
+        "Height":  1199,
+        "PixelFormat":  "Format32bppArgb",
+        "CornerAlpha":  0,
+        "Bytes":  1269560,
+        "SHA256":  "51654A8031C5F7E331D2402145CE1FC5BA26A5751E1410B7E1EE9825741978C8"
+    },
+    {
+        "Name":  "RobinHood-Level5.png",
+        "Width":  1312,
+        "Height":  1199,
+        "PixelFormat":  "Format32bppArgb",
+        "CornerAlpha":  0,
+        "Bytes":  1396646,
+        "SHA256":  "936193631083278AE1FFE5DE1EEE7362C147EC7566EFD9CF67CBB260E0ADC1E0"
+    }
+]

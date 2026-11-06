@@ -73,8 +73,14 @@ namespace HighLevelWar
         }
         public static void ConfigureBoard(CrownBoardView v)
         {
+            if(v.MapForest==null)
+            {
+                v.MapForest=CrownUiEditor.Rect("ForestSurface",v.Board,0,0,1152,864).gameObject.AddComponent<CrownSpriteVisual>();
+                v.MapForest.PremultipliedTexture=true;
+            }
             foreach(var visual in v.GetComponentsInChildren<CrownSpriteVisual>(true))Initialize(visual,visual==v.MapTerrain || visual==v.MapGrid || visual==v.MapFog || visual==v.HeadquartersUpgrade || visual==v.UpgradeSmoke || visual==v.UpgradeMallet || visual==v.UpgradeFireworks);
             v.MapTerrain.Renderer.sortingOrder=CrownSpriteOrder.Terrain;v.MapGrid.Renderer.sortingOrder=CrownSpriteOrder.Grid;v.MapFog.Renderer.sortingOrder=CrownSpriteOrder.Fog;
+            Initialize(v.MapForest,true);v.MapForest.Renderer.sortingOrder=CrownSpriteOrder.Forest;
             v.Projectile.Renderer.sortingOrder=CrownSpriteOrder.Projectile;v.MapImpact.Renderer.sortingOrder=CrownSpriteOrder.Effects;
             foreach(var visual in v.ScatterProjectiles)visual.Renderer.sortingOrder=CrownSpriteOrder.Projectile;
             foreach(var visual in v.ScatterImpacts)visual.Renderer.sortingOrder=CrownSpriteOrder.Effects;

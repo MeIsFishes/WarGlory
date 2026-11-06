@@ -32,7 +32,7 @@ description: 制作、导入或优化动画时，规范源图目录与运行精�
 
 ## 执行入口
 
-通过 [Unity 操作规则](../../../private-skills/operate-unity/SKILL.md) 发现并使用 Unity MCP。以下入口属于 `HighLevelWar.Editor.CrownAnimationResolutionAssets`：
+通过 [编辑器与官方MCP规则](../../../agents/MainAgent/MAIN_AGENT.md#团结编辑器与官方-mcp) 发现并使用团结官方 MCP。以下入口属于 `HighLevelWar.Editor.CrownAnimationResolutionAssets`：
 
 1. `Plan()`：按当前动画、布局和共用引用生成 manifest；状态 `planned` 后核对保留原因与源图路径。调用较慢时以本次进度和新 manifest 验证实际完成状态，不凭旧文件继续执行。
 2. 自动化使用 `Start(false)`，重复调用 `Continue(count)`，每次受时间预算限制，从原图生成运行 PNG。前台 Editor 能稳定推进 update 回调时也可使用 `Start()`；已启动却不推进时，先 `Cancel()` 再用受控批处理。查看 `AutoDoc/Temp/2026-10-25-AnimationResolution-Progress.json` 的状态。状态 `generated` 才表示图片阶段结束，`failed` 或 `interrupted` 不能视为完成。

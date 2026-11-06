@@ -233,7 +233,7 @@ namespace HighLevelWar
                     id=CrownFactionCsvData.Get(s.Armies[p.Owner].Info.Faction).StartingUnitId;
                 }
                 int hp=p.Hp,shield=p.Shield;
-                if(p.Owner>=0 && s.Armies[p.Owner].Info.Control==CrownPlayerControl.RoleAi && !CrownAiRecruitment.Allowed(s.Armies[p.Owner],id))
+                if(p.Owner>=0 && s.Armies[p.Owner].Info.Control==CrownPlayerControl.RoleAi && !CrownAiRecruitment.CanControl(s.Armies[p.Owner],id))
                 {
                     var old=DataApi.GetData<CrownUnitCsvData>(id);
                     id=CrownAiRecruitment.InitialInfantry(CrownSetupRules.Role(s.Armies[p.Owner].Info.RoleId))??throw new InvalidOperationException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0455"));

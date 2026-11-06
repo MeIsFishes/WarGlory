@@ -15,7 +15,7 @@ namespace HighLevelWar
     }
     [Serializable] public sealed class CrownPlayerEconomy
     {
-        public int Food,Gold,IncomeFood,IncomeGold;
+        public int Food,Gold,IncomeFood,IncomeGold,Tribute,IncomeTribute;
         public List<CrownVillageIncomeSource> VillageIncomeSources=new();
         [NonSerialized] public readonly ListenableVariable<CrownResourceTotals> Resources=new(default);
     }

@@ -69,7 +69,7 @@ namespace HighLevelWar
         public CrownTextureRegion[] TintRegions=Array.Empty<CrownTextureRegion>();
         public void Validate()
         {
-            if(!Enum.IsDefined(typeof(CrownFaction),Faction)||string.IsNullOrWhiteSpace(State)||string.IsNullOrWhiteSpace(ModelSpriteKey)||TintRegions==null||TintRegions.Length==0||TintRegions.Length>8||TintPalette<1||TintPalette>3||ConstructionTintPalette<0||ConstructionTintPalette>3||!CrownSettlementLayoutDocument.Finite(DrawSize)||!CrownSettlementLayoutDocument.Finite(DrawOffset)||DrawSize.x<0||DrawSize.y<0||(DrawSize.x>0)!=(DrawSize.y>0))throw new ArgumentException("Invalid whole settlement appearance: "+ModelSpriteKey);
+            if(!Enum.IsDefined(typeof(CrownFaction),Faction)||string.IsNullOrWhiteSpace(State)||string.IsNullOrWhiteSpace(ModelSpriteKey)||TintRegions==null||TintRegions.Length==0||TintRegions.Length>8||TintPalette<1||TintPalette>4||ConstructionTintPalette<0||ConstructionTintPalette>4||!CrownSettlementLayoutDocument.Finite(DrawSize)||!CrownSettlementLayoutDocument.Finite(DrawOffset)||DrawSize.x<0||DrawSize.y<0||(DrawSize.x>0)!=(DrawSize.y>0))throw new ArgumentException("Invalid whole settlement appearance: "+ModelSpriteKey);
             foreach(Rect r in TintRegions)if(!float.IsFinite(r.x)||!float.IsFinite(r.y)||!float.IsFinite(r.width)||!float.IsFinite(r.height)||r.x<0||r.y<0||r.width<=0||r.height<=0||r.xMax>1.00001f||r.yMax>1.00001f)throw new ArgumentException("Invalid whole settlement dye region: "+ModelSpriteKey);
             if(ConstructionFullFrame && (Rect)ConstructionRegion!=new Rect(0,0,1,1))throw new ArgumentException("A complete construction frame requires the full canvas: "+ModelSpriteKey);
         }

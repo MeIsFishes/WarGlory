@@ -1,14 +1,14 @@
-# Task 图集总文档
+﻿# Task 图集总文档
 
 ## 1. Task图集索引
 
-男爵新增评分图属于既有 Crown AI 图集，继续由 AiFiveLayerDecision 的正式候选作用域调用。
+Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊图保持独立入口。
 
 | Task图集文档 | 入口Task图 | 调用来源说明 |
 | --- | --- | --- |
 | CrownAiConsulStartCheat.md | AiConsulStartCheat | CrownAiRoleCsvData.csv 的 republic-consul.CheatTask；InitializeConfiguredPlayers 的开局作弊入口。 |
 | CrownAiBaronStartCheat.md | AiBaronStartCheat | CrownAiRoleCsvData.csv 的 empire-baron.CheatTask；InitializeConfiguredPlayers 的开局作弊入口。 |
-| CrownAi.md | AiFiveLayerDecision | 配置引用：Assets/Resources/Crown/AI/empire-baron/CrownAi_empire_baron.json 的 Core.GrandStrategyTask；升本、研发与名册关联图分别由 Core.UpgradeScoreTask、research.ScoreOverrides、roster.Units.RecruitScoreTask 提供；front.TemplateTask 引用的模板评分图消费 formations.Templates.ScoreBias。 |
+| CrownAi.md | AiFiveLayerDecision | 角色Core.GrandStrategyTask，经正式Plan入口选择战略支点/通路、经济（角色旧升本图与跳过图判定后攒钱）和单位行为；目标评分复用AiStrategicTargetDirectionScore。 |
 | FrameAnimationSound.md | FrameAnimationSound | 配置引用：FrameAnimationAsset.Sequence.Events.TaskKey；通用动画事件音效入口。 |
 | CrownPassiveAttributes.md | CrownPassiveAttributes | CrownSkillCsvData的科技优势及蝙蝠突袭被动行，经科技授予或单位初始SkillIds一次性注册条件来源。 |
 | CrownPassiveBattleExample.md | CrownPassiveBattleExample | CrownSkillCsvData 的 elliott-battle-example 行，单位初始技能授予后持有监听挂载；整体死亡事件同步触发。 |
@@ -39,9 +39,9 @@
 | CrownRepublicTechnology.md | CrownBuffEvents | 战斗事件监听回调按科技CSV ResponseTargets及TaskKeys派发共和国效果图。 |
 
 | CrownAnimationSound.md | CrownAnimationSound | 配置引用：CrownAnimationData.Sequence.Events[].TaskKey；普通音效帧事件。 |
-| `CrownAi.md` | `AiFiveLayerDecision` | 角色 CSV 的 JsonKey 关联入口 JSON，Core.GrandStrategyTask；CrownAiPlanner.Next 启动当前角色入口。 |
 | `CrownAttributeSourceSet.md` | `CrownAttributeSourceSet` | 待确认：配置位于 `Assets/Resources/Crown/Task/CrownAttributeSourceSet.task.setting`；开发检查已通过 TaskApi.RunImmediate 调用，尚无正式建筑业务调用入口。 |
 | CrownSkillCatapult.md | CrownSkillCatapult | CSV配置：CrownSkillCsvData.csv / catapult、goblin-healing-wave、goblin-chain-lightning / EffectTask；公共攻击与治疗载荷结算。 |
+| CrownSkillFrostBreath.md | CrownSkillFrostBreath | CrownSkillCsvData.csv / northern-frost-breath / EffectTask；实际技能命中后附加冻结。 |
 | CrownSkillReload.md | CrownSkillReload | CSV配置：Assets/Resources/Crown/Data/CrownSkillCsvData.csv / Id=reload / EffectTask；重装填技能的独立结算入口。 |
 | CrownTechRestoreSp.md | CrownTechRestoreSp | CSV配置：Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv / Id=republic-justification / HealCompleted对应TaskKeys；治疗完成恢复目标SP。 |
 
@@ -79,5 +79,9 @@
 | CrownChannelAnimation.md | CrownChannelAnimation | CSV配置：CrownSkillCsvData.csv / Id=will-build / ChannelTask；持续施法期间由单位独立持有的双姿态图。 |
 | CrownPassiveMovementModel.md | CrownPassiveMovementModel | CSV配置：CrownSkillCsvData.csv / Id=will-caravan / PassiveTask；由WILL-CARAVAN升级授予的自身移动外观监听。 |
 | CrownAnimationOverlayPresentation.md | CrownAnimationOverlayPresentation | 配置引用：Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_ActionSurge.asset至Level5同名资产 / PresentationTaskKey；独立白色光束样式。 |
+| CrownAnimationAimedOverlayPresentation.md | CrownAnimationAimedOverlayPresentation | 冰霜巨龙普通/主动龙息，七字段黑板定向叠层；旧四字段入口保持兼容。 |
 | CrownAnimationWindmillPresentation.md | CrownAnimationWindmillPresentation | Windmill资产的PresentationTaskKey，配置挥击虚影。 |
 | CrownAnimationRecoveryPresentation.md | CrownAnimationRecoveryPresentation | CrownSkillRingTargets恢复声明，配置恢复姿态虚影。 |
+
+| CrownSkillTimedAttributes.md | CrownSkillTimedAttributes | CrownSkillCsvData.csv的EffectTask，经统一技能执行入口施加自身限时标准属性来源。 |
+| CrownSkillPrayer.md | CrownSkillPrayer | CrownSkillCsvData / northern-prayer / EffectTask |

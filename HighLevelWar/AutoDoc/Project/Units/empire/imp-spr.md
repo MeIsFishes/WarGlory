@@ -47,7 +47,7 @@
 | 用途 | 实际动画ID | 条件Task及播放 |
 | --- | --- | --- |
 | 双待机 | `Empire_Spearman_Idle` | `CrownAnimationNotMoving`；双姿态交替 |
-| 移动 | `Empire_Spearman_Movement` | `CrownAnimationMoving`；独立双帧按移动表现时间循环 |
+| 移动 | `Empire_Spearman_Movement` | `CrownAnimationMoving`；独立四帧按移动表现时间循环 |
 | 前刺 | `Empire_Spearman_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单帧 |
 | 向前上挑 | `Empire_Spearman_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单帧 |
 | 轻受击 | `Empire_Spearman_HitReaction_Light` | `CrownAnimationLightHit`；单帧 |
@@ -57,7 +57,7 @@
 
 ## 8. 动画剧本
 
-双待机保持一手握矛、一手持冠纹盾；移动使用低迈步双帧，左右腿交换前后与支撑，双脚贴近地面；每0.6秒交替移动双帧。近战接触采用前刺或上挑的完整姿态，前探位移和向外扩散虚影由已有表现配置驱动，接触时播放原声音，结束恢复待机，无投射物。
+双待机保持一手握矛、一手持冠纹盾；移动使用接触、经过、对侧接触、对侧经过四张完整低迈步姿态，左右腿交换前后与支撑，双脚贴近地面；原循环速度和脚步声触发时刻保持。近战接触采用前刺或上挑的完整姿态，前探位移和向外扩散虚影由已有表现配置驱动，接触时播放原声音，结束恢复待机，无投射物。
 
 上挑采用全新完整绘制的单帧：躯干侧转、肩部前送，持矛臂以正常上臂与前臂比例自然前伸，把直矛挑向前上方；棕色长筒皮手套包覆前臂至握拳，另一手弯臂握冠纹盾后把手。矛后段沿近侧抬臂下方经过，矛尾从腋下外侧向后露出，上臂位于后杆上方；杆身不横压上臂或穿入躯干。矛尾、唯一握点和完整矛头保持刚性直线，武器沿待机尺度，淡蓝白风痕沿上挑路径收束。见[待机与上挑双向对照](../../../media/art/spear-upswing/empire-spearman-idle-upswing.png)。
 
@@ -79,3 +79,5 @@
 当前完整姿态与配准参考见第7、8章的固定镜头双向预览；这些图片来自Edit Mode，非正式游戏截图。
 
 移动原图与运行图分别位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Spearman/Movement/`及`Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Spearman/Movement/`，与同外观其他动作共用模型布局和运行精度流程。
+
+[四帧移动双向对照](../../../media/art/unit-four-frame-movement/empire-spearman.png)来自生产Controller统一尺度的Edit Mode采样，非游戏截图；两张新增过渡姿态为完整生图，未拼接身体或肢体。

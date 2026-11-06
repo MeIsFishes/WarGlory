@@ -150,10 +150,11 @@ namespace HighLevelWar.Editor
         }
         private static bool Equal(Color32[] left,Color32[] right)
         {if(left.Length!=right.Length)return false;for(int i=0;i<left.Length;i++)if(!left[i].Equals(right[i]))return false;return true;}
-        public static async UniTask Run(string output=null,bool footprintGuides=false)
+        public static async UniTask Run(string output=null,bool footprintGuides=false,int detailPixels=600)
         {
+            if(detailPixels<200||detailPixels>2048)throw new ArgumentOutOfRangeException(nameof(detailPixels));
             output=output??Output;Directory.CreateDirectory(output);
-            var records=new List<string>();var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            var records=new List<string>();
             var scene=default(UnityEngine.SceneManagement.Scene);var views=new List<CrownVillageController>();
             GameObject root=null;Camera camera=null;Material terrain=null;CrownTerrainLayout ground=null;
             RenderTexture target=null;Texture2D capture=null,blankTexture=null;Sprite blankSprite=null;var previous=RenderTexture.active;
@@ -176,13 +177,15 @@ namespace HighLevelWar.Editor
                     if(transition.FromModelId.StartsWith("village-square-2:",StringComparison.Ordinal))clips.Add(transition.BodyAnimation);
                 using var resources=await CrownSettlementResources.PrepareAsync(clips);
                 foreach(var layout in DataApi.GetEnumerator<CrownSettlementLayoutCsvData>())CrownWholeSettlementRules.ValidateLayout(layout,catalog.Template(layout.TemplateId));
-                scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
-                UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
+                scene=EditorSceneManager.NewPreviewScene();
                 root=new GameObject("Forest whole settlement verification",typeof(RectTransform),typeof(Canvas));
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root,scene);
                 var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;var layer=(RectTransform)root.transform;layer.sizeDelta=new Vector2(map.Width*48,map.Height*48);
                 camera=new GameObject("Evidence camera",typeof(Camera)).GetComponent<Camera>();camera.orthographic=true;
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(camera.gameObject,scene);camera.scene=scene;
                 camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.12f,.16f,.10f);camera.cullingMask=1<<30;camera.allowHDR=false;canvas.worldCamera=camera;
-                new GameObject("Evidence light",typeof(Light)).GetComponent<Light>().type=LightType.Directional;
+                var light=new GameObject("Evidence light",typeof(Light)).GetComponent<Light>();light.type=LightType.Directional;
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(light.gameObject,scene);
                 var editor=ResourceApi.LoadGameObject("CrownMapEditor").GetComponent<CrownMapEditorView>();terrain=new Material(editor.Materials.Terrain);
                 ground=CrownTerrainAdapter.Build(map,catalog);ground.Bind(terrain);terrain.SetMatrix("_WorldToMap",Matrix4x4.identity);terrain.SetVector("_PreviewCell",Vector4.zero);
                 var terrainState=new CrownBattleState{MapId=map.Id,ActiveMap=map,Armies=new[]{new CrownArmyState()}};
@@ -223,7 +226,7 @@ namespace HighLevelWar.Editor
                 {
                     if(target==null||target.width!=width||target.height!=height)
                     {
-                        camera.targetTexture=null;if(target!=null){target.Release();UnityEngine.Object.DestroyImmediate(target);}if(capture!=null)UnityEngine.Object.DestroyImmediate(capture);
+                        camera.targetTexture=null;if(target!=null){if(RenderTexture.active==target)RenderTexture.active=previous;target.Release();UnityEngine.Object.DestroyImmediate(target);}if(capture!=null)UnityEngine.Object.DestroyImmediate(capture);
                         target=new RenderTexture(width,height,24,RenderTextureFormat.ARGB32);target.Create();capture=new Texture2D(width,height,TextureFormat.RGBA32,false);
                     }
                     camera.targetTexture=target;camera.orthographicSize=halfHeight;camera.transform.position=new Vector3(center.x,center.y,-10);
@@ -259,35 +262,53 @@ namespace HighLevelWar.Editor
                     {
                         if(!seen.Add(appearance.ModelSpriteKey))continue;
                         Paint(index,appearance.Faction,appearance.State,false);var center=Point(b)+new Vector2(model.ModelOffset.x,-model.ModelOffset.y)*48;
-                        var blue=Capture("model-"+appearance.ModelSpriteKey,center,100,600,600);v.ShowOwnership(null,0xA83248,true);var red=Capture(null,center,100,600,600);
+                        var blue=Capture("model-"+appearance.ModelSpriteKey,center,100,detailPixels,detailPixels);v.ShowOwnership(null,0xA83248,true);var red=Capture(null,center,100,detailPixels,detailPixels);
                         Check(Differences(blue,red)>4,"visible small player colour on whole model "+appearance.ModelSpriteKey);
                         v.ShowOwnership(null,0x497DCD,true);
                         if(string.IsNullOrWhiteSpace(appearance.ConstructionAnimationId))continue;
                         var clip=CrownAnimationRules.Presentation(appearance.ConstructionAnimationId);Check(clip.Frames.Length==9&&Mathf.Abs(clip.Duration-3)<.001f,"preserved authored frame count and duration "+clip.Id);
                         Check(clip.Frames[8].SpriteKey==appearance.ModelSpriteKey&&clip.Frames[8].SourceUv==new Rect(0,0,1,1),"exact static endpoint "+clip.Id);
                         var source=ResourceApi.LoadSprite(layout.Document.Find(appearance.Faction,"empty").ModelSpriteKey);var targetSprite=ResourceApi.LoadSprite(appearance.ModelSpriteKey);
-                        var baseline=Capture(null,center,100,600,600);
+                        var baseline=Capture(null,center,100,detailPixels,detailPixels);
                         for(int frame=0;frame<clip.Frames.Length;frame++)
                         {
                             float seconds=clip.PlaybackSequence.TimeAt(frame)+.001f;
                             v.WholeConstruction(source,targetSprite,clip,seconds,appearance.ConstructionRegion);
-                            var pixels=Capture("animation-"+clip.Id+"-"+frame,center,100,600,600);
+                            var pixels=Capture("animation-"+clip.Id+"-"+frame,center,100,detailPixels,detailPixels);
                             Check(frame>=7?Differences(pixels,baseline)==0:Differences(pixels,baseline)>100,(frame>=7?"pixel-exact finished model ":"distinct authored construction pose ")+clip.Id+" "+frame);
-                            v.ShowOwnership(null,0xA83248,true);var redFrame=Capture(null,center,100,600,600);v.ShowOwnership(null,0x497DCD,true);
+                            v.ShowOwnership(null,0xA83248,true);var redFrame=Capture(null,center,100,detailPixels,detailPixels);v.ShowOwnership(null,0x497DCD,true);
                             Check(Differences(pixels,redFrame)>4,"construction frame retains player dye "+clip.Id+" "+frame);
                             if(frame<clip.Frames.Length-2)
                             {
                                 // A transparent foundation excludes all fixed village cloth from this assertion.
                                 float middle=clip.PlaybackSequence.TimeAt(frame)+clip.Frames[frame].Seconds*.5f;
                                 v.WholeConstruction(blankSprite,targetSprite,clip,middle,appearance.ConstructionRegion);
-                                var isolatedBlue=Capture("isolated-"+clip.Id+"-"+frame,center,100,600,600);
-                                v.ShowOwnership(null,0xA83248,true);var isolatedRed=Capture(null,center,100,600,600);v.ShowOwnership(null,0x497DCD,true);
+                                var isolatedBlue=Capture("isolated-"+clip.Id+"-"+frame,center,100,detailPixels,detailPixels);
+                                v.ShowOwnership(null,0xA83248,true);var isolatedRed=Capture(null,center,100,detailPixels,detailPixels);v.ShowOwnership(null,0x497DCD,true);
                                 Check(Differences(isolatedBlue,isolatedRed)>4,"isolated construction subject has player dye "+clip.Id+" "+frame,true);
                             }
                         }
                         v.WholeModel(targetSprite);
                     }
                 }
+                foreach(var building in terrainState.Buildings)building.Owner=-1;
+                CrownTerritoryRules.Refresh(terrainState);ground.Factions.Update(terrainState);
+                var neutralSeen=new HashSet<string>();
+                for(int index=0;index<map.Buildings.Count;index++)
+                {
+                    var definition=map.Buildings[index];var model=catalog.Template(definition.TemplateId);
+                    var layout=CrownSettlementLayoutCsvData.Find(map.Id,definition.TemplateId);
+                    var appearance=layout.Document.Find(CrownFaction.Empire,"empty",false,model.Id);
+                    if(!neutralSeen.Add(appearance.ModelSpriteKey))continue;
+                    var view=views[index];view.WholeModel(ResourceApi.LoadSprite(appearance.ModelSpriteKey));
+                    view.AdaptRoad(model,terrain,definition.Anchor,map);view.WholeAppearance(layout,model,appearance,Point(definition));
+                    view.ShowOwnership(null,CrownPlayerColors.Neutral,false);
+                    var center=Point(definition)+new Vector2(model.ModelOffset.x,-model.ModelOffset.y)*48;
+                    Capture("model-"+appearance.ModelSpriteKey,center,100,detailPixels,detailPixels);
+                    Check(true,"neutral model on shared terrain "+appearance.ModelSpriteKey);
+                }
+                foreach(var building in terrainState.Buildings)building.Owner=0;
+                CrownTerritoryRules.Refresh(terrainState);ground.Factions.Update(terrainState);
                 // Shared courtyard transitions use the same complete artwork branch as the board.
                 // Cover build, cancel and demolition endpoints without replacing their authored tracks.
                 {
@@ -343,7 +364,7 @@ namespace HighLevelWar.Editor
                 if(camera!=null)camera.targetTexture=null;RenderTexture.active=previous;if(target!=null){target.Release();UnityEngine.Object.DestroyImmediate(target);}if(capture!=null)UnityEngine.Object.DestroyImmediate(capture);
                 if(blankSprite!=null)UnityEngine.Object.DestroyImmediate(blankSprite);if(blankTexture!=null)UnityEngine.Object.DestroyImmediate(blankTexture);
                 ground?.Dispose();if(terrain!=null)UnityEngine.Object.DestroyImmediate(terrain);
-                if(scene.IsValid()){UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);EditorSceneManager.CloseScene(scene,true);}
+                if(scene.IsValid())EditorSceneManager.ClosePreviewScene(scene);
                 File.WriteAllLines(output+"verification.txt",records);
             }
         }

@@ -27,7 +27,8 @@ namespace HighLevelWar.Editor
         }
         // A bounded sweep avoids losing a complete review to a reload between Editor updates.
         // It uses exactly the same time sampler, controller pose, capture and cleanup as Start.
-        public static string Capture(string[] visuals,string outputFolder,int colorRgb=0,float pixelsPerUnit=3,string onlyGroup=null,float viewport=160)
+        // Optional offline sources replace pixels only; authored layout, timing and frame registration stay unchanged.
+        public static string Capture(string[] visuals,string outputFolder,int colorRgb=0,float pixelsPerUnit=3,string onlyGroup=null,float viewport=160,IReadOnlyDictionary<string,string> candidateSources=null)
         {
             if(m_Session!=null)throw new InvalidOperationException("A native animation review is already running.");
             ValidateRequest(visuals,outputFolder,pixelsPerUnit,viewport);
@@ -36,7 +37,7 @@ namespace HighLevelWar.Editor
             File.WriteAllText(receipt,"running");
             try
             {
-                m_Session=new Session(visuals,outputFolder,colorRgb,pixelsPerUnit,onlyGroup,viewport);
+                m_Session=new Session(visuals,outputFolder,colorRgb,pixelsPerUnit,onlyGroup,viewport,candidateSources);
                 bool complete=false;
                 for(int tick=0;tick<100000;tick++)
                     if(m_Session.Advance(float.MaxValue)){complete=true;break;}
@@ -85,6 +86,9 @@ namespace HighLevelWar.Editor
             private readonly List<CrownAnimationData> m_Clips;
             private readonly List<string> m_Log=new();
             private readonly List<Color32[]> m_Frames=new();
+            private readonly Dictionary<string,string> m_CandidateSources=new(StringComparer.Ordinal);
+            private readonly Dictionary<string,Sprite> m_CandidateSprites=new(StringComparer.Ordinal);
+            private readonly List<Texture2D> m_CandidateTextures=new();
             private readonly string m_Output;
             private readonly int m_Pixels,m_Color;
             private readonly float m_Viewport;
@@ -102,7 +106,7 @@ namespace HighLevelWar.Editor
             private float m_Time;
             private double m_LastTick;
             public string Status=>m_Clip+"/"+m_Clips.Count+" clips; "+m_Captured+" native frames; "+m_Output;
-            public Session(string[] visuals,string output,int color,float pixelsPerUnit,string onlyGroup,float viewport)
+            public Session(string[] visuals,string output,int color,float pixelsPerUnit,string onlyGroup,float viewport,IReadOnlyDictionary<string,string> candidateSources=null)
             {
                 m_Output=output;m_Color=color;m_Viewport=viewport;m_Pixels=Mathf.RoundToInt(m_Viewport*pixelsPerUnit);
                 m_Original=SceneManager.GetActiveScene();ResourceApi.Initialize();
@@ -115,16 +119,32 @@ namespace HighLevelWar.Editor
                         .Where(c=>requested.Contains(c.VisualId) && (c.Kind<=CrownAnimationKind.Move || c.Kind==CrownAnimationKind.SkillAction) && (onlyGroup==null || c.GroupId==onlyGroup))
                         .OrderBy(c=>c.VisualId,StringComparer.Ordinal).ThenBy(c=>c.Kind==CrownAnimationKind.Idle?0:1).ThenBy(c=>c.Id,StringComparer.Ordinal).ToList();
                     if(m_Clips.Count==0)throw new InvalidOperationException("No authored unit animations found.");
+                    if(candidateSources!=null)
+                    {
+                        var keys=new HashSet<string>(m_Clips.SelectMany(c=>c.Frames).Select(f=>f.SpriteKey),StringComparer.Ordinal);
+                        string sourceRoot=Path.GetFullPath("ArtSources").TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar;
+                        foreach(var candidate in candidateSources)
+                        {
+                            if(!keys.Contains(candidate.Key) || string.IsNullOrWhiteSpace(candidate.Value))
+                                throw new ArgumentException("Candidate must replace a selected authored sprite key: "+candidate.Key);
+                            string path=Path.GetFullPath(candidate.Value);
+                            if(!path.StartsWith(sourceRoot,StringComparison.OrdinalIgnoreCase) || !string.Equals(Path.GetExtension(path),".png",StringComparison.OrdinalIgnoreCase) || !File.Exists(path))
+                                throw new ArgumentException("Candidate PNG must exist under ArtSources: "+candidate.Key);
+                            m_CandidateSources.Add(candidate.Key,path);
+                        }
+                    }
                     Directory.CreateDirectory(output);
-                    m_Scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
-                    SceneManager.SetActiveScene(m_Scene);m_Ui=UiApi.EditorOperation.BeginPreloadedViewValidationScope();
+                    m_Scene=EditorSceneManager.NewPreviewScene();
+                    m_Ui=UiApi.EditorOperation.BeginPreloadedViewValidationScope();
                     m_Engine=UnityEngine.Object.FindObjectOfType<HighLevelWarGameEngine>(true);
                     if(m_Engine!=null){m_PreviousUnitMaterial=m_Engine.UnitColorMaterial;m_Engine.UnitColorMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/Art/UI/Crown_UnitDye.mat");}
                     m_Camera=new GameObject("Native animation review camera",typeof(Camera)).GetComponent<Camera>();
+                    SceneManager.MoveGameObjectToScene(m_Camera.gameObject,m_Scene);m_Camera.scene=m_Scene;
                     m_Camera.orthographic=true;m_Camera.orthographicSize=m_Viewport*.5f;m_Camera.transform.position=new Vector3(0,20,-10);
                     m_Camera.clearFlags=CameraClearFlags.SolidColor;m_Camera.backgroundColor=new Color(.10f,.13f,.16f,1);m_Camera.cullingMask=1<<30;m_Camera.allowHDR=false;
-                    new GameObject("Review light",typeof(Light));
+                    var light=new GameObject("Review light",typeof(Light));SceneManager.MoveGameObjectToScene(light,m_Scene);
                     var canvas=new GameObject("Native animation review canvas",typeof(Canvas)).GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;canvas.worldCamera=m_Camera;
+                    SceneManager.MoveGameObjectToScene(canvas.gameObject,m_Scene);
                     canvas.gameObject.layer=30;
                     var ground=new GameObject("Ground baseline",typeof(UnityEngine.UI.Image)).GetComponent<UnityEngine.UI.Image>();
                     ground.transform.SetParent(canvas.transform,false);ground.gameObject.layer=30;
@@ -193,7 +213,21 @@ namespace HighLevelWar.Editor
             private void Capture(CrownAnimationData clip,int index,bool left,CrownAnimationData effect=null,float effectSeconds=0,string sampleName=null,float effectOpacity=1)
             {
                 var frame=clip.Frames[index];
-                var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(CrownAnimationResolutionAssets.RuntimePath(frame.SpriteKey));
+                Sprite sprite;
+                if(m_CandidateSources.TryGetValue(frame.SpriteKey,out var candidate))
+                {
+                    if(!m_CandidateSprites.TryGetValue(frame.SpriteKey,out sprite))
+                    {
+                        var texture=new Texture2D(2,2,TextureFormat.RGBA32,false);m_CandidateTextures.Add(texture);
+                        var bytes=File.ReadAllBytes(candidate);
+                        if(!texture.LoadImage(bytes))throw new IOException("Invalid candidate PNG: "+candidate);
+                        sprite=Sprite.Create(texture,new Rect(0,0,texture.width,texture.height),Vector2.one*.5f);sprite.name=frame.SpriteKey;
+                        m_CandidateSprites.Add(frame.SpriteKey,sprite);
+                        using var sha=System.Security.Cryptography.SHA256.Create();
+                        m_Log.Add("candidate key="+frame.SpriteKey+" source="+candidate+" size="+texture.width+"x"+texture.height+" sha256="+string.Concat(sha.ComputeHash(bytes).Select(b=>b.ToString("x2")))+"; authored frame and layout unchanged");
+                    }
+                }
+                else sprite=AssetDatabase.LoadAssetAtPath<Sprite>(CrownAnimationResolutionAssets.RuntimePath(frame.SpriteKey));
                 if(sprite==null)throw new InvalidOperationException("Missing runtime sprite "+frame.SpriteKey);
                 var layout=DataApi.GetData<CrownPresentationData>().Units.Find(u=>u.UnitId==clip.VisualId);
                 if(layout==null)throw new InvalidOperationException("Missing native layout "+clip.VisualId);
@@ -233,13 +267,15 @@ namespace HighLevelWar.Editor
             public void Dispose()
             {
                 if(m_Controller!=null){m_Controller.Close();m_Controller.Destroy();m_Controller=null;m_View=null;}
+                foreach(var sprite in m_CandidateSprites.Values)if(sprite!=null)UnityEngine.Object.DestroyImmediate(sprite);m_CandidateSprites.Clear();
+                foreach(var texture in m_CandidateTextures)if(texture!=null)UnityEngine.Object.DestroyImmediate(texture);m_CandidateTextures.Clear();
                 if(m_Engine!=null)m_Engine.UnitColorMaterial=m_PreviousUnitMaterial;
                 if(m_Camera!=null)m_Camera.targetTexture=null;
                 if(m_Readback!=null)UnityEngine.Object.DestroyImmediate(m_Readback);
                 if(m_Target!=null){m_Target.Release();UnityEngine.Object.DestroyImmediate(m_Target);}
                 if(m_Neutral!=null)UnityEngine.Object.DestroyImmediate(m_Neutral);
                 if(m_Original.IsValid() && m_Original.isLoaded)SceneManager.SetActiveScene(m_Original);
-                if(m_Scene.IsValid() && m_Scene.isLoaded)EditorSceneManager.CloseScene(m_Scene,true);
+                if(m_Scene.IsValid())EditorSceneManager.ClosePreviewScene(m_Scene);
                 m_Ui?.Dispose();m_Ui=null;m_Data?.Dispose();
             }
         }

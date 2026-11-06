@@ -60,7 +60,7 @@ namespace HighLevelWar
         internal static readonly ECrownUnitTag[] BonusTagKinds=(ECrownUnitTag[])Enum.GetValues(typeof(ECrownUnitTag));
         public static CrownAttackProfile? Available(CrownBattleState state,CrownUnitState unit,int distance,bool healing=false,string requestedId=null,bool counter=false,bool? scatter=null,bool allowSkill=false)
         {
-            if(unit.Channel!=null || unit.Summon?.Completed==false || unit.Summon!=null && (counter || !allowSkill))return null;
+            if(CrownBuffRules.IsFrozen(unit) || unit.Channel!=null || unit.Summon?.Completed==false || unit.Summon!=null && (counter || !allowSkill))return null;
             var stats=CrownBoardRules.UnitData(unit);
             foreach(var id in stats.AttackIds)
             {
@@ -73,7 +73,7 @@ namespace HighLevelWar
         }
         public static void Grid(CrownBattleState state,CrownUnitState unit,IEnumerable<CrownCell> origins,Dictionary<CrownCell,CrownAttackCsvData> output,string requestedId=null)
         {
-            output.Clear();var stats=CrownBoardRules.UnitData(unit);var map=CrownBoardRules.Map(state);
+            output.Clear();if(CrownBuffRules.IsFrozen(unit))return;var stats=CrownBoardRules.UnitData(unit);var map=CrownBoardRules.Map(state);
             foreach(var id in stats.AttackIds)
             {
                 if(!string.IsNullOrEmpty(requestedId) && id!=requestedId)continue;

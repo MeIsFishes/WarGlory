@@ -93,6 +93,7 @@ namespace HighLevelWar
             {
                 if(error==null)CrownPresentation.SynchronizeUnit(c,action.Unit);
                 CrownPresentation.ClearSnapshot(c);
+                if(error==null)c.NotifyPresentationCompleted();
             }
             else if(CrownActionScheduling.CanPresent(c,c.CurrentPresentation))CrownPresentation.RevealParticipants(c);
             if(error!=null)CrownAudio.Play("Invalid");

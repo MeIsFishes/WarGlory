@@ -4,7 +4,7 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    /// <summary>Construction shares the existing single building order and owner-turn clock.</summary>
+    /// <summary>Settlement construction completes immediately, independently of production orders.</summary>
     public static partial class CrownSettlementConstructionRules
     {
         internal static CrownBuildingDefinition Definition(CrownBattleState state,CrownBuildingState building)
@@ -107,7 +107,7 @@ namespace HighLevelWar
             {errors.Add(BbxCommon.LocApi.GetLocText("CROWN_CONSTRUCTION_NotOwner"));return errors;}
             if(state.Phase!=CrownPhase.Ready || state.Winner!=-2 || state.Armies[building.Owner].Info.Defeated)
             {errors.Add(LocApi.GetLocText("CROWN_TEXT_0005"));return errors;}
-            if(building.Order!=CrownOrderKind.None)
+            if(building.Order==CrownOrderKind.Construction)
             {errors.Add(LocApi.GetLocText("CROWN_TEXT_0185"));return errors;}
             try
             {
@@ -133,19 +133,23 @@ namespace HighLevelWar
             return errors;
         }
 
-        public static string Start(CrownBattleState state,CrownBuildingState building,string stageId)
+        public static string Start(CrownBattleState state,CrownBuildingState building,string stageId,string bonusUnitId=null)
         {
             using var resources=CrownResourceRules.Batch(state);
             var problems=Problems(state,building,stageId);
             if(problems.Count>0)return string.Join("\n",problems);
-            var definition=Definition(state,building);var stage=Stage(definition,stageId,out _);var army=state.Armies[building.Owner];
-            var snapshot=Snapshot(state,definition,building,stage.Name);
+            var definition=Definition(state,building);var stage=Stage(definition,stageId,out var route);var army=state.Armies[building.Owner];
+            if(CrownUnitBonusRules.RequiresConstructionSelection(state,building,stageId))
+            {
+                string problem=string.IsNullOrEmpty(bonusUnitId)?LocApi.GetLocText("CROWN_BONUS_UI_Choose"):
+                    CrownUnitBonusRules.CandidateProblem(state,building,bonusUnitId,stageId);
+                if(problem!=null)return problem;
+                building.AssignedBonusUnitId=bonusUnitId;
+            }
+            else if(!string.IsNullOrEmpty(bonusUnitId) && bonusUnitId!=building.AssignedBonusUnitId)
+                return LocApi.GetLocText("CROWN_BONUS_AlreadyAssigned");
             army.Economy.Food-=stage.Food;army.Economy.Gold-=stage.Gold;
-            building.Order=CrownOrderKind.Construction;building.ConstructionStageId=stage.Id;
-            building.SubmittedTurn=army.Info.OwnTurn;building.Remaining=1;
-            building.PaidFood=stage.Food;building.PaidGold=stage.Gold;building.PauseReason=null;
-            Record(state,definition,building,snapshot,"开始建造");
-            CrownResourceRules.Changed(state);
+            Complete(state,definition,building,stage,route);
             return null;
         }
 
@@ -176,23 +180,30 @@ namespace HighLevelWar
                     building.SubmittedTurn>=state.Armies[building.Owner].Info.OwnTurn)continue;
                 ValidateState(state,building);
                 var stage=Stage(definition,building.ConstructionStageId,out var route);
-                var snapshot=Snapshot(state,definition,building,stage.Name);
-                var replacement=SimplePool<List<CrownSettlementBuiltStage>>.Alloc();
-                try
-                {
-                    int slot=ConstructionSlot(definition,building.CompletedConstruction,route.Id);
-                    foreach(var built in building.CompletedConstruction)
-                        if(built.RouteId!=route.Id)replacement.Add(built.Copy());
-                    replacement.Add(new CrownSettlementBuiltStage{RouteId=route.Id,StageId=stage.Id,SlotIndex=slot});
-                    replacement.Sort((a,b)=>a.SlotIndex.CompareTo(b.SlotIndex));
-                    CrownSettlementEffectRules.ReplaceBuildingSources(state,building,definition,replacement);
-                    building.CompletedConstruction.Clear();building.CompletedConstruction.AddRange(replacement);
-                    building.UsedBuilds++;CrownEconomyRules.ClearOrder(state,building);
-                    Record(state,definition,building,snapshot,"建筑完成");
-                    CrownResourceRules.Changed(state);
-                }
-                finally{replacement.CollectToPool();}
+                CrownEconomyRules.ClearOrder(state,building);
+                Complete(state,definition,building,stage,route);
             }
+        }
+
+        private static void Complete(CrownBattleState state,CrownBuildingDefinition definition,CrownBuildingState building,
+            CrownSettlementStageDefinition stage,CrownSettlementRouteDefinition route)
+        {
+            var snapshot=Snapshot(state,definition,building,stage.Name);
+            var replacement=SimplePool<List<CrownSettlementBuiltStage>>.Alloc();
+            try
+            {
+                int slot=ConstructionSlot(definition,building.CompletedConstruction,route.Id);
+                foreach(var built in building.CompletedConstruction)
+                    if(built.RouteId!=route.Id)replacement.Add(built.Copy());
+                replacement.Add(new CrownSettlementBuiltStage{RouteId=route.Id,StageId=stage.Id,SlotIndex=slot});
+                replacement.Sort((a,b)=>a.SlotIndex.CompareTo(b.SlotIndex));
+                CrownSettlementEffectRules.ReplaceBuildingSources(state,building,definition,replacement);
+                building.CompletedConstruction.Clear();building.CompletedConstruction.AddRange(replacement);
+                building.UsedBuilds++;
+                Record(state,definition,building,snapshot,"建筑完成");
+                CrownResourceRules.Changed(state);
+            }
+            finally{replacement.CollectToPool();}
         }
     }
 }

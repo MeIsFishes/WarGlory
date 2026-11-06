@@ -4,7 +4,17 @@
 
 每次处理请求时，还必须读取并遵循 [项目主代理规则与 skill 索引](../../project-files/MAIN_AGENT.md)。关联主代理的项目级 skill 统一登记在该文件中，本文件保留底层 skill 索引。
 
-操作 Unity 时读取并遵循 `.codex/private-skills/operate-unity/SKILL.md`：先从完整工具集发现当前会话可用的 Unity MCP；必须由 Unity Editor 序列化或导入的资产生成脚本通过 Unity MCP 执行，物件构建、测试和一般 Editor 操作不强制使用 MCP，可以使用项目允许的脚本通道。除 `initialize-empty-project` 明确要求下载的 Unity MCP Editor 包外，主代理不主动安装、配置或恢复 Unity MCP，也不得仅因 MCP 不可用而阻塞可由脚本完成的范围。只有用户在当次请求中明确要求使用、诊断或恢复 Unity MCP 时，才读取 `.codex/private-skills/recover-unity-mcp/SKILL.md`。
+## 团结编辑器与官方 MCP
+
+项目使用团结官方 `cn.tuanjie.codely.bridge` 与官方 Codely CLI MCP 服务。操作编辑器时从完整工具目录发现当前官方工具（服务名可能不同，本项目现有前缀为 `mcp__tuanjie__`），读取所需工具的实际 schema，先用 `unity_editor(get_state)` 确认连接和编辑器状态，再核对目标工程。优先按官方工具提供的说明执行，不沿用其他 MCP 实现的工具名或传输配置。
+
+保护用户的未保存内容；未经许可不关闭、重启 Editor 或终止进程。写入项目或调用会自动切换模式的工具前，确认未处于用户的 Play/Paused 会话；需要停止时先取得许可。Scene、Prefab、Material、ScriptableObject 等资产由 Editor API 序列化，不手写 YAML，不手动操作 `.meta`。复用项目现有公开框架、资产生成器和导出入口；必须由 Editor 序列化或导入的资产生成脚本通过当前会话已暴露的官方 MCP 执行。普通源码、JSON、CSV 文件编辑不要求 MCP。
+
+编译、导入和资产变更优先使用官方工具；验证采用清理控制台边界、执行操作、读取结果的顺序，`unity_editor(refresh)` 已自带清理和结果。当前会话直接读取编辑器状态、目标工程或场景及控制台成功，才能认定端到端可用；包安装、服务注册、端口监听或工具名出现均不能单独作为验收。
+
+除初始化 skill 明确要求安装官方 Editor 包外，只在用户要求配置或修复连接时调整客户端 MCP 配置。连接故障先区分工具暴露、服务注册、包解析/编译、Bridge 状态与审批阻止；审批拒绝不视为安装故障，不绕过审批或反复重装。不自行连接私有 Bridge Socket、不用临时客户端代替正式工具执行资产写操作。官方 MCP 不可用时继续完成不依赖它的源码、静态检查及项目允许的测试，准确记录未完成的 Editor 操作，不伪称资产已经生成。
+
+## 底层 Skill 索引
 
 主代理相关 skill 索引：
 
@@ -65,19 +75,13 @@
 17. name: `test-game-content`
    desc: 进入指定游戏内容时，通过框架 StageGroup 配置参数并直接启动。
    path: `.codex/private-skills/test-game-content/SKILL.md`
-18. name: `operate-unity`
-   desc: 操作 Unity 时发现完整工具集中的 MCP，并按资产生成、物件构建和测试任务选择执行通道。
-   path: `.codex/private-skills/operate-unity/SKILL.md`
-19. name: `recover-unity-mcp`
-   desc: 仅在用户当次明确要求时诊断和恢复 Unity MCP。
-   path: `.codex/private-skills/recover-unity-mcp/SKILL.md`
-20. name: `story-doc-writing`
+18. name: `story-doc-writing`
    desc: 编写或修改剧情叙述文档与设定文档时使用。
    path: `.codex/private-skills/story-doc-writing/SKILL.md`
-21. name: `final-goal-workflow`
+19. name: `final-goal-workflow`
    desc: 创建、维护或按里程碑实现用户指定的整体设计文档。
    path: `.codex/private-skills/final-goal-workflow/SKILL.md`
-22. name: `art-design`
+20. name: `art-design`
    desc: 制作、修改或验收游戏美术时遵循的设计原则。
    path: `.codex/private-skills/art-design/SKILL.md`
 

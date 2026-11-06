@@ -28,7 +28,8 @@ namespace HighLevelWar
                     duration+=step.Pose.Seconds;
                     if(!CrownProjectileStyle.Finite(duration))throw new InvalidOperationException("Pose sequence duration overflow");
                     var clip=CrownAnimationRules.Select(step.Pose.AnimationGroup,CrownBoardRules.UnitData(context.Unit).VisualId);
-                    if(clip.Kind!=CrownAnimationKind.SkillAction || step.Pose.Frame>=clip.Frames.Length)
+                    if(clip.Kind!=CrownAnimationKind.SkillAction || step.Pose.Frame>=clip.Frames.Length ||
+                        step.AlternateFrame.HasValue && (step.AlternateFrame.Value<0 || step.AlternateFrame.Value>=clip.Frames.Length))
                         throw new InvalidOperationException("Pose declaration does not match its formal bank: "+clip.Id);
                     var style=CrownAnimationPresentationStyles.Resolve(clip,default,context.Unit,null,true,true);
                     if(style.Duration>step.Pose.Seconds+.00001f)throw new InvalidOperationException("Pose presentation exceeds declared hold");

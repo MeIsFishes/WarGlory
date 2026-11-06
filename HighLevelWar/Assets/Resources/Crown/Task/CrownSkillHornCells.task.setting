@@ -1,0 +1,51 @@
+﻿{
+    "TaskType":  "BehaviorTree",
+    "Root":  "Root",
+    "BindingContext":  "TaskContextCrownSkill",
+    "Nodes":  [
+                  {
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "Execute"
+                                                      ]
+                                        },
+                      "Fields":  {
+
+                                 },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     },
+                      "Name":  "Root",
+                      "Type":  "BbxCommon.TaskBtRoot"
+                  },
+                  {
+                      "ConnectPoints":  {
+
+                                        },
+                      "Fields":  {
+
+                                 },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     },
+                      "Name":  "Execute",
+                      "Type":  "HighLevelWar.TaskOnceCrownSkillHornCells"
+                  }
+              ]
+}

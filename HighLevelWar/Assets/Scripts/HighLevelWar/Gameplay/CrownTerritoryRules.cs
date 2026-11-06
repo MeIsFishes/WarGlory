@@ -7,6 +7,8 @@ namespace HighLevelWar
     public sealed class CrownFactionInfluence
     {
         internal int[] Factions=Array.Empty<int>(),Prosperity=Array.Empty<int>();
+        internal readonly HashSet<int> DirtyCells=new();
+        internal string TransitionBuildingId;
         public int[] Cells {get;internal set;}=Array.Empty<int>();
         public int Revision {get;internal set;}
         internal void CopyFrom(CrownFactionInfluence source)
@@ -15,12 +17,16 @@ namespace HighLevelWar
             if(Cells.Length!=source.Cells.Length)Cells=new int[source.Cells.Length];
             Array.Copy(source.Factions,Factions,Factions.Length);Array.Copy(source.Prosperity,Prosperity,Prosperity.Length);
             Array.Copy(source.Cells,Cells,Cells.Length);Revision=source.Revision;
+            DirtyCells.Clear();DirtyCells.UnionWith(source.DirtyCells);
+            TransitionBuildingId=source.TransitionBuildingId;
         }
     }
     /// <summary>Battle-owned player territory. Faction influence is a separate presentation projection.</summary>
     public sealed class CrownTerritoryState
     {
         internal int[] Owners=Array.Empty<int>();
+        public readonly HashSet<int> DirtyCells=new();
+        internal readonly List<(int Index,int PreviousOwner)> RecalculatedCells=new();
         public IReadOnlyList<int> CellOwners=>Owners;
         public int Width {get;internal set;}
         public int Height {get;internal set;}
@@ -36,10 +42,11 @@ namespace HighLevelWar
         public CrownFactionInfluence InfluenceFor(int observer,bool fog)
             =>fog && observer>=0 && observer<ObservedInfluence.Count?ObservedInfluence[observer]:ActualInfluence;
     }
-    public static class CrownTerritoryRules
+    public static partial class CrownTerritoryRules
     {
         // Competitors are player slots for territory, or faction enum values for visual influence.
-        public static void Fill(CrownMapDefinition map,IReadOnlyList<int> owners,IReadOnlyList<int> prosperity,int competitors,int[] result)
+        public const int MaximumInfluenceDistance=7;
+        public static void Fill(CrownMapDefinition map,IReadOnlyList<int> owners,IReadOnlyList<int> prosperity,int competitors,int[] result,IEnumerable<int> dirty=null)
         {
             if(owners.Count!=map.Buildings.Count || prosperity.Count!=owners.Count || result.Length!=map.Width*map.Height || competitors<0)
                 throw new ArgumentException("Territory input dimensions differ");
@@ -47,10 +54,13 @@ namespace HighLevelWar
             try
             {
                 totals.Clear();nearest.Clear();for(int i=0;i<=competitors;i++){totals.Add(0);nearest.Add(int.MaxValue);}
-                for(int y=0;y<map.Height;y++)for(int x=0;x<map.Width;x++)
+                if(dirty==null)
+                    for(int index=0;index<result.Length;index++)Calculate(index);
+                else foreach(int index in dirty)Calculate(index);
+                void Calculate(int index)
                 {
                     for(int p=0;p<=competitors;p++){totals[p]=0;nearest[p]=int.MaxValue;}
-                    var cell=new CrownCell(x,y);
+                    var cell=new CrownCell(index%map.Width,index/map.Width);
                     for(int i=0;i<owners.Count;i++)
                     {
                         int owner=owners[i];if(owner < -1 || owner>=competitors)continue;
@@ -62,7 +72,7 @@ namespace HighLevelWar
                     int winner=-1,best=0,closest=int.MaxValue;
                     for(int p=0;p<=competitors;p++)if(totals[p]>best || totals[p]>0 && totals[p]==best && nearest[p]<closest)
                     {winner=p;best=totals[p];closest=nearest[p];}
-                    result[y*map.Width+x]=winner==competitors?-1:winner;
+                    result[index]=winner==competitors?-1:winner;
                 }
             }
             finally{totals.Clear();nearest.Clear();totals.CollectToPool();nearest.CollectToPool();}
@@ -84,6 +94,7 @@ namespace HighLevelWar
                 {
                     if(territory.Owners.Length!=map.Width*map.Height)territory.Owners=new int[map.Width*map.Height];
                     Fill(map,owners,prosperity,state.Armies.Length,territory.Owners);territory.Revision++;
+                    territory.DirtyCells.Clear();
                 }
                 RefreshInfluence(map,state,owners,prosperity,territory.ActualInfluence);
                 while(territory.ObservedInfluence.Count<state.Intel.Length)territory.ObservedInfluence.Add(new CrownFactionInfluence());
@@ -91,6 +102,86 @@ namespace HighLevelWar
                     RefreshInfluence(map,state,state.Intel[p].BuildingOwners,state.Intel[p].Prosperity,territory.ObservedInfluence[p]);
             }
             finally{owners.Clear();prosperity.Clear();owners.CollectToPool();prosperity.CollectToPool();}
+        }
+        public static void MarkDirty(CrownBattleState state,CrownBuildingDefinition building)
+        {
+            if(state.Territory==null)return;
+            MarkNearby(CrownBoardRules.Map(state),building,state.Territory.DirtyCells);
+        }
+        private static void MarkNearby(CrownMapDefinition map,CrownBuildingDefinition building,HashSet<int> dirty)
+        {
+            int left=building.Anchor.X,right=left,top=building.Anchor.Y,bottom=top;
+            foreach(var member in building.Members)
+            {left=Math.Min(left,member.X);right=Math.Max(right,member.X);top=Math.Min(top,member.Y);bottom=Math.Max(bottom,member.Y);}
+            for(int y=Math.Max(0,top-MaximumInfluenceDistance);y<=Math.Min(map.Height-1,bottom+MaximumInfluenceDistance);y++)
+                for(int x=Math.Max(0,left-MaximumInfluenceDistance);x<=Math.Min(map.Width-1,right+MaximumInfluenceDistance);x++)
+                    if(CrownFactionTerrainRules.Distance(new CrownCell(x,y),building)<=MaximumInfluenceDistance)dirty.Add(y*map.Width+x);
+        }
+        /// <summary>Commit only the union of marked cells, or immediately commit one settlement's reach.</summary>
+        public static bool FlushDirty(CrownBattleState state,CrownBuildingDefinition immediate=null)
+        {
+            var territory=state.Territory;if(territory==null)return false;
+            var map=CrownBoardRules.Map(state);var region=SimplePool<HashSet<int>>.Alloc();
+            var owners=SimplePool<List<int>>.Alloc();var prosperity=SimplePool<List<int>>.Alloc();
+            try
+            {
+                region.Clear();owners.Clear();prosperity.Clear();
+                if(immediate==null)region.UnionWith(territory.DirtyCells);else MarkNearby(map,immediate,region);
+                territory.RecalculatedCells.Clear();
+                foreach(int index in region)territory.RecalculatedCells.Add((index,territory.Owners[index]));
+                foreach(var definition in map.Buildings)
+                {var building=CrownBoardRules.Building(state,definition.Id);owners.Add(building?.Owner??-1);prosperity.Add(building?.Prosperity??0);}
+                if(region.Count>0)
+                {
+                    Fill(map,owners,prosperity,state.Armies.Length,territory.Owners,region);
+                    territory.DirtyCells.ExceptWith(region);territory.Revision++;
+                }
+                bool changed=UpdateInfluence(map,state,owners,prosperity,territory.ActualInfluence,immediate);
+                for(int p=0;p<territory.ObservedInfluence.Count;p++)
+                    changed|=UpdateInfluence(map,state,state.Intel[p].BuildingOwners,state.Intel[p].Prosperity,territory.ObservedInfluence[p],immediate);
+                return region.Count>0 || changed;
+            }
+            finally{region.Clear();owners.Clear();prosperity.Clear();region.CollectToPool();owners.CollectToPool();prosperity.CollectToPool();}
+        }
+        private static bool UpdateInfluence(CrownMapDefinition map,CrownBattleState state,IReadOnlyList<int> owners,IReadOnlyList<int> prosperity,CrownFactionInfluence result,CrownBuildingDefinition immediate)
+        {
+            // Metadata is staged; committed cells remain untouched until their playback boundary.
+            StageInfluence(map,state,owners,prosperity,result);
+            var region=SimplePool<HashSet<int>>.Alloc();
+            try
+            {
+                region.Clear();
+                if(immediate==null)region.UnionWith(result.DirtyCells);
+                else
+                {MarkNearby(map,immediate,region);region.IntersectWith(result.DirtyCells);}
+                if(region.Count==0)return false;
+                Fill(map,result.Factions,result.Prosperity,Enum.GetValues(typeof(CrownFaction)).Length,result.Cells,region);result.DirtyCells.ExceptWith(region);
+                result.TransitionBuildingId=immediate?.Id;result.Revision++;return true;
+            }
+            finally{region.Clear();region.CollectToPool();}
+        }
+        private static void StageInfluence(CrownMapDefinition map,CrownBattleState state,IReadOnlyList<int> owners,IReadOnlyList<int> prosperity,CrownFactionInfluence result)
+        {
+            for(int i=0;i<result.Factions.Length;i++)
+            {
+                int owner=i<owners.Count?owners[i]:-2;
+                int faction=owner==-1?-1:owner>=0 && owner<state.Armies.Length?(int)state.Armies[owner].Info.Faction:-2;
+                int points=i<prosperity.Count?prosperity[i]:0;
+                if(result.Factions[i]==faction && result.Prosperity[i]==points)continue;
+                result.Factions[i]=faction;result.Prosperity[i]=points;MarkNearby(map,map.Buildings[i],result.DirtyCells);
+            }
+        }
+        public static void RefreshObserved(CrownBattleState state)
+        {
+            if(state.Territory==null)return;
+            var map=CrownBoardRules.Map(state);
+            for(int p=0;p<state.Territory.ObservedInfluence.Count;p++)
+            {
+                var result=state.Territory.ObservedInfluence[p];
+                StageInfluence(map,state,state.Intel[p].BuildingOwners,state.Intel[p].Prosperity,result);
+                // Sight-only movement updates remain responsive; settlement changes wait for playback.
+                if(state.Territory.DirtyCells.Count==0)UpdateInfluence(map,state,state.Intel[p].BuildingOwners,state.Intel[p].Prosperity,result,null);
+            }
         }
         private static void RefreshInfluence(CrownMapDefinition map,CrownBattleState state,IReadOnlyList<int> owners,IReadOnlyList<int> prosperity,CrownFactionInfluence result)
         {
@@ -105,16 +196,21 @@ namespace HighLevelWar
                 if(result.Factions[i]!=faction || result.Prosperity[i]!=points){result.Factions[i]=faction;result.Prosperity[i]=points;changed=true;}
             }
             if(!changed)return;
-            CrownFactionTerrainRules.Fill(map,result.Factions,result.Prosperity,result.Cells);result.Revision++;
+            CrownFactionTerrainRules.Fill(map,result.Factions,result.Prosperity,result.Cells);result.Revision++;result.DirtyCells.Clear();result.TransitionBuildingId=null;
         }
         public static void Capture(CrownBattleState source,CrownBattleState destination)
         {
             // Detached rule simulations have no Stage; capture their derived state at the snapshot boundary.
             if(source.Territory==null || source.TerritoryInitialized.Value==0)Refresh(source);
+            CopyCommitted(source,destination);
+        }
+        public static void CopyCommitted(CrownBattleState source,CrownBattleState destination)
+        {
             var from=source.Territory;var to=destination.Territory??=new CrownTerritoryState();
             to.Width=from.Width;to.Height=from.Height;
             if(to.Owners.Length!=from.Owners.Length)to.Owners=new int[from.Owners.Length];
             Array.Copy(from.Owners,to.Owners,from.Owners.Length);to.Revision=from.Revision;
+            to.DirtyCells.Clear();to.DirtyCells.UnionWith(from.DirtyCells);
             to.ActualInfluence.CopyFrom(from.ActualInfluence);
             while(to.ObservedInfluence.Count<from.ObservedInfluence.Count)to.ObservedInfluence.Add(new CrownFactionInfluence());
             if(to.ObservedInfluence.Count>from.ObservedInfluence.Count)to.ObservedInfluence.RemoveRange(from.ObservedInfluence.Count,to.ObservedInfluence.Count-from.ObservedInfluence.Count);

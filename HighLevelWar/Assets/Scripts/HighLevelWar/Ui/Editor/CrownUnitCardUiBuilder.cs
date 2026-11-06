@@ -20,13 +20,15 @@ namespace HighLevelWar
             v.LockIcon.uvRect=new Rect(.2f,.1f,.6f,.8f);v.LockIcon.raycastTarget=false;v.LockIcon.gameObject.SetActive(false);
             v.Cost=CrownUiEditor.Text("Cost",root,"",42,-19,270,36,18);
             var resources=CrownUiEditor.Rect("ResourceRow",root,0,-19,380,36);v.ResourceRow=resources.gameObject;
-            v.ResourceValues=new TMPro.TextMeshProUGUI[2];
+            v.ResourceValues=new TMPro.TextMeshProUGUI[3];v.ResourceIcons=new UnityEngine.UI.RawImage[3];
             var atlas=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_ResourceIcons.png");
             if(atlas==null)throw new System.InvalidOperationException("Missing Crown resource icons");
-            for(int i=0;i<2;i++)
+            for(int i=0;i<3;i++)
             {
                 var icon=CrownUiEditor.Rect("Icon"+i,resources,-84+i*134,0,24,24).gameObject.AddComponent<UnityEngine.UI.RawImage>();
                 icon.texture=atlas;icon.uvRect=new Rect(i/3f,0,1/3f,1);icon.raycastTarget=false;
+                v.ResourceIcons[i]=icon;
+                if(i==2){icon.texture=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_TributeIcon.png");icon.uvRect=new Rect(0,0,1,1);}
                 v.ResourceValues[i]=CrownUiEditor.Text("Value"+i,resources,"",-18+i*134,0,108,30,18);
             }
             foreach(var text in root.GetComponentsInChildren<TMPro.TextMeshProUGUI>())text.font=CrownUiEditor.SerifFont();

@@ -9,7 +9,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskNodeParallel_1"
+          "StrategicDirectionSequence"
         ]
       },
       "Conditions": {
@@ -37,7 +37,7 @@
           "TaskNodeSequence_21",
           "TaskNodeSequence_24",
           "TaskNodeSequence_28",
-          "attack_yield_seq"
+          "TaskNodeSequence_31"
         ]
       },
       "Conditions": {
@@ -751,15 +751,15 @@
       }
     },
     {
-      "Name": "attack_yield_seq",
+      "Name": "TaskNodeSequence_31",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "attack_fraction_add",
-          "attack_fraction_log",
-          "attack_value_add",
-          "attack_value_log"
+          "TaskOnceBlackboardNumber_32",
+          "TaskOnceCrownAiScoreLog_33",
+          "TaskOnceBlackboardNumber_34",
+          "TaskOnceCrownAiScoreLog_35"
         ]
       },
       "Conditions": {
@@ -769,7 +769,7 @@
       }
     },
     {
-      "Name": "attack_fraction_add",
+      "Name": "TaskOnceBlackboardNumber_32",
       "Type": "BbxCommon.TaskOnceBlackboardNumber",
       "Fields": {
         "Key": {
@@ -797,7 +797,7 @@
       }
     },
     {
-      "Name": "attack_fraction_log",
+      "Name": "TaskOnceCrownAiScoreLog_33",
       "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
       "Fields": {
         "ScoreKey": {
@@ -825,7 +825,7 @@
       }
     },
     {
-      "Name": "attack_value_add",
+      "Name": "TaskOnceBlackboardNumber_34",
       "Type": "BbxCommon.TaskOnceBlackboardNumber",
       "Fields": {
         "Key": {
@@ -853,7 +853,7 @@
       }
     },
     {
-      "Name": "attack_value_log",
+      "Name": "TaskOnceCrownAiScoreLog_35",
       "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
       "Fields": {
         "ScoreKey": {
@@ -871,6 +871,38 @@
         "ArgumentKeys": {
           "Source": "Value",
           "Value": "Tactics.Fact.EffectivePower"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StrategicDirectionSequence",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeParallel_1",
+          "StrategicDirection"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StrategicDirection",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiStrategicTargetDirectionScore"
         }
       },
       "ConnectPoints": {},

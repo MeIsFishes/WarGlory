@@ -53,7 +53,7 @@ Shader "Crown/VillageForeground"
         _WholeAccentPalette ("Accent cloth palette: red, blue, goblin green", Float) = 2
         _ConstructionAccentPalette ("Construction cloth palette: red, blue, goblin green", Float) = 2
         _MatteFeatherUv ("Source matte fringe radius", Vector) = (.025,.025,0,0)
-        _BannerProfile ("Headquarters cloth: 0 roof, 1 crimson, 2 teal, 3 goblin green", Float) = 0
+        _BannerProfile ("Headquarters cloth: 0 roof, 1 crimson, 2 teal, 3 goblin green, 4 blue", Float) = 0
         _RoofStraw ("Select golden straw instead of red terracotta", Float) = 0
         _Roof0 ("Roof tint region 0", Vector) = (0,0,0,0)
         _Roof1 ("Roof tint region 1", Vector) = (0,0,0,0)
@@ -185,15 +185,18 @@ Shader "Crown/VillageForeground"
                 float chroma=hi-lo,scale=max(hi,.03);
                 float red=smoothstep(.15,.35,(rgb.r-max(rgb.g,rgb.b))/scale)*(1-smoothstep(.07,.22,(rgb.g-rgb.b)/max(chroma,.01)));
                 float teal=smoothstep(.12,.3,(min(rgb.g,rgb.b)-rgb.r)/scale);
+                float blue=smoothstep(.16,.38,(rgb.b-rgb.r)/scale)*smoothstep(.04,.2,(rgb.b-rgb.g)/scale);
                 if(_BannerProfile>.5)mask=_OwnershipTint*(_BannerProfile>1.5?teal:red)*smoothstep(.22,.42,chroma/scale);
                 if(_BannerProfile>2.5)mask=roof*_OwnershipTint*
                     smoothstep(-.04,.015,(rgb.g-max(rgb.r,rgb.b))/scale)*
                     smoothstep(.12,.32,(min(rgb.r,rgb.g)-rgb.b)/scale);
+                if(_BannerProfile>3.5)mask=roof*_OwnershipTint*blue*smoothstep(.22,.42,chroma/scale);
                 if(_WholeTint>.5)
                 {
                     float palette=construction>.5?_ConstructionAccentPalette:_WholeAccentPalette;
                     float accent=palette<1.5?red:teal;
                     if(palette>2.5)accent=smoothstep(-.04,.015,(rgb.g-max(rgb.r,rgb.b))/scale)*smoothstep(.12,.32,(min(rgb.r,rgb.g)-rgb.b)/scale);
+                    if(palette>3.5)accent=blue;
                     // Authored construction cloth is independent of static model UV regions and roof pigment.
                     mask=(construction>.5?1:roof)*_OwnershipTint*lerp(accent*smoothstep(.16,.32,chroma/scale),1,_WholeAccentSolid*step(construction,.5));
                 }

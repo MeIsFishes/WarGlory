@@ -1,0 +1,14 @@
+{
+ "Version":1,
+ "SpriteKey":"Crown_Settlement_Whole_FarmPost_Empire",
+ "Width":1254, "Height":1254,
+ "SourceHash":"ae5930c9ff21acad704846f32aca60af1a2a02b7ee0b5a99de0d4514447b3648",
+ "LayoutPath":"Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
+ "LayoutHash":"6ae2e614aaca449d70683c98b0ee2f8949da429050012ce1975a938011cad290",
+ "GroundAnnotation":"ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_Whole_FarmPost_Empire.png",
+ "AtlasColumns":1, "AtlasRows":1,
+ "Roads":"Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths",
+ "Vegetation":"White labels grass and green leaves; entities mask protects source-aligned bushes and crops; golden wheat and red fruits are protected materials.",
+ "Ground":"Opaque grayscale; source-aligned per-cell contact feather only; plants/buildings/props/blank gutters protected.",
+ "ManualProtectionBoxesTopLeft1254":"710,70,210,245;400,285,115,125;825,285,180,140;20,480,235,245;320,420,225,150;835,530,145,100;1150,540,105,230;825,745,385,145;385,890,185,135;635,940,290,245"
+}

@@ -13,6 +13,7 @@ namespace HighLevelWar
         public Image Icon;
         public TextMeshProUGUI Arrow;
         public RectTransform ClipViewport;
+        [Min(0)] public float PopupHorizontalInset;
         public Action<UiChoiceButton> Requested;
         public bool Available=>Button!=null && Button.IsInteractable() && Button.gameObject.activeInHierarchy;
         void IUiInit.OnUiInit(UiControllerBase controller)=>Button.onClick.AddListener(Request);

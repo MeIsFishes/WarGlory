@@ -1,0 +1,98 @@
+﻿[
+    {
+        "Key":  "Crown_REP_SMIL_Idle_Flat_01",
+        "Base":  "exec-8e6a9282-34b9-4c39-9248-87998a39d789.png",
+        "GloveEdit":  "exec-37d33ed2-5837-4106-bda9-7fb4351a39ad.png",
+        "Rect":  [
+                     708,
+                     528,
+                     63,
+                     61
+                 ],
+        "Composition":  "Copy generated hand-region RGB only; retain exact base alpha, all pixels outside rectangle unchanged"
+    },
+    {
+        "Key":  "Crown_REP_SMIL_Idle_Flat_04",
+        "Base":  "exec-1aca21a9-eee8-4b96-878e-b80abe9049c3.png",
+        "GloveEdit":  "exec-a590a96b-ee39-4027-8e51-9a182b6bd734.png",
+        "Rect":  [
+                     708,
+                     522,
+                     63,
+                     67
+                 ],
+        "Composition":  "Copy generated hand-region RGB only; retain exact base alpha, all pixels outside rectangle unchanged"
+    },
+    {
+        "Key":  "Crown_REP_SMIL_Movement_A",
+        "Base":  "exec-5d815d8a-9c15-4924-858b-8cece9043e02.png",
+        "GloveEdit":  "exec-a8d4c930-ef8c-4a80-aac2-d9295a94c79f.png",
+        "Rect":  [
+                     708,
+                     531,
+                     68,
+                     65
+                 ],
+        "Composition":  "Copy generated hand-region RGB only; retain exact base alpha, all pixels outside rectangle unchanged"
+    },
+    {
+        "Key":  "Crown_REP_SMIL_Movement_B",
+        "Base":  "exec-c3460db4-508d-4c79-9bdf-965c3ebcbebc.png",
+        "GloveEdit":  "exec-a422880a-7ef8-4420-8eb1-e27630d5dafa.png",
+        "Rect":  [
+                     708,
+                     531,
+                     68,
+                     65
+                 ],
+        "Composition":  "Copy generated hand-region RGB only; retain exact base alpha, all pixels outside rectangle unchanged"
+    },
+    {
+        "Key":  "Crown_REP_SMIL_Pose_PrimaryAttack_Light",
+        "Base":  "exec-0979d2e7-9611-4c9f-8329-c86a2a750d7b.png",
+        "GloveEdit":  "exec-e077ae49-78fa-412a-ae30-a7f50f694aaa.png",
+        "Rect":  [
+                     915,
+                     301,
+                     82,
+                     90
+                 ],
+        "Composition":  "Copy generated hand-region RGB only; retain exact base alpha, all pixels outside rectangle unchanged"
+    },
+    {
+        "Key":  "Crown_REP_SMIL_Pose_PrimaryAttack_Heavy",
+        "Base":  "exec-89ac87e1-eb2d-40ec-9ea5-01d92f70d1d4.png",
+        "GloveEdit":  "exec-009a985a-259c-4b43-aa51-d1e62feeeec3.png",
+        "Rect":  [
+                     820,
+                     714,
+                     85,
+                     88
+                 ],
+        "Composition":  "Copy generated hand-region RGB only; retain exact base alpha, all pixels outside rectangle unchanged"
+    },
+    {
+        "Key":  "Crown_REP_SMIL_Hit_Light_Flat_04",
+        "Base":  "exec-c4f8d5d3-8533-409c-a0a9-1152345b8622.png",
+        "GloveEdit":  "exec-9358a642-d94a-40a5-a5ed-147d993e25c4.png",
+        "Rect":  [
+                     733,
+                     538,
+                     77,
+                     78
+                 ],
+        "Composition":  "Copy generated hand-region RGB only; retain exact base alpha, all pixels outside rectangle unchanged"
+    },
+    {
+        "Key":  "Crown_REP_SMIL_Hit_Heavy_Flat_04",
+        "Base":  "exec-366c856d-71fa-4c01-8f65-90276dc1c1bd.png",
+        "GloveEdit":  "exec-861f72a3-cfc3-4c2d-b778-4704c95467cc.png",
+        "Rect":  [
+                     655,
+                     502,
+                     75,
+                     75
+                 ],
+        "Composition":  "Copy generated hand-region RGB only; retain exact base alpha, all pixels outside rectangle unchanged"
+    }
+]

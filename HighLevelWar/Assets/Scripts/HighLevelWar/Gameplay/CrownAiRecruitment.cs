@@ -51,13 +51,29 @@ namespace HighLevelWar
             var role=CrownSetupRules.Role(army.Info.RoleId);
             return role!=null && role.Enabled && role.AllowedUnits!=null && Array.IndexOf(role.AllowedUnits,unitId)>=0;
         }
+        public static bool CanControl(CrownArmyState army,string unitId)
+        {
+            var role=CrownSetupRules.Role(army.Info.RoleId);
+            var unit=DataApi.GetData<CrownUnitCsvData>(unitId);
+            return role!=null && role.Enabled && unit!=null && unit.SupportsFaction(role.Faction) && role.Tactics?.Unit(unitId)!=null;
+        }
         public static bool CanRecruit(CrownBattleState s,int player,string unitId)
         {
             var army=s.Armies[player];
             if(!Allowed(army,unitId))return false;
             var entry=CrownSetupRules.Role(army.Info.RoleId).UnitRoster.Unit(unitId);
             int tier=CrownEconomyRules.HeadquartersTier(s,player);
-            return entry!=null && tier>=1 && tier<=entry.MaxRecruitTier;
+            if(entry==null || tier<1 || tier>entry.MaxRecruitTier)return false;
+            var definition=DataApi.GetData<CrownUnitCsvData>(unitId);
+            if(definition.Tribute>army.Economy.Tribute)return false;
+            if(definition.GoldUpkeep>0)
+            {
+                var forecast=CrownEconomyRules.PreviewNextTurn(s,player);
+                long available=(long)army.Economy.Gold+forecast.IncomeGold-forecast.UpkeepGold-forecast.RepairGold-
+                    CrownAttributeRules.ForPlayer(s,player,unitId).Gold;
+                if(available<definition.GoldUpkeep)return false;
+            }
+            return true;
         }
         private static bool ProspectiveRatioAtMost(TaskContextCrownAi c,string unitId,string groupIds,int percent)
         {
@@ -208,7 +224,7 @@ namespace HighLevelWar
         internal static bool Recruit(TaskContextCrownAi c,string id)
         {
             var s=c.State;var b=c.ProductionBuilding;var a=s.Armies[s.CurrentPlayer];
-            if(string.IsNullOrEmpty(id) || !Allowed(a,id) || b==null || !Manageable(c,b))return false;
+            if(string.IsNullOrEmpty(id) || !Allowed(a,id) || b==null || !Manageable(c,b,false))return false;
             var d=CrownAttributeRules.ForPlayer(s,s.CurrentPlayer,id);
             if(d==null || CrownEconomyRules.RecruitProblems(s,b,d).Count>0)return false;
             if(!CandidateAllowed(c,id))return false;
@@ -242,7 +258,7 @@ namespace HighLevelWar
             {
                 foreach(var b in c.State.Buildings)
                 {
-                    if(scope==ECrownRecruitScope.CurrentBuilding && b!=previous || !Manageable(c,b))continue;
+                    if(scope==ECrownRecruitScope.CurrentBuilding && b!=previous || !Manageable(c,b,false))continue;
                     var def=CrownBoardRules.Map(c.State).Buildings.Find(x=>x.Id==b.Id);
                     if(scope==ECrownRecruitScope.ThreatenedBuildings && !Threatened(c,def))continue;
                     c.ProductionBuilding=b;c.EmergencyProduction=scope==ECrownRecruitScope.ThreatenedBuildings;
@@ -311,7 +327,6 @@ namespace HighLevelWar
                 b==null || b!=CrownTechnologyRules.Headquarters(s,s.CurrentPlayer) ||
                 !Manageable(c,b,plan.Upgrade))return false;
             if(!plan.Pending || plan.Technology==null && !plan.Upgrade)return false;
-            if(plan.Upgrade && b.RecruitmentUsedThisTurn)return false;
             if(plan.Technology!=null && CrownTechnologyRules.Problems(s,s.CurrentPlayer,plan.Technology).Count>0)return false;
             if(plan.Upgrade && b.Tier>=c.ProductionRole.MaxBaseTier)return false;
             technology=plan.Technology;food=plan.Food;gold=plan.Gold;

@@ -61,37 +61,37 @@
 | Republic_Elliott_Level1 | [Republic_Elliott_Level1_HitReaction_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_HitReaction_Heavy.asset) | `CrownAnimationHeavyHit` | 按轻重受创条件选择 |
 | Republic_Elliott_Level1 | [Republic_Elliott_Level1_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_HitReaction_Light.asset) | `CrownAnimationLightHit` | 按轻重受创条件选择 |
 | Republic_Elliott_Level1 | [Republic_Elliott_Level1_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_Idle.asset) | `CrownAnimationNotMoving` | 双待机停留交替 |
-| Republic_Elliott_Level1 | [Republic_Elliott_Level1_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_Movement.asset) | `CrownAnimationMoving` | 完整新绘低迈步双帧，每帧0.6秒 |
+| Republic_Elliott_Level1 | [Republic_Elliott_Level1_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_Movement.asset) | `CrownAnimationMoving` | 完整新绘低迈步四帧，每帧0.6秒 |
 | Republic_Elliott_Level1 | [Republic_Elliott_Level1_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 单手剑攻击姿态 |
 | Republic_Elliott_Level1 | [Republic_Elliott_Level1_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 单手剑攻击姿态 |
 | Republic_Elliott_Level2 | [Republic_Elliott_Level2_HitReaction_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level2_HitReaction_Heavy.asset) | `CrownAnimationHeavyHit` | 按轻重受创条件选择 |
 | Republic_Elliott_Level2 | [Republic_Elliott_Level2_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level2_HitReaction_Light.asset) | `CrownAnimationLightHit` | 按轻重受创条件选择 |
 | Republic_Elliott_Level2 | [Republic_Elliott_Level2_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level2_Idle.asset) | `CrownAnimationNotMoving` | 双待机停留交替 |
-| Republic_Elliott_Level2 | [Republic_Elliott_Level2_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level2_Movement.asset) | `CrownAnimationMoving` | 完整新绘低迈步双帧，每帧0.6秒 |
+| Republic_Elliott_Level2 | [Republic_Elliott_Level2_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level2_Movement.asset) | `CrownAnimationMoving` | 完整新绘低迈步四帧，每帧0.6秒 |
 | Republic_Elliott_Level2 | [Republic_Elliott_Level2_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level2_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 单手剑攻击姿态 |
 | Republic_Elliott_Level2 | [Republic_Elliott_Level2_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level2_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 单手剑攻击姿态 |
 | Republic_Elliott_Level3 | [Republic_Elliott_Level3_HitReaction_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level3_HitReaction_Heavy.asset) | `CrownAnimationHeavyHit` | 按轻重受创条件选择 |
 | Republic_Elliott_Level3 | [Republic_Elliott_Level3_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level3_HitReaction_Light.asset) | `CrownAnimationLightHit` | 按轻重受创条件选择 |
 | Republic_Elliott_Level3 | [Republic_Elliott_Level3_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level3_Idle.asset) | `CrownAnimationNotMoving` | 双待机停留交替 |
-| Republic_Elliott_Level3 | [Republic_Elliott_Level3_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level3_Movement.asset) | `CrownAnimationMoving` | 完整新绘低迈步双帧，每帧0.6秒 |
+| Republic_Elliott_Level3 | [Republic_Elliott_Level3_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level3_Movement.asset) | `CrownAnimationMoving` | 完整新绘低迈步四帧，每帧0.6秒 |
 | Republic_Elliott_Level3 | [Republic_Elliott_Level3_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level3_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 单手剑攻击姿态 |
 | Republic_Elliott_Level3 | [Republic_Elliott_Level3_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level3_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 单手剑攻击姿态 |
 | Republic_Elliott_Level4 | [Republic_Elliott_Level4_HitReaction_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level4_HitReaction_Heavy.asset) | `CrownAnimationHeavyHit` | 按轻重受创条件选择 |
 | Republic_Elliott_Level4 | [Republic_Elliott_Level4_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level4_HitReaction_Light.asset) | `CrownAnimationLightHit` | 按轻重受创条件选择 |
 | Republic_Elliott_Level4 | [Republic_Elliott_Level4_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level4_Idle.asset) | `CrownAnimationNotMoving` | 双待机停留交替 |
-| Republic_Elliott_Level4 | [Republic_Elliott_Level4_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level4_Movement.asset) | `CrownAnimationMoving` | 完整新绘低迈步双帧，每帧0.6秒 |
+| Republic_Elliott_Level4 | [Republic_Elliott_Level4_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level4_Movement.asset) | `CrownAnimationMoving` | 完整新绘低迈步四帧，每帧0.6秒 |
 | Republic_Elliott_Level4 | [Republic_Elliott_Level4_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level4_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 单手剑攻击姿态 |
 | Republic_Elliott_Level4 | [Republic_Elliott_Level4_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level4_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 单手剑攻击姿态 |
 | Republic_Elliott_Level5 | [Republic_Elliott_Level5_HitReaction_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_HitReaction_Heavy.asset) | `CrownAnimationHeavyHit` | 按轻重受创条件选择 |
 | Republic_Elliott_Level5 | [Republic_Elliott_Level5_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_HitReaction_Light.asset) | `CrownAnimationLightHit` | 按轻重受创条件选择 |
 | Republic_Elliott_Level5 | [Republic_Elliott_Level5_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_Idle.asset) | `CrownAnimationNotMoving` | 双待机停留交替 |
-| Republic_Elliott_Level5 | [Republic_Elliott_Level5_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_Movement.asset) | `CrownAnimationMoving` | 完整新绘低迈步双帧，每帧0.6秒 |
+| Republic_Elliott_Level5 | [Republic_Elliott_Level5_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_Movement.asset) | `CrownAnimationMoving` | 完整新绘低迈步四帧，每帧0.6秒 |
 | Republic_Elliott_Level5 | [Republic_Elliott_Level5_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 单手剑攻击姿态 |
 | Republic_Elliott_Level5 | [Republic_Elliott_Level5_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 单手剑攻击姿态 |
 
 ## 8. 动画剧本
 
-- 待机与移动：闲置在本级双待机间停留；移动为五级各两张完整重新生成的剑盾低迈步画稿，以原级图作身份、画风和装备参考，整图配准原站高和脚底。开步A与交叉步B交换近远腿前后和承重，双脚贴地、膝盖保持低位。按0.6秒交替。
+- 待机与移动：闲置在本级双待机间停留；移动为五级各四张完整重新生成的剑盾低迈步画稿，以原级图作身份、画风和装备参考，整图配准原站高和脚底。开步A与交叉步B交换近远腿前后和承重，双脚贴地、膝盖保持低位。按每帧0.3秒循环，总长仍为1.2秒。
 - 剑盾与成长：外侧手闭握直剑，剑刃斜向右上；内侧手持胸前圆盾。一级皮护腕、二级皮胸甲与钢护腕、三级肩甲/锁甲/钢手套、四级全身板甲与灰木盾、五级护颊盔/塔徽战袍与金属盾分别保持。披风随步势自然垂落。
 - 攻击与受击：单手剑沿原合法目标与Primary候选表现，剑盾与衣甲保持当级身份；轻重受击沿实际条件选择，死亡复用重受击并渐隐，结束恢复待机。移动之外的正式画稿与配置保持。
 
@@ -105,6 +105,10 @@
 | 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
 | 初始头像 | [Crown_Elliott_Level1](../../../../Assets/Resources/Crown/Art/Heroes/Elliott/Crown_Elliott_Level1.png) |
 | 英雄身份、升级与成长 | [CrownHeroCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownHeroCsvData.csv)；[CrownHeroUpgradeCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownHeroUpgradeCsvData.csv)；[CrownHeroProgression.asset](../../../../Assets/Resources/Crown/Data/CrownHeroProgression.asset) |
+
+
+
+四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_Elliott_Level1](../../../media/art/unit-four-frame-movement/republic-elliott-level1.png)、[Republic_Elliott_Level2](../../../media/art/unit-four-frame-movement/republic-elliott-level2.png)、[Republic_Elliott_Level3](../../../media/art/unit-four-frame-movement/republic-elliott-level3.png)、[Republic_Elliott_Level4](../../../media/art/unit-four-frame-movement/republic-elliott-level4.png)、[Republic_Elliott_Level5](../../../media/art/unit-four-frame-movement/republic-elliott-level5.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 
 ## 10. 升级项
 

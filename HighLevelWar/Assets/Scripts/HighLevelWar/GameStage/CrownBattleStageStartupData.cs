@@ -5,6 +5,7 @@ namespace HighLevelWar
 {
     // Explicit control kinds shared by setup and active battles.
     public enum CrownPlayerControl { Local=0, Closed=3, RoleAi=4 }
+    public enum CrownBirthSpMode { Default=0, Zero=1, Full=2 }
 
     [Serializable]
     public sealed class CrownUnitStartupData
@@ -16,8 +17,8 @@ namespace HighLevelWar
         public int Hp=-1;
         [UnityEngine.Tooltip("-1 uses the unit's maximum shield.")]
         public int Shield=-1;
-        [UnityEngine.Tooltip("-1 uses the unit's configured initial SP; otherwise sets initial SP up to its final maximum.")]
-        public int Sp=-1;
+        [UnityEngine.Tooltip("Use the unit default or explicitly start at zero or the final maximum SP.")]
+        public CrownBirthSpMode BirthSpMode;
         public int HeroLevel=1,HeroExperience;
         public string[] HeroUpgradeIds=Array.Empty<string>();
         public CrownUnitStartupData CreateSnapshot()
@@ -100,8 +101,8 @@ namespace HighLevelWar
                     for(int i=0;i<units.Count;i++)
                     {
                         var unit=units[i];
-                        if(unit==null || string.IsNullOrWhiteSpace(unit.UnitId) || unit.X<0 || unit.Y<0 || unit.Hp==0 || unit.Hp< -1 || unit.Shield< -1 || unit.Sp< -1 || unit.HeroLevel<1 || unit.HeroLevel>5 || unit.HeroExperience<0)
-                            throw new ArgumentException($"Invalid Players[{p}].Units[{i}]: UnitId, non-negative X/Y, Hp (-1 or positive), Shield/Sp (-1 or non-negative) are required.");
+                        if(unit==null || string.IsNullOrWhiteSpace(unit.UnitId) || unit.X<0 || unit.Y<0 || unit.Hp==0 || unit.Hp< -1 || unit.Shield< -1 || !Enum.IsDefined(typeof(CrownBirthSpMode),unit.BirthSpMode) || unit.HeroLevel<1 || unit.HeroLevel>5 || unit.HeroExperience<0)
+                            throw new ArgumentException($"Invalid Players[{p}].Units[{i}]: UnitId, non-negative X/Y, Hp (-1 or positive), Shield (-1 or non-negative), and a valid BirthSpMode are required.");
                     }
                 }
                 return;

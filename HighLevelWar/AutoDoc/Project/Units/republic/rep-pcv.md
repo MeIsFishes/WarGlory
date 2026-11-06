@@ -45,7 +45,7 @@
 
 ## 7. 动画清单
 
-本外观以原待机A核对骑手、马匹、服装及武器；移动使用独立低迈步双帧。
+本外观以原待机A核对骑手、马匹、服装及武器；移动使用独立低迈步四帧。
 
 | 用途 | 实际动画ID | 条件Task与播放 |
 | --- | --- | --- |
@@ -56,13 +56,13 @@
 | 近战候选 | `Republic_PistolCavalry_MeleeAttack_Light` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
 | 手枪射击 | `Republic_PistolCavalry_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
 | 装填表现 | `Republic_PistolCavalry_Reload` | `CrownAnimationAlways`；沿原正式表现配置 |
-| 骑乘移动 | `Republic_PistolCavalry_Run` | `CrownAnimationMoving`；独立双帧按移动表现时间循环 |
+| 骑乘移动 | `Republic_PistolCavalry_Run` | `CrownAnimationMoving`；独立四帧按移动表现时间循环 |
 
 详见[动画剧本](#8-动画剧本)。
 
 ## 8. 动画剧本
 
-待机在相近完整骑乘姿态之间停留交替。移动保持骑手坐姿、衣甲、马具和持械，马匹前腿、后腿两组分别交换近远侧的前后与承重，四蹄低迈步，不高抬膝或扬蹄。腿部从肩/髋经膝/跗关节至蹄连续，蹄毛标记随所属腿保持；骑靴始终在马镫内，缰绳连接握点和笼头。脚步声音沿原事件内容随移动帧触发，移动按每0.6秒的双帧保持稳定步态。
+待机在相近完整骑乘姿态之间停留交替。移动保持骑手坐姿、衣甲、马具和持械，马匹前腿、后腿两组分别交换近远侧的前后与承重，四蹄低迈步，不高抬膝或扬蹄。腿部从肩/髋经膝/跗关节至蹄连续，蹄毛标记随所属腿保持；骑靴始终在马镫内，缰绳连接握点和笼头。脚步声音沿原事件内容随移动帧触发，移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
 移动时仍一手持马刀、一手持手枪，保持缰绳关系，不随切帧开火。射击采用原单张发射姿态，独立投射物抵达后触发目标反馈；马刀按近战候选选择单姿态，位移、虚影和声音沿原表现配置。装填沿既有独立表现配置，移动切帧不重新结算装填状态。轻重受击使用各自原姿态和声音，致死复用重受击并渐隐。
 
@@ -75,4 +75,8 @@
 | 技能及科技授予 | [CrownSkillCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownSkillCsvData.csv)；[CrownTechnologyCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv) |
 | 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
 
-移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_PistolCavalry/Movement/`；运行图为对应`Assets/Resources/`目录。[移动作者资产](../../../../Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_Run.asset)保留原ID与动作组，Frame.Scale及模型布局保持原值。
+移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_PistolCavalry/Movement/`；运行图为对应`Assets/Resources/`目录。[移动作者资产](../../../../Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_Run.asset)保留原ID与动作组，模型布局保持原值，新增帧单独按身体地标配准。
+
+
+四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_PistolCavalry](../../../media/art/unit-four-frame-movement/republic-pistolcavalry.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
+

@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Northern_FrostDragon_PrimaryAttack_Release
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Northern_FrostDragon_PrimaryAttack_Release
+  Script: "\u666E\u901A\u5410\u606F\u5F20\u53E3\u53D1\u5C04\u59FF\u6001\uFF1B\u51B0\u606F\u7279\u6548\u72EC\u7ACB\u53E0\u5C42\uFF0C\u4E0D\u70D8\u7119\u5728\u4EBA\u7269\u56FE\u5185\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_NOR_FDR_Pose_05
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactGlass_light_000;Audio.Volume,float,0.6
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Northern_FrostDragon_PrimaryAttack
+  VisualId: Northern_FrostDragon
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 0
+    ProjectileSize: 0
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationAimedOverlayPresentation
+  PresentationTaskParameters: Overlay.AnimationKey,string,Northern_FrostBreath_Stream;Overlay.Delay,float,0.12;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,0.9;Overlay.AimMode,int,1;Overlay.OriginOffsetX,float,46;Overlay.OriginOffsetY,float,28
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

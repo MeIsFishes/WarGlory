@@ -182,8 +182,11 @@ namespace BbxCommon.Internal
             string prefix = "__FrameAnimationVerify_" + Guid.NewGuid().ToString("N");
             string directory = "AutoDoc/Temp/FrameAnimationBaseline/resource-fixtures"; Directory.CreateDirectory(directory);
             string aliasA = prefix + "_ImageA", aliasB = prefix + "_ImageB", keyA = prefix + "_A", keyB = prefix + "_B", keyBad = prefix + "_Bad";
-            var native = GetFirstFile("Crown_IMP_MIL_Primary_Light_30_Flat_01");
-            Check(!string.IsNullOrEmpty(native.Path), "real Resources image fixture exists");
+            var nativeAuthor = UnityEditor.AssetDatabase.LoadAssetAtPath<FrameAnimationAsset>("Assets/Resources/Crown/Data/Animations/Empire_PeasantLevy_PrimaryAttack_Light.asset");
+            Check(nativeAuthor != null && nativeAuthor.Sequence.Frames != null && nativeAuthor.Sequence.Frames.Length > 0 &&
+                !string.IsNullOrWhiteSpace(nativeAuthor.Sequence.Frames[0].SpriteKey), "current authored image fixture has a valid frame key");
+            var native = GetFirstFile(nativeAuthor.Sequence.Frames[0].SpriteKey);
+            Check(!string.IsNullOrEmpty(native.Path) && native.FileSource == EFileSource.Resources, "real Resources image fixture exists");
             void Set(string key, List<FileInfo> files)
             {
                 if (!saved.ContainsKey(key)) saved[key] = m_FileDic.TryGetValue(key, out var old) ? old : null;
@@ -206,6 +209,27 @@ namespace BbxCommon.Internal
                 animationBudget = 0; prepareBatch = 1;
                 Set(aliasA, new List<FileInfo> { native }); Set(aliasB, new List<FileInfo> { native });
                 Document(keyA, aliasA, aliasA); Document(keyB, aliasB);
+                // Exhaust this tick's prepare slot so both consumers join the same unfinished sprite load.
+                await WaitAnimationPrepareSlot();
+                var sharedFirst = AcquireSpriteRecordAsync(aliasA, animationGeneration);
+                var sharedSecond = AcquireSpriteRecordAsync(aliasA, animationGeneration);
+                bool sharedPending = spriteLoading.ContainsKey(SpriteIdentity(aliasA, animationGeneration));
+                SpriteRecord sharedRecord = null, sharedOther = null;
+                try
+                {
+                    sharedRecord = await sharedFirst;
+                    sharedOther = await sharedSecond;
+                    Check(sharedPending, "shared sprite fixture has an unfinished load before either waiter resumes");
+                    Check(ReferenceEquals(sharedRecord, sharedOther) && sharedRecord.References >= 2,
+                        "independent pending sprite consumers complete with the same record and separate references");
+                }
+                finally
+                {
+                    if (sharedRecord != null) ReleaseSpriteRecord(sharedRecord);
+                    if (sharedOther != null) ReleaseSpriteRecord(sharedOther);
+                }
+                await NextAnimationTick();
+                while(maintenanceRunning)await NextAnimationTick();
                 var before = GetAnimationStats();
                 using var cancel = new CancellationTokenSource();
                 var first = AcquireAnimationAsync(keyA, cancel.Token);

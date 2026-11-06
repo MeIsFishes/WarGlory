@@ -8,13 +8,17 @@ namespace HighLevelWar
         private Action<int> m_Selected;
         private int m_Index;
         protected override void OnCrownInit()=>m_View.Button.onClick.AddListener(()=>{if(m_View.Button.IsInteractable())m_Selected?.Invoke(m_Index);});
-        public void Bind(UiChoiceOption option,int index,bool selected,float width,Action<int> submit)
+        public void Bind(UiChoiceOption option,int index,bool selected,float width,Action<int> submit,bool colorsOnly=false,float colorRowHeight=0)
         {
             m_Index=index;m_Selected=submit;
+            bool swatch=colorsOnly;float height=swatch?(colorRowHeight>0?colorRowHeight:width):52,step=swatch?height:54;
             var root=(RectTransform)transform;root.anchorMin=root.anchorMax=new Vector2(.5f,1);root.pivot=new Vector2(.5f,.5f);
-            root.sizeDelta=new Vector2(width,52);root.anchoredPosition=new Vector2(0,-26-index*54);
-            var rect=(RectTransform)m_View.transform;rect.sizeDelta=new Vector2(width,52);rect.anchoredPosition=Vector2.zero;
-            m_View.Label.text=option.Label;m_View.Reason.text=option.Reason??"";m_View.Selected.enabled=selected;
+            root.sizeDelta=new Vector2(width,height);root.anchoredPosition=new Vector2(0,-height*.5f-index*step);
+            var rect=(RectTransform)m_View.transform;rect.sizeDelta=new Vector2(width,height);rect.anchoredPosition=Vector2.zero;
+            m_View.Label.text=option.Label;m_View.Reason.text=option.Reason??"";m_View.Selected.enabled=selected && !swatch;
+            m_View.Reason.gameObject.SetActive(!swatch);m_View.transform.Find("Separator").gameObject.SetActive(!swatch);
+            m_View.Icon.rectTransform.anchorMin=m_View.Icon.rectTransform.anchorMax=swatch?new Vector2(.5f,.5f):new Vector2(0,.5f);
+            m_View.Icon.rectTransform.anchoredPosition=swatch?Vector2.zero:new Vector2(24,0);
             m_View.Label.gameObject.SetActive(!string.IsNullOrEmpty(option.Label));
             m_View.Label.rectTransform.offsetMin=new Vector2(52,6);
             m_View.Label.rectTransform.offsetMax=new Vector2(string.IsNullOrEmpty(option.Reason)?-34:-134,-6);

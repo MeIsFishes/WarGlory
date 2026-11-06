@@ -8,21 +8,17 @@ namespace HighLevelWar
     {
         public int Version=1;
         public string Faction;
-        public float ForestScale=1;
         public float GrassDetailOpacity=1;
-        public CrownForestProfileDocument Forest;
+        public CrownForestTemplateDocument Forest;
         // Unity creates an empty inline object when old JSON omits this optional section.
-        public CrownForestProfileDocument ForestProfile=>Forest?.Trees==null || Forest.Trees.Length==0?null:Forest;
+        public CrownForestTemplateDocument ForestTemplates=>Forest?.Templates==null || Forest.Templates.Length==0?null:Forest;
         public CrownFactionTerrainTexture[] Textures=Array.Empty<CrownFactionTerrainTexture>();
         public void Validate(CrownFaction faction)
         {
             if(Version!=1 || Faction!=faction.ToString() || Textures==null)throw new ArgumentException("Invalid faction terrain document: "+faction);
-            // Keep the authored faction multiplier within its supported art budget.
-            if(float.IsNaN(ForestScale) || float.IsInfinity(ForestScale) || ForestScale<.5f || ForestScale>1.5f)
-                throw new ArgumentException("Invalid faction forest scale: "+faction);
             if(!float.IsFinite(GrassDetailOpacity) || GrassDetailOpacity<0 || GrassDetailOpacity>1)
                 throw new ArgumentException("Invalid faction grass detail opacity: "+faction);
-            ForestProfile?.Validate();
+            ForestTemplates?.Validate();
             var types=new HashSet<CrownTerrain>();
             foreach(var texture in Textures)
             {

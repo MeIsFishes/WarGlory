@@ -9,6 +9,121 @@ namespace HighLevelWar.Editor
     /// <summary>Edit-mode checks against the authoritative production, technology and settlement paths.</summary>
     public static class CrownSupplyVerification
     {
+        public static string RunImmediateConstruction()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
+            var records=new List<string>();
+            void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);records.Add("PASS "+label);}
+            var authored=CrownMapEditingRules.Clone(DataApi.GetData<CrownMapCatalogData>().Find("anse-islands"));
+            var definition=authored.Buildings.Find(x=>!x.Headquarters && x.SettlementMenu?.Routes.Count>0 && x.SettlementMenu.BonusKind==ECrownUnitBonusKind.None);
+            var anchor=definition.Anchor;definition.Anchor=new CrownCell(6,6);
+            for(int i=0;i<definition.Members.Count;i++)definition.Members[i]=new CrownCell(definition.Members[i].X-anchor.X+6,definition.Members[i].Y-anchor.Y+6);
+            var map=new CrownMapDefinition{Id="immediate-construction",Width=16,Height=16};
+            map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Owner=0,Tier=1,Anchor=new CrownCell(1,1)});
+            map.Buildings.Add(new CrownBuildingDefinition{Id="enemy",Headquarters=true,Owner=1,Tier=1,Anchor=new CrownCell(14,14)});
+            map.Buildings.Add(definition);
+            var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false,Phase=CrownPhase.Ready};
+            for(int p=0;p<state.Armies.Length;p++)
+            {
+                var army=state.Armies[p];army.Info.Control=CrownPlayerControl.Local;army.Info.Team=p;
+                army.Info.Faction=CrownFaction.Empire;army.Info.OwnTurn=1;army.Economy.Food=army.Economy.Gold=1000000;
+            }
+            foreach(var def in map.Buildings)state.Buildings.Add(new CrownBuildingState{Id=def.Id,Owner=def.Headquarters?def.Owner:0,Tier=1});
+            var home=CrownTechnologyRules.Headquarters(state,0);
+            var village=CrownBoardRules.Building(state,definition.Id);var stage=definition.SettlementMenu.Routes[0].Stages[0];
+            var army0=state.Armies[0];
+            try
+            {
+                CrownBoardRules.UpdateVisibility(state);
+                int food=army0.Economy.Food,gold=army0.Economy.Gold;
+                var action=new CrownAction{Kind=CrownActionKind.Construction,Player=0,Building=village.Id,ConstructionStageId=stage.Id};
+                CrownBattleLog.Begin(state,action);
+                Check(CrownSettlementConstructionRules.Start(state,village,stage.Id)==null,"construction accepted");
+                CrownBattleLog.Commit(state,action);
+                Check(village.CompletedConstruction.Exists(x=>x.StageId==stage.Id) && village.UsedBuilds==1 && village.Order==CrownOrderKind.None,"stage and allowance committed immediately without an order");
+                Check(state.Events.Count==0 && state.History.Count==1 && state.History[0].ForPlayer(0).Count>0,"completion logged without presentation events");
+                Check(army0.Economy.Food==food-stage.Food && army0.Economy.Gold==gold-stage.Gold,"construction charged once");
+                string recruitProblem=CrownEconomyRules.Recruit(state,village,"Empire_Spearman");
+                Check(village.RecruitmentUsedThisTurn && recruitProblem==null,"construction leaves same-turn recruitment available: "+recruitProblem);
+                CrownSettlementConstructionRules.ValidateState(state,village);
+                Check(CrownEconomyRules.Recruit(state,home,"Empire_Spearman")==null,"headquarters recruits before upgrade");
+                Check(CrownEconomyRules.Upgrade(state,home)==null,"recruitment does not prevent upgrading");
+                home.RecruitmentUsedThisTurn=false;
+                state.Units.Find(x=>CrownBoardRules.Footprint(x).Intersects(map.Buildings[0])).Cell=new CrownCell(3,3);
+                int remaining=home.Remaining,submitted=home.SubmittedTurn,paidFood=home.PaidFood,paidGold=home.PaidGold;
+                CrownAttributeRules.SetPermanent(state,0,new CrownAttributeSource{Id="independent-batch",UnitId="Empire_Spearman",Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.ProductionCount,Multiplier=3}}});
+                int unitCount=state.Units.Count;
+                Check(CrownEconomyRules.RecruitProblems(state,home,DataApi.GetData<CrownUnitCsvData>("Empire_Spearman")).Count==0,"upgrade does not lock recruitment preview");
+                Check(CrownEconomyRules.Recruit(state,home,"Empire_Spearman")==null,"recruitment accepted during upgrade");
+                Check(state.Units.Count==unitCount+3 && !state.Units.Exists(x=>state.Units.Exists(y=>x.Id!=y.Id && CrownBoardRules.Footprint(x).Overlaps(CrownBoardRules.Footprint(y)))),"entire batch deploys to distinct footprints during upgrade");
+                Check(home.Order==CrownOrderKind.Upgrade && home.Remaining==remaining && home.SubmittedTurn==submitted && home.PaidFood==paidFood && home.PaidGold==paidGold,"recruitment preserves upgrade progress and payment");
+                food=army0.Economy.Food;gold=army0.Economy.Gold;
+                Check(CrownEconomyRules.Recruit(state,home,"Empire_Spearman")!=null && army0.Economy.Food==food && army0.Economy.Gold==gold,"recruitment quota still enforced without duplicate charges");
+                Check(state.Units.TrueForAll(x=>x.Acted),"new recruits remain acted");
+                village.RecruitmentUsedThisTurn=false;definition.SupplyCapacity=100000;
+                foreach(var unit in state.Units)if(CrownBoardRules.Footprint(unit).Intersects(definition))unit.Cell=new CrownCell(4,4);
+                CrownAttributeRules.SetPermanent(state,0,new CrownAttributeSource{Id="independent-batch",UnitId="Empire_Spearman",Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.ProductionCount,Flat=1000,Multiplier=1}}});
+                unitCount=state.Units.Count;
+                Check(CrownEconomyRules.Recruit(state,village,"Empire_Spearman")!=null && !village.RecruitmentUsedThisTurn && army0.Economy.Food==food && army0.Economy.Gold==gold && state.Units.Count==unitCount,"insufficient batch deployment space leaves funds, quota and units unchanged");
+            }
+            finally
+            {
+                foreach(var unit in state.Units)unit.CollectToPool();state.Units.Clear();
+                File.WriteAllText("AutoDoc/Temp/2026-11-05-ImmediateConstruction-Verification.txt",string.Join("\n",records));
+            }
+            return records.Count+" immediate construction and independent recruitment checks passed";
+        }
+
+        public static string RunProsperityTurnStart()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();
+            using var scope=new CrownVerificationDataScope();
+            var records=new List<string>();
+            void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);records.Add("PASS "+label);}
+            var map=new CrownMapDefinition{Id="prosperity-timing-proof",Width=16,Height=16};
+            map.Buildings.Add(new CrownBuildingDefinition{Id="h0",Headquarters=true,Owner=0,Tier=1,Anchor=new CrownCell(1,1)});
+            map.Buildings.Add(new CrownBuildingDefinition{Id="h1",Headquarters=true,Owner=1,Tier=1,Anchor=new CrownCell(13,13)});
+            map.Buildings.Add(new CrownBuildingDefinition{Id="v0",Owner=0,Tier=1,Anchor=new CrownCell(4,4)});
+            map.Buildings.Add(new CrownBuildingDefinition{Id="v1",Owner=1,Tier=1,Anchor=new CrownCell(10,10)});
+            map.Buildings.Add(new CrownBuildingDefinition{Id="neutral",Owner=-1,Tier=1,Anchor=new CrownCell(7,7)});
+            var s=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready};
+            s.Armies[0].Info.Team=0;s.Armies[1].Info.Team=1;
+            s.Armies[0].Info.Control=s.Armies[1].Info.Control=CrownPlayerControl.Local;
+            foreach(var a in s.Armies){a.Economy.Food=100000;a.Economy.Gold=100000;}
+            foreach(var d in map.Buildings)s.Buildings.Add(new CrownBuildingState{Id=d.Id,Owner=d.Owner,Tier=d.Tier});
+            try
+            {
+                CrownEconomyRules.AddUnit(s,"Empire_Spearman",0,new CrownCell(7,7),false);
+                var enemy=CrownEconomyRules.AddUnit(s,"Empire_Spearman",1,new CrownCell(14,14),false);
+                CrownEconomyRules.BeginTurn(s);
+                Check(s.Buildings[2].Prosperity==1 && s.Buildings[3].Prosperity==0,"first own BeginTurn grows only owned villages");
+                Check(s.Buildings[0].Prosperity==0 && s.Buildings[4].Owner==-1 && s.Buildings[4].CapturePoints==1,"headquarters and neutral prosperity unchanged; capture advances at start");
+                var error=CrownActionRules.Execute(s,new CrownAction{Kind=CrownActionKind.EndTurn,Player=0,Revision=s.Revision});
+                Check(error==null && s.CurrentPlayer==1,"public EndTurn hands over to next player");
+                Check(s.Buildings[2].Prosperity==1 && s.Buildings[3].Prosperity==1,"outgoing player's prosperity unchanged; incoming player's prosperity grows once");
+                s.CurrentPlayer=0;s.Phase=CrownPhase.Ready;
+                CrownEconomyRules.BeginTurn(s);
+                Check(s.Buildings[2].Prosperity==2 && s.Buildings[4].CapturePoints==2,"next own BeginTurn advances prosperity and capture once");
+                CrownEconomyRules.BeginTurn(s);
+                Check(s.Buildings[4].Owner==0 && s.Buildings[4].Prosperity==0,"capture completion keeps new village at zero prosperity");
+                CrownEconomyRules.BeginTurn(s);
+                Check(s.Buildings[4].Prosperity==1 && s.Buildings[2].Prosperity==3,"captured village grows next own start and existing village respects cap");
+                enemy.Cell=new CrownCell(4,4);s.Buildings[2].Prosperity=2;
+                CrownEconomyRules.BeginTurn(s);
+                Check(s.Buildings[2].Prosperity==1 && s.Buildings[2].Owner==0,"enemy pressure reduces prosperity at own start");
+                CrownEconomyRules.BeginTurn(s);
+                Check(s.Buildings[2].Prosperity==0 && s.Buildings[2].Owner==-1,"enemy pressure neutralizes exhausted undefended village at own start");
+            }
+            finally
+            {
+                foreach(var u in s.Units)u.CollectToPool();s.Units.Clear();
+                File.WriteAllLines("AutoDoc/Temp/2026-11-05-ProsperityTurnStart-Verification.txt",records);
+            }
+            return string.Join("\n",records);
+        }
+
         public static string RunRecruitmentAvailability()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");

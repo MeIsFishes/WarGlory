@@ -18,6 +18,6 @@ namespace HighLevelWar
             return distance;
         }
         public static void Fill(CrownMapDefinition map,IReadOnlyList<int> factions,IReadOnlyList<int> prosperity,int[] result)
-            =>CrownTerritoryRules.Fill(map,factions,prosperity,3,result);
+            =>CrownTerritoryRules.Fill(map,factions,prosperity,Enum.GetValues(typeof(CrownFaction)).Length,result);
     }
 }

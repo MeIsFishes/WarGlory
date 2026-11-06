@@ -21,6 +21,11 @@ namespace HighLevelWar
         public static int DeathExperience(CrownUnitCsvData unit)
         {
             if (unit == null || unit.ProductionCount < 1) throw new ArgumentException("Missing death cost basis.");
+            if (unit.KillExperience.HasValue)
+            {
+                if(unit.KillExperience.Value<0)throw new ArgumentException("Negative kill experience.");
+                return unit.KillExperience.Value;
+            }
             var data = DataApi.GetData<CrownHeroProgressionData>();
             decimal total = ((decimal)unit.Food * (decimal)data.FoodCoefficient +
                 (decimal)unit.Gold * (decimal)data.GoldCoefficient) / unit.ProductionCount;

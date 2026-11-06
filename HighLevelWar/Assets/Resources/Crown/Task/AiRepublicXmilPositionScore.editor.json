@@ -7010,7 +7010,7 @@
                         },
                         "Value": "Value"
                     },
-                    "Value": "60"
+                    "Value": "120"
                 },
                 "3": {
                     "Default.TypeInfo": {
@@ -7221,6 +7221,6 @@
             }
         }
     },
-    "m_FilePath": "D:\\Git\\HighLevelWar\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiRepublicXmilPositionScore",
+    "m_FilePath": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiRepublicXmilPositionScore",
     "m_BindingContextType": "TaskContextCrownAi"
 }

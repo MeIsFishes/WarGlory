@@ -34,6 +34,7 @@
           "upgrade_current",
           "upgrade_affordable",
           "upgrade_immature",
+          "upgrade_neutral_shortage",
           "upgrade_emergency"
         ]
       },
@@ -544,6 +545,78 @@
         "ArgumentKeys": {
           "Source": "Value",
           "Value": ""
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "upgrade_neutral_shortage",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "upgrade_neutral_shortageValue",
+          "upgrade_neutral_shortageLog"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "upgrade_neutral_shortageValue",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Operation": {
+          "Value": "Add",
+          "Source": "Value"
+        },
+        "Key": {
+          "Value": "Ai.Score",
+          "Source": "Value"
+        },
+        "Scale": {
+          "Value": -35,
+          "Source": "Value"
+        },
+        "Value": {
+          "Value": "Ai.Fact.NeutralCaptureShortage",
+          "Source": "Blackboard"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "upgrade_neutral_shortageLog",
+      "Type": "HighLevelWar.TaskOnceCrownAiScoreLog",
+      "Fields": {
+        "LocKey": {
+          "Value": "CROWN_AI_FACTOR_UPGRADE_NEUTRAL_SHORTAGE",
+          "Source": "Value"
+        },
+        "ArgumentKeys": {
+          "Value": "Ai.Fact.NeutralCaptureShortage",
+          "Source": "Value"
+        },
+        "ScoreKey": {
+          "Value": "Ai.Score",
+          "Source": "Value"
+        },
+        "FactorId": {
+          "Value": "upgrade_neutral_shortage",
+          "Source": "Value"
         }
       },
       "ConnectPoints": {},

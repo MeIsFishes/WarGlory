@@ -238,6 +238,81 @@
           "height": 1
         }
       ]
+    },
+    {
+      "Faction": 3,
+      "TemplateId": "anse-hospital-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Hospital_Empire_Frame_01",
+      "ConstructionAnimationId": "",
+      "ConstructionFullFrame": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "TemplateId": "anse-hospital-4",
+      "State": "anse-hospital-1",
+      "ModelSpriteKey": "Crown_Anse_Hospital_Empire_Frame_05",
+      "ConstructionAnimationId": "AnseFaction-Hospital-Empire-Build",
+      "ConstructionFullFrame": true,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "Faction": 3,
+      "TemplateId": "anse-hospital-4",
+      "State": "anse-hospital-2",
+      "ModelSpriteKey": "Crown_Anse_Hospital_Empire_Frame_09",
+      "ConstructionAnimationId": "AnseFaction-Hospital-Empire-Upgrade",
+      "ConstructionFullFrame": true,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
     }
   ],
   "UnoccupiedModels": [

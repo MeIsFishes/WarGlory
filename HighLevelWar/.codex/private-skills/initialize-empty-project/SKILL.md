@@ -1,13 +1,13 @@
 ---
 name: initialize-empty-project
-description: 判定空项目并搭建目录、基础文件及基础架构。用于新建或近空项目初始化。
+description: 判定并初始化空项目，接入基础架构与团结官方MCP。
 ---
 
 # 空项目初始化
 
 ## 目标
 
-先判断项目是否属于空项目或只有占位结构的近空项目，再建立一套能直接编译和接入 Unity Editor 的 BbxCommon 基础结构。初始化必须保留已有内容、使用当前项目验证过的依赖版本、下载 Unity MCP Editor 包，并把 Unity 或 BbxCommon 工具会自动生成的文件留给对应工具。
+先判断项目是否属于空项目或只有占位结构的近空项目，再建立一套能直接编译和接入 Unity/团结编辑器的 BbxCommon 基础结构。初始化必须保留已有内容、使用当前项目验证过的依赖版本、安装团结官方 Codely Bridge Editor 包，并把 Unity 或 BbxCommon 工具会自动生成的文件留给对应工具。
 
 刚创建了目录、asmdef、GameEngine 或 Stage 占位类，但 ECS、MVC、配置和启动流程尚未接通的项目仍属于本 skill 范围。已有真实业务流程的项目不属于空项目，不得用本流程整体重搭。
 
@@ -24,7 +24,7 @@ description: 判定空项目并搭建目录、基础文件及基础架构。用�
 9. UI 的权威运行时 Model 默认使用 ECS Component；不要为了凑齐 MVC 新建 `UiModelBase`。
 10. 首次初始化必须至少建立一个命名明确的 GameStage Group 入口。该入口负责创建初始 Stage 集合并调用一次 `SetActiveGameStage(...)`；不得只留下零散的 `LoadStage` 或未被调用的 Stage 工厂。
 11. 在创建或补齐项目文件前，通读所有 subagent TOML，解除其中结构无效的项目级 skill 关联；不得凭主观相关性移除仍可解析的合法关联。
-12. 首次初始化必须把 `com.coplaydev.unity-mcp` 下载为 Unity Editor 包；包来源和版本以 [Unity 与依赖基线](references/unity-and-dependencies.md) 为准。只安装 Editor 包，不因此擅自注册或恢复 Codex MCP 服务，也不把包已解析等同于端到端链路可用。
+12. 首次初始化必须安装团结官方 `cn.tuanjie.codely.bridge` Editor 包；包源与已验证版本以 [Unity 与依赖基线](references/unity-and-dependencies.md) 为准。不默认添加 Cursor 或其他 MCP 实现。只安装 Editor 包，不因此擅自注册或恢复客户端 MCP 服务，也不把包已解析等同于端到端链路可用。
 
 ## 必读与按需文档
 
@@ -90,7 +90,7 @@ powershell -ExecutionPolicy Bypass -File .codex/private-skills/initialize-empty-
 
 如果用户没有列出模块，采用默认占位范围，不再追问 ECS/UI/配置是否需要。如果用户明确说项目无 UI、无配置或不使用 asmdef，记录该决定并跳过对应模板。
 
-### 4. 自动补齐明确依赖的 Unity 包与 Unity MCP Editor 包
+### 4. 自动补齐明确依赖的 Unity 包与官方 Codely Bridge Editor 包
 
 先 dry-run：
 
@@ -104,7 +104,7 @@ python .codex/private-skills/initialize-empty-project/scripts/ensure-unity-packa
 python .codex/private-skills/initialize-empty-project/scripts/ensure-unity-packages.py --project-root .
 ```
 
-脚本只向 `Packages/manifest.json` 添加缺失的初始化基线包，其中包括 Unity MCP Editor 包和 BbxCommon 所需包；不覆盖已有不同版本。出现版本或来源冲突时停止并报告；不得直接改 `packages-lock.json`，它由 Unity Package Manager 自动更新。随后在 Unity 中等待包解析完成，确认 `com.coplaydev.unity-mcp` 已解析，再继续创建引用框架的业务脚本。除非用户当次明确要求配置、诊断或恢复 Unity MCP，否则此步骤到 Editor 包下载与解析为止。
+脚本只向 `Packages/manifest.json` 添加缺失的初始化基线包，其中包括官方 Codely Bridge 和 BbxCommon 所需包；不覆盖已有不同版本。执行前核对是否已有其他 MCP 实现，避免并装。出现版本或来源冲突时停止并报告；不得直接改 `packages-lock.json`，它由 Unity Package Manager 自动更新。随后在目标编辑器中等待包解析完成，确认 `cn.tuanjie.codely.bridge` 已解析，再继续创建引用框架的业务脚本。用户没有要求配置或修复客户端连接时，此步骤到官方 Editor 包安装与解析为止；需要连接配置时，按依赖基线中的官方 CLI 入口与当前客户端实际工具执行。
 
 ### 5. 检查 BbxCommon 与外部资产
 
@@ -160,7 +160,7 @@ python .codex/private-skills/initialize-empty-project/scripts/instantiate-basic-
 
 - 已创建的占位文件；
 - 已读取的 subagent TOML，以及移除的无效项目级 skill 关联和原因；
-- 已自动添加的包（单列 Unity MCP Editor 包）和未解决的版本冲突；
+- 已自动添加的包（单列官方 Codely Bridge Editor 包）和未解决的版本冲突；
 - Unity/BbxCommon 将自动生成的文件；
 - 用户仍需在 Editor 完成的资产；
 - 每个 `Placeholder*` 文件未来应由什么真实模块替换。
@@ -182,8 +182,8 @@ python .codex/private-skills/initialize-empty-project/scripts/instantiate-basic-
 
 - 项目状态、项目名、namespace 和默认占位范围已有记录；
 - 所有 subagent TOML 已通读，结构无效的项目级 skill 关联已解除并记录，合法底层与项目关联仍保留；
-- manifest 已包含明确的初始化基线包（包括 Unity MCP Editor 包与 BbxCommon 所需包），且没有未解决的版本或来源冲突；
-- Unity MCP Editor 包已由 Unity Package Manager 解析；若未另行完成端到端验证，只记录为包下载完成，不宣称 MCP 链路可用；
+- manifest 已包含明确的初始化基线包（包括官方 Codely Bridge Editor 包与 BbxCommon 所需包），且没有未解决的版本或来源冲突；
+- 官方 Codely Bridge Editor 包已由 Unity Package Manager 解析；若未另行完成端到端验证，只记录为包下载完成，不宣称 MCP 链路可用；
 - BbxCommon、UniTask、CrossLibrary 与 Odin 的存在性已核实；
 - 业务 asmdef 已按实际源码和公开类型链补齐直接程序集引用，不依赖传递引用假设；
 - 默认占位文件已创建，或用户明确排除了对应模块；

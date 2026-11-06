@@ -50,7 +50,7 @@
 | --- | --- | --- | --- | --- | --- |
 | [主菜单](menu/menu.md) | 主菜单展示 | 详见独立页面的视觉构成 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | `Assets/Resources/Crown/Art/UI/Crown_Menu_Backdrop.png` |
 | [遭遇战配置](setup/setup.md) | 遭遇战配置展示 | 详见独立页面的视觉构成 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | `Assets/Resources/Crown/Art/UI/Crown_Role_Mayor.png`、`Assets/Resources/Crown/Art/UI/Crown_Role_Consul.png`、`Assets/Resources/Crown/Art/UI/Crown_Skirmish_Background.png` |
-| [战场 HUD](battle/battle.md) | 战场 HUD展示 | 战场信息及一体式据点菜单、旁侧悬停说明 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | `Assets/Resources/Crown/Art/UI/Crown_MapBorder.png`、`Assets/Resources/Crown/Art/UI/Crown_MapOutside_BluePattern.png`、`Assets/Resources/Crown/Art/UI/Crown_UI_HeaderFlag_Empire.png`、`Assets/Resources/Crown/Art/UI/Crown_UI_HeaderFlag_Republic.png`、`Assets/Resources/Crown/Art/UI/Crown_Icon_Wait.png` |
+| [战场 HUD](battle/battle.md) | 战场 HUD展示 | 战场信息及一体式据点菜单、旁侧悬停说明 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | `Assets/Resources/Crown/Art/UI/Crown_MapBorder.png`、`Assets/Resources/Crown/Art/UI/Crown_MapOutside_BluePattern.png`、`Assets/Resources/Crown/Art/UI/Crown_UI_HeaderFlag_Empire.png`、`Assets/Resources/Crown/Art/UI/Crown_UI_HeaderFlag_Republic.png` |
 | [部队生产](production/production.md) | 部队生产展示 | 详见独立页面的视觉构成 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | `Assets/Resources/Crown/Art/UI/Crown_ProductionAttributeIcons.png` |
 | [建筑详情](building/building.md) | 建筑详情展示 | 详见独立页面的视觉构成 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | —（复用共享或其他模块素材） |
 | [战斗日志](log/log.md) | 战斗日志展示 | 详见独立页面的视觉构成 | UI-STYLE-001 | 共享面板、纸面与按钮；其他复用见页面 | —（复用共享或其他模块素材） |

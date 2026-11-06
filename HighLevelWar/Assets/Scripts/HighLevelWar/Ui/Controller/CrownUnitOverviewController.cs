@@ -5,12 +5,12 @@ using BbxCommon.Ui;
 using UnityEngine;
 namespace HighLevelWar
 {
-    public sealed class CrownUnitOverviewController : CrownUiControllerBase<CrownUnitOverviewView>
+    public sealed class CrownUnitOverviewController : CrownDropdownControllerBase<CrownUnitOverviewView>
     {
         private CrownBattleComponent m_Battle;
         private ListenableItemListener m_Changed,m_Invalid;
         private RectTransform m_Trigger;
-        private int m_Player,m_OpenFrame;
+        private int m_Player;
         private readonly List<CrownUnitCsvData> m_Roster=new();
         protected override void InitListeners()
         {
@@ -19,12 +19,12 @@ namespace HighLevelWar
         }
         public void Open(CrownBattleComponent battle,RectTransform trigger)
         {
-            if(IsShown()){Hide();return;}
+            if(IsShown()){if(Dropdown.IsClosing)Dropdown.Open();else Dismiss();return;}
             m_Battle=battle;m_Trigger=trigger;m_Player=CrownObserver.Player(battle.State);Show();
         }
-        protected override void OnCrownShow()
+        protected override void OnDropdownShow()
         {
-            transform.SetAsLastSibling();m_OpenFrame=Time.frameCount;
+            transform.SetAsLastSibling();
             m_Battle.UiBlockers++;m_Battle.NonPausingUiBlockers++;
             m_Changed.RebindTarget(m_Battle.Changed);m_Invalid.RebindTarget(m_Battle.Changed);
             Refresh();m_View.Scroll.verticalNormalizedPosition=1;Layout();
@@ -59,7 +59,7 @@ namespace HighLevelWar
             float top=root.rect.yMax-UiApi.GetUiController<CrownBoardController>().ResourceBarHeight-8;
             float height=Mathf.Min(872,root.rect.height-UiApi.GetUiController<CrownBoardController>().ResourceBarHeight-32);
             var point=parent.InverseTransformPoint(root.TransformPoint(new Vector3(root.rect.xMin+520,top-height*.5f,0)));
-            m_View.Panel.sizeDelta=new Vector2(1000,height);m_View.Panel.anchoredPosition=point;
+            m_View.Panel.sizeDelta=new Vector2(1000,height);Dropdown.Apply(m_View.Panel,point);
             m_View.Paper.sizeDelta=new Vector2(966,height-108);
             m_View.Scroll.viewport.sizeDelta=new Vector2(948,height-108);m_View.Scroll.viewport.anchoredPosition=new Vector2(0,-38);
             m_View.Title.rectTransform.anchoredPosition=new Vector2(0,height*.5f-47);
@@ -68,16 +68,16 @@ namespace HighLevelWar
         {
             if(m_Battle?.State==null || m_Battle.UiBlockers>m_Battle.NonPausingUiBlockers || CrownObserver.Player(m_Battle.State)!=m_Player){Hide();return;}
             Layout();
-            if(CrownPreferences.Pressed(CrownHotkey.Cancel)){Hide();return;}
-            if(Time.frameCount<=m_OpenFrame || !Input.GetMouseButtonDown(0))return;
             var canvas=transform.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
             var tooltip=UiApi.GetUiController<CrownUnitBonusTooltipController>();
-            if(!RectTransformUtility.RectangleContainsScreenPoint(m_View.Panel,Input.mousePosition,camera) &&
-                !RectTransformUtility.RectangleContainsScreenPoint(m_Trigger,Input.mousePosition,camera) && !(tooltip?.ContainsPointer()??false))Hide();
+            bool inside=RectTransformUtility.RectangleContainsScreenPoint(m_View.Panel,Input.mousePosition,camera) ||
+                m_Trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(m_Trigger,Input.mousePosition,camera) || (tooltip?.ContainsPointer()??false);
+            if(Dropdown.Update(deltaTime,inside,false,CrownPreferences.Pressed(CrownHotkey.Cancel),Input.GetMouseButtonDown(0)))Hide();
+            else Layout();
         }
-        protected override void OnUiHide()
+        protected override void OnDropdownHide()
         {
-            UiApi.GetUiController<CrownUnitBonusTooltipController>()?.Hide();m_View.Groups.ClearItems();m_Roster.Clear();
+            CrownDropdownController.Restore(m_View.Panel);UiApi.GetUiController<CrownUnitBonusTooltipController>()?.Hide();m_View.Groups.ClearItems();m_Roster.Clear();
             if(m_Battle!=null){m_Battle.UiBlockers=Mathf.Max(0,m_Battle.UiBlockers-1);m_Battle.NonPausingUiBlockers=Mathf.Max(0,m_Battle.NonPausingUiBlockers-1);}
             m_Battle=null;m_Trigger=null;Debug.Log("[CrownFlow] bonus-ui overview closed");
         }

@@ -1,6 +1,6 @@
 # 单位身高与脚底配准
 
-用于创建、导入或调整单位主体、动画比例和模型布局。布局参数维护在正式`CrownPresentationData.asset`，单帧作者参数维护在正式`CrownAnimationData.asset`；沿[Unity操作规则](../../../private-skills/operate-unity/SKILL.md)序列化，不另建单位专用参数覆盖脚本。
+用于创建、导入或调整单位主体、动画比例和模型布局。布局参数维护在正式`CrownPresentationData.asset`，单帧作者参数维护在正式`CrownAnimationData.asset`；沿[编辑器与官方MCP规则](../../../agents/MainAgent/MAIN_AGENT.md#团结编辑器与官方-mcp)序列化，不另建单位专用参数覆盖脚本。
 
 ## 选取主体与参照
 

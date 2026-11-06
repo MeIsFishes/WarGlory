@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,15 +15,25 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Empire_Karl_Level4_Windmill
-  Script: Eight configured direction poses, alternating downward cleave and rising
-    cut. All swings have blade-path wind composited behind the complete rigid own-tier
-    3D sword. The front/down cleave faces forward with the guard-side hand reaching
-    forward and the pommel-side hand drawn back, preserving natural opposed wrist
-    rotation; never a stacked-fist downward thrust. Task timing and frame mapping
-    are unchanged.
+  Script: Windmill in-place sword dance. Eight directions, interleaved Down/Up poses;
+    ring Task chooses Down then Up on successive valid strikes, starting Down each
+    cast. Each pose keeps own-tier clean clothing and the same rigid 3D sword. Body
+    lean, shoulder/hip turn and pivot feet vary with slash direction; sword wind
+    follows the blade path.
   Sequence:
     Frames:
     - SpriteKey: Crown_IMP_KARL_L4_Rigid_Windmill_01_Right
+      Offset: {x: -1.4375, y: -0.56711125}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1588453
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L4_Rigid_Windmill_01_Right_Up
       Offset: {x: -1.4375, y: -0.56711125}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1588453
@@ -45,7 +55,29 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+    - SpriteKey: Crown_IMP_KARL_L4_Rigid_Windmill_02_UpperRight_Up
+      Offset: {x: -1.4375, y: -0.56711125}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1588453
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
     - SpriteKey: Crown_IMP_KARL_L4_Rigid_Windmill_03_Up
+      Offset: {x: -1.4375, y: -0.56711125}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.5451272
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L4_Rigid_Windmill_03_Up_Up
       Offset: {x: -1.4375, y: -0.56711125}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1588453
@@ -67,7 +99,29 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+    - SpriteKey: Crown_IMP_KARL_L4_Rigid_Windmill_04_UpperLeft_Up
+      Offset: {x: -1.4375, y: -0.56711125}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1588453
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
     - SpriteKey: Crown_IMP_KARL_L4_Rigid_Windmill_05_Left
+      Offset: {x: -1.4375, y: -0.56711125}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1588453
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L4_Rigid_Windmill_05_Left_Up
       Offset: {x: -1.4375, y: -0.56711125}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1588453
@@ -89,7 +143,29 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+    - SpriteKey: Crown_IMP_KARL_L4_Rigid_Windmill_06_LowerLeft_Up
+      Offset: {x: -1.4375, y: -0.56711125}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1588453
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
     - SpriteKey: Crown_IMP_KARL_L4_Rigid_Windmill_07_Down
+      Offset: {x: -1.4375, y: -0.56711125}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.5451272
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L4_Rigid_Windmill_07_Down_Up
       Offset: {x: -1.4375, y: -0.56711125}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1588453
@@ -101,6 +177,17 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_IMP_KARL_L4_Rigid_Windmill_08_LowerRight
+      Offset: {x: -1.4375, y: -0.56711125}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1588453
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L4_Rigid_Windmill_08_LowerRight_Up
       Offset: {x: -1.4375, y: -0.56711125}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1588453

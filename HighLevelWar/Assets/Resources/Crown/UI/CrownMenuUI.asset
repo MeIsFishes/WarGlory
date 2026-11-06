@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: CrownMenuUI
   m_EditorClassIdentifier: 
   UiObjectDatas:
-  - PrefabPath: Crown/UI/CrownMenu
-    UiGroup: 1
-    DefaultShow: 1
-    Position: {x: 0, y: 0, z: 0}
-    Scale: {x: 1, y: 1, z: 1}
-    Pivot: {x: 0.5, y: 0.5}
   - PrefabPath: Crown/UI/CrownSetup
     UiGroup: 1
     DefaultShow: 0
+    Position: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}
+    Pivot: {x: 0.5, y: 0.5}
+  - PrefabPath: Crown/UI/CrownMenu
+    UiGroup: 1
+    DefaultShow: 1
     Position: {x: 0, y: 0, z: 0}
     Scale: {x: 1, y: 1, z: 1}
     Pivot: {x: 0.5, y: 0.5}

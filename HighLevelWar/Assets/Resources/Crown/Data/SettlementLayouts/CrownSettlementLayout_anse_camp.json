@@ -88,6 +88,31 @@
           "height": 1
         }
       ]
+    },
+    {
+      "Faction": 3,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Camp_Empire",
+      "ConstructionAnimationId": "",
+      "ConstructionFullFrame": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "ConstructionTintPalette": 2,
+      "ConstructionRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "TintRegions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
     }
   ],
   "UnoccupiedModels": [

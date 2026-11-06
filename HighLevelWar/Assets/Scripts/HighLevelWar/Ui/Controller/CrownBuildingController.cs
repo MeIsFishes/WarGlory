@@ -72,7 +72,9 @@ namespace HighLevelWar
             int prosperity=index<intel.Prosperity.Count?intel.Prosperity[index]:0;
             var income=CrownEconomyRules.KnownBuildingIncome(s,observer,def);
             string text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0978" ,BbxCommon.LocApi.GetLocText(def.Name),(def.Headquarters?BbxCommon.LocApi.GetLocText("CROWN_HEADQUARTERS"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0876")),LocApi.GetLocText(CrownEconomyRules.RecruitmentEnabled(def)?"CROWN_RECRUIT_ENABLED":"CROWN_RECRUIT_DISABLED"),def.Members.Count+1,CrownTeamRules.RelationLabel(s,observer,owner),income.Food,income.Gold,DataApi.GetData<CrownRulesData>().VillageArmor,DataApi.GetData<CrownRulesData>().VillageRegeneration);
-            if(!def.Headquarters)text+=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0630")+prosperity+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0631")+(prosperity*DataApi.GetData<CrownRulesData>().ProsperityIncomePercent)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0632");
+            bool tribute=owner>=0 && CrownFactionCsvData.Get(s.Armies[owner].Info.Faction).UsesTribute;
+            if(tribute)text+=LocApi.GetLocText("CROWN_TRIBUTE_BUILDING",prosperity,income.Tribute);
+            else if(!def.Headquarters)text+=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0630")+prosperity+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0631")+(prosperity*DataApi.GetData<CrownRulesData>().ProsperityIncomePercent)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0632");
             if(def.Headquarters)text+=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0633")+(owner>=0?CrownUiText.BaseName(s.Armies[owner].Info.Faction,tier):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0634"));
             int enemies=0,guards=0;
             foreach(var u in s.Units)

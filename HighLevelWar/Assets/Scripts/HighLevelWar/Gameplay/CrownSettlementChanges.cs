@@ -16,7 +16,10 @@ namespace HighLevelWar
         {
             var kind=(building.Owner!=owner?CrownSettlementChangeKind.Owner:0)|(building.Prosperity!=prosperity?CrownSettlementChangeKind.Prosperity:0);
             if(kind==0)return;
+            using var resources=CrownResourceRules.Batch(state);
+            if((kind&CrownSettlementChangeKind.Owner)!=0 && building.Order==CrownOrderKind.Ritual)CrownEconomyRules.ClearOrder(state,building);
             building.Owner=owner;building.Prosperity=prosperity;
+            CrownMythicRitualRules.Validate(state);
             if((kind&CrownSettlementChangeKind.Owner)!=0)state.OwnershipRevision++;
             var change=new CrownSettlementChange(building.Id,kind);
             if(state.SettlementChanges.Value.Equals(change))state.SettlementChanges.SetDirty();else state.SettlementChanges.SetValue(change);

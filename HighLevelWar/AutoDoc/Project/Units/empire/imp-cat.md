@@ -49,7 +49,7 @@
 | 轻重受击 | `Empire_Catapult_HitReaction_Heavy` | `CrownAnimationHeavyHit`；原单张反应，致死复用重受击并渐隐 |
 | 轻重受击 | `Empire_Catapult_HitReaction_Light` | `CrownAnimationLightHit`；原单张反应，致死复用重受击并渐隐 |
 | 双待机 | `Empire_Catapult_Idle` | `CrownAnimationNotMoving`；停留交替 |
-| 轮式移动 | `Empire_Catapult_Movement` | `CrownAnimationMoving`；轮面相位双帧，按表现时间循环 |
+| 轮式移动 | `Empire_Catapult_Movement` | `CrownAnimationMoving`；轮面相位四帧，按表现时间循环 |
 | 发射候选 | `Empire_Catapult_PrimaryAttack` | `CrownAnimationNotMoving`；原单张发射姿态 |
 | 独立机械表现 | `Empire_Catapult_Reload` | `CrownAnimationAlways`；沿原正式表现配置 |
 
@@ -57,7 +57,7 @@
 
 ## 8. 动画剧本
 
-待机仍使用原有完整双姿态。移动使用两张完整车体：各可见木轮面改变拼板或纹理相位，轮心、直径、金属轮缘、轮毂、轴与车架固定。投臂与石弹、弩臂与弩弦、阵营旗等各自固定附属保持原形，不随移动切帧发射。每帧0.6秒，机械声保留原事件内容并随两帧触发，移动按每0.6秒的双帧保持稳定步态。
+待机仍使用原有完整双姿态。移动使用四张完整车体：各可见木轮面改变拼板或纹理相位，轮心、直径、金属轮缘、轮毂、轴与车架固定。投臂与石弹、弩臂与弩弦、阵营旗等各自固定附属保持原形，不随移动切帧发射。每帧0.3秒，机械声保留原事件内容并保留原时刻触发，移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
 攻击与装填沿原正式动作和技能：发射姿态不因移动循环改变，独立投射物抵达后才产生目标反馈。轻重受击使用原姿态及声音，致死复用重受击并渐隐，机械碎片与离场表现沿原配置。移动时序不改变装填限制、射程或逻辑占地。
 
@@ -73,3 +73,7 @@
 
 
 移动A直接复用原清晰待机A完整原图与资源键；B完整原图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Catapult/Movement/`，运行图沿同名Resources目录。Frame.Scale/Offset及模型布局保持原值，轮廓与轮底沿同一基准。
+
+
+四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Empire_Catapult](../../../media/art/unit-four-frame-movement/empire-catapult.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
+

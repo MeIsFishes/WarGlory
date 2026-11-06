@@ -73,6 +73,55 @@ namespace HighLevelWar.Editor
                         Check(view.Unit.sprite==movement.SpriteAt(frame),unitId+" production controller draws movement frame "+frame);
                     }
                 }
+                for(int level=1;level<=5;level++){
+                    var fixture=ObjectPool<CrownBattleComponent>.Alloc();
+                    try{
+                        var map=new CrownMapDefinition{Id="karl-four-lifecycle",Width=12,Height=12};
+                        fixture.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                        var state=fixture.State;fixture.AnnouncedTurnPlayer=0;fixture.AnnouncedOwnTurn=1;
+                        CrownEconomyRules.AddUnit(state,"Empire_Spearman",1,new CrownCell(10,10),false);
+                        var owner=CrownEconomyRules.AddUnit(state,"Empire_Karl",0,new CrownCell(2,2),false,startup:new CrownUnitStartupData{HeroLevel=level});
+                        var other=CrownEconomyRules.AddUnit(state,"Empire_Karl",0,new CrownCell(2,4),false,startup:new CrownUnitStartupData{HeroLevel=level});
+                        var clip=CrownAnimationRules.Movement(owner);clip.Validate();
+                        Check(clip.VisualId=="Empire_Karl_Level"+level&&clip.Sequence.Frames.Length==4&&clip.Sequence.Frames.All(f=>Mathf.Abs(f.Seconds-.3f)<.00001f)&&Mathf.Abs(clip.Sequence.DefaultFrameSeconds-.3f)<.00001f,"L"+level+" authored four .3s poses");
+                        Check(clip.Sequence.Frames.Select(f=>f.SpriteKey).SequenceEqual(new[]{"Crown_IMP_KARL_L"+level+"_Movement_A","Crown_IMP_KARL_L"+level+"_Movement_PassingA","Crown_IMP_KARL_L"+level+"_Movement_B","Crown_IMP_KARL_L"+level+"_Movement_PassingB"}),"L"+level+" exact A/PassingA/B/PassingB routes");
+                        ResourceApi.RetireAnimation(clip.ResourceKey);ResourceApi.RegisterAnimationDefinition(clip);
+                        var path=new List<CrownCell>{new CrownCell(3,2),new CrownCell(4,2),new CrownCell(5,2)};
+                        Check(CrownMovementRules.TryStart(fixture,new CrownAction{Kind=CrownActionKind.Wait,Unit=owner.Id,Player=0,Revision=state.Revision,Destination=path.Last(),Path=path}),"L"+level+" public movement starts");
+                        fixture.Animations.ResourcesEnabled=true;CrownMovementRules.Tick(fixture,.2f);var move=fixture.Movements.Single();
+                        Check(move.Time==0&&move.AnimationResources!=null,"L"+level+" cold resource waiting freezes clock");
+                        await move.AnimationResources.PrepareAsync(clip);var runtime=move.AnimationResources.Get(clip);
+                        Check(runtime.FrameCount==4&&runtime.Sequence.Frames.All(f=>Mathf.Abs(f.Seconds-.3f)<.00001f)&&Mathf.Abs(runtime.Duration-1.2f)<.00001f,"L"+level+" actual prepared runtime is 4x.3");
+                        controller.Bind();controller.Paint(runtime.SpriteAt(0),0);controller.UnitStatus(owner,false);
+                        foreach(bool facingLeft in new[]{false,true})for(int frame=0;frame<4;frame++){controller.Pose(runtime.SpriteAt(frame),runtime.Sequence.Frames[frame],facingLeft);Check(view.Unit.sprite==runtime.SpriteAt(frame),"L"+level+" native controller draws prepared cycle "+frame+" facing "+facingLeft);}
+                        Check(runtime.FrameAt(.2999f)==0&&runtime.FrameAt(.3f)==1&&runtime.FrameAt(.5999f)==1&&runtime.FrameAt(.6f)==2&&runtime.FrameAt(.9001f)==3&&runtime.FrameAt(1.1999f)==3,"L"+level+" prepared sampler crosses all four boundaries");
+                        CrownMovementRules.Tick(fixture,.4f);Check(Mathf.Abs(move.Time-.4f)<.00001f&&CrownAnimationRules.MovementFrameAt(clip,move.Time)==1,"L"+level+" ready resumes held phase");
+                        float held=move.Time;fixture.UiBlockers=1;CrownBattleSystem.TickCommands(fixture,.8f);fixture.UiBlockers=0;CrownMovementRules.Tick(fixture,0);CrownMovementRules.Tick(fixture,-1);
+                        Check(move.Time==held,"L"+level+" modal pause and nonpositive delta freeze phase");
+                        var parallelPath=new List<CrownCell>{new CrownCell(3,4),new CrownCell(4,4),new CrownCell(5,4)};
+                        Check(CrownMovementRules.TryStart(fixture,new CrownAction{Kind=CrownActionKind.Wait,Unit=other.Id,Player=0,Revision=state.Revision,Destination=parallelPath.Last(),Path=parallelPath}),"L"+level+" parallel public movement starts");
+                        CrownMovementRules.Tick(fixture,.24f);var parallel=fixture.Movements.Single(m=>m.Action.Unit==other.Id);
+                        Check(Mathf.Abs(move.Time-.64f)<.00001f&&move.Distance>1&&CrownAnimationRules.MovementFrameAt(clip,move.Time)==2,"L"+level+" cross-cell time is continuous at .64s");
+                        Check(Mathf.Abs(parallel.Time-.24f)<.00001f&&CrownAnimationRules.MovementFrameAt(clip,parallel.Time)==0,"L"+level+" independent operation keeps own phase");
+                        var parallelLease=parallel.AnimationResources;other.Hp=0;CrownMovementRules.Tick(fixture,0);
+                        Check(fixture.Movements.Count==1&&parallel.Animation==null&&parallel.AnimationResources==null&&parallelLease.Count==0,"L"+level+" death releases only its own lease");
+                        var oldLease=move.AnimationResources;int nextLevel=level==5?4:level+1;owner.HeroLevel=nextLevel;CrownAttributeRules.Bind(state,owner);float phase=move.Time;CrownMovementRules.Tick(fixture,0);
+                        Check(move.Time==phase&&move.Animation.VisualId=="Empire_Karl_Level"+nextLevel&&oldLease.Count==0,"L"+level+" model change disposes old lease without phase reset");
+                        await move.AnimationResources.PrepareAsync(move.Animation);Check(move.AnimationResources.Get(move.Animation).FrameCount==4,"L"+level+" changed model also prepares four poses");
+                        var arrivalLease=move.AnimationResources;CrownMovementRules.Tick(fixture,10);
+                        Check(fixture.Movements.Count==0&&arrivalLease.Count==0&&move.Time==0&&move.AnimationResources==null&&move.Animation==null&&move.SoundFrame==-1,"L"+level+" arrival and pool collection clear lease/phase/cursor");
+                        state.Phase=CrownPhase.Ready;state.Events.Clear();CrownPresentation.Capture(fixture);
+                        state.Events.Add(new CrownBattleEvent{Kind="移动",Actor=owner.Id,Target=owner.Id,Cell=new CrownCell(6,2)});
+                        state.Events.Add(new CrownBattleEvent{Kind="移动",Actor=owner.Id,Target=owner.Id,Cell=new CrownCell(7,2)});
+                        state.Phase=CrownPhase.Presenting;fixture.PresentationIndex=0;CrownPresentation.RevealParticipants(fixture);
+                        CrownPresentation.Tick(fixture,.63f,1,false);
+                        var visual=fixture.VisualUnits.Single(u=>u.Id==owner.Id);var journalClip=CrownAnimationRules.Movement(visual);
+                        Check(fixture.PresentationIndex==1&&Mathf.Abs(fixture.CompletedMoveSeconds-.4f)<.00001f&&CrownAnimationRules.MovementFrameAt(journalClip,fixture.CompletedMoveSeconds+fixture.PresentationTime)==2,"L"+level+" journal cells accumulate seconds through .6s");
+                        held=fixture.PresentationTime;fixture.UiBlockers=1;CrownPresentation.Tick(fixture,.5f,1,false);fixture.UiBlockers=0;
+                        Check(fixture.PresentationTime==held,"L"+level+" journal pause freezes presentation seconds");
+                        CrownPresentation.ClearSnapshot(fixture);Check(fixture.CompletedMoveSeconds==0,"L"+level+" snapshot recycle clears accumulated seconds");
+                    }finally{fixture.CollectToPool();}
+                }
                 var battle=ObjectPool<CrownBattleComponent>.Alloc();
                 try
                 {
@@ -92,7 +141,7 @@ namespace HighLevelWar.Editor
                     Check(move.Time==0 && move.AnimationResources!=null,"cold resource request does not advance movement time");
                     await move.AnimationResources.PrepareAsync(clip);
                     CrownMovementRules.Tick(battle,.61f);
-                    Check(Mathf.Abs(move.Time-.61f)<.00001f && CrownAnimationRules.MovementFrameAt(clip,move.Time)==1,
+                    Check(Mathf.Abs(move.Time-.61f)<.00001f && CrownAnimationRules.MovementFrameAt(clip,move.Time)==2,
                         "prepared movement resumes from held phase on the same sampler");
                     var lease=move.AnimationResources;CrownMovementRules.Tick(battle,1);
                     Check(battle.Movements.Count==0 && move.AnimationResources==null && lease.Count==0,
@@ -119,19 +168,33 @@ namespace HighLevelWar.Editor
             CrownUnitModelRules.ValidateCatalog();
             foreach(var clip in DataApi.GetEnumerator<CrownAnimationData>())clip.Validate();
             Check(true,"all animation assets and model routes validate");
-            int flying=0,models=0;var movementVisuals=new HashSet<string>();
+            int flying=0,models=0,stationary=0;var movementVisuals=new HashSet<string>();
             foreach(var model in DataApi.GetEnumerator<CrownUnitModelCsvData>())
             {
                 models++;
                 var unit=DataApi.GetData<CrownUnitCsvData>(model.UnitId);
                 var idle=CrownAnimationRules.Select("Idle",model.Id);
+                if(string.IsNullOrEmpty(model.MoveGroup))
+                {
+                    stationary++;
+                    Check(unit.Move==0 && string.IsNullOrEmpty(model.MoveVisualId),model.Id+" stationary model has no movement route");
+                    continue;
+                }
                 var move=CrownAnimationRules.Select("Move",model.Id,moving:true);
                 movementVisuals.Add(move.VisualId);
-                Check(move.Kind==CrownAnimationKind.Move && move.Frames.Length==2 &&
-                    move.Frames[0].SpriteKey!=move.Frames[1].SpriteKey && move.Sequence.DefaultFrameSeconds==.6f &&
-                    move.Frames.All(f=>f.Seconds==.6f),model.Id+" uses the sole fixed movement pair");
-                var samples=new[]{0f,.5999f,.6f,.6001f,1.1999f,1.2f,1.2001f,6.01f};
-                Check(samples.Select(t=>CrownAnimationRules.MovementFrameAt(move,t)).SequenceEqual(new[]{0,0,1,1,1,2,2,10}),
+                bool isFlying=(unit.Tags&ECrownUnitTag.Flying)!=0;
+                int frameCount=move.Sequence.Frames.Length;
+                Check(frameCount==2 || !isFlying && frameCount==4,model.Id+" uses an authored two- or four-pose movement cycle");
+                Check(move.Kind==CrownAnimationKind.Move && move.Frames.Length==frameCount &&
+                    move.Frames.Select(f=>f.SpriteKey).Distinct().Count()==frameCount &&
+                    Mathf.Abs(move.Duration-1.2f)<.00001f,model.Id+" preserves its cycle with the required distinct movement poses");
+                float first=move.PlaybackSequence.TimeAt(1),second=move.PlaybackSequence.TimeAt(2);
+                bool pair=frameCount==2;
+                float third=pair?move.Duration:move.PlaybackSequence.TimeAt(3);
+                var samples=pair?new[]{0f,.2999f,.3f,first-.0001f,first,.8999f,.9f,move.Duration-.0001f,move.Duration,6.01f}:
+                    new[]{0f,first-.0001f,first,second-.0001f,second,third-.0001f,third,move.Duration-.0001f,move.Duration,6.01f};
+                var expected=pair?new[]{0,0,0,0,1,1,1,1,2,10}:new[]{0,0,1,1,2,2,3,3,4,20};
+                Check(samples.Select(t=>CrownAnimationRules.MovementFrameAt(move,t)).SequenceEqual(expected),
                     model.Id+" crosses fixed frame and loop boundaries with an absolute event cursor");
                 Check(CrownAnimationRules.MovementFrameAt(move,.4f+.24f)==CrownAnimationRules.MovementFrameAt(move,.64f),
                     model.Id+" per-cell accumulated seconds match the continuous movement clock");
@@ -146,12 +209,12 @@ namespace HighLevelWar.Editor
                 }
             }
             Check(flying==4,"all current flying model rows covered");
-            Check(models==79 && movementVisuals.Count==75,"all 79 model rows and 75 distinct movement visuals covered");
+            Check(models==84 && stationary==26 && movementVisuals.Count==54,"all 84 model rows; 26 stationary models and 54 movement visuals covered");
             var cueClip=CrownAnimationRules.Select("Move","Empire_Spearman",moving:true);
             int beforeCue=CrownAnimationRules.MovementFrameAt(cueClip,.5999f),atCue=CrownAnimationRules.MovementFrameAt(cueClip,.6f);
-            Check(CrownAnimationEvents.Crossed(0,-1,0,2,true) && !CrownAnimationEvents.Crossed(1,0,beforeCue,2,true) &&
-                CrownAnimationEvents.Crossed(1,beforeCue,atCue,2,true) && !CrownAnimationEvents.Crossed(1,atCue,atCue,2,true) &&
-                CrownAnimationEvents.Crossed(0,atCue,CrownAnimationRules.MovementFrameAt(cueClip,1.2f),2,true),
+            Check(CrownAnimationEvents.Crossed(0,-1,0,4,true) && !CrownAnimationEvents.Crossed(2,0,beforeCue,4,true) &&
+                CrownAnimationEvents.Crossed(2,beforeCue,atCue,4,true) && !CrownAnimationEvents.Crossed(2,atCue,atCue,4,true) &&
+                CrownAnimationEvents.Crossed(0,atCue,CrownAnimationRules.MovementFrameAt(cueClip,1.2f),4,true),
                 "movement cues follow the timed frame boundary once, hold during pauses, and repeat at the loop");
             var alias=DataApi.GetData<CrownUnitModelCsvData>("Empire_Spearman");string moveGroup=alias.MoveGroup;
             try
@@ -165,14 +228,12 @@ namespace HighLevelWar.Editor
             try
             {
                 string original=JsonUtility.ToJson(invalid.Sequence);
-                for(int variant=0;variant<5;variant++)
+                for(int variant=0;variant<3;variant++)
                 {
                     invalid.Sequence=JsonUtility.FromJson<FrameAnimationSequence>(original);
                     if(variant==0)invalid.Sequence.Frames=new[]{invalid.Sequence.Frames[0]};
                     if(variant==1)invalid.Sequence.Frames[1].SpriteKey=invalid.Sequence.Frames[0].SpriteKey;
-                    if(variant==2)invalid.Sequence.Frames[0].Seconds=.25f;
-                    if(variant==3)invalid.Sequence.DefaultFrameSeconds=.25f;
-                    if(variant==4)invalid.Sequence.Frames=new[]{invalid.Sequence.Frames[0],invalid.Sequence.Frames[1],invalid.Sequence.Frames[0]};
+                    if(variant==2)invalid.Sequence.Frames[0].Seconds=0;
                     bool rejected=false,preparedRejected=false;
                     try{invalid.Validate();}catch(ArgumentException){rejected=true;}
                     try{invalid.ValidatePreparedSequence(invalid.Sequence);}catch(ArgumentException){preparedRejected=true;}
@@ -224,3 +285,4 @@ namespace HighLevelWar.Editor
         }
     }
 }
+

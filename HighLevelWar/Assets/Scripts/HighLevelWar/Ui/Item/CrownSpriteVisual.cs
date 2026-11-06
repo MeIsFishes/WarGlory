@@ -11,6 +11,7 @@ namespace HighLevelWar
         public SpriteRenderer Renderer;
         public Material DefaultMaterial;
         public Sprite DefaultSprite;
+        public bool PremultipliedTexture;
         [SerializeField] private Sprite frame;
         [SerializeField] private Texture sourceTexture;
         [SerializeField] private bool raw,visible=true,aspect;
@@ -89,6 +90,7 @@ namespace HighLevelWar
             {
                 properties.SetTexture("_CrownRawTex",sourceTexture);
                 properties.SetFloat("_CrownUseRawTex",1);
+                properties.SetFloat("_CrownPremultiplied",PremultipliedTexture?1:0);
             }
             properties.SetVector("_CrownUvRect",rectangle);
             Renderer.SetPropertyBlock(properties);

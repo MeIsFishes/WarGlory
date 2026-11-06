@@ -1,22 +1,50 @@
 {
-  "TaskType": "BehaviorTree",
-  "BindingContext": "TaskContextCrownAnimationEvent",
-  "Root": "Root",
-  "Nodes": [
-    {
-      "Name": "Root", "Type": "BbxCommon.TaskBtRoot", "Fields": {},
-      "ConnectPoints": { "Tasks": ["Overlay"] },
-      "Conditions": { "Enter": [], "During": [], "Exit": [] }
-    },
-    {
-      "Name": "Overlay", "Type": "HighLevelWar.TaskOnceCrownAnimationOverlay",
-      "Fields": {
-        "AnimationKey": { "Source": "Blackboard", "Value": "Overlay.AnimationKey" },
-        "Delay": { "Source": "Blackboard", "Value": "Overlay.Delay" },
-        "PlaybackRate": { "Source": "Blackboard", "Value": "Overlay.PlaybackRate" },
-        "Opacity": { "Source": "Blackboard", "Value": "Overlay.Opacity" }
-      },
-      "ConnectPoints": {}, "Conditions": { "Enter": [], "During": [], "Exit": [] }
-    }
-  ]
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownAnimationEvent",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceCrownAnimationOverlay_1"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAnimationOverlay_1",
+            "Type": "HighLevelWar.TaskOnceCrownAnimationOverlay",
+            "Fields": {
+                "AnimationKey": {
+                    "Source": "Blackboard",
+                    "Value": "Overlay.AnimationKey"
+                },
+                "Delay": {
+                    "Source": "Blackboard",
+                    "Value": "Overlay.Delay"
+                },
+                "PlaybackRate": {
+                    "Source": "Blackboard",
+                    "Value": "Overlay.PlaybackRate"
+                },
+                "Opacity": {
+                    "Source": "Blackboard",
+                    "Value": "Overlay.Opacity"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
 }

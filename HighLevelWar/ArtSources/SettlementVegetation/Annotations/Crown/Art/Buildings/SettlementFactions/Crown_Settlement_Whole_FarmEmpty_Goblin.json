@@ -1,0 +1,14 @@
+{
+ "Version":1,
+ "SpriteKey":"Crown_Settlement_Whole_FarmEmpty_Goblin",
+ "Width":1254, "Height":1254,
+ "SourceHash":"925282abbb2bf6f06bb21925c16b9cd89b9618353f9cfb6d9eec52d98cc3bc8b",
+ "LayoutPath":"Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
+ "LayoutHash":"6ae2e614aaca449d70683c98b0ee2f8949da429050012ce1975a938011cad290",
+ "GroundAnnotation":"ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_Whole_FarmEmpty_Goblin.png",
+ "AtlasColumns":1, "AtlasRows":1,
+ "Roads":"Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths",
+ "Vegetation":"White labels grass and green leaves; entities mask protects source-aligned bushes and crops; golden wheat and red fruits are protected materials.",
+ "Ground":"Opaque grayscale; source-aligned per-cell contact feather only; plants/buildings/props/blank gutters protected.",
+ "ManualProtectionBoxesTopLeft1254":"410,185,185,180;755,220,185,170;15,430,225,290;350,410,220,160;800,525,170,95;1150,550,105,235;825,745,370,135;360,875,200,145;635,945,275,215"
+}

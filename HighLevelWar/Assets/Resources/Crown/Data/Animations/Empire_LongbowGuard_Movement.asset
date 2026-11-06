@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,14 +15,25 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Empire_LongbowGuard_Movement
-  Script: "\u4E24\u5F20\u5B8C\u6574\u91CD\u7ED8\u4F4E\u8FC8\u6B65\u59FF\u6001\u6BCF0.6\u79D2\u4EA4\u66FF\uFF1B\u4E09\u6263\u9774\u968F\u8FD1\u4FA7\u817F\u4ECE\u540E\u4FA7\u79FB\u5230\u524D\u4FA7\uFF0C\u53CC\u811A\u8D34\u5730\uFF0C\u4E0D\u9AD8\u62AC\u811A\u6216\u62AC\u819D\u3002\u5916\u4FA7\u8FD1\u624B\u81EA\u7136\u4E0B\u5782\uFF0C\u95ED\u63E1\u666E\u901A\u957F\u5F13\u4E2D\u90E8\u5E76\u6A2A\u6301\uFF0C\u53E6\u4E00\u624B\u653E\u677E\u7A7A\u7F6E\uFF0C\u5F13\u68A2\u4E0D\u53CD\u66F2\u3002"
+  Script: "\u56DB\u5F20\u5B8C\u6574\u4F4E\u8FC8\u6B65\u59FF\u6001\uFF0C\u63A5\u89E6/\u8FC7\u6B65/\u5BF9\u4FA7\u63A5\u89E6/\u5BF9\u4FA7\u8FC7\u6B65\u4F9D\u65E2\u6709\u79FB\u52A8\u8868\u73B0\u79D2\u6570\u5FAA\u73AF\uFF1B\u6BCF\u5E270.3\u79D2\uFF0C\u603B\u957F1.2\u79D2\uFF0C\u539F\u58F0\u97F3\u65F6\u523B\u4E0E\u6A21\u578B\u5E03\u5C40\u4FDD\u6301\uFF0C\u8FD1\u8FDC\u817F\u4EA4\u6362\u627F\u91CD\uFF0C\u65E0\u80A2\u4F53\u62FC\u63A5\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_IMP_LBG_Movement_A
       Offset: {x: -5.953452, y: -2.9575481}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9146693
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_LBG_Movement_PassingA
+      Offset: {x: -3.5339696, y: -2.9377875}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9129151
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,14 +44,25 @@ MonoBehaviour:
       Offset: {x: -6.2554245, y: -3.1924152}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9146693
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_IMP_LBG_Movement_PassingB
+      Offset: {x: -1.8769307, y: -2.9377875}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9129151
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
@@ -53,7 +75,7 @@ MonoBehaviour:
         - footstep_grass_002
         - footstep_grass_003
         - footstep_grass_004
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings:

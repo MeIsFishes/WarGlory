@@ -1,6 +1,6 @@
 # 配置与道路
 
-修改配置遵循[配置数据设计](../../../private-skills/config-data-design/SKILL.md)，Unity 资产编辑遵循 [Unity 操作](../../../private-skills/operate-unity/SKILL.md)。本页只保留内容制作所需的配置入口与字段。
+修改配置遵循[配置数据设计](../../../private-skills/config-data-design/SKILL.md)，Unity 资产编辑遵循 [编辑器与官方MCP规则](../../../agents/MainAgent/MAIN_AGENT.md#团结编辑器与官方-mcp)。本页只保留内容制作所需的配置入口与字段。
 
 ## 配置入口
 

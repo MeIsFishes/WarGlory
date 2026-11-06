@@ -2,9 +2,9 @@ Shader "Crown/ForestComposition"
 {
     Properties
     {
-        _ForestTex ("Individual trees (4 by 2)",2D)="black" {}
-        _FactionTextures ("Faction texture palette",2DArray)="" {}
-        _UseFactionTextures ("Blend faction atlas",Float)=1
+        [PerRendererData] _MainTex ("Warmup carrier",2D)="white" {}
+        _ForestTemplateTex ("Whole-cell forest atlas",2D)="black" {}
+        _OutlinePixels ("Black silhouette outline (atlas pixels)",Float)=0
     }
     SubShader
     {
@@ -16,31 +16,34 @@ Shader "Crown/ForestComposition"
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma target 3.5
-            #pragma require 2darray
+            #pragma target 3.0
             #pragma editor_sync_compilation
             #include "UnityCG.cginc"
-            sampler2D _ForestTex;
-            UNITY_DECLARE_TEX2DARRAY(_FactionTextures);
-            float4 _FactionLayers[8];
-            float _FactionTextureEdge;
-            float _UseFactionTextures;
-            struct appdata {float4 vertex:POSITION;float2 uv:TEXCOORD0;float4 weights:COLOR;};
-            struct v2f {float4 vertex:SV_POSITION;float2 uv:TEXCOORD0;float4 weights:COLOR;};
-            v2f vert(appdata i){v2f o;o.vertex=UnityObjectToClipPos(i.vertex);o.uv=i.uv;o.weights=i.weights;return o;}
+            sampler2D _ForestTemplateTex;
+            float4 _ForestTemplateTex_TexelSize;
+            float _OutlinePixels;
+            struct appdata {float4 vertex:POSITION;float2 uv:TEXCOORD0;float4 bounds:TEXCOORD1;};
+            struct v2f {float4 vertex:SV_POSITION;float2 uv:TEXCOORD0;float4 bounds:TEXCOORD1;};
+            v2f vert(appdata i){v2f o;o.vertex=UnityObjectToClipPos(i.vertex);o.uv=i.uv;o.bounds=i.bounds;return o;}
+            float alphaAt(float2 uv,float4 bounds,float2 dx,float2 dy)
+            {
+                if(any(uv<bounds.xy) || any(uv>bounds.zw))return 0;
+                return tex2Dgrad(_ForestTemplateTex,uv,dx,dy).a;
+            }
             float4 frag(v2f i):SV_Target
             {
-                float4 normal=tex2D(_ForestTex,i.uv);normal.rgb*=normal.a;float4 result=normal;
-                if(_UseFactionTextures<.5)return normal;
-                float2 dx=ddx(i.uv)*_FactionTextureEdge,dy=ddy(i.uv)*_FactionTextureEdge;
-                float lod=max(0,.5*log2(max(.0001,max(dot(dx,dx),dot(dy,dy)))));
-                [unroll]for(int faction=0;faction<3;faction++)
-                    if(_FactionLayers[2][faction]>=0 && i.weights[faction]>.0001)
-                    {
-                        float4 tree=UNITY_SAMPLE_TEX2DARRAY_LOD(_FactionTextures,float3(i.uv,_FactionLayers[2][faction]),lod);tree.rgb*=tree.a;
-                        result+=(tree-normal)*i.weights[faction];
-                    }
-                return result;
+                float4 grove=tex2D(_ForestTemplateTex,i.uv);
+                grove.rgb*=grove.a;
+                if(_OutlinePixels>0)
+                {
+                    float2 radius=_ForestTemplateTex_TexelSize.xy*_OutlinePixels;
+                    float2 dx=ddx(i.uv),dy=ddy(i.uv);float outline=grove.a;
+                    [unroll]for(int y=-1;y<=1;y++)[unroll]for(int x=-1;x<=1;x++)
+                        if(x!=0 || y!=0)outline=max(outline,alphaAt(i.uv+float2(x,y)*radius,i.bounds,dx,dy));
+                    // Premultiplied black sits behind the original painted silhouette.
+                    grove.a=max(grove.a,outline);
+                }
+                return grove;
             }
             ENDCG
         }

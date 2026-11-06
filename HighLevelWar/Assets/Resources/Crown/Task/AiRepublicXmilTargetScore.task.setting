@@ -9,7 +9,7 @@
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "TaskNodeParallel_1"
+          "StrategicDirectionSequence"
         ]
       },
       "Conditions": {
@@ -1300,6 +1300,38 @@
         "TaskKey": {
           "Source": "Value",
           "Value": "AiAttackOpportunityFactors"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StrategicDirectionSequence",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeParallel_1",
+          "StrategicDirection"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "StrategicDirection",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "AiStrategicTargetDirectionScore"
         }
       },
       "ConnectPoints": {},

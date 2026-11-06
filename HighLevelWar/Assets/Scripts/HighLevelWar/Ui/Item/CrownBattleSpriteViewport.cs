@@ -142,7 +142,9 @@ namespace HighLevelWar
         }
         private static void Release(RenderTexture texture)
         {
-            if(texture==null)return;texture.Release();if(Application.isPlaying)Destroy(texture);else DestroyImmediate(texture);
+            if(texture==null)return;
+            if(RenderTexture.active==texture)RenderTexture.active=null;
+            texture.Release();if(Application.isPlaying)Destroy(texture);else DestroyImmediate(texture);
         }
     }
 }

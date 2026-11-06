@@ -11,6 +11,7 @@ namespace HighLevelWar
         public TextMeshProUGUI Name,Cost;
         public UnityEngine.GameObject ResourceRow;
         public TextMeshProUGUI[] ResourceValues;
+        public RawImage[] ResourceIcons;
         public Button Select;
         public UiEventListener Hover;
         public Outline Selection;

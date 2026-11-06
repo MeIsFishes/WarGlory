@@ -1,4 +1,4 @@
-# 通用Task子图总文档
+﻿# 通用Task子图总文档
 
 ## 1. 通用子图索引
 
@@ -36,6 +36,8 @@
 
 | CrownSkillCastCells | BehaviorTree | TaskContextCrownSkill | 由独立黑板参数生成范围、目标模式、区域和颜色。 |
 | CrownSkillAreaTargets | BehaviorTree | TaskContextCrownSkill | 从既有区域无放回抽取确定目标格。 |
+| CrownSkillDirectionalCells | BehaviorTree | TaskContextCrownSkill | 只读生成完整占地四侧固定2×2候选和选中侧区域，裁去界外格。 |
+| CrownSkillDirectionalTargets | BehaviorTree | TaskContextCrownSkill | 独立重算四侧固定区域，AllCells按稳定次序去重选取，不耗随机。 |
 | CrownSkillChainTargets | BehaviorTree | TaskContextCrownSkill | 只读查询按最低生命比例或最近距离排序的确定性链，按单位Id去重并保留足迹值。 |
 | CrownSkillCatapult | BehaviorTree | TaskContextCrownSkill | 保留原 key 的公共技能攻击与治疗效果桥接，不重新抽样。 |
 | CrownAttackRangedPhysical | BehaviorTree | TaskContextCrownAttackBuild | 纯构建统一攻击数据，供预览、正式结算与估算复用。 |
@@ -56,7 +58,12 @@
 | CrownChannelAnimation | BehaviorTree | TaskContextCrownChannelAnimation | 持续施法期间按配置间隔轮换模型双姿态，不触发音效或特效。 |
 | CrownPassiveMovementModel | BehaviorTree | TaskContextCrownPassive | 监听自身移动表现起止，启用既有模型表配置的移动外观。 |
 | CrownAnimationOverlayPresentation | BehaviorTree | TaskContextCrownAnimationEvent | 为角色动作声明独立特效叠层、延迟、速度和透明度。 |
+| CrownAnimationAimedOverlayPresentation | BehaviorTree | TaskContextCrownAnimationEvent | 完整七字段参数的定向叠层，复用既有特效节点和时钟。 |
 
 | AiRepublicTechnologyScore | BehaviorTree | TaskContextCrownAi | 由角色科技优先级、受益及净收入事实评分，供共和国角色研发共用。 |
 
 | AiPriestAfterMarchScore | BehaviorTree | TaskContextCrownAi | 牧师赶路后比较有效治疗与严格超过阈值的补刀机会，保留抽样竞争。 |
+
+| AiStrategicTargetDirectionScore | BehaviorTree | TaskContextCrownAi | 保留候选排除结果，追加归一化职责方向奖励及离开中立占领地的惩罚和日志。 |
+
+| CrownSkillTimedAttributes | BehaviorTree | TaskContextCrownSkill | 将标准临时属性来源施加给自身，并按所属回合配对到期，成功标记Resolved。 |

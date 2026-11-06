@@ -61,11 +61,6 @@ namespace HighLevelWar.Editor
             AssetDatabase.SaveAssets();ResourcesDictionaryBuilder.BuildResourcesDictionary();
             return "Installed two mountain and two hill variants; authored selections unchanged";
         }
-        public static void ConfigureForestSampling(TextureImporter importer)
-        {
-            if(!importer.assetPath.EndsWith("/Crown_Terrain_ForestAtlas.png",StringComparison.Ordinal))return;
-            ConfigureTerrainSampling(importer);
-        }
         public static void ConfigureShoreMaterial(Material material)
         {
             if(material==null || !material.HasProperty("_ShoreTex"))
@@ -187,3 +182,4 @@ namespace HighLevelWar.Editor
         }
     }
 }
+

@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Northern_Hunter_Movement
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Northern_Hunter_Movement
+  Script: "\u4E24\u5F20\u4F4E\u62AC\u819D\u884C\u8D70\u59FF\u6001\uFF0C\u6BCF\u5E270.6\u79D2\uFF1A\u8FDC\u817F\u524D\u4F38\u4E0E\u8FD1\u817F\u8DE8\u524D\u4EA4\u66FF\uFF1B\u817F\u90E8\u524D\u540E\u906E\u6321\u771F\u5B9E\u4E92\u6362\uFF0C\u6B66\u5668\u63E1\u70B9\u548C\u652F\u6491\u8DB3\u5E95\u7EDF\u4E00\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_NOR_HUN_Movement_A
+      Offset: {x: -0.054631826, y: 0.27258068}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_HUN_Movement_B
+      Offset: {x: 0.15837482, y: 0.9227609}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.039
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.6
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
+      RandomStrings: []
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Northern_Hunter_Movement
+  VisualId: Northern_Hunter
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ReturnProjectile: 0
+    Beam: 0
+    BeamHoldSeconds: 0
+    ProjectileKey: 
+    ProjectileTaskKey: 
+    ProjectileTaskParameters: 
+    ProjectileSpeed: 0
+    ProjectileSize: 0
+    ArcHeight: 0
+    ProjectileSpinSpeed: 0
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

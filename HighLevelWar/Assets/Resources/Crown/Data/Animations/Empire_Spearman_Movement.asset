@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,14 +15,25 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Empire_Spearman_Movement
-  Script: "\u5DE6\u53F3\u817F\u5728\u4F4E\u5E45\u8D34\u5730\u8FC8\u6B65\u4E2D\u4EA4\u6362\u524D\u540E\u548C\u627F\u91CD\uFF1B\u4FDD\u7559\u539F\u76D4\u7532\u3001\u62AB\u98CE\u3001\u51A0\u7EB9\u76FE\u4E0E\u6C34\u5E73\u957F\u77DB\u7684\u5F62\u5236\u53CA\u63E1\u6301\uFF0C\u6BCF\u5E270.6\u79D2\uFF0C\u6309\u5B9E\u9645\u9774\u5E95\u5BF9\u9F50\u3002"
+  Script: "\u5DE6\u53F3\u817F\u4F4E\u4F4D\u4EA4\u6362\u652F\u6491\uFF0C\u63A5\u89E6\u2014\u7ECF\u8FC7\u2014\u5BF9\u4FA7\u63A5\u89E6\u2014\u5BF9\u4FA7\u7ECF\u8FC7\u56DB\u4E2A\u5B8C\u6574\u59FF\u6001\uFF1B\u8863\u7532\u3001\u51A0\u7EB9\u76FE\u4E0E\u6C34\u5E73\u957F\u77DB\u6CBF\u539F\u5916\u89C2\u3002\u4FDD\u6301\u539F\u5FAA\u73AF\u65F6\u957F\u4E0E\u811A\u6B65\u58F0\u65F6\u523B\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_IMP_SPR_Movement_A
       Offset: {x: 1.6255746, y: 6.0452366}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.7405893
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_SPR_Movement_PassingA
+      Offset: {x: 0.27, y: -2.24}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.196
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,20 +44,31 @@ MonoBehaviour:
       Offset: {x: 1.6255746, y: 6.1842422}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.7405893
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_IMP_SPR_Movement_PassingB
+      Offset: {x: 0.27, y: -3.66}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.235
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []
-    - Frame: 1
+    - Frame: 2
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,footstep_grass_000;Audio.Volume,float,0.65
       RandomStrings: []

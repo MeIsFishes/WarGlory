@@ -46,7 +46,7 @@
 | 用途 | 正式动画ID | 条件与循环 |
 | --- | --- | --- |
 | 双待机 | Empire_LongbowGuard_Idle | CrownAnimationNotMoving；两张完整站立姿态交替 |
-| 移动 | Empire_LongbowGuard_Movement | CrownAnimationMoving；独立低迈步双帧，按移动表现时间交替 |
+| 移动 | Empire_LongbowGuard_Movement | CrownAnimationMoving；独立低迈步四帧，按移动表现时间交替 |
 | 满弦抛射 | Empire_LongbowGuard_PrimaryAttack_Light | CrownAnimationNotMoving；单帧发射 |
 | 近战候选 | Empire_LongbowGuard_MeleeAttack_Light、Empire_LongbowGuard_MeleeAttack_Heavy | CrownAnimationNotMoving；斜切与反手上挑随机候选 |
 | 轻受击 | Empire_LongbowGuard_HitReaction_Light | CrownAnimationLightHit；小幅受力反应 |
@@ -54,7 +54,7 @@
 
 ## 8. 动画剧本
 
-- 待机与移动：双待机按各自随机停留交替，小幅站姿变化保持同一头身和装备体积；移动使用独立低迈步双帧，近侧三扣靴由后侧移到前侧，大腿真实交换遮挡与支撑，双脚贴地、不高抬膝；移动按每0.6秒的双帧保持稳定步态。待机与移动均由外侧近手下垂横握普通长弓中部，另一手放松。
+- 待机与移动：双待机按各自随机停留交替，小幅站姿变化保持同一头身和装备体积；移动使用独立低迈步四帧，近侧三扣靴由后侧移到前侧，大腿真实交换遮挡与支撑，双脚贴地、不高抬膝；移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。待机与移动均由外侧近手下垂横握普通长弓中部，另一手放松。
 - 远程：抬弓向上瞄准，握弓手闭握中央握把，另一手将弦拉至面颊，形成明显V形弓弦；首帧发出箭矢并沿原投射物Task飞行。目标只在抵达后反应，射手不随近战位移。
 - 近战：右手短刀斜切或上挑，空手收拳靠近腰肋；弓贴背且由两处绑带固定。风痕沿刀刃路径，双方沿既有接触时钟出现位移与虚影。
 - 受击与结束：轻重姿态各一张，外侧近手持续横握长弓中央握把，内侧空手配合平衡；致死直接使用重受击并渐隐，不生成受击虚影。声音、时长及资源引用沿同一反应配置，结束后恢复存活者或回收已消失目标。
@@ -70,4 +70,8 @@
 | 原图与运行图 | ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/及Empire_LongbowGuard/；Assets/Resources/Crown/Art/Units/FlatFrames/下同名目录；精度映射为ArtSources/Animations/manifest.json |
 | 本次提示词 | ArtSources/Animations/FrameBakeSources/archer-revision-2026-10-29/prompts.json；two-frame-movement-2026-11-01/longbow-all-outer-idle-a-prompt.txt及longbow-all-outer-prompts.json；内置image_gen完整重绘，参考原图保持角色与画风 |
 
+
+
+
+四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Empire_LongbowGuard](../../../media/art/unit-four-frame-movement/empire-longbowguard.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 

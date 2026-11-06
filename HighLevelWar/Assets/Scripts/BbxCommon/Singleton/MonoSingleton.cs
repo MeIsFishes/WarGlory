@@ -36,6 +36,12 @@ namespace BbxCommon
                 {
                     return (T)m_SingleInstance;
                 }
+#if UNITY_EDITOR
+                // Editor previews may query an engine before Awake. Never create an
+                // unconfigured scene object as a side effect of such a read.
+                if (!Application.isPlaying)
+                    return FindObjectOfType<T>(true);
+#endif
                 var go = new GameObject(typeof(T).Name);
                 m_SingleInstance = go.AddComponent<T>();
                 SingletonManager.Instance.AddSingleton(m_SingleInstance);

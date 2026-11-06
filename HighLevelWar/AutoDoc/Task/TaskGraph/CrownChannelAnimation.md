@@ -4,7 +4,7 @@
 
 入口图：CrownChannelAnimation
 
-入口配置：`Assets/Resources/Crown/Task/CrownChannelAnimation.json`，绑定`HighLevelWar.TaskContextCrownChannelAnimation`。持续施法技能通过`CrownSkillCsvData.ChannelTask`声明入口，`ChannelAnimationGroup`通过当前模型ActionGroups选择双姿态；当前will-build使用Construction请求组。每个单位在该次施法期间独立持有一张图，从举锤开始交替落锤，不挂音效或特效。
+入口配置：`Assets/Resources/Crown/Task/CrownChannelAnimation.json`，绑定`HighLevelWar.TaskContextCrownChannelAnimation`。持续施法技能通过`CrownSkillCsvData.ChannelTask`声明入口，`ChannelAnimationGroup`通过当前模型ActionGroups选择双姿态；will-build使用Construction请求组，northern-prayer使用PrayerChannel。每个单位在该次施法期间独立持有一张图，在其正式双姿态间轮换，不挂音效或特效。
 
 图由调用方时钟作用域驱动，准备完成才开始计时；暂停与交战遮挡保持相位，取消、施工完成、死亡与战局结束释放。即时建塔效果图只登记状态，不持有或等待此图。
 

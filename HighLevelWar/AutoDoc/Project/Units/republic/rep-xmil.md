@@ -44,7 +44,7 @@
 
 ## 7. 动画清单
 
-各外观沿自身待机A核对体型、配色和装备；移动为独立低迈步双帧。
+各外观沿自身待机A核对体型、配色和装备；移动为独立低迈步四帧。
 
 | 外观 | 用途 | 实际动画ID | 条件Task与播放 |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@
 | `Republic_CrossbowMilitia` | 双待机 | `Republic_CrossbowMilitia_Idle` | `CrownAnimationNotMoving`；随机停留交替 |
 | `Republic_CrossbowMilitia` | 攻击/治疗候选 | `Republic_CrossbowMilitia_MeleeAttack_Heavy` | `CrownAnimationNotMoving`；单姿态，非循环 |
 | `Republic_CrossbowMilitia` | 攻击/治疗候选 | `Republic_CrossbowMilitia_MeleeAttack_Light` | `CrownAnimationNotMoving`；单姿态，非循环 |
-| `Republic_CrossbowMilitia` | 低迈步移动 | `Republic_CrossbowMilitia_Movement` | `CrownAnimationMoving`；双帧按移动表现时间循环 |
+| `Republic_CrossbowMilitia` | 低迈步移动 | `Republic_CrossbowMilitia_Movement` | `CrownAnimationMoving`；四帧按移动表现时间循环 |
 | `Republic_CrossbowMilitia` | 攻击/治疗候选 | `Republic_CrossbowMilitia_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态，非循环 |
 | `Republic_CrossbowMilitia` | Presentation | `Republic_CrossbowMilitia_Reload` | `CrownAnimationAlways`；按正式配置 |
 | `Republic_CrossbowMilitia_TowerShield` | 重受击与致死 | `Republic_CrossbowMilitia_TowerShield_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用重受击并渐隐 |
@@ -61,14 +61,14 @@
 | `Republic_CrossbowMilitia_TowerShield` | 双待机 | `Republic_CrossbowMilitia_TowerShield_Idle` | `CrownAnimationNotMoving`；随机停留交替 |
 | `Republic_CrossbowMilitia_TowerShield` | 攻击/治疗候选 | `Republic_CrossbowMilitia_TowerShield_MeleeAttack_Heavy` | `CrownAnimationNotMoving`；单姿态，非循环 |
 | `Republic_CrossbowMilitia_TowerShield` | 攻击/治疗候选 | `Republic_CrossbowMilitia_TowerShield_MeleeAttack_Light` | `CrownAnimationNotMoving`；单姿态，非循环 |
-| `Republic_CrossbowMilitia_TowerShield` | 低迈步移动 | `Republic_CrossbowMilitia_TowerShield_Movement` | `CrownAnimationMoving`；双帧按移动表现时间循环 |
+| `Republic_CrossbowMilitia_TowerShield` | 低迈步移动 | `Republic_CrossbowMilitia_TowerShield_Movement` | `CrownAnimationMoving`；四帧按移动表现时间循环 |
 | `Republic_CrossbowMilitia_TowerShield` | 攻击/治疗候选 | `Republic_CrossbowMilitia_TowerShield_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态，非循环 |
 
 详见[动画剧本](#8-动画剧本)。
 
 ## 8. 动画剧本
 
-普通与塔盾外观各自使用相近双待机；移动使用各自新绘的开步和交叉步，髋—膝—踝连接及近远腿的前后遮挡真实交换，靴子贴近地面。兜帽、长护腕、裸手、腰包和弩的弦矢保持；巨盾移动时通过肩带贴背携带，盾背贴合弩手后背，盾面朝外背离镜头，当前视角以窄侧边和身体遮挡表示，双腿完整可见。站立及其他动作仍沿各自原图持盾。脚步声随帧触发，移动按每0.6秒的双帧保持稳定步态。
+普通与塔盾外观各自使用相近双待机；移动使用各自新绘的开步和交叉步，髋—膝—踝连接及近远腿的前后遮挡真实交换，靴子贴近地面。兜帽、长护腕、裸手、腰包和弩的弦矢保持；巨盾移动时通过肩带贴背携带，盾背贴合弩手后背，盾面朝外背离镜头，当前视角以窄侧边和身体遮挡表示，双腿完整可见。站立及其他动作仍沿各自原图持盾。脚步声随帧触发，移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
 远程采用无剑风的单张离弦姿态，射手留在原位，独立弩矢按既有弹道抵达后触发目标受击；近战贴背弩、持小刀，按条件选择单张候选，位移、虚影和声音沿近战配置。装填限制属于武器与技能规则，切换移动姿态不另行结算装填。轻重受击使用各自原姿态，致死复用重受击并渐隐；结束恢复当前站立状态。
 
@@ -83,3 +83,7 @@
 | 初始头像 | [Crown_REP_XMIL](../../../../Assets/Resources/Crown/Art/Units/Crown_REP_XMIL.png) |
 
 移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CrossbowMilitia/Movement/`；`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_CrossbowMilitia_TowerShield/Movement/`。运行图为对应`Assets/Resources/`目录；正式作者资产为各外观的`_Movement.asset`，保留原Frame.Scale与模型布局。
+
+
+四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_CrossbowMilitia](../../../media/art/unit-four-frame-movement/republic-crossbowmilitia.png)、[Republic_CrossbowMilitia_TowerShield](../../../media/art/unit-four-frame-movement/republic-crossbowmilitia-towershield.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
+

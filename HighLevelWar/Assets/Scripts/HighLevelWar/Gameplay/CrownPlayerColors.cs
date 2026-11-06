@@ -10,6 +10,9 @@ namespace HighLevelWar
         public static readonly int[] Presets={0xA83248,0x299E91,0x497DCD,0xA567CC,0xD5AD43,0xDB7842,0xC7CED7,0x526070};
         public const int Neutral=0x9A917C;
         public static int SourceProfile(string spriteName)=>
+            spriteName.StartsWith("Crown_NOR_FWY_",System.StringComparison.Ordinal)?2:
+            spriteName.StartsWith("Crown_NOR_",System.StringComparison.Ordinal)?7:
+            spriteName.StartsWith("Crown_HQ_Northern_",System.StringComparison.Ordinal)?2:
             spriteName.StartsWith("Crown_GOB_BOAR_",System.StringComparison.Ordinal)?6:
             spriteName.StartsWith("Crown_GOB_ABR_",System.StringComparison.Ordinal) ||
             spriteName.StartsWith("Crown_GOB_OGW_",System.StringComparison.Ordinal) ||
@@ -23,13 +26,13 @@ namespace HighLevelWar
             spriteName.Contains("Teal") || spriteName.Contains("Flag_Republic")?1:2;
         public static bool Valid(int rgb)=>rgb>=0 && rgb<=0xFFFFFF;
         public static int Resolve(int rgb,CrownFaction faction)=>rgb==0?
-            (faction==CrownFaction.Goblin?0x6C8537:Presets[faction==CrownFaction.Empire?0:1]):rgb;
+            (faction==CrownFaction.Goblin?0x6C8537:Presets[faction==CrownFaction.Empire?0:faction==CrownFaction.Northern?2:1]):rgb;
         public static Color Color(int rgb)=>new Color(((rgb>>16)&255)/255f,((rgb>>8)&255)/255f,(rgb&255)/255f,1);
         public static void ConfigureVillage(Material material,CrownBuildingTemplate template)
         {
             CrownBuildingRoadProfile.BindArchitecture(material,template);
             material.SetFloat("_ClothBrightness",template.ClothBrightness);
-            material.SetFloat("_BannerProfile",template.Headquarters?(template.Faction==CrownFaction.Goblin?3:template.Faction==CrownFaction.Republic?2:1):0);
+            material.SetFloat("_BannerProfile",template.Headquarters?(template.Faction==CrownFaction.Northern?4:template.Faction==CrownFaction.Goblin?3:template.Faction==CrownFaction.Republic?2:1):0);
             material.SetFloat("_RoofStraw",template.OwnershipTintStraw?1:0);
             for(int i=0;i<8;i++)
             {

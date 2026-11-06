@@ -38,7 +38,7 @@ namespace HighLevelWar
             if(research.TechnologyId==technology.Id)
                 return (string.IsNullOrEmpty(research.PauseReason)?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0397"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0398"))+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0128")+research.Remaining+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0399");
             if(home==null || home.Tier<technology.Tier)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0400")+technology.Tier+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0401");
-            if(research.TechnologyId!=null)return BbxCommon.LocApi.GetLocText("CROWN_RESEARCH_BUSY");
+            if(!string.IsNullOrEmpty(research.TechnologyId))return BbxCommon.LocApi.GetLocText("CROWN_RESEARCH_BUSY");
             if(state.Armies[player].Economy.Food<technology.Food || state.Armies[player].Economy.Gold<technology.Gold)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0403");
             return Problems(state,player,technology).Count==0?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0404"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0405");
         }
@@ -52,7 +52,7 @@ namespace HighLevelWar
             if(technology.Faction!=army.Info.Faction)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0409"));
             if(technology.Placeholder)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0410"));
             if(Completed(army,technology.Id))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0396"));
-            if(army.Progression.Research.TechnologyId!=null)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_RESEARCH_BUSY"));
+            if(!string.IsNullOrEmpty(army.Progression.Research.TechnologyId))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_RESEARCH_BUSY"));
             if(home==null)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0411"));
             else
             {
@@ -78,7 +78,7 @@ namespace HighLevelWar
             if(problem!=null)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0416")+problem;
             var army=state.Armies[state.CurrentPlayer];
             army.Economy.Food-=technology.Food;army.Economy.Gold-=technology.Gold;
-            CrownAiFiveLayers.PaidDevelopment(state,state.CurrentPlayer,technology.Food,technology.Gold);
+            CrownAiFiveLayers.PaidDevelopment(state,state.CurrentPlayer);
             army.Progression.Research=new CrownResearchState{TechnologyId=id,Remaining=technology.Turns,SubmittedTurn=army.Info.OwnTurn};
             state.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0417")+technology.DisplayName+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0418");
             Record(state,home,technology,BbxCommon.LocApi.GetLocText("CROWN_TEXT_0116"));
@@ -101,7 +101,7 @@ namespace HighLevelWar
         public static void Advance(CrownBattleState state,int player)
         {
             var army=state.Armies[player];
-            if(army.Progression.Research.TechnologyId==null)return;
+            if(string.IsNullOrEmpty(army.Progression.Research.TechnologyId))return;
             var home=Headquarters(state,player);
             if(home==null || army.Info.Defeated){army.Progression.Research=default;return;}
             ref var research=ref army.Progression.Research;
@@ -198,6 +198,7 @@ namespace HighLevelWar
         }
         public static string OrderLabel(CrownBuildingState building)
         {
+            if(building?.Order==CrownOrderKind.Ritual)return CrownMythicRitualRules.OrderLabel(building);
             if(building==null || building.Order==CrownOrderKind.None)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0425");
             string name=building.Order==CrownOrderKind.Construction?BbxCommon.LocApi.GetLocText("CROWN_CONSTRUCTION_Order"):
                 building.Order==CrownOrderKind.Upgrade?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0120"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0427")+DataApi.GetData<CrownUnitCsvData>(building.UnitId)?.DisplayName;

@@ -6,7 +6,8 @@ namespace HighLevelWar.Editor
     [Serializable] public sealed class CrownBalanceSample
     {
         public int Round,Player,OwnTurn,HeadquartersTier,ProductionWait;
-        public string Action,Unit,Building;
+        public string Action,Unit,Building,Technology;
+        public int FoodBefore,GoldBefore,FoodAfter,GoldAfter;
         public int AntiLargeGain,ScatterExpectedNumerator,ScatterWeightSquaredSum,ScatterCandidates,ScatterDraws,ScatterActual;
         public bool ReloadBlocked;
         public int NextAttackTurn;
@@ -23,7 +24,8 @@ namespace HighLevelWar.Editor
         {
             var army=s.Armies[action.Player];
             var sample=new CrownBalanceSample{Round=s.Round,Player=action.Player,OwnTurn=army.Info.OwnTurn,
-                HeadquartersTier=CrownEconomyRules.HeadquartersTier(s,action.Player),Action=action.Kind.ToString(),Building=action.Building,Unit=action.RecruitId};
+                HeadquartersTier=CrownEconomyRules.HeadquartersTier(s,action.Player),Action=action.Kind.ToString(),Building=action.Building,Unit=action.RecruitId,
+                Technology=action.TechnologyId,FoodBefore=army.Economy.Food,GoldBefore=army.Economy.Gold};
             var unit=s.Units.Find(u=>u.Id==action.Unit);
             if(unit!=null)
             {
@@ -61,6 +63,8 @@ namespace HighLevelWar.Editor
         }
         public static void After(CrownBattleState s,CrownAction action,CrownBalanceSample sample)
         {
+            var actingArmy=s.Armies[action.Player];
+            sample.FoodAfter=actingArmy.Economy.Food;sample.GoldAfter=actingArmy.Economy.Gold;
             if(action.Kind==CrownActionKind.Scatter)
                 foreach(var e in s.Events)if(e.Kind=="散射")sample.ScatterActual+=e.HpLoss+e.ShieldLoss;
             if(action.Kind!=CrownActionKind.EndTurn)return;

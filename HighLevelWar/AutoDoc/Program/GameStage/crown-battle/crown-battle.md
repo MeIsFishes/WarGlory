@@ -55,7 +55,7 @@ Unload 先逆序退出晚期加载项，再解绑 listeners 和 UI，最后由 `
 ### 5.1 System列表和简要功能概述
 
 - CrownBattleSystem：推进表现快照、通过正式规则消费命令并发送Changed通知。Presenting阶段丢弃重复排队动作；电脑回合有UiBlockers时等待页面关闭，人类生产确认仍可执行。State未就绪时休眠。
-- CrownAiSystem：在Ready、允许电脑控制、无页面阻挡且队列为空时规划动作并排队；不直接执行规则或修改对方单位。
+- CrownAiSystem：在正式调度窗口、允许电脑控制、无页面阻挡且没有待执行全局命令时规划并排队；结算期间只比较可安排的单位动作，不重复回合与经济规划；不直接执行规则或修改对方单位。
 
 引擎统一登记InputSystem、CrownAudioSystem、CrownPageInputSystem、CrownBattleSystem、CrownAiSystem、TaskSystem的执行顺序。
 
@@ -66,7 +66,7 @@ Unload 先逆序退出晚期加载项，再解绑 listeners 和 UI，最后由 `
 
 ### 5.3 可能启用的Task流程和简要功能概述
 
-角色配置 AiFiveLayerDecision，依次调用科技/升本评分、资源分配、争夺点与生产评分及单位行动树；详见[AI 决策](../../Gameplay/ai-decision/ai-decision.md)。
+角色配置 AiFiveLayerDecision，规划独立战略支点和岛间通路，再选择合法发展/生产及单位行动；详见[AI 决策](../../Gameplay/ai-decision/ai-decision.md)。
 
 CrownAiPlanner.Next 通过 TaskApi.RunImmediate 运行角色入口。Context 由 TaskApi 创筑并在完成后回收；结果作为普通命令进入 ECS 队列。配置源为 Assets/Resources/Crown/Task/AiFiveLayerDecision.task.setting。
 
@@ -83,8 +83,4 @@ UI编辑源为Assets/Scenes/UI/CrownBattleUI.unity，由UiSceneExporter导出。
 通过CrownBaseStage的Crown数据组和DataApi读取CrownRulesData、CrownMapCatalogData、CrownUnitCsvData及CrownPresentationData。Stage保存的StartupData只包含入口选择，不复制完整配置。单位图像、地形、音频等资源通过既有ResourceApi和AudioApi消费；UiScene资产按UI导出规范使用精确Resources路径加载。
 
 
-AI 读取角色、科技、兵种及单位战术 CSV；单位默认树与角色覆盖数组、评分日志和内存规划状态由五层决策模块管理。
-
-
-
-
+AI从角色CSV索引载入JSON策略与战术，读取正式兵种/科技配置；单位默认树与覆盖、评分日志和支点指派记忆由既有规划入口管理。

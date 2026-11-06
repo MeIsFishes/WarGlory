@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using BbxCommon;
 using BbxCommon.Ui;
 using UnityEditor;
@@ -22,7 +23,7 @@ namespace HighLevelWar.Editor
             Directory.CreateDirectory(Output);Directory.CreateDirectory(Evidence);
             var art=AssetDatabase.LoadAssetAtPath<CrownPresentationData>("Assets/Resources/Crown/Data/CrownPresentationData.asset");
             if(!File.Exists(Evidence+"presentation-before.json"))File.WriteAllText(Evidence+"presentation-before.json",JsonUtility.ToJson(art,true));
-            var original=SceneManager.GetActiveScene();var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
+            var original=SceneManager.GetActiveScene();var scene=EditorSceneManager.NewPreviewScene();
             var previous=RenderTexture.active;RenderTexture target=null;Texture2D pixels=null;Material material=null;Camera camera=null;
             // Edit Mode has no singleton Awake registration. Instance would create
             // an unconfigured engine beside the scene's authored bootstrap.
@@ -33,10 +34,11 @@ namespace HighLevelWar.Editor
             try
             {
                 if(engine!=null)engine.UnitColorMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/Art/UI/Crown_UnitDye.mat");
-                SceneManager.SetActiveScene(scene);
                 camera=new GameObject("Preview camera",typeof(Camera)).GetComponent<Camera>();camera.orthographic=true;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.clear;camera.cullingMask=1<<30;camera.allowHDR=false;
-                new GameObject("Directional Light",typeof(Light));
+                SceneManager.MoveGameObjectToScene(camera.gameObject,scene);camera.scene=scene;
+                var light=new GameObject("Directional Light",typeof(Light));SceneManager.MoveGameObjectToScene(light,scene);
                 var canvas=new GameObject("Preview canvas",typeof(Canvas)).GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;canvas.worldCamera=camera;
+                SceneManager.MoveGameObjectToScene(canvas.gameObject,scene);
                 canvas.gameObject.layer=30;
                 var source=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownUnit.prefab").GetComponent<CrownUnitView>();
                 tile=(CrownUnitController)UiApi.OpenUiController(source,UiApi.GetUiControllerTypeId(source),canvas.transform,true);tile.Show();var root=tile.gameObject;
@@ -103,9 +105,90 @@ namespace HighLevelWar.Editor
                 if(engine!=null)engine.UnitColorMaterial=previousUnitMaterial;
                 if(camera!=null)camera.targetTexture=null;
                 RenderTexture.active=previous;if(pixels!=null)UnityEngine.Object.DestroyImmediate(pixels);if(target!=null){target.Release();UnityEngine.Object.DestroyImmediate(target);}if(material!=null)UnityEngine.Object.DestroyImmediate(material);
-                SceneManager.SetActiveScene(original);EditorSceneManager.CloseScene(scene,true);
+                SceneManager.SetActiveScene(original);EditorSceneManager.ClosePreviewScene(scene);
                 foreach(var sprite in sourceSprites)UnityEngine.Object.DestroyImmediate(sprite);
                 foreach(var texture in sourceTextures)UnityEngine.Object.DestroyImmediate(texture);
+            }
+        }
+        /// <summary>Fixed-camera contact sheets of actual prepared poses, both facings and two player colors.</summary>
+        public static async System.Threading.Tasks.Task<string> ExportPoseContactsAsync(string[] visuals,string output)
+        {
+            if(EditorApplication.isPlaying || EditorApplication.isCompiling || visuals==null || visuals.Length==0)
+                throw new InvalidOperationException("Registered visuals and idle Edit Mode required");
+            if(string.IsNullOrWhiteSpace(output) || Path.IsPathRooted(output) || output.Contains("..") ||
+                !output.Replace('\\','/').StartsWith("AutoDoc/",StringComparison.Ordinal))
+                throw new ArgumentException("Preview output must be inside AutoDoc");
+            ResourceApi.Initialize();using var data=new CrownVerificationDataScope();
+            using var preload=UiApi.EditorOperation.BeginPreloadedViewValidationScope();
+            using var resources=new FrameAnimationResourceScope();Directory.CreateDirectory(output);
+            var original=SceneManager.GetActiveScene();var scene=EditorSceneManager.NewPreviewScene();
+            var engine=UnityEngine.Object.FindObjectOfType<HighLevelWarGameEngine>(true);
+            if(engine==null){EditorSceneManager.ClosePreviewScene(scene);throw new InvalidOperationException("Authored game bootstrap required");}
+            var priorMaterial=engine.UnitColorMaterial;var previous=RenderTexture.active;
+            var front=new CrownFrontEndComponent();var materials=new HashSet<Material>();
+            CrownUnitController tile=null;Camera camera=null;RenderTexture target=null;Texture2D read=null;
+            const int cell=384;var mapping=new List<string>{"Fixed ortho64 / 384px cell; rows BlueRight, BlueLeft, RedRight, RedLeft. No fitted per-pose camera."};
+            int samples=0;
+            try
+            {
+                engine.UnitColorMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/Art/UI/Crown_UnitDye.mat");
+                camera=new GameObject("Pose preview camera",typeof(Camera)).GetComponent<Camera>();
+                SceneManager.MoveGameObjectToScene(camera.gameObject,scene);camera.scene=scene;
+                camera.orthographic=true;camera.orthographicSize=64;camera.transform.position=new Vector3(0,0,-10);
+                camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.24f,.26f,.28f,1);
+                camera.cullingMask=1<<30;camera.allowHDR=false;
+                var canvas=new GameObject("Pose preview canvas",typeof(RectTransform),typeof(Canvas)).GetComponent<Canvas>();
+                SceneManager.MoveGameObjectToScene(canvas.gameObject,scene);canvas.renderMode=RenderMode.WorldSpace;canvas.worldCamera=camera;
+                var source=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownUnit.prefab").GetComponent<CrownUnitView>();
+                tile=(CrownUnitController)UiApi.OpenUiController(source,UiApi.GetUiControllerTypeId(source),canvas.transform,true);tile.Show();
+                tile.transform.localScale=Vector3.one;foreach(var child in tile.GetComponentsInChildren<Transform>(true))child.gameObject.layer=30;
+                var view=tile.GetComponentInChildren<CrownUnitView>(true);tile.Bind();tile.UnitStatus(null,false);
+                view.OverlayLayer.gameObject.SetActive(false);view.OcclusionLayer.gameObject.SetActive(false);view.HitFlash.enabled=false;
+                target=new RenderTexture(cell,cell,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);target.Create();camera.targetTexture=target;
+                read=new Texture2D(cell,cell,TextureFormat.RGBA32,false,true);
+                var art=AssetDatabase.LoadAssetAtPath<CrownPresentationData>("Assets/Resources/Crown/Data/CrownPresentationData.asset");
+                var all=AssetDatabase.FindAssets("t:CrownAnimationData",new[]{CrownAnimationResolutionAssets.AnimationFolder})
+                    .Select(AssetDatabase.GUIDToAssetPath).Select(p=>AssetDatabase.LoadAssetAtPath<CrownAnimationData>(p)).ToArray();
+                foreach(string visual in visuals)
+                {
+                    var layout=art.Units.Find(u=>u.UnitId==visual)??throw new ArgumentException("Missing preview layout: "+visual);
+                    int Order(CrownAnimationKind kind)=>kind==CrownAnimationKind.Idle?0:kind==CrownAnimationKind.Move?1:
+                        kind==CrownAnimationKind.Action?2:kind==CrownAnimationKind.SkillAction?3:4;
+                    var clips=all.Where(c=>c.VisualId==visual && c.Kind!=CrownAnimationKind.Impact && c.Kind!=CrownAnimationKind.Presentation)
+                        .OrderBy(c=>Order(c.Kind)).ThenBy(c=>c.Id,StringComparer.Ordinal).ToArray();
+                    int count=clips.Sum(c=>c.Sequence.Frames.Length);
+                    if(count<1 || count>32)throw new ArgumentException("Preview requires 1 to 32 authored poses per visual: "+visual);
+                    var poses=new List<(CrownAnimationData Clip,FrameAnimationRuntime Runtime,int Index)>();
+                    foreach(var clip in clips)
+                    {await resources.PrepareAsync(clip);var runtime=resources.Get(clip);for(int n=0;n<runtime.FrameCount;n++)poses.Add((clip,runtime,n));}
+                    var contact=new Texture2D(cell*count,cell*4,TextureFormat.RGBA32,false,true);
+                    try
+                    {
+                        for(int row=0;row<4;row++)for(int column=0;column<count;column++)
+                        {
+                            var pose=poses[column];var frame=pose.Runtime.Sequence.Frames[pose.Index];var sprite=pose.Runtime.SpriteAt(pose.Index);
+                            int rgb=CrownPlayerColors.Presets[row<2?2:0];tile.Paint(sprite,rgb);tile.SetPoseLayout(layout);
+                            tile.Animate(Vector2.zero,1,"",0);tile.Pose(sprite,frame,row%2==1);
+                            var dye=front.DyeMaterial(sprite.name,rgb,false,CrownDyePass.WorldUnit);materials.Add(dye);view.Unit.material=dye;
+                            Canvas.ForceUpdateCanvases();view.Unit.Refresh();UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();camera.Render();
+                            RenderTexture.active=target;read.ReadPixels(new Rect(0,0,cell,cell),0,0);read.Apply();
+                            contact.SetPixels(column*cell,(3-row)*cell,cell,cell,read.GetPixels());samples++;
+                            mapping.Add(visual+" row="+row+" col="+column+" clip="+pose.Clip.Id+" frame="+pose.Index+" key="+frame.SpriteKey+" scale="+frame.Scale+" offset="+frame.Offset);
+                            await System.Threading.Tasks.Task.Yield();
+                        }
+                        contact.Apply();File.WriteAllBytes(Path.Combine(output,visual+"-native-poses.png"),contact.EncodeToPNG());
+                    }
+                    finally{UnityEngine.Object.DestroyImmediate(contact);}
+                }
+                File.WriteAllLines(Path.Combine(output,"mapping.txt"),mapping);return samples+" native pose/color/facing samples";
+            }
+            finally
+            {
+                if(tile!=null){tile.Close();tile.Destroy();}engine.UnitColorMaterial=priorMaterial;
+                if(camera!=null)camera.targetTexture=null;RenderTexture.active=previous;
+                if(read!=null)UnityEngine.Object.DestroyImmediate(read);if(target!=null){target.Release();UnityEngine.Object.DestroyImmediate(target);}
+                foreach(var material in materials)UnityEngine.Object.DestroyImmediate(material);
+                SceneManager.SetActiveScene(original);EditorSceneManager.ClosePreviewScene(scene);
             }
         }
     }

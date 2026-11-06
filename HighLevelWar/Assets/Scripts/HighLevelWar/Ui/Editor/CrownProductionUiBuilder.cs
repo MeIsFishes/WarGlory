@@ -61,7 +61,7 @@ namespace HighLevelWar
             v.Portrait=CrownUiEditor.Image("Portrait",portraitBackdrop.transform,0,0,264,330,Color.white);v.Portrait.preserveAspect=true;
             var attributeAtlas=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_ProductionAttributeIcons.png");
             if(attributeAtlas==null)throw new System.InvalidOperationException("Missing Crown production attribute icons");
-            v.AttributeValues=new TextMeshProUGUI[8];v.AttributeLabels=new TextMeshProUGUI[8];v.AttributeIcons=new RawImage[8];v.CostIcons=new RawImage[3];
+            v.AttributeValues=new TextMeshProUGUI[8];v.AttributeLabels=new TextMeshProUGUI[8];v.AttributeIcons=new RawImage[8];v.CostIcons=new RawImage[4];
             v.AttributeHover=new BbxCommon.Ui.UiEventListener[8];
             var attributeNames=new[]{"CROWN_TEXT_0854","CROWN_TEXT_0855","CROWN_TEXT_0904","CROWN_TEXT_0080","CROWN_TEXT_0081","CROWN_TEXT_0905","CROWN_TEXT_0857","CROWN_TEXT_0858"};
             for(int i=0;i<8;i++)
@@ -91,14 +91,15 @@ namespace HighLevelWar
             CrownUiEditor.Image("Middle",v.CostFrame,0,0,656,1,ruleColor);
             v.Cost=BodyText("Cost",v.DetailContent,-230,-498,190,38,24);v.Cost.text="CROWN_TEXT_0906";
             v.Supply=BodyText("Supply",v.DetailContent,-230,-554,190,38,24);v.Supply.text="CROWN_SUPPLY";
-            v.ResourceAmounts=new TextMeshProUGUI[3];
+            v.ResourceAmounts=new TextMeshProUGUI[4];
             var resourceAtlas=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_ResourceIcons.png");
             if(resourceAtlas==null)throw new System.InvalidOperationException("Missing Crown resource icons");
-            for(int i=0;i<3;i++)
+            for(int i=0;i<4;i++)
             {
                 float x=i%2==0?-76:146,y=-498-(i/2)*56;
                 var icon=CrownUiEditor.Rect("ResourceIcon"+i,v.DetailContent,x,y,40,40).gameObject.AddComponent<RawImage>();
                 icon.rectTransform.anchorMin=icon.rectTransform.anchorMax=new Vector2(.5f,1);v.CostIcons[i]=icon;icon.texture=i==2?AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_SupplyIcon.png"):resourceAtlas;icon.uvRect=i==2?new Rect(0,0,1,1):new Rect(i/3f,0,1/3f,1);if(i==2)icon.rectTransform.sizeDelta=new Vector2(40,40f*icon.texture.height/icon.texture.width);icon.raycastTarget=false;
+                if(i==3){icon.texture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_TributeIcon.png");icon.uvRect=new Rect(0,0,1,1);}
                 v.ResourceAmounts[i]=BodyText("ResourceAmount"+i,v.DetailContent,x+100,y,150,40,26);
             }
             v.Description=BodyText("Description",v.DetailContent,0,-612,680,80,20);v.Description.rectTransform.pivot=new Vector2(.5f,1);v.Description.alignment=TextAlignmentOptions.TopLeft;

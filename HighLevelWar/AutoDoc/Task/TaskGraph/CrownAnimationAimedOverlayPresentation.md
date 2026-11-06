@@ -1,0 +1,11 @@
+# 定向独立特效表现
+
+## 1. Task图集概览
+
+入口CrownAnimationAimedOverlayPresentation，配置Assets/Resources/Crown/Task/CrownAnimationAimedOverlayPresentation.json，使用TaskContextCrownAnimationEvent。复用TaskOnceCrownAnimationOverlay提交纯表现样式，不结算技能或创建独立时钟。
+
+## 2. 入口图与关联图
+
+Root调用Overlay；AnimationKey、Delay、PlaybackRate、Opacity、AimMode、OriginOffsetX/Y全部读取同名Overlay.*黑板字段，由正式动画的PresentationTaskParameters完整注入。七字段入口与旧四字段图分开，避免旧调用缺少枚举字段时读取失败。
+
+普通龙息AtCell，冰霜吐息CardinalToCell；命中与落空事件捕获AimOrigin/AimCell纯值。Board沿原表现时钟采样Effect层，按GroundAnchor旋转，移动到角色嘴部；地图Y向下转换为显示Y向上。嘴部X偏移随角色朝向镜像，偏移本身不随吐息方向旋转。结束随原表现解除资源引用。

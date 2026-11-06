@@ -22,6 +22,6 @@
 - json路径：Assets/Resources/Crown/Task/CrownSkillWindmillSequence.json。
 - 驱动类型：行为树。
 - 节点摘要：Root -> Steps（TaskNodeSequence）-> Hit1..Hit8（八个独立TaskOnceCrownSkillTargets）。
-- 字段来源摘要：每步AppendPose=true，AnimationGroup=Windmill，Frame按0..7声明，Seconds为每次有效挥击保持时长；所有字段为Value。OffsetX/OffsetY依次为(1,0)、(1,1)、(0,1)、(-1,1)、(-1,0)、(-1,-1)、(0,-1)、(1,-1)，Y正向上，朝左仅X镜像。
+- 字段来源摘要：每步AppendPose=true，AnimationGroup=Windmill，Frame按0、2、4、6、8、10、12、14声明下劈，AlternateFrame分别为1、3、5、7、9、11、13、15的同向上挑，Seconds为每次有效挥击保持时长；所有字段为Value。OffsetX/OffsetY依次为(1,0)、(1,1)、(0,1)、(-1,1)、(-1,0)、(-1,-1)、(0,-1)、(1,-1)，Y正向上，朝左仅X镜像。每次施放从下劈开始，仅有效挥击推进下劈/上挑交替；空格、友军和已过滤目标不消耗交替序号。
 - Blackboard来源摘要：不读Blackboard，输入由构建Context提供，声明规格按同一值结构传递。
 - 后续图：原CrownSkillCatapult与CrownAttackGroup。实际每击前重查目标与占格去重，成功时才增加姿态时间；事件记录真实帧、开始时刻、显示朝向及恢复规格，统一更新有效StrikeCount和总跨度。目标受击尾部可跨越后续挥击，最后恢复指定Idle姿态与收拢虚影。

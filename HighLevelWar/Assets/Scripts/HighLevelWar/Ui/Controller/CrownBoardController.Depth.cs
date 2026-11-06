@@ -35,13 +35,13 @@ namespace HighLevelWar
             if(drawingMap==null)return;
             int stride=drawingMap.Width+1;
             foreach(var village in villageDrawings)
-                village.Controller.SetDrawOrder(village.SortCell.Y*stride);
+                village.Controller.SetDrawOrder(CrownSpriteOrder.BuildingBase+village.SortCell.Y*stride);
             foreach(var part in settlementDrawings)
             {
                 if(part.Controller.DrawRoot.parent==m_View.UnitLayer)
-                    part.Controller.SetDrawOrder(Mathf.Clamp(Mathf.CeilToInt(part.GroundCell.y),0,drawingMap.Height-1)*stride);
+                    part.Controller.SetDrawOrder(CrownSpriteOrder.BuildingBase+Mathf.Clamp(Mathf.CeilToInt(part.GroundCell.y),0,drawingMap.Height-1)*stride);
                 else part.Controller.SetDrawOrder(CrownSpriteOrder.Effects-1);
-                part.Site.SetDrawOrder(Mathf.Clamp(Mathf.CeilToInt(part.SiteGroundCell.y),0,drawingMap.Height-1)*stride);
+                part.Site.SetDrawOrder(CrownSpriteOrder.BuildingBase+Mathf.Clamp(Mathf.CeilToInt(part.SiteGroundCell.y),0,drawingMap.Height-1)*stride);
             }
             staticDepthDirty=false;
 #if UNITY_EDITOR

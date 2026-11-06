@@ -40,7 +40,7 @@ namespace HighLevelWar
             if(entries==null)return;
             for(int i=pendingFirst;i<entries.Count;i++){var entry=entries[i];entry.Event=Update(entry.Event);entries[i]=entry;}
         }
-        public static void Add(CrownBattleState s,CrownBattleEvent e)
+        public static void Add(CrownBattleState s,CrownBattleEvent e,bool present=true)
         {
             CrownBoardRules.UpdateVisibility(s);
             var pending=s.PendingLog;
@@ -59,20 +59,20 @@ namespace HighLevelWar
                     e.Kind=="村庄庆典"?e.Player==p || CrownBoardRules.CellVisible(s,p,e.Cell):
                     e.Kind=="主城升级"?(!string.IsNullOrEmpty(e.SubjectId) && e.Player==p) || CrownBoardRules.CellVisible(s,p,e.Cell):e.Kind=="死亡" || e.Kind=="撤离" || e.Kind=="治疗"?targetKnown:actorKnown);
                 if(e.Area!=null)visible=e.Player==p || placeVisible;
-                if(e.Kind is "区域伤害" or "区域治疗")visible=targetKnown || target?.Owner==p;
+                if(e.Kind is "区域伤害" or "区域治疗" or "疆域伤害")visible=targetKnown || target?.Owner==p;
                 if(e.Settlement!=null)
                     visible=e.Player==p || (e.Kind=="建筑完成" || e.Kind=="建筑拆除") && placeVisible;
                 // A lethal strike can remove the observer's last source of forest vision.
                 if(e.Kind=="死亡")foreach(var prior in s.Events)
-                    if(prior.Target==e.Target && (prior.Kind=="攻击" || prior.Kind=="反击" || prior.Kind=="散射" || prior.Kind=="区域伤害") && (prior.ObserverMask&(1<<p))!=0)visible=true;
+                    if(prior.Target==e.Target && (prior.Kind=="攻击" || prior.Kind=="反击" || prior.Kind=="散射" || prior.Kind=="区域伤害" || prior.Kind=="疆域伤害") && (prior.ObserverMask&(1<<p))!=0)visible=true;
                 if(visible)entry.Visible|=1<<p;
                 if(actorKnown || involved)entry.ActorKnown|=1<<p;
                 if(targetKnown || involved || e.Kind=="死亡" && visible)e.TargetMask|=1<<p;
                 if(placeVisible)e.CellMask|=1<<p;
             }
             e.KnowledgeCaptured=true;e.ObserverMask=entry.Visible;e.ActorMask=entry.ActorKnown;
-            entry.Event=e;s.Events.Add(e);pending?.Entries.Add(entry);
-            CrownPresentation.RecordKnowledge(s,e);
+            entry.Event=e;pending?.Entries.Add(entry);
+            if(present){s.Events.Add(e);CrownPresentation.RecordKnowledge(s,e);}
         }
         public static void Commit(CrownBattleState s,CrownAction action)
         {
@@ -104,6 +104,8 @@ namespace HighLevelWar
                         case "区域创建":case "区域注入":case "区域爆炸":lines.Add(CrownLocalization.Token(CrownLocalization.EventKey(e.Kind))+cell);break;
                         case "炼金术":lines.Add(actor+CrownLocalization.Token("CROWN_TEXT_0122")+e.GoldDelta+CrownLocalization.Token("CROWN_TEXT_0123"));break;
                         case "主城升级":lines.Add(CrownLocalization.Token("CROWN_TEXT_0124")+e.HpAfter+CrownLocalization.Token("CROWN_TEXT_0125")+cell);break;
+                        case "疆域伤害":
+                            lines.Add(CrownLocalization.Token(e.SubjectId)+" · "+entry.Target+cell+" −"+e.HpLoss+" HP ("+e.HpAfter+")");break;
                         case "区域伤害":case "攻击":case "反击":case "散射":
                             lines.Add(CrownLocalization.Token(CrownLocalization.EventKey(e.Kind))+" "+e.StrikeIndex+"/"+e.StrikeCount+" · "+actor+" → "+entry.Target+cell+
                                 CrownLocalization.Token("CROWN_TEMP_SHIELD_NAME")+" -"+e.TemporaryShieldLoss+" ("+e.TemporaryShieldAfter+") · "+CrownLocalization.Token("CROWN_TEXT_0126")+e.ShieldLoss+CrownLocalization.Token("CROWN_TEXT_0127")+e.HpLoss+CrownLocalization.Token("CROWN_TEXT_0128")+e.ShieldAfter+CrownLocalization.Token("CROWN_TEXT_0129")+e.HpAfter+CrownLocalization.Token("CROWN_TEXT_0130")+
@@ -137,6 +139,7 @@ namespace HighLevelWar
                 case CrownActionKind.Wait:return CrownLocalization.Token("CROWN_TEXT_0143");case CrownActionKind.Heal:return CrownLocalization.Token("CROWN_TEXT_0061");
                 case CrownActionKind.Capture:return CrownLocalization.Token("CROWN_TEXT_0144");case CrownActionKind.Command:return CrownLocalization.Token("CROWN_TEXT_0141");
                 case CrownActionKind.Recruit:return CrownLocalization.Token("CROWN_TEXT_0145");case CrownActionKind.Upgrade:return CrownLocalization.Token("CROWN_TEXT_0146");
+                case CrownActionKind.BeginRitual:return CrownLocalization.Token("CROWN_RITUAL_TITLE");
                 case CrownActionKind.Research:return CrownLocalization.Token("CROWN_TEXT_0147");
                 case CrownActionKind.Construction:return CrownLocalization.Token("CROWN_CONSTRUCTION_Order");
                 case CrownActionKind.AssignUnitBonus:return CrownLocalization.Token("CROWN_BONUS_AssignAction");

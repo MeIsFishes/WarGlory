@@ -26,7 +26,7 @@ namespace HighLevelWar
             m_View.Faction.Set(CrownFactionCsvData.Get(row.Faction).DisplayName,ResourceApi.LoadSprite(CrownFactionCsvData.Get(row.Faction).EmblemKey),Color.white,row.Enabled);
             m_View.Faction.SetSelectable(row.Enabled && row.Control!=CrownPlayerControl.RoleAi);
             m_View.Faction.Label.color=row.Control==CrownPlayerControl.RoleAi?new Color(.055f,.09f,.14f):CrownUiColors.Text;
-            m_View.Color.Set(null,null,CrownPlayerColors.Color(row.ColorRgb),row.Enabled);
+            m_View.Color.Set(null,null,CrownPlayerColors.Color(row.ColorRgb),row.Enabled,new Vector2(16,16));
             m_View.Team.Set(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0774")+row.Team,null,Color.clear,row.Enabled);
             m_View.Error.text="";
         }

@@ -37,7 +37,8 @@ namespace HighLevelWar
             }
             if(string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(UnitId) || string.IsNullOrWhiteSpace(VisualId) ||
                 string.IsNullOrWhiteSpace(PortraitKey) || Priority<0 || string.IsNullOrWhiteSpace(IdleGroup) ||
-                string.IsNullOrWhiteSpace(MoveGroup) || string.IsNullOrWhiteSpace(HitGroup) ||
+                string.IsNullOrWhiteSpace(HitGroup) ||
+                !string.IsNullOrEmpty(MoveVisualId) && string.IsNullOrWhiteSpace(MoveGroup) ||
                 Priority==0 && !string.IsNullOrEmpty(ConditionTask))
                 throw new ArgumentException("Invalid unit model rule: "+Id);
             DataApi.SetData(Id,this);

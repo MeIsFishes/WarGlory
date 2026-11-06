@@ -1,0 +1,58 @@
+﻿# 北境基础机制
+
+## 出生与继续对局
+
+`CrownUnitCsvData.StartWithZeroSp`决定默认出生取零或最终上限；`CrownUnitStartupData.BirthSpMode`提供Default/Zero/Full。`CrownEconomyRules.AddUnit`在科技、英雄和出生响应绑定后初始化SP，非法枚举拒绝。存活状态仍保存整数`CrownUnitState.Sp`，复制或反序列化不重新套出生值。SP显示与恢复资格保留旧语义：上限大于零且默认非零或拥有主动技能。
+
+## 贡品与维护
+
+完整JSON继续时，研究ID的null和空字符串都表示空闲；CrownTechnologyRules的状态、可研究检查和回合推进采用同一空值语义，非空未知科技仍明确报错。此兼容处理不重置存活SP或已支付订单。
+
+阵营CSV的UsesTribute及转换百分比、单位CSV的Tribute/GoldUpkeep是配置源。`CrownEconomyRules.BuildingIncome`只对该阵营取消据点基础食物/黄金的繁荣倍率，科技与筑筑继续参与毛收入，随后逐据点向下取整计算贡品；总部以外招募费用按百分比向上取整。现金、收入和订单已付款字段随战斗状态及表现快照复制。
+
+`CrownEconomyRules.BeginTurn`先结算繁荣/占领，再入账与维护，随后处理到期区域治疗、盾到期、Buff、据点再生与修理。维护按稳定单位Id整笔支付；不足不扣零头，直接减少最终最大生命的20%向上取整，最低留1，不触发攻击、护盾或死亡。Arrears为持久状态，下次足额支付后清除，不追缴历史欠款。出生当回合不额外缴费，预置盟友在首个己方回合仍维护。
+
+预测沿同一资源结算与NextHolding投影下一次繁荣/归属，欠费HP在区域恢复和修理预算前投影；隐藏敌情不进入已知预测。
+
+## 展示与确认
+
+Board/Production/Card统一保留四个静态资源槽，北境显示食物、黄金、贡品及人口，其他阵营隐藏贡品并重排等宽槽。玩家预测黄金为毛收入减维护与修理；生产费用按实际地点计算。`CrownProductionController`确认回调复核状态对象、玩家、Revision、选择、队列与支付条件，取消不扣费。
+
+`CrownBoardController.RefreshSkills`在天生被动之外添加池化欠薪状态项；状态无SP费用或持续角标。技能右上角显示剩余己方回合，下方保留费用。头像使用独立PortraitKey，生产全身图仍使用Preview。
+
+## 狂信
+
+`northern-fanaticism`通过现有TaskApi与`TaskOnceCrownSkillTimedAttributes`给自身添加独立SourceId的限时属性和Buff；耗20SP，不消耗普通攻击。当前及下一己方回合的非治疗攻击各增加1优势，沿通用RollRules抵消劣势，下一己方回合结束移除同源属性。AI候选要求尚未行动且有合法普通攻击目标。节点接口与Task索引见正式Task文档。
+
+## 击败经验
+
+`CrownHeroRules.DeathExperience`优先读取非负可空KillExperience，显式0有效，未填写才沿原食物/黄金系数及生产人数均摊公式。显式值不随实际支付、异地倍率、维护或生产人数变化。死亡结算在回收死者前沿既有距离规则给各存活英雄独立授予，归属不分摊。
+
+## 二本单位与祷告
+
+北境UnitIds与AI roster包含五种二本普通兵：BorderGuard、WarriorMonk、OrthodoxPriest、FrostWyvern、BearCavalry（均以Northern_为ID前缀）。飞行沿Flying标签与现有通行能力，Movement字段保留Foot；边防矛与僧侣骑枪的Large,Flying按单个或组累计，熊骑斧对Infantry加7。熊骑基准120贡品/40维护，经验覆盖38。
+
+祷告沿同一个CrownChannelState增加Prayer类别，默认Construction保持旧施工语义。CrownChannelRules登记目标、支付额、原拥有者与到期己方回合，位置通知逐步校验，死亡沿CollectDead原校验，运行期转属使用CrownUnitChanges.ChangeOwner并立即校验关系。Cancel只向存活牧师退款，受最终上限约束；到期由原CrownHealingRules.Resolve结算，允许满血目标正常结束而实际恢复0。SkillOnly治疗载荷保留在AttackIds，普通候选过滤；不建立独立治疗结算。
+
+BeginTurn在自然SP恢复前处理到期祷告，SpRecoveryBlockedOwnTurn仅门控该次自然恢复；科技、英雄来源和退款不受全局Restore拦截。字段由ChannelRules.Copy和单位对象池生命周期维护。Board沿现有CellHint/ChainGeometry绘制选中牧师的范围与单目标连线，Channel清除后随提示回收，不创建新UiScene。SP恢复事件可选SpFeedbackLocKey由原单位浮字格式化；祷告中断填CROWN_PRAYER_INTERRUPTED显示实际返还额，旧事件空键仍显示+N SP。
+
+静态图标和弹体的完整源图可位于General/Originals；通用精度工具OriginalPath在该镜像源已存在时沿用它，旧manifest已记录来源保持原路径，避免把小运行图重复捕获为源。运行图仍由原PlanSharedSprites/Start/Continue/ConfigureImports/VerifyImports/Finish流程派生。
+
+## 三本名册与永久神话
+
+北境普通UnitIds及AI roster增加Streltsy/IceWitch，冰女巫使用既有ally-upkeep被动与维护结算。三种神话由CrownMythicRitualCsvData提供获取候选，不加入普通招募名单；SupportsFaction将仪式候选计入北境归属，地图适配及阵营科技/据点属性沿同一查询。AI tactics与behavior包含全部十四种单位，普通招聘仅十一种。
+
+CrownMythicRitualRules复用首都发展订单、SubmittedTurn/Remaining/PaidFood并记录SubmittedOwner，开始一次扣食物、预留人口及每玩家共用名额。BeginTurn在新单位行动重置之后推进仪式，出生满HP/按配置SP且Acted=true；普通招募与发展订单独立，人口统计包含仪式。LocalDeploymentCell只遍历首都实际占地外扩候选，完整单位占地距任一首都格为0或1，按距离、Y、X稳定排序，再复用SpawnFootprintError。无空间保留订单和预留；封锁不推进不部署；所有权变化/失去有效首都清除订单不退款，主动CancelOrder按已付食物一半向下取整退款。
+
+UI沿CrownProductionController的Normal/Hero/Mythic三模式复用候选与订单控件；Board静态召唤入口来自CrownBoardUiBuilder、CrownBoard.prefab与CrownBattleUI场景原Exporter。AI在既有发展决策中调用相同Problem并提交BeginRitual，不维护另一套费用、计时或名额。
+
+## 定向冰霜与冻结
+
+CrownSkillAreaRules.Side按完整Footprint生成固定侧邻矩形；TaskOnceCrownSkillCells的SideRectangle模式提供候选/Hint，SkillTargets.AllCells稳定去重且不耗随机。目标/预览各自重算，技能散射沿原攻击结算去重多格单位。EffectEventStart记录本次效果事件起点，FreezeHits按Actor/AttackId及攻击或散射真实投骰事件附加Frozen，不扫描旧命中。
+
+CrownBuffRules.ApplyFrozen使用原Buff和临时IncomingRollRules来源，攻击者对目标获得1优势；不能移动、普攻、反击或主动施法，并按原Channel规则中断退款。状态不叠加不刷新，受击不解除；到目标下次己方结束移除Buff及同源属性。中立单位沿既有OwnTurn的Round时钟，于下一Round的回合结束清除。转属重基准到新拥有者下一己方结束，临时来源、Buff复制与回收沿原路径。
+
+定向特效复用原Overlay节点，通过独立七字段AimedOverlay图配置AimMode与嘴部偏移；旧四字段图保持原契约。事件捕获AimOrigin/AimCell纯值，避免逐个散射命中或后续移动改变朝向。CardinalToCell用于固定四向，AtCell用于普通吐息。Frozen在原ReloadIcon槽优先显示，装填状态本身不被覆盖，技能条以池化状态项提供详细提示。
+
+仪式订单UI以同一OrderLabel供生产页与发展提示使用；完成无空间时相同等待原因只显示一次，封锁等不同原因继续追加。实际复验确认Reasons文本与真实订单一致。
+

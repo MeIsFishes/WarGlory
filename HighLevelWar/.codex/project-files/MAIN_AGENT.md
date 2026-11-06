@@ -9,7 +9,7 @@
 - 只处理受托范围及直接依赖，沿用稳定ID；先核对当前代码/配置与同类参照，不把制作要求当作已实现事实。引用按修改范围读取，已读内容不重复加载。
 - 所有实现链路统一为一句话描述＋1～3个关键代码入口；字段语义、配置例子和检查项可保留，不逐层走读实现。
 - 配置修改读[配置数据设计](../private-skills/config-data-design/SKILL.md)，文本修改读[本地化](../private-skills/bbxcommon-localization/SKILL.md)，Task修改读[Task工作流](../private-skills/task-workflow/SKILL.md)；通用CSV/黑板格式、转换和Context生命周期只引用对应底层说明，不在各skill复述。
-- 美术资产说明只保留参考图与风格，制作/编辑遵循[美术设计](../private-skills/art-design/SKILL.md)及当前图像skill，Unity操作遵循[Unity操作](../private-skills/operate-unity/SKILL.md)；动画统一使用[单位动画规范](skills/edit-unit/animation-quality.md)，英雄/技能不复制检查内容。
+- 美术资产说明只保留参考图与风格，制作/编辑遵循[美术设计](../private-skills/art-design/SKILL.md)及当前图像skill，Unity操作遵循[编辑器与官方MCP规则](../agents/MainAgent/MAIN_AGENT.md#团结编辑器与官方-mcp)；动画统一使用[单位动画规范](skills/edit-unit/animation-quality.md)，英雄/技能不复制检查内容。
 - 每次新增、替换或重新导入美术资产前，先读[美术资产导入入口](skills/import-art-assets/SKILL.md)，按资产归属采用专项流程；没有专项 skill 接管的资产执行其兜底目录与精度规则。
 - 动画源图目录、运行帧精度与导出规则统一见[动画精度](skills/animation-resolution/SKILL.md)，制作或导入动画时同时遵循。
 - 动画参数直接维护正式 `.asset`，角色特有差异用配置表达；不新增按单位、等级或动作生成/覆盖动画参数的 Editor 脚本。Editor 保留通用图片处理、导入与预览。

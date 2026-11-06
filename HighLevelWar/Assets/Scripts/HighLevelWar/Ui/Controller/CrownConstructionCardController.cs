@@ -46,7 +46,7 @@ namespace HighLevelWar
                 EffectText=text.ToString().TrimEnd();
             }
             finally{text.CollectToPool();}
-            CostText=next==null?"":BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Cost",next.Food,next.Gold,1)+"\n"+BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Allowance");
+            CostText=next==null?"":BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_ImmediateCost",next.Food,next.Gold)+"\n"+BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Allowance");
             string problem=!control?BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_ReadOnly"):queued?BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Queued"):null;
             if(problem==null && next!=null && pending==null)
                 problem=string.Join("\n",CrownSettlementConstructionRules.Problems(state,CrownBoardRules.Building(state,definition.Id),next.Id));

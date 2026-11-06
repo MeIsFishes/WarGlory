@@ -10,21 +10,23 @@ namespace HighLevelWar
     {
         private static readonly Regex Placeholder=new Regex(@"\{([^{}:]+)(?::([^{}]+))?\}",RegexOptions.CultureInvariant);
         public static string Get(string key,TaskBlackboardInjection blackboard)=>Get(key,blackboard,null);
-        public static string Get(string key,TaskBlackboardInjection blackboard,CrownSkillCsvData skill)
-            =>Format(LocApi.GetLocText(key),blackboard,skill);
+        public static string Get(string key,TaskBlackboardInjection blackboard,CrownSkillCsvData skill,CrownUnitCsvData unit=null)
+            =>Format(LocApi.GetLocText(key),blackboard,skill,unit);
         public static string Format(string template,TaskBlackboardInjection blackboard)=>Format(template,blackboard,null);
-        public static string Format(string template,TaskBlackboardInjection blackboard,CrownSkillCsvData skill)
+        public static string Format(string template,TaskBlackboardInjection blackboard,CrownSkillCsvData skill,CrownUnitCsvData unit=null)
         {
             if(string.IsNullOrEmpty(template))return template;
             return Placeholder.Replace(template,match=>
             {
                 string key=match.Groups[1].Value,format=match.Groups[2].Success?match.Groups[2].Value:null;
-                object value=Read(blackboard,key,skill);
+                object value=Read(blackboard,key,skill,unit);
                 return value is IFormattable number?number.ToString(format,CultureInfo.InvariantCulture):value.ToString();
             });
         }
-        private static object Read(TaskBlackboardInjection data,string key,CrownSkillCsvData skill=null)
+        private static object Read(TaskBlackboardInjection data,string key,CrownSkillCsvData skill=null,CrownUnitCsvData unit=null)
         {
+            if(key=="Unit.GoldUpkeep")return unit==null?(object)LocApi.GetLocText("CROWN_UPKEEP_UNIT_RATE"):unit.GoldUpkeep;
+            if(key=="Rules.UpkeepHpLossPercent")return DataApi.GetData<CrownRulesData>().UpkeepHpLossPercent;
             if(key.StartsWith("Skill.",StringComparison.Ordinal))
             {
                 var reference=key.Split(new[]{'.'},3);

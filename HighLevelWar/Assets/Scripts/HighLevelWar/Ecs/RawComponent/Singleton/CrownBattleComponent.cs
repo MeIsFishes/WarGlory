@@ -5,8 +5,8 @@ using BbxCommon;
 namespace HighLevelWar
 {
     public enum CrownPhase { Ready=1, Presenting=2, Finished=3 }
-    public enum CrownOrderKind { None, Recruit, Upgrade, Construction=4 }
-    public enum CrownActionKind { Wait, Attack, Capture, Heal, Scatter, Recruit, Upgrade, Deploy, CancelOrder, Command, EndTurn, Surrender, Research=13, Construction, Skill, BuyHeroUpgrade, AssignUnitBonus }
+    public enum CrownOrderKind { None, Recruit, Upgrade, Construction=4, Ritual=5 }
+    public enum CrownActionKind { Wait, Attack, Capture, Heal, Scatter, Recruit, Upgrade, Deploy, CancelOrder, Command, EndTurn, Surrender, Research=13, Construction, Skill, BuyHeroUpgrade, AssignUnitBonus, BeginRitual }
 
     [Serializable] public sealed class CrownUnitBonusCapacity
     {
@@ -33,6 +33,7 @@ namespace HighLevelWar
         public List<string> HeroUpgrades=new();
         public int Id,Owner,Hp,Shield,CaptureProgress,TemporaryArmor,TemporaryMove;
         public int Sp;
+        public int SpRecoveryBlockedOwnTurn;
         public int TemporaryShield,TemporaryShieldExpiresOnOwnTurn;
         public int Facing;
         public int GrantedShieldRemaining,GrantedShieldCapacity;
@@ -70,7 +71,7 @@ namespace HighLevelWar
             CrownSkillRules.ClearPassives(this);
             ResourceState=null;MovementPresentationOperation=0;
             HeroLevel=HeroExperience=HeroUpgradePoints=0;HeroUpgrades.Clear();
-            Buffs.Clear();Skills.Clear();Sp=0;
+            Buffs.Clear();Skills.Clear();Sp=SpRecoveryBlockedOwnTurn=0;
             Channel=null;Summon=null;
             GrantedShieldRemaining=GrantedShieldCapacity=0;
             TemporaryShield=TemporaryShieldExpiresOnOwnTurn=0;
@@ -121,7 +122,8 @@ namespace HighLevelWar
         public bool CaptureCelebration;
         public CrownOrderKind Order;
         public string UnitId,PauseReason;
-        public int SubmittedTurn,Remaining,PaidFood,PaidGold,ProductionTotal,ProductionRemaining;
+        public int SubmittedTurn,Remaining,PaidFood,PaidGold,PaidTribute,ProductionTotal,ProductionRemaining;
+        public int SubmittedOwner=-1;
         public bool RecruitmentUsedThisTurn;
         public int UsedBuilds;
         public string ConstructionStageId;
@@ -217,12 +219,18 @@ namespace HighLevelWar
         public int ChainIndex;
         public bool HasEffectOrigin;
         public UnityEngine.Vector2 EffectOrigin;
+        public bool HasAimCell;
+        public CrownCell AimCell;
+        public UnityEngine.Vector2 AimOrigin;
         public CrownSettlementEventSnapshot Settlement;
         public CrownSummonEventSnapshot Spawn;
         public bool ChannelStateCaptured;
         [UnityEngine.SerializeReference] public CrownChannelState ChannelAfter;
         public int GoldDelta;
         public int SpChange,SpAfter;
+        public string SpFeedbackLocKey;
+        public bool HasDisplacement;
+        public CrownCell DisplacementOrigin;
         public int Player;
         public int StrikeIndex,StrikeCount;
         public float VolleyInterval;
@@ -265,7 +273,7 @@ namespace HighLevelWar
     public struct CrownResourceChange
     {
         public object Source;
-        public int Player,Revision,Food,Gold,Supply;
+        public int Player,Revision,Food,Gold,Tribute,Supply;
     }
     public sealed class CrownBattleComponent : EcsSingletonRawComponent
     {
@@ -311,6 +319,12 @@ namespace HighLevelWar
         public int ScatterEndIndex {get=>Playback.ScatterEndIndex;set=>Playback.ScatterEndIndex=value;}
         // Presentation observers finish the outgoing event while its visual participants still exist.
         public readonly ListenableVariable<CrownBattleEvent> PresentationEventCompleting=new(default);
+        public readonly ListenableVariable<int> PresentationCompleted=new(0);
+        public readonly ListenableVariable<CrownBattleEvent> CaptureFlagLanded=new(default);
+        internal void NotifyPresentationCompleted()
+        {
+            if(Presentations.Count==0)PresentationCompleted.SetValue(PresentationCompleted.Value+1);
+        }
         internal void NotifyPresentationEventCompleting(CrownBattleEvent e)
         {
             // Consecutive identical entries must still each deliver their final sample.
@@ -354,6 +368,8 @@ namespace HighLevelWar
             State?.Territory?.Changed.MakeInvalid();
             Changed.MakeInvalid(); Changed.SetValue(0); Commands.Clear();
             PresentationEventCompleting.MakeInvalid();PresentationEventCompleting.SetValue(default);
+            PresentationCompleted.MakeInvalid();PresentationCompleted.SetValue(0);
+            CaptureFlagLanded.MakeInvalid();CaptureFlagLanded.SetValue(default);
             ViewedResourceChange.MakeInvalid();ViewedResourceChange.SetValue(default);
             CrownPlayerEntities.Release(this);
             Terrain?.Dispose();Terrain=null;

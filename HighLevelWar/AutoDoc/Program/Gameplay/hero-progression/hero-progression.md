@@ -8,6 +8,8 @@ CrownBattleComponent.State中的CrownUnitState保存等级、经验、升级点�
 
 ### 1.2 Csv和ScriptableObject配置项
 
+帝国英雄ROBINHOOD关联Empire_RobinHood，使用独立长弓Primary与佩剑Melee攻击；SkillIds和UpgradeIds为空。五级外观通过CrownUnitModelCsvData的等级条件选择，身份胸像独立于等级预览。招募、经验与基础成长复用通用流程，关键入口为CrownHeroRules、CrownAttackProfile与CrownUnitModelRules。
+
 艾略特的初始技能由单位CSV的SkillIds授予战场楷模，技能CSV以Activation=Passive、PassiveTask与PassiveBlackboard配置持久监听；旧战场楷模升级已移除，鼓舞和旌旗犹在无需该前置。耐力训练通过Changes修改生命和移动，体质增强通过Changes修改生命及Regeneration；两者各有独立升级项与图标。
 
 CrownHeroUpgradeCsvData.DisabledUpgradeIds 使用分号分隔升级ID，可一次禁用多项。UpgradesConflict 合并双方声明，使任一方向配置的禁用关系都不受购买顺序影响；目录校验拒绝自身、重复、跨英雄及直接前置冲突。UpgradeProblem、ApplyStartup 和单位绑定恢复均验证已选集合，不能同时保留互斥项。Description 从该关系读取名称，并用本地化模板追加红字，不在每个技能模板维护互斥对象副本。
@@ -46,7 +48,7 @@ CrownHeroUpgradeCsvData.Responses读取CSV的ResponseTargets、TaskKeys与TaskBl
 
 威尔塔相关选项在升级CSV及英雄名册内连续排列。火枪和希腊火由 DisabledUpgradeIds 互斥；火枪通过 SummonAttributes 增加伤害区间和射程，希腊火切换独立攻击定义与构建图。召唤表以成对 AlternateUpgradeIds/AlternateAttackIds 配置多种武器映射，继承后优先选匹配武器，无匹配沿用默认射箭。原投石升级已从英雄与攻击配置移除。
 
-经验结算捕获死者位置和基础配置费用，按生产人数均摊成本后计算奖励，各存活且满足距离条件的英雄独立获取；不使用实际付款或补给。允许连续升级，满级停止累积。HeroBase先计算基础成长，再叠加固定值与倍率；成长和生命上限提升仅补新增上限差，不重置SP、移动及行动。
+经验结算捕获死者位置与KillExperience。单位CSV可填写非负整数覆盖值，显式0有效；空值才按基础食物/黄金系数与生产人数均摊计算。显式奖励不随生产人数、招募地点、贡品、实际付款或维护变化。各存活且满足距离条件的英雄独立获取。允许连续升级，满级停止累积。HeroBase先计算基础成长，再叠加固定值与倍率；成长和生命上限提升仅补新增上限差，不重置SP、移动及行动。
 
 飞锤通过攻击CSV的DamageSourceAttackId引用威尔普通攻击；CrownAttackProfile先取得普通攻击的当前投影，再按DamageMultiplier缩放，成长和普通攻击分类增益只计入一次。预览、AI与正式攻击构建继续共用这一投影。
 

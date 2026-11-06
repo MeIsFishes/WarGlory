@@ -11,6 +11,385 @@ namespace HighLevelWar.Editor
 {
     public static class CrownFrontVerification
     {
+        public static string RunProjectedFrontMaps()
+        {
+            ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();var rows=new List<string>();
+            void Check(bool ok,string name){rows.Add((ok?"PASS ":"FAIL ")+name);if(!ok)throw new InvalidOperationException(name);}
+            var method=typeof(CrownAiPlanner).Assembly.GetType("HighLevelWar.CrownAiFiveLayers").GetMethod("FrontNeutral",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+            bool Front(CrownBattleState s,CrownBuildingDefinition b)=>(bool)method.Invoke(null,new object[]{s,b});
+            try
+            {
+                foreach(string id in new[]{"forest-ridges","anse-islands"})
+                {
+                    var battle=ObjectPool<CrownBattleComponent>.Alloc();
+                    try
+                    {
+                        battle.State=CrownRulesVerification.CreateBattle(StandardInput(id,"empire-baron","republic-consul",20261105));
+                        var s=battle.State;int fronts=0,rears=0;
+                        for(int player=0;player<2;player++)
+                        {
+                            s.CurrentPlayer=player;
+                            for(int i=0;i<s.ActiveMap.Buildings.Count;i++)
+                            {
+                                if(s.Intel[player].BuildingOwners[i]!=-1)continue;
+                                var site=s.ActiveMap.Buildings[i];bool front=Front(s,site);
+                                if(front)fronts++;else rears++;
+                                if(id=="forest-ridges")Check(front,id+" player="+player+" neutral="+site.Id+" is a projected frontline");
+                            }
+                        }
+                        Check(fronts>0,id+" identifies projected frontline neutral sites");
+                        Check(id=="forest-ridges"?rears==0:rears>0,id+" expected rear/front map distinction");
+                    }
+                    finally{battle.CollectToPool();}
+                }
+                var state=new CrownBattleState{Armies=new[]{new CrownArmyState(),new CrownArmyState(),new CrownArmyState()},Intel=new[]{new CrownIntel(),new CrownIntel(),new CrownIntel()},
+                    ActiveMap=new CrownMapDefinition{Id="all-ai-front-projection",Width=32,Height=9},MapId="all-ai-front-projection"};
+                for(int p=0;p<3;p++){state.Armies[p].Info.Control=CrownPlayerControl.RoleAi;state.Armies[p].Info.RoleId="empire-baron";state.Armies[p].Info.Team=p;}
+                foreach(var b in new[]{new CrownBuildingDefinition{Id="home",Owner=0,Anchor=new CrownCell(2,4)},new CrownBuildingDefinition{Id="rear",Anchor=new CrownCell(5,4)},new CrownBuildingDefinition{Id="buffer",Owner=0,Anchor=new CrownCell(9,4)},new CrownBuildingDefinition{Id="front",Anchor=new CrownCell(14,4)},new CrownBuildingDefinition{Id="enemy",Owner=1,Anchor=new CrownCell(24,4)},new CrownBuildingDefinition{Id="third",Owner=2,Anchor=new CrownCell(29,4)}})
+                {state.ActiveMap.Buildings.Add(b);state.Buildings.Add(new CrownBuildingState{Id=b.Id,Owner=b.Owner});}
+                CrownBoardRules.UpdateVisibility(state);var rear=state.ActiveMap.Buildings[1];
+                Check(!Front(state,rear),"rear starts behind friendly merged routes");
+                var unit=ObjectPool<CrownUnitState>.Alloc();
+                try
+                {
+                    unit.Id=1;unit.Owner=2;unit.UnitId="Empire_PeasantLevy";unit.Hp=18;unit.Strategy.Kind=ECrownStrategicTask.Capture;unit.Strategy.TargetBuilding="rear";state.Units.Add(unit);
+                    Check(Front(state,rear),"third AI's dispatched force participates in the global projection");
+                    state.Armies[2].Info.Team=0;
+                    Check(!Front(state,rear),"allied third AI does not create an opposing frontier");
+                    state.Armies[2].Info.Team=2;unit.Hp=0;
+                    Check(!Front(state,rear),"dead dispatched force no longer projects ownership");
+                }
+                finally{state.Units.Clear();unit.CollectToPool();}
+                return "PASS "+rows.Count+" global projected front checks";
+            }
+            finally{File.WriteAllLines("AutoDoc/Temp/2026-11-05-FrontNeutral-Projection.txt",rows);}
+        }
+
+        public static string RunFrontNeutralCommitment()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
+            var records=new List<string>();
+            void Check(bool ok,string name){records.Add((ok?"PASS ":"FAIL ")+name);if(!ok)throw new InvalidOperationException(name);}
+            var type=typeof(CrownAiPlanner).Assembly.GetType("HighLevelWar.CrownAiFiveLayers");
+            var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static;
+            object Call(string name,params object[] args)=>type.GetMethod(name,flags).Invoke(null,args);
+            try
+            {
+                foreach(string role in new[]{"republic-mayor","republic-consul","empire-baron"})
+                {
+                    var battle=ObjectPool<CrownBattleComponent>.Alloc();
+                    try
+                    {
+                        var map=new CrownMapDefinition{Id="front-neutral-"+role,Width=30,Height=12};
+                        map.Buildings.Add(new CrownBuildingDefinition{Id="home",Owner=0,Headquarters=true,Anchor=new CrownCell(2,4)});
+                        map.Buildings.Add(new CrownBuildingDefinition{Id="rear",Anchor=new CrownCell(5,4)});
+                        map.Buildings.Add(new CrownBuildingDefinition{Id="front",Anchor=new CrownCell(14,4)});
+                        map.Buildings.Add(new CrownBuildingDefinition{Id="screen",Anchor=new CrownCell(18,4)});
+                        map.Buildings.Add(new CrownBuildingDefinition{Id="enemy",Owner=1,Headquarters=true,Anchor=new CrownCell(24,4)});
+                        map.Buildings.Add(new CrownBuildingDefinition{Id="buffer",Owner=0,Anchor=new CrownCell(9,4)});
+                        var s=new CrownBattleState{ActiveMap=map,MapId=map.Id,Phase=CrownPhase.Ready,InitialSeed=20261105};battle.State=s;
+                        s.Armies[0].Info.RoleId=role;s.Armies[0].Info.Faction=CrownSetupRules.Role(role).Faction;s.Armies[0].Info.Control=CrownPlayerControl.RoleAi;s.Armies[0].Info.Team=0;s.Armies[0].Info.OwnTurn=1;
+                        s.Armies[1].Info.Team=1;
+                        foreach(var b in map.Buildings)s.Buildings.Add(new CrownBuildingState{Id=b.Id,Owner=b.Owner,Tier=1});
+                        CrownBoardRules.UpdateVisibility(s);CrownResourceRules.Initialize(s);
+                        CrownUnitState Unit(CrownCell cell)
+                        {var u=ObjectPool<CrownUnitState>.Alloc();u.Id=s.NextUnitId++;u.Owner=0;u.UnitId="Empire_PeasantLevy";u.Cell=cell;u.Hp=CrownBoardRules.UnitData(u).Hp;s.Units.Add(u);return u;}
+                        var guard=Unit(new CrownCell(2,4));Unit(new CrownCell(5,3));Unit(new CrownCell(12,4));Unit(new CrownCell(13,5));Unit(new CrownCell(10,8));
+                        bool Front(string target)=>(bool)Call("FrontNeutral",s,map.Buildings.Find(b=>b.Id==target));
+                        Check(!Front("rear") && Front("front"),role+" distinguishes interior and frontier on merged settlement routes");
+                        s.Intel[0].BuildingOwners[4]=-2;
+                        Check(Front("front"),role+" global strategic forecast includes other armies beyond local observation");
+                        s.Intel[0].BuildingOwners[4]=1;s.Intel[0].BuildingOwners[2]=-2;
+                        Check(!Front("front"),role+" undiscovered neutral does not qualify");s.Intel[0].BuildingOwners[2]=-1;
+                        var br=s.Armies[0].Ai.AiPlan.Points;
+                        Call("PlanPoints",s,br);
+                        var rear=br.Points.Find(pt=>pt.Id=="N:rear");var front=br.Points.Find(pt=>pt.Id=="N:front");
+                        Check(rear!=null && !rear.Front && rear.Desired==0,role+" rear has no minimum power requirement");
+                        Check(front!=null && front.Front && front.Desired>=175,role+" frontier retains minimum power");
+                        var rearArmy=s.Units.FindAll(u=>u.Strategy.Kind==ECrownStrategicTask.Capture && u.Strategy.TargetBuilding=="rear");
+                        var frontArmy=s.Units.FindAll(u=>u.Strategy.Kind==ECrownStrategicTask.Capture && u.Strategy.TargetBuilding=="front");
+                        Check(rearArmy.Count==1,role+" sends only one unit to the rear objective");
+                        Check(frontArmy.Count>=2,role+" reinforces the front objective beyond one levy");
+                        Check(!(bool)Call("NeutralNeedsReinforcement",s,rear),role+" occupied rear commitment does not recruit extra units");
+                        var spare=Unit(new CrownCell(9,8));
+                        Call("Assign",s,br,spare,new CrownAiStrategicPoint{Id="route:rear",Target="rear",Cell=rear.Cell,Front=true,Desired=1000});
+                        Check(spare.Strategy.TargetBuilding!="rear",role+" island-route assignment cannot add a second rear capturer");
+
+                        var produced=Unit(new CrownCell(3,8));Call("Assign",s,br,produced,front);
+                        Check(br.Members.Find(m=>m.Unit==produced.Id).Neutral=="front",role+" produced capture unit is registered in neutral memory");
+                        var legacy=frontArmy[0];br.Members.Find(m=>m.Unit==legacy.Id).Neutral=null;
+                        guard.Hp=0;
+                        for(int i=0;i<5;i++)
+                        {
+                            s.Armies[0].Info.OwnTurn++;Call("PlanPoints",s,br);
+                            Check(produced.Strategy.Kind==ECrownStrategicTask.Capture && produced.Strategy.TargetBuilding=="front" &&
+                                legacy.Strategy.Kind==ECrownStrategicTask.Capture && legacy.Strategy.TargetBuilding=="front",role+" keeps en-route capture troops across turn "+i);
+                        }
+                        Check(br.Members.Find(m=>m.Unit==legacy.Id).Neutral=="front",role+" restores legacy strategy-only capture memory");
+                        s.Buildings[3].Owner=0;CrownBoardRules.UpdateVisibility(s);
+                        Check(!Front("front"),role+" advancing friendly ownership moves the old objective into the rear");
+                        s.Armies[0].Info.OwnTurn++;Call("PlanPoints",s,br);
+                        Check(produced.Strategy.TargetBuilding=="front",role+" frontier changes do not withdraw an active capture force");
+                        s.Buildings[2].Owner=0;CrownBoardRules.UpdateVisibility(s);s.Armies[0].Info.OwnTurn++;Call("PlanPoints",s,br);
+                        Check(br.Members.Find(m=>m.Unit==produced.Id).Neutral==null,role+" captured objective releases its commitment normally");
+                    }
+                    finally{battle.CollectToPool();}
+                }
+                return "PASS "+records.Count+" front neutral commitment checks";
+            }
+            finally{File.WriteAllLines("AutoDoc/Temp/2026-11-05-FrontNeutral-Verification.txt",records);}
+        }
+
+        public static string RunCaptureCommitment()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
+            var records=new List<string>();
+            void Check(bool ok,string name){records.Add((ok?"PASS ":"FAIL ")+name);if(!ok)throw new InvalidOperationException(name);}
+            var battle=ObjectPool<CrownBattleComponent>.Alloc();
+            var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static;
+            var planner=typeof(CrownAiPlanner).Assembly.GetType("HighLevelWar.CrownAiFiveLayers");
+            try
+            {
+                var map=new CrownMapDefinition{Id="capture-commitment",Width=22,Height=12};
+                map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Owner=0,Anchor=new CrownCell(2,4)});
+                var site=new CrownBuildingDefinition{Id="neutral",Anchor=new CrownCell(6,4)};
+                site.Members.AddRange(new[]{new CrownCell(7,4),new CrownCell(6,5),new CrownCell(7,5)});map.Buildings.Add(site);
+                map.Buildings.Add(new CrownBuildingDefinition{Id="enemy",Headquarters=true,Owner=1,Anchor=new CrownCell(10,4)});
+                var s=new CrownBattleState{MapId=map.Id,ActiveMap=map,Phase=CrownPhase.Ready,InitialSeed=20261105,RandomState=20261105};battle.State=s;
+                for(int p=0;p<2;p++)
+                {var a=s.Armies[p];a.Info.Team=p;a.Info.RoleId="empire-baron";a.Info.Faction=CrownFaction.Empire;a.Info.Control=CrownPlayerControl.RoleAi;a.Info.OwnTurn=1;}
+                foreach(var b in map.Buildings)s.Buildings.Add(new CrownBuildingState{Id=b.Id,Owner=b.Owner,Tier=1});
+                CrownBoardRules.UpdateVisibility(s);CrownResourceRules.Initialize(s);
+                CrownUnitState Unit(int owner,CrownCell cell)
+                {var u=ObjectPool<CrownUnitState>.Alloc();u.Id=s.NextUnitId++;u.Owner=owner;u.Cell=cell;u.UnitId="Empire_PeasantLevy";u.Hp=CrownBoardRules.UnitData(u).Hp;s.Units.Add(u);return u;}
+                var home=Unit(0,new CrownCell(2,4));var first=Unit(0,site.Anchor);var second=Unit(0,new CrownCell(7,5));
+                var enemy=Unit(1,new CrownCell(10,4));var neutral=Unit(-1,new CrownCell(15,8));
+                var building=s.Buildings[1];
+                CrownActionRules.SettleVillageCapture(s);
+                Check(building.CapturePoints==1 && building.CaptureOwner==0,"turn start advances once with friendly residents");
+                first.Cell=new CrownCell(6,5);CrownActionRules.RefreshVillagePresence(s);
+                Check(building.CapturePoints==1,"moving between settlement cells preserves progress");
+                Check(second.CaptureProgress==1,"all friendly residents share building progress");
+                first.Cell=new CrownCell(4,5);second.Cell=new CrownCell(4,6);CrownActionRules.RefreshVillagePresence(s);
+                Check(building.CapturePoints==1,"mid-turn empty settlement preserves progress");
+                first.Cell=site.Anchor;second.Cell=new CrownCell(7,5);CrownActionRules.SettleVillageCapture(s);
+                Check(building.CapturePoints==2,"leaving then returning before turn start continues progress");
+                enemy.Cell=new CrownCell(7,4);CrownActionRules.RefreshVillagePresence(s);CrownActionRules.SettleVillageCapture(s);
+                Check(building.CapturePoints==2 && building.CaptureOwner==0,"enemy and friendly coexistence freezes progress");
+                enemy.Cell=new CrownCell(10,4);neutral.Cell=new CrownCell(7,4);CrownActionRules.SettleVillageCapture(s);
+                Check(building.CapturePoints==2,"neutral guards also freeze progress");
+                neutral.Cell=new CrownCell(15,8);first.Hp=0;CrownActionRules.RefreshVillagePresence(s);
+                Check(building.CapturePoints==2 && second.CaptureProgress==2,"replacement resident retains progress after first capturer dies");
+                CrownActionRules.SettleVillageCapture(s);
+                Check(building.Owner==0 && building.CapturePoints==0,"remaining resident completes capture through official settlement");
+                building.Owner=-1;building.CaptureOwner=0;building.CapturePoints=2;second.Cell=new CrownCell(4,6);s.CurrentPlayer=1;
+                CrownActionRules.RefreshVillagePresence(s);Check(building.CapturePoints==2,"presence refresh never clears empty building progress");
+                CrownActionRules.SettleVillageCapture(s);Check(building.CapturePoints==0 && building.CaptureOwner==-1,"turn start clears an empty settlement");s.CurrentPlayer=0;
+                first.Hp=CrownBoardRules.UnitData(first).Hp;first.Cell=site.Anchor;
+                first.Strategy.Kind=ECrownStrategicTask.Capture;first.Strategy.TargetBuilding=site.Id;
+                second.Cell=new CrownCell(5,6);second.Strategy.Clear();
+                CrownBoardRules.UpdateVisibility(s);var br=s.Armies[0].Ai.AiPlan.Points;
+                planner.GetMethod("PlanPoints",flags).Invoke(null,new object[]{s,br});
+                var point=br.Points.Find(pt=>pt.Id=="N:neutral");
+                Check(point!=null && point.Desired==175,"neutral objective uses the fixed minimum capture commitment");
+                Check(first.Strategy.TargetBuilding==site.Id && second.Strategy.TargetBuilding==site.Id,"two levy-strength units remain committed to the same objective");
+                second.Cell=new CrownCell(7,5);CrownActionRules.RefreshVillagePresence(s);
+                Check(CrownBoardRules.Footprint(first).Intersects(site) && CrownBoardRules.Footprint(second).Intersects(site),"committed units can occupy settlement cells simultaneously");
+
+                second.Cell=new CrownCell(4,7);first.Cell=site.Anchor;first.Acted=first.Moved=false;
+                var traces=new List<CrownAiPlanner.TacticalEvaluation>();s.Armies[0].Ai.AiPlan.Trace.Clear();
+                CrownBoardRules.UpdateVisibility(s);CrownAiPlanner.ExplainTactics(s,traces);
+                Check(s.Armies[0].Ai.AiPlan.Trace.Any(r=>r.Stage=="target" && r.Candidate.StartsWith(first.Id+"/") && r.FactorId=="capture-leave-site" && r.Delta==-120),"target scoring penalizes an attack that requires leaving the settlement");
+                foreach(var cell in new[]{site.Anchor}.Concat(site.Members))
+                    Check(s.Armies[0].Ai.AiPlan.Trace.Any(r=>r.Stage=="position" && r.Candidate==first.Id+"/"+cell.X+","+cell.Y && r.FactorId=="capture_village_cell" && r.Delta==120),"every settlement cell receives its capture position bonus: "+cell);
+                enemy.Cell=new CrownCell(8,4);s.Armies[0].Ai.AiPlan.Trace.Clear();CrownBoardRules.UpdateVisibility(s);CrownAiPlanner.ExplainTactics(s,traces);
+                Check(s.Armies[0].Ai.AiPlan.Trace.Any(r=>r.Stage=="target" && r.Candidate.StartsWith(first.Id+"/") && r.FactorId=="capture-leave-site" && r.Delta==0),"target with a legal attack cell inside the settlement is not penalized");
+                first.Strategy.Clear();s.Armies[0].Ai.AiPlan.Trace.Clear();CrownAiPlanner.ExplainTactics(s,traces);
+                Check(!s.Armies[0].Ai.AiPlan.Trace.Any(r=>r.Candidate.StartsWith(first.Id+"/") && r.FactorId=="capture-leave-site" && r.Delta<0),"ordinary units do not receive the capture duty penalty");
+                return "PASS "+records.Count+" capture commitment checks";
+            }
+            finally{battle.CollectToPool();File.WriteAllLines("AutoDoc/Temp/2026-11-05-CaptureCommitment-Verification.txt",records);}
+        }
+
+        public static string RunNeutralUpgradePriority()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
+            var records=new List<string>();
+            void Check(bool ok,string name){records.Add((ok?"PASS ":"FAIL ")+name);if(!ok)throw new InvalidOperationException(name);}
+            var type=typeof(CrownAiPlanner).Assembly.GetType("HighLevelWar.CrownAiFiveLayers");
+            var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static;
+            object Call(string name,params object[] args)=>type.GetMethod(name,flags).Invoke(null,args);
+            try
+            {
+                foreach(string id in new[]{"republic-mayor","republic-consul","empire-baron"})
+                {
+                    var battle=ObjectPool<CrownBattleComponent>.Alloc();
+                    var context=TaskApi.CreateContext<TaskContextCrownAi>();
+                    try
+                    {
+                        var role=CrownSetupRules.Role(id);
+                        var map=new CrownMapDefinition{Id="neutral-upgrade-"+id,Width=22,Height=12};
+                        map.Buildings.Add(new CrownBuildingDefinition{Id="home",Headquarters=true,Owner=0,Anchor=new CrownCell(2,4)});
+                        map.Buildings.Add(new CrownBuildingDefinition{Id="neutral",Anchor=new CrownCell(6,4)});
+                        map.Buildings.Add(new CrownBuildingDefinition{Id="enemy",Headquarters=true,Owner=1,Anchor=new CrownCell(20,4)});
+                        var s=new CrownBattleState{ActiveMap=map,MapId=map.Id,Phase=CrownPhase.Ready,InitialSeed=20261105};battle.State=s;
+                        var army=s.Armies[0];army.Info.RoleId=id;army.Info.Faction=role.Faction;army.Info.Control=CrownPlayerControl.RoleAi;army.Info.Team=0;army.Info.OwnTurn=1;
+                        s.Armies[1].Info.Team=1;
+                        foreach(var b in map.Buildings)s.Buildings.Add(new CrownBuildingState{Id=b.Id,Owner=b.Owner,Tier=1});
+                        CrownBoardRules.UpdateVisibility(s);CrownResourceRules.Initialize(s);context.Initialize(s);
+                        CrownUnitState Unit(int owner,int hp,CrownCell cell)
+                        {
+                            var u=ObjectPool<CrownUnitState>.Alloc();u.Id=s.NextUnitId++;u.Owner=owner;u.Hp=hp;u.UnitId="Empire_Spearman";u.Cell=cell;s.Units.Add(u);return u;
+                        }
+                        var guard=Unit(-1,4,new CrownCell(7,4));
+                        var sent=Unit(0,8,new CrownCell(5,4));
+                        sent.Strategy.Kind=ECrownStrategicTask.Capture;sent.Strategy.TargetBuilding="neutral";
+                        double Shortage()=>(double)Call("NeutralCaptureShortage",s);
+                        Check(Shortage()>0,id+" below guard ratio has a deficit");
+                        sent.Hp=9;Check(Shortage()<1e-12,id+" exact guard ratio has no deficit");
+                        sent.Hp=16;Check(Shortage()==0,id+" above guard ratio has no deficit");
+                        sent.Hp=8;sent.Strategy.TargetBuilding="other";Check(Shortage()==1,id+" unrelated assignments do not count");
+                        sent.Hp=0;Check(Shortage()==1,id+" dead units do not count");sent.Hp=8;
+                        s.Fog=true;s.Intel[0].VisibleCells.Clear();Check(Shortage()==0,id+" hidden guards do not leak");s.Fog=false;
+                        s.Intel[0].BuildingOwners[1]=-2;Check(Shortage()==0,id+" unknown settlements do not qualify");s.Intel[0].BuildingOwners[1]=-1;
+                        int radius=role.StrategicPoints.LocalRadius;role.StrategicPoints.LocalRadius=1;
+                        try{Check(Shortage()==0,id+" distant settlements do not qualify");}finally{role.StrategicPoints.LocalRadius=radius;}
+                        guard.Hp=0;Check(Shortage()==0,id+" unguarded settlements do not penalize upgrades");guard.Hp=4;
+
+                        foreach(string fact in new[]{"CompletedTechnologies","CompletedCurrentTierTechnologies","RequiredCurrentTierTechnologies","Affordable","IncomeGold","OwnTurn","Emergency","NeutralCaptureShortage"})context.SetBlackBoardDoubleValue("Ai.Fact."+fact,0);
+                        double Score()=>(double)typeof(CrownAiScoring).GetMethod("Evaluate",flags).Invoke(null,new object[]{context,role.UpgradeScoreTask,"upgrade","tier:2","Ai.Score"});
+                        double baseline=Score();context.SetBlackBoardDoubleValue("Ai.Fact.NeutralCaptureShortage",1);
+                        Check(Math.Abs(Score()-baseline+35)<1e-8,id+" old graph applies the neutral shortage penalty");
+                        context.SetBlackBoardDoubleValue("Ai.Fact.NeutralCaptureShortage",.5);
+                        Check(Math.Abs(Score()-baseline+17.5)<1e-8,id+" penalty scales with deficit");
+                        context.SetBlackBoardDoubleValue("Ai.Fact.Emergency",1);Check(Score()<=-999,id+" emergency exclusion remains final");
+
+                        var br=army.Ai.AiPlan.Points;br.Turn=1;br.Random=1;
+                        var invader=Unit(1,10,new CrownCell(3,4));
+                        Call("Economy",context,br);
+                        Check(!army.Ai.AiPlan.HasGoal && army.Ai.AiPlan.ReserveFood==0,id+" graph rejection creates no savings goal");
+                        Check(army.Ai.AiPlan.Trace.Any(r=>r.Stage=="development" && r.FactorId=="upgrade_base"),id+" economy actually evaluates the old role graph");
+                        army.Ai.AiPlan.HasGoal=true;army.Ai.AiPlan.GoalTier=2;
+                        Call("ReserveDevelopment",s);var rules=DataApi.GetData<CrownRulesData>();
+                        Check(army.Ai.AiPlan.ReserveFood==rules.UpgradeFood[0] && army.Ai.AiPlan.ReserveGold==rules.UpgradeGold[0],id+" accepted goal protects full cost despite deficit");
+                        br.Turn++;Call("Economy",context,br);
+                        Check(army.Ai.AiPlan.HasGoal,id+" accepted goal survives subsequent emergency judgement");
+                        invader.Hp=0;army.Ai.AiPlan.HasGoal=false;Call("ReserveDevelopment",s);
+                        var homeGuard=Unit(0,10,new CrownCell(2,4));var reinforce=Unit(0,10,new CrownCell(4,4));
+                        Unit(1,10,new CrownCell(9,4)); // Visible opposing army makes this a front objective.
+                        sent.Strategy.Clear();guard.Hp=1000000;br.Turn=-1;
+                        Call("PlanPoints",s,br);
+                        Check(homeGuard.Strategy.Kind==ECrownStrategicTask.Guard,id+" headquarters guard remains reserved");
+                        Check(sent.Strategy.TargetBuilding=="neutral" && reinforce.Strategy.TargetBuilding=="neutral",id+" neutral reinforcement precedes ordinary point allocation");
+                        Check(reinforce.Strategy.Priority>35,id+" neutral task priority exceeds point task priority");
+                        Check(br.Points.Any(pt=>pt.Id=="N:neutral"),id+" nearby neutral creates a production objective");
+                        Check((bool)Call("NeutralNeedsReinforcement",s,br.Points.Find(pt=>pt.Id=="N:neutral")),id+" remaining neutral force deficit is recruitable");
+                        foreach(var t in DataApi.GetEnumerator<CrownTechnologyCsvData>())
+                            if(t.Faction==army.Info.Faction && !t.Placeholder)army.Progression.CompletedTechnologies.Add(t.Id);
+                        army.Info.OwnTurn=1000;br.Turn=1000;br.DevelopedTurn=-1;br.Random=1;
+                        Call("Economy",context,br);
+                        Check(army.Ai.AiPlan.HasGoal && army.Ai.AiPlan.GoalTier==2,id+" accepted old graph starts saving before funds exist");
+                        Check(army.Ai.AiPlan.ReserveFood==rules.UpgradeFood[0],id+" accepted old graph reserves full official cost");
+                        int evaluations=army.Ai.AiPlan.NextEvaluation;
+                        Call("Economy",context,br);
+                        Check(army.Ai.AiPlan.NextEvaluation==evaluations,id+" same turn does not evaluate upgrade again");
+                        army.Economy.Food=rules.UpgradeFood[0];army.Economy.Gold=rules.UpgradeGold[0];CrownResourceRules.Changed(s);
+                        army.Info.OwnTurn++;br.Turn++;
+                        var action=Call("Economy",context,br);
+                        Check(action is CrownAction a && a.Kind==CrownActionKind.Upgrade,id+" saved exact cost submits upgrade next turn");
+                        Check(army.Ai.AiPlan.NextEvaluation==evaluations,id+" saving goal does not rerun the score graph");
+                    }
+                    finally{context.CollectToPool();battle.CollectToPool();}
+                }
+                return "PASS "+records.Count+" neutral upgrade and priority checks";
+            }
+            finally{File.WriteAllLines("AutoDoc/Temp/2026-11-05-AiNeutralPriority-Verification.txt",records);}
+        }
+
+        public static string RunUpgradeSaving()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
+            var records=new List<string>();
+            var fiveLayers=typeof(CrownAiPlanner).Assembly.GetType("HighLevelWar.CrownAiFiveLayers");
+            var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static;
+            var resources=fiveLayers.GetMethod("RecruitResources",flags);
+            var reserve=fiveLayers.GetMethod("ReserveDevelopment",flags);
+            void Available(CrownBattleState state,out long food,out long gold)
+            {var args=new object[]{state,0,0L,0L};resources.Invoke(null,args);food=(long)args[2];gold=(long)args[3];}
+            void Check(bool value,string name){if(!value)throw new InvalidOperationException(name);records.Add("PASS "+name);}
+            foreach(var id in new[]{"republic-mayor","republic-consul","empire-baron"})
+            {
+                var battle=ObjectPool<CrownBattleComponent>.Alloc();
+                try
+                {
+                    battle.State=CrownRulesVerification.CreateBattle(StandardInput(left:id));
+                    var s=battle.State;var army=s.Armies[0];var plan=army.Ai.AiPlan;
+                    var home=CrownTechnologyRules.Headquarters(s,0);var rules=DataApi.GetData<CrownRulesData>();
+                    army.Economy.Food=army.Economy.Gold=0;CrownResourceRules.Changed(s);
+                    CrownAiPlanner.Next(s);
+                    // This fixture verifies savings after commitment; graph selection has its own checks.
+                    plan.HasGoal=true;plan.GoalTier=home.Tier+1;reserve.Invoke(null,new object[]{s});
+                    Check(plan.HasGoal && plan.GoalTier==home.Tier+1,id+" accepted goal survives without funds");
+                    Check(plan.ReserveFood==rules.UpgradeFood[home.Tier-1] && plan.ReserveGold==rules.UpgradeGold[home.Tier-1],id+" protects official upgrade cost");
+                    int firstDecision=plan.DecisionTurn;
+                    army.Economy.Food=(int)plan.ReserveFood+1;army.Economy.Gold=(int)plan.ReserveGold+1;CrownResourceRules.Changed(s);
+                    Available(s,out long food,out long gold);
+                    Check(food==1 && gold==1,id+" recruitment only sees surplus");
+                    Check(CrownAiPlanner.Next(s).Kind!=CrownActionKind.Upgrade && plan.DecisionTurn==firstDecision,id+" does not evaluate upgrade twice in one turn");
+
+                    var technology=CrownSetupRules.Role(id).ResearchOrder.Select(key=>DataApi.GetData<CrownTechnologyCsvData>(key))
+                        .FirstOrDefault(t=>t!=null && t.Tier<=home.Tier && !t.Placeholder && !CrownTechnologyRules.Completed(army,t.Id));
+                    Check(technology!=null,id+" has authored research fixture");
+                    army.Economy.Food=(int)plan.ReserveFood+technology.Food;army.Economy.Gold=(int)plan.ReserveGold+technology.Gold;CrownResourceRules.Changed(s);
+                    Check(CrownTechnologyRules.Start(s,home,technology.Id)==null && plan.HasGoal && plan.ReserveFood==rules.UpgradeFood[0],id+" research payment preserves upgrade goal");
+
+                    CrownEconomyRules.BeginTurn(s);
+                    army.Economy.Food=rules.UpgradeFood[0];army.Economy.Gold=rules.UpgradeGold[0];CrownResourceRules.Changed(s);
+                    home.RecruitmentUsedThisTurn=true;
+                    Check(CrownEconomyRules.UpgradeProblem(s,home)==null && plan.HasGoal,id+" recruitment quota does not block headquarters upgrade");
+                    Available(s,out food,out gold);
+                    Check(food==0 && gold==0,id+" upgrade goal retains reserved funds");
+                    home.RecruitmentUsedThisTurn=false;
+                    CrownEconomyRules.BeginTurn(s);
+                    army.Economy.Food=rules.UpgradeFood[0];army.Economy.Gold=rules.UpgradeGold[0];CrownResourceRules.Changed(s);
+                    var action=CrownAiPlanner.Next(s);
+                    Check(army.Info.OwnTurn%5!=0 && action.Kind==CrownActionKind.Upgrade,id+" next ordinary turn upgrades at exact cost");
+                    Check(CrownActionRules.Execute(s,action)==null && home.Order==CrownOrderKind.Upgrade,id+" submits through real upgrade rule");
+                    Check(!plan.HasGoal && plan.ReserveFood==0 && plan.ReserveGold==0,id+" paid upgrade releases reserve");
+                    battle.AnnouncedTurnPlayer=s.CurrentPlayer;battle.AnnouncedOwnTurn=army.Info.OwnTurn;
+                    if(s.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,1,true);
+                    CrownEconomyRules.BeginTurn(s);
+                    army.Economy.Food=army.Economy.Gold=0;CrownResourceRules.Changed(s);
+                    CrownAiPlanner.Next(s);
+                    Check(home.Tier==2,id+" real turn completes upgrade");
+                    if(CrownSetupRules.Role(id).MaxBaseTier==2)
+                        Check(!plan.HasGoal && plan.ReserveFood==0,id+" role maximum releases savings");
+                    else
+                    {
+                        Check(plan.HasGoal?plan.GoalTier==3 && plan.ReserveFood==rules.UpgradeFood[1]:plan.ReserveFood==0,id+" next tier only reserves after graph acceptance");
+                        plan.HasGoal=true;plan.GoalTier=3;reserve.Invoke(null,new object[]{s});
+                        home.Owner=-1;reserve.Invoke(null,new object[]{s});
+                        Check(!plan.HasGoal && plan.ReserveFood==0,id+" lost headquarters releases savings");
+                        home.Owner=0;
+                    }
+                    plan.HasGoal=true;plan.GoalTier=home.Tier+1;army.Info.Control=CrownPlayerControl.Local;
+                    reserve.Invoke(null,new object[]{s});
+                    army.Economy.Food=37;army.Economy.Gold=19;
+                    Available(s,out food,out gold);
+                    Check(!plan.HasGoal && food==37 && gold==19,id+" local player uses full inventory");
+                }
+                finally{battle.CollectToPool();}
+            }
+            string result=string.Join("\n",records);
+            Directory.CreateDirectory("AutoDoc/Temp/2026-11-04-AiUpgradeSaving");
+            File.WriteAllText("AutoDoc/Temp/2026-11-04-AiUpgradeSaving/rules.txt",result);
+            return records.Count+" upgrade saving checks passed\n"+result;
+        }
+
         public static string RunNeutralDistanceReward()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
@@ -396,8 +775,11 @@ namespace HighLevelWar.Editor
         }
         public static CrownBattleStageStartupData StandardInput(string mapId="forest-ridges",string left="republic-mayor",string right="republic-consul",uint seed=20261029,int first=0)
         {
-            var players=new[]{CrownSetupRules.DefaultPlayer(0),CrownSetupRules.DefaultPlayer(1)};
+            var map=DataApi.GetData<CrownMapCatalogData>()?.Find(mapId);
+            var players=new CrownPlayerSetup[Math.Max(2,map?.MaxPlayers??2)];
             for(int p=0;p<players.Length;p++)
+            {players[p]=CrownSetupRules.DefaultPlayer(p);if(p>=2)players[p].Control=CrownPlayerControl.Closed;}
+            for(int p=0;p<2;p++)
             {
                 players[p].Control=CrownPlayerControl.RoleAi;players[p].RoleId=p==0?left:right;
                 players[p].Faction=CrownSetupRules.Role(players[p].RoleId).Faction;

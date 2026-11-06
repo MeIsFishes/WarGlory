@@ -15,9 +15,14 @@ namespace HighLevelWar
             v.MapEditor=CrownUiEditor.Button("MapEditor",root,"CROWN_EDITOR_Title",-540,0,410);
             v.Settings=CrownUiEditor.Button("Settings",root,"CROWN_TEXT_0897",-540,-75,410);
             v.Quit=CrownUiEditor.Button("Quit",root,"CROWN_TEXT_0898",-540,-150,410);
-            var imp=CrownUiEditor.Image("EmpireFlag",root,245,80,340,410,Color.white);imp.sprite=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_Flag_Empire.png");imp.preserveAspect=true;
-            var rep=CrownUiEditor.Image("RepublicFlag",root,660,20,340,410,Color.white);rep.sprite=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_Flag_Republic.png");rep.preserveAspect=true;
-            v.FactionEmblems=new[]{imp,rep};
+            v.FactionEmblems=new UnityEngine.UI.Image[4];
+            for(int i=0;i<4;i++)
+            {
+                var faction=(CrownFaction)i;
+                var flag=CrownUiEditor.Image(faction+"Flag",root,260+(i%2)*370,205-(i/2)*335,270,300,Color.white);
+                flag.sprite=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_Flag_"+faction+".png");
+                flag.preserveAspect=true;v.FactionEmblems[i]=flag;
+            }
             v.Language=CrownUiEditor.Button("Language",root,"CROWN_LANGUAGE",0,0,280);
             var languageRect=(RectTransform)v.Language.transform;
             languageRect.anchorMin=languageRect.anchorMax=new Vector2(1,1);

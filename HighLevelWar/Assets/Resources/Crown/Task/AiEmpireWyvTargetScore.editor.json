@@ -29,7 +29,7 @@
                 },
                 "FromTask": "TaskBtRoot_0",
                 "FromPort": 3,
-                "ToTask": "TaskNodeParallel_1",
+                "ToTask": "StrategicDirectionSequence",
                 "FieldName": "Tasks",
                 "Index": 0,
                 "TaskType": "null",
@@ -1191,6 +1191,53 @@
                     }
                 }
             }
+        },
+        "21, Key": "StrategicDirectionSequence.Tasks",
+        "21, Value": {
+            "Default.TypeInfo": {
+                "SpecialType": "List",
+                "GenericType1": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                }
+            },
+            "0": {
+                "Default.TypeInfo": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                },
+                "FromTask": "StrategicDirectionSequence",
+                "FromPort": 3,
+                "ToTask": "TaskNodeParallel_1",
+                "FieldName": "Tasks",
+                "Index": 0,
+                "TaskType": "null",
+                "Fields": {
+                    "Default.TypeInfo": {
+                        "SpecialType": "List",
+                        "GenericType1": {
+                            "FullType": "BbxCommon.TaskEditField"
+                        }
+                    }
+                }
+            },
+            "1": {
+                "Default.TypeInfo": {
+                    "FullType": "BbxCommon.GraphNodeLineEditData"
+                },
+                "FromTask": "StrategicDirectionSequence",
+                "FromPort": 3,
+                "ToTask": "StrategicDirection",
+                "FieldName": "Tasks",
+                "Index": 1,
+                "TaskType": "null",
+                "Fields": {
+                    "Default.TypeInfo": {
+                        "SpecialType": "List",
+                        "GenericType1": {
+                            "FullType": "BbxCommon.TaskEditField"
+                        }
+                    }
+                }
+            }
         }
     },
     "NodeEditDataDictionary": {
@@ -1214,7 +1261,7 @@
                     "FullType": "Godot.Vector2"
                 },
                 "X": 120,
-                "Y": 2935
+                "Y": 3010
             },
             "m_PortIndexToFieldName": {
                 "Default.TypeInfo": {
@@ -1276,7 +1323,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 495,
+                "X": 870,
                 "Y": 2935
             },
             "m_PortIndexToFieldName": {
@@ -1360,7 +1407,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 385
             },
             "m_PortIndexToFieldName": {
@@ -1423,7 +1470,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 310
             },
             "m_PortIndexToFieldName": {
@@ -1547,7 +1594,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 460
             },
             "m_PortIndexToFieldName": {
@@ -1671,7 +1718,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 685
             },
             "m_PortIndexToFieldName": {
@@ -1734,7 +1781,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 610
             },
             "m_PortIndexToFieldName": {
@@ -1858,7 +1905,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 760
             },
             "m_PortIndexToFieldName": {
@@ -1982,7 +2029,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 985
             },
             "m_PortIndexToFieldName": {
@@ -2045,7 +2092,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 910
             },
             "m_PortIndexToFieldName": {
@@ -2169,7 +2216,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 1060
             },
             "m_PortIndexToFieldName": {
@@ -2293,7 +2340,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 1285
             },
             "m_PortIndexToFieldName": {
@@ -2356,7 +2403,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 1210
             },
             "m_PortIndexToFieldName": {
@@ -2480,7 +2527,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 1360
             },
             "m_PortIndexToFieldName": {
@@ -2604,7 +2651,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 1585
             },
             "m_PortIndexToFieldName": {
@@ -2667,7 +2714,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 1510
             },
             "m_PortIndexToFieldName": {
@@ -2791,7 +2838,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 1660
             },
             "m_PortIndexToFieldName": {
@@ -2915,7 +2962,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 1885
             },
             "m_PortIndexToFieldName": {
@@ -2978,7 +3025,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 1810
             },
             "m_PortIndexToFieldName": {
@@ -3102,7 +3149,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 1960
             },
             "m_PortIndexToFieldName": {
@@ -3226,7 +3273,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 2185
             },
             "m_PortIndexToFieldName": {
@@ -3289,7 +3336,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 2110
             },
             "m_PortIndexToFieldName": {
@@ -3413,7 +3460,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1245,
+                "X": 1620,
                 "Y": 2260
             },
             "m_PortIndexToFieldName": {
@@ -3537,7 +3584,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1120,
+                "X": 1495,
                 "Y": 2410
             },
             "m_PortIndexToFieldName": {
@@ -3640,7 +3687,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 2560
             },
             "m_PortIndexToFieldName": {
@@ -3703,7 +3750,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1370,
+                "X": 1745,
                 "Y": 2560
             },
             "m_PortIndexToFieldName": {
@@ -3827,7 +3874,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1370,
+                "X": 1745,
                 "Y": 2710
             },
             "m_PortIndexToFieldName": {
@@ -3951,7 +3998,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1120,
+                "X": 1495,
                 "Y": 2860
             },
             "m_PortIndexToFieldName": {
@@ -4054,7 +4101,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1120,
+                "X": 1495,
                 "Y": 3010
             },
             "m_PortIndexToFieldName": {
@@ -4157,7 +4204,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 3085
             },
             "m_PortIndexToFieldName": {
@@ -4220,7 +4267,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1370,
+                "X": 1745,
                 "Y": 3160
             },
             "m_PortIndexToFieldName": {
@@ -4344,7 +4391,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1370,
+                "X": 1745,
                 "Y": 3310
             },
             "m_PortIndexToFieldName": {
@@ -4468,7 +4515,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1120,
+                "X": 1495,
                 "Y": 3460
             },
             "m_PortIndexToFieldName": {
@@ -4571,7 +4618,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1120,
+                "X": 1495,
                 "Y": 3610
             },
             "m_PortIndexToFieldName": {
@@ -4674,7 +4721,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 3685
             },
             "m_PortIndexToFieldName": {
@@ -4737,7 +4784,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1370,
+                "X": 1745,
                 "Y": 3760
             },
             "m_PortIndexToFieldName": {
@@ -4861,7 +4908,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1370,
+                "X": 1745,
                 "Y": 3910
             },
             "m_PortIndexToFieldName": {
@@ -4985,7 +5032,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1120,
+                "X": 1495,
                 "Y": 4060
             },
             "m_PortIndexToFieldName": {
@@ -5088,7 +5135,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1120,
+                "X": 1495,
                 "Y": 4210
             },
             "m_PortIndexToFieldName": {
@@ -5191,7 +5238,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 4285
             },
             "m_PortIndexToFieldName": {
@@ -5254,7 +5301,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1370,
+                "X": 1745,
                 "Y": 4360
             },
             "m_PortIndexToFieldName": {
@@ -5378,7 +5425,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1370,
+                "X": 1745,
                 "Y": 4510
             },
             "m_PortIndexToFieldName": {
@@ -5502,7 +5549,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1120,
+                "X": 1495,
                 "Y": 4660
             },
             "m_PortIndexToFieldName": {
@@ -5605,7 +5652,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1120,
+                "X": 1495,
                 "Y": 4810
             },
             "m_PortIndexToFieldName": {
@@ -5708,7 +5755,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 4885
             },
             "m_PortIndexToFieldName": {
@@ -5771,7 +5818,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1370,
+                "X": 1745,
                 "Y": 4960
             },
             "m_PortIndexToFieldName": {
@@ -5895,7 +5942,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1370,
+                "X": 1745,
                 "Y": 5110
             },
             "m_PortIndexToFieldName": {
@@ -6019,7 +6066,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1120,
+                "X": 1495,
                 "Y": 5260
             },
             "m_PortIndexToFieldName": {
@@ -6122,7 +6169,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1120,
+                "X": 1495,
                 "Y": 5410
             },
             "m_PortIndexToFieldName": {
@@ -6225,7 +6272,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 5485
             },
             "m_PortIndexToFieldName": {
@@ -6288,7 +6335,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1370,
+                "X": 1745,
                 "Y": 5560
             },
             "m_PortIndexToFieldName": {
@@ -6412,7 +6459,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 1370,
+                "X": 1745,
                 "Y": 5710
             },
             "m_PortIndexToFieldName": {
@@ -6536,7 +6583,7 @@
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
                 },
-                "X": 870,
+                "X": 1245,
                 "Y": 160
             },
             "m_PortIndexToFieldName": {
@@ -6586,8 +6633,132 @@
                     "Value": "AiAttackOpportunityFactors"
                 }
             }
+        },
+        "53, Key": "StrategicDirectionSequence",
+        "53, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            },
+            "Name": "StrategicDirectionSequence",
+            "Pos": {
+                "Default.TypeInfo": {
+                    "FullType": "Godot.Vector2"
+                },
+                "X": 495,
+                "Y": 3010
+            },
+            "m_PortIndexToFieldName": {
+                "Default.TypeInfo": {
+                    "SpecialType": "Dictionary",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    },
+                    "GenericType2": {
+                        "SpecialType": "string"
+                    }
+                },
+                "0, Key": 0,
+                "0, Value": "EnterCondition",
+                "1, Key": 1,
+                "1, Value": "Condition",
+                "2, Key": 2,
+                "2, Value": "ExitCondition",
+                "3, Key": 3,
+                "3, Value": "Tasks"
+            },
+            "TaskType": "TaskNodeSequence",
+            "Fields": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "Tasks",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "TaskConnectPoint.Multiple",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": ""
+                }
+            }
+        },
+        "54, Key": "StrategicDirection",
+        "54, Value": {
+            "Default.TypeInfo": {
+                "FullType": "BbxCommon.GraphNodeEditData"
+            },
+            "Name": "StrategicDirection",
+            "Pos": {
+                "Default.TypeInfo": {
+                    "FullType": "Godot.Vector2"
+                },
+                "X": 870,
+                "Y": 5860
+            },
+            "m_PortIndexToFieldName": {
+                "Default.TypeInfo": {
+                    "SpecialType": "Dictionary",
+                    "GenericType1": {
+                        "SpecialType": "int"
+                    },
+                    "GenericType2": {
+                        "SpecialType": "string"
+                    }
+                },
+                "0, Key": 0,
+                "0, Value": "EnterCondition",
+                "1, Key": 1,
+                "1, Value": "Condition",
+                "2, Key": 2,
+                "2, Value": "ExitCondition"
+            },
+            "TaskType": "TaskOnceRunImmediate",
+            "Fields": {
+                "Default.TypeInfo": {
+                    "SpecialType": "List",
+                    "GenericType1": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    }
+                },
+                "0": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskEditField"
+                    },
+                    "FieldName": "TaskKey",
+                    "TypeInfo": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
+                        },
+                        "TypeName": "string",
+                        "GenericType1": "null",
+                        "GenericType2": "null"
+                    },
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Value"
+                    },
+                    "Value": "AiStrategicTargetDirectionScore"
+                }
+            }
         }
     },
-    "m_FilePath": "D:\\Git\\HighLevelWar\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiEmpireWyvTargetScore",
+    "m_FilePath": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiEmpireWyvTargetScore",
     "m_BindingContextType": "TaskContextCrownAi"
 }

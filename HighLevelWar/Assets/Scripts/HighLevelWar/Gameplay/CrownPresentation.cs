@@ -7,6 +7,8 @@ namespace HighLevelWar
     /// <summary>Consumes committed events only. Skipping never resolves a second combat.</summary>
     public static partial class CrownPresentation
     {
+        public static float TerritorySecondsPerCell=>DataApi.GetData<CrownPresentationData>()?.TerritorySecondsPerCell??.8f;
+        public static float CaptureFlagDropSeconds=>DataApi.GetData<CrownPresentationData>()?.CaptureFlagDropSeconds??.45f;
         // A presentation journal owned by the battle component, separate from the rules state.
         public sealed class KnowledgeFrame : PooledObject
         {
@@ -39,10 +41,12 @@ namespace HighLevelWar
                     var from=source.Armies[p];var to=State.Armies[p];
                     to.Info.Control=from.Info.Control;to.Info.Team=from.Info.Team;to.Info.Defeated=from.Info.Defeated;
                     to.Info.Faction=from.Info.Faction;to.Info.ColorRgb=from.Info.ColorRgb;to.Economy.Food=from.Economy.Food;to.Economy.Gold=from.Economy.Gold;
+                    to.Economy.Tribute=from.Economy.Tribute;
                     to.Info.AbilityUsed=from.Info.AbilityUsed;
                     to.Progression.Research=from.Progression.Research;
                     to.Info.OwnTurn=from.Info.OwnTurn;
                     to.Economy.IncomeFood=from.Economy.IncomeFood;to.Economy.IncomeGold=from.Economy.IncomeGold;
+                    to.Economy.IncomeTribute=from.Economy.IncomeTribute;
                     Visible[p].Clear();foreach(var u in source.Units)if(CrownBoardRules.UnitVisible(source,p,u))Visible[p].Add(u.Id);
                 }
                 while(State.Buildings.Count<source.Buildings.Count)State.Buildings.Add(new CrownBuildingState());
@@ -55,6 +59,8 @@ namespace HighLevelWar
                     to.RecruitmentUsedThisTurn=from.RecruitmentUsedThisTurn;
                     to.UsedBuilds=from.UsedBuilds;to.ConstructionStageId=from.ConstructionStageId;
                     to.SubmittedTurn=from.SubmittedTurn;to.PaidFood=from.PaidFood;to.PaidGold=from.PaidGold;
+                    to.SubmittedOwner=from.SubmittedOwner;
+                    to.PaidTribute=from.PaidTribute;
                     to.CompletedConstruction.Clear();foreach(var built in from.CompletedConstruction)to.CompletedConstruction.Add(built.Copy());
                 }
                 CrownTerritoryRules.Capture(source,State);
@@ -317,9 +323,11 @@ namespace HighLevelWar
         }
         public static float Duration(CrownBattleComponent component,CrownBattleEvent e,bool simple=false)
         {
+            if(e.HasDisplacement)return .9f;
+            if(e.Kind=="占领完成")return CaptureFlagDropSeconds+TerritorySecondsPerCell;
             if(e.Kind=="持续施法")return 0;
             if(e.Area!=null)return e.Kind=="区域爆炸"?1.15f:.65f;
-            if(e.Kind is "区域伤害" or "区域治疗")return FeedbackSeconds;
+            if(e.Kind is "区域伤害" or "区域治疗" or "疆域伤害")return FeedbackSeconds;
             if(e.Pose.Enabled)
             {
                 float span=Math.Max(e.ActionDuration,e.FixedImpactTime+ReactionSeconds(component,e));
@@ -386,6 +394,8 @@ namespace HighLevelWar
         // Authored actions retain their complete timeline in every presentation mode.
         public static float ImpactAt(CrownBattleComponent component,CrownBattleEvent e,bool simple=false)
         {
+            if(e.HasDisplacement)return Duration(component,e,simple);
+            if(e.Kind=="占领完成")return CaptureFlagDropSeconds;
             if(e.Pose.Enabled)return e.FixedImpactTime;
             if(CrownSettlementPresentation.IsAnimated(e))return Duration(component,e,simple);
             if(e.Kind=="技能动画" && !string.IsNullOrEmpty(e.SubjectId))
@@ -429,6 +439,7 @@ namespace HighLevelWar
         private static void Apply(CrownBattleComponent component,CrownBattleEvent e,bool complete,int eventIndex,bool knowledge)
         {
             var target=component.VisualUnits.Find(u=>u.Id==e.Target);
+            if(e.HasDisplacement && target!=null)target.Cell=e.Cell;
             if(e.Kind=="SP恢复" && target!=null)target.Sp=e.SpAfter;
             if((e.Kind is "临时护盾" or "临时护盾到期") && target!=null)target.TemporaryShield=e.TemporaryShieldAfter;
             if(e.Kind=="移动" && complete)
@@ -437,13 +448,27 @@ namespace HighLevelWar
                 var actor=component.VisualUnits.Find(u=>u.Id==e.Actor);
                 if(actor!=null){actor.Cell=e.Cell;CrownMovementPresentation.End(actor,actor.MovementPresentationOperation);}
             }
-            if(e.Kind is "区域伤害" or "区域治疗" || e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射" || e.Kind=="治疗")
+            if(e.Kind is "区域伤害" or "区域治疗" or "疆域伤害" || e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射" || e.Kind=="治疗")
             {
                 if(target!=null){target.Hp=e.HpAfter;target.Shield=e.ShieldAfter;if(e.Kind!="治疗" && e.Kind!="区域治疗")target.TemporaryShield=e.TemporaryShieldAfter;}
             }
             if((e.Kind=="死亡" || e.Kind=="撤离" || IsFatalImpact(e)) && complete && target!=null){component.VisualUnits.Remove(target);target.CollectToPool();}
             if(knowledge && (complete || e.Kind!="移动" && e.Kind!="死亡" && !CrownSettlementPresentation.IsAnimated(e)))
                 ApplyEventKnowledge(component,e,eventIndex);
+            if(e.Kind=="占领完成" && (!component.ImpactShown || component.PresentationWasSkipped))
+            {
+                var definition=CrownBoardRules.Map(component.State).Buildings.Find(b=>b.Id==e.SubjectId);
+                if(definition!=null)
+                {
+                    CrownTerritoryListener.Flush(component,definition);
+                    if(component.VisualKnowledge!=null)CrownTerritoryRules.FlushDirty(component.VisualKnowledge.State,definition);
+                    if(!component.PresentationWasSkipped)
+                    {
+                        if(component.CaptureFlagLanded.Value.Equals(e))component.CaptureFlagLanded.SetDirty();
+                        else component.CaptureFlagLanded.SetValue(e);
+                    }
+                }
+            }
         }
         private static void ApplyEventKnowledge(CrownBattleComponent component,CrownBattleEvent e,int eventIndex)
         {
@@ -462,6 +487,8 @@ namespace HighLevelWar
         private static void ApplyKnowledge(CrownBattleComponent component,KnowledgeFrame frame)
         {
             if(component.VisualKnowledge!=null && component.VisualKnowledge.Revision>frame.Revision)return;
+            if(component.VisualKnowledge!=null && component.VisualKnowledge!=frame)
+                CrownTerritoryRules.CopyCommitted(component.VisualKnowledge.State,frame.State);
             component.VisualKnowledge=frame;
             for(int p=0;p<component.VisualVisible.Length;p++)
             {
@@ -584,9 +611,19 @@ namespace HighLevelWar
                         continue;
                     }
                     component.Projectile.Advance(component.PresentationTime);
-                    if(component.PresentationTime>=duration)component.NotifyPresentationEventCompleting(current);
-                    if(component.PresentationTime>=ImpactAt(component,current,simple) && (!component.Projectile.HasProjectile || component.Projectile.Arrived) && !component.ImpactShown){Apply(component,current,false);component.ImpactShown=true;component.Changed.SetValue(component.Changed.Value+1);}
+                    if(component.PresentationTime>=duration && current.Kind!="占领完成")component.NotifyPresentationEventCompleting(current);
+                    if(component.PresentationTime>=ImpactAt(component,current,simple) && (!component.Projectile.HasProjectile || component.Projectile.Arrived) && !component.ImpactShown)
+                    {
+                        Apply(component,current,false);component.ImpactShown=true;component.Changed.SetValue(component.Changed.Value+1);
+                        // Allow the board to consume the landed flag's territory update before testing wave completion.
+                        if(current.Kind=="占领完成" && component.Terrain!=null)
+                        {component.PresentationTime=Math.Min(component.PresentationTime,CaptureFlagDropSeconds);break;}
+                    }
                     if(component.PresentationTime<duration)break;
+                    // The map wave has a distance-dependent duration. Do not spill its wait time into the next event.
+                    if(current.Kind=="占领完成" && component.Terrain?.Factions.IsTransitioning==true)
+                    {component.PresentationTime=duration;break;}
+                    if(current.Kind=="占领完成")component.NotifyPresentationEventCompleting(current);
                     Apply(component,current,true);component.PresentationTime-=duration;component.PresentationIndex++;component.ImpactShown=false;
                     if(component.PresentationIndex==component.PresentationEvents.Count)ShowResult(component);
                     RevealParticipants(component);
@@ -601,6 +638,7 @@ namespace HighLevelWar
                 UnityEngine.Debug.Log("[CrownFlow] presentation-complete revision="+state.Revision+" phase="+state.Phase+" player="+state.CurrentPlayer);
                 if(state.Phase==CrownPhase.Finished)component.Commands.Clear();
                 ClearSnapshot(component);
+                component.NotifyPresentationCompleted();
                 component.Changed.SetValue(component.Changed.Value+1);
             }
             if(previous!=component.PresentationIndex)component.Changed.SetValue(component.Changed.Value+1);

@@ -4,14 +4,11 @@ using BbxCommon.Ui;
 using UnityEngine;
 namespace HighLevelWar
 {
-    public sealed class CrownUpgradeController : CrownUiControllerBase<CrownUpgradeView>
+    public sealed class CrownUpgradeController : CrownDropdownControllerBase<CrownUpgradeView>
     {
         private CrownBattleComponent component;private string id;private ListenableItemListener changed;
         private RectTransform trigger,toolbar;
-        private float slide,outsideTime;
-        private bool closing,dismissing;
         private readonly CrownMapPreview[] architecture=new CrownMapPreview[3];
-        public void Dismiss(){if(IsShown()){dismissing=true;closing=true;}}
         protected override void OnTypographyChanged(){if(component?.State!=null)Refresh();}
         private void LayoutDetails()
         {
@@ -72,17 +69,17 @@ namespace HighLevelWar
         }
         public void OpenBuilding(string buildingId)
         {
-            id=buildingId;closing=false;dismissing=false;outsideTime=0;
+            id=buildingId;Dropdown.Open();
             UiApi.GetUiController<CrownTechnologyController>().Dismiss();
             var board=UiApi.GetUiController<CrownBoardController>().GetComponentInChildren<CrownBoardView>(true);
             trigger=(RectTransform)board.Headquarters.transform;toolbar=board.ResourcePanel;
             if(!IsShown())Show();else Refresh();
         }
-        protected override void OnCrownShow()
+        protected override void OnDropdownShow()
         {
             transform.SetAsLastSibling();component=EcsApi.GetSingletonRawComponent<CrownBattleComponent>();
             if(component!=null){component.UiBlockers++;component.NonPausingUiBlockers++;}
-            slide=0;outsideTime=0;closing=false;dismissing=false;changed.RebindTarget(component?.Changed);Refresh();
+            changed.RebindTarget(component?.Changed);Refresh();
             m_View.BodyScroll.StopMovement();m_View.BodyScroll.verticalNormalizedPosition=1;LayoutHover();
         }
         private void Refresh()
@@ -114,7 +111,6 @@ namespace HighLevelWar
                 if(!show)continue;var d=unlocks[n];m_View.UnlockPortraits[n].sprite=ResourceApi.LoadSprite(CrownUnitPortrait.Key(d));CrownPlayerColors.Apply(m_View.UnlockPortraits[n],CrownPlayerColors.ForPlayer(s,b.Owner));m_View.UnlockNames[n].text=d.DisplayName;
             }
             var errors=new List<string>();if(!def.Headquarters)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0201"));if(b.Tier>=3)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0202"));
-            if(b.RecruitmentUsedThisTurn)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_RECRUIT_TURN_LIMIT"));
             if(b.Order!=CrownOrderKind.None && b.Order!=CrownOrderKind.Upgrade)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0185"));
             if(s.Units.Exists(u=>u.Owner!=b.Owner && def.Contains(u.Cell) && CrownBoardRules.UnitVisible(s,b.Owner,u)))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0186"));
             if(b.Tier<3)
@@ -146,7 +142,7 @@ namespace HighLevelWar
             float left=trigger==null?12:canvas.InverseTransformPoint(trigger.TransformPoint(new Vector3(trigger.rect.xMin,0,0))).x-canvas.rect.xMin;
             left=Mathf.Clamp(left,12,Mathf.Max(12,canvas.rect.width-1380*scale-12));
             m_View.SlideClip.localScale=Vector3.one*scale;m_View.SlideClip.anchoredPosition=new Vector2(left,-top);
-            m_View.Panel.anchoredPosition=new Vector2(690,-395+(1-Mathf.SmoothStep(0,1,slide))*790);
+            m_View.Panel.anchoredPosition=new Vector2(690,-395+(1-Dropdown.Reveal)*790);
         }
         protected override void OnCrownUpdate(float deltaTime)
         {
@@ -154,18 +150,14 @@ namespace HighLevelWar
             var canvas=transform.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
             bool inside=RectTransformUtility.RectangleContainsScreenPoint(m_View.SlideClip,Input.mousePosition,camera) && RectTransformUtility.RectangleContainsScreenPoint(m_View.Panel,Input.mousePosition,camera) ||
                 trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(trigger,Input.mousePosition,camera);
-            outsideTime=inside?0:outsideTime+deltaTime;
-            if(inside && !dismissing)closing=false;
-            if(component.UiBlockers>component.NonPausingUiBlockers || Input.GetKeyDown(KeyCode.Escape))dismissing=true;
-            if(outsideTime>.3f || dismissing)closing=true;
-            slide=Mathf.MoveTowards(slide,closing?0:1,deltaTime/.18f);LayoutHover();
-            if(closing && slide<=0)Hide();
+            bool finished=Dropdown.Update(deltaTime,inside,true,component.UiBlockers>component.NonPausingUiBlockers || CrownPreferences.Pressed(CrownHotkey.Cancel));LayoutHover();
+            if(finished)Hide();
         }
-        protected override void OnUiHide()
+        protected override void OnDropdownHide()
         {
             for(int i=0;i<architecture.Length;i++){m_View.Tiers[i].sprite=null;architecture[i]?.Dispose();architecture[i]=null;}
             if(component!=null){component.UiBlockers=System.Math.Max(0,component.UiBlockers-1);component.NonPausingUiBlockers=System.Math.Max(0,component.NonPausingUiBlockers-1);}
-            component=null;trigger=toolbar=null;closing=false;dismissing=false;outsideTime=slide=0;
+            component=null;trigger=toolbar=null;
         }
     }
 }

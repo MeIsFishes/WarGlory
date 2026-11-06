@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,14 +15,25 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Republic_Elliott_Level3_Movement
-  Script: "\u4EE5\u539F\u7EA7\u5F85\u673A\u4E3A\u8EAB\u4EFD\u3001\u753B\u98CE\u548C\u88C5\u5907\u53C2\u8003\u7684\u5B8C\u6574\u65B0\u7ED8\u79FB\u52A8\u53CC\u5E27\uFF1B\u5F00\u6B65A\u4E0E\u4EA4\u53C9\u6B65B\u4EA4\u6362\u8FD1\u8FDC\u817F\u524D\u540E\u4E0E\u627F\u91CD\uFF0C\u4F4E\u819D\u4F4E\u811A\uFF0C\u5251\u76FE\u81EA\u7136\u6301\u63E1\uFF0C\u6574\u56FE\u914D\u51C6\u539F\u7AD9\u9AD8\u4E0E\u811A\u5E95\uFF0C\u6BCF\u5E270.6\u79D2\u3002"
+  Script: "\u56DB\u5F20\u5B8C\u6574\u4F4E\u8FC8\u6B65\u59FF\u6001\u6309\u539F\u8868\u73B0\u79D2\u6570\u5FAA\u73AF\uFF0C\u6BCF\u5E270.3\u79D2\u3001\u603B\u957F1.2\u79D2\uFF1B\u5168\u8EAB\u751F\u56FE\u8FC7\u6B65\u4FDD\u6301\u672C\u7EA7\u5251\u76FE\u3001\u84DD\u62AB\u98CE\u3001\u8863\u7532\u3001\u95ED\u63E1\u53CA\u539F\u58F0\u97F3\u65F6\u523B\uFF1B\u5934\u90E8\u3001\u811A\u5E95\u4E0E\u5934\u76D4\u4E2D\u5FC3\u6CBF\u751F\u4EA7Controller\u57FA\u51C6\u914D\u51C6\uFF0C\u65E0\u80A2\u4F53\u6216\u6B66\u5668\u62FC\u63A5\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_ELLIOTT_L3_Movement_A
       Offset: {x: -1.199522, y: 1.7108976}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1213442
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_REP_ELLIOTT_L3_Movement_PassingA
+      Offset: {x: -1.4928597, y: 1.1323556}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0578173
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,14 +44,25 @@ MonoBehaviour:
       Offset: {x: -1.199522, y: 1.7108976}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1213442
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_REP_ELLIOTT_L3_Movement_PassingB
+      Offset: {x: -1.7671528, y: 1.1323556}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0578173
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: Republic_Elliott_Level3_Movement

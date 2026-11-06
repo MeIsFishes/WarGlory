@@ -1,4 +1,4 @@
-# 玩家实体与疆域
+﻿# 玩家实体与疆域
 
 ## 1. 核心数据来源
 
@@ -24,7 +24,7 @@
 
 ### 1.2 Csv和ScriptableObject配置项
 
-活动地图来自 `CrownMapCatalogData`，据点的锚点、成员格和总部标记参与范围计算。玩家角色、控制、阵营和队伍来自正式 StartupData；本模块不增加配置表。
+活动地图来自 `CrownMapCatalogData`，据点的锚点、成员格和总部标记参与范围计算。玩家角色、控制、阵营和队伍来自正式 StartupData；本模块不增加配置表。`CrownPresentationData` 提供疆域转化时长、占领旗下落时长、高度及落地音效资源键。
 
 `CrownFactionCsvData` 的地表配置只参与外观。按阵营求和的 `CrownFactionInfluence` 与玩家疆域分别保存，沿用既有地表与森林的视觉语义。
 
@@ -36,13 +36,13 @@
 
 #### 2.1.1 重要的System顺序依赖
 
-Stage 先分配对局容器，再挂载 listeners，随后完成地图与角色初始化。规则提交属权和繁荣度之后同步派发事件，listener 在通知消费者之前完成全局格子与所有玩家列表更新；疆域计算不读取或推进战斗随机数。
+Stage 先分配对局容器，再挂载 listeners，随后完成地图与角色初始化。规则提交属权和繁荣度之后同步派发事件，listener 先合并据点最大影响范围内的脏格。播放列表全部结束时，先结算脏格和玩家索引，再通知消费者；疆域计算不读取或推进战斗随机数。
 
 ### 2.2 StageListener
 
-`CrownTerritoryListener` 监听初始化与据点变化，调用共享影响范围计算并维护玩家疆域。影响贡献由范围与最近占地距离决定；同玩家据点叠加，同分比较最近据点，完全相同时按玩家槽位稳定排序。中立据点独立参与竞争，未知情报不参与。
+`CrownTerritoryListener` 在初始化时全量计算；据点归属与繁荣度变化时只标记按最近占地距离计算的最大影响范围，重叠格去重。它额外监听 `CrownBattleComponent.PresentationCompleted`，在全部播放轨道结束后批量结算脏格，并仅增删发生归属变化的玩家疆域格。影响贡献由范围与最近占地距离决定；同玩家据点叠加，同分比较最近据点，完全相同时按玩家槽位稳定排序。中立据点独立参与竞争，未知情报不参与。
 
-视野通知只刷新阵营外观的观察者投影；未发生已知属权、繁荣度或阵营输入变化时复用结果。该投影不修改全局实际玩家疆域。
+视野通知只处理阵营外观的观察者投影；存在未提交的据点变化时先累积观察者脏格，纯视野变化可直接局部刷新。未发生已知属权、繁荣度或阵营输入变化时复用结果。该投影不修改全局实际玩家疆域。
 
 `CrownPlayerUnitsListener` 监听原有出生、死亡和移除通知。出生在正式集合加入后索引，死亡与撤离在回池前移除引用；初始单位由实体初始化时一次建立索引。
 
@@ -52,12 +52,17 @@ Stage 先分配对局容器，再挂载 listeners，随后完成地图与角色�
 
 ### 2.4 调用链路梳理
 
-据点结算经 `CrownSettlementChanges.Set` 一次提交属权与繁荣度，再由 `CrownTerritoryListener` 调用 `CrownTerritoryRules` 更新全局与各玩家索引。所有运行时属权和繁荣度写入走该入口；无变化不派发事件。
+据点结算经 `CrownSettlementChanges.Set` 发布变化，由 `CrownTerritoryListener` 标记待结算区域；播放结束经 `CrownTerritoryRules.FlushDirty` 只重算选中的单元格，每格仍统计所有据点的贡献与原有平局规则。所有运行时属权和繁荣度写入走原入口；无变化不派发事件。
 
-表现帧在 `CrownPresentation.KnowledgeFrame.Read` 复制当时的疆域与外观投影，后续实际属权变化不污染既有帧。`CrownFactionTerrainLayout.Update` 只消费已计算外观；静态地图预览在构建时计算。没有 Stage 的隔离 Editor 检查在修改输入后显式调用同一个计算入口。
+占领演出在旗帜落地时调用 `CrownTerritoryListener.Flush(battle, settlement)`，立即结算传入据点的最大影响范围，并移除该区域已有脏标记，保留其他待结算区域。表现快照同时局部提交对应范围。正常播放只发布一次 `CaptureFlagLanded`；跳过播放直接提交终态并抑制落地音效。
+
+表现帧在 `CrownPresentation.KnowledgeFrame.Read` 复制已提交的疆域与外观投影，切换知识帧时延续当前已播放疆域，避免旧帧覆盖已发生的占领转化。`CrownFactionTerrainLayout.Update` 比较已提交外观，普通转化按新阵营最近据点中心向外渐变，占领转化使用被占领据点中心。中途再次变化从当前显示权重衔接；观察者迷雾切换直接显示其已知结果。战场整图地表的原生 SpriteRenderer 由 `CrownBoardController` 绑定到同一份运行时地形材质。整图渐变开始时保留当前显示的地表缓存，并一次生成目标地表；动画期间按单元格权重推导外扩进度，只混合两端缓存，未到达进度的位置保留原纹理。中途再次变化先保存当前混合画面，再生成新目标，避免回退到默认地表。结束或跳过后直接使用已生成的目标缓存，并归还临时源缓存；树林仍随已提交外观更新模板。静态预览不播放转化。没有 Stage 的隔离 Editor 检查继续显式调用全量计算入口。
 
 退出时 Stage 先解绑监听和 UI，再移除对局 singleton。组件回收使疆域、资源和对局通知失效，通过 `EcsApi` 销毁所有玩家 Entity，个人索引清空，随后释放正式池化单位与表现资源。框架的 StageListener 卸载同时归还其池化消息监听对象，清除捕获引用。
 
 ## 3. 所属GameStage
 
 `CrownBattleStage` 通过 `AllocateBattle` 提前创建稳定容器；`InitializeBattle` 仍在晚期加载完成原有地图、配置、单位与首次回合初始化，再创建玩家 Entity 并发布初始化事件，之后才准备地图显示。对局重开重新创建实体和派生数据，退出按 Stage 生命周期清理。当前没有战斗存档继续入口。
+
+
+

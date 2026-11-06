@@ -4,16 +4,13 @@ using BbxCommon.Ui;
 using UnityEngine;
 namespace HighLevelWar
 {
-    public sealed class CrownTechnologyController : CrownUiControllerBase<CrownTechnologyView>
+    public sealed class CrownTechnologyController : CrownDropdownControllerBase<CrownTechnologyView>
     {
         private CrownBattleComponent component;
         private ListenableItemListener changed;
         private RectTransform trigger,toolbar;
-        private float slide,outsideTime;
         private float panelHeight=850;
-        private bool closing,dismissing;
         private string hoveredTechnology;
-        public void Dismiss(){if(IsShown()){dismissing=true;closing=true;}}
         private readonly List<CrownTechnologyCsvData> catalog=new();
         public CrownBattleComponent BattleData=>component;
         public RectTransform Panel=>m_View.Panel;
@@ -26,14 +23,14 @@ namespace HighLevelWar
             var battle=data??EcsApi.GetSingletonRawComponent<CrownBattleComponent>();var state=battle?.State;
             if(state==null || !CrownTechnologyRules.HasCatalog(state.Armies[state.CurrentPlayer].Info.Faction))
             {if(IsShown())Hide();return;}
-            trigger=icon;toolbar=bar;outsideTime=0;closing=false;dismissing=false;if(!IsShown()){component=battle;Show();}
+            trigger=icon;toolbar=bar;Dropdown.Open();if(!IsShown()){component=battle;Show();}
         }
         protected override void InitListeners()=>changed=ModelWrapper.CreateVariableDirtyListener<int>(EControllerLifeCycle.Show,_=>Refresh());
-        protected override void OnCrownShow()
+        protected override void OnDropdownShow()
         {
             transform.SetAsLastSibling();component??=EcsApi.GetSingletonRawComponent<CrownBattleComponent>();
             changed.RebindTarget(component?.Changed);if(component!=null){component.UiBlockers++;component.NonPausingUiBlockers++;}
-            m_View.Technologies.ClearItems();catalog.Clear();slide=0;outsideTime=0;closing=false;dismissing=false;
+            m_View.Technologies.ClearItems();catalog.Clear();
             var s=component?.State;if(s==null){Hide();return;}
             var buildings=Buildings(s.Armies[s.CurrentPlayer].Info.Faction);catalog.AddRange(CrownTechnologyRules.Catalog(s.Armies[s.CurrentPlayer].Info.Faction));
             if(buildings.Length!=m_View.BuildingLabels.Length || catalog.Count==0){Hide();return;}
@@ -129,7 +126,7 @@ namespace HighLevelWar
             float top=toolbar==null?60:canvas.rect.yMax-canvas.InverseTransformPoint(toolbar.TransformPoint(new Vector3(0,toolbar.rect.yMin,0))).y-12;
             float scale=Mathf.Min(1,(canvas.rect.width-36)/1862f,(canvas.rect.height-top-16)/panelHeight);
             m_View.SlideClip.localScale=Vector3.one*Mathf.Max(.1f,scale);m_View.SlideClip.anchoredPosition=new Vector2(12,-top);
-            m_View.Panel.anchoredPosition=new Vector2(695,-panelHeight*.5f+(1-Mathf.SmoothStep(0,1,slide))*panelHeight);
+            m_View.Panel.anchoredPosition=new Vector2(695,-panelHeight*.5f+(1-Dropdown.Reveal)*panelHeight);
         }
         public bool ContainsPointer()
         {
@@ -139,18 +136,13 @@ namespace HighLevelWar
         protected override void OnCrownUpdate(float deltaTime)
         {
             if(!IsShown() || component==null)return;
-            
             var canvas=transform.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
             bool inside=ContainsPointer() || trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(trigger,Input.mousePosition,camera) ||
                 UiApi.GetUiController<CrownTechnologyTooltipController>().ContainsPointer();
-            outsideTime=inside?0:outsideTime+deltaTime;
-            if(inside && !dismissing)closing=false;
-            if(component.UiBlockers>component.NonPausingUiBlockers || Input.GetKeyDown(KeyCode.Escape))dismissing=true;
-            if(outsideTime>.3f || dismissing)closing=true;
-            slide=Mathf.MoveTowards(slide,closing?0:1,deltaTime/.18f);Layout();
-            if(closing && slide<=0)Hide();
+            bool finished=Dropdown.Update(deltaTime,inside,true,component.UiBlockers>component.NonPausingUiBlockers || CrownPreferences.Pressed(CrownHotkey.Cancel));Layout();
+            if(finished)Hide();
         }
-        protected override void OnUiHide()
+        protected override void OnDropdownHide()
         {
             hoveredTechnology=null;if(component!=null && ReferenceEquals(component.ViewedResourceChange.Value.Source,this))component.ViewedResourceChange.SetValue(default);
             UiApi.GetUiController<CrownTechnologyTooltipController>().Hide();m_View.Technologies.ClearItems();catalog.Clear();trigger=toolbar=null;

@@ -1,6 +1,11 @@
-Key,Text
+﻿Key,Text
 // Localization key,Localized text or format template
 // Associated: None
+CROWN_HERO_ROBINHOOD_NAME,罗宾汉
+CROWN_HERO_ROBINHOOD_TITLE,绿林神射手
+CROWN_HERO_ROBINHOOD_DESCRIPTION,出身乡野的帝国游侠。以英式长弓从远处射击敌人，近身时拔出佩剑刺击或挥砍。
+CROWN_ATTACK_ROBINHOOD_LONGBOW,英式长弓
+CROWN_ATTACK_ROBINHOOD_SWORD,佩剑
 CROWN_UNIT_TAG_BEAST,野兽
 CROWN_TEXT_0000,缺少对局配置
 CROWN_TEXT_0001,地图不存在：
@@ -1114,6 +1119,7 @@ CROWN_BUILD_OPTION_CurrentEffects,当前效果：
 CROWN_BUILD_OPTION_BuildingTarget,在建目标：{0}
 CROWN_BUILD_OPTION_UpgradeTarget,升级至 {0}
 CROWN_BUILD_OPTION_Cost,食物 {0}   黄金 {1}   耗时 {2} 个己方回合
+CROWN_BUILD_OPTION_ImmediateCost,食物 {0}   黄金 {1}   当回合立即完成
 CROWN_BUILD_OPTION_Allowance,本阶段额外消耗一次建造额度
 CROWN_BUILD_OPTION_ReadOnly,当前仅可查看；只有己方当前回合才能下单。
 CROWN_BUILD_OPTION_Queued,已有命令待执行
@@ -1497,6 +1503,9 @@ CROWN_WILL_HAMMER_NAME,飞锤
 CROWN_WILL_HAMMER_DESC,基础射程{Cast.Range}格，造成普通攻击{Attack.DamageMultiplier:0%}的伤害。消耗{SpCost}SP，冷却{Cooldown}回合，占用攻击动作。
 CROWN_CHANNEL_INVALID_SITE,此处不能施工：需要可见的相邻空地，且不能位于水域、山地、桥梁或建筑占地。
 CROWN_CHANNEL_BUSY,持续施工或召唤物不能执行此行动。
+CROWN_STATUS_FROZEN,冰冻
+status:frozen,冰冻
+CROWN_STATUS_FROZEN_DESC,冰冻：至下个己方回合结束不能移动、普通攻击、反击或主动施法；受攻击时攻击者获得1层优势。受击不解除冰冻。
 CROWN_CHANNEL_NOT_ACTIVE,当前没有可取消的施工。
 CROWN_CHANNEL_PROGRESS,施工中：还需{0}个己方回合
 CROWN_SUMMON_LIFETIME,剩余{0}个己方回合
@@ -1756,3 +1765,105 @@ CROWN_ANSE_VARIANT_NORTH,???????
 CROWN_ANSE_VARIANT_WEST,???????
 CROWN_ANSE_VARIANT_EAST,???????
 CROWN_EDITOR_Terrain4,山地
+CROWN_AI_FACTOR_UPGRADE_NEUTRAL_SHORTAGE,附近中立据点派遣兵力不足
+CROWN_AI_FACTOR_CAPTURE_LEAVE_SITE,攻击需离开正在占领的中立据点
+CROWN_BONUS_UI_PlanTitle,"建造前选择加成兵种"
+CROWN_BONUS_UI_BuildCost,"建造费用：{0} 食物 · {1} 黄金"
+CROWN_BONUS_UI_PlanInstruction,"选择受益兵种，查看加成与槽位后确认。"
+CROWN_BONUS_UI_BuildConfirm,"确认并建造"
+CROWN_BONUS_UI_PlanReady,"确认后才会扣费并建造。"
+
+CROWN_TRIBUTE_INSUFFICIENT,"贡品不足"
+CROWN_TRIBUTE_STOCK,"贡品 {0}"
+CROWN_TRIBUTE_BREAKDOWN,"下回合贡品贡献（逐据点取整）"
+CROWN_TRIBUTE_BUILDING,"\n繁荣度 {0}：额外产出 {1}贡品；食物黄金保持毛收入。"
+CROWN_TRIBUTE_OUTSIDE,"异地盟约+50%"
+CROWN_GOLD_UPKEEP_FLOW,"黄金毛收入 {0}－盟友维护 {1}－修理 {2}＝净变化 {3}"
+CROWN_UPKEEP_WARNING,"黄金不足：按加入部队顺序支付；未获足额支付的盟友将欠薪。"
+CROWN_UPKEEP_UNIT_RATE,"该单位维护额"
+CROWN_UPKEEP_NAME,"盟约维护"
+CROWN_UPKEEP_DESC,"每个己方回合支付{Unit.GoldUpkeep}黄金；欠薪时损失最大生命的{Rules.UpkeepHpLossPercent}%且最低保留1生命。"
+CROWN_UPKEEP_ARREARS,"欠薪"
+CROWN_UPKEEP_ARREARS_DESC,"欠薪：每回合需支付{0}黄金。按加入部队顺序结算；获足额支付时清除。生命损失最低保留1；仍可正常行动。"
+CROWN_RECRUIT_CONFIRM,"招募{0}？\n费用：{1}食物 · {2}黄金"
+CROWN_RECRUIT_CONFIRM_TRIBUTE,"招募{0}？\n费用：{1}食物 · {2}黄金 · {3}贡品"
+CROWN_FANATICISM_NAME,"狂信"
+CROWN_FANATICISM_DESC,"消耗{SpCost}SP，{DurationOwnTurns}个己方回合内攻击获得{RollRules.Advantage}层优势。不占普通攻击行动。"
+CROWN_SKILL_ALREADY_ACTIVE,"效果持续中"
+CROWN_SKILL_UNTIL_OWN_END,"持续至第{0}个己方回合结束"
+CROWN_SKILL_DURATION,"剩余{0}个己方攻击窗口"
+CROWN_SKILL_DURATION_BADGE,"{0}回"
+CROWN_FACTION_NORTHERN_NAME,"北境之民"
+CROWN_HEADQUARTERS_NORTHERN_1_NAME,"前哨站"
+CROWN_HEADQUARTERS_NORTHERN_2_NAME,"领主堡垒"
+CROWN_HEADQUARTERS_NORTHERN_3_NAME,"沙皇宫殿"
+CROWN_UNIT_NOR_HUN_NAME,"猎人"
+CROWN_UNIT_NOR_HUN_DESC,"身披厚棉衣的北境猎人，以弓箭和手斧兼顾远近作战。"
+CROWN_UNIT_NOR_ASC_NAME,"苦修士"
+CROWN_UNIT_NOR_ASC_DESC,"拄杖远行的苦修士，积攒信念后以狂信稳定木棍攻势。"
+CROWN_UNIT_NOR_VKW_NAME,"维京人战士"
+CROWN_UNIT_NOR_VKW_DESC,"以贡品招来的剑盾盟友，用大圆盾和厚甲稳住前线。"
+CROWN_UNIT_NOR_VKA_NAME,"维京人斧战士"
+CROWN_UNIT_NOR_VKA_DESC,"以贡品招来的巨斧盟友，以双手挥斧发动凶猛攻势。"
+CROWN_NOR_ATTACK_BOW,"猎弓"
+CROWN_NOR_ATTACK_AXE,"手斧"
+CROWN_NOR_ATTACK_STAFF,"木棍"
+CROWN_NOR_ATTACK_SWORD,"单手剑"
+CROWN_NOR_ATTACK_GREATAXE,"巨斧"
+CROWN_AI_NORTHERN_VOIVODE_NAME,"北境军领主"
+CROWN_AI_NORTHERN_VOIVODE_ROSTER,"猎人、苦修士与维京盟友"
+CROWN_AI_NORTHERN_VOIVODE_SUMMARY,"经营繁荣取得贡品，以黄金维持少量精锐盟友。"
+CROWN_AI_NORTHERN_VOIVODE_BIO,"雪境边疆的军领主依靠本族猎人与苦修士守卫疆域，并以贡品缔结维京盟约。"
+"CROWN_UNIT_NOR_BDG_NAME","边防军"
+"CROWN_UNIT_NOR_BDG_DESC","棉甲边防军背弓持矛，兼顾远射与反制大型敌军。"
+"CROWN_UNIT_NOR_WMK_NAME","僧侣战士"
+"CROWN_UNIT_NOR_WMK_DESC","披甲僧侣骑马持枪，以机动骑枪拦截巨兽与飞行敌军。"
+"CROWN_UNIT_NOR_OPR_NAME","正教牧师"
+"CROWN_UNIT_NOR_OPR_DESC","正教牧师以圣光作战，通过持续祷告救治一名友军。"
+"CROWN_UNIT_NOR_FWY_NAME","冰霜双足飞龙"
+"CROWN_UNIT_NOR_FWY_DESC","轻型双足飞龙以冰息提供空中魔法火力。"
+"CROWN_UNIT_NOR_BRC_NAME","熊骑兵"
+"CROWN_UNIT_NOR_BRC_DESC","贡品缔约的披甲熊骑手挥动月刃斧，擅长冲破步兵阵线。"
+"CROWN_NOR_ATTACK_SPEAR","长矛"
+"CROWN_NOR_ATTACK_LANCE","骑枪"
+"CROWN_NOR_ATTACK_HOLY","圣光"
+"CROWN_NOR_ATTACK_PRIEST_STAFF","木杖"
+"CROWN_NOR_ATTACK_FROST_BREATH","冰息"
+"CROWN_NOR_ATTACK_MOON_AXE","月刃斧"
+"CROWN_PRAYER_NAME","祷告"
+"CROWN_PRAYER_DESC","消耗{SpCost}SP，吟唱1回合后为{Cast.Range}格内一名友军恢复{Attack.DamageMin}～{Attack.DamageMax}生命。占用攻击行动并锁定移动；目标离开范围时中止并返还SP。"
+"CROWN_PRAYER_INTERRUPTED","祷告中止，返还{0}SP。"
+"CROWN_PRAYER_PROGRESS","祷告：{0} · 剩余{1}回合；离开{2}格中止并返还SP"
+CROWN_NOR_STR_NAME,"射击军"
+CROWN_NOR_STR_DESC,"身着厚袍的北境火枪兵，以火枪齐射压制远敌，近身换用手斧。"
+CROWN_NOR_WIT_NAME,"冰女巫"
+CROWN_NOR_WIT_DESC,"以寒冰长矛攻击远敌的北境盟友，近身以法杖自卫。"
+CROWN_NOR_MAM_NAME,"半猛犸"
+CROWN_NOR_MAM_DESC,"持长矛的巨型神话战士，以厚重身躯稳住北境战线。"
+CROWN_NOR_FDR_NAME,"冰霜巨龙"
+CROWN_NOR_FDR_DESC,"翱翔的北境神话巨龙，以魔法吐息打击敌军，并用冰霜控制邻近阵线。"
+CROWN_NOR_PBR_NAME,"北极熊"
+CROWN_NOR_PBR_DESC,"巨大的白色神话猛兽，以利爪与撕咬冲破敌阵。"
+CROWN_NOR_ATTACK_MUSKET,"火枪"
+CROWN_NOR_ATTACK_ICE_SPEAR,"寒冰长矛"
+CROWN_NOR_ATTACK_BEAR_CLAWS,"撕咬与利爪"
+CROWN_FROST_BREATH_NAME,"冰霜吐息"
+CROWN_FROST_BREATH_DESC,"消耗{SpCost}SP，对指定侧边紧邻2×2区域内的敌军造成{Attack.DamageMin}～{Attack.DamageMax}魔法伤害，并冰冻至目标下个己方回合结束。占用攻击行动。"
+CROWN_RITUAL_TITLE,"神话单位召唤"
+CROWN_RITUAL_START,"开始仪式"
+CROWN_RITUAL_NORTHERN_ONLY,"仅北境之民可以举行神话召唤仪式。"
+CROWN_RITUAL_CAPITAL_ONLY,"只能由当前有效首都承载仪式。"
+CROWN_RITUAL_UNIQUE,"每名玩家的存活神话单位与进行中仪式合计最多1个。"
+CROWN_RITUAL_ONLY,"此单位只能通过首都神话召唤仪式取得。"
+CROWN_RITUAL_BLOCKED,"敌军封锁：仪式进度与部署暂停。"
+CROWN_RITUAL_WAITING,"等待部署：首都附近没有完整合法占地。"
+CROWN_RITUAL_PROGRESS,"仪式进度 {0}/{1}"
+CROWN_RITUAL_CANCEL_CONFIRM,"取消首都召唤仪式？返还已付食物的50%，释放人口与唯一名额。"
+CROWN_RITUAL_CONFIRM,"召唤{0}：一次支付{1}食物，预留{2}人口，经过{3}个己方回合开始后完成。是否开始仪式？"
+CROWN_RITUAL_RULES,"三种神话合计仅有1个存活或仪式名额。仪式占用首都发展任务，普通招募独立执行。封锁暂停；无空间等待本地部署；主动取消退还50%已付食物，首都失守终止且不退款。"
+"CROWN_TOSS_CONFIRM","确认{0}？消耗{1}SP并占用攻击行动。\n目标：{2}\n轴对称落点：{3}\n落地受到12～20物理伤害，友军也会受伤。"
+"CROWN_HORN_TOSS_DESC","消耗20SP并占用攻击行动。选择一侧两格抓取区内的一名单位，将完整占地沿半猛犸中轴线镜像抛到对侧，落地受到12～20物理伤害。允许友军、飞行和多格目标；完整落点不合法时无法施放。"
+"CROWN_HORN_TOSS_NAME","巨角抛物"
+"CROWN_TOSS_NO_LANDING","目标没有完整合法且可见的落点。"
+"CROWN_TOSS_NO_TARGET","该抓取格没有可抛投的单位。"
+CROWN_NORTHERN_WINTER,严寒

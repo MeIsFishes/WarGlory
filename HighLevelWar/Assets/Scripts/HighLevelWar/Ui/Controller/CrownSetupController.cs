@@ -73,7 +73,6 @@ namespace HighLevelWar
             m_View.Error.text=(m_Notice==null?"":m_Notice+"\n")+(m_Front.LoadError==null?"":m_Front.LoadError+"\n")+(problems.Count==0?(spectating?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0752"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0753")):string.Join("\n",problems));
             float errorHeight=Mathf.Max(m_View.ErrorScroll.viewport.rect.height,m_View.Error.GetPreferredValues(m_View.Error.text,1100,0).y+8);
             m_View.ErrorScroll.content.sizeDelta=new Vector2(0,errorHeight);m_View.Error.rectTransform.sizeDelta=new Vector2(1100,errorHeight);m_View.Error.rectTransform.anchoredPosition=new Vector2(0,-errorHeight*.5f);
-            m_View.Count.text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0754")+CrownSetupRules.EnabledCount(setup)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0755")+(map==null?"—":map.MaxPlayers.ToString());
             m_View.Details.text=MapDetails(map);
             float detailsHeight=Mathf.Max(m_View.DetailScroll.viewport.rect.height,m_View.Details.GetPreferredValues(m_View.Details.text,580,0).y+12);
             m_View.DetailScroll.content.sizeDelta=new Vector2(0,detailsHeight);m_View.Details.rectTransform.sizeDelta=new Vector2(580,detailsHeight);
@@ -167,7 +166,7 @@ namespace HighLevelWar
             }
             if(column==2)
             {
-                foreach(int rgb in CrownPlayerColors.Presets){int owner=CrownSetupRules.ColorOwner(setup,rgb,slot);m_Choices.Add(new UiChoiceOption(null){Color=CrownPlayerColors.Color(rgb),Enabled=owner<0,Reason=owner<0?null:BbxCommon.LocApi.GetLocText("CROWN_TEXT_0024")+(owner+1)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0773")});}
+                foreach(int rgb in CrownPlayerColors.Presets)m_Choices.Add(new UiChoiceOption(null){Color=CrownPlayerColors.Color(rgb),IconSize=button.Icon.rectTransform.sizeDelta});
                 selected=Array.IndexOf(CrownPlayerColors.Presets,row.ColorRgb);
             }
             if(column==3){for(int i=1;i<=8;i++)m_Choices.Add(new UiChoiceOption(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0774")+i));selected=row.Team-1;}
@@ -199,7 +198,7 @@ namespace HighLevelWar
         }
         private void ReleasePreview(){m_View.Preview.sprite=null;preview?.Dispose();preview=null;previewMap=null;}
         protected override void OnCrownDestroy()=>ReleasePreview();
-        protected override void OnUiHide(){m_View.Popup.Cancel(false);ReleasePreview();}
-        protected override void OnUiClose(){ReleasePreview();m_View.Popup.ClearButtons();m_Roles.Clear();m_Front=null;}
+        protected override void OnUiHide(){m_View.First.Requested=m_View.Fog.Requested=null;m_View.Popup.Cancel(false);ReleasePreview();}
+        protected override void OnUiClose(){m_View.First.Requested=m_View.Fog.Requested=null;ReleasePreview();m_View.Popup.ClearButtons();m_Roles.Clear();m_Front=null;}
     }
 }

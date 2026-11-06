@@ -1,0 +1,10 @@
+level	column	pose	frame	mapSize	scale	offset
+5	0	Crown_IMP_ROBINHOOD_L5_IdleA	0	56	1	(0.00, 0.00)
+5	1	Crown_IMP_ROBINHOOD_L5_IdleB	1	56	1	(0.00, 0.00)
+5	2	Crown_IMP_ROBINHOOD_L5_MoveA	0	56	1	(0.00, 0.00)
+5	3	Crown_IMP_ROBINHOOD_L5_MoveB	1	56	1	(0.00, 0.00)
+5	4	Crown_IMP_ROBINHOOD_L5_Ranged	0	56	1.1	(1.12, 2.35)
+5	5	Crown_IMP_ROBINHOOD_L5_Thrust	0	56	1	(0.00, 0.00)
+5	6	Crown_IMP_ROBINHOOD_L5_Slash	0	56	1	(0.00, 0.00)
+5	7	Crown_IMP_ROBINHOOD_L5_HitLight	0	56	1	(0.00, 0.00)
+5	8	Crown_IMP_ROBINHOOD_L5_HitHeavy	0	56	1	(0.00, 0.00)

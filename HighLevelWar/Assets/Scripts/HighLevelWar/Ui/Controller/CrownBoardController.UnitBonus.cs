@@ -17,6 +17,7 @@ namespace HighLevelWar
         {
             var state=component?.State;var page=UiApi.GetUiController<CrownUnitBonusAssignmentController>();
             if(state==null || page==null)return;
+            if(page.IsShown() && page.IsPlanningConstruction)return;
             if(!CrownObserver.CanControl(state) || state.Winner!=-2 || CrownUnitBonusRules.Pending(state,state.CurrentPlayer)==null)
             {if(page.IsShown())page.Hide();return;}
             if(page.IsShown())return;
@@ -27,7 +28,7 @@ namespace HighLevelWar
         }
         private void CloseUnitBonusConflicts()
         {
-            CloseHeroMenu();CloseVillageActions();m_View.ToolPanel.SetActive(false);m_View.ConfirmPanel.SetActive(false);pending=null;
+            CloseHeroMenu();CloseVillageActions();CloseToolDropdown();m_View.ConfirmPanel.SetActive(false);pending=null;
             UiApi.GetUiController<CrownUnitOverviewController>().Hide();
             UiApi.GetUiController<CrownTechnologyController>().Hide();UiApi.GetUiController<CrownUpgradeController>().Hide();
             UiApi.GetUiController<CrownProductionController>().Hide();UiApi.GetUiController<CrownBuildingController>().Hide();

@@ -664,11 +664,16 @@ namespace HighLevelWar
                         if(victim==null || victim.Hp<=0 || !CrownTeamRules.IsEnemy(s,victim.Owner,attacker.Owner) || !CrownBoardRules.UnitVisible(s,attacker.Owner,victim) || !hitUnits.Add(victim.Id))
                         {
                             if(context.PoseSteps!=null)continue;
-                            CrownBattleLog.Add(s,new CrownBattleEvent{Kind="散射落空",Actor=attacker.Id,Target=-1,Cell=cell,StrikeIndex=i+1,StrikeCount=count,AttackId=scatterData.Profile.Definition.Id,VolleyInterval=scatterData.Profile.Definition.VolleyInterval});
+                            CrownBattleLog.Add(s,new CrownBattleEvent{Kind="散射落空",Actor=attacker.Id,Target=-1,Cell=cell,StrikeIndex=i+1,StrikeCount=count,AttackId=scatterData.Profile.Definition.Id,VolleyInterval=scatterData.Profile.Definition.VolleyInterval,
+                                HasAimCell=true,AimCell=context.Center,AimOrigin=CrownBoardRules.Footprint(attacker).Center});
                         }
                         else
                         {
-                            if(context.PoseSteps!=null)context.Pose=context.PoseSteps[i].Pose;
+                            if(context.PoseSteps!=null)
+                            {
+                                var step=context.PoseSteps[i];context.Pose=step.Pose;
+                                if((emitted&1)!=0 && step.AlternateFrame.HasValue)context.Pose.Frame=step.AlternateFrame.Value;
+                            }
                             ApplyStrike(context,victim,cell,"散射",context.PoseSteps!=null?emitted+1:i+1,count);
                             if(context.PoseSteps!=null)context.PoseTime+=context.Pose.Seconds;
                         }
@@ -704,6 +709,18 @@ namespace HighLevelWar
         {
             var data=CrownAttackData.Acquire(context.State,context.Attacker,target,context.AttackId);
             try{data.Process(context,target,cell,kind,index,count);}finally{data.Release();}
+        }
+        /// <summary>One already-validated skill impact, including allies; no ordinary attack or counter selection.</summary>
+        internal static void SkillImpact(CrownBattleState state,CrownUnitState actor,CrownUnitState target,string attackId)
+        {
+            var context=TaskApi.CreateContext<TaskContextCrownAttack>();
+            try
+            {
+                context.State=state;context.Attacker=actor;context.Target=target;context.AttackId=attackId;context.Skill=true;
+                ApplyStrike(context,target,target.Cell,"区域伤害",1,1);
+                CrownResourceRules.Changed(state);
+            }
+            finally{context.CollectToPool();}
         }
         public static uint NextRandom(CrownBattleState s,uint bound)
         {

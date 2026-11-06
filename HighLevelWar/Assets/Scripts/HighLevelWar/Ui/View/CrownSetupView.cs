@@ -12,7 +12,7 @@ namespace HighLevelWar
         public UiChoicePopup Popup;
         public UiList Players,Maps;
         public ScrollRect PlayerScroll,MapScroll,ErrorScroll,DetailScroll;
-        public TextMeshProUGUI Count,Details,Error,PreviewStatus,EmptyMaps;
+        public TextMeshProUGUI Details,Error,PreviewStatus,EmptyMaps;
         public RectTransform[] SpawnRoots;
         public Image[] SpawnColors,SpawnPortraits;
         public TextMeshProUGUI[] SpawnNumbers,SpawnTeams;

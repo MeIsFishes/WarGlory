@@ -85,11 +85,12 @@ namespace HighLevelWar
             var garrison=building.Headquarters?null:CrownTechnologyRules.Capability(s,u.Owner,UnitData(u),"GarrisonArmor");
             return checked(r.VillageArmor+(garrison?.EffectAmount??0));
         }
-        public static int AreaRegeneration(CrownBattleState s,CrownUnitState unit)
+        public static int AreaRegeneration(CrownBattleState s,CrownUnitState unit,bool nextOwnTurn=false)
         {
             // Regeneration is an area benefit. Multiple cells/buildings grant this type only once.
             foreach(var building in Map(s).Buildings)
-                if(Footprint(unit).Intersects(building) && CrownTeamRules.SameTeam(s,Building(s,building.Id)?.Owner??-2,unit.Owner))
+                if(Footprint(unit).Intersects(building) && CrownTeamRules.SameTeam(s,
+                    nextOwnTurn?CrownActionRules.NextHolding(s,building,unit.Owner,s.Fog).Owner:Building(s,building.Id)?.Owner??-2,unit.Owner))
                     return DataApi.GetData<CrownRulesData>().VillageRegeneration;
             return 0;
         }
@@ -263,7 +264,7 @@ namespace HighLevelWar
         }
         public static int MovementRemaining(CrownUnitState unit)
         {
-            return unit.Acted || unit.Channel!=null || unit.Summon!=null?0:(int)Math.Clamp((long)UnitData(unit).Move+unit.TemporaryMove-unit.MovementSpent,0,int.MaxValue);
+            return unit.Acted || unit.Channel!=null || unit.Summon!=null || CrownBuffRules.IsFrozen(unit)?0:(int)Math.Clamp((long)UnitData(unit).Move+unit.TemporaryMove-unit.MovementSpent,0,int.MaxValue);
         }
         public static int MovementTotal(CrownUnitState unit,int bonus=0)
             =>(int)Math.Clamp((long)UnitData(unit).Move+unit.TemporaryMove+bonus,0,int.MaxValue);
@@ -296,6 +297,7 @@ namespace HighLevelWar
         }
         public static string ValidatePath(CrownBattleState s,CrownUnitState u,List<CrownCell> path,CrownCell destination)
         {
+            if(CrownBuffRules.IsFrozen(u) && (path?.Count>0 || !destination.Equals(u.Cell)))return BbxCommon.LocApi.GetLocText("CROWN_STATUS_FROZEN_DESC");
             if((u.Channel!=null || u.Summon!=null) && (path?.Count>0 || !destination.Equals(u.Cell)))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
             var d=UnitData(u); var c=u.Cell; int budget=MovementRemaining(u);
             if(path==null) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0158");

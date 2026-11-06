@@ -67,6 +67,8 @@ namespace HighLevelWar
                 row.Blackboard=row.Parameters.Build();
                 if(row.Blackboard.GetDouble("Tactics.Unit.TargetTemperature")<=0 || row.Blackboard.GetDouble("Tactics.Unit.PositionTemperature")<=0)
                     throw new ArgumentException("Missing or invalid AI unit temperatures: "+row.UnitId);
+                double directionWeight=row.Blackboard.GetDouble("Tactics.Unit.TargetGoalProgressWeight");
+                if(!double.IsFinite(directionWeight)||directionWeight<0)throw new ArgumentException("Invalid AI target direction weight: "+row.UnitId);
                 units[row.UnitId]=row;
             }
             foreach(var row in units.Values)

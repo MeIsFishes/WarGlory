@@ -1,296 +1,232 @@
 {
-  "Version": 1,
-  "Faction": "Goblin",
-  "ForestScale": 1.32,
-  "Textures": [
-    {
-      "Terrain": "Road",
-      "SpriteKey": "Crown_Terrain_Faction_Goblin_RoadDark"
-    },
-    {
-      "Terrain": "Plain",
-      "SpriteKey": "Crown_Terrain_Faction_Goblin_Grass"
-    },
-    {
-      "Terrain": "Forest",
-      "SpriteKey": "Crown_Terrain_Faction_Goblin_AppleForestAtlas"
-    }
-  ],
-  "Forest": {
     "Version": 1,
-    "Trees": [
-      {
-        "Id": "apple-01",
-        "Weight": 1,
-        "MinSize": 0.66,
-        "MaxSize": 0.78,
-        "MinSpacing": 0.4,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "apple-02",
-        "Weight": 1,
-        "MinSize": 0.675,
-        "MaxSize": 0.8,
-        "MinSpacing": 0.4,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "apple-03",
-        "Weight": 1,
-        "MinSize": 0.6900000000000001,
-        "MaxSize": 0.78,
-        "MinSpacing": 0.4,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "apple-04",
-        "Weight": 1,
-        "MinSize": 0.66,
-        "MaxSize": 0.8,
-        "MinSpacing": 0.4,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "apple-05",
-        "Weight": 1,
-        "MinSize": 0.675,
-        "MaxSize": 0.78,
-        "MinSpacing": 0.4,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "apple-06",
-        "Weight": 1,
-        "MinSize": 0.6900000000000001,
-        "MaxSize": 0.8,
-        "MinSpacing": 0.4,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "apple-07",
-        "Weight": 1,
-        "MinSize": 0.66,
-        "MaxSize": 0.78,
-        "MinSpacing": 0.4,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "apple-08",
-        "Weight": 1,
-        "MinSize": 0.675,
-        "MaxSize": 0.8,
-        "MinSpacing": 0.4,
-        "Priority": 0,
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": []
-      },
-      {
-        "Id": "goblin-shrub-01",
-        "Weight": 0.09,
-        "MinSize": 0.3,
-        "MaxSize": 0.42,
-        "MinSpacing": 0,
-        "Priority": 0,
-        "SpriteKey": "Crown_Terrain_Faction_Goblin_ShrubAtlas",
-        "SourceUv": {
-          "x": 0.0,
-          "y": 0.5,
-          "width": 0.5,
-          "height": 0.5
-        },
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": [],
-        "SpacingRules": [
-          {
-            "OtherId": "*",
-            "Distance": 0
-          },
-          {
-            "OtherId": "goblin-shrub-01",
-            "Distance": 0.65
-          },
-          {
-            "OtherId": "goblin-shrub-02",
-            "Distance": 0.65
-          },
-          {
-            "OtherId": "goblin-shrub-03",
-            "Distance": 0.65
-          },
-          {
-            "OtherId": "goblin-shrub-04",
-            "Distance": 0.65
-          }
+    "Faction": "Goblin",
+    "GrassDetailOpacity": 1.0,
+    "Forest": {
+        "Version": 1,
+        "AtlasSpriteKey": "Crown_ForestTemplates_Goblin",
+        "OutlinePixels": 4.0,
+        "Templates": [
+            {
+                "Id": "grove-01",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.0,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.04462457820773125,
+                    "y": 0.19344080984592439,
+                    "width": 0.9553754329681397,
+                    "height": 0.7224757671356201
+                },
+                "DrawSize": {
+                    "x": 1.4259999990463257,
+                    "y": 1.4259999990463257
+                },
+                "DrawOffset": {
+                    "x": -0.21299999952316285,
+                    "y": -0.21299999952316285
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "grove-02",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.25,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.0,
+                    "y": 0.23853664100170136,
+                    "width": 0.9959616661071777,
+                    "height": 0.6954182386398315
+                },
+                "DrawSize": {
+                    "x": 1.4605000019073487,
+                    "y": 1.4605000019073487
+                },
+                "DrawOffset": {
+                    "x": -0.23025000095367433,
+                    "y": -0.23025000095367433
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "grove-03",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.5,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.033350620418787,
+                    "y": 0.18667644262313844,
+                    "width": 0.891585111618042,
+                    "height": 0.7292401194572449
+                },
+                "DrawSize": {
+                    "x": 1.4950000047683716,
+                    "y": 1.4950000047683716
+                },
+                "DrawOffset": {
+                    "x": -0.2475000023841858,
+                    "y": -0.2475000023841858
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "grove-04",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.75,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.0,
+                    "y": 0.16412852704524995,
+                    "width": 0.9553754329681397,
+                    "height": 0.769826352596283
+                },
+                "DrawSize": {
+                    "x": 1.4259999990463257,
+                    "y": 1.4259999990463257
+                },
+                "DrawOffset": {
+                    "x": -0.21299999952316285,
+                    "y": -0.21299999952316285
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "grove-05",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.04011499509215355,
+                    "y": 0.13819842040538789,
+                    "width": 0.9231522083282471,
+                    "height": 0.7472784519195557
+                },
+                "DrawSize": {
+                    "x": 1.4605000019073487,
+                    "y": 1.4605000019073487
+                },
+                "DrawOffset": {
+                    "x": -0.23025000095367433,
+                    "y": -0.23025000095367433
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "grove-06",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.25,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.038987599313259128,
+                    "y": 0.12692447006702424,
+                    "width": 0.9254069924354553,
+                    "height": 0.7405140995979309
+                },
+                "DrawSize": {
+                    "x": 1.4950000047683716,
+                    "y": 1.4950000047683716
+                },
+                "DrawOffset": {
+                    "x": -0.2475000023841858,
+                    "y": -0.2475000023841858
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "grove-07",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.5,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.010802705772221089,
+                    "y": 0.14721758663654328,
+                    "width": 0.9569740891456604,
+                    "height": 0.7314949631690979
+                },
+                "DrawSize": {
+                    "x": 1.4259999990463257,
+                    "y": 1.4259999990463257
+                },
+                "DrawOffset": {
+                    "x": -0.21299999952316285,
+                    "y": -0.21299999952316285
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "grove-08",
+                "Weight": 1.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.75,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.5
+                },
+                "ContentBounds": {
+                    "x": 0.02545884996652603,
+                    "y": 0.2216257005929947,
+                    "width": 0.9411904811859131,
+                    "height": 0.650322437286377
+                },
+                "DrawSize": {
+                    "x": 1.4605000019073487,
+                    "y": 1.4605000019073487
+                },
+                "DrawOffset": {
+                    "x": -0.23025000095367433,
+                    "y": -0.23025000095367433
+                },
+                "RequiredCells": []
+            }
         ]
-      },
-      {
-        "Id": "goblin-shrub-02",
-        "Weight": 0.09,
-        "MinSize": 0.32,
-        "MaxSize": 0.44,
-        "MinSpacing": 0,
-        "Priority": 0,
-        "SpriteKey": "Crown_Terrain_Faction_Goblin_ShrubAtlas",
-        "SourceUv": {
-          "x": 0.5,
-          "y": 0.5,
-          "width": 0.5,
-          "height": 0.5
+    },
+    "Textures": [
+        {
+            "Terrain": "Road",
+            "SpriteKey": "Crown_Terrain_Faction_Goblin_RoadDark",
+            "FieldScale": 1.0
         },
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": [],
-        "SpacingRules": [
-          {
-            "OtherId": "*",
-            "Distance": 0
-          },
-          {
-            "OtherId": "goblin-shrub-01",
-            "Distance": 0.65
-          },
-          {
-            "OtherId": "goblin-shrub-02",
-            "Distance": 0.65
-          },
-          {
-            "OtherId": "goblin-shrub-03",
-            "Distance": 0.65
-          },
-          {
-            "OtherId": "goblin-shrub-04",
-            "Distance": 0.65
-          }
-        ]
-      },
-      {
-        "Id": "goblin-shrub-03",
-        "Weight": 0.09,
-        "MinSize": 0.33999999999999997,
-        "MaxSize": 0.45999999999999996,
-        "MinSpacing": 0,
-        "Priority": 0,
-        "SpriteKey": "Crown_Terrain_Faction_Goblin_ShrubAtlas",
-        "SourceUv": {
-          "x": 0.0,
-          "y": 0.0,
-          "width": 0.5,
-          "height": 0.5
-        },
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": [],
-        "SpacingRules": [
-          {
-            "OtherId": "*",
-            "Distance": 0
-          },
-          {
-            "OtherId": "goblin-shrub-01",
-            "Distance": 0.65
-          },
-          {
-            "OtherId": "goblin-shrub-02",
-            "Distance": 0.65
-          },
-          {
-            "OtherId": "goblin-shrub-03",
-            "Distance": 0.65
-          },
-          {
-            "OtherId": "goblin-shrub-04",
-            "Distance": 0.65
-          }
-        ]
-      },
-      {
-        "Id": "goblin-shrub-04",
-        "Weight": 0.09,
-        "MinSize": 0.3,
-        "MaxSize": 0.42,
-        "MinSpacing": 0,
-        "Priority": 0,
-        "SpriteKey": "Crown_Terrain_Faction_Goblin_ShrubAtlas",
-        "SourceUv": {
-          "x": 0.5,
-          "y": 0.0,
-          "width": 0.5,
-          "height": 0.5
-        },
-        "AnchorOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "RequiredCells": [],
-        "SpacingRules": [
-          {
-            "OtherId": "*",
-            "Distance": 0
-          },
-          {
-            "OtherId": "goblin-shrub-01",
-            "Distance": 0.65
-          },
-          {
-            "OtherId": "goblin-shrub-02",
-            "Distance": 0.65
-          },
-          {
-            "OtherId": "goblin-shrub-03",
-            "Distance": 0.65
-          },
-          {
-            "OtherId": "goblin-shrub-04",
-            "Distance": 0.65
-          }
-        ]
-      }
+        {
+            "Terrain": "Plain",
+            "SpriteKey": "Crown_Terrain_Faction_Goblin_Grass",
+            "FieldScale": 1.0
+        }
     ]
-  }
 }

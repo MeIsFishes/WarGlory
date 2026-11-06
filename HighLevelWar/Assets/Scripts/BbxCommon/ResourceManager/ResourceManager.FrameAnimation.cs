@@ -52,7 +52,7 @@ namespace BbxCommon.Internal
         private static readonly LinkedList<AnimationEntry> idleAnimations = new();
         // This replaces the original Sprite cache, and is shared by legacy LoadSprite and animation leases.
         private static readonly Dictionary<string, SpriteRecord> spriteRecords = new(StringComparer.Ordinal);
-        private static readonly Dictionary<string, UniTask<SpriteRecord>> spriteLoading = new(StringComparer.Ordinal);
+        private static readonly Dictionary<string, UniTaskCompletionSource<SpriteRecord>> spriteLoading = new(StringComparer.Ordinal);
         private static readonly Dictionary<int, SpriteRecord> spriteInstances = new();
         private static readonly Dictionary<int, TextureRecord> textureRecords = new();
         private static readonly List<PendingDestroy> pendingDestruction = new();
@@ -454,13 +454,22 @@ namespace BbxCommon.Internal
             if (spriteRecords.TryGetValue(identity, out var record)) { TrackAnimationSprite(record);record.References++; return record; }
             if (!spriteLoading.TryGetValue(identity, out var loading))
             {
-                loading = LoadSpriteRecord(key, identity).Preserve(); spriteLoading.Add(identity, loading);
+                loading = new UniTaskCompletionSource<SpriteRecord>();
+                spriteLoading.Add(identity, loading);
+                CompleteSpriteLoad(key, identity, loading).Forget();
             }
-            try { record = await loading; TrackAnimationSprite(record);record.References++; return record; }
+            try { record = await loading.Task; TrackAnimationSprite(record);record.References++; return record; }
             finally
             {
                 if(spriteLoading.TryGetValue(identity,out var current) && current.Equals(loading))spriteLoading.Remove(identity);
             }
+        }
+
+        private static async UniTask CompleteSpriteLoad(string key, string identity, UniTaskCompletionSource<SpriteRecord> completion)
+        {
+            try { completion.TrySetResult(await LoadSpriteRecord(key, identity)); }
+            catch (OperationCanceledException error) { completion.TrySetCanceled(error.CancellationToken); }
+            catch (Exception error) { completion.TrySetException(error); }
         }
 
         private static async UniTask<SpriteRecord> LoadSpriteRecord(string key, string identity)

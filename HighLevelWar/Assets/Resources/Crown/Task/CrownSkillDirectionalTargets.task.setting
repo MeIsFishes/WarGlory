@@ -1,0 +1,19 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {"Name":"Root","Type":"BbxCommon.TaskBtRoot","Fields":{},"ConnectPoints":{"Tasks":["Sequence"]},"Conditions":{"Enter":[],"During":[],"Exit":[]}},
+    {"Name":"Sequence","Type":"BbxCommon.TaskNodeSequence","Fields":{},"ConnectPoints":{"Tasks":["Cells","Targets"]},"Conditions":{"Enter":[],"During":[],"Exit":[]}},
+    {"Name":"Cells","Type":"HighLevelWar.TaskOnceCrownSkillCells","Fields":{
+      "TargetType":{"Source":"Value","Value":"Cell"},
+      "MinRange":{"Source":"Value","Value":1},
+      "Range":{"Source":"Value","Value":2},
+      "GridColor":{"Source":"Value","Value":"#72C7F566"},
+      "Shape":{"Source":"Value","Value":"SideRectangle"},
+      "AreaWidth":{"Source":"Value","Value":2},
+      "AreaDepth":{"Source":"Value","Value":2}
+    },"ConnectPoints":{},"Conditions":{"Enter":[],"During":[],"Exit":[]}},
+    {"Name":"Targets","Type":"HighLevelWar.TaskOnceCrownSkillTargets","Fields":{"AllCells":{"Source":"Value","Value":true}},"ConnectPoints":{},"Conditions":{"Enter":[],"During":[],"Exit":[]}}
+  ]
+}

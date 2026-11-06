@@ -97,6 +97,12 @@ namespace HighLevelWar
         {
             string target=villageActionId;int submittedRevision=villageOptionsRevision;
             if(!VillageCommandAllowed(target,submittedRevision,kind,stageId))return;
+            if(kind==CrownActionKind.Construction && CrownUnitBonusRules.RequiresConstructionSelection(component.State,CrownBoardRules.Building(component.State,target),stageId))
+            {
+                CloseVillageActions();
+                UiApi.GetUiController<CrownUnitBonusAssignmentController>().OpenConstruction(component,target,stageId);
+                return;
+            }
             if(kind==CrownActionKind.CancelOrder)
             {
                 CloseVillageActions();

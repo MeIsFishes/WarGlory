@@ -1,0 +1,100 @@
+﻿[
+    {
+        "File":  "frost-dragon-poses-v1.png",
+        "Width":  1774,
+        "Height":  887,
+        "Bytes":  2493173,
+        "Sha256":  "A74A1ED5E7E82D57FD70211850EE48AF7DA621A208BE8C06E03B5B37C1A7CD24"
+    },
+    {
+        "File":  "frost-dragon-poses-v2.png",
+        "Width":  1774,
+        "Height":  887,
+        "Bytes":  1487817,
+        "Sha256":  "2247DE3BE0FF616E63A35DD4A1FB449309F94D5DA398655D0A107302B87AC5D2"
+    },
+    {
+        "File":  "half-mammoth-move-pair-v2.png",
+        "Width":  1774,
+        "Height":  887,
+        "Bytes":  1402709,
+        "Sha256":  "403CAFD62F7C90688C41DC9E06DB397410B166F82F9C1B589611CD9EA0FFE676"
+    },
+    {
+        "File":  "half-mammoth-move-pair-v3.png",
+        "Width":  1774,
+        "Height":  887,
+        "Bytes":  1365884,
+        "Sha256":  "9261446EF0F95206022E98AF049940EE896F7AB8DC27487B37C313B1A97B4534"
+    },
+    {
+        "File":  "half-mammoth-poses-v1.png",
+        "Width":  1254,
+        "Height":  1254,
+        "Bytes":  1819917,
+        "Sha256":  "59AA560B3E066BE10E92363CB11D6D3095D5534AF643D9CFF781B2BB283E4088"
+    },
+    {
+        "File":  "half-mammoth-poses-v2.png",
+        "Width":  1254,
+        "Height":  1254,
+        "Bytes":  1753302,
+        "Sha256":  "0CF4D4277393351D48A563F9B692435F9A73E85A809DEB743CEFA9CA3B127974"
+    },
+    {
+        "File":  "ice-witch-move-pair-v2.png",
+        "Width":  1774,
+        "Height":  887,
+        "Bytes":  1316741,
+        "Sha256":  "3FECFD3AA0BA30394FB9EE59811DF71967044496A358D3754D8C4EC46BCD7540"
+    },
+    {
+        "File":  "ice-witch-move-pair-v3.png",
+        "Width":  1774,
+        "Height":  887,
+        "Bytes":  1280471,
+        "Sha256":  "1EE848D1603EB437E904DD0F5A854E75492F59B202A2D3D341DD0AFA8278F58B"
+    },
+    {
+        "File":  "ice-witch-move-pair-v4.png",
+        "Width":  1774,
+        "Height":  887,
+        "Bytes":  1282073,
+        "Sha256":  "CA132305C5BBBA56DC2E27FE2A5D03B368D9A16F1EE5B73A127A2E3BC58522C1"
+    },
+    {
+        "File":  "ice-witch-poses-v1.png",
+        "Width":  1254,
+        "Height":  1254,
+        "Bytes":  1878119,
+        "Sha256":  "0252C9732BF5DCEAAA359B19CC36904AD541C8EEEDD8F1D09FA3936AF6771AFF"
+    },
+    {
+        "File":  "ice-witch-poses-v2.png",
+        "Width":  1254,
+        "Height":  1254,
+        "Bytes":  1677614,
+        "Sha256":  "4419FC1FF7629793C223D32798AAA896B83DC2C83A5468F4555543A90DC32ECD"
+    },
+    {
+        "File":  "ice-witch-poses-v3.png",
+        "Width":  1254,
+        "Height":  1254,
+        "Bytes":  1679286,
+        "Sha256":  "B1CCC78E7B1AED0E160622478E1EF25403BD7FEFDC6FD5A5AF8751D2DC1414A5"
+    },
+    {
+        "File":  "streltsy-move-pair-v2.png",
+        "Width":  1774,
+        "Height":  887,
+        "Bytes":  1240839,
+        "Sha256":  "D0D8F3BAFCB9490AE83147E89250484CDC51699197F1090E20F86AF29B01B207"
+    },
+    {
+        "File":  "streltsy-poses-v1.png",
+        "Width":  1254,
+        "Height":  1254,
+        "Bytes":  1633678,
+        "Sha256":  "44A3EBE52F677A6BCA3F41158539714C4C765F62F797CD087A1855DE475EE2BC"
+    }
+]
