@@ -1,0 +1,32 @@
+{
+  "method": "Built-in ImageGen",
+  "level1StyleReference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level5/George_L5_Idle_A.png",
+  "laterLevelsIdentityReference": "Morgan-Level1.png",
+  "prompts": [
+    {
+      "level": 1,
+      "file": "Morgan-Level1.png",
+      "prompt": "Use case: stylized-concept. One finished landscape full-body game hero unit concept on a plain warm ivory background, no text. Draw Morgan the Archmage, an elderly human woman riding astride a compact living wyvern. Clear 3/4 side view facing right, entire combined silhouette visible including both wing tips, feet and tail, good margins. Long and compact 2x1 tactical token proportions. Exactly two hind legs and two bat wings replacing forelimbs. Same charcoal-gray scales, dark plum wing membranes, amber eye, swept-back short horns, ivory scar across the snout, and tapering tail. She has silver hair swept into a low bun with two loose face locks, a long hooked nose, wrinkled cheeks, strong eyebrows and a stern thoughtful expression. Her right hand physically wraps around a long gnarled brown oak staff with a bifurcated tip, her left palm visibly cradles an open dark leather grimoire at chest height. Natural mounted seat, leather saddle with straps. Medieval fantasy tactical game character illustration, strong deep brown-black outer contour and clean interior drawing, large painterly areas of light and shadow, clear separation of leather, wood, cloth and scales. Muted imperial crimson #A83248, ivory trim and espresso leather, no armor on the mage. Her forbidden black magic is hinted at by a very restrained black-violet thread curling inward from the staff, without obscuring the shape. Reference George is for line weight, simple painted volume and faction cloth colors only. No other subjects, no typography, no frame, no elaborate scenery. Level 1. A patched low crimson shoulder cape over simple charcoal traveling robes, narrow ivory binding, plain warm leather belt. Unadorned oak fork and simple weathered open grimoire. Wyvern has a simple leather saddle and harness. Clearly an experienced old woman with humble equipment."
+    },
+    {
+      "level": 2,
+      "file": "Morgan-Level2.png",
+      "prompt": "Use the supplied Level 1 illustration as the exact continuity reference and edit it into one standalone higher-level illustration. Match the same wide composition, warm ivory backdrop, exact pose, proportions, scale, style, anatomy, silver low-bun elderly face and her two hands holding staff and open book, scarred charcoal wyvern with two extended plum wings and two hind feet. Keep the entire silhouette inside the canvas. Change the costume, book/spellstaff fittings, and tack per this grade. Make cloth silhouettes distinct. Keep readable restraint, no physical armor, no text or border. Level 2. Add a short wiry high collar, a longer split crimson cape with broad ivory binding, a single dull-silver hoop binding the oak fork and a single brass clasp on the book. Saddle gains a short crimson blanket, no armor."
+    },
+    {
+      "level": 3,
+      "file": "Morgan-Level3.png",
+      "prompt": "Use the supplied Level 1 illustration as the exact continuity reference and edit it into one standalone higher-level illustration. Match the same wide composition, warm ivory backdrop, exact pose, proportions, scale, style, anatomy, silver low-bun elderly face and her two hands holding staff and open book, scarred charcoal wyvern with two extended plum wings and two hind feet. Keep the entire silhouette inside the canvas. Change the costume, book/spellstaff fittings, and tack per this grade. Make cloth silhouettes distinct. Keep readable restraint, no physical armor, no text or border. Level 3. Add layered crimson shoulder mantle with a pointed ivory corner at each shoulder, a waist-hung parchment scroll, dark embroidery at robe hems, two separated iron bindings on the wooden staff and reinforced corners on the book. Wyvern gains a split ivory-edged red saddlecloth and small brow strap ornament."
+    },
+    {
+      "level": 4,
+      "file": "Morgan-Level4.png",
+      "prompt": "Use the supplied Level 1 illustration as the exact continuity reference and edit it into one standalone higher-level illustration. Match the same wide composition, warm ivory backdrop, exact pose, proportions, scale, style, anatomy, silver low-bun elderly face and her two hands holding staff and open book, scarred charcoal wyvern with two extended plum wings and two hind feet. Keep the entire silhouette inside the canvas. Change the costume, book/spellstaff fittings, and tack per this grade. Make cloth silhouettes distinct. Keep readable restraint, no physical armor, no text or border. Level 4. Broader raised crescent-shaped cloth collar open at the front, asymmetrical three-panel crimson cloak with ivory lining, fitted dark gown, oak fork clasping a single small smoky amethyst, ornate wider grimoire binding, streamlined decorated saddlecloth and cold-steel harness fittings. Keep the bun and face visible."
+    },
+    {
+      "level": 5,
+      "file": "Morgan-Level5.png",
+      "prompt": "Use the supplied Level 1 illustration as the exact continuity reference and edit it into one standalone higher-level illustration. Match the same wide composition, warm ivory backdrop, exact pose, proportions, scale, style, anatomy, silver low-bun elderly face and her two hands holding staff and open book, scarred charcoal wyvern with two extended plum wings and two hind feet. Keep the entire silhouette inside the canvas. Change the costume, book/spellstaff fittings, and tack per this grade. Make cloth silhouettes distinct. Keep readable restraint, no physical armor, no text or border. Level 5. Regal mature archmage silhouette, sculpturally flared crimson cloth mantle and long ivory-edged split tails flowing rearward, clean dark embroidered accents, a small silver brow circlet beneath the same hair, two dark silver bands and a suspended dusky amethyst between the same oak fork, hefty embossed leather grimoire with visible ivory pages. Wyvern gains a fitted red and ivory split saddle drape and an engraved silver saddle breast buckle. Keep the creature alive and unarmored, same size. A few thin black-violet trails converge into the staff as a discreet life-drain motif."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "source": "ice-wind-sheet.png",
+  "layout": "2 columns x 4 rows, reading order",
+  "extraction": "CrownSpriteSheetAssets.Extract, no padding, no per-frame fitting",
+  "frameCanvas": [543, 362],
+  "prompt": "A clean game VFX SPRITE SHEET containing EXACTLY EIGHT separate small frost-wind clouds in a 2 column by 4 row grid. Transparent background. Every cloud must be ENTIRELY CONTAINED inside its own cell with at least 20 percent empty transparent padding on ALL four sides. Nothing touches image edges or cell boundaries. No lines, no labels, no lettering. Each sprite is a small wide icy wind swirl, hand-painted pale cyan white fantasy game effect with blue outlines and tiny diamond ice fragments. Same size, same horizontal baseline. Chronological order reading row by row: 1 a little gust at left within its cell; 2 curling gust left of center; 3 full gust near center; 4 stronger icy vortex at center; 5 unraveling swirl slightly right; 6 scattered wind ribbons toward right; 7 small icy wisps further right; 8 sparse fading ice particles at right. Delicate evolving internal ribbon shapes. All 8 separate clouds visible in full, with LARGE transparent space separating them. Do not zoom in. This is a contact sheet of 8 small isolated effects."
+}

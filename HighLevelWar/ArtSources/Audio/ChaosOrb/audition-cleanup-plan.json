@@ -1,0 +1,458 @@
+{
+  "roots": [
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview"
+  ],
+  "files": [
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\audio\\A1-gentle-bubbles-lowered.wav",
+      "bytes": 509064,
+      "sha256": "57ffa989d296699a64e6bfee71e6d2289b741e5a19b1d157e8848c7ec8c37664"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\audio\\A1-gentle-bubbles.wav",
+      "bytes": 428076,
+      "sha256": "94eaef4afc1146dcdfd3077cc7a6cbe6dc97daac62b8f6560dfc913dd57488a9"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\audio\\A2-bubbling-loop-lowered.wav",
+      "bytes": 1006288,
+      "sha256": "d818cebf3d4458cc3502275b40583eae79b0c1ada414c900c498ae0d1327886d"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\audio\\A2-bubbling-loop.wav",
+      "bytes": 846188,
+      "sha256": "7bdd44c8751ac0413372c01956b1ed749c8321ec96535781b9d7b72d46630d12"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\audio\\B1-large-gurgle-lowered.wav",
+      "bytes": 148458,
+      "sha256": "5fdf6c55f6cb5ef4b0c2c9e7aa96d197465fe3b5b347721eb7fd85b10950317d"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\audio\\B1-large-gurgle.wav",
+      "bytes": 124844,
+      "sha256": "23f0efd3c2db4860968dea6a47a07dbb8498d367e90be8597900c9065b490558"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\audio\\B2-gurgle-surge-lowered.wav",
+      "bytes": 177000,
+      "sha256": "0a33c9ce638108ab5a6c4ddf6952adf174cb731c372369aec342a6e11d8a4b45"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\audio\\B2-gurgle-surge.wav",
+      "bytes": 148844,
+      "sha256": "d37add1e4ed04906adfecd9f620684e130b13482bae4674f8ffda6f8a6564e38"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\audio\\C6-slime_08-lowered-lowered-lowered.wav",
+      "bytes": 203292,
+      "sha256": "b75d1c5c095ae15768ff7f2b863b46ffeaec273aadc0221490420db5dcc3ea2a"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\audio\\C6-slime_08-lowered-lowered.wav",
+      "bytes": 143760,
+      "sha256": "bd5f2b159d19510f1a6aa01e0963924263ef961877f27cd3a6afc15beb02f9ef"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\build-comparison.cjs",
+      "bytes": 7492,
+      "sha256": "c216a3d878cf7eef85c65458de304def8456e44672ba22d68e13962a5d3d021d"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\build-preview.cjs",
+      "bytes": 7663,
+      "sha256": "b7970b78dceaa5220adfaf2e537cd615be38dc5b121e76180b8961bdf7079adb"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\burst-cleanup.json",
+      "bytes": 3147,
+      "sha256": "84bd48e9185a652e6666649d3ea84844dbfaf58935f02c9ba0a42916e4ae38ba"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\candidates.json",
+      "bytes": 3315,
+      "sha256": "15de51c0f1e569e0b94a54752625abaa8e9843dc2d1f967387d85e80c828d17b"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\cleanup-bursts.cjs",
+      "bytes": 2392,
+      "sha256": "b88c79167c51f6fc1aab5aa0cad98691fa30396af7f1e03a03846b00d019f0fe"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\decode-verification.txt",
+      "bytes": 504,
+      "sha256": "c7c0d95158ae392e483a87c3d1564ef8a6be50658db8e4d7f62b82b4eec35faa"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\decoded\\bubble_01.wav",
+      "bytes": 133768,
+      "sha256": "2ff9e35a0a56a3f9dc026c227c098f778fa8fe84dd80fecab4d10313586f5041"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\decoded\\bubble_03.wav",
+      "bytes": 105088,
+      "sha256": "e3877dee95249f72868cd68d0ab288863a0adf5602ff4f2cdc39325b3e5200d5"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\decoded\\loop_bubbles_02.wav",
+      "bytes": 1408080,
+      "sha256": "b6a9de157180944eeba08fb6c23016b4a71de6c3452bf274904b0ba33b1c91a6"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\decoded\\loop_bubbles_1.wav",
+      "bytes": 846188,
+      "sha256": "7bdd44c8751ac0413372c01956b1ed749c8321ec96535781b9d7b72d46630d12"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\decoded\\slime_08.wav",
+      "bytes": 101664,
+      "sha256": "6ec8e9f5946903da0a3b2e230c57798a8fc2c3426156d688c0703b3777809f57"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\index.html",
+      "bytes": 4999613,
+      "sha256": "64199871cacbe1ae03b8f928efc24d01dcf232fd2fcd2f8abc98a019b5c8851f"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\lower-audio.cjs",
+      "bytes": 4445,
+      "sha256": "4535655e15ddd9579fd61f37ede18ed3291bbce4057cbe4811c7505aeba215c9"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\lowered-candidates.json",
+      "bytes": 5504,
+      "sha256": "79eb6bc69261dcf6a4543035ecc94900ea31990f287a2f498a3990edb10d673f"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\lowered-validation.txt",
+      "bytes": 814,
+      "sha256": "ee0131522b033d01937a3153eb3a29619cabf9ce00a62dbe64ed22a5b993e78c"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\BMacZero\\bubbles-loop1-amp.wav",
+      "bytes": 428076,
+      "sha256": "94eaef4afc1146dcdfd3077cc7a6cbe6dc97daac62b8f6560dfc913dd57488a9"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\BMacZero\\bubbles-loop2-amp.wav",
+      "bytes": 596012,
+      "sha256": "b62a599e2b64223c3aa8a0644a0579ba0a95e5886ddb84ccd5e33e274fd47465"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\BMacZero\\bubbles-single1.wav",
+      "bytes": 28386,
+      "sha256": "014228835d2b255cf300f94c60db8ec661ec15b5b5c097d5f47b148d6a81fdc5"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\BMacZero\\bubbles-single2.wav",
+      "bytes": 38468,
+      "sha256": "c6c7b9f3e7415e1fee6d5ca0c9556fa03443c4cbeaa623f7a70476fc5b5a11e8"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\BMacZero\\bubbles-single3.wav",
+      "bytes": 35884,
+      "sha256": "496bc47723f77352a1f26db4bfacbf1c1ff8fa75cd0ef5a267423c382f7b073b"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\rubberduck\\unpacked\\bubble_01.ogg",
+      "bytes": 30671,
+      "sha256": "1d03d72347019be889280efc6de5ca5ea439d0b24b235e6db87e5bf7583ecb2b"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\rubberduck\\unpacked\\bubble_02.ogg",
+      "bytes": 16017,
+      "sha256": "7992a1a4637ea727b177b3edbc086ec280167d67a8fad010bb8fb58893b2e2f2"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\rubberduck\\unpacked\\bubble_03.ogg",
+      "bytes": 34871,
+      "sha256": "6189106305ab917f1a260b66a74380ed7d6e5be0fb4f5eba3ac93aeb89d9b7ca"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\rubberduck\\unpacked\\loop_bubbles_02.ogg",
+      "bytes": 316960,
+      "sha256": "e1b572a7a0ed264313b1ed3e66c3ee9839bcc04fd0bea913ff68158208623166"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\rubberduck\\unpacked\\loop_bubbles_1.ogg",
+      "bytes": 187538,
+      "sha256": "5ae25a9734a05f60e57a1b1db2fa9afaddf972c1a2927c1e743e720fcdaaccfe"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\rubberduck\\unpacked\\loop_rain.ogg",
+      "bytes": 290435,
+      "sha256": "4e836ff06b7d88b97c17ec08f43c3678201bee1ec414bcb456252f784a7be4a4"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\rubberduck\\unpacked\\loop_water_01.ogg",
+      "bytes": 176039,
+      "sha256": "11ebdc63e0178f4de48167570e51a60a9ce968451ce60ff49a3c1faceabf1e0b"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\rubberduck\\unpacked\\loop_water_02.ogg",
+      "bytes": 269372,
+      "sha256": "2a39d9c6d3069e94f15b092f15bcfac7de54ca1bdc7c0b9a02b151bda6f3a29d"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\rubberduck\\unpacked\\loop_water_03.ogg",
+      "bytes": 172397,
+      "sha256": "39b165ed0b2eda87e8db6176d8c3f4c7eb791e009d83481a2b4d7483c725d818"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\rubberduck\\unpacked\\slime_08.ogg",
+      "bytes": 29924,
+      "sha256": "d658b872438737d4bfd0b3b7c1b325f94a4467796266e02ff6f79cf8f3001666"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\SelectedSlime\\C6-unpitched-audition-source.wav",
+      "bytes": 101664,
+      "sha256": "f6dcc046d51ffb3aa2292476f4aeff3d997d546917422fddd3558dfefc478429"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\SelectedSlime\\C6L-previous-production.wav",
+      "bytes": 120892,
+      "sha256": "ae61a04407c159374e9406919885bff6b83be1fbaf1d90eade71ca364a6553e6"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\pop-candidates.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\pop-decode-verification.txt",
+      "bytes": 167,
+      "sha256": "dc7b7d5155091c0cf14792a47f74d7de61099e0d66700c934a2f63510fea178e"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\pop-lowered-candidates.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\pop-validation.txt",
+      "bytes": 983,
+      "sha256": "428d01504a4fc633d49dc1511972fd8086f606234a29952097addb17723c2f11"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\prepare-candidates.cjs",
+      "bytes": 6265,
+      "sha256": "c7229f3da8fc1afeb70ea1f43142af86069366b7c310995d0339d4d176d7a9e1"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\README.md",
+      "bytes": 1551,
+      "sha256": "60987a969b51b5b4238af9b42bde7a12b73b3131bb47dc47603d5e0fef476d77"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\selected-burst-deeper.json",
+      "bytes": 1512,
+      "sha256": "d22438c8b9165814c8d1cf462bb610607b5c05d7122232c53a9b58da89640a5b"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\selected-burst-source.json",
+      "bytes": 982,
+      "sha256": "c8abc138e4da834cd7a097a38fb2e6d6939aee138cde8c38b3dc0676c21008b3"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\selected-burst.json",
+      "bytes": 1483,
+      "sha256": "077a45d156d0060d6167a139f9fcb2db8aeeb0955af81035f877d7737eb1853f"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\selected-validation.txt",
+      "bytes": 540,
+      "sha256": "73e1f3af7b396e8ad288cf044af3829ce3d60f194d4d81eb8778651193327148"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\sources\\40-cc0-water-splash-slime-sfx.html",
+      "bytes": 29803,
+      "sha256": "416bf31a726cd040e0a417c28e5b904bd28a8f487fcbbc2a8a983f5a730f6297"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\sources\\bubble-sound-effects.html",
+      "bytes": 23098,
+      "sha256": "a1ee3f34abb209e2e5634525527e25508200c7b3e03de746ab8abe11129229cb"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\sources\\bubbles-pop.html",
+      "bytes": 34604,
+      "sha256": "67c0b101765e0703004b6bd32f83ca542f2b37cb815ccda6795663ce416b6ec8"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\sources\\bubbling-acid.html",
+      "bytes": 20634,
+      "sha256": "8c8feeeaa207706388f6db2790b340bb14800f7a6e8a87e4c520c9ce0841e162"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\sources\\downloads.json",
+      "bytes": 1212,
+      "sha256": "242ad11724608e261d974c64b289a635dfd6a837a495675c93b82ccaf222820b"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\sources\\pop-effect-sounds.html",
+      "bytes": 23365,
+      "sha256": "048c5b96cab2412b5cdb8fc0fd204b82d367e15a4985522961d368385e439a19"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\sources\\pop-round-downloads.json",
+      "bytes": 837,
+      "sha256": "9019495a0601823edf5c3ccf956b7773676ffbae66143e596721788eb5e2950e"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\sources\\pop-sounds-0.html",
+      "bytes": 28917,
+      "sha256": "074e984f7dd92846b84d411a4328563029b940abc46b97f8e046ec597295beef"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\sources\\skippy-fish-water-sound-collection.html",
+      "bytes": 35472,
+      "sha256": "bd6bfaebbceeb2ae4eff8819b964cbc74b217bead0ea67b8f5cc25143107c93f"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\sources\\water-splash-and-sand-footsteps.html",
+      "bytes": 22329,
+      "sha256": "0fa196856f1fae8c64c346ba8957e3a5040416dca1d1eeaa70f8272a9792695a"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\sources\\wet-bottle-pop-freesound.html",
+      "bytes": 36256,
+      "sha256": "7890049b142db247a8dd019d5448e24af08912f70fc064fe7511b6aa185978c3"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\validate-lowered.cjs",
+      "bytes": 1696,
+      "sha256": "f107cc9fb77e40a2631f2350574df4fac8f8b9c512ebd1a163e503116266eb49"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\validate-pops.cjs",
+      "bytes": 1328,
+      "sha256": "182d1d10d42e999229820f99c6d2da2daf373c2c70dde3a7619b5fdaffd94354"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\validate-selected.cjs",
+      "bytes": 2445,
+      "sha256": "bdcdf06c89a1acf3eda4087223b09ddbf58426add318bdf3ddc6f7f82cbd0281"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\validate.cjs",
+      "bytes": 1275,
+      "sha256": "793c1d3778d2aae606bc5bd824624f7217ea2120884ccb565f6e19543e5ba678"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\validation.txt",
+      "bytes": 354,
+      "sha256": "d9d97bee4af1c3a3c12e0d6ec79ade515ba54d5daa8e792f280fc4e9b62fc51b"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\audio\\A1-spaceEngineLow_000.ogg",
+      "bytes": 99760,
+      "sha256": "d7deee8d7217ce63aab802ad7365a59cacfd243392dc1bd03b0a9d454aa494df"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\audio\\A1-spaceEngineLow_000.wav",
+      "bytes": 441044,
+      "sha256": "6b779008389d630c431371ac12296591ff26719132830c7373c9fd2f086e5e43"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\audio\\A2-engineCircular_000.ogg",
+      "bytes": 177470,
+      "sha256": "8ab85f9fa85e9e692287f98acb36b9ac3ba15313b007c039055e286b736f4e3a"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\audio\\A2-engineCircular_000.wav",
+      "bytes": 441044,
+      "sha256": "685477406c79ae72101003cfbb85e5c9e9eb932bc1ffc8705a85ef44a15787c2"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\audio\\B1-forceField_000.ogg",
+      "bytes": 25672,
+      "sha256": "c2916f2a062c8ddd1aca2826d134fe90847037db31342726ffb0f9097afe339c"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\audio\\B1-forceField_000.wav",
+      "bytes": 84188,
+      "sha256": "0c59a5d13df3554304f5698719f70233e64810f9f19d009f397229e541e7dd4d"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\audio\\B2-powerUp4.ogg",
+      "bytes": 6288,
+      "sha256": "df6992456056af760815460b66d2ca1c3a07c200cca26325db5820b90104d177"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\audio\\B2-powerUp4.wav",
+      "bytes": 48428,
+      "sha256": "0e35fed6da4da4710f23f71a3bff8bc1d0de981956667d04ff953dc08148c6f4"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\audio\\C1-lowFrequency_explosion_001.ogg",
+      "bytes": 9408,
+      "sha256": "cdda50600a4928f2f1b8371224d53c171ac799c1cf2c30b11999508985250b3b"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\audio\\C1-lowFrequency_explosion_001.wav",
+      "bytes": 176452,
+      "sha256": "678e43d2077b17b959133a51cea5e8dace54057c02d448bcb9bf4280c291dad0"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\audio\\C2-explosionCrunch_000.ogg",
+      "bytes": 28274,
+      "sha256": "4b597d658d0ae101f0a030fbeea5fc3a4292ab85f017470a8254a8e7959cbd69"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\audio\\C2-explosionCrunch_000.wav",
+      "bytes": 68616,
+      "sha256": "4ecada9f83e428e883cde94a56615c34e7073c9e8153ce21c3df992f244cadc6"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\build-preview.cjs",
+      "bytes": 7460,
+      "sha256": "e89d90624583900ba24b272379527039f14c52f196e8b69cbe93b2c5d5b25c94"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\candidates.json",
+      "bytes": 3872,
+      "sha256": "d66fe7908627eaa1c45e68fc2e3805aea96d817ee33dea2183076c44e45d50f1"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\index.html",
+      "bytes": 1689820,
+      "sha256": "fe7697734f73c1083bf7417556eae54c8da82802fafbb8defcf0e7b8d4162bbd"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\License_Digital_Audio.txt",
+      "bytes": 482,
+      "sha256": "654d24e000d1c3b2a1d2264151f49e273e8a26d24e26e9bffc2aeb48cea93815"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\License_Sci_fi_Sounds.txt",
+      "bytes": 571,
+      "sha256": "a9767b25c3533f69d03af136480efad08efba19a9f0d89616992b34c79fd6186"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\README.md",
+      "bytes": 1725,
+      "sha256": "f402316babc9606ec02454d39b4c01192848d7917d9f33ce621262da0c5b320b"
+    },
+    {
+      "path": "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\validation.txt",
+      "bytes": 142,
+      "sha256": "2412b2005a80e9767f840bf84dac557b6f70e16c587ddb8ae12b667d59b1fcd2"
+    }
+  ],
+  "directories": [
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\audio",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\decoded",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\BMacZero",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\Peludo",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\PopRound",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\rubberduck\\unpacked",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\rubberduck",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals\\SelectedSlime",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\originals",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview\\sources",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview\\audio",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview"
+  ]
+}

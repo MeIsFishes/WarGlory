@@ -1,0 +1,11 @@
+{
+"Version":1,
+"SpriteKey":"Crown_Settlement_WholeBuild_Farm_Mill_Northern_Cleanup",
+"SourcePath":"ArtSources/Animations/Originals/Crown/Art/Buildings/SettlementFactions/Northern/Crown_Settlement_WholeBuild_Farm_Mill_Northern_Cleanup.png",
+"SourceHash":"9d32a8525d4583fe5f091c6bfe107f983847d9ac1c724d5f04a4382e32f5ea8b",
+"Width":1254,"Height":1254,
+"Layouts":[{"Path":"Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json","Hash":"ebfb1e4951ad30c448bd337cfeea55aa382636e09568d1b3a84132629c6fb4ee"}],
+"Vegetation":"Source-aligned winter potato and cabbage leaf selection; crop snow and frost additionally protected. No golden wheat, tomato or carrot entities; roofs and architecture retained by black ground annotation.",
+"Roads":"Source-size raster from formal RoadNodes, RoadLinks and RoadPaths; cyan lines and magenta external nodes; never baked into runtime PNG.",
+"GroundAnnotation":"ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Northern/Crown_Settlement_WholeBuild_Farm_Mill_Northern_Cleanup.png"
+}

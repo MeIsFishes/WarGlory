@@ -1,0 +1,12 @@
+{
+  "mode": "image_gen builtin; complete redraw with strict style reference",
+  "prompt": "Repaint a completely new icon using the ATTACHED IMAGE ONLY AS A STRICT STYLE REFERENCE. Match its stylized cartoon game art EXACTLY: thick dark brown outlines, chunky simple shapes, broad flat painted facets, only a few clean highlights, grey cream stones, orange-brown wood, small gold accents. Make it even simpler, not more detailed. Subject: a flintlock musket emerging through a stone wall firing hole. Change the composition substantially: use a slightly smaller compact wall centered on the square, gun stock and lock recessed a little into the hole, and a LONGER THIN BARREL visibly sticking out to the upper right, reaching clearly past the outer right edge of the wall by about 20% of the square width. Whole gun fits inside the picture. At 60px the external barrel should be clearly 10-12 pixels long, not a stub. Keep the gun body partly hidden in the hole. Balanced total silhouette with wall and gun, safe padding. Strong flat icon silhouette and very simple big shapes, like the reference. IMPORTANT: NO realistic textures, no cracks, no stone grain, no photorealism, no 3D render, no glossy physically-based metal, no dense detailing, no extra scene. Single square game icon with true transparent background, no text, no border, no hands, no smoke, no flame.",
+  "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e993-3c25-7412-81c3-8110630eacd3\\exec-923c4886-9ee1-46b6-b3ca-0bc1bbdf70f0.png",
+  "rejected": {
+    "realistic": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e993-3c25-7412-81c3-8110630eacd3\\exec-3cc870b2-98ff-4e83-8e1d-64beea0d4d34.png",
+    "reason": "User rejected realistic textures; never imported."
+  },
+  "runtime": "Assets/Resources/Crown/Art/Units/Additional/WillSupport/Crown_Will_Upgrade_MUSKET.png",
+  "size": 60,
+  "background": "#0C213F"
+}

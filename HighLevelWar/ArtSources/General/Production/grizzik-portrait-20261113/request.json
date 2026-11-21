@@ -1,0 +1,15 @@
+{
+  "tool": "builtin image_gen",
+  "prompt": "Use case: stylized-concept. Asset type: one square, opaque, independently painted fantasy strategy game hero IDENTITY PORTRAIT, head and shoulders only, not a crop of a full-body sprite. Reference image 1 is IDENTITY AND COSTUME: the approved adult fictional goblin warlord Grizzik at level 1. Reference image 2 is COMPOSITION AND PORTRAIT PAINTING STYLE ONLY: the existing human hero portrait; do not copy that human, his hat, facial hair, hammer or clothing. Paint the SAME goblin from image 1 in a newly composed close head-and-shoulders bust, three-quarter view facing RIGHT, proud haughty but composed expression, reddish-brown irises, thick dark brows, broad long pointed ears with warm peach inner ears, hooked nose, angular olive yellow-green face, short pointed lower tusks, bald head. Keep his crude slightly crooked GRAY IRON CROWN, uneven jagged points and simple flat unornamented band, no gold, jewels or helmet. Muted brick-red neck scarf and simple worn warm brown leather jerkin with rough sleeveless armholes and small tan bone toggle fastenings at upper chest, as in the approved level 1 design. No plate armor, no fur, no new accessories. Face large and readable, head, BOTH ears and ALL crown tips entirely inside frame with about 6 percent breathing room; shoulders and upper chest fill the lower section and may naturally exit the bottom. No hands or forearms visible, no weapon. Match existing hero portraits' hand-painted fantasy illustration finish: clear confident contours, broad softly blended painted shadow planes, moderate texture, warm skin light, quiet detailed eyes, fabric folds, leather and dull iron distinguished, no photorealism and no glossy 3D. Background fills the entire square with a softly defocused rough timber camp edge and pale muted sky, unobtrusive, no extra figures, buildings are background shapes only, no symbols. Portrait character remains the strong focus and can be recognized at 88x88. No frame, border, vignette band, lettering, numbers, badge, watermark or UI overlay. One image only.",
+  "transparent_background": false,
+  "reference_roles": [
+    {
+      "path": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Grizzik_L1/Grizzik_L1_Idle_A.png",
+      "role": "approved identity and costume"
+    },
+    {
+      "path": "Assets/Resources/Crown/Art/Heroes/Will/Crown_Will_Portrait.png",
+      "role": "portrait composition and painting style only"
+    }
+  ]
+}

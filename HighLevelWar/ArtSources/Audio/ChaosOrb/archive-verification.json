@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "key": "Crown_ChaosOrb_ExistLoop",
+      "selection": "A2L",
+      "gain": 0.8,
+      "maximumRoundingError": 0.4000000000005457,
+      "peak": 0.24713134765625,
+      "hashesMatch": true
+    },
+    {
+      "key": "Crown_ChaosOrb_Inject",
+      "selection": "B1L",
+      "gain": 1.5,
+      "maximumRoundingError": 0.5,
+      "peak": 0.953704833984375,
+      "hashesMatch": true
+    },
+    {
+      "key": "Crown_ChaosOrb_Burst",
+      "selection": "C6LLL",
+      "gain": 1.5,
+      "maximumRoundingError": 0.5,
+      "peak": 0.44000244140625,
+      "hashesMatch": true
+    }
+  ],
+  "necessaryOriginalsVerified": true,
+  "licenseVerified": true,
+  "unityEvidencePresent": true
+}

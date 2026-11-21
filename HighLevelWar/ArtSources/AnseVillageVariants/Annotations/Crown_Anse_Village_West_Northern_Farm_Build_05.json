@@ -1,0 +1,25 @@
+{
+  "ResourceKey": "Crown_Anse_Village_West_Northern_Farm_Build_05",
+  "SourcePath": "ArtSources/Animations/Originals/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Northern_Farm_Build_05.png",
+  "SourceHash": "d6e7ba66e0e816f501db9fefdd867f1b59a353a1c3fd20fd47e07f6c3890d7c8",
+  "Width": 512,
+  "Height": 512,
+  "Uv": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "Direction": "West",
+  "Faction": "Northern",
+  "VegetationMask": "Crown_Anse_Village_West_Northern_Farm_Build_05.vegetation.png",
+  "RoadMask": "Crown_Anse_Village_West_Northern_Farm_Build_05.roads.png",
+  "Overlay": "Crown_Anse_Village_West_Northern_Farm_Build_05.overlay.png",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Anse/VillageVariants/Crown_Anse_Village_West_Northern_Farm_Build_05.png",
+  "GroundAnnotationHash": "9dffcf9f08cc2e1535b3d0eaaff4b4734f8890175b4bd55bff3a4ed5b2128f7a",
+  "Layout": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_anse_village_west.json",
+  "LayoutHash": "c65d6069d30a9f6dd97935cb2c3fec94b6c0362633c9b1b85712a629a1c67bf3",
+  "MirroredEastLayout": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_anse_village_east.json",
+  "PaletteReference": "Northern terrain and Forest Ridges Northern crops",
+  "Review": "道路标注沿同归一化画幅的正式布局。绿色标识可见叶片，根茎、霜和土壤保留在原图。"
+}

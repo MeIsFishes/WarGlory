@@ -1,0 +1,1 @@
+Removed original attack2; source hash=809e623fb07b1ff9297c88b5eab200fbbe61da067eccce26e11bc2c4e951643f; original GUID=fd98b7ea9c4848b4fa7773f25bd72542; palette used only as generation reference; character image retired.

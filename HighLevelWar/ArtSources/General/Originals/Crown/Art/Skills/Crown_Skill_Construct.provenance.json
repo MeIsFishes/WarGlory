@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen built-in",
+  "prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_Construct. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+  "source": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_Construct.png",
+  "runtime": "Assets/Resources/Crown/Art/Skills/Crown_Skill_Construct.png",
+  "activation": "Passive",
+  "measuredUiPixels": 76,
+  "generationIndex": "ArtSources/General/Production/skill-icon-colors-20261115/accepted-index.json",
+  "previousSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Construct-source.png"
+}

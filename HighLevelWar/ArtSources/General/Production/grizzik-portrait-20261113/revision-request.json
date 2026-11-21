@@ -1,0 +1,6 @@
+{
+  "tool": "builtin image_gen",
+  "prompt": "Edit the provided existing Grizzik goblin hero portrait. Preserve the same face identity, reddish brown eyes, tusks, ear anatomy, olive green skin, brick-red scarf, ragged sleeveless brown leather jerkin and two visible bone toggles, proud right-facing three-quarter pose, painterly hero portrait style and background. Make only these two corrections: 1) Give ALL crown points a clearly visible safe margin from the top edge, about 5 to 6 percent of the square height. Pull the portrait composition back slightly (roughly 8 percent smaller character) to add that pale-sky margin, preserve the complete near ear and background, keep shoulders and upper chest naturally exiting bottom of frame. The crown must not nearly touch the image boundary. 2) Make the crown unmistakably dull cool GRAY IRON as in the approved game character, with simple steel gray polygonal light and shadow; do not make it warm brown, wood, gold, jeweled or highly polished. Keep its same uneven jagged points and crooked tilt. Everything else stays the same. Single opaque square game hero head-and-shoulders portrait, no hands, weapons, frame, text or UI.",
+  "target": "portrait-candidate-01.png",
+  "reason": "crown nearly touches top edge and iron reads too warm brown"
+}

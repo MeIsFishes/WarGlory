@@ -1,0 +1,630 @@
+[
+  {
+    "Key": "Crown_Elliott_Upgrade_BATTLE_EXAMPLE",
+    "Types": "Passive",
+    "Ids": "elliott-battle-example",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Heroes\\Elliott\\Icons\\Crown_Elliott_Upgrade_BATTLE_EXAMPLE.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0D2440:11",
+      "0C233F:10",
+      "0C2440:6",
+      "0C2340:4"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Heroes\\Elliott\\Icons\\Crown_Elliott_Upgrade_BATTLE_EXAMPLE.png"
+  },
+  {
+    "Key": "Crown_Goblin_ChainLightning",
+    "Types": "Active",
+    "Ids": "goblin-chain-lightning",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Goblin_ChainLightning.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "012364:8",
+      "012264:8",
+      "012365:8",
+      "002264:5"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\Animations\\Originals\\Crown\\Art\\Skills\\Crown_Goblin_ChainLightning.png"
+  },
+  {
+    "Key": "Crown_Goblin_HealingWave",
+    "Types": "Active",
+    "Ids": "goblin-healing-wave",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Goblin_HealingWave.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "002467:8",
+      "002366:4",
+      "002568:2",
+      "002466:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\Animations\\Originals\\Crown\\Art\\Skills\\Crown_Goblin_HealingWave.png"
+  },
+  {
+    "Key": "Crown_Karl_ACTION_SURGE",
+    "Types": "Active",
+    "Ids": "karl-action-surge",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_ACTION_SURGE.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "002656:3",
+      "012352:2",
+      "002352:2",
+      "002555:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_ACTION_SURGE.png"
+  },
+  {
+    "Key": "Crown_Karl_ARMORED",
+    "Types": "Passive",
+    "Ids": "karl-armored",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_ARMORED.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "01275C:3",
+      "00255A:3",
+      "00265A:3",
+      "002456:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_ARMORED.png"
+  },
+  {
+    "Key": "Crown_Karl_DEVASTATE",
+    "Types": "Passive",
+    "Ids": "karl-devastate",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_DEVASTATE.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "002558:2",
+      "002659:2",
+      "00275B:2",
+      "002557:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_DEVASTATE.png"
+  },
+  {
+    "Key": "Crown_Karl_INDOMITABLE",
+    "Types": "Passive",
+    "Ids": "karl-indomitable",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_INDOMITABLE.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "00285C:3",
+      "00275C:2",
+      "002A60:2",
+      "01295E:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_INDOMITABLE.png"
+  },
+  {
+    "Key": "Crown_Karl_KEEP_AWAY",
+    "Types": "Passive",
+    "Ids": "karl-keep-away",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_KEEP_AWAY.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "002A5F:4",
+      "00295F:3",
+      "00295E:2",
+      "00275C:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_KEEP_AWAY.png"
+  },
+  {
+    "Key": "Crown_Karl_SECOND_WIND",
+    "Types": "Active",
+    "Ids": "karl-second-wind",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_SECOND_WIND.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "002456:2",
+      "012453:2",
+      "002656:2",
+      "01275B:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_SECOND_WIND.png"
+  },
+  {
+    "Key": "Crown_Karl_WINDMILL",
+    "Types": "Active",
+    "Ids": "karl-windmill",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_WINDMILL.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "00265A:4",
+      "00275C:2",
+      "012659:2",
+      "002A62:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_WINDMILL.png"
+  },
+  {
+    "Key": "Crown_Skill_AllyUpkeep",
+    "Types": "Passive",
+    "Ids": "ally-upkeep",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_AllyUpkeep.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0B0702:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_AllyUpkeep.png"
+  },
+  {
+    "Key": "Crown_Skill_Backstab",
+    "Types": "Passive",
+    "Ids": "republic-backstab",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Backstab.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "00124F:5",
+      "001250:4",
+      "001150:3",
+      "00114D:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Backstab.png"
+  },
+  {
+    "Key": "Crown_Skill_Catapult",
+    "Types": "Active",
+    "Ids": "catapult;robinhood-volley",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Catapult.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0C213F:36"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Catapult.png"
+  },
+  {
+    "Key": "Crown_Skill_ChaosOrb",
+    "Types": "Active",
+    "Ids": "goblin-chaos-orb",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_ChaosOrb.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0A254B:14",
+      "0A254C:9",
+      "0A264C:3",
+      "0A244B:3"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_ChaosOrb.png"
+  },
+  {
+    "Key": "Crown_Skill_Construct",
+    "Types": "Passive",
+    "Ids": "construct",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Construct.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "071D43:15",
+      "061D43:14",
+      "061D42:5",
+      "071D44:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Construct.png"
+  },
+  {
+    "Key": "Crown_Skill_DoubleStrike",
+    "Types": "Passive",
+    "Ids": "double-strike",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_DoubleStrike.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "01104E:8",
+      "000F4E:6",
+      "000F4F:3",
+      "00104E:3"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_DoubleStrike.png"
+  },
+  {
+    "Key": "Crown_Skill_Explosion",
+    "Types": "Passive",
+    "Ids": "mammoth-splash",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Explosion.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "01175C:14",
+      "01185D:10",
+      "01175D:5",
+      "01185E:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Explosion.png"
+  },
+  {
+    "Key": "Crown_Skill_FineProtection",
+    "Types": "Passive",
+    "Ids": "fine-protection",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_FineProtection.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0B1D3D:23",
+      "0B1D3C:5",
+      "0B1C3C:3",
+      "0C1D3D:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_FineProtection.png"
+  },
+  {
+    "Key": "Crown_Skill_Goblin_PoorDefense",
+    "Types": "Passive",
+    "Ids": "goblin-poor-defense",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Goblin_PoorDefense.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "072043:21",
+      "072044:6",
+      "071F42:3",
+      "071F43:3"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\Animations\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Goblin_PoorDefense.png"
+  },
+  {
+    "Key": "Crown_Skill_Goblin_Wrestler",
+    "Types": "Passive",
+    "Ids": "goblin-wrestler",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Goblin_Wrestler.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "082044:15",
+      "082145:7",
+      "082043:6",
+      "202B3D:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\Animations\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Goblin_Wrestler.png"
+  },
+  {
+    "Key": "Crown_Skill_GoblinAmbush",
+    "Types": "Passive",
+    "Ids": "goblin-bat-ambush",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_GoblinAmbush.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "011534:2",
+      "011639:2",
+      "011536:2",
+      "00173C:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_GoblinAmbush.png"
+  },
+  {
+    "Key": "Crown_Skill_GoblinMortar",
+    "Types": "Active",
+    "Ids": "goblin-mortar",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_GoblinMortar.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "061D44:14",
+      "061D45:8",
+      "061D43:5",
+      "061E44:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_GoblinMortar.png"
+  },
+  {
+    "Key": "Crown_Skill_NorthernFanaticism",
+    "Types": "Active",
+    "Ids": "northern-fanaticism",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_NorthernFanaticism.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "A96A49:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_NorthernFanaticism.png"
+  },
+  {
+    "Key": "Crown_Skill_NorthernFrostBreath",
+    "Types": "Active",
+    "Ids": "northern-frost-breath",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_NorthernFrostBreath.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0A2147:6",
+      "092148:5",
+      "092047:5",
+      "092147:5"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_NorthernFrostBreath.png"
+  },
+  {
+    "Key": "Crown_Skill_NorthernHornToss",
+    "Types": "Active",
+    "Ids": "northern-horn-toss",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_NorthernHornToss.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0A2148:7",
+      "0A2248:5",
+      "092148:4",
+      "092147:4"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_NorthernHornToss.png"
+  },
+  {
+    "Key": "Crown_Skill_NorthernPrayer",
+    "Types": "Active",
+    "Ids": "northern-prayer",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_NorthernPrayer.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "001249:11",
+      "01134A:5",
+      "00124A:3",
+      "00134A:3"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_NorthernPrayer.png"
+  },
+  {
+    "Key": "Crown_Skill_Reload",
+    "Types": "Active",
+    "Ids": "reload",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Reload.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0D213E:14",
+      "0D223F:10",
+      "0D223E:6",
+      "0D213D:5"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Reload.png"
+  },
+  {
+    "Key": "Crown_Skill_Tenacity",
+    "Types": "Passive",
+    "Ids": "tenacity",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Tenacity.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0B1C38:15",
+      "0A1B38:8",
+      "0A1B37:4",
+      "0B1B38:3"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Tenacity.png"
+  },
+  {
+    "Key": "Crown_Tech_empire_aerial_combat",
+    "Types": "Passive",
+    "Ids": "technology-empire-aerial-combat",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_empire_aerial_combat.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "372011:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_empire_aerial_combat.png"
+  },
+  {
+    "Key": "Crown_Tech_empire_barbs",
+    "Types": "Passive",
+    "Ids": "technology-empire-barbs",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_empire_barbs.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "0F2342:44",
+      "0E2247:10",
+      "0E2348:4",
+      "0E2347:4"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_empire_barbs.png"
+  },
+  {
+    "Key": "Crown_Tech_empire_charge",
+    "Types": "Active",
+    "Ids": "empire-charge",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_empire_charge.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "000F49:28",
+      "000F48:25",
+      "000F47:3",
+      "001049:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_empire_charge.png"
+  },
+  {
+    "Key": "Crown_Tech_empire_dive",
+    "Types": "Passive",
+    "Ids": "technology-empire-dive",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_empire_dive.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "062146:37",
+      "062145:16",
+      "062247:2",
+      "052045:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_empire_dive.png"
+  },
+  {
+    "Key": "Crown_Tech_empire_sniping",
+    "Types": "Active/Passive",
+    "Ids": "technology-empire-sniping;robinhood-aim;robinhood-snipe",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_empire_sniping.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "082144:23",
+      "072043:7",
+      "082145:4",
+      "072144:4"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_empire_sniping.png"
+  },
+  {
+    "Key": "Crown_Tech_republic_anti_magic_training",
+    "Types": "Passive",
+    "Ids": "technology-republic-anti-magic-training",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_republic_anti_magic_training.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "062045:6",
+      "062044:2",
+      "062147:2",
+      "061F44:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_republic_anti_magic_training.png"
+  },
+  {
+    "Key": "Crown_Tech_republic_armor_shred",
+    "Types": "Passive",
+    "Ids": "technology-republic-armor-shred",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_republic_armor_shred.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "0B1E37:44",
+      "0A1D3A:6",
+      "0A1E3B:6",
+      "0B1E3B:4"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_republic_armor_shred.png"
+  },
+  {
+    "Key": "Crown_Tech_republic_close_shot",
+    "Types": "Passive",
+    "Ids": "technology-republic-close-shot",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_republic_close_shot.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "0C223E:22",
+      "0B213D:11",
+      "0B2142:9",
+      "0C223F:5"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_republic_close_shot.png"
+  },
+  {
+    "Key": "Crown_Tech_republic_trampling",
+    "Types": "Passive",
+    "Ids": "technology-republic-trampling",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_republic_trampling.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "0A1F3B:23",
+      "081D3E:7",
+      "081D3D:7",
+      "0A203C:6"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_republic_trampling.png"
+  },
+  {
+    "Key": "Crown_Will_Build",
+    "Types": "Active",
+    "Ids": "will-build",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Units\\Additional\\WillSupport\\Crown_Will_Build.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "012E73:6",
+      "002E74:3",
+      "002D72:2",
+      "012F74:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Units\\Additional\\WillSupport\\Crown_Will_Build.png"
+  },
+  {
+    "Key": "Crown_Will_Upgrade_CARAVAN",
+    "Types": "Passive",
+    "Ids": "will-caravan",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Units\\Additional\\WillSupport\\Crown_Will_Upgrade_CARAVAN.png",
+    "Width": 84,
+    "Height": 84,
+    "BorderColors": [
+      "031024:22",
+      "031023:5",
+      "01265B:2",
+      "01265D:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Units\\Additional\\WillSupport\\Crown_Will_Upgrade_CARAVAN.png"
+  },
+  {
+    "Key": "Crown_Will_Upgrade_HAMMER",
+    "Types": "Active",
+    "Ids": "will-hammer",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Units\\Additional\\WillSupport\\Crown_Will_Upgrade_HAMMER.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "031023:21",
+      "031024:9",
+      "021023:5",
+      "021025:4"
+    ],
+    "Uv": "0.10497238;0.04419890;0.87845304;0.85359116",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Units\\Additional\\WillSupport\\Crown_Will_Upgrade_HAMMER.png"
+  }
+]

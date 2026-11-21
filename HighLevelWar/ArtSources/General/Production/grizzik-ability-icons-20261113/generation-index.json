@@ -1,0 +1,233 @@
+{
+  "tool": "builtin image_gen only",
+  "requestCount": 11,
+  "successfulOutputCount": 10,
+  "refusals": 1,
+  "adopted": 8,
+  "qualityDiscarded": 2,
+  "cliApiFallbackUsed": false,
+  "initialRequests": "prompts.json",
+  "revisionRequests": [
+    "archer-revision-request.json",
+    "archer-revision02-request.json"
+  ],
+  "refusalRecord": "archer-revision02-refusal-01.json",
+  "retry": "The exact same archer revision02 request and reference were retried unchanged once and succeeded",
+  "outputs": [
+    {
+      "name": "Summon",
+      "key": "Crown_Grizzik_Summon",
+      "source": "ArtSources/General/Originals/Crown/Art/Skills/Grizzik/Crown_Grizzik_Summon.png",
+      "runtime": "Assets/Resources/Crown/Art/Skills/Grizzik/Crown_Grizzik_Summon.png",
+      "candidate": "ArtSources/General/Production/grizzik-ability-icons-20261113/Summon-candidate-01.png",
+      "originalOutput": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-2de95ee8-ee07-4dea-8c51-4e22442f7dd4.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePixelFormat": "Format24bppRgb",
+      "cornerRGB": [
+        8,
+        36,
+        67
+      ],
+      "sourceHash": "0868005A7A1F257D3FBF0C770E899F81AE809691261F69A413DA497A1AC25C27",
+      "runtimeHash": "2A2DC08213E12AF94C671E5407A3BDA82B7D5E599E911627F001906EC8150A44",
+      "sourceBytes": 1684566,
+      "runtimeBytes": 10194,
+      "measuredUI": 76,
+      "runtimeWidth": 76,
+      "runtimeHeight": 76,
+      "guid": "8bdd2c23e9dbe4946bc8a340dd84b5b1",
+      "ok": true
+    },
+    {
+      "name": "Warrior",
+      "key": "Crown_Grizzik_Upgrade_Warrior",
+      "source": "ArtSources/General/Originals/Crown/Art/Heroes/Grizzik/Icons/Crown_Grizzik_Upgrade_Warrior.png",
+      "runtime": "Assets/Resources/Crown/Art/Heroes/Grizzik/Icons/Crown_Grizzik_Upgrade_Warrior.png",
+      "candidate": "ArtSources/General/Production/grizzik-ability-icons-20261113/Warrior-candidate-01.png",
+      "originalOutput": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-b2e37592-5bf3-43bc-bb01-8ba425e46547.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePixelFormat": "Format24bppRgb",
+      "cornerRGB": [
+        10,
+        35,
+        68
+      ],
+      "sourceHash": "3E9DE1C13E40891FADB22A4D914E574A1B46BF02CB7B39DBD27256FD66B592F9",
+      "runtimeHash": "10B7FF681330E95E5ACE3F9D7D7289B8E4A4D8DB12B7695CABAFD3379BD4F78E",
+      "sourceBytes": 1751430,
+      "runtimeBytes": 7827,
+      "measuredUI": 70,
+      "runtimeWidth": 68,
+      "runtimeHeight": 68,
+      "guid": "5227c609ada3d324d8a252a40de0a02c",
+      "ok": true
+    },
+    {
+      "name": "Spearman",
+      "key": "Crown_Grizzik_Upgrade_Spearman",
+      "source": "ArtSources/General/Originals/Crown/Art/Heroes/Grizzik/Icons/Crown_Grizzik_Upgrade_Spearman.png",
+      "runtime": "Assets/Resources/Crown/Art/Heroes/Grizzik/Icons/Crown_Grizzik_Upgrade_Spearman.png",
+      "candidate": "ArtSources/General/Production/grizzik-ability-icons-20261113/Spearman-candidate-01.png",
+      "originalOutput": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-124e6a8c-7117-48a1-96e1-3a9b161e7d8d.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePixelFormat": "Format24bppRgb",
+      "cornerRGB": [
+        8,
+        36,
+        70
+      ],
+      "sourceHash": "47949C57F5661295534365C3108B9E7D1172DC46AD39F1142AB9166C81B0E944",
+      "runtimeHash": "49B5EFD4693BE5AD3675FF5C35067A54635EBB2897E762CE7E75CC9B1CB7E6D5",
+      "sourceBytes": 1491076,
+      "runtimeBytes": 6214,
+      "measuredUI": 70,
+      "runtimeWidth": 68,
+      "runtimeHeight": 68,
+      "guid": "7eed296c3c0775d408c2670477254cc5",
+      "ok": true
+    },
+    {
+      "name": "Archer",
+      "key": "Crown_Grizzik_Upgrade_Archer",
+      "source": "ArtSources/General/Originals/Crown/Art/Heroes/Grizzik/Icons/Crown_Grizzik_Upgrade_Archer.png",
+      "runtime": "Assets/Resources/Crown/Art/Heroes/Grizzik/Icons/Crown_Grizzik_Upgrade_Archer.png",
+      "candidate": "ArtSources/General/Production/grizzik-ability-icons-20261113/Archer-candidate-03.png",
+      "originalOutput": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-fbe39e49-d361-45af-9b12-a5fafbb98c32.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePixelFormat": "Format24bppRgb",
+      "cornerRGB": [
+        6,
+        35,
+        75
+      ],
+      "sourceHash": "65235BE1F2F5D536F2FE9979E635EAF094BC9FDC3A1AD7178E2CE497BF03A8A5",
+      "runtimeHash": "AEA2A80698F5340FB31980A21B47712713396F9322675F4C9A82D3570374B279",
+      "sourceBytes": 1682519,
+      "runtimeBytes": 8056,
+      "measuredUI": 70,
+      "runtimeWidth": 68,
+      "runtimeHeight": 68,
+      "guid": "3821c20a3da5a8f4799993f29fcc83f9",
+      "ok": true
+    },
+    {
+      "name": "Bomber",
+      "key": "Crown_Grizzik_Upgrade_Bomber",
+      "source": "ArtSources/General/Originals/Crown/Art/Heroes/Grizzik/Icons/Crown_Grizzik_Upgrade_Bomber.png",
+      "runtime": "Assets/Resources/Crown/Art/Heroes/Grizzik/Icons/Crown_Grizzik_Upgrade_Bomber.png",
+      "candidate": "ArtSources/General/Production/grizzik-ability-icons-20261113/Bomber-candidate-01.png",
+      "originalOutput": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-b9e52abe-ea21-4cee-b515-f3089db25e29.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePixelFormat": "Format24bppRgb",
+      "cornerRGB": [
+        10,
+        37,
+        70
+      ],
+      "sourceHash": "8E01761E697C261E0C33B8D5EEA54977CC77D4C0CBB60922AB4CAE8443DC4BB1",
+      "runtimeHash": "23C466FCA3CED80623507889BE8FAA268A23D8129295C6A1AC59F33860A0E31C",
+      "sourceBytes": 1731932,
+      "runtimeBytes": 7042,
+      "measuredUI": 70,
+      "runtimeWidth": 68,
+      "runtimeHeight": 68,
+      "guid": "c96d4c3a3c0346141869dd26b033135c",
+      "ok": true
+    },
+    {
+      "name": "Boar",
+      "key": "Crown_Grizzik_Upgrade_Boar",
+      "source": "ArtSources/General/Originals/Crown/Art/Heroes/Grizzik/Icons/Crown_Grizzik_Upgrade_Boar.png",
+      "runtime": "Assets/Resources/Crown/Art/Heroes/Grizzik/Icons/Crown_Grizzik_Upgrade_Boar.png",
+      "candidate": "ArtSources/General/Production/grizzik-ability-icons-20261113/Boar-candidate-01.png",
+      "originalOutput": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-605c25af-a628-47e1-973f-d4ebf086788e.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePixelFormat": "Format24bppRgb",
+      "cornerRGB": [
+        10,
+        38,
+        68
+      ],
+      "sourceHash": "A4EB93E267A303BB37D4121551ADABAFF42E69E012FA7BD9ADD6F658DEF04BB4",
+      "runtimeHash": "174FEF01130C15DB8A509D28010A9851BD597829A24439D720BD47711842148E",
+      "sourceBytes": 1843065,
+      "runtimeBytes": 8569,
+      "measuredUI": 70,
+      "runtimeWidth": 68,
+      "runtimeHeight": 68,
+      "guid": "69d7634d0aa43674eb0c6ce2e6d22c43",
+      "ok": true
+    },
+    {
+      "name": "Ogre",
+      "key": "Crown_Grizzik_Upgrade_Ogre",
+      "source": "ArtSources/General/Originals/Crown/Art/Heroes/Grizzik/Icons/Crown_Grizzik_Upgrade_Ogre.png",
+      "runtime": "Assets/Resources/Crown/Art/Heroes/Grizzik/Icons/Crown_Grizzik_Upgrade_Ogre.png",
+      "candidate": "ArtSources/General/Production/grizzik-ability-icons-20261113/Ogre-candidate-01.png",
+      "originalOutput": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-b77555f6-cd5c-4044-9263-126f9ee2f31b.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePixelFormat": "Format24bppRgb",
+      "cornerRGB": [
+        6,
+        34,
+        65
+      ],
+      "sourceHash": "3F54927BB7F5BEE47DA785F7B0014E818AF503AED752285AD0BC5B4AFD3FDE98",
+      "runtimeHash": "F1E669CE00503B45E44A322D36F9FE5344460E7A45F2382373DC8EBDB4897ADF",
+      "sourceBytes": 1764346,
+      "runtimeBytes": 8474,
+      "measuredUI": 70,
+      "runtimeWidth": 68,
+      "runtimeHeight": 68,
+      "guid": "f2d7a2e861d5a334182f1caecaadc53d",
+      "ok": true
+    },
+    {
+      "name": "Skirmisher",
+      "key": "Crown_Grizzik_Skirmisher",
+      "source": "ArtSources/General/Originals/Crown/Art/Skills/Grizzik/Crown_Grizzik_Skirmisher.png",
+      "runtime": "Assets/Resources/Crown/Art/Skills/Grizzik/Crown_Grizzik_Skirmisher.png",
+      "candidate": "ArtSources/General/Production/grizzik-ability-icons-20261113/Skirmisher-candidate-01.png",
+      "originalOutput": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-e90f47bb-469d-4e24-8848-a831941d1dc9.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePixelFormat": "Format24bppRgb",
+      "cornerRGB": [
+        9,
+        35,
+        66
+      ],
+      "sourceHash": "0695CF50089F848CB030D6809D934813CFDDCAD775797FC6970391A8F9190EE0",
+      "runtimeHash": "A1267F3EE1C6CE725B3877836945831A1D7FF4ED57CB172FF0B95626D4C59213",
+      "sourceBytes": 1476646,
+      "runtimeBytes": 8426,
+      "measuredUI": 76,
+      "runtimeWidth": 76,
+      "runtimeHeight": 76,
+      "guid": "711985ee55a66ba4cac37d666606cf23",
+      "ok": true
+    }
+  ],
+  "discarded": [
+    {
+      "reason": "Bowstring has an unjustified V kink at crossing with an independent arrow",
+      "adopted": false,
+      "candidate": "Archer-candidate-01.png",
+      "output": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-1bee4258-fdf2-45b3-ae07-0a703d62ae62.png"
+    },
+    {
+      "reason": "Straight string lower end attached to bare bow limb, not tip lashing",
+      "adopted": false,
+      "candidate": "Archer-candidate-02.png",
+      "output": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-954596b2-523b-4ab5-8659-39a9fe5e8f23.png"
+    }
+  ],
+  "scope": "Prepared art only; no CSV or gameplay bindings"
+}

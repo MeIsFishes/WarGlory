@@ -1,0 +1,3 @@
+PASS Crown_ChaosOrb_ExistLoop ResourceApi.LoadAudio 251561 frames 48000 Hz 2 channels
+PASS Crown_ChaosOrb_Inject ResourceApi.LoadAudio 74207 frames 48000 Hz 1 channels
+PASS Crown_ChaosOrb_Burst ResourceApi.LoadAudio 50812 frames 48000 Hz 2 channels

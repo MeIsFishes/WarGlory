@@ -1,0 +1,1222 @@
+[
+  {
+    "Key": "Crown_Elliott_Upgrade_BATTLE_EXAMPLE",
+    "Types": "Passive",
+    "Ids": "elliott-battle-example",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Heroes\\Elliott\\Icons\\Crown_Elliott_Upgrade_BATTLE_EXAMPLE.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0D2440:11",
+      "0C233F:10",
+      "0C2440:6",
+      "0C2340:4"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Heroes\\Elliott\\Icons\\Crown_Elliott_Upgrade_BATTLE_EXAMPLE.png",
+    "Index": 0,
+    "OutputKey": "Crown_Elliott_Upgrade_BATTLE_EXAMPLE",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Heroes/Elliott/Icons/Crown_Elliott_Upgrade_BATTLE_EXAMPLE.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Heroes/Elliott/Icons/Crown_Elliott_Upgrade_BATTLE_EXAMPLE.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-10e83daf-8cc5-4eaa-ad86-944595f027b0.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Elliott_Upgrade_BATTLE_EXAMPLE. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from the existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Elliott_Upgrade_BATTLE_EXAMPLE-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Elliott_Upgrade_BATTLE_EXAMPLE.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Elliott_Upgrade_BATTLE_EXAMPLE-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Goblin_ChainLightning",
+    "Types": "Active",
+    "Ids": "goblin-chain-lightning",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Goblin_ChainLightning.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "012364:8",
+      "012264:8",
+      "012365:8",
+      "002264:5"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\Animations\\Originals\\Crown\\Art\\Skills\\Crown_Goblin_ChainLightning.png",
+    "Index": 1,
+    "OutputKey": "Crown_Goblin_ChainLightning",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Goblin_ChainLightning.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Goblin_ChainLightning.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-53674f54-7493-4fd7-80f8-3a2c4a0670f6.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Goblin_ChainLightning. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from the existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Goblin_ChainLightning-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Goblin_ChainLightning.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Goblin_ChainLightning-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Goblin_HealingWave",
+    "Types": "Active",
+    "Ids": "goblin-healing-wave",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Goblin_HealingWave.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "002467:8",
+      "002366:4",
+      "002568:2",
+      "002466:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\Animations\\Originals\\Crown\\Art\\Skills\\Crown_Goblin_HealingWave.png",
+    "Index": 2,
+    "OutputKey": "Crown_Goblin_HealingWave",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Goblin_HealingWave.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Goblin_HealingWave.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-0a0e039b-63dd-4939-a141-d401d31f1b95.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Goblin_HealingWave. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from the existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Goblin_HealingWave-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Goblin_HealingWave.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Goblin_HealingWave-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Karl_ACTION_SURGE",
+    "Types": "Active",
+    "Ids": "karl-action-surge",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_ACTION_SURGE.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "002656:3",
+      "012352:2",
+      "002352:2",
+      "002555:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_ACTION_SURGE.png",
+    "Index": 3,
+    "OutputKey": "Crown_Karl_ACTION_SURGE",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Karl/Crown_Karl_ACTION_SURGE.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Karl/Crown_Karl_ACTION_SURGE.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-1817144a-3c0a-4678-9be2-6bd8d7e71e3c.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Karl_ACTION_SURGE. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_ACTION_SURGE-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Karl_ACTION_SURGE.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_ACTION_SURGE-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Karl_ARMORED",
+    "Types": "Passive",
+    "Ids": "karl-armored",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_ARMORED.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "01275C:3",
+      "00255A:3",
+      "00265A:3",
+      "002456:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_ARMORED.png",
+    "Index": 4,
+    "OutputKey": "Crown_Karl_ARMORED",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Karl/Crown_Karl_ARMORED.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Karl/Crown_Karl_ARMORED.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-a656a92e-7eb1-4e70-91a0-d58c408a02ee.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Karl_ARMORED. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from the existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_ARMORED-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Karl_ARMORED.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_ARMORED-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Karl_DEVASTATE",
+    "Types": "Passive",
+    "Ids": "karl-devastate",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_DEVASTATE.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "002558:2",
+      "002659:2",
+      "00275B:2",
+      "002557:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_DEVASTATE.png",
+    "Index": 5,
+    "OutputKey": "Crown_Karl_DEVASTATE",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Karl/Crown_Karl_DEVASTATE.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Karl/Crown_Karl_DEVASTATE.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-be77ee72-16b7-4215-90a9-092f9a9be376.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Karl_DEVASTATE. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from the existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_DEVASTATE-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Karl_DEVASTATE.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_DEVASTATE-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Karl_INDOMITABLE",
+    "Types": "Passive",
+    "Ids": "karl-indomitable",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_INDOMITABLE.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "00285C:3",
+      "00275C:2",
+      "002A60:2",
+      "01295E:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_INDOMITABLE.png",
+    "Index": 6,
+    "OutputKey": "Crown_Karl_INDOMITABLE",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Karl/Crown_Karl_INDOMITABLE.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Karl/Crown_Karl_INDOMITABLE.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-9e55f421-3f89-4999-8923-e318d260e771.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Karl_INDOMITABLE. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_INDOMITABLE-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Karl_INDOMITABLE.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_INDOMITABLE-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Karl_KEEP_AWAY",
+    "Types": "Passive",
+    "Ids": "karl-keep-away",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_KEEP_AWAY.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "002A5F:4",
+      "00295F:3",
+      "00295E:2",
+      "00275C:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_KEEP_AWAY.png",
+    "Index": 7,
+    "OutputKey": "Crown_Karl_KEEP_AWAY",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Karl/Crown_Karl_KEEP_AWAY.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Karl/Crown_Karl_KEEP_AWAY.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-a9021506-1e5d-47cd-8d6c-3ed3e3f54ccb.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Karl_KEEP_AWAY. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_KEEP_AWAY-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Karl_KEEP_AWAY.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_KEEP_AWAY-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Karl_SECOND_WIND",
+    "Types": "Active",
+    "Ids": "karl-second-wind",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_SECOND_WIND.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "002456:2",
+      "012453:2",
+      "002656:2",
+      "01275B:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_SECOND_WIND.png",
+    "Index": 8,
+    "OutputKey": "Crown_Karl_SECOND_WIND",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Karl/Crown_Karl_SECOND_WIND.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Karl/Crown_Karl_SECOND_WIND.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-07dfd853-3c26-4a4c-966b-ace5301dfec5.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Karl_SECOND_WIND. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_SECOND_WIND-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Karl_SECOND_WIND.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_SECOND_WIND-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Karl_WINDMILL",
+    "Types": "Active",
+    "Ids": "karl-windmill",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Karl\\Crown_Karl_WINDMILL.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "00265A:4",
+      "00275C:2",
+      "012659:2",
+      "002A62:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Karl\\Crown_Karl_WINDMILL.png",
+    "Index": 9,
+    "OutputKey": "Crown_Karl_WINDMILL",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Karl/Crown_Karl_WINDMILL.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Karl/Crown_Karl_WINDMILL.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-6fac61f8-219d-4cd4-879b-009e1dad4dad.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Karl_WINDMILL. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_WINDMILL-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Karl_WINDMILL.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Karl_WINDMILL-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_AllyUpkeep",
+    "Types": "Passive",
+    "Ids": "ally-upkeep",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_AllyUpkeep.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0B0702:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_AllyUpkeep.png",
+    "Index": 10,
+    "OutputKey": "Crown_Skill_AllyUpkeep",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_AllyUpkeep.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_AllyUpkeep.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-8575e29f-a009-4772-885f-a914adb7f0f8.png",
+    "Prompt": "Use case: style-transfer. REDRAW image 1 as one square strategy-game passive icon: brown leather coin purse with simple metal clasp, ONE rolled parchment tied with blue ribbon, and TWO brass/gold coins. Preserve this identity and composition but simplify to match image 3: bold dark outlines, hand-painted broad shade blocks, no photoreal texture, tiny detail, 3D render, glossy realism or text. Subject occupies 75% canvas with margin. Full-bleed opaque flat lighter navy #0C213F RGB(12,33,63), exactly existing background of image 2. No gradient, frame, shadow rim, transparency or additional objects.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_AllyUpkeep-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_AllyUpkeep.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_AllyUpkeep-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_NorthernPrayer-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_Backstab",
+    "Types": "Passive",
+    "Ids": "republic-backstab",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Backstab.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "00124F:5",
+      "001250:4",
+      "001150:3",
+      "00114D:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Backstab.png",
+    "Index": 11,
+    "OutputKey": "Crown_Skill_Backstab",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_Backstab.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_Backstab.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-53e09b38-bb60-4b55-9904-d8340f6dba7c.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_Backstab. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Backstab-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_Backstab.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Backstab-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_Catapult",
+    "Types": "Active",
+    "Ids": "catapult;robinhood-volley",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Catapult.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0C213F:36"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Catapult.png",
+    "Index": 12,
+    "OutputKey": "Crown_Skill_Catapult",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_Catapult.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_Catapult.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-83869510-d2d5-44f0-ab44-b2be96d23298.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_Catapult. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_Catapult.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_ChaosOrb",
+    "Types": "Active",
+    "Ids": "goblin-chaos-orb",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_ChaosOrb.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0A254B:14",
+      "0A254C:9",
+      "0A264C:3",
+      "0A244B:3"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_ChaosOrb.png",
+    "Index": 13,
+    "OutputKey": "Crown_Skill_ChaosOrb",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_ChaosOrb.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_ChaosOrb.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-94feacc4-4f21-44f4-9a0e-c4025a137671.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_ChaosOrb. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_ChaosOrb-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_ChaosOrb.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_ChaosOrb-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_Construct",
+    "Types": "Passive",
+    "Ids": "construct",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Construct.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "071D43:15",
+      "061D43:14",
+      "061D42:5",
+      "071D44:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Construct.png",
+    "Index": 14,
+    "OutputKey": "Crown_Skill_Construct",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_Construct.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_Construct.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-dcd76c85-a17c-4481-9dae-bc9fa39156a0.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_Construct. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Construct-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_Construct.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Construct-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_DoubleStrike",
+    "Types": "Passive",
+    "Ids": "double-strike",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_DoubleStrike.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "01104E:8",
+      "000F4E:6",
+      "000F4F:3",
+      "00104E:3"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_DoubleStrike.png",
+    "Index": 15,
+    "OutputKey": "Crown_Skill_DoubleStrike",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_DoubleStrike.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_DoubleStrike.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-d3db782a-bf1d-4eb1-acb4-e739cf97674e.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_DoubleStrike. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_DoubleStrike-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_DoubleStrike.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_DoubleStrike-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_Explosion",
+    "Types": "Passive",
+    "Ids": "mammoth-splash",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Explosion.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "01175C:14",
+      "01185D:10",
+      "01175D:5",
+      "01185E:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Explosion.png",
+    "Index": 16,
+    "OutputKey": "Crown_Skill_Explosion",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_Explosion.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_Explosion.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-d222960f-3ebe-4e2d-b6f3-ae904ef8dba0.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_Explosion. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Explosion-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_Explosion.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Explosion-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_FineProtection",
+    "Types": "Passive",
+    "Ids": "fine-protection",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_FineProtection.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0B1D3D:23",
+      "0B1D3C:5",
+      "0B1C3C:3",
+      "0C1D3D:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_FineProtection.png",
+    "Index": 17,
+    "OutputKey": "Crown_Skill_FineProtection",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_FineProtection.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_FineProtection.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-615f4e13-be26-43f4-a9f0-b753e3e05753.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_FineProtection. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_FineProtection-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_FineProtection.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_FineProtection-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_Goblin_PoorDefense",
+    "Types": "Passive",
+    "Ids": "goblin-poor-defense",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Goblin_PoorDefense.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "072043:21",
+      "072044:6",
+      "071F42:3",
+      "071F43:3"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\Animations\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Goblin_PoorDefense.png",
+    "Index": 18,
+    "OutputKey": "Crown_Skill_Goblin_PoorDefense",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_Goblin_PoorDefense.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_Goblin_PoorDefense.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-f9e04a23-af81-4f7d-a348-953f22961aed.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_Goblin_PoorDefense. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Goblin_PoorDefense-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_Goblin_PoorDefense.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Goblin_PoorDefense-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_Goblin_Wrestler",
+    "Types": "Passive",
+    "Ids": "goblin-wrestler",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Goblin_Wrestler.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "082044:15",
+      "082145:7",
+      "082043:6",
+      "202B3D:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\Animations\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Goblin_Wrestler.png",
+    "Index": 19,
+    "OutputKey": "Crown_Skill_Goblin_Wrestler",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_Goblin_Wrestler.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_Goblin_Wrestler.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-79763366-85ee-4f81-98c5-68ff10de4b9f.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_Goblin_Wrestler. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Goblin_Wrestler-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_Goblin_Wrestler.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Goblin_Wrestler-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_GoblinAmbush",
+    "Types": "Passive",
+    "Ids": "goblin-bat-ambush",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_GoblinAmbush.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "011534:2",
+      "011639:2",
+      "011536:2",
+      "00173C:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_GoblinAmbush.png",
+    "Index": 20,
+    "OutputKey": "Crown_Skill_GoblinAmbush",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_GoblinAmbush.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_GoblinAmbush.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-042d95af-b799-432f-a2b2-b1f2b965e670.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_GoblinAmbush. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_GoblinAmbush-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_GoblinAmbush.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_GoblinAmbush-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_GoblinMortar",
+    "Types": "Active",
+    "Ids": "goblin-mortar",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_GoblinMortar.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "061D44:14",
+      "061D45:8",
+      "061D43:5",
+      "061E44:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_GoblinMortar.png",
+    "Index": 21,
+    "OutputKey": "Crown_Skill_GoblinMortar",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_GoblinMortar.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_GoblinMortar.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-38c25d71-76cf-49ec-9789-c65a82a30fad.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_GoblinMortar. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_GoblinMortar-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_GoblinMortar.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_GoblinMortar-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_NorthernFanaticism",
+    "Types": "Active",
+    "Ids": "northern-fanaticism",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_NorthernFanaticism.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "A96A49:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_NorthernFanaticism.png",
+    "Index": 22,
+    "OutputKey": "Crown_Skill_NorthernFanaticism",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_NorthernFanaticism.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_NorthernFanaticism.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-2e0b6f75-aec3-4689-87ee-0416afde9050.png",
+    "Prompt": "Use case: style-transfer. Completely REDRAW this Northern Fanaticism active skill icon in the simplified hand-painted game icon style of image 3 (prayer hands), NOT the photorealistic style of image 1. Preserve its readable idea: ONE clenched bare hand gripping a simple rough wooden Christian cross upright, a small blue cloth tie on the wrist, a few restrained pale-gold rays behind the cross. Bold nearly-black contour, broad flat painted shapes, 2-3 shade blocks per material, simplified fingers and wood, no pores, veins, realistic skin, photographic texture or intricate rendering. Central compact silhouette occupies about 75% square, with safe margins, no cut-off fingers/cross. Background exactly the existing knight Charge deep blue from image 2: flat opaque #000F49 RGB(0,15,73), full bleed to all edges. No gradient, vignette, frame, text, UI symbols, border or transparency. Return one square game icon, readable at76px.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_NorthernFanaticism-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_NorthernFanaticism.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_NorthernFanaticism-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_NorthernPrayer-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_NorthernFrostBreath",
+    "Types": "Active",
+    "Ids": "northern-frost-breath",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_NorthernFrostBreath.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0A2147:6",
+      "092148:5",
+      "092047:5",
+      "092147:5"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_NorthernFrostBreath.png",
+    "Index": 23,
+    "OutputKey": "Crown_Skill_NorthernFrostBreath",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_NorthernFrostBreath.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_NorthernFrostBreath.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-8d81a5e4-b6b0-4f57-8582-8041ed56e31e.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_NorthernFrostBreath. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_NorthernFrostBreath-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_NorthernFrostBreath.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_NorthernFrostBreath-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_NorthernHornToss",
+    "Types": "Active",
+    "Ids": "northern-horn-toss",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_NorthernHornToss.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0A2148:7",
+      "0A2248:5",
+      "092148:4",
+      "092147:4"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_NorthernHornToss.png",
+    "Index": 24,
+    "OutputKey": "Crown_Skill_NorthernHornToss",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_NorthernHornToss.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_NorthernHornToss.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-0d92c154-a2dc-4983-9c27-f2c73340a092.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_NorthernHornToss. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_NorthernHornToss-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_NorthernHornToss.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_NorthernHornToss-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_NorthernPrayer",
+    "Types": "Active",
+    "Ids": "northern-prayer",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_NorthernPrayer.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "001249:11",
+      "01134A:5",
+      "00124A:3",
+      "00134A:3"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_NorthernPrayer.png",
+    "Index": 25,
+    "OutputKey": "Crown_Skill_NorthernPrayer",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_NorthernPrayer.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_NorthernPrayer.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-b2d2c7f1-2b86-4f49-858c-9b3a93049ad1.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_NorthernPrayer. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_NorthernPrayer-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_NorthernPrayer.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_NorthernPrayer-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_Reload",
+    "Types": "Active",
+    "Ids": "reload",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Reload.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0D213E:14",
+      "0D223F:10",
+      "0D223E:6",
+      "0D213D:5"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Reload.png",
+    "Index": 26,
+    "OutputKey": "Crown_Skill_Reload",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_Reload.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_Reload.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-86ff8982-6812-4f80-b2f9-5146e9679d7e.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_Reload. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Reload-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_Reload.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Reload-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Skill_Tenacity",
+    "Types": "Passive",
+    "Ids": "tenacity",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Skills\\Crown_Skill_Tenacity.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "0B1C38:15",
+      "0A1B38:8",
+      "0A1B37:4",
+      "0B1B38:3"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Skills\\Crown_Skill_Tenacity.png",
+    "Index": 27,
+    "OutputKey": "Crown_Skill_Tenacity",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_Tenacity.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_Tenacity.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-6cf86a49-a318-449a-afb5-54b35c058498.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Skill_Tenacity. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Tenacity-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_Tenacity.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Tenacity-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Tech_empire_aerial_combat",
+    "Types": "Passive",
+    "Ids": "technology-empire-aerial-combat",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_empire_aerial_combat.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "372011:1"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_empire_aerial_combat.png",
+    "Index": 28,
+    "OutputKey": "Crown_Tech_empire_aerial_combat",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Technology/Crown_Tech_empire_aerial_combat.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Technology/Crown_Tech_empire_aerial_combat.png",
+    "ExportPixels": 90,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-a4eef63a-c11e-451f-9216-514b032edb95.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Tech_empire_aerial_combat. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_aerial_combat-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Tech_empire_aerial_combat.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_aerial_combat-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Tech_empire_barbs",
+    "Types": "Passive",
+    "Ids": "technology-empire-barbs",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_empire_barbs.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "0F2342:44",
+      "0E2247:10",
+      "0E2348:4",
+      "0E2347:4"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_empire_barbs.png",
+    "Index": 29,
+    "OutputKey": "Crown_Tech_empire_barbs",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Technology/Crown_Tech_empire_barbs.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Technology/Crown_Tech_empire_barbs.png",
+    "ExportPixels": 90,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-f66e4ed3-ae42-4278-8236-5aa1769acbf3.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Tech_empire_barbs. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_barbs-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Tech_empire_barbs.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_barbs-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Tech_empire_charge",
+    "Types": "Active",
+    "Ids": "empire-charge",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_empire_charge.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "000F49:28",
+      "000F48:25",
+      "000F47:3",
+      "001049:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_empire_charge.png",
+    "Index": 30,
+    "OutputKey": "Crown_Tech_empire_charge",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Technology/Crown_Tech_empire_charge.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Technology/Crown_Tech_empire_charge.png",
+    "ExportPixels": 90,
+    "GeneratedPath": null,
+    "Prompt": "Retained original knight Charge image as the user's explicit dark-blue reference.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png",
+    "GeneratedImage": null,
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Tech_empire_dive",
+    "Types": "Passive",
+    "Ids": "technology-empire-dive",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_empire_dive.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "062146:37",
+      "062145:16",
+      "062247:2",
+      "052045:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_empire_dive.png",
+    "Index": 31,
+    "OutputKey": "Crown_Tech_empire_dive",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Technology/Crown_Tech_empire_dive.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Technology/Crown_Tech_empire_dive.png",
+    "ExportPixels": 90,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-2cc21a7e-2d05-4ae4-8c7e-04da6cfdf61d.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Tech_empire_dive. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_dive-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Tech_empire_dive.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_dive-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Tech_empire_sniping",
+    "Types": "Active/Passive",
+    "Ids": "technology-empire-sniping;robinhood-aim;robinhood-snipe",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_empire_sniping.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "082144:23",
+      "072043:7",
+      "082145:4",
+      "072144:4"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_empire_sniping.png",
+    "Index": 32,
+    "OutputKey": "Crown_Tech_empire_sniping",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Technology/Crown_Tech_empire_sniping.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Technology/Crown_Tech_empire_sniping.png",
+    "ExportPixels": 90,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-d65ae7f4-6f16-47e0-be1c-33c90f4a51b9.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Tech_empire_sniping. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_sniping-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Tech_empire_sniping.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_sniping-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Tech_republic_anti_magic_training",
+    "Types": "Passive",
+    "Ids": "technology-republic-anti-magic-training",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_republic_anti_magic_training.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "062045:6",
+      "062044:2",
+      "062147:2",
+      "061F44:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_republic_anti_magic_training.png",
+    "Index": 33,
+    "OutputKey": "Crown_Tech_republic_anti_magic_training",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Technology/Crown_Tech_republic_anti_magic_training.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Technology/Crown_Tech_republic_anti_magic_training.png",
+    "ExportPixels": 90,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-761fd35f-7a61-4108-83b4-4d3d34757929.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Tech_republic_anti_magic_training. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_republic_anti_magic_training-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Tech_republic_anti_magic_training.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_republic_anti_magic_training-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Tech_republic_armor_shred",
+    "Types": "Passive",
+    "Ids": "technology-republic-armor-shred",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_republic_armor_shred.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "0B1E37:44",
+      "0A1D3A:6",
+      "0A1E3B:6",
+      "0B1E3B:4"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_republic_armor_shred.png",
+    "Index": 34,
+    "OutputKey": "Crown_Tech_republic_armor_shred",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Technology/Crown_Tech_republic_armor_shred.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Technology/Crown_Tech_republic_armor_shred.png",
+    "ExportPixels": 90,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-3c46b6e2-a619-476f-872e-319c704afe7a.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Tech_republic_armor_shred. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_republic_armor_shred-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Tech_republic_armor_shred.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_republic_armor_shred-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Tech_republic_close_shot",
+    "Types": "Passive",
+    "Ids": "technology-republic-close-shot",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_republic_close_shot.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "0C223E:22",
+      "0B213D:11",
+      "0B2142:9",
+      "0C223F:5"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_republic_close_shot.png",
+    "Index": 35,
+    "OutputKey": "Crown_Tech_republic_close_shot",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Technology/Crown_Tech_republic_close_shot.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Technology/Crown_Tech_republic_close_shot.png",
+    "ExportPixels": 90,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-da4c2494-de36-4859-82a8-346293bd1b4a.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Tech_republic_close_shot. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_republic_close_shot-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Tech_republic_close_shot.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_republic_close_shot-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Tech_republic_trampling",
+    "Types": "Passive",
+    "Ids": "technology-republic-trampling",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_republic_trampling.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "0A1F3B:23",
+      "081D3E:7",
+      "081D3D:7",
+      "0A203C:6"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_republic_trampling.png",
+    "Index": 36,
+    "OutputKey": "Crown_Tech_republic_trampling",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Technology/Crown_Tech_republic_trampling.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Technology/Crown_Tech_republic_trampling.png",
+    "ExportPixels": 90,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-3dd855bf-13ee-43eb-9a2d-a30308d786e0.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Tech_republic_trampling. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_republic_trampling-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Tech_republic_trampling.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_republic_trampling-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Will_Build",
+    "Types": "Active",
+    "Ids": "will-build",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Units\\Additional\\WillSupport\\Crown_Will_Build.png",
+    "Width": 76,
+    "Height": 76,
+    "BorderColors": [
+      "012E73:6",
+      "002E74:3",
+      "002D72:2",
+      "012F74:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Units\\Additional\\WillSupport\\Crown_Will_Build.png",
+    "Index": 37,
+    "OutputKey": "Crown_Will_Build",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Units/Additional/WillSupport/Crown_Will_Build.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Units/Additional/WillSupport/Crown_Will_Build.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-92c2b294-ded2-4f1f-87ce-c4457e1e399f.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Will_Build. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Will_Build-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Will_Build.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Will_Build-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Will_Upgrade_CARAVAN",
+    "Types": "Passive",
+    "Ids": "will-caravan",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Units\\Additional\\WillSupport\\Crown_Will_Upgrade_CARAVAN.png",
+    "Width": 84,
+    "Height": 84,
+    "BorderColors": [
+      "031024:22",
+      "031023:5",
+      "01265B:2",
+      "01265D:2"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Units\\Additional\\WillSupport\\Crown_Will_Upgrade_CARAVAN.png",
+    "Index": 38,
+    "OutputKey": "Crown_Will_Upgrade_CARAVAN",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Units/Additional/WillSupport/Crown_Will_Upgrade_CARAVAN.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Units/Additional/WillSupport/Crown_Will_Upgrade_CARAVAN.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-0e9d9a31-d7c0-4f74-bfd6-97830bff18ff.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Will_Upgrade_CARAVAN. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing lighter navy blue from existing Catapult icon from reference image 2. Background color #0C213F, RGB (12,33,63). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon. REMOVE the old outer dark inset frame completely and extend the selected blue to the canvas edges. Keep the same caravan wagon or flying hammer respectively as the sole central subject; recenter the internal illustration with comfortable margins. The new image will be displayed whole, with NO UV crop.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Will_Upgrade_CARAVAN-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Will_Upgrade_CARAVAN.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Will_Upgrade_CARAVAN-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Will_Upgrade_HAMMER",
+    "Types": "Active",
+    "Ids": "will-hammer",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Units\\Additional\\WillSupport\\Crown_Will_Upgrade_HAMMER.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "031023:21",
+      "031024:9",
+      "021023:5",
+      "021025:4"
+    ],
+    "Uv": "0.10497238;0.04419890;0.87845304;0.85359116",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Units\\Additional\\WillSupport\\Crown_Will_Upgrade_HAMMER.png",
+    "Index": 39,
+    "OutputKey": "Crown_Will_Upgrade_HAMMER",
+    "Mode": "Active",
+    "RuntimePath": "Assets/Resources/Crown/Art/Units/Additional/WillSupport/Crown_Will_Upgrade_HAMMER.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Units/Additional/WillSupport/Crown_Will_Upgrade_HAMMER.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-d2ff571b-fdf5-4ab1-b052-9ef789a11f51.png",
+    "Prompt": "Use case: precise-object-edit. Edit target image 1 ONLY: existing square game skill icon Crown_Will_Upgrade_HAMMER. Preserve every subject object, silhouette, orientation, material, original subject color and action stroke. Change ONLY its background to the existing very dark royal navy from existing knight CHARGE icon from reference image 2. Background color #000F49, RGB (0,15,73). One FLAT opaque background reaching all four edges and filling all gaps between objects, no transparency. No vignette, gradient, inset frame, border, text, extra symbols or newly invented background blue. Do not recolor blue objects, shields, motion strokes or magic effects. Preserve simplified hand-painted block shading and bold dark outlines, central composition and generous safe margin, legible at 60 and 76 pixels. Return one square icon. REMOVE the old outer dark inset frame completely and extend the selected blue to the canvas edges. Keep the same caravan wagon or flying hammer respectively as the sole central subject; recenter the internal illustration with comfortable margins. The new image will be displayed whole, with NO UV crop.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Will_Upgrade_HAMMER-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Will_Upgrade_HAMMER.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Will_Upgrade_HAMMER-source.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_charge-source.png"
+    ]
+  },
+  {
+    "Key": "Crown_Tech_empire_sniping",
+    "Types": "Passive",
+    "Ids": "technology-empire-sniping;robinhood-aim;robinhood-snipe",
+    "Path": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Art\\Technology\\Crown_Tech_empire_sniping.png",
+    "Width": 92,
+    "Height": 92,
+    "BorderColors": [
+      "082144:23",
+      "072043:7",
+      "082145:4",
+      "072144:4"
+    ],
+    "Uv": "",
+    "SourcePath": "D:\\Git\\WarGlory\\HighLevelWar\\ArtSources\\General\\Originals\\Crown\\Art\\Technology\\Crown_Tech_empire_sniping.png",
+    "Index": 40,
+    "OutputKey": "Crown_Skill_EmpireSniping_Passive",
+    "Mode": "Passive",
+    "RuntimePath": "Assets/Resources/Crown/Art/Skills/Crown_Skill_EmpireSniping_Passive.png",
+    "FinalSource": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_EmpireSniping_Passive.png",
+    "ExportPixels": 76,
+    "GeneratedPath": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1db09-358d-7cc3-a5b1-6021ebd25023\\exec-ff20286c-c851-4007-b25d-cf897494c44d.png",
+    "Prompt": "Edit image1 background ONLY, keep the subject's exact size and placement pixel-for-pixel: same large steel-helmeted head and arrow, exactly same silhouette and same safe margins, DO NOT shrink or recenter the subject. Replace the dark Charge-blue background with the existing lighter blue of image2: flat opaque #0C213F RGB(12,33,63), full bleed, including empty regions around the arrow. Keep every subject color/shape and all shading unchanged. No frame, vignette, gradient or text. This passive counterpart must match the active icon composition exactly.",
+    "BeforeSource": "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Tech_empire_sniping-source.png",
+    "GeneratedImage": "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Skill_EmpireSniping_Passive.png",
+    "InputImages": [
+      "ArtSources/General/Production/skill-icon-colors-20261115/Generated/Crown_Tech_empire_sniping.png",
+      "ArtSources/General/Production/skill-icon-colors-20261115/Before/Crown_Skill_Catapult-source.png"
+    ]
+  }
+]

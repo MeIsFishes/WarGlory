@@ -1,0 +1,10 @@
+{
+  "tool": "built-in imagegen",
+  "target": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-JAV/Crown_GOB_JAV_Melee_Sweep.png",
+  "windReference": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SpearMilitia/Crown_REP_PMIL_Pose_PrimaryAttack_Heavy.png",
+  "additionalInspectedReferences": [
+    "Empire_Spearman_PrimaryAttack_Heavy",
+    "Republic_Halberdier_PrimaryAttack_Heavy"
+  ],
+  "finalPrompt": "Edit Image 1 only. Image 2 is the SIZE, THICKNESS and PALE COLOR reference for the spear wind effect. Keep Image 1's goblin, raised diagonally extended arm, closed fist, short straight spear, shield, face, body proportions, feet and exact canvas unchanged. Change ONLY the wind effect. Erase ALL of the current giant saturated blue fan-shaped mass. Replace it with a much smaller, narrow, semi-transparent PALE BLUE-WHITE curved wind stroke like Image 2, close to the spear TIP. New arc maximum height about 280-320 pixels on this 1484x1060 image (approximately one-quarter to one-third goblin body height); current wind is almost twice that. New band maximum thickness about 35-50 pixels, NOT the existing broad 200+ pixel blue mass. It must be a slender curved brush ribbon with a white narrow core, pale translucent blue edges, a large transparent open center, and a fine tapered lower trailing end. Tip points upper right; wind follows its upward sweep from lower right into the current tip. No filled crescent, no blue fan, no glowing shield or magic blade. Actual arrow/spear and gripping fingers stay fully visible. Preserve ALL character pixels and the ruler-straight shaft. Keep genuine alpha transparency, no body glow, no background, no text. The only change is reducing and thinning the wind to match the restrained reference."
+}

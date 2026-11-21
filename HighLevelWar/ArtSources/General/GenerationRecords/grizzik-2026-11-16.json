@@ -1,0 +1,434 @@
+{
+  "date": "2026-11-16",
+  "tool": "image_gen.imagegen",
+  "note": "Warrior request reconstructed; remaining prompts recorded verbatim. Final Boar replaces initial rider variant.",
+  "avatars": [
+    {
+      "unit": "Goblin_GrizzikFusion_Warrior",
+      "components": "W",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Warrior/Crown_GOB_GrizzikFusion_Warrior_Idle_A.png",
+      "path": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Warrior.png",
+      "prompt": "Reconstructed request: full-body transparent pixel-art avatar, match GoblinBoy pixel style, preserve current Grizzik Warrior Idle identity, equipment, colors and silhouette. No text or frame.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Warrior.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Warrior.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_Spearman",
+      "components": "S",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Spearman/Crown_GOB_GrizzikFusion_Spearman_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-5f2a3fbe-10f1-45f8-b484-7eb1893c4dae.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Spearman.png",
+      "prompt": "Create ONE square game-unit avatar for Goblin Spearman. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Spearman.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Spearman.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_Archer",
+      "components": "A",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Archer/Crown_GOB_GrizzikFusion_Archer_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-f4b0e108-135f-416f-bdfc-98701dd571ef.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Archer.png",
+      "prompt": "Create ONE square game-unit avatar for Goblin Archer. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Archer.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Archer.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_Bomber",
+      "components": "B",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Bomber/Crown_GOB_GrizzikFusion_Bomber_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-4ea20706-5d30-43c6-bf1f-ec99f12b000d.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Bomber.png",
+      "prompt": "Create ONE square game-unit avatar for Goblin Bomber. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Bomber.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Bomber.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_Boar",
+      "components": "P",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Boar/Crown_GOB_BOAR_GrizzikFusion_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-d02d1174-adba-4325-bdbf-b70f984b8581.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Boar.png",
+      "prompt": "Generate one square coarse pixel-art UNIT AVATAR of the single animal shown in the reference: a wild BROWN BOAR, all four legs, dark bristly mane, low heavy body, tusks, hoofs and short tail. This unit is ONLY A WILD BOAR. No rider, no goblin, no human, no humanoid, no saddle, no armor, no harness, no weapons, no second animal. Use chunky simple pixel blocks, thick dark stepped outline, flat low-saturation brown/tan material shapes, compact full-body proportions, complete silhouette entirely inside central circular safe zone with generous margins. Facing right three-quarter side as reference. Opaque uniform solid dark navy blue #000F49 background, no gradient, no circle, frame, text or UI. Animal face simplified, no detailed eyes. Exactly ONE BOAR ALONE.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Boar.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Boar.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_Ogre",
+      "components": "O",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-OGR/Crown_GOB_OGR_Idle_01.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-99c464a2-a145-4455-b87e-4e91f7a23cb3.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Ogre.png",
+      "prompt": "Create ONE square game-unit avatar for Ogre. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Ogre.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Ogre.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_Samurai",
+      "components": "WS",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Samurai/Crown_GOB_GrizzikFusion_Samurai_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-02c568b7-2239-43e0-b50c-1a8c9f6994d8.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Samurai.png",
+      "prompt": "Create ONE square game-unit avatar for Goblin Samurai. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Samurai.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Samurai.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_Ranger",
+      "components": "WA",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Ranger/Crown_GOB_GrizzikFusion_Ranger_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-1b94a448-0bd2-4df1-ab5b-51477f6e46c0.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Ranger.png",
+      "prompt": "Create ONE square game-unit avatar for Ranger. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Ranger.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Ranger.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_BurstBlade",
+      "components": "WB",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BurstBlade/Crown_GOB_GrizzikFusion_BurstBlade_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-4a767709-c0d9-420f-b464-ee074fbcf985.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BurstBlade.png",
+      "prompt": "Create ONE square game-unit avatar for Blast Swordsman. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BurstBlade.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BurstBlade.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_BoarSwordsman",
+      "components": "WP",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarSwordsman/Crown_GOB_GrizzikFusion_BoarSwordsman_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-9dd25548-30f3-489d-ac10-0fe4a25cf93e.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarSwordsman.png",
+      "prompt": "Create ONE square game-unit avatar for Boar Swordsman. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarSwordsman.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarSwordsman.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_OgreSwordsman",
+      "components": "WO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreSwordsman/Crown_GOB_GrizzikFusion_OgreSwordsman_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-a756813c-1c39-4155-9f93-06485ffa1cc7.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreSwordsman.png",
+      "prompt": "Create ONE square game-unit avatar for Ogre Swordsman. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreSwordsman.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreSwordsman.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_ForestRanger",
+      "components": "SA",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestRanger/Crown_GOB_GrizzikFusion_ForestRanger_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-e2f200ca-9e37-43d6-a155-52a521835f77.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ForestRanger.png",
+      "prompt": "Create ONE square game-unit avatar for Forest Ranger. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ForestRanger.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ForestRanger.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_FireLancer",
+      "components": "SB",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLancer/Crown_GOB_GrizzikFusion_FireLancer_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-1a4bb89a-048b-4330-bbb7-66fd4e540183.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_FireLancer.png",
+      "prompt": "Create ONE square game-unit avatar for Fire Lancer. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_FireLancer.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_FireLancer.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_BoarLancer",
+      "components": "SP",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarLancer/Crown_GOB_GrizzikFusion_BoarLancer_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-f65baa62-8634-4982-895a-1ff35794eb3c.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarLancer.png",
+      "prompt": "Create ONE square game-unit avatar for Boar Lancer. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarLancer.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarLancer.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_OgreSpearman",
+      "components": "SO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreSpearman/Crown_GOB_GrizzikFusion_OgreSpearman_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-2a86f2a1-5fca-4709-aa85-9227b8dfdfe3.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreSpearman.png",
+      "prompt": "Create ONE square game-unit avatar for Ogre Spearman. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreSpearman.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreSpearman.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_ExplosiveArcher",
+      "components": "AB",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-fc7d93d5-41f9-4fcb-942d-fbbefaf77920.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ExplosiveArcher.png",
+      "prompt": "Create ONE square game-unit avatar for Explosive Archer. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ExplosiveArcher.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ExplosiveArcher.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_BoarArcher",
+      "components": "AP",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarArcher/Crown_GOB_GrizzikFusion_BoarArcher_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-a8b61dbb-2148-49e5-a5e2-768f42b84c4c.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarArcher.png",
+      "prompt": "Create ONE square game-unit avatar for Mounted Archer. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarArcher.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarArcher.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_OgreArcher",
+      "components": "AO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-ea417fcf-b863-4e62-b1ca-7020722b89c3.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreArcher.png",
+      "prompt": "Create ONE square game-unit avatar for Greatbow Archer. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreArcher.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreArcher.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_BoarBomber",
+      "components": "BP",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarBomber/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-bea47ae6-8775-4599-8cf4-95a10ac6aeb2.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarBomber.png",
+      "prompt": "Create ONE square game-unit avatar for Mounted Grenadier. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarBomber.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarBomber.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_OgreBomber",
+      "components": "BO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreBomber/Crown_GOB_GrizzikFusion_OgreBomber_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-5ab7795d-92ad-41f8-8e0a-8df27b127d41.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreBomber.png",
+      "prompt": "Create ONE square game-unit avatar for Ogre Grenadier. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreBomber.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreBomber.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_HappyOgre",
+      "components": "PO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_HappyOgre/Crown_GOB_GrizzikFusion_HappyOgre_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-4747fbf3-54e6-4032-9e20-b7a3af9c8280.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_HappyOgre.png",
+      "prompt": "Create ONE square game-unit avatar for Happy Ogre. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_HappyOgre.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_HappyOgre.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_SamuraiArcher",
+      "components": "WSA",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_SamuraiArcher/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-74daee1b-a24a-40d1-92f9-096666128ed3.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_SamuraiArcher.png",
+      "prompt": "Create ONE square game-unit avatar for Samurai Archer. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_SamuraiArcher.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_SamuraiArcher.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_BurstSamurai",
+      "components": "WSB",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BurstSamurai/Crown_GOB_GrizzikFusion_BurstSamurai_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-50d80eed-7b0c-4cc8-ac1b-9acd1ab86852.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BurstSamurai.png",
+      "prompt": "Create ONE square game-unit avatar for Blast Samurai. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BurstSamurai.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BurstSamurai.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_HalberdCavalry",
+      "components": "WSP",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_HalberdCavalry/Crown_GOB_GrizzikFusion_HalberdCavalry_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-16556dd1-4a8b-4018-bdae-b404e0c3ad14.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_HalberdCavalry.png",
+      "prompt": "Create ONE square game-unit avatar for Halberd Cavalry. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_HalberdCavalry.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_HalberdCavalry.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_BoarKingCavalry",
+      "components": "WSO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarKingCavalry/Crown_GOB_GrizzikFusion_BoarKingCavalry_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-90aaf84f-4958-4d1e-b1c8-fec175e3999e.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarKingCavalry.png",
+      "prompt": "Create ONE square game-unit avatar for Boar King Cavalry. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarKingCavalry.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BoarKingCavalry.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_WarfireRanger",
+      "components": "WAB",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_WarfireRanger/Crown_GOB_GrizzikFusion_WarfireRanger_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-26a25843-c8ef-46b5-bc13-8a42849b4b28.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_WarfireRanger.png",
+      "prompt": "Create ONE square game-unit avatar for Warfire Ranger. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_WarfireRanger.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_WarfireRanger.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_RovingCavalry",
+      "components": "WAP",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_RovingCavalry/Crown_GOB_GrizzikFusion_RovingCavalry_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-4fb8a247-01bb-4d9b-9600-db557bbd08dd.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_RovingCavalry.png",
+      "prompt": "Create ONE square game-unit avatar for Roving Cavalry. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_RovingCavalry.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_RovingCavalry.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_OgreBattleAnchor",
+      "components": "WAO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreBattleAnchor/Crown_GOB_GrizzikFusion_OgreBattleAnchor_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-e878e311-cda7-4075-93eb-b5a1341a20bb.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreBattleAnchor.png",
+      "prompt": "Create ONE square game-unit avatar for Ogre Battle Anchor. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreBattleAnchor.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreBattleAnchor.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_ExplosiveHammerCavalry",
+      "components": "WBP",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveHammerCavalry/Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-8b8ed3f6-ca6f-487b-94fd-b111a3754c34.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ExplosiveHammerCavalry.png",
+      "prompt": "Create ONE square game-unit avatar for Explosive Hammer Cavalry. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ExplosiveHammerCavalry.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ExplosiveHammerCavalry.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_BlastFist",
+      "components": "WBO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BlastFist/Crown_GOB_GrizzikFusion_BlastFist_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-96219ddd-873c-4c7e-b4b2-aa1f7ad526a6.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BlastFist.png",
+      "prompt": "Create ONE square game-unit avatar for Blast Fist. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BlastFist.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_BlastFist.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_ArmoredOgre",
+      "components": "WPO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ArmoredOgre/Crown_GOB_GrizzikFusion_ArmoredOgre_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-01d82731-5f42-49e0-83b2-f34193baf9bf.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ArmoredOgre.png",
+      "prompt": "Create ONE square game-unit avatar for Butcher. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ArmoredOgre.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ArmoredOgre.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_Outlaw",
+      "components": "SAB",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Outlaw/Crown_GOB_GrizzikFusion_Outlaw_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-bc9dd630-2f39-413f-a4ee-a0c484f3c866.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Outlaw.png",
+      "prompt": "Create ONE square game-unit avatar for Outlaw. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Outlaw.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_Outlaw.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_ForestCavalry",
+      "components": "SAP",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-afa4e6b4-b339-466a-963e-c3238b8f6fb6.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ForestCavalry.png",
+      "prompt": "Create ONE square game-unit avatar for Forest Cavalry. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ForestCavalry.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ForestCavalry.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_OgreCrossbow",
+      "components": "SAO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-4eb72660-b736-4c89-82d5-b555179f0db8.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreCrossbow.png",
+      "prompt": "Create ONE square game-unit avatar for Ogre Crossbowman. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreCrossbow.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreCrossbow.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_FireLanceCavalry",
+      "components": "SBP",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLanceCavalry/Crown_GOB_GrizzikFusion_FireLanceCavalry_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-d7648010-c94d-49c7-8fce-86e3f217d900.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_FireLanceCavalry.png",
+      "prompt": "Create ONE square game-unit avatar for Fire Lance Cavalry. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_FireLanceCavalry.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_FireLanceCavalry.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_GiantFireLancer",
+      "components": "SBO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-3602ac6f-1fbe-49d4-a40c-841a0dc5c05e.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_GiantFireLancer.png",
+      "prompt": "Create ONE square game-unit avatar for Giant Fire Lancer. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_GiantFireLancer.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_GiantFireLancer.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_OgreLongClub",
+      "components": "SPO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-85e670ab-6cff-43c7-ae65-07cc160fa485.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreLongClub.png",
+      "prompt": "Create ONE square game-unit avatar for Ogre Longclub. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreLongClub.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreLongClub.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_ExplosiveMountedArcher",
+      "components": "ABP",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveMountedArcher/Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-9961fa7e-233f-4d51-9f43-6a83e77821dd.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ExplosiveMountedArcher.png",
+      "prompt": "Create ONE square game-unit avatar for Explosive Mounted Archer. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ExplosiveMountedArcher.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_ExplosiveMountedArcher.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_RocketOgre",
+      "components": "ABO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_RocketOgre/Crown_GOB_GrizzikFusion_RocketOgre_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-d51e79e3-7d11-48bf-a484-92985143533c.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_RocketOgre.png",
+      "prompt": "Create ONE square game-unit avatar for Rocket Ogre. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_RocketOgre.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_RocketOgre.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_OgreHunter",
+      "components": "APO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-540ce9d0-2fc3-44c9-bce7-c03c511a39f2.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreHunter.png",
+      "prompt": "Create ONE square game-unit avatar for Ogre Hunter. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreHunter.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_OgreHunter.png"
+    },
+    {
+      "unit": "Goblin_GrizzikFusion_GrenadierHunter",
+      "components": "BPO",
+      "reference": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Idle_A.png",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-d0de89b4-79fa-478e-936d-22e33b6912a0.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_GrenadierHunter.png",
+      "prompt": "Create ONE square game-unit avatar for Grenadier Hunter. Image1 is ONLY style reference: coarse pixel-block full-body character, dark stepped outline, simple limited-color shapes. Image2 is ONLY identity reference: recreate exactly THIS current unit's green skin, clothing colors, armor, weapon and carried gear. Do not borrow club/shield from image1. If mounted, include COMPLETE existing mount and rider; do not invent a mount. For humanoids compress into three-head-tall chibi proportions with head, short torso, short legs each roughly one-third. Entire face is a flat GREEN skin block: NO eyes eyebrows nose mouth or face details. For beasts keep recognizable full-body animal silhouette. Simplify gear into large clear pixel shapes, no tiny textures. Subject fits inside a centered circular safe region with margin, complete feet head weapons and mount, shorten oversized weapon only as needed. OPAQUE uniform flat dark navy #000F49 background edge-to-edge, NO gradient, frame, circle, UI, symbols, text, numbers or extra characters. Coarse pixel-art edges readable at 68px; quiet block shading, not smooth illustration.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_GrenadierHunter.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GrizzikFusion_GrenadierHunter.png"
+    }
+  ],
+  "projectiles": [
+    {
+      "key": "Anchor",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-065c627f-6293-41b5-9b2c-5b63fafa5933.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Projectiles/Crown_Grizzik_Anchor.png",
+      "prompt": "Create one isolated game projectile sprite of ONLY the exact heavy iron battle ANCHOR held by the ogre in the reference. No ogre, no hands, no character, no chain, no scenery. Preserve anchor design: large ring at shaft end, straight long metal shaft, straight transverse stock, two curved pointed flukes at the other end, brown short leather wrap near middle. Entire anchor lies horizontally with flukes pointing RIGHT and ring at LEFT, clear silhouette, entire object with transparent margin. Same dark outlined simplified hand-painted steel-grey block materials as reference. Transparent background, no shadow, no glow, no wind, no text or frame. Wide canvas.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Projectiles/Crown_Grizzik_Anchor.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Projectiles/Crown_Grizzik_Anchor.png"
+    },
+    {
+      "key": "ChainLink",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e05f-88c8-7322-a092-3f36fdb4f89d\\exec-6628f999-5701-4e1e-aa33-6b9c15d60d28.png",
+      "path": "D:/Git/WarGlory/HighLevelWar/ArtSources/General/Originals/Crown/Art/Projectiles/Crown_Grizzik_ChainLink.png",
+      "prompt": "One isolated horizontal interlocked PAIR OF IRON CHAIN LINKS for a 2D hand-painted strategy game projectile tether. Two simple thick steel grey oval loops interlock, dark outline and broad pale steel highlight. One loop flat broad oval, next loop shown slightly edge-on. Entire pair horizontal left-to-right on transparent background with small clean transparent margins, no shadows, no glow, no hands, no weapons, no character, no text, no border. Simplified readable block shading, no photorealistic texture. Make the two ends visibly connectable to repeated copies.",
+      "archivePath": "ArtSources/General/Originals/Crown/Art/Projectiles/Crown_Grizzik_ChainLink.png",
+      "runtimePath": "Assets/Resources/Crown/Art/Projectiles/Crown_Grizzik_ChainLink.png"
+    }
+  ]
+}

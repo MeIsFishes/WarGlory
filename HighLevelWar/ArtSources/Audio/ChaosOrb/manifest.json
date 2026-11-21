@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "date": "2026-11-08",
+  "volumeReference": "???????PCM????????????????????????0.9????????????????????",
+  "runtimeIntegrated": true,
+  "sourceArchive": "ArtSources/Audio/ChaosOrb",
+  "records": [
+    {
+      "selection": "A2L",
+      "key": "Crown_ChaosOrb_ExistLoop",
+      "role": "????",
+      "gain": 0.8,
+      "selectedInput": "ArtSources/Audio/ChaosOrb/Selected/Crown_ChaosOrb_ExistLoop-selected.wav",
+      "selectedHash": "d818cebf3d4458cc3502275b40583eae79b0c1ada414c900c498ae0d1327886d",
+      "runtime": "Assets/Resources/Sound/RubberduckWaterSlime/ChaosOrb/Crown_ChaosOrb_ExistLoop.wav",
+      "seconds": 5.241,
+      "frequency": 48000,
+      "channels": 2,
+      "author": "rubberduck",
+      "source": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+      "license": "CC0 1.0 Universal",
+      "acceptedProcessing": {
+        "id": "A2L",
+        "category": "球体存在",
+        "label": "咕噜翻滚 · 气泡循环 · 低沉版",
+        "key": "loop_bubbles_1",
+        "file": "ArtSources/Audio/ChaosOrb/Selected/Crown_ChaosOrb_ExistLoop-selected.wav",
+        "original": "ArtSources/Audio/ChaosOrb/Originals/loop_bubbles_1-decoded.wav",
+        "author": "rubberduck",
+        "source": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+        "loop": true,
+        "processing": "???? A2L???????????dsp.semitones???C6LLL??-12???",
+        "seconds": 5.241,
+        "frequency": 48000,
+        "channels": 2,
+        "peak": 0.3089018550101434,
+        "rms": 0.02728336835447397,
+        "license": "CC0 1.0；商用、改编允许；署名非必需",
+        "audition": "文件/解码检查通过；是否符合咕噜和水球破裂听感待用户试听",
+        "sha256": "d818cebf3d4458cc3502275b40583eae79b0c1ada414c900c498ae0d1327886d",
+        "originalId": "A2",
+        "originalSha256": "7bdd44c8751ac0413372c01956b1ed749c8321ec96535781b9d7b72d46630d12",
+        "dsp": {
+          "semitones": -3,
+          "rateRatio": 0.8408964152537145,
+          "lowpassHz": 1800,
+          "lowShelfHz": 220,
+          "lowShelfDb": 2.5,
+          "matchingGain": 0.9648408210614201,
+          "sourceRms": 0.02728336835447422,
+          "filteredRms": 0.02827758502636717
+        },
+        "originalSources": [
+          "ArtSources/Audio/ChaosOrb/Originals/loop_bubbles_1-decoded.wav"
+        ]
+      },
+      "outputHash": "193af1f8bcc6aa040da35f9c79978faeb986abf8668263f405ae85b634c46fcf",
+      "inputPeak": 0.30889892578125,
+      "outputPeak": 0.24713134765625,
+      "outputRms": 0.021826024728969044,
+      "maximumPcmRoundingError": 0.4000000000005457,
+      "volumeVerified": true
+    },
+    {
+      "selection": "B1L",
+      "key": "Crown_ChaosOrb_Inject",
+      "role": "????",
+      "gain": 1.5,
+      "selectedInput": "ArtSources/Audio/ChaosOrb/Selected/Crown_ChaosOrb_Inject-selected.wav",
+      "selectedHash": "5fdf6c55f6cb5ef4b0c2c9e7aa96d197465fe3b5b347721eb7fd85b10950317d",
+      "runtime": "Assets/Resources/Sound/RubberduckWaterSlime/ChaosOrb/Crown_ChaosOrb_Inject.wav",
+      "seconds": 1.546,
+      "frequency": 48000,
+      "channels": 1,
+      "author": "rubberduck",
+      "source": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+      "license": "CC0 1.0 Universal",
+      "acceptedProcessing": {
+        "id": "B1L",
+        "category": "能量注入",
+        "label": "大气泡 · 低沉咕噜 · 低沉版",
+        "key": "large-gurgle-preview",
+        "file": "ArtSources/Audio/ChaosOrb/Selected/Crown_ChaosOrb_Inject-selected.wav",
+        "author": "rubberduck；本地试听编辑",
+        "source": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+        "loop": false,
+        "processing": "???? B1L???????????dsp.semitones???C6LLL??-12???",
+        "seconds": 1.546,
+        "frequency": 48000,
+        "channels": 1,
+        "peak": 0.6358191524716273,
+        "rms": 0.07761061974945398,
+        "license": "CC0 1.0；商用、改编允许；署名非必需",
+        "audition": "文件/解码检查通过；是否符合咕噜和水球破裂听感待用户试听",
+        "sha256": "5fdf6c55f6cb5ef4b0c2c9e7aa96d197465fe3b5b347721eb7fd85b10950317d",
+        "originalId": "B1",
+        "originalSha256": "23f0efd3c2db4860968dea6a47a07dbb8498d367e90be8597900c9065b490558",
+        "dsp": {
+          "semitones": -3,
+          "rateRatio": 0.8408964152537145,
+          "lowpassHz": 2000,
+          "lowShelfHz": 220,
+          "lowShelfDb": 2.5,
+          "matchingGain": 0.9757570248850476,
+          "sourceRms": 0.07761063422970253,
+          "filteredRms": 0.07953889364910872
+        },
+        "original": null,
+        "originalSources": [
+          "ArtSources/Audio/ChaosOrb/Originals/bubble_01-decoded.wav",
+          "ArtSources/Audio/ChaosOrb/Originals/bubble_03-decoded.wav"
+        ]
+      },
+      "outputHash": "0f0cffdcd44245d2a4136f0f0e2bc258e26c35615481806ce6610e822b1df887",
+      "inputPeak": 0.63580322265625,
+      "outputPeak": 0.953704833984375,
+      "outputRms": 0.11641228486000106,
+      "maximumPcmRoundingError": 0.5,
+      "volumeVerified": true
+    },
+    {
+      "selection": "C6LLL",
+      "key": "Crown_ChaosOrb_Burst",
+      "role": "??",
+      "gain": 1.5,
+      "selectedInput": "ArtSources/Audio/ChaosOrb/Selected/Crown_ChaosOrb_Burst-selected.wav",
+      "selectedHash": "b75d1c5c095ae15768ff7f2b863b46ffeaec273aadc0221490420db5dcc3ea2a",
+      "runtime": "Assets/Resources/Sound/RubberduckWaterSlime/ChaosOrb/Crown_ChaosOrb_Burst.wav",
+      "seconds": 1.059,
+      "frequency": 48000,
+      "channels": 2,
+      "author": "rubberduck",
+      "source": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+      "license": "CC0 1.0 Universal",
+      "acceptedProcessing": {
+        "id": "C6LLL",
+        "key": "slime_08",
+        "label": "湿黏挤破 · 黏液方向 · 低沉版 · 低沉版 · 低沉版",
+        "author": "rubberduck",
+        "source": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+        "description": "已下载包的slime_08黏液效果，包内部分素材来自实际黏液录音",
+        "category": "爆炸",
+        "file": "ArtSources/Audio/ChaosOrb/Selected/Crown_ChaosOrb_Burst-selected.wav",
+        "original": "ArtSources/Audio/ChaosOrb/Originals/slime_08-decoded.wav",
+        "loop": false,
+        "seconds": 1.059,
+        "frequency": 48000,
+        "channels": 2,
+        "peak": 0.29335181222507073,
+        "rms": 0.024781070866992036,
+        "auditionGain": 0.895790049207217,
+        "license": "CC0；原始页面已核对，2026-11-08获取",
+        "processing": "???? C6LLL???????????dsp.semitones???C6LLL??-12???",
+        "audition": "破裂方向候选，实际听感待用户比较",
+        "sha256": "b75d1c5c095ae15768ff7f2b863b46ffeaec273aadc0221490420db5dcc3ea2a",
+        "originalId": "C6LL",
+        "originalSha256": "bd5f2b159d19510f1a6aa01e0963924263ef961877f27cd3a6afc15beb02f9ef",
+        "dsp": {
+          "semitones": -6,
+          "rateRatio": 0.7071067811865476,
+          "lowpassHz": 2400,
+          "lowShelfHz": 220,
+          "lowShelfDb": 2.5,
+          "matchingGain": 0.8642807313485869,
+          "sourceRms": 0.024781071045935764,
+          "filteredRms": 0.028672478914655932
+        },
+        "originalSources": [
+          "ArtSources/Audio/ChaosOrb/Originals/slime_08-decoded.wav"
+        ]
+      },
+      "outputHash": "2a4ad1d4a4b89d6078062f8d9a5366f9727a4afdb406f093a4c524ffe5997372",
+      "inputPeak": 0.2933349609375,
+      "outputPeak": 0.44000244140625,
+      "outputRms": 0.03717038993932193,
+      "maximumPcmRoundingError": 0.5,
+      "volumeVerified": true
+    }
+  ],
+  "processingRecipes": {
+    "A2L": "loop_bubbles_1 -> -3 semitones, lowpass 1800Hz, lowshelf 220Hz +2.5dB; accepted WAV retained",
+    "B1L": {
+      "compositionSeconds": 1.3,
+      "layers": [
+        {
+          "source": "bubble_01",
+          "speed": 0.75,
+          "delay": 0,
+          "gain": 1
+        },
+        {
+          "source": "bubble_03",
+          "speed": 0.7,
+          "delay": 0.3,
+          "gain": 0.65
+        }
+      ],
+      "peakCap": 0.85,
+      "fadeInSeconds": 0.006,
+      "fadeOutSeconds": 0.035,
+      "next": "-3 semitones, lowpass 2000Hz, lowshelf 220Hz +2.5dB; accepted WAV retained"
+    },
+    "C6LLL": {
+      "source": "slime_08",
+      "initialAuditionGain": 0.895790049207217,
+      "pitchSteps": [
+        -3,
+        -3,
+        -6
+      ],
+      "lowpassHz": 2400,
+      "lowShelfHz": 220,
+      "lowShelfDb": 2.5,
+      "note": "Per-pass RMS matching and transient fade; accepted final WAV retained, latest actual pitch is -6 despite an old human-readable processing note."
+    }
+  }
+}

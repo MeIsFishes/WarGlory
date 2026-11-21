@@ -1,0 +1,37 @@
+{
+  "tool": "builtin image_gen only",
+  "requests": 2,
+  "successfulOutputs": 2,
+  "adopted": 1,
+  "fallbackUsed": false,
+  "source": "ArtSources/General/Originals/Crown/Art/Heroes/Grizzik/Crown_Grizzik_Portrait.png",
+  "runtime": "Assets/Resources/Crown/Art/Heroes/Grizzik/Crown_Grizzik_Portrait.png",
+  "sourceHash": "D4336F9B865A3229DAA911A2CA73DA3912545D37799C0E9BBC48DB7AE92D7A9C",
+  "runtimeHash": "BF00FDA6206B5B7D83EDDC86EA28F8098FE09B6ED88F66FE3E89124AE8A5801D",
+  "sourcePixels": [
+    1254,
+    1254
+  ],
+  "runtimePixels": [
+    232,
+    232
+  ],
+  "measuredMaxUI": 232,
+  "records": [
+    {
+      "output": "portrait-candidate-01.png",
+      "adopted": false,
+      "reason": "Crown top margin too narrow and iron too warm",
+      "originalOutput": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-ff4f2456-9237-4796-bb66-d2a8fe9f2b61.png",
+      "request": "request.json"
+    },
+    {
+      "output": "portrait-candidate-02.png",
+      "adopted": true,
+      "reason": "Crown margin and cool gray iron corrected",
+      "originalOutput": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-d2e0ed55-a23f-4bac-bbdc-a8144f6e8edc.png",
+      "request": "revision-request.json"
+    }
+  ],
+  "review": "Full candidate 1 and 2 viewed; final Unity Image samples at 76, 88 and 232 viewed; no crop of full-body art"
+}

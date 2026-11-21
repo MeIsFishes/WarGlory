@@ -1,0 +1,62 @@
+{
+  "mode": "built-in imagegen",
+  "dyeSourceProfile": {
+    "id": 1,
+    "expectedSpriteNameMarker": "Teal",
+    "referenceColor": "#299E91"
+  },
+  "images": [
+    {
+      "level": 1,
+      "file": "Martin-Level1-Teal.png",
+      "source": "exec-b647c990-5111-4539-b441-551c524d836e.png",
+      "dyeArea": "系绳肩领",
+      "base": "../2026-11-21-v3/Martin-Level1.png",
+      "prompts": [
+        "Use case: precise-object-edit. This is an accepted full-body game concept. Do a clean highly localized clothing COLOR edit of the attached image, same underlying drawing and exact placement. No new illustration. Preserve subject face, age, black academic cap except where specified, exact head and body proportions, existing garment construction, boot placement, actual transparent canvas, fingers and thumb contacting mid-sides of the open Bible, book edges and cross, and exact art style. Preserve dark ink and painted material highlights and shadows. Team source cloth should be clean saturated REPUBLIC TEAL with base #299E91, visible darker chromatic teal shades around #1C5350 and a few brighter teal planes #49AAA0. Strong green+blue compared with red, green always slightly above blue. Treat the full designated textile panel as this same teal cloth and keep its existing fold shading. Reserve this saturated color exclusively for the designated panel; no teal on book, hands, face, cap, boots or other textiles. Draw absolutely no logos or additional emblems. True transparent alpha outside. Preserve full figure, original orientation and framing.\nRecolor exactly the entire existing small dark shoulder capelet from neckline to hem (including the collar fabric contiguous with it). The existing laces, eyelets and black contours are still brown/brass and black. Nothing below this capelet receives teal."
+      ]
+    },
+    {
+      "level": 2,
+      "file": "Martin-Level2-Teal.png",
+      "source": "exec-442ae34f-27f5-485c-8fc8-290e8dcb621e.png",
+      "dyeArea": "短兜帽及尾布",
+      "base": "../2026-11-21-v3/Martin-Level2.png",
+      "prompts": [
+        "Use case: precise-object-edit. This is an accepted full-body game concept. Do a clean highly localized clothing COLOR edit of the attached image, same underlying drawing and exact placement. No new illustration. Preserve subject face, age, black academic cap except where specified, exact head and body proportions, existing garment construction, boot placement, actual transparent canvas, fingers and thumb contacting mid-sides of the open Bible, book edges and cross, and exact art style. Preserve dark ink and painted material highlights and shadows. Team source cloth should be clean saturated REPUBLIC TEAL with base #299E91, visible darker chromatic teal shades around #1C5350 and a few brighter teal planes #49AAA0. Strong green+blue compared with red, green always slightly above blue. Treat the full designated textile panel as this same teal cloth and keep its existing fold shading. Reserve this saturated color exclusively for the designated panel; no teal on book, hands, face, cap, boots or other textiles. Draw absolutely no logos or additional emblems. True transparent alpha outside. Preserve full figure, original orientation and framing.\nRecolor exactly the existing folded slate-blue academic hood, both the broad shallow shoulder V and the matching short hanging tail visible behind the left elbow. The long basic bachelor's gown stays original deep indigo navy, a distinctly cool blue with blue much higher than green: no cyan or teal in the base robe."
+      ]
+    },
+    {
+      "level": 3,
+      "file": "Martin-Level3-Teal.png",
+      "source": "exec-a3a66664-8301-48e8-ab30-e748850c4a2f.png",
+      "dyeArea": "单侧垂兜帽外布",
+      "base": "../2026-11-21-v3/Martin-Level3.png",
+      "prompts": [
+        "Use case: precise-object-edit. This is an accepted full-body game concept. Do a clean highly localized clothing COLOR edit of the attached image, same underlying drawing and exact placement. No new illustration. Preserve subject face, age, black academic cap except where specified, exact head and body proportions, existing garment construction, boot placement, actual transparent canvas, fingers and thumb contacting mid-sides of the open Bible, book edges and cross, and exact art style. Preserve dark ink and painted material highlights and shadows. Team source cloth should be clean saturated REPUBLIC TEAL with base #299E91, visible darker chromatic teal shades around #1C5350 and a few brighter teal planes #49AAA0. Strong green+blue compared with red, green always slightly above blue. Treat the full designated textile panel as this same teal cloth and keep its existing fold shading. Reserve this saturated color exclusively for the designated panel; no teal on book, hands, face, cap, boots or other textiles. Draw absolutely no logos or additional emblems. True transparent alpha outside. Preserve full figure, original orientation and framing.\nRecolor exactly the existing cream hood draped over the viewer's left shoulder and trailing down the side. Make its broad outer cloth saturated team teal with bright folds, leaving an understated narrow turned cream lining, no new shapes. Keep the scholar's hat and green body gown distinct by making them low-saturation dark moss olive gray with GREEN above BLUE and RED similar to BLUE, never teal or cyan. Keep the diagonal ivory neckline separate."
+      ]
+    },
+    {
+      "level": 4,
+      "file": "Martin-Level4-Teal.png",
+      "source": "exec-965cdbdf-dbb1-475e-b17e-5ca65baf467b.png",
+      "dyeArea": "折叠肩领",
+      "base": "../2026-11-21-v3/Martin-Level4.png",
+      "prompts": [
+        "Use case: precise-object-edit. This is an accepted full-body game concept. Do a clean highly localized clothing COLOR edit of the attached image, same underlying drawing and exact placement. No new illustration. Preserve subject face, age, black academic cap except where specified, exact head and body proportions, existing garment construction, boot placement, actual transparent canvas, fingers and thumb contacting mid-sides of the open Bible, book edges and cross, and exact art style. Preserve dark ink and painted material highlights and shadows. Team source cloth should be clean saturated REPUBLIC TEAL with base #299E91, visible darker chromatic teal shades around #1C5350 and a few brighter teal planes #49AAA0. Strong green+blue compared with red, green always slightly above blue. Treat the full designated textile panel as this same teal cloth and keep its existing fold shading. Reserve this saturated color exclusively for the designated panel; no teal on book, hands, face, cap, boots or other textiles. Draw absolutely no logos or additional emblems. True transparent alpha outside. Preserve full figure, original orientation and framing.\nRecolor exactly the existing charcoal folded hood/shoulder mantle visible across collar and shoulder tops. Increase no dimensions. Change the old gray-teal narrow armhole, front-opening and hem piping to neutral desaturated charcoal-gray cloth tape with subtle contrast, so those trims cannot be picked up by the teal palette. Keep cream under-robe and dark vest.",
+        "Use case: precise-object-edit. This is an accepted full-body game concept. Do a clean highly localized clothing COLOR edit of the attached image, same underlying drawing and exact placement. No new illustration. Preserve subject face, age, black academic cap except where specified, exact head and body proportions, existing garment construction, boot placement, actual transparent canvas, fingers and thumb contacting mid-sides of the open Bible, book edges and cross, and exact art style. Preserve dark ink and painted material highlights and shadows. Team source cloth should be clean saturated REPUBLIC TEAL with base #299E91, visible darker chromatic teal shades around #1C5350 and a few brighter teal planes #49AAA0. Strong green+blue compared with red, green always slightly above blue. Treat the full designated textile panel as this same teal cloth and keep its existing fold shading. Reserve this saturated color exclusively for the designated panel; no teal on book, hands, face, cap, boots or other textiles. Draw absolutely no logos or additional emblems. True transparent alpha outside. Preserve full figure, original orientation and framing.\nRecolor exactly the existing charcoal folded hood/shoulder mantle visible across collar and shoulder tops. Increase no dimensions. Change the old gray-teal narrow armhole, front-opening and hem piping to neutral desaturated charcoal-gray cloth tape with subtle contrast, so those trims cannot be picked up by the teal palette. Keep cream under-robe and dark vest.\nImage 1 is the approved original art and edit target. Image 2 is a prior color-only attempt; use it as a palette example, but make a much more localized color selection. Paint only the two existing folded hood surfaces across the top of the shoulders, above the clearly visible curved black seam at clavicle level, teal. The torso/body of the charcoal sleeveless robe below that seam (down to the Bible and below it) MUST remain charcoal, so the academy hood is an isolated sewn textile, no teal chest panels. Outer piping neutral grey. The ivory sleeves and ivory central column, book, cross, skin, fingers and silhouette stay exactly as in Image 1. Exact original framing, true transparent background."
+      ]
+    },
+    {
+      "level": 5,
+      "file": "Martin-Level5-Teal.png",
+      "source": "exec-30dee2e9-3c74-4097-9c3a-d662941c05d6.png",
+      "dyeArea": "博士兜帽外布",
+      "base": "../2026-11-21-v3/Martin-Level5.png",
+      "prompts": [
+        "Use case: precise-object-edit. This is an accepted full-body game concept. Do a clean highly localized clothing COLOR edit of the attached image, same underlying drawing and exact placement. No new illustration. Preserve subject face, age, black academic cap except where specified, exact head and body proportions, existing garment construction, boot placement, actual transparent canvas, fingers and thumb contacting mid-sides of the open Bible, book edges and cross, and exact art style. Preserve dark ink and painted material highlights and shadows. Team source cloth should be clean saturated REPUBLIC TEAL with base #299E91, visible darker chromatic teal shades around #1C5350 and a few brighter teal planes #49AAA0. Strong green+blue compared with red, green always slightly above blue. Treat the full designated textile panel as this same teal cloth and keep its existing fold shading. Reserve this saturated color exclusively for the designated panel; no teal on book, hands, face, cap, boots or other textiles. Draw absolutely no logos or additional emblems. True transparent alpha outside. Preserve full figure, original orientation and framing.\nRecolor exactly the existing pale academic hood's folded outer cloth at the shoulder and beside the collar, preserving a very narrow cream inner fold, no added scarf. The doctoral long robe and sleeves change to deep near-neutral charcoal navy, blue comfortably dominates green in highlights, they must not be teal. Preserve the contrasting oxblood/claret facings and the bronze/gold details exactly.",
+        "Image 1 is the current nearly-final source art and the exact target. The teal hood is slightly too narrow for a map piece. Adjust ONLY the front edge of the existing hood to give the two teal portions more visible cloth: widen each teal shoulder lapel a little in the down direction, ending on the top of the chest ABOVE the open book, with around the same visible area as the student's shoulder collar. Drape it over existing shoulders, do not broaden silhouette. Existing hood color stays clean saturated Republic teal around #299E91, preserve textured folds. A very narrow clearly visible seam of parchment ivory on the lower edge separates this cloth panel from the dark charcoal navy gown and dark wine/red facings so alternate red reads at thumbnail size. Exactly preserve original claret facings, bronze piping, boot placement, face, fingers, Bible incl leather edges/corners, robe only as currently colored. True transparent alpha background."
+      ]
+    }
+  ]
+}

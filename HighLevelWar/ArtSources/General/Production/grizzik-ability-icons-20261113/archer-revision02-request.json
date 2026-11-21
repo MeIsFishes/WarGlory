@@ -1,0 +1,6 @@
+{
+  "tool": "builtin image_gen",
+  "prompt": "Edit this exact bow-and-arrow icon, changing ONLY THE STRING AND ITS ATTACHMENT. Current string is straight but its bottom end incorrectly attaches to the wooden lower bow LIMB. Move the string's bottom attachment RIGHTWARD to the EXISTING cream rope LASHING at the LOWER BOW TIP, the bundle around the wood near normalized x=0.59, y=0.84 (roughly pixel 740,1050 on this 1254 square). Upper endpoint stays at the existing cream lashing near normalized x=0.68,y=0.16 (roughly 852,202). Draw ONE straight taut cream chord directly between THOSE TWO CREAM TIP LASHINGS. It should be almost vertical, slanting only slightly left as it goes down. Remove ALL of the old string below the arrow which currently hits bare brown wood around x=600,y=980. Bare brown limb must have no string tied onto it. Both ends MUST visibly join the two existing pale rope bundles near the hooked tips. Where the separate diagonal arrow crosses the corrected chord, the arrow occludes the chord and the two visible chord segments remain collinear. Preserve bow, both rope bundles, hooked tips, arrow, feather, center leather grip, colors, outlines, background, scale and style exactly. No hands, border, numbers or labels.",
+  "target": "Archer-candidate-02.png",
+  "reason": "lower straight-string endpoint attached to bare limb instead of tip lashing"
+}

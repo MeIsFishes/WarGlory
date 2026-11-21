@@ -1,0 +1,22 @@
+{
+  "tool": "builtin image_gen",
+  "prompts": {
+    "effect": "Create a square 4 by 4 animation sprite sheet with EXACTLY sixteen equal square cells, no gutters, no labels, genuine transparent alpha background. Asset: hand-painted 2D fantasy strategy game melee Power Strike light VFX inspired by classic side-scrolling RPG attack accents. Effects ONLY, no character, no weapon, no background. Every effect is centered precisely in its own cell, with generous transparent padding, same origin in all cells, no effects crossing cell boundaries. READ LEFT TO RIGHT then TOP TO BOTTOM. First eight cells (top two rows): a GOLDEN RADIAL WEAPON FLASH, thin tapered golden rays with tiny cream-white cores and amber edges, asymmetric short sharp spokes, hollow/transparent center so the character remains visible. Eight distinct chronological phases: tiny initial glints, converging small spokes, bright expanding spokes, peak narrow long rays, brief sharp flare, fragmenting rays, fading shorter streaks, very faint tiny glints. Last eight cells (bottom two rows): a RED-WHITE MELEE HIT flash, three intersecting narrow diagonal sharp light strokes with red outline and white center; compact small initial slash, growing crossed strokes, peak sharp impact, secondary narrow ray, trailing fragments, scattered fading flecks, faint short remnants, almost vanished small fleck. Hand painted crisp simple 2D shapes, smooth antialiased edges, modest glow, readable small in game, no photorealism, no pixel grid, no oversized explosion, no circular magic glyph, no opaque colored tiles, no text or borders. Strict equally spaced uniform 4x4 grid and stable centered alignment.",
+    "icon": "A single hand-painted fantasy strategy game active skill icon for Powerful Attack. A steel longsword in a forceful diagonal downward strike, warm brown leather grip and small brass pommel, several sharp concentrated golden-white light rays fanning from the blade impact point. Strong dark outlines, simple painted facets and restrained highlights, matching classic medieval fantasy strategy skill illustrations, NOT pixel art, NOT photorealistic or 3D rendering. Entire icon composition balanced and readable at 76px, object fills about 80 percent with safe padding. True transparent background, no frame, no text, no character, no letters, no numbers. No huge magic circle or busy scenery."
+  },
+  "effectCorrection": {
+    "prompt": "Correct this VFX sprite sheet. Preserve EXACTLY the same sixteen cells in a strict uniform 4x4 grid, first two rows golden radial flashes, last two rows red-white hit slashes. Main correction: each individual effect MUST fit entirely inside the INNER 65% of its own cell, all glow and ray tips included. Leave at least 17% fully transparent margin on every side of EVERY cell. No clipped rays at the outer sheet edge, no rays or glow touching neighboring cells. Center every effect on its own cell center, equal cell widths/heights, do not shift centers across time. Also make golden rays thin SHARP straight tapered LIGHT LINES rather than thick oval petals: 6–8 very narrow gold strokes with small white cores and dark amber edge, mostly transparent in between. Modest clean translucent glow, not noisy yellow blobs. Keep chronological expansion/flash/fragments/fade in each eight-frame sequence. Red-white crossed impact strokes remain thin and sharp. Transparent alpha everywhere outside the effect strokes, no text, borders or background. Hand-painted 2D game effects, not pixel art.",
+    "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e993-3c25-7412-81c3-8110630eacd3\\exec-0fd2e309-5633-4dad-abb8-dd5a89451dd8.png"
+  },
+  "iconGenerated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e993-3c25-7412-81c3-8110630eacd3\\exec-350dd4ff-474f-4190-b6f5-0fa791eb80c2.png",
+  "reference": "https://meowdb.com/msclassic/skills/warrior/power-strike",
+  "finalSequence": "idle with gold flash 0.6s, then original Primary attack and target red-white impact together",
+  "assets": {
+    "skill": "elliott-power-strike",
+    "attack": "Republic_Elliott_PowerStrike",
+    "icon": "Crown_Skill_ElliottPowerStrike",
+    "cast": "Shared_Effects_PowerStrikeCast",
+    "impact": "Shared_Effects_PowerStrikeImpact"
+  },
+  "notes": "Original sheet retained outside Assets; 16 independent frame PNGs cropped on uniform cell grid through official Editor and imported with existing ImportSprite/RecordFullResolutionImports. No original MapleStory pixels used in runtime assets."
+}

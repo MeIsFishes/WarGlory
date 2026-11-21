@@ -1,0 +1,10 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const project=path.resolve(__dirname,'../../..'),m=JSON.parse(fs.readFileSync(path.join(__dirname,'manifest.json'),'utf8'));
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const gains={A2L:.8,B1L:1.5,C6LLL:1.5},checks=[];
+for(const c of m.records){const input=fs.readFileSync(path.join(project,c.selectedInput)),output=fs.readFileSync(path.join(project,c.runtime));if(hash(input)!==c.selectedHash||hash(output)!==c.outputHash||c.gain!==gains[c.selection])throw Error('Hash/selection/gain mismatch');if(input.length!==output.length||!input.subarray(0,44).equals(output.subarray(0,44)))throw Error('Unexpected format or duration change');let error=0,peak=0;for(let p=44;p<output.length;p+=2){const value=output.readInt16LE(p);error=Math.max(error,Math.abs(value-input.readInt16LE(p)*c.gain));peak=Math.max(peak,Math.abs(value)/32768);}if(error>.50001||peak>=1)throw Error('Gain mismatch or clipping');checks.push({key:c.key,selection:c.selection,gain:c.gain,maximumRoundingError:error,peak,hashesMatch:true});}
+for(const name of ['loop_bubbles_1','bubble_01','bubble_03','slime_08'])for(const suffix of ['.ogg','-decoded.wav'])if(!fs.existsSync(path.join(__dirname,'Originals',name+suffix)))throw Error('Missing production source');
+if(!fs.readFileSync(path.join(__dirname,'Sources/opengameart-rubberduck-source.html'),'utf8').includes('CC0'))throw Error('Missing original license declaration');
+for(const file of ['unity-import-verification.txt','resource-key-verification.txt'])if(!fs.existsSync(path.join(__dirname,file)))throw Error('Missing Unity verification');
+if(checks.length!==3)throw Error('Unexpected selection count');
+fs.writeFileSync(path.join(__dirname,'archive-verification.json'),JSON.stringify({passed:true,checks,necessaryOriginalsVerified:true,licenseVerified:true,unityEvidencePresent:true},null,2));console.log('PASS three selected files, requested PCM gains, no clipping, complete independent archive, license and Unity resource evidence.');

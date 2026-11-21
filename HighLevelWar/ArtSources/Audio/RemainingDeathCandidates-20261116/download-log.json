@@ -1,0 +1,74 @@
+[
+  {
+    "file": "bat.zip",
+    "url": "https://opengameart.org/sites/default/files/bat.zip",
+    "sha256": "8a41cfeca5a3b184f4cf171d45faf0041715b6f9d402dcfe04c53369c05e0ab3",
+    "bytes": 274939
+  },
+  {
+    "file": "bat4-hq.mp3",
+    "url": "https://cdn.freesound.org/previews/445/445958_9159316-hq.mp3",
+    "sha256": "c0939e726ed9916ae1e9951765014abdac34de03fecdee866ac45715335dc181",
+    "bytes": 14300
+  },
+  {
+    "file": "bear.zip",
+    "url": "https://opengameart.org/sites/default/files/bear.zip",
+    "sha256": "7fbcc09b292019926e00a460831267fc55ae658e3265bb3c1d4e806920699723",
+    "bytes": 115221
+  },
+  {
+    "file": "bear2-hq.mp3",
+    "url": "https://cdn.freesound.org/previews/763/763026_1764719-hq.mp3",
+    "sha256": "0e4f317fdfa9562e1c9778231ff0f34903c6da501138149a0ae097eeec3ce868",
+    "bytes": 136922
+  },
+  {
+    "file": "bear3-hq.mp3",
+    "url": "https://cdn.freesound.org/previews/410/410343_1766049-hq.mp3",
+    "sha256": "cb311ab32e2816a006a8c43e8e765aaacb279e45df8ed15307553ff4568be179",
+    "bytes": 123853
+  },
+  {
+    "file": "breaking-curl.zip",
+    "url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "sha256": "e6ee04d91c5f4d30cfda1260d2c9d1faf96fda36319287215fbd07bcb1a80451",
+    "bytes": 1624406
+  },
+  {
+    "file": "elephant1-hq.mp3",
+    "url": "https://cdn.freesound.org/previews/148/148873_2378499-hq.mp3",
+    "sha256": "bbbf27a710a4557de0e67b70249c6c2a28a497c18aa402e609f132257e0dba56",
+    "bytes": 171252
+  },
+  {
+    "file": "elephant2-hq.mp3",
+    "url": "https://cdn.freesound.org/previews/819/819668_754558-hq.mp3",
+    "sha256": "35377ebab5e773539e089b93dbcd1cfd7693939040357c02eb0710cb4cd84d5a",
+    "bytes": 148512
+  },
+  {
+    "file": "hawk-curl.mp3",
+    "url": "https://cdn.freesound.org/previews/823/823066_843915-hq.mp3",
+    "sha256": "8402e51fa6105f20364ad732f7db48b316d59351bc7901ae78289a0b8f1cf949",
+    "bytes": 1113312
+  },
+  {
+    "file": "pig1-hq.mp3",
+    "url": "https://cdn.freesound.org/previews/233/233175_4056007-hq.mp3",
+    "sha256": "c9829960c6bccd86a8c58d5aa1986c305389d7a0252efee046b13b088e2b5035",
+    "bytes": 42480
+  },
+  {
+    "file": "pig2-hq.mp3",
+    "url": "https://cdn.freesound.org/previews/842/842313_15895934-hq.mp3",
+    "sha256": "29619c15600833a66d4b18f201c4df27b17e73ceafd035dc00459e558076cfb5",
+    "bytes": 41712
+  },
+  {
+    "file": "woodmetal-curl.zip",
+    "url": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+    "sha256": "be6eba63b03409ac0c77787a956b1503a7c186403d04aef9725c52644a4b7878",
+    "bytes": 1990361
+  }
+]

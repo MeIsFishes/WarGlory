@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "deletedFiles": 87,
+  "removedEmptyDirectories": 13,
+  "roots": [
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosLiquidAudioPreview",
+    "D:\\Git\\WarGlory\\HighLevelWar\\AutoDoc\\Temp\\ChaosAudioPreview"
+  ],
+  "method": "Explicit hash-checked file unlink, then empty-directory removal; no recursive deletion."
+}

@@ -1,0 +1,6 @@
+{
+  "tool": "builtin image_gen",
+  "prompt": "Edit this exact fantasy bow-and-arrow ability icon, preserving the same wooden bow, leather grip, arrow, colors, outlines, navy background, object positions and painted style. Correct ONLY THE BOWSTRING: this bow is NOT being drawn, and the arrow is a separate display object with its nock far away from the string, so the string must be ONE SINGLE TAUT STRAIGHT CHORD from the top bow-tip lashing to the bottom bow-tip lashing. Remove the incorrect leftward V-shaped kink at the arrow crossing. The correct string is a straight near-vertical gently diagonal line (top endpoint farther right than bottom endpoint), running behind the separate arrow where the arrow overlaps, with the two visible string segments exactly collinear. It must NOT join the arrow shaft or bend toward the arrow, and must NOT terminate in the middle. Keep the wood tips, both lashings and all other parts unchanged. One square opaque icon, no border, no text.",
+  "target": "Archer-candidate-01.png",
+  "reason": "un-nocked display arrow must not bend an undrawn bowstring"
+}

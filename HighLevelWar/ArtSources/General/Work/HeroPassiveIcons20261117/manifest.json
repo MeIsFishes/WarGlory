@@ -1,0 +1,46 @@
+{
+  "mode": "image_gen builtin",
+  "background": "#0C213F",
+  "assets": [
+    {
+      "key": "Crown_Will_Upgrade_MUSKET",
+      "relative": "Crown/Art/Units/Additional/WillSupport/Crown_Will_Upgrade_MUSKET.png",
+      "size": 60,
+      "prompt": "A clearly recognizable slender early MUSKET protruding out of a firing loophole in a small thick stone masonry wall section. Show the dark narrow rectangular firing aperture with clearly bevelled grey stone blocks around it. A long thin iron musket barrel and a small wooden fore-end visibly emerge from inside that aperture and project outward diagonally toward the upper-right, so the relation of gun coming OUT OF the hole is unmistakable. Short local wall segment only, not a whole tower or building. Perspective shows wall thickness and the projecting musket. Musket, not cannon: slender long barrel with small bore; no thick artillery tube. No person, no hands, no muzzle flame. The opening and projecting musket are the primary focus. Square medieval strategy game ability icon. Simplified hand-painted illustration, bold clean dark contours, broad painterly color planes, warm brass, steel grey, warm wood, cream highlights. Coarse readable shapes suitable for 60px/76px UI, no photorealistic texture or tiny detail. Foreground occupies about 72% of the square and remains fully visible with generous even margins. Genuine transparent background with alpha, no backdrop, ground plane, vignette, rectangular frame, lettering, numbers, glyphs or watermark. This foreground will be composited onto the project's exact shared passive/upgrade blue #0C213F.",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e993-3c25-7412-81c3-8110630eacd3\\exec-9635a128-0052-4f95-a264-589b95cf1de3.png",
+      "background": "#0C213F",
+      "runtime": "Assets/Resources/Crown/Art/Units/Additional/WillSupport/Crown_Will_Upgrade_MUSKET.png",
+      "source": "ArtSources/General/Originals/Crown/Art/Units/Additional/WillSupport/Crown_Will_Upgrade_MUSKET.png"
+    },
+    {
+      "key": "Crown_Skill_HeroRoad",
+      "relative": "Crown/Art/Skills/Crown_Skill_HeroRoad.png",
+      "size": 76,
+      "prompt": "Hero's Path: a compact upward-climbing curved STONE STAIRWAY, exactly three broad ascending steps, with a small golden pennant on a short pole planted at the highest step. A simple rising path and destination that clearly symbolize a hero growing stronger through levels. Strong clean silhouette, broad grey stones and warm gold pennant, a little brass rim highlight. Show only this freestanding symbolic stair-and-banner object, no landscape, no character, no boots, no book, no text. Square medieval strategy game ability icon. Simplified hand-painted illustration, bold clean dark contours, broad painterly color planes, warm brass, steel grey, warm wood, cream highlights. Coarse readable shapes suitable for 60px/76px UI, no photorealistic texture or tiny detail. Foreground occupies about 72% of the square and remains fully visible with generous even margins. Genuine transparent background with alpha, no backdrop, ground plane, vignette, rectangular frame, lettering, numbers, glyphs or watermark. This foreground will be composited onto the project's exact shared passive/upgrade blue #0C213F.",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e993-3c25-7412-81c3-8110630eacd3\\exec-31323bd6-3e3f-4619-9411-ad9852979b3a.png",
+      "background": "#0C213F",
+      "runtime": "Assets/Resources/Crown/Art/Skills/Crown_Skill_HeroRoad.png",
+      "source": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_HeroRoad.png"
+    },
+    {
+      "key": "Crown_Skill_HeroTenacity",
+      "relative": "Crown/Art/Skills/Crown_Skill_HeroTenacity.png",
+      "size": 76,
+      "prompt": "Heroic Tenacity: a stout STEEL SHIELD with a thick brass rim, centered, slightly angled for volume. A single bold red HEART emblem inset prominently in the center, with a simple warm golden outline. The shield and heart should instantly communicate health, endurance and recovery, with broad chunky forms clearly readable as a tiny game icon. No body, no torso, no skull, no weapon, no extra shield, no words, no background glow. Square medieval strategy game ability icon. Simplified hand-painted illustration, bold clean dark contours, broad painterly color planes, warm brass, steel grey, warm wood, cream highlights. Coarse readable shapes suitable for 60px/76px UI, no photorealistic texture or tiny detail. Foreground occupies about 72% of the square and remains fully visible with generous even margins. Genuine transparent background with alpha, no backdrop, ground plane, vignette, rectangular frame, lettering, numbers, glyphs or watermark. This foreground will be composited onto the project's exact shared passive/upgrade blue #0C213F.",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e993-3c25-7412-81c3-8110630eacd3\\exec-1fca2dc2-d5c3-4dcb-8ba8-ae46c5b5d02a.png",
+      "background": "#0C213F",
+      "runtime": "Assets/Resources/Crown/Art/Skills/Crown_Skill_HeroTenacity.png",
+      "source": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_HeroTenacity.png"
+    },
+    {
+      "key": "Crown_Skill_HeroProficiency",
+      "relative": "Crown/Art/Skills/Crown_Skill_HeroProficiency.png",
+      "size": 76,
+      "prompt": "Practiced Expertise: one OPEN BOOK as the sole central object. Thick warm brown leather covers with simple brass corner guards, cream parchment pages, a short deep-red ribbon bookmark. Slight isometric angle showing book thickness, broad simple page planes and readable book silhouette, symbolizing learned skill and mastery. Pages have no writing, letters, numbers, glyphs or decorative magic symbols. No weapon, no hands, no character, no pedestal. Square medieval strategy game ability icon. Simplified hand-painted illustration, bold clean dark contours, broad painterly color planes, warm brass, steel grey, warm wood, cream highlights. Coarse readable shapes suitable for 60px/76px UI, no photorealistic texture or tiny detail. Foreground occupies about 72% of the square and remains fully visible with generous even margins. Genuine transparent background with alpha, no backdrop, ground plane, vignette, rectangular frame, lettering, numbers, glyphs or watermark. This foreground will be composited onto the project's exact shared passive/upgrade blue #0C213F.",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1e993-3c25-7412-81c3-8110630eacd3\\exec-1e13b50f-92af-4e75-bbb3-9298ededc07c.png",
+      "background": "#0C213F",
+      "runtime": "Assets/Resources/Crown/Art/Skills/Crown_Skill_HeroProficiency.png",
+      "source": "ArtSources/General/Originals/Crown/Art/Skills/Crown_Skill_HeroProficiency.png"
+    }
+  ]
+}
