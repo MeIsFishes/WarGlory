@@ -8,4 +8,6 @@
 
 Root调用Overlay；AnimationKey、Delay、PlaybackRate、Opacity、AimMode、OriginOffsetX/Y全部读取同名Overlay.*黑板字段，由正式动画的PresentationTaskParameters完整注入。七字段入口与旧四字段图分开，避免旧调用缺少枚举字段时读取失败。
 
-普通龙息AtCell，冰霜吐息CardinalToCell；命中与落空事件捕获AimOrigin/AimCell纯值。Board沿原表现时钟采样Effect层，按GroundAnchor旋转，移动到角色嘴部；地图Y向下转换为显示Y向上。嘴部X偏移随角色朝向镜像，偏移本身不随吐息方向旋转。结束随原表现解除资源引用。
+普通龙息使用AtCell；主动冰霜吐息使用独立的[CrownAnimationAreaOverlayPresentation](CrownAnimationAreaOverlayPresentation.md)，按固定喷口至捕获区域播放。原七字段入口继续支持AtCell、CardinalToCell及历史水平采样模式。命中与落空事件捕获AimOrigin/AimCell纯值，Board沿原表现时钟采样Effect层；地图Y向下转换为显示Y向上，嘴部X偏移随角色朝向镜像。结束随原表现解除资源引用。
+
+约翰洗礼使用AimMode为None的固定偏移。OriginOffset定位在本级举锤帧的锤面，由已有角色镜像规则转换左右朝向。该模式沿原表现时钟执行，直接读取已配准的位置。

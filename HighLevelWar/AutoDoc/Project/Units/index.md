@@ -1,6 +1,6 @@
 # 单位文档索引
 
-以当前CrownUnitCsvData.csv的41个单位定义为范围：36个普通单位、4位英雄和1个召唤结构；按empire、republic、goblin、northern分目录，共享兵种归shared且只维护一篇；阵营归属按阵营表核对。
+按empire、republic、goblin、northern分目录记录已建立的单位文档，共享兵种归shared且只维护一篇；当前单位定义以CrownUnitCsvData.csv为准，阵营归属按阵营表核对。
 
 单位ID使用英文阵营名和完整单位名，例如`Empire_Archer`。模型在其后附加完整变体名，例如`Republic_Elliott_Level1`；动画继续附加动作与候选名，例如`Empire_Archer_PrimaryAttack_Light`。致死直接使用重受击动画。多阵营共用单位使用`Shared`前缀。文档文件路径沿用原索引，正文配置ID与实际资产一致。
 
@@ -27,13 +27,13 @@
 | [飞马骑士](republic/rep-peg.md) | Republic_PegasusKnight | 普通单位 | 共和国 |
 | [飞龙骑士](empire/imp-wyv.md) | Empire_WyvernKnight | 普通单位 | 帝国 |
 | [手枪骑兵](republic/rep-pcv.md) | Republic_PistolCavalry | 普通单位 | 共和国 |
-| [艾略特 · 战争英雄](republic/rep-elliott.md) | Republic_Elliott | 英雄 | 共和国 |
+| [艾略特 · 民兵队长](republic/rep-elliott.md) | Republic_Elliott | 英雄 | 共和国 |
+| [马丁 · 布道者](republic/rep-martin.md) | Republic_Martin | 英雄 | 共和国 |
 | [威尔](republic/rep-will.md) | Republic_Will | 英雄 | 共和国 |
 | [瞭望塔](republic/rep-will-tower.md) | Republic_Will_Watchtower | 召唤结构 | 由威尔召唤 |
 | [卡尔](empire/imp-karl.md) | Empire_Karl | 英雄 | 帝国 |
 | [罗宾汉](empire/imp-robinhood.md) | Empire_RobinHood | 英雄 | 帝国 |
 | [哥布林小子](goblin/gob-boy.md) | Goblin_GoblinBoy | 普通单位 | 哥布林 |
-| [哥布林长矛手](goblin/gob-spr.md) | Goblin_GoblinSpearman | 普通单位 | 哥布林 |
 | [哥布林掷矛兵](goblin/gob-jav.md) | Goblin_GoblinJavelinThrower | 普通单位 | 哥布林 |
 | [蝙蝠](goblin/gob-bat.md) | Goblin_Bat | 普通单位 | 哥布林 |
 | [重装野猪骑士](goblin/gob-abr.md) | Goblin_ArmoredBoarRider | 普通单位 | 哥布林 |
@@ -55,3 +55,52 @@
 - [正教牧师](northern/northern-orthodox-priest.md)
 - [冰霜双足飞龙](northern/northern-frost-wyvern.md)
 - [熊骑兵](northern/northern-bear-cavalry.md)
+
+## 北境三本
+
+- [波耶铁骑](northern/northern-boyar-cavalry.md)
+
+## 哥布林军阀召唤部队
+
+- [格里兹克](goblin/grizzik.md)
+- [哥布林战士](goblin/grizzik-warrior.md)
+- [哥布林长矛手](goblin/grizzik-spearman.md)
+- [哥布林弓箭手](goblin/grizzik-archer.md)
+- [哥布林爆破手](goblin/grizzik-bomber.md)
+- [野猪](goblin/grizzik-boar.md)
+- [食人魔](goblin/grizzik-ogre.md)
+- [哥布林武士](goblin/grizzik-samurai.md)
+- [游侠](goblin/grizzik-ranger.md)
+- [爆裂刀兵](goblin/grizzik-burst-blade.md)
+- [刀骑兵](goblin/grizzik-boar-swordsman.md)
+- [食人魔战士](goblin/grizzik-ogre-swordsman.md)
+- [巡林客](goblin/grizzik-forest-ranger.md)
+- [梨花枪手](goblin/grizzik-fire-lancer.md)
+- [枪骑兵](goblin/grizzik-boar-lancer.md)
+- [食人魔矛手](goblin/grizzik-ogre-spearman.md)
+- [爆破弓手](goblin/grizzik-explosive-archer.md)
+- [骑射手](goblin/grizzik-boar-archer.md)
+- [巨弓射手](goblin/grizzik-ogre-archer.md)
+- [掷弹骑兵](goblin/grizzik-boar-bomber.md)
+- [食人魔掷弹手](goblin/grizzik-ogre-bomber.md)
+- [快乐的食人魔](goblin/grizzik-happy-ogre.md)
+- [武士弓手](goblin/grizzik-samurai-archer.md)
+- [爆裂武士](goblin/grizzik-burst-samurai.md)
+- [长戟骑兵](goblin/grizzik-halberd-cavalry.md)
+- [野猪王骑兵](goblin/grizzik-boar-king-cavalry.md)
+- [战火游侠](goblin/grizzik-warfire-ranger.md)
+- [游骑兵](goblin/grizzik-roving-cavalry.md)
+- [食人魔战锚手](goblin/grizzik-ogre-battle-anchor.md)
+- [爆炸锤骑兵](goblin/grizzik-explosive-hammer-cavalry.md)
+- [爆裂拳手](goblin/grizzik-blast-fist.md)
+- [屠夫](goblin/grizzik-armored-ogre.md)
+- [法外狂徒](goblin/grizzik-outlaw.md)
+- [巡林骑兵](goblin/grizzik-forest-cavalry.md)
+- [食人魔巨弩兵](goblin/grizzik-ogre-crossbow.md)
+- [梨花枪骑兵](goblin/grizzik-fire-lance-cavalry.md)
+- [巨型梨花枪手](goblin/grizzik-giant-fire-lancer.md)
+- [食人魔长棒手](goblin/grizzik-ogre-long-club.md)
+- [爆破骑射手](goblin/grizzik-explosive-mounted-archer.md)
+- [火箭食人魔](goblin/grizzik-rocket-ogre.md)
+- [食人魔猎手](goblin/grizzik-ogre-hunter.md)
+- [掷弹猎手](goblin/grizzik-grenadier-hunter.md)

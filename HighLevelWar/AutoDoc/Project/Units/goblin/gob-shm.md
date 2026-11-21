@@ -25,7 +25,7 @@ Magical远程单目标，射程1～2；前伸法杖，从杖头释放一道蓝�
 | 治疗波 / `goblin-healing-wave` | 消耗20SP及主要行动，首目标2格内，可选受伤的自己；仅治疗同玩家控制的存活受伤单位，地空均可。每目标基础治疗5～10，后继从上一目标2格内优先选当前HP/有效最大HP比例最低者，再按距离；最多3个不同目标，不衰减、不超过最大生命 |
 | 闪电链 / `goblin-chain-lightning` | 消耗20SP及主要行动，首目标3格内的存活敌人，地空均可；各目标4～8基础魔法伤害。后继从上一目标2格内选最近敌人，再按当前HP；最多3个不同目标，各段独立取值、不衰减 |
 
-两技能均无独立冷却，可先移动再施法，施法后不能移动或普攻；取消、SP不足或非法首目标不消费。治疗不含同队其他玩家单位，两者不作用于建筑、死者或中立。距离按占地最近正交格计算，2×2按单位Id去重；排序最终按Top、Left、Id稳定比较。选择首目标后显示完整预计链及各目标区间，状态变化需重新确认；实际每击及同步回调后重选后继，保存命中足迹，首目标死亡仍可续跳，无后继正常结束且不退费用。
+两技能均无独立冷却，可先移动再施法，施法后不能移动或普攻；取消、SP不足或非法首目标不消费。治疗不含同队其他玩家单位，两者不作用于建筑、死者或中立。距离按占地最近正交格计算，2×2按单位Id去重；排序最终按Top、Left、Id稳定比较。悬停显示完整预计链及各目标区间，选择合法首目标后直接施放；实际每击及同步回调后重选后继，保存命中足迹，首目标死亡仍可续跳，无后继正常结束且不退费用。
 
 ## 6. 可获得技能
 
@@ -40,6 +40,7 @@ Magical远程单目标，射程1～2；前伸法杖，从杖头释放一道蓝�
 | 攻击候选 | `Goblin_GoblinShaman_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
 | 重受击与致死 | `Goblin_GoblinShaman_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用并渐隐 |
 | 轻受击 | `Goblin_GoblinShaman_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
+| 疲劳 | Goblin_GoblinShaman_Fatigue | CrownAnimationNotMoving；疲劳双帧各0.8秒 |
 | 双待机 | `Goblin_GoblinShaman_Idle` | `CrownAnimationNotMoving`；双姿态按待机停留区间循环 |
 | 移动 | `Goblin_GoblinShaman_Movement` | `CrownAnimationMoving`；四帧按移动表现时间循环 |
 | 技能姿态 | `Goblin_GoblinShaman_ChainLightning` | `CrownAnimationNotMoving`；由对应技能表现入口选取姿态 |
@@ -47,11 +48,23 @@ Magical远程单目标，射程1～2；前伸法杖，从杖头释放一道蓝�
 
 ## 8. 动画剧本
 
+比普通佝偻待机更深地俯身低头，扶腿并倚接地骨弧木杖，张口喘息；保留破袍、羽饰与垂布，双帧各0.8秒。 每张均以本外观普通待机A核对衣装、体型、皮色、武装及深色轮廓；正式帧保留普通A倍率，以原脚底和支撑中心配准，俯身屈膝保留自然高度变化。所属阵营回合开始清除疲劳并恢复普通待机；行动、受击或施法结束按当前状态恢复。
+
+[疲劳双向对照](../../../media/art/fatigue/goblin-shaman-fatigue-native-frames.png)及[普通、疲劳与全动作红蓝镜像](../../../media/art/fatigue/goblin-shaman-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。
+
+
 移动整组生图重绘四张低迈步姿态，近远侧腿交换前后位置与承重关系；持杖手携杖前行，空闲手臂在身体外侧自然前后摆动，不扶腿或贴靠大腿。脚贴近地面，不高抬脚或高抬膝，保持同一体型、服装和武器。
 
 闲置在双待机之间停留交替。移动以每帧0.3秒的四张完整姿态循环，总长仍为1.2秒；动作与受击结束后沿当前状态恢复姿态。普通攻击使用条件允许的单姿态候选，声音沿正式动画事件触发；技能和命中表现见本单位攻击与技能章节。致死复用重受击并渐隐，主体图片不烘焙程序位移或虚影。
 
+移动各帧的支撑脚底或蹄底按本外观待机基准配准，换脚保留自然抬脚与屈膝；帧偏移保存在正式动画资产，播放时沿原模型布局及朝向中心应用。
+
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次哥布林叫声，资源键为`Crown_Death_Goblin`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Goblin_GoblinShaman_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GoblinShaman_Transparent.png`；参照当前普通待机帧制作透明背景、三头身、无五官的像素全身像。
 
 - 单位/攻击/模型：`Assets/Resources/Crown/Data/CrownUnitCsvData.csv`的`Goblin_GoblinShaman`；AttackIds依次为`Goblin_GoblinShaman_PrimaryAttack`、`Goblin_GoblinShaman_HealingWave`、`Goblin_GoblinShaman_ChainLightning`，后二者SkillOnly，普攻仍只选PRIMARY。CrownUnitModelCsvData默认Visual `Goblin_GoblinShaman`；名册来自CrownFactionCsvData。
 - 双语表：`CROWN_UNIT_GOB_SHM_DISPLAYNAME`、`_DESCRIPTION`、`CROWN_ATTACK_GOB_SHM_PRIMARY_DISPLAYNAME`。
@@ -69,3 +82,5 @@ Magical远程单目标，射程1～2；前伸法杖，从杖头释放一道蓝�
 
 四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Goblin_GoblinShaman](../../../media/art/unit-four-frame-movement/goblin-goblinshaman.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 
+
+疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Goblin_GoblinShaman_Fatigue.asset)。完整原图与运行图沿本外观FlatFrames/Fatigue子目录在Originals/Resources镜像保存，当前作者参数保存在正式资产。[成稿与提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/goblin-infantry-casters-prompts.json)。

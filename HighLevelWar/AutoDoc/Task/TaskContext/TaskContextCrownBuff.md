@@ -31,5 +31,6 @@
 单位创建时使用UnitCreating：主体已具备标识、定义、所属方及坐标，尚未授予科技技能、绑定所属方最终属性、初始化生命护盾或加入战场。CrownOnCreating 可登记实例身份标签，召唤定义由 CrownUnitCsvData.IsSummon 判断，此时运行时 Summon 施工信息尚不存在。单位创建后仍使用UnitSpawned，此时单位已初始化并加入战场；旧出生科技响应保留该阶段。两个事件分别匹配同名配置响应，不相互重放。己方回合结束使用OwnTurnEnded。事件响应上下文接收对应配置的有类型参数；各响应独立借用事件主体和死亡/治疗输入，结束后不持有战局引用。
 
 - `SkillId`，`string`，本次技能身份；条件可空，SkillStarted/SkillCompleted使用，其他事件可空，默认null，回池解除引用。
+- `TriggerSkillId`，`string`，被动回调所接收的实际施放技能，供魔法屏障判断触发范围。被动效果使用自己的 `SkillId` 标识来源，回池清空触发技能字段。
 
-- Damage，CrownDamageEvent，单次伤害准备/完成阶段的借用输入；条件可空，其他事件为空；持有Actor/Target、护甲后Amount、强化标记、AttackId及完成后的Loss，回池只解除引用。
+- Damage，CrownDamageEvent，单次伤害准备/完成阶段的借用输入；条件可空，其他事件为空；持有Actor/Target、护甲后Amount、攻击完成时的税前PreMitigationAmount、强化标记、AttackId及完成后的Loss；税前值包含本击出手倍率与反击修正，不含主目标护甲、来源减伤或盾血截断，非攻击附带效果保持零，事件回池归零，回池只解除引用。

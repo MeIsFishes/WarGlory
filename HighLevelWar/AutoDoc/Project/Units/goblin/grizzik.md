@@ -1,0 +1,71 @@
+# 格里兹克·抢冠
+
+## 1. 基本信息与一句话描述
+
+英雄ID：`GRIZZIK`；单位ID：`Goblin_Grizzik`；哥布林军阀，通过不同升级组合指挥两槽召唤部队。
+
+## 2. 英雄定位
+
+召唤与部队组合型英雄，依靠升级选择形成不同近远程、机动和大型部队；自身普通攻击用于近身自卫。SP限制连续召唤，宽占地组合需要提前寻找空地。
+
+## 3. 外观与武装
+
+### 每一级外形
+
+- 1级：模型 `Goblin_Grizzik_L1`，普通预览 `Grizzik_L1_Idle_A_Preview`；铁冠与补丁布衣。
+- 2级：模型 `Goblin_Grizzik_L2`，普通预览 `Grizzik_L2_Idle_A_Preview`；铁冠、皮甲与铁护肩。
+- 3级：模型 `Goblin_Grizzik_L3`，普通预览 `Grizzik_L3_Idle_A_Preview`；铁冠、胸甲、护肩及胫甲。
+- 4级：模型 `Goblin_Grizzik_L4`，普通预览 `Grizzik_L4_Idle_A_Preview`；铁冠、完整战袍和加强甲胄。
+- 5级：模型 `Goblin_Grizzik_L5`，普通预览 `Grizzik_L5_Idle_A_Preview`；金冠、毛领披风及完整甲胄。
+
+单位简版头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Goblin_Grizzik_Transparent`，以当前5级正常待机帧为参考，采用透明背景、三头身、无五官像素全身像。招募身份头像由英雄表 `PortraitKey` 配置：`Crown_Grizzik_Portrait`，透明手绘胸像以绿皮、长耳、铁冠和红围巾为识别特征。
+
+## 4. 攻击与特殊行为
+
+普通近战使用空手拳击或低踢候选。召唤技能按该槽当前组合生成单位；范围和效果分别复核完整占地，失败不扣费、不进入冷却。已有召唤单位保留生成时组合。
+
+## 5. 天生技能
+
+- 技巧纯熟 `hero-proficiency`：升级时提高生命、攻击、护盾与SP上限，每次升级增加SP恢复；成长百分比在共用乘区相加。
+- 英雄坚韧 `hero-tenacity`：本人回合开始恢复生命，达到技能等级门槛后提高恢复量。
+
+
+无可施放召唤；空槽须先选择升级。
+
+## 6. 可获得技能
+
+十二项召唤升级分别属于两个技能槽。首项解锁该槽召唤，继续选择则替换为融合召唤，保留该槽已有冷却。对应技能清单与组合身份见 [融合单位配置表](../../../../Assets/Resources/Crown/Data/CrownSummonRecipeCsvData.csv)。
+
+## 7. 动画清单
+
+各级模型具有 Idle、Fatigue、Movement、PrimaryAttack、Summon、HitReaction_Light、HitReaction_Heavy 正式动画；五级动作组分别使用对应等级前缀，死亡复用重受击。
+
+## 8. 动画剧本
+
+待机与移动保持背手，普通攻击按拳或低踢候选播放；召唤放开一臂摊掌，沿正式技能动画事件输出外扩虚影。受击、移动和消失使用原表现生命周期，不在技能Task内等待动画。
+
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次哥布林叫声，资源键为`Crown_Death_Goblin`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
+## 9. 配置与资源索引
+
+六类召唤升级统一使用被动浅蓝底的手绘组件意象；格里兹克的实际召唤主动技能使用对应融合单位的像素头像主体加深蓝底。普通召唤与融合召唤均取对应单位头像，保留像素画风；召唤槽替换或组合后沿技能绑定显示对应单位，不改单位自身透明头像。升级项仍使用手绘插画，不套用召唤主动技能的像素头像。
+
+
+CrownHeroCsvData、CrownHeroUpgradeCsvData、CrownUnitCsvData、CrownAttackCsvData、CrownUnitModelCsvData、CrownSkillCsvData、CrownSummonCsvData、CrownSummonRecipeCsvData；中英文Loc表。正式资源均由Resources索引加载。
+
+## 10. 升级项
+
+按 Row 配置分两行，同行按英雄UpgradeIds注册顺序。每组具有容量限制，同类跨组互斥；界面图标悬浮预览将锁定的项，购买后显示与科技一致的灰遮罩及锁。
+
+- `GRIZZIK-S1-WARRIOR`：战士；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
+- `GRIZZIK-S1-SPEARMAN`：长矛手；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
+- `GRIZZIK-S1-ARCHER`：弓箭手；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
+- `GRIZZIK-S1-BOMBER`：爆破手；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
+- `GRIZZIK-S1-BOAR`：野猪；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
+- `GRIZZIK-S1-OGRE`：食人魔；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
+- `GRIZZIK-S2-WARRIOR`：战士；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
+- `GRIZZIK-S2-SPEARMAN`：长矛手；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
+- `GRIZZIK-S2-ARCHER`：弓箭手；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
+- `GRIZZIK-S2-BOMBER`：爆破手；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
+- `GRIZZIK-S2-BOAR`：野猪；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
+- `GRIZZIK-S2-OGRE`：食人魔；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。

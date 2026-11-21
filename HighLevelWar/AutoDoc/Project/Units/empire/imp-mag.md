@@ -46,7 +46,8 @@
 | 重受击与致死 | `Empire_Mage_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用并渐隐 |
 | 轻受击 | `Empire_Mage_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
 | 双待机 | `Empire_Mage_Idle` | `CrownAnimationNotMoving`；相近完整姿态按停留间隔交替 |
-| 攻击候选 | `Empire_Mage_MeleeAttack_Heavy` | `CrownAnimationNotMoving`；单姿态候选 |
+| 疲劳待机 | `Empire_Mage_Fatigue` | 疲劳时双帧循环；每帧0.8秒 |
+| 攻击候选 | `Empire_Mage_MeleeAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
 | 攻击候选 | `Empire_Mage_MeleeAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
 | 移动 | `Empire_Mage_Movement` | `CrownAnimationMoving`；四帧低迈步按表现时间循环 |
 | 攻击候选 | `Empire_Mage_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
@@ -55,11 +56,17 @@
 
 ## 8. 动画剧本
 
+疲劳时俯身以双手扶接地水晶木杖喘息。两张独立完整姿态通过头肩与胸部的小幅变化表达呼吸，沿普通待机A核对服饰、体型、配色与装备；所属阵营回合开始恢复普通待机。攻击、移动及受击继续使用原动作，结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/empire-mage-fatigue-native-frames.png)与[全部姿态对照](../../../media/art/fatigue/empire-mage-all-poses.png)为同尺度Edit Mode生产Controller采样，含左右镜像及红蓝阵营染色。
+
 双待机保持同一水晶木杖、长袍和头身体型，按各自停留间隔交替。移动使用接触、过步、对侧接触、对侧过步四帧，近远腿交换前后与支撑，袍摆随短步幅折叠，两脚贴近地面。每帧0.3秒，循环仍为1.2秒，原脚步声保留在0与0.6秒。[四帧双向对照](../../../media/art/unit-four-frame-movement/empire-mage.png)为Edit Mode生产Controller采样。
 
 远程魔法沿正式投射物表现，命中以实际抵达为准；近战从现有法杖攻击候选选取完整姿态，双方位移、命中、虚影及声音沿现有表现配置。轻重受击各用对应单姿态，致死复用重受击并渐隐，结束恢复或回收。
 
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Empire_Mage_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Empire_Mage_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 来源 |
 | --- | --- |
@@ -71,3 +78,5 @@
 
 
 移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Mage/Movement/`；运行图为对应`Assets/Resources/`目录。新增过步整帧生图，无肢体拼接；按面部与支撑脚底地标设置新帧Scale/Offset，原模型布局保留。
+
+疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Empire_Mage_Fatigue.asset)。完整源图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-MAG-Fatigue/`，运行帧位于对应`Assets/Resources/`目录；[生成提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/infantry-casters-prompts.json)保留八张原图制作记录。

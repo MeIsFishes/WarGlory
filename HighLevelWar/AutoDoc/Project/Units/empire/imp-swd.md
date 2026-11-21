@@ -45,19 +45,26 @@
 | 重受击与致死 | `Empire_Swordsman_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用重受击并渐隐 |
 | 轻受击 | `Empire_Swordsman_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
 | 双待机 | `Empire_Swordsman_Idle` | `CrownAnimationNotMoving`；双姿态按停留间隔交替 |
+| 疲劳待机 | `Empire_Swordsman_Fatigue` | 疲劳时双帧循环；每帧0.8秒 |
 | 移动 | `Empire_Swordsman_Movement` | `CrownAnimationMoving`；四帧低迈步按移动表现时间循环 |
-| 攻击候选 | `Empire_Swordsman_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单姿态候选 |
+| 攻击候选 | `Empire_Swordsman_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
 | 攻击候选 | `Empire_Swordsman_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
 
 详见[动画剧本](#8-动画剧本)。
 
 ## 8. 动画剧本
 
+疲劳时低头俯身，以接地长剑支撑，盾牌下垂。两张独立完整姿态通过头肩与胸部的小幅变化表达呼吸，沿普通待机A核对服饰、体型、配色与装备；所属阵营回合开始恢复普通待机。攻击、移动及受击继续使用原动作，结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/empire-swordsman-fatigue-native-frames.png)与[全部姿态对照](../../../media/art/fatigue/empire-swordsman-all-poses.png)为同尺度Edit Mode生产Controller采样，含左右镜像及红蓝阵营染色。
+
 待机在相近姿态之间停留交替。移动使用接触、过步、对侧接触、对侧过步四张姿态，近远侧腿交换前后与支撑，双脚贴近地面；保留原头身、剑盾和衣甲。每帧0.3秒，循环仍为1.2秒，原脚步声保留在0与0.6秒。[四帧双向对照](../../../media/art/unit-four-frame-movement/empire-swordsman.png)为Edit Mode生产Controller采样。
 
 近战按正式条件选取完整攻击姿态，命中、位移、虚影和声音沿现有表现配置；结束恢复当前站立状态。轻重受击按条件选择，致死复用重受击并渐隐。
 
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Empire_Swordsman_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Empire_Swordsman_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 来源 |
 | --- | --- |
@@ -68,3 +75,5 @@
 | 初始头像 | [Crown_IMP_SWD](../../../../Assets/Resources/Crown/Art/Units/Crown_IMP_SWD.png) |
 
 移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Swordsman/Movement/`；运行图为对应`Assets/Resources/`目录。新增过步为完整人物生图，无身体或肢体拼接；按原画真实长宽、头盔与支撑脚底设置新帧Scale/Offset，模型布局保留。
+
+疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Empire_Swordsman_Fatigue.asset)。完整源图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-SWD-Fatigue/`，运行帧位于对应`Assets/Resources/`目录；[生成提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/infantry-casters-prompts.json)保留八张原图制作记录。

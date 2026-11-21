@@ -1,0 +1,19 @@
+# 马丁 · 布道者
+
+`MARTIN` 对应可征募的共和国步兵英雄 `Republic_Martin`。基础生命 40、护甲 0、移动 4、视野 4，起始 SP 上限 40，每回合恢复 5 SP。初始技能为 `martin-healing-wave`、`hero-proficiency`、`hero-tenacity`。完整规则和升级见[玩家设计说明](../../../Design/martin.md)。
+
+| 等级 | 模型 | 学者服饰 |
+| --- | --- | --- |
+| 1 | Republic_Martin_Level1 | 棕色短袍、系带肩披和素色软帽 |
+| 2 | Republic_Martin_Level2 | 深蓝学士袍和短垂尾学术兜帽 |
+| 3 | Republic_Martin_Level3 | 橄榄绿硕士袍、浅色内衬和单侧长垂襟 |
+| 4 | Republic_Martin_Level4 | 深灰讲师长袍、象牙色衣袖和折叠帽 |
+| 5 | Republic_Martin_Level5 | 深蓝博士礼袍、酒红衣襟、金色滚边和博士帽 |
+
+五级沿用成人中等体型、棕皮靴和打开的圣经。每级各有双待机、双移动、双疲劳、轻重受击、高位与低位前踢和一张施法姿态，共 55 张。移动帧各 0.6 秒。近战使用 `Kick` 组，远程普攻使用 `Primary` 组。治疗波、曳光弹、传送和辩经沿本级施法姿态调用各自的动画组及效果。致死复用重受击并沿人类死亡渐隐。
+
+青绿色兜帽和肩披进入阵营染色。布袍、帽、皮靴、圣经和金边保留原材质色。棋盘预览使用各级待机 A，独立招募胸像使用五级学袍。
+
+- [单位](../../../../Assets/Resources/Crown/Data/CrownUnitCsvData.csv) · [英雄身份](../../../../Assets/Resources/Crown/Data/CrownHeroCsvData.csv) · [五级模型](../../../../Assets/Resources/Crown/Data/CrownUnitModelCsvData.csv)
+- [攻击](../../../../Assets/Resources/Crown/Data/CrownAttackCsvData.csv) · [技能](../../../../Assets/Resources/Crown/Data/CrownSkillCsvData.csv) · [升级](../../../../Assets/Resources/Crown/Data/CrownHeroUpgradeCsvData.csv)
+- [全身原图目录](../../../../ArtSources/Animations/Originals/Crown/Art/Units/Republic/Martin/) · [招募胸像](../../../../Assets/Resources/Crown/Art/Heroes/Martin/Crown_Martin_Portrait.png)

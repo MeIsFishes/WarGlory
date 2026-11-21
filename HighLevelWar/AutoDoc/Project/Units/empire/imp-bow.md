@@ -40,26 +40,33 @@
 | 用途 | 正式动画ID | 条件与循环 |
 | --- | --- | --- |
 | 双待机 | Empire_Archer_Idle | CrownAnimationNotMoving；两张待机交替，进入行动后重置 |
+| 疲劳双待机 | Empire_Archer_Fatigue | CrownAnimationNotMoving；疲劳时自动选择独立双帧，所属回合开始恢复普通待机 |
 | 移动 | Empire_Archer_Movement | CrownAnimationMoving；四帧低迈步，按移动表现时间循环 |
 | 满弦抛射 | Empire_Archer_PrimaryAttack_Light | CrownAnimationNotMoving；单帧发射 |
-| 近战候选 | Empire_Archer_MeleeAttack_Light、Empire_Archer_MeleeAttack_Heavy | CrownAnimationNotMoving；两候选随机，单次动作 |
+| 近战候选 | Empire_Archer_MeleeAttack_Light、Empire_Archer_MeleeAttack_Light | CrownAnimationNotMoving；两候选随机，单次动作 |
 | 轻受击 | Empire_Archer_HitReaction_Light | CrownAnimationLightHit；单次反应 |
 | 重受击与致死复用 | Empire_Archer_HitReaction_Heavy | CrownAnimationHeavyHit；致死直接使用同一配置与图片 |
 
 ## 8. 动画剧本
+
+疲劳待机低头前倾、略屈膝，空闲手扶在大腿膝上，持弓手把长弓放低，保留弓弦、背部箭筒与全部箭羽；胸肩和头部小幅吸气变化，双脚保持共同落地位置。模型Fatigue请求映射至Empire_Archer_Fatigue，原图位于ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW-Fatigue/，运行图528方形，正式帧键为Crown_IMP_BOW_Fatigue_01/02。见[双向疲劳采样](../../../media/art/fatigue/empire-archer-fatigue-native-frames.png)和[含疲劳的全部姿态对照](../../../media/art/fatigue/empire-archer-all-poses.png)；自动切换、切帧及所属回合恢复已在Edit Mode生产Controller验证，非游戏内验收。
 
 - 待机与移动：双待机保持同一体型与装备，移动以接触、过步、对侧接触、对侧过步四帧交换前后腿，双脚贴近地面，每帧0.3秒，循环仍为1.2秒；持弓手与另一手均为完整棕色皮手套，手指包握弓把；原图与正式帧共同决定脚底配准。原脚步声保留在0与0.6秒。[四帧双向对照](../../../media/art/unit-four-frame-movement/empire-archer.png)为Edit Mode生产Controller采样。
 - 远程：触发Primary后显示抬弓满弦姿态，箭矢沿弓把发射口进入正式投射物流程；射手不前移，目标在实际抵达后才播放受击、位移与虚影。发射姿态没有剑风，声音来自该动作的正式事件。
 - 近战：从两个合法候选中抽取同一事件内稳定的姿态；MeleeA闭握弓把并斜切，刀风沿实际刃尖路径；使用原近战位移、同步反应和扩大渐隐攻击虚影。
 - 受击与结束：轻重按受创状态选择；致死强制使用同一重受击，在反应过程中渐隐并清除受击虚影。轻重受击分别播放统一反应声音，存活者回到待机，结束按原流程清理帧资源引用。
 
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Empire_Archer_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Empire_Archer_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 当前来源 |
 | --- | --- |
 | 单位、攻击、模型 | Assets/Resources/Crown/Data/下CrownUnitCsvData.csv、CrownAttackCsvData.csv及CrownUnitModelCsvData.csv，ID见第1、4章 |
 | 布局 | CrownPresentationData.asset中Empire_Archer |
-| 当前姿态 | Crown_IMP_BOW_Idle_Flat_01、Crown_IMP_BOW_Single_IdleB、Crown_IMP_BOW_Movement_A/B、Crown_IMP_BOW_Primary_Light_Flat_08、Crown_IMP_BOW_Single_MeleeA、Crown_IMP_BOW_Single_MeleeB、Crown_IMP_BOW_Hit_Light_Flat_03、Crown_IMP_BOW_Hit_Heavy_Flat_03；Primary与MeleeA为本次重绘 |
+| 当前姿态 | Crown_IMP_BOW_Idle_Flat_01、Crown_IMP_BOW_Single_IdleB、Crown_IMP_BOW_Movement_A/B、Crown_IMP_BOW_PrimaryAttack_01、Crown_IMP_BOW_Single_MeleeAttack_01、Crown_IMP_BOW_Single_MeleeAttack_02、Crown_IMP_BOW_Hit_Light_Flat_03、Crown_IMP_BOW_Hit_Heavy_Flat_03；Primary与MeleeA为本次重绘 |
 | 原图 | ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/与IMP-BOW-Single/ |
 | 运行图片 | Assets/Resources/Crown/Art/Units/FlatFrames/IMP-BOW/与IMP-BOW-Single/；精度记录为ArtSources/Animations/manifest.json |
 | 本次提示词 | ArtSources/Animations/FrameBakeSources/archer-revision-2026-10-29/prompts.json；使用内置image_gen，记录制作输入及最终路径 |

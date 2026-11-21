@@ -10,7 +10,7 @@
 
 ## 2. 单位定位
 
-两阵营共享的治疗支援，兼具圣光与杖击；应在友军保护下选择治疗或攻击，不把治疗当作伤害。
+两阵营共享的治疗支援，兼具圣光与杖击；应在友军保护下选择治疗或攻击，不把治疗当作伤害。帝国在王宫研发圣餐礼后可提升己方牧师的生命上限。
 
 ## 3. 外观与武装
 
@@ -51,7 +51,8 @@
 | `Shared_Priest` | 轻受击 | `Shared_Priest_HitReaction_Light` | `CrownAnimationLightHit`；单姿态；致死复用重受击并渐隐 |
 | `Shared_Priest` | 攻击/治疗候选 | `Shared_Priest_HolyBolt_Light` | `CrownAnimationNotMoving`；单姿态，非循环 |
 | `Shared_Priest` | 双待机 | `Shared_Priest_Idle` | `CrownAnimationNotMoving`；随机停留交替 |
-| `Shared_Priest` | 攻击/治疗候选 | `Shared_Priest_MeleeAttack_Heavy` | `CrownAnimationNotMoving`；单姿态，非循环 |
+| `Shared_Priest` | 疲劳待机 | `Shared_Priest_Fatigue` | 疲劳时双帧循环；每帧0.8秒 |
+| `Shared_Priest` | 攻击/治疗候选 | `Shared_Priest_MeleeAttack_Light` | `CrownAnimationNotMoving`；单姿态，非循环 |
 | `Shared_Priest` | 攻击/治疗候选 | `Shared_Priest_MeleeAttack_Light` | `CrownAnimationNotMoving`；单姿态，非循环 |
 | `Shared_Priest` | 低迈步移动 | `Shared_Priest_Movement` | `CrownAnimationMoving`；四帧按移动表现时间循环 |
 
@@ -59,11 +60,17 @@
 
 ## 8. 动画剧本
 
+疲劳时低头前倾，抱住经书并以接地太阳轮杖支撑。两张独立完整姿态通过头肩与胸部的小幅变化表达呼吸，沿普通待机A核对服饰、体型、配色与装备；所属阵营回合开始恢复普通待机。攻击、移动及受击继续使用原动作，结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/shared-priest-fatigue-native-frames.png)与[全部姿态对照](../../../media/art/fatigue/shared-priest-all-poses.png)为同尺度Edit Mode生产Controller采样，含左右镜像及红蓝阵营染色。
+
 待机在抱经书持太阳轮杖的两张相近姿态之间停留交替。移动使用接触、过步、对侧接触、对侧过步四帧，低位双脚与袍褶、圣带配合交换前后承重，祭衣保持踝长。法杖、经书、手部及头身体积保持；每帧0.3秒，循环仍为1.2秒，原脚步声保留在0与0.6秒。[四帧双向对照](../../../media/art/unit-four-frame-movement/shared-priest.png)为Edit Mode生产Controller采样。
 
 治疗采用单张生效人物姿态，受疗者周围的绿色粒子独立采样，不烘焙进祭衣。圣光攻击保留独立投射物，抵达后触发目标反馈；杖击按近战候选选择单姿态，位移、虚影与声音沿正式表现配置。轻重受击分别使用原姿态，致死复用重受击并渐隐；结束恢复当前站立状态。
 
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Shared_Priest_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Shared_Priest_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 来源 |
 | --- | --- |
@@ -74,3 +81,5 @@
 | 初始头像 | [Crown_IMP_PRI](../../../../Assets/Resources/Crown/Art/Units/Crown_IMP_PRI.png) |
 
 移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Shared_Priest/Movement/`。运行图为对应`Assets/Resources/`目录；正式作者资产为各外观的`_Movement.asset`。新增过步整帧生图，无肢体拼接；新帧按头部与支撑脚底设置Scale/Offset，原模型布局保留。
+
+疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Shared_Priest_Fatigue.asset)。完整源图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-PRI-Fatigue/`，运行帧位于对应`Assets/Resources/`目录；[生成提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/infantry-casters-prompts.json)保留八张原图制作记录。

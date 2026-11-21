@@ -16,6 +16,8 @@ ID：`Goblin_OgreWarrior`；阵营：哥布林；三本普通兵种。黄色巨�
 
 ## 4. 攻击与特殊行为
 
+普通待机第二帧补偿源图身体偏小，保持支撑位置与装备比例，已从完整原图重导入并重建预览。[同尺度双向待机对照](../../../media/art/unit-registration-2026-11-09/idle-registration.png)第三行对应本单位。
+
 普通攻击为单目标近战物理；两被动的触发效果见下章，不增加控制或额外反击次数。
 
 ## 5. 天生技能
@@ -33,20 +35,31 @@ ID：`Goblin_OgreWarrior`；阵营：哥布林；三本普通兵种。黄色巨�
 
 | 用途 | 实际动画ID | 条件Task及播放 |
 | --- | --- | --- |
-| 攻击候选 | `Goblin_OgreWarrior_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单姿态候选 |
+| 攻击候选 | `Goblin_OgreWarrior_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
 | 攻击候选 | `Goblin_OgreWarrior_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
 | 重受击与致死 | `Goblin_OgreWarrior_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用并渐隐 |
 | 轻受击 | `Goblin_OgreWarrior_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
+| 疲劳待机 | `Goblin_OgreWarrior_Fatigue` | `CrownAnimationNotMoving`；疲劳状态双帧各0.8秒循环 |
 | 双待机 | `Goblin_OgreWarrior_Idle` | `CrownAnimationNotMoving`；双姿态按待机停留区间循环 |
 | 移动 | `Goblin_OgreWarrior_Movement` | `CrownAnimationMoving`；四帧按移动表现时间循环 |
 
 ## 8. 动画剧本
 
+疲劳时俯身低头喘息，一手扶腿，另一手握直立钉头棒；棒柄下端银色包头接地，棒头保持朝上，每帧0.8秒。保留金黄色皮肤、大型体格、交叉胸带、胸盘、红布与带刺护甲；身体沿普通待机倍率与棕靴底配准，不以棒端定脚底。行动或受击结束后按疲劳状态恢复；所属阵营回合开始清除后恢复普通双待机。
+
 移动使用独立绘制的四张低迈步姿态，近远侧腿交换前后位置与承重关系；脚贴近地面，不高抬脚或高抬膝，保持同一体型、服装和武器。
 
 闲置在双待机之间停留交替。移动以每帧0.3秒的四张完整姿态循环，总长仍为1.2秒；动作与受击结束后沿当前状态恢复姿态。普通攻击使用条件允许的单姿态候选，声音沿正式动画事件触发；技能和命中表现见本单位攻击与技能章节。致死复用重受击并渐隐，主体图片不烘焙程序位移或虚影。
 
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次食人魔叫声，资源键为`Crown_Death_Ogre`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Goblin_Ogre_TransparentWarrior`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_Ogre_TransparentWarrior.png`；参照当前普通待机帧制作透明背景、三头身、无五官的像素全身像。
+
+疲劳正式资产：[Goblin_OgreWarrior_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Goblin_OgreWarrior_Fatigue.asset)；[疲劳A/B双向](../../../media/art/fatigue/goblin-ogre-warrior-fatigue-native-frames.png)、[普通/疲劳及全动作红蓝双向](../../../media/art/fatigue/goblin-ogre-warrior-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。完整原图与运行图分别位于本外观FlatFrames的Fatigue子目录，选稿和提示词见[制作记录](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/goblin-specialists-prompts.json)。
+
+[正式全姿态双向染色对照](../../../media/art/ogre-club-redraw/Goblin_OgreWarrior-native-poses.png)：重受击采用完整重绘帧，金属棒尾、双手握点、木杆和尖刺棒头同轴笔直，保持黄色皮肤、红布、肩甲及原屈膝支撑关系；致死沿同一重受击帧复用。
 
 单位：`Assets/Resources/Crown/Data/CrownUnitCsvData.csv`中的`Goblin_OgreWarrior`；攻击：同目录`CrownAttackCsvData.csv`中的`Goblin_OgreWarrior_PrimaryAttack`；默认模型：`CrownUnitModelCsvData.csv`中的`Goblin_OgreWarrior`，Priority=0，VisualId=`Goblin_OgreWarrior`。阵营名册为`CrownFactionCsvData.csv`的Goblin行。名称与说明在`Assets/Resources/Crown/Localization/Loc_zh_CN.csv`和`Loc_en_US.csv`。
 

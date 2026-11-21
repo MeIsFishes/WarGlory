@@ -12,17 +12,19 @@ TaskContextCrownSkill；HighLevelWar.TaskContextCrownSkill。
 
 - `State`，`CrownBattleState`，当前战局；不可空，默认null。
 - `Unit`，`CrownUnitState`，技能施放者；不可空，默认null。
-- `Target`，`CrownUnitState`，单位目标；条件可空，Enemy/Friendly需要目标，Instant固定null，Cell可空，默认null。
-- `Cell`，`CrownCell`，效果位置；不可空（值类型），Enemy/Friendly使用目标当前格，Cell使用请求格，Instant使用施放者当前格，回池默认(0,0)。
+- `Target`，`CrownUnitState`，单位目标；条件可空，Self为施法者，SelfCell与默认模式的Instant为null，Enemy/Friendly需要目标，Cell可空，默认null。
+- `Cell`，`CrownCell`，效果位置；不可空（值类型），自动施放使用施法者当前格，手选单位或地格使用已选位置；受控召唤的请求格为有中心单元格时的中心格，否则为左下格，回池默认(0,0)。
+- `AimArea`，`CrownUnitFootprint?`，已选中的完整侧边区域值；可空，默认null表示非侧边区域，未按地图边界裁切；结算后复制至本次战斗事件，不借用集合，回池归空。
 - `Skill`，`CrownSkillCsvData`，当前技能定义；不可空，默认null。
 - `Resolved`，`bool`，效果实际生效标记；不可空（值类型），默认false；true与图成功共同允许资源和冷却结算，false表示未生效、不扣费。
 
+- TargetUnitId、ExcludedTargetSourceId，string，可选的单位身份和排除来源。空值不参与匹配，回池清空。
 - TargetType，ECrownSkillTarget，施放格目标模式；不可空，默认 Instant。
 - MinimumRange，int，应用有效属性修正后的最小距离；不可空，默认零。
 - MaximumRange，int，应用有效属性修正后的最大距离；不可空，默认零。
 - GridColor，Color，格子提示颜色及透明度；不可空，默认透明。
-- Cells，List<CrownCell>，可施放的可见范围格；不可空，默认空集合。
-- HintCells，List<CrownCell>，悬停位置对应的地图内区域格；不可空，默认空集合。
+- Cells，List<CrownCell>，可施放的可见范围格；不可空，默认空集合；受控召唤保存统一记录格，供鼠标、行动与AI直接使用。
+- HintCells，List<CrownCell>，悬停位置按配置几何裁切后的地图内区域格；不可空，默认空集合；受控召唤由记录格还原完整占地，提示裁切不代表越界位置可以生成。
 - TargetCells，List<CrownCell>，本次正式效果已经确定的目标格；不可空，默认空集合，其他类技能允许为空。
 - CombatEvents，TaskContextCrownBuff，本次技能效果的同步事件通道及回调输入；条件可空，查询和选取阶段为空，效果阶段有效，默认 null。
 - EffectEventStart，int，本次即时效果的战斗事件起始位置；条件可空，读取本次真实命中时不可省略，默认0，必须在当前State.Events范围内；回池归零，不表示同步事件通道的计数。
@@ -40,3 +42,7 @@ TaskContextCrownSkill；HighLevelWar.TaskContextCrownSkill。
 - ChainVisited，HashSet<int>，本次链已经命中的单位Id；不可空，默认空，回池清空。
 
 - `CheckTargetCell`，`bool`，是否执行目标格依赖合法性检查；可空，默认false。QueryCells目标查询设true，全局可用性/最大范围/瞬发查询设false，回池重置。
+- ScanPreview，bool，只读查询标记；可空，默认false。施放条件图设置为true，方向查询节点借用true并在finally恢复，通用位移和伤害提交拒绝true；回池清零，不作为跨阶段继承输入。
+- FilterAiCells，bool，是否使用查询输出的AI候选名单；可空，默认false，true时AI只选AiCells，false保持原AI选格；回池清零。
+- AiCells，List<CrownCell>，本次查询允许AI选取的可见方向；可空（集合始终存在），默认空，FilterAiCells=true时生效，不改变玩家Cells；回池清空。
+- RelocationCell，CrownCell?，选中单位位移的权威落点记录格。非位移技能为空，回池清空。落点的记录格沿受控召唤规则还原目标完整占地。

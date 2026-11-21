@@ -17,6 +17,8 @@
 - 字段来源摘要：无自定义节点字段，使用 Context 输入。
 - Blackboard 来源摘要：未读取 Blackboard。
 
+- 哥布林臼炮复用本效果图，范围由CrownSkillCrossCells提供，落点由CrownSkillAreaTargets提供。随机散射落点对己方、同盟和敌方占用者均结算伤害；地图可见性与单位隐蔽规则继续生效，空格记录落空。冷却、SP及行动由统一技能入口提交。
+
 ### 关联图：CrownAttackGroup
 
 - json 路径：`Assets/Resources/Crown/Task/CrownAttackGroup.json`。

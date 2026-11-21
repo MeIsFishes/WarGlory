@@ -18,6 +18,8 @@ GameEngineBase在单例登记后检查当前引擎身份；被拒绝的重复对
 
 ## 4. LoadItem项
 
+Crown数据组从ScriptableObjectAssets正式登记表加载。InitializeFrontEnd先验证英雄、模型和召唤配置，再建立前端状态并初始化CrownCursor；模型引用的动画未登记会中止初始化，使自定义光标保持系统默认。新增动画需走BbxScriptableObject.ExportAssetPath登记，不能依靠目录扫描验证替代正式启动加载。
+
 InitializeFrontEnd作为首个LateLoadItem，在Crown数据组可用后通过EcsApi.AddSingletonRawComponent创建前端状态。组件Allocate初始化快捷键帧标记并通过CrownHotkeyBinding注册InputApi回调；Unload移除组件，Collect注销回调、清空帧标记、销毁染色材质缓存、停止音乐句柄与效果组，并恢复默认前端选择。
 
 随后执行 `PrepareShaders`：通过 `ResourceApi.LoadNativeMaterials` 收集 `Crown/UI`、`Crown/Art/UI` 与 `Crown/Fonts` 中的作者材质及字体子材质，去重并由 BaseStage 持有到卸载。`CrownBoardRenderPreparation.WarmShaders` 在离屏目标上用原生 Canvas 与 SpriteRenderer 提交绘制，覆盖普通 UI 和带额外顶点通道的 UI，以及 Shader 已声明的裁剪和透明裁切组合；字体描边、阴影等 shader_feature 保留作者材质状态，不额外生成项目未使用且构建可能剥离的组合。Editor 同步编译并校验每个 Pass；批次结束统一回读等待 GPU 完成后加载项才结束，日志记录材质与提交数量。异步加载按材质让出执行，首个菜单开放操作前完成准备；之后菜单、战场及地图编辑器切换保留 BaseStage，不重复全量预热。同步 Load 同样完成预热。

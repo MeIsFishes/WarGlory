@@ -18,6 +18,8 @@
 
 `CrownSettingsController`配对`CrownSettingsView`。音量、平移速度、缩放速度与闪光即时生效，连续拖动合并并延时保存，隐藏时提交剩余保存。刷新滑杆使用`SetValueWithoutNotify`。
 
+反馈页只有镜头震动开关与闪光强度滑杆；播放使用各动画的常态时长，设置数据和Prefab都没有动画模式。旧偏好JSON中的已移除字段由现有JsonUtility忽略，其他偏好照常加载；下次保存仅写当前字段。
+
 改键按钮建立待处理操作，`OnCrownUpdate`采集键盘后调用同一`AcceptBindingKey`入口；输入回放也可调用此入口。只有页面显示、无显示预览、存在待改键且没有待确认冲突时接受合法键盘键。空键、鼠标键和未定义枚举被拒绝。同键直接完成；冲突只展示确认，不立即改值，点击替换交换两个操作的键位。取消、切页或隐藏撤销待处理改键。保存前校验键位唯一性与取消键有效性。接受合法候选键时消费当前输入帧，绑定取消键不会同时触发页面返回。
 
 九个已绑定快捷键由CrownFrontEndComponent持有的CrownHotkeyBinding向InputApi注册按下/持续模式；框架InputSystem采样，CrownPageInputSystem在其后同步改键、处理页面返回和战场输入。旧键注册在替换时解除，Base卸载回收Front时全部注销，重入重新绑定。设置页未确定的新键仍以原始键盘采集进入AcceptBindingKey。

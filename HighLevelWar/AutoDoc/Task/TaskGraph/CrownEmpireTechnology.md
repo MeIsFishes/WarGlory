@@ -130,3 +130,5 @@
 - 字段来源摘要：无字段。
 - Blackboard来源摘要：本图不读取Blackboard；后续CSV响应由科技绑定注入。
 - 后续图：匹配的CSV响应图。
+
+冲锋科技`empire-charge`沿已有Attributes响应调用CrownTechnologyApply，UnitId筛选Empire_Knight，SkillId授予同名主动技能；完成及以后出生均使用原入口，Describe只读。技能及表现入口见[冲锋图集](CrownSkillCharge.md)。

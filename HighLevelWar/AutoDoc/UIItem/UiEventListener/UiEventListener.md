@@ -43,7 +43,7 @@
 
 - 描述：指针在同一对象上持续停留后触发的回调，每次进入只触发一次。
 - 默认行为：等待通用悬停时长后触发；按住鼠标或拖拽期间重新等待，退出或禁用对象时取消。没有订阅者时不启动等待。
-- 配置值说明：传入 `UnityAction<PointerEventData>`，或通过 `AddCallback(EUiEvent.Hover, callback)` 注册；传入空值不执行回调。时长统一读取 `UiHoverDelay<T>.DelaySeconds`，不在单个对象上配置。
+- 配置值说明：传入 `UnityAction<PointerEventData>`，或通过 `AddCallback(EUiEvent.Hover, callback)` 注册；传入空值不执行回调。时长统一读取 `UiHoverDelay<T>.DelaySeconds`，当前为0.1秒，不在单个对象上配置。
 
 ### OnPointerClick
 

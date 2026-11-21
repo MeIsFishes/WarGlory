@@ -15,3 +15,11 @@
 - 字段来源摘要：持续回合从同名Blackboard字段读取，施法单位/技能/状态由绑定Context提供。
 - Blackboard来源摘要：技能CSV的独立EffectBlackboard注入`DurationOwnTurns`及标准`Changes/RollRules/IncomingRollRules`等属性来源参数。狂信使用2个窗口与1层攻击优势，排除治疗攻击。
 - 可能打开的关联图：无。施放范围由技能查询阶段独立复用`CrownSkillCastCells`的Instant模式；到期由原回合事件处理，不启动等待图。
+
+### 入口图：CrownSkillTimedWeaponAttributes
+
+- json路径：Assets/Resources/Crown/Task/CrownSkillTimedWeaponAttributes.json；行为树，绑定TaskContextCrownSkill。
+- 结构：Root → Sequence → Apply、Weapon，两个节点均为TaskOnceCrownSkillTimedAttributes；同步依次登记，不共用节点实例。
+- 字段来源摘要：两节点DurationOwnTurns读取同名Blackboard；Weapon.InputPrefix固定为Weapon，Apply沿空前缀。
+- Blackboard来源摘要：robinhood-aim的EffectBlackboard提供Changes以及WeaponChanges、WeaponAttackAllTags、WeaponRollRules。移动修正使用普通来源，武器射程及对盾优势使用独立远程筛选来源，避免射程影响近战。
+- 关联图：无；同期限来源由原Buff回合事件撤回。状态模型匹配普通前缀的技能Buff。

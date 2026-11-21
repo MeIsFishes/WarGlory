@@ -13,3 +13,5 @@ TaskOnceCrownSkillChainTargets；HighLevelWar.TaskOnceCrownSkillChainTargets。
 - MaxTargets，int，包含首目标的最多不同单位数；不可空，默认3，必须为正。
 - BounceRange，int，每次后继相对上一目标足迹的最大正交距离；不可空，默认2，必须非负。
 - Policy，ECrownSkillChainPolicy，合法对象与确定性后继排序；不可空，默认NearestEnemy。NearestEnemy为非中立敌人，依距离/当前HP/Top/Left/Id；LowestHealthOwned为同玩家受伤存活单位，依HP/有效最大HP比例/距离/Top/Left/Id，含自己。策略必须与攻击或治疗类别相符。
+- Policy 另支持 LowestCurrentHealthOwned，首目标是同队活单位，后跳仅限同所有者，按绝对当前 HP 优先，允许满血单位。
+- MaxTargetsModifier、BounceDecayModifier，字符串，可空，分别读取后继目标数和衰减百分点的升级修正。BounceDecayPercent，整数，可空，默认零，累计倍率按每跳衰减计算。

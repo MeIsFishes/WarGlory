@@ -46,20 +46,27 @@
 
 | 用途 | 实际动画ID | 条件Task及播放 |
 | --- | --- | --- |
-| 攻击候选 | `Empire_PeasantLevy_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单姿态候选 |
+| 攻击候选 | `Empire_PeasantLevy_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
 | 攻击候选 | `Empire_PeasantLevy_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
 | 重受击与致死 | `Empire_PeasantLevy_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用并渐隐 |
 | 轻受击 | `Empire_PeasantLevy_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
 | 双待机 | `Empire_PeasantLevy_Idle` | `CrownAnimationNotMoving`；双姿态按待机停留区间循环 |
+| 疲劳待机 | `Empire_PeasantLevy_Fatigue` | 疲劳时双帧循环；每帧0.8秒 |
 | 移动 | `Empire_PeasantLevy_Movement` | `CrownAnimationMoving`；四帧按移动表现时间循环 |
 
 ## 8. 动画剧本
+
+疲劳时扶腿前倾，另一手扶接地草叉喘息。两张独立完整姿态通过头肩与胸部的小幅变化表达呼吸，沿普通待机A核对服饰、体型、配色与装备；所属阵营回合开始恢复普通待机。攻击、移动及受击继续使用原动作，结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/empire-peasant-levy-fatigue-native-frames.png)与[全部姿态对照](../../../media/art/fatigue/empire-peasant-levy-all-poses.png)为同尺度Edit Mode生产Controller采样，含左右镜像及红蓝阵营染色。
 
 移动使用独立绘制的四张低迈步姿态，近远侧腿交换前后位置与承重关系；脚贴近地面，不高抬脚或高抬膝，保持同一体型、服装和武器。
 
 闲置在双待机之间停留交替。移动以每帧0.3秒的四张完整姿态循环，总长仍为1.2秒；动作与受击结束后沿当前状态恢复姿态。普通攻击使用条件允许的单姿态候选，声音沿正式动画事件触发；技能和命中表现见本单位攻击与技能章节。致死复用重受击并渐隐，主体图片不烘焙程序位移或虚影。
 
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Empire_PeasantLevy_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Empire_PeasantLevy_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 来源 |
 | --- | --- |
@@ -74,3 +81,5 @@
 
 四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Empire_PeasantLevy](../../../media/art/unit-four-frame-movement/empire-peasantlevy.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 
+
+疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Empire_PeasantLevy_Fatigue.asset)。完整源图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-MIL-Fatigue/`，运行帧位于对应`Assets/Resources/`目录；[生成提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/infantry-casters-prompts.json)保留八张原图制作记录。

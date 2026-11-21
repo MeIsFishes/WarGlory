@@ -32,7 +32,9 @@ Primary轻重候选共用同套发射姿态，按轻重条件分别选择时长�
 
 ## 5. 天生技能
 
-无。当前配置未声明此类技能。
+**构装体**（`construct`，被动）：不会疲劳；由单位表的 `SkillIds` 天生授予，图标为扳手与齿轮。
+
+
 
 ## 6. 可获得技能
 
@@ -57,11 +59,17 @@ Primary轻重候选共用同套发射姿态，按轻重条件分别选择时长�
 
 ## 8. 动画剧本
 
+本单位具有构装体被动，不会疲劳，沿用普通待机，行动和受击结束后恢复普通待机，不配置疲劳动画。
+
 待机仍使用原有完整双姿态。移动使用四张完整车体：各可见木轮面改变拼板或纹理相位，轮心、直径、金属轮缘、轮毂、轴与车架固定。投臂与石弹、弩臂与弩弦、阵营旗等各自固定附属保持原形，不随移动切帧发射。每帧0.3秒，机械声保留原事件内容并保留原时刻触发，移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
 攻击与装填沿原正式动作和技能：发射姿态不因移动循环改变，独立投射物抵达后才产生目标反馈。轻重受击使用原姿态及声音，致死复用重受击并渐隐，机械碎片与离场表现沿原配置。移动时序不改变装填限制、射程或逻辑占地。
 
+死亡声音：致死时沿共用死亡表现时点播放木构件折断，资源键为`Crown_Death_WoodMachine`，由模型表`DeathSoundKeys`配置。保留完整的一次损毁过程；非致死受击和撤离不触发死亡声，尾音沿原音频作用域自然结束。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Republic_Ballista_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Republic_Ballista_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 来源 |
 | --- | --- |
@@ -77,3 +85,5 @@ Primary轻重候选共用同套发射姿态，按轻重条件分别选择时长�
 
 四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_Ballista](../../../media/art/unit-four-frame-movement/republic-ballista.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 
+
+构装体被动配置为 `CrownSkillCsvData.csv` 的 `construct`，图标：[扳手与齿轮](../../../../Assets/Resources/Crown/Art/Skills/Crown_Skill_Construct.png)。当前[普通全姿态红蓝双向对照](../../../media/art/constructs/Republic_Ballista-native-poses.png)来自固定镜头Edit Mode生产Controller，不含疲劳帧。

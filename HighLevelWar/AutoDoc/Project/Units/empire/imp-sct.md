@@ -47,19 +47,26 @@
 | 重受击与致死 | `Empire_ScoutCavalry_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用重受击并渐隐 |
 | 轻受击 | `Empire_ScoutCavalry_HitReaction_Light` | `CrownAnimationLightHit`；单姿态；致死复用重受击并渐隐 |
 | 双待机 | `Empire_ScoutCavalry_Idle` | `CrownAnimationNotMoving`；随机停留交替 |
+| 疲劳双待机 | `Empire_ScoutCavalry_Fatigue` | `CrownAnimationNotMoving`；疲劳时自动选择独立双帧，所属回合开始恢复普通待机 |
 | 骑乘移动 | `Empire_ScoutCavalry_Movement` | `CrownAnimationMoving`；独立四帧按移动表现时间循环 |
-| 近战候选 | `Empire_ScoutCavalry_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
+| 近战候选 | `Empire_ScoutCavalry_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
 | 近战候选 | `Empire_ScoutCavalry_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
 
 详见[动画剧本](#8-动画剧本)。
 
 ## 8. 动画剧本
 
+疲劳时骑手坐在鞍中前倾、低头，持缰手与前臂支在马颈附近，另一手垂下长剑；坐骑四蹄静立、低头放松，骑手头肩与坐骑头颈呈现轻微呼吸差异。马具、缰绳、马镫、披风及唯一长剑保留完整，蹄底沿普通待机支撑位置。模型Fatigue请求映射至Empire_ScoutCavalry_Fatigue；完整原图位于ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-SCT-Fatigue/，运行图540方形，正式帧键Crown_IMP_SCT_Fatigue_01/02。见[双向疲劳采样](../../../media/art/fatigue/empire-scout-cavalry-fatigue-native-frames.png)和[含疲劳的全部姿态对照](../../../media/art/fatigue/empire-scout-cavalry-all-poses.png)；自动切换、切帧及所属回合恢复已在Edit Mode生产Controller验证，非游戏内验收。
+
 待机在相近完整骑乘姿态之间停留交替。移动保持骑手坐姿、衣甲、马具和持械，马匹前腿、后腿两组分别交换近远侧的前后与承重，四蹄低迈步，不高抬膝或扬蹄。腿部从肩/髋经膝/跗关节至蹄连续，蹄毛标记随所属腿保持；骑靴始终在马镫内，缰绳连接握点和笼头。脚步声音沿原事件内容随移动帧触发，移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
 近战接触时按正式条件从攻击组选择原有完整姿态；候选名称不划分伤害轻重。前探位移、虚影及声音沿已有配置，结束恢复当前站立状态。轻重受击使用各自原姿态和声音，致死复用重受击并渐隐。
 
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次马嘶，资源键为`Crown_HorseWhinny`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Empire_ScoutCavalry_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Empire_ScoutCavalry_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 来源 |
 | --- | --- |

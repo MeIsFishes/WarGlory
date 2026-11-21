@@ -18,6 +18,7 @@
 - `Counter`，`bool`，反击组；可空，默认false。
 - `AttackId`，`string`，选定攻击方式；条件可空，自动选择时可空，默认null；指定时必须属于攻击者并满足攻击类型；技能显式提供 SelectedCells 时距离由外部施放格查询确定，其他入口继续检查攻击距离。
 - `Deaths`，`List<CrownAttackDeath>`，真实死亡结果；不可空，默认空。记录ActorId、ActorOwner、TargetId、TargetOwner与死者Tags值快照。
+- `ReceivedAttackTargets`，`HashSet<int>`，本攻击组实际命中的单位标识去重集合；不可空，默认空。同组重复命中只保留一次，用于整组结束后累计受攻击轮次，提交及回池清空，不暴露为可配置字段。
 
 - `Skill`，`bool`，该组是技能载荷；可空，默认false；true允许技能专用攻击并由技能调用方处理动作消耗，false遵守普通攻击资格。
 

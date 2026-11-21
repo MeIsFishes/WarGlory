@@ -1,8 +1,8 @@
 # 单位属性与攻击组
 
-`CrownUnitCsvData` 实现只读接口 `ICrownUnitStats`；玩法通过 `CrownUnitStats` 读取有效值。兵种标签由CSV显式配置，不根据护甲或护盾推导。基础反标签伤害由CrownAttackCsvData的BonusTags/BonusValues对应数组提供，不再存于兵种表；每种攻击单独配置。
+`CrownUnitCsvData` 实现只读接口 `ICrownUnitStats`；玩法通过 `CrownUnitStats` 读取有效值。兵种身份标签由 CSV 配置。占地任一边超过一格时额外挂载 Giant 标签，原有 Large 标签仍由原 CSV 字段或显式标签提供。基础反标签伤害由CrownAttackCsvData的BonusTags/BonusValues对应数组提供，不再存于兵种表；每种攻击单独配置。
 
-玩家永久来源在 `CrownArmyState.Progression.AttributeSources`，单位临时来源在 `CrownUnitState.AttributeSources`。`CrownAttributeRules` 按来源ID替换并重建非序列化缓存。基础加固定项后倍率连乘，最终四舍五入；正固定值的微小净倍率变化遵守最小变化规则，零值保持零，最后遵守合法下限。属性不授予攻击或治疗权限。
+玩家永久来源在 `CrownArmyState.Progression.AttributeSources`，单位实例来源在 `CrownUnitState.AttributeSources`，包括限时状态、英雄升级和持续授勋。`CrownAttributeRules` 按来源ID替换并重建非序列化缓存。基础加固定项后倍率连乘，最终四舍五入；正固定值的微小净倍率变化遵守最小变化规则，零值保持零，最后遵守合法下限。属性不授予攻击或治疗权限。
 
 `SetPermanent` 补充生命和护盾上限正差，不改变行动状态；重复来源不额外补充。临时来源移除只截断超限值。生产按玩家有效值收费，新兵绑定永久来源，已支付订单保留原费用。预览与表现快照复制有效值，回池清理借用引用。
 

@@ -1,0 +1,13 @@
+# 喷口至目标区域独立特效表现
+
+## 1. Task图集概览
+
+入口CrownAnimationAreaOverlayPresentation，绑定TaskContextCrownAnimationEvent，由正式动画PresentationTaskKey选择，类型化参数由PresentationTaskParameters注入。同步声明主体持帧与独立喷流，复用原表现时钟与资源租约，无持续Task或独立播放器。
+
+## 2. 入口图与关联图
+
+入口图位于`Assets/Resources/Crown/Task/CrownAnimationAreaOverlayPresentation.json`，BehaviorTree。Root的唯一子节点Submit为TaskNodeSequence，依次调用Frame与Overlay，节点实例均为单入口，无关联图。
+
+Frame复用TaskOnceCrownAnimationFrame，固定Frame为首候选，HoldSeconds读取Pose.HoldSeconds；原SampleActionPose在持帧结束后恢复Idle，保持独立叠层继续采样。
+
+Overlay复用TaskOnceCrownAnimationOverlay，AnimationKey、Delay、PlaybackRate、Opacity、AimMode、OriginOffsetX/Y、FadeOutSeconds、Placement读取同名Overlay.*参数。ActorToCapturedArea使用已结算事件的AimArea纯值矩形，镜像后的嘴部偏移是喷流起点；矩形投影决定喷流布局，完整原图GroundAnchor与帧Offset保持喷口配准。HorizontalToCell只决定图片左右变体，始终正向播放由小至大的喷流；主体面向与口到目标的导向独立。末帧渐隐沿同一演出时钟延长视觉持有，声音事件不重复。

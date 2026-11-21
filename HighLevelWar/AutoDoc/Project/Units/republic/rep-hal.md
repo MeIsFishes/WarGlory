@@ -47,19 +47,26 @@
 | 重受击与致死 | `Republic_Halberdier_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单帧；致死复用并渐隐 |
 | 轻受击 | `Republic_Halberdier_HitReaction_Light` | `CrownAnimationLightHit`；单帧 |
 | 双待机 | `Republic_Halberdier_Idle` | `CrownAnimationNotMoving`；双姿态按随机停留间隔交替 |
+| 疲劳待机 | `Republic_Halberdier_Fatigue` | 疲劳时双帧循环，每帧0.8秒 |
 | 移动 | `Republic_Halberdier_Movement` | `CrownAnimationMoving`；独立低迈步四帧按移动表现时间循环 |
-| 近战攻击候选 | `Republic_Halberdier_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单帧；非循环 |
+| 近战攻击候选 | `Republic_Halberdier_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单帧；非循环 |
 | 近战攻击候选 | `Republic_Halberdier_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单帧；非循环 |
 
 详见[动画剧本](#8-动画剧本)。
 
 ## 8. 动画剧本
 
+疲劳时俯身以接地的直立长戟支撑，低头喘息。双帧沿普通待机A核对主体比例、衣甲或羽色、武装与配件；所属阵营回合开始恢复普通待机，行动及受击结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/republic-halberdier-fatigue-native-frames.png)及[全部姿态对照](../../../media/art/fatigue/republic-halberdier-all-poses.png)为固定镜头、同尺度Edit Mode生产Controller采样，后者覆盖左右镜像与红蓝染色。 以头肩/胸部小幅变化表达呼吸，支撑靴底沿正式帧偏移配准。
+
 待机双姿态保持相近站姿，按停留间隔交替。移动使用新绘的开步与交叉步，交换整条腿的前后与承重，低迈步且不抬膝；原锁甲头套、胸甲、护膝及胫甲与蓝白制服保持；两手虎口握直杆，完整戟头与柄尾保留，开步/交叉步交换带甲双腿。脚步声音保持原事件内容并随移动帧触发。移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
 近战接触时按正式条件从攻击候选选择一个完整姿态，位移与虚影沿已有表现配置；声音沿帧事件触发，结束恢复当前站立状态。轻重受击使用各自姿态、声音和位移/虚影，致死复用重受击并渐隐。
 
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Republic_Halberdier_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Republic_Halberdier_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 来源 |
 | --- | --- |
@@ -74,3 +81,5 @@
 
 四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_Halberdier](../../../media/art/unit-four-frame-movement/republic-halberdier.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 
+
+本外观疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Republic_Halberdier_Fatigue.asset)。完整原图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-HAL-Fatigue/`，运行帧位于对应`Assets/Resources/`目录；[完整生成记录](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/heavy-infantry-falcon-prompts.json)保留最终八帧提示词和来源。

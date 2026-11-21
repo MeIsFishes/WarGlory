@@ -1,22 +1,54 @@
-﻿# 北境三本与神话单位资源
+# 北境三本与神话单位美术模块文档
 
-沿名册原画的粗深轮廓、紧凑厚重体型和手绘块面，三分之四俯视统一朝右，朝左由正式镜像中心翻转；服饰与武器保持同一角色的形制和透视。详细姿态与剧本分别见`AutoDoc/Project/Units/northern/`的五篇对应单位文档。
+## 1. 模块范围
 
-| 外观 | 完整帧/正式本体动画 | 可染区域 | 自然材质 |
+射击军、冰女巫、半猛犸、冰霜巨龙与北极熊的主体、头像、独立攻击和技能特效。单位动作与参数索引见`AutoDoc/Project/Units/northern/`对应文档；正式动画以CrownAnimationData资产为准。
+
+## 2. 模块风格
+
+沿名册原画的粗深轮廓、紧凑厚重体型和手绘块面，三分之四俯视统一朝右，朝左由正式镜像中心翻转；服饰与武器保持同一角色的形制和透视。冰霜特效使用冰青、白色旋流与深蓝边缘，内部风带、冰晶位置逐帧变化；特效与人物主体分别绘制。物理落地采用中性灰褐尘土及碎石，区别于冰霜光效。
+
+## 3. UI 资产风格
+
+| UI资产组 | UI风格分组ID | 分组名称 | 适用区域 |
 | --- | --- | --- | --- |
-| Northern_Streltsy | 9 / 7 | 衣袍与帽布 | 肤色、毛边、木枪与铁斧 |
-| Northern_IceWitch | 9 / 7 | 冬袍 | 肤色、露出金白长发、毛领、中性冰晶、棕木杖 |
-| Northern_HalfMammoth | 9 / 7 | 腰布/绑带 | 毛皮、灰皮肤、额前巨角与钢铁 |
-| Northern_FrostDragon | 8 / 6 | 蓝色翼膜带 | 淡冰青鳞甲、灰白骨与膜 |
-| Northern_PolarBear | 8 / 6 | 蓝色围巾 | 白毛、灰影、黑鼻与爪 |
+| 独立头像、主动技能图标及冰冻状态 | UI-STYLE-001 | 深蓝黄铜 | 单位信息、技能栏及状态栏 |
 
-本体原图镜像位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/<外观>/`；运行图位于`Assets/Resources/Crown/Art/Units/FlatFrames/`。正式作者动画在`Crown/Data/Animations/<外观>/`，布局在`CrownPresentationData.asset`，全身Preview沿同一布局生成。移动只有真实反相双帧、每帧0.6秒，死亡复用重受击。
+## 4. 图标规格
 
-独立头肩头像键为`Crown_NOR_STR/WIT/MAM/FDR/PBR_Portrait`，236²运行图，完整源图归General/Originals（STR/FDR/PBR为512²，WIT/MAM修正版为1254²），地图全身预览不代替头像。技能`Crown_Skill_NorthernFrostBreath`和`Crown_Skill_NorthernHornToss`沿共用深海军蓝铺满背景，无烘焙边框文字；`Crown_Status_Frozen`为透明冰晶靴状态，三者运行76²。
+| 图标类型 | 画布与比例规则 | 主体占比与安全区 | 形状与线条 | 配色 | 背景 / Alpha | 视觉变体 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 单位头像 | 独立方形头肩肖像，运行236²，完整源图512²至1254² | 头肩完整，保留边缘空间 | 深色轮廓、清楚五官及物种特征 | 沿单位自然材质与阵营布色 | 完整肖像背景 | 地面主体与巨型飞行主体分别构图 |
+| 主动技能 | 方形，运行76² | 核心动作清晰 | 不烘焙边框及文字 | 冰青魔法或武器自然色 | 深海军蓝铺满背景 | 魔法吐息与物理抓取采用不同意象 |
+| 状态 | 方形，运行76² | 中央状态主体 | 清晰冰晶及靴轮廓 | 冰青白 | 透明 | 冰冻状态 |
 
-冰霜流十二帧与Impact六帧位于`Crown/Art/Effects/Northern_FrostBreath/`，正式动画为`Northern_FrostBreath_Stream`与`Northern_FrostBreath_Impact`。两者是VisualId="*"的独立Impact序列；普通/主动龙息叠层沿原动画时钟定向，女巫冰矛使用独立`Crown_NOR_IceSpear`投射物及同一冰霜Impact。本体帧没有烘入这些特效。
+## 5. 人物规格
 
-来源和未选用版本见`ArtSources/Animations/ProductionSheets/NorthernTierThree/source-index.md`。像素处理复用CrownSpriteSheetComponents/CleanSpecks与正式动画精度工具，不使用角色专用参数生成脚本。
+| 主体类型 | 采用规格ID | 模块共性与类别差异 |
+| --- | --- | --- |
+| 地面人形与巨型兽人 | CHAR-001 | 衣袍或腰布可染，皮肤、毛皮与金属保持自然材质；半猛犸保留额前巨角 |
+| 巨型飞行生物 | CHAR-001 | 双后足、双翼及长尾，翼膜带可染，冰青鳞甲与灰白骨膜不染；不增加前肢 |
+| 大型野兽 | CHAR-001 | 白毛、灰影和黑鼻爪，围巾为可染布料 |
 
+主体完整源图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/`，运行帧在对应Resources路径。正式布局由CrownPresentationData维护，移动保留真实反相双帧，死亡复用重受击。主体不烘入冰霜流、冰矛、冰风或尘土层。
 
-巨角抛物使用本体HornToss单独抬角姿态，目标保留自身比例和朝向，弧线与尘土由独立事件表现。落地Northern_HornToss_Impact为6张中性灰褐尘土/碎石，72显示尺寸、运行432²，帧间0.1秒，GroundAnchor(.5,.25)；不以冰霜或魔法光效替代物理落地。完整源表与提示词保留，原图和运行派生分离。确认阶段使用既有右侧卡片，单位详情临时让出完整抓取/目标/落点；技能栏继续可见。
+## 6. 场景规格
+
+当前无本模块独立场景图片。
+
+## 7. 物件规格
+
+当前无本模块独立物件规格；独立魔法及物理特效沿动画序列使用完整透明画布。
+
+普通冰霜流与命中沿Northern_FrostBreath_Stream、Northern_FrostBreath_Impact保留原序列；冰女巫继续使用独立冰矛投射物和共享命中层。主动龙息的Northern_FrostDragon_IceWind为十二张独立1254²完整透明喷流，每帧0.15秒；固定窄喷口、向前推进的前沿、扩张的风带与下游冰晶共同表达吐出及席卷，禁止中心绽放。序列GroundAnchor与帧Offset只用于喷口配准，帧Scale控制覆盖留边；右向原图、左向镜像，始终按成长时间正序播放。喷流序列1.8秒后保持最终视觉帧额外1秒渐隐，巨龙本体仍在2.4秒恢复待机。原图与运行图保留相同1254²像素，启用Kaiser Mipmap、Trilinear及透明边缘，无CPU读副本。
+
+当前完整源帧和最终提示词位于ArtSources/Animations/ProductionSheets/NorthernIceWind/BreathSweep/；单帧原图经ImportSprite归档到Originals中对应Effects/Northern_IceWind目录，运行帧在对应Resources目录。音效继续使用原创合成寒风及冰晶碎响。旧中心绽放试稿仅留在离线制作来源，不被正式动画引用。
+
+巨角抛物落地为中性灰褐尘土/碎石六帧，完整源图与运行派生分离；不使用冰霜或魔法光效替代物理落地。其他主体源表沿`ArtSources/Animations/ProductionSheets/NorthernTierThree/source-index.md`追溯。
+
+## 8. 参考图片
+
+| 参考图片 | 来源或项目内路径 | 参考特征 | 适用范围 |
+| --- | --- | --- | --- |
+| [右向喷流](../../media/art/ice-wind/frost-dragon-ice-wind.png)、[左向喷流](../../media/art/ice-wind/frost-dragon-ice-wind-left.png) | 固定镜头Edit Mode生产Controller采样，非游戏截图 | 龙口配准、前沿推进、目标2×2覆盖与末帧渐隐 | 主动吐息独立冰风 |
+| [最终绘制提示词](../../../ArtSources/Animations/ProductionSheets/NorthernIceWind/BreathSweep/source.json) | 内置imagegen逐帧生成 | 固定喷口、完整透明画布和独立内部形变 | 冰风喷流制作来源 |

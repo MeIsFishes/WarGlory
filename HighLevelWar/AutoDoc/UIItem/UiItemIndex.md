@@ -47,6 +47,5 @@
 | `UiHelmetIcon` | 在Image上绘制可随尺寸缩放、主体可着色的向右侧向头盔标记，用于英雄入口。 |
 
 | `UiCanvasViewport` | 为Canvas提供固定比例内容根、区域外背景、可选的 Windows 内容区鼠标约束及实际最外沿方向查询。 |
-
-
+| [UiCombatRollIcon](UiCombatRollIcon/UiCombatRollIcon.md) | 在Image上绘制可着色、可垂直镜像的实心弯箭头，用于攻击预览总判定与攻击悬浮窗的优劣势。 |
 

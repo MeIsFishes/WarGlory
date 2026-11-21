@@ -47,19 +47,26 @@
 | 重受击与致死 | `Republic_CitizenCavalry_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用重受击并渐隐 |
 | 轻受击 | `Republic_CitizenCavalry_HitReaction_Light` | `CrownAnimationLightHit`；单姿态；致死复用重受击并渐隐 |
 | 双待机 | `Republic_CitizenCavalry_Idle` | `CrownAnimationNotMoving`；随机停留交替 |
+| 疲劳待机 | `Republic_CitizenCavalry_Fatigue` | 疲劳时双帧循环，每帧0.8秒 |
 | 骑乘移动 | `Republic_CitizenCavalry_Movement` | `CrownAnimationMoving`；独立四帧按移动表现时间循环 |
-| 近战候选 | `Republic_CitizenCavalry_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
+| 近战候选 | `Republic_CitizenCavalry_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
 | 近战候选 | `Republic_CitizenCavalry_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
 
 详见[动画剧本](#8-动画剧本)。
 
 ## 8. 动画剧本
 
+疲劳时骑手俯向马颈，保持持矛和控缰，坐骑低头静立。两张独立完整姿态保持同一主体、武装、体型和配色，沿普通待机A核对；所属阵营回合开始恢复普通待机，行动及受击结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/republic-citizen-cavalry-fatigue-native-frames.png)与[全部姿态对照](../../../media/art/fatigue/republic-citizen-cavalry-all-poses.png)为固定镜头、同尺度Edit Mode生产Controller采样，后者包含左右镜像及红蓝染色。 头肩与胸部小幅变化表达喘息；四蹄保留透视高度差。
+
 待机在相近完整骑乘姿态之间停留交替。移动保持骑手坐姿、衣甲、马具和持械，马匹前腿、后腿两组分别交换近远侧的前后与承重，四蹄低迈步，不高抬膝或扬蹄。腿部从肩/髋经膝/跗关节至蹄连续，蹄毛标记随所属腿保持；骑靴始终在马镫内，缰绳连接握点和笼头。脚步声音沿原事件内容随移动帧触发，移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
 近战接触时按正式条件从攻击组选择原有完整姿态；候选名称不划分伤害轻重。前探位移、虚影及声音沿已有配置，结束恢复当前站立状态。轻重受击使用各自原姿态和声音，致死复用重受击并渐隐。
 
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次马嘶，资源键为`Crown_HorseWhinny`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Republic_CitizenCavalry_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Republic_CitizenCavalry_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 来源 |
 | --- | --- |
@@ -74,3 +81,5 @@
 
 四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_CitizenCavalry](../../../media/art/unit-four-frame-movement/republic-citizencavalry.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 
+
+疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Republic_CitizenCavalry_Fatigue.asset)。完整源图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-CAV-Fatigue/`，运行帧位于对应`Assets/Resources/`目录；[完整提示词与来源](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/siege-cavalry-prompts.json)记录最终八帧。

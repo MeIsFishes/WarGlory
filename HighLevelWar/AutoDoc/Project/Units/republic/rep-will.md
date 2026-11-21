@@ -14,7 +14,7 @@
 
 ## 3. 外观与武装
 
-蓝衬衣、皮围裙与战锤构成工匠身份；等级增加护臂、肩甲、头盔及金属围裙饰件。正式待机横持锤头朝前，等级预览立绘仍为垂锤姿势。
+蓝衬衣、皮围裙与战锤构成工匠身份；等级增加护臂、肩甲、头盔及金属围裙饰件。普通待机横持锤头朝前，等级预览由本级普通待机完整原图生成；疲劳时俯身扶腿，以接地重锤支撑另一手。
 
 ### 每一级外形
 
@@ -26,7 +26,7 @@
 | 4 | 钢盔、钢护腕及肩甲，围裙下摆增加竖向金属片，素钢锤头 | `Republic_Will_Level4` | `Crown_REP_WILL_L4_Portrait` |
 | 5 | 钢盔、金边肩甲与胸甲、金边金属围裙，棕手套和金边钢锤头 | `Republic_Will_Level5` | `Crown_REP_WILL_L5_Portrait` |
 
-车队升级只为移动选用`Republic_Will_Caravan`并切换Mounted移动，战斗仍沿用对应等级身体；头像立绘与正式横持待机是不同用途的资源。
+车队升级只为移动选用`Republic_Will_Caravan`并切换Mounted移动，战斗仍沿用对应等级身体；英雄身份胸像独立，等级全身预览使用本级普通横持待机。
 
 ### 模型选择
 
@@ -54,6 +54,10 @@
 
 ## 5. 天生技能
 
+- 英雄之路 `hero-road`：升级时提高生命、攻击、护盾与SP上限，在偶数等级增加SP恢复；成长百分比在共用乘区相加。
+- 英雄坚韧 `hero-tenacity`：本人回合开始恢复生命，达到技能等级门槛后提高恢复量。
+
+
 | 技能 | 类型 | 当前效果 | 来源与触发 |
 | --- | --- | --- | --- |
 | 建造瞭望塔 `will-build` | 主动 | 消耗SP，在相邻合法空格持续施工建造限时瞭望塔；施工期间不能执行其他行动。 | 单位初始SkillIds；主动点击施放 |
@@ -76,7 +80,6 @@
 | 等级1 | [Republic_Will_Level1_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_Idle.asset) | `CrownAnimationAlways` | 双待机交替；见第8章 |
 | 等级1 | [Republic_Will_Level1_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_Movement.asset) | `CrownAnimationAlways` | 独立低迈步四帧按表现时间循环；车队行见下 |
 | 等级1 | [Republic_Will_Level1_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
-| 等级1 | [Republic_Will_Level1_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级1 | [Republic_Will_Level1_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_HitReaction_Light.asset) | `CrownAnimationLightHit` | 轻受击；见第8章 |
 | 等级1 | [Republic_Will_Level1_HitReaction_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_HitReaction_Heavy.asset) | `CrownAnimationHeavyHit` | 重受击及死亡复用；见第8章 |
 | 等级1 | [Republic_Will_Level1_FlyingHammer](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_FlyingHammer.asset) | `CrownAnimationAlways` | 单张脱手姿态；投射物独立往返，见第8章 |
@@ -84,7 +87,6 @@
 | 等级2 | [Republic_Will_Level2_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_Idle.asset) | `CrownAnimationAlways` | 双待机交替；见第8章 |
 | 等级2 | [Republic_Will_Level2_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_Movement.asset) | `CrownAnimationAlways` | 独立低迈步四帧按表现时间循环；车队行见下 |
 | 等级2 | [Republic_Will_Level2_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
-| 等级2 | [Republic_Will_Level2_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级2 | [Republic_Will_Level2_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_HitReaction_Light.asset) | `CrownAnimationLightHit` | 轻受击；见第8章 |
 | 等级2 | [Republic_Will_Level2_HitReaction_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_HitReaction_Heavy.asset) | `CrownAnimationHeavyHit` | 重受击及死亡复用；见第8章 |
 | 等级2 | [Republic_Will_Level2_FlyingHammer](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_FlyingHammer.asset) | `CrownAnimationAlways` | 单张脱手姿态；投射物独立往返，见第8章 |
@@ -92,7 +94,6 @@
 | 等级3 | [Republic_Will_Level3_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_Idle.asset) | `CrownAnimationAlways` | 双待机交替；见第8章 |
 | 等级3 | [Republic_Will_Level3_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_Movement.asset) | `CrownAnimationAlways` | 独立低迈步四帧按表现时间循环；车队行见下 |
 | 等级3 | [Republic_Will_Level3_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
-| 等级3 | [Republic_Will_Level3_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级3 | [Republic_Will_Level3_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_HitReaction_Light.asset) | `CrownAnimationLightHit` | 轻受击；见第8章 |
 | 等级3 | [Republic_Will_Level3_HitReaction_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_HitReaction_Heavy.asset) | `CrownAnimationHeavyHit` | 重受击及死亡复用；见第8章 |
 | 等级3 | [Republic_Will_Level3_FlyingHammer](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_FlyingHammer.asset) | `CrownAnimationAlways` | 单张脱手姿态；投射物独立往返，见第8章 |
@@ -100,7 +101,6 @@
 | 等级4 | [Republic_Will_Level4_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_Idle.asset) | `CrownAnimationAlways` | 双待机交替；见第8章 |
 | 等级4 | [Republic_Will_Level4_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_Movement.asset) | `CrownAnimationAlways` | 独立低迈步四帧按表现时间循环；车队行见下 |
 | 等级4 | [Republic_Will_Level4_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
-| 等级4 | [Republic_Will_Level4_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级4 | [Republic_Will_Level4_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_HitReaction_Light.asset) | `CrownAnimationLightHit` | 轻受击；见第8章 |
 | 等级4 | [Republic_Will_Level4_HitReaction_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_HitReaction_Heavy.asset) | `CrownAnimationHeavyHit` | 重受击及死亡复用；见第8章 |
 | 等级4 | [Republic_Will_Level4_FlyingHammer](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_FlyingHammer.asset) | `CrownAnimationAlways` | 单张脱手姿态；投射物独立往返，见第8章 |
@@ -108,22 +108,42 @@
 | 等级5 | [Republic_Will_Level5_Idle](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_Idle.asset) | `CrownAnimationAlways` | 双待机交替；见第8章 |
 | 等级5 | [Republic_Will_Level5_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_Movement.asset) | `CrownAnimationAlways` | 独立低迈步四帧按表现时间循环；车队行见下 |
 | 等级5 | [Republic_Will_Level5_PrimaryAttack_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_PrimaryAttack_Light.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
-| 等级5 | [Republic_Will_Level5_PrimaryAttack_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_PrimaryAttack_Heavy.asset) | `CrownAnimationNotMoving` | 普通攻击候选；见第8章 |
 | 等级5 | [Republic_Will_Level5_HitReaction_Light](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_HitReaction_Light.asset) | `CrownAnimationLightHit` | 轻受击；见第8章 |
 | 等级5 | [Republic_Will_Level5_HitReaction_Heavy](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_HitReaction_Heavy.asset) | `CrownAnimationHeavyHit` | 重受击及死亡复用；见第8章 |
 | 等级5 | [Republic_Will_Level5_FlyingHammer](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_FlyingHammer.asset) | `CrownAnimationAlways` | 单张脱手姿态；投射物独立往返，见第8章 |
 | 等级5 | [Republic_Will_Level5_ConstructionPoses](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_ConstructionPoses.asset) | `CrownAnimationAlways` | Task控制举锤/落锤循环；见第8章 |
 | 车队 | [Republic_Will_Caravan_Movement](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Caravan_Movement.asset) | `CrownAnimationAlways` | Task监听移动起止，显示轮辐相位四帧并恢复当级人物 |
 
+
+五级疲劳正式动画与固定镜头Edit Mode对照（非游戏截图）：
+
+| 等级 | 正式动画 | 疲劳双帧及镜像 | 全部动作、红蓝与双向 |
+| --- | --- | --- | --- |
+| 1 | [Republic_Will_Level1_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_Fatigue.asset) | [双帧](../../../media/art/fatigue/republic-will-level1-fatigue-native-frames.png) | [全动作](../../../media/art/fatigue/republic-will-level1-all-poses.png) |
+| 2 | [Republic_Will_Level2_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_Fatigue.asset) | [双帧](../../../media/art/fatigue/republic-will-level2-fatigue-native-frames.png) | [全动作](../../../media/art/fatigue/republic-will-level2-all-poses.png) |
+| 3 | [Republic_Will_Level3_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_Fatigue.asset) | [双帧](../../../media/art/fatigue/republic-will-level3-fatigue-native-frames.png) | [全动作](../../../media/art/fatigue/republic-will-level3-all-poses.png) |
+| 4 | [Republic_Will_Level4_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_Fatigue.asset) | [双帧](../../../media/art/fatigue/republic-will-level4-fatigue-native-frames.png) | [全动作](../../../media/art/fatigue/republic-will-level4-all-poses.png) |
+| 5 | [Republic_Will_Level5_Fatigue](../../../../Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_Fatigue.asset) | [双帧](../../../media/art/fatigue/republic-will-level5-fatigue-native-frames.png) | [全动作](../../../media/art/fatigue/republic-will-level5-all-poses.png) |
+
+完整透明源图沿Originals镜像目录保存，运行帧按正式布局及最高地图缩放导出；[内置imagegen提示词与正式配准](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/will-prompts.json)用于来源追溯，当前参数以正式动画资产为准。十张新图、原动作与移动分支由生产Controller采样复核。
+
 ## 8. 动画剧本
 
+- 疲劳：五级普通及大篷车分支分别映射本级`Republic_Will_LevelN_Fatigue`。双膝微屈、俯身低头喘息，一手扶腿，另一手扶笔直接地的重锤；两帧胸肩与头部小幅起伏，每帧0.8秒。保留本级工装、护甲、手套及石锤/钢锤，原锤柄在握点前后连续。移动、攻击与受击仍使用原动作，车队停止移动后恢复本级疲劳人物，所属阵营回合开始恢复普通待机。
 - 待机与移动：闲置在两张横持锤姿态间停留交替；移动以交叉步/开步交换近远腿的前后与承重，双脚贴近地面、膝盖保持低位，每帧0.3秒循环；车队升级授予will-caravan自身监听Task，开始移动才启用完整车体四帧、停止后撤回；两轮始终各八辐，轮辐在正十字/斜十字与半轮辐相位间交替，车篷、箍带、车厢、轮缘和轮心保持，原单帧A直接复用。五级人物移动共二十张完整重新生成的画稿，以原级待机为角色、画风和装备参考，整帧包含身体、衣甲、双手与横持锤；经整图均匀像素配准对齐站高与靴底。原待机、攻击、飞锤和施工图保持。身体尺度与落脚基线沿同一模型布局。
 - 普通攻击：合法近战触发，从符合条件的两张重锤姿态中选取；首帧接触，目标受击同时出现。位移与虚影由正式表现Task配置，攻击者前移、受击者推远且不改逻辑格；接触声音随事件执行，结束后回待机。
 - 受击与死亡：按实际受创选择轻、重反应，死亡直接使用同一重受击帧和声音并渐隐；存活受击显示配置虚影并恢复站位。
 - 飞锤：获得独立技能后显示当级FlyingHammer的单张脱手姿态；投射物按独立弹道飞出、命中并返回，目标等待实际抵达才受击。往返期间保持空手，返回后直接恢复当级待机；没有起手、接取或收势序列。
 - 持续施工：will-build成功后给自己挂载CrownChannelAnimation，读取Construction映射；每级仅举锤、落锤两张，首张锤头高举过头、身体轻微后仰且直柄连续。Task每1.5秒切换，双向脚底对齐，全部衣甲和工具与当级静止帧一致；不播放声音、不生成虚影或其他特效。暂停与交战遮挡保持相位；取消、完成或死亡结束，未取消施工则遮挡后继续。
 
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+升级图标统一使用被动浅蓝底：射击孔采用三箭，希腊火采用喷火器，加固建筑采用石砌墙，火枪采用从石墙射击孔伸出的火枪，枪身略收进孔内、较长枪管越过墙体右沿，沿用粗轮廓和简化手绘块面。飞锤的升级与主动技能使用分别对应浅蓝和深蓝的独立资源。威尔的建塔主动技能直接使用瞭望塔单位的像素头像加深蓝底，保留单位头像的像素画风；单位自身透明头像不变，英雄升级项仍使用手绘插画。
+
+
+单位简版头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Republic_Will_Transparent`，以当前5级正常待机帧为参考，采用透明背景、三头身、无五官像素全身像。招募身份头像由英雄表 `PortraitKey` 配置：`Crown_Will_Portrait`，透明手绘胸像以棕帽、蓝工装、皮围裙和肩侧锤头为识别特征。
 
 | 内容 | 来源 |
 | --- | --- |
@@ -147,7 +167,7 @@
 | 皮糙肉厚 `WILL-TOUGH` | 提高护盾上限。 | 1点；前置：无；互斥：无 | Attributes → CrownTechnologyApply |
 | 铸甲师 `WILL-ARMORER` | 提高护甲。 | 1点；前置：无；互斥：无 | Attributes → CrownTechnologyApply |
 | 瞭望台 `WILL-LOOKOUT` | 增加瞭望塔视野与射程。 | 1点；前置：无；互斥：无 | Attributes;SummonAttributes → CrownTechnologyApply;CrownHeroSummonAttributes |
-| 射击孔 `WILL-PORTS` | 增加塔攻击次数；黑板仍保留ScatterCount增量，当前塔使用箭矢、火枪或希腊火而非旧投石动作。 | 1点；前置：无；互斥：无 | Attributes;SummonAttributes → CrownTechnologyApply;CrownHeroSummonAttributes |
+| 射击孔 `WILL-PORTS` | 在武器基础攻击次数上叠加射击孔加成，形成三连击，间隔仍读取原攻击行。 | 1点；前置：无；互斥：无 | Attributes;SummonAttributes → CrownTechnologyApply;CrownHeroSummonAttributes |
 | 火枪 `WILL-MUSKET` | 为塔改装火枪并增加火力与射程，与希腊火互斥。 | 1点；前置：无；互斥：WILL-GREEK-FIRE | Attributes;SummonAttributes → CrownTechnologyApply;CrownHeroSummonAttributes |
 | 希腊火 `WILL-GREEK-FIRE` | 塔改用希腊火，移除物理标签、无视护甲，对林地敌人具有优势；与火枪互斥。 | 1点；前置：无；互斥：WILL-MUSKET | Attributes → CrownTechnologyApply |
 | 加固建筑 `WILL-REINFORCE` | 提高塔生命、护甲并延长持续时间，同时切换石质模型。 | 1点；前置：无；互斥：无 | Attributes;SummonAttributes;UnitModifiers → CrownTechnologyApply;CrownHeroSummonAttributes;CrownTechnologyModifier |

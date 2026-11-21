@@ -52,7 +52,8 @@
 | 重受击与致死 | `Republic_PistolCavalry_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用重受击并渐隐 |
 | 轻受击 | `Republic_PistolCavalry_HitReaction_Light` | `CrownAnimationLightHit`；单姿态；致死复用重受击并渐隐 |
 | 双待机 | `Republic_PistolCavalry_Idle` | `CrownAnimationNotMoving`；随机停留交替 |
-| 近战候选 | `Republic_PistolCavalry_MeleeAttack_Heavy` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
+| 疲劳待机 | `Republic_PistolCavalry_Fatigue` | 疲劳时双帧循环，每帧0.8秒 |
+| 近战候选 | `Republic_PistolCavalry_MeleeAttack_Light` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
 | 近战候选 | `Republic_PistolCavalry_MeleeAttack_Light` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
 | 手枪射击 | `Republic_PistolCavalry_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态，按条件选取 |
 | 装填表现 | `Republic_PistolCavalry_Reload` | `CrownAnimationAlways`；沿原正式表现配置 |
@@ -62,11 +63,17 @@
 
 ## 8. 动画剧本
 
+疲劳时骑手俯身低头，弯刀垂在马侧、手枪向下放低，坐骑低头静立。两张独立完整姿态保持同一主体、武装、体型和配色，沿普通待机A核对；所属阵营回合开始恢复普通待机，行动及受击结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/republic-pistol-cavalry-fatigue-native-frames.png)与[全部姿态对照](../../../media/art/fatigue/republic-pistol-cavalry-all-poses.png)为固定镜头、同尺度Edit Mode生产Controller采样，后者包含左右镜像及红蓝染色。 头肩与胸部小幅变化表达喘息；四蹄保留透视高度差。
+
 待机在相近完整骑乘姿态之间停留交替。移动保持骑手坐姿、衣甲、马具和持械，马匹前腿、后腿两组分别交换近远侧的前后与承重，四蹄低迈步，不高抬膝或扬蹄。腿部从肩/髋经膝/跗关节至蹄连续，蹄毛标记随所属腿保持；骑靴始终在马镫内，缰绳连接握点和笼头。脚步声音沿原事件内容随移动帧触发，移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
-移动时仍一手持马刀、一手持手枪，保持缰绳关系，不随切帧开火。射击采用原单张发射姿态，独立投射物抵达后触发目标反馈；马刀按近战候选选择单姿态，位移、虚影和声音沿原表现配置。装填沿既有独立表现配置，移动切帧不重新结算装填状态。轻重受击使用各自原姿态和声音，致死复用重受击并渐隐。
+移动时仍一手持马刀、一手持手枪，保持缰绳关系，不随切帧开火。射击采用原单张发射姿态，主体留在原位，同姿态虚影放大并淡出；不生成独立投射物，发射后触发目标反馈。发射帧通过CrownAnimationSound播放Crown_PistolShot_Single；马刀按近战候选选择单姿态，位移、虚影和声音沿原表现配置。装填沿既有独立表现配置，移动切帧不重新结算装填状态。轻重受击使用各自原姿态和声音，致死复用重受击并渐隐。
+
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次马嘶，资源键为`Crown_HorseWhinny`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Republic_PistolCavalry_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Republic_PistolCavalry_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 来源 |
 | --- | --- |
@@ -80,3 +87,5 @@
 
 四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_PistolCavalry](../../../media/art/unit-four-frame-movement/republic-pistolcavalry.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 
+
+疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_Fatigue.asset)。完整源图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-PCV-Fatigue/`，运行帧位于对应`Assets/Resources/`目录；[完整提示词与来源](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/siege-cavalry-prompts.json)记录最终八帧。

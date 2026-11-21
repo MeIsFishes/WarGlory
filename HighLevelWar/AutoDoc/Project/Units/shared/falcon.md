@@ -51,9 +51,10 @@
 | 用途 | 实际动画ID | 条件Task及播放 |
 | --- | --- | --- |
 | 双待机 | `Shared_Falcon_Idle` | `CrownAnimationNotMoving`；两张姿态按随机停留间隔交替 |
+| 疲劳待机 | `Shared_Falcon_Fatigue` | 疲劳时双帧循环，每帧0.4秒 |
 | 移动 | `Shared_Falcon_Movement` | `CrownAnimationMoving`；复用双待机帧，按移动表现时钟循环 |
 | 收翼啄击 | `Shared_Falcon_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单帧，不循环 |
-| 爪击 | `Shared_Falcon_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单帧，不循环 |
+| 爪击 | `Shared_Falcon_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单帧，不循环 |
 | 轻受击 | `Shared_Falcon_HitReaction_Light` | `CrownAnimationLightHit`；单帧 |
 | 重受击与致死 | `Shared_Falcon_HitReaction_Heavy` | `CrownAnimationHeavyHit`；致死复用并渐隐 |
 
@@ -61,13 +62,19 @@
 
 ## 8. 动画剧本
 
+疲劳时保持悬空并低头微张喙喘息，翼姿在低位小幅交替。双帧沿普通待机A核对主体比例、衣甲或羽色、武装与配件；所属阵营回合开始恢复普通待机，行动及受击结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/shared-falcon-fatigue-native-frames.png)及[全部姿态对照](../../../media/art/fatigue/shared-falcon-all-poses.png)为固定镜头、同尺度Edit Mode生产Controller采样，后者覆盖左右镜像与红蓝染色。 疲劳每帧0.4秒，胸腹主体沿悬空锚点配准，不将翼尖或爪尖吸附到地面。
+
 待机两张姿态按随机停留间隔交替，维持原悬空位置；移动复用上拍、下拍双帧，按移动表现时钟每0.6秒交替循环并播放羽翼声。
 
 啄击时双翼收拢贴住身体两侧、长羽向后，身体前倾近水平，头颈向前伸出，由黑色钩喙突刺；双爪收在腹下，不伸爪代替啄击。仅在喙尖前方保留一小段细淡的蓝白色剑风，沿向前突刺方向收束，不包住头部。另一个候选保留原伸爪攻击及爪尖风痕；两种动作沿用棕色翼背、浅色胸腹、黑喙和黄色爪部。
 
 两个候选沿用同一近战接触与表现时钟，无投射物；既有表现配置驱动前探与向外扩散的虚影，接触帧播放配置的声音，结束恢复待机。轻重受击各用单帧与命中声，致死复用重受击并渐隐；不按摆动翼尖或爪尖重新确定主体尺度与悬空位置。
 
+死亡声音：致死时沿共用死亡表现时点播放一次完整鹰叫，资源键为`Crown_Death_Falcon`，由模型表`DeathSoundKeys`配置。只保留一次完整发声及自然尾音；非致死受击和撤离不触发死亡声，尾音沿原音频作用域自然结束。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Shared_Falcon_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Shared_Falcon_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 来源 |
 | --- | --- |
@@ -75,7 +82,10 @@
 | 本地化 | [Loc_zh_CN.csv](../../../../Assets/Resources/Crown/Localization/Loc_zh_CN.csv)；[Loc_en_US.csv](../../../../Assets/Resources/Crown/Localization/Loc_en_US.csv) |
 | 技能及科技授予 | [CrownSkillCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownSkillCsvData.csv)；[CrownTechnologyCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv) |
 | 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
-| 攻击原图 | [收翼喙刺](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Shared_Falcon/Crown_FALCON_Pose_PrimaryAttack_Light.png)；[爪击](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Shared_Falcon/Crown_FALCON_Pose_PrimaryAttack_Heavy.png) |
-| 攻击运行帧 | [喙刺](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/Shared_Falcon/Crown_FALCON_Pose_PrimaryAttack_Light.png)；[爪击](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/Shared_Falcon/Crown_FALCON_Pose_PrimaryAttack_Heavy.png) |
-| 攻击作者资产 | [喙刺候选](../../../../Assets/Resources/Crown/Data/Animations/Shared_Falcon_PrimaryAttack_Light.asset)；[爪击候选](../../../../Assets/Resources/Crown/Data/Animations/Shared_Falcon_PrimaryAttack_Heavy.asset) |
+| 攻击原图 | [收翼喙刺](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Shared_Falcon/Crown_FALCON_Pose_PrimaryAttack_01.png)；[爪击](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Shared_Falcon/Crown_FALCON_Pose_PrimaryAttack_02.png) |
+| 攻击运行帧 | [喙刺](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/Shared_Falcon/Crown_FALCON_Pose_PrimaryAttack_01.png)；[爪击](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/Shared_Falcon/Crown_FALCON_Pose_PrimaryAttack_02.png) |
 
+
+本外观疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Shared_Falcon_Fatigue.asset)。完整原图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FALCON-Fatigue/`，运行帧位于对应`Assets/Resources/`目录；[完整生成记录](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/heavy-infantry-falcon-prompts.json)保留最终八帧提示词和来源。
+
+疲劳仍持续扇动双翼：A下拍、B明显上拍，每帧0.4秒循环；头部/骑手保持疲态，躯干保持悬空位置。[上拍修正来源](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/wing-correction-prompts.json)。

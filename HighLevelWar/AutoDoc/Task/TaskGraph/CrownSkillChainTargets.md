@@ -21,3 +21,4 @@
 - 驱动：BehaviorTree；BindingContext：TaskContextCrownSkill。
 - Root→TaskOnceCrownSkillAttack，无新增配置字段。
 - 输入：本次固定首目标、显式ChainSpec/目标格；链执行按Id去重并保留死亡起点，公共Resolve负责每目标效果，统一技能流程负责一次消耗/冷却/行动及最终回收。
+- 新增 LowestCurrentHealthOwned 选项，首目标允许友方满血单位，后跳在本方活单位中按当前生命值、足迹距离、Top、Left、Id 排序。可选 MaxTargetsModifier、BounceDecayPercent 和 BounceDecayModifier 从目标阶段参数注入，缺省保持原目标数和无衰减。

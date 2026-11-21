@@ -28,6 +28,10 @@ CrownBattleSystem 执行正式 Construction 或 AssignUnitBonus 命令，建造�
 
 CrownSettlementEffectRules.ReplaceBuildingSources 继续通过原 CrownAttributeSourceSet 属性来源入口维护建筑命名空间。来源 UnitId 指向已选兵种，升级替换同一来源，Clear 移除来源并清空目标。生命上限变化沿原属性钳制，不额外治疗；征召费用使用原玩家属性预览与支付。
 
+组合发布校验复用属性结构的未取整基数与乘区，按每座建筑的可达状态及建筑对的固定值与百分比交叉项构造保守上界，避免漏掉跨建筑放大导致的区间反转，不指数枚举所有建筑组合。
+
+所有来源的固定属性增量先与基础值相加，再应用成长、普通倍率与建筑百分比乘区；建筑固定值不在百分比之后另加，人口沿同一顺序最终向下取整。
+
 ### 2.4 调用链路梳理
 
 建造前选择通过一条正式命令完成目标绑定与即时建造；关键入口为 CrownUnitBonusRules.RequiresConstructionSelection/CandidateProblem、CrownSettlementConstructionRules.Start、CrownActionRules.Execute。Construction 命令的 RecruitId 保存所选兵种，ConstructionStageId 保存阶段。没有目标、目标锁定或满槽、同类重复、资源不足均在扣费前拒绝。升级保持原目标，重复旧修订命令不再次收费。

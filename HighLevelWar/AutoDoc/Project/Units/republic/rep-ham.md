@@ -47,20 +47,27 @@
 | 重受击与致死 | `Republic_WarhammerInfantry_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用并渐隐 |
 | 轻受击 | `Republic_WarhammerInfantry_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
 | 双待机 | `Republic_WarhammerInfantry_Idle` | `CrownAnimationNotMoving`；两张自然站姿按停留间隔交替 |
+| 疲劳待机 | `Republic_WarhammerInfantry_Fatigue` | 疲劳时双帧循环，每帧0.8秒 |
 | 移动 | `Republic_WarhammerInfantry_Movement` | `CrownAnimationMoving`；四张独立低迈步姿态按表现时间循环 |
-| 下劈候选 | `Republic_WarhammerInfantry_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单姿态；在同一Primary组内按合法条件选取 |
+| 下劈候选 | `Republic_WarhammerInfantry_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态；在同一Primary组内按合法条件选取 |
 | 上挑候选 | `Republic_WarhammerInfantry_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态；在同一Primary组内按合法条件选取 |
 
 详见[动画剧本](#8-动画剧本)。
 
 ## 8. 动画剧本
 
+疲劳时双手扶接地长柄战锤喘息，保持方锤面与背镐。双帧沿普通待机A核对主体比例、衣甲或羽色、武装与配件；所属阵营回合开始恢复普通待机，行动及受击结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/republic-warhammer-infantry-fatigue-native-frames.png)及[全部姿态对照](../../../media/art/fatigue/republic-warhammer-infantry-all-poses.png)为固定镜头、同尺度Edit Mode生产Controller采样，后者覆盖左右镜像与红蓝染色。 以头肩/胸部小幅变化表达呼吸，支撑靴底沿正式帧偏移配准。
+
 - 待机：两张持锤站姿交替，一张屈膝待战，另一张稍站直；保持同一体型、衣甲和哑光材质，双手持续虎口包握直柄。
 - 移动：近远腿和膝胫甲真实交换前后与承重，短步贴地、不高抬脚或抬膝，双手与战锤稳定；移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 - 攻击：上挑结束于右上，细风痕沿身体右侧向上收束到锤头；下劈结束于右下，风痕由右上沿右侧向下收束到锤头，不从左上斜穿身体。两手虎口包握，后手外保留完整柄尾，锤头、直柄及风痕不遮住握点。命中、双方位移、图层、声音和攻击虚影沿原近战表现配置，结束恢复当前站立。
 - 受击与结束：轻重受击以不同后仰和屈膝表达受创，双手不松脱；致死复用重受击并渐隐，受击声音、虚影及回收沿原表现配置。
 
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Republic_WarhammerInfantry_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Republic_WarhammerInfantry_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 来源 |
 | --- | --- |
@@ -75,3 +82,5 @@
 
 四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_WarhammerInfantry](../../../media/art/unit-four-frame-movement/republic-warhammerinfantry.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 
+
+本外观疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Republic_WarhammerInfantry_Fatigue.asset)。完整原图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-HAM-Fatigue/`，运行帧位于对应`Assets/Resources/`目录；[完整生成记录](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/heavy-infantry-falcon-prompts.json)保留最终八帧提示词和来源。

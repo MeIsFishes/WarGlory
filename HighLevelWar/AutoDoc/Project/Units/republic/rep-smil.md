@@ -47,19 +47,26 @@
 | 重受击与致死 | `Republic_SwordMilitia_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单帧；致死复用并渐隐 |
 | 轻受击 | `Republic_SwordMilitia_HitReaction_Light` | `CrownAnimationLightHit`；单帧 |
 | 双待机 | `Republic_SwordMilitia_Idle` | `CrownAnimationNotMoving`；双姿态按随机停留间隔交替 |
+| 疲劳待机 | `Republic_SwordMilitia_Fatigue` | 疲劳时双帧循环，每帧0.8秒 |
 | 移动 | `Republic_SwordMilitia_Movement` | `CrownAnimationMoving`；独立低迈步四帧按移动表现时间循环 |
-| 近战攻击候选 | `Republic_SwordMilitia_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单帧；非循环 |
+| 近战攻击候选 | `Republic_SwordMilitia_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单帧；非循环 |
 | 近战攻击候选 | `Republic_SwordMilitia_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单帧；非循环 |
 
 详见[动画剧本](#8-动画剧本)。
 
 ## 8. 动画剧本
 
+疲劳时低头屈膝，以接地单手剑支撑，另一臂保留圆盾。两张独立完整姿态以头肩和胸部小幅变化表达喘息；普通待机A为衣甲、体型、颜色及装备参照。所属阵营回合开始恢复普通待机，行动及受击结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/republic-sword-militia-fatigue-native-frames.png)与[全部姿态对照](../../../media/art/fatigue/republic-sword-militia-all-poses.png)均为固定镜头、同尺度Edit Mode生产Controller采样；后者含左右镜像和红蓝染色。
+
 待机双姿态保持相近站姿，按停留间隔交替。移动使用开步与交叉步，交换整条腿的前后与承重，低迈步且不抬膝；钢盔、灰胡茬、闭指皮手套、单手剑和圆盾保持一致。脚步声音沿原事件内容随移动帧触发。移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
 近战接触时按正式条件从攻击候选选择一个完整姿态，位移与虚影沿已有表现配置；声音沿帧事件触发，结束恢复当前站立状态。轻重受击使用各自姿态、声音和位移/虚影，致死复用重受击并渐隐。
 
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Republic_SwordMilitia_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Republic_SwordMilitia_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 来源 |
 | --- | --- |
@@ -76,3 +83,5 @@
 
 四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_SwordMilitia](../../../media/art/unit-four-frame-movement/republic-swordmilitia.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 
+
+疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Republic_SwordMilitia_Fatigue.asset)。完整源图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-SMIL-Fatigue/`，运行帧位于对应`Assets/Resources/`镜像目录；[生成提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/knight-militia-prompts.json)保留逐帧来源。

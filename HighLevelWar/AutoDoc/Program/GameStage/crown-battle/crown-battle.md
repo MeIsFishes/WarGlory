@@ -14,7 +14,13 @@ HighLevelWarGameEngine.EnterBattleStageGroup接收CrownBattleStageStartupData，
 
 EnterInitialStageGroup卸载对局、保留Base并加载Menu。预检失败保留原组合；加载异常通过引擎OnStageLoadingFailed/OnStageLoadingCompleted回调恢复菜单并显示重试/返回页。RetryLastLoad使用请求快照重新进入。
 
-Editor 的 `Assets/Resources/Editor/UnitAnimationTest.asset` 显示为“兵种动画测试 · 双方玩家”，与其他战斗入口使用相同 `CrownBattleStageEntryAsset`、StartupData 和正式战斗组合。它仅通过配置选择地图、控制方式、阵营、队伍、颜色、资源、筑筑等级、单位和科技，没有测试标记或专用初始化分支。当前资产配置双方本地玩家，帝国与共和国单位在地图下侧平地相邻对阵，共和国初始单位列表包含英雄艾略特与威尔。英雄的单位 ID、位置、等级、经验和已选升级项均由该列表配置，沿用普通单位创建与通用英雄启动状态应用流程。
+Editor 的 `Assets/Resources/Editor/UnitAnimationTest.asset` 显示为“帝国vs共和国”，与其他战斗入口使用相同 `CrownBattleStageEntryAsset`、StartupData 和正式战斗组合。它仅通过配置选择地图、控制方式、阵营、队伍、颜色、资源、筑筑等级、单位和科技，没有测试标记或专用初始化分支。当前资产配置双方本地玩家，帝国与共和国在地图下侧平地相邻对阵。双方各部署阵营名册中的全部普通单位与英雄，共享兵种在双方各部署一个。英雄的单位 ID、位置、初始经验和已选升级项均由该列表配置。每个英雄可单独设置 `HeroLevel`，此入口中的英雄开局均为满级，并保留可分配的升级点。编成沿用 `CrownStages.InitializeBattle.InitializeConfiguredUnits` 和 `CrownHeroRules.ApplyStartup` 初始化。
+
+Editor 的 `Assets/Resources/Editor/GoblinVsNorthern.asset` 显示为“哥布林vs北境之民”，复用 `CrownBattleStageEntryAsset` 与正式 `EnterBattleStageGroup`。该入口在 forest-ridges 地图配置双方本地玩家、独立队伍与颜色，关闭迷雾、AI 和地图默认单位及守军，开启 Full Technology，沿用动画测试入口的资源和建筑等级预设。显式单位覆盖哥布林当前兵种与北境之民当前兵种，包含北境仪式单位，并重复配置哥布林大祭司；北境一侧还配置哥布林大祭司作为靠近接触线的敌方单位，单位归属由玩家列表决定。其他兵种各保留独立初始项。所有单位在地图下侧分侧部署，使用正式配置的完整占地避开建筑与其他单位。单位列表仅保存启动输入，由通用初始化流程消费。
+
+战斗入口使用框架 `GameStageWindow` 的 Entries 页编辑。`DrawEntries` 根据窗口高度扣除工具栏与布局间距，为左右面板设置明确的可用高度；入口列表和配置字段分别滚动，右侧标题与 Play/Delete 操作保留在字段滚动区域之外，切换入口时字段滚动位置归零。字段继续复用框架 Inspector 绘制器。
+
+入口启动参数中的 `Faction`、`LastLocalFaction` 和 `LeftFaction` 在启用 Odin 的编辑器中通过 `DrawWithUnity` 使用 Unity 原生枚举下拉，避免调用 Odin 带搜索栏的阵营选择弹窗；字段类型、序列化路径与运行时启动快照保持一致。
 
 ## 4. LoadItem项
 
@@ -79,6 +85,8 @@ Stage使用Crown/UI/CrownBattleUI导出资产及CrownUiScene，包含棋盘、�
 UI编辑源为Assets/Scenes/UI/CrownBattleUI.unity，由UiSceneExporter导出。页面静态结构由对应View Prefab/UiBuilder维护，Controller处理交互和表现，重复棋格/村庄/卡片由UiList复用。使用默认16:9布局。
 
 ## 7. 读取的配置数据
+
+`Assets/Resources/Editor/GoblinVsNorthern.asset`是哥布林与北境之民的测试入口；哥布林大祭司声明在哥布林玩家的Units中，并位于哥布林队伍侧。入口数据先复制为启动快照，阵营归属取承载该单位的玩家槽位；不在初始化后通过运行时补丁纠正单位所属。
 
 通过CrownBaseStage的Crown数据组和DataApi读取CrownRulesData、CrownMapCatalogData、CrownUnitCsvData及CrownPresentationData。Stage保存的StartupData只包含入口选择，不复制完整配置。单位图像、地形、音频等资源通过既有ResourceApi和AudioApi消费；UiScene资产按UI导出规范使用精确Resources路径加载。
 

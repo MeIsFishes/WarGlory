@@ -10,7 +10,7 @@ TaskOnceCrownTechnology；HighLevelWar.TaskOnceCrownTechnology。
 
 AddedTags可让匹配单位获得永久标签，先按基础定义筛选来源，再合并有效标签及属性；完成与后续出生均使用同一来源。塔盾使用ShieldBearer，不新增专用节点。
 
-SkillId指向被动时，实际模式授予单位被动，Describe读取被动的来源声明；科技优势参数由被动持有，不在科技来源重复登记。描述模式不修改单位或技能集合。
+SkillId指向被动时，实际模式授予单位被动，Describe读取被动的来源声明；科技优势参数由被动持有，不在科技来源重复登记。描述模式不修改单位或技能集合。若 MountSkillSourceOnly 设为非零，Describe 使用升级自身来源，技能持有的来源由授予时的挂载登记。活圣人使用此配置。
 
 ## 3. 字段列表
 

@@ -53,13 +53,15 @@
 
 ## 4. 攻击与特殊行为
 
-默认使用箭矢；火枪与希腊火改装分别替换其当前攻击。箭矢、火枪弹和火焰使用各自弹道与命中表现，武器始终位于主阁楼，上层瞭望台不参与武器展示。当前每种武器使用一个 TowerShot 动作，不另分轻重攻击动作。
+箭塔以武器基础攻击数据叠加建造者升级加成：瞭望台增加视野和射程，射击孔增加攻击次数，火枪增加伤害及射程。24种完成态外观共享箭矢、火枪、希腊火三类投射物表配置；不为每种组合复制攻击数值。默认使用箭矢；火枪与希腊火改装分别替换其当前攻击。箭矢、火枪弹和火焰使用各自弹道与命中表现，武器始终位于主阁楼，上层瞭望台不参与武器展示。每个完成态使用本模型的TowerShot候选。射击孔配置保持三连击、间隔0.2秒，最后攻击姿态保持1.2秒，只有单候选时允许重复。
 
-新建塔和已有塔都继承英雄的相关升级；完成时从施工架切换为对应完成模型。轻、重受击按现有条件选取不同长度的反应序列；致死时进入同材质的烟尘坍塌与废墟序列。当前各外观只有一套致死动作。
+新建塔和已有塔都继承英雄的相关升级；完成时从施工架切换为对应完成模型。承受攻击时塔本体保持原位，复制待机虚影后退并渐隐；致死时移除原模型画面，播放对应木、石材质及武器外观的六帧烟尘坍塌与废墟序列，每帧0.2秒，共1.2秒。
 
 ## 5. 天生技能
 
-无。自动攻击由召唤物行为`CrownSummonWatchtower`驱动，不是独立技能CSV条目，也不能手动选中施放。
+**构装体**（`construct`，被动）：不会疲劳；由单位表的 `SkillIds` 天生授予，图标为扳手与齿轮。
+
+自动攻击由召唤物行为`CrownSummonWatchtower`驱动，不是独立技能CSV条目，也不能手动选中施放。
 
 ## 6. 可获得技能
 
@@ -67,18 +69,24 @@
 
 ## 7. 动画清单
 
-第3章每个完成态VisualId对应同前缀的`_Idle`、`_TowerShot`、`_Spawn`、`_Departure`与`_HitReaction`等正式组；实际候选与条件以模型表和动画资产为准。24个完成态及木、石施工态均不配置MoveGroup或移动动画。26个外观的模型布局关闭CanTurn，保留原画初始朝向。
+第3章每个完成态VisualId对应同前缀的`_Idle`、`_TowerShot`、`_Spawn`、`_Departure`与`_Death`等正式组；实际候选与条件以模型表和动画资产为准。24个完成态及木、石施工态均不配置MoveGroup或移动动画。26个外观的模型布局关闭CanTurn，保留原画初始朝向。
+ 瞭望塔各外观具有构装体被动，不会疲劳，沿普通待机播放，不配置疲劳帧。
 
 ## 8. 动画剧本
 
-完成态的旗布在固定挂点下弯折交替，塔身、地基、屋顶与武器保持刚性。站立时使用原待机节奏，射击、出场、离场和受击仍由各自正式组驱动；施工态梁柱、交叉撑和石脚保持固定。所有姿态及预览保持初始方向，瞭望塔没有移动动画。
+完成态的旗布在固定挂点下弯折交替，塔身、地基、屋顶与武器保持刚性。站立时使用原待机节奏，射击、出场、离场和死亡由各自正式组驱动；26行模型表HitGroup为空，受击使用待机虚影；施工态梁柱、交叉撑和石脚保持固定。所有姿态及预览保持初始方向，瞭望塔没有移动动画。
+
+死亡声音：木塔及木施工架使用`Crown_Death_WoodBuilding`，石塔及石施工态使用`Crown_Death_StoneBuilding`，由模型表`DeathSoundKeys`按当前外观配置；在同一次坍塌开始后的共用时点播放一次，保留完整的落木或碎石尾音。
 
 ## 9. 配置与资源索引
+
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Republic_Will_Transparent_Watchtower`，以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像；运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Republic_Will_Transparent_Watchtower.png`。
 
 | 内容 | 当前来源 |
 | --- | --- |
 | 单位、名称和描述 | [单位表](../../../../Assets/Resources/Crown/Data/CrownUnitCsvData.csv)、[中文本地化](../../../../Assets/Resources/Crown/Localization/Loc_zh_CN.csv)、[英文本地化](../../../../Assets/Resources/Crown/Localization/Loc_en_US.csv) |
-| 攻击 | [攻击表](../../../../Assets/Resources/Crown/Data/CrownAttackCsvData.csv)中的 `Republic_Will_Watchtower_ArrowShot`、`Republic_Will_Watchtower_MusketShot`、`Republic_Will_Watchtower_GreekFireShot` |
+| 攻击 | [攻击表](../../../../Assets/Resources/Crown/Data/CrownAttackCsvData.csv)中的`Republic_Will_Watchtower_ArrowShot`、`Republic_Will_Watchtower_MusketShot`及`Republic_Will_Watchtower_GreekFireShot`基础武器行；加成取英雄升级表，弹道取[CrownProjectileCsvData.csv](../../../../Assets/Resources/Crown/Data/CrownProjectileCsvData.csv)，动作以ProjectileId引用 |
 | 召唤与升级 | [召唤表](../../../../Assets/Resources/Crown/Data/CrownSummonCsvData.csv)、[英雄升级表](../../../../Assets/Resources/Crown/Data/CrownHeroUpgradeCsvData.csv) |
 | 精确模型与动作组 | [模型表](../../../../Assets/Resources/Crown/Data/CrownUnitModelCsvData.csv)中的完成态 `Republic_Will_Watchtower_*` 行 |
 | 箭塔 VisualId | 前缀 `Republic_Will_Watchtower_UpgradeCombination` 加 `00、01、02、05、04、07、09、12` |

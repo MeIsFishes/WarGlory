@@ -47,9 +47,10 @@
 | 用途 | 实际动画ID | 条件Task及播放 |
 | --- | --- | --- |
 | 双待机 | `Empire_Spearman_Idle` | `CrownAnimationNotMoving`；双姿态交替 |
+| 疲劳双待机 | `Empire_Spearman_Fatigue` | `CrownAnimationNotMoving`；疲劳时自动选择独立双帧，所属回合开始恢复普通待机 |
 | 移动 | `Empire_Spearman_Movement` | `CrownAnimationMoving`；独立四帧按移动表现时间循环 |
 | 前刺 | `Empire_Spearman_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单帧 |
-| 向前上挑 | `Empire_Spearman_PrimaryAttack_Heavy` | `CrownAnimationNotMoving`；单帧 |
+| 向前上挑 | `Empire_Spearman_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单帧 |
 | 轻受击 | `Empire_Spearman_HitReaction_Light` | `CrownAnimationLightHit`；单帧 |
 | 重受击与致死 | `Empire_Spearman_HitReaction_Heavy` | `CrownAnimationHeavyHit`；致死复用并渐隐 |
 
@@ -57,20 +58,26 @@
 
 ## 8. 动画剧本
 
+疲劳待机采用低头前倾、微屈膝与长矛尾端接地支撑的双姿态，另一臂保留冠纹盾，头肩与胸部交替呼吸；脚底与矛尾通过正式帧参数保持共同支撑区，镜像沿现有模型布局。第三轮攻击演出完成后显示疲劳，所属阵营回合开始恢复普通待机；动作及受击恢复沿当前状态选择。已有[固定镜头双向采样](../../../media/art/fatigue/empire-spearman-fatigue-native-frames.png)，自动切换、双帧循环和恢复经过Edit Mode生产Controller验证，未进入游戏。
+
 双待机保持一手握矛、一手持冠纹盾；移动使用接触、经过、对侧接触、对侧经过四张完整低迈步姿态，左右腿交换前后与支撑，双脚贴近地面；原循环速度和脚步声触发时刻保持。近战接触采用前刺或上挑的完整姿态，前探位移和向外扩散虚影由已有表现配置驱动，接触时播放原声音，结束恢复待机，无投射物。
 
 上挑采用全新完整绘制的单帧：躯干侧转、肩部前送，持矛臂以正常上臂与前臂比例自然前伸，把直矛挑向前上方；棕色长筒皮手套包覆前臂至握拳，另一手弯臂握冠纹盾后把手。矛后段沿近侧抬臂下方经过，矛尾从腋下外侧向后露出，上臂位于后杆上方；杆身不横压上臂或穿入躯干。矛尾、唯一握点和完整矛头保持刚性直线，武器沿待机尺度，淡蓝白风痕沿上挑路径收束。见[待机与上挑双向对照](../../../media/art/spear-upswing/empire-spearman-idle-upswing.png)。
 
 轻重受击沿各自完整帧及原位移、虚影和声音配置；致死复用重受击并渐隐。虚影和程序位移未烘焙到主体图中。
 
+死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
 ## 9. 配置与资源索引
+
+征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Empire_Spearman_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Empire_Spearman_Transparent.png`；以当前普通待机帧为身份参照，采用透明背景、三头身、无五官的像素全身像。
 
 | 内容 | 当前来源 |
 | --- | --- |
 | 单位 / 攻击 / 模型 | Assets/Resources/Crown/Data/ 下 CrownUnitCsvData.csv、CrownAttackCsvData.csv、CrownUnitModelCsvData.csv；ID为 Empire_Spearman、Empire_Spearman_PrimaryAttack、Empire_Spearman |
 | 布局 | Assets/Resources/Crown/Data/CrownPresentationData.asset；Empire_Spearman |
 | 复用帧 | Crown_IMP_SPR_Idle_Flat_01、Crown_IMP_SPR_Hit_Light_Flat_03、Crown_IMP_SPR_Hit_Heavy_Flat_03 |
-| 补绘帧 | Crown_IMP_SPR_Six_Breath（第二待机，保留历史键名）、Crown_IMP_SPR_Six_AttackA、Crown_IMP_SPR_Six_AttackB |
+| 补绘帧 | Crown_IMP_SPR_Six_Breath（第二待机，保留历史键名）、Crown_IMP_SPR_Six_PrimaryAttack_01、Crown_IMP_SPR_Six_PrimaryAttack_02 |
 | 完整原图 / 提示词 | ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-SPR-Six/；ArtSources/Animations/SpearmanSixFrames/ |
 | 运行帧 | Assets/Resources/Crown/Art/Units/FlatFrames/IMP-SPR-Six/ 与 IMP-SPR/ 三张复用帧；精度映射见 ArtSources/Animations/manifest.json |
 | 技能及科技 | CrownSkillCsvData.csv、CrownTechnologyCsvData.csv 中第6章实际ID |

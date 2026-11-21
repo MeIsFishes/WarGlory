@@ -4,7 +4,7 @@
 ### 1.1 Component
 CrownBattleComponent.State.History保存按成功行动归组的CrownActionLog。每组保存行动发生时的轮数、行动方、修订号、动作名，以及各观察者当时合法可见的文本。同队可见性来自统一共享情报，败退后的历史继续保留。CrownBattleLog在事件发生时捕获可见性和名称，不用当前地图反推历史。死亡单位回池后仍能显示名称。新记录的名称和文案以 `[loc:CROWN_...]` token 保存，数字与当时可见信息保留，CrownLogController 显示时通过 CrownLocalization.ResolveMessage 按当前语言解析。旧版本已保存的普通文本保留原文，不改写历史。
 
-Pending记录通过项目对象池分配，提交、失败及Stage卸载时回收；持久历史随对局状态保留。表现游标、倍速和跳过不写历史。
+Pending记录通过项目对象池分配，提交、失败及Stage卸载时回收；持久历史随对局状态保留。表现游标和跳过不写历史。
 
 ### 1.2 Csv和ScriptableObject配置项
 CrownUnitCsvData提供兵种名称和攻击次数，CrownRulesData提供占领阈值。页面使用既有字体和Crown UI面板资源，没有独立日志配置。

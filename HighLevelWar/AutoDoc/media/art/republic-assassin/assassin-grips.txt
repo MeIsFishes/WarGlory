@@ -1,0 +1,21 @@
+Rows top-to-bottom; screen-left/right hand columns. Native384px crops; idle272px crops at887 source.
+Idle_A 0 center 240,470 span 272
+Idle_A 1 center 650,340 span 272
+Idle_B 0 center 220,470 span 272
+Idle_B 1 center 630,340 span 272
+Move_A 0 center 360,700 span 384
+Move_A 1 center 880,530 span 384
+Move_B 0 center 400,690 span 384
+Move_B 1 center 875,530 span 384
+Thrust 0 center 325,580 span 384
+Thrust 1 center 1040,535 span 384
+ReverseStab 0 center 230,735 span 384
+ReverseStab 1 center 1000,505 span 384
+DoubleStab 0 center 290,665 span 384
+DoubleStab 1 center 960,145 span 384
+Kick 0 center 130,670 span 384
+Kick 1 center 770,300 span 384
+Hit_Light 0 center 515,330 span 384
+Hit_Light 1 center 700,330 span 384
+Hit_Heavy 0 center 425,640 span 384
+Hit_Heavy 1 center 860,475 span 384

@@ -23,5 +23,5 @@
   - `Technology`：`BbxCommon.TaskConditionCompare`。
   - `Upgrade`：`BbxCommon.TaskConditionCompare`。
 - 字段来源摘要：Pass.Key <- Value Crown.Model.Match；Pass.Operation <- Value Set；Pass.Value <- Value 1；Pass.Scale <- Value 1；MinLevel.LeftValue <- Blackboard Crown.Model.Level；MinLevel.CompareType <- Value GreaterOrEqual；MinLevel.RightValue <- Blackboard MinimumLevel；MaxLevel.LeftValue <- Blackboard Crown.Model.Level；MaxLevel.CompareType <- Value LessOrEqual；MaxLevel.RightValue <- Blackboard MaximumLevel；Technology.LeftValue <- Blackboard Crown.Model.HasTechnology；Technology.CompareType <- Value Equal；Technology.RightValue <- Value 1；Upgrade.LeftValue <- Blackboard Crown.Model.HasUpgrade；Upgrade.CompareType <- Value Equal；Upgrade.RightValue <- Value 1。
-- Blackboard来源摘要：候选模型行 Blackboard 注入 MinimumLevel、MaximumLevel、Technology、Upgrade、ExcludedUpgrade、State；ReadFacts 输出 Crown.Model.Level/HasTechnology/HasUpgrade。
+- Blackboard来源摘要：候选模型行 Blackboard 注入 MinimumLevel、MaximumLevel、Technology、Upgrade、ExcludedUpgrade、RequiredAttributeSourceId、State；ReadFacts 输出 Crown.Model.Level/HasTechnology/HasUpgrade。
 - 可能打开的关联图：无。

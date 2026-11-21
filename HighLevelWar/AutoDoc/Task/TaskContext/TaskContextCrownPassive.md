@@ -16,6 +16,7 @@
 - Skill，CrownSkillCsvData，被动身份及参数；不可空，默认null。
 - Root，TaskBase，受本作用域持有的监听根图；条件可空，一次性成功图、建立前及清理后为null，监听时持续Running。
 - Describe，bool，是否只声明来源；可空，默认false，true不登记单位参数或订阅事件，false执行实际初始化。
+- FillAddedLimits，bool，是否补新增生命与护盾上限差；可空，默认false，true仅补增加的上限差，false只重算与限制当前值，描述模式不写入。
 - Source，CrownAttributeSource，被动属性来源输出；条件可空，默认null，一次性属性节点输出，其余被动可为空。
 - CurrentEvent，TaskContextCrownBuff，本次借用的同步事件；条件可空，只有派发期间有效，其余时间null。
 - Events，MessageHandler<CrownCombatEventKind>，本挂载的既有消息通道；不可空，初始无监听，回收时清空。

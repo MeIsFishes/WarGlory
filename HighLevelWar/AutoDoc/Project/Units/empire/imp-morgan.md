@@ -1,0 +1,83 @@
+# 摩根 · 大魔导师
+
+## 1. 基本信息与一句话描述
+
+英雄身份 `MORGAN` 对应帝国飞龙法师 `Empire_Morgan`。摩根一手握橡木杖，一手托魔法书，施展未经帝国明文允许的黑魔法。
+
+## 2. 英雄定位
+
+摩根借飞行越过地形，在中近距离维持生命汲取。持续连接将行动机会换成恢复和长期成长，敌军可以用走位脱离。升级可强化汲取，也可为她增加主动法术、临时防护和法术伤害。
+
+## 3. 外观与武装
+
+飞龙为帝国骑兵同种坐骑。五级共用银发老年面容、骑乘体型、飞龙比例、皮鞍和打开的魔法书。
+
+| 等级 | 模型 | 外形 | 预览键 |
+| --- | --- | --- | --- |
+| 1 | Morgan_Level1 | 绯红短披肩、炭灰裙摆、素木叉杖 | Crown_Morgan_Level1_Preview |
+| 2 | Morgan_Level2 | 酒红长骑外袍、半披肩、单箍叉杖 | Crown_Morgan_Level2_Preview |
+| 3 | Morgan_Level3 | 低圆灰兜帽、绯红斜披风、双箍叉杖 | Crown_Morgan_Level3_Preview |
+| 4 | Morgan_Level4 | 暗紫宽檐帽、黑紫窄袍、紫晶叉杖 | Crown_Morgan_Level4_Preview |
+| 5 | Morgan_Level5 | 同款宽檐帽、外展宽肩和双袍尾、环形悬晶杖 | Crown_Morgan_Level5_Preview |
+
+## 4. 攻击与特殊行为
+
+普通攻击 `Empire_Morgan_Primary` 释放黑魔法弹。飞龙使用横向双格占地与既有飞行规则。
+
+## 5. 天生技能
+
+- 生命汲取 `morgan-life-drain`。连接一名敌军并进入持续施法。己方回合按目标实际损失的生命治疗自身。超距、死亡或持续结束时断开。累积的有效汲取保存在永久状态中。
+- 技巧娴熟 `morgan-proficiency`。随英雄等级重算成长。
+- 英雄坚韧 `hero-tenacity`。在自身回合提供生命恢复。
+
+## 6. 可获得技能
+
+| 技能 | 技能 ID | 升级 | 效果 |
+| --- | --- | --- | --- |
+| 魔法屏障 | morgan-barrier | MORGAN-BARRIER | 成功施放摩根的法术后获得按等级计算的临时护盾。 |
+| 火球术 | morgan-fireball | MORGAN-FIREBALL | 发射火球伤害一个敌方单位。 |
+| 燃烧术 | morgan-burn | MORGAN-BURN | 点燃树林并向相邻或斜邻树林传播。伤害逐步衰减，多格单位只受最近格结算。 |
+| 雷电术 | morgan-lightning | MORGAN-LIGHTNING | 释放闪电伤害一个敌方单位。 |
+| 天雷滚滚 | morgan-thunder | MORGAN-THUNDER | 从占地边缘向一个正方向释放直线闪电。 |
+
+## 7. 动画清单
+
+动画 ID 前缀为 `Morgan_Level1` 至 `Morgan_Level5`。
+
+| 动画后缀 | 姿态与候选 |
+| --- | --- |
+| _Idle | 两张普通飞行待机，未移动候选 |
+| _Move | 两张飞行移动姿态，移动候选 |
+| _Fatigue | 两张低头收肩拍翼姿态，未移动候选 |
+| _Primary | 伸杖释放普通魔法弹 |
+| _Hit_Light / _Hit_Heavy | 轻、重受击分别一张，致死复用重受击 |
+| _Cast / _Fireball / _Lightning / _Thunder | 本级共用举杖托书姿态，各法术读取各自的表现配置 |
+| _Drain | 两张持续伸杖姿态，使用持续施法表现图 |
+
+## 8. 动画剧本
+
+待机保持悬停并在上拍和下拍间交替。移动时俯身随飞翼推进。疲劳时低头收肩，飞龙降颈并继续拍翼。普攻用伸杖帧和独立魔法弹，火球和闪电沿各自投射物与落点。燃烧术使用举杖后结算树林传播。生命汲取期间在本级两张伸杖姿态间交替，紫色连接跟随目标与骑手。轻受击收肘收颌，重受击上身后仰，死亡使用重受击与飞龙死亡声音。
+
+## 9. 配置与资源索引
+
+- [英雄目录](../../../../Assets/Resources/Crown/Data/CrownHeroCsvData.csv) · [单位及攻击配置](../../../../Assets/Resources/Crown/Data/) · [正式动画](../../../../Assets/Resources/Crown/Data/Animations/Morgan/)
+- [招募胸像与图标](../../../../Assets/Resources/Crown/Art/Heroes/Morgan/) · [透明全身头像](../../../../Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Empire_Morgan_Transparent.png) · [生命汲取连接](../../../../Assets/Resources/Crown/Art/Effects/Morgan/Crown_Morgan_LifeDrain_Link.png)
+
+## 10. 升级项
+
+| 升级 | ID | 效果 |
+| --- | --- | --- |
+| 生命精华 | MORGAN-ESSENCE | 被连接目标死亡时刷新生命汲取。 |
+| 虚弱不堪 | MORGAN-FRAIL | 被连接目标减速并具有攻击劣势，移动力保留最低值。 |
+| 法力汲取 | MORGAN-MANA | 汲取时转移目标已有的 SP。 |
+| 魔法屏障 | MORGAN-BARRIER | 授予魔法屏障。 |
+| 火球术 | MORGAN-FIREBALL | 授予火球术。 |
+| 燃烧术 | MORGAN-BURN | 授予燃烧术。 |
+| 雷电术 | MORGAN-LIGHTNING | 授予雷电术。 |
+| 天雷滚滚 | MORGAN-THUNDER | 授予天雷滚滚。 |
+| 火焰精通 | MORGAN-FIRE_MASTERY | 强化火球术、燃烧术。 |
+| 雷电精通 | MORGAN-LIGHTNING_MASTERY | 强化雷电术、天雷滚滚。 |
+| 戏法精通 | MORGAN-TRICK_MASTERY | 强化火球术、雷电术。 |
+| 巫术精通 | MORGAN-WITCH_MASTERY | 强化燃烧术、天雷滚滚。 |
+
+各项限购一次。升级无需关联法术前置，精通只作用于对应载荷。
