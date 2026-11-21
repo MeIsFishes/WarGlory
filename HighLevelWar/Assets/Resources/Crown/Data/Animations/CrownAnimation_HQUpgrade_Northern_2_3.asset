@@ -15,14 +15,80 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: HQUpgrade-Northern-2-3
-  Script: "3.6\u79D2\u539F\u5347\u7EA7\u70DF\u5C18\u4E0E\u9524\u51FB\u4E2D\u70B9\u5207\u6362\u4E24\u7EA7\u5B8C\u6574\u6A21\u578B\uFF1B\u9996\u5E27\u8865\u507F\u6E90/\u76EE\u6807\u4E2D\u5FC3\u5DEE\uFF0C\u9996\u5C3E\u56FA\u5B9A\u5730\u57FA\u548C\u95E8\u8F74\uFF0C\u5E86\u795D\u6CBF\u516C\u5171\u7279\u6548\u3002"
+  Script: "\u5317\u5883\u4E8C\u5347\u4E09\u516B\u5E27\uFF1A\u4E8C\u672C\u3001\u5907\u6599\u642D\u67B6\u53CA\u5378\u4E0B\u65E7\u65D7\u6746\u3001\u4E3B\u5C4B\u4E0A\u5C42\u767D\u77F3\u5BAB\u6BBF\u5316\u3001\u4E09\u62F1\u7A97\u4E0E\u539F\u4FA7\u5854\u52A0\u9AD8\u3001\u539F\u5854\u84DD\u91D1\u6D0B\u8471\u9876\u6846\u67B6\u3001\u5BAB\u6BBF\u91D1\u8FB9/\u73BB\u7483\u6536\u5C3E\u3001\u62C6\u67B6\u3001\u65B0\u4E09\u672C\u3002\u4FDD\u7559\u4E8C\u672C\u539F\u95E8\u697C\u3001\u4E09\u4F53\u91CF\u57FA\u5740\u3001\u53F3\u524D\u5C0F\u793C\u62DC\u5802\u548C\u4E3B\u5C4B\u5761\u9876\u65B9\u5411\uFF1B\u767D\u77F3\u4E3B\u5385\u3001\u539F\u5854\u5927\u6D0B\u8471\u9876\u4E0E\u539F\u793C\u62DC\u5802\u5C0F\u5706\u9876\u5F62\u6210\u660E\u786E\u4E09\u672C\u5BAB\u6BBF\u7B49\u7EA7\u3002\u7EDF\u4E00\u4E8C\u672C\u4E2D\u5FC3\uFF0C\u5168\u5E27\u96F6\u504F\u79FB\uFF0C\u73A9\u5BB6\u8272\u53EA\u4F5C\u7528\u95E8\u524D\u53CA\u5854\u8EAB\u65D7\u5E03\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_HQ_Northern_2
-      Offset: {x: 0.015384613, y: -0.011538463}
+      Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 1.8
+      Seconds: 0.25
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_HQ_Northern_2_3_Build_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.45
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_HQ_Northern_2_3_Build_02
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.45
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_HQ_Northern_2_3_Build_03
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_HQ_Northern_2_3_Build_04
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_HQ_Northern_2_3_Build_05
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_HQ_Northern_2_3_Build_06
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.45
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,34 +99,27 @@ MonoBehaviour:
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 1.8
+      Seconds: 0.5
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 1.8
+    DefaultFrameSeconds: 0.45
     Events: []
     Dependencies: []
   GroupId: HQUpgrade-Northern-2-3
   VisualId: Northern-2
   ConditionTask: CrownAnimationAlways
   Kind: 6
+  CompanionTaskKey: 
+  InteractionTaskKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 

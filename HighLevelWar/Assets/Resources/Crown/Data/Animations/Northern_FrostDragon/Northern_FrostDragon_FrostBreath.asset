@@ -22,41 +22,32 @@ MonoBehaviour:
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 1.2
+      Seconds: 2.4
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 1.2
-    Events:
-    - Frame: 0
-      TaskKey: CrownAnimationSound
-      Parameters: Audio.Key,string,impactGlass_light_000;Audio.Volume,float,0.6
-      RandomStrings: []
+    DefaultFrameSeconds: 2.4
+    Events: []
     Dependencies: []
   GroupId: Northern_FrostDragon_FrostBreath
   VisualId: Northern_FrostDragon
   ConditionTask: CrownAnimationNotMoving
   Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
-  PresentationTaskKey: CrownAnimationAimedOverlayPresentation
-  PresentationTaskParameters: Overlay.AnimationKey,string,Northern_FrostBreath_Stream;Overlay.Delay,float,0.12;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,0.9;Overlay.AimMode,int,2;Overlay.OriginOffsetX,float,46;Overlay.OriginOffsetY,float,28
+    ContactSeconds: 1.2
+  PresentationTaskKey: CrownAnimationAreaOverlayPresentation
+  PresentationTaskParameters: Pose.HoldSeconds,float,2.4;Overlay.AnimationKey,string,Northern_FrostDragon_IceWind;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,0.9;Overlay.AimMode,int,4;Overlay.OriginOffsetX,float,46;Overlay.OriginOffsetY,float,28;Overlay.FadeOutSeconds,float,1;Overlay.Placement,int,1
   EffectSize: 76
   EffectScaleWithModel: 1
   GroundAnchor: {x: 0.5, y: 0.17}

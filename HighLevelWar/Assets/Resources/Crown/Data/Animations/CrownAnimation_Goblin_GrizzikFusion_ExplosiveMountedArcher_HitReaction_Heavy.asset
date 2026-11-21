@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_ExplosiveMountedArcher_HitReaction_Heavy
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_ExplosiveMountedArcher_HitReaction_Heavy
+  Script: "\u91CD\u53D7\u51FB\u660E\u663E\u540E\u4EF0\u62AC\u988F\uFF0C\u5750\u9A91\u5C48\u817F\u6C89\u8EAB\uFF0C\u53CC\u624B\u4FDD\u7559\u5927\u957F\u5F13\u548C\u7EC6\u7BAD\uFF0C\u7BAD\u5C16\u71C3\u70E7\u5B89\u5168\u5411\u524D\uFF0C\u88C5\u5907\u4F53\u578B\u8272\u6750\u4E00\u81F4\uFF1B\u81F4\u6B7B\u590D\u7528\u540C\u4E00\u91CD\u53D7\u51FB\u8D44\u6E90\uFF0C\u5B9E\u9645\u6B7B\u4EA1\u6F14\u51FA\u672A\u9A8C\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Hit_Heavy
+      Offset: {x: 0.6602871, y: 0.33014354}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Hit_Heavy;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_ExplosiveMountedArcher_HitReaction
+  VisualId: Goblin_GrizzikFusion_ExplosiveMountedArcher
+  ConditionTask: CrownAnimationHeavyHit
+  Kind: 1
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationHitPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1.2;Echo.ToScale,float,1;Echo.FromAlpha,float,0;Echo.ToAlpha,float,1;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

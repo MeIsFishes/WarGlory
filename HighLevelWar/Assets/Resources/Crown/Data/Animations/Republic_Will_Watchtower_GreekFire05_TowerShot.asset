@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18,9 +18,9 @@ MonoBehaviour:
   Script: "\u5355\u5E27\u53D1\u5C04\u59FF\u6001\uFF1B\u7B2C0\u5E27\u91CA\u653E\u6295\u5C04\u7269\uFF0C\u5F39\u9053\u6CBF\u6B63\u5F0F\u52A8\u4F5C\u914D\u7F6E\u6267\u884C\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_REP_WILL_TOWER_GREEK_FIRE_05_TowerShot_Flat_04
-      Offset: {x: -7.1130476, y: 23.276978}
-      GroundMotion: {x: 0, y: 0}
+    - SpriteKey: Crown_REP_WILL_TOWER_GREEK_FIRE_05_TowerShot_01
+      Offset: {x: 7.1130476, y: 23.276978}
+      GroundMotion: {x: -0, y: 0}
       Scale: 1.9945652
       Seconds: 1.2
       SourceUv:
@@ -36,26 +36,21 @@ MonoBehaviour:
   VisualId: Republic_Will_Watchtower_GreekFire05
   ConditionTask: CrownAnimationNotMoving
   Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: Crown_Tower_GreekFire_Projectile_0
-    ProjectileTaskKey: CrownProjectileStyle
-    ProjectileTaskParameters: Crown.Projectile.Normal.SpriteKey,string,Crown_Tower_GreekFire_Projectile_0;Crown.Projectile.Normal.Speed,float,7;Crown.Projectile.Normal.Size,float,35;Crown.Projectile.Normal.ArcHeight,float,0;Crown.Projectile.Normal.Gravity,float,0;Crown.Projectile.Normal.FlightTimeScaleMin,float,1;Crown.Projectile.Normal.FlightTimeScaleMax,float,1;Crown.Projectile.Strong.SpriteKey,string,Crown_Tower_GreekFire_Projectile_0;Crown.Projectile.Strong.Speed,float,7;Crown.Projectile.Strong.Size,float,35;Crown.Projectile.Strong.ArcHeight,float,0;Crown.Projectile.Strong.Gravity,float,0;Crown.Projectile.Strong.FlightTimeScaleMin,float,1;Crown.Projectile.Strong.FlightTimeScaleMax,float,1
-    ProjectileSpeed: 7
-    ProjectileSize: 35
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
-    LaunchOffset: {x: -12.886434, y: 17.300417}
+    ProjectileId: Projectile_Tower_GreekFire_Projectile_0
+    LaunchOffset: {x: 12.886434, y: 17.300417}
+    ContactSeconds: 0
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 0
   EffectScaleWithModel: 1
-  GroundAnchor: {x: 0, y: 0}
+  GroundAnchor: {x: -0, y: 0}
   references:
     version: 2
     RefIds:

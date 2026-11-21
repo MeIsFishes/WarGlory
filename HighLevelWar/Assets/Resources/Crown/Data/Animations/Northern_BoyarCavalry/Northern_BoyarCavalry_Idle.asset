@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Northern_BoyarCavalry_Idle
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Northern_BoyarCavalry_Idle
+  Script: "\u6CE2\u8036\u94C1\u9A91\uFF1AIdle\uFF1B\u5355\u5E27\u59FF\u6001\u6CBF\u6B63\u5F0F\u8868\u73B0Task\u6F14\u51FA\uFF0C\u5B8C\u6574\u539F\u56FE\u4E0E\u5F85\u673A\u57FA\u51C6\u4FDD\u6301\u4F53\u578B\u3001\u8272\u677F\u53CA\u652F\u6491\u811A\u5E95\u4E00\u81F4\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_NOR_BOY_Pose_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_BOY_Pose_02
+      Offset: {x: 0, y: -0.6969697}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events: []
+    Dependencies: []
+  GroupId: Northern_BoyarCavalry_Idle
+  VisualId: Northern_BoyarCavalry
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

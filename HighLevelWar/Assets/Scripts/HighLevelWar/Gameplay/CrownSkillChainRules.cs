@@ -5,19 +5,23 @@ using UnityEngine;
 
 namespace HighLevelWar
 {
-    public enum ECrownSkillChainPolicy { NearestEnemy, LowestHealthOwned }
+    public enum ECrownSkillChainPolicy { NearestEnemy, LowestHealthOwned, LowestCurrentHealthOwned }
 
     public readonly struct CrownSkillChainSpec
     {
-        public readonly int MaxTargets, BounceRange;
+        public readonly int MaxTargets, BounceRange, BounceDecayPercent;
         public readonly ECrownSkillChainPolicy Policy;
         public bool Enabled => MaxTargets > 0;
-        public CrownSkillChainSpec(int maximum, int range, ECrownSkillChainPolicy policy)
+        public bool Healing => Policy != ECrownSkillChainPolicy.NearestEnemy;
+        public CrownSkillChainSpec(int maximum, int range, ECrownSkillChainPolicy policy, int bounceDecayPercent = 0)
         {
-            if (maximum < 1 || range < 0 || !Enum.IsDefined(typeof(ECrownSkillChainPolicy), policy))
+            if (maximum < 1 || range < 0 || bounceDecayPercent < 0 || bounceDecayPercent > 100 ||
+                !Enum.IsDefined(typeof(ECrownSkillChainPolicy), policy) ||
+                policy == ECrownSkillChainPolicy.NearestEnemy && bounceDecayPercent != 0)
                 throw new ArgumentException("Invalid skill chain specification");
-            MaxTargets = maximum; BounceRange = range; Policy = policy;
+            MaxTargets = maximum; BounceRange = range; Policy = policy; BounceDecayPercent = bounceDecayPercent;
         }
+        public double HealingScale(int hopIndex) => Math.Pow(1 - BounceDecayPercent / 100d, hopIndex);
     }
 
     /// <summary>Values survive a target's death and its eventual return to the unit pool.</summary>
@@ -37,12 +41,14 @@ namespace HighLevelWar
     public static class CrownSkillChainRules
     {
         public static bool Eligible(CrownBattleState state, CrownUnitState caster, CrownUnitState candidate,
-            CrownSkillChainSpec spec)
+            CrownSkillChainSpec spec, bool first = false)
         {
             if (state == null || caster == null || caster.Hp <= 0 || !CrownTeamRules.IsParticipant(state,caster.Owner) || candidate == null || candidate.Hp <= 0 ||
                 candidate.Owner < 0 || !CrownTeamRules.IsParticipant(state, candidate.Owner) ||
                 !CrownBoardRules.UnitVisible(state, caster.Owner, candidate)) return false;
-            if (spec.Policy == ECrownSkillChainPolicy.LowestHealthOwned)
+            if (spec.Policy == ECrownSkillChainPolicy.LowestCurrentHealthOwned)
+                return first ? CrownTeamRules.SameTeam(state,caster.Owner,candidate.Owner) : candidate.Owner == caster.Owner;
+            if (spec.Healing)
                 return candidate.Owner == caster.Owner && candidate.Hp < CrownBoardRules.UnitData(candidate).Hp;
             return CrownTeamRules.IsEnemy(state, caster.Owner, candidate.Owner);
         }
@@ -70,6 +76,8 @@ namespace HighLevelWar
                 long b = (long)second.Hp * CrownBoardRules.UnitData(first).Hp;
                 result = a.CompareTo(b); if (result != 0) return result;
             }
+            if (policy == ECrownSkillChainPolicy.LowestCurrentHealthOwned)
+            { result = first.Hp.CompareTo(second.Hp); if (result != 0) return result; }
             var firstFootprint = CrownBoardRules.Footprint(first);
             var secondFootprint = CrownBoardRules.Footprint(second);
             result = source.DistanceTo(firstFootprint).CompareTo(source.DistanceTo(secondFootprint));
@@ -85,7 +93,7 @@ namespace HighLevelWar
             CrownSkillChainSpec spec, List<CrownSkillChainStep> result)
         {
             result.Clear();
-            if (!spec.Enabled || !Eligible(state, caster, first, spec)) return;
+            if (!spec.Enabled || !Eligible(state, caster, first, spec, first:true)) return;
             var visited = SimplePool<HashSet<int>>.Alloc(); visited.Clear();
             try
             {

@@ -1,0 +1,33 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownSkill",
+    "Root": "Root",
+    "Nodes": [
+        {
+            "Name": "Root",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "RequireWounded"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "RequireWounded",
+            "Type": "HighLevelWar.TaskOnceCrownRequireWounded",
+            "Fields": {},
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

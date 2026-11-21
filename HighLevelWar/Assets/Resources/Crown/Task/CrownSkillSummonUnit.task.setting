@@ -1,0 +1,33 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Spawn"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Spawn",
+      "Type": "HighLevelWar.TaskOnceCrownSummonUnit",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

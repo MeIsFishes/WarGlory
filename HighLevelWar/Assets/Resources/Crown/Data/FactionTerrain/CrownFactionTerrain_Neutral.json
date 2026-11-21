@@ -1,0 +1,18 @@
+{
+    "Version": 1,
+    "Faction": "Neutral",
+    "BorderWidth": 0.3,
+    "BorderOpacity": 0.4,
+    "SnowCover": 0,
+    "BorderSpriteKey": "Crown_Terrain_Border_Neutral",
+    "Textures": [
+        { "Terrain": "Plain", "SpriteKey": "Crown_Terrain_Neutral_Grass" },
+        { "Terrain": "Road", "SpriteKey": "Crown_Terrain_Road" },
+        { "Terrain": "Forest", "SpriteKey": "Crown_ForestTemplates_Neutral" },
+        { "Terrain": "Hill", "SpriteKey": "Crown_Terrain_RockAtlas" },
+        { "Terrain": "Mountain", "SpriteKey": "Crown_Terrain_RockAtlas" },
+        { "Terrain": "Shoal", "SpriteKey": "Crown_Terrain_Shoal" },
+        { "Terrain": "Water", "SpriteKey": "Crown_Terrain_Water" },
+        { "Terrain": "Bridge", "SpriteKey": "Crown_Terrain_Bridge" }
+    ]
+}

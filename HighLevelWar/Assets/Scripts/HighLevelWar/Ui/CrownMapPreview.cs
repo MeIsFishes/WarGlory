@@ -150,7 +150,7 @@ namespace HighLevelWar
             if(data==null || layout==null)throw new InvalidOperationException("Missing preview unit: "+placement.UnitId);
             var sprite=load(data.PortraitKey);
             if(sprite==null)throw new InvalidOperationException("Missing preview sprite: "+data.PortraitKey);
-            unit.SetFloat("_SourceProfile",CrownPlayerColors.SourceProfile(data.PortraitKey));
+            CrownPlayerColors.ConfigureSource(unit,data.PortraitKey);
             unit.SetColor("_TeamColor",CrownPlayerColors.Color(placement.Owner<0?CrownPlayerColors.Neutral:CrownPlayerColors.Presets[placement.Owner]));
             float size=layout.MapSize/48;
             var dimensions=sprite.rect.size;dimensions*=size/Mathf.Max(dimensions.x,dimensions.y);

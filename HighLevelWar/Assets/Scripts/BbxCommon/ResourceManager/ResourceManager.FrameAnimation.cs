@@ -246,6 +246,13 @@ namespace BbxCommon.Internal
                     author.Validate(); source = author.Sequence; id = author.Id;
                 }
                 var sequence = source.Copy(); sequence.Validate(id);
+                List<FrameAnimationDependency> extendedDependencies=null;
+                if(author!=null)foreach(var dependency in author.AdditionalDependencies)
+                {
+                    extendedDependencies??=new List<FrameAnimationDependency>(sequence.Dependencies);
+                    extendedDependencies.Add(dependency);
+                }
+                if(extendedDependencies!=null){sequence.Dependencies=extendedDependencies.ToArray();sequence.Validate(id);}
                 var sprites = new Sprite[sequence.Frames.Length];
                 var unique = new Dictionary<string, SpriteRecord>(StringComparer.Ordinal);
                 for (int i = 0; i < sprites.Length; i++)

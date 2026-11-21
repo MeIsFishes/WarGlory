@@ -20,7 +20,7 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_OPR_Move_A
-      Offset: {x: 0, y: 0}
+      Offset: {x: -0.33014354, y: -0.5502392}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
       Seconds: 0.6
@@ -31,7 +31,7 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_NOR_OPR_Move_B
-      Offset: {x: 0, y: 0}
+      Offset: {x: -0.33014354, y: -0.036682617}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
       Seconds: 0.6
@@ -56,20 +56,14 @@ MonoBehaviour:
   VisualId: Northern_OrthodoxPriest
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 

@@ -70,6 +70,7 @@ namespace HighLevelWar
             v.Projectile.Renderer.sortingOrder=CrownSpriteOrder.Projectile;v.MapImpact.Renderer.sortingOrder=CrownSpriteOrder.Effects;
             foreach(var image in v.ScatterProjectiles)image.Renderer.sortingOrder=CrownSpriteOrder.Projectile;
             foreach(var image in v.ScatterImpacts)image.Renderer.sortingOrder=CrownSpriteOrder.Effects;
+            foreach(var image in v.TetherLinks)image.Renderer.sortingOrder=CrownSpriteOrder.Projectile-1;
         }
         public static void ConfigureBoard(CrownBoardView v)
         {

@@ -191,7 +191,7 @@ namespace HighLevelWar
             int owner=moving?.Owner??m_Session.UnitOwner;
             string problem=CrownMapUnitEditingRules.PlacementProblem(m_Session.Draft,id,owner,cell,moving);
             m_UnitGhostMaterial??=new Material(m_View.Materials.Unit);
-            m_UnitGhostMaterial.SetFloat("_SourceProfile",CrownPlayerColors.SourceProfile(data.PortraitKey));
+            CrownPlayerColors.ConfigureSource(m_UnitGhostMaterial,data.PortraitKey);
             m_UnitGhostMaterial.SetColor("_TeamColor",CrownPlayerColors.Color(owner<0?CrownPlayerColors.Neutral:CrownPlayerColors.Presets[owner]));
             m_View.UnitGhost.material=m_UnitGhostMaterial;m_View.UnitGhost.sprite=ResourceApi.LoadSprite(data.PortraitKey);
             m_View.UnitGhost.color=problem==null?new Color(1,1,1,.72f):new Color(1,.48f,.4f,.65f);m_View.UnitGhost.gameObject.SetActive(true);

@@ -8,6 +8,7 @@ namespace HighLevelWar
     public sealed class CrownBoardView : UiViewBase
     {
         public UiList Tiles,Units,CellHints,AreaEffects,CombatEffects;
+        public UiList BattleMessages;
         public CrownSpriteVisual MapTerrain,MapForest,MapFog;
         public CrownSpriteVisual MapImpact;
         public TextMeshProUGUI MapFeedback;
@@ -39,23 +40,28 @@ namespace HighLevelWar
         public Image MapBorder;
         public Material TerrainSurfaceMaterial;
         public UnityEngine.EventSystems.EventTrigger MapInput;
-        public Image[] FactionFlags;
         public Button Tools;
         public Button MythicRitual;
         public Button Technology,Headquarters,UnitOverview;
+        public RectTransform HeadquartersMenu,HeadquartersCost;
+        public Button HeadquartersUpgradeAction;
+        public UiEventListener HeadquartersUpgradeHover;
+        public Image[] HeadquartersTierBorders,HeadquartersTierCards,HeadquartersTierModels;
+        public GameObject[] HeadquartersTierChecks;
+        public TextMeshProUGUI[] HeadquartersTierNames,HeadquartersTierLevels;
+        public TextMeshProUGUI HeadquartersUpgradeLabel,HeadquartersFoodCost,HeadquartersGoldCost;
         public Button Hero,VillageHeroRecruit;
         public UiEventListener HeroHover;
         public RectTransform HeroMenu;
         public UiList HeroRoster;
         public ScrollRect HeroRosterScroll;
-        public TextMeshProUGUI HeroEmpty;
         public UiList HeroRecruitRoster;
         public ScrollRect HeroRecruitScroll;
         public RectTransform HeroDivider;
-        public UiEventListener TechnologyHover,HeadquartersHover;
+        public UiEventListener TechnologyHover,HeadquartersHover,UnitOverviewHover;
         public UiEventListener MythicRitualHover;
         public GameObject ToolPanel;
-        public TextMeshProUGUI Resources,Details,Preview,EndLabel;
+        public TextMeshProUGUI Preview,EndLabel;
         public RectTransform[] ResourceGroups;
         public UiEventListener[] ResourceHover;
         public TextMeshProUGUI[] ResourceValues,ResourceFlows;
@@ -65,7 +71,7 @@ namespace HighLevelWar
         public RawImage InfoPortraitBackdrop;
         public RectTransform InfoPortraitFrame;
         public GameObject UnitSummary;
-        public TextMeshProUGUI UnitTitle;
+        public TextMeshProUGUI UnitTitle,UnitPlayerName,UnitStateStatus;
         public UiList UnitAttributes;
         public RectTransform UnitTagsRoot;
         public TextMeshProUGUI UnitTags;
@@ -83,18 +89,28 @@ namespace HighLevelWar
         public RectTransform SkillSidebar;
         public RectTransform HeroUpgradePanel,HeroUpgradeSidebar;
         public UiList HeroUpgrades;
-        public ScrollRect HeroUpgradeScroll;
-        public TextMeshProUGUI HeroExperienceValue,HeroLevel,HeroUpgradePoints;
+        public RectTransform HeroUpgradeViewport;
+        public TextMeshProUGUI HeroLevel,HeroUpgradePoints;
         public TextMeshProUGUI HeroFeedback;
         public RectTransform HeroExperienceRoot;
+        public UiEventListener HeroExperienceHover;
         public Image HeroExperienceFill;
         public float PanelVisibleBottomPadding;
         public UiList Skills;
-        public ScrollRect SkillScroll,CombatScroll;
+        public RectTransform SkillViewport;
+        public Image SkillDivider;
+        public ScrollRect CombatScroll;
         public CanvasGroup CombatFade;
-        public TextMeshProUGUI CombatTitle,CombatDetails;
-        public TextMeshProUGUI[] CombatVitals;
-        public UiTweenScale[] CombatLethalPulse;
+        public RectTransform CombatHeader,CombatForecast,CombatJudgment,CombatRollGroup;
+        public RectTransform[] CombatVitalRows;
+        public TextMeshProUGUI CombatAmountLabel,CombatAmount;
+        public TextMeshProUGUI CombatExpected,CombatKill,CombatRollLabel;
+        public UiList CombatDetails,CombatFactors;
+        public TextMeshProUGUI[] CombatVitalLabels,CombatVitalValues;
+        public Image CombatActorPortrait,CombatTargetPortrait,CombatRollArrow;
+        public string[] CombatPortraitKeys;
+        public Rect[] CombatPortraitBounds;
+        public Image[] CombatTracks,CombatFills,CombatGuaranteed,CombatPossible;
         public override Type GetControllerType()=>typeof(CrownBoardController);
     }
 }

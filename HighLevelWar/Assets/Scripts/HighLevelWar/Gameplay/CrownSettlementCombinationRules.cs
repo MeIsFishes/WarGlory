@@ -147,60 +147,72 @@ namespace HighLevelWar
                 var lower = attack.IsHealing ? ECrownAttribute.HealMin : ECrownAttribute.DamageMin;
                 var upper = attack.IsHealing ? ECrownAttribute.HealMax : ECrownAttribute.DamageMax;
                 var damage=attack.DamageBasis;
-                CheckPair(lower, upper, baseline.Attribute(lower).Value(0, 1, damage.DamageMin,damage.Tags),
-                    baseline.Attribute(upper).Value(0, 1, damage.DamageMax,damage.Tags), attackId);
+                CheckPair(lower, upper, damage.DamageMin, damage.DamageMax, damage.Tags, attackId);
                 lower = ECrownAttribute.MinRange;
                 upper = attack.IsHealing ? ECrownAttribute.HealRange : ECrownAttribute.MaxRange;
                 CheckPair(attack.IsHealing ? null : lower, upper,
-                    attack.IsHealing ? attack.MinRange : baseline.Attribute(lower).Value(1, 1, attack.MinRange,attack.Tags),
-                    baseline.Attribute(upper).Value(1, 1, attack.MaxRange,attack.Tags), attackId);
+                    attack.MinRange, attack.MaxRange, attack.Tags, attackId);
             }
 
-            void CheckPair(ECrownAttribute? lower, ECrownAttribute upper, int baseLower, int baseUpper, string attackId)
+            void CheckPair(ECrownAttribute? lower,ECrownAttribute upper,int lowerBasis,int upperBasis,ECrownAttackTag tags,string attackId)
             {
-                decimal difference = (decimal)baseLower - baseUpper;
-                var witnesses = SimplePool<List<string>>.Alloc();
+                var low=lower.HasValue?baseline.Attribute(lower.Value).CombinationTerms(lowerBasis,tags):(Fixed:(decimal)lowerBasis,Scale:1m,Legacy:1m);
+                var high=baseline.Attribute(upper).CombinationTerms(upperBasis,tags);
+                decimal difference=low.Fixed*low.Scale-high.Fixed*high.Scale;
+                // Minimum-change nudges can add/subtract one when the independent legacy factors differ.
+                if(low.Legacy!=high.Legacy)difference+=(low.Legacy>1?1:0)+(high.Legacy<1?1:0);
+                var choices=SimplePool<List<List<IntervalContribution>>>.Alloc();
+                var witnesses=SimplePool<List<string>>.Alloc();
                 try
                 {
-                    foreach (var building in buildings)
+                    foreach(var building in buildings)
                     {
-                        decimal worst = 0; // An absent/captured/demolished building contributes nothing.
-                        string witness = null;
-                        CrownSettlementMenuRules.VisitReachable(building.SettlementMenu, Template(building), selection =>
+                        var options=SimplePool<List<IntervalContribution>>.Alloc();choices.Add(options);options.Add(default);
+                        CrownSettlementMenuRules.VisitReachable(building.SettlementMenu,Template(building),selection=>
                         {
-                            decimal delta = 0;
-                            foreach (var stage in selection)
-                                foreach (var effect in stage.Effects)
-                                {
-                                    if (effect.Kind != ECrownSettlementEffectKind.Attribute || !effect.Filter.Matches(baseline)) continue;
-                                    int sign = effect.Attribute == lower ? 1 : effect.Attribute == upper ? -1 : 0;
-                                    if (sign == 0) continue;
-                                    int value = sign > 0 ? baseLower : baseUpper;
-                                    decimal contribution = effect.Operation == ECrownSettlementEffectOperation.Flat ?
-                                        (decimal)effect.Amount : value * ((decimal)(1 + effect.Amount / 100) - 1m);
-                                    delta += sign * contribution;
-                                }
-                            if (delta <= worst) return;
-                            worst = delta;
-                            witness = building.Id + "[" + string.Join(",", StageIds(selection)) + "]";
+                            var option=new IntervalContribution();
+                            foreach(var stage in selection)foreach(var effect in stage.Effects)
+                            {
+                                if(effect.Kind!=ECrownSettlementEffectKind.Attribute || !effect.Filter.Matches(baseline))continue;
+                                bool isLow=lower.HasValue && effect.Attribute==lower.Value,isHigh=effect.Attribute==upper;
+                                if(!isLow && !isHigh)continue;
+                                decimal amount=(decimal)effect.Amount;
+                                if(effect.Operation==ECrownSettlementEffectOperation.Flat)
+                                {if(isLow)option.LowFlat+=amount;if(isHigh)option.HighFlat+=amount;}
+                                else
+                                {if(isLow)option.LowPercent+=amount/100m;if(isHigh)option.HighPercent+=amount/100m;}
+                            }
+                            options.Add(option);
                         });
-                        difference += worst;
-                        if (witness != null) witnesses.Add(witness);
+                        decimal worst=0;
+                        foreach(var option in options)
+                            worst=Math.Max(worst,low.Scale*(option.LowFlat+low.Fixed*option.LowPercent+option.LowFlat*option.LowPercent)-
+                                high.Scale*(option.HighFlat+high.Fixed*option.HighPercent+option.HighFlat*option.HighPercent));
+                        difference+=worst;
+                        if(worst>0)witnesses.Add(building.Id);
                     }
-                    // Rounding and equal clamps are monotone. This sufficient bound deliberately rejects
-                    // fractional boundary cases instead of silently repairing or allowing a reversed range.
-                    if (difference > 0)
-                        throw CrownSettlementEffectRules.Error("CROWN_CONSTRUCTION_CombinedInterval", baseline.Id, attackId,
-                            lower.HasValue ? CrownAttributeRules.AttributeName(lower.Value) : BbxCommon.LocApi.GetLocText("CROWN_CONSTRUCTION_FixedHealingMinRange"),
-                            CrownAttributeRules.AttributeName(upper), faction, string.Join("; ", witnesses), TechnologySources(baseline, lower, upper));
+                    // Flat-before-percent introduces cross-building products. Bound each pair jointly;
+                    // taking separate maxima is conservative and avoids exponential state enumeration.
+                    for(int i=0;i<choices.Count;i++)for(int j=i+1;j<choices.Count;j++)
+                    {
+                        decimal worst=0;
+                        foreach(var first in choices[i])foreach(var second in choices[j])
+                            worst=Math.Max(worst,low.Scale*(first.LowFlat*second.LowPercent+second.LowFlat*first.LowPercent)-
+                                high.Scale*(first.HighFlat*second.HighPercent+second.HighFlat*first.HighPercent));
+                        difference+=worst;
+                        if(worst>0)witnesses.Add(buildings[i].Id+"+"+buildings[j].Id);
+                    }
+                    if(difference>0)
+                        throw CrownSettlementEffectRules.Error("CROWN_CONSTRUCTION_CombinedInterval",baseline.Id,attackId,
+                            lower.HasValue?CrownAttributeRules.AttributeName(lower.Value):BbxCommon.LocApi.GetLocText("CROWN_CONSTRUCTION_FixedHealingMinRange"),
+                            CrownAttributeRules.AttributeName(upper),faction,string.Join("; ",witnesses),TechnologySources(baseline,lower,upper));
                 }
-                finally { witnesses.CollectToPool(); }
+                finally{foreach(var options in choices)options.CollectToPool();choices.CollectToPool();witnesses.CollectToPool();}
             }
         }
-
-        private static IEnumerable<string> StageIds(IReadOnlyList<CrownSettlementStageDefinition> stages)
+        private struct IntervalContribution
         {
-            foreach (var stage in stages) yield return stage.Id;
+            public decimal LowFlat,HighFlat,LowPercent,HighPercent;
         }
 
         private static string TechnologySources(CrownUnitStats baseline, ECrownAttribute? lower, ECrownAttribute upper)

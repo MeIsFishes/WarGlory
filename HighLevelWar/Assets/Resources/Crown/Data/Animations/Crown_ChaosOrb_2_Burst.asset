@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Crown_ChaosOrb_2_Burst
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Crown_ChaosOrb_2_Burst
+  Script: "\u80FD\u91CF\u7B49\u7EA72\u7684\u72EC\u7ACB\u5341\u4E8C\u5E27\u6DF7\u6C8C\u7206\u5F00\uFF1A\u7403\u4F53\u7834\u88C2\u3001\u4EAE\u6838\u7206\u53D1\u3001\u51B2\u51FB\u73AF\u4E0E\u80FD\u91CF\u788E\u4E1D\u6269\u6563\uFF0C\u540E\u6BB5\u7A00\u758F\u6697\u6DE1\uFF0C\u672B\u5E27\u6CBF\u6B63\u5F0FOverlay\u6E10\u9690\uFF1B\u65E0\u6C34\u6EF4\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_ChaosBurst12_L2_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.12
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosBurst12_L2_02
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.12
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosBurst12_L2_03
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.12
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosBurst12_L2_04
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.12
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosBurst12_L2_05
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.12
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosBurst12_L2_06
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.12
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosBurst12_L2_07
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.12
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosBurst12_L2_08
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.12
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosBurst12_L2_09
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.12
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosBurst12_L2_10
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.12
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosBurst12_L2_11
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.12
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosBurst12_L2_12
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.12
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.12
+    Events: []
+    Dependencies: []
+  GroupId: Crown_ChaosOrb_2_Burst
+  VisualId: Shared_Effects_ChaosOrb
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 5
+  CompanionTaskKey: CrownChaosOrbBurstCompanion
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 93.375
+  EffectScaleWithModel: 0
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

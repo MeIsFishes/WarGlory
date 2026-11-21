@@ -26,11 +26,10 @@ namespace HighLevelWar
             var material=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(path);
             if(material==null){material=new Material(shader);UnityEditor.AssetDatabase.CreateAsset(material,path);}else material.shader=shader;
             view.CaptureMaterial=material;
-            view.EmpireFlagFrames=new Sprite[4];view.RepublicFlagFrames=new Sprite[4];
+            view.FlagFrames=new Sprite[4];
             for(int i=0;i<4;i++)
             {
-                view.EmpireFlagFrames[i]=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/Buildings/Flags/Crown_VillageFlag_IMP_"+(i+1).ToString("00")+".png");
-                view.RepublicFlagFrames[i]=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/Buildings/Flags/Crown_VillageFlag_REP_"+(i+1).ToString("00")+".png");
+                view.FlagFrames[i]=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/Buildings/Flags/Crown_VillageFlag_REP_"+(i+1).ToString("00")+".png");
             }
             view.CapturePips=CrownUiEditor.Rect("CapturePoints",root,0,-35,30,9).gameObject.AddComponent<UiVillagePips>();
             view.CapturePips.Graphic=view.CapturePips.GetComponent<UnityEngine.UI.Image>();view.CapturePips.Graphic.raycastTarget=false;

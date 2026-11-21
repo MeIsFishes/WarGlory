@@ -1,16 +1,17 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!1 &139553884758945656
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 2369976587311295199}
   - component: {fileID: 4315286433065954510}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: CrownVillage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65,12 +66,7 @@ MonoBehaviour:
   CaptureMaterial: {fileID: 2100000, guid: 039410e614b588347b92f83d93425e71, type: 2}
   CapturePips: {fileID: 5203550729881534625}
   ProsperityPips: {fileID: 1746877962426289458}
-  EmpireFlagFrames:
-  - {fileID: 21300000, guid: 20c278df402d3fa4b8c1abbb06066617, type: 3}
-  - {fileID: 21300000, guid: cf639a63ccd23ca419f51c6951e07a54, type: 3}
-  - {fileID: 21300000, guid: 76289993ee506e544b141cbe3daea62e, type: 3}
-  - {fileID: 21300000, guid: e83e26338ce09524b80ec7fa5c7fb040, type: 3}
-  RepublicFlagFrames:
+  FlagFrames:
   - {fileID: 21300000, guid: 02a4976b7572c034297f316b8a62d948, type: 3}
   - {fileID: 21300000, guid: 3c2c52067fa59cd4588adff1251c8301, type: 3}
   - {fileID: 21300000, guid: 599c65fae0404cc48939838fd90688a2, type: 3}
@@ -90,12 +86,13 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 7726430110335030820}
   - component: {fileID: 2079704768952417105}
   - component: {fileID: 5935030443836460327}
   m_Layer: 30
+  m_HasEditorInfo: 1
   m_Name: Flag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -165,12 +162,13 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 8962387368235365981}
   - component: {fileID: 2198774261598264670}
   - component: {fileID: 7607251179668360917}
   m_Layer: 30
+  m_HasEditorInfo: 1
   m_Name: Order
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,6 +223,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: 
+  m_enableAdvanceTextProcess: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 584f788aa5fcf824695dc2c294255c24, type: 2}
   m_sharedMaterial: {fileID: -1409608583490491383, guid: 584f788aa5fcf824695dc2c294255c24, type: 2}
@@ -299,11 +298,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 6764550674115229512}
   - component: {fileID: 245114870431038809}
   m_Layer: 31
+  m_HasEditorInfo: 1
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -342,6 +342,10 @@ SpriteRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_virtualGeometry: 0
+  m_ShadingRate: 0
+  m_ForceDisableGRD: 0
+  m_ForceDisableSmallMeshCull: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -362,6 +366,7 @@ SpriteRenderer:
   m_MinimumChartSize: 4
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
+  m_LightmapBakeMesh: {fileID: 0}
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
@@ -383,13 +388,14 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 5419304956406546619}
   - component: {fileID: 8380055246954073190}
   - component: {fileID: 7932305775024540874}
   - component: {fileID: 5203550729881534625}
   m_Layer: 30
+  m_HasEditorInfo: 1
   m_Name: CapturePoints
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -475,13 +481,14 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 929130452169192268}
   - component: {fileID: 1700961330899850498}
   - component: {fileID: 5241521024888860828}
   - component: {fileID: 1746877962426289458}
   m_Layer: 30
+  m_HasEditorInfo: 1
   m_Name: Prosperity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -567,12 +574,13 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 3318758162974680214}
   - component: {fileID: 8544860259338540395}
   - component: {fileID: 5127980513964105596}
   m_Layer: 30
+  m_HasEditorInfo: 1
   m_Name: BusyHourglass
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -642,11 +650,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 7005342745859287528}
   - component: {fileID: 4095352304505799927}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -688,6 +697,7 @@ MonoBehaviour:
   Renderer: {fileID: 245114870431038809}
   DefaultMaterial: {fileID: 2100000, guid: 66137ff74f1bf324f9a6ab4a5280469a, type: 2}
   DefaultSprite: {fileID: -5292581587823437426, guid: f257a1214a767dd43ada59bd9ffe055c, type: 2}
+  PremultipliedTexture: 0
   frame: {fileID: 0}
   sourceTexture: {fileID: 0}
   raw: 0

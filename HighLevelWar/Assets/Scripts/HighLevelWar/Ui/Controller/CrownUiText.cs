@@ -21,9 +21,9 @@ namespace HighLevelWar
             foreach(var attackId in d.AttackIds)
             {
                 var attack=new CrownAttackProfile(d,attackId);
-                string kind=attack.Definition.IsHealing?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0061"):attack.Definition.DamageType==CrownDamageType.Magical?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0828"):BbxCommon.LocApi.GetLocText(attack.Definition.DamageType==CrownDamageType.Other?"CROWN_ATTACK_GENERIC":"CROWN_TEXT_0829");
+                string kind=attack.Definition.IsHealing?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0061"):attack.DamageType==CrownDamageType.Magical?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0828"):BbxCommon.LocApi.GetLocText(attack.DamageType==CrownDamageType.Other?"CROWN_ATTACK_GENERIC":"CROWN_TEXT_0829");
                 ability+="\n"+attack.Definition.DisplayName+"："+kind+" "+attack.Minimum+"—"+attack.Maximum+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0830")+attack.MinRange+"—"+attack.MaxRange+"，"+attack.Strikes+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0831");
-                ability+="\n"+BbxCommon.LocApi.GetLocText("CROWN_ATTACK_TAGS",CrownAttributeRules.AttackTags(attack.Definition.Tags));
+                ability+="\n"+BbxCommon.LocApi.GetLocText("CROWN_ATTACK_TAGS",CrownAttributeRules.AttackTags(attack.Tags));
                 foreach(var tag in attack.BonusKinds)
                 {
                     int bonus=attack.BonusForTag(tag);if(bonus<=0)continue;

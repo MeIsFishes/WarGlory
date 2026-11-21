@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19,8 +19,8 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_IMP_CAT_Breath01
-      Offset: {x: 0.8021462, y: -0.02228272}
-      GroundMotion: {x: 0, y: 0}
+      Offset: {x: -0.8021462, y: -0.02228272}
+      GroundMotion: {x: -0, y: 0}
       Scale: 0.9538714
       Seconds: 0.4
       SourceUv:
@@ -36,26 +36,21 @@ MonoBehaviour:
   VisualId: Empire_Catapult
   ConditionTask: CrownAnimationAlways
   Kind: 6
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
   EffectScaleWithModel: 1
-  GroundAnchor: {x: 0.5, y: 0.17}
+  GroundAnchor: {x: -0.5, y: 0.17}
   references:
     version: 2
     RefIds:

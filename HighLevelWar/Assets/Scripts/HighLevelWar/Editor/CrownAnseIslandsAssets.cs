@@ -213,7 +213,7 @@ namespace HighLevelWar.Editor
             int n=0;
             foreach(int y in new[]{8,40})foreach(int x in new[]{8,40})
             {
-                var b=Place(map,catalog,"spawn-"+(++n),"出生村庄 "+n,"village-spawn-4","village-spawn-4",x,y,40,5);b.SpawnPoint=true;b.Owner=n-1;
+                var b=Place(map,catalog,"spawn-"+(++n),"出生土堡 "+n,"village-spawn-4","village-spawn-4",x,y,40,5);b.SpawnPoint=true;b.Owner=n-1;
                 // Mirror the two diagonal flanks toward each island's outer and inner villages.
                 map.Units.Add(new CrownUnitPlacement{UnitId="Empire_Spearman",Owner=n-1,Cell=new CrownCell(x==8?7:42,y==8?7:42)});
                 map.Units.Add(new CrownUnitPlacement{UnitId="Empire_Archer",Owner=n-1,Cell=new CrownCell(x==8?10:39,y==8?10:39)});

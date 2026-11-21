@@ -49,14 +49,30 @@ namespace HighLevelWar
         }
 
         public static string Resolve(CrownBattleState state,CrownUnitState healer,CrownUnitState target,string attackId=null,bool skill=false,bool allowFull=false)
+            =>Resolve(state,healer,target,attackId,skill,allowFull,out _);
+
+        internal static string Resolve(CrownBattleState state,CrownUnitState healer,CrownUnitState target,string attackId,bool skill,bool allowFull,
+            out int actual,double scale=1)
         {
+            actual=0;
             using var resources=CrownResourceRules.Batch(state);
             string error=Error(state,healer,healer==null?default:healer.Cell,target,attackId,skill,allowFull);if(error!=null)return error;
             var data=CrownBoardRules.UnitData(healer);uint randomBefore=state.RandomState;
             var attack=skill?new CrownAttackProfile(data,attackId):CrownAttackRules.Select(data,Distance(healer,healer.Cell,target),true,attackId).Value;
-            var payload=CrownAttackData.Acquire(state,healer,target,attack.Definition.Id);
-            int roll,actual;
-            try{actual=payload.Process(state,healer,target);roll=payload.LastRoll;}finally{payload.Release();}
+            CrownBoardRules.FaceToward(healer,target);
+            var payload=scale==1?CrownAttackData.Acquire(state,healer,target,attack.Definition.Id):
+                CrownAttackData.CreateForTarget(state,healer,target,attack);
+            int roll;
+            try
+            {
+                if(scale!=1)
+                {
+                    payload.Minimum=CrownAttackDynamicRules.Scale(payload.Minimum,scale);
+                    payload.Maximum=CrownAttackDynamicRules.Scale(payload.Maximum,scale);
+                }
+                actual=payload.Process(state,healer,target);roll=payload.LastRoll;
+            }
+            finally{payload.Release();}
             if(!skill)healer.Acted=true;
             int callbacks=CrownBuffRules.Dispatch(state,CrownCombatEventKind.HealCompleted,healer,target:target,healingRoll:roll,primaryHealing:actual,attackId:attack.Definition.Id);
             UnityEngine.Debug.Log("[CrownFlow] heal player="+healer.Owner+" turn="+state.Armies[healer.Owner].Info.OwnTurn+" actor="+healer.Id+" target="+target.Id+

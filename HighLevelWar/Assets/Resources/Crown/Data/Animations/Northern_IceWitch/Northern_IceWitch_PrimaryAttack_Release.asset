@@ -18,7 +18,7 @@ MonoBehaviour:
   Script: "\u6301\u6756\u4F38\u638C\u91CA\u653E\u51B0\u77DB\uFF0C\u6295\u5C04\u7269\u72EC\u7ACB\uFF0C\u4E0D\u5728\u4EBA\u7269\u56FE\u70D8\u7119\u9B54\u6CD5\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_NOR_WIT_Pose_05
+    - SpriteKey: Crown_Northern_IceWitch_PrimaryAttack_01
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
@@ -44,16 +44,7 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: Crown_NOR_IceSpear
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 6
-    ProjectileSize: 64
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: Projectile_NOR_IceSpear
     LaunchOffset: {x: 16, y: 22}
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,false;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.12;Echo.FromAlpha,float,0.5;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6

@@ -29,7 +29,7 @@ namespace HighLevelWar
             {
                 if(m_Option==null)return;
                 EndHover();m_HoverAnchor=anchor;
-                if(anchor==m_View.Select.transform && m_View.Select.interactable)
+                if(!m_Locked && !m_Learned)
                 {m_Previewing=true;m_Preview?.Invoke(m_UnitId,m_Option.Id);}
                 UiApi.GetUiController<CrownAttributeTooltipController>().Open(anchor,m_Option.DisplayName,()=>m_Option?.Description);
             });
@@ -41,13 +41,20 @@ namespace HighLevelWar
             if(m_HoverAnchor!=null)UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(m_HoverAnchor);
             m_HoverAnchor=null;
         }
-        public void Bind(CrownHeroUpgradeCsvData option,int unitId,int index,bool available,bool learned,
-            bool locked,Action<int,string> click,Action<int,string> preview)
+        public void Bind(CrownHeroUpgradeCsvData option,int unitId,int index,int count,bool available,bool learned,
+            bool locked,Action<int,string> click,Action<int,string> preview,int row=-1,int column=-1,int rowCount=0)
         {
             if(m_UnitId!=unitId || m_Option?.Id!=option.Id)EndHover();
             m_UnitId=unitId;m_Option=option;m_Click=click;m_Preview=preview;m_Locked=locked;m_Learned=learned;
             SetLockPreview(false);
-            transform.localPosition=new Vector3(CrownHeroUpgradeChoiceView.Width*.5f+index*CrownHeroUpgradeChoiceView.Stride,0,0);
+            int rows=Mathf.CeilToInt(count/(float)CrownHeroUpgradeChoiceView.Columns);
+            if(rowCount>0)rows=rowCount;
+            if(row<0)row=index/CrownHeroUpgradeChoiceView.Columns;
+            if(column<0)column=index%CrownHeroUpgradeChoiceView.Columns;
+            float rowStride=CrownHeroUpgradeChoiceView.Height+CrownHeroUpgradeChoiceView.RowSpacing;
+            transform.localPosition=new Vector3(CrownHeroUpgradeChoiceView.Width*.5f+
+                column*CrownHeroUpgradeChoiceView.Stride,
+                ((rows-1)*.5f-row)*rowStride,0);
             m_View.Name.text=option.DisplayName;
             var sprite=ResourceApi.LoadSprite(option.IconKey);
             m_View.Icon.texture=sprite==null?null:sprite.texture;
@@ -65,8 +72,10 @@ namespace HighLevelWar
         }
         public void SetLockPreview(bool preview)
         {
-            m_View.Lock.gameObject.SetActive(!m_Learned && (m_Locked || preview));
-            m_View.Lock.color=m_Locked?new Color(.95f,.3f,.3f):new Color(1f,.72f,.25f,.9f);
+            bool visible=!m_Learned && (m_Locked || preview);
+            m_View.Lock.gameObject.SetActive(visible);m_View.LockMask.gameObject.SetActive(visible);
+            m_View.Lock.color=Color.white;
+            m_View.LockMask.color=new Color(.18f,.18f,.18f,.72f);
         }
         protected override void OnTypographyChanged(){if(m_Option!=null)m_View.Name.text=m_Option.DisplayName;}
         protected override void OnUiHide(){EndHover();}
@@ -74,6 +83,7 @@ namespace HighLevelWar
         {
             EndHover();m_Option=null;m_Click=m_Preview=null;m_UnitId=0;m_Locked=m_Learned=false;
             m_View.Lock.gameObject.SetActive(false);
+            m_View.LockMask.gameObject.SetActive(false);
             m_View.Icon.texture=null;m_View.Icon.uvRect=new Rect(0,0,1,1);m_View.Icon.material=null;
             m_View.Select.gameObject.SetActive(false);
         }

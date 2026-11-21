@@ -5,7 +5,6 @@ namespace HighLevelWar
 {
     public sealed partial class CrownBoardController
     {
-        private readonly CrownDropdownController heroDropdown=new();
         private int m_HeroMenuPlayer=-1;
         private int m_HeroMenuTurn=-1;
         private void InitHeroRecruitment()
@@ -22,7 +21,7 @@ namespace HighLevelWar
             if(!CrownObserver.IsLocal(state,player))return;
             UiApi.GetUiController<CrownUnitOverviewController>().Hide();
             UiApi.GetUiController<CrownUpgradeController>().Dismiss();UiApi.GetUiController<CrownTechnologyController>().Dismiss();CloseVillageActions();
-            bool opening=!m_View.HeroMenu.gameObject.activeSelf;heroDropdown.Open(opening);m_HeroMenuPlayer=player;m_HeroMenuTurn=state.CurrentPlayer;m_View.HeroMenu.gameObject.SetActive(true);
+            bool opening=!m_View.HeroMenu.gameObject.activeSelf;Dropdown.Open(opening);m_HeroMenuPlayer=player;m_HeroMenuTurn=state.CurrentPlayer;m_View.HeroMenu.gameObject.SetActive(true);
             m_View.HeroMenu.SetAsLastSibling();RefreshHeroRecruitment();PositionHeroMenu();
         }
         private void RefreshHeroRecruitment()
@@ -32,16 +31,12 @@ namespace HighLevelWar
             if(!m_View.HeroMenu.gameObject.activeSelf)return;
             if(m_HeroMenuPlayer!=CrownObserver.Player(state) || m_HeroMenuTurn!=state.CurrentPlayer){CloseHeroMenu();return;}
             var heroes=CrownHeroRules.Roster(state.Armies[m_HeroMenuPlayer].Info.Faction);
-            int recruitedCount=0;
-            foreach(var hero in heroes)
-                if(state.Units.Exists(unit=>unit.Owner==m_HeroMenuPlayer && unit.UnitId==hero.UnitId && unit.Hp>0))recruitedCount++;
             int recruitCount=heroes.Count;
-            m_View.HeroEmpty.gameObject.SetActive(recruitedCount==0);
-            m_View.HeroRosterScroll.gameObject.SetActive(recruitedCount>0);
+            m_View.HeroRosterScroll.gameObject.SetActive(true);
             m_View.HeroRecruitScroll.gameObject.SetActive(recruitCount>0);
-            m_View.HeroRoster.ModifyCount<CrownHeroRosterCardController>(recruitedCount);
+            m_View.HeroRoster.ModifyCount<CrownHeroRosterCardController>(CrownHeroRules.RecruitmentLimit);
             m_View.HeroRecruitRoster.ModifyCount<CrownHeroRosterCardController>(recruitCount);
-            m_View.HeroRosterScroll.content.sizeDelta=new Vector2(392,Mathf.Max(168,recruitedCount*96-8));
+            m_View.HeroRosterScroll.content.sizeDelta=new Vector2(392,168);
             int portraitRows=(recruitCount+CrownHeroRosterCardView.PortraitColumns-1)/CrownHeroRosterCardView.PortraitColumns;
             float portraitHeight=portraitRows==0?0:CrownHeroRosterCardView.PortraitSize+(portraitRows-1)*CrownHeroRosterCardView.PortraitStride;
             m_View.HeroRecruitScroll.content.sizeDelta=new Vector2(392,portraitHeight);
@@ -49,18 +44,18 @@ namespace HighLevelWar
             m_View.HeroRecruitScroll.viewport.anchoredPosition=new Vector2(0,-276-portraitHeight*.5f);
             m_View.HeroDivider.gameObject.SetActive(recruitCount>0);
             m_View.HeroMenu.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,288+(recruitCount>0?16+portraitHeight:0));
-            int recruitedIndex=0,recruitIndex=0;
-            System.Action<string> select=id=>OpenHeroRecruitment(CrownTechnologyRules.Headquarters(state,m_HeroMenuPlayer)?.Id,id);
+            int recruitIndex=0;
+            System.Action<string> select=id=>
+            {
+                var headquarters=CrownTechnologyRules.Headquarters(state,m_HeroMenuPlayer);
+                if(headquarters!=null)BeginRecruitPlacement(id,headquarters.Id);
+            };
             System.Action<string> hover=id=>UiApi.GetUiController<CrownHeroPreviewController>().Open(m_View.HeroMenu,id,m_HeroMenuPlayer);
+            for(int index=0;index<CrownHeroRules.RecruitmentLimit;index++)
+                m_View.HeroRoster.GetItem<CrownHeroRosterCardController>(index).BindSlot(state,m_HeroMenuPlayer,CrownHeroRules.UnitInSlot(state,m_HeroMenuPlayer,index),index,hover);
             foreach(var hero in heroes)
             {
-                bool recruited=state.Units.Exists(unit=>unit.Owner==m_HeroMenuPlayer && unit.UnitId==hero.UnitId && unit.Hp>0);
-                if(recruited)
-                {
-                    m_View.HeroRoster.GetItem<CrownHeroRosterCardController>(recruitedIndex).Bind(state,m_HeroMenuPlayer,hero,recruitedIndex,false,select,hover);
-                    recruitedIndex++;
-                }
-                m_View.HeroRecruitRoster.GetItem<CrownHeroRosterCardController>(recruitIndex).Bind(state,m_HeroMenuPlayer,hero,recruitIndex,true,select,hover);
+                m_View.HeroRecruitRoster.GetItem<CrownHeroRosterCardController>(recruitIndex).BindPortrait(state,m_HeroMenuPlayer,hero,recruitIndex,select,hover);
                 recruitIndex++;
             }
         }
@@ -74,11 +69,7 @@ namespace HighLevelWar
         }
         private void PositionHeroMenu()
         {
-            var parent=(RectTransform)m_View.HeroMenu.parent;var bounds=parent.rect;
-            var trigger=(RectTransform)m_View.Hero.transform;
-            var point=parent.InverseTransformPoint(trigger.TransformPoint(new Vector3(trigger.rect.xMin,trigger.rect.yMin,0)));
-            float half=m_View.HeroMenu.rect.width*.5f;
-            heroDropdown.Apply(m_View.HeroMenu,new Vector2(Mathf.Clamp(point.x+half,bounds.xMin+half+8,bounds.xMax-half-8),point.y-8-m_View.HeroMenu.rect.height*.5f));
+            LayoutDropdown(Dropdown,m_View.HeroMenu,ResourceBar);
         }
         private void UpdateHeroMenu(float deltaTime)
         {
@@ -101,18 +92,19 @@ namespace HighLevelWar
                 inside=groupBounds.Contains(pointer);
                 void Encapsulate(RectTransform rect){rect.GetWorldCorners(framingCorners);for(int i=0;i<4;i++)groupBounds.Encapsulate(framingCorners[i]);}
             }
-            if(heroDropdown.Update(deltaTime,inside,true))CloseHeroMenu();else PositionHeroMenu();
+            Dropdown.TrackHover(deltaTime,inside);
+            if(Dropdown.Update(deltaTime))CloseHeroMenu();else PositionHeroMenu();
         }
         private void CloseHeroMenu()
         {
-            m_View.HeroMenu.gameObject.SetActive(false);m_View.HeroRoster.ClearItems();m_View.HeroRecruitRoster.ClearItems();m_HeroMenuPlayer=m_HeroMenuTurn=-1;heroDropdown.Reset();CrownDropdownController.Restore(m_View.HeroMenu);
+            m_View.HeroMenu.gameObject.SetActive(false);m_View.HeroRoster.ClearItems();m_View.HeroRecruitRoster.ClearItems();m_HeroMenuPlayer=m_HeroMenuTurn=-1;Dropdown.Reset();CrownDropdownController.Restore(m_View.HeroMenu);
             UiApi.GetUiController<CrownHeroPreviewController>()?.Hide();
         }
         public bool CancelHeroMenu()
         {
             if(!m_View.HeroMenu.gameObject.activeSelf)return false;
             if(UiApi.GetUiController<CrownHeroPreviewController>().CancelAbility())return true;
-            heroDropdown.Dismiss();return true;
+            Dismiss();return true;
         }
     }
 }

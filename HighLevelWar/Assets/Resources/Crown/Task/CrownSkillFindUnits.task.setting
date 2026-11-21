@@ -1,0 +1,78 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "FindUnits"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "FindUnits",
+      "Type": "HighLevelWar.TaskOnceCrownFindUnits",
+      "Fields": {
+        "Center": {
+          "Source": "Blackboard",
+          "Value": "Center"
+        },
+        "Radius": {
+          "Source": "Blackboard",
+          "Value": "Radius"
+        },
+        "Relation": {
+          "Source": "Blackboard",
+          "Value": "Relation"
+        },
+        "VisibleOnly": {
+          "Source": "Blackboard",
+          "Value": "VisibleOnly"
+        },
+        "ExcludeCaster": {
+          "Source": "Blackboard",
+          "Value": "ExcludeCaster"
+        },
+        "MinimumCount": {
+          "Source": "Blackboard",
+          "Value": "MinimumCount"
+        },
+        "CenterX": {
+          "Source": "Blackboard",
+          "Value": "CenterX"
+        },
+        "CenterY": {
+          "Source": "Blackboard",
+          "Value": "CenterY"
+        },
+        "Tags": {
+          "Source": "Blackboard",
+          "Value": "Tags"
+        },
+        "TagMatch": {
+          "Source": "Blackboard",
+          "Value": "TagMatch"
+        },
+        "OutputPrefix": {
+          "Source": "Blackboard",
+          "Value": "OutputPrefix"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

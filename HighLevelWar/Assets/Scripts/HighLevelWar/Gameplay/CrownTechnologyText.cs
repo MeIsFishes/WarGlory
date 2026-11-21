@@ -37,6 +37,8 @@ namespace HighLevelWar
             }
             if(skill!=null)
             {
+                if(key.StartsWith("Attack.Build.",StringComparison.Ordinal))
+                    return Read(DataApi.GetData<CrownAttackCsvData>(skill.AttackId)?.BuildBlackboard,key.Substring(13));
                 if(key==nameof(skill.SpCost))return skill.SpCost;
                 if(key==nameof(skill.Cooldown))return skill.Cooldown;
                 if(key=="Attack.DamageMultiplier")
@@ -44,7 +46,8 @@ namespace HighLevelWar
                         ??throw new FormatException("Missing skill attack: "+skill.AttackId)).DamageMultiplier;
                 if(key=="Attack.DamageMin" || key=="Attack.DamageMax")
                 {
-                    var attack=DataApi.GetData<CrownAttackCsvData>(skill.AttackId)
+                    string attackId=string.IsNullOrEmpty(skill.AttackId)?skill.EffectBlackboard.GetString("AttackId"):skill.AttackId;
+                    var attack=DataApi.GetData<CrownAttackCsvData>(attackId)
                         ??throw new FormatException("Missing skill attack: "+skill.AttackId);
                     return key=="Attack.DamageMin"?attack.DamageMin:attack.DamageMax;
                 }
@@ -57,6 +60,13 @@ namespace HighLevelWar
                         ??throw new FormatException("Missing description summon: "+skill.SummonId);
                     if(key=="Summon.ConstructionTurns")return summon.ConstructionTurns;
                     if(key=="Summon.Lifetime")return summon.Lifetime;
+                    var summoned=DataApi.GetData<CrownUnitCsvData>(summon.UnitId)
+                        ??throw new FormatException("Missing description summon unit: "+summon.UnitId);
+                    if(key=="Summon.Hp")return summoned.Hp;
+                    if(key=="Summon.Armor")return summoned.Armor;
+                    if(key=="Summon.Move")return summoned.Move;
+                    if(key=="Summon.FootprintWidth")return summoned.FootprintWidth;
+                    if(key=="Summon.FootprintHeight")return summoned.FootprintHeight;
                 }
             }
             if(data!=null)foreach(var entry in data.Entries)if(entry.Key==key)
@@ -85,11 +95,15 @@ namespace HighLevelWar
                 if(rules.Length==1 && path[1]=="Disadvantage")return rules[0].Disadvantage;
                 if(rules.Length==1 && path[1]=="TargetHpBelowPercent")return rules[0].TargetHpBelowPercent;
             }
-            if(data!=null && path.Length==3 && (path[0]=="Changes" || path[0]=="SummonChanges" || path[0]=="LevelChanges") && (path[2]=="Flat" || path[2]=="Multiplier"))
+            if(data!=null && path.Length==3 && path[0].EndsWith("Changes",StringComparison.Ordinal) && (path[2]=="Flat" || path[2]=="Multiplier" || path[2]=="Percent"))
                 foreach(var change in data.GetString(path[0]).Split('|'))
                 {
                     var parts=change.Split(':');
-                    if(parts.Length==3 && parts[0]==path[1])return double.Parse(parts[path[2]=="Flat"?1:2],CultureInfo.InvariantCulture);
+                    if(parts.Length==3 && parts[0]==path[1])
+                    {
+                        double value=double.Parse(parts[path[2]=="Flat"?1:2],CultureInfo.InvariantCulture);
+                        return path[2]=="Percent"?value-1:value;
+                    }
                 }
             if(data!=null && path.Length>1)
                 foreach(var entry in data.Entries)

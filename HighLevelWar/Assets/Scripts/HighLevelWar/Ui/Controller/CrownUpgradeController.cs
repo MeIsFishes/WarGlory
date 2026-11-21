@@ -7,7 +7,7 @@ namespace HighLevelWar
     public sealed class CrownUpgradeController : CrownDropdownControllerBase<CrownUpgradeView>
     {
         private CrownBattleComponent component;private string id;private ListenableItemListener changed;
-        private RectTransform trigger,toolbar;
+        private RectTransform trigger;
         private readonly CrownMapPreview[] architecture=new CrownMapPreview[3];
         protected override void OnTypographyChanged(){if(component?.State!=null)Refresh();}
         private void LayoutDetails()
@@ -72,7 +72,7 @@ namespace HighLevelWar
             id=buildingId;Dropdown.Open();
             UiApi.GetUiController<CrownTechnologyController>().Dismiss();
             var board=UiApi.GetUiController<CrownBoardController>().GetComponentInChildren<CrownBoardView>(true);
-            trigger=(RectTransform)board.Headquarters.transform;toolbar=board.ResourcePanel;
+            trigger=(RectTransform)board.Headquarters.transform;
             if(!IsShown())Show();else Refresh();
         }
         protected override void OnDropdownShow()
@@ -135,14 +135,8 @@ namespace HighLevelWar
         }
         private void LayoutHover()
         {
-            var canvas=(RectTransform)transform.GetComponentInParent<Canvas>().transform;
-            // Overlap the shared frame sprite's transparent rim so the visible borders touch.
-            float top=toolbar==null?60:canvas.rect.yMax-canvas.InverseTransformPoint(toolbar.TransformPoint(new Vector3(0,toolbar.rect.yMin,0))).y-12;
-            float scale=Mathf.Max(.1f,Mathf.Min(.72f,(canvas.rect.width-24)/1380f,(canvas.rect.height-top-16)/790f));
-            float left=trigger==null?12:canvas.InverseTransformPoint(trigger.TransformPoint(new Vector3(trigger.rect.xMin,0,0))).x-canvas.rect.xMin;
-            left=Mathf.Clamp(left,12,Mathf.Max(12,canvas.rect.width-1380*scale-12));
-            m_View.SlideClip.localScale=Vector3.one*scale;m_View.SlideClip.anchoredPosition=new Vector2(left,-top);
-            m_View.Panel.anchoredPosition=new Vector2(690,-395+(1-Dropdown.Reveal)*790);
+            var board=UiApi.GetUiController<CrownBoardController>();
+            LayoutDropdown(Dropdown,m_View.Panel,board?.ResourceBar,m_View.SlideClip,.72f);
         }
         protected override void OnCrownUpdate(float deltaTime)
         {
@@ -150,14 +144,15 @@ namespace HighLevelWar
             var canvas=transform.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
             bool inside=RectTransformUtility.RectangleContainsScreenPoint(m_View.SlideClip,Input.mousePosition,camera) && RectTransformUtility.RectangleContainsScreenPoint(m_View.Panel,Input.mousePosition,camera) ||
                 trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(trigger,Input.mousePosition,camera);
-            bool finished=Dropdown.Update(deltaTime,inside,true,component.UiBlockers>component.NonPausingUiBlockers || CrownPreferences.Pressed(CrownHotkey.Cancel));LayoutHover();
-            if(finished)Hide();
+            if(component.UiBlockers>component.NonPausingUiBlockers || CrownPreferences.Pressed(CrownHotkey.Cancel))Dismiss();
+            Dropdown.TrackHover(deltaTime,inside);
+            if(Dropdown.Update(deltaTime))Hide();else LayoutHover();
         }
         protected override void OnDropdownHide()
         {
             for(int i=0;i<architecture.Length;i++){m_View.Tiers[i].sprite=null;architecture[i]?.Dispose();architecture[i]=null;}
             if(component!=null){component.UiBlockers=System.Math.Max(0,component.UiBlockers-1);component.NonPausingUiBlockers=System.Math.Max(0,component.NonPausingUiBlockers-1);}
-            component=null;trigger=toolbar=null;
+            component=null;trigger=null;
         }
     }
 }

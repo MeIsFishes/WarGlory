@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_RovingCavalry_HitReaction_Light
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_RovingCavalry_HitReaction_Light
+  Script: "\u6E38\u9A91\u5175\u7F8E\u672F\u9884\u5907\uFF1A\u5149\u5934\u6A44\u6984\u7EFF\u54E5\u5E03\u6797/\u8F7B\u7532\u6BDB\u8FB9\u9A91\u8863/\u84DD\u5E03/\u4F4E\u77EE\u68D5\u6BDB\u666E\u901A\u91CE\u732A\uFF1B\u771F\u5B9E\u8DE8\u5750\u53CC\u8179\u5E26\uFF0C\u5E38\u6001\u6301\u5F13\u63E1\u7F30\u3001\u666E\u901A\u7BAD\u888B\u80CC\u8D1F\uFF0C\u5F27\u5200\u6536\u978D\u540E\u53CC\u6302\u9798\u3002\u8FD1\u6218\u53D6\u5F27\u5200\u3001\u5F13\u6536\u80CC\uFF0C\u5206\u522B\u4E0A\u6311/\u4E0B\u5288\uFF0C\u98CE\u6536\u5F53\u524D\u5C16\uFF1B\u5C04\u666E\u901A\u7EC6\u7BAD\u3001\u7F30\u642D\u978D\u524D\u3002\u53CC\u4F4E\u6B65\u771F\u5B9E\u6362\u76F8\u54040.6\u79D2\uFF0C\u8F7B\u91CD\u540E\u4EF0\u4E0D\u540C\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002\u6309\u5934\u80F8\u9ACB/\u732A\u8EAF\u5E72\u4E0E\u5B9E\u9645\u652F\u6491\u8E44\u914D\u51C6\uFF0C\u6B66\u5668\u4E0D\u8BA1\u4E3B\u4F53\uFF1B\u5C1A\u65E0\u878D\u5408\u73A9\u6CD5\u7ED1\u5B9A\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_RovingCavalry_Hit_Light
+      Offset: {x: 1.0043668, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Hit_Light;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_RovingCavalry_HitReaction_Light
+  VisualId: Goblin_GrizzikFusion_RovingCavalry
+  ConditionTask: CrownAnimationLightHit
+  Kind: 1
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationHitPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1.1;Echo.ToScale,float,1;Echo.FromAlpha,float,0;Echo.ToAlpha,float,1;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

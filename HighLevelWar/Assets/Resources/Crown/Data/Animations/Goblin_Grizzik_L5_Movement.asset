@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_Grizzik_L5_Movement
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_Grizzik_L5_Movement
+  Script: "\u80CC\u624B\u4F4E\u6B65\u884C\u8D70\uFF1B\u8FDC\u8FD1\u817F\u4EA4\u66FF\u627F\u91CD\uFF0C\u4E24\u5F20\u5B8C\u6574\u59FF\u6001\u6BCF\u5E270.6\u79D2\uFF0C\u4E0D\u53E0\u52A0\u7A0B\u5E8F\u6447\u6643\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Grizzik_L5_Move_A
+      Offset: {x: 0, y: 0.2200957}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Grizzik_L5_Move_B
+      Offset: {x: -0.2200957, y: -0.036682617}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.6
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_Grizzik_L5_Movement
+  VisualId: Goblin_Grizzik_L5
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

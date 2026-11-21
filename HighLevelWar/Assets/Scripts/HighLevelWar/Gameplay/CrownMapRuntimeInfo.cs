@@ -50,7 +50,7 @@ namespace HighLevelWar
             {
                 for(int i=0;i<Cells.Length;i++)
                 {
-                    ref var cell=ref Cells[i];cell.DrawOrder=i+i/Width+1;candidates.Clear();
+                    ref var cell=ref Cells[i];cell.DrawOrder=CrownSpriteOrder.Cell(i%Width,i/Width,Width)+1;candidates.Clear();
                     for(int y=cell.Position.Y;y<=Math.Min(Height-1,cell.Position.Y+2);y++)
                     for(int x=Math.Max(0,cell.Position.X-2);x<=Math.Min(Width-1,cell.Position.X+2);x++)
                     {

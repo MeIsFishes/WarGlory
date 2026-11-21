@@ -9,10 +9,38 @@ namespace HighLevelWar
     {
         public static readonly int[] Presets={0xA83248,0x299E91,0x497DCD,0xA567CC,0xD5AD43,0xDB7842,0xC7CED7,0x526070};
         public const int Neutral=0x9A917C;
+        private static readonly string[] DyeRegionProperties={"_DyeProtectRect0","_DyeProtectRect1","_DyeProtectRect2","_DyeProtectRect3"};
+        public static CrownDyeExclusion DyeExclusion(string spriteName)=>DataApi.GetData<CrownPresentationData>()?.DyeExclusion(spriteName);
+        public static void ConfigureSource(Material material,string spriteName,CrownDyeExclusion exclusion=null)
+        {
+            exclusion??=DyeExclusion(spriteName);
+            material.SetFloat("_SourceProfile",SourceProfile(spriteName));
+            int count=exclusion?.Regions?.Length??0;
+            material.SetInt("_DyeProtectCount",count);
+            for(int i=0;i<DyeRegionProperties.Length;i++)
+            {
+                var region=i<count?exclusion.Regions[i]:Rect.zero;
+                material.SetVector(DyeRegionProperties[i],new Vector4(region.x,region.y,region.width,region.height));
+            }
+        }
         public static int SourceProfile(string spriteName)=>
+            spriteName.StartsWith("Grizzik_L",System.StringComparison.Ordinal)?0:
             spriteName.StartsWith("Crown_NOR_FWY_",System.StringComparison.Ordinal)?2:
+            spriteName.StartsWith("Crown_Northern_Streltsy_",System.StringComparison.Ordinal)?7:
             spriteName.StartsWith("Crown_NOR_",System.StringComparison.Ordinal)?7:
+            spriteName.StartsWith("Crown_GOB_GrizzikFusion_ExplosiveArcher_",System.StringComparison.Ordinal)?7:
+            spriteName.StartsWith("Crown_GOB_GrizzikFusion_Outlaw_",System.StringComparison.Ordinal) ||
+            spriteName=="Goblin_GrizzikFusion_Outlaw_Preview"?7:
+            spriteName.StartsWith("Crown_GOB_GrizzikFusion_ArmoredOgre_",System.StringComparison.Ordinal)?7:
             spriteName.StartsWith("Crown_HQ_Northern_",System.StringComparison.Ordinal)?2:
+            spriteName.StartsWith("Empire_OrderKnight_",System.StringComparison.Ordinal) ||
+            spriteName=="Crown_Empire_OrderKnight_Preview" ||
+            spriteName.StartsWith("Empire_SquireCavalry_",System.StringComparison.Ordinal) ||
+            spriteName=="Crown_Empire_SquireCavalry_Preview" ||
+            spriteName.StartsWith("Empire_George_Level",System.StringComparison.Ordinal) ||
+            spriteName.StartsWith("Crown_Empire_George_Level",System.StringComparison.Ordinal) ||
+            spriteName.StartsWith("Crown_Morgan_L",System.StringComparison.Ordinal) ||
+            spriteName.StartsWith("Crown_John_L",System.StringComparison.Ordinal)?0:
             spriteName.StartsWith("Crown_GOB_BOAR_",System.StringComparison.Ordinal)?6:
             spriteName.StartsWith("Crown_GOB_ABR_",System.StringComparison.Ordinal) ||
             spriteName.StartsWith("Crown_GOB_OGW_",System.StringComparison.Ordinal) ||
@@ -23,6 +51,7 @@ namespace HighLevelWar
             spriteName.Contains("Goblin") && (spriteName.StartsWith("Crown_HQ_",System.StringComparison.Ordinal) || spriteName.Contains("Flag_Goblin"))?5:
             spriteName.StartsWith("Crown_HQ_Republic_",System.StringComparison.Ordinal)?4:
             spriteName.Contains("IMP_") || spriteName.Contains("Flag_Empire") || spriteName.StartsWith("Crown_HQ_",System.StringComparison.Ordinal)?0:
+            spriteName.StartsWith("Crown_REP_MARTIN_",System.StringComparison.Ordinal) ||
             spriteName.Contains("Teal") || spriteName.Contains("Flag_Republic")?1:2;
         public static bool Valid(int rgb)=>rgb>=0 && rgb<=0xFFFFFF;
         public static int Resolve(int rgb,CrownFaction faction)=>rgb==0?

@@ -19,7 +19,7 @@ namespace HighLevelWar
         }
         public void Open(CrownBattleComponent battle,RectTransform trigger)
         {
-            if(IsShown()){if(Dropdown.IsClosing)Dropdown.Open();else Dismiss();return;}
+            if(IsShown()){Dropdown.Open();return;}
             m_Battle=battle;m_Trigger=trigger;m_Player=CrownObserver.Player(battle.State);Show();
         }
         protected override void OnDropdownShow()
@@ -36,7 +36,6 @@ namespace HighLevelWar
             if(state==null || CrownObserver.Player(state)!=m_Player || !CrownObserver.IsLocal(state,m_Player)){Hide();return;}
             float scroll=m_View.Scroll.verticalNormalizedPosition;
             var faction=state.Armies[m_Player].Info.Faction;
-            m_View.Title.text=BbxCommon.LocApi.GetLocText("CROWN_BONUS_UI_Overview",CrownFactionCsvData.Get(faction).DisplayName);
             CrownUnitBonusRules.FillRoster(faction,m_Roster);CrownUiText.SortRoster(m_Roster,faction);
             m_View.Groups.ModifyCount<CrownUnitBonusGroupController>(3);
             float height=0;for(int tier=1;tier<=3;tier++)height+=CrownUnitBonusGroupController.Height(m_Roster,tier);
@@ -54,15 +53,8 @@ namespace HighLevelWar
         }
         private void Layout()
         {
-            var canvas=transform.GetComponentInParent<Canvas>();var root=UiCanvasViewport.GetContentRoot(canvas.gameObject);
-            var parent=(RectTransform)m_View.Panel.parent;
-            float top=root.rect.yMax-UiApi.GetUiController<CrownBoardController>().ResourceBarHeight-8;
-            float height=Mathf.Min(872,root.rect.height-UiApi.GetUiController<CrownBoardController>().ResourceBarHeight-32);
-            var point=parent.InverseTransformPoint(root.TransformPoint(new Vector3(root.rect.xMin+520,top-height*.5f,0)));
-            m_View.Panel.sizeDelta=new Vector2(1000,height);Dropdown.Apply(m_View.Panel,point);
-            m_View.Paper.sizeDelta=new Vector2(966,height-108);
-            m_View.Scroll.viewport.sizeDelta=new Vector2(948,height-108);m_View.Scroll.viewport.anchoredPosition=new Vector2(0,-38);
-            m_View.Title.rectTransform.anchoredPosition=new Vector2(0,height*.5f-47);
+            var board=UiApi.GetUiController<CrownBoardController>();
+            LayoutDropdown(Dropdown,m_View.Panel,board.ResourceBar);
         }
         protected override void OnCrownUpdate(float deltaTime)
         {
@@ -72,7 +64,9 @@ namespace HighLevelWar
             var tooltip=UiApi.GetUiController<CrownUnitBonusTooltipController>();
             bool inside=RectTransformUtility.RectangleContainsScreenPoint(m_View.Panel,Input.mousePosition,camera) ||
                 m_Trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(m_Trigger,Input.mousePosition,camera) || (tooltip?.ContainsPointer()??false);
-            if(Dropdown.Update(deltaTime,inside,false,CrownPreferences.Pressed(CrownHotkey.Cancel),Input.GetMouseButtonDown(0)))Hide();
+            if(CrownPreferences.Pressed(CrownHotkey.Cancel) || !inside && !Dropdown.OpenedThisFrame && Input.GetMouseButtonDown(0))Dismiss();
+            Dropdown.TrackHover(deltaTime,inside);
+            if(Dropdown.Update(deltaTime))Hide();
             else Layout();
         }
         protected override void OnDropdownHide()

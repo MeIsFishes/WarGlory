@@ -31,6 +31,11 @@ namespace HighLevelWar
             }
             view.Selection=CrownUiEditor.Image("Selection",root,0,0,46,46,Color.yellow);
             view.TargetOverlay=CrownUiEditor.Image("TargetOverlay",root,0,0,44,44,Color.clear);
+            view.DestinationFrame=CrownUiEditor.Image("DestinationFrame",root,0,0,96,96,new Color(1,1,1,.7f));
+            view.DestinationFrame.sprite=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_MoveDestinationFrame.png");
+            if(view.DestinationFrame.sprite==null)throw new System.InvalidOperationException("Movement destination frame sprite is missing");
+            view.DestinationFrame.type=UnityEngine.UI.Image.Type.Sliced;view.DestinationFrame.fillCenter=false;
+            view.DestinationFrame.pixelsPerUnitMultiplier=4;view.DestinationFrame.enabled=false;
             view.TargetMark=CrownUiEditor.Text("TargetMark",root,"",0,0,44,44,24);view.TargetMark.alignment=TMPro.TextAlignmentOptions.Center;
             view.Ghost=CrownUiEditor.Image("DestinationGhost",root,0,3,46,46,new Color(1,1,1,.45f));view.Ghost.preserveAspect=true;
             view.PathRoot=CrownUiEditor.Rect("Path",root,0,0,48,48);

@@ -19,7 +19,7 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_BOAR_Movement_Step1
-      Offset: {x: -0.32727078, y: -1.4585564}
+      Offset: {x: -0.32727078, y: -2.2765226}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.0853719
       Seconds: 0.3
@@ -30,7 +30,7 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_BOAR_Movement_Step2
-      Offset: {x: -0.32727078, y: -1.4585564}
+      Offset: {x: -0.32727078, y: -2.547816}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.0853719
       Seconds: 0.3
@@ -41,7 +41,7 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_BOAR_Movement_Step3
-      Offset: {x: -0.38079873, y: -1.6963034}
+      Offset: {x: -0.38079873, y: -2.1016092}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1044134
       Seconds: 0.3
@@ -52,7 +52,7 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_BOAR_Movement_Step4
-      Offset: {x: -0.38079873, y: -1.6963034}
+      Offset: {x: -0.38079873, y: -1.8319501}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1044134
       Seconds: 0.3
@@ -73,16 +73,7 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 

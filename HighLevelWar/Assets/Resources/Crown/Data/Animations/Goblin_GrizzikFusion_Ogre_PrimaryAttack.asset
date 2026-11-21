@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_Ogre_PrimaryAttack
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_Ogre_PrimaryAttack
+  Script: "\u57FA\u7840\u98DF\u4EBA\u9B54\uFF1A\u4E0A\u6311\u590D\u7528\u539F\u6728\u68D2\u56FE\uFF0C\u4E0B\u6325\u91C7\u7528\u4E13\u7528\u5BBD\u767D\u98CE\u4FEE\u56FE\uFF1B\u53CC\u624B\u5206\u63E1\u76F4\u67C4\uFF0C2\xD72\u6309\u5B9E\u9645\u652F\u6491\u8DB3\u914D\u51C6\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_OGR_Pose_PrimaryAttack_01
+      Offset: {x: -2.0504599, y: 19.11322}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 2.474345
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_OGR_GrizzikFusion_Attack_02
+      Offset: {x: 8.643415, y: 9.219399}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 2.4831614
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactSoft_medium_000;Audio.Volume,float,0.45
+      RandomStrings: []
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactSoft_medium_000;Audio.Volume,float,0.45
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_Ogre_PrimaryAttack
+  VisualId: Goblin_GrizzikFusion_Ogre
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

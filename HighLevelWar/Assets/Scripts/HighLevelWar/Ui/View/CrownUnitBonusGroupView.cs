@@ -8,7 +8,7 @@ namespace HighLevelWar
     public sealed class CrownUnitBonusGroupView : UiViewBase
     {
         public Image Headquarters;
-        public TextMeshProUGUI Name,Tier;
+        public TextMeshProUGUI Name;
         public UiList Rows;
         public RectTransform Divider;
         public override Type GetControllerType()=>typeof(CrownUnitBonusGroupController);

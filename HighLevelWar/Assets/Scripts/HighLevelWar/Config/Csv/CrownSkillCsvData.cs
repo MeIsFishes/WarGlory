@@ -6,6 +6,7 @@ namespace HighLevelWar
     public enum ECrownSkillTarget { Instant, Enemy, Friendly, Cell }
     public enum ECrownSkillType { Attack, Heal, Other }
     public enum ECrownSkillActivation { Active, Passive }
+    public enum ECrownSkillCastMode { Default, Self, SelfCell }
     public sealed class CrownSkillCsvData : CsvDataBase<CrownSkillCsvData>
     {
         public CrownDelayedAreaSpec DelayedArea;
@@ -14,9 +15,12 @@ namespace HighLevelWar
         public string ChannelTask,ChannelAnimationGroup;
         public bool ChannelHealing=>SkillType==ECrownSkillType.Heal && !string.IsNullOrWhiteSpace(ChannelTask);
         public string PreviewTargetTask;
+        public ECrownSkillCastMode CastMode;
+        public string CastConditionTask;
+        public TaskBlackboardInjection CastConditionBlackboard=TaskBlackboardInjection.Empty;
         public TaskBlackboardInjection PreviewTargetBlackboard=TaskBlackboardInjection.Empty;
         public ECrownSkillActivation Activation;
-        public string PassiveTask;
+        public string PassiveTask,LevelChangedTask;
         public TaskBlackboardInjection PassiveBlackboard=TaskBlackboardInjection.Empty;
         public bool IsPassive=>Activation==ECrownSkillActivation.Passive;
         public Vector4 IconUv=new Vector4(0,0,1,1);
@@ -34,8 +38,14 @@ namespace HighLevelWar
             Id=GetStringFromKey(nameof(Id));NameKey=GetStringFromKey(nameof(NameKey));DescriptionKey=GetStringFromKey(nameof(DescriptionKey));
             Activation=ParseEnumFromKey<ECrownSkillActivation>(nameof(Activation),ECrownSkillActivation.Active);
             PassiveTask=GetStringFromKey(nameof(PassiveTask),"");
+            LevelChangedTask=GetStringFromKey(nameof(LevelChangedTask),"");
             PassiveBlackboard=ParseTaskBlackboardInjectionFromKey(nameof(PassiveBlackboard));
             IconKey=GetStringFromKey(nameof(IconKey));CastCellTask=GetStringFromKey(nameof(CastCellTask));
+            if(!string.IsNullOrEmpty(GetStringFromKey(nameof(CastMode),"")))
+                CastMode=ParseEnumFromKey<ECrownSkillCastMode>(nameof(CastMode));
+            CastConditionTask=GetStringFromKey(nameof(CastConditionTask),"");
+            if(!string.IsNullOrEmpty(GetStringFromKey(nameof(CastConditionBlackboard),"")))
+                CastConditionBlackboard=ParseTaskBlackboardInjectionFromKey(nameof(CastConditionBlackboard));
             IconUv=ParseVector4FromKey(nameof(IconUv),new Vector4(0,0,1,1));
             TargetTask=GetStringFromKey(nameof(TargetTask));EffectTask=GetStringFromKey(nameof(EffectTask));AttackId=GetStringFromKey(nameof(AttackId));
             PreviewTargetTask=GetStringFromKey(nameof(PreviewTargetTask),"");
@@ -54,13 +64,13 @@ namespace HighLevelWar
         public void Validate()
         {
             if(string.IsNullOrWhiteSpace(ChannelTask)!=string.IsNullOrWhiteSpace(ChannelAnimationGroup) ||
-                !string.IsNullOrEmpty(SummonId) && string.IsNullOrWhiteSpace(ChannelTask) ||
                 IsPassive && !string.IsNullOrEmpty(ChannelTask))throw new ArgumentException("Invalid channel Task definition: "+Id);
             if(float.IsNaN(IconUv.x) || float.IsNaN(IconUv.y) || float.IsNaN(IconUv.z) || float.IsNaN(IconUv.w) ||
                 IconUv.x<0 || IconUv.y<0 || IconUv.z<=0 || IconUv.w<=0 || IconUv.x+IconUv.z>1.00001f || IconUv.y+IconUv.w>1.00001f)
                 throw new ArgumentException("Invalid skill icon crop: "+Id);
             if(string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(NameKey) || string.IsNullOrWhiteSpace(DescriptionKey) ||
-                string.IsNullOrWhiteSpace(IconKey) || !Enum.IsDefined(typeof(ECrownSkillActivation),Activation))
+                string.IsNullOrWhiteSpace(IconKey) || !Enum.IsDefined(typeof(ECrownSkillActivation),Activation) ||
+                !Enum.IsDefined(typeof(ECrownSkillCastMode),CastMode))
                 throw new ArgumentException("Invalid skill identity: "+Id);
             if(IsPassive)
             {
@@ -69,11 +79,12 @@ namespace HighLevelWar
                     !string.IsNullOrEmpty(RequiredBuff) || !string.IsNullOrEmpty(AnimationGroup) || !string.IsNullOrEmpty(SummonId) ||
                     !string.IsNullOrEmpty(SpCostModifier) || CancelChannel || CastCellBlackboard.Entries.Count>0 ||
                     TargetBlackboard.Entries.Count>0 || EffectBlackboard.Entries.Count>0 ||
-                    !string.IsNullOrEmpty(PreviewTargetTask) || PreviewTargetBlackboard.Entries.Count>0)
+                    !string.IsNullOrEmpty(PreviewTargetTask) || PreviewTargetBlackboard.Entries.Count>0 ||
+                    CastMode!=ECrownSkillCastMode.Default || !string.IsNullOrEmpty(CastConditionTask) || CastConditionBlackboard.Entries.Count>0)
                     throw new ArgumentException("Passive skill requires only its mount task and blackboard: "+Id);
                 return;
             }
-            if(!string.IsNullOrEmpty(PassiveTask) || PassiveBlackboard.Entries.Count>0 ||
+            if(!string.IsNullOrEmpty(PassiveTask) || !string.IsNullOrEmpty(LevelChangedTask) || PassiveBlackboard.Entries.Count>0 ||
                 string.IsNullOrWhiteSpace(CastCellTask) || string.IsNullOrWhiteSpace(EffectTask) ||
                 !Enum.IsDefined(typeof(ECrownSkillType),SkillType) || SpCost<0 || Cooldown<0 ||
                 SkillType!=ECrownSkillType.Other && string.IsNullOrWhiteSpace(AttackId) ||
@@ -84,6 +95,8 @@ namespace HighLevelWar
             if(string.IsNullOrEmpty(PreviewTargetTask) && PreviewTargetBlackboard.Entries.Count>0 ||
                 !string.IsNullOrEmpty(PreviewTargetTask) && (SkillType==ECrownSkillType.Other || string.IsNullOrEmpty(TargetTask)))
                 throw new ArgumentException("Invalid skill target preview: "+Id);
+            if(string.IsNullOrWhiteSpace(CastConditionTask) && CastConditionBlackboard.Entries.Count>0)
+                throw new ArgumentException("Skill condition parameters require a Task: "+Id);
         }
     }
 }

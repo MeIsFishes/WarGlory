@@ -9,6 +9,7 @@ namespace HighLevelWar
         public int Version=1;
         public string AtlasSpriteKey;
         public float OutlinePixels;
+        public float EmptyProbability;
         public CrownForestTemplate[] Templates=Array.Empty<CrownForestTemplate>();
         public void Validate()
         {
@@ -16,6 +17,8 @@ namespace HighLevelWar
                 Templates==null || Templates.Length<8 || Templates.Length>64 || !float.IsFinite(OutlinePixels) || OutlinePixels<0 || OutlinePixels>16)
                 throw new ArgumentException("A forest needs an atlas and 8 to 64 whole-cell templates");
             var ids=new HashSet<string>();bool positive=false;
+            if(!float.IsFinite(EmptyProbability) || EmptyProbability<0 || EmptyProbability>1)
+                throw new ArgumentException("Invalid terrain template empty probability");
             foreach(var template in Templates)
             {
                 if(template==null || string.IsNullOrWhiteSpace(template.Id) || !ids.Add(template.Id) ||

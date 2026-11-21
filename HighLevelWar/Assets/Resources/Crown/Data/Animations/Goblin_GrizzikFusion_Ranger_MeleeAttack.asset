@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_Ranger_MeleeAttack
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_Ranger_MeleeAttack
+  Script: "\u65B0\u98CE\u683C\u519B\u9600\u6E38\u4FA0\uFF1A\u52A0\u957F\u6728\u5F13\uFF0B\u957F\u5355\u624B\u76F4\u5251/\u5339\u914D\u957F\u76F4\u9798\uFF0C\u53CC\u540A\u5E26\u63A5\u8170\u5E26\u3001\u5251\u9798\u79BB\u817F\u3002\u8865\u7F00\u8896\u8863/\u5C42\u76AE\u4E0B\u6446/\u68D5\u88E4\u62A4\u80EB\u3001\u94C1\u80F8\u7532/\u53CC\u5C42\u8FD1\u80A9\u7532\u3001\u659C\u80F8\u5E26/\u65B9\u6263\u3001\u6D45\u6BDB\u9886\u30013\u5907\u7528\u7BAD\u3001\u84DD\u56F4\u5DFE/\u65E0\u6761\u7EB9\u5206\u53C9\u8170\u5E03\u3002\u4E3B\u4F53/\u5B9E\u9645\u8DB3\u90E8\u72EC\u7ACB\u767B\u8BB0\uFF1B\u5251\u51FA\u9798\u3001\u9798\u53E3\u7A7A\uFF0C\u53E6\u4E00\u624B\u6301\u5B8C\u6574\u957F\u5F13\uFF1B01\u4F4E\u2192\u9AD8\u4E0A\u6311\u5C16\u53F3\u4E0A\uFF0C02\u9AD8\u2192\u4F4E\u4E0B\u5288\u5C16\u53F3\u4E0B\uFF0C\u98CE\u75D5\u6536\u5411\u5F53\u524D\u5C16\u7AEF\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_Ranger_Attack_01
+      Offset: {x: 4.9085364, y: -2.875}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1036586
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_Ranger_Attack_02
+      Offset: {x: 6.784299, y: -3.0152438}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1036586
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_Ranger_MeleeAttack
+  VisualId: Goblin_GrizzikFusion_Ranger
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

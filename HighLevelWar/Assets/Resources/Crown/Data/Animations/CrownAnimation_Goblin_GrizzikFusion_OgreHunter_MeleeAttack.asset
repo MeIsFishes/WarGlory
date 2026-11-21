@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_OgreHunter_MeleeAttack
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_OgreHunter_MeleeAttack
+  Script: "\u53CC\u624B\u72EC\u7ACB\u666E\u901A\u6728\u68D2\uFF1AA\u4F4E\u5411\u9AD8\u659C\u4E0A\u6325\uFF0C\u5355\u767D\u98CE\u4ECE\u4F4E\u5904\u6536\u4E8E\u5F53\u524D\u9AD8\u4F4D\u6728\u68D2\u5934\uFF1BB\u9AD8\u5411\u4F4E\u4E0B\u7838\uFF0C\u5355\u767D\u98CE\u6CBF\u4E0A\u65B9\u8DEF\u5F84\u6536\u4E8E\u5F53\u524D\u4F4E\u4F4D\u6728\u68D2\u5934\u3002\u81EA\u7136\u80A9\u8098\u8155\u63E1\u70B9\u4E0E\u4F4E\u819D\u91CD\u5FC3\u3002\u539A\u76F4\u732A\u8089\u59CB\u7EC8\u642D\u80A9\uFF0C\u65E0\u7ED1\u5E26\u4E14\u4E0D\u7528\u4F5C\u6B66\u5668\uFF1B\u5927\u730E\u5F13\u80CC\u4EBA\u7269\u81EA\u8EAB\uFF0C\u4E0A\u4E0B\u9732\u51FA\u7684\u5355\u4E00\u76F4\u5F26\u5171\u7EBF\uFF0C\u7BAD\u5F52\u888B\uFF0C\u80CC\u540E\u4E0D\u91CD\u590D\u6728\u68D2\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreHunter_Attack_01
+      Offset: {x: 5.103603, y: 4.711826}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreHunter_Attack_02
+      Offset: {x: 10.157081, y: 2.4107156}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2255546
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactSoft_medium_000;Audio.Volume,float,0.45
+      RandomStrings: []
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactSoft_medium_000;Audio.Volume,float,0.45
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_OgreHunter_MeleeAttack
+  VisualId: Goblin_GrizzikFusion_OgreHunter
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

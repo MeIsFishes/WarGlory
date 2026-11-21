@@ -13,6 +13,7 @@ namespace HighLevelWar
         private int openFrame;
         public float Reveal=>Mathf.SmoothStep(0,1,progress);
         public bool IsClosing=>closing;
+        public bool OpenedThisFrame=>Time.frameCount==openFrame;
         public void Open(bool restart=false)
         {
             if(restart)progress=0;
@@ -20,12 +21,14 @@ namespace HighLevelWar
         }
         public void Dismiss(){dismissing=closing=true;}
         public void Reset(){progress=outsideSeconds=0;closing=dismissing=false;openFrame=-1;}
-        // Returns true when the close transition has reached its end; the owner then hides/resets it.
-        public bool Update(float deltaTime,bool inside,bool hoverDismiss,bool forceDismiss=false,bool outsideClick=false)
+        public void TrackHover(float deltaTime,bool inside)
         {
             outsideSeconds=inside?0:outsideSeconds+Mathf.Max(0,deltaTime);
-            if(forceDismiss || outsideClick && !inside && Time.frameCount>openFrame)Dismiss();
-            if(hoverDismiss && !dismissing)closing=!inside && outsideSeconds>HoverExitSeconds;
+            if(!dismissing)closing=!inside && outsideSeconds>HoverExitSeconds;
+        }
+        // Returns true when the close transition has reached its end; the owner then hides/resets it.
+        public bool Update(float deltaTime)
+        {
             progress=Mathf.MoveTowards(progress,closing?0:1,Mathf.Max(0,deltaTime)/TransitionSeconds);
             return closing && progress<=0;
         }
@@ -39,7 +42,7 @@ namespace HighLevelWar
         }
         public static void Restore(RectTransform panel)
         {
-            var scale=panel.localScale;scale.y=1;panel.localScale=scale;
+            panel.localScale=Vector3.one;
         }
     }
 }

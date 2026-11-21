@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_HalberdCavalry_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_HalberdCavalry_Fatigue
+  Script: "\u957F\u621F\u9A91\u5175\uFF1A\u5149\u5934\u54E5\u5E03\u6797\u3001\u4E09\u5C42\u7EF3\u6346\u80A9\u80F8\u8170\u7532/\u4E09X\u7CFB\u5E26\u3001\u517D\u76AE\u978D\u5E03\u3001\u666E\u901A\u56DB\u8E44\u91CE\u732A\uFF1B\u53CC\u624B\u6301\u5B8C\u6574\u957F\u76F4\u6746\u957F\u621F\u3002\u53CC\u666E\u901A/\u75B2\u52B3\u5404\u4E24\u59FF\u6001\uFF1B\u79FB\u52A8\u8FD1\u8FDC\u56DB\u817F\u771F\u5B9E\u6362\u76F8\u3001\u54040.6\u79D2\uFF1B\u8FD1\u6218\u524D\u523A\u77ED\u539A\u5C16\u98CE\u5411\u53F3\u3001\u4E0B\u65A9\u9AD8\u5230\u4F4E\u6536\u5411\u524D\u65B9\u4F4E\u4F4D\u621F\u5934\uFF1B\u8F7B\u91CD\u540E\u4EF0\u4ECD\u5750\u978D\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002\u65E0\u8FDC\u7A0B\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_HalberdCavalry_Fatigue_A
+      Offset: {x: 1.2614796, y: -0.14668362}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_HalberdCavalry_Fatigue_B
+      Offset: {x: -0.11734673, y: -0.029336752}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_HalberdCavalry_Fatigue
+  VisualId: Goblin_GrizzikFusion_HalberdCavalry
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

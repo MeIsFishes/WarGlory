@@ -5,7 +5,7 @@ namespace HighLevelWar
         public static bool Skip(CrownBattleComponent component)
         {
             if(component?.State?.Phase!=CrownPhase.Presenting || component.PresentationModalBlocked)return false;
-            Tick(component,0,1,true);
+            Tick(component,0,true);
             return true;
         }
     }

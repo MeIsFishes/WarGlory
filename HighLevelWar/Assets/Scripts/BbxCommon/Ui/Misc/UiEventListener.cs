@@ -21,7 +21,7 @@ namespace BbxCommon.Ui
     /// <summary>Shared dwell gate for UI targets and virtual targets such as map cells.</summary>
     public struct UiHoverDelay<T>
     {
-        public const double DelaySeconds = 0.3;
+        public const double DelaySeconds = 0.1;
         private T target;
         private bool hasTarget;
         private double readyAt;

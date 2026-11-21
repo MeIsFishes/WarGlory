@@ -7,7 +7,8 @@
 | 字段 | 方法与约束 |
 | --- | --- |
 | Id / DisplayName / Description / Targets / Building | 独立ID，后四项为名称/效果/受益对象/建筑分类的本地化键；Building不是建筑实例ID |
-| Faction / Tier | 阵营与大本营等级门槛；当前Tier允许1～3，不虚构科技前置字段 |
+| Faction / Tier | 阵营与大本营等级门槛；当前Tier允许1～3 |
+| Prerequisites / Excludes | 分号分隔科技ID；前置必须同阵营、同建筑分类且等级更低，全部完成才能研发；Excludes在开始研发时锁定目标及其所有后续，后续继承前置的互斥选择。双向互斥须在两条入口分别配置；取消未完成研究解除选择 |
 | Food / Gold / Turns / Placeholder | 非负粮金，当前Turns必须1；正式科技Placeholder=0 |
 | IconKey | 图源Assets/Resources/Crown/Art/Technology/、Crown_Tech_<主题>键；参考见[图标](icons.md) |
 | ResponseTargets / TaskKeys | 分号分隔、等长配对，同来源目标不重复，多效果在目标图内组合 |

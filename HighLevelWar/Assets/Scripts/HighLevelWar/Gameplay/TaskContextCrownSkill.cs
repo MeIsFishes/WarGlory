@@ -4,11 +4,88 @@ using UnityEngine;
 using BbxCommon;
 namespace HighLevelWar
 {
+    public enum ECrownUnitSearchCenter { Caster, CastCell, Coordinates }
+
+    [TaskComment("在指定中心的欧氏半径内检索存活单位，可按阵营、可见性、身份和标签过滤")]
+    public sealed class TaskOnceCrownFindUnits : TaskOnceBase
+    {
+        public ECrownUnitSearchCenter Center;
+        public int CenterX,CenterY,MinimumCount;
+        public double Radius;
+        public ECrownScanRelation Relation;
+        public ECrownUnitTag Tags;
+        public ECrownTagMatch TagMatch;
+        public bool VisibleOnly,ExcludeCaster;
+        public string OutputPrefix;
+        public enum EField { Center,CenterX,CenterY,MinimumCount,Radius,Relation,Tags,TagMatch,VisibleOnly,ExcludeCaster,OutputPrefix }
+        protected override void RegisterFields()
+        {
+            RegisterField(EField.Center,Center,(f,c)=>Center=f.ValueSource==ETaskFieldValueSource.Blackboard?(ECrownUnitSearchCenter)ReadInt(f,c):ReadEnum<ECrownUnitSearchCenter>(f,c));
+            RegisterField(EField.CenterX,CenterX,(f,c)=>CenterX=ReadInt(f,c));
+            RegisterField(EField.CenterY,CenterY,(f,c)=>CenterY=ReadInt(f,c));
+            RegisterField(EField.MinimumCount,MinimumCount,(f,c)=>MinimumCount=ReadInt(f,c));
+            RegisterField(EField.Radius,Radius,(f,c)=>Radius=ReadDouble(f,c));
+            RegisterField(EField.Relation,Relation,(f,c)=>Relation=f.ValueSource==ETaskFieldValueSource.Blackboard?(ECrownScanRelation)ReadInt(f,c):ReadEnum<ECrownScanRelation>(f,c));
+            RegisterField(EField.Tags,Tags,(f,c)=>Tags=f.ValueSource==ETaskFieldValueSource.Blackboard?(ECrownUnitTag)ReadInt(f,c):ReadEnum<ECrownUnitTag>(f,c));
+            RegisterField(EField.TagMatch,TagMatch,(f,c)=>TagMatch=f.ValueSource==ETaskFieldValueSource.Blackboard?(ECrownTagMatch)ReadInt(f,c):ReadEnum<ECrownTagMatch>(f,c));
+            RegisterField(EField.VisibleOnly,VisibleOnly,(f,c)=>VisibleOnly=ReadBool(f,c));
+            RegisterField(EField.ExcludeCaster,ExcludeCaster,(f,c)=>ExcludeCaster=ReadBool(f,c));
+            RegisterField(EField.OutputPrefix,OutputPrefix,(f,c)=>OutputPrefix=ReadString(f,c));
+        }
+        protected override EOnceState OnExecute()
+        {
+            if(!double.IsFinite(Radius) || Radius<0 || MinimumCount<0 ||
+                !Enum.IsDefined(typeof(ECrownScanRelation),Relation) || !Enum.IsDefined(typeof(ECrownTagMatch),TagMatch))
+                throw new ArgumentException("Invalid unit search parameters");
+            var c=(TaskContextCrownSkill)TaskContext;
+            var center=Center switch
+            {
+                ECrownUnitSearchCenter.Caster=>c.Unit.Cell,
+                ECrownUnitSearchCenter.CastCell=>c.Cell,
+                ECrownUnitSearchCenter.Coordinates=>new CrownCell(CenterX,CenterY),
+                _=>throw new ArgumentException("Invalid unit search center")
+            };
+            int count=0,firstId=-1,owner=c.Unit.Owner;
+            foreach(var unit in c.State.Units)
+            {
+                if(unit.Hp<=0 || ExcludeCaster && unit==c.Unit ||
+                    Relation==ECrownScanRelation.Enemy && !CrownTeamRules.IsEnemy(c.State,owner,unit.Owner) ||
+                    Relation==ECrownScanRelation.Friendly && !CrownTeamRules.SameTeam(c.State,owner,unit.Owner) ||
+                    Tags!=ECrownUnitTag.None && !CrownScanRules.Tags(unit,Tags,TagMatch) ||
+                    !WithinRadius(center,CrownBoardRules.Footprint(unit),Radius) ||
+                    VisibleOnly && !CrownBoardRules.UnitVisible(c.State,owner,unit))continue;
+                if(count++==0)firstId=unit.Id;
+            }
+            if(!string.IsNullOrEmpty(OutputPrefix))
+            {
+                c.SetBlackBoardLongValue(OutputPrefix+".Count",count);
+                c.SetBlackBoardLongValue(OutputPrefix+".FirstId",firstId);
+            }
+            if(count>=MinimumCount)return EOnceState.Succeeded;
+            c.Problem=LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");
+            return EOnceState.Failed;
+        }
+        internal static bool WithinRadius(CrownCell center,CrownUnitFootprint footprint,double radius)
+        {
+            double dx=Math.Max(0,Math.Max((long)footprint.Anchor.X-center.X,(long)center.X-footprint.Right));
+            double dy=Math.Max(0,Math.Max((long)footprint.Top-center.Y,(long)center.Y-footprint.Bottom));
+            return dx*dx+dy*dy<=radius*radius;
+        }
+        protected override void OnTaskCollect()
+        {
+            Center=default;CenterX=CenterY=MinimumCount=0;Radius=0;
+            Relation=default;Tags=default;TagMatch=default;
+            VisibleOnly=ExcludeCaster=false;OutputPrefix=null;
+        }
+    }
+
     public sealed class TaskContextCrownSkill : TaskContextBase
     {
         internal CrownBattleState State;
         internal CrownUnitState Unit,Target;
         internal CrownCell Cell;
+        internal CrownCell? RelocationCell;
+        internal CrownUnitFootprint? AimArea;
         internal CrownSkillCsvData Skill;
         internal bool Resolved;
         internal readonly List<CrownSkillPoseStep> PoseSteps=new();
@@ -16,6 +93,10 @@ namespace HighLevelWar
         internal bool FacingLeft,DeclaringPoses;
         internal bool CheckTargetCell;
         internal bool OwnerOnly,WoundedOnly;
+        internal string TargetUnitId,ExcludedTargetSourceId;
+        internal bool MatchesTargetUnit(CrownUnitState target)
+            => target!=null && target.Hp>0 && (string.IsNullOrEmpty(TargetUnitId) || target.UnitId==TargetUnitId) &&
+                (string.IsNullOrEmpty(ExcludedTargetSourceId) || !target.AttributeSources.Exists(source=>source.Id==ExcludedTargetSourceId));
         internal CrownSkillChainSpec ChainSpec;
         internal readonly List<CrownSkillChainStep> ChainSteps=new();
         internal readonly HashSet<int> ChainVisited=new();
@@ -26,10 +107,12 @@ namespace HighLevelWar
         internal readonly List<CrownCell> Cells=new(),HintCells=new(),TargetCells=new();
         internal TaskContextCrownBuff CombatEvents;
         internal int EffectEventStart;
+        internal bool ScanPreview,FilterAiCells;
+        internal readonly List<CrownCell> AiCells=new();
         public enum EField { }
         public override Type GetFieldEnumType()=>typeof(EField);
         protected override void RegisterFields() { }
-        protected override void OnContextCollect(){State=null;Unit=Target=null;Skill=null;Cell=default;Resolved=OwnerOnly=WoundedOnly=CheckTargetCell=FacingLeft=DeclaringPoses=false;PoseSteps.Clear();Recovery=default;ChainSpec=default;ChainSteps.Clear();ChainVisited.Clear();Problem=null;TargetType=default;MinimumRange=MaximumRange=EffectEventStart=0;GridColor=default;Cells.Clear();HintCells.Clear();TargetCells.Clear();CombatEvents?.CollectToPool();CombatEvents=null;}
+        protected override void OnContextCollect(){ScanPreview=FilterAiCells=false;AiCells.Clear();State=null;Unit=Target=null;Skill=null;Cell=default;RelocationCell=null;AimArea=null;Resolved=OwnerOnly=WoundedOnly=CheckTargetCell=FacingLeft=DeclaringPoses=false;PoseSteps.Clear();Recovery=default;ChainSpec=default;ChainSteps.Clear();ChainVisited.Clear();Problem=TargetUnitId=ExcludedTargetSourceId=null;TargetType=default;MinimumRange=MaximumRange=EffectEventStart=0;GridColor=default;Cells.Clear();HintCells.Clear();TargetCells.Clear();CombatEvents?.CollectToPool();CombatEvents=null;}
     }
     [TaskComment("仅为本次技能真实命中的存活敌人附加冻结；状态生命周期由Buff规则管理")]
     public sealed class TaskOnceCrownSkillFreezeHits : TaskOnceBase
@@ -67,11 +150,14 @@ namespace HighLevelWar
         protected override EOnceState OnExecute()
         {
             var c=(TaskContextCrownSkill)TaskContext;
-            c.ChainSpec=new CrownSkillChainSpec(MaxTargets,BounceRange,Policy);
+            int maximum=checked(MaxTargets+CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"MaxTargetsModifier")));
+            int decay=checked((int)c.GetBlackBoardLongValue("BounceDecayPercent")+
+                CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"BounceDecayModifier")));
+            c.ChainSpec=new CrownSkillChainSpec(maximum,BounceRange,Policy,decay);
             c.TargetCells.Clear();c.ChainSteps.Clear();
-            if(!CrownSkillChainRules.Eligible(c.State,c.Unit,c.Target,c.ChainSpec))
+            if(!CrownSkillChainRules.Eligible(c.State,c.Unit,c.Target,c.ChainSpec,first:true))
             {c.Problem=LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");return EOnceState.Failed;}
-            if((Policy==ECrownSkillChainPolicy.LowestHealthOwned)!=(c.Skill.SkillType==ECrownSkillType.Heal))
+            if(c.ChainSpec.Healing!=(c.Skill.SkillType==ECrownSkillType.Heal))
                 throw new InvalidOperationException("Chain policy does not match the skill payload: "+c.Skill.Id);
             var grid=CrownSkillRules.QueryCells(c.State,c.Unit,c.Skill,c.Cell);
             try
@@ -87,6 +173,24 @@ namespace HighLevelWar
         }
         protected override void OnTaskCollect(){MaxTargets=3;BounceRange=2;Policy=default;}
     }
+    [TaskComment("请求施法者的配置动画；仅记录表现事件，不标记技能生效或等待播放")]
+    public sealed class TaskOnceCrownSkillAnimation : TaskOnceBase
+    {
+        public string AnimationGroup;
+        public enum EField { AnimationGroup }
+        protected override void RegisterFields()=>RegisterField(EField.AnimationGroup,AnimationGroup,(f,c)=>AnimationGroup=ReadString(f,c));
+        protected override EOnceState OnExecute()
+        {
+            var c=(TaskContextCrownSkill)TaskContext;
+            if(string.IsNullOrWhiteSpace(AnimationGroup))throw new InvalidOperationException("Skill animation group is required");
+            c.Problem=CrownSkillRules.Error(c.State,c.Unit,c.Skill,c.Target,c.Cell);
+            if(c.Problem!=null)return EOnceState.Failed;
+            CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=c.Unit.Id,Cell=c.Unit.Cell,SubjectId=AnimationGroup});
+            return EOnceState.Succeeded;
+        }
+        protected override void OnTaskCollect(){AnimationGroup=null;}
+    }
+
     [TaskComment("将技能攻击请求交给既有攻击结算；不复制伤害规则")]
     public sealed class TaskOnceCrownSkillAttack : TaskOnceBase
     {
@@ -127,7 +231,7 @@ namespace HighLevelWar
         private static EOnceState ResolveChain(TaskContextCrownSkill c)
         {
             var spec=c.ChainSpec;var target=c.Target;
-            if(!CrownSkillChainRules.Eligible(c.State,c.Unit,target,spec))return EOnceState.Failed;
+            if(!CrownSkillChainRules.Eligible(c.State,c.Unit,target,spec,first:true))return EOnceState.Failed;
             c.ChainVisited.Clear();c.ChainSteps.Clear();
             var source=CrownBoardRules.Footprint(c.Unit);
             while(target!=null && c.ChainSteps.Count<spec.MaxTargets && c.Unit.Hp>0 && c.State.Winner==-2)
@@ -138,7 +242,9 @@ namespace HighLevelWar
                 c.ChainVisited.Add(target.Id);
                 if(c.Skill.SkillType==ECrownSkillType.Heal)
                 {
-                    if(CrownHealingRules.Resolve(c.State,c.Unit,target,c.Skill.AttackId,true)!=null)
+                    if(CrownHealingRules.Resolve(c.State,c.Unit,target,c.Skill.AttackId,true,
+                        spec.Policy==ECrownSkillChainPolicy.LowestCurrentHealthOwned,out _,
+                        spec.HealingScale(c.ChainSteps.Count))!=null)
                         return c.Resolved?EOnceState.Succeeded:EOnceState.Failed;
                 }
                 else CrownCombatRules.Resolve(c.State,c.Unit,target,target.Cell,false,c.Skill.AttackId,true,c.TargetCells);
@@ -184,30 +290,61 @@ namespace HighLevelWar
         }
         protected override void OnTaskCollect(){Kind=default;}
     }
-    [TaskComment("主动技能为自身施加标准限时属性来源；费用和行动由技能入口统一提交")]
+    [TaskComment("主动技能为自身或本次命中的敌军施加标准限时属性来源")]
     public sealed class TaskOnceCrownSkillTimedAttributes : TaskOnceBase
     {
         public int DurationOwnTurns=2;
-        public enum EField { DurationOwnTurns }
-        protected override void RegisterFields()=>RegisterField(EField.DurationOwnTurns,DurationOwnTurns,(f,c)=>DurationOwnTurns=ReadInt(f,c));
+        public string InputPrefix="";
+        public enum EField { DurationOwnTurns,InputPrefix }
+        protected override void RegisterFields()
+        {
+            RegisterField(EField.DurationOwnTurns,DurationOwnTurns,(f,c)=>DurationOwnTurns=ReadInt(f,c));
+            RegisterField(EField.InputPrefix,InputPrefix,(f,c)=>InputPrefix=ReadString(f,c)??"");
+        }
         protected override EOnceState OnExecute()
         {
             if(DurationOwnTurns<1)throw new ArgumentException("Timed attributes require positive own-turn duration.");
             var c=(TaskContextCrownSkill)TaskContext;
-            if(c.Unit.Hp<=0 || CrownBuffRules.SkillStatusTurns(c.State,c.Unit,c.Skill.Id)>0)return EOnceState.Failed;
-            string sourceId=CrownBuffRules.SkillStatusPrefix+c.Skill.Id;
-            int expires=checked(CrownBuffRules.OwnTurn(c.State,c.Unit.Owner)+DurationOwnTurns-1);
-            var source=CrownTaskInputs.Source(c,c.Skill.Id,c.Skill.DisplayName);
+            bool hitTarget=c.GetBlackBoardLongValue(InputPrefix+"ApplyToHitTarget")!=0;
+            if(hitTarget && !c.Resolved)return EOnceState.Failed;
+            var target=hitTarget?c.Target:c.Unit;
+            if(hitTarget && (target==null || target.Hp<=0 || !WasHit(c,target)))return EOnceState.Succeeded;
+            string sourceId=CrownBuffRules.SkillStatusPrefix+c.Skill.Id+(InputPrefix.Length>0?":"+InputPrefix:"");
+            int existing=target.Buffs.FindIndex(b=>b.Kind==CrownBuffKind.TimedAttributes && b.SourceId==sourceId);
+            if(target.Hp<=0 || !hitTarget && existing>=0)return EOnceState.Failed;
+            int expires=checked(CrownBuffRules.OwnTurn(c.State,target.Owner)+DurationOwnTurns-
+                (target.Owner==c.State.CurrentPlayer?1:0));
+            var source=CrownTaskInputs.Source(c,c.Skill.Id,c.Skill.DisplayName,InputPrefix);
+            if(hitTarget)
+            {
+                int reduction=CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,InputPrefix+"MovePenaltyModifier"));
+                if(existing>=0)CrownAttributeRules.RemoveTemporary(target,sourceId);
+                reduction=Math.Clamp(reduction,0,Math.Max(0,CrownBoardRules.UnitData(target).Move-1));
+                if(reduction>0)source.Changes.Add(new CrownAttributeChange{Attribute=ECrownAttribute.Move,Flat=-reduction,Multiplier=1});
+            }
             source.Id=sourceId;source.Duration=LocApi.GetLocText("CROWN_SKILL_UNTIL_OWN_END",expires);
-            CrownAttributeRules.SetTemporary(c.Unit,source);
-            c.Unit.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.TimedAttributes,SourceId=sourceId,
-                DisplayName=c.Skill.DisplayName,ExpiresOnOwnTurn=expires});
-            if(!string.IsNullOrEmpty(c.Skill.AnimationGroup))CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=c.Unit.Id,Cell=c.Unit.Cell,SubjectId=c.Skill.AnimationGroup});
+            CrownAttributeRules.SetTemporary(target,source);
+            var buff=new CrownUnitBuff{Kind=CrownBuffKind.TimedAttributes,SourceId=sourceId,
+                DisplayName=c.Skill.DisplayName,ExpiresOnOwnTurn=expires};
+            if(existing<0)target.Buffs.Add(buff);else target.Buffs[existing]=buff;
+            target.AttributesReady=false;
+            if(!hitTarget)CrownSkillUtility.RequestAnimation(c);
             c.Resolved=true;return EOnceState.Succeeded;
         }
-        protected override void OnTaskCollect(){DurationOwnTurns=2;}
+        private static bool WasHit(TaskContextCrownSkill c,CrownUnitState target)
+        {
+            if(!CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))return false;
+            for(int i=c.EffectEventStart;i<c.State.Events.Count;i++)
+            {
+                var hit=c.State.Events[i];
+                if(hit.Actor==c.Unit.Id && hit.Target==target.Id && hit.AttackId==c.Skill.AttackId &&
+                    hit.HasDamageRoll && hit.Kind=="攻击")return true;
+            }
+            return false;
+        }
+        protected override void OnTaskCollect(){DurationOwnTurns=2;InputPrefix="";}
     }
-    public enum ECrownSkillAreaShape { HoverDistance, SideRectangle }
+    public enum ECrownSkillAreaShape { HoverDistance, SideRectangle, ManhattanDistance }
     [TaskComment("只读技能范围与鼠标区域；不改变战局或消耗随机数")]
     public sealed class TaskOnceCrownSkillCells : TaskOnceBase
     {
@@ -236,9 +373,11 @@ namespace HighLevelWar
             var c=(TaskContextCrownSkill)TaskContext;
             if(MinRange<0 || Range<MinRange || AreaRadius<0 || !Enum.IsDefined(typeof(ECrownSkillTarget),TargetType) ||
                 !ColorUtility.TryParseHtmlString(GridColor,out var color))throw new ArgumentException("Invalid skill cell inputs");
-            c.Problem=CrownSkillRules.RequirementProblem(c.State,c.Unit,(ECrownSkillRequirement)c.GetBlackBoardLongValue("Requirement"));
             c.TargetType=TargetType;c.MinimumRange=MinRange;c.MaximumRange=Range;c.GridColor=color;
             c.OwnerOnly=OwnerOnly;c.WoundedOnly=WoundedOnly;
+            c.TargetUnitId=CrownTaskInputs.Text(c,"TargetUnitId");
+            c.ExcludedTargetSourceId=CrownTaskInputs.Text(c,"ExcludedTargetSourceId");
+            bool filterUnits=c.TargetUnitId.Length>0 || c.ExcludedTargetSourceId.Length>0;
             if(!string.IsNullOrEmpty(c.Skill.AttackId))
             {
                 var definition=DataApi.GetData<CrownAttackCsvData>(c.Skill.AttackId);
@@ -247,28 +386,131 @@ namespace HighLevelWar
                 c.MaximumRange=Math.Max(c.MinimumRange,checked(Range+attack.MaxRange-definition.MaxRange));
             }
             c.Cells.Clear();c.HintCells.Clear();
-            if(TargetType==ECrownSkillTarget.Instant){c.Cells.Add(c.Unit.Cell);return EOnceState.Succeeded;}
+            if(TargetType==ECrownSkillTarget.Instant || c.Skill.CastMode!=ECrownSkillCastMode.Default)
+            {
+                c.Cells.Add(c.Unit.Cell);
+                AddAreaHints(c,CrownBoardRules.Map(c.State),c.Unit.Cell);
+                return EOnceState.Succeeded;
+            }
             if(Shape==ECrownSkillAreaShape.SideRectangle)
             {
                 if(AreaWidth<1 || AreaDepth<1)throw new ArgumentException("Side rectangles require positive dimensions");
                 CrownSkillAreaRules.QuerySides(c,AreaWidth,AreaDepth);return EOnceState.Succeeded;
             }
-            if(Shape!=ECrownSkillAreaShape.HoverDistance)throw new ArgumentException("Unknown skill area shape");
+            if(Shape!=ECrownSkillAreaShape.HoverDistance && Shape!=ECrownSkillAreaShape.ManhattanDistance)throw new ArgumentException("Unknown skill area shape");
             var map=CrownBoardRules.Map(c.State);var footprint=CrownBoardRules.Footprint(c.Unit);
-            for(int y=(int)Math.Max(0,(long)footprint.Top-c.MaximumRange);y<=Math.Min(map.Height-1,(long)footprint.Bottom+c.MaximumRange);y++)
-                for(int x=(int)Math.Max(0,(long)c.Unit.Cell.X-c.MaximumRange);x<=Math.Min(map.Width-1,(long)footprint.Right+c.MaximumRange);x++)
+            var summon=string.IsNullOrEmpty(c.Skill.SummonId)?null:DataApi.GetData<CrownSummonCsvData>(c.Skill.SummonId);
+            var placed=summon?.ControlMode==CrownSummonControlMode.Controlled?DataApi.GetData<CrownUnitCsvData>(summon.UnitId):null;
+            int extraWidth=(placed?.FootprintWidth??1)-1,extraHeight=(placed?.FootprintHeight??1)-1;
+            int scanRange=placed!=null && (extraWidth>0 || extraHeight>0)?Math.Max(1,c.MaximumRange):c.MaximumRange;
+            for(int y=(int)Math.Max(0,(long)footprint.Top-scanRange);y<=Math.Min(map.Height-1,(long)footprint.Bottom+scanRange+extraHeight);y++)
+                for(int x=(int)Math.Max(0,(long)c.Unit.Cell.X-scanRange-extraWidth);x<=Math.Min(map.Width-1,(long)footprint.Right+scanRange);x++)
                 {
-                    var cell=new CrownCell(x,y);int distance=CrownBoardRules.Footprint(c.Unit).DistanceTo(cell);
-                    if(distance<c.MinimumRange || distance>c.MaximumRange || !CrownBoardRules.CellVisible(c.State,c.Unit.Owner,cell))continue;
-                    if(!string.IsNullOrEmpty(c.Skill.SummonId) && CrownChannelRules.PlacementProblem(c.State,c.Unit,c.Skill.SummonId,cell)!=null)continue;
+                    var cell=new CrownCell(x,y);
+                    if(placed!=null)
+                    {
+                        var area=new CrownUnitFootprint(cell,placed);
+                        if(!CrownSkillAreaRules.InCastRange(footprint,area,c.MinimumRange,c.MaximumRange))continue;
+                        cell=CrownSkillAreaRules.RecordedCell(area);
+                    }
+                    else
+                    {
+                        int distance=footprint.DistanceTo(cell);
+                        if(distance<c.MinimumRange || distance>c.MaximumRange || !CrownBoardRules.CellVisible(c.State,c.Unit.Owner,cell))continue;
+                    }
+                    if(!string.IsNullOrEmpty(c.Skill.SummonId) && CrownSummonRules.PlacementProblem(c.State,c.Unit,c.Skill.SummonId,cell)!=null)continue;
+                    if(filterUnits)
+                    {
+                        var target=CrownBoardRules.UnitAt(c.State,cell);
+                        if(!c.MatchesTargetUnit(target) || !CrownTeamRules.SameTeam(c.State,c.Unit.Owner,target.Owner))continue;
+                    }
                     c.Cells.Add(cell);
                 }
-            for(int y=(int)Math.Max(0,(long)c.Cell.Y-AreaRadius);y<=Math.Min(map.Height-1,(long)c.Cell.Y+AreaRadius);y++)
-                for(int x=(int)Math.Max(0,(long)c.Cell.X-AreaRadius);x<=Math.Min(map.Width-1,(long)c.Cell.X+AreaRadius);x++)c.HintCells.Add(new CrownCell(x,y));
+            if(placed!=null)
+            {
+                var area=CrownSkillAreaRules.FromRecordedCell(c.Cell,placed.FootprintWidth,placed.FootprintHeight);
+                for(int i=0;i<area.Width*area.Height;i++)if(map.InBounds(area.CellAt(i)))c.HintCells.Add(area.CellAt(i));
+                return EOnceState.Succeeded;
+            }
+            AddAreaHints(c,map,c.Cell);
             return EOnceState.Succeeded;
+        }
+        private void AddAreaHints(TaskContextCrownSkill c,CrownMapDefinition map,CrownCell center)
+        {
+            string cornerModifier=CrownTaskInputs.Text(c,"CornerAreaModifier");
+            if(cornerModifier.Length>0)
+            {
+                CrownSkillAreaRules.QueryNeighbors(c,map,center,CrownHeroRules.ModifierRange(c.Unit,cornerModifier)>0);
+                return;
+            }
+            for(int y=(int)Math.Max(0,(long)center.Y-AreaRadius);y<=Math.Min(map.Height-1,(long)center.Y+AreaRadius);y++)
+                for(int x=(int)Math.Max(0,(long)center.X-AreaRadius);x<=Math.Min(map.Width-1,(long)center.X+AreaRadius);x++)
+                {
+                    if(Shape==ECrownSkillAreaShape.ManhattanDistance && Math.Abs((long)x-center.X)+Math.Abs((long)y-center.Y)>AreaRadius)continue;
+                    c.HintCells.Add(new CrownCell(x,y));
+                }
         }
         protected override void OnTaskCollect(){TargetType=default;Shape=default;AreaWidth=AreaDepth=1;MinRange=Range=AreaRadius=0;GridColor=null;OwnerOnly=WoundedOnly=false;}
     }
+    [TaskComment("为受勋单位登记持久属性来源；同一单位只可获得一次授勋")]
+    public sealed class TaskOnceCrownSkillKnighthood : TaskOnceBase
+    {
+        internal const string SourceId="status:knighthood";
+        public enum EField { }
+        protected override void RegisterFields() { }
+        protected override EOnceState OnExecute()
+        {
+            var c=(TaskContextCrownSkill)TaskContext;
+            var target=c.Target;
+            if(target==null || target.Hp<=0 || target.UnitId!=CrownTaskInputs.Text(c,"TargetUnitId") ||
+                !CrownTeamRules.SameTeam(c.State,c.Unit.Owner,target.Owner) ||
+                target.AttributeSources.Exists(source=>source.Id==SourceId))return EOnceState.Failed;
+
+            CrownScanRules.RequireEffect(c);
+            var source=CrownTaskInputs.Source(c,c.Skill.Id,c.Skill.DisplayName);
+            source.Id=SourceId;
+            bool Has(string id)=>c.Unit.HeroUpgrades.Contains(id);
+            int Ranks(string id)=>(Has(id+"_1")?1:0)+(Has(id+"_2")?1:0);
+            for(int i=0;i<source.Changes.Count;i++)
+            {
+                var change=source.Changes[i];
+                switch(change.Attribute)
+                {
+                    case ECrownAttribute.Hp: change.Multiplier+=0.05*Ranks("GEORGE-FITNESS");break;
+                    case ECrownAttribute.DamageMin:
+                    case ECrownAttribute.DamageMax: change.Multiplier+=0.05*Ranks("GEORGE-LANCE");break;
+                    case ECrownAttribute.Armor: change.Flat+=Ranks("GEORGE-ARMOR");break;
+                }
+                source.Changes[i]=change;
+            }
+            if(Has("GEORGE-RIDING"))source.Changes.Add(new CrownAttributeChange{Attribute=ECrownAttribute.Move,Flat=1,Multiplier=1});
+            if(Has("GEORGE-SAINT"))source.Changes.Add(new CrownAttributeChange{Attribute=ECrownAttribute.Regeneration,Flat=2,Multiplier=1});
+            if(Has("GEORGE-LEGEND"))source.RollRules=new[]{new CrownAttackRollModifier{TargetAllTags=ECrownUnitTag.Giant,Advantage=1}};
+            if(Has("GEORGE-SHIELD"))
+            {
+                var shield=new CrownAttributeSource
+                {
+                    Id="CROWN_GEORGE_SHIELD",Description=LocApi.GetLocText("CROWN_GEORGE_SHIELD"),
+                    Duration=source.Duration,AttackAllTags=ECrownAttackTag.Magical,
+                    IncomingRollRules=new[]{new CrownAttackRollModifier{Disadvantage=1}}
+                };
+                CrownAttributeRules.SetTemporary(target,shield);
+            }
+            CrownAttributeRules.SetTemporary(target,source);
+            if(Has("GEORGE-HOLY_LANCE"))
+            {
+                CrownBuffRules.ArmMagicalAttack(c.Unit);
+                CrownBuffRules.ArmMagicalAttack(target);
+            }
+            if(!string.IsNullOrEmpty(c.Skill.AnimationGroup))
+                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind=CrownPresentation.UnitOverlayEventKind,
+                    Actor=target.Id,Target=target.Id,Cell=target.Cell,Player=target.Owner,SubjectId=c.Skill.AnimationGroup});
+            c.State.LastMessage=LocApi.GetLocText("CROWN_GEORGE_KNIGHT_SUCCESS",CrownBoardRules.UnitData(target).DisplayName);
+            c.Resolved=true;
+            return EOnceState.Succeeded;
+        }
+    }
+
     [TaskComment("从施放区域格子无放回抽样；只用于正式技能执行")]
     public sealed class TaskOnceCrownSkillTargets : TaskOnceBase
     {

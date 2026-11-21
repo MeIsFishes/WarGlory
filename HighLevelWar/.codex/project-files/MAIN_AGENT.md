@@ -56,3 +56,6 @@
 8. name: `edit-terrain`
    desc: 制作或修改地图地形材质、阵营地表、树林或地貌素材时，读取并遵循此 skill。
    path: `.codex/project-files/skills/edit-terrain/SKILL.md`
+9. name: `edit-karl-animation`
+   desc: 制作、重绘或修复卡尔任一级动画帧、持剑姿态、剑体或握点时，读取并遵循此 skill；重点复用同级三维剑渲染与实际配准。
+   path: `.codex/project-files/skills/edit-karl-animation/SKILL.md`

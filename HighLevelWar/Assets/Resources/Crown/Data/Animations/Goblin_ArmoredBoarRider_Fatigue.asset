@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_ArmoredBoarRider_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_ArmoredBoarRider_Fatigue
+  Script: "\u9A91\u624B\u4FDD\u6301\u7B80\u978D\u65E0\u956B\u9A91\u4E58\uFF0C\u4FEF\u8EAB\u4F4E\u5934\u5598\u606F\uFF0C\u653E\u4F4E\u780D\u5200\u5E76\u5782\u5706\u76FE\uFF1B\u91CE\u732A\u56DB\u8E44\u7A33\u5B9A\uFF0C\u53CC\u5E27\u54040.8\u79D2\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_ABR_Fatigue_01
+      Offset: {x: 0, y: -0.023}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_ABR_Fatigue_02
+      Offset: {x: -0.01834132, y: 0.013681354}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.8
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_ArmoredBoarRider_Fatigue
+  VisualId: Goblin_ArmoredBoarRider
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  IdleFrameInterval: {x: 0.8, y: 0.8}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -8,7 +8,8 @@ namespace HighLevelWar
     public sealed class CrownUnitModelCsvData : CsvDataBase<CrownUnitModelCsvData>
     {
         public string Id, UnitId, VisualId, PortraitKey, ConditionTask, MoveVisualId;
-        public string IdleGroup, MoveGroup, HitGroup;
+        public string IdleGroup, MoveGroup, HitGroup, DeathGroup, DisplayNameKey;
+        public string[] DeathSoundKeys=Array.Empty<string>();
         public int Priority;
         public string MovementOverride;
         public TaskBlackboardInjection Blackboard;
@@ -27,7 +28,22 @@ namespace HighLevelWar
             if(!string.IsNullOrEmpty(MovementOverride) && !Enum.TryParse<CrownMovement>(MovementOverride,out _))
                 throw new ArgumentException("Invalid model movement override: "+Id);
             IdleGroup=GetStringFromKey(nameof(IdleGroup)); MoveGroup=GetStringFromKey(nameof(MoveGroup));
-            HitGroup=GetStringFromKey(nameof(HitGroup));
+            HitGroup=GetStringFromKey(nameof(HitGroup),"");
+            DeathGroup=GetStringFromKey(nameof(DeathGroup),"");
+            DisplayNameKey=GetStringFromKey(nameof(DisplayNameKey),null);
+            // Older override tables stored the name in the condition blackboard.
+            if(DisplayNameKey==null)
+                foreach(var entry in Blackboard.Entries)
+                    if(entry.Key==nameof(DisplayNameKey))DisplayNameKey=entry.StringValue;
+            DisplayNameKey=DisplayNameKey?.Trim();
+            DeathSoundKeys=GetStringFromKey(nameof(DeathSoundKeys),"").Split(new[]{';'},StringSplitOptions.RemoveEmptyEntries);
+            var deathKeys=new HashSet<string>(StringComparer.Ordinal);
+            for(int i=0;i<DeathSoundKeys.Length;i++)
+            {
+                DeathSoundKeys[i]=DeathSoundKeys[i].Trim();
+                if(string.IsNullOrEmpty(DeathSoundKeys[i]) || !deathKeys.Add(DeathSoundKeys[i]))
+                    throw new ArgumentException("Invalid or duplicate model death sound: "+Id);
+            }
             foreach(var mapping in GetStringFromKey(nameof(ActionGroups)).Split(new[]{';'},StringSplitOptions.RemoveEmptyEntries))
             {
                 var pair=mapping.Split('=');
@@ -37,7 +53,6 @@ namespace HighLevelWar
             }
             if(string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(UnitId) || string.IsNullOrWhiteSpace(VisualId) ||
                 string.IsNullOrWhiteSpace(PortraitKey) || Priority<0 || string.IsNullOrWhiteSpace(IdleGroup) ||
-                string.IsNullOrWhiteSpace(HitGroup) ||
                 !string.IsNullOrEmpty(MoveVisualId) && string.IsNullOrWhiteSpace(MoveGroup) ||
                 Priority==0 && !string.IsNullOrEmpty(ConditionTask))
                 throw new ArgumentException("Invalid unit model rule: "+Id);
@@ -48,7 +63,7 @@ namespace HighLevelWar
         {
             string result=requested switch
             {
-                "Idle"=>IdleGroup, "Move"=>MoveGroup, "Hit"=>HitGroup,
+                "Idle"=>IdleGroup, "Move"=>MoveGroup, "Hit"=>HitGroup, "Death"=>DeathGroup,
                 _=>ActionGroups.TryGetValue(requested,out var mapped)?mapped:null
             };
             if(string.IsNullOrEmpty(result) && !allowMissing)throw new InvalidOperationException("Model action is not configured: "+Id+" / "+requested);

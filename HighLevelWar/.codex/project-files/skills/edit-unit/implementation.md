@@ -4,7 +4,7 @@
 
 | 内容 | 当前配置/解析器 | 核对重点 |
 | --- | --- | --- |
-| 单位 | `Assets/Resources/Crown/Data/CrownUnitCsvData.csv`；`Assets/Scripts/HighLevelWar/Config/Csv/CrownUnitCsvData.cs` | Id、DisplayName、DescriptionKey、PortraitKey、Tags、AttackIds、移动/占格及当前必填属性 |
+| 单位 | `Assets/Resources/Crown/Data/CrownUnitCsvData.csv`；`Assets/Scripts/HighLevelWar/Config/Csv/CrownUnitCsvData.cs` | Id、DisplayName、DescriptionKey、PortraitKey、AvatarKey、Tags、AttackIds、移动/占格及当前必填属性；每行AvatarKey是简版头像（含英雄），PortraitKey仍用于模型，英雄招募头像另在英雄表PortraitKey |
 | AI | `Assets/Resources/Crown/AI/` 下角色入口与关联 JSON | 角色兵种名单、编制、战术参数与行为图；战术 `Behaviors` 保存默认行为、赶路与赶路后攻击图，单位属性 CSV 不再保存 AI 入口 |
 | 攻击 | `Assets/Resources/Crown/Data/CrownAttackCsvData.csv`；`Assets/Scripts/HighLevelWar/Config/Csv/CrownAttackCsvData.cs` | 攻击Id、目标/伤害分类、BuildTask/BuildBlackboard、AnimationGroupId及真实载荷字段 |
 | 模型 | `Assets/Resources/Crown/Data/CrownUnitModelCsvData.csv`；`Assets/Scripts/HighLevelWar/Config/Csv/CrownUnitModelCsvData.cs` | UnitId、VisualId、预览、条件、优先级和动作映射 |

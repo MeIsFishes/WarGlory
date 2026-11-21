@@ -18,7 +18,7 @@ MonoBehaviour:
   Script: "\u6EE1\u5F26\u7BAD\u77E2\u629B\u5C04\uFF0C\u63E1\u5F13\u624B\u524D\u4F38\u3001\u62C9\u5F26\u624B\u951A\u5B9A\u9762\u988A\uFF1B\u96F6\u65F6\u523B\u6CBF\u73B0\u6709\u6295\u5C04\u7269Task\u63D0\u4EA4\u72EC\u7ACB\u7BAD\u77E2\uFF0C\u98DE\u884C\u62B5\u8FBE\u540E\u7ED3\u7B97\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_IMP_ROBINHOOD_L3_Ranged
+    - SpriteKey: Crown_IMP_ROBINHOOD_L3_PrimaryAttack_01
       Offset: {x: 1.12, y: 2.35}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1
@@ -44,16 +44,7 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: Crown_FX_Arrow
-    ProjectileTaskKey: CrownProjectileStyle
-    ProjectileTaskParameters: Crown.Projectile.Normal.SpriteKey,string,Crown_FX_Arrow;Crown.Projectile.Normal.Speed,float,4.2;Crown.Projectile.Normal.Size,float,48;Crown.Projectile.Normal.ArcHeight,float,0.9;Crown.Projectile.Strong.SpriteKey,string,Crown_FX_Arrow;Crown.Projectile.Strong.Speed,float,4.2;Crown.Projectile.Strong.Size,float,48;Crown.Projectile.Strong.ArcHeight,float,0.9
-    ProjectileSpeed: 4.2
-    ProjectileSize: 48
-    ArcHeight: 0.9
-    ProjectileSpinSpeed: 0
+    ProjectileId: Projectile_FX_Arrow_02
     LaunchOffset: {x: 20, y: 19}
   PresentationTaskKey: 
   PresentationTaskParameters: 

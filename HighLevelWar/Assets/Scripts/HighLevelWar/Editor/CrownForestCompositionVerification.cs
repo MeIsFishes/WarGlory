@@ -117,6 +117,88 @@ namespace HighLevelWar.Editor
             finally{republic.Forest=authored;UnityEngine.Object.DestroyImmediate(material);File.WriteAllLines(Output+"verification.txt",records);}
             return string.Join("\n",records);
         }
+        public static string RunMeadows()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode only");
+            const string output="AutoDoc/Temp/MeadowTemplates16/Validation/";
+            Directory.CreateDirectory(output);var records=new List<string>();
+            void Check(bool condition,string message){records.Add((condition?"PASS ":"FAIL ")+message);if(!condition)throw new InvalidOperationException(message);}
+            ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
+            var catalog=DataApi.GetData<CrownMapCatalogData>();
+            var material=new Material(AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/Art/UI/Crown_TerrainSurface.mat"));
+            var map=new CrownMapDefinition{Id="meadow-templates-proof",Width=18,Height=14};
+            for(int x=0;x<map.Width;x++)map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(x,8),Terrain=CrownTerrain.Road});
+            for(int x=0;x<map.Width;x++)map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(x,1),Terrain=CrownTerrain.Water});
+            for(int x=1;x<5;x++)map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(x,4),Terrain=CrownTerrain.Forest});
+            map.Buildings.Add(new CrownBuildingDefinition{Id="headquarters",TemplateId="village-spawn-4",Anchor=new CrownCell(8,6),Members=new(){new CrownCell(9,6)},Owner=0,Headquarters=true});
+            void Ground(string name,int pixels,Vector2? closeup=null)
+            {
+                int width=(closeup.HasValue?1:map.Width)*pixels,height=(closeup.HasValue?1:map.Height)*pixels;
+                var target=RenderTexture.GetTemporary(width,height,0,RenderTextureFormat.ARGB32);var prior=RenderTexture.active;bool srgb=GL.sRGBWrite;
+                var image=new Texture2D(width,height,TextureFormat.RGBA32,false);
+                try
+                {
+                    material.SetFloat("_UseBakedSurface",0);material.SetColor("_Color",Color.white);
+                    material.SetVector("_PreviewCell",closeup.HasValue?new Vector4(closeup.Value.x,closeup.Value.y,0,1):new Vector4(0,0,0,2));
+                    GL.sRGBWrite=QualitySettings.activeColorSpace==ColorSpace.Linear;Graphics.Blit(Texture2D.whiteTexture,target,material);
+                    RenderTexture.active=target;image.ReadPixels(new Rect(0,0,width,height),0,0);image.Apply();File.WriteAllBytes(output+name+".png",image.EncodeToPNG());
+                }
+                finally{RenderTexture.active=prior;GL.sRGBWrite=srgb;RenderTexture.ReleaseTemporary(target);UnityEngine.Object.DestroyImmediate(image);}
+            }
+            try
+            {
+                string emptySnapshot=null;
+                for(int f=-1;f<Enum.GetValues(typeof(CrownFaction)).Length;f++)
+                {
+                    string name=f<0?"Neutral":((CrownFaction)f).ToString();
+                    var document=f<0?JsonUtility.FromJson<CrownForestTemplateDocument>(ResourceApi.LoadTextAsset("CrownMeadowTemplates_Neutral").text):CrownFactionCsvData.Get((CrownFaction)f).TerrainDocument.MeadowTemplates;
+                    Check(document!=null && document.Templates.Length==16 && Mathf.Abs(document.EmptyProbability-.4f)<.00001f,"sixteen templates and forty-percent empty probability: "+name);
+                    document.Validate();Check(ResourceApi.LoadSprite(document.AtlasSpriteKey)!=null,"dedicated meadow atlas loads: "+name);
+                    float totalWeight=document.Templates.Sum(t=>t.Weight);
+                    Check(document.Templates.Take(8).All(t=>Mathf.Approximately(t.Weight,10)) && document.Templates.Skip(8).Take(4).All(t=>Mathf.Approximately(t.Weight,7)) && document.Templates.Skip(12).All(t=>Mathf.Approximately(t.Weight,8)),"JSON weights distinguish eight small and four medium accents from two small and two large earth patches: "+name);
+                    Check(document.Templates.Skip(8).Take(4).All(t=>Mathf.Abs((1-document.EmptyProbability)*t.Weight/totalWeight-.03f)<.00001f),"each earth variant targets three percent of eligible cells before neighbour constraints: "+name);
+                    var state=State(map,f);uint random=state.RandomState;
+                    using var layout=CrownTerrainAdapter.Build(map,catalog);
+                    CrownTerritoryRules.Refresh(state);layout.Factions.Update(state);layout.Bind(material);
+                    var byCell=layout.Meadows.Placements.ToDictionary(p=>p.Cell);
+                    int eligible=map.Width*map.Height-map.Terrain.Count-map.Buildings.Sum(b=>1+b.Members.Count);
+                    float empty=1-layout.Meadows.Placements.Count/(float)eligible;
+                    Check(empty>.32f && empty<.48f,"observed empty density is consistent with configured probability: "+name+"="+empty);
+                    Check(layout.Meadows.Placements.Select(p=>p.Template.Id).Distinct().Count()==16,"all sixteen meadow variants appear: "+name);
+                    Check(layout.Meadows.Placements.Any(p=>p.AtlasSpriteKey==document.AtlasSpriteKey),"source faction is represented in its own territory: "+name);
+                    foreach(var placement in layout.Meadows.Placements)
+                    {
+                        Check(map.BaseTerrain(placement.Cell)==CrownTerrain.Plain && !map.Buildings.Any(b=>b.Anchor.Equals(placement.Cell) || b.Members.Contains(placement.Cell)),"decoration stays outside occupied/road/water/forest cells: "+placement.Cell);
+                        foreach(var offset in new[]{new CrownCell(1,0),new CrownCell(0,1)})
+                            if(byCell.TryGetValue(new CrownCell(placement.Cell.X+offset.X,placement.Cell.Y+offset.Y),out var neighbour))
+                                Check(placement.Template.Id!=neighbour.Template.Id,"neighbouring meadow templates do not repeat");
+                    }
+                    string cells=string.Join(";",layout.Meadows.Placements.Select(p=>p.Cell.X+","+p.Cell.Y));
+                    if(emptySnapshot==null)emptySnapshot=cells;else Check(emptySnapshot==cells,"empty pattern stays stable across faction changes: "+name);
+                    string snapshot=Snapshot(layout.Meadows.Placements);int bakes=layout.Meadows.BakeCount;
+                    layout.Bind(material);Check(layout.Meadows.BakeCount==bakes && snapshot==Snapshot(layout.Meadows.Placements),"unchanged data reuses deterministic meadow cache: "+name);
+                    using(var repeated=CrownTerrainAdapter.Build(map,catalog))
+                    {CrownTerritoryRules.Refresh(state);repeated.Factions.Update(state);repeated.Bind(material);Check(snapshot==Snapshot(repeated.Meadows.Placements),"rebuilding does not redraw the random layout: "+name);}
+                    layout.Bind(material);Check(state.RandomState==random,"meadow selection does not consume battle RNG: "+name);
+                    Check(PaintedPixels(layout.Meadows.Surface)>100,"transparent meadow layer contains visible decoration: "+name);
+                    Ground("meadow-"+name,72);
+                    if(f==1 || f==3)
+                    {
+                        Ground("meadow-"+name+"-6x",288);
+                        var p=layout.Meadows.Placements.First(p=>p.AtlasSpriteKey==document.AtlasSpriteKey);
+                        Ground("meadow-"+name+"-closeup-6x",288,new Vector2(p.Cell.X,map.Height-1-p.Cell.Y));
+                    }
+                    layout.PrepareSurface(material);int groundBakes=layout.BakeCount;layout.PrepareSurface(material);
+                    Check(layout.BakeCount==groundBakes,"ground cache is reused with meadow overlay: "+name);
+                    var topology=layout.Topology.GetPixels32();Check(topology.All(p=>p.a==0 || p.a==8 || p.a==16),"no legacy random grass or pebble tags remain: "+name);
+                }
+                Check(!material.HasProperty("_DetailTex") && !material.HasProperty("_ShoreTex"),"legacy scatter texture inputs are removed");
+                Check(!ShaderUtil.ShaderHasError(material.shader),"terrain shader compiles with authored meadow overlay");
+            }
+            catch(Exception error){records.Add("FAIL "+error);throw;}
+            finally{UnityEngine.Object.DestroyImmediate(material);File.WriteAllLines(output+"verification.txt",records);}
+            return string.Join("\n",records.Where(r=>!r.Contains("outside occupied")&&!r.Contains("neighbouring meadow")));
+        }
         private static CrownBattleState State(CrownMapDefinition map,int faction)
         {
             var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Armies=new[]{new CrownArmyState{Info={Faction=(CrownFaction)Math.Max(0,faction)}}}};

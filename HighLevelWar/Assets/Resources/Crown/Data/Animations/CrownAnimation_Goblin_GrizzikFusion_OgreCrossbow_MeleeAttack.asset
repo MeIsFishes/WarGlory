@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_OgreCrossbow_MeleeAttack
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_OgreCrossbow_MeleeAttack
+  Script: "\u5DE8\u5F29\u5175\u53CC\u624B\u6301\u540C\u6B3E\u6574\u6839\u6728\u6746\u53F6\u5C16\u957F\u77DB\uFF0C\u7A7A\u6728\u94C1\u5DE8\u5F29\u7531\u4EBA\u7269\u80A9\u5E26\u659C\u80CC\uFF0C\u7A7A\u5F26\u4E3A\u4E24\u5F26\u773C\u95F4\u4E00\u6761\u76F4\u5F26\u3002A\u524D\u4FEF\u4F4E\u819D\u6C34\u5E73\u5411\u53F3\u524D\u523A\uFF1BB\u8F83\u76F4\u7ACB\u659C\u4E0A\u5411\u53F3\u524D\u523A\uFF0C\u4E24\u77ED\u767D\u98CE\u5206\u522B\u6CBF\u67AA\u8F74\u5411\u540E\u62D6\u5C3E\uFF0C\u6536\u4E8E\u5F53\u524D\u524D\u5411\u67AA\u5C16\u9644\u8FD1\uFF1B\u4E0D\u589E\u7B2C\u4E8C\u6839\u77DB\uFF0C\u63E1\u70B9/\u5173\u8282/\u4F53\u578B\u914D\u8272\u4FDD\u6301\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreCrossbow_Attack_01
+      Offset: {x: -3.1445312, y: -0.029947918}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreCrossbow_Attack_02
+      Offset: {x: -4.731771, y: 0.119791664}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactSoft_medium_000;Audio.Volume,float,0.45
+      RandomStrings: []
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactSoft_medium_000;Audio.Volume,float,0.45
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_OgreCrossbow_MeleeAttack
+  VisualId: Goblin_GrizzikFusion_OgreCrossbow
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

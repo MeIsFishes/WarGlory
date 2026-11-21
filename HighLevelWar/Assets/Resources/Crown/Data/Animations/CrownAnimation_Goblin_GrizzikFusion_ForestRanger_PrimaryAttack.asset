@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_ForestRanger_PrimaryAttack
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_ForestRanger_PrimaryAttack
+  Script: "\u519B\u9600\u5DE1\u6797\u5BA2\u7F8E\u672F\u9884\u5907\uFF1A\u5E38\u6001\u53CC\u624B\u6301\u957F\u77DB\uFF1B\u730E\u5F13\u659C\u80CC\u8EAB\u540E\uFF0C\u80A9\u540E\u9732\u4E0A\u5F13\u81C2/\u5BF9\u4FA7\u8170\u540E\u9732\u4E0B\u5F13\u81C2\uFF0C\u4E2D\u6BB5\u7531\u8EAB\u4F53\u906E\u6321\u4E0E\u80CC\u5E26\u56FA\u5B9A\uFF0C\u72EC\u7ACB\u666E\u901A\u7BAD\u888B\u3002\u6A44\u6984\u7EFF\u54E5\u5E03\u6797/\u8865\u7F00\u6709\u8896\u6D45\u68D5\u6BDB\u9886\u76AE\u8863\u53CA\u5C42\u53E0\u4E0B\u6446/\u7C97\u94C1\u80F8\u7532\u548C\u53CC\u5C42\u8FD1\u80A9\u7532/\u68D5\u88E4\u62A4\u80EB\u88F8\u8DB3/\u84DD\u56F4\u5DFE\u4E0E\u5C16\u8170\u5E03\u3002\u8EAB\u4F53\u6392\u9664\u957F\u77DB/\u80CC\u5F13/\u7BAD\u7FBD/\u98CE\u75D5\u767B\u8BB0\u3002\u8FDC\u7A0B\u6682\u80CC\u540C\u4E00\u957F\u77DB\uFF0C\u53CC\u624B\u62C9\u5F13\u5C04\u666E\u901A\u7EC6\u7BAD\uFF0CV\u5F26\u6263\u7BAD\u5C3E/\u8138\u4FA7\u951A\u70B9\uFF1B\u73B0\u6709\u666E\u901A\u7BAD\u6295\u5C04\u7269\u914D\u7F6E\uFF0C\u4EC5EditMode\u9884\u5907\uFF0C\u878D\u5408\u73A9\u6CD5\u672A\u63A5\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_ForestRanger_Ranged_01
+      Offset: {x: 2.4236543, y: 3.8551548}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0115978
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Sfx_Arrow;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_ForestRanger_PrimaryAttack
+  VisualId: Goblin_GrizzikFusion_ForestRanger
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: Projectile_FX_Arrow
+    LaunchOffset: {x: 17.771425, y: 13.835271}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

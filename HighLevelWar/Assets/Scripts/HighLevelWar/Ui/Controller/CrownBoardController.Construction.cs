@@ -21,8 +21,16 @@ namespace HighLevelWar
             var definition=CrownBoardRules.Map(shown).Buildings[index];int observer=CrownObserver.Player(shown);
             var intel=shown.Intel[observer];int owner=intel.BuildingOwners[index];
             CrownBuildingController.DescribeBuilding(shown,index,observer,out bool manageable);
-            bool control=manageable && owner==state.CurrentPlayer && CanAct() && state.Phase==CrownPhase.Ready;
             bool queued=component.Commands.Count>0;
+            villageOptionsRevision=state.Revision;villageOptionsLanguage=LocApi.GetCurrentLanguage();villageOptionsQueued=queued;
+            if(villageFromToolbar)
+            {
+                var home=CrownTechnologyRules.Headquarters(state,state.CurrentPlayer);
+                if(home==null || home.Id!=definition.Id){CloseVillageActions();return;}
+                RefreshHeadquartersOptions(state,home,manageable,queued);
+                return;
+            }
+            bool control=manageable && owner==state.CurrentPlayer && CanAct() && state.Phase==CrownPhase.Ready;
             m_View.VillageTitle.text=definition.Headquarters && owner>=0?CrownUiText.BaseName(shown.Armies[owner].Info.Faction,intel.HeadquartersTiers[index]):definition.Name;
             m_View.VillageProduction.interactable=control && !queued;
             bool recruitment=CrownEconomyRules.RecruitmentEnabled(definition);
@@ -48,7 +56,6 @@ namespace HighLevelWar
                 BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Limit",known.Completed.Count,definition.SettlementMenu?.MaxRoutes??0,known.UsedBuilds,string.IsNullOrEmpty(known.ConstructionStageId)?0:1,template?.BuildLimit??0);
             if(count==0 && owner>=-1)m_View.VillageHint.text+="\n"+BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Empty");
             if(!recruitment && count==0)m_View.VillageHint.text="";
-            villageOptionsRevision=state.Revision;villageOptionsLanguage=LocApi.GetCurrentLanguage();villageOptionsQueued=queued;
         }
         private void HideConstructionInfo()
         {
@@ -68,14 +75,14 @@ namespace HighLevelWar
             height=PlaceConstructionInfo(m_View.ConstructionInfoCost,height,18)+12;height=PlaceConstructionInfo(m_View.ConstructionInfoReason,height,18)+8;
             m_View.ConstructionInfoScroll.content.sizeDelta=new Vector2(0,height);
             var popup=m_View.VillageActions;var info=m_View.ConstructionInfo;var bounds=((RectTransform)transform).rect;
-            float scale=popup.localScale.x;info.localScale=popup.localScale;
+            float scale=popup.localScale.x;info.localScale=Vector3.one*scale;
             info.sizeDelta=new Vector2(420,Mathf.Clamp(height+112,190,Mathf.Min(650,(bounds.height-24)/scale)));
             float half=info.sizeDelta.x*scale*.5f,menuHalf=popup.sizeDelta.x*scale*.5f;
             float x=popup.anchoredPosition.x+menuHalf+12+half;
             if(x+half>bounds.xMax-12)x=popup.anchoredPosition.x-menuHalf-12-half;
             x=Mathf.Clamp(x,bounds.xMin+half+12,bounds.xMax-half-12);
             float halfHeight=info.sizeDelta.y*scale*.5f;
-            float y=popup.anchoredPosition.y+popup.sizeDelta.y*scale*.5f-halfHeight;
+            float y=popup.anchoredPosition.y+popup.rect.yMax*popup.localScale.y-halfHeight;
             info.anchoredPosition=new Vector2(x,Mathf.Clamp(y,bounds.yMin+halfHeight+12,bounds.yMax-halfHeight-12));
             info.SetAsLastSibling();info.gameObject.SetActive(true);m_View.ConstructionInfoScroll.StopMovement();m_View.ConstructionInfoScroll.verticalNormalizedPosition=1;
         }

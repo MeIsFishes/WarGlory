@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Empire_Archer_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_Archer_Fatigue
+  Script: "\u75B2\u52B3\u53CC\u5E27\uFF1A\u4F4E\u5934\u524D\u503E\u3001\u53F3\u624B\u6276\u817F\u3001\u5DE6\u624B\u6301\u4F4E\u5782\u957F\u5F13\uFF0C\u4FDD\u7559\u7BAD\u7B52\uFF0C\u80F8\u80A9\u5C0F\u5E45\u547C\u5438\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_IMP_BOW_Fatigue_01
+      Offset: {x: -0.06, y: 0.82}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.3
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_BOW_Fatigue_02
+      Offset: {x: -0.11, y: 0.87}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.3
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.8
+    Events: []
+    Dependencies: []
+  GroupId: Empire_Archer_Fatigue
+  VisualId: Empire_Archer
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  IdleFrameInterval: {x: 0.8, y: 0.8}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

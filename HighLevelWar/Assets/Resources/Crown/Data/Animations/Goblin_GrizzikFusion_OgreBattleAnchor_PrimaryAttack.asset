@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_OgreBattleAnchor_PrimaryAttack
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_OgreBattleAnchor_PrimaryAttack
+  Script: "\u98DF\u4EBA\u9B54\u6218\u951A\u624B\u7F8E\u672F\u9884\u5907\uFF1A\u5149\u5934\u6A44\u6984\u7EFF\u91CD\u8EAF\uFF0C\u7C97\u94C6\u94C1\u80F8\u80A9\u7532/\u76AE\u5E03\u8863/\u84DD\u5E03\u3002\u8FDC\u624B\u63E1\u6218\u951A\u957F\u76F4\u67C4\uFF0C\u8FD1\u624B\u6293\u8FDE\u7EED\u9501\u94FE\u7AEF\uFF1B\u951A\u773C/\u77ED\u6A2A\u6746/\u957F\u76F4\u6746/\u53CC\u94A9\u722A\u4FDD\u6301\u3002\u666E\u901A/\u75B2\u52B3\u5404\u53CC\u5E27\uFF1B\u53CC\u4F4E\u6B65\u771F\u5B9E\u6362\u817F\u54040.6\u79D2\u3002\u8FD1\u6218\u6A2A\u626B\u5411\u5916/\u4E0B\u7838\u5411\u4E0B\uFF0C\u4E24\u6761\u5E73\u6ED1\u9002\u4E2D\u767D\u98CE\u8DDF\u968F\u5F53\u524D\u951A\u51A0\u3002\u6295\u951A\u77AC\u95F4\u8FDC\u624B\u5F20\u5F00\u91CA\u653E\uFF0C\u8FD1\u624B\u4ECD\u6293\u94FE\u7AEF\uFF0C\u9501\u94FE\u8FDE\u7EED\u8FDE\u5230\u7A7A\u4E2D\u951A\u773C\uFF0C\u65E0\u98CE\u3002\u8F7B\u91CD\u540E\u4EF0\u53EF\u8FA8\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002\u4E3B\u4F53\u6392\u9664\u6B66\u5668/\u94FE/\u98CE\u6309\u540C\u7C7B\u98DF\u4EBA\u9B54\u53CA2\xD72\u8DB3\u5E95\u914D\u51C6\uFF1B\u4EC5\u9884\u5907\u7D20\u6750\uFF0C\u672A\u7ED1\u5B9A\u5355\u4F4D/\u653B\u51FB/\u94FE\u951A\u98DE\u884C\u751F\u547D\u5468\u671F\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreBattleAnchor_Ranged_01
+      Offset: {x: 10.792372, y: -0.6211497}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.554672
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_OgreBattleAnchor_PrimaryAttack
+  VisualId: Goblin_GrizzikFusion_OgreBattleAnchor
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: Projectile_Grizzik_Anchor
+    LaunchOffset: {x: 57.624496, y: 28.419743}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

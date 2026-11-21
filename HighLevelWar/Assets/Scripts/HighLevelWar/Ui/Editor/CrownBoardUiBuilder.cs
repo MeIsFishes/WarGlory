@@ -46,12 +46,146 @@ namespace HighLevelWar
             var effects=CrownUiEditor.Rect("CombatEffects",view.Board,0,0,0,0);
             view.CombatEffects=effects.gameObject.AddComponent<UiList>();view.CombatEffects.ArragementType=UiList.EArrangement.Manual;
         }
+        public static void UpdateCombatPreview()
+        {
+            const string path="Assets/Resources/Crown/UI/CrownBoard.prefab";
+            var root=UnityEditor.PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var view=root.GetComponent<CrownBoardView>();
+                int sibling=view.CombatPanel!=null?view.CombatPanel.GetSiblingIndex():root.transform.childCount;
+                if(view.CombatPanel!=null)UnityEngine.Object.DestroyImmediate(view.CombatPanel.gameObject);
+                CrownBattleInteractionUiLayout.BuildCombatPanel(view,(RectTransform)root.transform);
+                view.CombatPanel.SetSiblingIndex(sibling);
+                CrownUiEditor.LocalizeTexts(view);
+                UiApi.EditorOperation.PreInitializeView(view);
+                UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path);
+            }
+            finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
+        }
         public static void UpdateCombatEffects()
         {
             const string path="Assets/Resources/Crown/UI/CrownBoard.prefab";
             var root=UnityEditor.PrefabUtility.LoadPrefabContents(path);
             try{var view=root.GetComponent<CrownBoardView>();AddCombatEffects(view);UiApi.EditorOperation.PreInitializeView(view);UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path);}
             finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
+        }
+        public static void UpdateBattleMessages()
+        {
+            const string path="Assets/Resources/Crown/UI/CrownBoard.prefab";
+            var root=UnityEditor.PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var view=root.GetComponent<CrownBoardView>();
+                AddBattleMessages(view);
+                UiApi.EditorOperation.PreInitializeView(view);
+                UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path);
+            }
+            finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
+        }
+        public static void UpdateHeadquartersMenu()
+        {
+            const string path=CrownUiEditor.Folder+"CrownBoard.prefab";
+            var root=UnityEditor.PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var view=root.GetComponent<CrownBoardView>();
+                int sibling=view.HeadquartersMenu!=null?view.HeadquartersMenu.GetSiblingIndex():root.transform.childCount;
+                if(view.HeadquartersMenu!=null)UnityEngine.Object.DestroyImmediate(view.HeadquartersMenu.gameObject);
+                AddHeadquartersMenu(view,(RectTransform)root.transform);
+                view.HeadquartersMenu.SetSiblingIndex(sibling);
+                UiApi.EditorOperation.PreInitializeView(view);
+                UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path);
+            }
+            finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
+        }
+
+        private static void AddHeadquartersMenu(CrownBoardView view,RectTransform root)
+        {
+            const string art="Assets/Resources/Crown/Art/UI/";
+            const int tierCount=3;
+            var topCenter=new Vector2(.5f,1);
+            var frame=CrownUiEditor.Image("HeadquartersMenu",root,0,0,464,360,CrownUiColors.Panel,true);
+            frame.pixelsPerUnitMultiplier=12;frame.raycastTarget=true;
+            view.HeadquartersMenu=frame.rectTransform;
+            var paper=CrownUiEditor.Image("Paper",frame.transform,0,0,452,348,CrownUiColors.Parchment,true);
+            paper.sprite=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(art+"Crown_UI_Parchment.png");
+            paper.pixelsPerUnitMultiplier=12;
+            paper.rectTransform.anchorMin=Vector2.zero;paper.rectTransform.anchorMax=Vector2.one;
+            paper.rectTransform.offsetMin=Vector2.one*6;paper.rectTransform.offsetMax=-Vector2.one*6;
+            var title=CrownUiEditor.Text("Title",frame.transform,"",0,0,410,36,25);
+            Pin(title.transform,topCenter,new Vector2(0,-37));
+            title.alignment=TMPro.TextAlignmentOptions.MidlineLeft;title.color=CrownUiColors.Ink;
+            var titleLoc=title.gameObject.AddComponent<UiLocText>();
+            titleLoc.LocKey="CROWN_HEADQUARTERS";titleLoc.TmpText=title;
+
+            view.HeadquartersTierBorders=new Image[tierCount*4];view.HeadquartersTierCards=new Image[tierCount];
+            view.HeadquartersTierModels=new Image[tierCount];view.HeadquartersTierChecks=new GameObject[tierCount];
+            view.HeadquartersTierNames=new TMPro.TextMeshProUGUI[tierCount];view.HeadquartersTierLevels=new TMPro.TextMeshProUGUI[tierCount];
+            for(int i=0;i<tierCount;i++)
+            {
+                var card=CrownUiEditor.Image("Tier"+(i+1),frame.transform,0,0,130,168,Color.white);
+                Pin(card.transform,topCenter,new Vector2((i-1)*140,-147));
+                view.HeadquartersTierCards[i]=card;
+                view.HeadquartersTierBorders[i*4]=CrownUiEditor.Image("Top",card.transform,0,83.5f,130,1,Color.white);
+                view.HeadquartersTierBorders[i*4+1]=CrownUiEditor.Image("Bottom",card.transform,0,-83.5f,130,1,Color.white);
+                view.HeadquartersTierBorders[i*4+2]=CrownUiEditor.Image("Left",card.transform,-64.5f,0,1,166,Color.white);
+                view.HeadquartersTierBorders[i*4+3]=CrownUiEditor.Image("Right",card.transform,64.5f,0,1,166,Color.white);
+                var model=CrownUiEditor.Image("Model",card.transform,0,22,112,104,Color.white);
+                model.preserveAspect=true;view.HeadquartersTierModels[i]=model;
+                var name=CrownUiEditor.Text("Name",card.transform,"",0,-42,124,32,22);
+                name.fontStyle=TMPro.FontStyles.Bold;
+                name.alignment=TMPro.TextAlignmentOptions.Center;name.enableWordWrapping=false;name.color=CrownUiColors.Ink;
+                view.HeadquartersTierNames[i]=name;
+                var level=CrownUiEditor.Text("Level",card.transform,"",0,-66,124,22,15);
+                level.alignment=TMPro.TextAlignmentOptions.Center;level.color=new Color(.39f,.30f,.20f);
+                view.HeadquartersTierLevels[i]=level;
+                var reached=CrownUiEditor.Image("Reached",card.transform,50,68,20,20,new Color(.35f,.38f,.23f));
+                var shortStroke=CrownUiEditor.Image("ShortStroke",reached.transform,-3,-1,2.5f,6,CrownUiColors.Text);
+                shortStroke.rectTransform.localRotation=Quaternion.Euler(0,0,42);
+                var longStroke=CrownUiEditor.Image("LongStroke",reached.transform,1.5f,1,2.5f,11,CrownUiColors.Text);
+                longStroke.rectTransform.localRotation=Quaternion.Euler(0,0,-42);
+                view.HeadquartersTierChecks[i]=reached.gameObject;reached.gameObject.SetActive(false);
+            }
+            var divider=CrownUiEditor.Image("Divider",frame.transform,0,0,408,1,new Color(.57f,.43f,.26f,.40f));
+            Pin(divider.transform,topCenter,new Vector2(0,-244));
+            var action=CrownUiEditor.Button("Upgrade",frame.transform,"",0,0,270);
+            Pin(action.transform,topCenter,new Vector2(0,-289));
+            var actionRect=(RectTransform)action.transform;actionRect.sizeDelta=new Vector2(270,92);
+            view.HeadquartersUpgradeAction=action;
+            view.HeadquartersUpgradeHover=action.gameObject.AddComponent<UiEventListener>();
+            var label=action.GetComponentInChildren<TMPro.TextMeshProUGUI>(true);
+            label.name="ActionText";label.rectTransform.sizeDelta=new Vector2(226,29);
+            label.fontStyle=TMPro.FontStyles.Bold;label.enableWordWrapping=false;
+            view.HeadquartersUpgradeLabel=label;
+            var cost=CrownUiEditor.Rect("Cost",actionRect,0,-13,200,22);
+            view.HeadquartersCost=cost;
+            var atlas=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(art+"Crown_ResourceIcons.png");
+            view.HeadquartersFoodCost=AddHeadquartersCost(cost,"Food",-42,0,atlas);
+            view.HeadquartersGoldCost=AddHeadquartersCost(cost,"Gold",42,1,atlas);
+            frame.gameObject.SetActive(false);
+        }
+
+        private static TMPro.TextMeshProUGUI AddHeadquartersCost(RectTransform parent,string name,float x,int index,Texture2D atlas)
+        {
+            var icon=CrownUiEditor.Rect(name+"Icon",parent,x-19,0,27,27).gameObject.AddComponent<RawImage>();
+            icon.texture=atlas;icon.uvRect=new Rect(index/3f,0,1/3f,1);icon.raycastTarget=false;
+            var count=CrownUiEditor.Text(name+"Count",parent,"",x+17,0,48,22,16);
+            count.alignment=TMPro.TextAlignmentOptions.MidlineLeft;
+            return count;
+        }
+        private static void AddBattleMessages(CrownBoardView view)
+        {
+            if(view.BattleMessages==null)
+            {
+                var list=CrownUiEditor.Rect("BattleMessages",view.transform,0,0,0,0);
+                view.BattleMessages=list.gameObject.AddComponent<UiList>();
+                view.BattleMessages.ArragementType=UiList.EArrangement.Manual;
+            }
+            var rect=(RectTransform)view.BattleMessages.transform;
+            var topLeft=new Vector2(0,1);
+            rect.anchorMin=rect.anchorMax=rect.pivot=topLeft;
+            rect.anchoredPosition=new Vector2(388,-104);
         }
         private static void BuildContents()
         {
@@ -107,8 +241,6 @@ namespace HighLevelWar
             terrainSurface.SetTexture("_RoadDirtTex",UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/Terrain/Crown_Terrain_Road.png"));
             terrainSurface.SetTexture("_RoadGravelTex",UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/Terrain/Crown_Terrain_Road_Gravel.png"));
             terrainSurface.SetTexture("_RoadCobbleTex",UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/Terrain/Crown_Terrain_Road_Cobble.png"));
-            terrainSurface.SetTexture("_DetailTex",UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/Terrain/Crown_Terrain_DetailAtlas.png"));
-            HighLevelWar.Editor.CrownTerrainAssets.ConfigureShoreMaterial(terrainSurface);
             HighLevelWar.Editor.CrownTerrainAssets.ConfigureRockMaterial(terrainSurface);
             UnityEditor.EditorUtility.SetDirty(terrainSurface);v.TerrainSurfaceMaterial=terrainSurface;
             v.GroundEffects=CrownUiEditor.Rect("GroundEffects",v.Board,0,0,1152,864);
@@ -126,15 +258,15 @@ namespace HighLevelWar
             v.MapImpact=CrownSpriteEditor.Image("MapImpact",v.OverlayLayer,0,0,48,48,Color.white);v.MapImpact.enabled=false;
             v.MapFeedback=CrownUiEditor.Text("MapFeedback",v.OverlayLayer,"",0,23,128,28,16);v.MapFeedback.alignment=TMPro.TextAlignmentOptions.Center;v.MapFeedback.enabled=false;
             v.MapFeedback.fontSharedMaterial=CrownUiEditor.FeedbackTextMaterial();v.MapFeedback.UpdateMeshPadding();
-            v.ScatterImpacts=new CrownSpriteVisual[9];
-            for(int i=0;i<9;i++)
+            v.ScatterImpacts=new CrownSpriteVisual[CrownSettlementAttributeInfo.MaximumAttackCount];
+            for(int i=0;i<v.ScatterImpacts.Length;i++)
             {
                 v.ScatterImpacts[i]=CrownSpriteEditor.Image("ScatterImpact"+i,v.OverlayLayer,0,0,48,48,Color.white);v.ScatterImpacts[i].enabled=false;
 
             }
             v.SettlementOverlay=CrownUiEditor.Rect("SettlementStatus",v.Board,0,0,1152,864);
             v.Projectile=CrownSpriteEditor.Image("Projectile",v.Board,0,0,32,32,Color.white);v.Projectile.preserveAspect=true;v.Projectile.enabled=false;
-            v.ScatterProjectiles=new CrownSpriteVisual[9];
+            v.ScatterProjectiles=new CrownSpriteVisual[CrownSettlementAttributeInfo.MaximumAttackCount];
             for(int i=0;i<v.ScatterProjectiles.Length;i++)
             {var stone=CrownSpriteEditor.Image("ScatterProjectile"+i,v.Board,0,0,16,16,Color.white);stone.preserveAspect=true;stone.enabled=false;v.ScatterProjectiles[i]=stone;}
             v.HeadquartersUpgrade=CrownUiEditor.Rect("HeadquartersUpgrade",v.Board,0,0,144,144).gameObject.AddComponent<CrownSpriteVisual>();
@@ -146,13 +278,12 @@ namespace HighLevelWar
             var resourcePanel=CrownUiEditor.Image("ResourcesPanel",root,0,504,1920,72,Color.white,true);resourcePanel.raycastTarget=true;
             var resourceRect=resourcePanel.rectTransform;resourceRect.anchorMin=new Vector2(0,1);resourceRect.anchorMax=Vector2.one;resourceRect.sizeDelta=new Vector2(0,72);resourceRect.anchoredPosition=new Vector2(0,-36);
             v.ResourcePanel=resourceRect;
-            v.Resources=CrownUiEditor.Text("Resources",resourcePanel.transform,"",-24,0,1580,62,24);
             v.ResourceGroups=new RectTransform[4];v.ResourceValues=new TMPro.TextMeshProUGUI[4];v.ResourceFlows=new TMPro.TextMeshProUGUI[4];v.ResourceHover=new UiEventListener[4];
             var resourceAtlas=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_ResourceIcons.png");
             if(resourceAtlas==null)throw new System.InvalidOperationException("Missing Crown resource icons");
             for(int i=0;i<4;i++)
             {
-                var group=CrownUiEditor.Rect("ResourceGroup"+i,resourcePanel.transform,0,0,236,68);v.ResourceGroups[i]=group;
+                var group=CrownUiEditor.Rect("ResourceGroup"+i,resourcePanel.transform,0,0,288,68);v.ResourceGroups[i]=group;
                 var hoverSurface=group.gameObject.AddComponent<Image>();hoverSurface.color=Color.clear;hoverSurface.raycastTarget=true;
                 v.ResourceHover[i]=group.gameObject.AddComponent<UiEventListener>();
                 var icon=CrownUiEditor.Rect("Icon",group,-92,0,48,48).gameObject.AddComponent<RawImage>();icon.texture=i==2?UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_SupplyIcon.png"):resourceAtlas;icon.uvRect=i==2?new Rect(0,0,1,1):new Rect(i/3f,0,1/3f,1);if(i==2)icon.rectTransform.sizeDelta=new Vector2(48,48f*icon.texture.height/icon.texture.width);icon.raycastTarget=false;
@@ -168,44 +299,15 @@ namespace HighLevelWar
             v.Headquarters=CrownUiEditor.Button("Headquarters",resourcePanel.transform,"",-714,0,64);
             v.UnitOverview=CrownUiEditor.Button("UnitOverview",resourcePanel.transform,"",-474,0,64);
             ((RectTransform)v.UnitOverview.transform).sizeDelta=new Vector2(64,56);
-            var unitInfo=CrownUiEditor.Image("UnitInfoIcon",v.UnitOverview.transform,0,0,32,40,new Color(.96f,.77f,.4f));
+            var unitInfo=CrownUiEditor.Image("UnitInfoIcon",v.UnitOverview.transform,0,0,40,44,new Color(.96f,.77f,.4f));
+            unitInfo.rectTransform.localScale=Vector3.one*.78f;
             unitInfo.gameObject.AddComponent<UiUnitInfoIcon>();
             ((RectTransform)v.Technology.transform).sizeDelta=((RectTransform)v.Headquarters.transform).sizeDelta=new Vector2(64,56);
             v.TechnologyHover=v.Technology.gameObject.AddComponent<UiEventListener>();
             v.HeadquartersHover=v.Headquarters.gameObject.AddComponent<UiEventListener>();
+            v.UnitOverviewHover=v.UnitOverview.gameObject.AddComponent<UiEventListener>();
             DrawToolbarIcon(v.Headquarters.transform,false);DrawToolbarIcon(v.Technology.transform,true);
-            v.FactionFlags=new Image[2];
-            for(int i=0;i<2;i++)
-            {
-                v.FactionFlags[i]=CrownUiEditor.Image("FactionFlag"+i,resourcePanel.transform,i==0?-836:836,-28,128,128,Color.white);
-                v.FactionFlags[i].preserveAspect=true;
-                // The pennant extends below the header; its UI area must not click the map.
-                v.FactionFlags[i].raycastTarget=true;
-            }
-            var detailImage=CrownUiEditor.Image("UnitPanel",root,0,0,CrownBoardController.UnitInfoWidth,CrownBoardController.UnitInfoHeight,Color.white,true);Pin(detailImage.transform,new Vector2(0,0),new Vector2(404,24+CrownBoardController.UnitInfoHeight*.5f));detailImage.raycastTarget=true;var detail=detailImage.transform;
-            v.UnitPanel=detail.gameObject;v.UnitPanel.SetActive(false);
-            detailImage.pixelsPerUnitMultiplier=4;
-            var portraitFrame=CrownUiEditor.Image("InfoPortraitFrame",detail,-232,28,248,252,Color.white,true);
-            portraitFrame.pixelsPerUnitMultiplier=12;v.InfoPortraitFrame=portraitFrame.rectTransform;
-            var portraitClip=CrownUiEditor.Rect("PortraitClip",portraitFrame.transform,0,0,236,236);
-            portraitClip.gameObject.AddComponent<RectMask2D>();
-            var portraitSky=CrownUiEditor.Rect("PortraitSky",portraitClip,0,0,236,236).gameObject.AddComponent<RawImage>();
-            portraitSky.texture=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_UI_UnitPortraitBackdrop.png");
-            if(portraitSky.texture==null)throw new System.InvalidOperationException("Missing unit portrait backdrop");
-            // A quiet sky crop keeps the bust legible, matching the tactical concept.
-            portraitSky.uvRect=new Rect(.18f,.08f,.3f,.3f);portraitSky.raycastTarget=false;
-            v.InfoPortraitBackdrop=portraitSky;
-            v.Portrait=CrownUiEditor.Image("Portrait",portraitClip,0,0,236,236,Color.white);v.Portrait.preserveAspect=true;
-            v.InfoFactionFlag=CrownUiEditor.Image("InfoFactionFlag",portraitFrame.transform,-92,94,64,80,Color.white);
-            v.InfoFactionFlag.preserveAspect=true;v.InfoFactionFlag.raycastTarget=false;
-            v.Details=CrownUiEditor.Text("Details",detail,"",90,12,372,192,24);
-            v.Details.alignment=TMPro.TextAlignmentOptions.TopLeft;
-            var summary=CrownUiEditor.Rect("UnitSummary",detail,0,0,CrownBoardController.UnitInfoWidth,CrownBoardController.UnitInfoHeight);v.UnitSummary=summary.gameObject;
-            v.UnitTitle=CrownUiEditor.Text("UnitTitle",summary,"",126,CrownBoardController.UnitInfoHeight*.5f-CrownBoardController.UnitTitleTopInset,440,88,32);
-            v.UnitTitle.fontStyle=TMPro.FontStyles.Bold;
-            v.UnitTitle.enableWordWrapping=false;v.UnitTitle.enableAutoSizing=true;v.UnitTitle.fontSizeMin=18;v.UnitTitle.fontSizeMax=32;
-            v.UnitTitle.overflowMode=TMPro.TextOverflowModes.Ellipsis;
-            AddUnitAttributes(v,summary);
+            AddUnitInfo(v,root);
             v.EndTurn=CrownUiEditor.Button("EndTurn",root,"CROWN_TEXT_0618",0,0,160);Pin(v.EndTurn.transform,new Vector2(1,0),new Vector2(-104,96));((RectTransform)v.EndTurn.transform).sizeDelta=new Vector2(160,144);
             v.EndLabel=v.EndTurn.GetComponentInChildren<TMPro.TextMeshProUGUI>();v.EndLabel.fontSize=32;v.EndLabel.rectTransform.sizeDelta=new Vector2(136,144);
             var endImage=v.EndTurn.GetComponent<Image>();
@@ -303,8 +405,9 @@ namespace HighLevelWar
             CrownBattleInteractionUiLayout.Add(v,root);
             AddHeroProgression(v,root);
             AddHeroRecruitment(v,root);
+            AddHeadquartersMenu(v,root);
             v.SettlementOverlay.SetAsLastSibling();
-            AddCombatEffects(v);CrownSpriteEditor.ConfigureBoard(v);CrownUiEditor.Save(v,"CrownBoard");
+            AddCombatEffects(v);AddBattleMessages(v);CrownSpriteEditor.ConfigureBoard(v);CrownUiEditor.Save(v,"CrownBoard");
         }
         private static void Pin(Transform target,Vector2 anchor,Vector2 position)
         {

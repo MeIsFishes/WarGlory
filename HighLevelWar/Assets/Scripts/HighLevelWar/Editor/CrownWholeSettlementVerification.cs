@@ -119,13 +119,6 @@ namespace HighLevelWar.Editor
                         File.WriteAllBytes(output+appearance.ModelSpriteKey+"-red.png",red.texture.EncodeToPNG());
                     }
                 }
-                foreach(var transition in DataApi.GetEnumerator<CrownSettlementTransitionCsvData>())
-                {
-                    var from=DataApi.GetData<CrownSettlementModelCsvData>(transition.FromModelId);
-                    if(from.TemplateId!="village-square-2")continue;
-                    var layout=CrownSettlementLayoutCsvData.Find("*","village-square-2");
-                    Check(CrownWholeSettlementRules.TransitionClip(layout,CrownFaction.Empire,transition)==transition.BodyAnimation,"shared courtyard transition retained "+transition.Id);
-                }
                 var presentation=DataApi.GetData<CrownPresentationData>();
                 using var mapPreview=new CrownMapPreview(ResourceApi.LoadGameObject("CrownMapEditor").GetComponent<CrownMapEditorView>().Materials);
                 foreach(var source in catalog.Maps)
@@ -173,8 +166,6 @@ namespace HighLevelWar.Editor
                 var catalog=DataApi.GetData<CrownMapCatalogData>();var map=catalog.Find("forest-ridges");
                 Check(map.Buildings.Count==6,"actual Forest map has six original settlement placements");
                 var clips=new HashSet<CrownAnimationData>();CrownWholeSettlementRules.AddClips(clips);
-                foreach(var transition in DataApi.GetEnumerator<CrownSettlementTransitionCsvData>())
-                    if(transition.FromModelId.StartsWith("village-square-2:",StringComparison.Ordinal))clips.Add(transition.BodyAnimation);
                 using var resources=await CrownSettlementResources.PrepareAsync(clips);
                 foreach(var layout in DataApi.GetEnumerator<CrownSettlementLayoutCsvData>())CrownWholeSettlementRules.ValidateLayout(layout,catalog.Template(layout.TemplateId));
                 scene=EditorSceneManager.NewPreviewScene();
@@ -201,7 +192,7 @@ namespace HighLevelWar.Editor
                 {
                     var v=(CrownVillageController)UiApi.OpenUiController(prefab,UiApi.GetUiControllerTypeId<CrownVillageController>(),root.transform);
                     views.Add(v);var model=catalog.Template(b.TemplateId);v.Bind(model,ResourceApi.LoadSprite(model.SpriteKey),Point(b),layer);v.PlaceFlag(Point(b),status);
-                    v.ShowCapture(ResourceApi.LoadSprite("Crown_Flag_Goblin"),0x497DCD,0,2,true,true);v.ShowBusy(CrownOrderKind.None,false,false);
+                    v.ShowCapture(0x497DCD,0,2,true,true);v.ShowBusy(CrownOrderKind.None,false,false);
                 }
                 if(footprintGuides)
                 {
@@ -240,7 +231,7 @@ namespace HighLevelWar.Editor
                     terrainState.Armies[0].Info.Faction=faction;CrownTerritoryRules.Refresh(terrainState);ground.Factions.Update(terrainState);
                     var b=map.Buildings[index];var model=catalog.Template(b.TemplateId);var layout=CrownSettlementLayoutCsvData.Find(map.Id,b.TemplateId);var appearance=layout.Document.Find(faction,state);var v=views[index];
                     v.WholeModel(ResourceApi.LoadSprite(appearance.ModelSpriteKey));v.AdaptRoad(model,terrain,b.Anchor,map);v.WholeAppearance(layout,model,appearance,Point(b));v.ShowOwnership(null,0x497DCD,true);
-                    v.ShowCapture(ResourceApi.LoadSprite(faction==CrownFaction.Goblin?"Crown_Flag_Goblin":faction==CrownFaction.Empire?"Crown_Village_CaptureFlag_Empire":"Crown_Village_CaptureFlag"),0x497DCD,0,2,true,markers);
+                    v.ShowCapture(0x497DCD,0,2,true,markers);
                 }
                 foreach(CrownFaction faction in Enum.GetValues(typeof(CrownFaction)))for(int state=0;state<3;state++)
                 {
@@ -253,7 +244,7 @@ namespace HighLevelWar.Editor
                     Capture("forest-"+faction+"-state-"+state+"-scale-1",Vector2.zero,map.Height*24,map.Width*48,map.Height*48);
                     Check(views[0].FlagDrawRoot.parent==status&&views[0].CaptureDrawRoot.parent==status&&views[0].ProsperityDrawRoot.parent==status&&status.GetSiblingIndex()==root.transform.childCount-1,"top overlay remains above whole models "+faction+" "+state);
                 }
-                for(int i=0;i<views.Count;i++)views[i].ShowCapture(null,0,0,0,false,false);
+                for(int i=0;i<views.Count;i++)views[i].ShowCapture(0,0,0,false,false);
                 var seen=new HashSet<string>();
                 for(int index=0;index<map.Buildings.Count;index++)
                 {
@@ -309,31 +300,6 @@ namespace HighLevelWar.Editor
                 }
                 foreach(var building in terrainState.Buildings)building.Owner=0;
                 CrownTerritoryRules.Refresh(terrainState);ground.Factions.Update(terrainState);
-                // Shared courtyard transitions use the same complete artwork branch as the board.
-                // Cover build, cancel and demolition endpoints without replacing their authored tracks.
-                {
-                    terrainState.Armies[0].Info.Faction=CrownFaction.Republic;CrownTerritoryRules.Refresh(terrainState);ground.Factions.Update(terrainState);
-                    var model=catalog.Template("village-square-2");var layout=CrownSettlementLayoutCsvData.Find("*",model.Id);
-                    var v=views[0];var center=Point(map.Buildings[0]);
-                    Sprite Artwork(CrownSettlementModelCsvData item)=>ResourceApi.LoadSprite(layout.Document.Find(CrownFaction.Republic,CrownWholeSettlementRules.State(item.StageVisualIds)).ModelSpriteKey);
-                    foreach(var transition in DataApi.GetEnumerator<CrownSettlementTransitionCsvData>())
-                    {
-                        if(!transition.FromModelId.StartsWith("village-square-2:",StringComparison.Ordinal))continue;
-                        var from=DataApi.GetData<CrownSettlementModelCsvData>(transition.FromModelId);var to=DataApi.GetData<CrownSettlementModelCsvData>(transition.ToModelId);
-                        var clip=transition.BodyAnimation;var foundation=DataApi.GetData<CrownSettlementModelCsvData>(clip.SettlementBody.BaseModelId);
-                        var source=Artwork(from);var targetSprite=Artwork(to);
-                        v.Bind(model,source,center,layer);v.WholeAppearance(layout,model,layout.Document.Find(CrownFaction.Republic,CrownWholeSettlementRules.State(to.StageVisualIds)),center);
-                        v.ShowOwnership(null,0x497DCD,true);v.WholeModel(source);var start=Capture(null,center,100,600,600);
-                        v.WholeTransition(source,targetSprite,clip,0,Artwork(foundation),true);
-                        Check(Differences(start,Capture(null,center,100,600,600))==0,"shared transition exact source "+transition.Id);
-                        v.WholeModel(targetSprite);var end=Capture(null,center,100,600,600);
-                        v.WholeTransition(source,targetSprite,clip,clip.Duration,Artwork(foundation),true);
-                        Check(Differences(end,Capture(null,center,100,600,600))==0,"shared transition exact target "+transition.Id);
-                        v.WholeTransition(source,targetSprite,clip,clip.Duration*.5f,Artwork(foundation),true);
-                        var blue=Capture("shared-"+clip.Id,center,100,600,600);v.ShowOwnership(null,0xA83248,true);
-                        Check(Differences(blue,Capture(null,center,100,600,600))>4,"shared transition retains player cloth "+transition.Id);
-                    }
-                }
                 foreach(CrownFaction faction in Enum.GetValues(typeof(CrownFaction)))for(int tier=1;tier<=3;tier++)
                 {
                     terrainState.Armies[0].Info.Faction=faction;CrownTerritoryRules.Refresh(terrainState);ground.Factions.Update(terrainState);

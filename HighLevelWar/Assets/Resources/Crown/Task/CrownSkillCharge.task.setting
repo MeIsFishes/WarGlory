@@ -1,0 +1,990 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceRunImmediate_2",
+          "TaskConditionCompare_3",
+          "TaskOnceBlackboardNumber_6",
+          "TaskOnceBlackboardNumber_7",
+          "TaskOnceBlackboardNumber_8",
+          "TaskOnceBlackboardNumber_9",
+          "TaskOnceCrownSkillDamage_10",
+          "TaskNodeSelector_11",
+          "TaskOnceCrownSkillMove_16",
+          "TaskNodeSelector_17",
+          "TaskNodeSelector_22",
+          "TaskNodeSelector_28",
+          "TaskNodeSelector_34"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceRunImmediate_2",
+      "Type": "BbxCommon.TaskOnceRunImmediate",
+      "Fields": {
+        "TaskKey": {
+          "Source": "Value",
+          "Value": "CrownSkillChargeScan"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_3",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "LeftValue": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_4",
+          "TaskConditionCompare_5"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_4",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Greater"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Charge.Valid"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_5",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Greater"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Charge.Distance"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceBlackboardNumber_6",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Value": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Damage.Scale"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceBlackboardNumber_7",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Scale": {
+          "Source": "Blackboard",
+          "Value": "DamagePerCell"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Charge.Distance"
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Damage.Scale"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceBlackboardNumber_8",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Scale": {
+          "Source": "Blackboard",
+          "Value": "PushDistance"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Charge.Distance"
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Push.Range"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceBlackboardNumber_9",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Value": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Impact.Damage"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSkillDamage_10",
+      "Type": "HighLevelWar.TaskOnceCrownSkillDamage",
+      "Fields": {
+        "Amount": {
+          "Source": "Blackboard",
+          "Value": "Reflection"
+        },
+        "Scale": {
+          "Source": "Blackboard",
+          "Value": "Damage.Scale"
+        },
+        "Mode": {
+          "Source": "Value",
+          "Value": "Validate"
+        },
+        "AttackId": {
+          "Source": "Blackboard",
+          "Value": "ImpactAttackId"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_11",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_12",
+          "TaskConditionCompare_14"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_12",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownScan_15"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_13"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_13",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Greater"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Charge.HitEnemy"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_14",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "LeftValue": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownScan_15",
+      "Type": "HighLevelWar.TaskOnceCrownScan",
+      "Fields": {
+        "StopOnUnits": {
+          "Source": "Value",
+          "Value": true
+        },
+        "DirectionY": {
+          "Source": "Blackboard",
+          "Value": "Charge.DirectionY"
+        },
+        "DirectionX": {
+          "Source": "Blackboard",
+          "Value": "Charge.DirectionX"
+        },
+        "RespectPassability": {
+          "Source": "Value",
+          "Value": true
+        },
+        "Range": {
+          "Source": "Blackboard",
+          "Value": "Push.Range"
+        },
+        "OutputPrefix": {
+          "Source": "Value",
+          "Value": "Push"
+        },
+        "UseSelectedDirection": {
+          "Source": "Value",
+          "Value": false
+        },
+        "UnitId": {
+          "Source": "Blackboard",
+          "Value": "Charge.HitId"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSkillMove_16",
+      "Type": "HighLevelWar.TaskOnceCrownSkillMove",
+      "Fields": {
+        "Y": {
+          "Source": "Blackboard",
+          "Value": "Charge.EndY"
+        },
+        "AnimationGroup": {
+          "Source": "Value",
+          "Value": "Charge"
+        },
+        "UnitId": {
+          "Source": "Value",
+          "Value": -1
+        },
+        "X": {
+          "Source": "Blackboard",
+          "Value": "Charge.EndX"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_17",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_18",
+          "TaskConditionCompare_20"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_18",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownSkillMove_21"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_19"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_19",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Greater"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Charge.HitEnemy"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_20",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "LeftValue": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSkillMove_21",
+      "Type": "HighLevelWar.TaskOnceCrownSkillMove",
+      "Fields": {
+        "Y": {
+          "Source": "Blackboard",
+          "Value": "Push.EndY"
+        },
+        "AnimationGroup": {
+          "Source": "Value",
+          "Value": "ChargePush"
+        },
+        "UnitId": {
+          "Source": "Blackboard",
+          "Value": "Charge.HitId"
+        },
+        "X": {
+          "Source": "Blackboard",
+          "Value": "Push.EndX"
+        },
+        "PresentationValueKey": {
+          "Source": "Value",
+          "Value": "Charge.Distance"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_22",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownSkillDamage_23",
+          "TaskOnceCrownSkillDamage_25",
+          "TaskConditionCompare_27"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSkillDamage_23",
+      "Type": "HighLevelWar.TaskOnceCrownSkillDamage",
+      "Fields": {
+        "AttackId": {
+          "Source": "Blackboard",
+          "Value": "ImpactAttackId"
+        },
+        "OutputKey": {
+          "Source": "Value",
+          "Value": "Impact.Damage"
+        },
+        "Scale": {
+          "Source": "Blackboard",
+          "Value": "Damage.Scale"
+        },
+        "Mode": {
+          "Source": "Value",
+          "Value": "Impact"
+        },
+        "TargetId": {
+          "Source": "Blackboard",
+          "Value": "Charge.HitId"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_24"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_24",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Greater"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Charge.UnitHit"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSkillDamage_25",
+      "Type": "HighLevelWar.TaskOnceCrownSkillDamage",
+      "Fields": {
+        "OutputKey": {
+          "Source": "Value",
+          "Value": "Impact.Damage"
+        },
+        "Scale": {
+          "Source": "Blackboard",
+          "Value": "Damage.Scale"
+        },
+        "Mode": {
+          "Source": "Value",
+          "Value": "Roll"
+        },
+        "AttackId": {
+          "Source": "Blackboard",
+          "Value": "ImpactAttackId"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_26"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_26",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Greater"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Charge.TerrainHit"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_27",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "LeftValue": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_28",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceBlackboardNumber_29",
+          "TaskOnceBlackboardNumber_31",
+          "TaskOnceBlackboardNumber_33"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceBlackboardNumber_29",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Value": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Reflection.Enabled"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_30"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_30",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Greater"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Charge.TerrainHit"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceBlackboardNumber_31",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Value": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Reflection.Enabled"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_32"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_32",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Greater"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Charge.HitMatchesTags"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceBlackboardNumber_33",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Value": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Reflection.Enabled"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSelector_34",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_35",
+          "TaskConditionCompare_37"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_35",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceBlackboardNumber_38",
+          "TaskOnceCrownSkillDamage_39"
+        ]
+      },
+      "Conditions": {
+        "Enter": [
+          "TaskConditionCompare_36"
+        ],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_36",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Greater"
+        },
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Reflection.Enabled"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskConditionCompare_37",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        },
+        "LeftValue": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceBlackboardNumber_38",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Scale": {
+          "Source": "Blackboard",
+          "Value": "Reflection"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Impact.Damage"
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Reflection.Amount"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownSkillDamage_39",
+      "Type": "HighLevelWar.TaskOnceCrownSkillDamage",
+      "Fields": {
+        "SourceId": {
+          "Source": "Blackboard",
+          "Value": "Charge.HitId"
+        },
+        "Amount": {
+          "Source": "Blackboard",
+          "Value": "Reflection.Amount"
+        },
+        "Mode": {
+          "Source": "Value",
+          "Value": "Fixed"
+        },
+        "TargetId": {
+          "Source": "Value",
+          "Value": -1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

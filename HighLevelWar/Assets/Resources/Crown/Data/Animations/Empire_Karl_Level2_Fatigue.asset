@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Empire_Karl_Level2_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_Karl_Level2_Fatigue
+  Script: "\u75B2\u52B3\u53CC\u5E27\uFF1A\u672C\u7EA7\u5361\u5C14\u5C48\u819D\u4FEF\u8EAB\u3001\u4F4E\u5934\u5598\u606F\uFF0C\u53CC\u624B\u653E\u4F4E\u5408\u63E1\u5B8C\u6574\u4E09\u7EF4\u5927\u5251\u7684\u67C4\u90E8\uFF0C\u5251\u5C16\u671D\u4E0A\uFF1B\u5251\u9996\u3001\u5251\u67C4\u3001\u62A4\u624B\u3001\u5251\u6839\u4E0E\u5251\u5203\u540C\u8F74\uFF0C\u4FDD\u7559\u672C\u7EA7\u82CF\u683C\u5170\u5251\u767D\u7F20\u5E03\u6216\u5FB7\u56FD\u5927\u5251\u957F\u67C4\u53CA\u989D\u5916\u5251\u683C\u3002\u5934\u80A9\u4E0E\u80F8\u90E8\u5C0F\u5E45\u547C\u5438\uFF0C\u4FDD\u7559\u5404\u7EA7\u7EA2\u8863\u3001\u8863\u7532\u3001\u4F53\u578B\u53CA\u9ED1\u8272\u63CF\u8FB9\uFF0C\u6240\u5C5E\u56DE\u5408\u5F00\u59CB\u6062\u590D\u666E\u901A\u5F85\u673A\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_IMP_KARL_L2_Fatigue_01
+      Offset: {x: -1.4423664, y: 1.573806}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.3062075
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_KARL_L2_Fatigue_02
+      Offset: {x: -1.4423664, y: 1.573806}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.3062075
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.8
+    Events: []
+    Dependencies: []
+  GroupId: Empire_Karl_Level2_Fatigue
+  VisualId: Empire_Karl_Level2
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  IdleFrameInterval: {x: 0.8, y: 0.8}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

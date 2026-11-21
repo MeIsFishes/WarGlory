@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_ExplosiveMountedArcher_Movement
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_ExplosiveMountedArcher_Movement
+  Script: "\u53CC\u4F4E\u6B65\u54040.6\u79D2\uFF1AA\u8FD1\u524D\u817F\u524D\u4F38/\u8FD1\u540E\u817F\u540E\u8E6C\uFF0C\u8FDC\u4FA7\u76F8\u53CD\uFF1BB\u771F\u5B9E\u4EA4\u6362\u3002\u56DB\u6761\u817F\u6839\u548C\u4F4E\u8E44\u53EF\u8FFD\u8E2A\u3001\u5173\u8282\u81EA\u7136\uFF0C\u9A91\u624B\u8DE8\u978D\uFF0C\u957F\u5F13\u76F4\u5F26/\u7EC6\u7BAD/\u71C3\u70E7\u706B\u661F/\u80CC\u7BAD\u888B\u4E00\u81F4\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Move_A
+      Offset: {x: -0.036682617, y: 0.2200957}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Move_B
+      Offset: {x: -0.036682617, y: -0.36682615}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.6
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_ExplosiveMountedArcher_Movement
+  VisualId: Goblin_GrizzikFusion_ExplosiveMountedArcher
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

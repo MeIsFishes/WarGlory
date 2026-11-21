@@ -1,0 +1,441 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAnimationEvent",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownAnimationDisplacement_2",
+          "ScaleSelect",
+          "TaskOnceCrownAnimationFollowEcho_3"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAnimationDisplacement_2",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationDisplacement",
+      "Fields": {
+        "Duration": {
+          "Source": "Blackboard",
+          "Value": "Push.Duration"
+        },
+        "Delay": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "ArcHeight": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Ease": {
+          "Source": "Value",
+          "Value": "OutCubic"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAnimationFollowEcho_3",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationFollowEcho",
+      "Fields": {
+        "Duration": {
+          "Source": "Blackboard",
+          "Value": "Push.Duration"
+        },
+        "Opacity": {
+          "Source": "Blackboard",
+          "Value": "Echo.Opacity"
+        },
+        "ToScale": {
+          "Source": "Blackboard",
+          "Value": "Echo.Scale"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ScaleSelect",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "ScaleFromValue",
+          "KeepAuthoredScale"
+        ]
+      },
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": []
+      }
+    },
+    {
+      "Name": "ScaleFromValue",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "DistanceClamp",
+          "ScaleDistance",
+          "SubtractMinimum",
+          "ScaleSlope",
+          "AddMinimum"
+        ]
+      },
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": [
+          "HasSnapshot"
+        ]
+      }
+    },
+    {
+      "Name": "HasSnapshot",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Crown.Presentation.HasValue"
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Greater"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": []
+      }
+    },
+    {
+      "Name": "KeepAuthoredScale",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "RightValue": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Equal"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": []
+      }
+    },
+    {
+      "Name": "DistanceClamp",
+      "Type": "BbxCommon.TaskNodeSelector",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "DistanceLow",
+          "DistanceHigh",
+          "DistanceValue"
+        ]
+      },
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": []
+      }
+    },
+    {
+      "Name": "DistanceLow",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Echo.Distance"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Echo.DistanceMin"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": [
+          "BelowMinimum"
+        ]
+      }
+    },
+    {
+      "Name": "BelowMinimum",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Crown.Presentation.Value"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Echo.DistanceMin"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Less"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": []
+      }
+    },
+    {
+      "Name": "DistanceHigh",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Echo.Distance"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Echo.DistanceMax"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": [
+          "AboveMaximum"
+        ]
+      }
+    },
+    {
+      "Name": "AboveMaximum",
+      "Type": "BbxCommon.TaskConditionCompare",
+      "Fields": {
+        "LeftValue": {
+          "Source": "Blackboard",
+          "Value": "Crown.Presentation.Value"
+        },
+        "RightValue": {
+          "Source": "Blackboard",
+          "Value": "Echo.DistanceMax"
+        },
+        "CompareType": {
+          "Source": "Value",
+          "Value": "Greater"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": []
+      }
+    },
+    {
+      "Name": "DistanceValue",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Echo.Distance"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Crown.Presentation.Value"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": []
+      }
+    },
+    {
+      "Name": "ScaleDistance",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Echo.Scale"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Set"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Echo.Distance"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": []
+      }
+    },
+    {
+      "Name": "SubtractMinimum",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Scale": {
+          "Source": "Value",
+          "Value": "-1"
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Echo.Scale"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Echo.DistanceMin"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": []
+      }
+    },
+    {
+      "Name": "ScaleSlope",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Echo.Scale"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Multiply"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Echo.ScalePerCell"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": []
+      }
+    },
+    {
+      "Name": "AddMinimum",
+      "Type": "BbxCommon.TaskOnceBlackboardNumber",
+      "Fields": {
+        "Scale": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Key": {
+          "Source": "Value",
+          "Value": "Echo.Scale"
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Add"
+        },
+        "Value": {
+          "Source": "Blackboard",
+          "Value": "Echo.ScaleMin"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "During": [],
+        "Exit": [],
+        "Enter": []
+      }
+    }
+  ]
+}

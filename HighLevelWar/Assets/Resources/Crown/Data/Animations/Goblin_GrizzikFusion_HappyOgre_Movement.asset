@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_HappyOgre_Movement
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_HappyOgre_Movement
+  Script: "\u732A\uFF0B\u9B54\u5FEB\u4E50\u7684\u98DF\u4EBA\u9B54\uFF1A\u5E73\u548C\u7709\u773C\u3001\u7EFF\u76AE\u5BBD\u80F8\u7C97\u58EE\u77ED\u817F\uFF0C\u8865\u7F00\u68D5\u76AE\u77ED\u8896/\u4E24\u6728\u6263/\u6D45\u6BDB\u9886\u8F6F\u80A9\u76AE\u3001\u84DD\u56F4\u5DFE\u4E0E\u5355\u5B54\u8170\u5E03\u3001\u7EF3\u8170\u5E26\u65B9\u6263\u3001\u76AE\u88D9\u68D5\u88E4\u3001\u8155\u8E1D\u76AE\u5E26\u4E0E\u88F8\u8DB3\u3002\u56FA\u5B9A\u5355\u624B\u6B63\u63E1\u81EA\u7136\u77ED\u9AA8\u67C4\u5B8C\u6574\u5927\u8089\u68D2\uFF0C\u9AA8\u67C4/\u8089\u5757\u5B8C\u5168\u540C\u8F74\u65E0\u5939\u89D2\uFF0C\u62C7\u6307\u98DF\u6307\u9760\u8089\u7AEF\u3001\u5C0F\u6307\u9760\u9AA8\u5C3E\uFF1B\u53E6\u4E00\u624B\u81EA\u7531\u914D\u5408\uFF0C\u4E0D\u53CD\u624B\u6216\u62E7\u8155\u3002\u8FD1\u8FDC\u817F\u4E24\u5E27\u771F\u5B9E\u4EA4\u6362\u524D\u540E\u627F\u91CD\uFF0C\u54040.6\u79D2\uFF1B\u6301\u68D2\u5C48\u8098\u5728\u80F8\u524D\u81EA\u7136\u524D\u659C\uFF0C\u7A7A\u624B\u524D\u540E\u6446\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_HappyOgre_Move_A
+      Offset: {x: -1.3177084, y: 0.5390625}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_HappyOgre_Move_B
+      Offset: {x: -0.64388025, y: 0.74869794}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_HappyOgre_Movement
+  VisualId: Goblin_GrizzikFusion_HappyOgre
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

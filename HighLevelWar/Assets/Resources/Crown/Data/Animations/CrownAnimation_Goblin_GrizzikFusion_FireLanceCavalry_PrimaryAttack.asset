@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_FireLanceCavalry_PrimaryAttack
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_FireLanceCavalry_PrimaryAttack
+  Script: "\u68A8\u82B1\u67AA\u9A91\u5175\u4E24\u79CD\u8FD1\u6218\uFF1A\u524D\u503E\u814B\u4FA7\u6C34\u5E73\u524D\u523A\uFF0C\u77ED\u767D\u7070\u98CE\u5411\u540E\u6CBF\u6746\u8F74\u6536\u5F53\u524D\u5C16\uFF1B\u7B2C\u4E8C\u62AC\u67AA\u659C\u4E0A\u523A\uFF0C\u67AA\u6682\u79BB\u5F00\u56FA\u5B9A\u7A7A\u6D45\u6258\uFF0C\u77ED\u98CE\u5411\u540E\u4E0B\u65B9\u62D6\u5C3E\u3001\u5C16\u7AEF\u671D\u53F3\u4E0A\u3002\u71C3\u70E7\u5F15\u7EBF\u4E0E\u81EA\u7136\u706B\u661F\u5728\u6839\u90E8\u836F\u7B52\uFF0C\u548C\u67AA\u5C16\u4E2D\u6027\u98CE\u5206\u5F00\uFF0C\u65E0\u8FDC\u7A0B\u53D1\u5C04\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_FireLanceCavalry_Attack_01
+      Offset: {x: 0.65747, y: -0.5055559}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1475546
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_FireLanceCavalry_Attack_02
+      Offset: {x: -0.14093144, y: 0.33823532}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9411765
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_FireLanceCavalry_PrimaryAttack
+  VisualId: Goblin_GrizzikFusion_FireLanceCavalry
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

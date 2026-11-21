@@ -15,11 +15,33 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_PolarBear_PrimaryAttack_A
-  Script: "\u767D\u718A\u53CC\u5F85\u673A\uFF0C\u771F\u5B9E\u6362\u811A\u79FB\u52A8\uFF0C\u72EC\u7ACB\u524D\u54AC/\u6A2A\u722A\u53CA\u8F7B\u91CD\u53D7\u51FB\uFF1B\u81EA\u7136\u6BDB\u8272\u4E0E\u84DD\u56F4\u5DFE\u4E00\u81F4\u3002"
+  Script: "\u4E09\u4E2A\u666E\u901A\u653B\u51FB\u5355\u5E27\u5019\u9009\uFF1A01\u77ED\u7C97\u524D\u817F\u8D34\u80F8\u5C48\u8098\u3001\u5728\u80F8\u524D\u6A2A\u5411\u6325\u722A\uFF0C\u6D45\u5F27\u98CE\u75D5\u6CBF\u6C34\u5E73\u6A2A\u626B\u8DEF\u5F84\uFF1B02\u540E\u817F\u652F\u6491\u534A\u7AD9\u8D77\u3001\u53CC\u524D\u722A\u540C\u65F6\u5411\u524D\u4E0B\u65B9\u62CD\u843D\uFF1B03\u4F0F\u4F4E\u524D\u63A2\u5F20\u5927\u5634\u5543\u54AC\u3002\u4E24\u5F20\u722A\u51FB\u5747\u538B\u7709\u76B1\u9F3B\u9732\u9F7F\uFF0C\u4FDD\u6301\u81EA\u7136\u80A9\u8098\u8155\u548C\u76F8\u540C\u767D\u7070\u6BDB\u8272\u3001\u6DF1\u84DD\u56F4\u5DFE\uFF0C\u722A\u51FB\u98CE\u75D5\u4E0D\u906E\u4F4F\u722A\u5C16\u3002\u4E8C\u8FDE\u51FB\u6BCF\u6B21\u547D\u4E2D\u6CBF\u65E2\u6709\u5019\u9009\u673A\u5236\u62BD\u53D6\u59FF\u6001\uFF0C\u76F8\u90BB\u4E0D\u91CD\u590D\uFF1B\u5019\u9009\u4E0D\u662F\u8FDE\u7EED\u5207\u5E27\uFF0C\u4E0D\u589E\u52A0\u653B\u51FB\u6B21\u6570\u3002\u6CBF\u5171\u7528Motion/Echo\u4E0E\u8FD1\u6218\u58F0\u97F3\u7ED3\u675F\u56DE\u5F85\u673A\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_NOR_PBR_Pose_05
-      Offset: {x: 0, y: 0}
+    - SpriteKey: Crown_Northern_PolarBear_PrimaryAttack_01
+      Offset: {x: 0, y: 1.5895804}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Northern_PolarBear_PrimaryAttack_02
+      Offset: {x: 0, y: 3.534981}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Northern_PolarBear_PrimaryAttack_03
+      Offset: {x: 0, y: 0.013449802}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
       Seconds: 1.2
@@ -35,6 +57,14 @@ MonoBehaviour:
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,knifeSlice2;Audio.Volume,float,0.65
       RandomStrings: []
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice2;Audio.Volume,float,0.65
+      RandomStrings: []
+    - Frame: 2
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice2;Audio.Volume,float,0.65
+      RandomStrings: []
     Dependencies: []
   GroupId: Northern_PolarBear_PrimaryAttack
   VisualId: Northern_PolarBear
@@ -44,16 +74,7 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6

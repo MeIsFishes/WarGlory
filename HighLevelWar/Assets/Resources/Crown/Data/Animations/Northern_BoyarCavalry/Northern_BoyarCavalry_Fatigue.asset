@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Northern_BoyarCavalry_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Northern_BoyarCavalry_Fatigue
+  Script: "\u9A91\u624B\u4FDD\u6301\u9A91\u4E58\uFF0C\u4FEF\u8EAB\u6276\u817F\u5E76\u6276\u76F4\u7ACB\u957F\u65A7\uFF0C\u80CC\u5F13\u7BAD\u888B\u4E0E\u9A6C\u5177\u5B8C\u6574\uFF1B\u80F8\u80A9\u5FAE\u52A8\u5598\u606F\uFF0C\u9A6C\u56DB\u8E44\u652F\u6491\u7A33\u5B9A\uFF0C\u53CC\u5E27\u54040.8\u79D2\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_NOR_BOY_Fatigue_01
+      Offset: {x: -0.018341308, y: 0.036682725}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_BOY_Fatigue_02
+      Offset: {x: -0.036682613, y: 0.036682725}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.8
+    Events: []
+    Dependencies: []
+  GroupId: Northern_BoyarCavalry_Fatigue
+  VisualId: Northern_BoyarCavalry
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  IdleFrameInterval: {x: 0.8, y: 0.8}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

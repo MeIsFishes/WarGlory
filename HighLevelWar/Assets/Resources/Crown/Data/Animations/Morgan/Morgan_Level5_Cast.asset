@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Morgan_Level5_Cast
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Morgan_Level5_Cast
+  Script: "\u4E3E\u8D77\u6A61\u6728\u6756\u5E76\u6258\u4E66\u65BD\u6CD5\uFF0C\u843D\u70B9\u6548\u679C\u7531\u5404\u81EA\u6CD5\u672F\u7ED3\u7B97\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_Morgan_L5_Cast
+      Offset: {x: -0.95835614, y: 2.8781798}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.7813087
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.6
+    Events: []
+    Dependencies: []
+  GroupId: Morgan_Level5_Cast
+  VisualId: Morgan_Level5
+  ConditionTask: CrownAnimationAlways
+  Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 0.4, y: 0.4}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

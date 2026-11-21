@@ -1,9 +1,64 @@
 using System;
+using UnityEngine;
 namespace HighLevelWar
 {
     /// <summary>Pure footprint-relative geometry shared by skill queries, previews and AI.</summary>
     public static class CrownSkillAreaRules
     {
+        /// <summary>Odd dimensions have a centre cell; otherwise persist the lower-left cell (map Y grows down).</summary>
+        public static CrownCell RecordedCell(CrownUnitFootprint area)
+            =>(area.Width%2==1 && area.Height%2==1)
+                ?new CrownCell(area.Anchor.X+area.Width/2,area.Anchor.Y-area.Height/2):area.Anchor;
+
+        public static CrownUnitFootprint FromRecordedCell(CrownCell cell,int width,int height)
+        {
+            if(width<1 || height<1)throw new ArgumentOutOfRangeException();
+            return new CrownUnitFootprint(width%2==1 && height%2==1
+                ?new CrownCell(cell.X-width/2,cell.Y+height/2):cell,width,height);
+        }
+
+        public static CrownCell SnapCell(Vector2 pointer,int width,int height)
+        {
+            if(width<1 || height<1)throw new ArgumentOutOfRangeException();
+            var anchor=new CrownCell(Mathf.FloorToInt(pointer.x-(width-1)*.5f+.5f),
+                Mathf.FloorToInt(pointer.y+(height-1)*.5f+.5f));
+            return RecordedCell(new CrownUnitFootprint(anchor,width,height));
+        }
+
+        /// <summary>Manhattan distance to the geometric centre, with an edge-adjacent fallback for multi-cell areas.
+        /// The fallback does not bypass a configured minimum range above one; corner-only contact has gap two.</summary>
+        public static bool InCastRange(CrownUnitFootprint origin,CrownUnitFootprint area,int minimum,int maximum)
+        {
+            var center=area.Center;
+            float distance=Math.Max(0,Math.Max(origin.Anchor.X-center.x,center.x-origin.Right))+
+                Math.Max(0,Math.Max(origin.Top-center.y,center.y-origin.Bottom));
+            return distance>=minimum && distance<=maximum ||
+                area.IsMultiCell && minimum<=1 && origin.DistanceTo(area)==1;
+        }
+
+        internal static bool IsNeighbor(CrownUnitFootprint origin, CrownUnitFootprint other, bool diagonals)
+        {
+            if (!diagonals) return origin.DistanceTo(other) == 1;
+            int horizontal = Math.Max(0, Math.Max(origin.Anchor.X - other.Right, other.Anchor.X - origin.Right));
+            int vertical = Math.Max(0, Math.Max(origin.Top - other.Bottom, other.Top - origin.Bottom));
+            return Math.Max(horizontal, vertical) == 1;
+        }
+
+        internal static void QueryNeighbors(TaskContextCrownSkill context, CrownMapDefinition map, CrownCell center, bool diagonals)
+        {
+            var target = CrownBoardRules.UnitAt(context.State, center);
+            var origin = target != null && CrownBoardRules.UnitVisible(context.State, context.Unit.Owner, target)
+                ? CrownBoardRules.Footprint(target)
+                : new CrownUnitFootprint(center, 1, 1);
+            for (int y = Math.Max(0, origin.Top - 1); y <= Math.Min(map.Height - 1, origin.Bottom + 1); y++)
+            for (int x = Math.Max(0, origin.Anchor.X - 1); x <= Math.Min(map.Width - 1, origin.Right + 1); x++)
+            {
+                var cell = new CrownCell(x, y);
+                if (IsNeighbor(origin, new CrownUnitFootprint(cell, 1, 1), diagonals))
+                    context.HintCells.Add(cell);
+            }
+        }
+
         public static CrownUnitFootprint Side(CrownUnitFootprint origin,int side,int width,int depth)
         {
             if(width<1 || depth<1 || side<0 || side>3)throw new ArgumentOutOfRangeException();
@@ -24,7 +79,7 @@ namespace HighLevelWar
             for(int side=0;side<4;side++)
             {
                 var area=Side(origin,side,width,depth);bool active=!selected && area.Contains(context.Cell);
-                if(active)selected=true;
+                if(active){selected=true;context.AimArea=area;}
                 // Top-to-bottom/left-to-right is stable and does not consume the battle random stream.
                 for(int y=Math.Max(0,area.Top);y<=Math.Min(map.Height-1,area.Bottom);y++)
                 for(int x=Math.Max(0,area.Anchor.X);x<=Math.Min(map.Width-1,area.Right);x++)

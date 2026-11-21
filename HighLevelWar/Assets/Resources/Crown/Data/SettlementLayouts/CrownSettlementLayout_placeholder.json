@@ -1,560 +1,707 @@
 {
-  "LayoutId": "placeholder",
-  "Placeholder": true,
-  "RoadWidth": 0.24,
-  "RoadNodes": [],
-  "RoadLinks": [],
-  "RoadPaths": [],
-  "Version": 2,
-  "Models": [
-    {
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Placeholder_Empire",
-      "ConstructionAnimationId": "",
-      "SolidAccents": false,
-      "TintRegions": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 0.824,
-        "y": 0.65113163
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 0.416302025
-      },
-      "TintPalette": 2
+    "Version": 2,
+    "LayoutId": "placeholder",
+    "Placeholder": true,
+    "SharedGrassEdges": false,
+    "UseSharedTransitions": false,
+    "RoadWidth": 0.23999999463558198,
+    "DrawSize": {
+        "x": 0.0,
+        "y": 0.0
     },
-    {
-      "Faction": 1,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Placeholder_Republic",
-      "ConstructionAnimationId": "",
-      "SolidAccents": false,
-      "TintRegions": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 0.8000001,
-        "y": 0.726724148
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 0.383041322
-      },
-      "TintPalette": 2
+    "DrawOffset": {
+        "x": 0.0,
+        "y": 0.0
     },
-    {
-      "Faction": 2,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Placeholder_Goblin",
-      "ConstructionAnimationId": "",
-      "SolidAccents": false,
-      "TintRegions": [
+    "Models": [
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 0.8000001,
-        "y": 0.840683758
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 0.332899123
-      },
-      "TintPalette": 2
-    },
-    {
-      "Faction": 3,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Placeholder_Empire",
-      "ConstructionAnimationId": "",
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "*",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Placeholder_Empire",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 0.8240000009536743,
+                "y": 0.6511316299438477
+            },
+            "DrawOffset": {
+                "x": 0.5,
+                "y": 0.41630202531814577
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 0.824,
-        "y": 0.65113163
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 0.416302025
-      },
-      "TintPalette": 2
-    }
-  ],
-  "SharedGrassEdges": false,
-  "UnoccupiedModels": [
-    {
-      "TemplateId": "village-square-2",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 1,
+            "TemplateId": "*",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Placeholder_Republic",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 0.8000000715255737,
+                "y": 0.7267241477966309
+            },
+            "DrawOffset": {
+                "x": 0.5,
+                "y": 0.3830413222312927
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 2.16,
-        "y": 2.16
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 0.5
-      }
-    },
-    {
-      "TemplateId": "village-l-3",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_TownSmall",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 2,
+            "TemplateId": "*",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Placeholder_Goblin",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 0.8000000715255737,
+                "y": 0.8406837582588196
+            },
+            "DrawOffset": {
+                "x": 0.5,
+                "y": 0.3328991234302521
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
+            "Faction": 3,
+            "TemplateId": "*",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Placeholder_Empire",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 0.8240000009536743,
+                "y": 0.6511316299438477
+            },
+            "DrawOffset": {
+                "x": 0.5,
+                "y": 0.41630202531814577
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
         }
-      ],
-      "DrawSize": {
-        "x": 1.8,
-        "y": 1.8
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 0.35
-      }
-    },
-    {
-      "TemplateId": "village-corner-nw",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_RuralSmall",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+    ],
+    "UnoccupiedModels": [
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 1.8,
-        "y": 1.8
-      },
-      "DrawOffset": {
-        "x": 0.48,
-        "y": 0.34
-      }
-    },
-    {
-      "TemplateId": "village-corner-se",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_RuralSmall",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "village-l-3",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_TownSmall",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 1.7999999523162842,
+                "y": 1.7999999523162842
+            },
+            "DrawOffset": {
+                "x": 0.5,
+                "y": 0.3499999940395355
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 1.8,
-        "y": 1.8
-      },
-      "DrawOffset": {
-        "x": -0.52,
-        "y": -0.57
-      }
-    },
-    {
-      "TemplateId": "village-corner-ne",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_TownSmall",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "village-corner-nw",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_RuralSmall",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 1.7999999523162842,
+                "y": 1.7999999523162842
+            },
+            "DrawOffset": {
+                "x": 0.47999998927116396,
+                "y": 0.3400000035762787
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 1.8,
-        "y": 1.8
-      },
-      "DrawOffset": {
-        "x": -0.55,
-        "y": -0.03
-      }
-    },
-    {
-      "TemplateId": "village-cross-5",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Farm",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "village-corner-se",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_RuralSmall",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 1.7999999523162842,
+                "y": 1.7999999523162842
+            },
+            "DrawOffset": {
+                "x": -0.5199999809265137,
+                "y": -0.5699999928474426
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 3.2,
-        "y": 3.2
-      },
-      "DrawOffset": {
-        "x": 0,
-        "y": -0.15
-      }
-    },
-    {
-      "TemplateId": "village-rectangle-north-6",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Village",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "village-corner-ne",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_TownSmall",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 1.7999999523162842,
+                "y": 1.7999999523162842
+            },
+            "DrawOffset": {
+                "x": -0.550000011920929,
+                "y": -0.029999999329447748
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 3.33,
-        "y": 3.33
-      },
-      "DrawOffset": {
-        "x": 0.01,
-        "y": -0.8
-      }
-    },
-    {
-      "TemplateId": "village-rectangle-south-6",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Village",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "village-cross-5",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_Farm",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 3.200000047683716,
+                "y": 3.200000047683716
+            },
+            "DrawOffset": {
+                "x": 0.0,
+                "y": -0.15000000596046449
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 3.33,
-        "y": 3.33
-      },
-      "DrawOffset": {
-        "x": 0.01,
-        "y": 0.2
-      }
-    },
-    {
-      "TemplateId": "village-cross-farm-5",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Farm",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "village-rectangle-north-6",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_Village",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 3.3299999237060549,
+                "y": 3.3299999237060549
+            },
+            "DrawOffset": {
+                "x": 0.009999999776482582,
+                "y": -0.800000011920929
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 3.22,
-        "y": 3.22
-      },
-      "DrawOffset": {
-        "x": -0.01,
-        "y": -0.15
-      }
-    },
-    {
-      "TemplateId": "village-cross-market-5",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "village-rectangle-south-6",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_Village",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 3.3299999237060549,
+                "y": 3.3299999237060549
+            },
+            "DrawOffset": {
+                "x": 0.009999999776482582,
+                "y": 0.20000000298023225
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 3.3,
-        "y": 3.3
-      },
-      "DrawOffset": {
-        "x": 0,
-        "y": -0.15
-      }
-    },
-    {
-      "TemplateId": "village-square-farm-2",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_RuralSmall",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "village-cross-farm-5",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_Farm",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 3.2200000286102297,
+                "y": 3.2200000286102297
+            },
+            "DrawOffset": {
+                "x": -0.009999999776482582,
+                "y": -0.15000000596046449
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 2.2,
-        "y": 2.2
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 0.42
-      }
-    },
-    {
-      "TemplateId": "village-spawn-4",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "village-cross-market-5",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 3.299999952316284,
+                "y": 3.299999952316284
+            },
+            "DrawOffset": {
+                "x": 0.0,
+                "y": -0.15000000596046449
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 2.16,
-        "y": 2.16
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 0.5
-      }
-    },
-    {
-      "TemplateId": "anse-village-l-3",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_RuralSmall",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "anse-village-l-3",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_RuralSmall",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 2.0999999046325685,
+                "y": 2.0999999046325685
+            },
+            "DrawOffset": {
+                "x": 0.5,
+                "y": 0.20000000298023225
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 2.1,
-        "y": 2.1
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 0.2
-      }
-    },
-    {
-      "TemplateId": "anse-military-4",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "anse-military-4",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 2.5999999046325685,
+                "y": 2.5999999046325685
+            },
+            "DrawOffset": {
+                "x": 0.5,
+                "y": 0.20000000298023225
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 2.6,
-        "y": 2.6
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 0.2
-      }
-    },
-    {
-      "TemplateId": "anse-military-ew-4",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "anse-military-ew-4",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 2.5999999046325685,
+                "y": 2.5999999046325685
+            },
+            "DrawOffset": {
+                "x": 0.5,
+                "y": 0.20000000298023225
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 2.6,
-        "y": 2.6
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 0.2
-      }
-    },
-    {
-      "TemplateId": "anse-mercenary-9",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Camp",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "anse-mercenary-9",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_Camp",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 3.200000047683716,
+                "y": 3.200000047683716
+            },
+            "DrawOffset": {
+                "x": 1.0,
+                "y": 1.0
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 3.2,
-        "y": 3.2
-      },
-      "DrawOffset": {
-        "x": 1.0,
-        "y": 1.0
-      }
-    },
-    {
-      "TemplateId": "anse-mercenary-cross-20",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Camp",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+            "Faction": 0,
+            "TemplateId": "anse-mercenary-cross-20",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_Camp",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 6.599999904632568,
+                "y": 6.599999904632568
+            },
+            "DrawOffset": {
+                "x": 0.5,
+                "y": 2.5
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
+            "Faction": 0,
+            "TemplateId": "*",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 2.5999999046325685,
+                "y": 2.5999999046325685
+            },
+            "DrawOffset": {
+                "x": 0.5,
+                "y": 0.20000000298023225
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
         }
-      ],
-      "DrawSize": {
-        "x": 6.6,
-        "y": 6.6
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 2.5
-      }
-    },
-    {
-      "TemplateId": "*",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "DrawSize": {
-        "x": 2.6,
-        "y": 2.6
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 0.2
-      }
-    }
-  ]
+    ],
+    "RoadNodes": [],
+    "RoadLinks": [],
+    "RoadPaths": []
 }

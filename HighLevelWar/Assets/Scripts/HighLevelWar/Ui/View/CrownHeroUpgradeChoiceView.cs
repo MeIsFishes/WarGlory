@@ -11,10 +11,12 @@ namespace HighLevelWar
         public Button Select;
         public RawImage Icon;
         public RawImage Lock;
+        public Image LockMask;
         public Material Grayscale;
         public TextMeshProUGUI Name;
         public UiEventListener Hover, SelectHover;
-        public const float Width=100, Height=124, Spacing=10, Stride=Width+Spacing;
+        public const int Columns=8, MaxRows=2;
+        public const float Width=100, Height=84, IconSize=60, Spacing=10, RowSpacing=4, Stride=Width+Spacing;
         public override Type GetControllerType()=>typeof(CrownHeroUpgradeChoiceController);
     }
 }

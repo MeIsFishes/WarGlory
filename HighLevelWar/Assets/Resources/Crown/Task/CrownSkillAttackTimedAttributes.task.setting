@@ -1,0 +1,57 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {"Tasks": ["Sequence"]},
+      "Conditions": {"Enter": [], "During": [], "Exit": []}
+    },
+    {
+      "Name": "Sequence",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "SkillAttack",
+          "SkillTimedAttributes"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "SkillAttack",
+      "Type": "HighLevelWar.TaskOnceCrownSkillAttack",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "SkillTimedAttributes",
+      "Type": "HighLevelWar.TaskOnceCrownSkillTimedAttributes",
+      "Fields": {
+        "DurationOwnTurns": {
+          "Value": "DurationOwnTurns",
+          "Source": "Blackboard"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

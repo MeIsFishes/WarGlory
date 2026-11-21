@@ -10,6 +10,8 @@ namespace BbxCommon
 
         [TaskComment("Inclusive upper bound. Bounds are swapped when this value is less than MinInclusive.")]
         public int MaxInclusive;
+        public bool ExcludeEnabled;
+        public int ExcludedValue;
 
         [TaskComment("Target long Blackboard key. The node fails when the key is empty.")]
         public string WriteToBlackboardKey;
@@ -21,10 +23,14 @@ namespace BbxCommon
             MinInclusive,
             MaxInclusive,
             WriteToBlackboardKey,
+            ExcludeEnabled,
+            ExcludedValue,
         }
 
         protected override void RegisterFields()
         {
+            RegisterField(EField.ExcludeEnabled,ExcludeEnabled,(f,c)=>ExcludeEnabled=ReadBool(f,c));
+            RegisterField(EField.ExcludedValue,ExcludedValue,(f,c)=>ExcludedValue=ReadInt(f,c));
             RegisterField(EField.MinInclusive, MinInclusive,
                 (field, context) => MinInclusive = ReadInt(field, context));
             RegisterField(EField.MaxInclusive, MaxInclusive,
@@ -41,8 +47,12 @@ namespace BbxCommon
             var minimum = Math.Min(MinInclusive, MaxInclusive);
             var maximum = Math.Max(MinInclusive, MaxInclusive);
             var range = (long)maximum - minimum + 1L;
+            bool exclude=ExcludeEnabled && range>1 && ExcludedValue>=minimum && ExcludedValue<=maximum;
+            if(exclude)range--;
             var offset = Math.Min((long)(UnityEngine.Random.value * range), range - 1L);
-            TaskContext.SetBlackBoardLongValue(ResolveBlackboardKey(ref m_OutputBinding, WriteToBlackboardKey), minimum + offset);
+            long value=minimum+offset;
+            if(exclude && value>=ExcludedValue)value++;
+            TaskContext.SetBlackBoardLongValue(ResolveBlackboardKey(ref m_OutputBinding, WriteToBlackboardKey), value);
             return EOnceState.Succeeded;
         }
 
@@ -51,6 +61,7 @@ namespace BbxCommon
             m_OutputBinding = default;
             MinInclusive = 0;
             MaxInclusive = 0;
+            ExcludeEnabled=false;ExcludedValue=0;
             WriteToBlackboardKey = string.Empty;
         }
     }

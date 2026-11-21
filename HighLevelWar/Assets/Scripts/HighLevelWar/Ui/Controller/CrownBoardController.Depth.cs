@@ -7,6 +7,20 @@ namespace HighLevelWar
     public sealed partial class CrownBoardController
     {
         private CrownMapRuntimeInfo drawingMap;
+        private int terrainTileCount,forestBake=-1;
+        private void RefreshForestDrawings(CrownMapDefinition map)
+        {
+            var forests=component.Terrain.Forests;
+            if(forestBake==forests.BakeCount)return;
+            int count=terrainTileCount;
+            foreach(var placement in forests.Placements)
+            {
+                if(count>=m_View.Tiles.ItemWrapper.Count)m_View.Tiles.AddItem<CrownTileController>();
+                m_View.Tiles.GetItem<CrownTileController>(count++).BindForest(placement,map,forests.DrawingMaterial(placement));
+            }
+            while(m_View.Tiles.ItemWrapper.Count>count)m_View.Tiles.RemoveItem(m_View.Tiles.ItemWrapper.Count-1);
+            forestBake=forests.BakeCount;
+        }
         private struct UnitCellLocation {public int Index,Width,Height;}
         private readonly Dictionary<int,UnitCellLocation> unitCells=new();
         private readonly HashSet<int> localOccluders=new();
@@ -33,21 +47,23 @@ namespace HighLevelWar
         private void ArrangeStaticDepth()
         {
             if(drawingMap==null)return;
-            int stride=drawingMap.Width+1;
             foreach(var village in villageDrawings)
-                village.Controller.SetDrawOrder(CrownSpriteOrder.BuildingBase+village.SortCell.Y*stride);
+                village.Controller.SetDrawOrder(CrownSpriteOrder.Cell(village.SortCell.X,village.SortCell.Y,drawingMap.Width));
             foreach(var part in settlementDrawings)
             {
                 if(part.Controller.DrawRoot.parent==m_View.UnitLayer)
-                    part.Controller.SetDrawOrder(CrownSpriteOrder.BuildingBase+Mathf.Clamp(Mathf.CeilToInt(part.GroundCell.y),0,drawingMap.Height-1)*stride);
+                    part.Controller.SetDrawOrder(StaticCellOrder(part.GroundCell));
                 else part.Controller.SetDrawOrder(CrownSpriteOrder.Effects-1);
-                part.Site.SetDrawOrder(CrownSpriteOrder.BuildingBase+Mathf.Clamp(Mathf.CeilToInt(part.SiteGroundCell.y),0,drawingMap.Height-1)*stride);
+                part.Site.SetDrawOrder(StaticCellOrder(part.SiteGroundCell));
             }
             staticDepthDirty=false;
 #if UNITY_EDITOR
             DepthRebuilds++;
 #endif
         }
+        private int StaticCellOrder(Vector2 cell)=>CrownSpriteOrder.Cell(
+            Mathf.Clamp(Mathf.FloorToInt(cell.x),0,drawingMap.Width-1),
+            Mathf.Clamp(Mathf.CeilToInt(cell.y),0,drawingMap.Height-1),drawingMap.Width);
         private void OnUnitDepthChanged(CrownUnitController drawing)
         {
             int id=drawing.DrawnUnitId;if(id<0)return;EnsureDrawingMap();if(drawingMap==null)return;

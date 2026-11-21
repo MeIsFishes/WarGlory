@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_OgreSpearman_HitReaction_Light
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_OgreSpearman_HitReaction_Light
+  Script: "\u77DB\uFF0B\u9B54\u98DF\u4EBA\u9B54\u77DB\u624B\uFF1A\u7EFF\u76AE\u79C3\u5934\u4E24\u4E0B\u7360\u7259\u3001\u5BBD\u80F8\u8179\u7C97\u58EE\u77ED\u817F\u88F8\u8DB3\uFF0C\u8865\u7F00\u68D5\u76AE\u77ED\u8896/\u8F6F\u80A9\u76AE\u548C\u6D45\u6BDB\u9886\u3001\u56DB\u5757\u7C97\u94C1\u80F8\u72472\xD72/\u56DB\u5916\u89D2\u94C6\u9489/\u4E24\u4E2D\u592EX\u5E26\u3001\u7EF3\u8170\u5E26\u65B9\u6263\u3001\u76AE\u88D9\u68D5\u88E4\u3001\u8155\u90E8\u5404\u4E00\u94C1\u5E26/\u6D45\u8E1D\u5E26\uFF0C\u84DD\u56F4\u5DFE\u4E0E\u5355\u5B54\u8170\u5E03\u3002\u7C97\u76F4\u94C1\u957F\u77DB\uFF0C\u5BBD\u53F6\u5F62\u94A2\u5934/\u4E2D\u810A/\u77ED\u5957\u7B52\u3001\u4E2D\u592E\u68D5\u76AE\u63E1\u533A\u4E0E\u94C1\u5C3E\u940F\uFF0C\u524D\u540E\u6746/\u63E1\u70B9/\u5957\u7B52/\u5C16\u7AEF\u6CBF\u4E00\u76F4\u8F74\u3002\u8F7B\u5C0F\u5E45/\u91CD\u660E\u663E\u540E\u4EF0\u5C48\u819D\uFF0C\u53CC\u624B\u63E1\u77DB\u968F\u8EAB\u4F53\u81EA\u7136\u659C\u6301\uFF0C\u91CD\u53D7\u51FB\u964D\u4F4E\u67AA\u6746\u89D2\u5EA6\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\uFF0C\u65E0\u98CE\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreSpearman_Hit_Light
+      Offset: {x: 2.8458285, y: -7.3382187}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.75648254
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Hit_Light;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_OgreSpearman_HitReaction
+  VisualId: Goblin_GrizzikFusion_OgreSpearman
+  ConditionTask: CrownAnimationLightHit
+  Kind: 1
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationHitPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1.1;Echo.ToScale,float,1;Echo.FromAlpha,float,0;Echo.ToAlpha,float,1;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

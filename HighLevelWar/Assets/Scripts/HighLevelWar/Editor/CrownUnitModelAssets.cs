@@ -114,10 +114,10 @@ namespace HighLevelWar.Editor
                         state.Events.Add(new CrownBattleEvent{Kind="移动",Actor=owner.Id,Target=owner.Id,Cell=new CrownCell(6,2)});
                         state.Events.Add(new CrownBattleEvent{Kind="移动",Actor=owner.Id,Target=owner.Id,Cell=new CrownCell(7,2)});
                         state.Phase=CrownPhase.Presenting;fixture.PresentationIndex=0;CrownPresentation.RevealParticipants(fixture);
-                        CrownPresentation.Tick(fixture,.63f,1,false);
+                        CrownPresentation.Tick(fixture,.63f,false);
                         var visual=fixture.VisualUnits.Single(u=>u.Id==owner.Id);var journalClip=CrownAnimationRules.Movement(visual);
                         Check(fixture.PresentationIndex==1&&Mathf.Abs(fixture.CompletedMoveSeconds-.4f)<.00001f&&CrownAnimationRules.MovementFrameAt(journalClip,fixture.CompletedMoveSeconds+fixture.PresentationTime)==2,"L"+level+" journal cells accumulate seconds through .6s");
-                        held=fixture.PresentationTime;fixture.UiBlockers=1;CrownPresentation.Tick(fixture,.5f,1,false);fixture.UiBlockers=0;
+                        held=fixture.PresentationTime;fixture.UiBlockers=1;CrownPresentation.Tick(fixture,.5f,false);fixture.UiBlockers=0;
                         Check(fixture.PresentationTime==held,"L"+level+" journal pause freezes presentation seconds");
                         CrownPresentation.ClearSnapshot(fixture);Check(fixture.CompletedMoveSeconds==0,"L"+level+" snapshot recycle clears accumulated seconds");
                     }finally{fixture.CollectToPool();}

@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_BoarArcher_HitReaction_Heavy
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_BoarArcher_HitReaction_Heavy
+  Script: "\u519B\u9600\u9A91\u5C04\u624B\u7F8E\u672F\u9884\u5907\uFF1A\u81EA\u7136\u8DE8\u9A91\u8F7B\u978D\uFF0C\u666E\u901A\u6728\u5F13\u6309\u7528\u6237\u8981\u6C42\u8F83\u9996\u7248\u52A0\u957F\u7EA615%\uFF0C\u666E\u901A\u7EC6\u7BAD\uFF1B\u6A44\u6984\u7EFF\u54E5\u5E03\u6797\u3001\u4E24\u80F8\u7532/\u4E24\u6728\u6263\u53CA\u6BCF\u80A9\u4E24\u7247\u3001\u84DD\u56F4\u5DFE\u8170\u5E03\u3001\u68D5\u88E4\u62A4\u80EB\u88F8\u8DB3\uFF1B\u6696\u68D5\u91CE\u732A\u56DB\u817F\u5206\u74E3\u8E44\u3001\u6DF1\u9B03\u5C3E/\u4E24\u5927\u7360\u7259\u3002\u978D\u540E\u53CC\u5E26\u7BAD\u888B\u4E09\u5907\u7528\u7BAD\uFF0C\u8FDE\u7EED\u7F30\u7EF3\u677E\u642D\u978D\u524D\uFF0C\u53CC\u624B\u5404\u6301\u5F13\u7BAD\u6216\u62C9\u5F13\u3002\u6392\u9664\u5F13\u7BAD/\u7259/\u9B03\u5C3E/\u98CE\u75D5\u767B\u8BB0\u4E3B\u4F53\uFF0C\u4FDD\u7559\u4FEF\u8EAB/\u540E\u4EF0/\u62AC\u5934\u81EA\u7136\u9AD8\u5EA6\u53D8\u5316\uFF1B\u7F8E\u672F\u9884\u5907\u672A\u7ED1\u5B9A\u878D\u5408\u73A9\u6CD5\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_BoarArcher_Hit_Heavy
+      Offset: {x: 0.46419272, y: 0.3294271}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Hit_Heavy;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_BoarArcher_HitReaction
+  VisualId: Goblin_GrizzikFusion_BoarArcher
+  ConditionTask: CrownAnimationHeavyHit
+  Kind: 1
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationHitPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1.2;Echo.ToScale,float,1;Echo.FromAlpha,float,0;Echo.ToAlpha,float,1;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

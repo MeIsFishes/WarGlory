@@ -22,9 +22,11 @@
     "empire-bodkin-arrow-3",
     "empire-longbow",
     "empire-supplies",
+    "empire-charge",
     "empire-forced-march"
   ],
   "ScoreOverrides": {
+    "empire-charge": "AiBaronTechnologyScore",
     "empire-serfdom": "AiBaronTechnologyScore",
     "empire-quenching": "AiBaronTechnologyScore",
     "empire-chainmail": "AiBaronTechnologyScore",
@@ -70,6 +72,7 @@
     "empire-bodkin-arrow-3": 110.0,
     "empire-longbow": 120.0,
     "empire-supplies": 115.0,
+    "empire-charge": 130.0,
     "empire-forced-march": 105.0
   }
 }

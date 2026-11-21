@@ -33,6 +33,11 @@ namespace HighLevelWar
                     var option=DataApi.GetData<CrownHeroUpgradeCsvData>(id) ?? throw new ArgumentException("Missing hero upgrade: "+id);
                     foreach(var other in selected)
                         if(UpgradesConflict(option,other))throw new ArgumentException("Conflicting hero upgrades: "+id+" / "+other.Id);
+                    if(!string.IsNullOrEmpty(option.GroupId))
+                    {
+                        int count=0;foreach(var other in selected)if(other.GroupId==option.GroupId)count++;
+                        if(count>=option.GroupCapacity)throw new ArgumentException("Hero upgrade group is full: "+option.GroupId);
+                    }
                     selected.Add(option);
                 }
             }
@@ -54,10 +59,19 @@ namespace HighLevelWar
             if (unit.HeroUpgrades.Contains(optionId)) return LocApi.GetLocText("CROWN_HERO_UPGRADE_LEARNED");
             var blockedBy=UpgradeBlockedBy(unit,optionId);
             if(blockedBy!=null)return LocApi.GetLocText("CROWN_HERO_UPGRADE_LOCKED_BY",blockedBy.DisplayName);
+            if(GroupFull(unit,option))return LocApi.GetLocText("CROWN_HERO_UPGRADE_GROUP_FULL",option.GroupCapacity);
             foreach (string prerequisite in option.PrerequisiteIds)
                 if (!unit.HeroUpgrades.Contains(prerequisite))
                     return LocApi.GetLocText("CROWN_HERO_UPGRADE_NEEDS", DataApi.GetData<CrownHeroUpgradeCsvData>(prerequisite).DisplayName);
             return unit.HeroUpgradePoints < option.PointCost ? LocApi.GetLocText("CROWN_HERO_UPGRADE_NO_POINTS") : null;
+        }
+
+        public static bool GroupFull(CrownUnitState unit,CrownHeroUpgradeCsvData option)
+        {
+            if(unit==null || option==null || string.IsNullOrEmpty(option.GroupId))return false;
+            int count=0;foreach(var id in unit.HeroUpgrades)
+                if(DataApi.GetData<CrownHeroUpgradeCsvData>(id)?.GroupId==option.GroupId)count++;
+            return count>=option.GroupCapacity;
         }
 
         internal static string BuyUpgrade(CrownBattleState state, CrownUnitState unit, string optionId)
@@ -136,7 +150,6 @@ namespace HighLevelWar
                 foreach (string id in choices)
                     foreach (string prerequisite in DataApi.GetData<CrownHeroUpgradeCsvData>(id).PrerequisiteIds)
                         if (!selected.Contains(prerequisite)) throw new ArgumentException("Initial hero upgrade prerequisite is missing.");
-                unit.AttributeSources.Add(LevelSource(unit.UnitId, startup.HeroLevel));
                 unit.AttributeSources.AddRange(sources);
                 unit.HeroLevel = startup.HeroLevel;
                 unit.HeroExperience = startup.HeroExperience;

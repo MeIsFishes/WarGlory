@@ -7,6 +7,9 @@ namespace HighLevelWar
     public sealed class CrownFactionInfluence
     {
         internal int[] Factions=Array.Empty<int>(),Prosperity=Array.Empty<int>();
+        internal int[] BuildingOwners=Array.Empty<int>();
+        public int[] PlayerCells {get;internal set;}=Array.Empty<int>();
+        internal float[] PlayerWeights=Array.Empty<float>();
         internal readonly HashSet<int> DirtyCells=new();
         internal string TransitionBuildingId;
         public int[] Cells {get;internal set;}=Array.Empty<int>();
@@ -15,6 +18,12 @@ namespace HighLevelWar
         {
             if(Factions.Length!=source.Factions.Length){Factions=new int[source.Factions.Length];Prosperity=new int[Factions.Length];}
             if(Cells.Length!=source.Cells.Length)Cells=new int[source.Cells.Length];
+            if(BuildingOwners.Length!=source.BuildingOwners.Length)BuildingOwners=new int[source.BuildingOwners.Length];
+            if(PlayerCells.Length!=source.PlayerCells.Length)PlayerCells=new int[source.PlayerCells.Length];
+            Array.Copy(source.BuildingOwners,BuildingOwners,BuildingOwners.Length);
+            Array.Copy(source.PlayerCells,PlayerCells,PlayerCells.Length);
+            if(PlayerWeights.Length!=source.PlayerWeights.Length)PlayerWeights=new float[source.PlayerWeights.Length];
+            Array.Copy(source.PlayerWeights,PlayerWeights,PlayerWeights.Length);
             Array.Copy(source.Factions,Factions,Factions.Length);Array.Copy(source.Prosperity,Prosperity,Prosperity.Length);
             Array.Copy(source.Cells,Cells,Cells.Length);Revision=source.Revision;
             DirtyCells.Clear();DirtyCells.UnionWith(source.DirtyCells);
@@ -44,12 +53,14 @@ namespace HighLevelWar
     }
     public static partial class CrownTerritoryRules
     {
-        // Competitors are player slots for territory, or faction enum values for visual influence.
+        // Competitors are player slots. The optional continuous scores only drive presentation.
         public const int MaximumInfluenceDistance=7;
-        public static void Fill(CrownMapDefinition map,IReadOnlyList<int> owners,IReadOnlyList<int> prosperity,int competitors,int[] result,IEnumerable<int> dirty=null)
+        public static void Fill(CrownMapDefinition map,IReadOnlyList<int> owners,IReadOnlyList<int> prosperity,int competitors,int[] result,IEnumerable<int> dirty=null,float[] presentationWeights=null)
         {
             if(owners.Count!=map.Buildings.Count || prosperity.Count!=owners.Count || result.Length!=map.Width*map.Height || competitors<0)
                 throw new ArgumentException("Territory input dimensions differ");
+            if(presentationWeights!=null && (competitors>CrownSetupRules.MaximumPlayers || presentationWeights.Length!=result.Length*(CrownSetupRules.MaximumPlayers+1)))
+                throw new ArgumentException("Presentation influence dimensions differ");
             var totals=SimplePool<List<int>>.Alloc();var nearest=SimplePool<List<int>>.Alloc();
             try
             {
@@ -73,6 +84,18 @@ namespace HighLevelWar
                     for(int p=0;p<=competitors;p++)if(totals[p]>best || totals[p]>0 && totals[p]==best && nearest[p]<closest)
                     {winner=p;best=totals[p];closest=nearest[p];}
                     result[index]=winner==competitors?-1:winner;
+                    if(presentationWeights!=null)
+                    {
+                        int offset=index*(CrownSetupRules.MaximumPlayers+1);
+                        for(int p=0;p<=CrownSetupRules.MaximumPlayers;p++)presentationWeights[offset+p]=0;
+                        for(int p=0;p<=competitors;p++)
+                        {
+                            int channel=p==competitors?CrownSetupRules.MaximumPlayers:p;
+                            // Keep tie-breaks continuous without changing the authoritative integer winner.
+                            presentationWeights[offset+channel]=totals[p]>0?totals[p]+.01f/(1+nearest[p])+(competitors-p)*.00001f:0;
+                        }
+                        presentationWeights[offset+CrownSetupRules.MaximumPlayers]=Math.Max(.5f,presentationWeights[offset+CrownSetupRules.MaximumPlayers]);
+                    }
                 }
             }
             finally{totals.Clear();nearest.Clear();totals.CollectToPool();nearest.CollectToPool();}
@@ -155,7 +178,10 @@ namespace HighLevelWar
                 else
                 {MarkNearby(map,immediate,region);region.IntersectWith(result.DirtyCells);}
                 if(region.Count==0)return false;
-                Fill(map,result.Factions,result.Prosperity,Enum.GetValues(typeof(CrownFaction)).Length,result.Cells,region);result.DirtyCells.ExceptWith(region);
+                Fill(map,result.BuildingOwners,result.Prosperity,state.Armies.Length,result.PlayerCells,region,result.PlayerWeights);
+                foreach(int index in region)
+                {int owner=result.PlayerCells[index];result.Cells[index]=owner<0?-1:(int)state.Armies[owner].Info.Faction;}
+                result.DirtyCells.ExceptWith(region);
                 result.TransitionBuildingId=immediate?.Id;result.Revision++;return true;
             }
             finally{region.Clear();region.CollectToPool();}
@@ -167,8 +193,8 @@ namespace HighLevelWar
                 int owner=i<owners.Count?owners[i]:-2;
                 int faction=owner==-1?-1:owner>=0 && owner<state.Armies.Length?(int)state.Armies[owner].Info.Faction:-2;
                 int points=i<prosperity.Count?prosperity[i]:0;
-                if(result.Factions[i]==faction && result.Prosperity[i]==points)continue;
-                result.Factions[i]=faction;result.Prosperity[i]=points;MarkNearby(map,map.Buildings[i],result.DirtyCells);
+                if(result.Factions[i]==faction && result.Prosperity[i]==points && result.BuildingOwners[i]==owner)continue;
+                result.BuildingOwners[i]=owner;result.Factions[i]=faction;result.Prosperity[i]=points;MarkNearby(map,map.Buildings[i],result.DirtyCells);
             }
         }
         public static void RefreshObserved(CrownBattleState state)
@@ -188,15 +214,23 @@ namespace HighLevelWar
             bool changed=result.Revision==0;
             if(result.Factions.Length!=map.Buildings.Count){result.Factions=new int[map.Buildings.Count];result.Prosperity=new int[map.Buildings.Count];changed=true;}
             if(result.Cells.Length!=map.Width*map.Height){result.Cells=new int[map.Width*map.Height];changed=true;}
+            if(result.BuildingOwners.Length!=map.Buildings.Count){result.BuildingOwners=new int[map.Buildings.Count];changed=true;}
+            if(result.PlayerCells.Length!=map.Width*map.Height){result.PlayerCells=new int[map.Width*map.Height];changed=true;}
+            if(result.PlayerWeights.Length!=map.Width*map.Height*(CrownSetupRules.MaximumPlayers+1))
+            {result.PlayerWeights=new float[map.Width*map.Height*(CrownSetupRules.MaximumPlayers+1)];changed=true;}
             for(int i=0;i<result.Factions.Length;i++)
             {
                 int owner=i<owners.Count?owners[i]:-2;
                 int faction=owner==-1?-1:owner>=0 && owner<state.Armies.Length?(int)state.Armies[owner].Info.Faction:-2;
                 int points=i<prosperity.Count?prosperity[i]:0;
-                if(result.Factions[i]!=faction || result.Prosperity[i]!=points){result.Factions[i]=faction;result.Prosperity[i]=points;changed=true;}
+                if(result.Factions[i]!=faction || result.Prosperity[i]!=points || result.BuildingOwners[i]!=owner)
+                {result.BuildingOwners[i]=owner;result.Factions[i]=faction;result.Prosperity[i]=points;changed=true;}
             }
             if(!changed)return;
-            CrownFactionTerrainRules.Fill(map,result.Factions,result.Prosperity,result.Cells);result.Revision++;result.DirtyCells.Clear();result.TransitionBuildingId=null;
+            Fill(map,result.BuildingOwners,result.Prosperity,state.Armies.Length,result.PlayerCells,null,result.PlayerWeights);
+            for(int index=0;index<result.Cells.Length;index++)
+            {int owner=result.PlayerCells[index];result.Cells[index]=owner<0?-1:(int)state.Armies[owner].Info.Faction;}
+            result.Revision++;result.DirtyCells.Clear();result.TransitionBuildingId=null;
         }
         public static void Capture(CrownBattleState source,CrownBattleState destination)
         {

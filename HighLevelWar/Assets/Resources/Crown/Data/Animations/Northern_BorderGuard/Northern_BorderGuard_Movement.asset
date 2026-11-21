@@ -20,9 +20,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_BDG_Move_A
-      Offset: {x: 0, y: 1}
+      Offset: {x: -4.093317, y: -0.53415054}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.7550661
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -31,9 +31,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_NOR_BDG_Move_B
-      Offset: {x: 0, y: 1}
+      Offset: {x: 0.5236352, y: -0.6271272}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.7649953
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -60,16 +60,7 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 

@@ -32,7 +32,7 @@ namespace HighLevelWar.Editor
         {
             public int Version=1;
             public int ReferenceWidth=1920,ReferenceHeight=1080;
-            public float MaximumZoom=CrownMapZoom.ArtResolutionZoom;
+            public float MaximumZoom=CrownMapZoom.Maximum;
             public List<Entry> Entries=new();
         }
         private static Manifest manifest;
@@ -159,6 +159,77 @@ namespace HighLevelWar.Editor
             manifest=data;sourceFiles=null;Save();return "Forgot "+count+" removed sprite records";
         }
 
+        /// <summary>Renames registered PNG pairs without recapturing a derivative or changing its pixels/GUID.</summary>
+        public static string RenameSprites(IReadOnlyDictionary<string,string> renames)
+        {
+            if(running || EditorApplication.isPlaying || EditorApplication.isCompiling)
+                throw new InvalidOperationException("Idle Edit Mode required");
+            if(renames==null || renames.Count==0)throw new ArgumentException("Sprite key renames required");
+            var data=ReadManifest();
+            var targets=new HashSet<string>(StringComparer.Ordinal);
+            var plans=new List<(Entry entry,string oldKey,string oldRuntime,string oldSource,string key,string runtime,string source)>();
+            foreach(var pair in renames)
+            {
+                if(string.IsNullOrWhiteSpace(pair.Value) || pair.Value.IndexOfAny(Path.GetInvalidFileNameChars())>=0 ||
+                    pair.Value.Contains('/') || pair.Value.Contains('\\') || pair.Value.Contains("..") || !targets.Add(pair.Value))
+                    throw new ArgumentException("Unique filename-safe sprite keys required");
+                var entry=data.Entries.SingleOrDefault(e=>e.Key==pair.Key)??throw new ArgumentException("Unregistered sprite: "+pair.Key);
+                if(pair.Key==pair.Value)continue;
+                if(data.Entries.Any(e=>e.Key==pair.Value))throw new IOException("Sprite key already exists: "+pair.Value);
+                string runtime=Path.GetDirectoryName(entry.RuntimePath).Replace('\\','/')+"/"+pair.Value+".png";
+                string source=Path.GetDirectoryName(entry.SourcePath).Replace('\\','/')+"/"+pair.Value+".png";
+                if(!entry.RuntimePath.StartsWith("Assets/Resources/Crown/",StringComparison.Ordinal) ||
+                    !entry.SourcePath.StartsWith("ArtSources/",StringComparison.Ordinal) || entry.SourcePath.Contains("..") ||
+                    !entry.RuntimePath.EndsWith(".png",StringComparison.OrdinalIgnoreCase) ||
+                    File.Exists(runtime) || File.Exists(source) || File.Exists(runtime+".meta") ||
+                    !string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(runtime,AssetPathToGUIDOptions.OnlyExistingAssets)))
+                    throw new IOException("Invalid or occupied sprite rename target: "+runtime);
+                if(!entry.Complete || !File.Exists(entry.SourcePath) || !File.Exists(entry.RuntimePath) ||
+                    Hash(entry.SourcePath)!=entry.SourceHash || Hash(entry.RuntimePath)!=entry.OutputHash ||
+                    AssetDatabase.AssetPathToGUID(entry.RuntimePath)!=entry.Guid)
+                    throw new IOException("Verify current source/runtime binding before renaming: "+entry.Key);
+                plans.Add((entry,pair.Key,entry.RuntimePath,entry.SourcePath,pair.Value,runtime,source));
+            }
+            var moved=new List<(Entry entry,string oldKey,string oldRuntime,string oldSource,string key,string runtime,string source)>();
+            // MoveAsset must finish its import before GUID checks or rollback moves.
+            try
+            {
+                try
+                {
+                    foreach(var plan in plans)
+                    {
+                        moved.Add(plan);
+                        File.Move(plan.oldSource,plan.source);
+                        string error=AssetDatabase.MoveAsset(plan.oldRuntime,plan.runtime);
+                        if(!string.IsNullOrEmpty(error))throw new IOException(error);
+                        if(AssetDatabase.AssetPathToGUID(plan.runtime)!=plan.entry.Guid)
+                            throw new IOException("GUID changed while renaming: "+plan.key);
+                    }
+                    foreach(var plan in plans)
+                    {plan.entry.Key=plan.key;plan.entry.RuntimePath=plan.runtime;plan.entry.SourcePath=plan.source;}
+                    manifest=data;Save();
+                }
+                catch
+                {
+                    foreach(var plan in moved.AsEnumerable().Reverse())
+                    {
+                        if(File.Exists(plan.runtime))
+                        {
+                            string error=AssetDatabase.MoveAsset(plan.runtime,plan.oldRuntime);
+                            if(!string.IsNullOrEmpty(error))UnityEngine.Debug.LogError("Sprite rename rollback: "+error);
+                        }
+                        if(File.Exists(plan.source) && !File.Exists(plan.oldSource))File.Move(plan.source,plan.oldSource);
+                    }
+                    foreach(var plan in plans)
+                    {plan.entry.Key=plan.oldKey;plan.entry.RuntimePath=plan.oldRuntime;plan.entry.SourcePath=plan.oldSource;}
+                    manifest=null;sourceFiles=null;
+                    throw;
+                }
+            }
+            finally{sourceFiles=null;}
+            return "Renamed "+plans.Count+" registered PNG pairs; pixels, GUIDs and export hashes retained";
+        }
+
         public static Vector2Int ReadSize(string path)
         {
             using var stream=File.OpenRead(path);
@@ -273,6 +344,7 @@ namespace HighLevelWar.Editor
         public static string Plan(string[] visuals=null)
         {
             if(running || EditorApplication.isPlaying || EditorApplication.isCompiling)throw new InvalidOperationException("Idle Edit Mode required");
+            using var projectileDataScope=new CrownVerificationDataScope();
             manifest=ReadManifest();exportEntries=null;next=0;Progress("planning",null);
             try
             {
@@ -282,6 +354,7 @@ namespace HighLevelWar.Editor
         }
         private static string BuildPlan(string[] visuals)
         {
+            manifest.MaximumZoom=CrownMapZoom.Maximum;
             var old=manifest.Entries.ToDictionary(e=>e.RuntimePath,StringComparer.Ordinal);
             var paths=AssetDatabase.GetAllAssetPaths().Where(p=>p.StartsWith("Assets/Resources/Crown/",StringComparison.Ordinal)&&p.EndsWith(".png",StringComparison.OrdinalIgnoreCase))
                 .OrderBy(p=>p,StringComparer.Ordinal).GroupBy(Path.GetFileNameWithoutExtension).ToDictionary(g=>g.Key,g=>g.First(),StringComparer.Ordinal);
@@ -334,18 +407,18 @@ namespace HighLevelWar.Editor
             {
                 var clip=AssetDatabase.LoadAssetAtPath<CrownAnimationData>(AssetDatabase.GUIDToAssetPath(guid));
                 if(requested!=null && !requested.Contains(clip.VisualId))continue;
-                bool unit=(int)clip.Kind<=(int)CrownAnimationKind.Move || clip.Kind==CrownAnimationKind.SkillAction;
+                bool unit=(int)clip.Kind<=(int)CrownAnimationKind.Move || clip.Kind is CrownAnimationKind.SkillAction or CrownAnimationKind.Death;
                 layouts.TryGetValue(clip.VisualId,out var layout);
                 foreach(var frame in clip.Frames)
                 {
-                    float edge=unit&&layout!=null?layout.MapSize*frame.Scale*CrownMapZoom.ArtResolutionZoom:0;
+                    float edge=unit&&layout!=null?layout.MapSize*frame.Scale*CrownMapZoom.Maximum:0;
                     // Presentation frames may be sampled by RawImage or settlement shaders. Their UV and display contracts differ.
                     string preserve=!unit?"Non-unit presentation/effect: preserve source precision":layout==null?"Unregistered unit layout":frame.SourceUv!=new Rect(0,0,1,1)?"Cropped source UV: preserve atlas precision":null;
                     Require(frame.SpriteKey,edge,preserve);
                 }
                 // Dependencies and projectiles may be rendered independently of the body frame registration.
                 if(!string.IsNullOrEmpty(clip.ActionSettings?.ProjectileKey))projectileKeys.Add(clip.ActionSettings.ProjectileKey);
-                foreach(var dependency in clip.Sequence.Dependencies)
+                foreach(var dependency in clip.Sequence.Dependencies.Concat(clip.AdditionalDependencies))
                     if(dependency.Kind==FrameAnimationDependencyKind.Sprite)Require(dependency.Key,0,"Explicit sprite dependency: preserve independent display precision");
             }
             foreach(string key in projectileKeys)if(entries.TryGetValue(key,out var projectile))projectile.PreserveReason="Shared projectile";
@@ -374,7 +447,7 @@ namespace HighLevelWar.Editor
                     if(requested.Contains(clip.VisualId))continue;
                     foreach(var frame in clip.Frames)
                         if(entries.ContainsKey(frame.SpriteKey))unselectedUses.Add(frame.SpriteKey);
-                    foreach(var dependency in clip.Sequence.Dependencies)
+                    foreach(var dependency in clip.Sequence.Dependencies.Concat(clip.AdditionalDependencies))
                         if(dependency.Kind==FrameAnimationDependencyKind.Sprite && entries.ContainsKey(dependency.Key))unselectedUses.Add(dependency.Key);
                     string projectile=clip.ActionSettings?.ProjectileKey;
                     if(!string.IsNullOrEmpty(projectile) && entries.ContainsKey(projectile))unselectedUses.Add(projectile);
@@ -731,12 +804,18 @@ namespace HighLevelWar.Editor
             }
             return "Checked "+Mathf.Min(count,manifest.Entries.Count-start)+" importers; updated "+changed;
         }
-        public static string Finish()
+        public static string Finish(string[] spriteKeys=null)
         {
             if(running || EditorApplication.isPlaying)throw new InvalidOperationException("Idle Edit Mode required");
-            manifest=ReadManifest();if(manifest.Entries.Any(e=>!e.Complete))throw new InvalidOperationException("Incomplete export");
+            manifest=ReadManifest();
+            var requested=spriteKeys==null?null:new HashSet<string>(spriteKeys,StringComparer.Ordinal);
+            var completed=requested==null?manifest.Entries:manifest.Entries.Where(e=>requested.Contains(e.Key)).ToList();
+            if(completed.Count==0 || requested!=null && completed.Count!=requested.Count)
+                throw new ArgumentException("All requested sprite keys must have a planned export entry");
+            if(completed.Any(e=>!e.Complete))throw new InvalidOperationException("Incomplete export");
             ResourcesDictionaryBuilder.BuildResourcesDictionary();ResourceApi.EditorOperation.RefreshResourcesIndex();
-            return Summary("complete")+"; source PNG bytes="+manifest.Entries.Sum(e=>e.SourceBytes)+"; runtime PNG bytes="+manifest.Entries.Sum(e=>e.OutputBytes);
+            return (requested==null?Summary("complete"):"Scoped export complete: "+completed.Count+" PNGs")+
+                "; source PNG bytes="+completed.Sum(e=>e.SourceBytes)+"; runtime PNG bytes="+completed.Sum(e=>e.OutputBytes);
         }
         [Serializable] private sealed class ImportCheck
         {

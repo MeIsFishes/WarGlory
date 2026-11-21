@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_BoarLancer_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_BoarLancer_Fatigue
+  Script: "\u67AA\u9A91\u5175\uFF1A\u4E09\u7247\u7A84\u53E0\u80F8\u7532/\u4E09\u6728\u6263\uFF08\u90E8\u5206\u906E\u6321\uFF09\u3001\u5404\u4E24\u7247\u80A9\u7532\uFF0C\u8865\u7F00\u9A91\u8863\u3001\u68D5\u88E4\u62A4\u80EB\u3001\u84DD\u56F4\u5DFE\u8170\u5E03\uFF1B\u524D\u503E\u8DE8\u5750\u6696\u68D5\u91CE\u732A\u3002\u7EC6\u957F\u76F4\u6746\u9A91\u67AA\u4ECE\u94C1\u5C3E\u7ECF\u814B\u4E0B\u3001\u6B63\u5E38\u524D\u63E1\u81F3\u5C0F\u53F6\u5C16\u540C\u8F74\uFF0C\u4E0A\u81C2\u8D34\u808B\u627F\u6258\uFF1B\u53E6\u4E00\u624B\u72EC\u7ACB\u63E1\u8FDE\u7EED\u76AE\u7F30\u3002\u53CC\u75B2\u52B3\u547C\u5438\uFF0C\u5782\u8033\u4F4E\u5934\u800C\u4E0D\u8131\u978D\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_BoarLancer_Fatigue_A
+      Offset: {x: 0.26953125, y: 0.08984375}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_BoarLancer_Fatigue_B
+      Offset: {x: 0.56901044, y: 0.14973958}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_BoarLancer_Fatigue
+  VisualId: Goblin_GrizzikFusion_BoarLancer
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

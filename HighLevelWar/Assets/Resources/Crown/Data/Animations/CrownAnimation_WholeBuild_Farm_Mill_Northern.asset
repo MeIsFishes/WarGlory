@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_WholeBuild_Farm_Mill_Northern
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: WholeBuild_Farm_Mill_Northern
+  Script: "\u4E5D\u5E27\u539F\u5740\u5EFA\u8BBE\uFF1A\u57FA\u7840\u6751\u843D\u2192\u5730\u57FA\u2192\u7ACB\u67F1/\u4F4E\u5899\u2192\u5899\u8EAB\u2192\u5C4B\u67B6\u534A\u94FA\u9876\u2192\u5B8C\u6574\u5C4B\u9762\u2192\u5B89\u88C5\u2192\u64A4\u67B6\u6536\u5C3E\u2192\u6210\u54C1\uFF1B\u571F\u8C46\u3001\u7518\u84DD\u4E0E\u7530\u5784\u971C\u96EA\u8D2F\u7A7F\u5B8C\u6574\u753B\u9762\uFF0C\u4E95\u3001\u5EFA\u7B51\u811A\u70B9\u548C\u9053\u8DEF\u6309\u539F\u5E03\u5C40\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_Settlement_Whole_FarmEmpty_Northern
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Settlement_WholeBuild_Farm_Mill_Northern_Foundation
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Settlement_WholeBuild_Farm_Mill_Northern_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Settlement_WholeBuild_Farm_Mill_Northern_Walls
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Settlement_WholeBuild_Farm_Mill_Northern_02
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Settlement_WholeBuild_Farm_Mill_Northern_Roof
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Settlement_WholeBuild_Farm_Mill_Northern_Fittings
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Settlement_WholeBuild_Farm_Mill_Northern_Cleanup
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Settlement_Whole_FarmMill_Northern
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.33333334
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.33333334
+    Events:
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactWood_light_000;Audio.Volume,float,0.3
+      RandomStrings: []
+    - Frame: 4
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactWood_light_000;Audio.Volume,float,0.3
+      RandomStrings: []
+    Dependencies: []
+  GroupId: SettlementMillBuild
+  VisualId: WholeSettlement-Farm-Northern
+  ConditionTask: CrownAnimationAlways
+  Kind: 6
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 64
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5051834, y: 0.10127591}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

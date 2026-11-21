@@ -8,7 +8,9 @@ namespace HighLevelWar
     public sealed class CrownTechnologyView : UiViewBase
     {
         public RectTransform Panel,SlideClip;
-        public RectTransform Paper;
+        public RectTransform Paper,Content;
+        public ScrollRect Scroll;
+        public UiList Connections;
         public RectTransform[] ColumnLines,RowLines;
         public UiList Technologies;
         public TextMeshProUGUI[] TierLabels,BuildingLabels;

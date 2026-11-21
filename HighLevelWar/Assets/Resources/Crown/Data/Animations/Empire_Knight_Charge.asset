@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Empire_Knight_Charge
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_Knight_Charge
+  Script: "\u7ACB\u5373\u653E\u5E73\u9A91\u67AA\u5E76\u6CBF\u65B9\u5411\u52A0\u901F\u51B2\u950B\uFF0C\u8D77\u6B65\u865A\u5F71\u540C\u65F6\u653E\u5927\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_IMP_KNT_Charge
+      Offset: {x: 0, y: -0.5}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.12
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events: []
+    Dependencies: []
+  GroupId: Empire_Knight_Charge
+  VisualId: Empire_Knight
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationCharge
+  PresentationTaskParameters: Charge.Delay,float,0.3;Charge.Duration,float,1.2;Echo.Scale,float,1.5
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

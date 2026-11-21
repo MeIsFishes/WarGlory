@@ -33,8 +33,8 @@ namespace HighLevelWar.Editor
                     target.Hp=lethal?1:200;
                     if(ogre)break;
                 }
-                s.Events.Clear();int sp=actor.Sp;
-                string error=CrownSkillRules.Execute(s,new CrownAction{Kind=CrownActionKind.Skill,Player=0,Unit=actor.Id,SkillId=skill.Id,Destination=actor.Cell,PresentationFacingLeft=left});
+                s.Events.Clear();int sp=actor.Sp;actor.FacingLeft=left;
+                string error=CrownSkillRules.Execute(s,new CrownAction{Kind=CrownActionKind.Skill,Player=0,Unit=actor.Id,SkillId=skill.Id,Destination=actor.Cell});
                 var hits=s.Events.Where(e=>e.Pose.Enabled).ToList();
                 Check(actor.Cell.Equals(center),"body logical cell stays fixed");
                 if(error==null)Check(actor.Sp==sp-CrownSkillRules.Cost(actor,skill),"skill cost charged once");
@@ -99,7 +99,7 @@ namespace HighLevelWar.Editor
                             Check(recovery.Recovery && recovery.Clip.Kind==CrownAnimationKind.Idle && recovery.Style.Echo.FromScale>recovery.Style.Echo.ToScale,"configured recovery uses Idle with contracting echo");
                             Check(!recovery.Style.Motion.Enabled,"recovery body remains fixed");
                             Check(!recovery.Style.Echo.Sample(recovery.Event.Pose.Recovery.Seconds+.01f,out _,out _),"recovery echo releases after its hold");
-                            Check(CrownPresentation.FacesLeft(battle,actor.Id)==left,"display mirror agrees with committed geometry");
+                            Check(CrownPresentation.FacesLeft(battle,actor.Id)==left,"captured aim direction agrees with committed geometry");
                             traces.Add(new{level,left,mask,clip=clip.Id,steps=cast.hits.Select((h,j)=>new{
                                 frame=h.Pose.Frame,key=clip.Frames[h.Pose.Frame].SpriteKey,time=h.FixedImpactTime,
                                 sampledFrame=CrownPresentation.SampleActionPose(battle,first,actor,j*.5f+.1f).Frame}).ToArray()});
@@ -132,10 +132,10 @@ namespace HighLevelWar.Editor
                     int index=playback.PresentationIndex;uint random=lifecycle.state.RandomState;
                     int[] hp=lifecycle.state.Units.Select(u=>u.Hp).ToArray();
                     playback.PresentationTime=.25f;playback.UiBlockers=1;
-                    CrownPresentation.Tick(playback,10,1,false);
+                    CrownPresentation.Tick(playback,10,false);
                     Check(playback.PresentationTime==.25f && playback.PresentationIndex==index,"modal pause holds pose clock and event index");
                     playback.UiBlockers=0;
-                    CrownPresentation.Tick(playback,0,1,true);
+                    CrownPresentation.Tick(playback,0,true);
                     Check(playback.PresentationWasSkipped && playback.Presentations.Count==0,"skip consumes and releases the committed pose journal");
                     Check(lifecycle.state.RandomState==random && lifecycle.state.Units.Select(u=>u.Hp).SequenceEqual(hp),"skip never resolves damage or random a second time");
                     Check(!playback.VisualSnapshot && playback.VisualUnits.Count==0 && playback.ScatterEventIndices.Count==0 && !playback.Projectile.HasProjectile,"skip releases snapshots, pose grouping and projectile scope");

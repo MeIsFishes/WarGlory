@@ -23,7 +23,7 @@ namespace HighLevelWar
         private readonly HashSet<CrownAnimationData> settlementClips=new();
         private readonly HashSet<CrownSettlementModelCsvData> settlementModels=new();
         private readonly HashSet<CrownSettlementTransitionCsvData> settlementTransitions=new();
-        private readonly ConstructionAudioOutput settlementAudio=new();
+        private readonly ScopedAudioOutput settlementAudio=new();
         private FrameAnimationResourceScope settlementResources;
         private int settlementSoundRevision=-1,settlementSoundEvent=-1;
 

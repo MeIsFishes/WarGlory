@@ -15,14 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_FrostWyvern_Idle
-  Script: Northern_FrostWyvern Idle; complete authored pose(s); movement alternates
-    at 0.6 seconds.
+  Script: "\u56FE\u50CF\u751F\u6210\u5B8C\u6574\u91CD\u7ED8\u7684\u72EC\u7ACB\u666E\u901A\u5F85\u673A\u53CC\u5E27\uFF1AA\u53CC\u7FFC\u4E0A\u62CD\u3001B\u53CC\u7FFC\u4E0B\u62CD\uFF1B\u4FDD\u6301\u5934\u90E8\u3001\u8EAF\u5E72\u4E0E\u9AA8\u76C6\u914D\u51C6\uFF0C\u6309IdleFrameInterval\u968F\u673A\u505C\u7559\uFF1B\u4E0D\u590D\u7528\u79FB\u52A8\u5E27\uFF0C\u4E0D\u62FC\u63A5\u8EAB\u4F53\u4E0E\u7FC5\u8180\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_FWY_Idle_A
-      Offset: {x: 0, y: 0}
+      Offset: {x: 0, y: -2}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.04
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -31,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_NOR_FWY_Idle_B
-      Offset: {x: 0, y: 0}
+      Offset: {x: 0, y: -2}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.04
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -48,21 +47,16 @@ MonoBehaviour:
   VisualId: Northern_FrostWyvern
   ConditionTask: CrownAnimationNotMoving
   Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76

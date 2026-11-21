@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_Archer_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_Archer_Fatigue
+  Script: "\u5F13\u7BAD\u624BFatigue\u53CC\u5E27\uFF1B\u540C\u4F53\u578B\u4E0E\u914D\u8272\uFF0C\u5B8C\u6574\u77ED\u5F13/\u7BAD/\u7BAD\u888B\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_Archer_Fatigue_A
+      Offset: {x: 2.3215508, y: -3.3436208}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2371292
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_Archer_Fatigue_B
+      Offset: {x: 2.9791784, y: -3.3806717}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2371291
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_Archer_Fatigue
+  VisualId: Goblin_GrizzikFusion_Archer
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

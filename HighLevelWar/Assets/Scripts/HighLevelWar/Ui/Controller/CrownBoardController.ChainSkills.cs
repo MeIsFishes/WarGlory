@@ -6,10 +6,6 @@ namespace HighLevelWar
 {
     public sealed partial class CrownBoardController
     {
-        private string chainConfirmationStamp;
-        private bool IsChainPending => pending.HasValue && pending.Value.Kind==CrownActionKind.Skill &&
-            !string.IsNullOrEmpty(DataApi.GetData<CrownSkillCsvData>(pending.Value.SkillId)?.PreviewTargetTask);
-
         private string ChainSummary(TaskContextCrownSkill query)
         {
             var text=new StringBuilder();
@@ -26,8 +22,9 @@ namespace HighLevelWar
                     if(data.Healing)
                     {
                         int missing=Mathf.Max(0,stats.Hp-target.Hp);
-                        minimum=Mathf.Min(missing,CrownHealingRules.ReceivedHealing(target,data.Minimum));
-                        maximum=Mathf.Min(missing,CrownHealingRules.ReceivedHealing(target,data.Maximum));
+                        double scale=query.ChainSpec.HealingScale(i);
+                        minimum=Mathf.Min(missing,CrownHealingRules.ReceivedHealing(target,CrownAttackDynamicRules.Scale(data.Minimum,scale)));
+                        maximum=Mathf.Min(missing,CrownHealingRules.ReceivedHealing(target,CrownAttackDynamicRules.Scale(data.Maximum,scale)));
                     }
                     else{minimum=data.DamageMinimum;maximum=data.DamageMaximum;}
                 }
@@ -60,73 +57,5 @@ namespace HighLevelWar
             finally{query.CollectToPool();}
         }
 
-        private void ShowChainConfirmation(bool changed)
-        {
-            if(!IsChainPending)return;
-            var action=pending.Value;var state=component.State;
-            var skill=DataApi.GetData<CrownSkillCsvData>(action.SkillId);
-            var unit=state.Units.Find(x=>x.Id==action.Unit);
-            var target=state.Units.Find(x=>x.Id==action.Target);
-            // The identity stays fixed when the original first target changes location.
-            if(target!=null)action.Destination=target.Cell;
-            action.Revision=state.Revision;pending=action;
-            string error=CrownSkillRules.Error(state,unit,skill,target,action.Destination);
-            string summary="",targets="";
-            if(error==null)
-            {
-                var query=CrownSkillRules.PreviewTargets(state,unit,skill,target,action.Destination);
-                try{summary=ChainSummary(query);targets=ChainValues(query);}finally{query.CollectToPool();}
-            }
-            chainConfirmationStamp=ChainStamp(action,unit,summary,targets,error);
-            string text=LocApi.GetLocText("CROWN_CHAIN_CONFIRM",skill.DisplayName,unit==null?skill.SpCost:CrownSkillRules.Cost(unit,skill));
-            if(changed)text+="\n"+LocApi.GetLocText("CROWN_CHAIN_CHANGED");
-            text+="\n\n"+(error??summary);
-            hovered=action.Destination;
-            ShowConfirmation(text,action.Destination.X<CrownBoardRules.Map(state).Width*.5f?450:-450);
-            m_View.Confirm.interactable=error==null;
-        }
-
-        private static string ChainValues(TaskContextCrownSkill query)
-        {
-            var values=SimplePool<StringBuilder>.Alloc();values.Clear();
-            try
-            {
-                foreach(var step in query.ChainSteps)
-                {
-                    var target=query.State.Units.Find(x=>x.Id==step.TargetId);
-                    var footprint=step.Footprint;
-                    values.Append(step.TargetId).Append(':').Append(footprint.Anchor.X).Append(',')
-                        .Append(footprint.Anchor.Y).Append(',').Append(footprint.Width).Append(',').Append(footprint.Height)
-                        .Append(':').Append(target?.Hp??0).Append('/')
-                        .Append(target==null?0:CrownBoardRules.UnitData(target).Hp).Append(';');
-                }
-                return values.ToString();
-            }
-            finally{values.Clear();values.CollectToPool();}
-        }
-
-        private string ChainStamp(CrownAction action,CrownUnitState unit,string summary,string targets,string error)
-            =>component.State.Revision+":"+action.Target+":"+action.Destination+":"+
-              (unit==null?"missing":unit.Sp+":"+unit.Hp+":"+CrownBoardRules.UnitData(unit).Hp+":"+
-                unit.Acted+":"+unit.Cell+":"+CrownSkillRules.Cost(unit,DataApi.GetData<CrownSkillCsvData>(action.SkillId)))+
-              ":"+targets+":"+summary+":"+error;
-
-        private bool ConfirmChain()
-        {
-            var action=pending.Value;var state=component.State;
-            var skill=DataApi.GetData<CrownSkillCsvData>(action.SkillId);
-            var unit=state.Units.Find(x=>x.Id==action.Unit);var target=state.Units.Find(x=>x.Id==action.Target);
-            var cell=target==null?action.Destination:target.Cell;
-            string error=CrownSkillRules.Error(state,unit,skill,target,cell);string summary="",targets="";
-            if(error==null)
-            {
-                var query=CrownSkillRules.PreviewTargets(state,unit,skill,target,cell);
-                try{summary=ChainSummary(query);targets=ChainValues(query);}finally{query.CollectToPool();}
-            }
-            var current=action;current.Destination=cell;
-            if(error!=null || current.Revision!=state.Revision || ChainStamp(current,unit,summary,targets,error)!=chainConfirmationStamp)
-            {ShowChainConfirmation(true);return false;}
-            return true;
-        }
     }
 }

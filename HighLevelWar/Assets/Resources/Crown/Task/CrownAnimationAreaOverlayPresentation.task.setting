@@ -1,0 +1,110 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAnimationEvent",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Submit"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Submit",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Frame",
+          "Overlay"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Frame",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationFrame",
+      "Fields": {
+        "Frame": {
+          "Source": "Value",
+          "Value": "0"
+        },
+        "HoldSeconds": {
+          "Source": "Blackboard",
+          "Value": "Pose.HoldSeconds"
+        },
+        "FinalHoldSeconds": {
+          "Source": "Value",
+          "Value": "0"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Overlay",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationOverlay",
+      "Fields": {
+        "AnimationKey": {
+          "Source": "Blackboard",
+          "Value": "Overlay.AnimationKey"
+        },
+        "Delay": {
+          "Source": "Blackboard",
+          "Value": "Overlay.Delay"
+        },
+        "PlaybackRate": {
+          "Source": "Blackboard",
+          "Value": "Overlay.PlaybackRate"
+        },
+        "Opacity": {
+          "Source": "Blackboard",
+          "Value": "Overlay.Opacity"
+        },
+        "AimMode": {
+          "Source": "Blackboard",
+          "Value": "Overlay.AimMode"
+        },
+        "OriginOffsetX": {
+          "Source": "Blackboard",
+          "Value": "Overlay.OriginOffsetX"
+        },
+        "OriginOffsetY": {
+          "Source": "Blackboard",
+          "Value": "Overlay.OriginOffsetY"
+        },
+        "FadeOutSeconds": {
+          "Source": "Blackboard",
+          "Value": "Overlay.FadeOutSeconds"
+        },
+        "Placement": {
+          "Source": "Blackboard",
+          "Value": "Overlay.Placement"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

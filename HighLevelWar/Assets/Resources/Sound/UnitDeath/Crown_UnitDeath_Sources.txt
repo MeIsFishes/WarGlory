@@ -1,0 +1,75 @@
+# 单位死亡音效来源
+
+按用户选择接入：首批人类、龙、双足飞龙、哥布林、食人魔素材保留原始字节，马嘶复用现有运行资源；新增建筑器械与兽类按后续分节记录保留完整损毁或裁成单声。全部选择为CC0；龙和双足飞龙来自SFXMint现成AI生成素材，其余为作者已有音频。
+
+- **H04 → Crown_Death_Human**：HaelDB；[来源](https://opengameart.org/content/male-gruntyelling-sounds)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+  - 运行文件：Assets/Resources/Sound/UnitDeath/Crown_Death_Human.ogg
+  - 源归档：ArtSources/Audio/UnitDeath/Originals/Sound/UnitDeath/Crown_Death_Human.ogg
+  - SHA256：36b0b7925701379a2f920c87839e84cc374f101cfdfefb705cf9bdc5d91f401e
+- **M01 → Crown_HorseWhinny**：Joseph SARDIN / BigSoundBank；[来源](https://bigsoundbank.com/horse-neighing-4-s1541.html)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+  - 运行文件：Assets/Resources/Sound/CrownBattleFoley/Crown_HorseWhinny.ogg
+  - 源归档：ArtSources/Audio/UnitDeath/Originals/Sound/UnitDeath/Crown_HorseWhinny.ogg
+  - SHA256：9615419db8646da596965645ef799ffaf46c9286f5d1be798ea5ba993863b4ce
+- **D01 → Crown_Death_Dragon**：SFXMint；[来源](https://sfxmint.com/sounds/dragon-roar-10)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。网站标注为AI生成。
+  - 运行文件：Assets/Resources/Sound/UnitDeath/Crown_Death_Dragon.mp3
+  - 源归档：ArtSources/Audio/UnitDeath/Originals/Sound/UnitDeath/Crown_Death_Dragon.mp3
+  - SHA256：0eae3d7c46a77f4d74ed3ad2e0c15454b332d0ec46041822767bae0f8b3b2b94
+- **D03 → Crown_Death_Wyvern**：SFXMint；[来源](https://sfxmint.com/sounds/dragon-roar-07)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。网站标注为AI生成。
+  - 运行文件：Assets/Resources/Sound/UnitDeath/Crown_Death_Wyvern.mp3
+  - 源归档：ArtSources/Audio/UnitDeath/Originals/Sound/UnitDeath/Crown_Death_Wyvern.mp3
+  - SHA256：9918a40a919c716f848e1112f43be1caa8acd1b9598c508eccb363b5cf1c0409
+- **G04 → Crown_Death_Goblin**：artisticdude；[来源](https://opengameart.org/content/goblins-sound-pack)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+  - 运行文件：Assets/Resources/Sound/UnitDeath/Crown_Death_Goblin.wav
+  - 源归档：ArtSources/Audio/UnitDeath/Originals/Sound/UnitDeath/Crown_Death_Goblin.wav
+  - SHA256：8175fdfe2d1fbfdb29d712fd92461483f1417a9ba377ce9feefa10082811d006
+- **O06 → Crown_Death_Ogre**：artisticdude；[来源](https://opengameart.org/content/rpg-sound-pack)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+  - 运行文件：Assets/Resources/Sound/UnitDeath/Crown_Death_Ogre.wav
+  - 源归档：ArtSources/Audio/UnitDeath/Originals/Sound/UnitDeath/Crown_Death_Ogre.wav
+  - SHA256：06c563b15bcc99393492c5ac04bb58c57a591a85d158c963abebe1600a505910
+## 建筑器械与兽类选用及单声裁剪（2026-11-16）
+
+- **TW02 → Crown_Death_WoodBuilding**：rubberduck；[来源](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+  - 选择源：ArtSources/Audio/RemainingDeathCandidates-20261116/Audition/TW02.wav（SHA256 63640eb9c4e6300947787a287887d1c5b91b75fa1a7cf2d5df7a614b9813c5ca）
+  - 采用区间：0–0.6970068027210884秒；完整保留一次倒塌/损毁，包括碎片自然落地尾音。保持已选文件原始字节。
+  - 运行：Assets/Resources/Sound/UnitDeath/Crown_Death_WoodBuilding.wav；处理归档：ArtSources/Audio/UnitDeath/Processed/Remaining-20261116/Crown_Death_WoodBuilding.wav
+  - SHA256：63640eb9c4e6300947787a287887d1c5b91b75fa1a7cf2d5df7a614b9813c5ca
+- **TS03 → Crown_Death_StoneBuilding**：rubberduck；[来源](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+  - 选择源：ArtSources/Audio/RemainingDeathCandidates-20261116/Audition/TS03.wav（SHA256 10c32ee5a7c0d13492634842b53a2512208b2e0f6fcbe1758470b0b44bb01659）
+  - 采用区间：0–1.1846258503401361秒；完整保留一次倒塌/损毁，包括碎片自然落地尾音。保持已选文件原始字节。
+  - 运行：Assets/Resources/Sound/UnitDeath/Crown_Death_StoneBuilding.wav；处理归档：ArtSources/Audio/UnitDeath/Processed/Remaining-20261116/Crown_Death_StoneBuilding.wav
+  - SHA256：10c32ee5a7c0d13492634842b53a2512208b2e0f6fcbe1758470b0b44bb01659
+- **MW01 → Crown_Death_WoodMachine**：rubberduck；[来源](https://opengameart.org/content/100-cc0-metal-and-wood-sfx)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+  - 选择源：ArtSources/Audio/RemainingDeathCandidates-20261116/Audition/MW01.wav（SHA256 ad378d77d4f5a46cbeb6c4000a48061ea1961a80812b7bba03c3fdf128adcc6c）
+  - 采用区间：0–0.5684807256235828秒；完整保留一次倒塌/损毁，包括碎片自然落地尾音。保持已选文件原始字节。
+  - 运行：Assets/Resources/Sound/UnitDeath/Crown_Death_WoodMachine.wav；处理归档：ArtSources/Audio/UnitDeath/Processed/Remaining-20261116/Crown_Death_WoodMachine.wav
+  - SHA256：ad378d77d4f5a46cbeb6c4000a48061ea1961a80812b7bba03c3fdf128adcc6c
+- **MM02 → Crown_Death_Mortar**：rubberduck；[来源](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+  - 选择源：ArtSources/Audio/RemainingDeathCandidates-20261116/Audition/MM02.wav（SHA256 60853a146c5c512872100877948cd79eab6259885f187f888fdda101290719e2）
+  - 采用区间：0–1.1603174603174604秒；完整保留一次倒塌/损毁，包括碎片自然落地尾音。保持已选文件原始字节。
+  - 运行：Assets/Resources/Sound/UnitDeath/Crown_Death_Mortar.wav；处理归档：ArtSources/Audio/UnitDeath/Processed/Remaining-20261116/Crown_Death_Mortar.wav
+  - SHA256：60853a146c5c512872100877948cd79eab6259885f187f888fdda101290719e2
+- **F03 → Crown_Death_Falcon**：Filmscore；[来源](https://freesound.org/people/Filmscore/sounds/823066/)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+  - 选择源：ArtSources/Audio/RemainingDeathCandidates-20261116/Audition/F03.wav（SHA256 6a43b0e137f4436a65b9df0a6257d56df60f6645482cf91d1bd2988a36e3d056）
+  - 采用区间：0.15–0.65秒；保留第一声完整鹰叫；去掉后面的第二声。添加5ms淡入、20ms淡出；不变调、不改变速度。
+  - 运行：Assets/Resources/Sound/UnitDeath/Crown_Death_Falcon.wav；处理归档：ArtSources/Audio/UnitDeath/Processed/Remaining-20261116/Crown_Death_Falcon.wav
+  - SHA256：5640378310e019ffe3e33b1c172ee0e289785863116db9d5fe8e046b73790d39
+- **BA01 → Crown_Death_Bat**：AntumDeluge / polymorpheva；[来源](https://opengameart.org/content/bat-screeches)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+  - 选择源：ArtSources/Audio/RemainingDeathCandidates-20261116/Audition/BA01.wav（SHA256 0ecac7fa29909a4175958764651a23b323c7a3cb3557a5d9a8b66245ce46c851）
+  - 采用区间：0.09–0.46秒；保留第一声尖叫和衰减；去掉后续连续尖叫及远处小叫声。添加5ms淡入、20ms淡出；不变调、不改变速度。
+  - 运行：Assets/Resources/Sound/UnitDeath/Crown_Death_Bat.wav；处理归档：ArtSources/Audio/UnitDeath/Processed/Remaining-20261116/Crown_Death_Bat.wav
+  - SHA256：934d5b622630d463b629ea5355eb970f6feed7b7395e318680b73d1c7258e6e1
+- **EL01 → Crown_Death_Mammoth**：vataaa；[来源](https://freesound.org/people/vataaa/sounds/148873/)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+  - 选择源：ArtSources/Audio/RemainingDeathCandidates-20261116/Audition/EL01.wav（SHA256 332d34d0fc7046cefdad707be36c91d83e9334136fefc7b58f05525fabf70854）
+  - 采用区间：0.5–2.1秒；保留第一声象鸣与尾音；去掉后面两声和长空白。添加5ms淡入、20ms淡出；不变调、不改变速度。
+  - 运行：Assets/Resources/Sound/UnitDeath/Crown_Death_Mammoth.wav；处理归档：ArtSources/Audio/UnitDeath/Processed/Remaining-20261116/Crown_Death_Mammoth.wav
+  - SHA256：efa94cf1d1aba342e71fb5930ed0265cc5914884383817a7ae896efdcca77cfc
+- **BE01 → Crown_Death_Bear**：AntumDeluge / U.S. Fish & Wildlife Service；[来源](https://opengameart.org/content/bear-growls)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+  - 选择源：ArtSources/Audio/RemainingDeathCandidates-20261116/Audition/BE01.wav（SHA256 0500a41e680dc6d97b978eb40dc8f88c6b6090ee30b9c231cb9de3168e78d6b9）
+  - 采用区间：0.03–1.04秒；原本是单次连续低吼；仅去掉首尾空白，保留内部自然声带颤动。添加5ms淡入、20ms淡出；不变调、不改变速度。
+  - 运行：Assets/Resources/Sound/UnitDeath/Crown_Death_Bear.wav；处理归档：ArtSources/Audio/UnitDeath/Processed/Remaining-20261116/Crown_Death_Bear.wav
+  - SHA256：2074783ec99cf1c4b43d85e2cc5cfb5d1fe65983478d3a8fda8476f67bb91487
+- **P01 → Crown_Death_Boar**：JarredGibb；[来源](https://freesound.org/people/JarredGibb/sounds/233175/)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+  - 选择源：ArtSources/Audio/RemainingDeathCandidates-20261116/Audition/P01.wav（SHA256 661f253140c958879ce668df1401d9d0b4df12175fa597cf89863054367f0959）
+  - 采用区间：0.17–0.75秒；保留第一段完整发声；去掉后续另一段呼噜/喷气发声。添加5ms淡入、20ms淡出；不变调、不改变速度。
+  - 运行：Assets/Resources/Sound/UnitDeath/Crown_Death_Boar.wav；处理归档：ArtSources/Audio/UnitDeath/Processed/Remaining-20261116/Crown_Death_Boar.wav
+  - SHA256：f0d4ec004a5ccbbe9802c73efb97a5065ceb77330c3be9155d984bb3b9257e61

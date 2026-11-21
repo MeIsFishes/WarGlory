@@ -15,6 +15,8 @@ namespace HighLevelWar
             list.childControlWidth=list.childControlHeight=false;
             list.childForceExpandWidth=list.childForceExpandHeight=false;
             v.SpTrack=CrownUiEditor.Image("SpTrack",bars,0,0,32,2,new Color(.02f,.08f,.16f));
+            v.SpTrail=CrownUiEditor.Image("SpTrail",v.SpTrack.transform,1,0,30,1,new Color(.15f,.55f,1,.45f));v.SpTrail.enabled=false;v.SpTrail.raycastTarget=false;
+            v.SpTrail.rectTransform.anchorMin=v.SpTrail.rectTransform.anchorMax=new Vector2(0,.5f);v.SpTrail.rectTransform.pivot=new Vector2(0,.5f);
             v.SpFill=CrownUiEditor.Image("SpFill",v.SpTrack.transform,1,0,30,1,new Color(.15f,.55f,1));
             v.SpFill.rectTransform.anchorMin=v.SpFill.rectTransform.anchorMax=new Vector2(0,.5f);v.SpFill.rectTransform.pivot=new Vector2(0,.5f);
             // Hierarchy order is the displayed order; inactive bars take no list space.

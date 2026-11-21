@@ -15,13 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_FrostDragon_Idle
-  Script: "\u53CC\u5B8C\u6574\u5F85\u673A\u59FF\u6001\uFF0C\u56FA\u5B9A\u955C\u5934\u4E0E\u4E3B\u4F53\u5C3A\u5EA6\uFF0C\u670D\u9970\u6B66\u5668\u548C\u8EAB\u4F53\u6BD4\u4F8B\u4E00\u81F4\uFF1B\u9759\u6001\u9020\u578B\u4E0E\u6E90\u56FE\u6BCD\u7248\u5BF9\u5E94\u3002"
+  Script: "\u56FE\u50CF\u751F\u6210\u5B8C\u6574\u91CD\u7ED8\u7684\u72EC\u7ACB\u666E\u901A\u5F85\u673A\u53CC\u5E27\uFF1AA\u53CC\u7FFC\u4E0A\u62CD\u3001B\u53CC\u7FFC\u4E0B\u62CD\uFF1B\u4FDD\u6301\u5934\u90E8\u3001\u8EAF\u5E72\u4E0E\u9AA8\u76C6\u914D\u51C6\uFF0C\u6309IdleFrameInterval\u968F\u673A\u505C\u7559\uFF1B\u4E0D\u590D\u7528\u79FB\u52A8\u5E27\uFF0C\u4E0D\u62FC\u63A5\u8EAB\u4F53\u4E0E\u7FC5\u8180\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_FDR_Pose_01
-      Offset: {x: 0, y: 0}
+      Offset: {x: 1.2, y: -1.8}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.1
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_NOR_FDR_Pose_02
-      Offset: {x: 0, y: 0}
+      Offset: {x: 1.2, y: -1.8}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.1
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -47,21 +47,16 @@ MonoBehaviour:
   VisualId: Northern_FrostDragon
   ConditionTask: CrownAnimationNotMoving
   Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76

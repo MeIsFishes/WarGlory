@@ -354,7 +354,7 @@
     {
       "Faction": 3,
       "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Whole_FarmEmpty_Empire",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmEmpty_Northern",
       "ConstructionAnimationId": "",
       "SolidAccents": false,
       "TintRegions": [
@@ -375,9 +375,10 @@
     {
       "Faction": 3,
       "State": "mill",
-      "ModelSpriteKey": "Crown_Settlement_Whole_FarmMill_Empire",
-      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Farm_Mill_Empire",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmMill_Northern",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Farm_Mill_Northern",
       "SolidAccents": false,
+      "ConstructionFullFrame": false,
       "TintRegions": [
         {
           "x": 0,
@@ -387,18 +388,19 @@
         }
       ],
       "ConstructionRegion": {
-        "x": 0,
-        "y": 0,
-        "width": 1,
-        "height": 1
+        "x": 0.3,
+        "y": 0.55,
+        "width": 0.46,
+        "height": 0.45
       }
     },
     {
       "Faction": 3,
       "State": "post",
-      "ModelSpriteKey": "Crown_Settlement_Whole_FarmPost_Empire",
-      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Farm_Post_Empire",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmPost_Northern",
+      "ConstructionAnimationId": "CrownAnimation_WholeBuild_Farm_Post_Northern",
       "SolidAccents": false,
+      "ConstructionFullFrame": false,
       "TintRegions": [
         {
           "x": 0,
@@ -408,10 +410,10 @@
         }
       ],
       "ConstructionRegion": {
-        "x": 0,
-        "y": 0,
-        "width": 1,
-        "height": 1
+        "x": 0.3,
+        "y": 0.55,
+        "width": 0.46,
+        "height": 0.45
       }
     }
   ],

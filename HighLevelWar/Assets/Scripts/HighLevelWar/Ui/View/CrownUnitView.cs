@@ -11,7 +11,7 @@ namespace HighLevelWar
         public CrownSpriteVisual Unit,HitFlash,Effect,PoseEcho;
         public Image ReloadIcon;
         public UnityEngine.Rendering.SortingGroup DrawingGroup,OcclusionGroup;
-        public Image HealthTrack,HealthFill,ShieldTrack,ShieldFill,StatusBacking;
+        public Image HealthTrack,HealthFill,HealthTrail,ShieldTrack,ShieldFill,ShieldTrail,StatusBacking;
         public CrownSpriteVisual OcclusionBody;
         public RawImage ShieldPulse;
         public RawImage TemporaryShieldIcon;
@@ -20,7 +20,7 @@ namespace HighLevelWar
         public CrownSpriteVisual TemporaryShieldGlow;
         public CrownSpriteVisual HeroHalo,HeroRing;
         public TextMeshProUGUI Status,Feedback;
-        public Image SpTrack,SpFill;
+        public Image SpTrack,SpFill,SpTrail;
         public Image[] PreviewGuaranteed,PreviewPossible;
         public GameObject AltStats;
         public RawImage[] StatIcons;

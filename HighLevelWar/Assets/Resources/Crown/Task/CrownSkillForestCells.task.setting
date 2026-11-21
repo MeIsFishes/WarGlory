@@ -1,0 +1,77 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Sequence"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Sequence",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Cells",
+          "Spread"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Cells",
+      "Type": "HighLevelWar.TaskOnceCrownSkillCells",
+      "Fields": {
+        "TargetType": {
+          "Source": "Value",
+          "Value": "Cell"
+        },
+        "MinRange": {
+          "Source": "Blackboard",
+          "Value": "MinRange"
+        },
+        "Range": {
+          "Source": "Blackboard",
+          "Value": "Range"
+        },
+        "GridColor": {
+          "Source": "Blackboard",
+          "Value": "GridColor"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Spread",
+      "Type": "HighLevelWar.TaskOnceCrownSkillForestPropagation",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

@@ -34,8 +34,14 @@ namespace HighLevelWar
     {
         public CrownPlayerControl Control;
         public string RoleId;
+#if UNITY_EDITOR && ODIN_INSPECTOR
+        [Sirenix.OdinInspector.DrawWithUnity]
+#endif
         public CrownFaction LastLocalFaction;
         public bool HasLocalFaction;
+#if UNITY_EDITOR && ODIN_INSPECTOR
+        [Sirenix.OdinInspector.DrawWithUnity]
+#endif
         public CrownFaction Faction;
         public int ColorRgb,Team=1;
         [UnityEngine.Tooltip("-1 uses the standard starting resources.")]
@@ -57,6 +63,9 @@ namespace HighLevelWar
     {
         public string MapId;
         public CrownPlayerSetup[] Players;
+#if UNITY_EDITOR && ODIN_INSPECTOR
+        [Sirenix.OdinInspector.DrawWithUnity]
+#endif
         public CrownFaction LeftFaction=CrownFaction.Empire;
         public int LeftColorRgb,RightColorRgb;
         public int FirstPlayer,HumanPlayer;

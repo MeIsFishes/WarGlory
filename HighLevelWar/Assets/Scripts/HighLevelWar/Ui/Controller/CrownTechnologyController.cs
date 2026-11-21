@@ -8,22 +8,22 @@ namespace HighLevelWar
     {
         private CrownBattleComponent component;
         private ListenableItemListener changed;
-        private RectTransform trigger,toolbar;
+        private RectTransform trigger;
+        private const float MaximumPanelHeight=906;
         private float panelHeight=850;
+        private readonly Dictionary<string,Vector2> positions=new();
         private string hoveredTechnology;
         private readonly List<CrownTechnologyCsvData> catalog=new();
         public CrownBattleComponent BattleData=>component;
-        public RectTransform Panel=>m_View.Panel;
-        public float PanelScale=>m_View.SlideClip.localScale.x;
         public static string[] Buildings(CrownFaction faction)=>faction==CrownFaction.Empire?new[]{BbxCommon.LocApi.GetLocText("CROWN_TEXT_0779"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0780"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0781"),BbxCommon.LocApi.GetLocText("CROWN_TECH_BUILDING_TRAINING_GROUND")}:
             faction==CrownFaction.Republic?new[]{BbxCommon.LocApi.GetLocText("CROWN_TEXT_0783"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0784"),BbxCommon.LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0786")}:System.Array.Empty<string>();
         public static string TierName(CrownFaction faction,int tier)=>CrownUiText.BaseName(faction,tier);
-        public void Open(RectTransform icon,RectTransform bar,CrownBattleComponent data=null)
+        public void Open(RectTransform icon,CrownBattleComponent data=null)
         {
             var battle=data??EcsApi.GetSingletonRawComponent<CrownBattleComponent>();var state=battle?.State;
             if(state==null || !CrownTechnologyRules.HasCatalog(state.Armies[state.CurrentPlayer].Info.Faction))
             {if(IsShown())Hide();return;}
-            trigger=icon;toolbar=bar;Dropdown.Open();if(!IsShown()){component=battle;Show();}
+            trigger=icon;Dropdown.Open();if(!IsShown()){component=battle;Show();}
         }
         protected override void InitListeners()=>changed=ModelWrapper.CreateVariableDirtyListener<int>(EControllerLifeCycle.Show,_=>Refresh());
         protected override void OnDropdownShow()
@@ -34,60 +34,92 @@ namespace HighLevelWar
             var s=component?.State;if(s==null){Hide();return;}
             var buildings=Buildings(s.Armies[s.CurrentPlayer].Info.Faction);catalog.AddRange(CrownTechnologyRules.Catalog(s.Armies[s.CurrentPlayer].Info.Faction));
             if(buildings.Length!=m_View.BuildingLabels.Length || catalog.Count==0){Hide();return;}
-            float[] tops=new float[5];tops[0]=94;
+            CrownTechnologyRules.ValidateCatalog();
+            positions.Clear();m_View.Connections.ClearItems();
+            // Keep first/last rows clear of the viewport's soft clipping bands.
+            float[] tops=new float[5];tops[0]=118;
             for(int row=0;row<4;row++)
             {
-                int maximum=0;
-                for(int tier=1;tier<=3;tier++)
-                {int count=0;foreach(var d in catalog)if(d.Building==buildings[row] && d.Tier==tier)count++;maximum=Mathf.Max(maximum,count);}
-                tops[row+1]=tops[row]+Mathf.Max(row<2?212:156,Mathf.CeilToInt(maximum/3f)*104+4);
-            }
-            panelHeight=tops[4]+20;
-            m_View.Panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,panelHeight);
-            m_View.SlideClip.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,panelHeight);
-            m_View.Paper.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,panelHeight-24);
-            ((RectTransform)m_View.Technologies.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,panelHeight);
-            for(int i=0;i<3;i++)
-            {
-                m_View.TierPanels[i].rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,panelHeight-24);
-                var header=m_View.TierHeaders[i].rectTransform;header.anchoredPosition=new Vector2(header.anchoredPosition.x,panelHeight*.5f-53);
-                var label=m_View.TierLabels[i].rectTransform;label.anchoredPosition=new Vector2(label.anchoredPosition.x,panelHeight*.5f-53);
-                var column=m_View.ColumnLines[i];column.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,panelHeight-106);
-                m_View.RowLines[i].anchoredPosition=new Vector2(0,panelHeight*.5f-tops[i+1]);
-            }
-            for(int row=0;row<4;row++)
-            {
-                m_View.BuildingLabels[row].text=buildings[row];
-                var label=m_View.BuildingLabels[row].rectTransform;
-                label.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,tops[row+1]-tops[row]);
-                label.anchoredPosition=new Vector2(label.anchoredPosition.x,panelHeight*.5f-(tops[row]+tops[row+1])*.5f);
+                var remaining=catalog.FindAll(d=>d.Building==buildings[row]);
+                float cursor=tops[row]+20;
+                for(int start=0;start<remaining.Count;)
+                {
+                    var seed=remaining[start];bool related=seed.Prerequisites.Length>0;
+                    foreach(var other in remaining)if(System.Array.IndexOf(other.Prerequisites,seed.Id)>=0)related=true;
+                    if(!related){start++;continue;}
+                    var group=new List<CrownTechnologyCsvData>{seed};remaining.RemoveAt(start);
+                    for(int g=0;g<group.Count;g++)
+                        for(int n=remaining.Count-1;n>=0;n--)
+                            if(System.Array.IndexOf(group[g].Prerequisites,remaining[n].Id)>=0 || System.Array.IndexOf(remaining[n].Prerequisites,group[g].Id)>=0)
+                            {group.Add(remaining[n]);remaining.RemoveAt(n);}
+                    int height=0;
+                    for(int tier=1;tier<=3;tier++)
+                    {
+                        int count=0;
+                        foreach(var data in catalog)if(data.Tier==tier && group.Contains(data))
+                            positions[data.Id]=new Vector2(-335+(tier-1)*400,-cursor-52-count++*104);
+                        height=Mathf.Max(height,count);
+                    }
+                    cursor+=height*104;
+                }
+                int looseRows=0;
                 for(int tier=1;tier<=3;tier++)
                 {
-                    int count=0;foreach(var d in catalog)if(d.Building==buildings[row] && d.Tier==tier)count++;
-                    int index=0,lines=Mathf.CeilToInt(count/3f);
-                    foreach(var d in catalog)
+                    int count=remaining.FindAll(d=>d.Tier==tier).Count,index=0;
+                    foreach(var data in remaining)
                     {
-                        if(d.Building!=buildings[row] || d.Tier!=tier)continue;
+                        if(data.Tier!=tier)continue;
                         int inLine=Mathf.Min(3,count-index/3*3);
-                        float x=-335+(tier-1)*400+(index%3-(inLine-1)*.5f)*124;
-                        float y=-(tops[row]+tops[row+1])*.5f-(index/3-(lines-1)*.5f)*104;
-                        var card=m_View.Technologies.AddItem<CrownTechnologyCardController>();card.Bind(d,Select,HoverTechnology);card.SetPosition(new Vector2(x,y));index++;
+                        positions[data.Id]=new Vector2(-335+(tier-1)*400+(index%3-(inLine-1)*.5f)*124,-cursor-52-index/3*104);index++;
                     }
+                    looseRows=Mathf.Max(looseRows,Mathf.CeilToInt(count/3f));
                 }
+                tops[row+1]=Mathf.Max(tops[row]+(row<2?236:180),cursor+looseRows*104+20);
+            }
+            // Outer frame and inset viewport together reserve 48 units outside Content.
+            float contentHeight=tops[4]+44;panelHeight=Mathf.Min(MaximumPanelHeight,contentHeight+48);
+            m_View.Panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,panelHeight);
+            m_View.SlideClip.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,panelHeight);
+            m_View.Content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,contentHeight);
+            var cards=(RectTransform)m_View.Technologies.transform;var links=(RectTransform)m_View.Connections.transform;
+            cards.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,contentHeight);links.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,contentHeight);
+            cards.anchoredPosition=links.anchoredPosition=new Vector2(0,-contentHeight*.5f);
+            m_View.Scroll.vertical=contentHeight>m_View.Scroll.viewport.rect.height;
+            m_View.Scroll.verticalScrollbar.gameObject.SetActive(m_View.Scroll.vertical);
+            m_View.Scroll.StopMovement();m_View.Scroll.verticalNormalizedPosition=1;
+            for(int i=0;i<3;i++)
+            {
+                var mask=m_View.TierPanels[i].rectTransform;mask.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,contentHeight);
+                mask.anchoredPosition=new Vector2(mask.anchoredPosition.x,-contentHeight*.5f);
+                var column=m_View.ColumnLines[i];column.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,contentHeight-106);
+                column.anchoredPosition=new Vector2(column.anchoredPosition.x,-contentHeight*.5f-53);
+                m_View.RowLines[i].anchoredPosition=new Vector2(0,-tops[i+1]);
+            }
+            for(int row=0;row<4;row++)
+            {
+                m_View.BuildingLabels[row].text=buildings[row];var label=m_View.BuildingLabels[row].rectTransform;
+                label.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,tops[row+1]-tops[row]);
+                label.anchoredPosition=new Vector2(label.anchoredPosition.x,-(tops[row]+tops[row+1])*.5f);
+            }
+            foreach(var data in catalog)
+            {
+                var card=m_View.Technologies.AddItem<CrownTechnologyCardController>();card.Bind(data,Select,HoverTechnology);card.SetPosition(positions[data.Id]);
+                foreach(var parent in data.Prerequisites)
+                    m_View.Connections.AddItem<CrownTechnologyConnectionController>().Bind(positions[parent],positions[data.Id]);
             }
             Refresh();Layout();
         }
         private void HoverTechnology(string id,bool entered)
         {
             if(entered)hoveredTechnology=id;else if(hoveredTechnology==id)hoveredTechnology=null;
-            RefreshResourcePreview();
+            Refresh();
         }
         private void RefreshResourcePreview()
         {
             var s=component?.State;if(s==null)return;
             var d=hoveredTechnology==null?null:DataApi.GetData<CrownTechnologyCsvData>(hoveredTechnology);
             if(d==null || d.Placeholder || component.Commands.Count>0 || component.PresentationBlocked || !CrownObserver.CanControl(s) || s.Phase!=CrownPhase.Ready ||
-                CrownTechnologyRules.Completed(s.Armies[s.CurrentPlayer],d.Id) || s.Armies[s.CurrentPlayer].Progression.Research.TechnologyId==d.Id)
+                CrownTechnologyRules.Locked(s.Armies[s.CurrentPlayer],d) || !CrownTechnologyRules.PrerequisitesMet(s.Armies[s.CurrentPlayer],d) || CrownTechnologyRules.Completed(s.Armies[s.CurrentPlayer],d.Id) || s.Armies[s.CurrentPlayer].Progression.Research.TechnologyId==d.Id)
             {if(ReferenceEquals(component.ViewedResourceChange.Value.Source,this))component.ViewedResourceChange.SetValue(default);return;}
             component.ViewedResourceChange.SetValue(new CrownResourceChange{Source=this,Player=s.CurrentPlayer,Revision=s.Revision,Food=d.Food,Gold=d.Gold});
         }
@@ -115,37 +147,34 @@ namespace HighLevelWar
                 m_View.TierHeaders[i].color=new Color(.035f,.105f,.19f);
                 m_View.TierLabels[i].color=CrownUiColors.Text;
             }
-            string researching=s.Armies[s.CurrentPlayer].Progression.Research.TechnologyId;
-            for(int i=0;i<m_View.Technologies.ItemWrapper.Count;i++)m_View.Technologies.GetItem<CrownTechnologyCardController>(i).Refresh(s,researching);
+            for(int i=0;i<m_View.Technologies.ItemWrapper.Count;i++)m_View.Technologies.GetItem<CrownTechnologyCardController>(i).Refresh(s,hoveredTechnology);
             RefreshResourcePreview();
         }
         private void Layout()
         {
-            var canvas=(RectTransform)transform.GetComponentInParent<Canvas>().transform;
-            // Overlap the shared frame sprite's transparent rim so the visible borders touch.
-            float top=toolbar==null?60:canvas.rect.yMax-canvas.InverseTransformPoint(toolbar.TransformPoint(new Vector3(0,toolbar.rect.yMin,0))).y-12;
-            float scale=Mathf.Min(1,(canvas.rect.width-36)/1862f,(canvas.rect.height-top-16)/panelHeight);
-            m_View.SlideClip.localScale=Vector3.one*Mathf.Max(.1f,scale);m_View.SlideClip.anchoredPosition=new Vector2(12,-top);
-            m_View.Panel.anchoredPosition=new Vector2(695,-panelHeight*.5f+(1-Dropdown.Reveal)*panelHeight);
+            var board=UiApi.GetUiController<CrownBoardController>();
+            LayoutDropdown(Dropdown,m_View.Panel,board?.ResourceBar,m_View.SlideClip);
         }
         public bool ContainsPointer()
         {
             var canvas=transform.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
-            return IsShown() && RectTransformUtility.RectangleContainsScreenPoint(m_View.SlideClip,Input.mousePosition,camera) && RectTransformUtility.RectangleContainsScreenPoint(m_View.Panel,Input.mousePosition,camera);
+            return IsShown() && (RectTransformUtility.RectangleContainsScreenPoint(m_View.SlideClip,Input.mousePosition,camera) &&
+                RectTransformUtility.RectangleContainsScreenPoint(m_View.Panel,Input.mousePosition,camera) ||
+                UiApi.GetUiController<CrownAttributeTooltipController>()?.ContainsPointerFor(m_View.Panel)==true);
         }
         protected override void OnCrownUpdate(float deltaTime)
         {
             if(!IsShown() || component==null)return;
             var canvas=transform.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
-            bool inside=ContainsPointer() || trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(trigger,Input.mousePosition,camera) ||
-                UiApi.GetUiController<CrownTechnologyTooltipController>().ContainsPointer();
-            bool finished=Dropdown.Update(deltaTime,inside,true,component.UiBlockers>component.NonPausingUiBlockers || CrownPreferences.Pressed(CrownHotkey.Cancel));Layout();
-            if(finished)Hide();
+            bool inside=ContainsPointer() || trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(trigger,Input.mousePosition,camera);
+            if(component.UiBlockers>component.NonPausingUiBlockers || CrownPreferences.Pressed(CrownHotkey.Cancel))Dismiss();
+            Dropdown.TrackHover(deltaTime,inside);
+            if(Dropdown.Update(deltaTime))Hide();else Layout();
         }
         protected override void OnDropdownHide()
         {
             hoveredTechnology=null;if(component!=null && ReferenceEquals(component.ViewedResourceChange.Value.Source,this))component.ViewedResourceChange.SetValue(default);
-            UiApi.GetUiController<CrownTechnologyTooltipController>().Hide();m_View.Technologies.ClearItems();catalog.Clear();trigger=toolbar=null;
+            m_View.Technologies.ClearItems();m_View.Connections.ClearItems();catalog.Clear();positions.Clear();trigger=null;
             if(component!=null){component.UiBlockers=System.Math.Max(0,component.UiBlockers-1);component.NonPausingUiBlockers=System.Math.Max(0,component.NonPausingUiBlockers-1);}component=null;
         }
     }

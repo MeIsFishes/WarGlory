@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GoblinShaman_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GoblinShaman_Fatigue
+  Script: "\u6BD4\u666E\u901A\u4F5D\u507B\u5F85\u673A\u66F4\u6DF1\u5730\u4FEF\u8EAB\u4F4E\u5934\uFF0C\u6276\u817F\u5E76\u501A\u63A5\u5730\u9AA8\u5F27\u6728\u6756\uFF0C\u5F20\u53E3\u5598\u606F\uFF1B\u4FDD\u7559\u7834\u888D\u3001\u7FBD\u9970\u4E0E\u5782\u5E03\uFF0C\u53CC\u5E27\u54040.8\u79D2\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_SHM_Fatigue_01
+      Offset: {x: 0.665933, y: -2.452982}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.16
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_SHM_Fatigue_02
+      Offset: {x: 0.6233811, y: -2.452982}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.16
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.8
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GoblinShaman_Fatigue
+  VisualId: Goblin_GoblinShaman
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  IdleFrameInterval: {x: 0.8, y: 0.8}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

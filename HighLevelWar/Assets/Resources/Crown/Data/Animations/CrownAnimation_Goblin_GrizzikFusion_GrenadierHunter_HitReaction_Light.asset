@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_GrenadierHunter_HitReaction_Light
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_GrenadierHunter_HitReaction_Light
+  Script: "\u8F7B\u53D7\u51FB\u6536\u80A9\u4F4E\u5934\u3001\u53CC\u8DB3\u5C0F\u5E45\u5C48\u819D\u7A33\u4F4F\uFF0C\u4E24\u624B\u4ECD\u4ECE\u4E0B\u6258\u540C\u4E00\u5706\u58F3\uFF0C\u5355\u672A\u71C3\u5F15\u7EBF\u5B8C\u6574\uFF1B\u7EFF\u76AE\u730E\u8863\u84DD\u5DFE\u8170\u5E03/\u62A4\u8155\u88F8\u8DB3\u53CA\u95ED\u5408\u5F39\u888B\u4E0D\u53D8\uFF0C\u539A\u76F4\u80A9\u8089\u524D\u540E\u8FB9\u754C\u8FDE\u7EED\u65E0\u7ED1\u8089\u5E26\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_GrenadierHunter_Hit_Light
+      Offset: {x: -0.3112782, y: -0.55338347}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Hit_Light;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_GrenadierHunter_HitReaction
+  VisualId: Goblin_GrizzikFusion_GrenadierHunter
+  ConditionTask: CrownAnimationLightHit
+  Kind: 1
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationHitPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1.1;Echo.ToScale,float,1;Echo.FromAlpha,float,0;Echo.ToAlpha,float,1;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

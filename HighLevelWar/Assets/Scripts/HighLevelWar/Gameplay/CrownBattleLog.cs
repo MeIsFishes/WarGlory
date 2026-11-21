@@ -71,8 +71,19 @@ namespace HighLevelWar
                 if(placeVisible)e.CellMask|=1<<p;
             }
             e.KnowledgeCaptured=true;e.ObserverMask=entry.Visible;e.ActorMask=entry.ActorKnown;
+            e.ActorFacingLeft=actor?.FacingLeft??false;e.TargetFacingLeft=target?.FacingLeft??false;
             entry.Event=e;pending?.Entries.Add(entry);
             if(present){s.Events.Add(e);CrownPresentation.RecordKnowledge(s,e);}
+        }
+        internal static void CompleteAreaBurst(CrownBattleState state,int first,int pendingFirst)
+        {
+            int end=state.Events.Count;
+            // Unit overlays follow the area results on their own presentation clock.
+            while(end>first+1 && state.Events[end-1].Kind==CrownPresentation.UnitOverlayEventKind)end--;
+            var burst=state.Events[first];burst.AreaResultCount=end-first-1;state.Events[first]=burst;
+            var entries=state.PendingLog?.Entries;
+            if(entries==null)return;
+            var entry=entries[pendingFirst];entry.Event.AreaResultCount=burst.AreaResultCount;entries[pendingFirst]=entry;
         }
         public static void Commit(CrownBattleState s,CrownAction action)
         {
@@ -130,7 +141,12 @@ namespace HighLevelWar
             if(record.Observers.Exists(o=>o.Lines.Count>0))(s.History??=new List<CrownActionLog>()).Add(record);
             pending.CollectToPool();
         }
-        private static string Name(CrownUnitState unit)=>unit==null?CrownLocalization.Token("CROWN_TEXT_0121"):CrownLocalization.Token(DataApi.GetData<CrownUnitCsvData>(unit.UnitId).DisplayNameKey)+" #"+unit.Id;
+        private static string Name(CrownUnitState unit)
+        {
+            if(unit==null)return CrownLocalization.Token("CROWN_TEXT_0121");
+            string key=CrownBoardRules.UnitData(unit).ModelDisplayNameKey??DataApi.GetData<CrownUnitCsvData>(unit.UnitId).DisplayNameKey;
+            return CrownLocalization.Token(key)+" #"+unit.Id;
+        }
         public static string ActionName(CrownActionKind kind)
         {
             switch(kind)

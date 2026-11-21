@@ -1,4 +1,5 @@
 using BbxCommon;
+using BbxCommon.Ui;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +13,7 @@ namespace HighLevelWar
         private float m_HeroFeedbackSeconds;
         private int m_HeroLockPreviewUnit=-1;
         private string m_HeroLockPreviewOption;
+        private int m_HeroExperienceTooltipUnit=-1;
         private void ClearHeroFeedback()
         {
             m_HeroFeedbackRevision=component?.State?.Revision ?? -1;m_HeroUpgradeAccess=-1;m_PendingHeroFeedback=null;m_HeroFeedbackSeconds=0;
@@ -43,9 +45,34 @@ namespace HighLevelWar
             if(access==m_HeroUpgradeAccess)return;
             m_HeroUpgradeAccess=access;
             if(!m_View.HeroUpgradePanel.gameObject.activeSelf)return;
-            var unit=state.Phase==CrownPhase.Presenting && component.VisualSnapshot?
+            RefreshHeroProgression(ProgressionSelection(state));
+        }
+        private CrownUnitState ProgressionSelection(CrownBattleState state)
+        {
+            return state.Phase==CrownPhase.Presenting && component.VisualSnapshot?
                 component.VisualUnits.Find(x=>x.Id==selected):state.Units.Find(x=>x.Id==selected);
-            RefreshHeroProgression(unit);
+        }
+        private void ShowHeroExperienceTooltip()
+        {
+            var anchor=m_View.HeroExperienceRoot;
+            if(m_HeroExperienceTooltipUnit<0 || !anchor.gameObject.activeInHierarchy)return;
+            UiApi.GetUiController<CrownAttributeTooltipController>()?.Open(anchor,null,DescribeHeroExperience);
+        }
+        private string DescribeHeroExperience()
+        {
+            var state=component?.State;
+            if(state==null || selected!=m_HeroExperienceTooltipUnit)return string.Empty;
+            var unit=ProgressionSelection(state);
+            if(unit==null)return string.Empty;
+            int threshold=DataApi.GetData<CrownHeroProgressionData>().NextThreshold(unit.HeroLevel);
+            return threshold==0?LocApi.GetLocText("CROWN_HERO_XP_MAX"):
+                LocApi.GetLocText("CROWN_HERO_XP_PROGRESS",unit.HeroExperience,threshold);
+        }
+        private void ClearHeroExperienceTooltip()
+        {
+            if(m_HeroExperienceTooltipUnit<0)return;
+            m_HeroExperienceTooltipUnit=-1;
+            UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(m_View.HeroExperienceRoot);
         }
         private void RefreshHeroProgression(CrownUnitState unit)
         {
@@ -57,24 +84,32 @@ namespace HighLevelWar
             var hero=unit==null?null:CrownHeroRules.Definition(unit.UnitId);
             bool show=hero!=null && selectedUnits.Count==1;
             m_View.HeroUpgradePanel.gameObject.SetActive(show);
-            m_View.HeroExperienceRoot.gameObject.SetActive(show && m_View.InfoPortraitFrame.gameObject.activeSelf);
+            bool showExperience=show && m_View.InfoPortraitFrame.gameObject.activeSelf;
+            int experienceUnit=showExperience?unit.Id:-1;
+            if(m_HeroExperienceTooltipUnit!=experienceUnit)
+            {
+                ClearHeroExperienceTooltip();
+                m_HeroExperienceTooltipUnit=experienceUnit;
+            }
+            m_View.HeroExperienceRoot.gameObject.SetActive(showExperience);
             m_View.HeroUpgrades.ModifyCount<CrownHeroUpgradeChoiceController>(show?hero.UpgradeIds.Length:0);
             if(!show)return;
             var data=DataApi.GetData<CrownHeroProgressionData>();
             int threshold=data.NextThreshold(unit.HeroLevel);
             m_View.HeroExperienceFill.fillAmount=threshold==0?1:Mathf.Clamp01((float)unit.HeroExperience/threshold);
             m_View.HeroLevel.text=unit.HeroLevel.ToString();
-            m_View.HeroExperienceValue.text=threshold==0?LocApi.GetLocText("CROWN_HERO_XP_MAX"):
-                unit.HeroExperience+" / "+threshold;
             m_View.HeroUpgradePoints.text=LocApi.GetLocText("CROWN_HERO_POINTS",unit.HeroUpgradePoints);
-            LayoutHeroUpgradeTray(hero.UpgradeIds.Length);
+            var layout=CrownHeroUpgradeLayout.Size(hero.UpgradeIds);
+            LayoutHeroUpgradeTray(layout.x,layout.y);
             for(int i=0;i<hero.UpgradeIds.Length;i++)
             {
                 var option=DataApi.GetData<CrownHeroUpgradeCsvData>(hero.UpgradeIds[i]);
                 bool learned=unit.HeroUpgrades.Contains(option.Id);
-                m_View.HeroUpgrades.GetItem<CrownHeroUpgradeChoiceController>(i).Bind(option,unit.Id,i,
+                var cell=CrownHeroUpgradeLayout.Cell(hero.UpgradeIds,i);
+                m_View.HeroUpgrades.GetItem<CrownHeroUpgradeChoiceController>(i).Bind(option,unit.Id,i,hero.UpgradeIds.Length,
                     CrownHeroRules.UpgradeProblem(component.State,unit,option.Id)==null,learned,
-                    CrownHeroRules.UpgradeBlockedBy(unit,option.Id)!=null,QueueHeroUpgrade,PreviewHeroUpgradeLocks);
+                    CrownHeroRules.UpgradeBlockedBy(unit,option.Id)!=null || CrownHeroRules.GroupFull(unit,option),
+                    QueueHeroUpgrade,PreviewHeroUpgradeLocks,cell.y,cell.x,layout.y);
             }
             if(m_HeroLockPreviewUnit==unit.Id && m_HeroLockPreviewOption!=null)
                 PreviewHeroUpgradeLocks(unit.Id,m_HeroLockPreviewOption);
@@ -87,6 +122,8 @@ namespace HighLevelWar
             var hero=unit==null?null:CrownHeroRules.Definition(unit.UnitId);
             if(hero==null || !m_View.HeroUpgradePanel.gameObject.activeSelf)return;
             var option=optionId==null?null:DataApi.GetData<CrownHeroUpgradeCsvData>(optionId);
+            if(option!=null && (unit.HeroUpgrades.Contains(option.Id) || CrownHeroRules.UpgradeBlockedBy(unit,option.Id)!=null ||
+                CrownHeroRules.GroupFull(unit,option)))option=null;
             for(int i=0;i<hero.UpgradeIds.Length;i++)
                 m_View.HeroUpgrades.GetItem<CrownHeroUpgradeChoiceController>(i).SetLockPreview(
                     CrownHeroRules.UpgradesConflict(option,DataApi.GetData<CrownHeroUpgradeCsvData>(hero.UpgradeIds[i])));
@@ -99,7 +136,7 @@ namespace HighLevelWar
             component.QueueUnitIntent(new CrownAction{Kind=CrownActionKind.BuyHeroUpgrade,
                 Player=state.CurrentPlayer,Revision=state.Revision,Unit=unitId,HeroUpgradeId=optionId});
         }
-        private void LayoutHeroUpgradeTray(int count)
+        private void LayoutHeroUpgradeTray(int columns,int rows)
         {
             var info=(RectTransform)m_View.UnitPanel.transform;
             var infoSurface=info.GetComponent<Image>();var traySurface=m_View.HeroUpgradePanel.GetComponent<Image>();
@@ -107,19 +144,22 @@ namespace HighLevelWar
             float trayInset=m_View.PanelVisibleBottomPadding/(traySurface.pixelsPerUnit*traySurface.pixelsPerUnitMultiplier);
             float bottom=info.anchoredPosition.y-info.rect.height*info.pivot.y+infoInset-trayInset;
             float left=info.anchoredPosition.x+info.rect.width*(1-info.pivot.x)-infoInset+8+m_View.HeroUpgradeSidebar.rect.width-trayInset;
-            float contentWidth=count*CrownHeroUpgradeChoiceView.Width+Mathf.Max(0,count-1)*CrownHeroUpgradeChoiceView.Spacing;
-            float endWidth=m_View.EndTurn.gameObject.activeSelf?((RectTransform)m_View.EndTurn.transform).rect.width+16:0;
-            float available=Mathf.Max(140,((RectTransform)transform).rect.width-left-24-endWidth);
-            float width=Mathf.Min(contentWidth+40,available);
-            bool resized=!Mathf.Approximately(m_View.HeroUpgradePanel.rect.width,width) ||
-                !Mathf.Approximately(m_View.HeroUpgradeScroll.content.rect.width,contentWidth);
-            m_View.HeroUpgradePanel.sizeDelta=new Vector2(width,188);
-            m_View.HeroUpgradePanel.anchoredPosition=new Vector2(left+width*.5f,bottom+140+8+94);
+            if(columns>CrownHeroUpgradeChoiceView.Columns || rows>CrownHeroUpgradeChoiceView.MaxRows)
+                throw new System.InvalidOperationException("Hero upgrade tray supports at most sixteen options.");
+            float contentWidth=columns*CrownHeroUpgradeChoiceView.Width+Mathf.Max(0,columns-1)*CrownHeroUpgradeChoiceView.Spacing;
+            float contentHeight=rows*CrownHeroUpgradeChoiceView.Height+(rows-1)*CrownHeroUpgradeChoiceView.RowSpacing;
+            float width=contentWidth+40,height=contentHeight+36;
+            float skillHeight=CrownSkillItemView.ButtonSize+CrownSkillItemView.Padding*2;
+            // The lower row stays next to the skill tray; additional options lift the original row.
+            m_View.HeroUpgradePanel.sizeDelta=new Vector2(width,height);
+            m_View.HeroUpgradePanel.anchoredPosition=new Vector2(left+width*.5f,bottom+skillHeight+4+height*.5f);
             m_View.HeroUpgradeSidebar.anchoredPosition=new Vector2(trayInset,0);
-            m_View.HeroUpgradeScroll.viewport.sizeDelta=new Vector2(width-40,124);
-            m_View.HeroUpgradeScroll.content.sizeDelta=new Vector2(contentWidth,124);
-            m_View.HeroUpgradePoints.rectTransform.sizeDelta=new Vector2(width-40,26);
-            if(resized)m_View.HeroUpgradeScroll.horizontalNormalizedPosition=0;
+            m_View.HeroUpgradeSidebar.sizeDelta=new Vector2(36,height-trayInset*2);
+            m_View.HeroUpgradeViewport.sizeDelta=new Vector2(contentWidth,contentHeight);
+            m_View.HeroUpgradeViewport.anchoredPosition=new Vector2(0,-10);
+            ((RectTransform)m_View.HeroUpgrades.transform).sizeDelta=new Vector2(contentWidth,contentHeight);
+            m_View.HeroUpgradePoints.rectTransform.sizeDelta=new Vector2(width-40,20);
+            m_View.HeroUpgradePoints.rectTransform.anchoredPosition=new Vector2(0,height*.5f-17);
         }
     }
 }

@@ -15,14 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_BorderGuard_PrimaryAttack_Release
-  Script: Northern_BorderGuard PrimaryAttack_Release; complete authored pose(s);
-    movement alternates at 0.6 seconds.
+  Script: "\u5411\u659C\u4E0A\u65B9\u62AC\u5F13\u629B\u5C04\uFF1B\u5B8C\u6574\u91CD\u7ED8\u5C04\u51FB\u59FF\u6001\uFF0C\u80CC\u540E\u7BAD\u888B\u4E0E\u7B49\u8EAB\u76F4\u77DB\u5206\u522B\u7531\u76AE\u5E26\u56FA\u5B9A\uFF0C\u6574\u77DB\u6CBF\u540C\u4E00\u659C\u8F74\u53F3\u79FB\uFF0C\u5C3E\u7AEF\u9AD8\u4E8E\u9774\u5E95\u3002\u7BAD\u6CBF\u5171\u4EAB\u9AD8\u5F27\u7BAD\u77E2\u914D\u7F6E\u98DE\u884C\u62B5\u8FBE\u540E\u547D\u4E2D\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_NOR_BDG_Primary_Release
-      Offset: {x: 0, y: 0}
+    - SpriteKey: Crown_NOR_BDG_PrimaryAttack_01
+      Offset: {x: 0.9860474, y: 1.8510127}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.8911238
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -41,21 +40,16 @@ MonoBehaviour:
   VisualId: Northern_BorderGuard
   ConditionTask: CrownAnimationNotMoving
   Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: Crown_FX_Arrow
-    ProjectileTaskKey: CrownProjectileStyle
-    ProjectileTaskParameters: Crown.Projectile.Normal.SpriteKey,string,Crown_FX_Arrow;Crown.Projectile.Normal.Speed,float,4.2;Crown.Projectile.Normal.Size,float,48;Crown.Projectile.Normal.ArcHeight,float,0.55;Crown.Projectile.Strong.SpriteKey,string,Crown_FX_Arrow;Crown.Projectile.Strong.Speed,float,4.2;Crown.Projectile.Strong.Size,float,48;Crown.Projectile.Strong.ArcHeight,float,0.55
-    ProjectileSpeed: 4.2
-    ProjectileSize: 48
-    ArcHeight: 0.55
-    ProjectileSpinSpeed: 0
-    LaunchOffset: {x: 20, y: 21}
+    ProjectileId: Projectile_FX_Arrow_02
+    LaunchOffset: {x: 25.616573, y: 34.46283}
+    ContactSeconds: 0
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76

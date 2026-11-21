@@ -10,6 +10,11 @@ Shader "Crown/UnitDye"
         _Color ("Tint", Color) = (1,1,1,1)
         _TeamColor ("Player color", Color) = (0.66,0.2,0.28,1)
         _SourceProfile ("Source palette: red / teal / blue / flash / HQ cyan / goblin flags / saturated red / muted blue", Float) = 0
+        _DyeProtectCount ("Dye exclusion region count", Float) = 0
+        _DyeProtectRect0 ("Dye exclusion region 0", Vector) = (0,0,0,0)
+        _DyeProtectRect1 ("Dye exclusion region 1", Vector) = (0,0,0,0)
+        _DyeProtectRect2 ("Dye exclusion region 2", Vector) = (0,0,0,0)
+        _DyeProtectRect3 ("Dye exclusion region 3", Vector) = (0,0,0,0)
         _Desaturation ("Acted desaturation", Range(0,1)) = 0
         _PriestWhite ("Priest ivory vestments", Range(0,1)) = 0
         _StencilComp ("Stencil Comparison", Float) = 8
@@ -46,12 +51,19 @@ Shader "Crown/UnitDye"
             fixed4 _Color, _TextureSampleAdd, _TeamColor;
             float4 _ClipRect;
             float _SourceProfile;
+            float _DyeProtectCount;
+            float4 _DyeProtectRect0,_DyeProtectRect1,_DyeProtectRect2,_DyeProtectRect3;
             float _Desaturation;
             float _PriestWhite;
             v2f vert(appdata v)
             {
                 v2f o;UNITY_SETUP_INSTANCE_ID(v);UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 o.local=v.vertex;o.vertex=UnityObjectToClipPos(v.vertex);o.uv=v.uv*_CrownUvRect.zw+_CrownUvRect.xy;o.color=v.color*_Color;return o;
+            }
+            float protectedArea(float2 uv,float4 r)
+            {
+                return step(r.x,uv.x)*step(uv.x,r.x+r.z)*step(r.y,uv.y)*step(uv.y,r.y+r.w)*
+                    step(.00001,r.z)*step(.00001,r.w);
             }
             fixed4 frag(v2f i):SV_Target
             {
@@ -89,6 +101,13 @@ Shader "Crown/UnitDye"
                 #endif
                 // Retain the source's light/shadow and a small neutral highlight component.
                 float3 dyed=saturate(target*(hi/.7)+(1-target)*lo*.12);
+                float2 poseUv=(i.uv-_CrownUvRect.xy)/_CrownUvRect.zw;
+                float excluded=0;
+                if(_DyeProtectCount>.5)excluded=max(excluded,protectedArea(poseUv,_DyeProtectRect0));
+                if(_DyeProtectCount>1.5)excluded=max(excluded,protectedArea(poseUv,_DyeProtectRect1));
+                if(_DyeProtectCount>2.5)excluded=max(excluded,protectedArea(poseUv,_DyeProtectRect2));
+                if(_DyeProtectCount>3.5)excluded=max(excluded,protectedArea(poseUv,_DyeProtectRect3));
+                mask*=1-excluded;
                 rgb=lerp(rgb,dyed,mask);
                 // Priest linen stays ivory; colored vestments retain the full faction dye.
                 // Whitening must not wash out the red-source shoulder cloth and trim.

@@ -8,6 +8,13 @@
   },
   "Units": [
     {
+      "UnitId": "Republic_Assassin",
+      "RecruitScoreTask": "AiConsulRecruitScore",
+      "RecruitBias": 20,
+      "Positions": ["机动"],
+      "GoldBonus": 0
+    },
+    {
       "UnitId": "Republic_SpearMilitia",
       "RecruitScoreTask": "AiConsulRecruitScore",
       "RecruitBias": 20,

@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32,29 +32,30 @@ MonoBehaviour:
         width: 1
         height: 1
     DefaultFrameSeconds: 0.8
-    Events: []
-    Dependencies: []
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_ActionSurge_FlashCast;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies:
+    - Kind: 1
+      Key: Crown_ActionSurge_FlashCast
   GroupId: Empire_Karl_Level3_ActionSurge
   VisualId: Empire_Karl_Level3
   ConditionTask: CrownAnimationAlways
   Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
   PresentationTaskKey: CrownAnimationOverlayPresentation
-  PresentationTaskParameters: Overlay.AnimationKey,string,Shared_Effects_WhiteColumn;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,0.18
+  PresentationTaskParameters: Overlay.AnimationKey,string,Shared_Effects_WhiteColumn;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,0.82
   EffectSize: 76
   EffectScaleWithModel: 1
   GroundAnchor: {x: 0.5, y: 0.5}

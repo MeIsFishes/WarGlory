@@ -15,13 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_Hunter_PrimaryAttack_Release
-  Script: "\u5F13\u624B\u6301\u5F13\u5411\u53F3\u653E\u7BAD\uFF0C\u7BAD\u77E2\u9996\u5E27\u63D0\u4EA4\uFF1B\u65A7\u6536\u7EB3\u8170\u4FA7\uFF0C\u65E0\u8FD1\u6218\u98CE\u75D5\uFF0C\u5F13\u5F26\u548C\u7BAD\u6746\u6CBF\u900F\u89C6\u5BF9\u9F50\u3002"
+  Script: "\u5B8C\u6574\u91CD\u7ED8\u62AC\u5F13\u659C\u4E0A\u629B\u5C04\uFF1B\u957F\u53CD\u66F2\u5F13\u7531\u53CC\u624B\u4F7F\u7528\uFF0C\u7BAD\u888B\u80CC\u8D1F\uFF0C\u77ED\u65A7\u6536\u6302\u8170\u4FA7\u3002\u9AD8\u5F27\u7BAD\u77E2\u7531\u6B63\u5F0F\u91CA\u653E\u70B9\u98DE\u884C\u62B5\u8FBE\u540E\u547D\u4E2D\uFF0C\u4EBA\u7269\u65E0\u8FD1\u6218\u98CE\u75D5\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_NOR_HUN_Primary_A
-      Offset: {x: 2.7862232, y: -0.92931926}
+    - SpriteKey: Crown_NOR_HUN_PrimaryAttack_01
+      Offset: {x: 4.884185, y: 2.7703135}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.89938736
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -40,21 +40,16 @@ MonoBehaviour:
   VisualId: Northern_Hunter
   ConditionTask: CrownAnimationNotMoving
   Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: Crown_FX_Arrow
-    ProjectileTaskKey: CrownProjectileStyle
-    ProjectileTaskParameters: Crown.Projectile.Normal.SpriteKey,string,Crown_FX_Arrow;Crown.Projectile.Normal.Speed,float,4.2;Crown.Projectile.Normal.Size,float,48;Crown.Projectile.Normal.ArcHeight,float,0.55;Crown.Projectile.Strong.SpriteKey,string,Crown_FX_Arrow;Crown.Projectile.Strong.Speed,float,4.2;Crown.Projectile.Strong.Size,float,48;Crown.Projectile.Strong.ArcHeight,float,0.55
-    ProjectileSpeed: 4.2
-    ProjectileSize: 48
-    ArcHeight: 0.55
-    ProjectileSpinSpeed: 0
-    LaunchOffset: {x: 15.8, y: 20.5}
+    ProjectileId: Projectile_FX_Arrow_02
+    LaunchOffset: {x: 28.105722, y: 34.72013}
+    ContactSeconds: 0
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76

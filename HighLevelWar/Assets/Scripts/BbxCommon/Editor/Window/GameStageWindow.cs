@@ -119,7 +119,10 @@ namespace BbxCommon.Editor
         private void DrawEntries()
         {
             m_EntryListWidth = ClampEntryListWidth(m_EntryListWidth);
-            using (new EditorGUILayout.HorizontalScope())
+            // Keep the scroll viewports within the window without a zero-size Area.
+            var contentHeight = Mathf.Max(1f,
+                position.height - EditorStyles.toolbar.fixedHeight - EditorGUIUtility.standardVerticalSpacing);
+            using (new EditorGUILayout.HorizontalScope(GUILayout.Height(contentHeight)))
             {
                 DrawEntryList();
                 DrawEntryDivider();

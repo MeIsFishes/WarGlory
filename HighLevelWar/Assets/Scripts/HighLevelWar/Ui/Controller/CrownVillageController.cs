@@ -28,9 +28,9 @@ namespace HighLevelWar
         private float busyTime;
         private Vector2 flagGroundPosition;
         private bool captureDropping;
-        public void ShowCaptureDrop(Sprite sprite,int color,float seconds)
+        public void ShowCaptureDrop(int color,float seconds)
         {
-            ShowCapture(sprite,color,0,0,true,true);
+            ShowCapture(color,0,0,true,true);
             m_View.CapturePips.gameObject.SetActive(false);m_View.ProsperityPips.gameObject.SetActive(false);
             float t=Mathf.Clamp01(seconds/CrownPresentation.CaptureFlagDropSeconds);
             float height=BbxCommon.DataApi.GetData<CrownPresentationData>()?.CaptureFlagDropHeight??120;
@@ -40,6 +40,10 @@ namespace HighLevelWar
         {
             if(!captureDropping)return;
             FlagDrawRoot.anchoredPosition=flagGroundPosition;captureDropping=false;
+        }
+        public void ShowCaptureTint(float progress)
+        {
+            if(captureMaterial!=null)captureMaterial.SetFloat("_Progress",Mathf.Clamp01(progress));
         }
         public int FlagFrame=>windFrame;
         public float WindWait=>windWait;
@@ -278,7 +282,7 @@ namespace HighLevelWar
             }
 
         }
-        public void ShowCapture(Sprite sprite,int color,int capture,int prosperity,bool owned,bool visible,bool headquarters=false)
+        public void ShowCapture(int color,int capture,int prosperity,bool owned,bool visible,bool headquarters=false)
         {
             m_View.Flag.gameObject.SetActive(visible);m_View.Flag.enabled=visible && !headquarters;
             m_View.CapturePips.gameObject.SetActive(visible && (headquarters || !owned));
@@ -287,15 +291,12 @@ namespace HighLevelWar
             m_View.CapturePips.rectTransform.sizeDelta=headquarters?new Vector2(45,11.7f):new Vector2(30,9);
             m_View.CapturePips.rectTransform.anchoredPosition=headquarters?
                 new Vector2(FlagDrawRoot.anchoredPosition.x,headquartersPipsY):FlagDrawRoot.anchoredPosition+new Vector2(0,-35);
-            // Goblin has its own identity image; never substitute Republic's animated emblem.
-            var frames=sprite!=null && sprite.name.Contains("Goblin")?null:
-                sprite!=null && sprite.name.Contains("Empire")?m_View.EmpireFlagFrames:m_View.RepublicFlagFrames;
+            var frames=m_View.FlagFrames;
             if(flagFrames!=frames){flagFrames=frames;windFrame=0;waving=false;windTime=0;windWait=.8f+(float)windRandom.NextDouble()*.7f;}
-            m_View.Flag.sprite=flagFrames!=null && flagFrames.Length==4?flagFrames[windFrame]:sprite;
+            m_View.Flag.sprite=flagFrames!=null && flagFrames.Length==4?flagFrames[windFrame]:null;
             if(!visible)return;
             if(captureMaterial==null)captureMaterial=new Material(m_View.CaptureMaterial);
             m_View.Flag.material=captureMaterial;captureMaterial.SetColor("_PlayerColor",CrownPlayerColors.Color(color));
-            captureMaterial.SetFloat("_GoblinCloth",sprite!=null&&sprite.name.Contains("Goblin")?1:0);
             captureMaterial.SetFloat("_Progress",owned?1:capture/3f);
             m_View.CapturePips.Set(capture,CrownPlayerColors.Color(color));m_View.ProsperityPips.Set(prosperity,CrownPlayerColors.Color(color));
         }

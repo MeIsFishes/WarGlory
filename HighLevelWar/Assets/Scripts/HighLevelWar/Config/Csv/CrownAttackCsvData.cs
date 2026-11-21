@@ -22,7 +22,8 @@ namespace HighLevelWar
         public ECrownAttackTag Tags;
         public int DamageMin, DamageMax, Strikes, MinRange, MaxRange, ScatterCount;
         public int ReloadTurns;
-        public float VolleyInterval;
+        public float StrikeInterval=.6f;
+        public float VolleyInterval=>StrikeInterval;
         public ECrownUnitTag[] BonusTags=Array.Empty<ECrownUnitTag>();
         public int[] BonusValues=Array.Empty<int>();
         // Known modifier channels plus configured OR groups; rebuilt only during validation.
@@ -64,8 +65,9 @@ namespace HighLevelWar
             Indirect=ParseIntFromKey(nameof(Indirect))==1; Scatter=ParseIntFromKey(nameof(Scatter))==1;
             Reload=ParseIntFromKey(nameof(Reload))==1;SkillOnly=ParseIntFromKey(nameof(SkillOnly))==1;
             ReloadTurns=ParseIntFromKey(nameof(ReloadTurns));
-            VolleyInterval=ParseFloatFromKey(nameof(VolleyInterval),0);
-            if(VolleyInterval<0 || float.IsNaN(VolleyInterval) || float.IsInfinity(VolleyInterval))throw new ArgumentException("Invalid volley interval: "+Id);
+            StrikeInterval=ParseFloatFromKey(nameof(StrikeInterval),.6f);
+            if(StrikeInterval==0 && !Scatter)StrikeInterval=.6f;
+            if(StrikeInterval<0 || float.IsNaN(StrikeInterval) || float.IsInfinity(StrikeInterval))throw new ArgumentException("Invalid strike interval: "+Id);
             GridColor=ParseColorFromKey(nameof(GridColor),Color.red);
             string bonusTags=GetStringFromKey(nameof(BonusTags));
             var groups=string.IsNullOrWhiteSpace(bonusTags)?Array.Empty<string>():bonusTags.Split(';');

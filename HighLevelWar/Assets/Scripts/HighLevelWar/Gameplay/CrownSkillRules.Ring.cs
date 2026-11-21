@@ -4,7 +4,6 @@ using System.Globalization;
 using BbxCommon;
 namespace HighLevelWar
 {
-    public enum ECrownSkillRequirement { None, Wounded, SpentAction, RingEnemy }
     public static partial class CrownSkillRules
     {
         internal static void BuildPoseSequence(TaskContextCrownSkill context,string key,CrownPoseRecovery recovery)
@@ -37,34 +36,6 @@ namespace HighLevelWar
                 }
             }
             finally{declaration.CollectToPool();}
-        }
-        internal static void FaceToward(CrownUnitState unit,CrownCell cell)
-        {
-            int x=cell.X-unit.Cell.X,y=cell.Y-unit.Cell.Y;
-            if(x==0 && y==0)return;
-            unit.Facing=Math.Abs(x)>Math.Abs(y)?x>0?1:3:y>0?2:0;
-        }
-        internal static string RequirementProblem(CrownBattleState state,CrownUnitState unit,ECrownSkillRequirement requirement)
-        {
-            if(requirement==ECrownSkillRequirement.Wounded && unit.Hp>=CrownBoardRules.UnitData(unit).Hp ||
-                requirement==ECrownSkillRequirement.SpentAction && !CrownSkillRecovery.ActionSpent(unit))return LocApi.GetLocText("CROWN_SKILL_NO_EFFECT");
-            if(requirement!=ECrownSkillRequirement.RingEnemy)return null;
-            foreach(var target in state.Units)
-                if(target.Hp>0 && CrownTeamRules.IsEnemy(state,target.Owner,unit.Owner) && CrownBoardRules.UnitVisible(state,unit.Owner,target))
-                {
-                    for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++)
-                        if((x!=0||y!=0) && CrownBoardRules.Footprint(target).Contains(new CrownCell(unit.Cell.X+x,unit.Cell.Y+y)))return null;
-                }
-            return LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");
-        }
-        internal static void RefreshLevelPassives(CrownUnitState unit)
-        {
-            ClearPassives(unit);
-            foreach(var owned in unit.Skills)
-            {
-                var skill=DataApi.GetData<CrownSkillCsvData>(owned.Id);
-                if(skill?.IsPassive==true)MountPassive(unit,skill);
-            }
         }
     }
 }

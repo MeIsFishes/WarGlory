@@ -1,0 +1,130 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAnimationEvent",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_9"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_9",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownAnimationMotion_2",
+          "TaskOnceCrownAnimationEcho_5"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAnimationMotion_2",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationMotion",
+      "Fields": {
+        "Enabled": {
+          "Source": "Blackboard",
+          "Value": "Motion.Enabled"
+        },
+        "HoldEnd": {
+          "Source": "Blackboard",
+          "Value": "Motion.HoldEnd"
+        },
+        "Direction": {
+          "Source": "Value",
+          "Value": "OppositeFacing"
+        },
+        "Ease": {
+          "Source": "Value",
+          "Value": "OutCubic"
+        },
+        "FromDistance": {
+          "Source": "Blackboard",
+          "Value": "Motion.FromDistance"
+        },
+        "ToDistance": {
+          "Source": "Blackboard",
+          "Value": "Motion.ToDistance"
+        },
+        "Delay": {
+          "Source": "Blackboard",
+          "Value": "Motion.Delay"
+        },
+        "Duration": {
+          "Source": "Blackboard",
+          "Value": "Motion.Duration"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAnimationEcho_5",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationEcho",
+      "Fields": {
+        "Enabled": {
+          "Source": "Blackboard",
+          "Value": "Echo.Enabled"
+        },
+        "Ease": {
+          "Source": "Value",
+          "Value": "OutCubic"
+        },
+        "FromScale": {
+          "Source": "Blackboard",
+          "Value": "Echo.FromScale"
+        },
+        "ToScale": {
+          "Source": "Blackboard",
+          "Value": "Echo.ToScale"
+        },
+        "FromAlpha": {
+          "Source": "Blackboard",
+          "Value": "Echo.FromAlpha"
+        },
+        "ToAlpha": {
+          "Source": "Blackboard",
+          "Value": "Echo.ToAlpha"
+        },
+        "Delay": {
+          "Source": "Blackboard",
+          "Value": "Echo.Delay"
+        },
+        "Duration": {
+          "Source": "Blackboard",
+          "Value": "Echo.Duration"
+        },
+        "AlphaEase": {
+          "Source": "Value",
+          "Value": "Linear"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

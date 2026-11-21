@@ -32,6 +32,7 @@ namespace HighLevelWar
                 catch { army.Progression.AttributeCache.Remove(unitId);throw; }
                 finally { subject.CollectToPool(); }
             }
+            if(stats.HasFixedHeroCosts)stats.HeroRecruitmentGold=CrownHeroRules.RecruitmentCost(state,player);
             return stats;
         }
 
@@ -53,7 +54,13 @@ namespace HighLevelWar
                 unit.Attributes.SelectAttack(unit.Summon?.AttackId);
                 unit.Attributes.SetModel(CrownUnitModelRules.Select(unit.UnitId,unit.AttributeArmy,unit));
                 unit.AttributesReady = true;
+                CrownBuffRules.ReconcileFatigue(unit);
             }
+            unit.Attributes.ReceivedAttackRounds=0;
+            foreach(var buff in unit.Buffs)if(buff.Kind==CrownBuffKind.Fatigue)unit.Attributes.ReceivedAttackRounds=buff.ReceivedAttackRounds;
+            unit.Attributes.MeleeCounterRounds=CrownBuffRules.MeleeCounterRounds(unit);
+            unit.Attributes.UsedFirstAttackModes=unit.UsedFirstAttackModes;
+            unit.Attributes.NextAttackMagical=unit.Buffs.Exists(buff=>buff.Kind==CrownBuffKind.NextAttackMagical);
             return unit.Attributes;
         }
 
@@ -77,6 +84,7 @@ namespace HighLevelWar
                 unit.Attributes ??= new CrownUnitStats();
                 unit.Attributes.CopyFrom(projection);
                 unit.AttributesReady = true;
+                CrownBuffRules.ReconcileFatigue(unit);
                 ClampCurrent(unit); // Binding changes eligibility, never heals or grants actions.
             }
             finally { projection.Clear(); SimplePool<CrownUnitStats>.Collect(projection); }
@@ -213,10 +221,13 @@ namespace HighLevelWar
             bool hasSettlement = false;
             decimal settlementPercent = 0, settlementFlat = 0;
             foreach (var modifier in attribute.Modifiers)
-                if (modifier.AppliesTo(stats.DefaultAttackTags(key)) && modifier.Layer == ECrownAttributeLayer.HeroBase)
-                    text.Append("\n").Append(modifier.Source).Append(" +")
+                if (modifier.AppliesTo(stats.DefaultAttackTags(key)) && modifier.Layer == ECrownAttributeLayer.Growth)
+                {
+                    if(modifier.Multiplier!=1)text.Append("\n").Append(modifier.Source).Append(" +")
                         .Append((((decimal)modifier.Multiplier - 1m) * 100m).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))
                         .Append("%").Append(Duration(modifier));
+                    if(modifier.Flat!=0)text.Append("\n").Append(modifier.Source).Append(" +").Append(modifier.Flat).Append(Duration(modifier));
+                }
             foreach (var modifier in attribute.Modifiers)
                 if (modifier.AppliesTo(stats.DefaultAttackTags(key)) && modifier.Layer == ECrownAttributeLayer.Legacy && modifier.Flat != 0) text.Append("\n").Append(modifier.Source).Append(" ")
                     .Append(modifier.Flat > 0 ? "+" : "").Append(modifier.Flat).Append(Duration(modifier));
@@ -265,7 +276,7 @@ namespace HighLevelWar
             ECrownAttribute.AntiArcher=>s.AntiArcher, ECrownAttribute.AntiArcherOrMage=>s.AntiArcherOrMage, ECrownAttribute.AntiMage=>s.AntiMage, ECrownAttribute.Regeneration=>s.Regeneration, ECrownAttribute.ProductionCount=>s.ProductionCount, 
             ECrownAttribute.SpMax=>s is CrownUnitStats runtime?runtime.SpMax:(s as CrownUnitCsvData)?.SpMax??20,
             ECrownAttribute.SpRecovery=>s is CrownUnitStats current?current.SpRecovery:(s as CrownUnitCsvData)?.SpRecovery??5,
-            ECrownAttribute.ScatterCount=>s.ScatterCount, _=>throw new ArgumentOutOfRangeException(nameof(key))
+            ECrownAttribute.ScatterCount=>s.ScatterCount, ECrownAttribute.TargetHealthDamagePercent or ECrownAttribute.AdvantageDamage or ECrownAttribute.DodgeAttackRounds or ECrownAttribute.FirstMeleeCounterDamage or ECrownAttribute.FirstMeleeAdvantage or ECrownAttribute.FirstRangedAdvantage=>s is CrownUnitStats combat?combat.CombatAttribute(key):0, _=>throw new ArgumentOutOfRangeException(nameof(key))
         };
         public static string DescribeGroup(CrownUnitStats s,int index)=>index switch
         {
@@ -275,7 +286,7 @@ namespace HighLevelWar
             6=>FinalNumber(s.MinRange==s.MaxRange?s.MinRange.ToString():s.MinRange+"~"+s.MaxRange)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0074")+Describe(s,ECrownAttribute.MinRange,showFinal:false)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0075")+Describe(s,ECrownAttribute.MaxRange,showFinal:false),
             _=>Tags(s)
         };
-        private static readonly string[] AttributeNames={"CROWN_TEXT_0076","CROWN_TEXT_0077","CROWN_TEXT_0078","CROWN_TEXT_0079","CROWN_TEXT_0080","CROWN_TEXT_0081","CROWN_TEXT_0018","CROWN_TEXT_0082","CROWN_TEXT_0083","CROWN_TEXT_0084","CROWN_TEXT_0085","CROWN_TEXT_0086",null,null,"CROWN_TEXT_0089","CROWN_TEXT_0090","CROWN_TEXT_0091","CROWN_TEXT_0092","CROWN_TEXT_0093","CROWN_TEXT_0094","CROWN_ATTRIBUTE_ANTI_FLYING","CROWN_ATTRIBUTE_ANTI_ARCHER","CROWN_ATTRIBUTE_ANTI_MAGE",null,"CROWN_ATTRIBUTE_REGENERATION","CROWN_ATTRIBUTE_PRODUCTION_COUNT","CROWN_ATTRIBUTE_ANTI_ARCHER_OR_MAGE","CROWN_ATTRIBUTE_SP_MAX","CROWN_ATTRIBUTE_SP_RECOVERY","CROWN_SUPPLY","CROWN_ATTRIBUTE_COUNTER_DAMAGE_REDUCTION"};
+        private static readonly string[] AttributeNames={"CROWN_TEXT_0076","CROWN_TEXT_0077","CROWN_TEXT_0078","CROWN_TEXT_0079","CROWN_TEXT_0080","CROWN_TEXT_0081","CROWN_TEXT_0018","CROWN_TEXT_0082","CROWN_TEXT_0083","CROWN_TEXT_0084","CROWN_TEXT_0085","CROWN_TEXT_0086",null,null,"CROWN_TEXT_0089","CROWN_TEXT_0090","CROWN_TEXT_0091","CROWN_TEXT_0092","CROWN_TEXT_0093","CROWN_TEXT_0094","CROWN_ATTRIBUTE_ANTI_FLYING","CROWN_ATTRIBUTE_ANTI_ARCHER","CROWN_ATTRIBUTE_ANTI_MAGE",null,"CROWN_ATTRIBUTE_REGENERATION","CROWN_ATTRIBUTE_PRODUCTION_COUNT","CROWN_ATTRIBUTE_ANTI_ARCHER_OR_MAGE","CROWN_ATTRIBUTE_SP_MAX","CROWN_ATTRIBUTE_SP_RECOVERY","CROWN_SUPPLY","CROWN_ATTRIBUTE_COUNTER_DAMAGE_REDUCTION","CROWN_ATTRIBUTE_TARGET_HEALTH_DAMAGE_PERCENT","CROWN_ATTRIBUTE_ADVANTAGE_DAMAGE","CROWN_ATTRIBUTE_DODGE_ATTACK_ROUNDS","CROWN_ATTRIBUTE_FIRST_MELEE_COUNTER_DAMAGE","CROWN_ATTRIBUTE_FIRST_MELEE_ADVANTAGE","CROWN_ATTRIBUTE_FIRST_RANGED_ADVANTAGE"};
         public static string AttributeName(ECrownAttribute key)
         {
             if (!Enum.IsDefined(typeof(ECrownAttribute), key) || key == ECrownAttribute.Count)
@@ -305,6 +316,7 @@ namespace HighLevelWar
             Add(ECrownUnitTag.Mage,LocApi.GetLocText("CROWN_TAG_MAGE")); Add(ECrownUnitTag.Firearm,LocApi.GetLocText("CROWN_TAG_FIREARM"));
             Add(ECrownUnitTag.Infantry, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0099")); Add(ECrownUnitTag.Polearm, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0100"));
             Add(ECrownUnitTag.ShieldBearer, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0101")); Add(ECrownUnitTag.Armored, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0102"));
+            Add(ECrownUnitTag.Giant, BbxCommon.LocApi.GetLocText("CROWN_TAG_GIANT"));
             Add(ECrownUnitTag.Large, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0103")); Add(ECrownUnitTag.LandCavalry, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0104")); Add(ECrownUnitTag.Cavalry, BbxCommon.LocApi.GetLocText("CROWN_TAG_CAVALRY"));
             Add(ECrownUnitTag.Flying,BbxCommon.LocApi.GetLocText("CROWN_TEXT_0105"));Add(ECrownUnitTag.FlyingCavalry,BbxCommon.LocApi.GetLocText("CROWN_TEXT_0106"));
             Add(ECrownUnitTag.Beast,BbxCommon.LocApi.GetLocText("CROWN_UNIT_TAG_BEAST"));

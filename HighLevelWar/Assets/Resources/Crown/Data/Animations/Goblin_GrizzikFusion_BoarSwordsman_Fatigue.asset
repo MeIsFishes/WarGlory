@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_BoarSwordsman_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_BoarSwordsman_Fatigue
+  Script: "\u5200\u9A91\u5175\uFF1A\u4E24\u6BB5\u7C97\u94C1\u80F8\u7532/\u5404\u4E24\u7247\u80A9\u7532/\u4E24\u6728\u6263\uFF0C\u8865\u7F00\u8896\u4E0E\u9A91\u8863\uFF0C\u68D5\u88E4\u62A4\u80EB\u3001\u84DD\u56F4\u5DFE\u8170\u5E03\uFF1B\u5355\u624B\u5F27\u5203\u519B\u5200\uFF0C\u53E6\u4E00\u624B\u59CB\u7EC8\u63E1\u8FDE\u81F3\u7B3C\u5934\u7684\u76AE\u7F30\u3002\u9A91\u624B\u8DE8\u5750\u76AE\u978D\uFF0C\u6696\u68D5\u91CE\u732A\u56DB\u817F\u5206\u74E3\u8E44\u3001\u4E24\u5927\u7360\u7259\u548C\u4E00\u5C0F\u72AC\u7259\u3002\u53CC\u5E27\u9A91\u624B\u4FEF\u8EAB\u5750\u7A33\u3001\u6301\u5200\u5728\u8EAB\u4F53\u5916\uFF0C\u4FDD\u7559\u63E1\u7F30\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_BoarSwordsman_Fatigue_A
+      Offset: {x: 0.19840491, y: 0.26953116}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_BoarSwordsman_Fatigue_B
+      Offset: {x: 0.20214845, y: 0.29947922}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_BoarSwordsman_Fatigue
+  VisualId: Goblin_GrizzikFusion_BoarSwordsman
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

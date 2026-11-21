@@ -16,6 +16,7 @@ namespace BbxCommon
         protected virtual void OnValidate() { resourceKey = null; Sequence?.InvalidateTimeIndex(); }
 #endif
         public virtual Type EventContextType => typeof(TaskContextFrameAnimationEvent);
+        public virtual System.Collections.Generic.IEnumerable<FrameAnimationDependency> AdditionalDependencies=>Array.Empty<FrameAnimationDependency>();
         public FrameAnimationSequence PlaybackSequence => prepared?.Sequence ?? Sequence;
         public FrameAnimationFrame[] Frames => PlaybackSequence.Frames;
         public float FrameSeconds => PlaybackSequence.DefaultFrameSeconds;

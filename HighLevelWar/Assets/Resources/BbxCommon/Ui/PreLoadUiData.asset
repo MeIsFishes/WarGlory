@@ -113,3 +113,12 @@ MonoBehaviour:
     - Key: HighLevelWar.CrownBoardController
       Value:
         UiViewPrefabPath: Crown/UI/CrownBoard
+    - Key: HighLevelWar.CrownTechnologyConnectionController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownTechnologyConnection
+    - Key: HighLevelWar.CrownCombatLineController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownCombatLine
+    - Key: HighLevelWar.CrownBattleMessageController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownBattleMessage

@@ -15,13 +15,24 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_Hunter_MeleeAttack_A
-  Script: "\u6A2A\u5411\u6325\u65A9\u63A5\u89E6\u59FF\u6001\uFF0C\u4FDD\u6301\u5DE6\u53F3\u624B\u6301\u68B0\u5173\u7CFB\u4E0E\u80A9\u9ACB\u900F\u89C6\uFF1B\u52A8\u4F5C\u5019\u9009\u72EC\u7ACB\u968F\u673A\u9009\u62E9\uFF0C\u4E0D\u6309\u4F24\u5BB3\u5F3A\u5F31\u5207\u6362\u3002"
+  Script: "\u4E24\u79CD\u5B8C\u6574\u91CD\u7ED8\u5355\u5E27\u8FD1\u6218\u5019\u9009\uFF1A\u6A2A\u6325\u53CA\u4E0B\u5288\uFF0C\u77ED\u65A7\u6728\u67C4\u7EA6\u52A0\u957F15%\uFF0C\u5203\u578B\u4FDD\u6301\uFF1B\u98CE\u75D5\u6CBF\u5404\u81EA\u5203\u7F18\u8F68\u8FF9\u6536\u675F\uFF0C\u65E2\u6709\u8868\u73B0Task\u9009\u62E9\u5E76\u4FDD\u6301\u4E00\u5E27\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_NOR_HUN_Melee_A
-      Offset: {x: 1.1472683, y: -1.2571104}
+    - SpriteKey: Crown_NOR_HUN_MeleeAttack_01
+      Offset: {x: 5.7474055, y: 0.19634596}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.89938736
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_HUN_MeleeAttack_02
+      Offset: {x: 4.9077277, y: 0.88692343}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.89938736
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -35,26 +46,25 @@ MonoBehaviour:
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,knifeSlice2;Audio.Volume,float,0.65
       RandomStrings: []
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice2;Audio.Volume,float,0.65
+      RandomStrings: []
     Dependencies: []
   GroupId: Northern_Hunter_MeleeAttack
   VisualId: Northern_Hunter
   ConditionTask: CrownAnimationNotMoving
   Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76

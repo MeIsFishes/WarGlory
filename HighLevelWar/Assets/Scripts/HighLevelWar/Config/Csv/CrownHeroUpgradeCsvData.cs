@@ -12,6 +12,8 @@ namespace HighLevelWar
         public string[] PrerequisiteIds = Array.Empty<string>();
         public string[] DisabledUpgradeIds = Array.Empty<string>();
         public int PointCost = 1, MaxPurchases = 1;
+        public int Row, GroupCapacity;
+        public string GroupId,ComponentId;
         public CrownTaskResponseBinding Responses;
         public string DisplayName => LocApi.GetLocText(NameKey);
         public string Description
@@ -43,11 +45,15 @@ namespace HighLevelWar
             PrerequisiteIds = GetStringFromKey(nameof(PrerequisiteIds)).Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries);
             DisabledUpgradeIds = GetStringFromKey(nameof(DisabledUpgradeIds)).Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries);
             PointCost = ParseIntFromKey(nameof(PointCost)); MaxPurchases = ParseIntFromKey(nameof(MaxPurchases));
+            Row=ParseIntFromKey(nameof(Row),0);
+            GroupId=GetStringFromKey(nameof(GroupId),"");GroupCapacity=ParseIntFromKey(nameof(GroupCapacity),0);
+            ComponentId=GetStringFromKey(nameof(ComponentId),"");
             Responses = CrownTaskResponseBinding.Parse(GetStringFromKey("ResponseTargets"),
                 GetStringFromKey("TaskKeys"), GetStringFromKey("TaskBlackboard"));
             if (string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(NameKey) ||
                 string.IsNullOrWhiteSpace(DescriptionKey) || string.IsNullOrWhiteSpace(IconKey) ||
-                PointCost < 1 || MaxPurchases != 1 || !Responses.Has(ECrownTaskResponse.Attributes))
+                PointCost < 1 || MaxPurchases != 1 || Row<0 || Row>2 || GroupCapacity<0 ||
+                (string.IsNullOrEmpty(GroupId)!=(GroupCapacity==0)) || !Responses.Has(ECrownTaskResponse.Attributes))
                 throw new ArgumentException("Invalid hero upgrade: " + Id);
             var keys = new HashSet<string>(StringComparer.Ordinal);
             foreach (var key in PrerequisiteIds)

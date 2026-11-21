@@ -19,7 +19,7 @@ MonoBehaviour:
     movement alternates at 0.6 seconds.
   Sequence:
     Frames:
-    - SpriteKey: Crown_NOR_FWY_Primary_Release
+    - SpriteKey: Crown_NOR_FWY_PrimaryAttack_01
       Offset: {x: 0, y: -6.1}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
@@ -52,16 +52,7 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: Crown_NOR_FrostProjectile
-    ProjectileTaskKey: CrownProjectileStyle
-    ProjectileTaskParameters: Crown.Projectile.Normal.SpriteKey,string,Crown_NOR_FrostProjectile;Crown.Projectile.Normal.Speed,float,4.2;Crown.Projectile.Normal.Size,float,36;Crown.Projectile.Normal.ArcHeight,float,0.12;Crown.Projectile.Strong.SpriteKey,string,Crown_NOR_FrostProjectile;Crown.Projectile.Strong.Speed,float,4.2;Crown.Projectile.Strong.Size,float,36;Crown.Projectile.Strong.ArcHeight,float,0
-    ProjectileSpeed: 4.2
-    ProjectileSize: 36
-    ArcHeight: 0.12
-    ProjectileSpinSpeed: 0
+    ProjectileId: Projectile_NOR_FrostProjectile_02
     LaunchOffset: {x: 29, y: 15}
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6

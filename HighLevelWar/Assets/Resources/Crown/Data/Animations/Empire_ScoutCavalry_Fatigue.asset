@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Empire_ScoutCavalry_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_ScoutCavalry_Fatigue
+  Script: "\u75B2\u52B3\u53CC\u5E27\uFF1A\u9A91\u624B\u4F0F\u5411\u9A6C\u9888\u3001\u5DE6\u81C2\u652F\u6491\u5E76\u6301\u7F30\uFF0C\u53F3\u624B\u5782\u5251\uFF1B\u5750\u9A91\u4F4E\u5934\u9759\u7ACB\uFF0C\u5934\u80A9\u5C0F\u5E45\u547C\u5438\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_IMP_SCT_Fatigue_01
+      Offset: {x: 0.62, y: -0.85}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.178066
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_SCT_Fatigue_02
+      Offset: {x: 0.64, y: -0.81}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.178066
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.8
+    Events: []
+    Dependencies: []
+  GroupId: Empire_ScoutCavalry_Fatigue
+  VisualId: Empire_ScoutCavalry
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  IdleFrameInterval: {x: 0.8, y: 0.8}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

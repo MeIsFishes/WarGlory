@@ -1,11 +1,15 @@
 {
     "Version": 1,
     "Faction": "Goblin",
-    "GrassDetailOpacity": 1.0,
+    "BorderWidth": 0.30000001192092898,
+    "BorderOpacity": 0.8500000238418579,
+    "SnowCover": 0.0,
+    "BorderSpriteKey": "Crown_Terrain_Border_Goblin",
     "Forest": {
         "Version": 1,
         "AtlasSpriteKey": "Crown_ForestTemplates_Goblin",
         "OutlinePixels": 4.0,
+        "EmptyProbability": 0.0,
         "Templates": [
             {
                 "Id": "grove-01",
@@ -212,6 +216,430 @@
                 "DrawOffset": {
                     "x": -0.23025000095367433,
                     "y": -0.23025000095367433
+                },
+                "RequiredCells": []
+            }
+        ]
+    },
+    "Meadow": {
+        "Version": 1,
+        "AtlasSpriteKey": "Crown_MeadowTemplates_Goblin",
+        "OutlinePixels": 0.0,
+        "EmptyProbability": 0.4000000059604645,
+        "Templates": [
+            {
+                "Id": "meadow-01",
+                "Weight": 10.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.0,
+                    "y": 0.75,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.36624205112457278,
+                    "y": 0.36942675709724429,
+                    "width": 0.2611464858055115,
+                    "height": 0.31528663635253909
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-02",
+                "Weight": 10.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.25,
+                    "y": 0.75,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.3386581540107727,
+                    "y": 0.3980891704559326,
+                    "width": 0.30990415811538699,
+                    "height": 0.2866241931915283
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-03",
+                "Weight": 10.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.5,
+                    "y": 0.75,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.3162939250469208,
+                    "y": 0.493630588054657,
+                    "width": 0.35463258624076846,
+                    "height": 0.17515923082828523
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-04",
+                "Weight": 10.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.75,
+                    "y": 0.75,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.2866241931915283,
+                    "y": 0.36624205112457278,
+                    "width": 0.3885350227355957,
+                    "height": 0.31210190057754519
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-05",
+                "Weight": 10.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.0,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.35987260937690737,
+                    "y": 0.3801916837692261,
+                    "width": 0.31210190057754519,
+                    "height": 0.29392972588539126
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-06",
+                "Weight": 10.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.25,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.3801916837692261,
+                    "y": 0.4472843408584595,
+                    "width": 0.21086262166500092,
+                    "height": 0.1405750811100006
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-07",
+                "Weight": 10.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.5,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.24600638449192048,
+                    "y": 0.3418530225753784,
+                    "width": 0.44408944249153139,
+                    "height": 0.30670925974845889
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-08",
+                "Weight": 10.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.75,
+                    "y": 0.5,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.2770700752735138,
+                    "y": 0.37060701847076418,
+                    "width": 0.4331210255622864,
+                    "height": 0.29073482751846316
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-earth-small-01",
+                "Weight": 7.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.0,
+                    "y": 0.25,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.35987260937690737,
+                    "y": 0.43450480699539187,
+                    "width": 0.31528663635253909,
+                    "height": 0.16293929517269135
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-earth-small-02",
+                "Weight": 7.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.25,
+                    "y": 0.25,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.3322683572769165,
+                    "y": 0.4504792392253876,
+                    "width": 0.3290734887123108,
+                    "height": 0.1405750811100006
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-earth-large-01",
+                "Weight": 7.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.5,
+                    "y": 0.25,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.15335462987422944,
+                    "y": 0.3482428193092346,
+                    "width": 0.6166134476661682,
+                    "height": 0.29073482751846316
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-earth-large-02",
+                "Weight": 7.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.75,
+                    "y": 0.25,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.18152865767478944,
+                    "y": 0.4089456796646118,
+                    "width": 0.5859872698783875,
+                    "height": 0.21725240349769593
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-medium-01",
+                "Weight": 8.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.2802547812461853,
+                    "y": 0.2770700752735138,
+                    "width": 0.4968152940273285,
+                    "height": 0.35031846165657046
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-medium-02",
+                "Weight": 8.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.25,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.2747603952884674,
+                    "y": 0.3248407542705536,
+                    "width": 0.5079872012138367,
+                    "height": 0.30573248863220217
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-medium-03",
+                "Weight": 8.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.5,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.2747603952884674,
+                    "y": 0.35668790340423586,
+                    "width": 0.41853034496307375,
+                    "height": 0.24522292613983155
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "RequiredCells": []
+            },
+            {
+                "Id": "meadow-medium-04",
+                "Weight": 8.0,
+                "AllowBoundary": true,
+                "SourceUv": {
+                    "x": 0.75,
+                    "y": 0.0,
+                    "width": 0.25,
+                    "height": 0.25
+                },
+                "ContentBounds": {
+                    "x": 0.24840764701366425,
+                    "y": 0.35987260937690737,
+                    "width": 0.47452229261398318,
+                    "height": 0.25477707386016848
+                },
+                "DrawSize": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "DrawOffset": {
+                    "x": 0.0,
+                    "y": 0.0
                 },
                 "RequiredCells": []
             }

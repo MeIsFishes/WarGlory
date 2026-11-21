@@ -51,8 +51,10 @@ namespace HighLevelWar
             view.StatusBacking=CrownUiEditor.Image("UnitStatusBacking",root,16,-14,14,11,new Color(.025f,.045f,.06f,.88f));
             view.Status=CrownUiEditor.Text("UnitStatus",root,"",16,-14,14,16,10);view.Status.alignment=TMPro.TextAlignmentOptions.Center;view.Status.enableWordWrapping=false;
             view.HealthTrack=CrownUiEditor.Image("HealthTrack",root,0,0,32,2,new Color(.025f,.045f,.06f));
+            view.HealthTrail=CrownUiEditor.Image("HealthTrail",view.HealthTrack.transform,1,0,30,1,new Color(.4f,.82f,.55f,.45f));view.HealthTrail.enabled=false;
             view.HealthFill=CrownUiEditor.Image("HealthFill",view.HealthTrack.transform,1,0,30,1,new Color(.4f,.82f,.55f));
             view.ShieldTrack=CrownUiEditor.Image("ShieldTrack",root,0,0,32,2,new Color(.19f,.36f,.48f));
+            view.ShieldTrail=CrownUiEditor.Image("ShieldTrail",view.ShieldTrack.transform,1,0,30,1,new Color(.45f,.8f,1,.45f));view.ShieldTrail.enabled=false;
             view.ShieldFill=CrownUiEditor.Image("ShieldFill",view.ShieldTrack.transform,1,0,30,1,new Color(.45f,.8f,1));
             view.ReloadIcon=CrownUiEditor.Image("ReloadIcon",root,-14,14,18,18,Color.white);view.ReloadIcon.preserveAspect=true;
             view.ShieldPulse=CrownUiEditor.Rect("ShieldPulse",view.UnitFooter,-14,-5,12,12).gameObject.AddComponent<UnityEngine.UI.RawImage>();
@@ -65,7 +67,7 @@ namespace HighLevelWar
             view.ShieldPulse.texture=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_AttributeIcons.png");
             view.ShieldPulse.uvRect=new Rect(1f/3f,.5f,1f/3f,.5f);
             foreach(var item in new Transform[]{view.StatusBacking.transform,view.Status.transform,view.HealthTrack.transform,view.ShieldTrack.transform,view.ReloadIcon.transform})item.SetParent(view.UnitFooter,false);
-            foreach(var fill in new[]{view.HealthFill,view.ShieldFill}){fill.rectTransform.anchorMin=fill.rectTransform.anchorMax=new Vector2(0,.5f);fill.rectTransform.pivot=new Vector2(0,.5f);}
+            foreach(var fill in new[]{view.HealthTrail,view.HealthFill,view.ShieldTrail,view.ShieldFill}){fill.rectTransform.anchorMin=fill.rectTransform.anchorMax=new Vector2(0,.5f);fill.rectTransform.pivot=new Vector2(0,.5f);}
             view.Feedback=CrownUiEditor.Text("Feedback",view.OverlayLayer,"",0,23,64,28,16);view.Feedback.alignment=TMPro.TextAlignmentOptions.Center;view.Feedback.enableWordWrapping=false;
             view.Feedback.fontSharedMaterial=CrownUiEditor.FeedbackTextMaterial();view.Feedback.UpdateMeshPadding();
             foreach(var graphic in root.GetComponentsInChildren<UnityEngine.UI.Graphic>())graphic.raycastTarget=false;

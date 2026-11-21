@@ -9,10 +9,34 @@ namespace HighLevelWar.Editor
     {
         private const int Rate=44100;
         private const string Folder="Assets/Resources/Crown/Audio/";
+        public static string BuildWindCue(string name,double seconds,bool icy=false)
+        {
+            if(EditorApplication.isPlaying || seconds<=0 || string.IsNullOrWhiteSpace(name) || Path.GetFileName(name)!=name)
+                throw new ArgumentException("Idle Edit Mode, a cue name and a positive duration are required");
+            Directory.CreateDirectory(Folder);
+            uint random=0x4712AC;double low=0,body=0;
+            Write(name,seconds,t=>
+            {
+                random^=random<<13;random^=random>>17;random^=random<<5;
+                double noise=random/(double)uint.MaxValue*2-1;
+                low+=.025*(noise-low);body+=.18*(noise-body);
+                double envelope=Math.Min(1,t/.18)*Math.Min(1,(seconds-t)/.45);
+                double gust=.75+.16*Math.Sin(t*7)+.09*Math.Sin(t*17);
+                double ice=icy?(Math.Sin(t*2*Math.PI*2173)+Math.Sin(t*2*Math.PI*3467))*.018*
+                    Math.Pow(Math.Max(0,Math.Sin(t*31)),14):0;
+                return envelope*(gust*(low*.9+(body-low)*.8)+ice);
+            });
+            string path=Folder+name+".wav";
+            AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
+            var importer=(AudioImporter)AssetImporter.GetAtPath(path);var settings=importer.defaultSampleSettings;
+            settings.loadType=AudioClipLoadType.DecompressOnLoad;settings.compressionFormat=AudioCompressionFormat.PCM;
+            settings.preloadAudioData=true;importer.defaultSampleSettings=settings;importer.SaveAndReimport();
+            return path;
+        }
         public static string Build()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode only");Directory.CreateDirectory(Folder);
-            // Movement and material impacts now use sampled foley in CrownAudio.Play.
+            // Movement and material impacts use sampled foley configured in CrownSound Tasks.
             // Keep the original synthesis IDs so retained cues remain byte-identical.
             (string key,int kind)[] cues={("Select",0),("Confirm",1),("Invalid",2),("Arrow",6),("Heal",9),("Capture",10),("Turn",11),("Victory",12),("Defeat",13)};
             foreach(var cue in cues){int kind=cue.kind;Write("Crown_Sfx_"+cue.key,kind==12?2.2:kind==13?1.8:kind==9?1.1:.38,t=>Effect(kind,t));}

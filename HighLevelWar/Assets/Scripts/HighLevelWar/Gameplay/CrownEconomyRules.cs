@@ -61,7 +61,7 @@ namespace HighLevelWar
             var r=DataApi.GetData<CrownRulesData>();long percent=100L+(long)r.ProsperityIncomePercent*Math.Clamp(prosperity,0,3);
             return new BuildingYield(checked((int)(checked(building.Food*percent)/100)),checked((int)(checked(building.Gold*percent)/100)));
         }
-        public static System.Collections.Generic.List<string> RecruitProblems(CrownBattleState s,CrownBuildingState b,ICrownUnitStats d,bool includeResources=true)
+        public static List<string> RecruitProblems(CrownBattleState s,CrownBuildingState b,ICrownUnitStats d,bool includeResources=true,bool choosePlacement=false)
         {
             var errors=new System.Collections.Generic.List<string>();
             if(b==null || b.Owner!=s.CurrentPlayer || d==null){errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0180"));return errors;}
@@ -79,7 +79,8 @@ namespace HighLevelWar
             if(HeadquartersTier(s,b.Owner)<d.Tier)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0187")+d.Tier+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0188"));
             if(!RecruitmentEnabled(def))errors.Add(LocApi.GetLocText("CROWN_RECRUIT_DISABLED"));
             if(!SupplyAllowed(s,b.Owner,d))errors.Add(LocApi.GetLocText("CROWN_SUPPLY_INSUFFICIENT"));
-            if(!RecruitCellAvailable(s,b,d,true))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0191"));
+            if(choosePlacement? !CollectRecruitPlacements(s,b,def,d,null) : !RecruitCellAvailable(s,b,d,true))
+                errors.Add(LocApi.GetLocText("CROWN_TEXT_0191"));
             CrownAiFiveLayers.RecruitResources(s,b.Owner,out long recruitFood,out long recruitGold);
             if(includeResources && recruitFood<d.Food)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0192"));if(includeResources && recruitGold<d.Gold)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0193"));
             if(includeResources && a.Economy.Tribute<RecruitTributeCost(s,b,d.Id))errors.Add(LocApi.GetLocText("CROWN_TRIBUTE_INSUFFICIENT"));
@@ -117,7 +118,7 @@ namespace HighLevelWar
             if(Blocked(s,b,reveal,knownOnly)) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0186");
             return null;
         }
-        public static string Recruit(CrownBattleState s,CrownBuildingState b,string id)
+        public static string Recruit(CrownBattleState s,CrownBuildingState b,string id,CrownCell? destination=null)
         {
             using var resources=CrownResourceRules.Batch(s);
             string error=BuildingError(s,b,false,true); if(error!=null) return error;
@@ -130,10 +131,11 @@ namespace HighLevelWar
             if(d==null || Array.IndexOf(CrownFactionCsvData.Get(a.Info.Faction).UnitIds,d.Id)<0) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0181");
             if(a.Info.Control==CrownPlayerControl.RoleAi && !CrownAiRecruitment.CanRecruit(s,b.Owner,id))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0182");
             if(HeadquartersTier(s,b.Owner)<d.Tier) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0198");
-            if(!RecruitmentEnabled(CrownBoardRules.Map(s).Buildings.Find(def=>def.Id==b.Id)))return LocApi.GetLocText("CROWN_RECRUIT_DISABLED");
+            var definition=CrownBoardRules.Map(s).Buildings.Find(def=>def.Id==b.Id);
+            if(!RecruitmentEnabled(definition))return LocApi.GetLocText("CROWN_RECRUIT_DISABLED");
             int count=d.ProductionCount;
             if(!SupplyAllowed(s,b.Owner,d))return LocApi.GetLocText("CROWN_SUPPLY_INSUFFICIENT");
-            if(!RecruitCellAvailable(s,b,d,false))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0191");
+            if(!destination.HasValue && !RecruitCellAvailable(s,b,d,false))return LocApi.GetLocText("CROWN_TEXT_0191");
             CrownAiFiveLayers.RecruitResources(s,b.Owner,out long recruitFood,out long recruitGold);
             if(recruitFood<d.Food || recruitGold<d.Gold) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0200");
             int tribute=RecruitTributeCost(s,b,id);
@@ -142,10 +144,26 @@ namespace HighLevelWar
             var cells=SimplePool<List<CrownCell>>.Alloc();
             try
             {
-                for(int i=0;i<count;i++)
+                if(destination.HasValue)
                 {
-                    if(!DeploymentCell(s,b,out var cell,false,d,cells))return LocApi.GetLocText("CROWN_TEXT_0191");
-                    cells.Add(cell);
+                    var anchor=destination.Value;
+                    if(!new CrownUnitFootprint(anchor,d).Intersects(definition))return LocApi.GetLocText("CROWN_TEXT_0191");
+                    string placementError=SpawnFootprintError(s,b,d,anchor,false);
+                    if(placementError!=null)
+                    {
+                        if(SpawnFootprintError(s,b,d,anchor,true)==null)RevealSpawnBlockers(s,b,d,anchor);
+                        return placementError;
+                    }
+                    cells.Add(anchor);
+                    if(!CompleteRecruitPlacement(s,b,definition,d,false,cells))return LocApi.GetLocText("CROWN_TEXT_0191");
+                }
+                else
+                {
+                    for(int i=0;i<count;i++)
+                    {
+                        if(!DeploymentCell(s,b,out var cell,false,d,cells))return LocApi.GetLocText("CROWN_TEXT_0191");
+                        cells.Add(cell);
+                    }
                 }
                 a.Economy.Food-=d.Food;a.Economy.Gold-=d.Gold;a.Economy.Tribute-=tribute;
                 CrownAiFiveLayers.Paid(s,b,d);
@@ -154,6 +172,7 @@ namespace HighLevelWar
                 {
                     var produced=AddUnit(s,id,b.Owner,cell,true);
                     CrownAiFiveLayers.AttachProduced(s,b,produced);a.Info.Recruited++;
+                    CrownPresentation.RecordRecruitment(s,produced);
                 }
             }
             finally{cells.Clear();cells.CollectToPool();}
@@ -213,6 +232,7 @@ namespace HighLevelWar
                 return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0206");
             }
             var produced=AddUnit(s,b.UnitId,b.Owner,cell,true);CrownAiFiveLayers.AttachProduced(s,b,produced);s.Armies[b.Owner].Info.Recruited++;
+            CrownPresentation.RecordRecruitment(s,produced);
             b.ProductionRemaining--;b.PauseReason=null;
             if(b.ProductionRemaining==0)ClearOrder(s,b);
             CrownResourceRules.Changed(s);
@@ -231,13 +251,58 @@ namespace HighLevelWar
                 {
                     var cell=i<0?def.Anchor:def.Members[i];
                     if(CrownBoardRules.FootprintCost(s,data,cell)<0)continue;
-                    var footprint=new CrownUnitFootprint(cell,data);
-                    foreach(var other in s.Units)
-                        if(other.Hp>0 && CrownTeamRules.IsEnemy(s,other.Owner,b.Owner) && footprint.Overlaps(CrownBoardRules.Footprint(other)) && !s.Intel[b.Owner].RevealedUnits.Contains(other.Id))
-                            s.Intel[b.Owner].RevealedUnits.Add(other.Id);
+                    RevealSpawnBlockers(s,b,data,cell);
                 }
             }
             return false;
+        }
+        private static void RevealSpawnBlockers(CrownBattleState s,CrownBuildingState b,ICrownUnitStats data,CrownCell cell)
+        {
+            var footprint=new CrownUnitFootprint(cell,data);
+            foreach(var other in s.Units)
+                if(other.Hp>0 && CrownTeamRules.IsEnemy(s,other.Owner,b.Owner) && footprint.Overlaps(CrownBoardRules.Footprint(other)) &&
+                    !s.Intel[b.Owner].RevealedUnits.Contains(other.Id))
+                    s.Intel[b.Owner].RevealedUnits.Add(other.Id);
+        }
+        public static bool CollectRecruitPlacements(CrownBattleState s,CrownBuildingState b,CrownBuildingDefinition definition,
+            ICrownUnitStats data,HashSet<CrownCell> anchors)
+        {
+            if(definition==null)return false;
+            bool found=false;
+            var plan=SimplePool<List<CrownCell>>.Alloc();
+            try
+            {
+                for(int i=-1;i<definition.Members.Count;i++)
+                {
+                    var cell=i<0?definition.Anchor:definition.Members[i];
+                    for(int y=0;y<data.FootprintHeight;y++)for(int x=0;x<data.FootprintWidth;x++)
+                    {
+                        var anchor=new CrownCell(cell.X-x,cell.Y+y);
+                        if(anchors!=null && anchors.Contains(anchor) || SpawnFootprintError(s,b,data,anchor,true)!=null)continue;
+                        plan.Clear();plan.Add(anchor);
+                        if(!CompleteRecruitPlacement(s,b,definition,data,true,plan))continue;
+                        if(anchors==null)return true;
+                        anchors.Add(anchor);found=true;
+                    }
+                }
+                return found;
+            }
+            finally{plan.Clear();plan.CollectToPool();}
+        }
+        private static bool CompleteRecruitPlacement(CrownBattleState s,CrownBuildingState b,CrownBuildingDefinition definition,
+            ICrownUnitStats data,bool knownOnly,List<CrownCell> plan)
+        {
+            for(int i=-1;i<definition.Members.Count && plan.Count<data.ProductionCount;i++)
+            {
+                var cell=i<0?definition.Anchor:definition.Members[i];
+                for(int y=0;y<data.FootprintHeight && plan.Count<data.ProductionCount;y++)
+                    for(int x=0;x<data.FootprintWidth && plan.Count<data.ProductionCount;x++)
+                    {
+                        var anchor=new CrownCell(cell.X-x,cell.Y+y);
+                        if(SpawnFootprintError(s,b,data,anchor,knownOnly,plan)==null)plan.Add(anchor);
+                    }
+            }
+            return plan.Count==data.ProductionCount;
         }
         public static bool DeploymentCell(CrownBattleState s,CrownBuildingState b,out CrownCell result,bool knownOnly=false,ICrownUnitStats unitData=null,IReadOnlyList<CrownCell> reservedCells=null)
         {
@@ -441,6 +506,7 @@ namespace HighLevelWar
             }
             CrownAiFiveLayers.ReserveDevelopment(s);
             CrownChannelRules.CompletePrayers(s);
+            CrownLifeDrainRules.OwnTurnStarted(s);
             foreach(var u in s.Units)if(u.Owner==p && u.Hp>0){u.Acted=false;u.Moved=false;u.MovementSpent=0;if(a.Info.OwnTurn>1 && u.Channel?.Kind!=ECrownChannelKind.Prayer && u.SpRecoveryBlockedOwnTurn!=a.Info.OwnTurn)CrownSkillRules.Restore(u,CrownBoardRules.UnitData(u).SpRecovery);}
             CrownMythicRitualRules.Advance(s);
             DeployCompleted(s);
@@ -610,7 +676,7 @@ namespace HighLevelWar
                 result.IncomeFood=checked((int)(incomeFood+global.Food));result.IncomeGold=checked((int)(incomeGold+global.Gold));
                 result.IncomeFood=Credit(ref result.Food,result.IncomeFood);result.IncomeGold=Credit(ref result.Gold,result.IncomeGold);
                 result.IncomeTribute=Credit(ref result.Tribute,checked((int)incomeTribute));
-                // Id is assigned on joining the army and remains stable through save/load and movement.
+                // Id is assigned on joining the army and remains stable throughout the battle.
                 ordered.Sort((x,y)=>x.Id.CompareTo(y.Id));
                 if(settleIncomeAndUpkeep)foreach(var unit in ordered)
                 {

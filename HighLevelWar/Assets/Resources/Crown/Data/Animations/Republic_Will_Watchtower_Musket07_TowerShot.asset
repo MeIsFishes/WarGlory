@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18,7 +18,7 @@ MonoBehaviour:
   Script: "\u5355\u5E27\u53D1\u5C04\u59FF\u6001\uFF1B\u7B2C0\u5E27\u91CA\u653E\u6295\u5C04\u7269\uFF0C\u5F39\u9053\u6CBF\u6B63\u5F0F\u52A8\u4F5C\u914D\u7F6E\u6267\u884C\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_REP_WILL_TOWER_MUSKET_07_TowerShot_Flat_04
+    - SpriteKey: Crown_REP_WILL_TOWER_MUSKET_07_TowerShot_01
       Offset: {x: 6.3591967, y: 23.276978}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.9945652
@@ -40,16 +40,7 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: Crown_Tower_Musket_Projectile_0
-    ProjectileTaskKey: CrownProjectileStyle
-    ProjectileTaskParameters: Crown.Projectile.Normal.SpriteKey,string,Crown_Tower_Musket_Projectile_0;Crown.Projectile.Normal.Speed,float,12;Crown.Projectile.Normal.Size,float,25;Crown.Projectile.Normal.ArcHeight,float,0;Crown.Projectile.Normal.Gravity,float,0;Crown.Projectile.Normal.FlightTimeScaleMin,float,1;Crown.Projectile.Normal.FlightTimeScaleMax,float,1;Crown.Projectile.Strong.SpriteKey,string,Crown_Tower_Musket_Projectile_0;Crown.Projectile.Strong.Speed,float,12;Crown.Projectile.Strong.Size,float,25;Crown.Projectile.Strong.ArcHeight,float,0;Crown.Projectile.Strong.Gravity,float,0;Crown.Projectile.Strong.FlightTimeScaleMin,float,1;Crown.Projectile.Strong.FlightTimeScaleMax,float,1
-    ProjectileSpeed: 12
-    ProjectileSize: 25
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: Projectile_Tower_Musket_Projectile_0
     LaunchOffset: {x: 27.809084, y: 17.481525}
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6

@@ -169,7 +169,6 @@ namespace HighLevelWar
                 AddPage(exporter,"CrownBuilding",1);
                 AddPage(exporter,"CrownAttributeTooltip",2);
                 AddPage(exporter,"CrownTechnology",1);
-                AddPage(exporter,"CrownTechnologyTooltip",2);
                 AddPage(exporter,"CrownPause",1);
                 AddPage(exporter,"CrownTurnBanner",2);
                 AddPage(exporter,"CrownLog",1);

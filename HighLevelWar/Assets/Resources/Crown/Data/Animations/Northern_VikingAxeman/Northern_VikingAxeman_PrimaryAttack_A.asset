@@ -15,13 +15,24 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_VikingAxeman_PrimaryAttack_A
-  Script: "\u6A2A\u5411\u6325\u65A9\u63A5\u89E6\u59FF\u6001\uFF0C\u4FDD\u6301\u5DE6\u53F3\u624B\u6301\u68B0\u5173\u7CFB\u4E0E\u80A9\u9ACB\u900F\u89C6\uFF1B\u52A8\u4F5C\u5019\u9009\u72EC\u7ACB\u968F\u673A\u9009\u62E9\uFF0C\u4E0D\u6309\u4F24\u5BB3\u5F3A\u5F31\u5207\u6362\u3002"
+  Script: "\u6A2A\u5411\u6325\u65A9\u63A5\u89E6\u59FF\u6001\uFF0C\u4FDD\u6301\u5DE6\u53F3\u624B\u6301\u68B0\u5173\u7CFB\u4E0E\u80A9\u9ACB\u900F\u89C6\uFF1B\u52A8\u4F5C\u5019\u9009\u72EC\u7ACB\u968F\u673A\u9009\u62E9\uFF0C\u4E0D\u6309\u4F24\u5BB3\u5F3A\u5F31\u5207\u6362\u3002\n\u666E\u901A\u653B\u51FB\uFF1A\u7531\u8868\u73B0Task\u4ECE\u5019\u9009\u5E27\u5217\u8868\u7B49\u6982\u7387\u62BD\u53D6\u4E00\u5F20\uFF0C\u6574\u6B21\u52A8\u4F5C\u4FDD\u6301\u540C\u4E00\u5E27\u3002\u5019\u9009\u540D\u79F0\u4E2D\u7684Light/Heavy\u4EC5\u4E3A\u5386\u53F2\u8D44\u6E90\u6807\u8BC6\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_NOR_VKA_Primary_A
-      Offset: {x: 1.5406699, y: -1.3930355}
+    - SpriteKey: Crown_NOR_VKA_PrimaryAttack_01
+      Offset: {x: 0.2472255, y: -3.0425215}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.99389625
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_VKA_PrimaryAttack_02
+      Offset: {x: -4.7186303, y: 1.1825237}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.3028076
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -35,6 +46,10 @@ MonoBehaviour:
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,knifeSlice2;Audio.Volume,float,0.65
       RandomStrings: []
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice2;Audio.Volume,float,0.65
+      RandomStrings: []
     Dependencies: []
   GroupId: Northern_VikingAxeman_PrimaryAttack
   VisualId: Northern_VikingAxeman
@@ -44,16 +59,7 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6

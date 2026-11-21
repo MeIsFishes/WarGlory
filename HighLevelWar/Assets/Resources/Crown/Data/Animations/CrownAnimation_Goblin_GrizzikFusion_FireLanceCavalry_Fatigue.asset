@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_FireLanceCavalry_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_FireLanceCavalry_Fatigue
+  Script: "\u68A8\u82B1\u67AA\u9A91\u5175\u53CC\u75B2\u52B3\uFF1A\u4FEF\u8EAB\u4F4E\u5934\u4E0E\u7A0D\u62AC\u5934\u7F13\u6C14\uFF0C\u814B\u4FA7\u53CC\u63E1\u957F\u6746\u3001\u978D\u524D\u6D45\u6258\u627F\u67AA\uFF0C\u91CE\u732A\u4F4E\u5934/\u62AC\u5934\u5DEE\u5F02\uFF1B\u76D4\u7532\u6321\u70DF\u5E03/\u94C1\u62A4\u9762/\u77ED\u836F\u7B52\u548C\u7126\u9ED1\u71C3\u70E7\u5F15\u7EBF\u3001\u4EAE\u82AF\u706B\u820C\u53CA\u660E\u663E\u81EA\u7136\u706B\u661F\u4FDD\u6301\uFF0C\u72EC\u7ACB\u5B8C\u6574\u91CD\u7ED8\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_FireLanceCavalry_Fatigue_A
+      Offset: {x: 0.3382352, y: -0.47916663}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_FireLanceCavalry_Fatigue_B
+      Offset: {x: -0.04227949, y: -0.36642152}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_FireLanceCavalry_Fatigue
+  VisualId: Goblin_GrizzikFusion_FireLanceCavalry
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 2}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

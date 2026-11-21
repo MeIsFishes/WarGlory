@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_OgreHunter_Movement
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_OgreHunter_Movement
+  Script: "\u53CC\u4F4E\u6B65\u54040.6\u79D2\uFF1AA\u8FD1\u817F\u8DE8\u524D\u666F\u524D\u8E29\u3001\u8FDC\u817F\u540E\u6491\uFF1BB\u8FD1\u817F\u540E\u6491\u3001\u8FDC\u817F\u524D\u8E29\u3002\u4F4E\u819D\u4F4E\u811A\u3001\u9ACB\u819D\u8E1D\u8DB3\u81EA\u7136\u3002A\u8FD1\u4FA7\u624B\u81C2\u5411\u5916\u81EA\u7136\u6446\uFF0C\u524D\u4FA7\u539A\u76F4\u732A\u8089\u4ECE\u642D\u80A9\u5230\u817F\u4FA7\u8FDE\u7EED\u9732\u51FA\uFF0C\u8102\u80AA\u8FB9\u4E0D\u56E0\u906E\u6321\u9519\u4F4D\uFF1B\u8089\u65E0\u7ED1\u5E26\u3001\u4E0D\u4F5C\u6B66\u5668\u3002\u72EC\u7ACB\u6728\u68D2/\u7BAD\u888B\u80CC\u4EBA\u7269\uFF0C\u5927\u730E\u5F13\u5355\u4E00\u76F4\u5F26/\u666E\u901A\u7EC6\u7BAD\uFF0C\u4F53\u578B\u914D\u8272\u4FDD\u6301\uFF0C\u65E0\u653B\u51FB\u98CE\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreHunter_Move_A
+      Offset: {x: -1.0453391, y: -0.29134074}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.220297
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreHunter_Move_B
+      Offset: {x: -0.64382535, y: -0.06723738}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1314673
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.6
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_OgreHunter_Movement
+  VisualId: Goblin_GrizzikFusion_OgreHunter
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -10,7 +10,7 @@ namespace HighLevelWar
         public TMPro.TextMeshProUGUI Order;
         public UnityEngine.Material MatteSurface,CaptureMaterial;
         public UiVillagePips CapturePips,ProsperityPips;
-        public UnityEngine.Sprite[] EmpireFlagFrames,RepublicFlagFrames;
+        public UnityEngine.Sprite[] FlagFrames;
         public UnityEngine.Sprite[] BusyFrames;
         public override Type GetControllerType()=>typeof(CrownVillageController);
     }

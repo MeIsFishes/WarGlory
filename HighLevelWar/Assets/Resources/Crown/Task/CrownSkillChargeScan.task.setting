@@ -1,0 +1,75 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Scan"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Scan",
+      "Type": "HighLevelWar.TaskOnceCrownScan",
+      "Fields": {
+        "RequireSingleCell": {
+          "Value": true,
+          "Source": "Value"
+        },
+        "AllowedTerrains": {
+          "Value": [
+            "Plain",
+            "Road"
+          ],
+          "Source": "Value"
+        },
+        "StopOnUnits": {
+          "Value": true,
+          "Source": "Value"
+        },
+        "Range": {
+          "Value": "Range",
+          "Source": "Blackboard"
+        },
+        "OutputPrefix": {
+          "Value": "Charge",
+          "Source": "Value"
+        },
+        "StopUnitTags": {
+          "Value": "None",
+          "Source": "Value"
+        },
+        "TestUnitTags": {
+          "Value": "Polearm",
+          "Source": "Value"
+        },
+        "StopTerrains": {
+          "Value": [
+            "Forest"
+          ],
+          "Source": "Value"
+        },
+        "RequireAllowedOrigin": {
+          "Value": true,
+          "Source": "Value"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

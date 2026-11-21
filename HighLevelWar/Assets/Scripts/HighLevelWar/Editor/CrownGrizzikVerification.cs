@@ -1,0 +1,230 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using BbxCommon;
+using UnityEditor;
+using UnityEngine;
+using BbxCommon.Ui;
+
+namespace HighLevelWar.Editor
+{
+    public static class CrownGrizzikVerification
+    {
+        public static string RenderFlightFrames()
+        {
+            ResourceApi.Initialize();using var data=new CrownVerificationDataScope();
+            var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            var scene=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Additive);
+            var previous=RenderTexture.active;Camera camera=null;RenderTexture target=null;Texture2D pixels=null;CrownCombatEffectsController effects=null;
+            try
+            {
+                UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
+                var root=new GameObject("Flight verification",typeof(RectTransform));
+                var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownCombatEffects.prefab").GetComponent<CrownCombatEffectsView>();
+                effects=(CrownCombatEffectsController)UiApi.OpenUiController(prefab,UiApi.GetUiControllerTypeId<CrownCombatEffectsController>(),root.transform);
+                camera=new GameObject("Flight evidence",typeof(Camera)).GetComponent<Camera>();camera.orthographic=true;camera.orthographicSize=90;
+                camera.transform.position=new Vector3(0,0,-10);camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.10f,.14f,.18f);camera.cullingMask=1<<30;
+                foreach(var child in root.GetComponentsInChildren<Transform>(true))child.gameObject.layer=30;
+                target=new RenderTexture(480,180,24);target.Create();camera.targetTexture=target;pixels=new Texture2D(480,180,TextureFormat.RGBA32,false);
+                string folder="AutoDoc/Temp/Grizzik-FlightFrames";Directory.CreateDirectory(folder);var records=new List<string>();
+                foreach(string name in new[]{"OgreBattleAnchor","Bomber","OgreArcher","RocketOgre"})
+                {
+                    var clip=DataApi.GetEnumerator<CrownAnimationData>().Single(a=>a.VisualId=="Goblin_GrizzikFusion_"+name && a.Id.EndsWith("_PrimaryAttack"));
+                    var style=CrownProjectileStyles.Resolve(clip.Action,clip,new CrownBattleEvent{AttackId="Goblin_GrizzikFusion_"+name+"_Ranged"},null,null,new Vector2(-2,0),new Vector2(2,0));
+                    var flight=new CrownProjectileFlight{HasProjectile=true,SpriteKey=style.SpriteKey,Size=style.Size,TetherKey=style.TetherKey,ReturnsToCaster=style.ReturnProjectile};
+                    flight.Configure(new Vector2(-2,0),new Vector2(2,0),style,0);
+                    float[] times=style.ReturnProjectile?new[]{.02f,.25f,.5f,.9f,1.1f,1.5f,1.9f,2.1f}:new[]{.02f,.3f,.6f,.9f};
+                    for(int frame=0;frame<times.Length;frame++)
+                    {
+                        effects.ClearImages();float seconds=flight.FlightSeconds*times[frame];flight.Advance(seconds);
+                        if(flight.Visible)
+                        {
+                            var image=effects.Effects.Projectile;image.sprite=ResourceApi.LoadSprite(flight.SpriteKey);image.enabled=true;image.preserveAspect=true;
+                            image.rectTransform.sizeDelta=Vector2.one*flight.Size;image.rectTransform.anchoredPosition=flight.Position*48;
+                            image.rectTransform.localRotation=Quaternion.Euler(0,0,flight.RotationAt(seconds));image.color=Color.white;
+                            if(!string.IsNullOrEmpty(flight.TetherKey))effects.DrawTether(flight,seconds,Vector2.zero,ResourceApi.LoadSprite(flight.TetherKey));
+                        }
+                        foreach(var visual in effects.GetComponentsInChildren<CrownSpriteVisual>(true))visual.Refresh();
+                        UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();camera.Render();RenderTexture.active=target;pixels.ReadPixels(new Rect(0,0,480,180),0,0);pixels.Apply();
+                        File.WriteAllBytes(folder+"/"+name+"-"+frame+".png",pixels.EncodeToPNG());
+                        records.Add(name+" frame="+frame+" x="+flight.Position.x+" visible="+flight.Visible+" links="+effects.Effects.TetherLinks.Count(l=>l.enabled));
+                    }
+                    flight.Reset();if(flight.TetherKey!=null || flight.Visible)throw new InvalidOperationException("Reused flight retained tether");
+                }
+                File.WriteAllLines(folder+"/states.txt",records);return records.Count+" actual flight samples and pooled tether reset verified";
+            }
+            finally
+            {
+                effects?.Close();if(camera!=null)camera.targetTexture=null;RenderTexture.active=previous;
+                if(target!=null)UnityEngine.Object.DestroyImmediate(target);if(pixels!=null)UnityEngine.Object.DestroyImmediate(pixels);
+                UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
+            }
+        }
+        public static string RunUi()
+        {
+            ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
+            var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            var scene=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Additive);
+            string language=LocApi.GetCurrentLanguage();var loader=LocApi.LoadCsvByNameFunction;var previous=RenderTexture.active;
+            var controllers=new List<CrownHeroUpgradeChoiceController>();var views=new List<CrownHeroUpgradeChoiceView>();
+            GameObject root=null;Camera camera=null;RenderTexture target=null;Texture2D pixels=null;CrownAttributeTooltipController tooltip=null;
+            try
+            {
+                if(LocApi.GetLanguageList().Count==0)new LocLanguageCsvData().ReadFromString("LocLanguageList",File.ReadAllText("Assets/Resources/Crown/Localization/LocLanguageList.csv"));
+                LocApi.LoadCsvByNameFunction=ResourceApi.LoadLocKeyTable;LocApi.SetCurrentLanguage("zh_CN");
+                UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
+                root=new GameObject("Hero upgrade verification",typeof(RectTransform),typeof(Canvas));
+                var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;
+                camera=new GameObject("Evidence camera",typeof(Camera)).GetComponent<Camera>();camera.orthographic=true;camera.orthographicSize=120;
+                camera.transform.position=new Vector3(325,0,-10);camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.025f,.04f,.07f);camera.cullingMask=1<<30;canvas.worldCamera=camera;
+                target=new RenderTexture(720,240,24);target.Create();camera.targetTexture=target;pixels=new Texture2D(720,240,TextureFormat.RGBA32,false);
+                var events=new GameObject("EventSystem",typeof(UnityEngine.EventSystems.EventSystem)).GetComponent<UnityEngine.EventSystems.EventSystem>();
+                var tooltipPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownAttributeTooltip.prefab").GetComponent<CrownAttributeTooltipView>();
+                tooltip=(CrownAttributeTooltipController)UiApi.OpenUiController(tooltipPrefab,UiApi.GetUiControllerTypeId<CrownAttributeTooltipController>(),root.transform,false);
+                var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownHeroUpgradeChoice.prefab").GetComponent<CrownHeroUpgradeChoiceView>();
+                var hero=CrownHeroRules.Definition("Goblin_Grizzik");var options=hero.UpgradeIds.Select(id=>DataApi.GetData<CrownHeroUpgradeCsvData>(id)).ToArray();int clicks=0;
+                void Preview(int _,string id){var selected=options.FirstOrDefault(o=>o.Id==id);for(int i=0;i<controllers.Count;i++)controllers[i].SetLockPreview(CrownHeroRules.UpgradesConflict(selected,options[i]));}
+                void Bind(int i,bool learned=false,bool locked=false)
+                {var cell=CrownHeroUpgradeLayout.Cell(hero.UpgradeIds,i);controllers[i].Bind(options[i],1,i,12,!learned&&!locked,learned,locked,(_,__)=>clicks++,Preview,cell.y,cell.x,2);}
+                for(int i=0;i<12;i++)
+                {
+                    var c=(CrownHeroUpgradeChoiceController)UiApi.OpenUiController(prefab,UiApi.GetUiControllerTypeId<CrownHeroUpgradeChoiceController>(),root.transform);
+                    controllers.Add(c);views.Add(c.GetComponentInChildren<CrownHeroUpgradeChoiceView>(true));Bind(i);
+                    if(views[i].Name.text.StartsWith("CROWN_"))throw new InvalidOperationException("Unlocalized upgrade "+options[i].Id);
+                }
+                void Capture(string name)
+                {
+                    tooltip.Hide();foreach(var child in root.GetComponentsInChildren<Transform>(true))child.gameObject.layer=30;
+                    Canvas.ForceUpdateCanvases();UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();camera.Render();RenderTexture.active=target;pixels.ReadPixels(new Rect(0,0,720,240),0,0);pixels.Apply();
+                    File.WriteAllBytes("AutoDoc/Temp/Grizzik-"+name+".png",pixels.EncodeToPNG());
+                }
+                Capture("Upgrades-TwoRows");
+                var pointer=new UnityEngine.EventSystems.PointerEventData(events);
+                views[0].Hover.OnHover?.Invoke(pointer);
+                if(!views[6].Lock.gameObject.activeSelf || !views[6].LockMask.gameObject.activeSelf || views[1].Lock.gameObject.activeSelf)throw new InvalidOperationException("Icon hover must preview only the opposite same-type lock");
+                Capture("Upgrades-LockPreview");
+                UnityEngine.EventSystems.ExecuteEvents.Execute(views[0].Icon.gameObject,pointer,UnityEngine.EventSystems.ExecuteEvents.pointerExitHandler);
+                if(views[6].Lock.gameObject.activeSelf)throw new InvalidOperationException("Hover exit retained preview");
+                views[0].Select.onClick.Invoke();if(clicks!=1)throw new InvalidOperationException("Upgrade callback did not fire exactly once");
+                Bind(0,true);Bind(6,locked:true);Capture("Upgrades-Locked");
+                controllers[6].Hide();controllers[6].Show();Bind(6,locked:true);
+                if(!views[6].Lock.gameObject.activeSelf || views[6].Select.gameObject.activeSelf)throw new InvalidOperationException("Lock state lost across hide/show");
+                return "12 UI choices: row layout, localization, icon hover/exit, technology-style mask, click callback and hide/show passed";
+            }
+            finally
+            {
+                foreach(var c in controllers)c.Close();tooltip?.Close();if(camera!=null)camera.targetTexture=null;RenderTexture.active=previous;
+                if(target!=null)UnityEngine.Object.DestroyImmediate(target);if(pixels!=null)UnityEngine.Object.DestroyImmediate(pixels);
+                UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
+                LocApi.LoadCsvByNameFunction=loader;if(!string.IsNullOrEmpty(language))LocApi.SetCurrentLanguage(language);
+            }
+        }
+        public static string Run()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var data=new CrownVerificationDataScope();
+            var checks=new List<string>();var states=new List<CrownBattleState>();
+            string language=LocApi.GetCurrentLanguage();var loader=LocApi.LoadCsvByNameFunction;
+            void Check(bool ok,string name){if(!ok)throw new InvalidOperationException(name);checks.Add(name);}
+            CrownBattleState State()
+            {
+                var map=new CrownMapDefinition{Id="grizzik-verification",Width=18,Height=18};
+                var s=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                    Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Goblin,Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},
+                    new CrownArmyState{Info={Faction=CrownFaction.Empire,Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                states.Add(s);CrownEconomyRules.AddUnit(s,"Shared_Priest",1,new CrownCell(17,17),false);return s;
+            }
+            CrownUnitState Hero(CrownBattleState s)=>CrownEconomyRules.AddUnit(s,"Goblin_Grizzik",0,new CrownCell(5,5),false);
+            void Buy(CrownBattleState s,CrownUnitState hero,string suffix)
+            {hero.HeroUpgradePoints=20;string error=CrownActionRules.Execute(s,new CrownAction{Kind=CrownActionKind.BuyHeroUpgrade,Player=0,Revision=s.Revision,Unit=hero.Id,HeroUpgradeId="GRIZZIK-"+suffix});Check(error==null,"buy "+suffix+": "+error);}
+            try
+            {
+                if(LocApi.GetLanguageList().Count==0)new LocLanguageCsvData().ReadFromString("LocLanguageList",File.ReadAllText("Assets/Resources/Crown/Localization/LocLanguageList.csv"));
+                LocApi.LoadCsvByNameFunction=ResourceApi.LoadLocKeyTable;LocApi.SetCurrentLanguage("zh_CN");
+                CrownHeroRules.ValidateCatalog();CrownUnitModelRules.ValidateCatalog();CrownSummonRules.ValidateCatalog();Check(true,"all production catalogs validate");
+                var definition=CrownHeroRules.Definition("Goblin_Grizzik");Check(definition!=null && CrownHeroRules.Roster(CrownFaction.Goblin).Contains(definition),"goblin roster contains Grizzik");
+                var layout=CrownHeroUpgradeLayout.Size(definition.UpgradeIds);Check(layout.x==6 && layout.y==2,"two explicit rows of six");
+                for(int i=0;i<6;i++)Check(CrownHeroUpgradeLayout.Cell(definition.UpgradeIds,i)==new UnityEngine.Vector2Int(i,0) && CrownHeroUpgradeLayout.Cell(definition.UpgradeIds,i+6)==new UnityEngine.Vector2Int(i,1),"symmetric registered column "+i);
+                var s=State();var hero=Hero(s);Check(hero.Skills.Count==0,"empty slots grant no summon");
+                Buy(s,hero,"S1-WARRIOR");Check(hero.Skills.Single().Id=="grizzik-summon-warrior","first upgrade grants summon skill");
+                Check(CrownHeroRules.UpgradeProblem(s,hero,"GRIZZIK-S2-WARRIOR")!=null,"cross-slot matching type locked");
+                hero.Sp=80;int before=s.Units.Count;var summon=DataApi.GetData<CrownSkillCsvData>(hero.Skills[0].Id);
+                uint rng=s.RandomState;
+                Check(CrownSkillRules.MaximumRange(s,hero,summon)==1 && CrownSkillRules.Error(s,hero,summon,null,new CrownCell(6,5))==null &&
+                    CrownSkillRules.Error(s,hero,summon,null,new CrownCell(6,6))!=null && CrownSkillRules.Error(s,hero,summon,null,hero.Cell)!=null,"summon range exactly one cardinal cell");
+                Check(rng==s.RandomState,"preview does not consume randomness");
+                var cell=new CrownCell(6,5);
+                Check(CrownSkillRules.Execute(s,new CrownAction{Unit=hero.Id,SkillId=summon.Id,Destination=cell})==null,"formal skill summon succeeds");
+                var troop=s.Units.Last();Check(s.Units.Count==before+1 && troop.UnitId=="Goblin_GrizzikFusion_Warrior" && troop.Acted && troop.Moved,"one controlled unit born unable to act");
+                Check(hero.Sp==55 && hero.Acted && hero.Skills[0].ReadyOwnTurn==4,"summon pays SP/action and three-turn cooldown once");
+                int cooldown=hero.Skills[0].ReadyOwnTurn;hero.Acted=false;
+                Buy(s,hero,"S1-ARCHER");Check(hero.Skills.Count==1 && hero.Skills[0].Id=="grizzik-summon-ranger" && hero.Skills[0].ReadyOwnTurn==cooldown,"fusion replaces skill and preserves slot cooldown");
+                Check(troop.UnitId=="Goblin_GrizzikFusion_Warrior","existing summon freezes its recipe");
+                Buy(s,hero,"S2-SPEARMAN");Check(hero.Skills.Count==2 && hero.Skills[1].ReadyOwnTurn==0,"second slot owns independent cooldown");
+                var presentation=new CrownBattleComponent{State=s};
+                try
+                {
+                    CrownPresentation.SetResourcesEnabled(presentation,false);CrownPresentation.Capture(presentation);
+                    var visual=presentation.VisualUnits.Single(u=>u.Id==hero.Id);
+                    Check(visual.Skills.Count==hero.Skills.Count && visual.Skills.Select(x=>x.SlotKey+":"+x.SlotOrder+":"+x.ReadyOwnTurn).SequenceEqual(hero.Skills.Select(x=>x.SlotKey+":"+x.SlotOrder+":"+x.ReadyOwnTurn)),"presentation snapshot preserves slot identity, order and cooldown");
+                }
+                finally{CrownPresentation.ClearAllSnapshots(presentation);presentation.State=null;presentation.CollectToPool();}
+                var restoredHero=JsonUtility.FromJson<CrownUnitState>(JsonUtility.ToJson(hero));
+                try{CrownHeroSummonRules.Synchronize(restoredHero);Check(restoredHero.Skills.Count==2 && restoredHero.Skills[0].ReadyOwnTurn==cooldown && restoredHero.Skills[1].SlotKey=="GRIZZIK-S2","serialized hero synchronization retains two slots and cooldown");}
+                finally{restoredHero.CollectToPool();}
+                Buy(s,hero,"S1-BOAR");Check(CrownHeroRules.GroupFull(hero,DataApi.GetData<CrownHeroUpgradeCsvData>("GRIZZIK-S1-OGRE")) && CrownHeroRules.UpgradeProblem(s,hero,"GRIZZIK-S1-OGRE")!=null,"fourth component rejected");
+                bool rejected=false;try{CrownHeroRules.ValidateUpgradeSelection(new[]{"GRIZZIK-S1-WARRIOR","GRIZZIK-S2-WARRIOR"});}catch(ArgumentException){rejected=true;}Check(rejected,"startup cross-slot conflict rejected");
+                var recipes=DataApi.GetEnumerator<CrownSummonRecipeCsvData>().ToArray();Check(recipes.Length==41 && recipes.Count(r=>r.Components.Length==1)==6 && recipes.Count(r=>r.Components.Length==2)==15 && recipes.Count(r=>r.Components.Length==3)==20,"exactly 6+15+20 legal recipes");
+                var reversedState=State();var reversedHero=Hero(reversedState);Buy(reversedState,reversedHero,"S2-OGRE");Buy(reversedState,reversedHero,"S1-WARRIOR");
+                Check(reversedHero.Skills[0].SlotKey=="GRIZZIK-S1" && reversedHero.Skills[1].SlotKey=="GRIZZIK-S2","skill slots remain in registered order when second slot purchased first");
+                var typeNames=new Dictionary<string,string>{{"W","WARRIOR"},{"S","SPEARMAN"},{"A","ARCHER"},{"B","BOMBER"},{"P","BOAR"},{"O","OGRE"}};
+                foreach(var recipe in recipes)
+                {
+                    var test=State();var a=Hero(test);var b=CrownEconomyRules.AddUnit(test,"Goblin_Grizzik",0,new CrownCell(10,10),false);
+                    foreach(var token in recipe.Components)a.HeroUpgrades.Add("GRIZZIK-S1-"+typeNames[token]);
+                    foreach(var token in recipe.Components.Reverse())b.HeroUpgrades.Add("GRIZZIK-S1-"+typeNames[token]);
+                    CrownHeroSummonRules.Synchronize(a);CrownHeroSummonRules.Synchronize(b);
+                    Check(a.Skills.Single().Id==recipe.SkillId && b.Skills.Single().Id==recipe.SkillId,"order-independent recipe "+recipe.Id);
+                    var skill=DataApi.GetData<CrownSkillCsvData>(recipe.SkillId);var summonDef=DataApi.GetData<CrownSummonCsvData>(skill.SummonId);var unit=DataApi.GetData<CrownUnitCsvData>(summonDef.UnitId);
+                    Check(!skill.Description.Contains("{") && !skill.DisplayName.StartsWith("CROWN_"),"configured description resolves "+recipe.Id);
+                    Check(skill.IconKey!=unit.AvatarKey && ResourceApi.LoadSprite(skill.IconKey)!=null && ResourceApi.LoadSprite(unit.AvatarKey)!=null && unit.IsSummon && unit.Supply==0,"independent skill icon and transparent avatar for nonrecruitable summon "+recipe.Id);
+                    a.Sp=80;Check(CrownSkillRules.Execute(test,new CrownAction{Unit=a.Id,SkillId=skill.Id,Destination=new CrownCell(6,5)})==null,"spawn recipe "+recipe.Id);
+                    var spawned=test.Units.Last();Check(CrownSummonRules.Controlled(spawned) && CrownBoardRules.Footprint(spawned).Width==(recipe.Components.Contains("O")?2:1),"controlled footprint "+recipe.Id);
+                    spawned.Acted=spawned.Moved=false;Check(CrownBoardRules.MovementRemaining(spawned)>0,"controlled movement "+recipe.Id);
+                    Check(CrownAttackRules.Available(test,spawned,1,counter:true).HasValue,"controlled counterattack "+recipe.Id);
+                    foreach(var subject in test.Units)subject.CollectToPool();test.Units.Clear();states.Remove(test);
+                }
+                var largeState=State();var caster=Hero(largeState);Buy(largeState,caster,"S1-OGRE");caster.Sp=80;
+                var ogreSkill=DataApi.GetData<CrownSkillCsvData>(caster.Skills[0].Id);var occupied=CrownEconomyRules.AddUnit(largeState,"Goblin_GoblinBoy",0,new CrownCell(7,4),false);
+                Check(CrownSummonRules.PlacementProblem(largeState,caster,ogreSkill.SummonId,new CrownCell(3,5))==null &&
+                    CrownSummonRules.PlacementProblem(largeState,caster,ogreSkill.SummonId,new CrownCell(5,7))==null,"2x2 can be placed on left and lower sides at footprint distance one");
+                int units=largeState.Units.Count,sp=caster.Sp;uint random=largeState.RandomState;
+                Check(CrownSkillRules.Execute(largeState,new CrownAction{Unit=caster.Id,SkillId=ogreSkill.Id,Destination=new CrownCell(6,5)})!=null,"2x2 far corner blocker rejects cast");
+                Check(largeState.Units.Count==units && caster.Sp==sp && !caster.Acted && caster.Skills[0].ReadyOwnTurn==0 && random==largeState.RandomState,"blocked summon has no side effects");
+                Check(CrownSummonRules.PlacementProblem(largeState,caster,ogreSkill.SummonId,new CrownCell(17,0))!=null,"2x2 map edge rejected");
+                largeState.Units.Remove(occupied);occupied.CollectToPool();
+                Check(CrownSkillRules.Execute(largeState,new CrownAction{Unit=caster.Id,SkillId=ogreSkill.Id,Destination=new CrownCell(6,5)})==null,"2x2 succeeds when whole footprint free");
+                var ogre=largeState.Units.Last();largeState.Armies[0].Info.OwnTurn=3;CrownSummonRules.OwnTurnStarted(largeState);Check(largeState.Units.Contains(ogre),"summon survives before expiry");
+                largeState.Armies[0].Info.OwnTurn=4;CrownSummonRules.OwnTurnStarted(largeState);Check(!largeState.Units.Contains(ogre),"summon expires after three own turns");
+                var skState=State();var ranger=CrownEconomyRules.AddUnit(skState,"Goblin_GrizzikFusion_Ranger",0,new CrownCell(4,4),false);
+                ranger.Hp=1000;
+                var enemy=CrownEconomyRules.AddUnit(skState,"Goblin_Ogre",1,new CrownCell(5,4),false);enemy.Hp=1000;
+                CrownAttackRollMode Roll(string id){var p=CrownAttackData.Create(new CrownAttackProfile(CrownBoardRules.UnitData(ranger),id),CrownBoardRules.UnitData(enemy));try{return p.RollInfo.Mode;}finally{p.CollectToPool();}}
+                Check(Roll(ranger.UnitId+"_Melee")==CrownAttackRollMode.Advantage && Roll(ranger.UnitId+"_Ranged")==CrownAttackRollMode.Advantage,"skirmisher previews both first modes with advantage");
+                Check(CrownCombatRules.Resolve(skState,ranger,enemy,enemy.Cell,false,ranger.UnitId+"_Melee"),"skirmisher actual melee attack");
+                Check((ranger.UsedFirstAttackModes&1)!=0 && (ranger.UsedFirstAttackModes&2)==0,"melee consumes only melee first opportunity");
+                Check(Roll(ranger.UnitId+"_Melee")==CrownAttackRollMode.Normal && Roll(ranger.UnitId+"_Ranged")==CrownAttackRollMode.Advantage,"ranged first opportunity remains");
+                var json=UnityEngine.JsonUtility.ToJson(ranger);var copy=UnityEngine.JsonUtility.FromJson<CrownUnitState>(json);
+                Check(copy.UsedFirstAttackModes==ranger.UsedFirstAttackModes,"first-use state serializes");copy.CollectToPool();
+                for(int level=1;level<=5;level++){hero.HeroLevel=level;hero.AttributesReady=false;Check(CrownBoardRules.UnitData(hero).VisualId=="Goblin_Grizzik_L"+level,"hero level model "+level);}
+                var path="AutoDoc/Temp/2026-11-16-Grizzik-Verification.txt";File.WriteAllLines(path,checks);return checks.Count+" checks passed: "+path;
+            }
+            finally
+            {
+                foreach(var state in states){foreach(var unit in state.Units)unit.CollectToPool();state.Units.Clear();}
+                LocApi.LoadCsvByNameFunction=loader;if(!string.IsNullOrEmpty(language))LocApi.SetCurrentLanguage(language);
+            }
+        }
+    }
+}

@@ -207,7 +207,7 @@ namespace HighLevelWar.Editor
                     Capture(body,0,true,effect,seconds[i],"sample-"+i+"-left",opacity);
                 }
                 WriteSheet(body);File.WriteAllLines(Path.Combine(m_Output,"native-effect-sampling.log"),m_Log);
-                string result="complete: "+seconds.Length+" effect samples, both facings; body="+body.Id+"; effect="+effect.Id;
+                string result="complete: "+seconds.Length+" effect samples, both orientations; body="+body.Id+"; effect="+effect.Id;
                 File.WriteAllText(Path.Combine(m_Output,"native-effect-completion.txt"),result);return result;
             }
             private void Capture(CrownAnimationData clip,int index,bool left,CrownAnimationData effect=null,float effectSeconds=0,string sampleName=null,float effectOpacity=1)
@@ -241,7 +241,7 @@ namespace HighLevelWar.Editor
                     if(effectSprite!=null && !m_View.Effect.gameObject.activeInHierarchy)throw new InvalidOperationException("Effect review layer is hidden");
                     m_Log.Add("effect="+effect.Id+" time="+effectSeconds+" frame="+effectFrame+" y="+m_View.Effect.rectTransform.anchoredPosition.y+" alpha="+m_View.Effect.color.a+" active="+m_View.Effect.enabled);
                 }
-                if(m_Color!=0)m_Neutral.SetFloat("_SourceProfile",CrownPlayerColors.SourceProfile(sprite.name));
+                if(m_Color!=0)CrownPlayerColors.ConfigureSource(m_Neutral,sprite.name);
                 m_View.Unit.material=m_Neutral;
                 m_View.HitFlash.enabled=false;Canvas.ForceUpdateCanvases();UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();m_Camera.Render();
                 var previous=RenderTexture.active;
@@ -250,7 +250,7 @@ namespace HighLevelWar.Editor
                 var pixels=m_Readback.GetPixels32();m_Frames.Add(pixels);
                 string folder=Path.Combine(m_Output,clip.Id);Directory.CreateDirectory(folder);
                 File.WriteAllBytes(Path.Combine(folder,(sampleName??("frame-"+(index+1).ToString("00")+(left?"-left":"-right")))+".png"),m_Readback.EncodeToPNG());
-                m_Log.Add(DateTime.UtcNow.ToString("O")+" clip="+clip.Id+" logical-time="+m_Time+" frame="+index+" left="+left+" key="+frame.SpriteKey+" scale="+frame.Scale+" offset="+frame.Offset+" events="+string.Join(",",clip.Events.Where(e=>e.Frame==index).Select(e=>e.TaskKey)));
+                m_Log.Add(DateTime.UtcNow.ToString("O")+" clip="+clip.Id+" logical-time="+m_Time+" frame="+index+" key="+frame.SpriteKey+" scale="+frame.Scale+" offset="+frame.Offset+" events="+string.Join(",",clip.Events.Where(e=>e.Frame==index).Select(e=>e.TaskKey)));
             }
             private void WriteSheet(CrownAnimationData clip)
             {

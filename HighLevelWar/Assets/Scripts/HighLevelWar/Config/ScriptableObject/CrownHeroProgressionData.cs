@@ -12,16 +12,13 @@ namespace HighLevelWar
         public int DeathRadius = 5;
         public double FoodCoefficient = .07, GoldCoefficient = .14;
         public int InitialPoints = 1, PointsPerLevel = 1;
-        public double HpGrowth = .1, DamageGrowth = .1;
 
         public void Validate()
         {
             if (InitialLevel != 1 || MaxLevel != 5 || ExperienceThresholds == null ||
                 ExperienceThresholds.Length != MaxLevel - InitialLevel || DeathRadius < 0 ||
                 InitialPoints < 0 || PointsPerLevel < 0 || !ValidRate(FoodCoefficient) ||
-                !ValidRate(GoldCoefficient) || !ValidRate(HpGrowth) || !ValidRate(DamageGrowth) ||
-                1 + (MaxLevel - InitialLevel) * HpGrowth > 100 ||
-                1 + (MaxLevel - InitialLevel) * DamageGrowth > 100)
+                !ValidRate(GoldCoefficient))
                 throw new ArgumentException("Invalid hero progression configuration.");
             foreach (int threshold in ExperienceThresholds)
                 if (threshold <= 0) throw new ArgumentException("Hero experience thresholds must be positive.");

@@ -18,7 +18,7 @@ namespace HighLevelWar
         {Cell=cell;Template=template;AtlasSpriteKey=document.AtlasSpriteKey;OutlinePixels=document.OutlinePixels;DrawRect=drawRect;}
     }
 
-    /// <summary>One authored grove per forest cell. Selection and GPU composition are cached by observed territory.</summary>
+    /// <summary>Authored forest or meadow templates; both layers share selection, composition and ownership lifetime.</summary>
     public sealed class CrownForestLayout : IDisposable
     {
         private struct DrawBatch {public (string Atlas,float Outline) Key;public int Start,Count;}
@@ -27,6 +27,7 @@ namespace HighLevelWar
         private readonly CrownTerrain[] terrain;
         private readonly CrownForestBoundary[] boundaries;
         private readonly CrownForestTemplateDocument neutral;
+        private readonly bool meadow;
         private readonly CrownForestTemplateDocument[] documents;
         private readonly int[] forestCells,selected;
         private readonly ulong[] domains,tried;
@@ -34,6 +35,7 @@ namespace HighLevelWar
         private readonly List<CrownForestTemplatePlacement> placements;
         private readonly List<DrawBatch> batches;
         private readonly Dictionary<(string Atlas,float Outline),Material> materials;
+        private readonly Dictionary<(string Atlas,float Outline),Material> drawingMaterials;
         private readonly CommandBuffer commands=new(){name="Crown forest template composition"};
         private Mesh mesh;
         private RenderTexture surface;
@@ -42,15 +44,31 @@ namespace HighLevelWar
         public RenderTexture Surface=>surface;
         public int BakeCount {get;private set;}
         public IReadOnlyList<CrownForestTemplatePlacement> Placements=>placements;
+        public Material DrawingMaterial(CrownForestTemplatePlacement placement)
+        {
+            var key=(placement.AtlasSpriteKey,placement.OutlinePixels);
+            if(!drawingMaterials.TryGetValue(key,out var material))
+            {
+                material=new Material(materials[key]){name="Crown cell grove "+key.AtlasSpriteKey,hideFlags=HideFlags.DontSave};
+                material.SetFloat("_SpriteUv",1);drawingMaterials.Add(key,material);
+            }
+            return material;
+        }
         public CrownForestBoundary BoundaryAt(CrownCell cell)=>boundaries[cell.Y*map.Width+cell.X];
 
-        public CrownForestLayout(CrownMapDefinition source,CrownFactionTerrainLayout ownership)
+        public CrownForestLayout(CrownMapDefinition source,CrownFactionTerrainLayout ownership,bool meadow=false)
         {
-            map=source;factions=ownership;int count=checked(map.Width*map.Height);
+            map=source;factions=ownership;this.meadow=meadow;int count=checked(map.Width*map.Height);
             terrain=new CrownTerrain[count];boundaries=new CrownForestBoundary[count];
             documents=new CrownForestTemplateDocument[count];selected=new int[count];
             domains=new ulong[count];tried=new ulong[count];forestCells=new int[count];
             foreach(var tile in map.Terrain)terrain[tile.Cell.Y*map.Width+tile.Cell.X]=tile.Terrain;
+            if(meadow)
+                foreach(var building in map.Buildings)
+                {
+                    terrain[building.Anchor.Y*map.Width+building.Anchor.X]=CrownTerrain.Road;
+                    foreach(var cell in building.Members)terrain[cell.Y*map.Width+cell.X]=CrownTerrain.Road;
+                }
             for(int y=0;y<map.Height;y++)for(int x=0;x<map.Width;x++)
             {
                 if(!IsForest(x,y))continue;
@@ -60,14 +78,16 @@ namespace HighLevelWar
                 if(!IsForest(x-1,y))boundaries[index]|=CrownForestBoundary.Left;
                 if(!IsForest(x+1,y))boundaries[index]|=CrownForestBoundary.Right;
             }
-            var text=ResourceApi.LoadTextAsset("CrownForestTemplates_Neutral");
+            var text=ResourceApi.LoadTextAsset(meadow?"CrownMeadowTemplates_Neutral":"CrownForestTemplates_Neutral");
             neutral=text==null?throw new ArgumentException("Missing neutral forest templates"):JsonUtility.FromJson<CrownForestTemplateDocument>(text.text);
             neutral.Validate();
+            if(!meadow)neutral.AtlasSpriteKey=factions.ResolveTexture(CrownTerrain.Forest).SpriteKey;
             placements=SimplePool<List<CrownForestTemplatePlacement>>.Alloc();placements.Clear();
             batches=SimplePool<List<DrawBatch>>.Alloc();batches.Clear();
             materials=SimplePool<Dictionary<(string Atlas,float Outline),Material>>.Alloc();materials.Clear();
+            drawingMaterials=SimplePool<Dictionary<(string Atlas,float Outline),Material>>.Alloc();drawingMaterials.Clear();
         }
-        private bool IsForest(int x,int y)=>x>=0 && y>=0 && x<map.Width && y<map.Height && terrain[y*map.Width+x]==CrownTerrain.Forest;
+        private bool IsForest(int x,int y)=>x>=0 && y>=0 && x<map.Width && y<map.Height && terrain[y*map.Width+x]==(meadow?CrownTerrain.Plain:CrownTerrain.Forest);
         private bool Eligible(CrownForestTemplate template,int index)
         {
             if(template.Weight<=0 || !template.AllowBoundary && boundaries[index]!=CrownForestBoundary.None)return false;
@@ -86,8 +106,11 @@ namespace HighLevelWar
             for(int i=0;i<forestCount;i++)
             {
                 int index=forestCells[i];int faction=factions.FactionAt(new CrownCell(index%map.Width,index/map.Width));
-                var document=faction<0?neutral:CrownFactionCsvData.Get((CrownFaction)faction).TerrainDocument.ForestTemplates??neutral;
+                var factionDocument=faction<0?null:CrownFactionCsvData.Get((CrownFaction)faction).TerrainDocument;
+                var document=(meadow?factionDocument?.MeadowTemplates:factionDocument?.ForestTemplates)??neutral;
                 documents[index]=document;ulong mask=0;
+                if(CrownTerrainAdapter.Hash(index%map.Width,index/map.Width,(uint)(map.Width+map.Height*257+5819))<document.EmptyProbability)
+                {selected[index]=-2;domains[index]=0;continue;}
                 for(int t=0;t<document.Templates.Length;t++)if(Eligible(document.Templates[t],index))mask|=1UL<<t;
                 domains[index]=mask;
                 if(mask==0)throw new InvalidOperationException("No eligible forest template at "+index%map.Width+","+index/map.Width);
@@ -99,6 +122,7 @@ namespace HighLevelWar
             {
                 if(cursor<0 || ++attempts>1000000)throw new InvalidOperationException("Forest template conditions cannot satisfy shared-edge uniqueness");
                 int index=forestCells[cursor],x=index%map.Width,y=index/map.Width,best=-1;
+                if(selected[index]==-2){cursor++;continue;}
                 float rank=float.PositiveInfinity;var options=documents[index].Templates;ulong available=domains[index]&~tried[index];
                 for(int t=0;t<options.Length;t++)
                 {
@@ -111,7 +135,8 @@ namespace HighLevelWar
                 }
                 if(best<0)
                 {
-                    selected[index]=-1;tried[index]=0;cursor--;
+                    selected[index]=-1;tried[index]=0;
+                    do{cursor--;}while(cursor>=0 && selected[forestCells[cursor]]==-2);
                     continue;
                 }
                 selected[index]=best;tried[index]|=1UL<<best;cursor++;
@@ -119,12 +144,14 @@ namespace HighLevelWar
             for(int i=0;i<forestCount;i++)
             {
                 int index=forestCells[i];var document=documents[index];
+                if(selected[index]<0)continue;
                 var cell=new CrownCell(index%map.Width,index/map.Width);var template=document.Templates[selected[index]];
                 placements.Add(new CrownForestTemplatePlacement(cell,template,document,DrawingRect(cell,template)));
             }
         }
         private Rect DrawingRect(CrownCell cell,CrownForestTemplate template)
         {
+            if(meadow)return new Rect(cell.X+template.DrawOffset.x,cell.Y+template.DrawOffset.y,template.DrawSize.x,template.DrawSize.y);
             Rect content=template.ContentBounds;var edges=BoundaryAt(cell);
             var size=template.DrawSize;var offset=template.DrawOffset;
             // Fit the complete painted group, never crop individual crowns or generate trees.
@@ -207,7 +234,7 @@ namespace HighLevelWar
                 }
                 finally{RenderTexture.active=previous;commands.Clear();}
             }
-            terrainMaterial.SetTexture("_ForestSurface",surface);
+            terrainMaterial.SetTexture(meadow?"_MeadowSurface":"_ForestSurface",surface);
         }
         private static void Destroy(UnityEngine.Object value)
         {if(value==null)return;if(Application.isPlaying)UnityEngine.Object.Destroy(value);else UnityEngine.Object.DestroyImmediate(value);}
@@ -217,6 +244,7 @@ namespace HighLevelWar
             if(surface!=null)surface.Release();Destroy(surface);Destroy(mesh);surface=null;mesh=null;
             placements.Clear();placements.CollectToPool();batches.Clear();batches.CollectToPool();
             foreach(var material in materials.Values)Destroy(material);materials.Clear();materials.CollectToPool();
+            foreach(var material in drawingMaterials.Values)Destroy(material);drawingMaterials.Clear();drawingMaterials.CollectToPool();
         }
     }
 }

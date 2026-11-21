@@ -1,0 +1,21 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAnimationEvent",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": { "Tasks": ["Scale"] },
+      "Conditions": { "Enter": [], "During": [], "Exit": [] }
+    },
+    {
+      "Name": "Scale",
+      "Type": "HighLevelWar.TaskOnceCrownImpactFootprintScale",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": { "Enter": [], "During": [], "Exit": [] }
+    }
+  ]
+}

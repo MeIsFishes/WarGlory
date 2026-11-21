@@ -99,7 +99,6 @@ namespace HighLevelWar
             if(index==6 || index==7){BeginDisplayPreview(index==6?(p.Resolution+1)%3:p.Resolution,index==7?!p.Fullscreen:p.Fullscreen);return;}
             switch(index)
             {
-                case 3:p.AnimationMode=(p.AnimationMode+1)%3;break;
                 case 8:p.Shake=!p.Shake;break;
             }
             CrownPreferences.Save();Refresh();
@@ -143,7 +142,7 @@ namespace HighLevelWar
         private void Refresh()
         {
             var p=CrownPreferences.Current;
-            string[] labels={null,null,null,new[]{BbxCommon.LocApi.GetLocText("CROWN_TEXT_0743"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0744"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0745")}[p.AnimationMode],null,null,new[]{"1280 × 720","1920 × 1080","2560 × 1440"}[p.Resolution],p.Fullscreen?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0738"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0739"),p.Shake?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0746"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0747"),null};
+            string[] labels={null,null,null,null,null,null,new[]{"1280 × 720","1920 × 1080","2560 × 1440"}[p.Resolution],p.Fullscreen?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0738"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0739"),p.Shake?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0746"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0747"),null};
             for(int i=0;i<m_View.Pages.Length;i++){m_View.Pages[i].SetActive(i==tab);m_View.Tabs[i].interactable=i!=tab;}
             for(int i=0;i<labels.Length;i++)if(m_View.Options[i]!=null)m_View.Options[i].GetComponentInChildren<TextMeshProUGUI>().text=labels[i];
             RefreshValues();

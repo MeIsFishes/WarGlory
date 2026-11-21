@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Crown_ChaosOrb_Injection
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Crown_ChaosOrb_Injection
+  Script: "\u5355\u6761\u7D2B\u8272\u7EC6\u7EBF\u4ECE\u6DF7\u6C8C\u7403\u4E0A\u65B9\u63D2\u5165\uFF0C\u4E0E\u6CE8\u5165\u97F3\u6548\u540C\u8D77\uFF1B\u65E7\u7B49\u7EA7\u7403\u5728\u63A5\u89E6\u540E\u6E10\u9690\uFF0C\u518D\u6E10\u663E\u65B0\u7B49\u7EA7\u7403\uFF0C\u4FDD\u7559\u6CE8\u5165\u58F0\u97F3\u5C3E\u90E8\u3002\u5341\u4E8C\u5F20\u72EC\u7ACB\u91CD\u7ED8\u900F\u660E\u5E27\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_ChaosInjection_01
+      Offset: {x: 0, y: 70}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.1288316
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosInjection_02
+      Offset: {x: 0, y: 50}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.1288316
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosInjection_03
+      Offset: {x: 0, y: 32}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.1288316
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosInjection_04
+      Offset: {x: 0, y: 32}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.1288316
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosInjection_05
+      Offset: {x: 0, y: 32}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.1288316
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosInjection_06
+      Offset: {x: 0, y: 32}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.1288316
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosInjection_07
+      Offset: {x: 0, y: 32}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.1288316
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosInjection_08
+      Offset: {x: 0, y: 32}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.1288316
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosInjection_09
+      Offset: {x: 0, y: 32}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.1288316
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosInjection_10
+      Offset: {x: 0, y: 32}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.1288316
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosInjection_11
+      Offset: {x: 0, y: 32}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.1288316
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ChaosInjection_12
+      Offset: {x: 0, y: 32}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.1288316
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.1288316
+    Events: []
+    Dependencies: []
+  GroupId: Crown_ChaosOrb_Injection
+  VisualId: '*'
+  ConditionTask: CrownAnimationAlways
+  Kind: 5
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 100
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.06}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

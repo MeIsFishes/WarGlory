@@ -33,9 +33,10 @@ namespace HighLevelWar
         public List<string> HeroUpgrades=new();
         public int Id,Owner,Hp,Shield,CaptureProgress,TemporaryArmor,TemporaryMove;
         public int Sp;
+        public int UsedFirstAttackModes;
         public int SpRecoveryBlockedOwnTurn;
         public int TemporaryShield,TemporaryShieldExpiresOnOwnTurn;
-        public int Facing;
+        public bool FacingLeft;
         public int GrantedShieldRemaining,GrantedShieldCapacity;
         [UnityEngine.SerializeReference] public CrownChannelState Channel;
         [UnityEngine.SerializeReference] public CrownSummonState Summon;
@@ -71,11 +72,11 @@ namespace HighLevelWar
             CrownSkillRules.ClearPassives(this);
             ResourceState=null;MovementPresentationOperation=0;
             HeroLevel=HeroExperience=HeroUpgradePoints=0;HeroUpgrades.Clear();
-            Buffs.Clear();Skills.Clear();Sp=SpRecoveryBlockedOwnTurn=0;
+            Buffs.Clear();Skills.Clear();Sp=SpRecoveryBlockedOwnTurn=UsedFirstAttackModes=0;
             Channel=null;Summon=null;
             GrantedShieldRemaining=GrantedShieldCapacity=0;
             TemporaryShield=TemporaryShieldExpiresOnOwnTurn=0;
-            Facing=0;
+            FacingLeft=false;
             AttributeSources?.Clear(); Attributes?.Clear(); AttributeArmy=null; AttributesReady=false;
             Strategy?.Clear();
             AiFieldReserve=false;AiCompletedObjective=null;
@@ -209,7 +210,8 @@ namespace HighLevelWar
     [Serializable] public struct CrownBattleEvent
     {
         public CrownDelayedAreaState Area;
-        public CrownDelayedAreaDrop[] AreaDrops;
+        // The following committed journal entries belong to this burst's shared impact.
+        public int AreaResultCount;
         public string Kind; public int Actor,Target,ShieldLoss,HpLoss,HpAfter,ShieldAfter;
         public int TemporaryShieldLoss,TemporaryShieldAfter;
         public bool EmpoweredDamage;
@@ -224,6 +226,8 @@ namespace HighLevelWar
         public bool HasAimCell;
         public CrownCell AimCell;
         public UnityEngine.Vector2 AimOrigin;
+        // Optional value snapshot of the selected cell area; zero size preserves older journals.
+        public UnityEngine.RectInt AimArea;
         public CrownSettlementEventSnapshot Settlement;
         public CrownSummonEventSnapshot Spawn;
         public bool ChannelStateCaptured;
@@ -233,6 +237,9 @@ namespace HighLevelWar
         public string SpFeedbackLocKey;
         public bool HasDisplacement;
         public CrownCell DisplacementOrigin;
+        // Optional immutable scalar copied from the submitting Task, without retaining its Context.
+        public bool HasPresentationValue;
+        public double PresentationValue;
         public int Player;
         public int StrikeIndex,StrikeCount;
         public float VolleyInterval;
@@ -243,6 +250,7 @@ namespace HighLevelWar
         public bool HasDamageRoll;
         public bool HeavyAttack=>HasDamageRoll && (long)DamageRoll*2>(long)DamageMinimum+DamageMaximum;
         public bool KnowledgeCaptured;
+        public bool ActorFacingLeft,TargetFacingLeft;
         public int ObserverMask,ActorMask,TargetMask,CellMask;
         public CrownCell Cell;
     }
@@ -250,8 +258,7 @@ namespace HighLevelWar
     {
         public CrownActionKind Kind;
         public int Player,Revision,Unit,Target;
-        public bool QueuedIntent,SkipMovementPresentation;
-        public bool PresentationFacingLeft;
+        public bool QueuedIntent,SkipMovementPresentation,HasRecruitPlacement;
         public int QueuedOwnTurn;
         public CrownCell Destination;
         public string Building,RecruitId,TechnologyId,AttackId,ConstructionStageId,SkillId,HeroUpgradeId;
@@ -266,11 +273,12 @@ namespace HighLevelWar
         public float Time,Speed;
         public int SoundFrame=-1;
         public int FacingStep=-1;
+        public bool FacingLeft;
         public CrownAnimationData Animation;
         public long PresentationOperation;
         public FrameAnimationResourceScope AnimationResources;
         public float Distance=>Math.Min(Path.Count,Time*Speed);
-        protected override void OnCollect(){AnimationResources?.Dispose();AnimationResources=null;Action=default;Origin=default;Path.Clear();Time=Speed=0;SoundFrame=FacingStep=-1;Animation=null;PresentationOperation=0;}
+        protected override void OnCollect(){AnimationResources?.Dispose();AnimationResources=null;Action=default;Origin=default;Path.Clear();Time=Speed=0;SoundFrame=FacingStep=-1;FacingLeft=false;Animation=null;PresentationOperation=0;}
     }
     public struct CrownResourceChange
     {
@@ -300,6 +308,7 @@ namespace HighLevelWar
             SchedulingVersion++;
         }
         public readonly ListenableVariable<int> Changed=new(0);
+        public readonly ListenableVariable<string> SkillFailure=new(null);
         public readonly ListenableVariable<CrownResourceChange> ViewedResourceChange=new(default);
         public readonly List<CrownPresentationTrack> Presentations=new();
         internal CrownPresentationTrack CurrentPresentation;
@@ -309,6 +318,8 @@ namespace HighLevelWar
         public int PresentationRevision=>CurrentPresentation?.Sealed==true?CurrentPresentation.Revision:State.Revision;
         public int SchedulingVersion;
         public float AiActionDelay;
+        // Supplied by the board's existing camera configuration; no camera means no lead-in.
+        public float EventCameraPanSeconds;
         public long AiActionNotBefore;
         public CrownAction? AiPreparedAction;
         public readonly HashSet<int> AiDeferredUnits=new();
@@ -354,9 +365,7 @@ namespace HighLevelWar
         internal readonly List<CrownPresentation.KnowledgeFrame> RetainedKnowledge=new();
         public bool VisualSnapshot;
         public bool ImpactShown {get=>Playback.ImpactShown;set=>Playback.ImpactShown=value;}
-        public int SkillFacingActor {get=>Playback.SkillFacingActor;set=>Playback.SkillFacingActor=value;}
         public int ScatterKnowledgeIndex {get=>Playback.ScatterKnowledgeIndex;set=>Playback.ScatterKnowledgeIndex=value;}
-        public readonly Dictionary<int,bool> FacingLeft=new();
         public int MovingActor {get=>Playback.MovingActor;set=>Playback.MovingActor=value;}
         public int MovementEvent {get=>Playback.MovementEvent;set=>Playback.MovementEvent=value;}
         public float CompletedMoveSeconds {get=>Playback.CompletedMoveSeconds;set=>Playback.CompletedMoveSeconds=value;}
@@ -369,6 +378,7 @@ namespace HighLevelWar
             State?.SettlementChanges.MakeInvalid();State?.TerritoryInitialized.MakeInvalid();
             State?.Territory?.Changed.MakeInvalid();
             Changed.MakeInvalid(); Changed.SetValue(0); Commands.Clear();
+            SkillFailure.MakeInvalid();SkillFailure.SetValue(null);
             PresentationEventCompleting.MakeInvalid();PresentationEventCompleting.SetValue(default);
             PresentationCompleted.MakeInvalid();PresentationCompleted.SetValue(0);
             CaptureFlagLanded.MakeInvalid();CaptureFlagLanded.SetValue(default);
@@ -379,9 +389,8 @@ namespace HighLevelWar
             if(State!=null){CrownDelayedAreaRules.Clear(State);State.AttackPreviewCache?.CollectToPool();State.AttackPreviewCache=null;State.Navigation=null;State.FrontTopology=null;CrownBattleLog.Abort(State);foreach(var u in State.Units)u.CollectToPool();}
             CrownPresentation.ClearAllSnapshots(this);
             Animations.ResourcesEnabled=false;
-            FacingLeft.Clear();
             CrownResourceRules.Release(State);
-            State=null; PresentationTime=0; PresentationIndex=0; PresentationWasSkipped=false; UiBlockers=0;NonPausingUiBlockers=0;TurnBannerUiBlockers=0;AiThinkSeconds=0;
+            State=null; PresentationTime=0; PresentationIndex=0; PresentationWasSkipped=false; UiBlockers=0;NonPausingUiBlockers=0;TurnBannerUiBlockers=0;AiThinkSeconds=0;EventCameraPanSeconds=0;
             AnnouncedTurnPlayer=-1;AnnouncedOwnTurn=0;
             AiPreparedAction=null;AiActionDelay=0;AiActionNotBefore=0;AiPlanRevision=AiPlanVersion=AiPlanPlayer=AiPlanTurn=-1;SchedulingVersion=0;
             AiDeferredUnits.Clear();AiDeferredPlayer=AiDeferredTurn=-1;

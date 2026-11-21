@@ -1,0 +1,54 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Query"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Query",
+      "Type": "HighLevelWar.TaskOnceCrownSkillCells",
+      "Fields": {
+        "TargetType": {
+          "Source": "Value",
+          "Value": "Friendly"
+        },
+        "MinRange": {
+          "Source": "Blackboard",
+          "Value": "MinRange"
+        },
+        "Range": {
+          "Source": "Blackboard",
+          "Value": "Range"
+        },
+        "AreaRadius": {
+          "Source": "Blackboard",
+          "Value": "AreaRadius"
+        },
+        "GridColor": {
+          "Source": "Blackboard",
+          "Value": "GridColor"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

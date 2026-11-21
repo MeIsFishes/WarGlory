@@ -7,6 +7,8 @@ namespace HighLevelWar
 {
     public static partial class CrownHeroRules
     {
+        internal const string LevelUpAnimationId="Hero-Level-Up";
+
         private readonly struct DeathFact
         {
             public readonly CrownUnitFootprint Footprint;
@@ -54,6 +56,9 @@ namespace HighLevelWar
                     {
                         int oldLevel=hero.HeroLevel,oldPoints=hero.HeroUpgradePoints;
                         GrantExperience(hero, experience);
+                        if(hero.HeroLevel>oldLevel)
+                            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownPresentation.UnitOverlayEventKind,Actor=hero.Id,Target=hero.Id,
+                                Cell=hero.Cell,Player=hero.Owner,SubjectId=LevelUpAnimationId});
                         if(hero.Owner==CrownObserver.Player(state) && oldLevel<DataApi.GetData<CrownHeroProgressionData>().MaxLevel)
                         {
                             string message=LocApi.GetLocText("CROWN_HERO_XP_GAIN",Definition(hero.UnitId).DisplayName,experience);
@@ -72,6 +77,7 @@ namespace HighLevelWar
             if (hero == null || hero.Hp <= 0 || Definition(hero.UnitId) == null || amount <= 0) return;
             var data = DataApi.GetData<CrownHeroProgressionData>();
             if (hero.HeroLevel == data.MaxLevel) return;
+            CrownSkillRules.EnsurePassives(hero);
             int oldLevel = hero.HeroLevel, level = oldLevel, gainedPoints = 0;
             long remaining = checked(amount + hero.HeroExperience);
             while (level < data.MaxLevel && remaining >= data.NextThreshold(level))
@@ -83,8 +89,11 @@ namespace HighLevelWar
             int points = checked(hero.HeroUpgradePoints + gainedPoints);
             if (level != oldLevel)
             {
-                hero.HeroLevel=level;ApplyLevelSource(hero, level, true);
-                CrownSkillRules.RefreshLevelPassives(hero);
+                for(int gainedLevel=oldLevel+1;gainedLevel<=level;gainedLevel++)
+                {
+                    hero.HeroLevel=gainedLevel;
+                    CrownSkillRules.LevelChanged(hero);
+                }
             }
             hero.HeroLevel = level;
             hero.AttributesReady = false;
@@ -95,39 +104,13 @@ namespace HighLevelWar
                 " level=" + level + " progress=" + hero.HeroExperience + " points=" + points);
         }
 
-        private static void ApplyLevelSource(CrownUnitState hero, int level, bool fillAddedHp)
-        {
-            int shield = hero.Shield;
-            CrownAttributeRules.SetTemporary(hero, LevelSource(hero.UnitId, level), fillAddedHp);
-            hero.Shield = shield;
-        }
-
-        private static CrownAttributeSource LevelSource(string unitId, int level)
-        {
-            var hero = Definition(unitId) ?? throw new ArgumentException("Missing hero: " + unitId);
-            var data = DataApi.GetData<CrownHeroProgressionData>();
-            data.NextThreshold(level); // Validate the level before indexing model arrays.
-            int steps = level - data.InitialLevel;
-            return new CrownAttributeSource
-            {
-                Id = "hero:level", Description = LocApi.GetLocText("CROWN_HERO_LEVEL_SOURCE", level),
-                UnitId = unitId, Layer = ECrownAttributeLayer.HeroBase,
-                Changes = new List<CrownAttributeChange>
-                {
-                    new() { Attribute = ECrownAttribute.Hp, Multiplier = 1 + steps * data.HpGrowth },
-                    new() { Attribute = ECrownAttribute.DamageMin, Multiplier = 1 + steps * data.DamageGrowth },
-                    new() { Attribute = ECrownAttribute.DamageMax, Multiplier = 1 + steps * data.DamageGrowth }
-                }
-            };
-        }
-
         internal static void CopyProgression(CrownUnitState source, CrownUnitState target)
         {
             CrownChannelRules.Copy(source,target);
             target.GrantedShieldRemaining=source.GrantedShieldRemaining;
             target.GrantedShieldCapacity=source.GrantedShieldCapacity;
             target.TemporaryShield=source.TemporaryShield;target.TemporaryShieldExpiresOnOwnTurn=source.TemporaryShieldExpiresOnOwnTurn;
-            target.HeroLevel = source.HeroLevel;target.Facing=source.Facing;
+            target.HeroLevel = source.HeroLevel;target.FacingLeft=source.FacingLeft;
             target.HeroExperience = source.HeroExperience;
             target.HeroUpgradePoints = source.HeroUpgradePoints;
             target.HeroUpgrades.Clear();

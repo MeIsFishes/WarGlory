@@ -15,10 +15,11 @@ namespace HighLevelWar
             v.Select=background.gameObject.AddComponent<Button>();v.Select.targetGraphic=background;
             var frame=CrownUiEditor.Image("Frame",root,0,12,80,80,new Color(.58f,.43f,.22f));
             v.Selection=frame.gameObject.AddComponent<Outline>();v.Selection.effectColor=new Color(1,.76f,.32f);v.Selection.effectDistance=new Vector2(2,-2);v.Selection.enabled=false;
-            v.Hover=background.gameObject.AddComponent<UiEventListener>();
             CrownUiEditor.Image("IconBackground",root,0,12,76,76,new Color(.043f,.129f,.251f));
             v.Icon=CrownUiEditor.Image("Icon",root,0,12,76,76,Color.white);v.Icon.preserveAspect=true;
-            v.Lock=CrownUiEditor.Rect("Lock",root,34,44,22,26).gameObject.AddComponent<RawImage>();
+            v.Icon.raycastTarget=true;v.Hover=v.Icon.gameObject.AddComponent<UiEventListener>();
+            v.LockMask=CrownUiEditor.Image("LockMask",root,0,12,80,80,new Color(.18f,.18f,.18f,.7f));
+            v.Lock=CrownUiEditor.Rect("Lock",root,0,12,30,36).gameObject.AddComponent<RawImage>();
             v.Lock.texture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_Icon_Lock.png");v.Lock.raycastTarget=false;
             v.Hourglass=CrownUiEditor.Rect("Hourglass",root,34,44,22,26).gameObject.AddComponent<RawImage>();
             v.Hourglass.texture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_Icon_Hourglass.png");v.Hourglass.raycastTarget=false;

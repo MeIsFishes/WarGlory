@@ -1,0 +1,82 @@
+{
+    "TaskType":  "BehaviorTree",
+    "BindingContext":  "TaskContextCrownSkill",
+    "Root":  "TaskBtRoot_0",
+    "Nodes":  [
+                  {
+                      "Name":  "TaskBtRoot_0",
+                      "Type":  "BbxCommon.TaskBtRoot",
+                      "Fields":  {
+
+                                 },
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "TaskOnceCrownSkillCells_1"
+                                                      ]
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "TaskOnceCrownSkillCells_1",
+                      "Type":  "HighLevelWar.TaskOnceCrownSkillCells",
+                      "Fields":  {
+                                     "TargetType":  {
+                                                        "Source":  "Blackboard",
+                                                        "Value":  "TargetType"
+                                                    },
+                                     "MinRange":  {
+                                                      "Source":  "Blackboard",
+                                                      "Value":  "MinRange"
+                                                  },
+                                     "Range":  {
+                                                   "Source":  "Blackboard",
+                                                   "Value":  "Range"
+                                               },
+                                     "AreaRadius":  {
+                                                        "Source":  "Blackboard",
+                                                        "Value":  "AreaRadius"
+                                                    },
+                                     "GridColor":  {
+                                                       "Source":  "Blackboard",
+                                                       "Value":  "GridColor"
+                                                   },
+                                     "OwnerOnly":  {
+                                                       "Source":  "Blackboard",
+                                                       "Value":  "OwnerOnly"
+                                                   },
+                                     "WoundedOnly":  {
+                                                         "Source":  "Blackboard",
+                                                         "Value":  "WoundedOnly"
+                                                     },
+                                     "Shape":  {
+                                                   "Source":  "Value",
+                                                   "Value":  "ManhattanDistance"
+                                               }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  }
+              ]
+}

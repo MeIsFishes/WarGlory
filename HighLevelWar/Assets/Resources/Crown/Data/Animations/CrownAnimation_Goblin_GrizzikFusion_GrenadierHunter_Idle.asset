@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_GrenadierHunter_Idle
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_GrenadierHunter_Idle
+  Script: "\u53CC\u666E\u901A\u547C\u5438\uFF1A\u6210\u5E74\u5BBD\u80F8\u8179\u6A44\u6984\u7EFF\u98DF\u4EBA\u9B54\uFF0C\u53CC\u6728\u6263\u8865\u7F00\u730E\u8863/\u6D45\u6BDB\u9886/\u84DD\u5DFE\u8170\u5E03/\u88F8\u8DB3\u3002\u539A\u5B9E\u732A\u8089\u53EA\u5728\u80A9\u9876\u81EA\u7136\u6298\u5F2F\uFF0C\u524D\u540E\u8F83\u76F4\u4E0B\u5782\uFF0C\u8089\u8D28\u4E0E\u8102\u80AA\u8FB9\u8FDE\u7EED\uFF0C\u65E0\u8089\u5E26\u4E14\u4E0D\u4F5C\u6B66\u5668\uFF1B\u4E24\u624B\u4ECE\u4E0B\u65B9\u6258\u540C\u4E00\u5927\u7070\u5706\u58F3\uFF0C\u77ED\u9888\u53CA\u4E00\u6839\u672A\u71C3\u5F2F\u5F15\u4FE1\u5B8C\u6574\u3002\u8170\u8FB9\u5355\u4E2A\u95ED\u5408\u5927\u76AE\u5F39\u888B/\u53CC\u77ED\u5E26\u60AC\u8170\uFF0C\u888B\u5185\u4E0D\u9732\u8FC7\u5C0F\u5907\u7528\u5F39\u3002B\u7A0D\u62AC\u988F\u5F00\u80F8\u5E76\u964D\u4F4E\u6301\u5F39\uFF0C\u81EA\u7136\u8EAB\u4F53/\u8863\u7532\u989C\u8272\u4FDD\u6301\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_GrenadierHunter_Idle_A
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_GrenadierHunter_Idle_B
+      Offset: {x: -0.06917293, y: -0.034586467}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2.5
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_GrenadierHunter_Idle
+  VisualId: Goblin_GrizzikFusion_GrenadierHunter
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

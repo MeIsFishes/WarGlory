@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Morgan_Level4_Primary
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Morgan_Level4_Primary
+  Script: "\u4ECE\u540C\u4FA7\u63E1\u70B9\u659C\u5411\u76EE\u6807\u9001\u6756\u5E76\u7ACB\u5373\u91CA\u653E\u9ED1\u9B54\u6CD5\u5F39\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_Morgan_L4_Primary
+      Offset: {x: -0.95835614, y: 2.557285}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.79526067
+      Seconds: 0.55
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.55
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactGlass_light_000;Audio.Volume,float,0.6
+      RandomStrings:
+      - Key: Audio.Key
+        Values:
+        - impactGlass_light_000
+        - impactGlass_light_001
+        - impactGlass_light_002
+        - impactGlass_light_003
+        - impactGlass_light_004
+    Dependencies: []
+  GroupId: Morgan_Level4_Primary
+  VisualId: Morgan_Level4
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 0.4, y: 0.4}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: Projectile_Arcane_Projectile
+    LaunchOffset: {x: 33, y: 26}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

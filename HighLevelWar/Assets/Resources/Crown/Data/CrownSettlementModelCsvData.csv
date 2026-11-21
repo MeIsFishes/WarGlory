@@ -1,7 +1,6 @@
 Id,TemplateId,StageVisualIds,ModelSpriteKey
 // Canonical whole model identity,Settlement gameplay template identity,Sorted completed fixed visual stage identities separated by semicolons,Complete village sprite resource key
 // Associated: CrownSettlementTemplateCsvData, CrownSettlementTransitionCsvData, CrownSettlementVisualCsvData
-village-square-2:empty,village-square-2,,Crown_SettlementWhole_Square_Empty
 forest-village-north:empty,forest-village-north,,Crown_SettlementWhole_ForestRectangle_Empty
 forest-village-north:granary,forest-village-north,granary,Crown_Village_Rectangle6
 forest-village-north:market,forest-village-north,market,Crown_SettlementWhole_ForestRectangle_Market
@@ -12,28 +11,16 @@ forest-farm:empty,forest-farm,,Crown_SettlementWhole_ForestFarm_Empty
 forest-farm:mill,forest-farm,mill,Crown_Village_CrossFarm5
 forest-farm:post,forest-farm,post,Crown_SettlementWhole_ForestFarm_Post
 village-cross-5:empty,village-cross-5,,Crown_SettlementWhole_Cross_Empty
-village-square-2:granary,village-square-2,granary,Crown_SettlementWhole_Square_Granary
-village-square-2:market,village-square-2,market,Crown_SettlementWhole_Square_Market
-village-square-2:stable,village-square-2,stable,Crown_SettlementWhole_Square_Stable
-village-square-2:smithy,village-square-2,smithy,Crown_SettlementWhole_Square_Smithy
 village-cross-5:granary,village-cross-5,granary,Crown_SettlementWhole_Cross_Granary
 village-cross-5:market,village-cross-5,market,Crown_SettlementWhole_Cross_Market
 village-cross-5:stable,village-cross-5,stable,Crown_SettlementWhole_Cross_Stable
 village-cross-5:smithy,village-cross-5,smithy,Crown_SettlementWhole_Cross_Smithy
-village-square-2:stable-2,village-square-2,stable-2,Crown_SettlementWhole_Square_Stable2
-village-square-2:smithy-2,village-square-2,smithy-2,Crown_SettlementWhole_Square_Smithy2
-village-square-2:granary+market,village-square-2,granary;market,Crown_SettlementWhole_Square_GranaryMarket
-village-square-2:granary+smithy,village-square-2,granary;smithy,Crown_SettlementWhole_Square_GranarySmithy
-village-square-2:market+stable,village-square-2,market;stable,Crown_SettlementWhole_Square_MarketStable
-village-square-2:smithy+stable,village-square-2,smithy;stable,Crown_SettlementWhole_Square_SmithyStable
 village-cross-5:granary+market,village-cross-5,granary;market,Crown_SettlementWhole_Cross_GranaryMarket
 village-cross-5:granary+smithy,village-cross-5,granary;smithy,Crown_SettlementWhole_Cross_GranarySmithy
 village-cross-5:market+stable,village-cross-5,market;stable,Crown_SettlementWhole_Cross_MarketStable
 village-cross-5:smithy+stable,village-cross-5,smithy;stable,Crown_SettlementWhole_Cross_SmithyStable
 village-cross-5:granary+stable,village-cross-5,granary;stable,Crown_SettlementWhole_Cross_GranaryStable
 village-cross-5:market+smithy,village-cross-5,market;smithy,Crown_SettlementWhole_Cross_MarketSmithy
-village-square-2:granary+stable,village-square-2,granary;stable,Crown_SettlementWhole_Square_GranaryStable
-village-square-2:market+smithy,village-square-2,market;smithy,Crown_SettlementWhole_Square_MarketSmithy
 village-cross-5:stable-2,village-cross-5,stable-2,Crown_SettlementWhole_Cross_Stable2
 village-cross-5:smithy-2,village-cross-5,smithy-2,Crown_SettlementWhole_Cross_Smithy2
 anse-village:empty,anse-village,,Crown_Anse_Village

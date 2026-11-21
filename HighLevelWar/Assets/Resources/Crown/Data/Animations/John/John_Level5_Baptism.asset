@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: John_Level5_Baptism
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: John_Level5_Baptism
+  Script: "\u53CC\u624B\u4E3E\u8D77\u5723\u9A91\u58EB\u65B9\u9524\uFF0C\u6696\u91D1\u5723\u5149\u4EE5\u9524\u9762\u5341\u5B57\u4E3A\u4E2D\u5FC3\u7EFD\u653E\uFF0C\u76EE\u6807\u64AD\u653E\u65E2\u6709\u6CBB\u7597\u7279\u6548\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_John_L5_Baptism
+      Offset: {x: -1.57336, y: 3.58432}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.15043
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.8
+    Events: []
+    Dependencies: []
+  GroupId: John_Level5_Baptism
+  VisualId: John_Level5
+  ConditionTask: CrownAnimationAlways
+  Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationAimedOverlayPresentation
+  PresentationTaskParameters: Overlay.AnimationKey,string,John_BaptismHammerLight;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1.25;Overlay.Opacity,float,0.62;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,9.1713;Overlay.OriginOffsetY,float,34.1107
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

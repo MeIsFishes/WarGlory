@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Shared_Priest_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Shared_Priest_Fatigue
+  Script: "\u75B2\u52B3\u53CC\u5E27\uFF1A\u62B1\u7D27\u7ECF\u4E66\u3001\u53E6\u4E00\u624B\u652F\u6491\u592A\u9633\u8F6E\u957F\u6756\u3001\u4F4E\u5934\u5598\u606F\uFF1B\u4FDD\u7559\u53CC\u7EA2\u62AB\u5E26\u3001\u767D\u888D\u4E0E\u515C\u5E3D\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_IMP_PRI_Fatigue_01
+      Offset: {x: -2.08, y: 0.21}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.8912063
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_PRI_Fatigue_02
+      Offset: {x: -2.26, y: 0.08}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.8912063
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.8
+    Events: []
+    Dependencies: []
+  GroupId: Shared_Priest_Fatigue
+  VisualId: Shared_Priest
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  IdleFrameInterval: {x: 0.8, y: 0.8}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

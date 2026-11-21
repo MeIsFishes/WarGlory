@@ -1,0 +1,74 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownAnimationEvent",
+    "Root": "Root",
+    "Nodes": [
+        {
+            "Name": "Root",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "Play"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "Play",
+            "Type": "BbxCommon.TaskOnceFrameAnimationSound",
+            "Fields": {
+                "Key": {
+                    "Source": "Value",
+                    "Value": "impactWood_heavy_000"
+                },
+                "Volume": {
+                    "Source": "Value",
+                    "Value": 0.7
+                },
+                "Loop": {
+                    "Source": "Value",
+                    "Value": false
+                },
+                "Pitch": {
+                    "Source": "Value",
+                    "Value": 1
+                },
+                "PanStereo": {
+                    "Source": "Value",
+                    "Value": 0
+                },
+                "Priority": {
+                    "Source": "Value",
+                    "Value": 128
+                },
+                "GroupKey": {
+                    "Source": "Value",
+                    "Value": "CrownEffects"
+                },
+                "ConcurrencyKey": {
+                    "Source": "Value",
+                    "Value": "Heavy"
+                },
+                "MaxConcurrent": {
+                    "Source": "Value",
+                    "Value": 2
+                },
+                "ConcurrencyVolumeFalloff": {
+                    "Source": "Value",
+                    "Value": 0.5
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

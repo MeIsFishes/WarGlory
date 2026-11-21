@@ -10,6 +10,14 @@ using BbxEditor.Wpf.Presentation;
 using BbxEditor.Wpf.ViewModels;
 using BbxEditor.Wpf.Views;
 
+if (args is ["--verify-model-download", var downloadDirectory])
+{
+    var directory = await new EmbeddingModelDownloader().EnsureAvailableAsync(downloadDirectory,
+        new Progress<ModelDownloadProgress>(value => Console.WriteLine($"{value.Stage} {value.Percent:F1}%")));
+    Console.WriteLine("PASS official model download and SHA256 validation: " + directory);
+    return 0;
+}
+
 var tempRoot = Path.Combine(Path.GetTempPath(), "BbxEditor.SmokeTests", Guid.NewGuid().ToString("N"));
 Directory.CreateDirectory(tempRoot);
 try
@@ -29,6 +37,7 @@ try
     TestMarkdownRendering(tempRoot);
     TestMarkdownPreviewNavigationAndFiles(tempRoot);
     TestVectorSearchInfrastructure(tempRoot);
+    await ModelDownloadTests.RunAsync(tempRoot);
     TestTaskSelectionVectorOrdering();
     TestCsvColumnSearchOrdering();
     TestInspectorStrategySelection();
@@ -41,7 +50,9 @@ try
     await TestDesignPlanDirectoryWatchAsync(tempRoot);
     await TestGoalDirectoryWatchAsync(tempRoot);
     await TestProjectFileIndexAsync(tempRoot);
+    await ProjectFileIndexLifetimeTests.RunAsync(tempRoot);
     await TestProductionVectorSearchAsync(tempRoot);
+    await VectorDownloadUiTests.RunAsync(tempRoot);
     if (args.Length >= 2) TestExistingCsvEditorDocument(args[0], args[1]);
     if (args.Length >= 3) await TestExistingProjectIndexAsync(args[0], args[2]);
     Console.WriteLine("ALL SMOKE TESTS PASSED");

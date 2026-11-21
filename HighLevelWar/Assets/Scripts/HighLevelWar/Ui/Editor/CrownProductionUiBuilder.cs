@@ -55,6 +55,7 @@ namespace HighLevelWar
             v.UnitName=BodyText("UnitName",v.DetailContent,130,-28,360,56,36);v.UnitName.fontStyle=FontStyles.Bold;
             v.Metadata=BodyText("Metadata",v.DetailContent,130,-76,360,40,22);
             var portraitBackdrop=CrownUiEditor.Image("PortraitBackdrop",v.DetailContent,-215,-198,264,330,Color.white);
+            v.PortraitBackdrop=portraitBackdrop;
             portraitBackdrop.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_UnitPortraitBackdrop.png");
             ((RectTransform)portraitBackdrop.transform).anchorMin=((RectTransform)portraitBackdrop.transform).anchorMax=new Vector2(.5f,1);
             portraitBackdrop.gameObject.AddComponent<RectMask2D>();

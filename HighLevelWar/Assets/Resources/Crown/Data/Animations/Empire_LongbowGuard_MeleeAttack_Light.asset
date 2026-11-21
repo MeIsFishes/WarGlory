@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,13 +15,24 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Empire_LongbowGuard_MeleeAttack_Light
-  Script: "\u8E0F\u6B65\u659C\u5207\uFF0C\u7A7A\u624B\u6536\u62F3\u8D34\u5728\u4F53\u4FA7\uFF1B\u6728\u5F13\u4EE5\u80CC\u90E8\u53CC\u7ED1\u5E26\u56FA\u5B9A\uFF0C\u5200\u5203\u4E0E\u98CE\u75D5\u6CBF\u659C\u5207\u8DEF\u5F84\u3002"
+  Script: "\u8FD1\u6218\u53CC\u5019\u9009\u72EC\u7ACB\u62BD\u9009\uFF0C\u6574\u6B21\u52A8\u4F5C\u4FDD\u6301\u540C\u4E00\u5E27\u300201\uFF1A\u6B63\u63E1\u77ED\u5200\u659C\u5411\u4E0B\u5288\uFF0C\u5200\u5C16\u671D\u53F3\u4E0B\uFF0C\u98CE\u75D5\u7531\u4E0A\u5411\u4E0B\u6536\u675F\u81F3\u4F4E\u5904\u5200\u5C16\u300202\uFF1A\u6B63\u63E1\u77ED\u5200\u5411\u53F3\u524D\u65B9\u6C34\u5E73\u6233\u523A\uFF0C\u80A9\u3001\u8098\u3001\u8155\u4E0E\u5200\u8EAB\u6CBF\u524D\u523A\u65B9\u5411\u53D1\u529B\uFF0C\u77ED\u4FC3\u98CE\u75D5\u4EC5\u6CBF\u5200\u5C16\u9644\u8FD1\u523A\u51FA\u8DEF\u5F84\u3002\u5DE6\u624B\u6536\u62F3\u8D34\u8FD1\u8170\u808B\uFF0C\u5355\u4E00\u5B8C\u6574\u6728\u5F13\u4EE5\u4E24\u5904\u76AE\u5E26\u56FA\u5B9A\u80CC\u90E8\uFF0C\u5F13\u8EAB\u4E0E\u8FDE\u63A5\u4E24\u7AEF\u7684\u5F13\u5F26\u4FDD\u6301\u6E05\u695A\u7ED3\u6784\uFF0C\u7BAD\u56CA\u72EC\u7ACB\u3002\u63A5\u89E6\u3001\u4F4D\u79FB\u3001\u865A\u5F71\u3001\u58F0\u97F3\u53CA\u65F6\u949F\u6CBF\u65E2\u6709\u914D\u7F6E\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_IMP_LBG_Pose_MeleeAttack_Light
-      Offset: {x: 0.8409212, y: -2.3031113}
+    - SpriteKey: Crown_IMP_LBG_Pose_MeleeAttack_01
+      Offset: {x: 2.1536937, y: -1.4396766}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9607339
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_IMP_LBG_Pose_MeleeAttack_02
+      Offset: {x: 4.6483593, y: -1.5734551}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.99324477
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -35,26 +46,25 @@ MonoBehaviour:
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,knifeSlice;Audio.Volume,float,0.6
       RandomStrings: []
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice;Audio.Volume,float,0.6
+      RandomStrings: []
     Dependencies: []
   GroupId: Empire_LongbowGuard_MeleeAttack
   VisualId: Empire_LongbowGuard
   ConditionTask: CrownAnimationNotMoving
   Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 4.2
-    ProjectileSize: 36
-    ArcHeight: 0.12
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76

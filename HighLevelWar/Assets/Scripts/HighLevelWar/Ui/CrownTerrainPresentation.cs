@@ -13,6 +13,7 @@ namespace HighLevelWar
             material.SetFloat("_AdaptRoad",enabled?1:0);
             if(!enabled)return;
             material.SetTexture("_WetCells",terrain.GetTexture("_WetCells"));
+            material.SetTexture("_BuildingRoads",terrain.GetTexture("_BuildingRoads"));
             material.SetVector("_MapSize",terrain.GetVector("_MapSize"));
             material.SetTexture("_RoadDirtTex",terrain.GetTexture("_RoadDirtTex"));
             material.SetTexture("_RoadGravelTex",terrain.GetTexture("_RoadGravelTex"));

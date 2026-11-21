@@ -15,6 +15,13 @@ namespace HighLevelWar
         public static CrownUnitStats UnitData(CrownUnitState u) => CrownAttributeRules.ForUnit(u);
         public static CrownUnitFootprint Footprint(CrownUnitState unit) => Footprint(unit,unit.Cell);
         public static CrownUnitFootprint Footprint(CrownUnitState unit,CrownCell anchor) => new(anchor,UnitData(unit));
+        internal static bool HorizontalFacing(bool left,float deltaX)=>deltaX==0?left:deltaX<0;
+        internal static void FaceHorizontally(CrownUnitState unit,float deltaX)
+        {
+            if(deltaX!=0)unit.FacingLeft=CrownUnitModelRules.Poses(UnitData(unit).VisualId).ResolveFacing(HorizontalFacing(unit.FacingLeft,deltaX));
+        }
+        internal static void FaceToward(CrownUnitState unit,CrownUnitState target)
+            =>FaceHorizontally(unit,Footprint(target).Center.x-Footprint(unit).Center.x);
         public static CrownUnitState UnitAt(CrownBattleState s,CrownCell c)
         {foreach(var unit in s.Units)if(unit.Hp>0 && Footprint(unit).Contains(c))return unit;return null;}
         public static int Distance(CrownUnitState a,CrownCell origin,CrownUnitState b)=>Footprint(a,origin).DistanceTo(Footprint(b));
@@ -264,7 +271,7 @@ namespace HighLevelWar
         }
         public static int MovementRemaining(CrownUnitState unit)
         {
-            return unit.Acted || unit.Channel!=null || unit.Summon!=null || CrownBuffRules.IsFrozen(unit)?0:(int)Math.Clamp((long)UnitData(unit).Move+unit.TemporaryMove-unit.MovementSpent,0,int.MaxValue);
+            return unit.Acted || unit.Channel!=null || CrownSummonRules.ActionBlocked(unit) || CrownBuffRules.IsFrozen(unit)?0:(int)Math.Clamp((long)UnitData(unit).Move+unit.TemporaryMove-unit.MovementSpent,0,int.MaxValue);
         }
         public static int MovementTotal(CrownUnitState unit,int bonus=0)
             =>(int)Math.Clamp((long)UnitData(unit).Move+unit.TemporaryMove+bonus,0,int.MaxValue);
@@ -298,7 +305,7 @@ namespace HighLevelWar
         public static string ValidatePath(CrownBattleState s,CrownUnitState u,List<CrownCell> path,CrownCell destination)
         {
             if(CrownBuffRules.IsFrozen(u) && (path?.Count>0 || !destination.Equals(u.Cell)))return BbxCommon.LocApi.GetLocText("CROWN_STATUS_FROZEN_DESC");
-            if((u.Channel!=null || u.Summon!=null) && (path?.Count>0 || !destination.Equals(u.Cell)))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
+            if((u.Channel!=null || CrownSummonRules.ActionBlocked(u)) && (path?.Count>0 || !destination.Equals(u.Cell)))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
             var d=UnitData(u); var c=u.Cell; int budget=MovementRemaining(u);
             if(path==null) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0158");
             foreach(var next in path)

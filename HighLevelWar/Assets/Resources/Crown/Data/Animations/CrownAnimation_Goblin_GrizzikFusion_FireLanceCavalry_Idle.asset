@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_FireLanceCavalry_Idle
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_FireLanceCavalry_Idle
+  Script: "\u68A8\u82B1\u67AA\u9A91\u5175\u9884\u5907\u53CC\u666E\u901A\u5F85\u673A\uFF1A\u6709\u8896\u76AE\u94C1\u8863\u3001\u76AE\u886C\u5706\u94C1\u76D4\u53CA\u84DD\u6321\u70DF\u5E03\uFF0C\u91CE\u732A\u7B80\u6613\u94C1\u62A4\u9762\uFF1B\u53CC\u624B\u7A33\u6301\u814B\u4FA7\u957F\u67AA\uFF0C\u978D\u524D\u6D45\u6258\u627F\u6746\uFF0C\u67AA\u5C16\u6839\u90E8\u52A0\u7C97\u77ED\u836F\u7B52\uFF0C\u6CBF\u67AA\u8F74\u5411\u524D\u4FA7\u89C6\u53E3\u6CBF\uFF1B\u7126\u9ED1\u77ED\u5F15\u7EBF\u5E26\u4EAE\u82AF\u706B\u820C\u4E0E\u660E\u663E\u81EA\u7136\u98DE\u6563\u706B\u661F\uFF0C\u6574\u5E27\u72EC\u7ACB\u7ED8\u5236\u3002B\u7A0D\u62AC\u5934\u3001\u5750\u9A91\u59FF\u6001\u5FAE\u53D8\uFF0C\u65E0\u8FDC\u7A0B\u53D1\u5C04\u6216\u8FD1\u6218\u98CE\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_FireLanceCavalry_Idle_A
+      Offset: {x: -0.00000007666621, y: 0.000000038333106}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_FireLanceCavalry_Idle_B
+      Offset: {x: 0.17427018, y: 0.070252895}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0230312
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2.5
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_FireLanceCavalry_Idle
+  VisualId: Goblin_GrizzikFusion_FireLanceCavalry
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

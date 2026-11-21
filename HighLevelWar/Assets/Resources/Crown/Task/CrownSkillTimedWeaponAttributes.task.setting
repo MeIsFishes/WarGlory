@@ -1,0 +1,106 @@
+{
+    "TaskType":  "BehaviorTree",
+    "BindingContext":  "TaskContextCrownSkill",
+    "Root":  "Root",
+    "Nodes":  [
+                  {
+                      "Name":  "Root",
+                      "Type":  "BbxCommon.TaskBtRoot",
+                      "Fields":  {
+
+                                 },
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "Sequence"
+                                                      ]
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "Apply",
+                      "Type":  "HighLevelWar.TaskOnceCrownSkillTimedAttributes",
+                      "Fields":  {
+                                     "DurationOwnTurns":  {
+                                                              "Source":  "Blackboard",
+                                                              "Value":  "DurationOwnTurns"
+                                                          }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "Sequence",
+                      "Type":  "BbxCommon.TaskNodeSequence",
+                      "Fields":  {
+
+                                 },
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "Apply",
+                                                          "Weapon"
+                                                      ]
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "Weapon",
+                      "Type":  "HighLevelWar.TaskOnceCrownSkillTimedAttributes",
+                      "Fields":  {
+                                     "DurationOwnTurns":  {
+                                                              "Source":  "Blackboard",
+                                                              "Value":  "DurationOwnTurns"
+                                                          },
+                                     "InputPrefix":  {
+                                                         "Value":  "Weapon",
+                                                         "Source":  "Value"
+                                                     }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  }
+              ]
+}

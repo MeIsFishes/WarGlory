@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_ExplosiveMountedArcher_PrimaryAttack
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_ExplosiveMountedArcher_PrimaryAttack
+  Script: "\u978D\u4E0A\u62C9\u5927\u957F\u5F13\uFF0C\u524D\u624B\u63E1\u67C4\uFF0C\u540E\u624B\u8138\u4FA7\u6263\u7BAD\u5C3E\uFF0C\u4E0A\u4E0BV\u5F26\u540C\u7BAD\u5C3E\uFF0C\u666E\u901A\u7EC6\u957F\u6746/\u5C16\u540E\u7EB8\u836F\u7B52\u53CC\u7ED1\u5E26/\u7126\u9ED1\u77ED\u5F15\u7EBF\u6B63\u71C3\u70E7\u5E76\u98DE\u6563\u81EA\u7136\u706B\u661F\uFF0C\u65E0\u5251\u98CE\u3002\u6B63\u5F0F\u9884\u5907\u6295\u5C04\u884C\u590D\u7528\u540C\u5F0F\u72EC\u7ACB\u7206\u7834\u7BAD\uFF0CSize34.6\u3001\u79BB\u5F13\u70B9\u6309\u5F53\u524D\u5B8C\u6574\u5C04\u51FB\u6E90\u914D\u51C6\u3002\u80CC\u8D1F\u52A0\u5BBD\u7BAD\u888B\u3001\u8F7B\u978D\u4E0E\u539F\u4EBA\u7269/\u65F6\u5E8F\u4FDD\u6301\uFF1B\u4EC5\u7F8E\u672F\u914D\u7F6E\uFF0C\u5B9E\u9645\u98DE\u884C/\u4F24\u5BB3\u548C\u73A9\u6CD5\u6682\u7F13\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Ranged_01
+      Offset: {x: 1.0271132, y: 0.36682615}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Sfx_Arrow;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_ExplosiveMountedArcher_PrimaryAttack
+  VisualId: Goblin_GrizzikFusion_ExplosiveMountedArcher
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: Projectile_GOB_GrizzikFusion_ExplosiveMountedArcherArrow
+    LaunchOffset: {x: 19.306992, y: 20.44501}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -1,0 +1,324 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 059cb5f306331fa4292498b351ac4571, type: 3}
+  m_Name: GoblinVsNorthern
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: GameStageEditorEntries
+  m_DisplayName: "\u54E5\u5E03\u6797vs\u5317\u5883\u4E4B\u6C11"
+  Startup:
+    MapId: forest-ridges
+    Players:
+    - Control: 0
+      RoleId: 
+      LastLocalFaction: 0
+      HasLocalFaction: 0
+      Faction: 2
+      ColorRgb: 11022920
+      Team: 1
+      InitialFood: 100000
+      InitialGold: 100000
+      BuildingTier: 3
+      Units:
+      - UnitId: Goblin_Ogre
+        X: 8
+        Y: 12
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_OgreWarrior
+        X: 6
+        Y: 12
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_GoblinMortar
+        X: 8
+        Y: 14
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_ArmoredBoarRider
+        X: 10
+        Y: 14
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_ArmoredGoblin
+        X: 11
+        Y: 14
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_Bat
+        X: 6
+        Y: 13
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_BoarRider
+        X: 4
+        Y: 14
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_GoblinBoy
+        X: 6
+        Y: 15
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_GoblinHighPriest
+        X: 3
+        Y: 14
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_GoblinHighPriest
+        X: 11
+        Y: 15
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_GoblinHighPriest
+        X: 10
+        Y: 12
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_GoblinJavelinThrower
+        X: 2
+        Y: 14
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_GoblinShaman
+        X: 4
+        Y: 15
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_GoblinHighPriest
+        X: 11
+        Y: 13
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_GoblinHighPriest
+        X: 12
+        Y: 15
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+    - Control: 0
+      RoleId: 
+      LastLocalFaction: 0
+      HasLocalFaction: 0
+      Faction: 3
+      ColorRgb: 2727569
+      Team: 2
+      InitialFood: 100000
+      InitialGold: 100000
+      BuildingTier: 3
+      Units:
+      - UnitId: Northern_FrostDragon
+        X: 15
+        Y: 14
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_HalfMammoth
+        X: 17
+        Y: 15
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_PolarBear
+        X: 19
+        Y: 15
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_Ascetic
+        X: 14
+        Y: 14
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_BearCavalry
+        X: 13
+        Y: 14
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_BorderGuard
+        X: 14
+        Y: 13
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_BoyarCavalry
+        X: 21
+        Y: 14
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_FrostWyvern
+        X: 16
+        Y: 11
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_Hunter
+        X: 22
+        Y: 14
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_IceWitch
+        X: 18
+        Y: 16
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_OrthodoxPriest
+        X: 17
+        Y: 11
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_Streltsy
+        X: 19
+        Y: 12
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_VikingAxeman
+        X: 19
+        Y: 16
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_VikingWarrior
+        X: 16
+        Y: 10
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Northern_WarriorMonk
+        X: 18
+        Y: 17
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+    LeftFaction: 0
+    LeftColorRgb: 0
+    RightColorRgb: 0
+    FirstPlayer: 0
+    HumanPlayer: 0
+    Fog: 0
+    LocalMultiplayer: 1
+    AiEnabled: 0
+    SpawnMapUnits: 0
+    FullTechnology: 0
+    Seed: 20260913
+  FullTechnology: 1

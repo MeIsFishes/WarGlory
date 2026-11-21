@@ -13,6 +13,7 @@ namespace HighLevelWar
         public int IgnoreArmorPercent;
         public ECrownAttackTag Tags;
         public CrownAttackRollTargetRules RollRules;
+        public int TargetHealthDamagePercent,AdvantageDamage;
     }
     /// <summary>Visible facts only. Id identifies a battlefield instance, never a unit definition.</summary>
     public struct CrownAiUnitInfo
@@ -72,7 +73,9 @@ namespace HighLevelWar
                     var bonusTags=profile.BonusKinds;
                     var bonuses=new int[bonusTags.Length];
                     for(int i=0;i<bonuses.Length;i++)bonuses[i]=profile.BonusForTag(bonusTags[i]);
-                    attacks.Add(new CrownAiAttackInfo{Tags=profile.Definition.Tags,Minimum=payload.Minimum,Maximum=payload.Maximum,Strikes=payload.Strikes,
+                    attacks.Add(new CrownAiAttackInfo{Tags=profile.Tags,Minimum=payload.Minimum,Maximum=payload.Maximum,Strikes=payload.Strikes,
+                        TargetHealthDamagePercent=d is CrownUnitStats dynamicStats?dynamicStats.CombatAttribute(ECrownAttribute.TargetHealthDamagePercent,profile.EffectiveTags):0,
+                        AdvantageDamage=d is CrownUnitStats bonusStats?bonusStats.CombatAttribute(ECrownAttribute.AdvantageDamage,profile.EffectiveTags):0,
                         MinRange=profile.MinRange,MaxRange=profile.MaxRange,IgnoreArmorPercent=payload.IgnoreArmorPercent,
                         BonusTags=bonusTags,BonusValues=bonuses,Scatter=profile.Definition.Scatter,Reload=profile.Definition.Reload,
                         ReloadTurns=profile.Definition.ReloadTurns,ReloadRemaining=profile.Definition.Reload?Math.Max(0,unit.NextAttackTurn-CrownBuffRules.OwnTurn(s,unit.Owner)):0,
@@ -98,8 +101,10 @@ namespace HighLevelWar
                 long bonus=0;
                 if(attack.BonusValues!=null)for(int i=0;i<attack.BonusValues.Length;i++)
                     if(CrownAttackRules.MatchesBonusTag(attack.BonusTags[i],target.Tags,target.Large))bonus+=attack.BonusValues[i];
+                var mode=ObservedRoll(attack,attacker.Tags,target,targetHp).Mode;
+                bonus+=CrownAttackDynamicRules.HealthBonus(targetHp,attack.TargetHealthDamagePercent)+(mode==CrownAttackRollMode.Advantage?attack.AdvantageDamage:0);
                 best=Math.Max(best,(long)CrownCombatRules.ExpectedDamage(attack.Minimum,attack.Maximum,(int)Math.Min(int.MaxValue,bonus),CrownAttackData.EffectiveArmor(armor,attack.IgnoreArmorPercent),reduction,
-                    CrownIncomingDamageListeners.Reduction(attack.Tags,target),ObservedRoll(attack,attacker.Tags,target,targetHp).Mode)*attack.Strikes);
+                    CrownIncomingDamageListeners.Reduction(attack.Tags,target),mode)*attack.Strikes);
             }
             return (int)Math.Min(int.MaxValue,best);
         }
@@ -119,8 +124,10 @@ namespace HighLevelWar
                     long bonus=0;
                     if(attack.BonusValues!=null)for(int i=0;i<attack.BonusValues.Length;i++)
                         if(CrownAttackRules.MatchesBonusTag(attack.BonusTags[i],target.Tags,target.Large))bonus+=attack.BonusValues[i];
+                    var mode=ObservedRoll(attack,attacker.Tags,target,targetHp).Mode;
+                    bonus+=CrownAttackDynamicRules.HealthBonus(targetHp,attack.TargetHealthDamagePercent)+(mode==CrownAttackRollMode.Advantage?attack.AdvantageDamage:0);
                     double damage=(double)CrownCombatRules.ExpectedDamage(attack.Minimum,attack.Maximum,(int)Math.Min(int.MaxValue,bonus),CrownAttackData.EffectiveArmor(armor,attack.IgnoreArmorPercent),0,
-                        CrownIncomingDamageListeners.Reduction(attack.Tags,target),ObservedRoll(attack,attacker.Tags,target,targetHp).Mode)*attack.Strikes;
+                        CrownIncomingDamageListeners.Reduction(attack.Tags,target),mode)*attack.Strikes;
                     if(attack.Scatter)damage*=Math.Min(9,attacker.ScatterCount)/9d;
                     damages.Add(damage);
                 }
@@ -157,10 +164,14 @@ namespace HighLevelWar
                 var payload=CrownAttackData.Create(attack);
                 try
                 {
-                    int bonus=CrownAttackRules.Bonus(attack,target.Tags,target.Large);
+                    var mode=CrownAttackRollRules.Combine(payload.RollAgainst(target.Tags,target.TerrainMask,target.Hp,target.MaxHp),target.IncomingRollRules?.Resolve(attack.Tags,attacker.Tags,target.Hp,target.MaxHp)??default).Mode;
+                    long dynamicBonus=CrownAttackRules.Bonus(attack,target.Tags,target.Large);
+                    if(attacker is CrownUnitStats stats)dynamicBonus+=CrownAttackDynamicRules.HealthBonus(target.Hp,stats.CombatAttribute(ECrownAttribute.TargetHealthDamagePercent,attack.EffectiveTags))+
+                        (mode==CrownAttackRollMode.Advantage?stats.CombatAttribute(ECrownAttribute.AdvantageDamage,attack.EffectiveTags):0);
+                    int bonus=(int)Math.Min(int.MaxValue,dynamicBonus);
                     best=Math.Max(best,(long)CrownCombatRules.ExpectedDamage(payload.Minimum,payload.Maximum,bonus,payload.ArmorAgainst(target.EffectiveArmor),
-                        target.Reduction,target.IncomingDamageListeners?.Reduction(attack.Definition.Tags)??0,
-                        CrownAttackRollRules.Combine(payload.RollAgainst(target.Tags,target.TerrainMask,target.Hp,target.MaxHp),target.IncomingRollRules?.Resolve(attack.Definition.Tags,attacker.Tags,target.Hp,target.MaxHp)??default).Mode)*payload.Strikes);
+                        target.Reduction,target.IncomingDamageListeners?.Reduction(attack.Tags)??0,
+                        mode)*payload.Strikes);
                 }
                 finally{payload.CollectToPool();}
 

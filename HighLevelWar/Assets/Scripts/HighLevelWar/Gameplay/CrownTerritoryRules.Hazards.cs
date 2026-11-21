@@ -20,18 +20,19 @@ namespace HighLevelWar
                     if(source.TerritoryEndTurnLifeLoss<=0 || source.Id==endingFaction)continue;
                     foreach(var unit in state.Units)
                     {
-                        if(unit.Hp<=0)continue;
+                        if(unit.Hp<=0 || unit.Owner>=0 && state.Armies[unit.Owner].Info.Faction==source.Id)continue;
                         var footprint=CrownBoardRules.Footprint(unit);
                         for(int i=0;i<footprint.Width*footprint.Height;i++)
                         {
                             int owner=state.Territory.OwnerAt(footprint.CellAt(i));
-                            if(owner<0 || state.Armies[owner].Info.Faction!=source.Id)continue;
+                            if(owner<0 || state.Armies[owner].Info.Faction!=source.Id || !CrownTeamRules.IsEnemy(state,owner,unit.Owner))continue;
                             victims.Add((unit,source));break;
                         }
                     }
                 }
-                foreach(var victim in victims)
-                    CrownCombatRules.ApplyLifeLoss(state,victim.Unit,victim.Source.TerritoryEndTurnLifeLoss,victim.Source.TerritoryDamageNameKey);
+                using(var resources=CrownResourceRules.Batch(state))
+                    foreach(var victim in victims)
+                        CrownCombatRules.ApplyLifeLoss(state,victim.Unit,victim.Source.TerritoryEndTurnLifeLoss,victim.Source.TerritoryDamageNameKey);
             }
             finally{victims.Clear();victims.CollectToPool();}
             // References in the batch have been released before dead pooled units are collected.

@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -39,5 +39,6 @@ Material:
     - _UseUIAlphaClip: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _CrownUvRect: {r: 0, g: 0, b: 1, a: 1}
     - _FootEllipse: {r: 0.5, g: 0.1346154, b: 0.3692308, a: 0.1233173}
   m_BuildTextureStacks: []

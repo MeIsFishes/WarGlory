@@ -46,7 +46,7 @@ namespace HighLevelWar
                     Data.AddFactor(new CrownAttackFactor{Kind=ECrownAttackFactorKind.DamageBonus,Amount=value,LocKey=BonusLocKey,LabelTags=label});
                 }
                 if(Data.Armor>0)Data.AddFactor(new CrownAttackFactor{Kind=ECrownAttackFactorKind.Armor,Amount=Data.Armor,LocKey=ArmorLocKey});
-                if(Data.Reduction>0)Data.AddFactor(new CrownAttackFactor{Kind=ECrownAttackFactorKind.Reduction,Amount=Data.Reduction,LocKey=ReductionLocKey,AttackTags=attack.Definition.Tags});
+                if(Data.Reduction>0)Data.AddFactor(new CrownAttackFactor{Kind=ECrownAttackFactorKind.Reduction,Amount=Data.Reduction,LocKey=ReductionLocKey,AttackTags=attack.Tags});
             }
             Data.Initialized=true;return EOnceState.Succeeded;
         }
@@ -116,10 +116,20 @@ namespace HighLevelWar
         protected override EOnceState OnExecute()
         {
             if(Data==null)return EOnceState.Failed;
+            if(!Data.Healing && Data.Profile.Unit is CrownUnitStats first)
+            {
+                bool melee=(Data.Profile.Definition.Tags&ECrownAttackTag.Melee)!=0;
+                int mask=melee?1:2;
+                if((first.UsedFirstAttackModes&mask)==0 && first.CombatAttribute(melee?ECrownAttribute.FirstMeleeAdvantage:ECrownAttribute.FirstRangedAdvantage)>0)
+                    Data.AddFactor(new CrownAttackFactor{Kind=ECrownAttackFactorKind.Advantage,Amount=1,LocKey=LocKey,SourceLocKey="CROWN_SKILL_GRIZZIK_SKIRMISHER_NAME"});
+            }
             if(Data.Profile.Unit is CrownUnitStats actor)foreach(var entry in actor.RollEntries)
                 if(entry.MatchesAttack(Data.Profile))Append(entry,false);
             if(Data.TargetStats is CrownUnitStats target)foreach(var entry in target.IncomingRollEntries)
-                if(entry.MatchesIncoming(Data.Profile.Definition.Tags,Data.Profile.Unit.Tags))Append(entry,true);
+                if(entry.MatchesIncoming(Data.Profile.Tags,Data.Profile.Unit.Tags))Append(entry,true);
+            if(!Data.Healing && Data.TargetStats is CrownUnitStats defender && defender.HasDodge)
+                Data.AddFactor(new CrownAttackFactor{Kind=ECrownAttackFactorKind.Disadvantage,Amount=1,
+                    LocKey=LocKey,SourceLocKey="CROWN_ATTRIBUTE_DODGE_ATTACK_ROUNDS"});
             return EOnceState.Succeeded;
         }
         private void Append(CrownAttackRollEntry entry,bool incoming)
@@ -134,6 +144,7 @@ namespace HighLevelWar
                 int amount=kind==ECrownAttackFactorKind.Advantage?entry.Advantage:entry.Disadvantage;if(amount==0)continue;
                 Data.AddFactor(new CrownAttackFactor{Kind=kind,Amount=amount,LocKey=LocKey,SourceId=source,SourceLocKey=key,
                     TargetHpBelowPercent=rule.TargetHpBelowPercent,
+                    TargetFromBehind=rule.TargetFromBehind,
                     TargetAnyTags=incoming?0:rule.TargetAnyTags,TargetAllTags=incoming?0:rule.TargetAllTags,TargetExcludedTags=incoming?0:rule.TargetExcludedTags});
             }
         }

@@ -15,10 +15,10 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_Ascetic_PrimaryAttack_A
-  Script: "\u53CC\u624B\u6728\u68CD\u524D\u626B\uFF0C\u53CC\u624B\u6CBF\u540C\u4E00\u67C4\u63E1\u6301\uFF1B\u98CE\u75D5\u6CBF\u68CD\u7AEF\u626B\u8FC7\u3002"
+  Script: "\u53CC\u624B\u6728\u68CD\u524D\u626B\uFF0C\u53CC\u624B\u6CBF\u540C\u4E00\u67C4\u63E1\u6301\uFF1B\u98CE\u75D5\u6CBF\u68CD\u7AEF\u626B\u8FC7\u3002\n\u666E\u901A\u653B\u51FB\uFF1A\u7531\u8868\u73B0Task\u4ECE\u5019\u9009\u5E27\u5217\u8868\u7B49\u6982\u7387\u62BD\u53D6\u4E00\u5F20\uFF0C\u6574\u6B21\u52A8\u4F5C\u4FDD\u6301\u540C\u4E00\u5E27\u3002\u5019\u9009\u540D\u79F0\u4E2D\u7684Light/Heavy\u4EC5\u4E3A\u5386\u53F2\u8D44\u6E90\u6807\u8BC6\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_NOR_ASC_Primary_A
+    - SpriteKey: Crown_NOR_ASC_PrimaryAttack_01
       Offset: {x: 5.7567797, y: -2.44335}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.134
@@ -29,9 +29,24 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+    - SpriteKey: Crown_NOR_ASC_PrimaryAttack_02
+      Offset: {x: 7.3952556, y: -2.174553}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.17
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice2;Audio.Volume,float,0.65
+      RandomStrings: []
+    - Frame: 1
       TaskKey: CrownAnimationSound
       Parameters: Audio.Key,string,knifeSlice2;Audio.Volume,float,0.65
       RandomStrings: []

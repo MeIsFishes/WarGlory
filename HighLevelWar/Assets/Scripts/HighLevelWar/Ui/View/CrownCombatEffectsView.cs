@@ -7,6 +7,7 @@ namespace HighLevelWar
     {
         public CrownSpriteVisual Projectile,MapImpact;
         public CrownSpriteVisual[] ScatterProjectiles,ScatterImpacts;
+        public CrownSpriteVisual[] TetherLinks;
         public TextMeshProUGUI MapFeedback;
         public override Type GetControllerType()=>typeof(CrownCombatEffectsController);
     }

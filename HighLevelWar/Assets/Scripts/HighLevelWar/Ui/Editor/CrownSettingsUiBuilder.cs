@@ -32,8 +32,8 @@ namespace HighLevelWar
             }
             AddValue(v,0,1,210,"CROWN_TEXT_0922",0,1,false);AddValue(v,1,1,105,"CROWN_TEXT_0923",0,1,false);AddValue(v,2,1,0,"CROWN_TEXT_0924",0,1,false);
             AddValue(v,4,2,190,"CROWN_TEXT_0925",350,1100,true);AddValue(v,5,2,85,"CROWN_TEXT_0926",.5f,2,false);
-            AddValue(v,9,3,-10,"CROWN_TEXT_0927",0,1,false);
-            AddOption(v,6,0,210,"CROWN_TEXT_0928");AddOption(v,7,0,105,"CROWN_TEXT_0929");AddOption(v,3,3,200,"CROWN_TEXT_0930");AddOption(v,8,3,95,"CROWN_TEXT_0931");
+            AddValue(v,9,3,95,"CROWN_TEXT_0927",0,1,false);
+            AddOption(v,6,0,210,"CROWN_TEXT_0928");AddOption(v,7,0,105,"CROWN_TEXT_0929");AddOption(v,8,3,200,"CROWN_TEXT_0931");
             var hint=CrownUiEditor.Text("DisplayHint",v.Pages[0].transform,"CROWN_TEXT_0932",-270,-95,870,90,22);hint.color=CrownUiEditor.Ink;
             for(int i=0;i<8;i++)v.Keys[i]=CrownUiEditor.Button("Key"+i,v.Pages[2].transform,"",415,240-i*59,650);
             var statusPaper=CrownUiEditor.Image("StatusPaper",panel,-265,-358,1030,86,Color.white,true);

@@ -1,0 +1,58 @@
+﻿{
+    "TaskType":  "BehaviorTree",
+    "BindingContext":  "TaskContextCrownBuff",
+    "Root":  "Root",
+    "Nodes":  [
+                  {
+                      "Name":  "Root",
+                      "Type":  "BbxCommon.TaskBtRoot",
+                      "Fields":  {
+
+                                 },
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "Effect"
+                                                      ]
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "Effect",
+                      "Type":  "HighLevelWar.TaskOnceCrownDamageSplash",
+                      "Fields":  {
+                                     "Radius":  {
+                                                    "Value":  "Radius",
+                                                    "Source":  "Blackboard"
+                                                },
+                                     "Multiplier":  {
+                                                        "Value":  "Multiplier",
+                                                        "Source":  "Blackboard"
+                                                    }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  }
+              ]
+}

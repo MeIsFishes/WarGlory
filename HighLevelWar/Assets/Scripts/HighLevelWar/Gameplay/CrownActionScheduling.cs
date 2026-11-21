@@ -11,10 +11,11 @@ namespace HighLevelWar
         public readonly List<CrownPresentation.KnowledgeFrame> KnowledgeFrames=new();
         public readonly CrownAnimationChoices Animations=new();
         public readonly CrownProjectileFlight Projectile=new();
-        public readonly CrownProjectileFlight[] ScatterProjectiles={new(),new(),new(),new(),new(),new(),new(),new(),new()};
+        public readonly CrownProjectileFlight[] ScatterProjectiles=new CrownProjectileFlight[CrownSettlementAttributeInfo.MaximumAttackCount];
+        public CrownPresentationTrack(){for(int i=0;i<ScatterProjectiles.Length;i++)ScatterProjectiles[i]=new CrownProjectileFlight();}
         public readonly List<int> ScatterEventIndices=new();
         public int Revision=-1,PresentationIndex,ScatterEndIndex,ScatterKnowledgeIndex;
-        public int MovingActor=-1,MovementEvent=-1,SkillFacingActor=-1;
+        public int MovingActor=-1,MovementEvent=-1;
         public float PresentationTime,CompletedMoveSeconds;
         public bool ImpactShown,Sealed,Exclusive,Started;
         protected override void OnCollect()
@@ -22,7 +23,7 @@ namespace HighLevelWar
             Events.Clear();Participants.Clear();foreach(var frame in KnowledgeFrames)frame.CollectToPool();KnowledgeFrames.Clear();
             Animations.Clear();Animations.ResourcesEnabled=false;Projectile.Reset();foreach(var stone in ScatterProjectiles)stone.Reset();
             ScatterEventIndices.Clear();Revision=-1;PresentationIndex=ScatterEndIndex=ScatterKnowledgeIndex=0;
-            MovingActor=MovementEvent=SkillFacingActor=-1;PresentationTime=CompletedMoveSeconds=0;ImpactShown=Sealed=Exclusive=Started=false;
+            MovingActor=MovementEvent=-1;PresentationTime=CompletedMoveSeconds=0;ImpactShown=Sealed=Exclusive=Started=false;
         }
     }
 

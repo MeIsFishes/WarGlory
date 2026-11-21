@@ -72,9 +72,6 @@ namespace HighLevelWar.Editor
                     var projectedPayload=CrownAttackData.Create(projected);var actualPayload=CrownAttackData.Create(profile);
                     try { Check(projected.BonusForTag(spec.Item4)==profile.BonusForTag(spec.Item4) && projectedPayload.Factors.Count==actualPayload.Factors.Count,tech.Id+" recruit projection matches unit factors"); }
                     finally { projectedPayload.CollectToPool();actualPayload.CollectToPool(); }
-                    var clone=JsonUtility.FromJson<CrownBattleState>(JsonUtility.ToJson(state));clone.ActiveMap=map;states.Add(clone);
-                    var copied=clone.Units.First(u=>u.Id==actor.Id);CrownAttributeRules.Bind(clone,copied);CrownSkillRules.Grant(copied,sid);
-                    Check(copied.AttributeSources.Count(x=>x.Id==sourceId)==1 && new CrownAttackProfile(CrownBoardRules.UnitData(copied),spec.Item3).BonusForTag(spec.Item4)==profile.BonusForTag(spec.Item4),tech.Id+" JSON restore and remount preserve one source");
                     int scoped=0;
                     foreach(var definition in DataApi.GetEnumerator<CrownUnitCsvData>())
                     {

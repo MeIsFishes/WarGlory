@@ -18,6 +18,7 @@ namespace HighLevelWar
             if(CrownBoardRules.ValidatePath(s,unit,action.Path,action.Destination)!=null)return false;
             float speed=CrownUnitModelRules.MovementPoses(unit).MovementSpeed;
             var move=ObjectPool<CrownMoveFlight>.Alloc();move.Action=action;move.Origin=unit.Cell;move.Path.AddRange(action.Path);move.Speed=speed;
+            move.FacingLeft=unit.FacingLeft;
             // Commit through the ordinary rules before another unit plans its move.
             // The flight owns only the visual path; the destination is occupied now.
             var commit=new CrownAction{Kind=CrownActionKind.Wait,Player=unit.Owner,Revision=s.Revision,Unit=unit.Id,Destination=action.Destination,Path=action.Path,SkipMovementPresentation=true};
@@ -41,7 +42,7 @@ namespace HighLevelWar
                 {
                     move.PresentationOperation=CrownMovementPresentation.Begin(unit);
                     move.Speed=CrownUnitModelRules.MovementPoses(unit).MovementSpeed;
-                    c.Movements.Add(move);UpdateFacing(c,move);
+                    c.Movements.Add(move);UpdateFacing(unit,move);
                 }
             }
             catch{CrownMovementPresentation.End(unit,unit.MovementPresentationOperation);move.CollectToPool();throw;}
@@ -53,15 +54,17 @@ namespace HighLevelWar
             else move.CollectToPool();
             c.Changed.SetValue(c.Changed.Value+1);return true;
         }
-        private static void UpdateFacing(CrownBattleComponent c,CrownMoveFlight move)
+        private static void UpdateFacing(CrownUnitState unit,CrownMoveFlight move)
         {
             int step=System.Math.Min(move.Path.Count-1,(int)System.Math.Floor(move.Distance));
+            if(step==move.FacingStep)return;
             // Process crossed corners too when a large tick skips several segments.
             for(int i=move.FacingStep+1;i<=step;i++)
             {
                 var from=i==0?move.Origin:move.Path[i-1];var to=move.Path[i];
-                CrownPresentation.FaceTowards(c,move.Action.Unit,from,to);
+                move.FacingLeft=CrownBoardRules.HorizontalFacing(move.FacingLeft,to.X-from.X);
             }
+            move.FacingLeft=CrownUnitModelRules.MovementPoses(unit).ResolveFacing(move.FacingLeft);
             move.FacingStep=step;
         }
         public static void Tick(CrownBattleComponent c,float seconds)
@@ -87,7 +90,7 @@ namespace HighLevelWar
                     move.AnimationResources??=new FrameAnimationResourceScope();
                     if(!move.AnimationResources.Request(move.Animation))continue;
                 }
-                move.Time+=System.Math.Max(0,seconds);UpdateFacing(c,move);
+                move.Time+=System.Math.Max(0,seconds);UpdateFacing(unit,move);
             }
             // Logical movement was committed at launch. Completion only releases
             // the animation and submits an optional action from the current cell.
@@ -104,7 +107,8 @@ namespace HighLevelWar
                 var move=c.Movements[i];
                 var s=c.State;var unit=s.Units.Find(u=>u.Id==move.Action.Unit);var follow=move.Action;
                 CrownMovementPresentation.End(unit,move.PresentationOperation);
-                var visual=c.VisualUnits.Find(u=>u.Id==move.Action.Unit);if(unit!=null && visual!=null)visual.Cell=unit.Cell;
+                var visual=c.VisualUnits.Find(u=>u.Id==move.Action.Unit);
+                if(unit!=null && visual!=null){visual.Cell=unit.Cell;visual.FacingLeft=move.FacingLeft;}
                 if(CrownActionScheduling.CanSchedule(c) && unit!=null && unit.Owner==s.CurrentPlayer && !unit.Acted)
                 {
                     if(follow.Kind!=CrownActionKind.Wait && !unit.Acted)

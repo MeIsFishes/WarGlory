@@ -247,9 +247,9 @@
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.ETaskFieldValueSource"
                         },
-                        "Value": "Blackboard"
+                        "Value": "Context"
                     },
-                    "Value": "Motion.Duration"
+                    "Value": "ReactionDuration"
                 }
             },
             "EnterConditionReferences": {

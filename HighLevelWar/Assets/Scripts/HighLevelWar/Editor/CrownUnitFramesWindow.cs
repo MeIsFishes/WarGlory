@@ -47,7 +47,6 @@ namespace HighLevelWar.Editor
         private double searchApplyAt;
         private int modelIndex,clipIndex;
         private Vector2 unitScroll,frameScroll;
-        private bool mirror;
         private float previewZoom=1;
         private readonly GUIContent zoomLabel=new("1×");
 
@@ -132,6 +131,8 @@ namespace HighLevelWar.Editor
             FilterUnits();frameScroll=Vector2.zero;
             Repaint();
         }
+
+        private bool mirror;
 
         private void OnGUI()
         {

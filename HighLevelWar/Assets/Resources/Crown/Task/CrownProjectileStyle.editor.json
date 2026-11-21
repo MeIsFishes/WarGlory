@@ -15,7 +15,7 @@
                 }
             }
         },
-        "0, Key": "Root.Tasks",
+        "0, Key": "TaskBtRoot_0.Tasks",
         "0, Value": {
             "Default.TypeInfo": {
                 "SpecialType": "List",
@@ -27,9 +27,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Root",
+                "FromTask": "TaskBtRoot_0",
                 "FromPort": 3,
-                "ToTask": "Select",
+                "ToTask": "TaskNodeSelector_1",
                 "FieldName": "Tasks",
                 "Index": 0,
                 "TaskType": "null",
@@ -43,7 +43,7 @@
                 }
             }
         },
-        "1, Key": "Select.Tasks",
+        "1, Key": "TaskNodeSelector_1.Tasks",
         "1, Value": {
             "Default.TypeInfo": {
                 "SpecialType": "List",
@@ -55,9 +55,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Select",
+                "FromTask": "TaskNodeSelector_1",
                 "FromPort": 3,
-                "ToTask": "Strong",
+                "ToTask": "TaskOnceCrownProjectileStyle_2",
                 "FieldName": "Tasks",
                 "Index": 0,
                 "TaskType": "null",
@@ -74,9 +74,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Select",
+                "FromTask": "TaskNodeSelector_1",
                 "FromPort": 3,
-                "ToTask": "Default",
+                "ToTask": "TaskOnceCrownProjectileStyle_5",
                 "FieldName": "Tasks",
                 "Index": 1,
                 "TaskType": "null",
@@ -90,7 +90,7 @@
                 }
             }
         },
-        "2, Key": "Strong.EnterCondition",
+        "2, Key": "TaskOnceCrownProjectileStyle_2.EnterCondition",
         "2, Value": {
             "Default.TypeInfo": {
                 "SpecialType": "List",
@@ -102,9 +102,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Strong",
+                "FromTask": "TaskOnceCrownProjectileStyle_2",
                 "FromPort": 0,
-                "ToTask": "HasRoll",
+                "ToTask": "TaskConditionCompare_3",
                 "FieldName": "EnterCondition",
                 "Index": 0,
                 "TaskType": "null",
@@ -121,9 +121,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "Strong",
+                "FromTask": "TaskOnceCrownProjectileStyle_2",
                 "FromPort": 0,
-                "ToTask": "AboveMidpoint",
+                "ToTask": "TaskConditionCompare_4",
                 "FieldName": "EnterCondition",
                 "Index": 1,
                 "TaskType": "null",
@@ -148,12 +148,12 @@
                 "FullType": "BbxCommon.GraphNodeEditData"
             }
         },
-        "0, Key": "Root",
+        "0, Key": "TaskBtRoot_0",
         "0, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Root",
+            "Name": "TaskBtRoot_0",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -211,12 +211,12 @@
                 }
             }
         },
-        "1, Key": "Select",
+        "1, Key": "TaskNodeSelector_1",
         "1, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Select",
+            "Name": "TaskNodeSelector_1",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -274,12 +274,12 @@
                 }
             }
         },
-        "2, Key": "Strong",
+        "2, Key": "TaskOnceCrownProjectileStyle_2",
         "2, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Strong",
+            "Name": "TaskOnceCrownProjectileStyle_2",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -316,7 +316,7 @@
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskEditField"
                     },
-                    "FieldName": "SpriteKey",
+                    "FieldName": "ProjectileId",
                     "TypeInfo": {
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
@@ -331,142 +331,16 @@
                         },
                         "Value": "Blackboard"
                     },
-                    "Value": "Crown.Projectile.Strong.SpriteKey"
-                },
-                "1": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "Speed",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Crown.Projectile.Strong.Speed"
-                },
-                "2": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "Size",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Crown.Projectile.Strong.Size"
-                },
-                "3": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "ArcHeight",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Crown.Projectile.Strong.ArcHeight"
-                },
-                "4": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "Gravity",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Crown.Projectile.Strong.Gravity"
-                },
-                "5": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "FlightTimeScaleMin",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Crown.Projectile.Strong.FlightTimeScaleMin"
-                },
-                "6": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "FlightTimeScaleMax",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Crown.Projectile.Strong.FlightTimeScaleMax"
+                    "Value": "Crown.Projectile.Strong.Id"
                 }
             }
         },
-        "3, Key": "HasRoll",
+        "3, Key": "TaskConditionCompare_3",
         "3, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "HasRoll",
+            "Name": "TaskConditionCompare_3",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -564,12 +438,12 @@
                 }
             }
         },
-        "4, Key": "AboveMidpoint",
+        "4, Key": "TaskConditionCompare_4",
         "4, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "AboveMidpoint",
+            "Name": "TaskConditionCompare_4",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -667,12 +541,12 @@
                 }
             }
         },
-        "5, Key": "Default",
+        "5, Key": "TaskOnceCrownProjectileStyle_5",
         "5, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "Default",
+            "Name": "TaskOnceCrownProjectileStyle_5",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -709,7 +583,7 @@
                     "Default.TypeInfo": {
                         "FullType": "BbxCommon.TaskEditField"
                     },
-                    "FieldName": "SpriteKey",
+                    "FieldName": "ProjectileId",
                     "TypeInfo": {
                         "Default.TypeInfo": {
                             "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
@@ -724,137 +598,11 @@
                         },
                         "Value": "Blackboard"
                     },
-                    "Value": "Crown.Projectile.Normal.SpriteKey"
-                },
-                "1": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "Speed",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Crown.Projectile.Normal.Speed"
-                },
-                "2": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "Size",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Crown.Projectile.Normal.Size"
-                },
-                "3": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "ArcHeight",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Crown.Projectile.Normal.ArcHeight"
-                },
-                "4": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "Gravity",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Crown.Projectile.Normal.Gravity"
-                },
-                "5": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "FlightTimeScaleMin",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Crown.Projectile.Normal.FlightTimeScaleMin"
-                },
-                "6": {
-                    "Default.TypeInfo": {
-                        "FullType": "BbxCommon.TaskEditField"
-                    },
-                    "FieldName": "FlightTimeScaleMax",
-                    "TypeInfo": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.Internal.TaskExportTypeInfo"
-                        },
-                        "TypeName": "string",
-                        "GenericType1": "null",
-                        "GenericType2": "null"
-                    },
-                    "ValueSource": {
-                        "Default.TypeInfo": {
-                            "FullType": "BbxCommon.ETaskFieldValueSource"
-                        },
-                        "Value": "Blackboard"
-                    },
-                    "Value": "Crown.Projectile.Normal.FlightTimeScaleMax"
+                    "Value": "Crown.Projectile.Normal.Id"
                 }
             }
         }
     },
-    "m_FilePath": "D:\\Git\\HighLevelWar\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\CrownProjectileStyle",
+    "m_FilePath": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\CrownProjectileStyle",
     "m_BindingContextType": "TaskContextCrownAnimationEvent"
 }

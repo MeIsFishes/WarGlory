@@ -1,0 +1,25 @@
+{
+  "Version": 2,
+  "LayoutId": "unoccupied-fort",
+  "Placeholder": false,
+  "SharedGrassEdges": false,
+  "UseSharedTransitions": false,
+  "DrawSize": {"x": 2.25, "y": 2.25},
+  "DrawOffset": {"x": 0.66, "y": 0.25},
+  "RoadWidth": 0.24,
+  "RoadNodes": [
+    {"NodeId": "n0", "Position": {"x": 0.5, "y": 0.7}, "ConnectExternal": false},
+    {"NodeId": "n1", "Position": {"x": 0.5, "y": 1.1}, "ConnectExternal": true}
+  ],
+  "RoadLinks": [{"Id": "headquarters:e0", "FromNodeId": "n0", "ToNodeId": "n1"}],
+  "RoadPaths": [],
+  "Models": [
+    {"Faction": 0, "TemplateId": "village-spawn-4", "State": "empty", "ModelSpriteKey": "Crown_Settlement_Unoccupied_Fort_Empire", "TintPalette": 2, "TintRegions": [{"x": 0, "y": 0, "width": 1, "height": 1}]},
+    {"Faction": 1, "TemplateId": "village-spawn-4", "State": "empty", "ModelSpriteKey": "Crown_Settlement_Unoccupied_Fort_Republic", "TintPalette": 2, "TintRegions": [{"x": 0, "y": 0, "width": 1, "height": 1}]},
+    {"Faction": 2, "TemplateId": "village-spawn-4", "State": "empty", "ModelSpriteKey": "Crown_Settlement_Unoccupied_Fort_Goblin", "TintPalette": 2, "TintRegions": [{"x": 0, "y": 0, "width": 1, "height": 1}]},
+    {"Faction": 3, "TemplateId": "village-spawn-4", "State": "empty", "ModelSpriteKey": "Crown_Settlement_Unoccupied_Fort_Northern", "TintPalette": 2, "TintRegions": [{"x": 0, "y": 0, "width": 1, "height": 1}]}
+  ],
+  "UnoccupiedModels": [
+    {"Faction": 0, "TemplateId": "village-spawn-4", "State": "empty", "ModelSpriteKey": "Crown_Settlement_Unoccupied_Fort", "TintPalette": 2, "TintRegions": [{"x": 0, "y": 0, "width": 1, "height": 1}]}
+  ]
+}

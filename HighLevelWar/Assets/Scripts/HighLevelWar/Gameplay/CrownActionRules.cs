@@ -41,7 +41,7 @@ namespace HighLevelWar
             switch(action.Kind)
             {
                 case CrownActionKind.AssignUnitBonus:error=CrownUnitBonusRules.Assign(s,b,action.RecruitId);break;
-                case CrownActionKind.Recruit:error=CrownEconomyRules.Recruit(s,b,action.RecruitId);break;
+                case CrownActionKind.Recruit:error=CrownEconomyRules.Recruit(s,b,action.RecruitId,action.HasRecruitPlacement?action.Destination:null);break;
                 case CrownActionKind.BeginRitual:error=CrownMythicRitualRules.Start(s,b,action.RecruitId);break;
                 case CrownActionKind.Research:error=CrownTechnologyRules.Start(s,b,action.TechnologyId);break;
                 case CrownActionKind.Construction:error=CrownSettlementConstructionRules.Start(s,b,action.ConstructionStageId,action.RecruitId);break;
@@ -89,7 +89,7 @@ namespace HighLevelWar
         {
             var u=s.Units.Find(x=>x.Id==a.Unit);
             if(u==null || u.Owner!=s.CurrentPlayer || u.Acted || u.Hp<=0)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0007");
-            if(u.Channel!=null || u.Summon!=null)return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
+            if(u.Channel!=null || CrownSummonRules.ActionBlocked(u))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
             string error=CrownBoardRules.ValidatePath(s,u,a.Path,a.Destination);if(error!=null)return error;
             var d=CrownBoardRules.UnitData(u);var target=s.Units.Find(x=>x.Id==a.Target);
             switch(a.Kind)
@@ -135,7 +135,7 @@ namespace HighLevelWar
         }
         public static string CaptureError(CrownBattleState s,CrownUnitState unit,CrownCell cell,bool knownOnly=false)
         {
-            if(unit?.Summon!=null)return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
+            if(CrownSummonRules.ActionBlocked(unit))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
             var village=CrownBoardRules.BuildingUnder(s,unit,cell);
             if(unit==null || village==null)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0010");
             int index=CrownBoardRules.Map(s).Buildings.IndexOf(village);
@@ -161,7 +161,7 @@ namespace HighLevelWar
                     CrownBattleLog.Add(s,new CrownBattleEvent{Kind="遭遇阻挡",Actor=u.Id,Target=other.Id,Cell=other.Cell});
                     s.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0017");CrownBoardRules.UpdateVisibility(s);return false;
                 }
-                CrownSkillRules.FaceToward(u,cell);u.Cell=cell;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,u);CrownFormationRules.Refresh(s);
+                CrownBoardRules.FaceHorizontally(u,cell.X-u.Cell.X);u.Cell=cell;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,u);CrownFormationRules.Refresh(s);
                 CrownFrontOperations.RecordMovementCell(s,u,cell);
                 if(CrownBoardRules.Occupant(s,u,cell)==null)lastEmpty=cell;
                 if(!original.Equals(cell)){u.CaptureProgress=0;u.CaptureBuilding=null;}
@@ -185,7 +185,7 @@ namespace HighLevelWar
                 if(def.Headquarters && former>=0 && CrownTeamRules.IsEnemy(s,former,u.Owner))Retire(s,former);
                 CrownBattleLog.Add(s,new CrownBattleEvent{Kind="占领完成",Actor=u.Id,Cell=u.Cell,SubjectId=b.Id,Player=u.Owner});
             }
-            else CrownBattleLog.Add(s,new CrownBattleEvent{Kind="占领进度",Actor=u.Id,Cell=u.Cell,HpAfter=b.CapturePoints});
+            else CrownBattleLog.Add(s,new CrownBattleEvent{Kind="占领进度",Actor=u.Id,Cell=u.Cell,HpAfter=b.CapturePoints,SubjectId=b.Id,Player=u.Owner});
         }
         private static CrownUnitState FirstResident(CrownBattleState s,CrownBuildingDefinition village,int player,bool knownOnly)
         {

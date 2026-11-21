@@ -5,6 +5,8 @@ namespace HighLevelWar
 {
     public static partial class CrownCombatRules
     {
+        internal static decimal MitigatedAmount(decimal amount,int armor,int reduction)
+            =>Math.Max(1m,Math.Max(0m,amount-Math.Max(0,armor))*(100-Math.Clamp(reduction,0,100))/100m);
         /// <summary>Commit resolved damage through the same shield/HP primitive and carry its presentation choice.</summary>
         public static CrownBattleEvent ApplyDamage(CrownDamageEvent damage,bool bypassShields=false)
         {
@@ -38,17 +40,39 @@ namespace HighLevelWar
 
         /// <summary>A fixed magical effect keeps attribution after its creator dies; it is not an attack or counter.</summary>
         public static void ApplyAreaDamage(CrownBattleState state,int creatorId,int owner,CrownUnitState target,int amount,string skillId)
+            =>ApplyEffectDamage(state,creatorId,owner,target,amount,skillId,ECrownAttackTag.Magical);
+
+        /// <summary>Fixed effect damage shares callbacks, shields, attribution and death settlement.</summary>
+        public static void ApplyEffectDamage(CrownBattleState state,int creatorId,int owner,CrownUnitState target,int amount,string skillId,ECrownAttackTag tags)
+        {
+            if(amount<=0 || target==null || target.Hp<=0)return;
+            // Existing fixed effects retain their integer rounding before preparation callbacks.
+            int resolved=DamageFromStats(amount,0,false,0,sourceReduction:CrownIncomingDamageListeners.Reduction(tags,CrownBoardRules.UnitData(target)));
+            ApplyMitigatedEffectDamage(state,creatorId,owner,target,resolved,skillId,true);
+        }
+
+        internal static void ApplyEffectDamage(CrownBattleState state,int creatorId,int owner,CrownUnitState target,decimal amount,string skillId,ECrownAttackTag tags,int armor,bool prepareDamage=true)
+        {
+            if(amount<=0 || target==null || target.Hp<=0)return;
+            decimal resolved=MitigatedAmount(amount,armor,CrownIncomingDamageListeners.Reduction(tags,CrownBoardRules.UnitData(target)));
+            ApplyMitigatedEffectDamage(state,creatorId,owner,target,resolved,skillId,prepareDamage);
+        }
+
+        internal static int ApplyEffectLifeLoss(CrownBattleState state,CrownUnitState source,CrownUnitState target,int amount,string skillId)
+            =>ApplyMitigatedEffectDamage(state,source.Id,source.Owner,target,amount,skillId,false,true);
+
+        private static int ApplyMitigatedEffectDamage(CrownBattleState state,int creatorId,int owner,CrownUnitState target,decimal amount,string skillId,bool prepareDamage,bool lifeLoss=false)
         {
             using var resources=CrownResourceRules.Batch(state);
-            if(amount<=0 || target==null || target.Hp<=0)return;
+            if(amount<=0 || target==null || target.Hp<=0)return 0;
             var actor=state.Units.Find(x=>x.Id==creatorId && x.Hp>0);
             var damage=ObjectPool<CrownDamageEvent>.Alloc();
             try
             {
                 damage.Actor=actor;damage.Target=target;
-                damage.Amount=DamageFromStats(amount,0,false,0,sourceReduction:CrownIncomingDamageListeners.Reduction(ECrownAttackTag.Magical,CrownBoardRules.UnitData(target)));
-                CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamagePreparing,actor,player:owner,target:target,skillId:skillId,damage:damage);
-                var hit=ApplyDamage(damage);int final=hit.DamageRoll;
+                damage.Amount=amount;
+                if(prepareDamage)CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamagePreparing,actor,player:owner,target:target,skillId:skillId,damage:damage);
+                var hit=ApplyDamage(damage,bypassShields:lifeLoss);int final=hit.DamageRoll;
                 hit.Kind="区域伤害";hit.Actor=creatorId;hit.Target=target.Id;hit.Cell=target.Cell;
                 hit.Player=owner;hit.StrikeIndex=hit.StrikeCount=1;hit.DamageRoll=final;hit.DamageMinimum=hit.DamageMaximum=final;
                 damage.Loss=hit;CrownBattleLog.Add(state,hit);
@@ -60,6 +84,7 @@ namespace HighLevelWar
                     CrownFormationRules.Refresh(state);
                 }
                 CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamageCompleted,actor,player:owner,target:target,skillId:skillId,damage:damage);
+                return hit.HpLoss;
             }
             finally{damage.CollectToPool();CrownResourceRules.Changed(state);}
         }

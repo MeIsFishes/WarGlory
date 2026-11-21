@@ -50,7 +50,7 @@ Release 发布会在工程根目录生成单文件、自包含的 `BbxEditor.exe
 
 `settings.json` 的 `gameProjectPath` 指向 Unity 工程，`explorerDirectories` 配置需要索引的工程内相对目录，默认是 `Assets/Resources` 和 `Mods`。Explorer 将 `Assets/Resources/**` 与 `Mods/Native/**` 都归入官方 `Native` 模组，将 `Mods/<ModName>/**` 归入对应模组；右上角 `⋯` 可按模组过滤。
 
-向量搜索开关保存在编辑器目录的 `settings.json`。共享模型目录保存在 `%LocalAppData%/BbxCommon/settings.json`，其 JSON 当前只有 `modelDirectory` 字段，其他 Bbx 工具可以复用该目录和同一模型。Settings 中的开关与目录只有点击 `Apply` 后才生效；启用且找到 `paraphrase-multilingual-mpnet-base-v2-quint8-avx2` 模型后，编辑器会用独立的 BbxEditor 子进程执行 ONNX embedding，不需要 Python。父进程退出或 IPC 断开时子进程随即退出。
+向量搜索开关保存在编辑器目录的 `settings.json`。共享模型目录保存在 `%LocalAppData%/BbxCommon/settings.json`，其 JSON 当前只有 `modelDirectory` 字段，其他 Bbx 工具可以复用该目录和同一模型。Settings 中的开关与目录点击 `Apply` 后生效。启用时若缺少模型，会从 Hugging Face 官方仓库自动下载固定版本的 `paraphrase-multilingual-mpnet-base-v2-quint8-avx2` ONNX 模型与 tokenizer（合计约 275 MiB），校验大小和 SHA-256 后加载；已有完整本地模型直接复用。目录留空时使用 `%LocalAppData%/BbxCommon/Models`，也可选择其他父目录或模型目录。设置窗口和主窗口状态栏显示进度，可点击 `Cancel` 取消，失败后点击 `Apply` 重试；已校验的完整文件会复用，未完成文件不进入模型发现。已保存为启用的设置也会在下次启动时检查并自动下载。模型加载后，编辑器使用独立的 BbxEditor 子进程执行 ONNX embedding，不需要 Python。父进程退出或 IPC 断开时子进程随即退出。
 
 文件名向量以键值对写入编辑器目录的 `vector-index.json`。启动与 FileSystemWatcher 刷新时会按去除扩展名、`.editor.json`、`Task` 前缀以及 `CsvData`、`Data` 等后缀后的名称做增量同步：已有名称跳过、新名称入队、已经不存在的名称删除。本轮索引未完成时只进行字面搜索；完成后先列出完整字面匹配，再追加去重后的重中心化向量排序结果。
 

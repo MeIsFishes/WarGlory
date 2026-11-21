@@ -1,0 +1,114 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAnimationEvent",
+  "Root": "TaskBtRoot_0",
+  "Nodes": [
+    {
+      "Name": "TaskBtRoot_0",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskNodeSequence_1"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskNodeSequence_1",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "TaskOnceCrownAnimationDisplacement_2",
+          "TaskOnceCrownAnimationEcho_3"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAnimationDisplacement_2",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationDisplacement",
+      "Fields": {
+        "Duration": {
+          "Source": "Blackboard",
+          "Value": "Charge.Duration"
+        },
+        "Delay": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "ArcHeight": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Ease": {
+          "Source": "Value",
+          "Value": "InCubic"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "TaskOnceCrownAnimationEcho_3",
+      "Type": "HighLevelWar.TaskOnceCrownAnimationEcho",
+      "Fields": {
+        "Delay": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Enabled": {
+          "Source": "Value",
+          "Value": true
+        },
+        "ToScale": {
+          "Source": "Blackboard",
+          "Value": "Echo.Scale"
+        },
+        "FromAlpha": {
+          "Source": "Value",
+          "Value": 0.65
+        },
+        "ToAlpha": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Ease": {
+          "Source": "Value",
+          "Value": "OutCubic"
+        },
+        "FromScale": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Duration": {
+          "Source": "Blackboard",
+          "Value": "Charge.Delay"
+        },
+        "AlphaEase": {
+          "Source": "Value",
+          "Value": "Linear"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

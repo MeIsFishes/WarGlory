@@ -34,8 +34,7 @@ namespace HighLevelWar
         {
             if (string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(UnitId) ||
                 !Enum.IsDefined(typeof(CrownFaction), Faction) || string.IsNullOrWhiteSpace(NameKey) ||
-                string.IsNullOrWhiteSpace(TitleKey) || string.IsNullOrWhiteSpace(DescriptionKey) ||
-                string.IsNullOrWhiteSpace(PortraitKey))
+                string.IsNullOrWhiteSpace(TitleKey) || string.IsNullOrWhiteSpace(DescriptionKey) || string.IsNullOrWhiteSpace(PortraitKey))
                 throw new ArgumentException("Invalid hero identity: " + Id);
             ValidateKeys(UpgradeIds);
         }

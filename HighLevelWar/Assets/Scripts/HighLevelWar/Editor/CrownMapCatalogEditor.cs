@@ -47,7 +47,7 @@ namespace HighLevelWar.Editor
             if(brush==Brush.PlaceSpawnVillage)
             {
                 headquartersOwner=EditorGUILayout.IntSlider("出生玩家槽位（从0开始）",headquartersOwner,0,map.MaxPlayers-1);
-                EditorGUILayout.HelpBox("先放置2×2村庄，并在下方配置产出。开局时有人使用此槽位才替换为阵营主城；空槽位保留为中立村庄。",MessageType.Info);
+                EditorGUILayout.HelpBox("先放置2×2出生土堡，并在下方配置产出。开局时有人使用此槽位才替换为阵营主城；空槽位保留为中立土堡，占领后显示所属阵营的土堡外观。",MessageType.Info);
                 int hq=catalog.BuildingTemplates.FindIndex(t=>t.Id=="village-spawn-4");
                 if(hq>=0)templateIndex=hq;
             }

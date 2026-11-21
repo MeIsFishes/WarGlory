@@ -26,14 +26,23 @@ Shader "Crown/UI Grayscale"
    #include "UnityCG.cginc"
    #include "UnityUI.cginc"
    struct appdata {float4 vertex:POSITION;fixed4 color:COLOR;float2 uv:TEXCOORD0;};
-   struct v2f {float4 vertex:SV_POSITION;fixed4 color:COLOR;float2 uv:TEXCOORD0;float4 local:TEXCOORD1;};
+   struct v2f {float4 vertex:SV_POSITION;fixed4 color:COLOR;float2 uv:TEXCOORD0;half4 mask:TEXCOORD1;};
    sampler2D _MainTex;fixed4 _Color;fixed4 _TextureSampleAdd;float4 _ClipRect;
-   v2f vert(appdata v) {v2f o;o.local=v.vertex;o.vertex=UnityObjectToClipPos(v.vertex);o.uv=v.uv;o.color=v.color*_Color;return o;}
+   float _UIMaskSoftnessX;float _UIMaskSoftnessY;
+   v2f vert(appdata v) {
+    v2f o;o.vertex=UnityObjectToClipPos(v.vertex);o.uv=v.uv;o.color=v.color*_Color;
+    float2 pixelSize=o.vertex.w;
+    pixelSize/=abs(mul((float2x2)UNITY_MATRIX_P,_ScreenParams.xy));
+    float4 rect=clamp(_ClipRect,-2e10,2e10);
+    o.mask=half4(v.vertex.xy*2-rect.xy-rect.zw,.25/(.25*half2(_UIMaskSoftnessX,_UIMaskSoftnessY)+abs(pixelSize)));
+    return o;
+   }
    fixed4 frag(v2f i):SV_Target {
     fixed4 c=(tex2D(_MainTex,i.uv)+_TextureSampleAdd)*i.color;
     c.rgb=dot(c.rgb,fixed3(.299,.587,.114));
     #ifdef UNITY_UI_CLIP_RECT
-    c.a*=UnityGet2DClipping(i.local.xy,_ClipRect);
+    half2 mask=saturate((_ClipRect.zw-_ClipRect.xy-abs(i.mask.xy))*i.mask.zw);
+    c.a*=mask.x*mask.y;
     #endif
     #ifdef UNITY_UI_ALPHACLIP
     clip(c.a-.001);

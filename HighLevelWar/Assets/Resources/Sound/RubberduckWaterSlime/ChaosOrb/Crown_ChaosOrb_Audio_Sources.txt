@@ -1,0 +1,19 @@
+Chaos Orb selected audio
+Author: rubberduck
+Source: https://opengameart.org/content/40-cc0-water-splash-slime-sfx
+License: CC0 1.0 Universal
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Retrieved and license declaration verified: 2026-11-08
+Commercial use and modification permitted; attribution is not required.
+
+ExistLoop: selected A2L, based on loop_bubbles_1, final PCM amplitude x0.8.
+Inject: selected B1L, based on bubble_01 + bubble_03, final PCM amplitude x1.5.
+Burst: selected C6LLL, based on slime_08, cumulative pitch shift -12 semitones,
+       final PCM amplitude x1.5.
+
+Original recordings, accepted pre-gain WAV files, source-page snapshot, hashes,
+processing notes and repeatable final gain export are retained at:
+ArtSources/Audio/ChaosOrb/
+
+The requested gain is baked into these WAV files. Do not multiply it a second time.
+These are imported audio assets; this archive operation does not add gameplay playback.

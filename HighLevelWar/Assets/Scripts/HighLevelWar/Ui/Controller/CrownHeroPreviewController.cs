@@ -37,7 +37,7 @@ namespace HighLevelWar
             m_View.Metadata.text=LocApi.GetLocText("CROWN_HERO_PREVIEW_FACTION",CrownFactionCsvData.Get(hero.Faction).DisplayName);
             m_View.Portrait.sprite=ResourceApi.LoadSprite(hero.PortraitKey);
             m_View.Tags.text=CrownAttributeRules.Tags(stats);
-            m_View.Cost.text=LocApi.GetLocText("CROWN_HERO_PREVIEW_COST",CrownHeroRules.RecruitmentGold,CrownEconomyRules.SupplyText(stats.Supply));
+            m_View.Cost.text=LocApi.GetLocText("CROWN_HERO_PREVIEW_COST",stats.Gold,CrownEconomyRules.SupplyText(stats.Supply));
             m_View.Points.text=LocApi.GetLocText("CROWN_HERO_PREVIEW_POINTS");
             m_View.AttributeValues[0].text=stats.Hp+" / "+stats.Hp;
             m_View.AttributeValues[1].text=stats.Shield.ToString();
@@ -51,7 +51,7 @@ namespace HighLevelWar
             m_View.AttributeValues[7].gameObject.SetActive(stats.Strikes!=1);
             m_View.AttributeIcons[7].gameObject.SetActive(stats.Strikes!=1);
             var home=CrownTechnologyRules.Headquarters(state,m_Player);
-            var problems=CrownEconomyRules.RecruitProblems(state,home,stats);
+            var problems=CrownEconomyRules.RecruitProblems(state,home,stats,choosePlacement:true);
             bool readOnly=!CrownObserver.CanControl(state) || state.Phase!=CrownPhase.Ready;
             m_View.Status.text=readOnly?LocApi.GetLocText("CROWN_HERO_READ_ONLY"):problems.Count==0?string.Empty:string.Join("\n",problems);
             m_View.CurrentAbility.text=LocApi.GetLocText("CROWN_HERO_CURRENT_ABILITIES")+"\n"+CrownUiText.UnitAbility(stats);
@@ -60,9 +60,16 @@ namespace HighLevelWar
             m_View.CurrentAbility.rectTransform.sizeDelta=new Vector2(abilityWidth,abilityHeight);
             if(m_View.Options.ItemWrapper.Count!=hero.UpgradeIds.Length)
                 m_View.Options.ModifyCount<CrownHeroUpgradeCardController>(hero.UpgradeIds.Length);
-            m_View.OptionScroll.content.sizeDelta=new Vector2(Mathf.Max(m_View.OptionScroll.viewport.rect.width,hero.UpgradeIds.Length*108),140);
+            bool explicitRows=false;foreach(var id in hero.UpgradeIds)if(DataApi.GetData<CrownHeroUpgradeCsvData>(id).Row>0)explicitRows=true;
+            var size=explicitRows?CrownHeroUpgradeLayout.Size(hero.UpgradeIds):new Vector2Int(hero.UpgradeIds.Length,1);
+            m_View.OptionScroll.content.sizeDelta=new Vector2(Mathf.Max(m_View.OptionScroll.viewport.rect.width,size.x*108),size.y*140);
+            m_View.OptionScroll.vertical=size.y>1;
+            if(size.y>1)m_View.OptionScroll.verticalNormalizedPosition=1;
             for(int i=0;i<hero.UpgradeIds.Length;i++)
-                m_View.Options.GetItem<CrownHeroUpgradeCardController>(i).Bind(DataApi.GetData<CrownHeroUpgradeCsvData>(hero.UpgradeIds[i]),i,ShowAbility,()=>CancelAbility());
+            {
+                var cell=explicitRows?CrownHeroUpgradeLayout.Cell(hero.UpgradeIds,i):new Vector2Int(i,0);
+                m_View.Options.GetItem<CrownHeroUpgradeCardController>(i).Bind(DataApi.GetData<CrownHeroUpgradeCsvData>(hero.UpgradeIds[i]),cell.x,ShowAbility,()=>CancelAbility(),cell.y,size.y);
+            }
             Position();
         }
         private void ShowAbility(CrownHeroUpgradeCsvData option,RectTransform anchor)

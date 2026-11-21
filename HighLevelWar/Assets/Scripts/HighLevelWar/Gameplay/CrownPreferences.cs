@@ -8,7 +8,7 @@ namespace HighLevelWar
         // Identity settings have no front-end controls yet; battle entry takes a snapshot.
         public string PlayerName,PlayerPortraitKey;
         public float Master=1,Music=.65f,Effects=.85f,PanSpeed=650,ZoomSpeed=1;
-        public int AnimationMode,Resolution=1;
+        public int Resolution=1;
         public bool Fullscreen=true,Shake=true;
         public float Flash=1;
         public KeyCode[] Keys={KeyCode.Escape,KeyCode.W,KeyCode.S,KeyCode.A,KeyCode.D,KeyCode.Tab,KeyCode.F,KeyCode.Space};
@@ -36,7 +36,7 @@ namespace HighLevelWar
             p.Master=FiniteRange(p.Master,0,1,1);p.Music=FiniteRange(p.Music,0,1,.65f);p.Effects=FiniteRange(p.Effects,0,1,.85f);
             p.PanSpeed=FiniteRange(p.PanSpeed,350,1100,650);p.ZoomSpeed=FiniteRange(p.ZoomSpeed,.5f,2,1);
             p.Flash=FiniteRange(p.Flash,0,1,1);
-            p.AnimationMode=Mathf.Clamp(p.AnimationMode,0,2);p.Resolution=Mathf.Clamp(p.Resolution,0,2);
+            p.Resolution=Mathf.Clamp(p.Resolution,0,2);
             var defaults=new CrownPreferenceData().Keys;
             if(p.Keys==null || p.Keys.Length!=defaults.Length){p.Keys=defaults;return;}
             for(int i=0;i<p.Keys.Length;i++)

@@ -1,316 +1,236 @@
-﻿{
-    "TaskType":  "BehaviorTree",
-    "BindingContext":  "TaskContextCrownAnimationEvent",
-    "Root":  "Root",
-    "Nodes":  [
-                  {
-                      "Name":  "Root",
-                      "Type":  "BbxCommon.TaskBtRoot",
-                      "Fields":  {
-
-                                 },
-                      "ConnectPoints":  {
-                                            "Tasks":  [
-                                                          "Submit"
-                                                      ]
-                                        },
-                      "Conditions":  {
-                                         "Enter":  [
-
-                                                   ],
-                                         "During":  [
-
-                                                    ],
-                                         "Exit":  [
-
-                                                  ]
-                                     }
-                  },
-                  {
-                      "Name":  "MotionGate",
-                      "Type":  "BbxCommon.TaskNodeSelector",
-                      "Fields":  {
-
-                                 },
-                      "ConnectPoints":  {
-                                            "Tasks":  [
-                                                          "Motion",
-                                                          "SkipMotion"
-                                                      ]
-                                        },
-                      "Conditions":  {
-                                         "Enter":  [
-
-                                                   ],
-                                         "During":  [
-
-                                                    ],
-                                         "Exit":  [
-
-                                                  ]
-                                     }
-                  },
-                  {
-                      "Name":  "Motion",
-                      "Type":  "HighLevelWar.TaskOnceCrownAnimationMotion",
-                      "Fields":  {
-                                     "Enabled":  {
-                                                     "Source":  "Blackboard",
-                                                     "Value":  "Motion.Enabled"
-                                                 },
-                                     "HoldEnd":  {
-                                                     "Source":  "Blackboard",
-                                                     "Value":  "Motion.HoldEnd"
-                                                 },
-                                     "Direction":  {
-                                                       "Source":  "Value",
-                                                       "Value":  "AwayFromInteraction"
-                                                   },
-                                     "Ease":  {
-                                                  "Source":  "Value",
-                                                  "Value":  "OutCubic"
-                                              },
-                                     "FromDistance":  {
-                                                          "Source":  "Blackboard",
-                                                          "Value":  "Motion.FromDistance"
-                                                      },
-                                     "ToDistance":  {
-                                                        "Source":  "Blackboard",
-                                                        "Value":  "Motion.ToDistance"
-                                                    },
-                                     "Delay":  {
-                                                   "Source":  "Blackboard",
-                                                   "Value":  "Motion.Delay"
-                                               },
-                                     "Duration":  {
-                                                      "Source":  "Blackboard",
-                                                      "Value":  "Motion.Duration"
-                                                  }
-                                 },
-                      "ConnectPoints":  {
-
-                                        },
-                      "Conditions":  {
-                                         "Enter":  [
-                                                       "MotionCondition"
-                                                   ],
-                                         "During":  [
-
-                                                    ],
-                                         "Exit":  [
-
-                                                  ]
-                                     }
-                  },
-                  {
-                      "Name":  "MotionCondition",
-                      "Type":  "BbxCommon.TaskConditionCompare",
-                      "Fields":  {
-                                     "LeftValue":  {
-                                                       "Source":  "Blackboard",
-                                                       "Value":  "Crown.Presentation.IsContactAttack"
-                                                   },
-                                     "CompareType":  {
-                                                         "Source":  "Value",
-                                                         "Value":  "Equal"
-                                                     },
-                                     "RightValue":  {
-                                                        "Source":  "Value",
-                                                        "Value":  1
-                                                    }
-                                 },
-                      "ConnectPoints":  {
-
-                                        },
-                      "Conditions":  {
-                                         "Enter":  [
-
-                                                   ],
-                                         "During":  [
-
-                                                    ],
-                                         "Exit":  [
-
-                                                  ]
-                                     }
-                  },
-                  {
-                      "Name":  "SkipMotion",
-                      "Type":  "BbxCommon.TaskNodeSequence",
-                      "Fields":  {
-
-                                 },
-                      "ConnectPoints":  {
-
-                                        },
-                      "Conditions":  {
-                                         "Enter":  [
-
-                                                   ],
-                                         "During":  [
-
-                                                    ],
-                                         "Exit":  [
-
-                                                  ]
-                                     }
-                  },
-                  {
-                      "Name":  "Echo",
-                      "Type":  "HighLevelWar.TaskOnceCrownAnimationEcho",
-                      "Fields":  {
-                                     "Enabled":  {
-                                                     "Source":  "Blackboard",
-                                                     "Value":  "Echo.Enabled"
-                                                 },
-                                     "Ease":  {
-                                                  "Source":  "Value",
-                                                  "Value":  "OutCubic"
-                                              },
-                                     "FromScale":  {
-                                                       "Source":  "Blackboard",
-                                                       "Value":  "Echo.FromScale"
-                                                   },
-                                     "ToScale":  {
-                                                     "Source":  "Blackboard",
-                                                     "Value":  "Echo.ToScale"
-                                                 },
-                                     "FromAlpha":  {
-                                                       "Source":  "Blackboard",
-                                                       "Value":  "Echo.FromAlpha"
-                                                   },
-                                     "ToAlpha":  {
-                                                     "Source":  "Blackboard",
-                                                     "Value":  "Echo.ToAlpha"
-                                                 },
-                                     "Delay":  {
-                                                   "Source":  "Blackboard",
-                                                   "Value":  "Echo.Delay"
-                                               },
-                                     "Duration":  {
-                                                      "Source":  "Blackboard",
-                                                      "Value":  "Echo.Duration"
-                                                  },
-                                     "AlphaEase":  {
-                                                       "Source":  "Value",
-                                                       "Value":  "Linear"
-                                                   }
-                                 },
-                      "ConnectPoints":  {
-
-                                        },
-                      "Conditions":  {
-                                         "Enter":  [
-                                                       "EchoCondition"
-                                                   ],
-                                         "During":  [
-
-                                                    ],
-                                         "Exit":  [
-
-                                                  ]
-                                     }
-                  },
-                  {
-                      "Name":  "EchoGate",
-                      "Type":  "BbxCommon.TaskNodeSelector",
-                      "Fields":  {
-
-                                 },
-                      "ConnectPoints":  {
-                                            "Tasks":  [
-                                                          "Echo",
-                                                          "SkipEcho"
-                                                      ]
-                                        },
-                      "Conditions":  {
-                                         "Enter":  [
-
-                                                   ],
-                                         "During":  [
-
-                                                    ],
-                                         "Exit":  [
-
-                                                  ]
-                                     }
-                  },
-                  {
-                      "Name":  "EchoCondition",
-                      "Type":  "BbxCommon.TaskConditionCompare",
-                      "Fields":  {
-                                     "LeftValue":  {
-                                                       "Source":  "Blackboard",
-                                                       "Value":  "Crown.Presentation.IsNonFatal"
-                                                   },
-                                     "CompareType":  {
-                                                         "Source":  "Value",
-                                                         "Value":  "Equal"
-                                                     },
-                                     "RightValue":  {
-                                                        "Source":  "Value",
-                                                        "Value":  1
-                                                    }
-                                 },
-                      "ConnectPoints":  {
-
-                                        },
-                      "Conditions":  {
-                                         "Enter":  [
-
-                                                   ],
-                                         "During":  [
-
-                                                    ],
-                                         "Exit":  [
-
-                                                  ]
-                                     }
-                  },
-                  {
-                      "Name":  "SkipEcho",
-                      "Type":  "BbxCommon.TaskNodeSequence",
-                      "Fields":  {
-
-                                 },
-                      "ConnectPoints":  {
-
-                                        },
-                      "Conditions":  {
-                                         "Enter":  [
-
-                                                   ],
-                                         "During":  [
-
-                                                    ],
-                                         "Exit":  [
-
-                                                  ]
-                                     }
-                  },
-                  {
-                      "Name":  "Submit",
-                      "Type":  "BbxCommon.TaskNodeSequence",
-                      "Fields":  {
-
-                                 },
-                      "ConnectPoints":  {
-                                            "Tasks":  [
-                                                          "MotionGate",
-                                                          "EchoGate"
-                                                      ]
-                                        },
-                      "Conditions":  {
-                                         "Enter":  [
-
-                                                   ],
-                                         "During":  [
-
-                                                    ],
-                                         "Exit":  [
-
-                                                  ]
-                                     }
-                  }
-              ]
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownAnimationEvent",
+    "Root": "TaskBtRoot_0",
+    "Nodes": [
+        {
+            "Name": "TaskBtRoot_0",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskNodeSequence_9"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSelector_1",
+            "Type": "BbxCommon.TaskNodeSelector",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceCrownAnimationMotion_2",
+                    "TaskNodeSequence_4"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAnimationMotion_2",
+            "Type": "HighLevelWar.TaskOnceCrownAnimationMotion",
+            "Fields": {
+                "Enabled": {
+                    "Source": "Blackboard",
+                    "Value": "Motion.Enabled"
+                },
+                "HoldEnd": {
+                    "Source": "Blackboard",
+                    "Value": "Motion.HoldEnd"
+                },
+                "Direction": {
+                    "Source": "Value",
+                    "Value": "AwayFromInteraction"
+                },
+                "Ease": {
+                    "Source": "Value",
+                    "Value": "OutCubic"
+                },
+                "FromDistance": {
+                    "Source": "Blackboard",
+                    "Value": "Motion.FromDistance"
+                },
+                "ToDistance": {
+                    "Source": "Blackboard",
+                    "Value": "Motion.ToDistance"
+                },
+                "Delay": {
+                    "Source": "Blackboard",
+                    "Value": "Motion.Delay"
+                },
+                "Duration": {
+                    "Source": "Context",
+                    "Value": "ReactionDuration"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [
+                    "TaskConditionCompare_3"
+                ],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskConditionCompare_3",
+            "Type": "BbxCommon.TaskConditionCompare",
+            "Fields": {
+                "LeftValue": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Presentation.IsContactAttack"
+                },
+                "CompareType": {
+                    "Source": "Value",
+                    "Value": "Equal"
+                },
+                "RightValue": {
+                    "Source": "Value",
+                    "Value": 1
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_4",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAnimationEcho_5",
+            "Type": "HighLevelWar.TaskOnceCrownAnimationEcho",
+            "Fields": {
+                "Enabled": {
+                    "Source": "Blackboard",
+                    "Value": "Echo.Enabled"
+                },
+                "Ease": {
+                    "Source": "Value",
+                    "Value": "OutCubic"
+                },
+                "FromScale": {
+                    "Source": "Blackboard",
+                    "Value": "Echo.FromScale"
+                },
+                "ToScale": {
+                    "Source": "Blackboard",
+                    "Value": "Echo.ToScale"
+                },
+                "FromAlpha": {
+                    "Source": "Blackboard",
+                    "Value": "Echo.FromAlpha"
+                },
+                "ToAlpha": {
+                    "Source": "Blackboard",
+                    "Value": "Echo.ToAlpha"
+                },
+                "Delay": {
+                    "Source": "Blackboard",
+                    "Value": "Echo.Delay"
+                },
+                "Duration": {
+                    "Source": "Blackboard",
+                    "Value": "Echo.Duration"
+                },
+                "AlphaEase": {
+                    "Source": "Value",
+                    "Value": "Linear"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [
+                    "TaskConditionCompare_7"
+                ],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSelector_6",
+            "Type": "BbxCommon.TaskNodeSelector",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskOnceCrownAnimationEcho_5",
+                    "TaskNodeSequence_8"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskConditionCompare_7",
+            "Type": "BbxCommon.TaskConditionCompare",
+            "Fields": {
+                "LeftValue": {
+                    "Source": "Blackboard",
+                    "Value": "Crown.Presentation.IsNonFatal"
+                },
+                "CompareType": {
+                    "Source": "Value",
+                    "Value": "Equal"
+                },
+                "RightValue": {
+                    "Source": "Value",
+                    "Value": 1
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_8",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskNodeSequence_9",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "TaskNodeSelector_1",
+                    "TaskNodeSelector_6"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
 }

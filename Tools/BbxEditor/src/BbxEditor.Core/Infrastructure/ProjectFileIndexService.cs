@@ -74,7 +74,7 @@ public sealed class ProjectFileIndexService : IDisposable
             throw new DirectoryNotFoundException($"The game project directory does not exist: {normalizedProjectRoot}");
 
         var normalizedSearchRoots = NormalizeSearchRoots(normalizedProjectRoot, searchDirectories);
-        CancellationTokenSource lifetime;
+        CancellationToken lifetimeToken;
         int generation;
         lock (_gate)
         {
@@ -83,12 +83,12 @@ public sealed class ProjectFileIndexService : IDisposable
             _searchRoots = normalizedSearchRoots;
             _classifier = classifier ?? throw new ArgumentNullException(nameof(classifier));
             _lifetime = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            lifetime = _lifetime;
+            lifetimeToken = _lifetime.Token;
             generation = ++_generation;
             ConfigureWatchers();
         }
 
-        await RebuildAsync(generation, lifetime.Token).ConfigureAwait(false);
+        await RebuildAsync(generation, lifetimeToken).ConfigureAwait(false);
     }
 
     public Task RefreshAsync()
@@ -275,7 +275,7 @@ public sealed class ProjectFileIndexService : IDisposable
 
     private void ScheduleRefresh()
     {
-        CancellationTokenSource debounce;
+        CancellationToken debounceToken;
         int generation;
         lock (_gate)
         {
@@ -283,10 +283,11 @@ public sealed class ProjectFileIndexService : IDisposable
             _debounce?.Cancel();
             _debounce?.Dispose();
             _debounce = CancellationTokenSource.CreateLinkedTokenSource(_lifetime.Token);
-            debounce = _debounce;
+            // Another watcher callback or Stop can dispose the source as soon as this lock is released.
+            debounceToken = _debounce.Token;
             generation = _generation;
         }
-        _ = DebouncedRefreshAsync(generation, debounce.Token);
+        _ = DebouncedRefreshAsync(generation, debounceToken);
     }
 
     private async Task DebouncedRefreshAsync(int generation, CancellationToken cancellationToken)

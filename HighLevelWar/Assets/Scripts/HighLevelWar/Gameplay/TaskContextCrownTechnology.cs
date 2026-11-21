@@ -42,7 +42,7 @@ namespace HighLevelWar
             if(context.Mode==ECrownTechnologyMode.Describe)
             {
                 var skill=string.IsNullOrEmpty(skillId)?null:DataApi.GetData<CrownSkillCsvData>(skillId);
-                if(skill?.IsPassive==true)context.Source=CrownSkillRules.DescribePassiveSource(skill)??context.Source;
+                if(skill?.IsPassive==true && context.GetBlackBoardLongValue(InputPrefix+"MountSkillSourceOnly")==0)context.Source=CrownSkillRules.DescribePassiveSource(skill)??context.Source;
                 return EOnceState.Succeeded;
             }
             if(context.State==null || context.Player<0 || context.Player>=context.State.Armies.Length)return EOnceState.Failed;

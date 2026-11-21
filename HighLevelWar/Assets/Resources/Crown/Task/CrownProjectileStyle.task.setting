@@ -1,15 +1,15 @@
 {
     "TaskType": "BehaviorTree",
     "BindingContext": "TaskContextCrownAnimationEvent",
-    "Root": "Root",
+    "Root": "TaskBtRoot_0",
     "Nodes": [
         {
-            "Name": "Root",
+            "Name": "TaskBtRoot_0",
             "Type": "BbxCommon.TaskBtRoot",
             "Fields": {},
             "ConnectPoints": {
                 "Tasks": [
-                    "Select"
+                    "TaskNodeSelector_1"
                 ]
             },
             "Conditions": {
@@ -19,13 +19,13 @@
             }
         },
         {
-            "Name": "Select",
+            "Name": "TaskNodeSelector_1",
             "Type": "BbxCommon.TaskNodeSelector",
             "Fields": {},
             "ConnectPoints": {
                 "Tasks": [
-                    "Strong",
-                    "Default"
+                    "TaskOnceCrownProjectileStyle_2",
+                    "TaskOnceCrownProjectileStyle_5"
                 ]
             },
             "Conditions": {
@@ -35,50 +35,26 @@
             }
         },
         {
-            "Name": "Strong",
+            "Name": "TaskOnceCrownProjectileStyle_2",
             "Type": "HighLevelWar.TaskOnceCrownProjectileStyle",
             "Fields": {
-                "SpriteKey": {
+                "ProjectileId": {
                     "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Strong.SpriteKey"
-                },
-                "Speed": {
-                    "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Strong.Speed"
-                },
-                "Size": {
-                    "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Strong.Size"
-                },
-                "ArcHeight": {
-                    "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Strong.ArcHeight"
-                },
-                "Gravity": {
-                    "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Strong.Gravity"
-                },
-                "FlightTimeScaleMin": {
-                    "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Strong.FlightTimeScaleMin"
-                },
-                "FlightTimeScaleMax": {
-                    "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Strong.FlightTimeScaleMax"
+                    "Value": "Crown.Projectile.Strong.Id"
                 }
             },
             "ConnectPoints": {},
             "Conditions": {
                 "Enter": [
-                    "HasRoll",
-                    "AboveMidpoint"
+                    "TaskConditionCompare_3",
+                    "TaskConditionCompare_4"
                 ],
                 "During": [],
                 "Exit": []
             }
         },
         {
-            "Name": "HasRoll",
+            "Name": "TaskConditionCompare_3",
             "Type": "BbxCommon.TaskConditionCompare",
             "Fields": {
                 "LeftValue": {
@@ -102,7 +78,7 @@
             }
         },
         {
-            "Name": "AboveMidpoint",
+            "Name": "TaskConditionCompare_4",
             "Type": "BbxCommon.TaskConditionCompare",
             "Fields": {
                 "LeftValue": {
@@ -126,36 +102,12 @@
             }
         },
         {
-            "Name": "Default",
+            "Name": "TaskOnceCrownProjectileStyle_5",
             "Type": "HighLevelWar.TaskOnceCrownProjectileStyle",
             "Fields": {
-                "SpriteKey": {
+                "ProjectileId": {
                     "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Normal.SpriteKey"
-                },
-                "Speed": {
-                    "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Normal.Speed"
-                },
-                "Size": {
-                    "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Normal.Size"
-                },
-                "ArcHeight": {
-                    "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Normal.ArcHeight"
-                },
-                "Gravity": {
-                    "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Normal.Gravity"
-                },
-                "FlightTimeScaleMin": {
-                    "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Normal.FlightTimeScaleMin"
-                },
-                "FlightTimeScaleMax": {
-                    "Source": "Blackboard",
-                    "Value": "Crown.Projectile.Normal.FlightTimeScaleMax"
+                    "Value": "Crown.Projectile.Normal.Id"
                 }
             },
             "ConnectPoints": {},

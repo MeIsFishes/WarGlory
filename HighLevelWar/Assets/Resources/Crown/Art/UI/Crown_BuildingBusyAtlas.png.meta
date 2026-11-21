@@ -6,7 +6,7 @@ TextureImporter:
   serializedVersion: 15
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 1
+    enableMipMap: 0
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -35,7 +35,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 2
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -117,10 +117,10 @@ TextureImporter:
       name: BusySand_00
       rect:
         serializedVersion: 2
-        x: 23
-        y: 559
-        width: 180
-        height: 225
+        x: 20
+        y: 556
+        width: 187
+        height: 232
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -138,10 +138,10 @@ TextureImporter:
       name: BusySand_01
       rect:
         serializedVersion: 2
-        x: 226
-        y: 559
-        width: 180
-        height: 225
+        x: 222
+        y: 556
+        width: 187
+        height: 232
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,10 +159,10 @@ TextureImporter:
       name: BusySand_02
       rect:
         serializedVersion: 2
-        x: 428
-        y: 559
-        width: 180
-        height: 225
+        x: 424
+        y: 556
+        width: 187
+        height: 232
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -180,10 +180,10 @@ TextureImporter:
       name: BusySand_03
       rect:
         serializedVersion: 2
-        x: 629
-        y: 559
-        width: 180
-        height: 225
+        x: 626
+        y: 556
+        width: 187
+        height: 232
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -201,10 +201,10 @@ TextureImporter:
       name: BusySand_04
       rect:
         serializedVersion: 2
-        x: 23
-        y: 305
-        width: 181
-        height: 225
+        x: 20
+        y: 302
+        width: 187
+        height: 232
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -222,10 +222,10 @@ TextureImporter:
       name: BusySand_05
       rect:
         serializedVersion: 2
-        x: 226
-        y: 305
-        width: 180
-        height: 225
+        x: 222
+        y: 301
+        width: 187
+        height: 232
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -243,10 +243,10 @@ TextureImporter:
       name: BusySand_06
       rect:
         serializedVersion: 2
-        x: 428
-        y: 305
-        width: 180
-        height: 225
+        x: 424
+        y: 302
+        width: 187
+        height: 232
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -264,10 +264,10 @@ TextureImporter:
       name: BusySand_07
       rect:
         serializedVersion: 2
-        x: 629
-        y: 305
-        width: 180
-        height: 225
+        x: 626
+        y: 302
+        width: 187
+        height: 232
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

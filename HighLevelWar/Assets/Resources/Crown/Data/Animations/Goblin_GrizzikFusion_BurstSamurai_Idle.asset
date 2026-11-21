@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_BurstSamurai_Idle
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_BurstSamurai_Idle
+  Script: "\u7206\u88C2\u6B66\u58EB\uFF1A\u4E09\u5C42\u7C97\u94C1\u7532\u4E0E\u8865\u7F00\u8896\u8863\uFF0C\u53CC\u624B\u6B63\u63E1\u65E2\u5B9A\u957F\u91CE\u592A\u5200\uFF0C\u5200\u80CC\u6839\u90E8\u4E00\u53EA\u5C01\u95ED\u77ED\u836F\u7B52\u7531\u53CC\u7B8D\u56FA\u5B9A\uFF1B\u666E\u901A/\u75B2\u52B3\u81EA\u7136\u659C\u643A\u3001\u53CC\u79FB\u52A8\u6362\u817F\u54040.6\u79D2\uFF0C\u5BBD\u4E2D\u6027\u767D\u98CE\u4E0A\u6311\u4F4E\u2192\u9AD8\u4E0E\u4E0B\u5288\u9AD8\u2192\u4F4E\uFF0C\u8F7B\u91CD\u540E\u4EF0\uFF0C\u6B7B\u4EA1\u6CBF\u91CD\u53D7\u51FB\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_BurstSamurai_Idle_A
+      Offset: {x: 0.029040415, y: 0.058080744}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_BurstSamurai_Idle_B
+      Offset: {x: -0.079860404, y: 0.116161555}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2.5
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_BurstSamurai_Idle
+  VisualId: Goblin_GrizzikFusion_BurstSamurai
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

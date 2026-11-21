@@ -15,13 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_Hunter_Idle
-  Script: "\u4E24\u5F20\u72EC\u7ACB\u5B8C\u6574\u5F85\u673A\uFF1A\u547C\u5438\u65F6\u80A9\u624B\u8F7B\u53D8\uFF0C\u670D\u88C5\u3001\u6301\u68B0\u4E0E\u8EAB\u4F53\u6BD4\u4F8B\u4FDD\u6301\u4E00\u81F4\uFF1B\u6309\u4EBA\u4F53\u8F74\u4E0E\u652F\u6491\u8DB3\u5E95\u914D\u51C6\u3002"
+  Script: "\u4E24\u5F20\u72EC\u7ACB\u5B8C\u6574\u91CD\u7ED8\u5F85\u673A\uFF0C\u4FDD\u6301\u540C\u4E00\u5934\u8EAB\u3001\u957F\u53CD\u66F2\u80CC\u5F13\u3001\u7BAD\u888B\u53CA\u52A0\u957F\u6728\u67C4\u77ED\u65A7\uFF1B\u80F8\u80A9\u547C\u5438\u5FAE\u53D8\uFF0C\u8DB3\u5E95\u7A33\u5B9A\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_HUN_Idle_A
-      Offset: {x: -0.054631826, y: 0.27258068}
+      Offset: {x: 1.1566405, y: 1.2165167}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.89938736
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_NOR_HUN_Idle_B
-      Offset: {x: -0.054631826, y: 0.27258068}
+      Offset: {x: 1.1566405, y: 1.2165167}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.89938736
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -47,21 +47,16 @@ MonoBehaviour:
   VisualId: Northern_Hunter
   ConditionTask: CrownAnimationNotMoving
   Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76

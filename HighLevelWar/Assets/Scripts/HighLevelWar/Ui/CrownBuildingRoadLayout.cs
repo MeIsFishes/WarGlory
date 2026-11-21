@@ -10,8 +10,9 @@ namespace HighLevelWar
         public readonly struct Segment
         {
             public readonly Vector2 A,B;
-            public readonly float RadiusA,RadiusB;
-            public Segment(Vector2 a,Vector2 b,float ra,float rb){A=a;B=b;RadiusA=ra;RadiusB=rb;}
+            public readonly float RadiusA,RadiusB,RoadBlendA,RoadBlendB;
+            public Segment(Vector2 a,Vector2 b,float ra,float rb,float roadBlendA=0,float roadBlendB=0)
+            {A=a;B=b;RadiusA=ra;RadiusB=rb;RoadBlendA=roadBlendA;RoadBlendB=roadBlendB;}
         }
         private readonly CrownMapDefinition map;
         private readonly CrownBuildingTemplate[] models;
@@ -61,7 +62,6 @@ namespace HighLevelWar
             Array.Clear(pixels,0,pixels.Length);segments.Clear();ConnectedExits=0;ConnectedRoadCells=0;unconnected.Clear();
             for(int i=0;i<models.Length;i++)
             {
-                var model=models[i];var profile=model.Roads;if(profile?.Enabled!=true)continue;
                 var building=map.Buildings[i];
                 SuppressCell(building.Anchor);foreach(var cell in building.Members)SuppressCell(cell);
             }
@@ -89,7 +89,7 @@ namespace HighLevelWar
                     if(!Face(0) || Face(-1))continue; // One strip for the entire contiguous bridge frontage.
                     int count=1;while(Face(count))count++;
                     CrownCell Land(int offset,int depth=1)=>new(origin.X+tangent.X*offset+normal.X*depth,origin.Y+tangent.Y*offset+normal.Y*depth);
-                    bool Road(int offset)=>map.InBounds(Land(offset)) && map.BaseTerrain(Land(offset))==CrownTerrain.Road;
+                    bool Road(int offset)=>ExternalRoad(Land(offset)) && map.BaseTerrain(Land(offset))==CrownTerrain.Road;
                     int chosen=-1;float distance=float.MaxValue;
                     for(int n=0;n<count;n++)if(Road(n) && Mathf.Abs(n-(count-1)*.5f)<distance)
                     {chosen=n;distance=Mathf.Abs(n-(count-1)*.5f);}
@@ -99,7 +99,7 @@ namespace HighLevelWar
                     var seed=Land(chosen);
                     var landing=RoadLanding(new Vector2(seed.X+.5f,seed.Y+.5f),face,out float lanes);
                     float shift=Vector2.Dot(landing-face,across);
-                    float endRadius=lanes*.5f-(lanes>1?.40f:.23f);
+                    float endRadius=lanes*.5f-(lanes>1?.40f:.26f);
                     float length=map.InBounds(Land(chosen,2)) && map.BaseTerrain(Land(chosen,2))==CrownTerrain.Road?1.5f:.75f;
                     var previous=face;float previousRadius=count*.5f;
                     for(int n=1;n<=12;n++)
@@ -107,7 +107,7 @@ namespace HighLevelWar
                         float t=n/12f,blend=Mathf.SmoothStep(0,1,t);
                         var point=face+forward*(length*t)+across*(shift*blend);
                         float radius=Mathf.Lerp(count*.5f,endRadius,blend);
-                        segments.Add(new Segment(previous,point,previousRadius,radius));
+                        segments.Add(new Segment(previous,point,previousRadius,radius,1,1));
                         previous=point;previousRadius=radius;
                     }
                 }
@@ -118,6 +118,15 @@ namespace HighLevelWar
             int x0=Mathf.Max(0,Mathf.FloorToInt(cell.X*scaleX)),x1=Mathf.Min(Texture.width,Mathf.CeilToInt((cell.X+1)*scaleX));
             int y0=Mathf.Max(0,Mathf.FloorToInt(cell.Y*scaleY)),y1=Mathf.Min(Texture.height,Mathf.CeilToInt((cell.Y+1)*scaleY));
             for(int y=y0;y<y1;y++)for(int x=x0;x<x1;x++)pixels[(Texture.height-1-y)*Texture.width+x].g=255;
+        }
+        private bool ExternalRoad(CrownCell cell)
+        {
+            if(!map.InBounds(cell))return false;
+            var type=map.BaseTerrain(cell);
+            if(type!=CrownTerrain.Road && type!=CrownTerrain.Bridge)return false;
+            int x=Mathf.Clamp(Mathf.FloorToInt((cell.X+.5f)*scaleX),0,Texture.width-1);
+            int y=Mathf.Clamp(Texture.height-1-Mathf.FloorToInt((cell.Y+.5f)*scaleY),0,Texture.height-1);
+            return pixels[y*Texture.width+x].g==0;
         }
         private void Build(int index)
         {
@@ -200,7 +209,8 @@ namespace HighLevelWar
                 }
                 usedExits.Add(chosenExit);
                 ConnectedExits++;ConnectedRoadCells+=frontage.Count;
-                AddConnection(RoundConnection(best,b),radius,roadWidth);
+                float matchedLength=AlignRoadLanding(best);
+                AddConnection(RoundConnection(best,b),radius,roadWidth,matchedLength);
             }
             // Unused trails at the edge of the artwork taper away. Door branches retain
             // their width; they terminate at architecture rather than in open grass.
@@ -218,9 +228,7 @@ namespace HighLevelWar
             }
             bool RoadCorner(CrownCell cell)
             {
-                if(b.Contains(cell))return false;
-                var type=map.BaseTerrain(cell);
-                return type==CrownTerrain.Road || type==CrownTerrain.Bridge;
+                return ExternalRoad(cell);
             }
             void AddNeighbours(CrownCell cell)
             {
@@ -228,8 +236,7 @@ namespace HighLevelWar
                 {
                     var next=new CrownCell(cell.X+d.X,cell.Y+d.Y);
                     if(!map.InBounds(next) || b.Contains(next))continue;
-                    var terrain=map.BaseTerrain(next);
-                    if(terrain==CrownTerrain.Road || terrain==CrownTerrain.Bridge)neighbours.Add(next);
+                    if(ExternalRoad(next))neighbours.Add(next);
                 }
             }
         }
@@ -250,14 +257,33 @@ namespace HighLevelWar
 
             bool Road(int cx,int cy)
             {
-                var cell=new CrownCell(cx,cy);if(!map.InBounds(cell))return false;
-                var terrain=map.BaseTerrain(cell);if(terrain!=CrownTerrain.Road && terrain!=CrownTerrain.Bridge)return false;
-                // Footprint roads are replaced by the authored courtyard, not part
-                // of the external lane width (including neighbouring buildings).
-                int px=Mathf.Clamp(Mathf.FloorToInt((cx+.5f)*scaleX),0,Texture.width-1);
-                int py=Mathf.Clamp(Texture.height-1-Mathf.FloorToInt((cy+.5f)*scaleY),0,Texture.height-1);
-                return pixels[py*Texture.width+px].g==0;
+                return ExternalRoad(new CrownCell(cx,cy));
             }
+        }
+        private float AlignRoadLanding(List<Vector2> path)
+        {
+            if(path.Count<2)return 0;
+            var end=path[path.Count-1];
+            var cell=new CrownCell(Mathf.FloorToInt(end.x),Mathf.FloorToInt(end.y));
+            var incoming=(end-path[path.Count-2]).normalized;
+            float score=0;var direction=Vector2.zero;
+            foreach(var d in Directions)
+            {
+                if(!ExternalRoad(new CrownCell(cell.X+d.X,cell.Y+d.Y)))continue;
+                var candidate=new Vector2(d.X,d.Y);float alignment=Vector2.Dot(incoming,candidate);
+                if(alignment>score){score=alignment;direction=candidate;}
+            }
+            if(direction==Vector2.zero)return 0;
+            // Extend into the existing road so its former endpoint becomes an
+            // interior corner. Rounding then meets the road along its direction.
+            var landing=end+direction*.9f;
+            for(int n=0;n<=16;n++)
+            {
+                var q=Vector2.Lerp(end,landing,n/16f);
+                if(!ExternalRoad(new CrownCell(Mathf.FloorToInt(q.x),Mathf.FloorToInt(q.y))))return 0;
+            }
+            path.Add(landing);
+            return Vector2.Distance(end,landing);
         }
         private static bool InsideBuilding(Vector2 q,CrownBuildingDefinition building)
         {
@@ -280,7 +306,7 @@ namespace HighLevelWar
             {
                 var corner=path[i];var incoming=corner-path[i-1];var outgoing=path[i+1]-corner;
                 if(incoming.sqrMagnitude<.000001f || outgoing.sqrMagnitude<.000001f)continue;
-                float cut=Mathf.Min(.4f,Mathf.Min(incoming.magnitude,outgoing.magnitude)*.45f);
+                float cut=Mathf.Min(.8f,Mathf.Min(incoming.magnitude,outgoing.magnitude)*.48f);
                 bool rounded=false;
                 for(int attempt=0;attempt<4 && !rounded;attempt++,cut*=.5f)
                 {
@@ -303,15 +329,17 @@ namespace HighLevelWar
             }
             result.Add(path[path.Count-1]);return result;
         }
-        private void AddConnection(List<Vector2> path,float radius,float roadWidth)
+        private void AddConnection(List<Vector2> path,float radius,float roadWidth,float matchedLength)
         {
-            if(roadWidth<=1)
-            {for(int n=1;n<path.Count;n++)segments.Add(new Segment(path[n-1],path[n],radius,radius));return;}
             float length=0;for(int n=1;n<path.Count;n++)length+=Vector2.Distance(path[n-1],path[n]);
             // Retain the gate's authored width. Only the approach widens, with a
             // bounded slope and inset shoulders matching the external road field.
-            float end=Mathf.Max(radius,Mathf.Min(roadWidth*.5f-.40f,radius+length*.7f));
-            float approach=Mathf.Min(length,Mathf.Max(.75f,(end-radius)*2));
+            float target=roadWidth*.5f-(roadWidth>1?.40f:.26f);
+            float end=radius+Mathf.Clamp(target-radius,-length*.35f,length*.35f);
+            // Finish matching inside the external road, rather than at the final
+            // cap. Width and edge style use the same smooth progress along the path.
+            float transitionEnd=Mathf.Max(.001f,length-matchedLength*.5f);
+            float approach=Mathf.Min(transitionEnd,Mathf.Max(2f,Mathf.Abs(end-radius)*4));
             float travelled=0;
             for(int n=1;n<path.Count;n++)
             {
@@ -322,11 +350,13 @@ namespace HighLevelWar
                 {
                     float from=(step-1f)/steps,to=step/(float)steps;
                     segments.Add(new Segment(Vector2.Lerp(a,b,from),Vector2.Lerp(a,b,to),
-                        Radius(travelled+distance*from),Radius(travelled+distance*to)));
+                        Radius(travelled+distance*from),Radius(travelled+distance*to),
+                        Blend(travelled+distance*from),Blend(travelled+distance*to)));
                 }
                 travelled+=distance;
             }
-            float Radius(float distance)=>Mathf.Lerp(radius,end,Mathf.SmoothStep(0,1,approach>0?(distance-length+approach)/approach:1));
+            float Blend(float distance)=>Mathf.SmoothStep(0,1,(distance-transitionEnd+approach)/approach);
+            float Radius(float distance)=>Mathf.Lerp(radius,end,Blend(distance));
         }
         private static readonly Vector2[] LandingOffsets={Vector2.zero,new(-.25f,0),new(.25f,0),new(0,-.25f),new(0,.25f),new(-.2f,-.2f),new(.2f,-.2f),new(-.2f,.2f),new(.2f,.2f)};
         private static readonly CrownCell[] Directions={new(-1,0),new(1,0),new(0,-1),new(0,1)};
@@ -388,7 +418,10 @@ namespace HighLevelWar
         }
         private void Raster(Segment line)
         {
-            float radius=Mathf.Max(line.RadiusA,line.RadiusB)+.07f;
+            // Keep a signed-distance band wide enough for coarse shoulder noise.
+            // R retains the original coverage, G occupancy, B distance, A road style.
+            const float distanceBand=.6f;
+            float radius=Mathf.Max(line.RadiusA,line.RadiusB)+distanceBand*.5f;
             Vector2 min=Vector2.Min(line.A,line.B)-Vector2.one*radius,max=Vector2.Max(line.A,line.B)+Vector2.one*radius;
             int x0=Mathf.Max(0,Mathf.FloorToInt(min.x*scaleX)),x1=Mathf.Min(Texture.width-1,Mathf.CeilToInt(max.x*scaleX));
             int y0=Mathf.Max(0,Mathf.FloorToInt(min.y*scaleY)),y1=Mathf.Min(Texture.height-1,Mathf.CeilToInt(max.y*scaleY));
@@ -400,6 +433,10 @@ namespace HighLevelWar
                 float distance=Vector2.Distance(q,line.A+delta*t)-Mathf.Lerp(line.RadiusA,line.RadiusB,t);
                 byte value=(byte)Mathf.RoundToInt(Mathf.Clamp01(.5f-distance/.12f)*255);
                 int index=(Texture.height-1-y)*Texture.width+x;pixels[index].r=Math.Max(pixels[index].r,value);
+                byte field=(byte)Mathf.RoundToInt(Mathf.Clamp01(.5f-distance/distanceBand)*255);
+                byte blend=(byte)Mathf.RoundToInt(Mathf.Lerp(line.RoadBlendA,line.RoadBlendB,t)*255);
+                if(field>pixels[index].b){pixels[index].b=field;pixels[index].a=blend;}
+                else if(field==pixels[index].b && field>0)pixels[index].a=Math.Max(pixels[index].a,blend);
             }
         }
         private void MergeJunctions()
@@ -411,15 +448,19 @@ namespace HighLevelWar
             int rx=Mathf.Max(1,Mathf.CeilToInt(width*.75f*scaleX)),ry=Mathf.Max(1,Mathf.CeilToInt(width*.75f*scaleY));
             mergeA??=new byte[pixels.Length];mergeB??=new byte[pixels.Length];
             mergeQueue??=new int[Mathf.Max(Texture.width,Texture.height)];
-            for(int i=0;i<pixels.Length;i++)mergeA[i]=pixels[i].r;
+            for(int i=0;i<pixels.Length;i++)mergeA[i]=pixels[i].b;
             Filter(mergeA,mergeB,rx,true,true);Filter(mergeB,mergeA,ry,false,true);
             Filter(mergeA,mergeB,rx,true,false);Filter(mergeB,mergeA,ry,false,false);
             for(int y=0;y<Texture.height;y++)for(int x=0;x<Texture.width;x++)
             {
-                int i=y*Texture.width+x;if(mergeA[i]<=pixels[i].r)continue;
+                int i=y*Texture.width+x;if(mergeA[i]<=pixels[i].b)continue;
                 var cell=new CrownCell(Mathf.FloorToInt((x+.5f)/scaleX),Mathf.FloorToInt((Texture.height-y-.5f)/scaleY));
                 var type=map.BaseTerrain(cell);
-                if(type==CrownTerrain.Plain || type==CrownTerrain.Road || type==CrownTerrain.Bridge)pixels[i].r=mergeA[i];
+                if(type==CrownTerrain.Plain || type==CrownTerrain.Road || type==CrownTerrain.Bridge)
+                {
+                    pixels[i].b=mergeA[i];
+                    pixels[i].r=(byte)Mathf.RoundToInt(Mathf.Clamp01(.5f+(mergeA[i]/255f-.5f)*.6f/.12f)*255);
+                }
             }
         }
         private void Filter(byte[] source,byte[] target,int radius,bool horizontal,bool dilate)

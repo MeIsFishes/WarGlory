@@ -6,17 +6,75 @@ namespace HighLevelWar
 {
     [Serializable] public sealed class CrownSummonEventSnapshot
     {
-        public int Id,Owner,Hp,Shield;
+        public int Id,Owner,Hp,Shield,Sp,HeroLevel;
+        public bool FacingLeft,Acted;
         public string UnitId;
         public CrownCell Cell;
         public CrownSummonState Summon;
         [NonSerialized] public CrownUnitStats Stats;
+
+        public static CrownSummonEventSnapshot Capture(CrownUnitState unit)
+        {
+            var stats=new CrownUnitStats();stats.CopyFrom(CrownBoardRules.UnitData(unit));
+            return new CrownSummonEventSnapshot{Id=unit.Id,Owner=unit.Owner,Hp=unit.Hp,Shield=unit.Shield,Sp=unit.Sp,
+                UnitId=unit.UnitId,HeroLevel=unit.HeroLevel,Acted=unit.Acted,Cell=unit.Cell,FacingLeft=unit.FacingLeft,
+                Summon=unit.Summon?.Copy(),Stats=stats};
+        }
     }
 
     public static class CrownSummonRules
     {
+        public static bool Controlled(CrownUnitState unit)=>unit?.Summon!=null &&
+            DataApi.GetData<CrownSummonCsvData>(unit.Summon.DefinitionId)?.ControlMode==CrownSummonControlMode.Controlled;
+        public static bool ActionBlocked(CrownUnitState unit)=>unit?.Summon!=null && !Controlled(unit);
+        public static string PlacementProblem(CrownBattleState state,CrownUnitState caster,string summonId,CrownCell cell)
+        {
+            var definition=DataApi.GetData<CrownSummonCsvData>(summonId);
+            if(definition?.ControlMode!=CrownSummonControlMode.Controlled)return CrownChannelRules.PlacementProblem(state,caster,summonId,cell);
+            var unit=DataApi.GetData<CrownUnitCsvData>(definition.UnitId);
+            if(state==null || caster==null || unit==null)
+                return LocApi.GetLocText("CROWN_CHANNEL_INVALID_SITE");
+            var footprint=CrownSkillAreaRules.FromRecordedCell(cell,unit.FootprintWidth,unit.FootprintHeight);
+            return CanPlaceUnit(state,caster.Owner,unit,footprint)?null:LocApi.GetLocText("CROWN_SUMMON_NO_SPACE");
+        }
+        internal static bool CanPlaceUnit(CrownBattleState state,int viewer,ICrownUnitStats unit,
+            CrownUnitFootprint footprint,CrownUnitState moving=null)
+        {
+            var map=CrownBoardRules.Map(state);
+            if(!footprint.InBounds(map) || CrownBoardRules.FootprintCost(state,unit,footprint.Anchor)<0)return false;
+            for(int i=0;i<footprint.Width*footprint.Height;i++)
+                if(!CrownBoardRules.CellVisible(state,viewer,footprint.CellAt(i)) || CrownBoardRules.BuildingAt(state,footprint.CellAt(i))!=null)
+                    return false;
+            foreach(var other in state.Units)
+                if(other!=moving && other.Hp>0 && footprint.Overlaps(CrownBoardRules.Footprint(other)))return false;
+            return true;
+        }
+        public static bool HasPlacement(CrownBattleState state,CrownUnitState caster,CrownSkillCsvData skill)
+        {
+            var definition=DataApi.GetData<CrownSummonCsvData>(skill.SummonId);
+            if(definition?.ControlMode!=CrownSummonControlMode.Controlled)return CrownChannelRules.HasPlacement(state,caster,skill.SummonId);
+            var query=CrownSkillRules.QueryCells(state,caster,skill,caster.Cell,false);
+            try{return query.Problem==null && query.Cells.Count>0;}finally{query.CollectToPool();}
+        }
+        public static bool SpawnControlled(CrownBattleState state,CrownUnitState caster,CrownSkillCsvData skill,CrownCell cell)
+        {
+            var definition=DataApi.GetData<CrownSummonCsvData>(skill.SummonId);
+            if(definition?.ControlMode!=CrownSummonControlMode.Controlled)return false;
+            var query=CrownSkillRules.QueryCells(state,caster,skill,cell);
+            try{if(query.Problem!=null || !query.Cells.Contains(cell))return false;}finally{query.CollectToPool();}
+            var area=CrownSkillRules.CastArea(skill,cell);
+            var unit=CrownEconomyRules.AddUnit(state,definition.UnitId,caster.Owner,area.Anchor,true);
+            unit.Summon=new CrownSummonState{DefinitionId=definition.Id,SummonerId=caster.Id,Completed=true,
+                ReadyOwnTurn=state.Armies[caster.Owner].Info.OwnTurn,ExpiresOwnTurn=checked(state.Armies[caster.Owner].Info.OwnTurn+definition.Lifetime)};
+            unit.AttributesReady=false;unit.Moved=true;
+            RecordSpawn(state,unit);
+            if(!string.IsNullOrEmpty(skill.AnimationGroup))CrownBattleLog.Add(state,new CrownBattleEvent{Kind="技能动画",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,SubjectId=skill.AnimationGroup});
+            CrownBoardRules.UpdateVisibility(state);return true;
+        }
         public static void ValidateCatalog()
         {
+            CrownHeroSummonRules.ValidateCatalog();
+            CrownProjectileCsvData.ValidateCatalog();
             foreach(var attack in DataApi.GetEnumerator<CrownAttackCsvData>())
             {
                 attack.Validate();
@@ -28,7 +86,7 @@ namespace HighLevelWar
             {
                 var unit=DataApi.GetData<CrownUnitCsvData>(definition.UnitId);
                 if(unit==null || !unit.IsSummon)throw new InvalidOperationException("Invalid summon unit: "+definition.Id);
-                string problem=TaskApi.ValidateImmediateDefinition(definition.BehaviorTask,typeof(TaskContextCrownSummon));
+                string problem=definition.ControlMode==CrownSummonControlMode.Controlled?null:TaskApi.ValidateImmediateDefinition(definition.BehaviorTask,typeof(TaskContextCrownSummon));
                 if(problem!=null)throw new InvalidOperationException(definition.Id+": "+problem);
                 foreach(string id in new[]{definition.AttackId})
                     if(!string.IsNullOrEmpty(id) && DataApi.GetData<CrownAttackCsvData>(id)==null)
@@ -44,9 +102,14 @@ namespace HighLevelWar
                 if(skill.IsPassive)
                 {
                     CrownSkillRules.DescribePassiveSource(skill);
+                    if(!string.IsNullOrEmpty(skill.LevelChangedTask))
+                    {
+                        string levelProblem=TaskApi.ValidateImmediateDefinition(skill.LevelChangedTask,typeof(TaskContextCrownPassive));
+                        if(levelProblem!=null)throw new ArgumentException("Invalid passive level callback: "+skill.Id+" / "+levelProblem);
+                    }
                     continue;
                 }
-                foreach(string key in new[]{skill.CastCellTask,skill.TargetTask,skill.EffectTask,skill.PreviewTargetTask})
+                foreach(string key in new[]{skill.CastCellTask,skill.CastConditionTask,skill.TargetTask,skill.EffectTask,skill.PreviewTargetTask})
                 {
                     if(string.IsNullOrEmpty(key))continue;
                     string problem=TaskApi.ValidateImmediateDefinition(key,typeof(TaskContextCrownSkill));
@@ -59,12 +122,15 @@ namespace HighLevelWar
                 }
                 if(!string.IsNullOrEmpty(skill.SummonId) && DataApi.GetData<CrownSummonCsvData>(skill.SummonId)==null)
                     throw new InvalidOperationException("Missing skill summon: "+skill.Id);
+                if(!string.IsNullOrEmpty(skill.SummonId) &&
+                    (DataApi.GetData<CrownSummonCsvData>(skill.SummonId).ControlMode==CrownSummonControlMode.Automatic)==string.IsNullOrWhiteSpace(skill.ChannelTask))
+                    throw new InvalidOperationException("Summon channel/control mode mismatch: "+skill.Id);
             }
         }
         public static void Inherit(CrownBattleState state,CrownUnitState caster,CrownUnitState summon)
         {
             var runtime=summon.Summon;
-            if(runtime==null || runtime.SummonerId!=caster.Id)return;
+            if(runtime==null || runtime.SummonerId!=caster.Id || Controlled(summon))return;
             var definition=DataApi.GetData<CrownSummonCsvData>(runtime.DefinitionId);
             foreach(string id in caster.HeroUpgrades)
             {
@@ -103,14 +169,8 @@ namespace HighLevelWar
             CrownBattleLog.Add(state,new CrownBattleEvent
             {
                 Kind="召唤",Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=unit.Owner,
-                Spawn=Snapshot(unit)
+                Spawn=CrownSummonEventSnapshot.Capture(unit)
             });
-        }
-        private static CrownSummonEventSnapshot Snapshot(CrownUnitState unit)
-        {
-            var stats=new CrownUnitStats();stats.CopyFrom(CrownBoardRules.UnitData(unit));
-            return new CrownSummonEventSnapshot{Id=unit.Id,Owner=unit.Owner,Hp=unit.Hp,Shield=unit.Shield,UnitId=unit.UnitId,
-                Cell=unit.Cell,Summon=unit.Summon.Copy(),Stats=stats};
         }
         public static void Remove(CrownBattleState state,CrownUnitState unit,string reason)
         {
@@ -136,6 +196,7 @@ namespace HighLevelWar
                     var runtime=unit.Summon;
                     var definition=DataApi.GetData<CrownSummonCsvData>(runtime.DefinitionId);
                     if(runtime.Completed && runtime.ExpiresOwnTurn<=turn){Remove(state,unit,"expired");continue;}
+                    if(definition.ControlMode==CrownSummonControlMode.Controlled)continue;
                     if(!runtime.Completed)
                     {
                         if(runtime.ReadyOwnTurn>turn)continue;
@@ -146,7 +207,8 @@ namespace HighLevelWar
                         CrownBattleLog.Add(state,new CrownBattleEvent{Kind="持续施法",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,
                             ChannelStateCaptured=true});
                         runtime.ExpiresOwnTurn=checked(turn+definition.Lifetime+runtime.LifetimeBonus);
-                        CrownBattleLog.Add(state,new CrownBattleEvent{Kind="召唤完成",Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=player,Spawn=Snapshot(unit)});
+                        CrownBattleLog.Add(state,new CrownBattleEvent{Kind="召唤完成",Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=player,
+                            Spawn=CrownSummonEventSnapshot.Capture(unit)});
                         UnityEngine.Debug.Log("[CrownFlow] summon-complete unit="+unit.Id+" ownTurn="+turn+" expires="+runtime.ExpiresOwnTurn+" hp="+unit.Hp);
                     }
                     if(runtime.LastActedOwnTurn==turn)continue;

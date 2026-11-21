@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_VKW_Idle_A
-      Offset: {x: -0.8803828, y: 0.037586406}
+      Offset: {x: -5.5206914, y: 0.2901113}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.88187367
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_NOR_VKW_Idle_B
-      Offset: {x: -0.8803828, y: 0.037586406}
+      Offset: {x: -5.1359873, y: 0.09079516}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.8851626
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -51,16 +51,7 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 

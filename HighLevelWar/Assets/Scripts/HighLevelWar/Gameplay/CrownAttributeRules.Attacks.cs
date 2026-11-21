@@ -8,7 +8,10 @@ namespace HighLevelWar
     public readonly struct CrownAttackDescription
     {
         public readonly string Name, Basic, Sources;
-        public CrownAttackDescription(string name,string basic,string sources){Name=name;Basic=basic;Sources=sources;}
+        internal readonly string Rolls;
+        public CrownAttackDescription(string name,string basic,string sources):this(name,basic,sources,string.Empty){}
+        internal CrownAttackDescription(string name,string basic,string sources,string rolls)
+        {Name=name;Basic=basic;Sources=sources;Rolls=rolls;}
     }
 
     public static partial class CrownAttributeRules
@@ -27,45 +30,96 @@ namespace HighLevelWar
             return text.ToString();
         }
 
-        public static CrownAttackDescription DescribeAttack(ICrownUnitStats unit,string id)
+        public static CrownAttackDescription DescribeAttack(ICrownUnitStats unit,string id) => DescribeAttack(unit,id,null);
+
+        internal static CrownAttackDescription DescribeAttack(ICrownUnitStats unit,string id,Func<string,string,bool,string> formatRow,
+            Func<bool,string,string,int,string> formatRoll=null,Func<string,string> formatDetails=null)
         {
             var attack=new CrownAttackProfile(unit,id);var definition=attack.Definition;
             string damageLabel=LocApi.GetLocText(definition.IsHealing?"CROWN_TEXT_0061":"CROWN_ATTACK_TOOLTIP_DAMAGE");
-            var basic=new StringBuilder(LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_TAGS",AttackTags(definition.Tags)));
-            basic.Append('\n').Append(LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_VALUE",damageLabel,AttackInterval(attack.Minimum,attack.Maximum)));
-            basic.Append('\n').Append(LocApi.GetLocText("CROWN_ATTACK_ATTRIBUTE_RANGE",AttackInterval(attack.MinRange,attack.MaxRange)));
-            if(attack.Strikes!=1)basic.Append('\n').Append(LocApi.GetLocText("CROWN_ATTACK_ATTRIBUTE_STRIKES",attack.Strikes));
-            if(definition.Scatter)basic.Append('\n').Append(LocApi.GetLocText("CROWN_ATTACK_ATTRIBUTE_SCATTER",attack.ScatterCount));
-            if(definition.SkillOnly)basic.Append('\n').Append(LocApi.GetLocText("CROWN_ATTACK_ATTRIBUTE_SKILL"));
-            if(definition.Reload)basic.Append('\n').Append(LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_RELOAD",definition.ReloadTurns));
-            var sources=new StringBuilder();
-            var basis=definition.DamageBasis;
-            if(!string.IsNullOrEmpty(definition.DamageSourceAttackId) || definition.DamageMultiplier!=1)
-                sources.Append(LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_DAMAGE_SOURCE",basis.DisplayName,
-                    (definition.DamageMultiplier*100).ToString("0.###",System.Globalization.CultureInfo.InvariantCulture)));
-            if(unit is CrownUnitStats stats)
+            string amount=AttackInterval(attack.Minimum,attack.Maximum);
+            string Row(string key,string value)
             {
-                AppendAttackModifierPair(sources,stats,definition.IsHealing?ECrownAttribute.HealMin:ECrownAttribute.DamageMin,
-                    definition.IsHealing?ECrownAttribute.HealMax:ECrownAttribute.DamageMax,damageLabel,basis.DamageMin,basis.DamageMax,basis.EffectiveTags | (definition.SkillOnly ? ECrownAttackTag.Skill : 0),true);
-                AppendAttackModifierPair(sources,stats,ECrownAttribute.MinRange,definition.IsHealing?ECrownAttribute.HealRange:ECrownAttribute.MaxRange,
-                    LocApi.GetLocText("CROWN_TEXT_0857"),definition.MinRange,definition.MaxRange,definition.Tags,false,definition.IsHealing);
-                AppendAttackModifierPair(sources,stats,ECrownAttribute.Strikes,ECrownAttribute.Strikes,AttributeName(ECrownAttribute.Strikes),
-                    definition.Strikes,definition.Strikes,definition.Tags,false);
-                if(definition.Scatter)AppendAttackModifierPair(sources,stats,ECrownAttribute.ScatterCount,ECrownAttribute.ScatterCount,
-                    LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_SCATTER"),definition.ScatterCount,definition.ScatterCount,definition.Tags,false);
-                if(!definition.IsHealing)foreach(var pair in AttackBonusAttributes)
+                if(formatRow==null)return LocApi.GetLocText(key,value);
+                const string placeholder="\u001f";
+                string localized=LocApi.GetLocText(key,placeholder);
+                int split=localized.IndexOf(placeholder,StringComparison.Ordinal);
+                return split<0?localized:formatRow(localized.Substring(0,split).TrimEnd(),value+localized.Substring(split+1),false);
+            }
+            var basic=new StringBuilder();
+            var sources=new StringBuilder();
+            var rolls=formatRoll==null?sources:new StringBuilder();
+            bool inlineDetails=formatDetails!=null;
+            var details=inlineDetails?new StringBuilder():sources;
+            string prefix=inlineDetails?"- ":null;
+            var basis=definition.DamageBasis;
+            var stats=unit as CrownUnitStats;
+            void AddBasic(string text){AttackSourceLine(basic);basic.Append(text);}
+            void AddModifiers(ECrownAttribute low,ECrownAttribute high,string label,int baseLow,int baseHigh,
+                ECrownAttackTag tags,bool damage=false,bool ignoreLow=false)
+            {
+                if(stats!=null)AppendAttackModifierPair(details,stats,low,high,label,baseLow,baseHigh,tags,damage,ignoreLow,prefix);
+            }
+            void FlushDetails()
+            {
+                if(!inlineDetails || details.Length==0)return;
+                AddBasic(formatDetails(details.ToString()));
+                details.Clear();
+            }
+            void AddConditionalBonuses()
+            {
+                if(definition.IsHealing)return;
+                if(stats!=null)foreach(var pair in AttackBonusAttributes)
                 {
                     int index=Array.IndexOf(basis.BonusTags,pair.Item1),value=index<0?0:basis.BonusValues[index];
-                    AppendAttackModifierPair(sources,stats,pair.Item2,pair.Item2,AttributeName(pair.Item2),value,value,basis.Tags,false);
+                    AddModifiers(pair.Item2,pair.Item2,AttributeName(pair.Item2),value,value,basis.Tags);
                 }
-            }
-            if(!definition.IsHealing)
-            {
                 foreach(var tag in attack.BonusKinds)
                 {
                     int bonus=attack.BonusForTag(tag);
-                    if(bonus!=0){AttackSourceLine(sources);sources.Append(LocApi.GetLocText("CROWN_ATTACK_ATTRIBUTE_BONUS",BonusTargetTags(tag),bonus.ToString("+0;-0;0")));}
+                    if(bonus==0)continue;
+                    AttackSourceLine(details);
+                    details.Append(prefix).Append(LocApi.GetLocText(
+                        inlineDetails?"CROWN_ATTACK_TOOLTIP_TARGET_BONUS":"CROWN_ATTACK_ATTRIBUTE_BONUS",
+                        BonusTargetTags(tag),bonus.ToString("+0;-0;0")));
                 }
+            }
+
+            string attackTags=Row("CROWN_ATTACK_TOOLTIP_TAGS",AttackTags(definition.Tags));
+            if(formatRow==null)AddBasic(attackTags);
+            AddBasic(formatRow==null?LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_VALUE",damageLabel,amount):formatRow(damageLabel,amount,true));
+            if(!string.IsNullOrEmpty(definition.DamageSourceAttackId) || definition.DamageMultiplier!=1)
+                details.Append(LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_DAMAGE_SOURCE",basis.DisplayName,
+                    (definition.DamageMultiplier*100).ToString("0.###",System.Globalization.CultureInfo.InvariantCulture)));
+            AddModifiers(definition.IsHealing?ECrownAttribute.HealMin:ECrownAttribute.DamageMin,
+                definition.IsHealing?ECrownAttribute.HealMax:ECrownAttribute.DamageMax,damageLabel,basis.DamageMin,basis.DamageMax,
+                basis.EffectiveTags | (definition.SkillOnly ? ECrownAttackTag.Skill : 0),damage:true);
+            if(inlineDetails)AddConditionalBonuses();
+            FlushDetails();
+            if(formatRow!=null)AddBasic(attackTags);
+
+            AddBasic(Row("CROWN_ATTACK_ATTRIBUTE_RANGE",AttackInterval(attack.MinRange,attack.MaxRange)));
+            AddModifiers(ECrownAttribute.MinRange,definition.IsHealing?ECrownAttribute.HealRange:ECrownAttribute.MaxRange,
+                LocApi.GetLocText("CROWN_TEXT_0857"),definition.MinRange,definition.MaxRange,definition.Tags,ignoreLow:definition.IsHealing);
+            FlushDetails();
+
+            AddModifiers(ECrownAttribute.Strikes,ECrownAttribute.Strikes,AttributeName(ECrownAttribute.Strikes),
+                definition.Strikes,definition.Strikes,definition.Tags);
+            if(attack.Strikes!=1 || (inlineDetails && details.Length>0))
+                AddBasic(Row("CROWN_ATTACK_ATTRIBUTE_STRIKES",attack.Strikes.ToString()));
+            FlushDetails();
+            if(definition.Scatter)
+            {
+                AddBasic(Row("CROWN_ATTACK_ATTRIBUTE_SCATTER",attack.ScatterCount.ToString()));
+                AddModifiers(ECrownAttribute.ScatterCount,ECrownAttribute.ScatterCount,
+                    LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_SCATTER"),definition.ScatterCount,definition.ScatterCount,definition.Tags);
+                FlushDetails();
+            }
+            if(definition.SkillOnly)AddBasic(LocApi.GetLocText("CROWN_ATTACK_ATTRIBUTE_SKILL"));
+            if(definition.Reload)AddBasic(Row("CROWN_ATTACK_TOOLTIP_RELOAD",definition.ReloadTurns.ToString()));
+            if(!inlineDetails)AddConditionalBonuses();
+            if(!definition.IsHealing)
+            {
                 var payload=CrownAttackData.Create(attack);
                 try
                 {
@@ -80,12 +134,13 @@ namespace HighLevelWar
                         if(target.Length==0)target=LocApi.GetLocText("CROWN_ATTACK_TARGET_UNRESTRICTED");
                         if(factor.TargetExcludedTags!=0)target=LocApi.GetLocText("CROWN_ATTACK_TARGET_EXCLUDE_SUFFIX",target,JoinTargetTags(factor.TargetExcludedTags,"CROWN_ATTACK_TARGET_OR"));
                         if(factor.TargetHpBelowPercent>0)target=LocApi.GetLocText("CROWN_ATTACK_TARGET_HP_BELOW",target,factor.TargetHpBelowPercent);
-                        AppendRollLine(sources,factor.Kind==ECrownAttackFactorKind.Advantage,target,factor.Text,factor.Amount);
+                        AppendRollLine(rolls,factor.Kind==ECrownAttackFactorKind.Advantage,target,factor.Text,factor.Amount,formatRoll);
                     }
                 }
                 finally{payload.CollectToPool();}
             }
-            return new CrownAttackDescription(definition.DisplayName,basic.ToString(),sources.ToString().TrimStart('\n'));
+            return new CrownAttackDescription(definition.DisplayName,basic.ToString(),sources.ToString().TrimStart('\n'),
+                formatRoll==null?string.Empty:rolls.ToString());
         }
 
         private static readonly (ECrownUnitTag,ECrownAttribute)[] AttackBonusAttributes={
@@ -100,19 +155,22 @@ namespace HighLevelWar
             =>a.SourceId==b.SourceId && a.Source==b.Source && a.Layer==b.Layer && a.Duration==b.Duration &&
                 a.AttackAllTags==b.AttackAllTags && a.AttackAnyTags==b.AttackAnyTags && a.AttackExcludedTags==b.AttackExcludedTags;
         private static void AppendAttackModifierPair(StringBuilder text,CrownUnitStats stats,ECrownAttribute low,ECrownAttribute high,
-            string label,int baseLow,int baseHigh,ECrownAttackTag tags,bool damage,bool ignoreLow=false)
+            string label,int baseLow,int baseHigh,ECrownAttackTag tags,bool damage,bool ignoreLow,string prefix)
         {
             var lows=stats.Attribute(low).Modifiers;var highs=stats.Attribute(high).Modifiers;bool any=false;
             if(!ignoreLow)foreach(var m in lows)if(AttackModifierVisible(m,tags)){any=true;break;}
             if(!any)foreach(var m in highs)if(AttackModifierVisible(m,tags)){any=true;break;}
             if(!any)return;
-            AttackSourceLine(text);text.Append(LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_BASE",label,AttackInterval(baseLow,baseHigh)));
+            AttackSourceLine(text);
+            string baseValue=AttackInterval(baseLow,baseHigh);
+            if(prefix==null)text.Append(LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_BASE",label,baseValue));
+            else text.Append(prefix).Append(LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_INLINE_BASE",baseValue));
             if(!ignoreLow)foreach(var m in lows)
             {
                 if(!AttackModifierVisible(m,tags))continue;
                 CrownAttributeModifier? other=null;
                 if(low!=high)foreach(var n in highs)if(AttackModifierVisible(n,tags) && SameAttackModifierSource(m,n)){other=n;break;}
-                AppendAttackModifier(text,label,m,other,low!=high,damage);
+                AppendAttackModifier(text,label,m,other,low!=high,damage,prefix);
             }
             if(low==high)return;
             foreach(var m in highs)
@@ -120,13 +178,13 @@ namespace HighLevelWar
                 if(!AttackModifierVisible(m,tags))continue;
                 bool found=false;
                 if(!ignoreLow)foreach(var n in lows)if(AttackModifierVisible(n,tags) && SameAttackModifierSource(m,n)){found=true;break;}
-                if(!found)AppendAttackModifier(text,label,null,m,true,damage);
+                if(!found)AppendAttackModifier(text,label,null,m,true,damage,prefix);
             }
         }
-        private static void AppendAttackModifier(StringBuilder text,string label,CrownAttributeModifier? low,CrownAttributeModifier? high,bool pair,bool damage)
+        private static void AppendAttackModifier(StringBuilder text,string label,CrownAttributeModifier? low,CrownAttributeModifier? high,bool pair,bool damage,string prefix)
         {
             var source=low??high.Value;int a=low?.Flat??0,b=pair?high?.Flat??0:a;
-            AttackSourceLine(text);text.Append(string.IsNullOrEmpty(source.Source)?source.SourceId:source.Source).Append(": ");
+            AttackSourceLine(text);text.Append(prefix).Append(string.IsNullOrEmpty(source.Source)?source.SourceId:source.Source).Append(": ");
             if(a!=0 || b!=0)
                 text.Append(damage?LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_DAMAGE_ADD",label,a,b):
                     LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_VALUE",label,pair?a.ToString("+0;-0;0")+" ~ "+b.ToString("+0;-0;0"):a.ToString("+0;-0;0")));
@@ -155,13 +213,18 @@ namespace HighLevelWar
             }
             finally{names.Clear();names.CollectToPool();}
         }
-        private static void AppendRollLine(StringBuilder text,bool advantage,string target,string source,int layers)
+        private static void AppendRollLine(StringBuilder text,bool advantage,string target,string source,int layers,Func<bool,string,string,int,string> formatRoll)
         {
-            text.Append("\n<color=").Append(advantage?"#80C884":"#E8877E").Append('>');
-            text.Append(LocApi.GetLocText(advantage?"CROWN_ATTACK_ROLL_ADVANTAGE":"CROWN_ATTACK_ROLL_DISADVANTAGE",target));
+            string line=LocApi.GetLocText(advantage?"CROWN_ATTACK_ROLL_ADVANTAGE":"CROWN_ATTACK_ROLL_DISADVANTAGE",target);
+            if(formatRoll!=null)
+            {
+                AttackSourceLine(text);
+                text.Append(formatRoll(advantage,line,source,layers));
+                return;
+            }
             if(!string.IsNullOrEmpty(source) || layers>1)
-                text.Append(LocApi.GetLocText("CROWN_ATTACK_ROLL_REASON",(source??"")+(layers>1?LocApi.GetLocText("CROWN_ATTACK_ROLL_LAYERS",layers):"")));
-            text.Append("</color>");
+                line+=LocApi.GetLocText("CROWN_ATTACK_ROLL_REASON",(source??"")+(layers>1?LocApi.GetLocText("CROWN_ATTACK_ROLL_LAYERS",layers):""));
+            text.Append("\n<color=").Append(advantage?"#80C884":"#E8877E").Append('>').Append(line).Append("</color>");
         }
     }
 }

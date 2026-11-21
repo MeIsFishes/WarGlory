@@ -8,6 +8,7 @@ namespace HighLevelWar.Editor
 {
     internal sealed class CrownVerificationDataScope : IDisposable
     {
+        private readonly List<CrownSummonRecipeCsvData> oldRecipes=new(DataApi.GetEnumerator<CrownSummonRecipeCsvData>());
         private readonly List<CrownAnimationData> oldAssets=new(DataApi.GetEnumerator<CrownAnimationData>());
         private readonly List<FrameAnimationAsset> oldFrameAssets=new(DataApi.GetEnumerator<FrameAnimationAsset>());
         private readonly CrownRulesData oldRules=DataApi.GetData<CrownRulesData>();
@@ -46,7 +47,7 @@ namespace HighLevelWar.Editor
             architectureTables.Add(new SavedCsv<T>(key));
             string name=typeof(T).Name;DataApi.ReleaseAllData<T>();new T().ReadFromString(name,File.ReadAllText("Assets/Resources/Crown/Data/"+name+".csv"));
         }
-        public CrownVerificationDataScope()
+        public CrownVerificationDataScope(bool registeredAnimationsOnly=false)
         {
             try
             {
@@ -54,6 +55,7 @@ namespace HighLevelWar.Editor
                 DataApi.SetData(AssetDatabase.LoadAssetAtPath<CrownMapCatalogData>("Assets/Resources/Crown/Data/CrownMapCatalogData.asset"));
                 DataApi.SetData(AssetDatabase.LoadAssetAtPath<CrownPresentationData>("Assets/Resources/Crown/Data/CrownPresentationData.asset"));
                 LoadArchitecture<CrownSettlementLayoutCsvData>(x=>x.Id);
+                LoadArchitecture<CrownProjectileCsvData>(x=>x.Id);
                 LoadArchitecture<CrownMythicRitualCsvData>(x=>x.Id);
                 DataApi.ReleaseAllData<CrownAiRoleData>();DataApi.ReleaseAllData<CrownAiRoleCsvData>();DataApi.ReleaseAllData<CrownAiSquadData>();DataApi.ReleaseAllData<CrownAiFrontPolicyData>();
                 new CrownAiRoleCsvData().ReadFromString("CrownAiRoleCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownAiRoleCsvData.csv"));
@@ -62,8 +64,19 @@ namespace HighLevelWar.Editor
                 new CrownSettlementModelCsvData().ReadFromString("CrownSettlementModelCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownSettlementModelCsvData.csv"));
                 new CrownSettlementTransitionCsvData().ReadFromString("CrownSettlementTransitionCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownSettlementTransitionCsvData.csv"));
                 DataApi.ReleaseAllData<CrownAnimationData>();
-                foreach(var guid in AssetDatabase.FindAssets("t:CrownAnimationData",new[]{CrownAnimationResolutionAssets.AnimationFolder.TrimEnd('/')}))
-                    AssetDatabase.LoadAssetAtPath<CrownAnimationData>(AssetDatabase.GUIDToAssetPath(guid)).Load();
+                if(registeredAnimationsOnly)
+                {
+                    var registry=UnityEngine.Resources.Load<ScriptableObjectAssets>(BbxVar.ExportScriptableObjectPathInResource)
+                        ??throw new InvalidOperationException("Missing startup ScriptableObject registry");
+                    foreach(var group in new[]{"GameEngineDefault","Crown"})
+                        if(registry.Assets.TryGetValue(group,out var paths))
+                            foreach(var path in paths)
+                                if(UnityEngine.Resources.Load(ResourceApi.EditorOperation.RelativePathToResourcesPath(path)) is CrownAnimationData animation)
+                                    animation.Load();
+                }
+                else
+                    foreach(var guid in AssetDatabase.FindAssets("t:CrownAnimationData",new[]{CrownAnimationResolutionAssets.AnimationFolder.TrimEnd('/')}))
+                        AssetDatabase.LoadAssetAtPath<CrownAnimationData>(AssetDatabase.GUIDToAssetPath(guid)).Load();
                 new CrownHeadquartersCsvData().ReadFromString("CrownHeadquartersCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownHeadquartersCsvData.csv"));
                 new CrownFactionCsvData().ReadFromString("CrownFactionCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownFactionCsvData.csv"));
                 new CrownAttackCsvData().ReadFromString("CrownAttackCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownAttackCsvData.csv"));
@@ -73,6 +86,8 @@ namespace HighLevelWar.Editor
                 new CrownUnitModelCsvData().ReadFromString("CrownUnitModelCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownUnitModelCsvData.csv"));
                 DataApi.ReleaseAllData<CrownSummonCsvData>();
                 new CrownSummonCsvData().ReadFromString("CrownSummonCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownSummonCsvData.csv"));
+                DataApi.ReleaseAllData<CrownSummonRecipeCsvData>();
+                new CrownSummonRecipeCsvData().ReadFromString("CrownSummonRecipeCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownSummonRecipeCsvData.csv"));
                 DataApi.ReleaseAllData<CrownHeroCsvData>();
                 new CrownHeroCsvData().ReadFromString("CrownHeroCsvData",File.ReadAllText("Assets/Resources/Crown/Data/CrownHeroCsvData.csv"));
                 DataApi.ReleaseAllData<CrownHeroUpgradeCsvData>();
@@ -106,6 +121,7 @@ namespace HighLevelWar.Editor
             DataApi.ReleaseAllData<CrownUnitCsvData>();foreach(var row in oldUnits)DataApi.SetData(row.Id,row);
             DataApi.ReleaseAllData<CrownUnitModelCsvData>();foreach(var row in oldModels)DataApi.SetData(row.Id,row);
             DataApi.ReleaseAllData<CrownSummonCsvData>();foreach(var row in oldSummons)DataApi.SetData(row.Id,row);
+            DataApi.ReleaseAllData<CrownSummonRecipeCsvData>();foreach(var row in oldRecipes)DataApi.SetData(row.Id,row);
             DataApi.ReleaseAllData<CrownHeroCsvData>();foreach(var row in oldHeroes)DataApi.SetData(row.Id,row);
             DataApi.ReleaseAllData<CrownHeroUpgradeCsvData>();foreach(var row in oldHeroUpgrades)DataApi.SetData(row.Id,row);
             if(oldHeroProgression!=null)DataApi.SetData(oldHeroProgression);else DataApi.ReleaseData<CrownHeroProgressionData>(false);

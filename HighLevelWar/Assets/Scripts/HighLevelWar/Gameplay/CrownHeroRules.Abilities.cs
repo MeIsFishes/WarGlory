@@ -30,6 +30,12 @@ namespace HighLevelWar
         }
 
         internal static int ModifierAmount(CrownUnitState hero,string kind)
+            =>ModifierValue(hero,kind,false);
+
+        internal static int ModifierRange(CrownUnitState hero,string kind)
+            =>ModifierValue(hero,kind,true);
+
+        private static int ModifierValue(CrownUnitState hero,string kind,bool range)
         {
             if(string.IsNullOrEmpty(kind))return 0;
             int result=0;
@@ -42,7 +48,8 @@ namespace HighLevelWar
                 {
                     context.Unit=CrownBoardRules.UnitData(hero);context.Requested=kind;context.DisplayName=upgrade.DisplayName;
                     upgrade.Responses.Run(ECrownTaskResponse.UnitModifiers,context);
-                    if(context.Result.HasValue)result=checked(result+context.Result.Value.EffectAmount);
+                    if(context.Result.HasValue)
+                        result=checked(result+(range?context.Result.Value.EffectRange:context.Result.Value.EffectAmount));
                 }
                 finally{context.CollectToPool();}
             }

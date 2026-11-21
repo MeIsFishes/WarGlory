@@ -61,20 +61,6 @@ namespace HighLevelWar.Editor
             AssetDatabase.SaveAssets();ResourcesDictionaryBuilder.BuildResourcesDictionary();
             return "Installed two mountain and two hill variants; authored selections unchanged";
         }
-        public static void ConfigureShoreMaterial(Material material)
-        {
-            if(material==null || !material.HasProperty("_ShoreTex"))
-                throw new InvalidOperationException("Import Crown/TerrainSurface with _ShoreTex before binding shore stones");
-            const string path="Assets/Resources/Crown/Art/Terrain/Crown_Terrain_ShoreStones.png";
-            var texture=AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-            if(texture==null)throw new InvalidOperationException("Missing shore stones: "+path);
-            material.SetTexture("_ShoreTex",texture);EditorUtility.SetDirty(material);
-        }
-        public static void ConfigureShoreSampling(TextureImporter importer)
-        {
-            if(!importer.assetPath.EndsWith("/Crown_Terrain_ShoreStones.png",StringComparison.Ordinal))return;
-            ConfigureTerrainSampling(importer);
-        }
         public static void ConfigureRoadMaterial(Material material)
         {
             foreach(var suffix in new[]{"Dirt","Gravel","Cobble"})
@@ -170,7 +156,6 @@ namespace HighLevelWar.Editor
                     catalog.PaintTerrain(map,cell,terrain);painted++;
                 }
             ConfigureRoadMaterial(AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/Art/UI/Crown_TerrainSurface.mat"));
-            ConfigureShoreMaterial(AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/Art/UI/Crown_TerrainSurface.mat"));
             ConfigureRockMaterial(AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/Art/UI/Crown_TerrainSurface.mat"));
             catalog.Validate(false);EditorUtility.SetDirty(catalog);AssetDatabase.SaveAssets();
             return "Terrain library="+catalog.TerrainArt.Count+"; migrated decorations="+migrated+"; authored new choices="+painted;

@@ -6,6 +6,46 @@ namespace HighLevelWar
     {
         public static bool ActionSpent(CrownUnitState unit)=>unit.Acted || unit.Moved || unit.MovementSpent>0;
     }
+    [TaskComment("扣减选中敌军的现有技能点，可按实际扣减量返还施法者")]
+    public sealed class TaskOnceCrownSkillDrainSp : TaskOnceBase
+    {
+        protected override void RegisterFields(){}
+        protected override EOnceState OnExecute()
+        {
+            var c=(TaskContextCrownSkill)TaskContext;
+            if(c.Target==null || c.Target.Hp<=0 || !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,c.Target.Owner))
+                return EOnceState.Failed;
+            int amount=checked((int)c.GetBlackBoardLongValue("DrainSp"));
+            int percent=CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"DrainSpRefundModifier"));
+            if(amount<=0 || percent<0 || percent>100)throw new ArgumentException("Invalid SP drain parameters");
+            int drained=Math.Min(amount,c.Target.Sp);
+            c.Target.Sp-=drained;
+            CrownSkillRules.Restore(c.Unit,(int)((long)drained*percent/100));
+            CrownResourceRules.Changed(c.State);
+            CrownSkillUtility.RequestAnimation(c);
+            c.Resolved=true;return EOnceState.Succeeded;
+        }
+        protected override void OnTaskCollect(){}
+    }
+    [TaskComment("只读检查施法者存活且生命低于当前上限")]
+    public sealed class TaskOnceCrownRequireWounded : TaskOnceBase
+    {
+        protected override void RegisterFields() { }
+        protected override EOnceState OnExecute()
+        {
+            var unit=((TaskContextCrownSkill)TaskContext).Unit;
+            return unit.Hp>0 && unit.Hp<CrownBoardRules.UnitData(unit).Hp?EOnceState.Succeeded:EOnceState.Failed;
+        }
+        protected override void OnTaskCollect() { }
+    }
+    [TaskComment("只读检查施法者本回合是否消耗过移动或攻击行动")]
+    public sealed class TaskOnceCrownRequireSpentAction : TaskOnceBase
+    {
+        protected override void RegisterFields() { }
+        protected override EOnceState OnExecute()
+            =>CrownSkillRecovery.ActionSpent(((TaskContextCrownSkill)TaskContext).Unit)?EOnceState.Succeeded:EOnceState.Failed;
+        protected override void OnTaskCollect() { }
+    }
     [TaskComment("恢复自身生命或本回合行动；失败不标记生效，费用与冷却由技能入口统一处理")]
     public sealed class TaskOnceCrownSkillRestore : TaskOnceBase
     {
@@ -56,7 +96,54 @@ namespace HighLevelWar
         }
         protected override void OnTaskCollect(){Probability=Multiplier=0;}
     }
-    [TaskComment("合法命中或存活低血受损后给予临时盾；技能实例持有触发冷却")]
+    [TaskComment("攻击命中后，将本击税前伤害按倍率作用于主目标周围其他敌军，各自结算护甲且不递归")]
+    public sealed class TaskOnceCrownDamageSplash : TaskOnceBase
+    {
+        public int Radius;
+        public double Multiplier;
+        public enum EField { Radius,Multiplier }
+        protected override void RegisterFields()
+        {
+            RegisterField(EField.Radius,Radius,(f,c)=>Radius=ReadInt(f,c));
+            RegisterField(EField.Multiplier,Multiplier,(f,c)=>Multiplier=ReadDouble(f,c));
+        }
+        protected override EOnceState OnExecute()
+        {
+            if(Radius<0 || Multiplier<=0 || double.IsNaN(Multiplier) || double.IsInfinity(Multiplier))
+                throw new ArgumentException("Invalid damage splash parameters");
+            var c=(TaskContextCrownBuff)TaskContext;var damage=c.Damage;
+            if(c.Event!=CrownCombatEventKind.DamageCompleted || damage==null || damage.Actor!=c.Unit ||
+                damage.Target==null || damage.PreMitigationAmount<=0 || string.IsNullOrEmpty(damage.AttackId))return EOnceState.Succeeded;
+            var primary=CrownBoardRules.Footprint(damage.Target);
+            var actor=CrownBoardRules.Footprint(c.Unit);
+            var center=primary.CellAt(0);int nearest=actor.DistanceTo(center);
+            // Keep CellAt order as the deterministic tie-breaker for equally near cells.
+            for(int i=1;i<primary.Width*primary.Height;i++)
+            {
+                var cell=primary.CellAt(i);int distance=actor.DistanceTo(cell);
+                if(distance<nearest){center=cell;nearest=distance;}
+            }
+            decimal amount=damage.PreMitigationAmount*(decimal)Multiplier;
+            // Iterate units rather than occupied cells so large secondary targets are hit only once.
+            foreach(var target in c.State.Units)
+            {
+                if(target==damage.Target || target==c.Unit || target.Hp<=0 || !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))continue;
+                var footprint=CrownBoardRules.Footprint(target);
+                if(footprint.DistanceTo(center)>Radius)continue;
+                var payload=CrownAttackData.Acquire(c.State,c.Unit,target,damage.AttackId);
+                try
+                {
+                    CrownCombatRules.ApplyEffectDamage(c.State,c.Unit.Id,c.Unit.Owner,target,amount,c.SkillId,
+                        payload.Profile.Tags,payload.Armor,prepareDamage:false);
+                    damage.AttackRound?.ReceivedAttackTargets.Add(target.Id);
+                }
+                finally{payload.Release();}
+            }
+            return EOnceState.Succeeded;
+        }
+        protected override void OnTaskCollect(){Radius=0;Multiplier=0;}
+    }
+    [TaskComment("在配置的伤害或技能完成事件给予临时盾；技能实例持有触发冷却")]
     public sealed class TaskOnceCrownDamageShield : TaskOnceBase
     {
         public enum EField { }
@@ -64,6 +151,18 @@ namespace HighLevelWar
         protected override EOnceState OnExecute()
         {
             var c=(TaskContextCrownBuff)TaskContext;var damage=c.Damage;var unit=c.Unit;
+            if(c.Event==CrownCombatEventKind.SkillCompleted)
+            {
+                string allowed=CrownTaskInputs.Text(c,"CompletedSkillIds");
+                if(unit.Hp>0 && !string.IsNullOrEmpty(c.TriggerSkillId) &&
+                    Array.IndexOf(allowed.Split('|'),c.TriggerSkillId)>=0)
+                {
+                    int spellAmount=checked((int)c.GetBlackBoardLongValue("Amount")+
+                        Math.Max(1,unit.HeroLevel)*(int)c.GetBlackBoardLongValue("AmountPerHeroLevel"));
+                    CrownTemporaryShieldRules.Add(c.State,unit,spellAmount,c.SkillId);
+                }
+                return EOnceState.Succeeded;
+            }
             if(c.Event!=CrownCombatEventKind.DamageCompleted || damage==null || unit.Hp<=0)return EOnceState.Succeeded;
             double threshold=c.GetBlackBoardDoubleValue("Threshold");
             if(threshold<0 || threshold>1 || double.IsNaN(threshold))throw new ArgumentException("Invalid shield threshold");

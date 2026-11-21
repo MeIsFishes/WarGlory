@@ -1,6 +1,8 @@
-﻿Key,Text
+Key,Text
 // Localization key,Localized text or format template
 // Associated: None
+CROWN_SKILL_CONSTRUCT_NAME,Construct
+CROWN_SKILL_CONSTRUCT_DESC,Cannot become fatigued.
 CROWN_HERO_ROBINHOOD_NAME,Robin Hood
 CROWN_HERO_ROBINHOOD_TITLE,Greenwood Archer
 CROWN_HERO_ROBINHOOD_DESCRIPTION,A country-born Empire ranger. Shoots enemies at range with an English longbow and draws his sword to thrust or slash in close combat.
@@ -353,13 +355,8 @@ CROWN_TEXT_0604,Threat: ↗ After moving
 CROWN_TEXT_0605,"Visible enemies only. Range does not imply vision, an available action, or completed reload."
 CROWN_TEXT_0607, awaiting deployment
 CROWN_TEXT_0608,t
-CROWN_TEXT_0611,Acted
 CROWN_TEXT_0617,Battle\nresults
 CROWN_TEXT_0618,End\nturn
-CROWN_TEXT_0624,\nHealth 
-CROWN_TEXT_0625, · Shield 
-CROWN_TEXT_0626,\nMovement 
-CROWN_TEXT_0627,Ready
 CROWN_TEXT_0978,{0}  {1}\n\n{2}\nFootprint {3} tiles  Owner {4}\nIncome: food +{5} / gold +{6}\n\nTerrain benefit: allied single-tile ground units gain +{7} armor. Area benefit: allied units overlapping the village regenerate {8} HP each turn once per unit; automatic repairs only affect the owner's units.\nCapture from any footprint tile after clearing all enemy and neutral defenders.
 CROWN_TEXT_0630,\nProsperity 
 CROWN_TEXT_0631,/3 · Income bonus 
@@ -422,9 +419,6 @@ CROWN_TEXT_0739,Windowed
 CROWN_TEXT_0740, seconds until automatic revert.
 CROWN_TEXT_0741,New display settings kept.
 CROWN_TEXT_0742,Original display settings restored.
-CROWN_TEXT_0743,Normal
-CROWN_TEXT_0744,2× speed
-CROWN_TEXT_0745,Reduced
 CROWN_TEXT_0746,On
 CROWN_TEXT_0747,Off
 CROWN_TEXT_0748,Settings are saved separately and are not overwritten by loading a campaign. Shift + Cycle Unit selects in reverse.
@@ -548,7 +542,6 @@ CROWN_TEXT_0926,Map zoom
 CROWN_TEXT_0927,Flash intensity
 CROWN_TEXT_0928,Resolution
 CROWN_TEXT_0929,Display mode
-CROWN_TEXT_0930,Battle animation
 CROWN_TEXT_0931,Hit shake
 CROWN_TEXT_0932,Preview for 15 seconds. Keep to confirm; cancel or timeout restores the previous display.
 CROWN_TEXT_0933,Save & Back
@@ -657,6 +650,8 @@ CROWN_TECH_EMPIRE_QUENCHING_NAME,Quenching I
 CROWN_TECH_EMPIRE_QUENCHING_DESC,Melee physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
 CROWN_TECH_EMPIRE_STATE_CHURCH_NAME,State Church
 CROWN_TECH_EMPIRE_STATE_CHURCH_DESC,Priest healing <b>+{Changes.HealMin.Flat}~{Changes.HealMax.Flat}</b>.
+CROWN_TECH_EMPIRE_COMMUNION_NAME,Holy Communion
+CROWN_TECH_EMPIRE_COMMUNION_DESC,Priests gain <b>+{Changes.Hp.Flat}</b> maximum health.
 CROWN_TECH_EMPIRE_BARBS_NAME,Barbs
 CROWN_TECH_EMPIRE_BARBS_DESC,Polearm units gain <b>+{Skill.technology-empire-barbs.Changes.AntiLarge.Flat}</b> damage against large creatures and <b>+{Skill.technology-empire-barbs.Changes.AntiFlying.Flat}</b> against flying units on melee physical attacks.
 CROWN_TECH_EMPIRE_CONSCRIPTION_NAME,Conscription
@@ -686,7 +681,7 @@ CROWN_TECH_REPUBLIC_FREE_CITY_DESC,Own villages at prosperity ≥<b>{MinimumPros
 CROWN_TECH_REPUBLIC_CITIZEN_STADIUM_NAME,Civic Stadium
 CROWN_TECH_REPUBLIC_CITIZEN_STADIUM_DESC,Militia maximum health <b>+{Changes.Hp.Flat}</b>.
 CROWN_TECH_REPUBLIC_ENLISTMENT_NAME,Enlistment
-CROWN_TECH_REPUBLIC_ENLISTMENT_DESC,"Non-militia, non-beast units: maximum HP <b>×{Changes.Hp.Multiplier:0.00}</b>; all attack damage <b>×{Changes.DamageMin.Multiplier:0.00} ~ ×{Changes.DamageMax.Multiplier:0.00}</b>; supply cost is <b>{Changes.Supply.Multiplier:0%}</b> of the original, rounded down."
+CROWN_TECH_REPUBLIC_ENLISTMENT_DESC,"Your units other than militia, constructs, heroes, and summons: maximum HP <b>×{Changes.Hp.Multiplier:0.00}</b>; all attack damage <b>×{Changes.DamageMin.Multiplier:0.00} ~ ×{Changes.DamageMax.Multiplier:0.00}</b>; supply cost is <b>{Changes.Supply.Multiplier:0%}</b> of the original, rounded down."
 CROWN_TECH_REPUBLIC_SMITH_GUILD_NAME,Smiths' Guild
 CROWN_TECH_REPUBLIC_SMITH_GUILD_DESC,Armored unit armor <b>+{Changes.Armor.Flat}</b>.
 CROWN_TECH_REPUBLIC_JUSTIFICATION_NAME,Justification by Faith
@@ -706,7 +701,7 @@ CROWN_TECH_REPUBLIC_ARMOR_SHRED_DESC,Warhammers have advantage against armored u
 CROWN_TECH_REPUBLIC_BLOODLINE_NAME,Bloodline
 CROWN_TECH_REPUBLIC_BLOODLINE_DESC,Land cavalry and flying cavalry maximum health <b>+{Changes.Hp.Flat}</b>.
 CROWN_TECH_REPUBLIC_PROFESSIONAL_ARMY_NAME,Professional Army
-CROWN_TECH_REPUBLIC_PROFESSIONAL_ARMY_DESC,"Non-militia, non-beast units: recruitment food/gold <b>×{Changes.Food.Multiplier:0.00}</b>/<b>×{Changes.Gold.Multiplier:0.00}</b>; max health <b>×{Changes.Hp.Multiplier:0.00}</b>; attack power <b>×{Changes.DamageMin.Multiplier:0.00} ~ ×{Changes.DamageMax.Multiplier:0.00}</b>."
+CROWN_TECH_REPUBLIC_PROFESSIONAL_ARMY_DESC,"Your units other than militia, constructs, heroes, and summons: recruitment food/gold <b>×{Changes.Food.Multiplier:0.00}</b>/<b>×{Changes.Gold.Multiplier:0.00}</b>; max health <b>×{Changes.Hp.Multiplier:0.00}</b>; attack power <b>×{Changes.DamageMin.Multiplier:0.00} ~ ×{Changes.DamageMax.Multiplier:0.00}</b>."
 CROWN_TECH_REPUBLIC_WARTIME_LAW_NAME,Wartime Ordinance
 CROWN_TECH_REPUBLIC_WARTIME_LAW_DESC,Militia recruitment: food <b>×{Changes.Food.Multiplier:0.00}</b>; gold <b>×{Changes.Gold.Multiplier:0.00}</b>.
 CROWN_TECH_REPUBLIC_INDUSTRIAL_GUILD_NAME,Industrial Guild
@@ -914,7 +909,6 @@ CROWN_EDITOR_Origin,"Origin at bottom left (0, 0)"
 CROWN_EDITOR_None,None
 CROWN_EDITOR_Unreadable,Unreadable
 CROWN_EDITOR_SaveFailed,Save failed: {0} Your edits are retained. Cancel to continue editing.
-CROWN_SETTLEMENT_NAME_village-square-2,Bell courtyard · 2×2
 CROWN_SETTLEMENT_NAME_village-l-3,Workshop · L
 CROWN_SETTLEMENT_NAME_village-corner-nw,Manor · NW
 CROWN_SETTLEMENT_NAME_village-corner-se,Farm · SE
@@ -924,14 +918,13 @@ CROWN_SETTLEMENT_NAME_village-rectangle-north-6,House and barn · North
 CROWN_SETTLEMENT_NAME_village-rectangle-south-6,House and barn · South
 CROWN_SETTLEMENT_NAME_village-cross-farm-5,Windmill farm · Cross
 CROWN_SETTLEMENT_NAME_village-cross-market-5,Trade market · Cross
-CROWN_SETTLEMENT_NAME_village-square-farm-2,Barn garden · 2×2
 CROWN_SETTLEMENT_NAME_hq-empire-1,Empire headquarters · 1
 CROWN_SETTLEMENT_NAME_hq-empire-2,Empire headquarters · 2
 CROWN_SETTLEMENT_NAME_hq-empire-3,Empire headquarters · 3
 CROWN_SETTLEMENT_NAME_hq-republic-1,Republic headquarters · 1
 CROWN_SETTLEMENT_NAME_hq-republic-2,Republic headquarters · 2
 CROWN_SETTLEMENT_NAME_hq-republic-3,Republic headquarters · 3
-CROWN_SETTLEMENT_NAME_village-spawn-4,Starting village · 2×2
+CROWN_SETTLEMENT_NAME_village-spawn-4,Unoccupied fort · 2×2
 CROWN_SETTLEMENT_VISUAL_granary,Granary
 CROWN_SETTLEMENT_VISUAL_market,Market
 CROWN_SETTLEMENT_VISUAL_stable,Stable
@@ -1347,7 +1340,7 @@ CROWN_ANSE_DESC_anse-stables,"Increases turn regeneration for owned beasts, land
 CROWN_ANSE_DESC_anse-forge,"Increases armor for owned infantry, archers, crossbowmen and firearm units."
 CROWN_ANSE_DESC_anse-cavalry-school,"Increases attack damage for owned beasts, land cavalry and flying cavalry."
 CROWN_SKILL_CATAPULT_NAME,Stone volley
-CROWN_SKILL_CATAPULT_DESC,Range {Cast.MinRange} to {Cast.Range} tiles; strike {Target.Count} random cells in the target area. Uses the attack action and requires reloading.
+CROWN_SKILL_CATAPULT_DESC,Range {Cast.MinRange} to {Cast.Range} tiles; strike {Target.Count} random cells in the target area. Hits friend or foe. Uses the attack action and requires reloading.
 CROWN_SKILL_RELOAD_NAME,Reload
 CROWN_SKILL_RELOAD_DESC,Spend {SpCost} SP to clear the reload debuff. Does not use the attack action.
 CROWN_SKILL_INVALID,Invalid skill request
@@ -1355,6 +1348,9 @@ CROWN_SKILL_UNOWNED,This unit has not learned that skill
 CROWN_SKILL_ACTION_USED,Attack action already used this turn
 CROWN_SKILL_SP_LOW,Not enough SP
 CROWN_SKILL_COOLING,Skill is on cooldown
+CROWN_SKILL_COMMAND_PENDING,This unit already has a command in progress or queued
+CROWN_MESSAGE_DAMAGE,{0} took {1} damage
+CROWN_MESSAGE_HEALING,{0} recovered {1} HP
 CROWN_SKILL_NO_EFFECT,No valid skill effect
 CROWN_SKILL_INVALID_TARGET,Target is invalid or not visible
 CROWN_SKILL_OUT_OF_RANGE,Target is outside skill range
@@ -1420,6 +1416,7 @@ CROWN_ATTACK_TARGET_EXCLUDE_SUFFIX,{0} without {1}
 CROWN_ATTACK_ROLL_ADVANTAGE,+Advantage against {0}
 CROWN_ATTACK_ROLL_DISADVANTAGE,-Disadvantage against {0}
 CROWN_ATTACK_ROLL_REASON, ({0})
+CROWN_ATTACK_ROLL_TOOLTIP_SOURCE,Source: {0}
 CROWN_ATTACK_ROLL_LAYERS, ×{0}
 CROWN_ATTACK_TARGET_ARCHER,Archer
 CROWN_COMBAT_HP,Health  {0}
@@ -1437,8 +1434,8 @@ CROWN_COMBAT_NORMAL,No advantage
 CROWN_COMBAT_RANGED_SHIELD,Ranged attack against shield bearer
 CROWN_HERO_IDENTITY,{0} · {1}
 CROWN_HERO_ELLIOTT_NAME,Elliott
-CROWN_HERO_ELLIOTT_TITLE,War Hero
-CROWN_HERO_ELLIOTT_DISPLAYNAME,Elliott · War Hero
+CROWN_HERO_ELLIOTT_TITLE,Militia Captain
+CROWN_HERO_ELLIOTT_DISPLAYNAME,Elliott · Militia Captain
 CROWN_HERO_ELLIOTT_DESCRIPTION,A town militia captain who earned his command by holding the line and fighting beside his soldiers.
 CROWN_HERO_ELLIOTT_ATTACK,Sword
 CROWN_HERO_HEADQUARTERS_ONLY,Heroes can only be recruited at your headquarters
@@ -1473,7 +1470,6 @@ CROWN_HERO_UPGRADE_UNYIELDING_DESCRIPTION,Incoming cavalry melee attacks: disadv
 CROWN_HERO_VISION,Vision
 CROWN_HERO_CURRENT_ABILITIES,Current abilities
 CROWN_HERO_READ_ONLY,Read only
-CROWN_HERO_LEVEL_SOURCE,Hero level {0}
 CROWN_HERO_UPGRADE_INVALID,This upgrade is unavailable for this hero.
 CROWN_HERO_UPGRADE_LEARNED,Learned
 CROWN_HERO_UPGRADE_NEEDS,Requires: {0}
@@ -1489,6 +1485,12 @@ CROWN_HERO_BUFF_ACTIVE,{0}: base damage +{1}% (this own turn; expires at its end
 CROWN_SUPPLY_INSUFFICIENT,Insufficient supply to recruit units
 CROWN_SUPPLY,Supply
 CROWN_HERO_RECRUITED,Recruited Heroes
+CROWN_HERO_MENU_TITLE,Heroes
+CROWN_HERO_SLOT_COST,Spend {0}
+CROWN_HERO_SLOT_RECRUIT,to recruit a hero
+CROWN_HERO_SLOT_REQUIRES,Upgrade to {0}
+CROWN_HERO_SLOTS_FULL,All hero slots are occupied
+CROWN_HERO_RECRUIT_PENDING,Awaiting deployment
 CROWN_HERO_NONE_RECRUITED,No recruited heroes yet
 CROWN_HERO_ROSTER_LEVEL,Level {0}
 CROWN_HERO_RECRUIT_CONFIRM,Confirm recruit · Gold {0} · Supply {1}
@@ -1525,7 +1527,7 @@ CROWN_WILL_UPGRADE_ARMORER_DESC,Armor +{Changes.Armor.Flat}.
 CROWN_WILL_UPGRADE_LOOKOUT,Lookout Gallery
 CROWN_WILL_UPGRADE_LOOKOUT_DESC,Tower vision +{SummonChanges.Vision.Flat}; range +{SummonChanges.MaxRange.Flat}.
 CROWN_WILL_UPGRADE_PORTS,Firing Ports
-CROWN_WILL_UPGRADE_PORTS_DESC,Tower strikes +{SummonChanges.Strikes.Flat}; stone count +{SummonChanges.ScatterCount.Flat}.
+CROWN_WILL_UPGRADE_PORTS_DESC,Tower strikes +{SummonChanges.Strikes.Flat}.
 CROWN_WILL_UPGRADE_REINFORCE,Reinforced Construction
 CROWN_WILL_UPGRADE_REINFORCE_DESC,Tower maximum health +{SummonChanges.Hp.Flat}; armor +{SummonChanges.Armor.Flat}; duration +{Amount} turn(s).
 CROWN_WILL_UPGRADE_MASTERY,Engineering Mastery
@@ -1538,9 +1540,12 @@ CROWN_SKILL_TARGET_PREVIEW,This preview applies if this target is selected. Actu
 CROWN_ATTACK_FACTOR_SOURCE,{0}
 CROWN_ATTACK_IGNORE_ARMOR,Ignores armor
 CROWN_HERO_XP_MAX,MAX
+CROWN_HERO_XP_PROGRESS,Experience {0} / {1}
 CROWN_ATTACK_TOOLTIP_TAGS,Tags: {0}
 CROWN_ATTACK_TOOLTIP_VALUE,{0} {1}
 CROWN_ATTACK_TOOLTIP_BASE,{0} · Base {1}
+CROWN_ATTACK_TOOLTIP_INLINE_BASE,Base: {0}
+CROWN_ATTACK_TOOLTIP_TARGET_BONUS,Against {0} {1}
 CROWN_ATTACK_TOOLTIP_DAMAGE_ADD,{0} increases by {1} ~ {2}
 CROWN_ATTACK_TOOLTIP_DAMAGE_SOURCE,Damage source: {0} × {1}%
 CROWN_ATTACK_ATTRIBUTE_SCATTER,Scatter impacts {0}
@@ -1574,9 +1579,9 @@ CROWN_KARL_ATTACK,Greatsword
 CROWN_KARL_ARMORED,Armored Harness
 CROWN_KARL_ARMORED_DESC,Gain {LevelChanges.Armor.Flat} armor per hero level.
 CROWN_KARL_WINDMILL,Windmill Dance
-CROWN_KARL_WINDMILL_DESC,Spend {SpCost} SP and one attack action to strike surrounding enemies for {DamageScale:0%} attack damage.
+CROWN_KARL_WINDMILL_DESC,Spend {SpCost} SP and one attack action to strike surrounding enemies for {Attack.DamageMin}–{Attack.DamageMax} physical damage.
 CROWN_KARL_FLOWER,Flower of the Empire
-CROWN_KARL_FLOWER_DESC,Increase Windmill Dance damage scaling by {Amount} percentage points.
+CROWN_KARL_FLOWER_DESC,Increase Windmill Dance damage by {Changes.DamageMin.Flat}–{Changes.DamageMax.Flat}.
 CROWN_KARL_KEEP_AWAY,Keep Your Distance
 CROWN_KARL_KEEP_AWAY_DESC,Gain {Amount} temporary shield per enemy hit by Windmill Dance until your next turn.
 CROWN_KARL_DEVASTATE,Devastation
@@ -1602,16 +1607,14 @@ CROWN_HEADQUARTERS_GOBLIN_1_DISPLAYNAME,Settlement
 CROWN_HEADQUARTERS_GOBLIN_2_DISPLAYNAME,Village
 CROWN_HEADQUARTERS_GOBLIN_3_DISPLAYNAME,Chieftain's Fort
 CROWN_UNIT_GOB_BOY_DISPLAYNAME,Goblin Boy
-CROWN_UNIT_GOB_SPR_DISPLAYNAME,Goblin Spearman
 CROWN_UNIT_GOB_JAV_DISPLAYNAME,Goblin Javelin Thrower
 CROWN_UNIT_GOB_BAT_DISPLAYNAME,Bat
 CROWN_UNIT_GOB_BOY_DESCRIPTION,"A barefoot goblin armed with a club and a shabby square shield of broken wooden slats, suited to fighting infantry."
-CROWN_UNIT_GOB_SPR_DESCRIPTION,"A goblin gripping a crude spear with both hands, effective against cavalry or flying units."
-CROWN_UNIT_GOB_JAV_DESCRIPTION,"A javelin thrower protected by a round shield of broken wooden slats, effective against ranged and flying troops."
+CROWN_UNIT_GOB_JAV_DESCRIPTION,"A javelin thrower sheltered by a broken-plank shield who thrusts or sweeps his spear in close combat against cavalry and flying foes."
 CROWN_UNIT_GOB_BAT_DESCRIPTION,A riderless flying beast that uses agile wingbeats to pursue wounded targets.
 CROWN_ATTACK_GOB_BOY_PRIMARY_DISPLAYNAME,Club Strike
-CROWN_ATTACK_GOB_SPR_PRIMARY_DISPLAYNAME,Spear Thrust
 CROWN_ATTACK_GOB_JAV_PRIMARY_DISPLAYNAME,Throw Javelin
+CROWN_ATTACK_GOB_JAV_MELEE_DISPLAYNAME,Spear Strike
 CROWN_ATTACK_GOB_BAT_PRIMARY_DISPLAYNAME,Fanged Lunge
 CROWN_TAG_RANGED,Ranged Troops
 CROWN_UNIT_GOB_ABR_DISPLAYNAME,Armored Boar Rider
@@ -1647,8 +1650,6 @@ CROWN_GOBLIN_HEALING_WAVE_NAME,Healing Wave
 CROWN_GOBLIN_CHAIN_LIGHTNING_NAME,Chain Lightning
 CROWN_GOBLIN_HEALING_WAVE_DESC,"Restore {Attack.DamageMin}–{Attack.DamageMax} HP to a wounded unit you control within {Cast.Range} cells, then jump within {Target.BounceRange} cells, preferring the lowest HP percentage, up to {Target.MaxTargets} units. Costs {SpCost} SP and the main action."
 CROWN_GOBLIN_CHAIN_LIGHTNING_DESC,"Deal {Attack.DamageMin}–{Attack.DamageMax} base magic damage to an enemy within {Cast.Range} cells, then jump to the nearest enemy within {Target.BounceRange} cells, up to {Target.MaxTargets} units. Costs {SpCost} SP and the main action."
-CROWN_CHAIN_CONFIRM,Cast {0} for {1} SP and the main action.
-CROWN_CHAIN_CHANGED,Target conditions changed. Review the updated chain and confirm again.
 CROWN_CHAIN_TARGET,{0}. {1} · ({2}) · {3}
 CROWN_CHAIN_HEAL_AMOUNT,{0}–{1} healing
 CROWN_CHAIN_DAMAGE_AMOUNT,{0}–{1} damage
@@ -1661,7 +1662,6 @@ CROWN_AREA_FULL,Maximum energy injections reached.
 CROWN_AREA_SUMMARY,{0} turns remaining · Injections {1}/{2}\nEnemy damage {3} · Own-unit healing {4}
 CROWN_AREA_CREATE,Create Chaos Orb
 CROWN_AREA_INJECT,Inject Chaos Energy
-CROWN_AREA_CHANGED,The situation changed. Please confirm again.
 CROWN_AREA_BURST,Chaos Orb burst
 CROWN_AREA_DAMAGE,Chaos damage
 CROWN_AREA_HEAL,Chaos healing
@@ -1748,7 +1748,8 @@ CROWN_BONUS_UI_Applies,"For this unit type: {0}"
 CROWN_BONUS_UI_Ready,"Confirm to apply to this unit type."
 CROWN_BONUS_UI_Persistent,"Applies to existing units and future recruits of this type."
 CROWN_BONUS_UI_HealthNote,"Raises maximum health without healing current health."
-CROWN_BONUS_UI_Overview,"Unit overview · {0}"
+CROWN_BONUS_UI_Overview,Unit overview
+CROWN_BONUS_UI_Recruit,Recruit
 CROWN_BONUS_UI_SingleSource,"One building supports one unit type."
 CROWN_BONUS_UI_FromBuilding,"Effect from {0}"
 CROWN_BONUS_UI_ShortRecruitment,"Recruitment cost {0}%"
@@ -1757,6 +1758,7 @@ CROWN_BONUS_UI_ShortHealth,"Maximum HP {0}"
 CROWN_BONUS_UI_ShortArmor,"Armor {0}"
 CROWN_RECRUIT_ENABLED,Unit production enabled
 CROWN_RECRUIT_DISABLED,Unit production disabled
+CROWN_RECRUIT_NO_PLACEMENT,No eligible settlement can deploy this unit
 CROWN_EDITOR_Variant,Next variant
 CROWN_EDITOR_VariantValue,Variant: {0}
 CROWN_EDITOR_VariantDefault,Default
@@ -1861,9 +1863,418 @@ CROWN_RITUAL_PROGRESS,"Ritual progress {0}/{1}"
 CROWN_RITUAL_CANCEL_CONFIRM,"Cancel this ritual? Refund 50% of food paid and release reserved population and the mythic slot."
 CROWN_RITUAL_CONFIRM,"Summon {0}: pay {1} food and reserve {2} population. Complete after {3} subsequent own-turn starts. Begin the ritual?"
 CROWN_RITUAL_RULES,"All three mythic types share one living-unit or ritual slot. Rituals occupy the capital development order while normal recruitment stays independent. Blockades pause progress. Deployment waits for nearby space. Cancellation refunds half the food paid; losing the capital ends the ritual without a refund."
-"CROWN_TOSS_CONFIRM","Confirm {0}? Spend {1} SP and the attack action.\nTarget: {2}\nAxially reflected landing: {3}\nThe target takes 12–20 physical damage, including allies."
 "CROWN_HORN_TOSS_DESC","Spend 20 SP and the attack action. Choose one unit in the two adjacent cells on a side and reflect its entire footprint across the caster axis to the opposite side. The target takes 12–20 physical damage on landing, including allies. Flying and large units are allowed; an invalid landing prevents casting."
 "CROWN_HORN_TOSS_NAME","Horn Toss"
 "CROWN_TOSS_NO_LANDING","The target has no complete legal visible landing."
 "CROWN_TOSS_NO_TARGET","There is no throwable unit in this grab cell."
 CROWN_NORTHERN_WINTER,Winter chill
+
+CROWN_UNIT_REP_ASN_NAME,Assassin
+CROWN_UNIT_REP_ASN_DESC,A mercenary from the Republic Assassins Guild who circles behind enemies to strike swiftly with twin daggers.
+CROWN_ATTACK_REP_ASN_DAGGERS,Twin Daggers
+CROWN_SKILL_BACKSTAB_NAME,Backstab
+CROWN_SKILL_BACKSTAB_DESC,Attacks from behind have advantage.
+CROWN_SKILL_DOUBLE_STRIKE_NAME,Double Strike
+CROWN_SKILL_DOUBLE_STRIKE_DESC,Ordinary attacks strike twice.
+CROWN_UNIT_GOB_MORTAR_DISPLAYNAME,Goblin Mortar
+CROWN_UNIT_GOB_MORTAR_DESCRIPTION,A goblin pushes a battered wooden mortar cart into battle. Its erratic shells can strike friend and foe alike.
+CROWN_SKILL_GOBLIN_MORTAR_NAME,Mortar Bombardment
+CROWN_SKILL_GOBLIN_MORTAR_DESC,Range {Cast.MinRange}–{Cast.Range} tiles; bombard {Target.Count} random cell among the target and its four orthogonal neighbors for {Attack.DamageMin}–{Attack.DamageMax} damage to friend or foe. Uses the attack action. No cooldown.
+"CROWN_SKILL_FINE_PROTECTION_DESC","All physical attacks against this unit have disadvantage."
+"CROWN_SKILL_TENACITY_NAME","Tenacity"
+"CROWN_SKILL_FINE_PROTECTION_NAME","Excellent Protection"
+"CROWN_UNIT_NOR_BOY_DESC","Northern noble cavalry in fine iron armor, wielding a long axe and a bow while recovering through tenacity."
+"CROWN_UNIT_NOR_BOY_NAME","Boyar Iron Cavalry"
+"CROWN_SKILL_TENACITY_DESC","Restores {Changes.Regeneration.Flat} health at the start of its own turn."
+"CROWN_NOR_ATTACK_LONG_AXE","Long Axe"
+"CROWN_TECH_EMPIRE_CHARGE_NAME","Charge!"
+"CROWN_TECH_EMPIRE_CHARGE_DESC","Knights gain Charge to rush into units in a straight line."
+"CROWN_TECH_EMPIRE_CHARGE_TARGETS","Knights"
+"CROWN_SKILL_EMPIRE_CHARGE_DESC","Choose a cardinal direction and charge up to {Range} cells on grass or roads. Stop at the first unit on either side and deal panel attack damage, increased by {DamagePerCell:0%} per cell. Forests and polearm units reflect {Reflection:0%} of charge damage. Push enemies back {PushDistance} cell. Uses the attack action."
+"CROWN_CHARGE_NO_ROUTE","Choose a cardinal charge direction on grass or roads."
+
+CROWN_SKILL_MAMMOTH_SPLASH_NAME,Splash
+CROWN_SKILL_MAMMOTH_SPLASH_DESC,On an attack hit center a cross on the primary target's occupied tile nearest to the attacker. Deal {Multiplier:0%} of the hit's pre-mitigation damage to other enemies within {Radius} orthogonal tiles. Each enemy applies its own armor.
+CROWN_STATUS_FATIGUE,Fatigue
+CROWN_STATUS_FATIGUE_DURATION,Until the start of the owner's next turn
+CROWN_STATUS_FATIGUE_DESC,After receiving three attack rounds subsequent attacks gain one advantage layer. Multiple strikes in one round count once. Clears at the start of the owner's turn.
+CROWN_ROBINHOOD_DODGE_NAME,Dodge
+CROWN_ATTRIBUTE_DODGE_ATTACK_ROUNDS,Dodge
+CROWN_ROBINHOOD_GIANT_SLAYER_DESC,Attacks deal extra damage equal to {Changes.TargetHealthDamagePercent.Flat}% of the target current HP.
+CROWN_ROBINHOOD_VOLLEY_SKILL_DESC,"Spend {SpCost} SP, range {Cast.Range}. Fire an arrow into each of the five cells in a cross, dealing {Attack.DamageMultiplier:0%} normal attack damage to allies and enemies alike."
+CROWN_ROBINHOOD_ENDURANCE_DESC,"Maximum HP +{Changes.Hp.Flat}, movement +{Changes.Move.Flat}."
+CROWN_ROBINHOOD_BULLSEYE_DESC,Damage +{Changes.AdvantageDamage.Flat} when your attack has advantage.
+CROWN_ROBINHOOD_COUNTER_ARCHERY_DESC,Your attacks have advantage against ranged units.
+CROWN_ROBINHOOD_SWORDSMANSHIP_NAME,Master Swordsman
+CROWN_ATTRIBUTE_TARGET_HEALTH_DAMAGE_PERCENT,Giant Slayer
+CROWN_ROBINHOOD_SNIPE_DESC,"Gain Snipe. Spend {Skill.robinhood-snipe.SpCost} SP, range {Skill.robinhood-snipe.Cast.Range}. Deal {Skill.robinhood-snipe.Attack.DamageMultiplier:0%} normal attack damage to one enemy, increased by {Skill.robinhood-snipe.Attack.Build.MissingHealthDamagePercent}% per {Skill.robinhood-snipe.Attack.Build.MissingHealthStepPercent}% HP the target has lost."
+CROWN_ROBINHOOD_SNIPE_SKILL_DESC,"Spend {SpCost} SP, range {Cast.Range}. Deal {Attack.DamageMultiplier:0%} normal attack damage to one enemy, increased by {Attack.Build.MissingHealthDamagePercent}% per {Attack.Build.MissingHealthStepPercent}% HP the target has lost."
+CROWN_ROBINHOOD_VOLLEY_DESC,"Gain Arrow Volley. Spend {Skill.robinhood-volley.SpCost} SP, range {Skill.robinhood-volley.Cast.Range}. Fire an arrow into each of the five cells in a cross, dealing {Skill.robinhood-volley.Attack.DamageMultiplier:0%} normal attack damage to allies and enemies alike."
+CROWN_ROBINHOOD_AIM_NAME,Aiming Stance
+CROWN_COMBAT_DYNAMIC_BONUS,{0}: damage +{1}
+CROWN_ATTRIBUTE_FIRST_MELEE_COUNTER_DAMAGE,First melee counterattack
+CROWN_ROBINHOOD_DODGE_DESC,The first {Changes.DodgeAttackRounds.Flat} attacks received each turn have disadvantage.
+CROWN_ROBINHOOD_SNIPE_NAME,Snipe
+CROWN_ROBINHOOD_BULLSEYE_NAME,Bullseye
+CROWN_ROBINHOOD_SWORDSMANSHIP_DESC,The first melee counterattack each turn deals +{Changes.FirstMeleeCounterDamage.Flat} damage.
+CROWN_ROBINHOOD_COUNTER_ARCHERY_NAME,Counter Archery
+CROWN_ROBINHOOD_ENDURANCE_NAME,Endurance Training
+CROWN_ROBINHOOD_GIANT_SLAYER_NAME,Giant Slayer
+CROWN_ATTRIBUTE_ADVANTAGE_DAMAGE,Advantage damage
+CROWN_ROBINHOOD_AIM_DESC,"Spend {SpCost} SP. For {DurationOwnTurns} turns: ranged reach +{WeaponChanges.MaxRange.Flat}, gain one advantage layer against shield bearers, and movement {Changes.Move.Flat}. Does not use the attack action."
+CROWN_ROBINHOOD_VOLLEY_NAME,Arrow Volley
+CROWN_TECH_EXCLUDED,Locked by an exclusive technology
+CROWN_TECH_PREREQUISITE,Prerequisite technology required
+CROWN_TECH_REQUIRES,Requires technology: {0}
+CROWN_GRIZZIK_WARRIOR_NAME,Goblin Warrior
+CROWN_GRIZZIK_WARRIOR_DESC,A goblin warrior summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_WARRIOR_SUMMON,Summon: Goblin Warrior
+CROWN_GRIZZIK_SPEARMAN_NAME,Goblin Spearman
+CROWN_GRIZZIK_SPEARMAN_DESC,A goblin spearman summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_SPEARMAN_SUMMON,Summon: Goblin Spearman
+CROWN_GRIZZIK_ARCHER_NAME,Goblin Archer
+CROWN_GRIZZIK_ARCHER_DESC,A goblin archer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_ARCHER_SUMMON,Summon: Goblin Archer
+CROWN_GRIZZIK_BOMBER_NAME,Goblin Bomber
+CROWN_GRIZZIK_BOMBER_DESC,A goblin bomber summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOMBER_SUMMON,Summon: Goblin Bomber
+CROWN_GRIZZIK_BOAR_NAME,Boar
+CROWN_GRIZZIK_BOAR_DESC,A boar summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOAR_SUMMON,Summon: Boar
+CROWN_GRIZZIK_OGRE_NAME,Ogre
+CROWN_GRIZZIK_OGRE_DESC,A ogre summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGRE_SUMMON,Summon: Ogre
+CROWN_GRIZZIK_SAMURAI_NAME,Goblin Samurai
+CROWN_GRIZZIK_SAMURAI_DESC,A goblin samurai summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_SAMURAI_SUMMON,Summon: Goblin Samurai
+CROWN_GRIZZIK_RANGER_NAME,Ranger
+CROWN_GRIZZIK_RANGER_DESC,A ranger summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_RANGER_SUMMON,Summon: Ranger
+CROWN_GRIZZIK_BURSTBLADE_NAME,Blast Swordsman
+CROWN_GRIZZIK_BURSTBLADE_DESC,A blast swordsman summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BURSTBLADE_SUMMON,Summon: Blast Swordsman
+CROWN_GRIZZIK_BOARSWORDSMAN_NAME,Boar Swordsman
+CROWN_GRIZZIK_BOARSWORDSMAN_DESC,A boar swordsman summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOARSWORDSMAN_SUMMON,Summon: Boar Swordsman
+CROWN_GRIZZIK_OGRESWORDSMAN_NAME,Ogre Swordsman
+CROWN_GRIZZIK_OGRESWORDSMAN_DESC,A ogre swordsman summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGRESWORDSMAN_SUMMON,Summon: Ogre Swordsman
+CROWN_GRIZZIK_FORESTRANGER_NAME,Forest Ranger
+CROWN_GRIZZIK_FORESTRANGER_DESC,A forest ranger summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_FORESTRANGER_SUMMON,Summon: Forest Ranger
+CROWN_GRIZZIK_FIRELANCER_NAME,Fire Lancer
+CROWN_GRIZZIK_FIRELANCER_DESC,A fire lancer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_FIRELANCER_SUMMON,Summon: Fire Lancer
+CROWN_GRIZZIK_BOARLANCER_NAME,Boar Lancer
+CROWN_GRIZZIK_BOARLANCER_DESC,A boar lancer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOARLANCER_SUMMON,Summon: Boar Lancer
+CROWN_GRIZZIK_OGRESPEARMAN_NAME,Ogre Spearman
+CROWN_GRIZZIK_OGRESPEARMAN_DESC,A ogre spearman summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGRESPEARMAN_SUMMON,Summon: Ogre Spearman
+CROWN_GRIZZIK_EXPLOSIVEARCHER_NAME,Explosive Archer
+CROWN_GRIZZIK_EXPLOSIVEARCHER_DESC,A explosive archer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_EXPLOSIVEARCHER_SUMMON,Summon: Explosive Archer
+CROWN_GRIZZIK_BOARARCHER_NAME,Mounted Archer
+CROWN_GRIZZIK_BOARARCHER_DESC,A mounted archer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOARARCHER_SUMMON,Summon: Mounted Archer
+CROWN_GRIZZIK_OGREARCHER_NAME,Greatbow Archer
+CROWN_GRIZZIK_OGREARCHER_DESC,A greatbow archer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGREARCHER_SUMMON,Summon: Greatbow Archer
+CROWN_GRIZZIK_BOARBOMBER_NAME,Mounted Grenadier
+CROWN_GRIZZIK_BOARBOMBER_DESC,A mounted grenadier summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOARBOMBER_SUMMON,Summon: Mounted Grenadier
+CROWN_GRIZZIK_OGREBOMBER_NAME,Ogre Grenadier
+CROWN_GRIZZIK_OGREBOMBER_DESC,A ogre grenadier summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGREBOMBER_SUMMON,Summon: Ogre Grenadier
+CROWN_GRIZZIK_HAPPYOGRE_NAME,Happy Ogre
+CROWN_GRIZZIK_HAPPYOGRE_DESC,A happy ogre summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_HAPPYOGRE_SUMMON,Summon: Happy Ogre
+CROWN_GRIZZIK_SAMURAIARCHER_NAME,Samurai Archer
+CROWN_GRIZZIK_SAMURAIARCHER_DESC,A samurai archer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_SAMURAIARCHER_SUMMON,Summon: Samurai Archer
+CROWN_GRIZZIK_BURSTSAMURAI_NAME,Blast Samurai
+CROWN_GRIZZIK_BURSTSAMURAI_DESC,A blast samurai summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BURSTSAMURAI_SUMMON,Summon: Blast Samurai
+CROWN_GRIZZIK_HALBERDCAVALRY_NAME,Halberd Cavalry
+CROWN_GRIZZIK_HALBERDCAVALRY_DESC,A halberd cavalry summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_HALBERDCAVALRY_SUMMON,Summon: Halberd Cavalry
+CROWN_GRIZZIK_BOARKINGCAVALRY_NAME,Boar King Cavalry
+CROWN_GRIZZIK_BOARKINGCAVALRY_DESC,A boar king cavalry summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOARKINGCAVALRY_SUMMON,Summon: Boar King Cavalry
+CROWN_GRIZZIK_WARFIRERANGER_NAME,Warfire Ranger
+CROWN_GRIZZIK_WARFIRERANGER_DESC,A warfire ranger summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_WARFIRERANGER_SUMMON,Summon: Warfire Ranger
+CROWN_GRIZZIK_ROVINGCAVALRY_NAME,Roving Cavalry
+CROWN_GRIZZIK_ROVINGCAVALRY_DESC,A roving cavalry summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_ROVINGCAVALRY_SUMMON,Summon: Roving Cavalry
+CROWN_GRIZZIK_OGREBATTLEANCHOR_NAME,Ogre Battle Anchor
+CROWN_GRIZZIK_OGREBATTLEANCHOR_DESC,A ogre battle anchor summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGREBATTLEANCHOR_SUMMON,Summon: Ogre Battle Anchor
+CROWN_GRIZZIK_EXPLOSIVEHAMMERCAVALRY_NAME,Explosive Hammer Cavalry
+CROWN_GRIZZIK_EXPLOSIVEHAMMERCAVALRY_DESC,A explosive hammer cavalry summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_EXPLOSIVEHAMMERCAVALRY_SUMMON,Summon: Explosive Hammer Cavalry
+CROWN_GRIZZIK_BLASTFIST_NAME,Blast Fist
+CROWN_GRIZZIK_BLASTFIST_DESC,A blast fist summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BLASTFIST_SUMMON,Summon: Blast Fist
+CROWN_GRIZZIK_ARMOREDOGRE_NAME,Butcher
+CROWN_GRIZZIK_ARMOREDOGRE_DESC,A butcher summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_ARMOREDOGRE_SUMMON,Summon: Butcher
+CROWN_GRIZZIK_OUTLAW_NAME,Outlaw
+CROWN_GRIZZIK_OUTLAW_DESC,A outlaw summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OUTLAW_SUMMON,Summon: Outlaw
+CROWN_GRIZZIK_FORESTCAVALRY_NAME,Forest Cavalry
+CROWN_GRIZZIK_FORESTCAVALRY_DESC,A forest cavalry summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_FORESTCAVALRY_SUMMON,Summon: Forest Cavalry
+CROWN_GRIZZIK_OGRECROSSBOW_NAME,Ogre Crossbowman
+CROWN_GRIZZIK_OGRECROSSBOW_DESC,A ogre crossbowman summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGRECROSSBOW_SUMMON,Summon: Ogre Crossbowman
+CROWN_GRIZZIK_FIRELANCECAVALRY_NAME,Fire Lance Cavalry
+CROWN_GRIZZIK_FIRELANCECAVALRY_DESC,A fire lance cavalry summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_FIRELANCECAVALRY_SUMMON,Summon: Fire Lance Cavalry
+CROWN_GRIZZIK_GIANTFIRELANCER_NAME,Giant Fire Lancer
+CROWN_GRIZZIK_GIANTFIRELANCER_DESC,A giant fire lancer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_GIANTFIRELANCER_SUMMON,Summon: Giant Fire Lancer
+CROWN_GRIZZIK_OGRELONGCLUB_NAME,Ogre Longclub
+CROWN_GRIZZIK_OGRELONGCLUB_DESC,A ogre longclub summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGRELONGCLUB_SUMMON,Summon: Ogre Longclub
+CROWN_GRIZZIK_EXPLOSIVEMOUNTEDARCHER_NAME,Explosive Mounted Archer
+CROWN_GRIZZIK_EXPLOSIVEMOUNTEDARCHER_DESC,A explosive mounted archer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_EXPLOSIVEMOUNTEDARCHER_SUMMON,Summon: Explosive Mounted Archer
+CROWN_GRIZZIK_ROCKETOGRE_NAME,Rocket Ogre
+CROWN_GRIZZIK_ROCKETOGRE_DESC,A rocket ogre summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_ROCKETOGRE_SUMMON,Summon: Rocket Ogre
+CROWN_GRIZZIK_OGREHUNTER_NAME,Ogre Hunter
+CROWN_GRIZZIK_OGREHUNTER_DESC,A ogre hunter summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGREHUNTER_SUMMON,Summon: Ogre Hunter
+CROWN_GRIZZIK_GRENADIERHUNTER_NAME,Grenadier Hunter
+CROWN_GRIZZIK_GRENADIERHUNTER_DESC,A grenadier hunter summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_GRENADIERHUNTER_SUMMON,Summon: Grenadier Hunter
+CROWN_GRIZZIK_MELEE,Melee attack
+CROWN_GRIZZIK_RANGED,Ranged attack
+CROWN_HERO_GRIZZIK_NAME,Grizzik Crownsnatcher
+CROWN_HERO_GRIZZIK_TITLE,Goblin Warlord
+CROWN_HERO_GRIZZIK_DESC,A goblin warlord commanding two summon slots. Each slot combines up to three troop types; the same type cannot be assigned to both slots.
+CROWN_HERO_UPGRADE_GROUP_FULL,This summon slot allows at most {0} upgrades.
+CROWN_SUMMON_NO_SPACE,The summon footprint does not fit here.
+CROWN_SKILL_GRIZZIK_SKIRMISHER_NAME,Skirmisher
+CROWN_SKILL_GRIZZIK_SKIRMISHER_DESC,"Your first melee attack and first ranged attack each have advantage, once per summoned unit lifetime."
+CROWN_GRIZZIK_S1_WARRIOR,Slot 1 · Warrior
+CROWN_GRIZZIK_S1_SPEARMAN,Slot 1 · Spearman
+CROWN_GRIZZIK_S1_ARCHER,Slot 1 · Archer
+CROWN_GRIZZIK_S1_BOMBER,Slot 1 · Bomber
+CROWN_GRIZZIK_S1_BOAR,Slot 1 · Boar
+CROWN_GRIZZIK_S1_OGRE,Slot 1 · Ogre
+CROWN_GRIZZIK_S2_WARRIOR,Slot 2 · Warrior
+CROWN_GRIZZIK_S2_SPEARMAN,Slot 2 · Spearman
+CROWN_GRIZZIK_S2_ARCHER,Slot 2 · Archer
+CROWN_GRIZZIK_S2_BOMBER,Slot 2 · Bomber
+CROWN_GRIZZIK_S2_BOAR,Slot 2 · Boar
+CROWN_GRIZZIK_S2_OGRE,Slot 2 · Ogre
+CROWN_ATTRIBUTE_FIRST_MELEE_ADVANTAGE,First melee advantage
+CROWN_ATTRIBUTE_FIRST_RANGED_ADVANTAGE,First ranged advantage
+CROWN_GRIZZIK_WARRIOR_SUMMON_DESC,Summon one goblin warrior within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_SPEARMAN_SUMMON_DESC,Summon one goblin spearman within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_ARCHER_SUMMON_DESC,Summon one goblin archer within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_BOMBER_SUMMON_DESC,Summon one goblin bomber within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_BOAR_SUMMON_DESC,Summon one boar within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_OGRE_SUMMON_DESC,Summon one ogre within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_SAMURAI_SUMMON_DESC,Summon one goblin samurai within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_RANGER_SUMMON_DESC,Summon one ranger within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_BURSTBLADE_SUMMON_DESC,Summon one blast swordsman within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_BOARSWORDSMAN_SUMMON_DESC,Summon one boar swordsman within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_OGRESWORDSMAN_SUMMON_DESC,Summon one ogre swordsman within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_FORESTRANGER_SUMMON_DESC,Summon one forest ranger within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_FIRELANCER_SUMMON_DESC,Summon one fire lancer within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_BOARLANCER_SUMMON_DESC,Summon one boar lancer within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_OGRESPEARMAN_SUMMON_DESC,Summon one ogre spearman within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_EXPLOSIVEARCHER_SUMMON_DESC,Summon one explosive archer within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_BOARARCHER_SUMMON_DESC,Summon one mounted archer within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_OGREARCHER_SUMMON_DESC,Summon one greatbow archer within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_BOARBOMBER_SUMMON_DESC,Summon one mounted grenadier within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_OGREBOMBER_SUMMON_DESC,Summon one ogre grenadier within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_HAPPYOGRE_SUMMON_DESC,Summon one happy ogre within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_SAMURAIARCHER_SUMMON_DESC,Summon one samurai archer within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_BURSTSAMURAI_SUMMON_DESC,Summon one blast samurai within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_HALBERDCAVALRY_SUMMON_DESC,Summon one halberd cavalry within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_BOARKINGCAVALRY_SUMMON_DESC,Summon one boar king cavalry within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_WARFIRERANGER_SUMMON_DESC,Summon one warfire ranger within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_ROVINGCAVALRY_SUMMON_DESC,Summon one roving cavalry within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_OGREBATTLEANCHOR_SUMMON_DESC,Summon one ogre battle anchor within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_EXPLOSIVEHAMMERCAVALRY_SUMMON_DESC,Summon one explosive hammer cavalry within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_BLASTFIST_SUMMON_DESC,Summon one blast fist within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_ARMOREDOGRE_SUMMON_DESC,Summon one butcher within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_OUTLAW_SUMMON_DESC,Summon one outlaw within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_FORESTCAVALRY_SUMMON_DESC,Summon one forest cavalry within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_OGRECROSSBOW_SUMMON_DESC,Summon one ogre crossbowman within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_FIRELANCECAVALRY_SUMMON_DESC,Summon one fire lance cavalry within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_GIANTFIRELANCER_SUMMON_DESC,Summon one giant fire lancer within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_OGRELONGCLUB_SUMMON_DESC,Summon one ogre longclub within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_EXPLOSIVEMOUNTEDARCHER_SUMMON_DESC,Summon one explosive mounted archer within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_ROCKETOGRE_SUMMON_DESC,Summon one rocket ogre within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_OGREHUNTER_SUMMON_DESC,Summon one ogre hunter within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_GRENADIERHUNTER_SUMMON_DESC,Summon one grenadier hunter within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
+CROWN_GRIZZIK_S1_WARRIOR_DESC,"Improves health, armor and melee attacks. Alone: {Skill.grizzik-summon-warrior.Summon.Hp} HP, {Skill.grizzik-summon-warrior.Summon.Armor} armor, {Skill.grizzik-summon-warrior.Summon.Move} movement and {Skill.grizzik-summon-warrior.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S1_SPEARMAN_DESC,"Improves health and melee attacks, with a bonus against large or flying targets. Alone: {Skill.grizzik-summon-spearman.Summon.Hp} HP, {Skill.grizzik-summon-spearman.Summon.Armor} armor, {Skill.grizzik-summon-spearman.Summon.Move} movement and {Skill.grizzik-summon-spearman.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S1_ARCHER_DESC,"Improves health and unlocks ranged attacks; combines with Warrior or Spearman to gain Skirmisher. Alone: {Skill.grizzik-summon-archer.Summon.Hp} HP, {Skill.grizzik-summon-archer.Summon.Armor} armor, {Skill.grizzik-summon-archer.Summon.Move} movement and {Skill.grizzik-summon-archer.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S1_BOMBER_DESC,"Improves health and grants Splash; ranged attacks are disabled when combined with Warrior or Spearman without Archer. Alone: {Skill.grizzik-summon-bomber.Summon.Hp} HP, {Skill.grizzik-summon-bomber.Summon.Armor} armor, {Skill.grizzik-summon-bomber.Summon.Move} movement and {Skill.grizzik-summon-bomber.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S1_BOAR_DESC,"Improves health, movement and attacks, adding mounted movement. Alone: {Skill.grizzik-summon-boar.Summon.Hp} HP, {Skill.grizzik-summon-boar.Summon.Armor} armor, {Skill.grizzik-summon-boar.Summon.Move} movement and {Skill.grizzik-summon-boar.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S1_OGRE_DESC,"Improves health and attacks, using a large footprint and Poor Defense. Alone: {Skill.grizzik-summon-ogre.Summon.Hp} HP, {Skill.grizzik-summon-ogre.Summon.Armor} armor, {Skill.grizzik-summon-ogre.Summon.Move} movement and {Skill.grizzik-summon-ogre.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S2_WARRIOR_DESC,"Improves health, armor and melee attacks. Alone: {Skill.grizzik-summon-warrior.Summon.Hp} HP, {Skill.grizzik-summon-warrior.Summon.Armor} armor, {Skill.grizzik-summon-warrior.Summon.Move} movement and {Skill.grizzik-summon-warrior.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S2_SPEARMAN_DESC,"Improves health and melee attacks, with a bonus against large or flying targets. Alone: {Skill.grizzik-summon-spearman.Summon.Hp} HP, {Skill.grizzik-summon-spearman.Summon.Armor} armor, {Skill.grizzik-summon-spearman.Summon.Move} movement and {Skill.grizzik-summon-spearman.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S2_ARCHER_DESC,"Improves health and unlocks ranged attacks; combines with Warrior or Spearman to gain Skirmisher. Alone: {Skill.grizzik-summon-archer.Summon.Hp} HP, {Skill.grizzik-summon-archer.Summon.Armor} armor, {Skill.grizzik-summon-archer.Summon.Move} movement and {Skill.grizzik-summon-archer.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S2_BOMBER_DESC,"Improves health and grants Splash; ranged attacks are disabled when combined with Warrior or Spearman without Archer. Alone: {Skill.grizzik-summon-bomber.Summon.Hp} HP, {Skill.grizzik-summon-bomber.Summon.Armor} armor, {Skill.grizzik-summon-bomber.Summon.Move} movement and {Skill.grizzik-summon-bomber.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S2_BOAR_DESC,"Improves health, movement and attacks, adding mounted movement. Alone: {Skill.grizzik-summon-boar.Summon.Hp} HP, {Skill.grizzik-summon-boar.Summon.Armor} armor, {Skill.grizzik-summon-boar.Summon.Move} movement and {Skill.grizzik-summon-boar.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S2_OGRE_DESC,"Improves health and attacks, using a large footprint and Poor Defense. Alone: {Skill.grizzik-summon-ogre.Summon.Hp} HP, {Skill.grizzik-summon-ogre.Summon.Armor} armor, {Skill.grizzik-summon-ogre.Summon.Move} movement and {Skill.grizzik-summon-ogre.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_COMBAT_DAMAGE_LABEL,Damage
+CROWN_COMBAT_HEAL_LABEL,Healing
+CROWN_COMBAT_HP_LABEL,Health
+CROWN_COMBAT_SHIELD_LABEL,Shield
+CROWN_COMBAT_EXPECTED,Expected damage  {0}
+CROWN_COMBAT_EXPECTED_HEAL,Expected healing  {0}
+CROWN_COMBAT_KILL,Kill chance  {0}
+CROWN_COMBAT_RAW_HEAL,Raw healing  {0}
+CROWN_SKILL_HERO_ROAD_NAME,Hero's Path
+CROWN_SKILL_HERO_ROAD_DESC,"Each level gained grants {GrowthChanges.Hp.Percent:0%} health, {GrowthChanges.DamageMin.Percent:0%} attack damage and {GrowthChanges.Shield.Percent:0%} shield growth. Maximum SP +{UpgradeChanges.SpMax.Flat}; SP recovery +{IntervalChanges.SpRecovery.Flat} at every even level."
+CROWN_SKILL_HERO_TENACITY_NAME,Heroic Tenacity
+CROWN_SKILL_HERO_TENACITY_DESC,Restore {Changes.Regeneration.Flat} health at the start of your turn. Increase this by {ThresholdChanges.Regeneration.Flat} at level {ThresholdLevel}.
+CROWN_SKILL_HERO_PROFICIENCY_NAME,Practiced Expertise
+CROWN_SKILL_HERO_PROFICIENCY_DESC,"Each level gained grants {GrowthChanges.Hp.Percent:0%} health, {GrowthChanges.DamageMin.Percent:0%} attack damage and {GrowthChanges.Shield.Percent:0%} shield growth. Maximum SP +{UpgradeChanges.SpMax.Flat} and SP recovery +{UpgradeChanges.SpRecovery.Flat}."
+CROWN_ELLIOTT_POWER_STRIKE_NAME,Power Strike
+CROWN_ELLIOTT_POWER_STRIKE_DESC,Deal {Attack.DamageMultiplier:0%} of normal attack damage to one enemy as physical damage. Costs {SpCost} SP and uses the attack action.
+CROWN_GEORGE_NAME,George
+CROWN_GEORGE_TITLE,Grand Master
+CROWN_GEORGE_DESC,The Empire's grand master knights allied cavalry.
+CROWN_SQUIRE_CAVALRY,Mounted Squire
+CROWN_ORDER_KNIGHT,Order Knight
+CROWN_TAG_GIANT,Giant
+CROWN_GEORGE_LANCE_1,Lance Training I
+CROWN_GEORGE_LANCE_1_DESC,Gain +1 minimum and +2 maximum damage. Increase the recipient’s damage bonus by 5 percentage points.
+CROWN_GEORGE_LANCE_2,Lance Training II
+CROWN_GEORGE_FITNESS_1,Fitness Training I
+CROWN_GEORGE_FITNESS_1_DESC,Gain 4 maximum HP. Increase the recipient’s maximum HP bonus by 5 percentage points.
+CROWN_GEORGE_FITNESS_2,Fitness Training II
+CROWN_GEORGE_ARMOR_1,Fine Armor I
+CROWN_GEORGE_ARMOR_1_DESC,Gain 2 armor. Recipients gain 1 additional armor.
+CROWN_GEORGE_ARMOR_2,Fine Armor II
+CROWN_GEORGE_RIDING,Horsemanship
+CROWN_GEORGE_RIDING_DESC,You and recipients gain 1 movement.
+CROWN_GEORGE_HOLY_LANCE,Heaven’s Lance
+CROWN_GEORGE_HOLY_LANCE_DESC,"After each knighthood, your next attack and the recipient’s first attack count as magical."
+CROWN_GEORGE_SHIELD,Heaven’s Shield
+CROWN_GEORGE_SHIELD_DESC,Magical attacks against you and recipients have disadvantage.
+CROWN_GEORGE_LEGEND,Knightly Legend
+CROWN_GEORGE_LEGEND_DESC,You and recipients have advantage when attacking Giant units.
+CROWN_GEORGE_CHARGE,Charge
+CROWN_GEORGE_CHARGE_DESC,Gain the same Charge ability as the Knight.
+CROWN_GEORGE_MEDITATION,Meditation
+CROWN_GEORGE_MEDITATION_DESC,Recover 3 additional SP per turn.
+CROWN_GEORGE_SAINT,Living Saint
+CROWN_GEORGE_SAINT_DESC,Gain regeneration equal to 2 + your level. Recipients gain 2 regeneration.
+CROWN_GEORGE_ATTACK,Lance Thrust
+CROWN_GEORGE_KNIGHT_SCOUT,Knighthood (Scout Cavalry)
+CROWN_GEORGE_KNIGHT_SCOUT_DESC,"Knight one allied Scout Cavalry within 3 tiles into a Mounted Squire, granting +10% maximum HP, +2 armor and +10% damage."
+CROWN_GEORGE_KNIGHT_KNIGHT,Knighthood (Knight)
+CROWN_GEORGE_KNIGHT_KNIGHT_DESC,"Knight one allied Knight within 3 tiles into a Order Knight, granting +10% maximum HP, +2 armor and +10% damage."
+CROWN_GEORGE_KNIGHT_SUCCESS,Knighthood complete. The recipient is now a {0}.
+CROWN_JOHN_NAME,John
+CROWN_JOHN_TITLE,The Paladin
+CROWN_JOHN_DESC,The veteran paladin John guards his allies on the front line with a two-handed war hammer.
+CROWN_JOHN_ATTACK,War Hammer
+CROWN_JOHN_BAPTISM,Baptism
+CROWN_JOHN_BAPTISM_DESC,Spend {SpCost} SP and an attack action. Restore {Attack.DamageMin} to {Attack.DamageMax} HP to an ally or to John. Deal magic damage equal to {Effect.SplashPercent}% of the HP actually restored to enemies on the four adjacent tiles. Range {Cast.Range}.
+CROWN_JOHN_UPGRADE_PIETY_1,Piety I
+CROWN_JOHN_UPGRADE_PIETY_1_DESC,Baptism heals for an additional {Changes.HealMin.Flat} to {Changes.HealMax.Flat}.
+CROWN_JOHN_UPGRADE_PIETY_2,Piety II
+CROWN_JOHN_UPGRADE_PIETY_2_DESC,Baptism heals for another {Changes.HealMin.Flat} to {Changes.HealMax.Flat}.
+CROWN_JOHN_UPGRADE_PUNISHMENT,Punishment
+CROWN_JOHN_UPGRADE_PUNISHMENT_DESC,Baptism deals magic damage equal to {Amount}% of the HP actually restored.
+CROWN_JOHN_UPGRADE_DISPEL,Dispel Darkness
+CROWN_JOHN_UPGRADE_DISPEL_DESC,Baptism reaches all eight adjacent tiles. It costs {Amount} more SP.
+CROWN_JOHN_UPGRADE_MONASTIC_ORDER,Monastic Order
+CROWN_JOHN_UPGRADE_MONASTIC_ORDER_DESC,Baptism SP cost {Amount:+0;-0;0}.
+CROWN_JOHN_UPGRADE_HOSPITALLER,Knights Hospitaller
+CROWN_JOHN_UPGRADE_HOSPITALLER_DESC,Baptism gains {Changes.HealRange.Flat} range and heals for {Amount} more when targeting another ally below one-quarter HP.
+CROWN_JOHN_UPGRADE_REDEMPTION,Self-Redemption
+CROWN_JOHN_UPGRADE_REDEMPTION_DESC,"When John casts Baptism on himself, he heals for {Amount} more per enemy in the eight adjacent tiles."
+CROWN_JOHN_UPGRADE_ORIGINAL_SIN,Original Sin
+CROWN_JOHN_UPGRADE_ORIGINAL_SIN_DESC,A normal attack immediately fatigues its target.
+CROWN_JOHN_UPGRADE_FAITH,Trial of Faith
+CROWN_JOHN_UPGRADE_FAITH_DESC,John receives {Amount}% more healing.
+CROWN_JOHN_UPGRADE_INQUISITION,Inquisition
+CROWN_JOHN_UPGRADE_INQUISITION_DESC,Enemies in the eight adjacent tiles have disadvantage when attacking a target other than John.
+CROWN_HERO_MARTIN_NAME,Martin
+CROWN_HERO_MARTIN_TITLE,the Preacher
+CROWN_HERO_MARTIN_DISPLAYNAME,Martin the Preacher
+CROWN_HERO_MARTIN_DESCRIPTION,"A theologian of the Republic. Bible in hand, Martin heals his allies and uses scripture to disrupt his foes."
+CROWN_MARTIN_KICK,Kick
+CROWN_MARTIN_BOLT,Holy Word
+CROWN_MARTIN_HEALING_WAVE_NAME,Healing Wave
+CROWN_MARTIN_HEALING_WAVE_DESC,"Restore {Attack.DamageMin}–{Attack.DamageMax} HP to an ally within {Cast.Range} tiles. The wave jumps within {Target.BounceRange} tiles to your units with the lowest current HP, reaching up to {Target.MaxTargets} units. Healing falls by {Target.BounceDecayPercent}% per jump. Costs {SpCost} SP and the main action."
+CROWN_MARTIN_TELEPORT_NAME,Teleport
+CROWN_MARTIN_TELEPORT_DESC,Select an ally within {Cast.Range} tiles and teleport them to a valid destination within {RelocationRange} tiles of their position. Cooldown: {Cooldown} turns. Uses the main action.
+CROWN_MARTIN_TRACER_NAME,Tracer Bolt
+CROWN_MARTIN_TRACER_DESC,Deal {Attack.DamageMin}–{Attack.DamageMax} magic damage to an enemy within {Cast.Range} tiles. Attacks against it roll damage with advantage until the end of its next turn. Costs {SpCost} SP and the main action.
+CROWN_MARTIN_DEBATE_NAME,Scriptural Debate
+CROWN_MARTIN_DEBATE_DESC,Remove {DrainSp} SP from an enemy within {Cast.Range} tiles. Cooldown: {Cooldown} turns. Uses the main action.
+CROWN_SKILL_RELOCATION_INVALID,The selected unit cannot teleport to that location.
+CROWN_SKILL_RELOCATION_CHOOSE,Choose the teleport destination.
+CROWN_MARTIN_UPGRADE_SERMON,Sermon
+CROWN_MARTIN_UPGRADE_SERMON_DESC,Healing Wave and Tracer Bolt SP cost {Amount:+0;-0;0}.
+CROWN_MARTIN_UPGRADE_GRACE,Grace
+CROWN_MARTIN_UPGRADE_GRACE_DESC,Healing Wave restores {Changes.HealMin.Flat}–{Changes.HealMax.Flat} additional HP.
+CROWN_MARTIN_UPGRADE_LAMB,Lamb of God
+CROWN_MARTIN_UPGRADE_LAMB_DESC,Healing Wave gains {Amount} additional jump.
+CROWN_MARTIN_UPGRADE_LIGHT,Toward the Light
+CROWN_MARTIN_UPGRADE_LIGHT_DESC,Healing Wave loses {Amount:0;0;0} percentage points less healing per jump.
+CROWN_MARTIN_UPGRADE_TELEPORT,Teleport
+CROWN_MARTIN_UPGRADE_TELEPORT_DESC,Learn Teleport. Move an ally to a valid nearby destination.
+CROWN_MARTIN_UPGRADE_GUIDANCE,Guiding Light
+CROWN_MARTIN_UPGRADE_GUIDANCE_DESC,"After a successful teleport, restore {Amount}–{Range} HP to the relocated ally."
+CROWN_MARTIN_UPGRADE_TRACER,Tracer Bolt
+CROWN_MARTIN_UPGRADE_TRACER_DESC,Learn Tracer Bolt. Deal magic damage and grant advantage to subsequent damage rolls against the target.
+CROWN_MARTIN_UPGRADE_PENANCE,Penance of Faith
+CROWN_MARTIN_UPGRADE_PENANCE_DESC,"Tracer Bolt also reduces the target’s movement by {Amount}, to a minimum of 1."
+CROWN_MARTIN_UPGRADE_DEBATE,Scriptural Debate
+CROWN_MARTIN_UPGRADE_DEBATE_DESC,Learn Scriptural Debate. Remove SP from the targeted enemy.
+CROWN_MARTIN_UPGRADE_QUESTION,Trial of Faith
+CROWN_MARTIN_UPGRADE_QUESTION_DESC,Scriptural Debate restores {Amount}% of the SP actually removed to Martin.
+CROWN_MARTIN_UPGRADE_BLESSING,Divine Protection
+CROWN_MARTIN_UPGRADE_BLESSING_DESC,Negate the first instance of melee damage taken each round.
+CROWN_MORGAN_TITLE,Archmage
+CROWN_MORGAN_NAME,Morgan
+CROWN_MORGAN_DESC,"Morgan rides an Imperial wyvern into battle, wielding black magic that the Empire has never openly sanctioned."
+CROWN_MORGAN_DRAIN_PROGRESS,Life Drain has {0} ticks remaining and breaks beyond range {1}.
+CROWN_MORGAN_DRAIN_GROWTH,Life Drain has resolved {0} effective ticks.
+CROWN_ATTACK_MORGAN_PRIMARY,Dark Bolt
+CROWN_MORGAN_DRAIN_NAME,Life Drain
+CROWN_MORGAN_DRAIN_DESC,"Link an enemy within range {Cast.Range}. Starting next own turn, steal {Effect.DrainAmount} health each turn and heal for the health lost. Breaks beyond range {Effect.BreakDistance}. Up to {Effect.Duration} ticks. Cooldown: {Cooldown} own turns. Every {Effect.GrowthInterval} effective ticks raises the drain by 1, up to {Effect.GrowthCap} times."
+CROWN_MORGAN_PROFICIENCY_NAME,Seasoned Proficiency
+CROWN_MORGAN_BARRIER_NAME,Magic Barrier
+CROWN_MORGAN_BARRIER_DESC,"After successfully casting a spell, gain {Amount} temporary shield plus your hero level."
+CROWN_MORGAN_FIREBALL_NAME,Fireball
+CROWN_MORGAN_FIREBALL_DESC,Spend {SpCost} SP to deal {Attack.DamageMin}–{Attack.DamageMax} magical damage to an enemy within range {Cast.Range}.
+CROWN_MORGAN_BURN_NAME,Burning Woods
+CROWN_MORGAN_BURN_DESC,"Spend {SpCost} SP to ignite a forest tile within range {Cast.Range}, dealing {Attack.DamageMin}–{Attack.DamageMax} damage. Fire spreads up to {Effect.Spread} steps through adjacent or diagonal forest, retaining {Effect.SpreadRetention:P0} damage per step. Units are hit once at their nearest reached tile."
+CROWN_MORGAN_LIGHTNING_NAME,Lightning Bolt
+CROWN_MORGAN_LIGHTNING_DESC,Spend {SpCost} SP to deal {Attack.DamageMin}–{Attack.DamageMax} magical damage to an enemy within range {Cast.Range}.
+CROWN_MORGAN_THUNDER_NAME,Rolling Thunder
+CROWN_MORGAN_THUNDER_DESC,"Spend {SpCost} SP to strike one cardinal direction, dealing {Attack.DamageMin}–{Attack.DamageMax} magical damage to units within {Cast.Range} tiles."
+CROWN_MORGAN_ESSENCE_NAME,Life Essence
+CROWN_MORGAN_ESSENCE_DESC,"When the linked target dies, Life Drain becomes ready immediately."
+CROWN_MORGAN_FRAIL_NAME,Enfeeblement
+CROWN_MORGAN_FRAIL_DESC,The linked target loses {Amount} movement (minimum 1) and attacks with disadvantage.
+CROWN_MORGAN_MANA_NAME,Mana Drain
+CROWN_MORGAN_MANA_DESC,Each Life Drain tick also transfers up to {Amount} SP from the target.
+CROWN_MORGAN_BARRIER_UPGRADE_DESC,"After successfully casting a spell, gain {Skill.morgan-barrier.Amount} temporary shield plus your hero level."
+CROWN_MORGAN_FIREBALL_UPGRADE_DESC,Spend {Skill.morgan-fireball.SpCost} SP to deal {Skill.morgan-fireball.Attack.DamageMin}–{Skill.morgan-fireball.Attack.DamageMax} magical damage to an enemy within range {Skill.morgan-fireball.Cast.Range}.
+CROWN_MORGAN_BURN_UPGRADE_DESC,"Spend {Skill.morgan-burn.SpCost} SP to ignite a forest tile within range {Skill.morgan-burn.Cast.Range}, dealing {Skill.morgan-burn.Attack.DamageMin}–{Skill.morgan-burn.Attack.DamageMax} damage. Fire spreads up to {Skill.morgan-burn.Effect.Spread} steps through adjacent or diagonal forest, retaining {Skill.morgan-burn.Effect.SpreadRetention:P0} damage per step. Units are hit once at their nearest reached tile."
+CROWN_MORGAN_LIGHTNING_UPGRADE_DESC,Spend {Skill.morgan-lightning.SpCost} SP to deal {Skill.morgan-lightning.Attack.DamageMin}–{Skill.morgan-lightning.Attack.DamageMax} magical damage to an enemy within range {Skill.morgan-lightning.Cast.Range}.
+CROWN_MORGAN_THUNDER_UPGRADE_DESC,"Spend {Skill.morgan-thunder.SpCost} SP to strike one cardinal direction, dealing {Skill.morgan-thunder.Attack.DamageMin}–{Skill.morgan-thunder.Attack.DamageMax} magical damage to units within {Skill.morgan-thunder.Cast.Range} tiles."
+CROWN_MORGAN_FIRE_MASTERY_NAME,Fire Mastery
+CROWN_MORGAN_FIRE_MASTERY_DESC,Fireball and Burning Woods deal {Changes.DamageMin.Percent:P0} more damage.
+CROWN_MORGAN_LIGHTNING_MASTERY_NAME,Lightning Mastery
+CROWN_MORGAN_LIGHTNING_MASTERY_DESC,Lightning Bolt and Rolling Thunder deal {Changes.DamageMin.Percent:P0} more damage.
+CROWN_MORGAN_TRICK_MASTERY_NAME,Cantrip Mastery
+CROWN_MORGAN_TRICK_MASTERY_DESC,Fireball and Lightning Bolt deal {Changes.DamageMin.Percent:P0} more damage.
+CROWN_MORGAN_WITCH_MASTERY_NAME,Witchcraft Mastery
+CROWN_MORGAN_WITCH_MASTERY_DESC,Burning Woods and Rolling Thunder deal {Changes.DamageMin.Percent:P0} more damage.

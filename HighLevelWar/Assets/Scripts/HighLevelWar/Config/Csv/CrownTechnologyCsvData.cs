@@ -5,6 +5,7 @@ namespace HighLevelWar
     public sealed class CrownTechnologyCsvData : CsvDataBase<CrownTechnologyCsvData>
     {
         public string Id,IconKey;
+        public string[] Prerequisites=Array.Empty<string>(),Excludes=Array.Empty<string>();
         public string BuildingKey;
         public string Building { get => LocApi.GetLocText(BuildingKey); set => BuildingKey=value; }
         public string TargetsKey;
@@ -27,6 +28,7 @@ namespace HighLevelWar
             Description=GetStringFromKey(nameof(Description));Targets=GetStringFromKey(nameof(Targets));Building=GetStringFromKey(nameof(Building));
             Faction=ParseEnumFromKey<CrownFaction>(nameof(Faction));Tier=ParseIntFromKey(nameof(Tier));
             Food=ParseIntFromKey(nameof(Food));Gold=ParseIntFromKey(nameof(Gold));Turns=ParseIntFromKey(nameof(Turns));Placeholder=ParseIntFromKey(nameof(Placeholder))==1;
+            Prerequisites=GetStringArrayFromKey(nameof(Prerequisites));Excludes=GetStringArrayFromKey(nameof(Excludes));
             Responses=CrownTaskResponseBinding.Parse(GetStringFromKey("ResponseTargets"),GetStringFromKey("TaskKeys"),GetStringFromKey("TaskBlackboard"));
             Validate();DataApi.SetData(Id,this);
         }

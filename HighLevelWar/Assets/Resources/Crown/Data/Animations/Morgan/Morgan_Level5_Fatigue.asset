@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Morgan_Level5_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Morgan_Level5_Fatigue
+  Script: "\u9A91\u624B\u4F4E\u5934\u6536\u80A9\uFF0C\u98DE\u9F99\u964D\u9888\uFF0C\u4ECD\u4FDD\u6301\u4E0B\u62CD\u4E0E\u4E0A\u62CD\u4EA4\u66FF\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_Morgan_L5_Fatigue_A
+      Offset: {x: 0.6461172, y: -0.009872198}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.76735675
+      Seconds: 0.4
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Morgan_L5_Fatigue_B
+      Offset: {x: -0.6374614, y: 3.519969}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.76735675
+      Seconds: 0.4
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.4
+    Events: []
+    Dependencies: []
+  GroupId: Morgan_Level5_Fatigue
+  VisualId: Morgan_Level5
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 0.4, y: 0.4}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

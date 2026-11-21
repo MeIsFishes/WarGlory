@@ -18,10 +18,11 @@ namespace HighLevelWar
         public bool Beam;
         public float BeamHoldSeconds;
         public string SpriteKey;
+        public string TetherKey;
         public float Size;
         public CrownAnimationData Animation;
         public int AnimationEventFrame=-1;
-        public void Reset(){Revision=EventIndex=AnimationEventFrame=-1;Start=End=Position=Tangent=Velocity=Acceleration=default;Height=Speed=ReleaseTime=Length=FlightSeconds=Size=arrivalTime=SpinSpeed=BeamHoldSeconds=0;HasProjectile=Visible=Arrived=HasBallisticTrajectory=ImpactApplied=ReturnsToCaster=MirrorSprite=Beam=false;SpriteKey=null;Animation=null;}
+        public void Reset(){Revision=EventIndex=AnimationEventFrame=-1;Start=End=Position=Tangent=Velocity=Acceleration=default;Height=Speed=ReleaseTime=Length=FlightSeconds=Size=arrivalTime=SpinSpeed=BeamHoldSeconds=0;HasProjectile=Visible=Arrived=HasBallisticTrajectory=ImpactApplied=ReturnsToCaster=MirrorSprite=Beam=false;SpriteKey=TetherKey=null;Animation=null;}
         public Vector2 Point(float u)=>Vector2.LerpUnclamped(Start,End,u)+Vector2.up*(4*Height*u*(1-u));
         // Exact integral of |P'(u)| for P(u)=A+(B-A)u+(0,4hu(1-u)).
         public double ArcLength(double u)
@@ -109,18 +110,17 @@ namespace HighLevelWar
             if(HighLevelWarGameEngine.Instance!=null && !HighLevelWarGameEngine.Instance.StageGroupReady)return;
             var component=GetSingletonRawComponent<CrownBattleComponent>();
             if(component?.State==null || component.PresentationBlocked)return;
-            var preferences=CrownPreferences.Current;
             // One clock drives authored release, trajectory arrival and reaction; UI only renders the result.
-            TickPresentation(component,UnityEngine.Time.unscaledDeltaTime,preferences.AnimationMode);
+            TickPresentation(component,UnityEngine.Time.unscaledDeltaTime);
         }
-        public static void TickPresentation(CrownBattleComponent component,float elapsed,int animationMode)
+        public static void TickPresentation(CrownBattleComponent component,float elapsed)
         {
             if(component?.State==null || component.TurnBannerPending)return;
             CrownChannelAnimations.Tick(component,Mathf.Max(0,elapsed));
             // AI planning runs on the main thread. A stalled frame must not consume
             // the entire newly submitted construction animation before it is drawn.
             if(component?.State?.Phase!=CrownPhase.Presenting || component.PresentationBlocked)return;
-            CrownPresentation.Tick(component,Mathf.Clamp(elapsed,0,.1f),animationMode==1?2:1,false,animationMode==2);
+            CrownPresentation.Tick(component,Mathf.Clamp(elapsed,0,.1f),false);
         }
         // Passive turn-start healing has no healing roll or authored attack action.
         public static bool IsAttack(CrownBattleEvent e)=>e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射" || e.Kind=="散射落空" || e.Kind=="治疗" && e.HasDamageRoll;
@@ -176,29 +176,27 @@ namespace HighLevelWar
             PrepareFlight(component,e,animation,flight,component.PresentationIndex);
             if(e.Kind=="散射" || e.Kind=="散射落空")flight.Size*=.5f;
             bool scatter=e.Kind=="散射" || e.Kind=="散射落空";
-            bool volley=e.VolleyInterval>0 && e.Kind=="攻击";
+            bool volley=CrownPresentation.IsMultiStrike(e);
             if((!scatter && !volley) || e.StrikeIndex!=1 || e.StrikeCount<1 || e.StrikeCount<2 && !e.Pose.Enabled)return;
             component.ScatterKnowledgeIndex=component.PresentationIndex;
             for(int i=component.PresentationIndex;i<component.PresentationEvents.Count;i++)
             {
                 var entry=component.PresentationEvents[i];
                 if(i>component.PresentationIndex && IsAttack(entry) && (entry.Actor!=e.Actor || entry.AttackId!=e.AttackId || entry.StrikeIndex==1))break;
-                if(entry.Actor==e.Actor && entry.AttackId==e.AttackId && (scatter?(entry.Kind=="散射" || entry.Kind=="散射落空"):entry.Kind=="攻击"))
+                if(entry.Actor==e.Actor && entry.AttackId==e.AttackId && (scatter?(entry.Kind=="散射" || entry.Kind=="散射落空"):entry.Kind==e.Kind))
                 {
-                    if(component.ScatterEventIndices.Count>=component.ScatterProjectiles.Length)throw new InvalidOperationException("Scatter exceeds the authored nine-cell area");
+                    if(component.ScatterEventIndices.Count>=component.ScatterProjectiles.Length)throw new InvalidOperationException("Attack group exceeds the configured strike limit");
                     var stone=component.ScatterProjectiles[component.ScatterEventIndices.Count];
                     PrepareFlight(component,entry,animation,stone,i);
                     if(scatter)stone.Size*=.5f;
-                    stone.Delay((entry.StrikeIndex-1)*e.VolleyInterval);
+                    stone.Delay(volley?CrownPresentation.StrikeDelay(entry):(entry.StrikeIndex-1)*e.VolleyInterval);
                     component.ScatterEventIndices.Add(i);
                     component.ScatterEndIndex=i+1;
                     var victim=component.VisualUnits.Find(u=>u.Id==entry.Target);
                     if(victim!=null)
                     {
-                        var shooter=component.VisualUnits.Find(u=>u.Id==e.Actor);
                         for(int p=0;p<component.VisualVisible.Length;p++)
                             if((entry.TargetMask&(1<<p))!=0)component.VisualVisible[p].Add(victim.Id);
-                        if(shooter!=null)component.FacingLeft[victim.Id]=victim.Cell.X==shooter.Cell.X?!CrownPresentation.FacesLeft(component,shooter.Id):shooter.Cell.X<victim.Cell.X;
                     }
                     if(entry.StrikeIndex==e.StrikeCount){component.ScatterEndIndex=i+1;break;}
                 }
@@ -211,7 +209,7 @@ namespace HighLevelWar
         private static void PrepareFlight(CrownBattleComponent component,CrownBattleEvent e,CrownAttackAnimation animation,CrownProjectileFlight flight,int eventIndex)
         {
             flight.Reset();flight.Revision=component.PresentationRevision;flight.EventIndex=eventIndex;
-            if(animation==null || string.IsNullOrEmpty(animation.ProjectileKey) || e.Kind=="治疗" && !animation.Beam)return;
+            if(animation==null || string.IsNullOrEmpty(animation.ProjectileId))return;
             var actor=component.VisualUnits.Find(u=>u.Id==e.Actor);
             if(actor==null)return;
             var art=DataApi.GetData<CrownPresentationData>();var poses=art.Find(CrownBoardRules.UnitData(actor).VisualId);
@@ -232,7 +230,9 @@ namespace HighLevelWar
             {
                 var source=string.IsNullOrWhiteSpace(animation.ProjectileTaskKey)?null:CrownAnimationRules.Action(component,e,actor);
                 var style=CrownProjectileStyles.Resolve(animation,source,e,actor,target,start,end);
-                var clip=CrownAnimationRules.Select("Projectile",style.SpriteKey,heavyAttack:e.HeavyAttack,allowMissing:true);
+                if(e.Kind=="治疗" && !style.Beam)return;
+                var clip=string.IsNullOrEmpty(style.AnimationId)?null:DataApi.GetData<CrownAnimationData>(style.AnimationId)
+                    ??throw new InvalidOperationException("Missing configured projectile animation: "+style.AnimationId);
                 if(clip!=null)
                 {
                     if(clip.Kind!=CrownAnimationKind.Presentation)throw new InvalidOperationException("Projectile animation must be Presentation: "+clip.Id);
@@ -243,12 +243,12 @@ namespace HighLevelWar
                             throw new InvalidOperationException("Projectile animation requires full sprites with default Scale/Offset: "+clip.Id);
                     }
                 }
-                flight.HasProjectile=true;flight.SpriteKey=style.SpriteKey;flight.Size=style.Size;
+                flight.HasProjectile=true;flight.SpriteKey=style.SpriteKey;flight.Size=style.Size;flight.TetherKey=style.TetherKey;
                 flight.Animation=clip;
                 flight.Configure(start,end,style,e.ChainIndex>1?0:animation.ContactTime);
-                flight.ReturnsToCaster=animation.ReturnProjectile;
-                flight.MirrorSprite=animation.ReturnProjectile&&poses.MirrorForFacing(CrownPresentation.FacesLeft(component,actor.Id));
-                flight.SpinSpeed=animation.ProjectileSpinSpeed;
+                flight.ReturnsToCaster=style.ReturnProjectile;
+                flight.MirrorSprite=style.ReturnProjectile && poses.MirrorForFacing(CrownPresentation.FacesLeft(component,actor.Id));
+                flight.SpinSpeed=style.SpinSpeed;
             }
             catch
             {

@@ -80,6 +80,12 @@ Goal 索引递归枚举 `.md`，将顶层 `Milestone`、`Review`、`media` 之�
 
 Goal 正文中的 FinalGoal 内 Markdown 链接在编辑器中打开，其他链接沿用阅读器行为。展示页按钮在当前页签位置替换内容并重建文件监听，保留预览状态；若目标文件已在另一个页签打开则选中已有页签，避免重复打开。
 
+向量设置由 `MainViewModel.VectorDownload` 统一串行执行，启动恢复已启用的设置和 Settings 的 `Apply` 走同一路径。缺少完整模型时先停用旧 worker，调用 `EmbeddingModelDownloader.EnsureAvailableAsync` 下载；完整本地模型直接复用。空目录保存为 `%LocalAppData%/BbxCommon/Models`，其他目录按既有模型布局解析，保持其他 Bbx 工具的共享设置兼容。
+
+下载器固定官方仓库 revision `4328cf26390c98c5e3c738b4460a05b95f4911f5`，仅获取 ONNX 与 tokenizer 两个文件（合计 287,884,021 bytes），逐个检查大小和 SHA-256。目标模型目录中的 `.bbx-download.lock` 使用独占文件句柄与 DeleteOnClose，多个编辑器竞争时可取消等待；`.download` 保存已验证缓存，当前传输写入 `.part`，失败或取消后删除该片段，重试复用已验证文件。两个文件均验证后才安装到可发现的位置，原来不完整的文件先替换，缺失文件最后提交。官方服务无法连接或目录不可写时显示英文错误，保留字面搜索并允许 Apply 重试。
+
+设置窗口与主窗口状态栏绑定进度、忙碌和取消命令。忙碌时禁止重复 Apply 和修改向量配置，进度不逐块追加应用日志。HTTP 使用异步流、128 KiB 缓冲和 60 秒无响应超时，不把整个模型读入编辑器内存。关闭应用时取消配置令牌，下载请求、临时输出和独占锁随异步清理释放；向量配置和语料同步在后台执行，避免 UI 同步 Dispose 等待 Dispatcher。实际向量 worker 仍按原生命周期运行与释放。
+
 ## 4. 数据来源
 
 - 当前游戏项目 `AutoDoc/FinalGoal/` 的目标正文、Milestone/Review 固定路径及 media 相对资源；Goal 列表不将 media 中的生成记录作为目标正文。
@@ -101,7 +107,7 @@ Goal 正文中的 FinalGoal 内 Markdown 链接在编辑器中打开，其他链
 
 `ProjectFileIndexService.StartAsync` 接收游戏工程根目录、`AppSettings.ExplorerDirectories` 和文件分类函数。当前配置只包含 `Assets/Resources` 与 `Mods`；索引器在这些根目录下分别使用 `*.editor.json`、`*.csv`、`*.asset` 搜索模式，不再先枚举图片、音频、`.meta` 等无关文件。候选文件在后台交给 `WorkspaceDocumentService.Open` 做真实解析，只有可打开的 Task、CSV 和 BbxScriptableObject 才进入 `ExplorerFiles`。
 
-索引服务为合法目录安装 FileSystemWatcher，并以 250ms 防抖处理创建、修改、删除和重命名事件。快照事件可能从后台线程发出，`MainViewModel` 必须通过 WPF Dispatcher 更新 ObservableCollection；窗口关闭时释放索引服务和 watcher。
+索引服务为合法目录安装 FileSystemWatcher，并以 250ms 防抖处理创建、修改、删除和重命名事件。启动及防抖所需的 CancellationToken 在生命周期锁内取得，锁外只传递 token，避免另一轮通知或 Stop 释放 CancellationTokenSource 后读取 Token 抛出 ObjectDisposedException。快照事件可能从后台线程发出，`MainViewModel` 必须通过 WPF Dispatcher 更新 ObservableCollection；窗口关闭时释放索引服务和 watcher。
 
 `IndexedProjectFile.ModName` 按相对路径计算：Resources 与 Mods/Native 为 `Native`，其他 Mods 一级子目录名为模组名。Explorer 过滤只改变呈现集合，不重复扫描磁盘。向量搜索依赖独立 worker 进程和共享模型目录；工作区把规范化 Files 文件名、Task 类型名和 Design Plan title 合并为同一语料集合。`VectorSearchCoordinator.SynchronizeNames` 对比 `vector-index.json`：已有名称跳过，新增名称分批 embedding，不再属于任一来源的名称删除。Files、Design Plan 和 Task 节点选择共用该向量空间、重中心化语料与 worker，退出时同步释放进程。
 

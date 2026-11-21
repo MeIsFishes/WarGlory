@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22,5 +22,3 @@ MonoBehaviour:
   GoldCoefficient: 0.14
   InitialPoints: 1
   PointsPerLevel: 1
-  HpGrowth: 0.1
-  DamageGrowth: 0.1

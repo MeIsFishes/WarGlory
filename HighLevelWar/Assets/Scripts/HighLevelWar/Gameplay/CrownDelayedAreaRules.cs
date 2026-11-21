@@ -8,12 +8,12 @@ namespace HighLevelWar
     {
         public int Injections,Radius;
         public bool Square;
-        public string SpriteKey;
+        public string SpriteKey,AnimationKey,BurstAnimationKey;
     }
     [Serializable] public sealed class CrownDelayedAreaSpec
     {
         public int Delay,Damage,Healing,DamageStep,HealingStep,MaxInjections;
-        public string DropKey;
+        public string BurstTaskKey;
         public CrownDelayedAreaStage[] Stages;
         public CrownDelayedAreaSpec Copy()
         {var copy=(CrownDelayedAreaSpec)MemberwiseClone();copy.Stages=(CrownDelayedAreaStage[])Stages.Clone();return copy;}
@@ -30,19 +30,21 @@ namespace HighLevelWar
                 int Number(string key)=>checked((int)c.GetBlackBoardLongValue(key));
                 var spec=new CrownDelayedAreaSpec{Delay=Number("AreaDelay"),Damage=Number("AreaDamage"),Healing=Number("AreaHealing"),
                     DamageStep=Number("AreaDamageStep"),HealingStep=Number("AreaHealingStep"),MaxInjections=Number("AreaMaxInjections"),
-                    DropKey=CrownTaskInputs.Text(c,"AreaDrop")};
+                    BurstTaskKey=CrownTaskInputs.Text(c,"AreaBurstTask")};
                 var stages=CrownTaskInputs.Text(c,"AreaStages").Split('|');spec.Stages=new CrownDelayedAreaStage[stages.Length];
                 int previous=-1;
                 for(int i=0;i<stages.Length;i++)
                 {
                     var parts=stages[i].Split(':');
-                    if(parts.Length!=4 || !int.TryParse(parts[0],out int level) || !int.TryParse(parts[2],out int radius) ||
+                    if((parts.Length<4 || parts.Length>6) || !int.TryParse(parts[0],out int level) || !int.TryParse(parts[2],out int radius) ||
                         level<=previous || level<0 || level>spec.MaxInjections || radius<0 || radius>64 ||
-                        parts[1]!="Diamond" && parts[1]!="Square" || string.IsNullOrWhiteSpace(parts[3]))throw new ArgumentException("Invalid delayed area stage");
-                    spec.Stages[i]=new CrownDelayedAreaStage{Injections=level,Radius=radius,Square=parts[1]=="Square",SpriteKey=parts[3]};previous=level;
+                        parts[1]!="Diamond" && parts[1]!="Square" || string.IsNullOrWhiteSpace(parts[3]) ||
+                        parts.Length>=5 && string.IsNullOrWhiteSpace(parts[4]) ||
+                        parts.Length==6 && (string.IsNullOrWhiteSpace(parts[5]) || string.IsNullOrWhiteSpace(spec.BurstTaskKey)))throw new ArgumentException("Invalid delayed area stage");
+                    spec.Stages[i]=new CrownDelayedAreaStage{Injections=level,Radius=radius,Square=parts[1]=="Square",SpriteKey=parts[3],AnimationKey=parts.Length>=5?parts[4]:null,BurstAnimationKey=parts.Length==6?parts[5]:null};previous=level;
                 }
                 if(spec.Delay<1 || spec.Damage<0 || spec.Healing<0 || spec.DamageStep<0 || spec.HealingStep<0 ||
-                    spec.MaxInjections<0 || spec.MaxInjections>32 || spec.Stages[0].Injections!=0 || string.IsNullOrWhiteSpace(spec.DropKey))
+                    spec.MaxInjections<0 || spec.MaxInjections>32 || spec.Stages[0].Injections!=0)
                     throw new ArgumentException("Invalid delayed area specification");
                 checked{_ = spec.Damage+spec.DamageStep*spec.MaxInjections;_ = spec.Healing+spec.HealingStep*spec.MaxInjections;}
                 return spec;
@@ -60,12 +62,6 @@ namespace HighLevelWar
         public int Healing=>checked(Spec.Healing+Injections*Spec.HealingStep);
         public CrownDelayedAreaState Copy()
         {var copy=(CrownDelayedAreaState)MemberwiseClone();copy.Spec=Spec.Copy();return copy;}
-    }
-    [Serializable] public struct CrownDelayedAreaDrop
-    {
-        public CrownCell Cell;
-        // -1 healing, 1 damage, 0 empty or unaffected. No unit identity is exposed to the view.
-        public int Kind,KnownMask;
     }
     public static class CrownDelayedAreaRules
     {
@@ -98,6 +94,9 @@ namespace HighLevelWar
         {
             if(Problem(state,caster,skill,cell)!=null)return false;
             var area=At(state,cell);bool created=area==null;
+            // Capture the casting pose before the area changes, so its knowledge frame retains
+            // the previous orb (or no orb when creating). The following area event owns the change.
+            if(!string.IsNullOrEmpty(skill.AnimationGroup))CrownBattleLog.Add(state,new CrownBattleEvent{Kind="技能动画",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,SubjectId=skill.AnimationGroup});
             if(created)
             {
                 int id=Math.Max(1,state.NextAreaId),next=checked(id+1),ready=checked(state.Armies[caster.Owner].Info.OwnTurn+skill.DelayedArea.Delay);
@@ -106,22 +105,15 @@ namespace HighLevelWar
                 state.DelayedAreas.Add(area);state.NextAreaId=next;
             }
             else area.Injections++;
-            if(!string.IsNullOrEmpty(skill.AnimationGroup))CrownBattleLog.Add(state,new CrownBattleEvent{Kind="技能动画",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,SubjectId=skill.AnimationGroup});
             CrownBattleLog.Add(state,new CrownBattleEvent{Kind=created?"区域创建":"区域注入",Actor=caster.Id,Target=-1,Player=caster.Owner,Cell=cell,
                 Area=area.Copy(),HasEffectOrigin=true,EffectOrigin=CrownBoardRules.Footprint(caster).Center});
             return true;
         }
-        public static string Summary(CrownBattleState state,CrownDelayedAreaState area,bool preview=false)
+        public static string Summary(CrownBattleState state,CrownDelayedAreaState area)
         {
-            int injections=preview?Math.Min(area.Spec.MaxInjections,area.Injections+1):area.Injections;
+            int injections=area.Injections;
             return LocApi.GetLocText("CROWN_AREA_SUMMARY",Math.Max(0,area.ReadyOwnTurn-state.Armies[area.Owner].Info.OwnTurn),
                 injections,area.Spec.MaxInjections,area.Spec.Damage+injections*area.Spec.DamageStep,area.Spec.Healing+injections*area.Spec.HealingStep);
-        }
-        public static string PreviewSummary(CrownBattleState state,CrownSkillCsvData skill,CrownCell cell)
-        {
-            var existing=At(state,cell);
-            var area=existing??new CrownDelayedAreaState{Owner=state.CurrentPlayer,Cell=cell,ReadyOwnTurn=checked(state.Armies[state.CurrentPlayer].Info.OwnTurn+skill.DelayedArea.Delay),Spec=skill.DelayedArea};
-            return LocApi.GetLocText(existing==null?"CROWN_AREA_CREATE":"CROWN_AREA_INJECT")+"\n"+Summary(state,area,existing!=null);
         }
         public static int NextTurnHp(CrownBattleState state,CrownUnitState unit,int hp)
         {
@@ -164,14 +156,8 @@ namespace HighLevelWar
             try
             {
                 Cells(CrownBoardRules.Map(state),area.Cell,area.Spec,area.Injections,cells);
-                var drops=new CrownDelayedAreaDrop[cells.Count];
-                for(int i=0;i<cells.Count;i++)
-                {
-                    var at=CrownBoardRules.UnitAt(state,cells[i]);
-                    int known=0;for(int p=0;p<state.Armies.Length;p++)if(at!=null && CrownBoardRules.UnitVisible(state,p,at))known|=1<<p;
-                    drops[i]=new CrownDelayedAreaDrop{Cell=cells[i],KnownMask=known,Kind=Eligible(at)?(at.Owner==area.Owner?-1:at.Owner>=0 && CrownTeamRules.IsEnemy(state,area.Owner,at.Owner)?1:0):0};
-                }
-                CrownBattleLog.Add(state,new CrownBattleEvent{Kind="区域爆炸",Actor=area.CreatorId,Target=-1,Player=area.Owner,Cell=area.Cell,Area=area.Copy(),AreaDrops=drops});
+                int first=state.Events.Count,pendingFirst=state.PendingLog?.Entries.Count??0;
+                CrownBattleLog.Add(state,new CrownBattleEvent{Kind="区域爆炸",Actor=area.CreatorId,Target=-1,Player=area.Owner,Cell=area.Cell,Area=area.Copy()});
                 foreach(var unit in state.Units)
                 {
                     if(!Eligible(unit) || unit.Owner!=area.Owner && !CrownTeamRules.IsEnemy(state,area.Owner,unit.Owner))continue;
@@ -185,6 +171,7 @@ namespace HighLevelWar
                     else CrownCombatRules.ApplyAreaDamage(state,area.CreatorId,area.Owner,unit,area.Damage,area.SkillId);
                 }
                 CrownCombatRules.CollectDead(state);
+                CrownBattleLog.CompleteAreaBurst(state,first,pendingFirst);
             }
             finally{cells.Clear();cells.CollectToPool();units.Clear();units.CollectToPool();}
         }

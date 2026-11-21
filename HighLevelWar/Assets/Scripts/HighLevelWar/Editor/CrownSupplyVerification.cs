@@ -467,11 +467,11 @@ namespace HighLevelWar.Editor
                 CrownPresentation.Capture(battle);before=changes;
                 var moveError=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.Wait,Player=0,Revision=state.Revision,Unit=militia.Id,Destination=new CrownCell(3,4),Path=new List<CrownCell>{new CrownCell(3,4)}});
                 Check(moveError==null && state.Armies[0].Economy.Resources.Value.Forecast.RepairFood==0 && state.Armies[0].Economy.Resources.Value.Forecast.RepairGold==0 && changes==before+1,"movement off repair settlement updates forecast once");
-                CrownPresentation.Tick(battle,0,1,true,true);
+                CrownPresentation.Tick(battle,0,true);
                 CrownPresentation.Capture(battle);before=changes;
                 moveError=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.Wait,Player=0,Revision=state.Revision,Unit=militia.Id,Destination=new CrownCell(3,3),Path=new List<CrownCell>{new CrownCell(3,3)}});
                 Check(moveError==null && changes==before+1 && state.Armies[0].Economy.Resources.Value.Forecast.RepairFood==wounded.Forecast.RepairFood,"returning to repair settlement restores saved forecast");
-                CrownPresentation.Tick(battle,0,1,true,true);
+                CrownPresentation.Tick(battle,0,true);
                 CrownHealingRules.ApplyArea(state,militia.Id,militia,int.MaxValue);
                 Check(state.Armies[0].Economy.Resources.Value.Forecast.RepairFood==healthy.Forecast.RepairFood && state.Armies[0].Economy.Resources.Value.Forecast.RepairGold==healthy.Forecast.RepairGold,"healing updates repair forecast");
                 before=changes;CrownActionRules.SettleVillageProsperity(state,0);
@@ -495,7 +495,7 @@ namespace HighLevelWar.Editor
                 var committed0=state.Armies[0].Economy.Resources.Value;var committed1=state.Armies[1].Economy.Resources.Value;
                 int presentationChanges=changes,enemyPresentationChanges=enemyChanges;
                 Check(committed1.SupplyUsed>0 && committed1.Food==state.Armies[1].Economy.Food && committed1.Gold==state.Armies[1].Economy.Gold,"AI attack retains authoritative balances and population");
-                for(int tick=0;state.Phase==CrownPhase.Presenting && tick<10000;tick++)CrownPresentation.Tick(battle,.1f,1,false,true);
+                for(int tick=0;state.Phase==CrownPhase.Presenting && tick<10000;tick++)CrownPresentation.Tick(battle,.1f,false);
                 Check(state.Phase!=CrownPhase.Presenting,"normal attack playback completes without skipping");
                 Check(changes==presentationChanges && enemyChanges==enemyPresentationChanges && state.Armies[0].Economy.Resources.Value.Equals(committed0) && state.Armies[1].Economy.Resources.Value.Equals(committed1),"playing and completing an attack cannot overwrite committed resources");
                 state.CurrentPlayer=0;CrownResourceRules.UpdateObserver(state);

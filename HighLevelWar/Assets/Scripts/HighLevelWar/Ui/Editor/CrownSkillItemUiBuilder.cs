@@ -34,6 +34,19 @@ namespace HighLevelWar
                 v.DurationBackground.raycastTarget=false;
                 v.DurationText=CrownUiEditor.Text("Duration",v.DurationBackground.transform,"",0,0,34,24,16);
                 v.DurationText.alignment=TMPro.TextAlignmentOptions.Center;v.DurationText.enableWordWrapping=false;v.DurationBackground.gameObject.SetActive(false);
+                v.Hotkey=CrownUiEditor.Text("Hotkey",v.Select.transform,"",-CrownSkillItemView.IconSize*.5f,-CrownSkillItemView.IconSize*.5f,24,24,24);
+                const string hotkeyMaterialPath="Assets/Resources/Crown/UI/CrownSkillHotkeyText.mat";
+                var hotkeyMaterial=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(hotkeyMaterialPath);
+                if(hotkeyMaterial==null)
+                {
+                    hotkeyMaterial=new Material(CrownUiEditor.FeedbackTextMaterial());
+                    UnityEditor.AssetDatabase.CreateAsset(hotkeyMaterial,hotkeyMaterialPath);
+                }
+                hotkeyMaterial.SetFloat("_OutlineWidth",.4f);UnityEditor.EditorUtility.SetDirty(hotkeyMaterial);
+                v.Hotkey.font=CrownUiEditor.SerifFont();v.Hotkey.fontSharedMaterial=hotkeyMaterial;
+                v.Hotkey.fontStyle=TMPro.FontStyles.Bold;v.Hotkey.color=Color.white;
+                v.Hotkey.alignment=TMPro.TextAlignmentOptions.MidlineGeoAligned;v.Hotkey.enableWordWrapping=false;
+                v.Hotkey.raycastTarget=false;v.Hotkey.UpdateMeshPadding();v.Hotkey.gameObject.SetActive(false);
                 v.Hover=v.Select.gameObject.AddComponent<BbxCommon.Ui.UiEventListener>();CrownUiEditor.Save(v,"CrownSkillItem",true);
             }
             finally

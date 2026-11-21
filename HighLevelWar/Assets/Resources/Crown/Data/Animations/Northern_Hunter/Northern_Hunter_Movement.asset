@@ -15,13 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_Hunter_Movement
-  Script: "\u4E24\u5F20\u4F4E\u62AC\u819D\u884C\u8D70\u59FF\u6001\uFF0C\u6BCF\u5E270.6\u79D2\uFF1A\u8FDC\u817F\u524D\u4F38\u4E0E\u8FD1\u817F\u8DE8\u524D\u4EA4\u66FF\uFF1B\u817F\u90E8\u524D\u540E\u906E\u6321\u771F\u5B9E\u4E92\u6362\uFF0C\u6B66\u5668\u63E1\u70B9\u548C\u652F\u6491\u8DB3\u5E95\u7EDF\u4E00\u3002"
+  Script: "\u5B8C\u6574\u91CD\u7ED8\u79FB\u52A8\u53CC\u5E27\uFF0C\u8FD1\u8FDC\u817F\u4E0E\u652F\u6491\u771F\u5B9E\u4EA4\u6362\uFF0C\u6BCF\u5E270.6\u79D2\uFF1B\u957F\u5F13\u53CA\u7BAD\u888B\u968F\u80CC\u90E8\u56FA\u5B9A\uFF0C\u77ED\u65A7\u4F4E\u6301\uFF0C\u4FDD\u6301\u539F\u516C\u5171\u79FB\u52A8\u65F6\u949F\u53CA\u811A\u6B65\u4E8B\u4EF6\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_HUN_Movement_A
-      Offset: {x: -0.054631826, y: 0.27258068}
+      Offset: {x: 1.93384, y: 0.72997403}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.89938736
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_NOR_HUN_Movement_B
-      Offset: {x: 0.15837482, y: 0.9227609}
+      Offset: {x: 1.6746426, y: 1.8183697}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.039
+      Scale: 0.86970764
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -55,21 +55,16 @@ MonoBehaviour:
   VisualId: Northern_Hunter
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76

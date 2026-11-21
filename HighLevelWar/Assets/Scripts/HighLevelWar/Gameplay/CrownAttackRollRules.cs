@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using BbxCommon;
@@ -12,6 +12,7 @@ namespace HighLevelWar
         public ECrownUnitTag TargetAnyTags,TargetAllTags,TargetExcludedTags;
         public int Advantage,Disadvantage;
         public int TargetHpBelowPercent;
+        public bool TargetFromBehind;
         public void Validate()
         {
             if(TargetHpBelowPercent<0 || TargetHpBelowPercent>100)
@@ -37,7 +38,7 @@ namespace HighLevelWar
         internal bool SameAs(CrownAttackRollModifier other)
         {
             if(TargetAnyTags!=other.TargetAnyTags || TargetAllTags!=other.TargetAllTags || TargetExcludedTags!=other.TargetExcludedTags ||
-                Advantage!=other.Advantage || Disadvantage!=other.Disadvantage || TargetHpBelowPercent!=other.TargetHpBelowPercent)return false;
+                Advantage!=other.Advantage || Disadvantage!=other.Disadvantage || TargetHpBelowPercent!=other.TargetHpBelowPercent || TargetFromBehind!=other.TargetFromBehind)return false;
             int count=AttackIds?.Length??0;if(count!=(other.AttackIds?.Length??0))return false;
             if(AttackIds!=null)foreach(var id in AttackIds)if(Array.IndexOf(other.AttackIds,id)<0)return false;
             return true;
@@ -53,7 +54,7 @@ namespace HighLevelWar
         internal CrownAttackRollEntry(string sourceId,CrownAttackRollModifier rule,ECrownAttackTag all=0,ECrownAttackTag any=0,ECrownAttackTag excluded=0)
         {SourceId=sourceId;this.rule=rule.Copy();this.all=all;this.any=any;this.excluded=excluded;}
         internal bool MatchesAttack(CrownAttackProfile attack)=>rule.MatchesAttack(attack.Definition.Id) &&
-            CrownTaskInputs.MatchesAttack(attack.Definition.Tags,all,any,excluded);
+            CrownTaskInputs.MatchesAttack(attack.Tags,all,any,excluded);
         internal bool MatchesTarget(ECrownUnitTag tags)=>rule.MatchesTarget(tags);
         internal bool MatchesIncoming(ECrownAttackTag attackTags,ECrownUnitTag attackerTags)
             =>CrownTaskInputs.MatchesAttack(attackTags,all,any,excluded) && rule.MatchesTarget(attackerTags);
@@ -92,10 +93,10 @@ namespace HighLevelWar
     {
         private readonly CrownAttackFactor[] factors;
         internal CrownAttackRollTargetRules(CrownAttackFactor[] factors){this.factors=factors;}
-        public CrownAttackRollInfo Resolve(ECrownUnitTag targetTags,uint terrainMask=0,int targetHp=-1,int targetMaxHp=0)
+        public CrownAttackRollInfo Resolve(ECrownUnitTag targetTags,uint terrainMask=0,int targetHp=-1,int targetMaxHp=0,bool targetFromBehind=false)
         {
             long advantage=0,disadvantage=0;
-            foreach(var factor in factors)if(factor.Matches(targetTags,terrainMask,targetHp,targetMaxHp))
+            foreach(var factor in factors)if(factor.Matches(targetTags,terrainMask,targetHp,targetMaxHp,targetFromBehind))
             {
                 if(factor.Kind==ECrownAttackFactorKind.Advantage)advantage+=factor.Amount;
                 if(factor.Kind==ECrownAttackFactorKind.Disadvantage)disadvantage+=factor.Amount;
@@ -105,6 +106,13 @@ namespace HighLevelWar
     }
     public static class CrownAttackRollRules
     {
+        // Compare occupied-body centres so the clicked cell of a wide unit cannot change the result.
+        public static bool FromBehind(CrownUnitState actor,CrownUnitState target)
+        {
+            if(actor==null || target==null)return false;
+            float deltaX=CrownBoardRules.Footprint(actor).Center.x-CrownBoardRules.Footprint(target).Center.x;
+            return target.FacingLeft?deltaX>0:deltaX<0;
+        }
         internal static bool MatchesTargetHealth(int belowPercent,int currentHp,int maximumHp)
             =>belowPercent==0 || currentHp>0 && maximumHp>0 && (long)currentHp*100<(long)maximumHp*belowPercent;
         public static CrownAttackRollInfo Resolve(CrownAttackProfile attack,ECrownUnitTag targetTags)
@@ -122,17 +130,19 @@ namespace HighLevelWar
         public static CrownAttackRollInfo Incoming(ECrownAttackTag attackTags,ECrownUnitTag attackerTags,ICrownUnitStats target,int targetHp=-1)
         {
             long advantage=0,disadvantage=0;
+            if((attackTags&ECrownAttackTag.Healing)==0 && target is CrownUnitStats defender && defender.HasDodge)disadvantage++;
             if(target is CrownUnitStats stats)foreach(var entry in stats.IncomingRollEntries)
                 if(entry.MatchesIncoming(attackTags,attackerTags) && MatchesTargetHealth(entry.TargetHpBelowPercent,targetHp,target.Hp)){advantage+=entry.Advantage;disadvantage+=entry.Disadvantage;}
             return new CrownAttackRollInfo(advantage,disadvantage);
         }
         public static CrownIncomingRollRules IncomingSnapshot(ICrownUnitStats target)
         {
-            if(!(target is CrownUnitStats stats) || stats.IncomingRollEntries.Count==0)return null;
+            if(!(target is CrownUnitStats stats) || stats.IncomingRollEntries.Count==0 && !stats.HasDodge)return null;
             // Entry declarations own private copies. Source IDs are presentation metadata;
             // omit them from the planner's visible contract.
-            var entries=new CrownAttackRollEntry[stats.IncomingRollEntries.Count];
-            for(int i=0;i<entries.Length;i++)entries[i]=stats.IncomingRollEntries[i].WithoutSource();
+            var entries=new CrownAttackRollEntry[stats.IncomingRollEntries.Count+(stats.HasDodge?1:0)];
+            for(int i=0;i<stats.IncomingRollEntries.Count;i++)entries[i]=stats.IncomingRollEntries[i].WithoutSource();
+            if(stats.HasDodge)entries[entries.Length-1]=new CrownAttackRollEntry(null,new CrownAttackRollModifier{Disadvantage=1},excluded:ECrownAttackTag.Healing);
             return new CrownIncomingRollRules(entries);
         }
         public static CrownAttackRollTargetRules Snapshot(CrownAttackProfile attack)
@@ -146,12 +156,14 @@ namespace HighLevelWar
             var rows=value.Split('/');var rules=new CrownAttackRollModifier[rows.Length];
             for(int i=0;i<rows.Length;i++)
             {
-                var parts=rows[i].Split(':');if(parts.Length!=6 && parts.Length!=7)throw new ArgumentException("RollRules requires six fields and an optional target HP percentage");
+                var parts=rows[i].Split(':');if(parts.Length<6 || parts.Length>8)throw new ArgumentException("RollRules requires six fields, optional target HP percentage and rear condition");
+                if(parts.Length==8 && parts[7]!="0" && parts[7]!="1")throw new ArgumentException("Roll rear condition must be 0 or 1");
                 var rule=new CrownAttackRollModifier{AttackIds=parts[0].Length==0?Array.Empty<string>():parts[0].Split('|'),
                     TargetAnyTags=CrownTaskInputs.Tags(parts[1]),TargetAllTags=CrownTaskInputs.Tags(parts[2]),TargetExcludedTags=CrownTaskInputs.Tags(parts[3]),
                     Advantage=int.Parse(parts[4],NumberStyles.None,CultureInfo.InvariantCulture),
                     Disadvantage=int.Parse(parts[5],NumberStyles.None,CultureInfo.InvariantCulture),
-                    TargetHpBelowPercent=parts.Length==7?int.Parse(parts[6],NumberStyles.None,CultureInfo.InvariantCulture):0};
+                    TargetHpBelowPercent=parts.Length>=7?int.Parse(parts[6],NumberStyles.None,CultureInfo.InvariantCulture):0,
+                    TargetFromBehind=parts.Length==8 && parts[7]=="1"};
                 rule.Validate();
                 foreach(var id in rule.AttackIds)if(DataApi.GetData<CrownAttackCsvData>(id)==null)throw new ArgumentException("Unknown roll attack: "+id);
                 rules[i]=rule;

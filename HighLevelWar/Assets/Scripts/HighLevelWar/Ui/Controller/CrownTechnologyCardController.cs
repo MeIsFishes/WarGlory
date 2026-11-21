@@ -7,39 +7,77 @@ namespace HighLevelWar
     public sealed class CrownTechnologyCardController : CrownUiControllerBase<CrownTechnologyCardView>
     {
         private string id;
-        private bool hovered,researching;
         private Action<string> select;
         private Action<string,bool> hover;
         protected override void OnCrownInit()
         {
             m_View.Select.onClick.AddListener(()=>select?.Invoke(id));
+            m_View.Hover.AddCallback(EUiEvent.PointerClick,data=>m_View.Select.OnPointerClick(data));
             m_View.Hover.AddCallback(EUiEvent.Hover,_=>
             {
-                hovered=true;m_View.Selection.enabled=true;hover?.Invoke(id,true);
-                if(id!=null)UiApi.GetUiController<CrownTechnologyTooltipController>().Open((RectTransform)m_View.transform,id);
+                hover?.Invoke(id,true);
+                OpenTooltip();
             });
-            m_View.Hover.AddCallback(EUiEvent.PointerExit,_=>{hovered=false;m_View.Selection.enabled=researching;hover?.Invoke(id,false);});
+            m_View.Hover.AddCallback(EUiEvent.PointerExit,_=>hover?.Invoke(id,false));
         }
         public void Bind(CrownTechnologyCsvData data,Action<string> clicked,Action<string,bool> hovering=null)
         {
-            id=data.Id;select=clicked;hover=hovering;hovered=researching=false;m_View.Name.text=data.DisplayName;
+            if(id!=data.Id)CloseTooltip();
+            id=data.Id;select=clicked;hover=hovering;m_View.Selection.enabled=false;m_View.Name.text=data.DisplayName;
             m_View.Icon.sprite=ResourceApi.LoadSprite(data.IconKey);
             m_View.transform.localScale=Vector3.one;
         }
-        public void Refresh(CrownBattleState state,string selected)
+        private void OpenTooltip()
+        {
+            if(id==null)return;
+            var technology=DataApi.GetData<CrownTechnologyCsvData>(id);
+            var panel=UiApi.GetUiController<CrownTechnologyController>();
+            if(technology==null || panel==null)return;
+
+            string category=technology.Building+" · "+CrownTechnologyController.TierName(technology.Faction,technology.Tier);
+            string title=technology.DisplayName+"\n<size=-6>"+category+"</size>";
+            UiApi.GetUiController<CrownAttributeTooltipController>()?.Open(m_View.Icon.rectTransform,title,()=>
+            {
+                var state=panel.BattleData?.State;
+                if(id!=technology.Id || state==null || !panel.IsShown())return null;
+                var economy=state.Armies[state.CurrentPlayer].Economy;
+                string food=Cost("CROWN_TEXT_0702",technology.Food,economy.Food);
+                string gold=Cost("CROWN_TEXT_0703",technology.Gold,economy.Gold);
+                return "<b>"+LocApi.GetLocText("CROWN_TEXT_0955")+"</b>\n"+technology.Description+
+                    CrownAttributeTooltipController.SectionBreak+"<b>"+LocApi.GetLocText("CROWN_TEXT_0956")+"</b>\n"+food+"\n"+gold;
+            },m_View.Icon.sprite);
+        }
+
+        private static string Cost(string label,int amount,int available)
+        {
+            string text=LocApi.GetLocText(label)+amount;
+            return available<amount?"<color=#B3291A>"+text+"</color>":text;
+        }
+
+        private void CloseTooltip() =>
+            UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(m_View.Icon.rectTransform);
+
+        public void Refresh(CrownBattleState state,string previewId)
         {
             var data=DataApi.GetData<CrownTechnologyCsvData>(id);
-            m_View.Lock.gameObject.SetActive(data.Placeholder);
+            var currentArmy=state.Armies[state.CurrentPlayer];
+            bool locked=data.Placeholder || CrownTechnologyRules.Locked(currentArmy,data) || !CrownTechnologyRules.PrerequisitesMet(currentArmy,data);
+            var preview=string.IsNullOrEmpty(previewId)?null:DataApi.GetData<CrownTechnologyCsvData>(previewId);
+            bool previewing=!locked && preview!=null && !CrownTechnologyRules.Completed(currentArmy,preview.Id) &&
+                string.IsNullOrEmpty(currentArmy.Progression.Research.TechnologyId) && !preview.Placeholder &&
+                CrownTechnologyRules.PrerequisitesMet(currentArmy,preview) && !CrownTechnologyRules.Locked(currentArmy,preview) && CrownTechnologyRules.Locks(preview,data);
+            m_View.Lock.gameObject.SetActive(locked || previewing);
+            m_View.Lock.color=Color.white;
+            m_View.LockMask.gameObject.SetActive(locked || previewing);
+            m_View.LockMask.color=new Color(.18f,.18f,.18f,.72f);
             m_View.Hourglass.gameObject.SetActive(state.Armies[state.CurrentPlayer].Progression.Research.TechnologyId==id);
             m_View.CompletedMark.gameObject.SetActive(CrownTechnologyRules.Completed(state.Armies[state.CurrentPlayer],id));
             var army=state.Armies[state.CurrentPlayer];
             bool completed=CrownTechnologyRules.Completed(army,id);
-            researching=state.Armies[state.CurrentPlayer].Progression.Research.TechnologyId==id;
-            bool resourceShort=!completed && !researching && (army.Economy.Food<data.Food || army.Economy.Gold<data.Gold);
             m_View.Name.color=CrownUiColors.Ink;
-            m_View.Icon.material=resourceShort?m_View.Grayscale:null;
-            m_View.Icon.color=resourceShort?new Color(.74f,.74f,.74f):Color.white;
-            m_View.Selection.enabled=hovered || researching;
+            m_View.Icon.material=completed?null:m_View.Grayscale;
+            m_View.Icon.color=Color.white;
+            m_View.Selection.enabled=completed || !locked && !previewing && CrownTechnologyRules.Problems(state,state.CurrentPlayer,data).Count==0;
         }
         public void SetPosition(Vector2 position)
         {
@@ -48,7 +86,7 @@ namespace HighLevelWar
         }
         protected override void OnUiClose()
         {
-            UiApi.GetUiController<CrownTechnologyTooltipController>().CloseFor((RectTransform)m_View.transform);
+            CloseTooltip();
             hover?.Invoke(id,false);id=null;select=null;hover=null;
         }
     }

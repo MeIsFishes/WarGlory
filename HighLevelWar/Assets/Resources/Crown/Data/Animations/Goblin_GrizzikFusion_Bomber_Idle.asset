@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_Bomber_Idle
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_Bomber_Idle
+  Script: "\u65B0\u98CE\u683C\u57FA\u7840\u7206\u7834\u624B\uFF1A\u8865\u7F00\u6709\u8896\u76AE\u5E03/\u5C42\u80A9\u8863\u6446\u3001\u68D5\u88E4\u62A4\u80EB\u3001\u6B6A\u53CC\u5706\u62A4\u76EE\u955C\u3001\u5355\u675F\u53E3\u5C0F\u888B/\u659C\u5E26\u65B9\u6263\u3001\u84DD\u56F4\u5DFE\u53CA\u65E0\u6761\u7EB9\u8170\u5E03\uFF1B\u540C\u4E00\u7070\u5706\u58F3/\u77ED\u9888/\u53F3\u5F2F\u672A\u71C3\u5F15\u4FE1\uFF0C\u638C\u6258\u4E0B\u4FA7\u3002\u6309\u5C40\u90E8\u4EBA\u4F53\u548C\u5B9E\u9645\u8DB3\u5E95\u767B\u8BB0\uFF0C\u6392\u9664\u62A4\u76EE\u955C/\u5F39\u4F53\uFF1B\u8F7B\u91CD\u53CD\u5E94\u4ECD\u6258\u5F39\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_Bomber_Idle_A
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_Bomber_Idle_B
+      Offset: {x: 0.23917069, y: -0.61626774}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9740351
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2.5
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_Bomber_Idle
+  VisualId: Goblin_GrizzikFusion_Bomber
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

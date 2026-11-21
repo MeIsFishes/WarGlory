@@ -16,9 +16,11 @@ namespace HighLevelWar.Editor
     {
         private const string Output="Assets/Resources/Crown/Art/Units/Previews/";
         private const string Evidence="AutoDoc/Temp/CombatAnimation20260926/unit-previews/";
-        public static string Build(string onlyVisual=null,string[] visuals=null)
+        public static string Build(string onlyVisual=null,string[] visuals=null,bool includeStaged=false)
         {
             if(EditorApplication.isPlaying || EditorApplication.isCompiling)throw new InvalidOperationException("Idle Edit Mode required");
+            if(includeStaged && onlyVisual==null && (visuals==null || visuals.Length==0))
+                throw new ArgumentException("Staged previews require explicit visual IDs");
             ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();using var preload=UiApi.EditorOperation.BeginPreloadedViewValidationScope();
             Directory.CreateDirectory(Output);Directory.CreateDirectory(Evidence);
             var art=AssetDatabase.LoadAssetAtPath<CrownPresentationData>("Assets/Resources/Crown/Data/CrownPresentationData.asset");
@@ -50,15 +52,36 @@ namespace HighLevelWar.Editor
                 material=new Material(Shader.Find("Sprites/Default"));
                 target=new RenderTexture(512,512,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);target.Create();camera.targetTexture=target;
                 pixels=new Texture2D(512,512,TextureFormat.RGBA32,false,true);
+                void ResizeCapture(int size)
+                {
+                    if(target.width==size)return;
+                    camera.targetTexture=null;if(RenderTexture.active==target)RenderTexture.active=null;
+                    target.Release();UnityEngine.Object.DestroyImmediate(target);UnityEngine.Object.DestroyImmediate(pixels);
+                    target=new RenderTexture(size,size,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);target.Create();
+                    camera.targetTexture=target;pixels=new Texture2D(size,size,TextureFormat.RGBA32,false,true);
+                }
                 var corners=new Vector3[4];
+                var staged=includeStaged?AssetDatabase.FindAssets("t:CrownAnimationData",new[]{CrownAnimationResolutionAssets.AnimationFolder})
+                    .Select(AssetDatabase.GUIDToAssetPath).Select(p=>AssetDatabase.LoadAssetAtPath<CrownAnimationData>(p))
+                    .Where(a=>a!=null && a.Kind==CrownAnimationKind.Idle).ToArray():Array.Empty<CrownAnimationData>();
                 foreach(var layout in art.Units)
                 {
                     if(onlyVisual!=null && layout.UnitId!=onlyVisual || visuals!=null && Array.IndexOf(visuals,layout.UnitId)<0)continue;
                     if(layout.UnitId=="Republic_Priest")throw new InvalidOperationException("Retire the duplicate priest layout before generating previews");
-                    // Layouts may be staged before a model is registered. Select requires a
-                    // model ID; movement-only and unmounted art layouts have no idle preview.
-                    if(DataApi.GetData<CrownUnitModelCsvData>(layout.UnitId)==null)continue;
-                    var clip=CrownAnimationRules.Select("Idle",layout.UnitId);var frame=clip.Frames[0];
+                    bool stagedPreview=DataApi.GetData<CrownUnitModelCsvData>(layout.UnitId)==null;
+                    CrownAnimationData clip;
+                    if(!stagedPreview)
+                        clip=CrownAnimationRules.Select("Idle",layout.UnitId);
+                    else
+                    {
+                        if(!includeStaged)continue;
+                        var candidates=staged.Where(a=>a.VisualId==layout.UnitId && a.GroupId==layout.UnitId+"_Idle").ToArray();
+                        if(candidates.Length==0)continue;
+                        if(candidates.Length!=1)throw new InvalidOperationException("Ambiguous staged idle preview "+layout.UnitId);
+                        clip=candidates[0];clip.Validate();
+                    }
+                    var frame=clip.Frames[0];
+                    ResizeCapture(512);
                     // Preview authoring must use the original, never magnify an already reduced map derivative.
                     var sourceTexture=new Texture2D(2,2,TextureFormat.RGBA32,false);
                     sourceTextures.Add(sourceTexture);
@@ -80,8 +103,14 @@ namespace HighLevelWar.Editor
                     if(maxX<0)throw new InvalidOperationException("Empty unit preview "+layout.UnitId);
                     center+=new Vector3((minX+maxX+1)*.5f-256,(minY+maxY+1)*.5f-256,0)*(extent/512);
                     extent=Mathf.Max(maxX-minX+1,maxY-minY+1)*(extent/512)+2;
+                    if(stagedPreview)
+                    {
+                        int required=Mathf.Max(512,Mathf.CeilToInt(layout.MapSize*extent/46*CrownMapZoom.Maximum/4)*4);
+                        int sourceLimit=Mathf.Max(4,Mathf.FloorToInt(Mathf.Max(sourceTexture.width,sourceTexture.height)*extent/(46*frame.Scale)));
+                        ResizeCapture(Mathf.Min(required,sourceLimit));
+                    }
                     camera.transform.position=new Vector3(center.x,center.y,-10);camera.orthographicSize=extent*.5f;
-                    UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();camera.Render();RenderTexture.active=target;pixels.ReadPixels(new Rect(0,0,512,512),0,0);pixels.Apply();
+                    UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();camera.Render();RenderTexture.active=target;pixels.ReadPixels(new Rect(0,0,pixels.width,pixels.height),0,0);pixels.Apply();
                     // Sprites/Default uses premultiplied output. Store straight-alpha PNG for ordinary UI Images.
                     var colors=pixels.GetPixels();int opaque=0;
                     for(int i=0;i<colors.Length;i++)
@@ -92,11 +121,12 @@ namespace HighLevelWar.Editor
                     if(opaque<1000)throw new InvalidOperationException("Empty unit preview "+layout.UnitId);
                     pixels.SetPixels(colors);pixels.Apply();string key=string.IsNullOrEmpty(layout.PreviewSpriteKey)?layout.UnitId+"_Preview":layout.PreviewSpriteKey;string path=Output+key+".png";
                     File.WriteAllBytes(path,pixels.EncodeToPNG());AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
-                    var importer=(TextureImporter)AssetImporter.GetAtPath(path);importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;importer.alphaIsTransparency=true;importer.mipmapEnabled=false;importer.npotScale=TextureImporterNPOTScale.None;importer.maxTextureSize=512;importer.textureCompression=TextureImporterCompression.Uncompressed;importer.wrapMode=TextureWrapMode.Clamp;importer.SaveAndReimport();
+                    var importer=(TextureImporter)AssetImporter.GetAtPath(path);importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;importer.alphaIsTransparency=true;importer.mipmapEnabled=false;importer.npotScale=TextureImporterNPOTScale.None;importer.maxTextureSize=stagedPreview?Mathf.NextPowerOfTwo(pixels.width):512;importer.textureCompression=TextureImporterCompression.Uncompressed;importer.wrapMode=TextureWrapMode.Clamp;importer.SaveAndReimport();
                     layout.PreviewSpriteKey=key;layout.PreviewScale=extent/46;layout.PreviewOffset=new Vector2(center.x,center.y)-new Vector2(0,3);
                     rows.Add(layout.UnitId+"\t"+clip.Id+"\t"+key+"\t"+layout.PreviewScale+"\t"+layout.PreviewOffset+"\t"+new FileInfo(path).Length);
                 }
                 EditorUtility.SetDirty(art);AssetDatabase.SaveAssetIfDirty(art);ResourcesDictionaryBuilder.BuildResourcesDictionary();
+                ResourceApi.EditorOperation.RefreshResourcesIndex();
                 File.WriteAllLines(Evidence+"export.tsv",rows);return (rows.Count-1)+" current idle previews exported with complete weapon layers";
             }
             finally
@@ -110,11 +140,12 @@ namespace HighLevelWar.Editor
                 foreach(var texture in sourceTextures)UnityEngine.Object.DestroyImmediate(texture);
             }
         }
-        /// <summary>Fixed-camera contact sheets of actual prepared poses, both facings and two player colors.</summary>
-        public static async System.Threading.Tasks.Task<string> ExportPoseContactsAsync(string[] visuals,string output)
+        /// <summary>Fixed-camera contact sheets of actual prepared native poses in two player colors and both directions.</summary>
+        public static async System.Threading.Tasks.Task<string> ExportPoseContactsAsync(string[] visuals,string output,int cellPixels=384)
         {
             if(EditorApplication.isPlaying || EditorApplication.isCompiling || visuals==null || visuals.Length==0)
                 throw new InvalidOperationException("Registered visuals and idle Edit Mode required");
+            if(cellPixels<128 || cellPixels>2048)throw new ArgumentOutOfRangeException(nameof(cellPixels));
             if(string.IsNullOrWhiteSpace(output) || Path.IsPathRooted(output) || output.Contains("..") ||
                 !output.Replace('\\','/').StartsWith("AutoDoc/",StringComparison.Ordinal))
                 throw new ArgumentException("Preview output must be inside AutoDoc");
@@ -127,7 +158,7 @@ namespace HighLevelWar.Editor
             var priorMaterial=engine.UnitColorMaterial;var previous=RenderTexture.active;
             var front=new CrownFrontEndComponent();var materials=new HashSet<Material>();
             CrownUnitController tile=null;Camera camera=null;RenderTexture target=null;Texture2D read=null;
-            const int cell=384;var mapping=new List<string>{"Fixed ortho64 / 384px cell; rows BlueRight, BlueLeft, RedRight, RedLeft. No fitted per-pose camera."};
+            int cell=cellPixels;var mapping=new List<string>{"Fixed ortho64 / "+cell+"px cell; rows BlueRight, BlueLeft, RedRight, RedLeft. No fitted per-pose camera."};
             int samples=0;
             try
             {
@@ -158,6 +189,8 @@ namespace HighLevelWar.Editor
                         .OrderBy(c=>Order(c.Kind)).ThenBy(c=>c.Id,StringComparer.Ordinal).ToArray();
                     int count=clips.Sum(c=>c.Sequence.Frames.Length);
                     if(count<1 || count>32)throw new ArgumentException("Preview requires 1 to 32 authored poses per visual: "+visual);
+                    if(count>SystemInfo.maxTextureSize/cell || cell>SystemInfo.maxTextureSize/4)
+                        throw new ArgumentException("Pose contact sheet exceeds texture limits; reduce cellPixels: "+visual);
                     var poses=new List<(CrownAnimationData Clip,FrameAnimationRuntime Runtime,int Index)>();
                     foreach(var clip in clips)
                     {await resources.PrepareAsync(clip);var runtime=resources.Get(clip);for(int n=0;n<runtime.FrameCount;n++)poses.Add((clip,runtime,n));}
@@ -180,7 +213,7 @@ namespace HighLevelWar.Editor
                     }
                     finally{UnityEngine.Object.DestroyImmediate(contact);}
                 }
-                File.WriteAllLines(Path.Combine(output,"mapping.txt"),mapping);return samples+" native pose/color/facing samples";
+                File.WriteAllLines(Path.Combine(output,"mapping.txt"),mapping);return samples+" native pose/color samples";
             }
             finally
             {

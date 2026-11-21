@@ -7,8 +7,8 @@ namespace HighLevelWar
 {
     public sealed class CrownAttackTooltipColumnView : UiViewBase
     {
-        public TextMeshProUGUI Name, Basic, Sources;
-        public Image Divider;
+        public TextMeshProUGUI Body, Value;
+        public Image PageDivider, SectionDivider, RollArrow;
         public override Type GetControllerType()=>typeof(CrownAttackTooltipColumnController);
     }
 }

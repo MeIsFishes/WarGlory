@@ -1,0 +1,70 @@
+{
+    "TaskType":  "BehaviorTree",
+    "BindingContext":  "TaskContextCrownAnimationEvent",
+    "Root":  "Root",
+    "Nodes":  [
+                  {
+                      "Name":  "Root",
+                      "Type":  "BbxCommon.TaskBtRoot",
+                      "Fields":  {
+
+                                 },
+                      "ConnectPoints":  {
+                                            "Tasks":  [
+                                                          "PlayBurst"
+                                                      ]
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  },
+                  {
+                      "Name":  "PlayBurst",
+                      "Type":  "HighLevelWar.TaskOnceCrownAnimationOverlay",
+                      "Fields":  {
+                                     "AnimationKey":  {
+                                                          "Source":  "Blackboard",
+                                                          "Value":  "Burst.AnimationKey"
+                                                      },
+                                     "Opacity":  {
+                                                     "Source":  "Value",
+                                                     "Value":  1
+                                                 },
+                                     "Delay":  {
+                                                   "Source":  "Value",
+                                                   "Value":  0
+                                               },
+                                     "PlaybackRate":  {
+                                                          "Source":  "Value",
+                                                          "Value":  1
+                                                      },
+                                     "FadeOutSeconds":  {
+                                                            "Source":  "Value",
+                                                            "Value":  0.36
+                                                        }
+                                 },
+                      "ConnectPoints":  {
+
+                                        },
+                      "Conditions":  {
+                                         "Enter":  [
+
+                                                   ],
+                                         "During":  [
+
+                                                    ],
+                                         "Exit":  [
+
+                                                  ]
+                                     }
+                  }
+              ]
+}

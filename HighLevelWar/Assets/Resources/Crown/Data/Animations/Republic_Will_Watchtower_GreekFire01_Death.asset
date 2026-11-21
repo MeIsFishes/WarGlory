@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Republic_Will_Watchtower_GreekFire01_Death
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Republic_Will_Watchtower_GreekFire01_Death
+  Script: "\u516D\u5E27\u7ED3\u6784\u574D\u584C\uFF1A\u5F00\u88C2\u3001\u503E\u659C\u3001\u65AD\u88C2\u3001\u5760\u843D\u3001\u5C18\u70DF\u3001\u5E9F\u589F\uFF1B\u6BCF\u5E270.2\u79D2\uFF0C\u56FA\u5B9A\u753B\u5E03\u4E0E\u914D\u51C6\uFF0C\u603B1.2\u79D2\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_Republic_Will_Watchtower_GreekFire01_Death_01
+      Offset: {x: -0.18521681, y: 22.603304}
+      GroundMotion: {x: -0, y: 0}
+      Scale: 2.384459
+      Seconds: 0.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Republic_Will_Watchtower_GreekFire01_Death_02
+      Offset: {x: -0.18521681, y: 22.603304}
+      GroundMotion: {x: -0, y: 0}
+      Scale: 2.384459
+      Seconds: 0.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Republic_Will_Watchtower_GreekFire01_Death_03
+      Offset: {x: -0.18521681, y: 22.603304}
+      GroundMotion: {x: -0, y: 0}
+      Scale: 2.384459
+      Seconds: 0.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Republic_Will_Watchtower_GreekFire01_Death_04
+      Offset: {x: -0.18521681, y: 22.603304}
+      GroundMotion: {x: -0, y: 0}
+      Scale: 2.384459
+      Seconds: 0.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Republic_Will_Watchtower_GreekFire01_Death_05
+      Offset: {x: -0.18521681, y: 22.603304}
+      GroundMotion: {x: -0, y: 0}
+      Scale: 2.384459
+      Seconds: 0.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Republic_Will_Watchtower_GreekFire01_Death_06
+      Offset: {x: -0.18521681, y: 22.603304}
+      GroundMotion: {x: -0, y: 0}
+      Scale: 2.384459
+      Seconds: 0.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.2
+    Events: []
+    Dependencies: []
+  GroupId: Republic_Will_Watchtower_GreekFire01_Death
+  VisualId: Republic_Will_Watchtower_GreekFire01
+  ConditionTask: CrownAnimationAlways
+  Kind: 8
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: -0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

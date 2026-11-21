@@ -6,7 +6,7 @@ namespace HighLevelWar
 {
     public sealed class CrownUnitCardView : UiViewBase
     {
-        public Image Portrait;
+        public Image Portrait,PortraitBackdrop;
         public RawImage LockIcon;
         public TextMeshProUGUI Name,Cost;
         public UnityEngine.GameObject ResourceRow;

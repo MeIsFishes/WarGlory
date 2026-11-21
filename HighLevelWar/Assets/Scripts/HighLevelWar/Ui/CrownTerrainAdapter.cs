@@ -21,6 +21,7 @@ namespace HighLevelWar
         public CrownBuildingRoadLayout BuildingRoads {get;internal set;}
         public CrownFactionTerrainLayout Factions {get;internal set;}
         public CrownForestLayout Forests {get;internal set;}
+        public CrownForestLayout Meadows {get;internal set;}
         public RenderTexture Surface {get;private set;}
         private int surfaceRevision=-1;
         private int factionRevision=-1;
@@ -45,6 +46,13 @@ namespace HighLevelWar
             material.SetFloat("_UseBakedSurface",0);
             Factions?.Bind(material);
             Forests?.Prepare(material);
+            Meadows?.Prepare(material);
+        }
+        public void BindRocks(Material material,Material terrain)
+        {
+            material.CopyPropertiesFromMaterial(terrain);
+            // SpriteRenderer needs explicit array uploads after a material copy.
+            Factions.Bind(material);material.SetFloat("_RockOnly",1);
         }
         // Topology is immutable. Architecture roads and observed faction influence
         // invalidate this GPU cache only when their derived revisions change.
@@ -113,7 +121,7 @@ namespace HighLevelWar
         public void Dispose()
         {
             if(Topology!=null){if(Application.isPlaying)UnityEngine.Object.Destroy(Topology);else UnityEngine.Object.DestroyImmediate(Topology);}
-            Topology=null;BuildingRoads?.Dispose();BuildingRoads=null;Forests?.Dispose();Forests=null;Factions?.Dispose();Factions=null;
+            Topology=null;BuildingRoads?.Dispose();BuildingRoads=null;Forests?.Dispose();Forests=null;Meadows?.Dispose();Meadows=null;Factions?.Dispose();Factions=null;
             if(Surface!=null){Surface.Release();if(Application.isPlaying)UnityEngine.Object.Destroy(Surface);else UnityEngine.Object.DestroyImmediate(Surface);}
             Surface=null;surfaceRevision=-1;
             if(transitionSource!=null)RenderTexture.ReleaseTemporary(transitionSource);
@@ -125,7 +133,7 @@ namespace HighLevelWar
     public static class CrownTerrainAdapter
     {
         private static readonly string[] TextureProperties={"_GroundTex","_WaterTex","_ShoalTex","_BridgeTex",
-            "_RoadDirtTex","_RoadGravelTex","_RoadCobbleTex","_DetailTex","_RockTex","_ShoreTex"};
+            "_RoadDirtTex","_RoadGravelTex","_RoadCobbleTex","_RockTex"};
         public static void ValidateMaterial(Material material)
         {
             if(material==null)throw new ArgumentException("Missing terrain material");
@@ -181,42 +189,22 @@ namespace HighLevelWar
                     if(type==CrownTerrain.Bridge && !Wet(neighbour))linked=true;
                     if(linked)connections|=dx<0?1:dx>0?2:dy>0?4:8;
                 }
-                uint salt=(uint)(map.Width+map.Height*257);
                 byte r=(byte)(type==CrownTerrain.Shoal?192:Wet(type)?255:0),g=0,b=0,a=0;
                 if(type==CrownTerrain.Forest)
                 {
                     g=224;
                 }
                 if(type==CrownTerrain.Hill || type==CrownTerrain.Mountain)
-                    g=(byte)((type==CrownTerrain.Hill?128:64)+(Hash(x,y,salt+809)>.5f?2:1)*8);
+                    g=(byte)((type==CrownTerrain.Hill?128:64)+(Hash(x,y,(uint)(map.Width+map.Height*257+809))>.5f?2:1)*8);
                 if(type==CrownTerrain.Road)b=(byte)(8+connections*8);
                 if(type==CrownTerrain.Bridge){b=255;g=(byte)(connections*16);}
-                if(type==CrownTerrain.Plain && !yards[index] && decorations[index]==null)
-                {
-                    // Rock clusters are sparse local minima: an eight-neighbour exclusion
-                    // guarantees even diagonal meadow cells cannot both receive stones.
-                    float rank=Hash(x,y,salt+137);
-                    bool stone=rank<.065f;
-                    for(int dy=-1;dy<=1 && stone;dy++)for(int dx=-1;dx<=1 && stone;dx++)
-                    {
-                        if(dx==0 && dy==0)continue;
-                        int nx=x+dx,ny=y+dy;if(nx<0 || ny<0 || nx>=map.Width || ny>=map.Height)continue;
-                        int other=ny*map.Width+nx;
-                        if(types[other]!=CrownTerrain.Plain || yards[other] || decorations[other]!=null)continue;
-                        float next=Hash(nx,ny,salt+137);
-                        if(next<rank || next==rank && other<index)stone=false;
-                    }
-                    if(stone)a=153;
-                    else if(Hash(x,y,salt+997)<.17f)a=204;
-
-                }
                 if(yards[index])a=16;
                 var art=decorations[index];if(art!=null)a=8;
                 drawings[index]=new CrownTerrainDrawing(type,art?.SpriteKey??"Crown_Terrain_Plain_Quiet",art?.QuarterTurns??0,connections);
                 pixels[(map.Height-1-y)*map.Width+x]=new Color32(r,g,b,a);
             }
             var layout=new CrownTerrainLayout(map.Width,map.Height,drawings,pixels);
-            try{layout.BuildingRoads=new CrownBuildingRoadLayout(map,catalog);layout.Factions=new CrownFactionTerrainLayout(map,catalog);layout.Forests=new CrownForestLayout(map,layout.Factions);return layout;}
+            try{layout.BuildingRoads=new CrownBuildingRoadLayout(map,catalog);layout.Factions=new CrownFactionTerrainLayout(map,catalog);layout.Forests=new CrownForestLayout(map,layout.Factions);layout.Meadows=new CrownForestLayout(map,layout.Factions,true);return layout;}
             catch{layout.Dispose();throw;}
         }
         private static bool Wet(CrownTerrain type)=>type==CrownTerrain.Water || type==CrownTerrain.Shoal || type==CrownTerrain.Bridge;

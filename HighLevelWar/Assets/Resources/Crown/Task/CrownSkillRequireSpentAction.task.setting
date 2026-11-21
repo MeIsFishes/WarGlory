@@ -1,0 +1,33 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownSkill",
+    "Root": "Root",
+    "Nodes": [
+        {
+            "Name": "Root",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "RequireSpentAction"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "RequireSpentAction",
+            "Type": "HighLevelWar.TaskOnceCrownRequireSpentAction",
+            "Fields": {},
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

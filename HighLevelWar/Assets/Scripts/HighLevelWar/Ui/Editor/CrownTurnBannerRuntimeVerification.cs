@@ -60,9 +60,9 @@ namespace HighLevelWar
                 var upgrade=ObjectPool<CrownPresentationTrack>.Alloc();upgrade.Sealed=upgrade.Exclusive=true;
                 upgrade.Events.Add(new CrownBattleEvent{Kind="主城升级"});upgrade.Events.Add(new CrownBattleEvent{Kind="建筑完成"});
                 component.Presentations.Add(capture);component.Presentations.Add(upgrade);playbackField.SetValue(component,capture);
-                foreach(int mode in new[]{0,1,2})CrownPresentation.Tick(component,.5f,mode==1?2:1,false,mode==2);
-                CrownPresentation.Tick(component,20,1,true);
-                Check(capture.PresentationTime==0 && capture.PresentationIndex==0 && !capture.Started && !upgrade.Started,"normal, fast, simplified and skip paths retain the entire queue before the banner");
+                CrownPresentation.Tick(component,.5f,false);
+                CrownPresentation.Tick(component,20,true);
+                Check(capture.PresentationTime==0 && capture.PresentationIndex==0 && !capture.Started && !upgrade.Started,"normal playback and skip retain the entire queue before the banner");
                 Check(!CrownActionScheduling.CanPresent(component,capture),"queued effects are not drawable before the banner starts");
                 // Drive the authored timeline in isolation without loading a real GameStageGroup.
                 // Completion still runs the actual controller callback and releases the real queue gate.
@@ -94,19 +94,19 @@ namespace HighLevelWar
                 view.Fade.ApplyTime(.15f);Check(Mathf.Abs(view.Opacity.alpha-.5f)<.001f,"sweep starts at half-visible fade-in");
                 component.UiBlockers++;
                 ((IUiUpdate)view.Animation).OnUiUpdate(controller,.3f);
-                CrownPresentation.Tick(component,20,1,true);
+                CrownPresentation.Tick(component,20,true);
                 Check(capture.PresentationIndex==0 && upgrade.PresentationIndex==0,"queue remains unchanged throughout banner fade-in");
                 ((IUiUpdate)view.Animation).OnUiUpdate(controller,.8f);
                 Check(component.TurnBannerPending && capture.PresentationTime==0,"queue remains frozen through the hold");
                 ((IUiUpdate)view.Animation).OnUiUpdate(controller,.3f);
                 Check(!component.TurnBannerPending && component.UiBlockers==1 && component.TurnBannerUiBlockers==0,"completion announces the turn and only releases the banner blocker");
-                CrownPresentation.Tick(component,.4f,1,false);
+                CrownPresentation.Tick(component,.4f,false);
                 Check(capture.PresentationTime==0,"another modal continues to pause the queued effects after the banner");
                 component.UiBlockers=0;
                 Check(CrownActionScheduling.CanPresent(component,capture) && !CrownActionScheduling.CanPresent(component,upgrade),"existing queue order releases capture before headquarters upgrade");
-                CrownPresentation.Tick(component,.4f,1,false);
-                Check(capture.PresentationIndex==1 && upgrade.PresentationIndex==0 && !upgrade.Started,"capture plays first without advancing the later upgrade track");
-                CrownPresentation.Tick(component,20,1,true);
+                CrownPresentation.Tick(component,.4f,false);
+                Check(capture.Started && Mathf.Abs(capture.PresentationTime-.4f)<.0001f && capture.PresentationIndex==0 && upgrade.PresentationIndex==0 && !upgrade.Started,"capture follows its authored clock without advancing the later upgrade track");
+                CrownPresentation.Tick(component,20,true);
                 Check(component.Presentations.Count==0 && component.State.Phase==CrownPhase.Ready,"all remaining queued entries finish through the original presentation path");
                 var boardSource=Resources.Load<GameObject>("Crown/UI/CrownBoard").GetComponent<CrownBoardView>();
                 board=(CrownBoardController)UiApi.OpenUiController(boardSource,UiApi.GetUiControllerTypeId(boardSource),UiCanvasViewport.GetContentRoot(canvas),false);

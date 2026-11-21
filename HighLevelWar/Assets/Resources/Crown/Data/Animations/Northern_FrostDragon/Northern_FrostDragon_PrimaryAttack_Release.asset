@@ -18,7 +18,7 @@ MonoBehaviour:
   Script: "\u666E\u901A\u5410\u606F\u5F20\u53E3\u53D1\u5C04\u59FF\u6001\uFF1B\u51B0\u606F\u7279\u6548\u72EC\u7ACB\u53E0\u5C42\uFF0C\u4E0D\u70D8\u7119\u5728\u4EBA\u7269\u56FE\u5185\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_NOR_FDR_Pose_05
+    - SpriteKey: Crown_Northern_FrostDragon_PrimaryAttack_01
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1

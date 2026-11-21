@@ -10,11 +10,100 @@ namespace HighLevelWar
 {
     public static partial class CrownBoardUiBuilder
     {
+        private const string HeroLevelBadgePath="Assets/Resources/Crown/Art/UI/Crown_UI_HeroLevelBadge_Dark.png";
+
+        public static void UpdateUnitInfo()
+        {
+            const string path="Assets/Resources/Crown/UI/CrownBoard.prefab";
+            var root=PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var view=root.GetComponent<CrownBoardView>();
+                int index=view.UnitPanel.transform.GetSiblingIndex();
+                UnityEngine.Object.DestroyImmediate(view.UnitPanel);
+                AddUnitInfo(view,(RectTransform)root.transform);
+                view.UnitPanel.transform.SetSiblingIndex(index);
+                view.UnitPanel.GetComponent<Image>().color=CrownUiColors.Panel;
+                view.InfoPortraitFrame.GetComponent<Image>().color=CrownUiColors.Panel;
+                CrownUiEditor.LocalizeTexts(view);
+                UiApi.EditorOperation.PreInitializeView(view);
+                PrefabUtility.SaveAsPrefabAsset(root,path,out bool saved);
+                if(!saved)throw new InvalidOperationException("Failed to save the battle unit panel.");
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+        }
+
+        private static void AddUnitInfo(CrownBoardView view,RectTransform root)
+        {
+            var panel=CrownUiEditor.Image("UnitPanel",root,0,0,CrownBoardController.UnitInfoWidth,CrownBoardController.UnitInfoHeight,Color.white,true);
+            var detail=panel.rectTransform;
+            Pin(detail,Vector2.zero,Vector2.one*24+detail.sizeDelta*.5f);
+            panel.raycastTarget=true;
+            panel.pixelsPerUnitMultiplier=4;
+            view.UnitPanel=panel.gameObject;
+
+            var paper=CrownUiEditor.Image("Paper",detail,0,-28.5f,732,295,CrownUiColors.Parchment,true);
+            paper.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_Parchment.png");
+            if(paper.sprite==null)throw new InvalidOperationException("Missing unit detail parchment.");
+            paper.pixelsPerUnitMultiplier=12;
+
+            var portraitFrame=CrownUiEditor.Image("InfoPortraitFrame",detail,-224,-28,248,252,Color.white,true);
+            portraitFrame.pixelsPerUnitMultiplier=12;
+            view.InfoPortraitFrame=portraitFrame.rectTransform;
+            var portraitClip=CrownUiEditor.Rect("PortraitClip",portraitFrame.transform,0,0,236,236);
+            portraitClip.gameObject.AddComponent<RectMask2D>();
+            var portraitSky=CrownUiEditor.Rect("PortraitSky",portraitClip,0,0,236,236).gameObject.AddComponent<RawImage>();
+            portraitSky.texture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_UI_UnitPortraitBackdrop.png");
+            if(portraitSky.texture==null)throw new InvalidOperationException("Missing unit portrait backdrop.");
+            portraitSky.uvRect=new Rect(.18f,.08f,.3f,.3f);
+            portraitSky.raycastTarget=false;
+            view.InfoPortraitBackdrop=portraitSky;
+            view.Portrait=CrownUiEditor.Image("Portrait",portraitClip,0,0,236,236,Color.white);
+            view.Portrait.preserveAspect=true;
+            view.InfoFactionFlag=CrownUiEditor.Image("InfoFactionFlag",portraitFrame.transform,-92,94,64,80,Color.white);
+            view.InfoFactionFlag.preserveAspect=true;
+            view.InfoFactionFlag.raycastTarget=false;
+
+            var summary=CrownUiEditor.Rect("UnitSummary",detail,126,-29,440,278);
+            view.UnitSummary=summary.gameObject;
+            view.UnitStateStatus=CrownUiEditor.Text("StateStatus",summary,"",-106,125,228,28,18);
+            view.UnitStateStatus.color=CrownUiColors.Ink;
+            view.UnitStateStatus.enableWordWrapping=false;
+            view.UnitStateStatus.overflowMode=TextOverflowModes.Ellipsis;
+            AddUnitAttributes(view,summary);
+
+            var header=CrownUiEditor.Rect("UnitHeader",detail,0,144,detail.rect.width,52);
+            view.UnitTitle=CrownUiEditor.Text("UnitTitle",header,"",0,0,460,52,32);
+            var titleRect=view.UnitTitle.rectTransform;
+            titleRect.anchorMin=Vector2.zero;
+            titleRect.anchorMax=Vector2.one;
+            titleRect.offsetMin=new Vector2(CrownBoardController.UnitTitleLeft,0);
+            titleRect.offsetMax=new Vector2(-268,0);
+            view.UnitTitle.fontStyle=FontStyles.Bold;
+            view.UnitTitle.richText=false;
+            view.UnitTitle.enableWordWrapping=false;
+            view.UnitTitle.enableAutoSizing=true;
+            view.UnitTitle.fontSizeMin=14;
+            view.UnitTitle.fontSizeMax=32;
+
+            var outlineMaterial=AssetDatabase.LoadAssetAtPath<Material>(CrownUiEditor.Folder+"CrownFeedbackText.mat");
+            if(outlineMaterial==null)throw new InvalidOperationException("Missing text outline material.");
+            view.UnitPlayerName=CrownUiEditor.Text("PlayerName",header,"",236,0,224,52,24);
+            view.UnitPlayerName.alignment=TextAlignmentOptions.MidlineRight;
+            view.UnitPlayerName.fontStyle=FontStyles.Bold;
+            view.UnitPlayerName.richText=false;
+            view.UnitPlayerName.enableWordWrapping=false;
+            view.UnitPlayerName.overflowMode=TextOverflowModes.Ellipsis;
+            view.UnitPlayerName.fontSharedMaterial=outlineMaterial;
+            AddHeroExperience(view,header,outlineMaterial);
+            view.UnitPanel.SetActive(false);
+        }
+
         public static void ImportExperienceArt()
         {
-            foreach(string name in new[]{"Crown_UI_HeroLevelBadge_Dark","Crown_UI_HeroExperienceTrack_Dark","Crown_UI_HeroExperienceFill_Dark"})
+            const string name="Crown_UI_HeroLevelBadge_Dark";
             {
-                string path="Assets/Resources/Crown/Art/UI/"+name+".png";
+                const string path=HeroLevelBadgePath;
                 AssetDatabase.ImportAsset(path);
                 var importer=(TextureImporter)AssetImporter.GetAtPath(path);
                 var source=new Texture2D(2,2,TextureFormat.RGBA32,false);
@@ -26,17 +115,15 @@ namespace HighLevelWar
                         if(pixels[y*source.width+x].a>128){left=Mathf.Min(left,x);right=Mathf.Max(right,x);bottom=Mathf.Min(bottom,y);top=Mathf.Max(top,y);}
                     if(right<left)throw new InvalidOperationException("Empty experience artwork: "+path);
                     // Keep a transparent gutter after import downsampling so filtered edges are not clipped.
-                    int maximumSize=name.Contains("LevelBadge")?256:512;
+                    const int maximumSize=256;
                     int padding=Mathf.CeilToInt(Mathf.Max(source.width,source.height)*4f/maximumSize);
                     left=Mathf.Max(0,left-padding);right=Mathf.Min(source.width-1,right+padding);
                     bottom=Mathf.Max(0,bottom-padding);top=Mathf.Min(source.height-1,top+padding);
                     importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Multiple;
                     var settings=new TextureImporterSettings();importer.ReadTextureSettings(settings);
                     settings.spriteMeshType=SpriteMeshType.FullRect;importer.SetTextureSettings(settings);
-                    int cap=(top-bottom+1)/2;
                     importer.spritesheet=new[]{new SpriteMetaData{name=name,rect=new Rect(left,bottom,right-left+1,top-bottom+1),
-                        alignment=(int)SpriteAlignment.Center,pivot=Vector2.one*.5f,
-                        border=name.Contains("ExperienceTrack")?new Vector4(cap,cap/3,cap,cap/3):Vector4.zero}};
+                        alignment=(int)SpriteAlignment.Center,pivot=Vector2.one*.5f}};
                     importer.spritePixelsPerUnit=100;importer.alphaIsTransparency=true;importer.mipmapEnabled=true;
                     importer.mipmapFilter=TextureImporterMipFilter.KaiserFilter;
                     importer.mipMapsPreserveCoverage=false;importer.streamingMipmaps=false;
@@ -47,21 +134,24 @@ namespace HighLevelWar
                 finally{UnityEngine.Object.DestroyImmediate(source);}
             }
         }
-        private static Sprite ExperienceSprite(string name)
-            =>AssetDatabase.LoadAllAssetsAtPath("Assets/Resources/Crown/Art/UI/"+name+".png").OfType<Sprite>().Single();
-
         private static void AddUnitAttributes(CrownBoardView view,RectTransform summary)
         {
-            var list=CrownUiEditor.Rect("Attributes",summary,126,-4,440,144);
+            var list=CrownUiEditor.Rect("Attributes",summary,0,107,440,108);
+            list.pivot=new Vector2(.5f,1);
             view.UnitAttributes=list.gameObject.AddComponent<UiList>();
             view.UnitAttributes.ArragementType=UiList.EArrangement.ConstantSlot;
             view.UnitAttributes.ConstantSlotDirection=UiList.EDirection.Vertical;
             view.UnitAttributes.ConstantSlotSize=new Vector2(220,36);view.UnitAttributes.UseTranslation=false;
-            view.UnitTagsRoot=CrownUiEditor.Rect("Tags",summary,126,-88,440,68);view.UnitTagsRoot.pivot=new Vector2(.5f,1);
+            view.UnitTagsRoot=CrownUiEditor.Rect("Tags",summary,0,-13,440,126);view.UnitTagsRoot.pivot=new Vector2(.5f,1);
             var label=CrownUiEditor.Text("Label",view.UnitTagsRoot,"CROWN_TEXT_0858",-190,-16,56,32,22);
-            label.rectTransform.anchorMin=label.rectTransform.anchorMax=new Vector2(.5f,1);label.color=new Color(.81f,.79f,.70f);
-            view.UnitTags=CrownUiEditor.Text("Value",view.UnitTagsRoot,"",30,0,380,68,22);
-            view.UnitTags.rectTransform.anchorMin=view.UnitTags.rectTransform.anchorMax=view.UnitTags.rectTransform.pivot=new Vector2(.5f,1);
+            label.rectTransform.anchorMin=label.rectTransform.anchorMax=new Vector2(.5f,1);label.color=CrownUiColors.Ink;
+            view.UnitTags=CrownUiEditor.Text("Value",view.UnitTagsRoot,"",30,0,380,126,22);
+            view.UnitTags.color=CrownUiColors.Ink;
+            var valueRect=view.UnitTags.rectTransform;
+            valueRect.anchorMin=new Vector2(.5f,0);
+            valueRect.anchorMax=valueRect.pivot=new Vector2(.5f,1);
+            valueRect.sizeDelta=new Vector2(380,0);
+            valueRect.anchoredPosition=new Vector2(30,0);
             view.UnitTags.alignment=TextAlignmentOptions.TopLeft;view.UnitTags.overflowMode=TextOverflowModes.Ellipsis;
             view.UnitTags.enableWordWrapping=true;
             var hit=CrownUiEditor.Image("Hover",view.UnitTagsRoot,-190,-16,56,32,Color.clear);hit.raycastTarget=true;
@@ -69,27 +159,32 @@ namespace HighLevelWar
             view.UnitTagHover=hit.gameObject.AddComponent<UiEventListener>();
         }
 
-        private static void AddHeroExperience(CrownBoardView view)
+        private static void AddHeroExperience(CrownBoardView view,RectTransform header,Material outlineMaterial)
         {
-            view.HeroExperienceRoot=CrownUiEditor.Rect("HeroExperience",view.UnitPanel.transform,-232,-130,210.8f,44.2f);
-            var track=CrownUiEditor.Image("Track",view.HeroExperienceRoot,18.7f,0,173.4f,23.8f,Color.white);
-            track.sprite=ExperienceSprite("Crown_UI_HeroExperienceTrack_Dark");track.type=Image.Type.Sliced;
-            // Unity scales Sprite PPU with the import size; compensate so the sliced end caps keep their shape.
-            track.pixelsPerUnitMultiplier=track.sprite.rect.height*100/(track.sprite.pixelsPerUnit*23.8f);
-            var fill=CrownUiEditor.Image("Fill",track.transform,0,0,166.6f,15.3f,Color.white);
-            fill.sprite=ExperienceSprite("Crown_UI_HeroExperienceFill_Dark");fill.type=Image.Type.Filled;
-            fill.fillMethod=Image.FillMethod.Horizontal;fill.fillOrigin=0;view.HeroExperienceFill=fill;
-            view.HeroExperienceValue=CrownUiEditor.Text("Experience",track.transform,"",2.55f,0,153,22.1f,15);
-            view.HeroExperienceValue.alignment=TextAlignmentOptions.Center;view.HeroExperienceValue.fontStyle=FontStyles.Bold;
-            view.HeroExperienceValue.enableAutoSizing=true;view.HeroExperienceValue.fontSizeMin=10.2f;
-            view.HeroExperienceValue.fontSize=view.HeroExperienceValue.fontSizeMax=15.3f;
-            var badge=CrownUiEditor.Image("LevelFrame",view.HeroExperienceRoot,-83.3f,0,44.2f,44.2f,Color.white);
-            badge.sprite=ExperienceSprite("Crown_UI_HeroLevelBadge_Dark");badge.preserveAspect=true;
+            const float diameter=44.2f;
+            var sprite=AssetDatabase.LoadAllAssetsAtPath(HeroLevelBadgePath).OfType<Sprite>().Single();
+            view.HeroExperienceRoot=CrownUiEditor.Rect("HeroExperience",header,54,-3,diameter,diameter);
+            view.HeroExperienceRoot.anchorMin=view.HeroExperienceRoot.anchorMax=new Vector2(0,.5f);
+            var badge=CrownUiEditor.Image("LevelFrame",view.HeroExperienceRoot,0,0,diameter,diameter,Color.white);
+            badge.sprite=sprite;
+            badge.preserveAspect=true;
+            badge.raycastTarget=true;
+            view.HeroExperienceHover=badge.gameObject.AddComponent<UiEventListener>();
+            var fill=CrownUiEditor.Image("Fill",badge.transform,0,0,34,34,new Color32(242,207,87,255));
+            fill.sprite=AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
+            if(fill.sprite==null)throw new InvalidOperationException("Missing circular progression sprite.");
+            fill.preserveAspect=true;
+            fill.type=Image.Type.Filled;
+            fill.fillMethod=Image.FillMethod.Radial360;
+            fill.fillOrigin=(int)Image.Origin360.Top;
+            fill.fillClockwise=true;
+            fill.fillAmount=0;
+            view.HeroExperienceFill=fill;
             view.HeroLevel=CrownUiEditor.Text("Level",badge.transform,"",0,0,30.6f,30.6f,20);
             view.HeroLevel.fontSize=20.4f;
             view.HeroLevel.alignment=TextAlignmentOptions.Center;view.HeroLevel.fontStyle=FontStyles.Bold;
-            view.HeroLevel.color=view.HeroExperienceValue.color=new Color(.92f,.88f,.77f);
-            view.HeroLevel.font=view.HeroExperienceValue.font=CrownUiEditor.SerifFont();
+            view.HeroLevel.color=new Color(.92f,.88f,.77f);
+            view.HeroLevel.fontSharedMaterial=outlineMaterial;
             view.HeroExperienceRoot.gameObject.SetActive(false);
         }
     }

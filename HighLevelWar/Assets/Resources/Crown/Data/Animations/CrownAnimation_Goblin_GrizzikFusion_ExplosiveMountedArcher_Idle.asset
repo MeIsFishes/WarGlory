@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_ExplosiveMountedArcher_Idle
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_ExplosiveMountedArcher_Idle
+  Script: "\u53CC\u666E\u901A\u5F85\u673A\uFF1A\u6210\u5E74\u6A44\u6984\u7EFF\u54E5\u5E03\u6797\u3001\u76AE\u94C1\u730E\u8863/\u53CC\u77ED\u80F8\u62A4\u7247/\u84DD\u5DFE\u8170\u5E03\uFF0C\u957F\u6728\u5F13\u8FDE\u7EED\u81EA\u7136\u5F27\u53CA\u4E24\u68A2\u76F4\u5F26\uFF0C\u666E\u901A\u7EC6\u957F\u7BAD\u5C16\u540E\u5C0F\u836F\u7B52/\u7126\u9ED1\u71C3\u70E7\u5F15\u7EBF/\u706B\u820C\u548C\u81EA\u7136\u706B\u661F\uFF1B\u52A0\u5BBD\u7BAD\u888B\u9AD8\u80CC\u9A91\u624B\u8EAB\u540E\uFF0C\u8F7B\u978D\u666E\u901A\u91CE\u732A\uFF0C\u7F30\u7EF3\u677E\u642D\u3002B\u62AC\u988F\u5F00\u80F8\u7F13\u606F\uFF0C\u4F53\u578B\u989C\u8272\u88C5\u5907\u4FDD\u6301\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Idle_A
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Idle_B
+      Offset: {x: -0.036682617, y: 0.2567783}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2.5
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_ExplosiveMountedArcher_Idle
+  VisualId: Goblin_GrizzikFusion_ExplosiveMountedArcher
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

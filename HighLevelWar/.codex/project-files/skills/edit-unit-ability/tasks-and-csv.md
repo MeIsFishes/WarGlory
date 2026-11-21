@@ -9,8 +9,11 @@
 | Id / NameKey / DescriptionKey / IconKey | 唯一身份、双语键与资源键；普通技能图源在Assets/Resources/Crown/Art/Skills/，升级/科技共享图沿原位置 |
 | IconUv | 可选归一化x;y;width;height，空值全图；按Sprite区域计算，只移除留边，不裁主体；不假定其他显示入口共享此裁剪 |
 | Activation | Active或Passive，空值沿用Active |
+| LevelChangedTask | 被动可选同步等级变化入口，使用同一PassiveBlackboard与TaskContextCrownPassive；主动不得配置；按当前等级重算并替换来源，不拆装其他监听 |
 | PassiveTask / PassiveBlackboard | 被动唯一初始化入口和参数，详见[被动](passives-and-unlocks.md)；不同时配置主动字段 |
 | CastCellTask / CastCellBlackboard | 主动只读施放格入口与参数，必须有图 |
+| CastConditionTask / CastConditionBlackboard | 可选的同步只读施放资格图及独立参数；图失败时拒绝施放 |
+| CastMode | Default 沿施放格图选择目标；Self 直接以施法者为目标；SelfCell 直接以其所在格为目标 |
 | SkillType / AttackId | Attack、Heal或Other；前两类需相应载荷，Other不得配AttackId/TargetTask |
 | TargetTask / TargetBlackboard | 攻击/治疗可选目标筛选；空值走既有单目标逻辑 |
 | EffectTask / EffectBlackboard | 同步实际效果图及独立黑板，必须有图 |
@@ -21,12 +24,13 @@
 
 AttackId须匹配现有载荷选择；专用载荷核对SkillOnly，按普通攻击缩放核对DamageSourceAttackId/DamageMultiplier。含参数描述沿CrownTechnologyText解析，不复制可调数值。
 
-## 主动三阶段
+## 主动阶段
 
-三阶段绑定TaskContextCrownSkill，分别注入自己的黑板，不依赖上一阶段参数。
+各阶段绑定TaskContextCrownSkill，分别注入自己的黑板。
 
 | 职责 | 参照图/节点 | 必要语义 |
 | --- | --- | --- |
+| 条件 | CrownSkillRequireWounded / CrownSkillRequireSpentAction / CrownSkillFindUnits | 独立判定施放资格；范围预览可以单独运行 |
 | 范围 | CrownSkillCastCells / TaskOnceCrownSkillCells | TargetType、MinRange、Range、AreaRadius、GridColor；只读、不抽随机 |
 | 目标 | CrownSkillAreaTargets / TaskOnceCrownSkillTargets | 正式执行抽样，不能放进范围预览 |
 | 效果 | CrownSkillCatapult / TaskOnceCrownSkillAttack；CrownSkillReload / TaskOnceCrownSkillRemoveBuff | 复用既有结算；成功设置Resolved，不重复扣费 |

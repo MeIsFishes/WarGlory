@@ -1,10 +1,8 @@
 using System;
-using System.Collections.Generic;
-using BbxCommon;
 
 namespace HighLevelWar
 {
-    /// <summary>Derived faction influence; never changes terrain movement, ownership or battle RNG.</summary>
+    /// <summary>Shared settlement influence geometry; competition is always calculated per player.</summary>
     public static class CrownFactionTerrainRules
     {
         public static int Radius(int prosperity)
@@ -17,7 +15,5 @@ namespace HighLevelWar
             foreach(var member in building.Members)distance=Math.Min(distance,cell.Distance(member));
             return distance;
         }
-        public static void Fill(CrownMapDefinition map,IReadOnlyList<int> factions,IReadOnlyList<int> prosperity,int[] result)
-            =>CrownTerritoryRules.Fill(map,factions,prosperity,Enum.GetValues(typeof(CrownFaction)).Length,result);
     }
 }

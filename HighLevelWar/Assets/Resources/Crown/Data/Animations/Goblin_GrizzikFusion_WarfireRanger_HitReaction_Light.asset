@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_WarfireRanger_HitReaction_Light
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_WarfireRanger_HitReaction_Light
+  Script: "\u6218\u706B\u6E38\u4FA0\uFF1A\u8FD1\u4FA7\u957F\u76F4\u5251\uFF0C\u8FDC\u4FA7\u53CC\u8F6F\u7EF3\u8FDE\u63A5\u88C5\u5F39\u76AE\u515C\uFF0C\u8170\u6302\u4E24\u5F39\u3001\u53CC\u6302\u7A7A\u9798\u3002\u666E\u901A\u53CC\u547C\u5438\u3001\u75B2\u52B3\u4FEF\u8EAB\uFF1B\u53CC\u4F4E\u6B65\u771F\u5B9E\u6362\u817F\u54040.6\u79D2\u3002\u8FD1\u6218\u4E0A\u6311\u4F4E\u5230\u9AD8/\u4E0B\u5288\u9AD8\u5230\u4F4E\uFF0C\u5E73\u6ED1\u767D\u84DD\u98CE\u6536\u5F53\u524D\u5251\u5C16\uFF1B\u6295\u5F39\u524D\u8FDC\u4FA7\u80A9\u81C2\u81EA\u7136\u5916\u4E3E\u3001\u8098\u8155\u8FDE\u7EED\uFF0C\u8FD1\u624B\u4FDD\u7559\u957F\u5251\uFF0C\u65E0\u5F13\u7BAD\u3002\u8F7B\u91CD\u540E\u4EF0\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_WarfireRanger_Hit_Light
+      Offset: {x: -0.3494475, y: -0.03176753}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Hit_Light;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_WarfireRanger_HitReaction
+  VisualId: Goblin_GrizzikFusion_WarfireRanger
+  ConditionTask: CrownAnimationLightHit
+  Kind: 1
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationHitPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1.1;Echo.ToScale,float,1;Echo.FromAlpha,float,0;Echo.ToAlpha,float,1;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

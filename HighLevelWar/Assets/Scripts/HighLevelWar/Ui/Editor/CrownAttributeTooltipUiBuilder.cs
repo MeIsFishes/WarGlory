@@ -34,9 +34,6 @@ namespace HighLevelWar
         public static void Build()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode only");
-            AssetDatabase.ImportAsset(DividerPath);var importer=(TextureImporter)AssetImporter.GetAtPath(DividerPath);
-            ConfigureDividerSampling(importer);importer.SaveAndReimport();
-            CrownAttackTooltipColumnUiBuilder.Build();
             var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
             var temporary=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Additive);
             try
@@ -55,25 +52,46 @@ namespace HighLevelWar
             var root=CrownUiEditor.Rect("CrownAttributeTooltip",null,0,0,1920,1080);
             var v=root.gameObject.AddComponent<CrownAttributeTooltipView>();v.DefaultShow=false;
             var panel=CrownUiEditor.Image("Panel",root,0,0,480,520,Color.white,true);panel.raycastTarget=true;v.Panel=panel.rectTransform;
-            v.Title=CrownUiEditor.Text("Title",v.Panel,"",0,-52,400,64,26);
-            v.Title.enableAutoSizing=true;v.Title.fontSizeMin=16;v.Title.fontSizeMax=26;
-            v.Title.rectTransform.anchorMin=v.Title.rectTransform.anchorMax=new Vector2(.5f,1);
-            var viewport=CrownUiEditor.Rect("Viewport",v.Panel,0,-40,400,-136);
+            var paper=CrownUiEditor.Image("Paper",v.Panel,0,0,448,488,Color.white,true);
+            paper.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_Parchment.png");
+            paper.pixelsPerUnitMultiplier=12;
+            v.Paper=paper.rectTransform;
+            v.Paper.anchorMin=Vector2.zero;v.Paper.anchorMax=Vector2.one;
+            v.Paper.offsetMin=new Vector2(16,16);v.Paper.offsetMax=new Vector2(-16,-16);
+            v.Header=CrownUiEditor.Rect("Header",v.Panel,0,-58,400,84);
+            v.Header.anchorMin=new Vector2(0,1);v.Header.anchorMax=Vector2.one;
+            v.Header.sizeDelta=new Vector2(-80,84);
+            v.Header.anchoredPosition=new Vector2(0,-58);
+            v.Icon=CrownUiEditor.Image("Icon",v.Header,26,0,52,52,Color.white);
+            v.Icon.preserveAspect=true;
+            v.Icon.rectTransform.anchorMin=v.Icon.rectTransform.anchorMax=new Vector2(0,.5f);
+            v.Icon.rectTransform.anchoredPosition=new Vector2(26,0);
+            v.Title=CrownUiEditor.Text("Title",v.Header,"",0,0,400,64,26);
+            v.Title.enableAutoSizing=false;
+            v.Title.rectTransform.anchorMin=Vector2.zero;v.Title.rectTransform.anchorMax=Vector2.one;
+            v.Title.rectTransform.offsetMin=v.Title.rectTransform.offsetMax=Vector2.zero;
+
+            v.PageTitleViewport=CrownUiEditor.Rect("PageTitleViewport",v.Panel,0,-48,400,64);
+            v.PageTitleViewport.anchorMin=new Vector2(0,1);v.PageTitleViewport.anchorMax=Vector2.one;
+            v.PageTitleViewport.sizeDelta=new Vector2(-80,64);
+            v.PageTitleViewport.anchoredPosition=new Vector2(0,-48);
+            v.PageTitleViewport.gameObject.AddComponent<RectMask2D>();
+            var titles=CrownUiEditor.Rect("PageTitles",v.PageTitleViewport,0,0,400,64);
+            titles.anchorMin=titles.anchorMax=titles.pivot=new Vector2(0,1);titles.anchoredPosition=Vector2.zero;
+            v.PageTitles=titles.gameObject.AddComponent<UiList>();v.PageTitles.ArragementType=UiList.EArrangement.Manual;
+
+            var viewport=CrownUiEditor.Rect("Viewport",v.Panel,0,0,400,-80);
             viewport.anchorMin=new Vector2(.5f,0);viewport.anchorMax=new Vector2(.5f,1);
             viewport.gameObject.AddComponent<RectMask2D>();
             var hit=viewport.gameObject.AddComponent<Image>();hit.color=Color.clear;hit.raycastTarget=true;
             var content=CrownUiEditor.Rect("Content",viewport,0,0,400,800);
             content.anchorMin=content.anchorMax=content.pivot=new Vector2(.5f,1);
-            v.Details=CrownUiEditor.Text("Details",content,"",0,0,400,800,22);
-            v.Details.alignment=TMPro.TextAlignmentOptions.TopLeft;
-            v.Details.rectTransform.anchorMin=v.Details.rectTransform.anchorMax=v.Details.rectTransform.pivot=new Vector2(.5f,1);
             v.Scroll=viewport.gameObject.AddComponent<ScrollRect>();v.Scroll.viewport=viewport;v.Scroll.content=content;
             v.Scroll.horizontal=false;v.Scroll.movementType=ScrollRect.MovementType.Clamped;
             v.Scroll.scrollSensitivity=80;
-            var columns=CrownUiEditor.Rect("AttackColumns",content,0,0,400,400);
-            columns.anchorMin=columns.anchorMax=columns.pivot=new Vector2(0,1);columns.anchoredPosition=Vector2.zero;
-            v.AttackColumns=columns.gameObject.AddComponent<UiList>();v.AttackColumns.ArragementType=UiList.EArrangement.Manual;
-            columns.gameObject.SetActive(false);
+            var sections=CrownUiEditor.Rect("Sections",content,0,0,400,400);
+            sections.anchorMin=sections.anchorMax=sections.pivot=new Vector2(0,1);sections.anchoredPosition=Vector2.zero;
+            v.Sections=sections.gameObject.AddComponent<UiList>();v.Sections.ArragementType=UiList.EArrangement.Manual;
             AddScrollbar(v,false);AddScrollbar(v,true);
             CrownUiEditor.Save(v,"CrownAttributeTooltip");
         }

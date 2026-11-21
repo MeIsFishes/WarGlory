@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_RocketOgre_MeleeAttack
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_RocketOgre_MeleeAttack
+  Script: "\u53CC\u624B\u627F\u6258\u5927\u53E3\u5F84\u5C01\u95ED\u94C1\u7B52\uFF0C\u8FD1\u6218\u7528\u8EAB\u4F53\u8E22\u8E29\u800C\u4E0D\u6325\u7B52\u3002A\u5355\u8DB3\u652F\u6491\u3001\u8FD1\u817F\u5411\u53F3\u524D\u8E22\uFF0C\u77ED\u767D\u98CE\u6CBF\u540E\u4E0B\u5230\u524D\u4E0A\u8DEF\u5F84\u6536\u4E8E\u8E22\u811A\u524D\u7F18\u4E0B\uFF1BB\u524D\u538B\u5C48\u819D\u5411\u53F3\u4E0B\u8E29\uFF0C\u77ED\u767D\u98CE\u6CBF\u4E0A\u5DE6\u5230\u4E0B\u53F3\u6536\u5F53\u524D\u4F4E\u811A\u3002\u53CC\u63E1\u3001\u53CC\u540A\u70B9\u4E0E\u80CC\u5907\u7528\u706B\u7BAD\u4FDD\u6301\uFF0C\u5173\u8282\u81EA\u7136\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_RocketOgre_Attack_01
+      Offset: {x: 3.56875, y: -0.392002}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2113407
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_RocketOgre_Attack_02
+      Offset: {x: 2.1539419, y: -0.21061635}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2113407
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_RocketOgre_MeleeAttack
+  VisualId: Goblin_GrizzikFusion_RocketOgre
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

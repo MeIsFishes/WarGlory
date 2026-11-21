@@ -8,7 +8,7 @@ namespace HighLevelWar
     public sealed class CrownProductionView : UiViewBase
     {
         public UiList Units;
-        public Image Portrait,BuildingPortrait;
+        public Image Portrait,BuildingPortrait,PortraitBackdrop;
         public Material MatteBuildingSurface;
         public RectTransform DetailContent,Panel,DetailPaper,CostFrame;
         public ScrollRect DetailScroll,RosterScroll;

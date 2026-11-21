@@ -8,7 +8,7 @@ namespace HighLevelWar
     public sealed class CrownFactionCsvData : CsvDataBase<CrownFactionCsvData>
     {
         public CrownFaction Id;
-        public string EmblemKey,HeaderFlagKey,StartingUnitId,HeadquartersId;
+        public string EmblemKey,HeaderFlagKey,StartingUnitId,HeadquartersId,UnitBackdropKey;
         public string DisplayNameKey;
         public string TerrainJsonKey;
         public bool UsesTribute;
@@ -50,6 +50,8 @@ namespace HighLevelWar
         {
             Id=ParseEnumFromKey<CrownFaction>(nameof(Id));DisplayName=GetStringFromKey(nameof(DisplayName));
             EmblemKey=GetStringFromKey(nameof(EmblemKey));HeaderFlagKey=GetStringFromKey(nameof(HeaderFlagKey));
+            UnitBackdropKey=GetStringFromKey(nameof(UnitBackdropKey));
+            if(string.IsNullOrWhiteSpace(UnitBackdropKey))throw new ArgumentException("Faction unit backdrop required: "+Id);
             UnitIds=GetStringFromKey(nameof(UnitIds)).Split(';');HeadquartersId=GetStringFromKey(nameof(HeadquartersId)).Trim();
             StartingUnitId=GetStringFromKey(nameof(StartingUnitId));
             TerrainJsonKey=GetStringFromKey(nameof(TerrainJsonKey));

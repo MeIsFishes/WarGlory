@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19,8 +19,8 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_WILL_TOWER_MUSKET_04_Idle_Flat_01
-      Offset: {x: 0.08070946, y: 18.085304}
-      GroundMotion: {x: 0, y: 0}
+      Offset: {x: -0.08070946, y: 18.085304}
+      GroundMotion: {x: -0, y: 0}
       Scale: 1.8478261
       Seconds: 2.5
       SourceUv:
@@ -30,8 +30,8 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_REP_WILL_TOWER_MUSKET_04_Idle_Flat_03
-      Offset: {x: 0.08070946, y: 18.085304}
-      GroundMotion: {x: 0, y: 0}
+      Offset: {x: -0.08070946, y: 18.085304}
+      GroundMotion: {x: -0, y: 0}
       Scale: 1.8478261
       Seconds: 2.5
       SourceUv:
@@ -47,26 +47,21 @@ MonoBehaviour:
   VisualId: Republic_Will_Watchtower_Musket04
   ConditionTask: CrownAnimationAlways
   Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
   EffectScaleWithModel: 1
-  GroundAnchor: {x: 0, y: 0}
+  GroundAnchor: {x: -0, y: 0}
   references:
     version: 2
     RefIds:

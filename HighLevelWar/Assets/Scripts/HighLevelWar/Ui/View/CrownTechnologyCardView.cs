@@ -6,7 +6,7 @@ namespace HighLevelWar
 {
     public sealed class CrownTechnologyCardView : UiViewBase
     {
-        public Image Icon;
+        public Image Icon,LockMask;
         public UnityEngine.Material Grayscale;
         public RawImage Lock,Hourglass;
         public UnityEngine.RectTransform CompletedMark;

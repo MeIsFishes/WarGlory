@@ -29,12 +29,6 @@ namespace HighLevelWar.Editor
             var p=new CrownBuildingRoadProfile();
             switch(model.SpriteKey)
             {
-                case "Crown_Village_Square2":
-                    Points(p,.52f,.625f, .50f,.73f, .50f,.94f, .34f,.79f, .64f,.80f);
-                    Links(p,0,1,1,2,1,3,1,4);p.Exits.Add(2);
-                    
-                    Cut(p,.13f,.61f,.43f,.61f,.44f,.63f,.59f,.63f,.62f,.60f,.86f,.61f,.90f,.66f,.86f,.72f,.81f,.73f,.78f,.69f,.71f,.68f,.69f,.72f,.66f,.73f,.65f,.77f,.75f,.80f,.85f,.81f,.88f,.84f,.60f,.83f,.60f,.96f,.39f,.96f,.39f,.83f,.28f,.81f,.32f,.77f,.32f,.71f,.27f,.63f,.18f,.65f,.13f,.67f);
-                    break;
                 case "Crown_Village_Rectangle6":
                     Points(p,.60f,.53f,.51f,.59f,.38f,.69f,.23f,.825f,.27f,.545f,.50f,.88f,.70f,.72f,.77f,.525f);
                     Links(p,0,1,1,2,2,3,2,4,2,5,2,6,6,7);p.Exits.AddRange(new[]{4,5,7});
@@ -84,11 +78,7 @@ namespace HighLevelWar.Editor
                     Links(p,0,1,1,2,2,3,2,4,2,5);p.Exits.Add(5);
                     
                     break;
-                case "Crown_Village_FarmSquare2":
-                    Points(p,.33f,.45f,.43f,.505f,.51f,.535f,.77f,.52f,.45f,.70f,.49f,.94f,.31f,.67f);
-                    Links(p,0,1,1,2,2,3,2,4,4,5,4,6);p.Exits.Add(5);
-                    
-                    break;
+
                 default:
                     if(!model.Headquarters)throw new InvalidOperationException("Missing authored roads for "+model.SpriteKey);
                     float door=model.Tier==3?.977f:model.Tier==2?.905f:.88f;

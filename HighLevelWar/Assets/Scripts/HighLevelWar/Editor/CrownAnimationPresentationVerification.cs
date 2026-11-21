@@ -10,6 +10,449 @@ namespace HighLevelWar.Editor
 {
     public static class CrownAnimationPresentationVerification
     {
+        public static string RunHealthTrail()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var data=new CrownVerificationDataScope();
+            var checks=new List<string>();
+            void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks.Add("PASS "+label);}
+            var scene=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+            try
+            {
+                var root=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownUnit.prefab"),scene);
+                var view=root.GetComponent<CrownUnitView>();var controller=root.AddComponent<CrownUnitController>();
+                controller.SetView(view);controller.Bind();
+                var unit=new CrownUnitState{Id=1,UnitId="Empire_Spearman",Hp=100};
+                int maximum=CrownBoardRules.UnitData(unit).Hp;unit.Hp=maximum;
+                float Width()=>view.HealthTrail.rectTransform.rect.width;
+                float Fill()=>view.HealthFill.rectTransform.rect.width;
+                var green=view.HealthFill.color;
+                Check(green.g>green.r && green.a==1 && view.HealthTrail.color.a>0 && view.HealthTrail.color.a<1,"opaque green fill and translucent green trail");
+                Check(view.HealthTrail.transform.GetSiblingIndex()<view.HealthFill.transform.GetSiblingIndex() && !view.HealthTrail.raycastTarget,"trail behind fill without input interception");
+                controller.UnitStatus(unit,false);float full=Fill();
+                Check(!view.HealthTrail.enabled,"initial display has no damage trail");
+                unit.Hp=maximum/2;controller.UnitStatus(unit,false);
+                Check(view.HealthTrail.enabled && Mathf.Approximately(Width(),full) && Fill()<full,"HP drops immediately and old health remains in trail");
+                controller.UpdateStatusBars(.2f);float first=Width();
+                Check(first<full && first>Fill(),"trail shrinks at intermediate time");
+                controller.UnitStatus(unit,false);controller.UpdateStatusBars(0);
+                Check(Mathf.Approximately(Width(),first),"unchanged status and zero time preserve animation progress");
+                unit.Hp=maximum/4;controller.UnitStatus(unit,false);
+                Check(Mathf.Approximately(Width(),first),"consecutive hit starts at current displayed trail");
+                controller.UpdateStatusBars(.3f);
+                Check(Width()<first && Width()>Fill() && view.HealthFill.color==green,"low HP stays green during gradual loss");
+                controller.UpdateStatusBars(.3f);
+                Check(!view.HealthTrail.enabled && Mathf.Approximately(Width(),Fill()),"trail reaches current HP and finishes");
+                unit.Hp=maximum;controller.UnitStatus(unit,false);
+                Check(!view.HealthTrail.enabled && Fill()<full,"healing starts growth without damage residue");
+                controller.UpdateStatusBars(.6f);
+                Check(Mathf.Approximately(Fill(),full),"healing finishes at current HP");
+                unit.Shield=3;controller.UnitStatus(unit,false);unit.Shield=0;controller.UnitStatus(unit,false);
+                Check(!view.HealthTrail.enabled,"shield-only changes create no health trail");
+                unit.Hp=0;controller.UnitStatus(unit,false);controller.UpdateStatusBars(.2f);
+                Check(view.HealthTrail.enabled && Width()>0 && Fill()==0,"fatal damage has one trail toward zero");
+                controller.UpdateStatusBars(0,true);
+                Check(!view.HealthTrail.enabled && Width()==0,"skip snaps to committed HP");
+                unit.Hp=maximum;controller.UnitStatus(unit,false);unit.Hp=0;controller.UnitStatus(unit,false);
+                unit.Id=2;unit.Hp=maximum/2;controller.UnitStatus(unit,false);
+                Check(!view.HealthTrail.enabled && Mathf.Approximately(Width(),Fill()),"rebinding another unit discards previous damage");
+                unit.Hp=0;controller.UnitStatus(unit,false);controller.Bind();controller.UnitStatus(unit,false);
+                Check(!view.HealthTrail.enabled,"pooled rebind clears trail");
+                controller.UnitStatus(null,false);controller.UpdateStatusBars(1);
+                Check(!view.HealthTrail.enabled && !view.HealthTrack.gameObject.activeSelf,"empty status clears and hides trail");
+                File.WriteAllLines("AutoDoc/Temp/2026-11-15-HealthTrail-Verification.txt",checks);
+                return string.Join("\n",checks);
+            }
+            finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);}
+        }
+        public static string RunStatusBars()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var data=new CrownVerificationDataScope();
+            var checks=new List<string>();
+            void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks.Add("PASS "+label);}
+            var scene=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+            try
+            {
+                var root=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownUnit.prefab"),scene);
+                var view=root.GetComponent<CrownUnitView>();var ui=root.AddComponent<CrownUnitController>();ui.SetView(view);
+                var unit=new CrownUnitState{Id=7,UnitId="Empire_Karl",GrantedShieldCapacity=40};
+                var stats=CrownBoardRules.UnitData(unit);
+                var maxima=new[]{stats.Hp,stats.Shield+unit.GrantedShieldCapacity,stats.SpMax};
+                var fills=new[]{view.HealthFill,view.ShieldFill,view.SpFill};var trails=new[]{view.HealthTrail,view.ShieldTrail,view.SpTrail};
+                var tracks=new[]{view.HealthTrack,view.ShieldTrack,view.SpTrack};
+                void Set(int row,int amount){if(row==0)unit.Hp=amount;else if(row==1)unit.Shield=amount;else unit.Sp=amount;}
+                void Refresh()=>ui.UnitStatus(unit,false);
+                float Fill(int row)=>fills[row].rectTransform.rect.width;
+                float Trail(int row)=>trails[row].rectTransform.rect.width;
+                for(int row=0;row<3;row++)
+                {
+                    string name=new[]{"health","shield","SP"}[row];
+                    Check(maxima[row]>=4,name+" test has valid capacity");
+                    for(int i=0;i<3;i++)Set(i,maxima[i]);ui.Bind();Refresh();
+                    float full=Fill(row);var color=fills[row].color;var translucent=trails[row].color;
+                    Check(Mathf.Approximately(color.r,translucent.r) && Mathf.Approximately(color.g,translucent.g) && Mathf.Approximately(color.b,translucent.b) && translucent.a>0 && translucent.a<1,name+" trail matches fill with lower alpha");
+                    Check(trails[row].transform.GetSiblingIndex()<fills[row].transform.GetSiblingIndex() && !trails[row].raycastTarget && trails[row].material==fills[row].material,name+" serialized trail order material and input");
+                    Check(!trails[row].enabled && tracks[row].gameObject.activeSelf,name+" initial display is settled");
+                    Set(row,maxima[row]/2);Refresh();float half=Fill(row);
+                    Check(half<full && Mathf.Approximately(Trail(row),full) && trails[row].enabled,name+" loss immediate with retained trail");
+                    ui.UpdateStatusBars(.2f);float first=Trail(row);
+                    Check(first<full && first>half,name+" loss intermediate sample");
+                    Refresh();ui.UpdateStatusBars(0);
+                    Check(Mathf.Approximately(Trail(row),first),name+" unchanged refresh and pause preserve progress");
+                    Set(row,maxima[row]/4);Refresh();
+                    Check(Mathf.Approximately(Trail(row),first),name+" repeated loss continues current trail");
+                    ui.UpdateStatusBars(.6f);float quarter=Fill(row);
+                    Check(!trails[row].enabled && Mathf.Approximately(Trail(row),quarter),name+" loss completes");
+                    Set(row,maxima[row]/2);Refresh();
+                    Check(Mathf.Approximately(Fill(row),quarter) && !trails[row].enabled,name+" gain starts at visible fill");
+                    ui.UpdateStatusBars(.3f);float growing=Fill(row);
+                    Check(growing>quarter && growing<half && !trails[row].enabled,name+" gain intermediate sample without loss trail");
+                    Set(row,0);Refresh();
+                    Check(Fill(row)==0 && trails[row].enabled && tracks[row].gameObject.activeSelf,name+" gain reversed to zero retains visible loss until finished");
+                    ui.UpdateStatusBars(.6f);
+                    Check(!trails[row].enabled && Fill(row)==0 && tracks[row].gameObject.activeSelf==(row!=1),name+" zero completion and shield row collapse");
+                    Set(row,maxima[row]);Refresh();ui.UpdateStatusBars(.15f);float increase=Fill(row);
+                    Set(row,maxima[row]*3/4);Refresh();
+                    Check(Mathf.Approximately(Fill(row),increase),name+" changed gain target continues from visible width");
+                    ui.UpdateStatusBars(.6f);
+                    Check(Mathf.Abs(Fill(row)-full*(maxima[row]*3/4)/maxima[row])<.001f && fills[row].color==color,name+" gain completes with fixed original color");
+                    Set(row,0);Refresh();ui.UpdateStatusBars(0,true);
+                    Check(Fill(row)==0 && !trails[row].enabled,name+" skip settles pending loss");
+                    Set(row,maxima[row]);Refresh();ui.UpdateStatusBars(0,true);
+                    Check(Mathf.Approximately(Fill(row),full) && !trails[row].enabled,name+" skip settles pending gain");
+                }
+                unit.GrantedShieldCapacity=0;unit.Shield=0;Refresh();
+                unit.GrantedShieldCapacity=40;unit.Shield=40;Refresh();
+                Check(Fill(1)==0 && tracks[1].gameObject.activeSelf,"new shield capacity grows from zero");
+                ui.UpdateStatusBars(.3f);float grant=Fill(1);
+                Check(grant>0 && grant<30,"granted shield intermediate sample");
+                ui.UpdateStatusBars(.3f);unit.GrantedShieldCapacity=80;Refresh();
+                Check(Mathf.Abs(Fill(1)-15)<.001f,"capacity change preserves displayed amount");
+                unit.Shield=0;Refresh();unit.Id=8;unit.Shield=20;Refresh();
+                Check(!trails[1].enabled && Mathf.Abs(Fill(1)-7.5f)<.001f,"unit change discards all old transitions");
+                unit.Shield=0;Refresh();ui.Bind();Refresh();
+                Check(!trails[1].enabled && !tracks[1].gameObject.activeSelf,"pooled bind settles current snapshot");
+                ui.UnitStatus(null,false);ui.UpdateStatusBars(1);
+                Check(trails.All(t=>!t.enabled) && tracks.All(t=>!t.gameObject.activeSelf),"empty status clears all three bars");
+                File.WriteAllLines("AutoDoc/Temp/2026-11-15-StatusBarTransitions-Verification.txt",checks);
+                return checks.Count+" status bar checks passed";
+            }
+            finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);}
+        }
+        public static string RunNormalPlayback()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var data=new CrownVerificationDataScope();
+            var checks=new List<string>();
+            void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks.Add("PASS "+label);}
+            Check(typeof(CrownPreferenceData).GetField("AnimationMode")==null,"no animation mode in persisted preferences");
+            foreach(int legacy in new[]{0,1,2,99})
+            {
+                var preferences=JsonUtility.FromJson<CrownPreferenceData>("{\"AnimationMode\":"+legacy+",\"Master\":0.42,\"Resolution\":2}");
+                CrownPreferences.Normalize(preferences);
+                Check(Mathf.Abs(preferences.Master-.42f)<.0001f && preferences.Resolution==2 && !JsonUtility.ToJson(preferences).Contains("AnimationMode"),"legacy mode ignored without changing other preferences: "+legacy);
+            }
+            var settings=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownSettings.prefab").GetComponent<CrownSettingsView>();
+            Check(settings.Options[3]==null && settings.transform.Find("Option3")==null,"settings has no animation mode control");
+            Check(settings.Options[8]!=null && settings.Values[9]!=null,"shake and flash settings remain bound");
+            Check(typeof(CrownPresentation).GetMethod(nameof(CrownPresentation.Tick)).GetParameters().Length==3,"presentation tick exposes no speed or detail argument");
+            var state=new CrownBattleState{Phase=CrownPhase.Presenting,Fog=false,CurrentPlayer=0,RandomState=1234,
+                ActiveMap=new CrownMapDefinition{Width=4,Height=4},Armies=new[]{new CrownArmyState()},Intel=new[]{new CrownIntel()}};
+            var battle=new CrownBattleComponent{State=state};
+            var unit=ObjectPool<CrownUnitState>.Alloc();var move=ObjectPool<CrownMoveFlight>.Alloc();
+            try
+            {
+                battle.PresentationEvents.Add(new CrownBattleEvent{Kind="播放时钟验证",Actor=-1,Target=-1});
+                CrownProjectileSystem.TickPresentation(battle,.05f);
+                Check(Mathf.Abs(battle.PresentationTime-.05f)<.0001f,"projectile system uses elapsed time without acceleration");
+                CrownPresentation.Tick(battle,.05f,false);
+                Check(Mathf.Abs(battle.PresentationTime-.1f)<.0001f,"direct presentation uses the same normal clock");
+                CrownPresentation.Tick(battle,-1,false);
+                Check(Mathf.Abs(battle.PresentationTime-.1f)<.0001f,"negative elapsed time does not advance playback");
+                battle.UiBlockers=1;CrownProjectileSystem.TickPresentation(battle,.1f);CrownPresentation.Tick(battle,.1f,false);
+                Check(Mathf.Abs(battle.PresentationTime-.1f)<.0001f,"modal blocking still freezes playback");
+                battle.UiBlockers=0;Check(CrownPresentation.Skip(battle) && state.Phase==CrownPhase.Ready,"skip still consumes the committed presentation");
+                Check(state.RandomState==1234,"playback and skip preserve battle RNG");
+                unit.Id=1;unit.UnitId="Empire_Spearman";unit.Owner=0;unit.Hp=10;state.Units.Add(unit);
+                move.Action=new CrownAction{Kind=CrownActionKind.Wait,Unit=1};move.Speed=1;move.Path.Add(new CrownCell(1,0));battle.Movements.Add(move);
+                CrownBattleSystem.TickCommands(battle,.1f);
+                Check(Mathf.Abs(move.Time-.1f)<.0001f,"movement clock uses elapsed time without a preference multiplier");
+                battle.UiBlockers=1;CrownBattleSystem.TickCommands(battle,.1f);
+                Check(Mathf.Abs(move.Time-.1f)<.0001f,"modal blocking still freezes movement");
+                File.WriteAllLines("AutoDoc/Temp/2026-11-09-NormalPlayback-Verification.txt",checks);
+                return string.Join("\n",checks);
+            }
+            finally
+            {
+                battle.Movements.Clear();move.CollectToPool();state.Units.Clear();unit.CollectToPool();CrownPresentation.ClearAllSnapshots(battle);
+            }
+        }
+        public static string RunTowerTemplates()=>CrownProjectileTaskAssets.VerifyAll();
+        public static string RunMultiStrikeEcho()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var data=new CrownVerificationDataScope();
+            int checks=0,strikes=0;
+            void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks++;}
+            var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            var scene=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Additive);
+            try
+            {
+                new GameObject("Strike echo verification camera",typeof(Camera));
+                new GameObject("Strike echo verification light",typeof(Light));
+                var root=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownUnit.prefab"),scene);
+                var view=root.GetComponent<CrownUnitView>();var controller=root.AddComponent<CrownUnitController>();
+                controller.SetView(view);controller.Bind();controller.UnitStatus(null,false);
+                foreach(int level in Enumerable.Range(1,5))foreach(int count in new[]{1,2,3})
+                foreach(float interval in new[]{.2f,.6f,1f})foreach(bool counter in new[]{false,true})
+                    Verify("Empire_Karl","Empire_Karl_PrimaryAttack",level,count,interval,counter,null);
+                foreach(string weapon in new[]{"Arrow","Musket","GreekFire"})
+                    Verify("Republic_Will_Watchtower","Republic_Will_Watchtower_"+weapon+"Shot",1,3,.2f,false,weapon);
+
+                void Verify(string unitId,string attackId,int level,int count,float interval,bool counter,string weapon)
+                {
+                    var battle=new CrownBattleComponent{State=new CrownBattleState{Revision=1,RandomState=12345,ActiveMap=new CrownMapDefinition{Width=12,Height=12}}};
+                    var actor=new CrownUnitState{Id=1,UnitId=unitId,HeroLevel=level,Hp=100,Cell=new CrownCell(4,5)};
+                    var target=new CrownUnitState{Id=2,UnitId="Empire_Spearman",Hp=100,Cell=new CrownCell(5,5)};
+                    if(weapon!=null)
+                    {
+                        actor.Summon=new CrownSummonState{Completed=true,AttackId=attackId};
+                        actor.Summon.InheritedUpgrades.Add("WILL-PORTS");
+                        if(weapon!="Arrow")actor.Summon.InheritedUpgrades.Add(weapon=="Musket"?"WILL-MUSKET":"WILL-GREEK-FIRE");
+                    }
+                    battle.VisualUnits.Add(actor);battle.VisualUnits.Add(target);
+                    try
+                    {
+                        for(int i=1;i<=count;i++)battle.PresentationEvents.Add(new CrownBattleEvent{Kind=counter?"反击":"攻击",Actor=1,Target=2,Cell=target.Cell,HpLoss=1,HpAfter=100-i,AttackId=attackId,StrikeIndex=i,StrikeCount=count,VolleyInterval=interval});
+                        var first=battle.PresentationEvents[0];CrownProjectileSystem.Prepare(battle,first,CrownProjectileSystem.Animation(battle,first));
+                        for(int i=0;i<count;i++)
+                        {
+                            foreach(float local in new[]{.001f,.1f})
+                            {
+                                var sample=CrownPresentation.SampleActionPose(battle,first,actor,i*interval+local);
+                                Check(sample.Event.StrikeIndex==i+1 && Mathf.Abs(sample.Seconds-local)<.0001f,"each strike restarts its local clock");
+                                var frame=sample.Clip.Frames[sample.Frame];
+                                var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(CrownAnimationResolutionAssets.RuntimePath(frame.SpriteKey));
+                                controller.SetPoseLayout(DataApi.GetData<CrownPresentationData>().Find(sample.Clip.VisualId));
+                                controller.Paint(sprite,0);controller.Animate(Vector2.zero,1,"",0);controller.Pose(sprite,frame,false);
+                                controller.Present(sample.Style,sample.Seconds,actor,target);
+                                Check(sample.Style.Echo.Sample(local,out float scale,out float alpha),"configured attack echo active on every strike");
+                                Check(view.PoseEcho.enabled && view.PoseEcho.sprite==sprite,"production echo uses this strike's sprite, including repeated tower frames");
+                                Check(Mathf.Abs(view.PoseEcho.color.a-view.Unit.color.a*alpha)<.0001f,"echo opacity restarts each strike");
+                                Check(Mathf.Abs(view.PoseEcho.rectTransform.localScale.x-view.Unit.rectTransform.localScale.x*scale)<.0001f,"echo scale restarts each strike");
+                                controller.Present(sample.Style,sample.Style.Echo.Delay+sample.Style.Echo.Duration+.001f,actor,target);
+                                Check(!view.PoseEcho.enabled && view.PoseEcho.sprite==null,"expired echo releases before next replay");
+                            }
+                            strikes++;
+                        }
+                        Check(battle.State.RandomState==12345,"echo sampling preserves battle RNG");
+                    }
+                    finally
+                    {
+                        controller.ClearPoseEcho();battle.Animations.Clear();battle.VisualUnits.Clear();battle.State=null;
+                        actor.CollectToPool();target.CollectToPool();
+                    }
+                }
+            }
+            finally
+            {
+                UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);
+                UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
+            }
+            string result=$"PASS {checks} checks; {strikes} strikes; Karl levels1-5 normal/counter and all tower weapons; production controller echo restart, sprite, alpha, scale and cleanup";
+            File.WriteAllText("AutoDoc/Temp/2026-11-07-multi-strike-echo-Verification.txt",result);
+            return result;
+        }
+        public static string RunMultiStrike()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var data=new CrownVerificationDataScope();var checks=new List<string>();
+            void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks.Add(label);}
+            var karl=DataApi.GetData<CrownAttackCsvData>("Empire_Karl_PrimaryAttack");
+            Check(karl.DamageMin==10 && karl.DamageMax==18 && karl.Strikes==2 && Mathf.Abs(karl.StrikeInterval-.6f)<.0001f,"Karl configured10-18x2 and default interval");
+            var saved=UnityEngine.Random.state;
+            try
+            {
+                foreach(int count in new[]{1,2,3,64})foreach(float interval in new[]{.6f,.35f})foreach(bool counter in new[]{false,true})
+                {
+                    var battle=new CrownBattleComponent{State=new CrownBattleState{Revision=1,RandomState=12345,ActiveMap=new CrownMapDefinition{Width=12,Height=12}}};
+                    var actor=new CrownUnitState{Id=1,UnitId="Empire_Karl",HeroLevel=1,Hp=100,Cell=new CrownCell(4,5)};
+                    var target=new CrownUnitState{Id=2,UnitId="Empire_Spearman",Hp=100,Cell=new CrownCell(5,5)};
+                    battle.VisualUnits.Add(actor);battle.VisualUnits.Add(target);
+                    try
+                    {
+                        for(int i=1;i<=count;i++)battle.PresentationEvents.Add(new CrownBattleEvent{Kind=counter?"反击":"攻击",Actor=1,Target=2,Cell=target.Cell,HpLoss=1,HpAfter=100-i,AttackId=karl.Id,StrikeIndex=i,StrikeCount=count,VolleyInterval=interval});
+                        var first=battle.PresentationEvents[0];CrownProjectileSystem.Prepare(battle,first,CrownProjectileSystem.Animation(battle,first));
+                        Check(count==1 || battle.ScatterEventIndices.Count==count,"group count "+count+" interval "+interval+" counter "+counter);
+                        int prior=-1;
+                        for(int i=0;i<count;i++)
+                        {
+                            var e=battle.PresentationEvents[i];float start=i*interval;
+                            var sample=CrownPresentation.SampleActionPose(battle,first,actor,start+.001f);
+                            Check(sample.Event.StrikeIndex==i+1 && sample.Frame>=0 && sample.Frame<4,"sample actual strike "+i);
+                            Check(i==0 || sample.Frame!=prior,"adjacent attacks do not repeat "+i);prior=sample.Frame;
+                            var again=CrownPresentation.SampleActionPose(battle,first,actor,start+.01f);
+                            Check(again.Frame==prior,"redraw retains frame "+i);
+                            Check(Mathf.Abs(sample.Style.HoldSeconds-(i==count-1?1.2f:interval))<.0001f,"per-strike hold "+i);
+                            if(count>1)
+                            {
+                                Check(Mathf.Abs(CrownPresentation.ScatterImpactAt(battle,i)-start)<.0001f,"melee strike contact timing "+i);
+                                var clip=battle.Animations.Event(battle,"Hit",CrownBoardRules.UnitData(target).VisualId,e,100);
+                                Check(clip.Id.EndsWith(i==count-1?"Heavy":"Light"),"nonfinal light and final heavy "+i);
+                                var style=CrownPresentation.Style(battle,clip,e,target,actor);
+                                Check(Mathf.Abs(style.Motion.Duration-((count-1)*interval+1.2f))<.0001f,"reaction curve covers full combo "+i);
+                                Check(style.Motion.ToDistance<=1,"reaction distance is not multiplied "+i);
+                            }
+                        }
+                        var last=CrownPresentation.SampleActionPose(battle,first,actor,(count-1)*interval+1.199f);
+                        Check(last.Clip.Kind==CrownAnimationKind.Action,"final pose retained until1.2");
+                        var idle=CrownPresentation.SampleActionPose(battle,first,actor,(count-1)*interval+1.201f);
+                        Check(idle.Clip.Kind==CrownAnimationKind.Idle,"idle after final hold");
+                        if(count>1)Check(Mathf.Abs(CrownPresentation.ScatterDuration(battle,count-1)-((count-1)*interval+1.2f))<.0001f,"no duplicate whole reaction duration");
+                        Check(battle.State.RandomState==12345,"visual selection leaves combat RNG unchanged");
+                    }
+                    finally{battle.Animations.Clear();battle.VisualUnits.Clear();battle.State=null;actor.CollectToPool();target.CollectToPool();}
+                }
+                foreach(string weapon in new[]{"Arrow","Musket","GreekFire"})
+                {
+                    var battle=new CrownBattleComponent{State=new CrownBattleState{Revision=1,ActiveMap=new CrownMapDefinition{Width=12,Height=12}}};
+                    string model=weapon=="Arrow"?"Republic_Will_Watchtower_UpgradeCombination02":"Republic_Will_Watchtower_"+weapon+"02";
+                    string attackId="Republic_Will_Watchtower_"+weapon+"Shot";
+                    var actor=new CrownUnitState{Id=1,UnitId="Republic_Will_Watchtower",Hp=15,Cell=new CrownCell(4,5),Summon=new CrownSummonState{Completed=true,AttackId=attackId}};
+                    actor.Summon.InheritedUpgrades.Add("WILL-PORTS");if(weapon!="Arrow")actor.Summon.InheritedUpgrades.Add(weapon=="Musket"?"WILL-MUSKET":"WILL-GREEK-FIRE");
+                    var target=new CrownUnitState{Id=2,UnitId="Empire_Spearman",Hp=100,Cell=new CrownCell(7,5)};
+                    battle.VisualUnits.Add(actor);battle.VisualUnits.Add(target);
+                    try
+                    {
+                        for(int i=1;i<=3;i++)battle.PresentationEvents.Add(new CrownBattleEvent{Kind="攻击",Actor=1,Target=2,Cell=target.Cell,HpLoss=1,HpAfter=100-i,AttackId=attackId,StrikeIndex=i,StrikeCount=3,VolleyInterval=.2f});
+                        var first=battle.PresentationEvents[0];CrownProjectileSystem.Prepare(battle,first,CrownProjectileSystem.Animation(battle,first));
+                        Check(battle.ScatterEventIndices.Count==3,"tower uses same three-strike group "+weapon);
+                        float arrival=CrownPresentation.ScatterImpactAt(battle,0);
+                        for(int i=0;i<3;i++)
+                        {
+                            Check(battle.ScatterProjectiles[i].HasProjectile,"tower projectile prepared "+weapon+i);
+                            Check(Mathf.Abs(CrownPresentation.ScatterImpactAt(battle,i)-arrival-i*.2f)<.0001f,"tower actual arrival interval retained "+weapon+i);
+                            var sample=CrownPresentation.SampleActionPose(battle,first,actor,i*.2f+.001f);
+                            Check(sample.Event.StrikeIndex==i+1 && sample.Frame==0,"single tower frame repeats per shot "+weapon+i);
+                        }
+                    }
+                    finally{battle.Animations.Clear();battle.VisualUnits.Clear();battle.State=null;actor.CollectToPool();target.CollectToPool();}
+                }
+                foreach(int hp in new[]{110,1})
+                {
+                    var map=new CrownMapDefinition{Id="multi-strike-rules",Width=12,Height=12};
+                    var state=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,RandomState=12345,
+                        Armies=new[]{new CrownArmyState{Info={Team=0,OwnTurn=1}},new CrownArmyState{Info={Team=1,OwnTurn=1}}},Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                    var battle=new CrownBattleComponent{State=state};
+                    try
+                    {
+                        var actor=CrownEconomyRules.AddUnit(state,"Empire_Karl",0,new CrownCell(4,5),false);
+                        var target=CrownEconomyRules.AddUnit(state,"Goblin_OgreWarrior",1,new CrownCell(5,5),false);target.Hp=hp;
+                        Check(CrownCombatRules.Resolve(state,actor,target,target.Cell,false,karl.Id,true),"authoritative Karl attack executes");
+                        var hits=state.Events.Where(e=>e.Kind=="攻击" && e.Actor==actor.Id).ToArray();
+                        Check(hits.Length==(hp==1?1:2),"authoritative two strikes or lethal early exit");
+                        Check(hits.All(e=>Mathf.Abs(e.VolleyInterval-.6f)<.0001f),"CSV interval reaches committed journal");
+                        var hit=hits[hits.Length-1];Check(hit.HpAfter>0 || CrownPresentation.IsFatalImpact(hit),"lethal strike retains fatal reaction");
+                    }
+                    finally{foreach(var u in state.Units)u.CollectToPool();state.Units.Clear();battle.State=null;}
+                }
+                var context=TaskApi.CreateContext<TaskContextCrownAnimationEvent>();
+                try
+                {
+                    var clip=DataApi.GetData<CrownAnimationData>("Empire_Karl_Level1_PrimaryAttack_Light");
+                    var probe=UnityEngine.Object.Instantiate(clip);
+                    try
+                    {
+                        probe.Sequence.Frames=new[]{probe.Sequence.Frames[0]};
+                        var a=CrownAnimationPresentationStyles.Resolve(probe,default,null,null,false,false,clip.PresentationTaskKey,clip.PresentationInjection,0,0);
+                        Check(a.Frame==0,"single candidate permits repetition");
+                    }
+                    finally{UnityEngine.Object.DestroyImmediate(probe);}
+                    context.PreviousCandidateFrame=2;context.ReactionDuration=3;context.AttackHoldSeconds=1;
+                }
+                finally{context.CollectToPool();}
+                context=TaskApi.CreateContext<TaskContextCrownAnimationEvent>();Check(context.PreviousCandidateFrame==-1 && context.AttackHoldSeconds==0 && context.ReactionDuration==0,"pooled timing and exclusion reset");context.CollectToPool();
+            }
+            finally{UnityEngine.Random.state=saved;}
+            File.WriteAllText("AutoDoc/Temp/GenericMultiStrike20261107/multi-strike-verification.json",Newtonsoft.Json.JsonConvert.SerializeObject(checks,Newtonsoft.Json.Formatting.Indented));
+            return "PASS "+checks.Count+" multi-strike checks";
+        }
+        public static string RunAttackFrameLists()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var data=new CrownVerificationDataScope();
+            var checks=new List<string>();
+            void Check(bool passed,string label){if(!passed)throw new InvalidOperationException(label);checks.Add(label);}
+            var clips=AssetDatabase.FindAssets("t:CrownAnimationData",new[]{"Assets/Resources/Crown/Data/Animations"})
+                .Select(g=>AssetDatabase.LoadAssetAtPath<CrownAnimationData>(AssetDatabase.GUIDToAssetPath(g)))
+                .Where(a=>a.Kind==CrownAnimationKind.Action).ToArray();
+            foreach(var group in clips.GroupBy(a=>(a.GroupId,a.VisualId)))
+                Check(group.Count()==1,"one authoritative candidate list: "+group.Key);
+            foreach(var clip in clips)
+            {
+                clip.Validate();
+                for(int i=0;i<clip.Frames.Length;i++)
+                    Check(clip.Frames[i].SpriteKey.EndsWith("_"+(i+1).ToString("D2"),StringComparison.Ordinal),
+                        "numbered attack frame follows candidate order: "+clip.Id+" frame "+i);
+            }
+            var randomState=UnityEngine.Random.state;var battle=new CrownBattleComponent{State=new CrownBattleState{Revision=1,RandomState=12345}};
+            var actor=new CrownUnitState{Id=1,UnitId="Empire_Karl",HeroLevel=1,Hp=100,Cell=new CrownCell(0,0)};
+            var target=new CrownUnitState{Id=2,UnitId="Empire_Spearman",Hp=100,Cell=new CrownCell(1,0)};
+            battle.VisualUnits.Add(actor);battle.VisualUnits.Add(target);
+            var entry=new CrownBattleEvent{Kind="攻击",Actor=1,Target=2,HpLoss=1,HpAfter=99,AttackId="Empire_Karl_PrimaryAttack"};
+            try
+            {
+                UnityEngine.Random.InitState(20261107);
+                foreach(var clip in clips)
+                {
+                    var selected=CrownAnimationPresentationStyles.Resolve(clip,entry,actor,target,true,true);
+                    Check(clip.Frames.Length==1?(!selected.HasFrame || selected.Frame==0):
+                        selected.HasFrame && selected.Frame>=0 && selected.Frame<clip.Frames.Length,
+                        "default Task supports configured candidate count: "+clip.Id);
+                }
+                foreach(int level in Enumerable.Range(1,5))
+                {
+                    actor.HeroLevel=level;actor.AttributesReady=false;battle.Animations.Clear();
+                    var clip=clips.Single(a=>a.VisualId=="Empire_Karl_Level"+level && a.GroupId.EndsWith("_PrimaryAttack"));
+                    Check(clip.Frames.Length>=4,"Karl level "+level+" includes the expanded attack candidate list");
+                    Check(clip.Frames[2].SpriteKey.EndsWith("_03"),"Karl level "+level+" retains downward thrust as candidate 03");
+                    Check(clip.Frames[3].SpriteKey.EndsWith("_04"),"Karl level "+level+" retains horizontal slash as candidate 04");
+                    var seen=new HashSet<int>();
+                    for(int n=0;n<64;n++)
+                    {
+                        battle.PresentationIndex++;var style=CrownPresentation.Style(battle,clip,entry,actor,target);seen.Add(style.Frame);
+                        Check(style.HasFrame && style.Frame>=0 && style.Frame<clip.Frames.Length,"Task chooses a valid frame at level "+level+" event "+n);
+                        var again=CrownPresentation.Style(battle,clip,entry,actor,target);
+                        Check(again.Frame==style.Frame,"same attack keeps its frame at level "+level+" event "+n);
+                        var sample=CrownPresentation.SampleActionPose(battle,entry,actor,.1f);
+                        Check(sample.Clip==clip && sample.Frame==style.Frame,"playback uses cached choice at level "+level+" event "+n);
+                    }
+                    Check(seen.Count==clip.Frames.Length,"every candidate is reachable at level "+level);
+                    var skill=DataApi.GetEnumerator<CrownAnimationData>().Single(a=>a.VisualId==clip.VisualId && a.Kind==CrownAnimationKind.SkillAction && a.Frames.Length==16);
+                    var explicitEntry=entry;explicitEntry.Pose=new CrownActionPose{AnimationGroup=skill.GroupId,Frame=15,Seconds=.5f};
+                    var fixedStyle=CrownAnimationPresentationStyles.Resolve(skill,explicitEntry,actor,target,true,true,clip.PresentationTaskKey,clip.PresentationInjection);
+                    Check(fixedStyle.HasFrame && fixedStyle.Frame==15,"explicit skill pose remains fixed at level "+level);
+                }
+                Check(battle.State.RandomState==12345,"frame choice does not advance battle RNG");
+                var probe=UnityEngine.Object.Instantiate(clips.First(c=>c.Frames.Length>1));
+                try
+                {
+                    for(int i=0;i<probe.Sequence.Frames.Length;i++)probe.Sequence.Frames[i].Seconds=2+i;
+                    battle.Animations.Clear();var style=CrownPresentation.Style(battle,probe,entry,actor,target);
+                    Check(Mathf.Abs(CrownPresentation.PoseDuration(battle,probe,entry,actor,target)-Mathf.Max(1.2f,style.Duration))<.0001f,"ordinary attack hold comes from presentation Task rather than summed candidate list");
+                }
+                finally{UnityEngine.Object.DestroyImmediate(probe);}
+                var context=TaskApi.CreateContext<TaskContextCrownAnimationEvent>();context.FirstCandidateFrame=2;context.LastCandidateFrame=3;context.PresentationStyle=new CrownAnimationPresentationStyle{HasFrame=true,Frame=2};context.CollectToPool();
+                context=TaskApi.CreateContext<TaskContextCrownAnimationEvent>();
+                Check(context.FirstCandidateFrame==0 && context.LastCandidateFrame==0 && !context.PresentationStyle.HasFrame,"pooled context clears candidate range and output");context.CollectToPool();
+            }
+            finally{UnityEngine.Random.state=randomState;battle.Animations.Clear();battle.VisualUnits.Clear();battle.State=null;actor.CollectToPool();target.CollectToPool();}
+            string path="AutoDoc/Temp/2026-11-07-AttackFrameLists-Verification.json";
+            File.WriteAllText(path,Newtonsoft.Json.JsonConvert.SerializeObject(new{status="passed",actions=clips.Length,count=checks.Count,checks},Newtonsoft.Json.Formatting.Indented));
+            return "PASS "+checks.Count+" checks across "+clips.Length+" attack lists; "+path;
+        }
+
         public static string Run()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
@@ -33,30 +476,34 @@ namespace HighLevelWar.Editor
                 clip.Validate();
                 if(clip.Kind!=CrownAnimationKind.Action && clip.Kind!=CrownAnimationKind.Hit && string.IsNullOrEmpty(clip.PresentationTaskKey))continue;
                 var style=CrownAnimationPresentationStyles.Resolve(clip,e,actor,target,true,true);
+                if(string.IsNullOrEmpty(clip.PresentationTaskKey))
+                {Check(!style.Motion.Enabled && !style.Echo.Enabled,clip.Id+" has no configured presentation effects");continue;}
+                if(clip.Kind==CrownAnimationKind.SkillAction)skillCount++;
                 if(style.Overlay.Animation!=null)
                 {
                     Check(clip.Frames.Length==1 && style.Duration>=style.Overlay.Duration,clip.Id+" independent effect preserves a single actor pose and full effect duration");
                     continue;
                 }
-                Check(style.Echo.Enabled && style.Motion.Enabled==(clip.Kind!=CrownAnimationKind.SkillAction),clip.Id+" configured effects");
+                bool echoConfigured=clip.PresentationInjection.Entries.Any(x=>x.Key=="Echo.Enabled" && x.LongValue!=0);
+                bool motionConfigured=clip.PresentationInjection.Entries.Any(x=>x.Key=="Motion.Enabled" && x.LongValue!=0);
+                Check(style.Echo.Enabled==echoConfigured && style.Motion.Enabled==motionConfigured,clip.Id+" configured effects");
                 if(clip.Kind==CrownAnimationKind.Action)
                 {
                     actionCount++;
                     style=CrownAnimationPresentationStyles.Resolve(clip,e,actor,target,true,false);
-                    Check(!style.Motion.Enabled && style.Echo.Enabled,clip.Id+" ranged stays in place");
+                    Check(!style.Motion.Enabled && style.Echo.Enabled==echoConfigured,clip.Id+" ranged stays in place");
                 }
                 if(clip.Kind==CrownAnimationKind.Hit)
                 {
                     hitCount++;
                     var fatal=e;fatal.HpAfter=0;
                     style=CrownAnimationPresentationStyles.Resolve(clip,fatal,target,actor,true,false);
-                    Check(style.Motion.Enabled && !style.Echo.Enabled,clip.Id+" fatal echo controlled by Task condition");
+                    Check(style.Motion.Enabled==motionConfigured && !style.Echo.Enabled,clip.Id+" fatal echo controlled by Task condition");
                     style=CrownAnimationPresentationStyles.Resolve(clip,e,target,actor,false,false);
-                    Check(!style.Motion.Enabled && style.Echo.Enabled,clip.Id+" noncontact hit follows its configured push gate");
+                    Check(!style.Motion.Enabled && style.Echo.Enabled==echoConfigured,clip.Id+" noncontact hit follows its configured push gate");
                 }
-                if(clip.Kind==CrownAnimationKind.SkillAction)skillCount++;
             }
-            Check(actionCount>0 && hitCount>0 && skillCount==clips.Count(c=>c.Kind==CrownAnimationKind.SkillAction && !string.IsNullOrEmpty(c.PresentationTaskKey) && c.PresentationTaskKey!="CrownAnimationOverlayPresentation"),"all configured action/hit/skill pose styles covered");
+            Check(actionCount>0 && hitCount>0 && skillCount==clips.Count(c=>c.Kind==CrownAnimationKind.SkillAction && !string.IsNullOrEmpty(c.PresentationTaskKey)),"all configured action/hit/skill pose styles covered");
             var source=clips.First(c=>c.Id=="Empire_Archer_MeleeAttack_Light");
             var sample=UnityEngine.Object.Instantiate(source);
             var battle=new CrownBattleComponent{State=new CrownBattleState{Revision=1}};
@@ -174,6 +621,10 @@ namespace HighLevelWar.Editor
                 check(Mathf.Abs(view.PoseEcho.color.a-view.Unit.color.a*alpha)<.0001f,"production controller applies configured echo opacity");
                 check(Vector2.Distance(view.Unit.rectTransform.anchoredPosition-basePosition,style.Motion.At(2,false,actor,target)*48)<.0001f,"production controller applies configured displacement");
                 check(view.HitFlash.rectTransform.anchoredPosition==view.Unit.rectTransform.anchoredPosition,"hit flash follows configured displacement");
+                controller.Present(style,.6f,actor,target,2);
+                style.Echo.Sample(.6f,out scale,out alpha);
+                check(Vector2.Distance(view.Unit.rectTransform.anchoredPosition-basePosition,style.Motion.At(2,false,actor,target)*48)<.0001f,"production motion uses whole-combo clock");
+                check(view.PoseEcho.enabled && Mathf.Abs(view.PoseEcho.color.a-view.Unit.color.a*alpha)<.0001f,"production echo retains per-hit clock");
                 controller.Present(default,2,actor,target);
                 check(!view.PoseEcho.enabled && view.PoseEcho.sprite==null && view.Unit.rectTransform.anchoredPosition==basePosition,"disabled style clears production visual and motion");
                 controller.Present(style,2,actor,target);controller.Animate(Vector2.zero,1,"",0);controller.ClearPoseEcho();

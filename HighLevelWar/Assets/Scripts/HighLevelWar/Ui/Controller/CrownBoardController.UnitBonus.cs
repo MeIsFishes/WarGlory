@@ -4,7 +4,7 @@ namespace HighLevelWar
 {
     public sealed partial class CrownBoardController
     {
-        private void ToggleUnitOverview()
+        private void OpenUnitOverview()
         {
             var state=component?.State;
             if(state==null || state.Winner!=-2 || component.UiBlockers>component.NonPausingUiBlockers ||
@@ -36,7 +36,7 @@ namespace HighLevelWar
             UiApi.GetUiController<CrownLogController>().Hide();
             UiApi.GetUiController<CrownConfirmationController>().Hide();
             UiApi.GetUiController<CrownHeroPreviewController>().Hide();
-            UiApi.GetUiController<CrownAttributeTooltipController>().Hide();UiApi.GetUiController<CrownTechnologyTooltipController>().Hide();
+            UiApi.GetUiController<CrownAttributeTooltipController>().Hide();
         }
         private void CloseUnitBonusPages()
         {

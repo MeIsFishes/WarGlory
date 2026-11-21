@@ -7,3 +7,7 @@
 烟花 `Crown_UpgradeFirework.ogg` 的来源及处理沿用[同目录许可证](CrownBattleFoley-License.txt)，本次未修改。
 
 上述马蹄、马嘶于2026-09-27重新导入，资源键与GUID保持。当前文件及原源SHA256见同目录许可证。独立波形、解码样本和边界检查通过，未进行主观试听或游戏混音验收。音效以单次事件播放，动画结束不应代替音效自然尾音的完成。
+
+动作如潮的「闪光施法」Crown_ActionSurge_FlashCast.wav 来自 SpritePilot 的 [Spell cast](https://spritepilot.com/free-game-assets/sound-effects/magic#spell-cast)，CC0。沿用选定试听版本的起音与包络，转换为 48 kHz 单声道 PCM，时长 1.220 秒。
+
+英雄升阶的「短施法音」Crown_HeroLevelUp_ShortCast.wav 来自 Bastianhallo 的 [Magic spell](https://freesound.org/people/Bastianhallo/sounds/682635/)，CC0。沿用选定试听版本的起音与包络，转换为 48 kHz 双声道 PCM，时长 0.857 秒。

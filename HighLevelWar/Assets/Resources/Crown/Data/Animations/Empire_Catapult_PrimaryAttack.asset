@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18,9 +18,9 @@ MonoBehaviour:
   Script: "\u5355\u5E27\u53D1\u5C04\u59FF\u6001\uFF1B\u7B2C0\u5E27\u91CA\u653E\u6295\u5C04\u7269\uFF0C\u5F39\u9053\u6CBF\u6B63\u5F0F\u52A8\u4F5C\u914D\u7F6E\u6267\u884C\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_IMP_CAT_Primary_Flat_07
-      Offset: {x: 2.6002407, y: 4.4880285}
-      GroundMotion: {x: 0, y: 0}
+    - SpriteKey: Crown_IMP_CAT_PrimaryAttack_01
+      Offset: {x: -2.6002407, y: 4.4880285}
+      GroundMotion: {x: -0, y: 0}
       Scale: 1.1699829
       Seconds: 1.2
       SourceUv:
@@ -47,26 +47,21 @@ MonoBehaviour:
   VisualId: Empire_Catapult
   ConditionTask: CrownAnimationNotMoving
   Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: Crown_Projectile_Stone
-    ProjectileTaskKey: CrownProjectileStyle
-    ProjectileTaskParameters: Crown.Projectile.Normal.SpriteKey,string,Crown_Projectile_Stone;Crown.Projectile.Normal.Speed,float,3;Crown.Projectile.Normal.Size,float,22;Crown.Projectile.Normal.ArcHeight,float,1.5;Crown.Projectile.Normal.Gravity,float,12.5;Crown.Projectile.Normal.FlightTimeScaleMin,float,1;Crown.Projectile.Normal.FlightTimeScaleMax,float,1.25;Crown.Projectile.Strong.SpriteKey,string,Crown_Projectile_Stone;Crown.Projectile.Strong.Speed,float,3;Crown.Projectile.Strong.Size,float,22;Crown.Projectile.Strong.ArcHeight,float,1.5;Crown.Projectile.Strong.Gravity,float,12.5;Crown.Projectile.Strong.FlightTimeScaleMin,float,1;Crown.Projectile.Strong.FlightTimeScaleMax,float,1.25
-    ProjectileSpeed: 3
-    ProjectileSize: 22
-    ArcHeight: 1.5
-    ProjectileSpinSpeed: 0
-    LaunchOffset: {x: 15.376051, y: 33.62698}
+    ProjectileId: Projectile_Projectile_Stone
+    LaunchOffset: {x: -15.376051, y: 33.62698}
+    ContactSeconds: 0
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76
   EffectScaleWithModel: 1
-  GroundAnchor: {x: 0.5, y: 0.17}
+  GroundAnchor: {x: -0.5, y: 0.17}
   references:
     version: 2
     RefIds:

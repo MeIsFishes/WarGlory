@@ -29,10 +29,68 @@ namespace HighLevelWar
             return null;
         }
         public static bool Completed(CrownArmyState army,string id)=>army.Progression.CompletedTechnologies?.Contains(id)==true;
+        // Orders, AI and UI share these queries. Descendants inherit their route's exclusions.
+        public static bool DependsOn(CrownTechnologyCsvData technology,string ancestor)
+        {
+            if(technology==null)return false;
+            if(technology.Id==ancestor)return true;
+            foreach(var id in technology.Prerequisites)
+            {
+                var parent=DataApi.GetData<CrownTechnologyCsvData>(id);
+                if(parent!=null && parent.Tier<technology.Tier && DependsOn(parent,ancestor))return true;
+            }
+            return false;
+        }
+        public static bool Locks(CrownTechnologyCsvData source,CrownTechnologyCsvData target)
+        {
+            if(source==null || target==null || source.Id==target.Id)return false;
+            foreach(var id in source.Excludes)if(DependsOn(target,id))return true;
+            foreach(var id in source.Prerequisites)
+            {
+                var parent=DataApi.GetData<CrownTechnologyCsvData>(id);
+                if(parent!=null && parent.Tier<source.Tier && Locks(parent,target))return true;
+            }
+            return false;
+        }
+        public static bool Locked(CrownArmyState army,CrownTechnologyCsvData technology)
+        {
+            if(army.Progression.CompletedTechnologies!=null)
+                foreach(var id in army.Progression.CompletedTechnologies)
+                    if(Locks(DataApi.GetData<CrownTechnologyCsvData>(id),technology))return true;
+            var researching=army.Progression.Research.TechnologyId;
+            return !string.IsNullOrEmpty(researching) && Locks(DataApi.GetData<CrownTechnologyCsvData>(researching),technology);
+        }
+        public static bool PrerequisitesMet(CrownArmyState army,CrownTechnologyCsvData technology)
+        {
+            foreach(var id in technology.Prerequisites)if(!Completed(army,id))return false;
+            return true;
+        }
+        public static void ValidateCatalog()
+        {
+            foreach(var data in DataApi.GetEnumerator<CrownTechnologyCsvData>())
+            {
+                var references=new HashSet<string>();
+                foreach(var id in data.Prerequisites)
+                {
+                    var parent=DataApi.GetData<CrownTechnologyCsvData>(id);
+                    if(parent==null || parent.Faction!=data.Faction || parent.BuildingKey!=data.BuildingKey || parent.Tier>=data.Tier || !references.Add(id))
+                        throw new ArgumentException("Invalid technology prerequisite: "+data.Id+" -> "+id);
+                }
+                references.Clear();
+                foreach(var id in data.Excludes)
+                {
+                    var other=DataApi.GetData<CrownTechnologyCsvData>(id);
+                    if(other==null || other.Id==data.Id || other.Faction!=data.Faction || DependsOn(data,id) || DependsOn(other,data.Id) || !references.Add(id))
+                        throw new ArgumentException("Invalid technology exclusion: "+data.Id+" -> "+id);
+                }
+            }
+        }
         public static string StatusLabel(CrownBattleState state,int player,CrownTechnologyCsvData technology)
         {
             if(technology.Placeholder)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0395");
             if(Completed(state.Armies[player],technology.Id))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0396");
+            if(Locked(state.Armies[player],technology))return LocApi.GetLocText("CROWN_TECH_EXCLUDED");
+            if(!PrerequisitesMet(state.Armies[player],technology))return LocApi.GetLocText("CROWN_TECH_PREREQUISITE");
             var home=Headquarters(state,player);
             var research=state.Armies[player].Progression.Research;
             if(research.TechnologyId==technology.Id)
@@ -51,6 +109,8 @@ namespace HighLevelWar
             if(army.Info.Defeated || army.Info.Control==CrownPlayerControl.Closed)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0408"));
             if(technology.Faction!=army.Info.Faction)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0409"));
             if(technology.Placeholder)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0410"));
+            if(Locked(army,technology))errors.Add(LocApi.GetLocText("CROWN_TECH_EXCLUDED"));
+            foreach(var id in technology.Prerequisites)if(!Completed(army,id))errors.Add(LocApi.GetLocText("CROWN_TECH_REQUIRES",DataApi.GetData<CrownTechnologyCsvData>(id)?.DisplayName??id));
             if(Completed(army,technology.Id))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0396"));
             if(!string.IsNullOrEmpty(army.Progression.Research.TechnologyId))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_RESEARCH_BUSY"));
             if(home==null)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0411"));
@@ -186,12 +246,12 @@ namespace HighLevelWar
                 try
                 {
                     c.State=source.State;c.Unit=source.Unit;c.Target=source.Target;c.Player=source.Player;c.Event=source.Event;c.Deaths=source.Deaths;
-                    c.HealingRoll=source.HealingRoll;c.PrimaryHealing=source.PrimaryHealing;c.AttackId=source.AttackId;c.SkillId=source.SkillId;
+                    c.HealingRoll=source.HealingRoll;c.PrimaryHealing=source.PrimaryHealing;c.AttackId=source.AttackId;c.AttackTags=source.AttackTags;c.SkillId=source.SkillId;
                     c.SourceId="technology:"+data.Id;c.SourceName=data.DisplayName;
                     c.ApplyBlackBoardInjection(data.Responses.Blackboard);
                     if(CrownTaskInputs.Matches(c,CrownBoardRules.UnitData(c.Unit)) &&
                         (target is not (ECrownTaskResponse.AttackStarted or ECrownTaskResponse.AttackCompleted or ECrownTaskResponse.HealCompleted) ||
-                         CrownTaskInputs.MatchesAttack(c,c.AttackId)))data.Responses.Run(target,c);
+                         CrownTaskInputs.MatchesAttack(c,c.AttackId,c.AttackTags)))data.Responses.Run(target,c);
                 }
                 finally{c.CollectToPool();}
             }

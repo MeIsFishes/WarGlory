@@ -68,7 +68,7 @@ namespace HighLevelWar.Editor
                         foreach(string clipId in new[]{appearance.ConstructionAnimationId,appearance.DemolitionAnimationId,appearance.CancelAnimationId})
                             if(!string.IsNullOrEmpty(clipId))clips.Add(CrownAnimationRules.Presentation(clipId));
                 }
-                Check(clips.Count==54,"three factions, three authored directions, two routes, build/demolish/cancel clips");
+                Check(clips.Count==72,"four factions, three authored directions, two routes, build/demolish/cancel clips");
                 using var resources=await CrownSettlementResources.PrepareAsync(clips);
                 scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
                 UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
@@ -102,7 +102,7 @@ namespace HighLevelWar.Editor
                 {
                     var model=catalog.Template(id);var layout=CrownSettlementLayoutCsvData.Find("anse-islands",id);
                     view.Bind(model,ResourceApi.LoadSprite(model.SpriteKey),Vector2.zero,layer);
-                    view.ShowCapture(null,0x497DCD,0,0,false,false);view.ShowBusy(CrownOrderKind.None,false,false);
+                    view.ShowCapture(0x497DCD,0,0,false,false);view.ShowBusy(CrownOrderKind.None,false,false);
                     var neutral=layout.Document.Find(CrownFaction.Empire,"empty",false,id);
                     view.WholeModel(ResourceApi.LoadSprite(neutral.ModelSpriteKey));view.WholeAppearance(layout,model,neutral,Vector2.zero);view.ShowOwnership(null,0x497DCD,false);
                     Capture(id+"-neutral",768);

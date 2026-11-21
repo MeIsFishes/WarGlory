@@ -46,7 +46,7 @@ namespace HighLevelWar.Editor
                     var e=new CrownBattleEvent{Kind="技能动画",Actor=level,Target=level,SubjectId="ActionSurge"};
                     var style=CrownAnimationPresentationStyles.Resolve(surge,e,actor,actor,false,false);
                     Check(style.Overlay.Animation==white && style.Duration>surge.Duration,"level "+level+" independent white effect extends actor presentation");
-                    Check(Mathf.Abs(style.Overlay.Opacity-.18f)<.0001f,"level "+level+" white opacity is configured explicitly");
+                    Check(Mathf.Abs(style.Overlay.Opacity-.82f)<.0001f,"level "+level+" white opacity is configured explicitly");
                     Check(style.Overlay.Sample(.25f,out float time) && white.FrameAt(time)>0,"level "+level+" white frames advance while actor frame stays fixed");
                     Check(!style.Overlay.Sample(style.Duration+.01f,out _),"level "+level+" white layer ends rather than holding last frame");
                     Check(CrownAnimationPresentationStyles.Resolve(heal,e,actor,actor,false,false).Overlay.Animation==null,"level "+level+" healing does not duplicate its target impact layer");

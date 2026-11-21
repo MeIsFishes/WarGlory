@@ -71,7 +71,8 @@ namespace HighLevelWar
         }
         public static void ValidateAttackTags(ECrownAttackTag tags)
         {
-            const ECrownAttackTag known=ECrownAttackTag.Melee|ECrownAttackTag.Ranged|ECrownAttackTag.Physical|ECrownAttackTag.Magical|ECrownAttackTag.Healing|ECrownAttackTag.Skill;
+            const ECrownAttackTag known=ECrownAttackTag.Melee|ECrownAttackTag.Ranged|ECrownAttackTag.Physical|ECrownAttackTag.Magical|
+                ECrownAttackTag.Healing|ECrownAttackTag.Skill|ECrownAttackTag.Fire|ECrownAttackTag.Lightning|ECrownAttackTag.SingleTargetSpell|ECrownAttackTag.AreaSpell;
             if((tags&~known)!=0)throw new ArgumentException("Unknown attack tags: "+tags);
         }
         public static ECrownAttackTag AttackTags(string value)
@@ -97,10 +98,11 @@ namespace HighLevelWar
             }
             return false;
         }
-        public static bool MatchesAttack(TaskContextBase c,string attackId)
+        public static bool MatchesAttack(TaskContextBase c,string attackId,ECrownAttackTag? effectiveTags=null)
         {
             var all=AttackTags(Text(c,"AttackAllTags"));var any=AttackTags(Text(c,"AttackAnyTags"));var excluded=AttackTags(Text(c,"AttackExcludedTags"));
             if((all|any|excluded)==0)return true;
+            if(effectiveTags.HasValue)return MatchesAttack(effectiveTags.Value,all,any,excluded);
             var attack=DataApi.GetData<CrownAttackCsvData>(attackId);
             return attack!=null && MatchesAttack(attack.EffectiveTags,all,any,excluded);
         }
@@ -109,7 +111,8 @@ namespace HighLevelWar
                 ECrownAttribute.MinRange or ECrownAttribute.MaxRange or ECrownAttribute.ScatterCount or
                 ECrownAttribute.HealMin or ECrownAttribute.HealMax or ECrownAttribute.HealRange or
                 ECrownAttribute.AntiLarge or ECrownAttribute.AntiArmor or ECrownAttribute.AntiFlying or
-                ECrownAttribute.AntiArcher or ECrownAttribute.AntiArcherOrMage or ECrownAttribute.AntiMage;
+                ECrownAttribute.AntiArcher or ECrownAttribute.AntiArcherOrMage or ECrownAttribute.AntiMage or
+                ECrownAttribute.TargetHealthDamagePercent or ECrownAttribute.AdvantageDamage or ECrownAttribute.FirstMeleeCounterDamage;
         public static bool Matches(TaskContextBase c,ICrownUnitStats unit,string prefix="")
         {
             if(unit==null)return true;

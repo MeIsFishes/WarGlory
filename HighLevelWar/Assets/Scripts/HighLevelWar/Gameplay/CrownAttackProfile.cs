@@ -10,6 +10,10 @@ namespace HighLevelWar
         public readonly ICrownUnitStats Unit;
         public readonly CrownAttackCsvData Definition;
         private readonly bool m_SkillContext;
+        internal readonly bool ConvertedToMagic;
+        public ECrownAttackTag Tags=>ConvertedToMagic?(Definition.Tags&~ECrownAttackTag.Physical)|ECrownAttackTag.Magical:Definition.Tags;
+        public ECrownAttackTag EffectiveTags=>Tags|(m_SkillContext?ECrownAttackTag.Skill:0);
+        public CrownDamageType DamageType=>ConvertedToMagic?CrownDamageType.Magical:Definition.DamageType;
         public CrownAttackProfile(ICrownUnitStats unit,string attackId) : this(unit,attackId,false) { }
         private CrownAttackProfile(ICrownUnitStats unit,string attackId,bool skillContext)
         {
@@ -19,9 +23,11 @@ namespace HighLevelWar
             Definition=DataApi.GetData<CrownAttackCsvData>(attackId)
                 ??throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0063")+attackId);
             m_SkillContext=skillContext || Definition.SkillOnly;
+            ConvertedToMagic=!Definition.IsHealing && unit is CrownUnitStats stats && stats.NextAttackMagical &&
+                (Definition.Tags&ECrownAttackTag.Magical)==0;
         }
         private int Value(ECrownAttribute attribute,int value,int minimum=0)
-            =>Unit is CrownUnitStats stats?stats.Attribute(attribute).Value(minimum,1,value,Definition.EffectiveTags | (m_SkillContext ? ECrownAttackTag.Skill : 0)):Math.Max(minimum,value);
+            =>Unit is CrownUnitStats stats?stats.Attribute(attribute).Value(minimum,1,value,EffectiveTags):Math.Max(minimum,value);
         private CrownAttackProfile DamageSource=>new CrownAttackProfile(Unit,Definition.DamageBasis.Id,m_SkillContext);
         private int ScaleDamage(int value)
         {
@@ -60,7 +66,7 @@ namespace HighLevelWar
         internal static readonly ECrownUnitTag[] BonusTagKinds=(ECrownUnitTag[])Enum.GetValues(typeof(ECrownUnitTag));
         public static CrownAttackProfile? Available(CrownBattleState state,CrownUnitState unit,int distance,bool healing=false,string requestedId=null,bool counter=false,bool? scatter=null,bool allowSkill=false)
         {
-            if(CrownBuffRules.IsFrozen(unit) || unit.Channel!=null || unit.Summon?.Completed==false || unit.Summon!=null && (counter || !allowSkill))return null;
+            if(CrownBuffRules.IsFrozen(unit) || unit.Channel!=null || unit.Summon?.Completed==false || CrownSummonRules.ActionBlocked(unit) && (counter || !allowSkill))return null;
             var stats=CrownBoardRules.UnitData(unit);
             foreach(var id in stats.AttackIds)
             {

@@ -7,10 +7,11 @@ namespace HighLevelWar
 {
     public sealed class CrownAttributeTooltipView : UiViewBase
     {
-        public RectTransform Panel;
-        public TextMeshProUGUI Title, Details;
+        public RectTransform Panel, Paper, Header, PageTitleViewport;
+        public Image Icon;
+        public TextMeshProUGUI Title;
         public ScrollRect Scroll;
-        public UiList AttackColumns;
+        public UiList Sections, PageTitles;
         public override Type GetControllerType()=>typeof(CrownAttributeTooltipController);
     }
 }

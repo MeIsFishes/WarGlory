@@ -14,12 +14,17 @@ namespace HighLevelWar
                     throw new InvalidOperationException("Invalid model unit: "+row.Id);
                 var layout=DataApi.GetData<CrownPresentationData>()?.Find(row.VisualId);
                 if(layout==null)throw new InvalidOperationException("Missing unit model layout: "+row.Id);
+                foreach(string key in row.DeathSoundKeys)
+                    if(ResourceApi.GetAllFile(key)?.Count is not >0)
+                        throw new InvalidOperationException("Missing model death audio: "+row.Id+" / "+key);
                 if(!string.IsNullOrEmpty(row.ConditionTask))
                 {
                     string error=TaskApi.ValidateImmediateDefinition(row.ConditionTask,typeof(TaskContextCrownUnitModel));
                     if(error!=null)throw new InvalidOperationException(row.Id+": "+error);
                 }
-                foreach(string group in new[]{row.IdleGroup,row.HitGroup})RequireGroup(row,group);
+                RequireGroup(row,row.IdleGroup);
+                if(!string.IsNullOrEmpty(row.HitGroup))RequireGroup(row,row.HitGroup);
+                if(!string.IsNullOrEmpty(row.DeathGroup))RequireGroup(row,row.DeathGroup,death:true);
                 if(!string.IsNullOrEmpty(row.MoveVisualId) && DataApi.GetData<CrownPresentationData>().Find(row.MoveVisualId)==null)
                     throw new InvalidOperationException("Missing movement model layout: "+row.Id);
                 if(!string.IsNullOrEmpty(row.MoveGroup))RequireGroup(row,row.MoveGroup,true);
@@ -27,7 +32,7 @@ namespace HighLevelWar
                     throw new InvalidOperationException("Movement model requires a movement group: "+row.Id);
                 else if(unit.Move>0)
                     throw new InvalidOperationException("Mobile model requires a movement group: "+row.Id);
-                foreach(var mapping in row.ActionGroups)RequireGroup(row,mapping.Value);
+                foreach(var mapping in row.ActionGroups)RequireGroup(row,mapping.Value,fatigue:mapping.Key=="Fatigue");
             }
             foreach(var unit in DataApi.GetEnumerator<CrownUnitCsvData>())
             {
@@ -36,15 +41,19 @@ namespace HighLevelWar
                 if(defaults!=1)throw new InvalidOperationException("Exactly one default unit model required: "+unit.Id);
             }
         }
-        private static void RequireGroup(CrownUnitModelCsvData model,string group,bool moving=false)
+        private static void RequireGroup(CrownUnitModelCsvData model,string group,bool moving=false,bool fatigue=false,bool death=false)
         {
             string visual=moving && !string.IsNullOrEmpty(model.MoveVisualId)?model.MoveVisualId:model.VisualId;
             bool found=false;
             foreach(var clip in DataApi.GetEnumerator<CrownAnimationData>())
                 if(clip.GroupId==group && (clip.VisualId==visual || clip.VisualId=="*"))
                 {
+                    if(death && clip.Kind!=CrownAnimationKind.Death)
+                        throw new InvalidOperationException("Death group requires Death animations: "+model.Id+" / "+group);
                     if(moving && clip.Kind!=CrownAnimationKind.Move)
                         throw new InvalidOperationException("Movement group requires Move animations: "+model.Id+" / "+group);
+                    if(fatigue && (clip.Kind!=CrownAnimationKind.Idle || clip.Frames.Length!=2 || clip.Frames[0].SpriteKey==clip.Frames[1].SpriteKey))
+                        throw new InvalidOperationException("Fatigue group requires two distinct idle frames: "+model.Id+" / "+group);
                     found=true;
                 }
             if(!found)throw new InvalidOperationException("Missing configured animation group: "+model.Id+" / "+group);
@@ -113,8 +122,12 @@ namespace HighLevelWar
             c.SetBlackBoardDoubleValue("Crown.Model.HasTechnology",technology.Length==0 || c.Army?.Progression.CompletedTechnologies.Contains(technology)==true?1:0);
             bool Has(string id)=>c.Unit?.HeroUpgrades.Contains(id)==true || c.Unit?.Summon?.InheritedUpgrades.Contains(id)==true;
             bool matches=true;
+            string status=CrownTaskInputs.Text(c,"RequiredStatusSkillId");
+            if(status.Length>0 && c.Unit?.Buffs.Exists(b=>b.Kind==CrownBuffKind.TimedAttributes && b.SourceId==CrownBuffRules.SkillStatusPrefix+status)!=true)matches=false;
             foreach(string id in upgrade.Split(new[]{'|'},StringSplitOptions.RemoveEmptyEntries))if(!Has(id))matches=false;
             foreach(string id in CrownTaskInputs.Text(c,"ExcludedUpgrade").Split(new[]{'|'},StringSplitOptions.RemoveEmptyEntries))if(Has(id))matches=false;
+            string source=CrownTaskInputs.Text(c,"RequiredAttributeSourceId");
+            if(source.Length>0 && c.Unit?.AttributeSources.Exists(entry=>entry.Id==source)!=true)matches=false;
             string state=CrownTaskInputs.Text(c,"State");
             if(state=="Completed" && c.Unit?.Summon?.Completed!=true || state=="Constructing" && c.Unit?.Summon?.Completed!=false)matches=false;
             c.SetBlackBoardDoubleValue("Crown.Model.HasUpgrade",matches?1:0);

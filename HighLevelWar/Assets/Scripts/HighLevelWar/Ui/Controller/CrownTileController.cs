@@ -10,6 +10,28 @@ namespace HighLevelWar
             ((RectTransform)m_View.transform).anchoredPosition=offset;
             m_View.Terrain.sprite=sprite;m_View.Terrain.material=material;
             m_View.Terrain.rectTransform.localRotation=Quaternion.Euler(0,0,turns*90);
+            m_View.Terrain.rectTransform.sizeDelta=Vector2.one*48;
+            m_View.Terrain.uvRect=new Rect(0,0,1,1);m_View.Terrain.Renderer.sortingOrder=CrownSpriteOrder.Ground;
+        }
+        public void BindForest(CrownForestTemplatePlacement placement,CrownMapDefinition map,Material material)
+        {
+            var rect=placement.DrawRect;
+            ((RectTransform)m_View.transform).anchoredPosition=new Vector2(
+                (rect.center.x-map.Width*.5f)*48,(map.Height*.5f-rect.center.y)*48);
+            m_View.Terrain.texture=BbxCommon.ResourceApi.LoadSprite(placement.AtlasSpriteKey).texture;
+            m_View.Terrain.material=material;m_View.Terrain.uvRect=placement.Template.SourceUv;
+            m_View.Terrain.rectTransform.localRotation=Quaternion.identity;
+            m_View.Terrain.rectTransform.sizeDelta=rect.size*48;
+            m_View.Terrain.Renderer.sortingOrder=CrownSpriteOrder.Cell(placement.Cell.X,placement.Cell.Y,map.Width);
+            m_View.Terrain.Refresh();
+        }
+        public void BindRock(CrownCell cell,CrownMapDefinition map,Material material)
+        {
+            Bind(new Vector2((cell.X+.5f-map.Width*.5f)*48,(map.Height*.5f-cell.Y-.5f)*48),
+                BbxCommon.ResourceApi.LoadSprite("Crown_Terrain_Plain_Quiet"),0,material);
+            m_View.Terrain.rectTransform.sizeDelta=Vector2.one*(48*1.3f);
+            m_View.Terrain.Renderer.sortingOrder=CrownSpriteOrder.Cell(cell.X,cell.Y,map.Width);
+            m_View.Terrain.Refresh();
         }
     }
 }

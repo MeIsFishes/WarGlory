@@ -9,7 +9,7 @@ namespace HighLevelWar
 
     public sealed class CrownUnitCsvData : CsvDataBase<CrownUnitCsvData>, ICrownUnitStats
     {
-        public string Id,PortraitKey;
+        public string Id,PortraitKey,AvatarKey;
         public int FootprintWidth {get;set;}=1;
         public int FootprintHeight {get;set;}=1;
         public string DisplayNameKey;
@@ -67,6 +67,7 @@ namespace HighLevelWar
         {
             Id = GetStringFromKey(nameof(Id)); DisplayName = GetStringFromKey(nameof(DisplayName));
             PortraitKey = GetStringFromKey(nameof(PortraitKey));
+            AvatarKey = GetStringFromKey(nameof(AvatarKey));
             DescriptionKey = GetStringFromKey(nameof(DescriptionKey));
             Movement = ParseEnumFromKey<CrownMovement>(nameof(Movement));
             Tier=ParseIntFromKey(nameof(Tier)); Hp=ParseIntFromKey(nameof(Hp)); Shield=ParseIntFromKey(nameof(Shield));
@@ -88,6 +89,7 @@ namespace HighLevelWar
             Tags=ECrownUnitTag.None;
             foreach (var tag in GetStringFromKey(nameof(Tags)).Split(';'))
                 if (!string.IsNullOrEmpty(tag)) Tags |= (ECrownUnitTag)Enum.Parse(typeof(ECrownUnitTag), tag);
+            if(FootprintWidth>1 || FootprintHeight>1)Tags|=ECrownUnitTag.Giant;
             Validate(); DataApi.SetData(Id, this);
         }
         string ICrownUnitStats.Id => Id;
@@ -136,7 +138,7 @@ namespace HighLevelWar
         {
             CrownTaskInputs.ValidateUnitTags(Tags);
             // Balance values belong to the table; validate only usable data and supported structure.
-            if (string.IsNullOrWhiteSpace(Id) || BonusCapacity < -1 || FootprintWidth<1 || FootprintHeight<1 || Tier<1 || Tier>3 || Hp<1 ||
+            if (string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(AvatarKey) || BonusCapacity < -1 || FootprintWidth<1 || FootprintHeight<1 || Tier<1 || Tier>3 || Hp<1 ||
                 Armor<0 || Shield<0 || Move<0 || Vision<0 || SpMax<0 || SpRecovery<0 ||
                 GoldUpkeep<0 || Tribute<0 || KillExperience<0 || ProductionCount<1 || Food<0 || Gold<0 || Supply<0 || !IsSummon && Supply==0 || AttackIds==null || AttackIds.Length==0)
                 throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0481") + Id);

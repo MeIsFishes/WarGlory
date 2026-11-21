@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_ForestRanger_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_ForestRanger_Fatigue
+  Script: "\u519B\u9600\u5DE1\u6797\u5BA2\u7F8E\u672F\u9884\u5907\uFF1A\u5E38\u6001\u53CC\u624B\u6301\u957F\u77DB\uFF1B\u730E\u5F13\u659C\u80CC\u8EAB\u540E\uFF0C\u80A9\u540E\u9732\u4E0A\u5F13\u81C2/\u5BF9\u4FA7\u8170\u540E\u9732\u4E0B\u5F13\u81C2\uFF0C\u4E2D\u6BB5\u7531\u8EAB\u4F53\u906E\u6321\u4E0E\u80CC\u5E26\u56FA\u5B9A\uFF0C\u72EC\u7ACB\u666E\u901A\u7BAD\u888B\u3002\u6A44\u6984\u7EFF\u54E5\u5E03\u6797/\u8865\u7F00\u6709\u8896\u6D45\u68D5\u6BDB\u9886\u76AE\u8863\u53CA\u5C42\u53E0\u4E0B\u6446/\u7C97\u94C1\u80F8\u7532\u548C\u53CC\u5C42\u8FD1\u80A9\u7532/\u68D5\u88E4\u62A4\u80EB\u88F8\u8DB3/\u84DD\u56F4\u5DFE\u4E0E\u5C16\u8170\u5E03\u3002\u8EAB\u4F53\u6392\u9664\u957F\u77DB/\u80CC\u5F13/\u7BAD\u7FBD/\u98CE\u75D5\u767B\u8BB0\u3002\u4FDD\u7559\u5B8C\u6574\u63E1\u77DB/\u80CC\u8D1F\u5173\u7CFB\uFF0C\u4FEF\u8EAB\u4E0E\u53D7\u51FB\u4FDD\u7559\u81EA\u7136\u8EAB\u9AD8\u53D8\u5316\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_ForestRanger_Fatigue_A
+      Offset: {x: 1.5986044, y: 2.9814262}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.95861965
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_ForestRanger_Fatigue_B
+      Offset: {x: 0.1793707, y: 1.4925766}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.88950837
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_ForestRanger_Fatigue
+  VisualId: Goblin_GrizzikFusion_ForestRanger
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

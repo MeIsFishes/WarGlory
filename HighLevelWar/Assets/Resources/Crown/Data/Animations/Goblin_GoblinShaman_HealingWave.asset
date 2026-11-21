@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44,16 +44,7 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 1
-    BeamHoldSeconds: 0.16
-    ProjectileKey: Crown_GOB_SHM_HealLink_01
-    ProjectileTaskKey: CrownProjectileStyle
-    ProjectileTaskParameters: Crown.Projectile.Normal.SpriteKey,string,Crown_GOB_SHM_HealLink_01;Crown.Projectile.Normal.Speed,float,7;Crown.Projectile.Normal.Size,float,18;Crown.Projectile.Normal.ArcHeight,float,0;Crown.Projectile.Normal.Gravity,float,0;Crown.Projectile.Normal.FlightTimeScaleMin,float,1;Crown.Projectile.Normal.FlightTimeScaleMax,float,1;Crown.Projectile.Strong.SpriteKey,string,Crown_GOB_SHM_HealLink_01;Crown.Projectile.Strong.Speed,float,7;Crown.Projectile.Strong.Size,float,18;Crown.Projectile.Strong.ArcHeight,float,0;Crown.Projectile.Strong.Gravity,float,0;Crown.Projectile.Strong.FlightTimeScaleMin,float,1;Crown.Projectile.Strong.FlightTimeScaleMax,float,1
-    ProjectileSpeed: 7
-    ProjectileSize: 18
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: Projectile_GOB_SHM_HealLink_01
     LaunchOffset: {x: 19.800001, y: 38.2}
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,false;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6

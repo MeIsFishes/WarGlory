@@ -12,6 +12,101 @@ namespace HighLevelWar.Editor
     /// <summary>Configuration-driven positive smoke checks and optional AI match diagnostics.</summary>
     public static class CrownRulesVerification
     {
+        public static string RunPowerStrike(bool registeredAnimationsOnly=true)
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var scope=new CrownVerificationDataScope(registeredAnimationsOnly);
+            var checks=new List<string>();
+            void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks.Add("PASS "+label);}
+            var skill=DataApi.GetData<CrownSkillCsvData>("elliott-power-strike");
+            Check(skill!=null && !skill.IsPassive && skill.SpCost==20 && skill.Cooldown==0 && skill.UsesAttackAction,"power strike active contract");
+            for(int level=1;level<=5;level++)
+            {
+                var battle=ObjectPool<CrownBattleComponent>.Alloc();
+                var map=new CrownMapDefinition{Id="power-strike-verification",Width=12,Height=12};
+                battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
+                    Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}},
+                    Intel=new[]{new CrownIntel(),new CrownIntel()}};
+                try
+                {
+                    var state=battle.State;
+                    var actor=CrownEconomyRules.AddUnit(state,"Republic_Elliott",0,new CrownCell(2,2),false,startup:new CrownUnitStartupData{HeroLevel=level});
+                    var target=CrownEconomyRules.AddUnit(state,"Republic_Will",1,new CrownCell(3,2),false,shield:0);
+                    var friend=CrownEconomyRules.AddUnit(state,"Shared_Priest",0,new CrownCell(2,3),false);
+                    var distant=CrownEconomyRules.AddUnit(state,"Shared_Priest",1,new CrownCell(5,2),false);
+                    Check(actor.Skills.Any(s=>s.Id==skill.Id),"level "+level+" initial skill granted");
+                    var stats=CrownBoardRules.UnitData(actor);
+                    var normal=new CrownAttackProfile(stats,"Republic_Elliott_PrimaryAttack");
+                    var power=new CrownAttackProfile(stats,skill.AttackId);
+                    Check(power.Minimum==(int)Math.Round(normal.Minimum*1.4,MidpointRounding.AwayFromZero) &&
+                        power.Maximum==(int)Math.Round(normal.Maximum*1.4,MidpointRounding.AwayFromZero),"level "+level+" scales current normal damage");
+                    uint random=state.RandomState;int sp=actor.Sp;
+                    Check(CrownSkillRules.Error(state,actor,skill,target,target.Cell)==null,"level "+level+" adjacent enemy legal");
+                    Check(CrownSkillRules.Error(state,actor,skill,friend,friend.Cell)!=null &&
+                        CrownSkillRules.Error(state,actor,skill,distant,distant.Cell)!=null,"level "+level+" friendly and distant targets rejected");
+                    actor.Sp=19;int rejectedEvents=state.Events.Count;
+                    Check(CrownSkillRules.Execute(state,new CrownAction{SkillId=skill.Id,Unit=actor.Id,Target=target.Id,Destination=target.Cell})!=null &&
+                        actor.Sp==19 && state.Events.Count==rejectedEvents,"level "+level+" insufficient SP leaves no flash or payment");actor.Sp=sp;
+                    Check(CrownSkillRules.Execute(state,new CrownAction{SkillId=skill.Id,Unit=actor.Id,Target=friend.Id,Destination=friend.Cell})!=null &&
+                        actor.Sp==sp && state.Events.Count==rejectedEvents,"level "+level+" invalid target leaves no flash or payment");
+                    Check(state.RandomState==random,"level "+level+" validation leaves battle RNG unchanged");
+                    var original=DataApi.GetData<CrownAnimationData>("Republic_Elliott_Level"+level+"_PrimaryAttack_Light");
+                    var flash=DataApi.GetData<CrownAnimationData>("Republic_Elliott_Level"+level+"_PowerStrikeFlash");
+                    var idle=DataApi.GetData<CrownAnimationData>("Republic_Elliott_Level"+level+"_Idle");
+                    Check(power.Definition.AnimationGroupId=="Primary" && original.ActionSettings.ContactSeconds==0,
+                        "level "+level+" uses unmodified ordinary attack with immediate impact");
+                    Check(CrownAnimationRules.Select(power.Definition.ImpactAnimationGroupId,stats.VisualId).Id=="Shared_Effects_PowerStrikeImpact",
+                        "level "+level+" target flash resolves through the actual impact route");
+                    Check(flash.Frames.Length==1 && flash.Frames[0].SpriteKey==idle.Frames[0].SpriteKey &&
+                        flash.Frames[0].Offset==idle.Frames[0].Offset && flash.Frames[0].Scale==idle.Frames[0].Scale,
+                        "level "+level+" waits in original idle pose");
+                    var e=new CrownBattleEvent{Kind="技能动画",Actor=actor.Id,Target=actor.Id,SubjectId="PowerStrikeFlash"};
+                    var style=CrownAnimationPresentationStyles.Resolve(flash,e,actor,actor,false,false);
+                    Check(!style.Motion.Enabled && !style.Echo.Enabled && style.Overlay.Animation?.Id=="Shared_Effects_PowerStrikeCast" &&
+                        Mathf.Abs(flash.PoseSeconds(0)-1f)<.00001f && Mathf.Abs(style.Overlay.Duration-1f)<.00001f,
+                        "level "+level+" stationary pose and gold flash each last exactly 1 second");
+                    int eventStart=state.Events.Count;
+                    Check(CrownSkillRules.Execute(state,new CrownAction{SkillId=skill.Id,Unit=actor.Id,Target=target.Id,Destination=target.Cell})==null,"level "+level+" formal cast succeeds");
+                    var sequence=state.Events.Skip(eventStart).Where(x=>x.Actor==actor.Id && (x.Kind=="技能动画" || x.Kind=="攻击")).ToArray();
+                    Check(sequence.Length>=2 && sequence[0].Kind=="技能动画" && sequence[0].SubjectId=="PowerStrikeFlash" &&
+                        sequence[0].KnowledgeCaptured && sequence[1].Kind=="攻击" && sequence[1].AttackId==skill.AttackId,
+                        "level "+level+" pre-cast event precedes attack and target hit");
+                    Check(actor.Sp==sp-20 && actor.Acted,"level "+level+" one payment and attack action consumed");
+                    Check(CrownSkillRules.Error(state,actor,skill,target,target.Cell)!=null,"level "+level+" spent attack action blocks recast");
+                }
+                finally{battle.CollectToPool();}
+            }
+            foreach(var id in new[]{"Shared_Effects_PowerStrikeCast","Shared_Effects_PowerStrikeImpact"})
+            {
+                var effect=DataApi.GetData<CrownAnimationData>(id);effect.Validate();
+                Check(effect.Frames.Length==8 && effect.Frames.Select(f=>f.SpriteKey).Distinct().Count()==8,"independent eight-frame sequence "+id);
+                Check(effect.Frames.All(f=>ResourceApi.LoadSprite(f.SpriteKey)!=null),"all effect sprites resolve "+id);
+            }
+            File.WriteAllLines("AutoDoc/Temp/2026-11-18-ElliottPowerStrike-Verification.txt",checks);
+            return "PASS "+checks.Count+" power strike checks";
+        }
+
+        public static string RunRegisteredStartup()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();using var scope=new CrownVerificationDataScope(true);
+            CrownHeroRules.ValidateCatalog();CrownUnitModelRules.ValidateCatalog();CrownSummonRules.ValidateCatalog();
+            CrownCursor.Initialize();
+            try
+            {
+                foreach(var key in new[]{"Crown_Cursor_Default","Crown_Cursor_Right","Crown_Cursor_Up","Crown_Cursor_Left","Crown_Cursor_Down"})
+                {
+                    var sprite=ResourceApi.LoadSprite(key);
+                    if(sprite==null || !sprite.texture.isReadable || sprite.texture.format!=TextureFormat.RGBA32 || sprite.texture.mipmapCount!=1)
+                        throw new InvalidOperationException("Invalid startup cursor: "+key);
+                }
+            }
+            finally{CrownCursor.Shutdown();}
+            var result="PASS registered startup hero/model/summon validation and all five native cursor textures";
+            File.WriteAllText("AutoDoc/Temp/2026-11-18-PowerStrikeCursorFix-Startup.txt",result);
+            return result;
+        }
+
         public static string RunTowerUpgradeUi()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
@@ -60,20 +155,20 @@ namespace HighLevelWar.Editor
                 {
                     var controller=(CrownHeroUpgradeChoiceController)UiApi.OpenUiController(prefab,UiApi.GetUiControllerTypeId<CrownHeroUpgradeChoiceController>(),root.transform);
                     choices.Add(controller);var view=controller.GetComponentInChildren<CrownHeroUpgradeChoiceView>(true);views.Add(view);
-                    controller.Bind(options[i],1,i,true,false,false,(_,__)=>{},Preview);
+                    controller.Bind(options[i],1,i,2,true,false,false,(_,__)=>{},Preview);
                     Check(!view.Name.text.StartsWith("CROWN_"),"upgrade name is localized "+options[i].Id);
                 }
                 var pointer=new UnityEngine.EventSystems.PointerEventData(events);
-                UnityEngine.EventSystems.ExecuteEvents.Execute(views[0].Select.gameObject,pointer,UnityEngine.EventSystems.ExecuteEvents.pointerEnterHandler);
+                views[0].SelectHover.OnHover?.Invoke(pointer);
                 Check(views[1].Lock.gameObject.activeSelf && !views[0].Lock.gameObject.activeSelf,"plus pointer enter previews only conflicting option lock");
                 Capture("upgrade-lock-preview");
                 UnityEngine.EventSystems.ExecuteEvents.Execute(views[0].Select.gameObject,pointer,UnityEngine.EventSystems.ExecuteEvents.pointerExitHandler);
                 Check(!views[1].Lock.gameObject.activeSelf,"plus pointer exit clears preview lock");
-                UnityEngine.EventSystems.ExecuteEvents.Execute(views[0].Icon.gameObject,pointer,UnityEngine.EventSystems.ExecuteEvents.pointerEnterHandler);
-                Check(!views[1].Lock.gameObject.activeSelf,"icon hover does not preview purchase locks");
+                views[0].Hover.OnHover?.Invoke(pointer);
+                Check(views[1].Lock.gameObject.activeSelf,"icon hover previews conflicting purchase locks");
                 UnityEngine.EventSystems.ExecuteEvents.Execute(views[0].Icon.gameObject,pointer,UnityEngine.EventSystems.ExecuteEvents.pointerExitHandler);
-                choices[0].Bind(options[0],1,0,false,true,false,(_,__)=>{},Preview);
-                choices[1].Bind(options[1],1,1,false,false,true,(_,__)=>{},Preview);
+                choices[0].Bind(options[0],1,0,2,false,true,false,(_,__)=>{},Preview);
+                choices[1].Bind(options[1],1,1,2,false,false,true,(_,__)=>{},Preview);
                 Check(views[1].Lock.gameObject.activeSelf && !views[1].Select.gameObject.activeSelf,"committed exclusion retains lock and removes purchase plus");
                 choices[1].SetLockPreview(false);
                 Check(views[1].Lock.gameObject.activeSelf,"clearing hover does not remove permanent lock");
@@ -260,7 +355,7 @@ namespace HighLevelWar.Editor
                         string error=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.BuyHeroUpgrade,Player=0,
                             Revision=state.Revision,Unit=actor.Id,HeroUpgradeId=id});
                         if(error!=null)throw new InvalidOperationException(expected+" purchase "+id+": "+error);
-                        if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,1,true);
+                        if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
                     }
                     }
                     if(!upgradesAfterCompletion)BuyChoices();
@@ -274,6 +369,10 @@ namespace HighLevelWar.Editor
                     Check(tower.Summon.Completed && stats.VisualId==expected,"completed exact model "+expected);
                     Check(visuals.Add(stats.VisualId),"independent visual "+expected);
                     Check(stats.AttackIds.Length==1 && stats.AttackIds[0]=="Republic_Will_Watchtower_"+weaponName+"Shot","active weapon "+expected);
+                    var attackProfile=new CrownAttackProfile(stats,stats.AttackIds[0]);
+                    Check(attackProfile.Minimum==(weapon=="MUSKET"?4:3) && attackProfile.Maximum==(weapon=="MUSKET"?9:7),"base and bonuses preserve damage "+expected);
+                    Check(attackProfile.Strikes==((mask&2)!=0?3:1) && attackProfile.MaxRange==3+((mask&1)!=0?1:0)+(weapon=="MUSKET"?1:0),"base and bonuses preserve strikes and range "+expected);
+                    Check(Mathf.Abs(attackProfile.Definition.StrikeInterval-.2f)<.0001f,"base and bonuses preserve interval "+expected);
                     var idle=CrownAnimationRules.Select("Idle",expected);
                     Check(bodies.Add(idle.Frames[0].SpriteKey),"independent complete idle artwork "+expected);
                     controller.Paint(ResourceApi.LoadSprite(idle.Frames[0].SpriteKey),0);controller.UnitStatus(tower,false);
@@ -289,7 +388,7 @@ namespace HighLevelWar.Editor
                     bool rightMirror=view.Unit.rectTransform.localScale.x<0;
                     controller.Pose(idleSprite,idle.Frames[0],true);float left=view.Unit.rectTransform.anchoredPosition.x;
                     Check(!layout.CanTurn && Mathf.Abs(right-left)<.001f && !rightMirror &&
-                        view.Unit.rectTransform.localScale.x>0 && !layout.MirrorForFacing(false) && !layout.MirrorForFacing(true),"tower preserves its initial direction and registration "+expected);
+                        view.Unit.rectTransform.localScale.x>0,"tower preserves its initial direction and registration "+expected);
                     Check(string.IsNullOrEmpty(CrownUnitModelRules.ForVisual(expected).MoveGroup),"tower has no movement animation route "+expected);
                     controller.UnitStatus(null,false);
                     foreach(string group in new[]{"Idle","TowerShot","Hit","Spawn","Departure"})
@@ -312,11 +411,13 @@ namespace HighLevelWar.Editor
                     string mastery=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.BuyHeroUpgrade,Player=0,
                         Revision=state.Revision,Unit=actor.Id,HeroUpgradeId="WILL-MASTERY"});
                     Check(mastery==null && CrownBoardRules.UnitData(tower).VisualId==expected,"cost-only mastery preserves appearance "+expected+": "+mastery);
-                    if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,1,true);
+                    if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
                 }
                 finally{battle.CollectToPool();}
             }
             Check(visuals.Count==24 && bodies.Count==24,"all 24 legal appearances have independent models and artwork; 48 including cost-only mastery");
+            System.IO.File.WriteAllText("AutoDoc/Temp/GenericMultiStrike20261107/tower-combinations-"+(upgradesAfterCompletion?"after":"before")+".json",
+                Newtonsoft.Json.JsonConvert.SerializeObject(records,Newtonsoft.Json.Formatting.Indented));
             return string.Join("\n",records);
             }
             finally
@@ -349,7 +450,8 @@ namespace HighLevelWar.Editor
                 {
                     var technology=DataApi.GetData<CrownTechnologyCsvData>(id);
                     var source=technology.Source();
-                    Check((source.ExcludedTags&(ECrownUnitTag.Hero|ECrownUnitTag.Summon))==(ECrownUnitTag.Hero|ECrownUnitTag.Summon),id+" excludes both identities");
+                    const ECrownUnitTag excludedTags=ECrownUnitTag.Militia|ECrownUnitTag.Construct|ECrownUnitTag.Hero|ECrownUnitTag.Summon;
+                    Check(source.ExcludedTags==excludedTags,id+" excludes exactly militia, constructs, heroes and summons");
                     void Research()
                     {
                         CrownAttributeRules.SetPermanent(state,0,source);
@@ -357,14 +459,14 @@ namespace HighLevelWar.Editor
                     }
                     if(researchedFirst)Research();
                     var units=new List<CrownUnitState>();
-                    foreach(var unitId in new[]{"Republic_WarhammerInfantry","Republic_Will","Republic_Elliott","Republic_Will_Watchtower"})
-                        units.Add(CrownEconomyRules.AddUnit(state,unitId,0,new CrownCell(2+units.Count*3,3),false));
+                    foreach(var unitId in new[]{"Republic_WarhammerInfantry","Republic_Will","Republic_Elliott","Republic_Will_Watchtower","Republic_SpearMilitia","Republic_Ballista","Shared_Falcon"})
+                        units.Add(CrownEconomyRules.AddUnit(state,unitId,0,new CrownCell(2+units.Count*2,3),false));
                     if(!researchedFirst)Research();
                     foreach(var unit in units)
                     {
                         var stats=CrownAttributeRules.ForUnit(unit);
                         var data=DataApi.GetData<CrownUnitCsvData>(unit.UnitId);
-                        bool excluded=(stats.Tags&(ECrownUnitTag.Hero|ECrownUnitTag.Summon))!=0;
+                        bool excluded=unit.UnitId!="Republic_WarhammerInfantry" && unit.UnitId!="Shared_Falcon";
                         bool found=false;
                         for(int key=0;key<(int)ECrownAttribute.Count;key++)
                             found|=stats.Attribute((ECrownAttribute)key).Modifiers.Any(m=>m.SourceId==source.Id);
@@ -508,7 +610,7 @@ namespace HighLevelWar.Editor
                     if(error!=null || s.Revision<=revision){report.Error=(error??"未推进Revision")+" "+JsonUtility.ToJson(action);break;}
                     // Rule-only matches have no UI to complete the incoming turn banner.
                     battle.AnnouncedTurnPlayer=s.CurrentPlayer;battle.AnnouncedOwnTurn=s.Armies[s.CurrentPlayer].Info.OwnTurn;
-                    if(s.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,1,true);
+                    if(s.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
                     if(action.Kind==CrownActionKind.EndTurn){report.Turns++;report.MaxTurnThinkMs=Math.Max(report.MaxTurnThinkMs,turnMs);turnMs=0;}
                     yield return true;
                 }
@@ -664,7 +766,7 @@ namespace HighLevelWar.Editor
                 {
                     string error=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.EndTurn,Player=state.CurrentPlayer,Revision=state.Revision});
                     if(error!=null)throw new InvalidOperationException(error);
-                    if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,1,true);
+                    if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
                     Check(state.Winner==-2,"normal turn continues "+(i+1));
                 }
                 Check(state.Round==106,"round counter advances past former game caps");
@@ -704,7 +806,7 @@ namespace HighLevelWar.Editor
                 action.Revision=state.Revision;
                 string error=CrownActionRules.Execute(state,action);
                 Check(error==null,description+(error==null?"":": "+error));
-                if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,1,true);
+                if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
             }
             void Scenario(Action<CrownBattleComponent> verify,bool fullTechnology,int? firstPlayer=null)
             {
@@ -1096,11 +1198,11 @@ namespace HighLevelWar.Editor
                 try{Check(preview.Minimum==12 && preview.Maximum==30,"common attack builder receives the scaled projected interval");}
                 finally{preview.Release();}
                 CrownAttributeRules.SetTemporary(will,new CrownAttributeSource{Id="verification:hero-growth",Description="verification",
-                    Layer=ECrownAttributeLayer.HeroBase,
+                    Layer=ECrownAttributeLayer.Growth,
                     Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.DamageMin,Multiplier=1.5},
                         new CrownAttributeChange{Attribute=ECrownAttribute.DamageMax,Multiplier=1.5}}});
                 w=CrownBoardRules.UnitData(will);ordinary=new CrownAttackProfile(w,"Republic_Will_PrimaryAttack");hammer=new CrownAttackProfile(w,"Republic_Will_Hammer");
-                Check(ordinary.Minimum==11 && ordinary.Maximum==29 && hammer.Minimum==17 && hammer.Maximum==44,
+                Check(ordinary.Minimum==12 && ordinary.Maximum==30 && hammer.Minimum==18 && hammer.Maximum==45,
                     "hero base growth and flat bonuses are applied once before the hammer damage multiplier");
             });
             Scenario(state=>
@@ -1132,7 +1234,7 @@ namespace HighLevelWar.Editor
                 var target=CrownBoardRules.UnitAt(state,center);
                 Check(CrownSkillRules.Error(state,actor,skill,target,center)==null,"catapult accepts configured center");
                 var preview=CrownCombatPreviewDisplay.Build(state,actor,target,new CrownAttackProfile(CrownBoardRules.UnitData(actor),skill.AttackId));
-                Check(!string.IsNullOrEmpty(preview.Text) && state.RandomState==before,"cell validation and attack preview do not consume battle randomness");
+                Check(!string.IsNullOrEmpty(preview.Calculation) && state.RandomState==before,"cell validation and attack preview do not consume battle randomness");
                 Check(CrownSkillRules.Execute(state,new CrownAction{SkillId=skill.Id,Unit=actor.Id,Target=target.Id,Destination=center})==null,"catapult target and common effect tasks resolve");
                 var hits=state.Events.Where(e=>e.Kind=="散射" || e.Kind=="散射落空").ToList();
                 Check(hits.Count==3 && hits.Select(e=>e.Cell).Distinct().Count()==3 && hits.All(e=>Math.Abs(e.Cell.X-center.X)<=1 && Math.Abs(e.Cell.Y-center.Y)<=1),"catapult selects three distinct configured area cells exactly once");
@@ -1178,7 +1280,7 @@ namespace HighLevelWar.Editor
                 uint before=state.RandomState;int hp=target.Hp;
                 Check(CrownSkillRules.Error(state,actor,skill,target,target.Cell)==null,"free healing skill is independent of spent ordinary attack action");
                 var preview=CrownCombatPreviewDisplay.Build(state,actor,target,new CrownAttackProfile(CrownBoardRules.UnitData(actor),skill.AttackId));
-                Check(!string.IsNullOrEmpty(preview.Text) && state.RandomState==before,"healing skill shares preview panel without random sampling");
+                Check(!string.IsNullOrEmpty(preview.Calculation) && state.RandomState==before,"healing skill shares preview panel without random sampling");
                 Check(CrownSkillRules.Execute(state,new CrownAction{SkillId=skill.Id,Unit=actor.Id,Target=target.Id,Destination=target.Cell})==null && target.Hp>hp,
                     "common effect task applies configured healing payload");
             });
@@ -1262,13 +1364,13 @@ namespace HighLevelWar.Editor
                 var state=new CrownUnitState{UnitId=unit.Id,HeroLevel=level};
                 var model=CrownUnitModelRules.Select(unit.Id,null,state);
                 Check(model.Id==visual && model.VisualId==visual,"level "+level+" selects unique matching visual");
-                var layout=art.Find(visual);Check(layout!=null && layout.CanTurn && !layout.SpriteFacesLeft,"level "+level+" has turnable layout");
+                var layout=art.Find(visual);Check(layout!=null,"level "+level+" has fixed native layout");
                 int frames=0,meleeCandidates=0;
                 foreach(var clip in all)
                 {
                     if(clip.VisualId!=visual)continue;
                     clip.Validate();frames+=clip.Sequence.Frames.Length;
-                    if(clip.GroupId==model.ActionGroups["Melee"])meleeCandidates++;
+                    if(clip.GroupId==model.ActionGroups["Melee"])meleeCandidates+=clip.Sequence.Frames.Length;
                     if(clip.Kind==CrownAnimationKind.Move)
                         Check(clip.Sequence.Frames.Length==2 && clip.Sequence.Frames[0].SpriteKey!=clip.Sequence.Frames[1].SpriteKey &&
                             Mathf.Approximately(clip.Sequence.Frames[0].Seconds,.6f) && Mathf.Approximately(clip.Sequence.Frames[1].Seconds,.6f),"level "+level+" has distinct 0.6 second movement pair");
@@ -1282,7 +1384,8 @@ namespace HighLevelWar.Editor
                 }
                 Check(frames==9 && meleeCandidates==2,"level "+level+" has all nine poses and two sword candidates");
             }
-            Check(AssetDatabase.LoadAssetAtPath<Sprite>(CrownAnimationResolutionAssets.RuntimePath(hero.PortraitKey))!=null,"dedicated identity portrait resolves");
+            Check(AssetDatabase.LoadAssetAtPath<Sprite>(CrownAnimationResolutionAssets.RuntimePath(hero.PortraitKey))!=null,"hero-table recruitment portrait resolves");
+            Check(AssetDatabase.LoadAssetAtPath<Sprite>(CrownAnimationResolutionAssets.RuntimePath(CrownUnitPortrait.AvatarKey(hero.UnitId)))!=null,"unit-table simplified hero avatar resolves");
             Directory.CreateDirectory(Path.GetDirectoryName(output));File.WriteAllLines(output,rows);return string.Join("\n",rows);
         }
 
@@ -1314,8 +1417,8 @@ namespace HighLevelWar.Editor
                     int damage=payload.DamageMinimum;var roll=payload.RollInfo;
                     payload.Explanations.Add(new CrownAttackExplanation{LocKey="CROWN_ATTACK_IGNORE_ARMOR",Tone=ECrownAttackExplanationTone.Penalty});
                     payload.Explanations.Add(new CrownAttackExplanation{LocKey="CROWN_ATTACK_IGNORE_ARMOR",Tone=ECrownAttackExplanationTone.Neutral});
-                    string text=CrownCombatPreviewDisplay.Build(payload,target).Text;
-                    Check(text.Contains("<color=#80C884>") && text.Contains("<color=#E8877E>") && text.Contains("<color=#FFFFFF>"),"registered explanations support bonus penalty and neutral colors");
+                    string text=CrownCombatPreviewDisplay.Build(payload,target).Calculation;
+                    Check(text.Contains("<color=#567B34>") && text.Contains("<color=#984D35>") && text.Contains("<color=#68563E>"),"registered explanations support bonus penalty and neutral colors");
                     Check(payload.DamageMinimum==damage && payload.RollInfo.Mode==roll.Mode,"explanations do not modify damage or roll mode");
                     CrownSkillRules.Grant(hammer,"technology-republic-armor-shred");
                     profile=new CrownAttackProfile(CrownBoardRules.UnitData(hammer),"Republic_WarhammerInfantry_PrimaryAttack");payload.Build(profile);
@@ -1660,7 +1763,7 @@ namespace HighLevelWar.Editor
                 Canvas.ForceUpdateCanvases();UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();camera.Render();RenderTexture.active=target;pixels.ReadPixels(new Rect(0,0,1408,640),0,0);pixels.Apply();System.IO.File.WriteAllBytes(output,pixels.EncodeToPNG());
                 if(errors.Count>0)throw new InvalidOperationException(string.Join("; ",errors));
                 System.IO.File.WriteAllText(output+".txt","PASS both unit types and facings; geometric model/ghost centers; destination bounds; new error logs="+errors.Count);
-                return "PASS native unit and destination ghost centers; both flying unit types and both facings; "+output;
+                return "PASS native unit and destination ghost centers; both flying unit types keep fixed artwork orientation; "+output;
             }
             finally
             {
@@ -1728,3 +1831,4 @@ namespace HighLevelWar.Editor
     }
 
 }
+

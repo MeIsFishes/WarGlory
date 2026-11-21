@@ -8,7 +8,7 @@ namespace HighLevelWar
     {
         internal CrownUnitState Unit;
         internal CrownSkillCsvData Skill;
-        internal bool Describe;
+        internal bool Describe,FillAddedLimits;
         internal CrownAttributeSource Source;
         internal TaskBase Root;
         internal TaskContextCrownBuff CurrentEvent;
@@ -22,7 +22,7 @@ namespace HighLevelWar
         {
             var root=Root;Root=null;
             try { TaskApi.DetachTask(root); }
-            finally { Events.RemoveAllListeners();MovementEvents.RemoveAllListeners();MovementModelOperation=0;Unit=null;Skill=null;CurrentEvent=null;Describe=false;Source=null; }
+            finally { Events.RemoveAllListeners();MovementEvents.RemoveAllListeners();MovementModelOperation=0;Unit=null;Skill=null;CurrentEvent=null;Describe=FillAddedLimits=false;Source=null; }
         }
     }
 
@@ -58,6 +58,7 @@ namespace HighLevelWar
                 c.State=source.State;c.Unit=bound.Unit;c.Player=bound.Unit.Owner;c.Target=source.Target;
                 c.Event=key;c.Deaths=source.Deaths;c.HealingRoll=source.HealingRoll;c.PrimaryHealing=source.PrimaryHealing;
                 c.AttackId=source.AttackId;c.SkillId=bound.Skill.Id;c.Damage=source.Damage;
+                c.TriggerSkillId=source.SkillId;
                 c.SourceId="skill:"+bound.Skill.Id;c.SourceName=bound.Skill.DisplayName;
                 c.ApplyBlackBoardInjection(bound.Skill.PassiveBlackboard);
                 if(TaskApi.RunImmediate(EffectTask,c)!=ETaskRunState.Succeeded)
@@ -84,14 +85,48 @@ namespace HighLevelWar
             var c=(TaskContextCrownPassive)TaskContext;
             var source=CrownTaskInputs.Source(c,c.Skill.Id,c.Skill.DisplayName);
             source.Id="skill:"+c.Skill.Id;
-            if(!string.IsNullOrEmpty(CrownTaskInputs.Text(c,"LevelChanges")))
+            int level=c.Unit==null?1:Math.Max(1,c.Unit.HeroLevel);
+            int upgrades=Math.Max(0,level-1);
+            AddScaled("Level",level);
+            AddScaled("Upgrade",upgrades);
+            bool growth=!string.IsNullOrEmpty(CrownTaskInputs.Text(c,"GrowthChanges"));
+            if(growth){source.Layer=ECrownAttributeLayer.Growth;AddScaled("Growth",upgrades);}
+            if(!string.IsNullOrEmpty(CrownTaskInputs.Text(c,"IntervalChanges")))
             {
-                var levels=CrownTaskInputs.Source(c,c.Skill.Id,c.Skill.DisplayName,"Level");
-                int level=c.Unit==null?1:Math.Max(1,c.Unit.HeroLevel);
-                foreach(var change in levels.Changes){var scaled=change;scaled.Flat=checked(change.Flat*level);source.Changes.Add(scaled);}
+                int first=checked((int)c.GetBlackBoardLongValue("FirstIntervalLevel"));
+                int interval=checked((int)c.GetBlackBoardLongValue("LevelInterval"));
+                if(first<1 || interval<1)throw new ArgumentException("Positive first interval level and interval required");
+                AddScaled("Interval",level<first?0:1+(level-first)/interval);
             }
+            if(!string.IsNullOrEmpty(CrownTaskInputs.Text(c,"ThresholdChanges")))
+            {
+                int threshold=checked((int)c.GetBlackBoardLongValue("ThresholdLevel"));
+                if(threshold<1)throw new ArgumentException("Positive threshold level required");
+                AddScaled("Threshold",level>=threshold?1:0);
+            }
+            source.Validate();
             if(c.Describe)c.Source=source;
-            else CrownAttributeRules.SetTemporary(c.Unit,source);
+            else CrownAttributeRules.SetTemporary(c.Unit,source,c.FillAddedLimits);
+            void AddScaled(string prefix,int count)
+            {
+                if(string.IsNullOrEmpty(CrownTaskInputs.Text(c,prefix+"Changes")))return;
+                var changes=CrownTaskInputs.Source(c,c.Skill.Id,c.Skill.DisplayName,prefix);
+                foreach(var change in changes.Changes)
+                {
+                    var scaled=change;
+                    scaled.Flat=checked(change.Flat*count);
+                    scaled.Multiplier=1+(change.Multiplier-1)*count;
+                    int index=source.Changes.FindIndex(x=>x.Attribute==scaled.Attribute);
+                    if(index<0)source.Changes.Add(scaled);
+                    else
+                    {
+                        var existing=source.Changes[index];
+                        existing.Flat=checked(existing.Flat+scaled.Flat);
+                        existing.Multiplier+=scaled.Multiplier-1;
+                        source.Changes[index]=existing;
+                    }
+                }
+            }
             return EOnceState.Succeeded;
         }
         protected override void OnTaskCollect() { }

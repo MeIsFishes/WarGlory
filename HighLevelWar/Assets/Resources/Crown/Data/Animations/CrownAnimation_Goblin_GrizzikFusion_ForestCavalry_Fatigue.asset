@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_ForestCavalry_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_ForestCavalry_Fatigue
+  Script: "\u53CC\u624B\u627F\u77DB\u4E8E\u817F\u524D\uFF0C\u4F4E\u5934\u4FEF\u8EAB\u5598\u606F\u548C\u7A0D\u62AC\u5934\u7F13\u6C14\u4EA4\u66FF\uFF1B\u4FDD\u6301\u9A91\u624B\u80CC\u8D1F\u5F13\u3001\u5355\u6839\u5F26\u4E0E\u8FDE\u7EED\u978D\u524D\u7F30\u7EF3\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_ForestCavalry_Fatigue_A
+      Offset: {x: 0.94452447, y: 0.03314121}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_ForestCavalry_Fatigue_B
+      Offset: {x: -0.016570605, y: 0.03314121}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_ForestCavalry_Fatigue
+  VisualId: Goblin_GrizzikFusion_ForestCavalry
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 2}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

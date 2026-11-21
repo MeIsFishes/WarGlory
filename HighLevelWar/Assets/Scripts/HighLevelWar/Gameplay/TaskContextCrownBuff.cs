@@ -11,7 +11,8 @@ namespace HighLevelWar
         internal int Player;
         internal int CompletedCallbacks;
         internal int HealingRoll,PrimaryHealing;
-        internal string AttackId,SkillId;
+        internal string AttackId,SkillId,TriggerSkillId;
+        internal ECrownAttackTag? AttackTags;
         internal string SourceId,SourceName;
         internal CrownCombatEventKind Event;
         internal CrownDamageEvent Damage;
@@ -23,7 +24,7 @@ namespace HighLevelWar
         {
             Events.RemoveAllListeners();State=null;Unit=Target=null;Deaths=null;Player=0;Event=default;CompletedCallbacks=0;
             HealingRoll=PrimaryHealing=0;Damage=null;
-            AttackId=SkillId=null;
+            AttackId=SkillId=TriggerSkillId=null;AttackTags=null;
             SourceId=SourceName=null;
         }
     }
@@ -55,7 +56,7 @@ namespace HighLevelWar
             {
                 effect.State=bound.State;effect.Unit=bound.Unit;effect.Player=bound.Player;effect.Event=key;effect.Target=bound.Target;effect.Deaths=bound.Deaths;
                 effect.HealingRoll=bound.HealingRoll;effect.PrimaryHealing=bound.PrimaryHealing;
-                effect.AttackId=bound.AttackId;effect.SkillId=bound.SkillId;
+                effect.AttackId=bound.AttackId;effect.AttackTags=bound.AttackTags;effect.SkillId=bound.SkillId;
                 effect.SourceId=bound.SourceId;effect.SourceName=bound.SourceName;
                 if(!TaskBlackboardInjection.TryParse(EffectBlackboard,out var injection,out var error))throw new ArgumentException(error);
                 effect.ApplyBlackBoardInjection(injection);

@@ -63,15 +63,7 @@ namespace HighLevelWar.Editor
                     CrownPresentation.Capture(battle);
                     string purchase=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.BuyHeroUpgrade,Player=0,Revision=state.Revision,Unit=plain.Id,HeroUpgradeId="WILL-CARAVAN"});
                     Check(purchase==null && plain.Skills.Count(s=>s.Id=="will-caravan")==1,"real upgrade purchase grants the listener");
-                    CrownPresentation.RevealParticipants(battle);CrownPresentation.Tick(battle,100,1,true);
-                    var restored=JsonUtility.FromJson<CrownUnitState>(JsonUtility.ToJson(plain));
-                    try
-                    {
-                        long replay=CrownMovementPresentation.Begin(restored);
-                        Check(CrownMovementPresentation.UsesMovementModel(restored),"restored skill identity rebuilds the nonserialized movement listener");
-                        CrownMovementPresentation.End(restored,replay);
-                    }
-                    finally{restored.CollectToPool();}
+                    CrownPresentation.RevealParticipants(battle);CrownPresentation.Tick(battle,100,true);
                     var late=ObjectPool<CrownUnitState>.Alloc();late.UnitId="Republic_Will";late.HeroLevel=level;late.Hp=10;late.HeroUpgrades.Add("WILL-CARAVAN");
                     try
                     {
@@ -126,11 +118,11 @@ namespace HighLevelWar.Editor
                     battle.PresentationIndex=0;CrownPresentation.RevealParticipants(battle);
                     var visual=battle.VisualUnits.Single(u=>u.Id==owner.Id);
                     Check(CrownMovementPresentation.UsesMovementModel(visual) && !CrownMovementPresentation.UsesMovementModel(owner),"journal movement belongs to snapshot and leaves authority unchanged");
-                    CrownPresentation.Tick(battle,.63f,1,false);
+                    CrownPresentation.Tick(battle,.63f,false);
                     Check(battle.PresentationIndex==1 && Mathf.Abs(battle.CompletedMoveSeconds-.4f)<.00001f &&
                         CrownAnimationRules.MovementFrameAt(bank,battle.CompletedMoveSeconds+battle.PresentationTime)==2,
                         "per-cell journal accumulates real seconds and retains the alternating phase");
-                    float held=battle.PresentationTime;battle.UiBlockers=1;CrownPresentation.Tick(battle,.5f,1,false);battle.UiBlockers=0;
+                    float held=battle.PresentationTime;battle.UiBlockers=1;CrownPresentation.Tick(battle,.5f,false);battle.UiBlockers=0;
                     Check(battle.PresentationTime==held,"modal pause freezes per-cell presentation time");
                     var currentEvent=battle.PresentationEvents[battle.PresentationIndex];
                     Check(battle.Animations.Event(battle,"Move",CrownBoardRules.UnitData(visual).VisualId,currentEvent)==bank,

@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_OgreHunter_PrimaryAttack
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_OgreHunter_PrimaryAttack
+  Script: "\u5927\u730E\u5F13\u53D1\u5C04\u666E\u901A\u957F\u7EC6\u7BAD\uFF1A\u524D\u624B\u63E1\u67C4\u3001\u540E\u624B\u4EE5\u5F2F\u66F2\u624B\u6307\u76F4\u63A5\u94A9\u5355\u4E00\u7BAD\u5C3E\u6263\u5F26\u70B9\uFF0C\u4E0A\u4E0BV\u5F26\u6C47\u4E8E\u540C\u70B9\uFF0C\u7FBD\u6BDB\u5728\u6263\u70B9\u524D\u65B9\u3001\u7EC6\u7BAD\u4F4D\u4E8E\u63E1\u67C4\u4E0A\u65B9\uFF0C\u65E0\u5251\u98CE\u3002\u539A\u76F4\u732A\u8089\u59CB\u7EC8\u81EA\u7136\u642D\u80A9\u4E14\u65E0\u7ED1\u5E26\uFF0C\u666E\u901A\u6728\u68D2\u548C\u7BAD\u888B\u5206\u5F00\u80CC\u4E8E\u4EBA\u7269\u3002\u590D\u7528144\u666E\u901A\u7BAD\u884C\uFF1B\u79BB\u5F13\u70B9\u6309\u5F53\u524D\u6E90\u56FE\u914D\u51C6\uFF0C\u5B8C\u6574\u53EF\u73A9\u7ED1\u5B9A\u548C\u771F\u5B9E\u98DE\u884C\u672A\u9A8C\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreHunter_Ranged_01
+      Offset: {x: 6.4985657, y: 1.2846938}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1599
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Sfx_Arrow;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_OgreHunter_PrimaryAttack
+  VisualId: Goblin_GrizzikFusion_OgreHunter
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: Projectile_GOB_GrizzikFusion_OgreHunterArrow
+    LaunchOffset: {x: 63.4215, y: 30.971579}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

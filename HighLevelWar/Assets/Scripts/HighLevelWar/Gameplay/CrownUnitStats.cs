@@ -4,9 +4,9 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    [Flags] public enum ECrownUnitTag { None=0, Infantry=16, Polearm=32, ShieldBearer=64, Armored=128, Large=256, LandCavalry=512, Archer=1024, Crossbow=2048, Militia=4096, Siege=8192, Hero=16384, Flying=32768, FlyingCavalry=65536, Beast=131072, Cavalry=262144, Mage=524288, Firearm=1048576, HeroKillRecovery=2097152, HeroBattleExample=4194304, HeroInspire=8388608, HeroBanner=16777216, HeroUnyielding=33554432, HeroHammerKillSp=67108864, Summon=134217728, Building=268435456, ArchersOrMages=Archer|Crossbow|Mage, Ranged=Archer|Crossbow|Mage|Firearm|Siege }
-    [Flags] public enum ECrownAttackTag { None=0, Melee=1, Ranged=2, Physical=4, Magical=8, Healing=16, Skill=32 }
-    public enum ECrownAttribute { Hp, Shield, DamageMin, DamageMax, Strikes, Armor, Move, MinRange, MaxRange, Vision, Food, Gold, HealMin=14, HealMax, HealRange, AntiLarge, AntiArmor, ScatterCount, AntiFlying, AntiArcher, AntiMage, Regeneration=24, ProductionCount, AntiArcherOrMage, SpMax, SpRecovery, Supply, CounterDamageReduction, Count }
+    [Flags] public enum ECrownUnitTag { None=0, Infantry=16, Polearm=32, ShieldBearer=64, Armored=128, Large=256, LandCavalry=512, Archer=1024, Crossbow=2048, Militia=4096, Siege=8192, Hero=16384, Flying=32768, FlyingCavalry=65536, Beast=131072, Cavalry=262144, Mage=524288, Firearm=1048576, HeroKillRecovery=2097152, HeroBattleExample=4194304, HeroInspire=8388608, HeroBanner=16777216, HeroUnyielding=33554432, HeroHammerKillSp=67108864, Summon=134217728, Building=268435456, Construct=536870912, Giant=1073741824, ArchersOrMages=Archer|Crossbow|Mage, Ranged=Archer|Crossbow|Mage|Firearm|Siege }
+    [Flags] public enum ECrownAttackTag { None=0, Melee=1, Ranged=2, Physical=4, Magical=8, Healing=16, Skill=32, Fire=64, Lightning=128, SingleTargetSpell=256, AreaSpell=512 }
+    public enum ECrownAttribute { Hp, Shield, DamageMin, DamageMax, Strikes, Armor, Move, MinRange, MaxRange, Vision, Food, Gold, HealMin=14, HealMax, HealRange, AntiLarge, AntiArmor, ScatterCount, AntiFlying, AntiArcher, AntiMage, Regeneration=24, ProductionCount, AntiArcherOrMage, SpMax, SpRecovery, Supply, CounterDamageReduction, TargetHealthDamagePercent, AdvantageDamage, DodgeAttackRounds, FirstMeleeCounterDamage, FirstMeleeAdvantage, FirstRangedAdvantage, Count }
     public interface ICrownUnitStats
     {
         string Id { get; }
@@ -54,13 +54,14 @@ namespace HighLevelWar
         int ScatterCount { get; }
         int Attack { get; }
     }
-    public enum ECrownAttributeLayer { Legacy, Settlement, HeroBase }
+    public enum ECrownAttributeLayer { Legacy, Settlement, Growth }
 
     [Serializable] public struct CrownAttributeModifier
     {
         public string Source, SourceId;
         public ECrownAttributeLayer Layer;
         public int Flat;
+        public int Minimum;
         public double Multiplier;
         public string Duration;
         public ECrownAttackTag AttackAllTags, AttackAnyTags, AttackExcludedTags;
@@ -113,52 +114,44 @@ namespace HighLevelWar
             }
             return value;
         }
+        private decimal AdditiveBasis(int basis,ECrownAttackTag? tags,out decimal growth,out decimal settlement)
+        {
+            decimal fixedValue=basis;growth=settlement=1;
+            foreach(var modifier in Modifiers)
+            {
+                if(!modifier.AppliesTo(tags))continue;
+                fixedValue+=modifier.Flat;
+                if(modifier.Layer==ECrownAttributeLayer.Growth)growth+=(decimal)modifier.Multiplier-1m;
+                else if(modifier.Layer==ECrownAttributeLayer.Settlement)settlement+=(decimal)modifier.Multiplier-1m;
+            }
+            return fixedValue;
+        }
+        // Publication uses the same unrounded basis and factors to bound cross-building interactions.
+        internal (decimal Fixed,decimal Scale,decimal Legacy) CombinationTerms(int basis,ECrownAttackTag? tags)
+        {
+            decimal fixedValue=AdditiveBasis(basis,tags,out decimal growth,out decimal settlement),legacy=1;
+            foreach(var modifier in Modifiers)
+                if(modifier.Layer==ECrownAttributeLayer.Legacy && modifier.AppliesTo(tags))legacy*=(decimal)modifier.Multiplier;
+            return (fixedValue,growth*settlement*legacy,legacy);
+        }
         private int CalculateValue(int minimum,double extraMultiplier,int? baseValue,ECrownAttackTag? attackTags,bool floorOnly)
         {
+            foreach(var modifier in Modifiers)
+                if(modifier.Minimum>0 && modifier.Minimum>minimum && modifier.AppliesTo(attackTags))
+                    minimum=modifier.Minimum;
+            decimal fixedValue=AdditiveBasis(baseValue??BaseValue,attackTags,out decimal growth,out decimal settlement);
             if(floorOnly)
             {
-                // Population combines all sources before flooring; it never uses minimum-change nudges.
-                decimal supplyValue=baseValue??BaseValue, multiplier=(decimal)extraMultiplier;
-                decimal supplySettlementPercent=0, supplySettlementFlat=0, growth=0;
+                decimal multiplier=(decimal)extraMultiplier;
                 foreach(var entry in Modifiers)
-                    if(entry.AppliesTo(attackTags) && entry.Layer==ECrownAttributeLayer.HeroBase)growth+=(decimal)entry.Multiplier-1m;
-                supplyValue*=1m+growth;
-                foreach(var entry in Modifiers)
-                {
-                    if(!entry.AppliesTo(attackTags))continue;
-                    if(entry.Layer==ECrownAttributeLayer.Legacy){supplyValue+=entry.Flat;multiplier*=(decimal)entry.Multiplier;}
-                    else if(entry.Layer==ECrownAttributeLayer.Settlement){supplySettlementPercent+=(decimal)entry.Multiplier-1m;supplySettlementFlat+=entry.Flat;}
-                }
-                return (int)Math.Clamp(decimal.Floor(supplyValue*multiplier*(1m+supplySettlementPercent)+supplySettlementFlat),minimum,int.MaxValue);
+                    if(entry.Layer==ECrownAttributeLayer.Legacy && entry.AppliesTo(attackTags))multiplier*=(decimal)entry.Multiplier;
+                return (int)Math.Clamp(decimal.Floor(fixedValue*growth*settlement*multiplier),minimum,int.MaxValue);
             }
-            bool hasSettlement = false;
-            decimal settlementPercent = 0, settlementFlat = 0;
-            foreach (var modifier in Modifiers)
-            {
-                if (modifier.Layer != ECrownAttributeLayer.Settlement || !modifier.AppliesTo(attackTags)) continue;
-                hasSettlement = true;
-                settlementPercent += (decimal)modifier.Multiplier - 1m;
-                settlementFlat += modifier.Flat;
-            }
-            int baseline = LegacyValue(minimum, extraMultiplier, baseValue, attackTags);
-            if (!hasSettlement) return baseline;
-            decimal value = baseline * (1m + settlementPercent) + settlementFlat;
-            return (int)Math.Max(minimum, Math.Min(int.MaxValue,
-                decimal.Round(value, 0, MidpointRounding.AwayFromZero)));
-        }
-        private int LegacyValue(int minimum, double extraMultiplier, int? baseValue, ECrownAttackTag? attackTags)
-        {
-            decimal fixedValue = baseValue??BaseValue;
-            decimal baseGrowth = 0;
-            foreach (var modifier in Modifiers)
-                if (modifier.Layer == ECrownAttributeLayer.HeroBase && modifier.AppliesTo(attackTags))
-                    baseGrowth += (decimal)modifier.Multiplier - 1m;
-            fixedValue *= 1m + baseGrowth;
+            fixedValue*=growth*settlement;
             bool zero=extraMultiplier==0;
             foreach (var modifier in Modifiers)
             {
                 if (modifier.Layer != ECrownAttributeLayer.Legacy || !modifier.AppliesTo(attackTags)) continue;
-                fixedValue += modifier.Flat;
                 zero |= modifier.Multiplier==0;
             }
             if(zero || fixedValue==0)return minimum;
@@ -209,6 +202,7 @@ namespace HighLevelWar
     {
         public ECrownAttribute Attribute;
         public int Flat;
+        public int Minimum;
         public double Multiplier;
     }
 
@@ -247,6 +241,7 @@ namespace HighLevelWar
             if(IncomingRollRules!=null)for(int i=0;i<IncomingRollRules.Length;i++)
             {
                 IncomingRollRules[i].Validate();
+                if(IncomingRollRules[i].TargetFromBehind)throw new ArgumentException("Rear condition is an outgoing roll rule: "+Id);
                 if((IncomingRollRules[i].AttackIds?.Length??0)>0)
                     throw new ArgumentException("Incoming roll rules select observable attack tags, not definition IDs: "+Id);
                 for(int j=0;j<i;j++)if(IncomingRollRules[i].SameAs(IncomingRollRules[j]))
@@ -260,8 +255,9 @@ namespace HighLevelWar
                     double.IsNaN(change.Multiplier) || double.IsInfinity(change.Multiplier) || change.Multiplier < 0 || change.Multiplier > 100 ||
                     change.Multiplier>0 && change.Multiplier<.000001 ||
                     Layer == ECrownAttributeLayer.Settlement && change.Flat < 0 ||
-                    Layer == ECrownAttributeLayer.HeroBase && (change.Flat != 0 || change.Multiplier < 1 ||
-                        change.Attribute != ECrownAttribute.Hp && change.Attribute != ECrownAttribute.DamageMin && change.Attribute != ECrownAttribute.DamageMax))
+                    Layer == ECrownAttributeLayer.Growth && (change.Flat < 0 || change.Multiplier < 1 ||
+                        change.Multiplier != 1 && change.Attribute != ECrownAttribute.Hp && change.Attribute != ECrownAttribute.Shield &&
+                        change.Attribute != ECrownAttribute.DamageMin && change.Attribute != ECrownAttribute.DamageMax))
                     throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0439") + Id);
         }
         private void ValidateUnitIds(string[] values)
@@ -292,6 +288,11 @@ namespace HighLevelWar
 
     public sealed class CrownUnitStats : ICrownUnitStats
     {
+        internal int HeroRecruitmentGold=CrownHeroRules.RecruitmentGold;
+        internal int ReceivedAttackRounds, MeleeCounterRounds, UsedFirstAttackModes;
+        internal bool NextAttackMagical;
+        public int CombatAttribute(ECrownAttribute key,ECrownAttackTag tags=0)=>Attribute(key).Value(0,attackTags:tags);
+        internal bool HasDodge=>ReceivedAttackRounds<CombatAttribute(ECrownAttribute.DodgeAttackRounds);
         private ICrownUnitStats m_Base;
         internal CrownIncomingDamageListeners IncomingDamageListeners;
         internal readonly List<CrownAttackRollEntry> RollEntries=new();
@@ -301,13 +302,15 @@ namespace HighLevelWar
         public CrownAttribute Attribute(ECrownAttribute key) => m_Attributes[(int)key];
         internal void Reset(ICrownUnitStats data)
         {
+            HeroRecruitmentGold=CrownHeroRules.RecruitmentGold;
+            ReceivedAttackRounds=MeleeCounterRounds=UsedFirstAttackModes=0;NextAttackMagical=false;
             m_SelectedAttack[0]=null;
             IncomingDamageListeners=null;
             RollEntries.Clear();
             IncomingRollEntries.Clear();
             Tags=data.Tags;
             var tagFlags=CrownTagEffectRules.Resolve(Tags);
-            m_Base = data;m_VisualId=data.VisualId;m_PortraitKey=data.PortraitKey;
+            m_Base = data;m_VisualId=data.VisualId;m_PortraitKey=data.PortraitKey;m_DisplayNameKey=null;
             TagFlags=tagFlags;
             m_Attributes[(int)ECrownAttribute.Hp].BaseValue = data.Hp;
             m_Attributes[(int)ECrownAttribute.Shield].BaseValue = data.Shield;
@@ -340,13 +343,13 @@ namespace HighLevelWar
 
             foreach (var attribute in m_Attributes) attribute.ClearModifiers();
         }
-        private string m_VisualId,m_PortraitKey;
+        private string m_VisualId,m_PortraitKey,m_DisplayNameKey;
         internal CrownUnitModelCsvData Model { get; private set; }
         internal void SetModel(CrownUnitModelCsvData model)
         {
             Model=model;
             m_VisualId=model.Id;
-            m_PortraitKey=model.PortraitKey;
+            m_PortraitKey=model.PortraitKey; m_DisplayNameKey=model.DisplayNameKey;
         }
         internal void AddTags(CrownAttributeSource source)
         {
@@ -366,16 +369,18 @@ namespace HighLevelWar
                 { Source = string.IsNullOrEmpty(source.Description) ? source.Id : source.Description,
                   SourceId = source.Id, Layer = source.Layer,
                   AttackAllTags=source.AttackAllTags,AttackAnyTags=source.AttackAnyTags,AttackExcludedTags=source.AttackExcludedTags,
-                  Flat = change.Flat, Multiplier = change.Multiplier, Duration = source.Duration });
+                  Flat = change.Flat, Minimum = change.Minimum, Multiplier = change.Multiplier, Duration = source.Duration });
         }
         internal void CopyFrom(CrownUnitStats source)
         {
+            HeroRecruitmentGold=source.HeroRecruitmentGold;
+            ReceivedAttackRounds=source.ReceivedAttackRounds;MeleeCounterRounds=source.MeleeCounterRounds;UsedFirstAttackModes=source.UsedFirstAttackModes;NextAttackMagical=source.NextAttackMagical;
             m_SelectedAttack[0]=source.m_SelectedAttack[0];
             IncomingDamageListeners=source.IncomingDamageListeners;
             RollEntries.Clear();RollEntries.AddRange(source.RollEntries);
             IncomingRollEntries.Clear();IncomingRollEntries.AddRange(source.IncomingRollEntries);
             Tags=source.Tags;TagFlags=source.TagFlags;
-            m_Base = source.m_Base;m_VisualId=source.m_VisualId;m_PortraitKey=source.m_PortraitKey;
+            m_Base = source.m_Base;m_VisualId=source.m_VisualId;m_PortraitKey=source.m_PortraitKey;m_DisplayNameKey=source.m_DisplayNameKey;
             Model=source.Model;
             for (int i = 0; i < m_Attributes.Length; i++)
             {
@@ -384,19 +389,22 @@ namespace HighLevelWar
         }
         internal void Clear()
         {
+            HeroRecruitmentGold=CrownHeroRules.RecruitmentGold;
+            ReceivedAttackRounds=MeleeCounterRounds=UsedFirstAttackModes=0;NextAttackMagical=false;
             m_SelectedAttack[0]=null;
             IncomingDamageListeners=null;
             Tags=ECrownUnitTag.None;TagFlags=CrownUnitFlags.None;
             RollEntries.Clear();
             IncomingRollEntries.Clear();
-            m_Base = null;m_VisualId=m_PortraitKey=null;
+            m_Base = null;m_VisualId=m_PortraitKey=m_DisplayNameKey=null;
             Model=null;
             foreach (var attribute in m_Attributes) { attribute.BaseValue = 0; attribute.ClearModifiers(); }
         }
         public string Id => m_Base.Id;
         public int FootprintWidth => m_Base.FootprintWidth;
         public int FootprintHeight => m_Base.FootprintHeight;
-        public string DisplayName => m_Base.DisplayName;
+        internal string ModelDisplayNameKey => string.IsNullOrEmpty(m_DisplayNameKey)?null:m_DisplayNameKey;
+        public string DisplayName => ModelDisplayNameKey is string key?BbxCommon.LocApi.GetLocText(key):m_Base.DisplayName;
         public string PortraitKey => m_PortraitKey;
         public string VisualId => m_VisualId;
         public CrownMovement Movement => string.IsNullOrEmpty(Model?.MovementOverride)?m_Base.Movement:Enum.Parse<CrownMovement>(Model.MovementOverride);
@@ -414,6 +422,16 @@ namespace HighLevelWar
         {
             if(id!=null && Array.IndexOf(m_Base.AttackIds,id)<0)throw new ArgumentException("Selected attack is not owned: "+id);
             m_SelectedAttack[0]=id;
+            if(id!=null)
+            {
+                var attack=DataApi.GetData<CrownAttackCsvData>(id)??throw new ArgumentException("Missing selected attack: "+id);
+                m_Attributes[(int)ECrownAttribute.DamageMin].BaseValue=attack.DamageMin;
+                m_Attributes[(int)ECrownAttribute.DamageMax].BaseValue=attack.DamageMax;
+                m_Attributes[(int)ECrownAttribute.Strikes].BaseValue=attack.Strikes;
+                m_Attributes[(int)ECrownAttribute.MinRange].BaseValue=attack.MinRange;
+                m_Attributes[(int)ECrownAttribute.MaxRange].BaseValue=attack.MaxRange;
+                m_Attributes[(int)ECrownAttribute.ScatterCount].BaseValue=attack.ScatterCount;
+            }
         }
         internal ECrownAttackTag? DefaultAttackTags(ECrownAttribute key)
         {
@@ -438,17 +456,17 @@ namespace HighLevelWar
 
         public int Hp => Attribute(ECrownAttribute.Hp).Value(1);
         public int Shield => Attribute(ECrownAttribute.Shield).Value(0);
-        public int DamageMin => m_Base.Strikes == 0 ? 0 : (Attribute(ECrownAttribute.DamageMin).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.DamageMin)));
-        public int DamageMax => m_Base.Strikes == 0 ? 0 : (Math.Max(DamageMin, Attribute(ECrownAttribute.DamageMax).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.DamageMax))));
-        public int Strikes => m_Base.Strikes == 0 ? 0 : Attribute(ECrownAttribute.Strikes).Value(1,attackTags:DefaultAttackTags(ECrownAttribute.Strikes));
+        public int DamageMin => m_Base.Strikes == 0 && m_SelectedAttack[0]==null ? 0 : (Attribute(ECrownAttribute.DamageMin).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.DamageMin)));
+        public int DamageMax => m_Base.Strikes == 0 && m_SelectedAttack[0]==null ? 0 : (Math.Max(DamageMin, Attribute(ECrownAttribute.DamageMax).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.DamageMax))));
+        public int Strikes => m_Base.Strikes == 0 && m_SelectedAttack[0]==null ? 0 : Attribute(ECrownAttribute.Strikes).Value(1,attackTags:DefaultAttackTags(ECrownAttribute.Strikes));
         public int Armor => Attribute(ECrownAttribute.Armor).Value(0);
         public int Move => Attribute(ECrownAttribute.Move).Value(0);
-        public int MinRange => m_Base.Strikes == 0 ? 0 : (Attribute(ECrownAttribute.MinRange).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.MinRange)));
-        public int MaxRange => m_Base.Strikes == 0 ? 0 : (Math.Max(MinRange, Attribute(ECrownAttribute.MaxRange).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.MaxRange))));
+        public int MinRange => m_Base.Strikes == 0 && m_SelectedAttack[0]==null ? 0 : (Attribute(ECrownAttribute.MinRange).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.MinRange)));
+        public int MaxRange => m_Base.Strikes == 0 && m_SelectedAttack[0]==null ? 0 : (Math.Max(MinRange, Attribute(ECrownAttribute.MaxRange).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.MaxRange))));
         public int Vision => Attribute(ECrownAttribute.Vision).Value(0);
         internal bool HasFixedHeroCosts => m_Base != null && (m_Base.Tags & ECrownUnitTag.Hero) != 0;
         public int Food => HasFixedHeroCosts?0:Attribute(ECrownAttribute.Food).Value(0);
-        public int Gold => HasFixedHeroCosts?CrownHeroRules.RecruitmentGold:Attribute(ECrownAttribute.Gold).Value(0);
+        public int Gold => HasFixedHeroCosts?HeroRecruitmentGold:Attribute(ECrownAttribute.Gold).Value(0);
         public int Supply => HasFixedHeroCosts?CrownHeroRules.Supply:Attribute(ECrownAttribute.Supply).Value(0, floorOnly:true);
         public int HealMin => !m_Base.Healer ? 0 : (Attribute(ECrownAttribute.HealMin).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.HealMin)));
         public int HealMax => !m_Base.Healer ? 0 : (Math.Max(HealMin, Attribute(ECrownAttribute.HealMax).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.HealMax))));

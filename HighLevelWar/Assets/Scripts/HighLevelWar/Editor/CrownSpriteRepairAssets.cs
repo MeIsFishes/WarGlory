@@ -230,6 +230,42 @@ namespace HighLevelWar.Editor
                 Color.Lerp(pixels[y1*width+x0],pixels[y1*width+x1],px-x),py-y);
         }
 
+        /// <summary>Adds a black silhouette behind a source PNG without changing its canvas or opaque pixels.</summary>
+        public static string Outline(string source,string output,int radius=2)
+        {
+            if(EditorApplication.isPlaying || radius<1 || radius>16)
+                throw new ArgumentException("Edit Mode and a bounded outline radius required.");
+            output=output.Replace('\\','/');
+            if(!output.StartsWith("ArtSources/",StringComparison.Ordinal) || output.Contains("..") || Path.GetExtension(output)!=".png")
+                throw new ArgumentException("Outlined candidates must stay under ArtSources as PNG.");
+            var texture=new Texture2D(2,2,TextureFormat.RGBA32,false);
+            try
+            {
+                if(!texture.LoadImage(File.ReadAllBytes(source)))throw new IOException("Invalid source PNG.");
+                int width=texture.width,height=texture.height;var pixels=texture.GetPixels32();
+                var result=(Color32[])pixels.Clone();
+                for(int y=0;y<height;y++)for(int x=0;x<width;x++)
+                {
+                    int at=y*width+x;var pixel=pixels[at];if(pixel.a==255)continue;
+                    int alpha=0;
+                    for(int dy=-radius;dy<=radius;dy++)for(int dx=-radius;dx<=radius;dx++)
+                    {
+                        if(dx*dx+dy*dy>radius*radius)continue;
+                        int nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=width||ny>=height)continue;
+                        alpha=Math.Max(alpha,pixels[ny*width+nx].a);
+                    }
+                    float a=pixel.a/255f,behind=alpha/255f*(1-a),combined=a+behind;
+                    if(combined<=0)continue;
+                    result[at]=new Color32((byte)Mathf.RoundToInt(pixel.r*a/combined),
+                        (byte)Mathf.RoundToInt(pixel.g*a/combined),(byte)Mathf.RoundToInt(pixel.b*a/combined),
+                        (byte)Mathf.RoundToInt(combined*255));
+                }
+                texture.SetPixels32(result);texture.Apply();Directory.CreateDirectory(Path.GetDirectoryName(output));
+                File.WriteAllBytes(output,texture.EncodeToPNG());return output+": outline radius="+radius;
+            }
+            finally{UnityEngine.Object.DestroyImmediate(texture);}
+        }
+
         /// <summary>Discards isolated extraction specks, preserving the exact RGBA values of retained subject pixels.</summary>
         public static string CleanSpecks(string source,string output,int minimumCorePixels=32)
         {

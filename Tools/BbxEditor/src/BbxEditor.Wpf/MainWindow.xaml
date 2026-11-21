@@ -172,6 +172,26 @@
                     </StackPanel>
                 </Button>
             </StatusBarItem>
+            <StatusBarItem>
+                <StatusBarItem.Style>
+                    <Style TargetType="StatusBarItem">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsVectorConfigurationBusy}" Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StatusBarItem.Style>
+                <StackPanel Orientation="Horizontal">
+                    <ProgressBar Width="90" Height="7" Minimum="0" Maximum="100"
+                                 Value="{Binding ModelDownloadProgress, Mode=OneWay}" IsIndeterminate="{Binding IsVectorDownloadIndeterminate}" />
+                    <TextBlock Text="{Binding VectorSearchStatusText}" ToolTip="{Binding VectorSearchStatusText}"
+                               MaxWidth="650" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="10,0" />
+                    <Button Content="Cancel" Command="{Binding CancelVectorDownloadCommand}"
+                            Style="{StaticResource FlatButtonStyle}" Padding="8,1" MinHeight="20" />
+                </StackPanel>
+            </StatusBarItem>
         </StatusBar>
     </Grid>
 </Window>

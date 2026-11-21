@@ -19,7 +19,7 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_SHM_Movement_A
-      Offset: {x: 0.6742226, y: -4.220599}
+      Offset: {x: 0.6742226, y: -5.569208}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1157125
       Seconds: 0.3
@@ -30,7 +30,7 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_SHM_Movement_PassingA
-      Offset: {x: 0.6742226, y: -4.7935805}
+      Offset: {x: 0.6742226, y: -6.0933094}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1157125
       Seconds: 0.3
@@ -41,7 +41,7 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_SHM_Movement_B
-      Offset: {x: 0.6742226, y: -3.8113272}
+      Offset: {x: 0.6742226, y: -5.0453486}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1157125
       Seconds: 0.3
@@ -52,7 +52,7 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_SHM_Movement_PassingB
-      Offset: {x: 0.6742226, y: -4.056891}
+      Offset: {x: 0.6742226, y: -5.3077397}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.1157125
       Seconds: 0.3
@@ -73,16 +73,7 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 

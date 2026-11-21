@@ -1,17 +1,18 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!1 &30039608743011195
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 6563818780578235653}
   - component: {fileID: 6313670387606061623}
   - component: {fileID: 5452739244401045102}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: IconBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -81,11 +82,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 7999468538989006839}
   - component: {fileID: 5667028658400764791}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: CrownTechnologyCard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -108,6 +110,7 @@ RectTransform:
   - {fileID: 8386880733558278313}
   - {fileID: 6563818780578235653}
   - {fileID: 2984925740473653260}
+  - {fileID: 6805098589456102032}
   - {fileID: 7689375273697442348}
   - {fileID: 2327159204139767819}
   - {fileID: 20803627082701046}
@@ -134,6 +137,7 @@ MonoBehaviour:
   DefaultShow: 1
   BbxUiItems: []
   Icon: {fileID: 6509387295873209471}
+  LockMask: {fileID: 4765127850986489390}
   Grayscale: {fileID: 2100000, guid: c9fcf5a6668029c4aaad76e22bd84455, type: 2}
   Lock: {fileID: 4143315869457430482}
   Hourglass: {fileID: 7944301350418237040}
@@ -141,19 +145,20 @@ MonoBehaviour:
   Name: {fileID: 7075157206900026902}
   Select: {fileID: 8770843387259897592}
   Selection: {fileID: 5124851880597916352}
-  Hover: {fileID: 7603720007865053109}
+  Hover: {fileID: 1481748708258952121}
 --- !u!1 &1352159306260976813
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 2327159204139767819}
   - component: {fileID: 7992314831822544754}
   - component: {fileID: 7944301350418237040}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: Hourglass
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -220,13 +225,14 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 8386880733558278313}
   - component: {fileID: 3988965687108923020}
   - component: {fileID: 2599966386194719180}
   - component: {fileID: 5124851880597916352}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: Frame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -311,12 +317,13 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 7689375273697442348}
   - component: {fileID: 1041568088205377323}
   - component: {fileID: 4143315869457430482}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -339,8 +346,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 34, y: 44}
-  m_SizeDelta: {x: 22, y: 26}
+  m_AnchoredPosition: {x: 0, y: 12}
+  m_SizeDelta: {x: 30, y: 36}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1041568088205377323
 CanvasRenderer:
@@ -383,12 +390,13 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 7901023184667007395}
   - component: {fileID: 2463015963393854717}
   - component: {fileID: 5430188142104138065}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: Long
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -458,12 +466,14 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 2984925740473653260}
   - component: {fileID: 4595166676957633570}
   - component: {fileID: 6509387295873209471}
+  - component: {fileID: 1481748708258952121}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -511,7 +521,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -527,20 +537,33 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1481748708258952121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6670195106366628873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ecf60e366a2681429ea8dde277a537d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ForwardScrollDrag: 0
 --- !u!1 &7463341947143154306
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 1929353739371781576}
   - component: {fileID: 490975521519097984}
   - component: {fileID: 1759202938509693656}
   - component: {fileID: 8770843387259897592}
-  - component: {fileID: 7603720007865053109}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -648,28 +671,17 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &7603720007865053109
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7463341947143154306}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ecf60e366a2681429ea8dde277a537d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &8195880154002188569
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 20803627082701046}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: Completed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -703,12 +715,13 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 4075302950011686002}
   - component: {fileID: 5027562295029824320}
   - component: {fileID: 7075157206900026902}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: Name
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -763,6 +776,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: 
+  m_enableAdvanceTextProcess: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 584f788aa5fcf824695dc2c294255c24, type: 2}
   m_sharedMaterial: {fileID: -1409608583490491383, guid: 584f788aa5fcf824695dc2c294255c24, type: 2}
@@ -831,18 +845,95 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &8681763026934859967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 7
+  m_Component:
+  - component: {fileID: 6805098589456102032}
+  - component: {fileID: 1178831706980067573}
+  - component: {fileID: 4765127850986489390}
+  m_Layer: 0
+  m_HasEditorInfo: 1
+  m_Name: LockMask
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6805098589456102032
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8681763026934859967}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7999468538989006839}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 12}
+  m_SizeDelta: {x: 80, y: 80}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1178831706980067573
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8681763026934859967}
+  m_CullTransparentMesh: 1
+--- !u!114 &4765127850986489390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8681763026934859967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.18, g: 0.18, b: 0.18, a: 0.7}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &9151754426328522609
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 7722306143584635774}
   - component: {fileID: 1467768217970051719}
   - component: {fileID: 6812702243351216652}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: Short
   m_TagString: Untagged
   m_Icon: {fileID: 0}

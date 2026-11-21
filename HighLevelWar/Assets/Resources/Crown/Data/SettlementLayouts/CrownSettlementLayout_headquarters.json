@@ -1,326 +1,544 @@
 {
-  "LayoutId": "headquarters",
-  "Placeholder": false,
-  "RoadWidth": 0.24,
-  "RoadNodes": [
-    {
-      "NodeId": "n0",
-      "Position": {
-        "x": 0.5,
-        "y": 0.7
-      },
-      "ConnectExternal": false
+    "Version": 2,
+    "LayoutId": "headquarters",
+    "Placeholder": false,
+    "SharedGrassEdges": false,
+    "UseSharedTransitions": false,
+    "RoadWidth": 0.23999999463558198,
+    "DrawSize": {
+        "x": 0.0,
+        "y": 0.0
     },
-    {
-      "NodeId": "n1",
-      "Position": {
-        "x": 0.5,
-        "y": 1.1
-      },
-      "ConnectExternal": true
-    }
-  ],
-  "RoadLinks": [
-    {
-      "Id": "headquarters:e0",
-      "FromNodeId": "n0",
-      "ToNodeId": "n1"
-    }
-  ],
-  "RoadPaths": [],
-  "Version": 2,
-  "Models": [
-    {
-      "Faction": 0,
-      "State": "tier-1",
-      "ModelSpriteKey": "Crown_HQ_1",
-      "ConstructionAnimationId": "",
-      "SolidAccents": false,
-      "TintPalette": 2,
-      "TintRegions": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "ConstructionTintPalette": 2
+    "DrawOffset": {
+        "x": 0.0,
+        "y": 0.0
     },
-    {
-      "Faction": 0,
-      "State": "tier-2",
-      "ModelSpriteKey": "Crown_HQ_2",
-      "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Empire_1_2",
-      "SolidAccents": false,
-      "TintPalette": 2,
-      "TintRegions": [
+    "Models": [
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "ConstructionTintPalette": 2
-    },
-    {
-      "Faction": 0,
-      "State": "tier-3",
-      "ModelSpriteKey": "Crown_HQ_3",
-      "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Empire_2_3",
-      "SolidAccents": false,
-      "TintPalette": 2,
-      "TintRegions": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "ConstructionTintPalette": 2
-    },
-    {
-      "Faction": 1,
-      "State": "tier-1",
-      "ModelSpriteKey": "Crown_HQ_Republic_1",
-      "ConstructionAnimationId": "",
-      "SolidAccents": false,
-      "TintPalette": 2,
-      "TintRegions": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "ConstructionTintPalette": 2
-    },
-    {
-      "Faction": 1,
-      "State": "tier-2",
-      "ModelSpriteKey": "Crown_HQ_Republic_2",
-      "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Republic_1_2",
-      "SolidAccents": false,
-      "TintPalette": 2,
-      "TintRegions": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "ConstructionTintPalette": 2
-    },
-    {
-      "Faction": 1,
-      "State": "tier-3",
-      "ModelSpriteKey": "Crown_HQ_Republic_3",
-      "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Republic_2_3",
-      "SolidAccents": false,
-      "TintPalette": 2,
-      "TintRegions": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "ConstructionTintPalette": 2
-    },
-    {
-      "Faction": 2,
-      "State": "tier-1",
-      "ModelSpriteKey": "Crown_HQ_Goblin_1",
-      "ConstructionAnimationId": "",
-      "SolidAccents": false,
-      "TintPalette": 2,
-      "TintRegions": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "ConstructionTintPalette": 2
-    },
-    {
-      "Faction": 2,
-      "State": "tier-2",
-      "ModelSpriteKey": "Crown_HQ_Goblin_2",
-      "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Goblin_1_2",
-      "SolidAccents": false,
-      "TintPalette": 2,
-      "TintRegions": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "ConstructionTintPalette": 2
-    },
-    {
-      "Faction": 2,
-      "State": "tier-3",
-      "ModelSpriteKey": "Crown_HQ_Goblin_3",
-      "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Goblin_2_3",
-      "SolidAccents": false,
-      "TintPalette": 2,
-      "TintRegions": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
-        }
-      ],
-      "ConstructionTintPalette": 2
-    },
-    {
-      "Faction": 3,
-      "State": "tier-1",
-      "ModelSpriteKey": "Crown_HQ_Northern_1",
-      "ConstructionAnimationId": "",
-      "SolidAccents": false,
-      "TintPalette": 4,
-      "TintRegions": [
-        {
-          "x": 0.67,
-          "y": 0.815,
-          "width": 0.135,
-          "height": 0.082
+            "Faction": 0,
+            "TemplateId": "*",
+            "State": "tier-1",
+            "ModelSpriteKey": "Crown_HQ_1",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 2,
+            "DrawSize": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "DrawOffset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
         },
         {
-          "x": 0.6,
-          "y": 0.47,
-          "width": 0.065,
-          "height": 0.12
+            "Faction": 0,
+            "TemplateId": "*",
+            "State": "tier-2",
+            "ModelSpriteKey": "Crown_HQ_2",
+            "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Empire_1_2",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 2,
+            "DrawSize": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "DrawOffset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
         },
         {
-          "x": 0.3,
-          "y": 0.21,
-          "width": 0.09,
-          "height": 0.13
+            "Faction": 0,
+            "TemplateId": "*",
+            "State": "tier-3",
+            "ModelSpriteKey": "Crown_HQ_3",
+            "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Empire_2_3",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 2,
+            "DrawSize": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "DrawOffset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
+        {
+            "Faction": 1,
+            "TemplateId": "*",
+            "State": "tier-1",
+            "ModelSpriteKey": "Crown_HQ_Republic_1",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 2,
+            "DrawSize": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "DrawOffset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
+        {
+            "Faction": 1,
+            "TemplateId": "*",
+            "State": "tier-2",
+            "ModelSpriteKey": "Crown_HQ_Republic_2",
+            "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Republic_1_2",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 2,
+            "DrawSize": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "DrawOffset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
+        {
+            "Faction": 1,
+            "TemplateId": "*",
+            "State": "tier-3",
+            "ModelSpriteKey": "Crown_HQ_Republic_3",
+            "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Republic_2_3",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 2,
+            "DrawSize": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "DrawOffset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
+        {
+            "Faction": 2,
+            "TemplateId": "*",
+            "State": "tier-1",
+            "ModelSpriteKey": "Crown_HQ_Goblin_1",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 2,
+            "DrawSize": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "DrawOffset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
+        {
+            "Faction": 2,
+            "TemplateId": "*",
+            "State": "tier-2",
+            "ModelSpriteKey": "Crown_HQ_Goblin_2",
+            "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Goblin_1_2",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 2,
+            "DrawSize": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "DrawOffset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
+        {
+            "Faction": 2,
+            "TemplateId": "*",
+            "State": "tier-3",
+            "ModelSpriteKey": "Crown_HQ_Goblin_3",
+            "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Goblin_2_3",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 2,
+            "DrawSize": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "DrawOffset": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
+        },
+        {
+            "Faction": 3,
+            "TemplateId": "*",
+            "State": "tier-1",
+            "ModelSpriteKey": "Crown_HQ_Northern_1",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 4,
+            "ConstructionTintPalette": 4,
+            "DrawSize": {
+                "x": 2.5999999046325685,
+                "y": 2.5999999046325685
+            },
+            "DrawOffset": {
+                "x": 0.3499999940395355,
+                "y": 0.41999998688697817
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.6700000166893005,
+                    "y": 0.8149999976158142,
+                    "width": 0.13500000536441804,
+                    "height": 0.0820000022649765
+                },
+                {
+                    "x": 0.6000000238418579,
+                    "y": 0.4699999988079071,
+                    "width": 0.06499999761581421,
+                    "height": 0.11999999731779099
+                },
+                {
+                    "x": 0.30000001192092898,
+                    "y": 0.20999999344348908,
+                    "width": 0.09000000357627869,
+                    "height": 0.12999999523162843
+                }
+            ]
+        },
+        {
+            "Faction": 3,
+            "TemplateId": "*",
+            "State": "tier-2",
+            "ModelSpriteKey": "Crown_HQ_Northern_2",
+            "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Northern_1_2",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 4,
+            "ConstructionTintPalette": 4,
+            "DrawSize": {
+                "x": 2.5999999046325685,
+                "y": 2.5999999046325685
+            },
+            "DrawOffset": {
+                "x": 0.3499999940395355,
+                "y": 0.3100000023841858
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.6600000262260437,
+                    "y": 0.8799999952316284,
+                    "width": 0.14000000059604646,
+                    "height": 0.07999999821186066
+                },
+                {
+                    "x": 0.5899999737739563,
+                    "y": 0.5400000214576721,
+                    "width": 0.06499999761581421,
+                    "height": 0.11999999731779099
+                },
+                {
+                    "x": 0.30000001192092898,
+                    "y": 0.1599999964237213,
+                    "width": 0.09000000357627869,
+                    "height": 0.12999999523162843
+                }
+            ]
+        },
+        {
+            "Faction": 3,
+            "TemplateId": "*",
+            "State": "tier-3",
+            "ModelSpriteKey": "Crown_HQ_Northern_3",
+            "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Northern_2_3",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 4,
+            "ConstructionTintPalette": 4,
+            "DrawSize": {
+                "x": 2.5999999046325685,
+                "y": 2.5999999046325685
+            },
+            "DrawOffset": {
+                "x": 0.3499999940395355,
+                "y": 0.3100000023841858
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.5849999785423279,
+                    "y": 0.49000000953674319,
+                    "width": 0.07500000298023224,
+                    "height": 0.18000000715255738
+                },
+                {
+                    "x": 0.29499998688697817,
+                    "y": 0.14499999582767487,
+                    "width": 0.11500000208616257,
+                    "height": 0.16500000655651093
+                }
+            ]
         }
-      ],
-      "ConstructionTintPalette": 4,
-      "DrawSize": {
-        "x": 2.6,
-        "y": 2.6
-      },
-      "DrawOffset": {
-        "x": 0.35,
-        "y": 0.42
-      }
-    },
-    {
-      "Faction": 3,
-      "State": "tier-2",
-      "ModelSpriteKey": "Crown_HQ_Northern_2",
-      "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Northern_1_2",
-      "SolidAccents": false,
-      "TintPalette": 4,
-      "TintRegions": [
+    ],
+    "UnoccupiedModels": [
         {
-          "x": 0.66,
-          "y": 0.88,
-          "width": 0.14,
-          "height": 0.08
-        },
-        {
-          "x": 0.59,
-          "y": 0.54,
-          "width": 0.065,
-          "height": 0.12
-        },
-        {
-          "x": 0.3,
-          "y": 0.16,
-          "width": 0.09,
-          "height": 0.13
+            "Faction": 0,
+            "TemplateId": "*",
+            "State": "empty",
+            "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 0,
+            "DrawSize": {
+                "x": 2.5999999046325685,
+                "y": 2.5999999046325685
+            },
+            "DrawOffset": {
+                "x": 0.5,
+                "y": 0.20000000298023225
+            },
+            "ConstructionRegion": {
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1.0,
+                "height": 1.0
+            },
+            "TintRegions": [
+                {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "width": 1.0,
+                    "height": 1.0
+                }
+            ]
         }
-      ],
-      "ConstructionTintPalette": 4,
-      "DrawSize": {
-        "x": 2.6,
-        "y": 2.6
-      },
-      "DrawOffset": {
-        "x": 0.35,
-        "y": 0.31
-      }
-    },
-    {
-      "Faction": 3,
-      "State": "tier-3",
-      "ModelSpriteKey": "Crown_HQ_Northern_3",
-      "ConstructionAnimationId": "CrownAnimation_HQUpgrade_Northern_2_3",
-      "SolidAccents": false,
-      "TintPalette": 4,
-      "TintRegions": [
+    ],
+    "RoadNodes": [
         {
-          "x": 0.74,
-          "y": 0.88,
-          "width": 0.13,
-          "height": 0.08
+            "NodeId": "n0",
+            "Position": {
+                "x": 0.5,
+                "y": 0.699999988079071
+            },
+            "ConnectExternal": false
         },
         {
-          "x": 0.72,
-          "y": 0.5,
-          "width": 0.08,
-          "height": 0.13
-        },
-        {
-          "x": 0.33,
-          "y": 0.17,
-          "width": 0.08,
-          "height": 0.12
+            "NodeId": "n1",
+            "Position": {
+                "x": 0.5,
+                "y": 1.100000023841858
+            },
+            "ConnectExternal": true
         }
-      ],
-      "ConstructionTintPalette": 4,
-      "DrawSize": {
-        "x": 2.6,
-        "y": 2.6
-      },
-      "DrawOffset": {
-        "x": 0.31,
-        "y": 0.28
-      }
-    }
-  ],
-  "SharedGrassEdges": false,
-  "UnoccupiedModels": [
-    {
-      "TemplateId": "*",
-      "Faction": 0,
-      "State": "empty",
-      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Town",
-      "ConstructionAnimationId": "",
-      "TintPalette": 2,
-      "SolidAccents": false,
-      "TintRegions": [
+    ],
+    "RoadLinks": [
         {
-          "x": 0,
-          "y": 0,
-          "width": 1,
-          "height": 1
+            "Id": "headquarters:e0",
+            "FromNodeId": "n0",
+            "ToNodeId": "n1"
         }
-      ],
-      "DrawSize": {
-        "x": 2.6,
-        "y": 2.6
-      },
-      "DrawOffset": {
-        "x": 0.5,
-        "y": 0.2
-      }
-    }
-  ]
+    ],
+    "RoadPaths": []
 }

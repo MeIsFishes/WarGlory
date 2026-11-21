@@ -23,6 +23,7 @@ namespace HighLevelWar
         internal string AttackId;
         internal IReadOnlyList<CrownCell> SelectedCells;
         internal readonly List<CrownAttackDeath> Deaths = new();
+        internal readonly HashSet<int> ReceivedAttackTargets = new();
         public enum EField { }
         public override Type GetFieldEnumType() => typeof(EField);
         protected override void RegisterFields() { }
@@ -30,7 +31,7 @@ namespace HighLevelWar
         {
             State = null; Attacker = Target = null; Center = default;
             Scatter = Counter = Skill = false;PoseSteps=null;Pose=default;PoseTime=0;DamageScale=1; Deaths.Clear();
-            AttackId=null;SelectedCells=null;
+            AttackId=null;SelectedCells=null;ReceivedAttackTargets.Clear();
         }
     }
 

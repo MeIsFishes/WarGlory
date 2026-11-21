@@ -303,7 +303,7 @@ namespace HighLevelWar.Editor
                     var village=(CrownVillageController)UiApi.OpenUiController(villageSource,UiApi.GetUiControllerTypeId(villageSource),root.transform,true);villages.Add(village);
                     village.Bind(villageTemplate,ResourceApi.LoadSprite(CrownHeadquartersCsvData.ModelSprite(villageTemplate)),Vector2.zero,villageGround);
                     village.PlaceFlag(Vector2.zero,villageStatus);village.ShowOrder("test order",Vector2.zero,villageStatus);
-                    village.ShowCapture(ResourceApi.LoadSprite("Crown_Village_CaptureFlag"),CrownPlayerColors.Neutral,1,0,false,true);
+                    village.ShowCapture(CrownPlayerColors.Neutral,1,0,false,true);
                     return village;
                 }
                 var pooledVillage=MakeVillage();var pooledVillageView=pooledVillage.GetComponentInChildren<CrownVillageView>(true);

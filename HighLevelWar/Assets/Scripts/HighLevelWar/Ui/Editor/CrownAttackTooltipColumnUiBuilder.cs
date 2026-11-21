@@ -16,19 +16,40 @@ namespace HighLevelWar
                 UnityEngine.SceneManagement.SceneManager.SetActiveScene(temporary);
                 var root=CrownUiEditor.Rect("CrownAttackTooltipColumn",null,0,0,400,400);
                 var view=root.gameObject.AddComponent<CrownAttackTooltipColumnView>();
-                view.Name=CrownUiEditor.Text("Name",root,"",0,0,400,36,24);
-                view.Basic=CrownUiEditor.Text("Basic",root,"",0,-52,400,140,22);
-                view.Sources=CrownUiEditor.Text("Sources",root,"",0,-208,400,160,22);
-                foreach(var text in new[]{view.Name,view.Basic,view.Sources})
-                {
-                    text.font=CrownUiEditor.SerifFont();text.fontStyle=FontStyles.Normal;text.alignment=TextAlignmentOptions.TopLeft;
-                    text.rectTransform.anchorMin=text.rectTransform.anchorMax=text.rectTransform.pivot=new Vector2(.5f,1);
-                }
-                view.Name.fontStyle=FontStyles.Bold;view.Name.enableWordWrapping=false;
-                view.Name.enableAutoSizing=true;view.Name.fontSizeMin=16;view.Name.fontSizeMax=24;
-                view.Sources.color=new Color(.81f,.79f,.70f);
-                view.Divider=CrownUiEditor.Image("Divider",root,-216,0,3,400,Color.white);
-                view.Divider.sprite=AssetDatabase.LoadAllAssetsAtPath(CrownAttributeTooltipUiBuilder.DividerPath).OfType<Sprite>().Single();
+                root.anchorMin=Vector2.zero;root.anchorMax=Vector2.one;
+                root.offsetMin=root.offsetMax=Vector2.zero;
+                view.Body=CrownUiEditor.Text("Body",root,"",0,0,400,140,22);
+                view.Body.color=CrownUiColors.Ink;
+                view.Body.alignment=TextAlignmentOptions.TopLeft;
+                var topLeft=new Vector2(0,1);
+                view.Body.rectTransform.anchorMin=view.Body.rectTransform.anchorMax=view.Body.rectTransform.pivot=topLeft;
+                view.Body.rectTransform.anchoredPosition=Vector2.zero;
+                view.Value=CrownUiEditor.Text("Value",root,"",0,0,160,140,22);
+                view.Value.color=CrownUiColors.Ink;
+                view.Value.alignment=TextAlignmentOptions.MidlineRight;
+                var topRight=new Vector2(1,1);
+                view.Value.rectTransform.anchorMin=view.Value.rectTransform.anchorMax=view.Value.rectTransform.pivot=topRight;
+                view.Value.rectTransform.anchoredPosition=Vector2.zero;
+                view.Value.gameObject.SetActive(false);
+
+                view.RollArrow=CrownUiEditor.Image("RollArrow",root,0,0,22,18,Color.white);
+                view.RollArrow.gameObject.AddComponent<UiCombatRollIcon>();
+                var arrow=view.RollArrow.rectTransform;
+                arrow.anchorMin=arrow.anchorMax=topLeft;
+                arrow.pivot=new Vector2(0,.5f);
+                arrow.anchoredPosition=new Vector2(0,-13);
+                arrow.gameObject.SetActive(false);
+
+                view.PageDivider=CrownUiEditor.Image("PageDivider",root,0,0,3,400,Color.white);
+                view.PageDivider.sprite=AssetDatabase.LoadAllAssetsAtPath(CrownAttributeTooltipUiBuilder.DividerPath).OfType<Sprite>().Single();
+                var vertical=view.PageDivider.rectTransform;
+                vertical.anchorMin=vertical.anchorMax=topLeft;vertical.pivot=new Vector2(.5f,1);
+                vertical.anchoredPosition=new Vector2(-CrownAttributeTooltipController.PageGap*.5f,0);
+
+                view.SectionDivider=CrownUiEditor.Image("SectionDivider",root,0,0,400,1,new Color(.42f,.32f,.18f,.6f));
+                var horizontal=view.SectionDivider.rectTransform;
+                horizontal.anchorMin=horizontal.anchorMax=topLeft;horizontal.pivot=new Vector2(0,.5f);
+                horizontal.anchoredPosition=new Vector2(0,CrownAttributeTooltipController.SectionGap*.5f);
                 CrownUiEditor.Save(view,"CrownAttackTooltipColumn",true);
             }
             finally

@@ -10,9 +10,9 @@ namespace HighLevelWar.Editor
     /// <summary>Pixel-only uniform atlas extraction. Does not author animation parameters.</summary>
     public static class CrownSpriteSheetAssets
     {
-        public static string Extract(string source,string destinationFolder,string prefix,int columns,int rows,int padding=32,bool replace=false)
+        public static string Extract(string source,string destinationFolder,string prefix,int columns,int rows,int padding=32,bool replace=false,byte alphaFloor=0)
         {
-            if(EditorApplication.isPlaying || columns<1 || rows<1 || padding<0)
+            if(EditorApplication.isPlaying || columns<1 || rows<1 || padding<0 || alphaFloor==255)
                 throw new ArgumentException("Idle Edit Mode and a positive uniform grid are required.");
             const string allowed="Assets/Resources/Crown/Art/";
             destinationFolder=destinationFolder.Replace('\\','/').TrimEnd('/');
@@ -37,6 +37,8 @@ namespace HighLevelWar.Editor
                     for(int y=0;y<cropHeight;y++)for(int x=0;x<cropWidth;x++)
                     {
                         var value=sourcePixels[(bottom+y)*input.width+left+x];
+                        // Remove low-alpha matte residue during extraction, preserving the original sheet.
+                        if(alphaFloor>0)value.a=(byte)(Math.Max(0,value.a-alphaFloor)*255/(255-alphaFloor));
                         pixels[(y+padding)*(width+padding*2)+x+padding]=value;
                         if(value.a>16 && (x==0 || y==0 || x==cropWidth-1 || y==cropHeight-1))edge=true;
                     }

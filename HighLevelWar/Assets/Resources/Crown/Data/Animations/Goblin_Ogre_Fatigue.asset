@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_Ogre_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_Ogre_Fatigue
+  Script: "\u4FDD\u6301\u5927\u578B\u98DF\u4EBA\u9B54\u4F53\u683C\uFF0C\u4FEF\u8EAB\u4F4E\u5934\u5598\u606F\uFF0C\u6728\u68D2\u7C97\u5934\u63A5\u5730\u3001\u53CC\u624B\u6276\u68D2\u67C4\u4E0A\u7AEF\uFF1B\u53CC\u811A\u7A33\u5B9A\uFF0C\u80F8\u80A9\u5FAE\u52A8\uFF0C\u53CC\u5E27\u54040.8\u79D2\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_OGR_Fatigue_01
+      Offset: {x: 11.452034, y: 13.790709}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 2.25
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_OGR_Fatigue_02
+      Offset: {x: 11.452034, y: 13.790709}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 2.25
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.8
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_Ogre_Fatigue
+  VisualId: Goblin_Ogre
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  IdleFrameInterval: {x: 0.8, y: 0.8}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -9,12 +9,15 @@ namespace HighLevelWar
         public CrownUnitState Actor,Interaction;
         public CrownAnimationPresentationStyle PresentationStyle;
         public bool HasMotion,HasEcho,HasOverlay;
+        public int FirstCandidateFrame,LastCandidateFrame;
+        public int PreviousCandidateFrame=-1;
+        public float AttackHoldSeconds,ReactionDuration;
         public CrownBattleEvent? CombatEvent;
         public CrownProjectileStyle ProjectileStyle;
         public bool HasProjectileStyle;
         public Vector2 ProjectileStart,ProjectileEnd;
         public bool HasProjectileEndpoints;
-        public new enum EField { Actor,Interaction,Animation,CombatEvent,ProjectileStart,ProjectileEnd,HasProjectileEndpoints,Frame,AudioOutput }
+        public new enum EField { Actor,Interaction,Animation,CombatEvent,ProjectileStart,ProjectileEnd,HasProjectileEndpoints,Frame,AudioOutput,FirstCandidateFrame,LastCandidateFrame,PreviousCandidateFrame,AttackHoldSeconds,ReactionDuration }
         public override Type GetFieldEnumType()=>typeof(EField);
         protected override void RegisterFields()
         {
@@ -23,9 +26,12 @@ namespace HighLevelWar
             RegisterObject(EField.ProjectileStart,ProjectileStart);RegisterObject(EField.ProjectileEnd,ProjectileEnd);
             RegisterObject(EField.HasProjectileEndpoints,HasProjectileEndpoints);
             RegisterInt(EField.Frame,Frame);RegisterObject(EField.AudioOutput,AudioOutput);
+            RegisterInt(EField.FirstCandidateFrame,FirstCandidateFrame);RegisterInt(EField.LastCandidateFrame,LastCandidateFrame);
+            RegisterInt(EField.PreviousCandidateFrame,PreviousCandidateFrame);
+            RegisterFloat(EField.AttackHoldSeconds,AttackHoldSeconds);RegisterFloat(EField.ReactionDuration,ReactionDuration);
         }
         protected override void OnContextCollect()
-        {base.OnContextCollect();Actor=Interaction=null;CombatEvent=null;ProjectileStyle=default;HasProjectileStyle=HasProjectileEndpoints=false;ProjectileStart=ProjectileEnd=default;PresentationStyle=default;HasMotion=HasEcho=HasOverlay=false;}
+        {base.OnContextCollect();Actor=Interaction=null;CombatEvent=null;ProjectileStyle=default;HasProjectileStyle=HasProjectileEndpoints=false;ProjectileStart=ProjectileEnd=default;PresentationStyle=default;HasMotion=HasEcho=HasOverlay=false;FirstCandidateFrame=LastCandidateFrame=0;PreviousCandidateFrame=-1;AttackHoldSeconds=ReactionDuration=0;}
     }
 
 

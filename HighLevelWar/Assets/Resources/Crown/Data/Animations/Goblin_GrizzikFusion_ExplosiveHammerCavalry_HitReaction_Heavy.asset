@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_ExplosiveHammerCavalry_HitReaction_Heavy
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_ExplosiveHammerCavalry_HitReaction_Heavy
+  Script: "\u7206\u70B8\u9524\u9A91\u5175\uFF1A\u4E09\u5C42\u7070\u94C1\u80A9\u7532/\u4E09\u6392X\u7CFB\u5E26\u80F8\u7532\uFF0C\u666E\u901A\u68D5\u6BDB\u56DB\u8E44\u91CE\u732A\uFF1B\u53CC\u624B\u5B8C\u6574\u957F\u76F4\u6728\u67C4\u95ED\u5408\u8702\u7A9D\u4E03\u5B54\u9524\u3002\u53CC\u666E\u901A/\u53CC\u75B2\u52B3\uFF1B\u53CC\u4F4E\u6B65\u771F\u5B9E\u6362\u76F8\u54040.6\u79D2\u3002\u8FD1\u6218\u524D\u63A8\u63A5\u89E6\u77ED\u5B54\u7130\u4E0E\u4E0B\u7838\u9AD8\u5230\u4F4E\u5355\u5F27\u6536\u4F4E\u9524\u5934\uFF0C\u55B7\u7130\u6CBF\u9524\u9762\u671D\u5411\uFF1B\u5E38\u6001\u4E0D\u55B7\u706B\uFF0C\u65E0\u8FDC\u7A0B\u3002\u8F7B\u91CD\u540E\u4EF0\u53EF\u8FA8\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Hit_Heavy
+      Offset: {x: -0.26675248, y: 0.47422674}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Hit_Heavy;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_ExplosiveHammerCavalry_HitReaction
+  VisualId: Goblin_GrizzikFusion_ExplosiveHammerCavalry
+  ConditionTask: CrownAnimationHeavyHit
+  Kind: 1
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: CrownAnimationHitPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1.2;Echo.ToScale,float,1;Echo.FromAlpha,float,0;Echo.ToAlpha,float,1;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -1,0 +1,74 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownAnimationEvent",
+    "Root": "Root",
+    "Nodes": [
+        {
+            "Name": "Root",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "Play"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "Play",
+            "Type": "BbxCommon.TaskOnceFrameAnimationSound",
+            "Fields": {
+                "Key": {
+                    "Source": "Value",
+                    "Value": "Crown_ChaosOrb_Burst"
+                },
+                "Volume": {
+                    "Source": "Value",
+                    "Value": 1
+                },
+                "Loop": {
+                    "Source": "Value",
+                    "Value": false
+                },
+                "Pitch": {
+                    "Source": "Value",
+                    "Value": 1
+                },
+                "PanStereo": {
+                    "Source": "Value",
+                    "Value": 0
+                },
+                "Priority": {
+                    "Source": "Value",
+                    "Value": 128
+                },
+                "GroupKey": {
+                    "Source": "Value",
+                    "Value": "CrownEffects"
+                },
+                "ConcurrencyKey": {
+                    "Source": "Value",
+                    "Value": "ChaosOrbBurst"
+                },
+                "MaxConcurrent": {
+                    "Source": "Value",
+                    "Value": 4
+                },
+                "ConcurrencyVolumeFalloff": {
+                    "Source": "Value",
+                    "Value": 0.65
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

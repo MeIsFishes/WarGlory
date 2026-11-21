@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using BbxCommon;
 
@@ -9,14 +9,36 @@ namespace HighLevelWar
     {
         private readonly Dictionary<(string,string,int,bool),CrownAnimationData> choices=new();
         private readonly Random random=new();
-        private readonly Dictionary<(CrownAnimationData,int,int,bool,bool,bool),CrownAnimationPresentationStyle> presentationStyles=new();
+        private readonly Dictionary<(CrownAnimationData,int,int,bool,bool,bool,int,int,string,bool,double),CrownAnimationPresentationStyle> presentationStyles=new();
         private readonly Dictionary<(CrownAnimationData,CrownPoseRecovery,int),CrownAnimationPresentationStyle> recoveryStyles=new();
+        private CrownDelayedAreaState burstArea;
+        private CrownDelayedAreaBurstStyle burstStyle;
         private FrameAnimationResourceScope resources=new();
         public bool ResourcesEnabled;
         public bool IsLoading=>resources.IsLoading;
-        public bool Prepare(CrownAnimationData animation)=>!ResourcesEnabled || animation==null || resources.Request(animation);
+        public bool Prepare(CrownAnimationData animation)
+        {
+            if(!ResourcesEnabled || animation==null)return true;
+            bool ready=resources.Request(animation);
+            if(!string.IsNullOrEmpty(animation.ActionSettings.ProjectileId))
+            {
+                var row=CrownProjectileCsvData.Require(animation.ActionSettings.ProjectileId);
+                if(!string.IsNullOrEmpty(row.AnimationId))ready=Prepare(DataApi.GetData<CrownAnimationData>(row.AnimationId)) && ready;
+                var strong=row.Strong;
+                if(!ReferenceEquals(row,strong) && !string.IsNullOrEmpty(strong.AnimationId))ready=Prepare(DataApi.GetData<CrownAnimationData>(strong.AnimationId)) && ready;
+            }
+            return ready;
+        }
         private int revision=-1,eventIndex=-1;
-        public void Clear(){resources.Dispose();resources=new();choices.Clear();presentationStyles.Clear();recoveryStyles.Clear();revision=eventIndex=-1;}
+        public void Clear(){resources.Dispose();resources=new();choices.Clear();presentationStyles.Clear();recoveryStyles.Clear();burstArea=null;burstStyle=default;revision=eventIndex=-1;}
+        public CrownDelayedAreaBurstStyle AreaBurst(CrownBattleComponent battle,CrownBattleEvent e)
+        {
+            if(revision!=battle.PresentationRevision || eventIndex!=battle.PresentationIndex)
+            {Clear();revision=battle.PresentationRevision;eventIndex=battle.PresentationIndex;}
+            if(!ReferenceEquals(burstArea,e.Area))
+            {burstStyle=CrownDelayedAreaPresentation.Resolve(e);burstArea=e.Area;}
+            return burstStyle;
+        }
         public CrownAnimationPresentationStyle RecoveryStyle(CrownAnimationData clip,CrownPoseRecovery recovery,CrownBattleEvent e,CrownUnitState actor)
         {
             var key=(clip,recovery,actor.Id);
@@ -35,17 +57,42 @@ namespace HighLevelWar
         {
             if(revision!=battle.PresentationRevision || eventIndex!=battle.PresentationIndex)
             {Clear();revision=battle.PresentationRevision;eventIndex=battle.PresentationIndex;}
-            var key=(animation,actor?.Id??-1,interaction?.Id??-1,e.Kind=="死亡" || CrownPresentation.IsFatalImpact(e),contactAttack,meleeAttack);
+            var key=(animation,actor?.Id??-1,interaction?.Id??-1,CrownPresentation.IsFatalImpact(e),contactAttack,meleeAttack,e.Pose.Enabled?e.Pose.Frame:-1,e.StrikeIndex,e.AttackId,e.HasPresentationValue,e.PresentationValue);
             if(!presentationStyles.TryGetValue(key,out var style))
-            {style=CrownAnimationPresentationStyles.Resolve(animation,e,actor,interaction,contactAttack,meleeAttack);presentationStyles.Add(key,style);}
+            {
+                int previous=-1;float hold=-1,span=0;
+                bool ordinary=!e.Pose.Enabled && animation.Kind==CrownAnimationKind.Action && actor?.Id==e.Actor && (e.Kind=="攻击" || e.Kind=="反击");
+                if(ordinary)
+                {
+                    hold=CrownPresentation.LastStrike(battle,e)?0:e.VolleyInterval>0?e.VolleyInterval:.6f;
+                    foreach(int index in battle.ScatterEventIndices)
+                    {
+                        var prior=battle.PresentationEvents[index];
+                        if(prior.Actor==e.Actor && prior.AttackId==e.AttackId && prior.Kind==e.Kind && prior.StrikeIndex==e.StrikeIndex-1)
+                            previous=Style(battle,animation,prior,actor,interaction,contactAttack,meleeAttack).Frame;
+                    }
+                }
+                if(animation.Kind==CrownAnimationKind.Hit && CrownPresentation.IsMultiStrike(e))
+                {CrownPresentation.ReactionWindow(battle,e,out float first,out float last);span=last-first;}
+                style=CrownAnimationPresentationStyles.Resolve(animation,e,actor,interaction,contactAttack,meleeAttack,
+                    animation.PresentationTaskKey,animation.PresentationInjection,previous,hold,span);
+                if(e.Kind==CrownPresentation.UnitOverlayEventKind && e.Spawn!=null && actor!=null && style.Overlay.Animation!=null)
+                {
+                    var footprint=CrownAnimationPresentationStyles.Resolve(style.Overlay.Animation,e,actor,interaction,false,false,
+                        "CrownAnimationImpactFootprint",default);
+                    style.ImpactFootprintScale=footprint.ImpactFootprintScale;
+                }
+                presentationStyles.Add(key,style);
+            }
             return style;
         }
         public CrownAnimationData Event(CrownBattleComponent battle,string group,string visual,CrownBattleEvent e,int maximumHp=1)
         {
             if(revision!=battle.PresentationRevision || eventIndex!=battle.PresentationIndex)
             {Clear();revision=battle.PresentationRevision;eventIndex=battle.PresentationIndex;}
-            bool heavyHit=e.Kind=="死亡" || CrownPresentation.IsFatalImpact(e) || CrownPresentation.IsHeavyHit(e.HpLoss,maximumHp);
-            var key=(group,visual,group=="Hit"?e.Target:-1,group=="Hit" && heavyHit);
+            bool heavyHit=CrownPresentation.IsFatalImpact(e) ||
+                (CrownPresentation.IsMultiStrike(e)?CrownPresentation.LastStrike(battle,e):CrownPresentation.IsHeavyHit(e.HpLoss,maximumHp));
+            var key=(group,visual,group is "Hit" or "Death"?e.Target:-1,group=="Hit" && heavyHit);
             if(group=="Move" && choices.TryGetValue(key,out var previous))
             {
                 var moving=battle.VisualUnits.Find(u=>u.Id==e.Actor)??battle.State.Units.Find(u=>u.Id==e.Actor);
@@ -61,26 +108,64 @@ namespace HighLevelWar
                     useMovementModel:group!="Move" || CrownMovementPresentation.UsesMovementModel(actor));
                 choices.Add(key,animation);
             }
-            if(ResourcesEnabled)resources.Request(animation);
+            if(ResourcesEnabled)Prepare(animation);
             return animation;
         }
 
         // Prepare the existing event's selected resources before advancing its business clock.
         public bool PrepareCurrent(CrownBattleComponent battle,CrownBattleEvent e)
         {
+            if(e.Kind=="死亡")return true;
             if(!ResourcesEnabled)return true;
             if(revision!=battle.PresentationRevision || eventIndex!=battle.PresentationIndex)
             {Clear();revision=battle.PresentationRevision;eventIndex=battle.PresentationIndex;}
+            if(e.Kind=="疆域伤害")
+                for(int i=battle.PresentationIndex,end=CrownPresentation.TerritoryBatchEnd(battle);i<end;i++)
+                {
+                    var entry=battle.PresentationEvents[i];var victim=battle.VisualUnits.Find(u=>u.Id==entry.Target);
+                    if(victim==null)continue;
+                    var stats=CrownBoardRules.UnitData(victim);
+                    _=Event(battle,CrownAnimationRules.IdleGroup(victim),stats.VisualId,entry);
+                    _=CrownPresentation.ResolveHitReaction(battle,entry,victim,null);
+                }
             CrownPresentation.BeginMovement(battle,e);
-            _=CrownPresentation.Duration(battle,e,false);
+            var displacementImpact=CrownPresentation.DisplacementImpact(battle,e);
+            if(displacementImpact.HasValue)PrepareCurrent(battle,displacementImpact.Value);
             if(CrownProjectileSystem.IsAttack(e))
                 CrownProjectileSystem.Prepare(battle,e,CrownProjectileSystem.Animation(battle,e));
+            _=CrownPresentation.Duration(battle,e);
+            if(e.Kind=="区域爆炸" && e.Area!=null)
+            {
+                Prepare(AreaBurst(battle,e).Overlay.Animation);
+                for(int i=battle.PresentationIndex+1,end=CrownDelayedAreaPresentation.BurstBatchEnd(battle);i<end;i++)
+                {
+                    var result=battle.PresentationEvents[i];var victim=battle.VisualUnits.Find(u=>u.Id==result.Target);
+                    if(victim==null)continue;
+                    var stats=CrownBoardRules.UnitData(victim);
+                    _=Event(battle,CrownAnimationRules.IdleGroup(victim),stats.VisualId,result);
+                    _=CrownPresentation.ResolveHitReaction(battle,result,victim,null);
+                }
+            }
+            var injection=CrownDelayedAreaPresentation.ConcurrentInjection(battle,e);
+            var injectionArea=injection?.Area??(e.Kind=="区域注入"?e.Area:null);
+            if(injectionArea!=null)
+            {
+                Prepare(CrownDelayedAreaPresentation.Loop(injectionArea));
+                Prepare(CrownDelayedAreaPresentation.Loop(injectionArea,Math.Max(0,injectionArea.Injections-1)));
+                Prepare(CrownDelayedAreaPresentation.Injection(injectionArea).Animation);
+            }
             var actor=battle.VisualUnits.Find(u=>u.Id==e.Actor);
             var target=battle.VisualUnits.Find(u=>u.Id==e.Target);
             if(actor!=null && e.Kind=="技能动画" && !string.IsNullOrEmpty(e.SubjectId))
             {
                 var action=Event(battle,e.SubjectId,CrownBoardRules.UnitData(actor).VisualId,e);
                 Prepare(CrownPresentation.Style(battle,action,e,actor,target).Overlay.Animation);
+            }
+            if(e.Kind==CrownPresentation.UnitOverlayEventKind)
+            {
+                var overlay=CrownAnimationRules.Presentation(e.SubjectId);
+                Prepare(overlay);
+                Prepare(CrownPresentation.Style(battle,overlay,e,actor,actor).Overlay.Animation);
             }
             if(actor!=null && e.Kind=="移动")_ =Event(battle,"Move",CrownBoardRules.UnitData(actor).VisualId,e);
             if(actor!=null && e.Kind=="区域伤害" && !string.IsNullOrEmpty(e.AttackId))
@@ -96,11 +181,10 @@ namespace HighLevelWar
                 if(!string.IsNullOrEmpty(attack.ImpactAnimationGroupId))
                     _=Event(battle,attack.ImpactAnimationGroupId,CrownBoardRules.UnitData(actor).VisualId,e);
             }
-            if(target!=null && (e.Kind=="死亡" || (e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射" || e.Kind=="区域伤害") && (e.HpLoss+e.ShieldLoss+e.TemporaryShieldLoss>0 || CrownPresentation.PoseAttack(battle,e))))
+            if(target!=null && CrownPresentation.ResolveHitReaction(battle,e,target,actor).Enabled)
             {
                 var stats=CrownBoardRules.UnitData(target);
-                _=Event(battle,"Hit",stats.VisualId,e,stats.Hp);
-                _=Event(battle,"Idle",stats.VisualId,e);
+                _=Event(battle,CrownAnimationRules.IdleGroup(target),stats.VisualId,e);
             }
             Prepare(battle.Projectile.Animation);
             foreach(var flight in battle.ScatterProjectiles)Prepare(flight.Animation);
@@ -117,11 +201,11 @@ namespace HighLevelWar
                 var victim=battle.VisualUnits.Find(u=>u.Id==entry.Target);
                 if(victim==null || entry.HpLoss+entry.ShieldLoss+entry.TemporaryShieldLoss<=0)continue;
                 var stats=CrownBoardRules.UnitData(victim);
-                _=Event(battle,"Hit",stats.VisualId,entry,stats.Hp);
-                _=Event(battle,"Idle",stats.VisualId,entry);
+                _=CrownPresentation.ResolveHitReaction(battle,entry,victim,actor);
+                _=Event(battle,CrownAnimationRules.IdleGroup(victim),stats.VisualId,entry);
             }
             if(actor!=null && CrownProjectileSystem.IsAttack(e))
-                _=Event(battle,"Idle",CrownBoardRules.UnitData(actor).VisualId,e);
+                _=Event(battle,CrownAnimationRules.IdleGroup(actor),CrownBoardRules.UnitData(actor).VisualId,e);
             bool wholeHeadquarters=e.Kind=="主城升级"&&CrownPresentation.HasWholeHeadquarters(battle.State,e);
             if(wholeHeadquarters)
             {
@@ -155,13 +239,19 @@ namespace HighLevelWar
                 }
             }
             // Re-requesting reports shared preparation errors rather than leaving the clock stuck silently.
-            foreach(var choice in choices.Values)resources.Request(choice);
+            foreach(var choice in choices.Values)Prepare(choice);
             return !resources.IsLoading;
         }
     }
 
     public static class CrownAnimationRules
     {
+        public static string IdleGroup(CrownUnitState unit)
+        {
+            if(unit==null || unit.Hp<=0 || !CrownBuffRules.IsFatigued(unit))return "Idle";
+            var model=CrownUnitModelRules.ForVisual(CrownBoardRules.UnitData(unit).VisualId);
+            return string.IsNullOrEmpty(model.Group("Fatigue",true))?"Idle":"Fatigue";
+        }
         public static CrownAnimationData Presentation(string id)
         {
             var clip=DataApi.GetData<CrownAnimationData>(id);

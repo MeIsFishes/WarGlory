@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_OgreCrossbow_Idle
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_OgreCrossbow_Idle
+  Script: "\u5DE8\u5F29\u5175\u53CC\u666E\u901A\uFF1A\u6210\u5E74\u5BBD\u80F8\u8179\u7EFF\u76AE/\u6BDB\u9886\u8865\u7F00\u68D5\u8863/\u53CC\u7A7F\u7EF3\u94C1\u80F8\u7247/\u84DD\u5DFE\u8170\u5E03/\u88F8\u8DB3\uFF1B\u4E24\u624B\u6728\u94C1\u5DE8\u5F29\uFF0C\u4E24\u76F4\u5F26\u6BB5\u6C47\u5165\u540C\u4E00\u540E\u6263\uFF0C\u6574\u6839\u65E0\u7FBD\u957F\u77DB\u6CBF\u69FD\u671D\u53F3\uFF0C\u80A9\u5E26\u6258\u5F29\u3002B\u7A0D\u62AC\u988F\u5F00\u80F8\uFF0C\u65E0\u653B\u51FB\u98CE\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreCrossbow_Idle_A
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreCrossbow_Idle_B
+      Offset: {x: 0, y: -0.059895832}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 2.5
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 2.5
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_OgreCrossbow_Idle
+  VisualId: Goblin_GrizzikFusion_OgreCrossbow
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2.5, y: 2.5}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

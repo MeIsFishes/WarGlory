@@ -21,6 +21,8 @@ PassiveBlackboard = UnitId,String,REP-HAM;RollRules,String,REP-HAM-PRIMARY:Armor
 
 数值仅为当前参照。RollRules六段为`AttackIds:TargetAnyTags:TargetAllTags:TargetExcludedTags:Advantage:Disadvantage`，多规则用`/`，集合用`|`，Any多身份只贡献一次；Changes用既有属性来源语法，不为未消费字段编造效果。监听参照elliott-battle-example，EffectTask=CrownKillAura，奖励与升级修正键来自PassiveBlackboard。
 
+等级相关属性被动仍复用CrownPassiveAttributes，通过LevelChangedTask配置在每次升级时同步重算；GrowthChanges、UpgradeChanges、IntervalChanges与ThresholdChanges均按当前等级生成完整来源，不逐次累积历史值。普通英雄的英雄之路与英雄坚韧、格里兹克的技巧纯熟、卡尔护甲沿同一回调，百分比统一作用于基础值加所有固定加成。
+
 ## 生命周期与展示约束
 
 - TaskApi.AttachTask的allowCompleted=true允许一次性成功返回null，表示图已回收而非技能未拥有；默认false要求Running。两类入口都不驱动按时等待或每帧轮询。

@@ -95,13 +95,7 @@ namespace HighLevelWar.Editor
         public static int ReducedVillageIncomeRevision3(int value)=>(int)Math.Round(value*.9m/5,MidpointRounding.AwayFromZero)*5;
         public static void ApplyVillageRevision(CrownMapCatalogData catalog)
         {
-            var spawn=catalog.Template("village-spawn-4");
-            if(spawn==null || spawn.SpriteKey=="Crown_Village_CornerNW")
-            {
-                var village=JsonUtility.FromJson<CrownBuildingTemplate>(JsonUtility.ToJson(catalog.Template("village-square-2")));
-                village.Id="village-spawn-4";village.Name="出生村庄 · 2×2";
-                catalog.BuildingTemplates.RemoveAll(t=>t.Id==village.Id);catalog.BuildingTemplates.Add(village);
-            }
+            if(catalog.Template("village-spawn-4")==null)throw new InvalidOperationException("Missing authored spawn village template");
             if(catalog.VillageIncomeRevision<1)
             {
                 foreach(var map in catalog.Maps)foreach(var b in map.Buildings)if(!b.Headquarters)
@@ -179,11 +173,7 @@ namespace HighLevelWar.Editor
             var draft=UnityEngine.Object.Instantiate(catalog);var log=new StringBuilder();
             try
             {
-                if(draft.Template("village-spawn-4")==null)
-                {
-                    var village=JsonUtility.FromJson<CrownBuildingTemplate>(JsonUtility.ToJson(draft.Template("village-square-2")));
-                    village.Id="village-spawn-4";village.Name="出生村庄 · 2×2";village.Footprint=new List<CrownCell>{new(0,0),new(1,0),new(0,1),new(1,1)};draft.BuildingTemplates.Add(village);
-                }
+                if(draft.Template("village-spawn-4")==null)throw new InvalidOperationException("Missing authored spawn village template");
                 foreach(CrownFaction faction in new[]{CrownFaction.Empire,CrownFaction.Republic})for(int tier=1;tier<=3;tier++)
                 {
                     var level=headquarters[(faction,tier)];string key=level.ModelKey;

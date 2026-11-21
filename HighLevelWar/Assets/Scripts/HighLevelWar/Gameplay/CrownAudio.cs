@@ -3,31 +3,54 @@ namespace HighLevelWar
 {
     public static class CrownAudio
     {
-        public const string LightHitKey="Crown_Hit_Light",HeavyHitKey="Crown_Hit_Heavy";
-        public static AudioHandle PlayAnimationSound(string key,float volume)
-            =>AudioApi.Play(key,AnimationSoundOptions(volume));
-        private static AudioPlayOptions AnimationSoundOptions(float volume)
+        private sealed class CueOutput : IFrameAnimationAudioOptionsOutput
         {
-            var options=AudioPlayOptions.Default;
-            options.Loop=false;
-            options.Volume=CrownPreferences.Current.Effects*volume;
-            options.GroupKey="CrownEffects";options.ConcurrencyKey="UnitReaction";
-            options.MaxConcurrent=6;options.ConcurrencyVolumeFalloff=.65f;
-            return options;
+            public void PlayAnimationAudio(string key,float volume)
+            {var options=AudioPlayOptions.Default;options.Volume=volume;PlayAnimationAudio(key,options);}
+            public AudioHandle PlayAnimationAudio(string key,AudioPlayOptions options)=>PlayAnimationSound(key,options);
+            public void StopAnimationAudio(AudioHandle handle)=>AudioApi.Stop(handle);
         }
-        private static AudioHandle PlayFoley(string key,string group,float volume)
+        private static readonly CueOutput cues=new();
+        public static AudioHandle PlayAnimationSound(string key,AudioPlayOptions options)
         {
-            var options=AudioPlayOptions.Default;options.Volume=CrownPreferences.Current.Effects*volume;
-            options.GroupKey="CrownEffects";options.ConcurrencyKey=group;options.MaxConcurrent=2;options.ConcurrencyVolumeFalloff=.5f;
+            options.Volume*=CrownPreferences.Current.Effects;
             return AudioApi.Play(key,options);
         }
-        public static void Play(string cue)
+        public static void PlayTask(string task,IFrameAnimationAudioOutput output,CrownAnimationData animation=null)
         {
-            string foley=cue switch {"Move"=>"footstep_grass_000","Heavy"=>"impactWood_heavy_000","Magic"=>"impactGlass_heavy_000",_=>null};
-            if(foley!=null){PlayFoley(foley,cue,.7f);return;}
-            var options=AudioPlayOptions.Default;options.Volume=CrownPreferences.Current.Effects;options.GroupKey="CrownEffects";
-            options.ConcurrencyKey=cue;options.MaxConcurrent=3;options.ConcurrencyVolumeFalloff=.2f;
-            AudioApi.Play("Crown_Sfx_"+cue,options);
+            if(string.IsNullOrWhiteSpace(task))return;
+            var context=TaskApi.CreateContext<TaskContextCrownAnimationEvent>();
+            try
+            {
+                context.AudioOutput=output;context.Animation=animation;
+                if(TaskApi.RunImmediate(task,context)!=ETaskRunState.Succeeded)
+                    throw new System.InvalidOperationException("Sound Task failed: "+task);
+            }
+            finally{context.CollectToPool();}
+        }
+        public static void Play(string cue)=>PlayTask("CrownSound"+cue,cues);
+        public static void PlayModelDeath(CrownUnitModelCsvData model,IFrameAnimationAudioOutput output)
+        {
+            if(model==null || model.DeathSoundKeys.Length==0)return;
+            var context=TaskApi.CreateContext<TaskContextCrownAnimationEvent>();
+            try
+            {
+                context.AudioOutput=output;context.SetBlackBoardDoubleValue("Audio.Volume",1);
+                foreach(string key in model.DeathSoundKeys)
+                {
+                    context.SetBlackBoardObjectValue("Audio.Key",key);
+                    if(TaskApi.RunImmediate("CrownAnimationSound",context)!=ETaskRunState.Succeeded)
+                        throw new System.InvalidOperationException("Model death sound Task failed: "+model.Id);
+                }
+            }
+            finally{context.CollectToPool();}
+        }
+        public static void PlayBattleEvent(string kind,IFrameAnimationAudioOutput output)
+        {
+            var config=DataApi.GetData<CrownPresentationData>();
+            if(config==null)return;
+            foreach(var sound in config.BattleSounds)
+                if(sound.EventKind==kind){PlayTask(sound.TaskKey,output);return;}
         }
     }
 }

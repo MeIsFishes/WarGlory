@@ -28,8 +28,7 @@ namespace HighLevelWar
         {
             if(c?.State==null)return;
             if(c.TurnBannerPending)return;
-            var preferences=CrownPreferences.Current;
-            if(!c.PresentationBlocked)CrownMovementRules.Tick(c,seconds*(preferences.AnimationMode==1?2:1));
+            if(!c.PresentationBlocked)CrownMovementRules.Tick(c,seconds);
 
             // A queued duplicate must not replace the snapshots of an action still being shown.
             // A modal can open after the AI has planned this frame but before the
@@ -77,14 +76,11 @@ namespace HighLevelWar
             CrownPresentation.Capture(c);
             c.CurrentPresentation.Exclusive=!CrownActionScheduling.IsUnitAction(action);
             var priorPhase=s.Phase;s.Phase=CrownPhase.Ready;
-            if(action.Kind==CrownActionKind.Skill)action.PresentationFacingLeft=CrownPresentation.FacesLeft(c,action.Unit);
             var previousLog=s.History.Count>0?s.History[s.History.Count-1]:null;
             string error=CrownActionRules.Execute(s,action);
             CrownActionScheduling.Seal(c);
             if(priorPhase==CrownPhase.Presenting && (error!=null || s.Phase!=CrownPhase.Presenting))s.Phase=CrownPhase.Presenting;
             c.ViewedResourceChange.SetValue(default);
-            if(error==null && action.Kind==CrownActionKind.Skill)
-                CrownPresentation.FaceSkillTarget(c,action);
             UnityEngine.Debug.Log("[CrownFlow] execute action="+action.Kind+" revision="+s.Revision+" player="+action.Player+" phase="+s.Phase+" result="+(error??"accepted"));
             if(error==null && s.History.Count>0 && s.History[s.History.Count-1]!=previousLog)
                 foreach(var line in s.History[s.History.Count-1].ForPlayer(CrownObserver.Player(s)))UnityEngine.Debug.Log("[CrownFlow] event revision="+s.Revision+" "+line);
@@ -96,7 +92,15 @@ namespace HighLevelWar
                 if(error==null)c.NotifyPresentationCompleted();
             }
             else if(CrownActionScheduling.CanPresent(c,c.CurrentPresentation))CrownPresentation.RevealParticipants(c);
-            if(error!=null)CrownAudio.Play("Invalid");
+            if(error!=null)
+            {
+                if(action.Kind==CrownActionKind.Skill && action.QueuedIntent && CrownObserver.CanControl(s))
+                {
+                    if(c.SkillFailure.Value==error)c.SkillFailure.SetDirty();
+                    else c.SkillFailure.SetValue(error);
+                }
+                CrownAudio.Play("Invalid");
+            }
             else if(action.Kind==CrownActionKind.EndTurn)CrownAudio.Play("Turn");
             c.Changed.SetValue(c.Changed.Value+1);
             if(action.Kind==CrownActionKind.EndTurn || s.Winner!=-2)c.Commands.Clear();

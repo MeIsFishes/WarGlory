@@ -15,7 +15,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private readonly IDialogService _dialogs;
     private readonly WorkspaceDocumentService _documents = new();
     private readonly SettingsService _settingsService;
-    private readonly BbxCommonSettingsService _commonSettingsService = new();
+    private readonly BbxCommonSettingsService _commonSettingsService;
     private readonly string _settingsDirectory;
     private readonly ProjectFileIndexService _projectFileIndex = new();
     private readonly VectorSearchCoordinator _vectorSearch;
@@ -52,10 +52,16 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private bool _initializationStarted;
     private bool _disposed;
 
-    public MainViewModel(IDialogService dialogs)
+    public MainViewModel(IDialogService dialogs) : this(dialogs, ResolveSettingsFilePath(), BbxCommonSettingsService.DefaultSettingsFilePath)
+    {
+    }
+
+    internal MainViewModel(IDialogService dialogs, string settingsFilePath, string sharedSettingsFilePath,
+        EmbeddingModelDownloader? modelDownloader = null, string? workerExecutablePath = null)
     {
         _dialogs = dialogs;
-        var settingsFilePath = ResolveSettingsFilePath();
+        _commonSettingsService = new BbxCommonSettingsService(sharedSettingsFilePath);
+        _modelDownloader = modelDownloader ?? new EmbeddingModelDownloader();
         _settingsDirectory = Path.GetDirectoryName(settingsFilePath) ?? AppContext.BaseDirectory;
         _settingsService = new SettingsService(settingsFilePath);
         _settings = _settingsService.Load();
@@ -70,6 +76,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _modelDirectoryDraft = _commonSettings.ModelDirectory;
         _vectorSearch = new VectorSearchCoordinator(
             Path.Combine(_settingsDirectory, "vector-index.json"),
+            workerExecutablePath,
             csvCacheFile: Path.Combine(_settingsDirectory, "csv-vector-index.tmp.json"));
         _vectorSearch.StatusChanged += OnVectorSearchStatusChanged;
         _projectFileIndex.IndexChanged += OnProjectFileIndexChanged;
@@ -83,8 +90,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         ReloadCatalogCommand = new RelayCommand(ReloadCatalog);
         BrowseCatalogCommand = new RelayCommand(BrowseCatalog);
         BrowseProjectCommand = new RelayCommand(BrowseProject);
-        BrowseModelDirectoryCommand = new RelayCommand(BrowseModelDirectory);
-        ApplyVectorSearchSettingsCommand = new RelayCommand(() => _ = ApplyVectorSearchSettingsAsync());
+        BrowseModelDirectoryCommand = new RelayCommand(BrowseModelDirectory, () => CanEditVectorConfiguration);
+        ApplyVectorSearchSettingsCommand = new RelayCommand(() => _ = ApplyVectorSearchSettingsAsync(), () => CanEditVectorConfiguration);
+        CancelVectorDownloadCommand = new RelayCommand(CancelVectorDownload, () => IsVectorConfigurationBusy);
         RefreshExplorerCommand = new RelayCommand(() => _ = RefreshExplorerAsync());
         OpenExplorerFileCommand = new RelayCommand(OpenSelectedExplorerFile, () => SelectedExplorerFile is not null);
         OpenDesignPlanCommand = new RelayCommand(OpenSelectedDesignPlan, () => SelectedDesignPlanFile is not null);
@@ -142,6 +150,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public RelayCommand BrowseProjectCommand { get; }
     public RelayCommand BrowseModelDirectoryCommand { get; }
     public RelayCommand ApplyVectorSearchSettingsCommand { get; }
+    public RelayCommand CancelVectorDownloadCommand { get; }
     public RelayCommand RefreshExplorerCommand { get; }
     public RelayCommand OpenExplorerFileCommand { get; }
     public RelayCommand OpenDesignPlanCommand { get; }
@@ -829,19 +838,21 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private async Task ApplyVectorSearchSettingsAsync()
     {
-        _settings.VectorSearchEnabled = VectorSearchEnabled;
-        _settingsService.Save(_settings);
-        _commonSettings.ModelDirectory = ModelDirectory.Trim();
-        _commonSettingsService.Save(_commonSettings);
-        await ApplyVectorSearchConfigurationAsync();
-    }
-
-    private async Task ApplyVectorSearchConfigurationAsync()
-    {
-        await _vectorSearch.ApplyConfigurationAsync(_settings.VectorSearchEnabled, _commonSettings.ModelDirectory);
-        foreach (var document in Documents.OfType<BehaviorTreeDocumentViewModel>().Where(document => !document.IsPreview))
-            document.RebuildNodeSearchIndex();
-        SynchronizeVectorCorpus();
+        if (_disposed || IsVectorConfigurationBusy) return;
+        try
+        {
+            _settings.VectorSearchEnabled = VectorSearchEnabled;
+            _settingsService.Save(_settings);
+            _commonSettings.ModelDirectory = ModelDirectory.Trim();
+            _commonSettingsService.Save(_commonSettings);
+            await ApplyVectorSearchConfigurationAsync();
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            System.Diagnostics.Debug.WriteLine("Could not save vector settings: " + exception);
+            VectorSearchStatusText = "Could not save vector settings. Check folder permissions, then select Apply to retry.";
+            SetStatus(VectorSearchStatusText, true);
+        }
     }
 
     private async Task RestartExplorerIndexAsync()
@@ -1244,6 +1255,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private void ApplyVectorSearchStatus(VectorSearchStatusChangedEventArgs args)
     {
+        if (_disposed || IsModelDownloading) return;
         VectorSearchStatusText = args.Status;
         if (args.Ready && !string.IsNullOrWhiteSpace(ExplorerSearchText)) RefreshExplorerView();
         if (args.Ready && !string.IsNullOrWhiteSpace(DesignPlanSearchText)) RefreshDesignPlanView();
@@ -1294,6 +1306,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         if (_disposed) return;
         _disposed = true;
+        _vectorConfigurationCancellation?.Cancel();
         foreach (var state in _openDocumentWatches.Values) state.Dispose();
         _openDocumentWatches.Clear();
         foreach (var document in Documents) document.Dispose();

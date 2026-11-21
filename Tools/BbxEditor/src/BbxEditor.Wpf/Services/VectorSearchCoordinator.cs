@@ -26,6 +26,8 @@ internal sealed class VectorSearchCoordinator : IAsyncDisposable
     private readonly CsvVectorIndexCacheStore _csvCacheStore;
     private readonly string? _workerExecutablePath;
     private readonly CancellationTokenSource _lifetime = new();
+    private readonly CancellationToken _lifetimeToken;
+    private Task _synchronizationTask = Task.CompletedTask;
     private EmbeddingWorkerClient? _worker;
     private VectorIndexCache _cache = new();
     private CsvVectorIndexCache _csvCache = new();
@@ -38,6 +40,7 @@ internal sealed class VectorSearchCoordinator : IAsyncDisposable
 
     public VectorSearchCoordinator(string cacheFile, string? workerExecutablePath = null, string? csvCacheFile = null)
     {
+        _lifetimeToken = _lifetime.Token;
         _cacheStore = new VectorIndexCacheStore(cacheFile);
         _csvCacheStore = new CsvVectorIndexCacheStore(csvCacheFile ?? Path.Combine(
             Path.GetDirectoryName(cacheFile) ?? ".", "csv-vector-index.tmp.json"));
@@ -60,6 +63,9 @@ internal sealed class VectorSearchCoordinator : IAsyncDisposable
 
     public async Task ApplyConfigurationAsync(bool enabled, string configuredModelDirectory, CancellationToken cancellationToken = default)
     {
+        using var configurationCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, _lifetimeToken);
+        cancellationToken = configurationCancellation.Token;
+        cancellationToken.ThrowIfCancellationRequested();
         await _syncGate.WaitAsync(cancellationToken);
         try
         {
@@ -103,6 +109,12 @@ internal sealed class VectorSearchCoordinator : IAsyncDisposable
                 lock (_stateGate) _enabled = true;
                 SetStatus("Vector model loaded; waiting for the Explorer file index.", false);
             }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                await StopWorkerAsync();
+                SetStatus("Vector setup canceled.", false);
+                throw;
+            }
             catch (Exception exception)
             {
                 await StopWorkerAsync();
@@ -131,14 +143,15 @@ internal sealed class VectorSearchCoordinator : IAsyncDisposable
             .ToArray();
         lock (_stateGate)
         {
+            if (_lifetimeToken.IsCancellationRequested) return;
             _latestNames = names;
             _requestedVersion++;
             _ready = false;
             if (!_enabled || _worker is null) return;
             if (_syncRunning) return;
             _syncRunning = true;
+            _synchronizationTask = Task.Run(RunSynchronizationLoopAsync);
         }
-        _ = RunSynchronizationLoopAsync();
     }
 
     public async Task<IReadOnlyList<string>> RankNamesAsync(string query, IReadOnlyCollection<string> candidateNames, CancellationToken cancellationToken = default)
@@ -295,9 +308,11 @@ internal sealed class VectorSearchCoordinator : IAsyncDisposable
     private async Task RunSynchronizationLoopAsync()
     {
         var handledVersion = -1;
-        await _syncGate.WaitAsync(_lifetime.Token);
+        var entered = false;
         try
         {
+            await _syncGate.WaitAsync(_lifetime.Token).ConfigureAwait(false);
+            entered = true;
             while (!_lifetime.IsCancellationRequested)
             {
                 IReadOnlyList<string> names;
@@ -346,18 +361,16 @@ internal sealed class VectorSearchCoordinator : IAsyncDisposable
         }
         finally
         {
-            var restart = false;
             lock (_stateGate)
             {
                 _syncRunning = false;
                 if (!_lifetime.IsCancellationRequested && _enabled && _worker is not null && _requestedVersion != handledVersion)
                 {
                     _syncRunning = true;
-                    restart = true;
+                    _synchronizationTask = Task.Run(RunSynchronizationLoopAsync);
                 }
             }
-            _syncGate.Release();
-            if (restart) _ = RunSynchronizationLoopAsync();
+            if (entered) _syncGate.Release();
         }
     }
 
@@ -413,6 +426,13 @@ internal sealed class VectorSearchCoordinator : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         _lifetime.Cancel();
+        Task synchronization;
+        lock (_stateGate)
+        {
+            _enabled = false;
+            synchronization = _synchronizationTask;
+        }
+        await synchronization.ConfigureAwait(false);
         await _syncGate.WaitAsync().ConfigureAwait(false);
         _syncGate.Release();
         await StopWorkerAsync().ConfigureAwait(false);

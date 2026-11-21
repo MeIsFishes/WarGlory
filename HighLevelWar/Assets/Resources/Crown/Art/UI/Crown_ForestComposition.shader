@@ -5,10 +5,12 @@ Shader "Crown/ForestComposition"
         [PerRendererData] _MainTex ("Warmup carrier",2D)="white" {}
         _ForestTemplateTex ("Whole-cell forest atlas",2D)="black" {}
         _OutlinePixels ("Black silhouette outline (atlas pixels)",Float)=0
+        _SpriteUv ("Use sprite UV rectangle",Float)=0
+        _CrownUvRect ("Sprite UV rectangle",Vector)=(0,0,1,1)
     }
     SubShader
     {
-        Tags {"RenderType"="Transparent"}
+        Tags {"Queue"="Transparent" "RenderType"="Transparent"}
         Cull Off ZWrite Off ZTest Always
         Blend One OneMinusSrcAlpha
         Pass
@@ -22,9 +24,17 @@ Shader "Crown/ForestComposition"
             sampler2D _ForestTemplateTex;
             float4 _ForestTemplateTex_TexelSize;
             float _OutlinePixels;
+            float _SpriteUv;
+            float4 _CrownUvRect;
             struct appdata {float4 vertex:POSITION;float2 uv:TEXCOORD0;float4 bounds:TEXCOORD1;};
             struct v2f {float4 vertex:SV_POSITION;float2 uv:TEXCOORD0;float4 bounds:TEXCOORD1;};
-            v2f vert(appdata i){v2f o;o.vertex=UnityObjectToClipPos(i.vertex);o.uv=i.uv;o.bounds=i.bounds;return o;}
+            v2f vert(appdata i)
+            {
+                v2f o;o.vertex=UnityObjectToClipPos(i.vertex);
+                o.uv=_SpriteUv>0.5?_CrownUvRect.xy+i.uv*_CrownUvRect.zw:i.uv;
+                o.bounds=_SpriteUv>0.5?float4(_CrownUvRect.xy,_CrownUvRect.xy+_CrownUvRect.zw):i.bounds;
+                return o;
+            }
             float alphaAt(float2 uv,float4 bounds,float2 dx,float2 dy)
             {
                 if(any(uv<bounds.xy) || any(uv>bounds.zw))return 0;

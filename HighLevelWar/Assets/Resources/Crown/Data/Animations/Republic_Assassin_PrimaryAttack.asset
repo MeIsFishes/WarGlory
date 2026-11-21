@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Republic_Assassin_PrimaryAttack
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Republic_Assassin_PrimaryAttack
+  Script: "\u56DB\u4E2A\u5355\u5E27\u5019\u9009\u5747\u6234\u906E\u9762\u9762\u5177\u3001\u53CC\u5315\u9996\u53CD\u624B\u63E1\u6301\uFF1A\u6233\u523A\u5411\u53F3\u524D\u9001\u5200\uFF1B\u53CD\u8EAB\u523A\u8EAB\u4F53\u671D\u5DE6\u80CC\u5BF9\u53F3\u4FA7\u654C\u4EBA\uFF0C\u53CD\u63E1\u5411\u8EAB\u540E\u53F3\u4FA7\u523A\uFF1B\u624E\u523A\u4E3E\u81C2\u4EE5\u5200\u5C16\u5411\u4E0B\u624E\u5165\u53F3\u4FA7\u654C\u4EBA\uFF08\u6CBF\u7528DoubleStab\u7A33\u5B9A\u8D44\u6E90\u952E\uFF09\uFF1B\u80CC\u8EAB\u9AD8\u8E22\u5C06\u8EAB\u4F53\u8F6C\u79BB\u654C\u4EBA\uFF0C\u540E\u817F\u62AC\u81F3\u5934\u90E8\u9AD8\u5EA6\u5411\u53F3\u540E\u65B9\u8E22\u51FB\u3002\u96F6\u65F6\u523B\u547D\u4E2D\uFF0C\u6CBF\u5171\u7528Motion/Echo\u6F14\u51FA\u53CA\u8FD1\u6218\u58F0\u97F3\u7ED3\u675F\u56DE\u5F85\u673A\uFF0C\u59FF\u6001\u4E0D\u6539\u53D8\u6253\u51FB\u6B21\u6570\u3002
+    \u56DB\u59FF\u6001\u5747\u5E26\u6CBF\u5F53\u524D\u5200\u5C16/\u62AC\u817F\u8F68\u8FF9\u7684\u94F6\u84DD\u98CE\u75D5\uFF0C\u4E0D\u906E\u6321\u63E1\u70B9\uFF0C\u5200\u67C4\u5200\u5203\u4FDD\u6301\u76F4\u7EBF\u4E0E\u81EA\u7136\u624B\u8155\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_REP_ASN_Thrust
+      Offset: {x: 0, y: 0.016931092}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_REP_ASN_ReverseStab
+      Offset: {x: 0, y: 0.6405356}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_REP_ASN_DoubleStab
+      Offset: {x: 0, y: 1.7776967}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_REP_ASN_Kick
+      Offset: {x: 0, y: 1.1540922}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice;Audio.Volume,float,0.6
+      RandomStrings: []
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice;Audio.Volume,float,0.6
+      RandomStrings: []
+    - Frame: 2
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice;Audio.Volume,float,0.6
+      RandomStrings: []
+    - Frame: 3
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice;Audio.Volume,float,0.6
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Republic_Assassin_PrimaryAttack
+  VisualId: Republic_Assassin
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 76
+  EffectScaleWithModel: 1
+  GroundAnchor: {x: 0.5, y: 0.17}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

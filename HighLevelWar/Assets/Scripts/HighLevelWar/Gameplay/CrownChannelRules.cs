@@ -4,7 +4,7 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    public enum ECrownChannelKind { Construction, Prayer }
+    public enum ECrownChannelKind { Construction, Prayer, LifeDrain }
     [Serializable] public sealed class CrownChannelState
     {
         public ECrownChannelKind Kind;
@@ -12,6 +12,7 @@ namespace HighLevelWar
         public string AttackId;
         public string DefinitionId,SkillId;
         public int TargetUnitId,ReadyOwnTurn;
+        public int RemainingTicks,LastTickOwnTurn,BreakDistance;
         public CrownCell OriginCell;
         public CrownChannelState Copy()=>(CrownChannelState)MemberwiseClone();
     }
@@ -51,7 +52,7 @@ namespace HighLevelWar
             =>caster.Hp>0 && caster.Owner==channel.CasterOwner && caster.Cell.Equals(channel.OriginCell) &&
               target!=null && target.Hp>0 && CrownTeamRules.SameTeam(state,caster.Owner,target.Owner) &&
               CrownBoardRules.Distance(caster,caster.Cell,target)<=PrayerRange(caster,channel.AttackId);
-        private static void Capture(CrownBattleState state,CrownUnitState caster)
+        internal static void Capture(CrownBattleState state,CrownUnitState caster)
             =>CrownBattleLog.Add(state,new CrownBattleEvent{Kind="持续施法",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,
                 ChannelStateCaptured=true,ChannelAfter=caster.Channel?.Copy()});
         public static void CompletePrayers(CrownBattleState state)
@@ -121,6 +122,11 @@ namespace HighLevelWar
             caster.Channel=null;
             CrownBattleLog.Add(state,new CrownBattleEvent{Kind="持续施法",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,
                 ChannelStateCaptured=true});
+            if(channel.Kind==ECrownChannelKind.LifeDrain)
+            {
+                CrownLifeDrainRules.End(state,caster,channel);
+                return;
+            }
             if(channel.Kind==ECrownChannelKind.Prayer)
             {
                 if(caster.Hp>0)
@@ -152,6 +158,11 @@ namespace HighLevelWar
                     var channel=unit.Channel;
                     if(channel==null)continue;
                     var tower=state.Units.Find(u=>u.Id==channel.TargetUnitId);
+                    if(channel.Kind==ECrownChannelKind.LifeDrain)
+                    {
+                        if(!CrownLifeDrainRules.Valid(state,unit,channel,tower))Cancel(state,unit,"interrupted");
+                        continue;
+                    }
                     if(channel.Kind==ECrownChannelKind.Prayer)
                     {
                         if(!PrayerValid(state,unit,channel,tower))Cancel(state,unit,"interrupted");
@@ -164,7 +175,7 @@ namespace HighLevelWar
             finally{casters.Clear();casters.CollectToPool();}
         }
         public static void Copy(CrownUnitState source,CrownUnitState target)
-        {target.Channel=source.Channel?.Copy();target.Summon=source.Summon?.Copy();target.SpRecoveryBlockedOwnTurn=source.SpRecoveryBlockedOwnTurn;}
+        {target.Channel=source.Channel?.Copy();target.Summon=source.Summon?.Copy();target.SpRecoveryBlockedOwnTurn=source.SpRecoveryBlockedOwnTurn;target.UsedFirstAttackModes=source.UsedFirstAttackModes;}
     }
 
     [TaskComment("同步登记单体祷告；跨回合治疗和退款由单位Channel维护，不在Task等待或重复扣费")]

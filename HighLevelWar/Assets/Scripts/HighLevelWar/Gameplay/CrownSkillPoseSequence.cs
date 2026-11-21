@@ -74,13 +74,24 @@ namespace HighLevelWar
                 return new CrownActionPoseSample{Event=entry,Clip=clip,Frame=entry.Pose.Frame,Seconds=seconds-entry.FixedImpactTime,
                     Style=Style(battle,clip,entry,actor,other)};
             }
+            if(IsMultiStrike(entry))
+            {
+                foreach(int index in battle.ScatterEventIndices)
+                {
+                    var candidate=battle.PresentationEvents[index];
+                    if(candidate.Actor==actor.Id && candidate.AttackId==entry.AttackId && candidate.Kind==entry.Kind && seconds>=StrikeDelay(candidate))entry=candidate;
+                }
+                seconds-=StrikeDelay(entry);
+            }
             var action=CrownAnimationRules.Action(battle,entry,actor);
             var target=battle.VisualUnits.Find(u=>u.Id==entry.Target);
             var style=Style(battle,action,entry,actor,target);
-            float hold=Math.Max(action.PoseSeconds(),style.Duration);
-            if(action.ActionSettings.ReturnProjectile)hold=Math.Max(hold,2*battle.Projectile.FlightSeconds);
+            int frame=style.HasFrame?style.Frame:0;
+            float hold=style.HoldSeconds>0?style.HoldSeconds:Math.Max(action.PoseSeconds(frame),style.Duration);
+            var flight=FlightForStrike(battle,entry);
+            if(flight.ReturnsToCaster)hold=Math.Max(hold,2*flight.FlightSeconds);
             var selected=seconds>=hold?battle.Animations.Event(battle,"Idle",CrownBoardRules.UnitData(actor).VisualId,entry):action;
-            return new CrownActionPoseSample{Event=entry,Clip=selected,Frame=0,Seconds=seconds,Style=style};
+            return new CrownActionPoseSample{Event=entry,Clip=selected,Frame=ReferenceEquals(selected,action)?frame:0,Seconds=seconds,Style=style};
         }
     }
 }

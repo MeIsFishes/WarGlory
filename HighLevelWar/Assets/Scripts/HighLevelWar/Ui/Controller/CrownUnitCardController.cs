@@ -38,7 +38,9 @@ namespace HighLevelWar
             id=data.Id;Tier=data.Tier;select=clicked;hover=hovering;recruit=doubleClicked;((RectTransform)m_View.transform).anchoredPosition=new Vector2(0,-44-index*92);
             m_View.transform.localScale=Vector3.one;
             SetSelected(null);
-            m_View.Portrait.sprite=ResourceApi.LoadSprite(CrownUnitPortrait.HeadKey(data));CrownPlayerColors.Apply(m_View.Portrait,playerColor);
+            var hero=CrownHeroRules.Definition(data.Id);
+            m_View.Portrait.sprite=ResourceApi.LoadSprite(hero?.PortraitKey??CrownUnitPortrait.AvatarKey(data.Id));
+            m_View.Portrait.material=null;
             m_View.Name.text=data.DisplayName;
             SetLocked(locked);
             m_View.Cost.gameObject.SetActive(false);m_View.ResourceRow.SetActive(true);
@@ -81,6 +83,7 @@ namespace HighLevelWar
         public void SetLocked(bool locked)
         {
             m_View.Portrait.color=locked?new Color(.5f,.5f,.5f):Color.white;
+            m_View.PortraitBackdrop.color=locked?new Color(.05f,.075f,.135f):new Color(.10f,.15f,.27f);
             m_View.Name.color=locked?new Color(.65f,.68f,.69f):new Color(.91f,.86f,.71f);
             m_View.LockIcon.gameObject.SetActive(locked);
         }

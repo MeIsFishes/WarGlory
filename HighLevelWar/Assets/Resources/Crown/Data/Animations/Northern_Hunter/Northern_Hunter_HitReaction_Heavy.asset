@@ -15,13 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_Hunter_HitReaction_Heavy
-  Script: "\u540E\u4EF0\u6216\u5C48\u819D\u7684\u91CD\u53D7\u51FB\u5B8C\u6574\u59FF\u6001\uFF1B\u6B7B\u4EA1\u590D\u7528\u6B64\u5E27\u3001\u58F0\u6548\u4E0E\u65F6\u957F\u5E76\u6E10\u9690\uFF0C\u65E0\u989D\u5916\u5012\u5730\u5E27\u3002"
+  Script: "\u5B8C\u6574\u91CD\u7ED8\u53D7\u51FB\u59FF\u6001\uFF0C\u4FDD\u6301\u540C\u4E00\u4EBA\u7269\u53CA\u5B8C\u6574\u957F\u80CC\u5F13\u3001\u7BAD\u888B\u4E0E\u77ED\u65A7\uFF0C\u8F7B\u91CD\u53D7\u529B\u53EF\u8FA8\uFF1B\u81F4\u6B7B\u590D\u7528\u91CD\u53D7\u51FB\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_HUN_Hit_Heavy
-      Offset: {x: 1.3657957, y: -0.92931926}
+      Offset: {x: 0.2855722, y: 2.1739066}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.89938736
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -40,21 +40,16 @@ MonoBehaviour:
   VisualId: Northern_Hunter
   ConditionTask: CrownAnimationHeavyHit
   Kind: 1
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
   PresentationTaskKey: CrownAnimationHitPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1.2;Echo.ToScale,float,1;Echo.FromAlpha,float,0;Echo.ToAlpha,float,1;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76

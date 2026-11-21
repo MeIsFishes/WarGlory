@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_VKA_Movement_A
-      Offset: {x: 0.4401914, y: -1.3930355}
+      Offset: {x: -0.58395725, y: -2.5072224}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 0.99128747
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_NOR_VKA_Movement_B
-      Offset: {x: 0.39914474, y: -0.14534779}
+      Offset: {x: -4.8447347, y: -0.4923854}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.974
+      Scale: 0.96536654
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -59,16 +59,7 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 

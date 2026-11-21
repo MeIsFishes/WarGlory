@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Northern_FrostDragon_IceWind
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Northern_FrostDragon_IceWind
+  Script: "\u56FA\u5B9A\u9F99\u53E3\u55B7\u51FA\u7684\u5341\u4E8C\u5E27\u51B0\u98CE\uFF0C\u524D\u6CBF\u9010\u5E27\u5411\u76EE\u6807\u533A\u57DF\u63A8\u8FDB\u5E76\u5C55\u5F00\uFF0C\u672B\u5E27\u72EC\u7ACB\u6E10\u9690\uFF1B\u55B7\u53E3\u4EE5GroundAnchor\u53CAFrame.Offset\u914D\u51C6\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_NOR_IceWind_01
+      Offset: {x: -0.022009501, y: -0.0953739}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.15
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_IceWind_02
+      Offset: {x: -0.5722487, y: 0.31180224}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.15
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_IceWind_03
+      Offset: {x: -0.75566185, y: 0.1760761}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.15
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_IceWind_04
+      Offset: {x: -0.7923444, y: 0.011004337}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.15
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_IceWind_05
+      Offset: {x: 0.051355727, y: 0.062360898}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.15
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_IceWind_06
+      Offset: {x: -0.022009501, y: 0.78867626}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.15
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_IceWind_07
+      Offset: {x: -0.16873996, y: 0.8437002}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.15
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_IceWind_08
+      Offset: {x: -0.6822966, y: 0.04768695}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.15
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_IceWind_09
+      Offset: {x: -1.0124401, y: 0.106380485}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.15
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_IceWind_10
+      Offset: {x: -0.35215303, y: 0.14673047}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.02
+      Seconds: 0.15
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_IceWind_11
+      Offset: {x: 0.12472096, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1
+      Seconds: 0.15
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_NOR_IceWind_12
+      Offset: {x: 0.051355727, y: 0.029345645}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.25
+      Seconds: 0.15
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.15
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Sfx_IceWind;Audio.Volume,float,0.8
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Northern_FrostDragon_IceWind
+  VisualId: '*'
+  ConditionTask: CrownAnimationAlways
+  Kind: 5
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 96
+  EffectScaleWithModel: 0
+  GroundAnchor: {x: 0.1, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

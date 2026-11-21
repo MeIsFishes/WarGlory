@@ -9,14 +9,23 @@ description: 创建或编辑英雄身份、等级外形、升级项、技能关�
 
 | 配置 | 职责 |
 | --- | --- |
-| `Assets/Resources/Crown/Data/CrownHeroCsvData.csv` | 独立身份：Id、UnitId、Faction、NameKey、TitleKey、DescriptionKey、PortraitKey、UpgradeIds |
+| `Assets/Resources/Crown/Data/CrownHeroCsvData.csv` | 独立身份：Id、UnitId、Faction、NameKey、TitleKey、DescriptionKey、UpgradeIds、PortraitKey；PortraitKey是招募身份头像 |
 | [单位配置](../edit-unit/implementation.md) | 实际单位、基础属性/攻击、Hero标签、初始SkillIds和SP |
 | [升级项](upgrades.md) | 独立升级CSV、选项归属/顺序、前置/互斥、点数及Task |
 | [技能配置](../edit-unit-ability/tasks-and-csv.md) | 独立技能CSV，天生能力与升级解锁分开 |
 | [等级外形](appearances.md) | 各级不同外形及模型选择，不在身份表虚构外形数组 |
-| `Assets/Resources/Crown/Data/CrownHeroProgression.asset` | 共享等级、经验、升级点和成长 |
+| `Assets/Resources/Crown/Data/CrownHeroProgression.asset` | 共享等级、经验与升级点；属性成长由天生被动技能及其等级变化Task提供 |
 
-Id与UnitId不同，例如ELLIOTT关联REP-ELLIOTT；同一单位不可登记多个身份，须有Hero标签且支持英雄阵营。UpgradeIds分号分隔、不重复；招募约束以ValidateCatalog为准。身份胸像与等级模型预览分开维护。
+Id与UnitId不同，例如ELLIOTT关联Republic_Elliott；同一单位不可登记多个身份，须有Hero标签且支持英雄阵营。UpgradeIds分号分隔、不重复；招募约束以ValidateCatalog为准。身份胸像与等级模型预览分开维护。
+
+## 英雄头像
+
+- 每个英雄维护两套头像：关联单位行的 `CrownUnitCsvData.AvatarKey` 是透明背景简版全身像，固定底色由使用界面单独提供；英雄行的 `CrownHeroCsvData.PortraitKey` 是独立招募身份头像。两者不可互相覆盖或回退混用，两表通过UnitId关联，不更改身份、成长与升级ID。
+- 简版头像统一以当前5级正常待机首帧为身份参考，排除瞄准、大篷车等条件模型，按[单位头像](../edit-unit/avatars.md)制作三头身、无五官、装备符号化像素全身像；种族肤色、装备与5级待机保持一致。
+- 招募身份头像保留原有手绘胸像、五官和材质画风，不套用简版风格；艾略特、威尔、卡尔、罗宾汉、格里兹克的原图与原资源键保持不变。征募左列表、英雄名册和悬浮预览直接读英雄PortraitKey，不再读取单位简版AvatarKey。
+- 新制或明确要求重绘英雄招募身份头像时，以当前对应等级普通待机帧核对服装、肤色和装备，参考现有英雄独立头肩胸像的原风格；五官、材质与人物身份细节沿英雄画风保留。不得使用旧单位图标代替当前模型参照。
+- 征募列表可以用圆框裁剪原头像，保持原色与比例；右侧和左下详情继续用当前等级模型的正常待机预览加所属军队阵营背景，不显示身份胸像，也不随头像配置改变地图模型。
+- 资源归档与简版导入规则见[单位头像](../edit-unit/avatars.md#配置和资源)；既有英雄招募头像按全部使用位置的最大实际需求保留精度，不用简版导入覆盖。验收两表资源分别可加载、招募仍显示原图、简版能按UnitId取得。
 
 链路：英雄身份关联单位，生成时初始化成长、初始升级和技能并选择模型。
 

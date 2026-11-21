@@ -25,7 +25,7 @@ namespace HighLevelWar.Editor
             foreach(var template in catalog.BuildingTemplates)
             {
                 if(!seen.Add(template.SpriteKey))continue;
-                var importer=(TextureImporter)AssetImporter.GetAtPath("Assets/Resources/Crown/Art/Buildings/"+template.SpriteKey+".png");
+                var importer=(TextureImporter)AssetImporter.GetAtPath(CrownAnimationResolutionAssets.RuntimePath(template.SpriteKey));
                 ConfigureVillageSampling(importer);importer.SaveAndReimport();if(importer.mipmapEnabled)count++;
             }
             return "Village sources="+seen.Count+"; native-alpha mipmaps="+count;
@@ -59,9 +59,7 @@ namespace HighLevelWar.Editor
                     template.RoadGroundRegions=new List<Rect>{
                     new Rect(.29f,.355f,.21f,.038f),new Rect(.57f,.16f,.055f,.14f),
                     new Rect(.69f,.085f,.13f,.06f)};break;
-                case "Crown_Village_Square2":
-                    template.RoadGroundRegions=new List<Rect>{
-                    new Rect(.405f,.05f,.20f,.315f),new Rect(.345f,.235f,.30f,.13f)};break;
+
                 case "Crown_Village_CrossMarket5":
                     template.RoadGroundRegions=new List<Rect>{
                     new Rect(.46f,.035f,.085f,.26f),new Rect(.475f,.445f,.05f,.145f),
@@ -72,7 +70,6 @@ namespace HighLevelWar.Editor
                 case "Crown_Village_L3":
                 case "Crown_Village_Cross5":
                 case "Crown_Village_Rectangle6":
-                case "Crown_Village_FarmSquare2":
                     template.RoadGroundRegions=new List<Rect>();break;
             }
         }
@@ -88,7 +85,7 @@ namespace HighLevelWar.Editor
                     var farm=JsonUtility.FromJson<CrownBuildingTemplate>(JsonUtility.ToJson(draft.Template("village-cross-5")));
                     farm.Id="village-cross-farm-5";farm.SpriteKey="Crown_Village_CrossFarm5";draft.BuildingTemplates.Add(farm);
                 }
-                foreach(var variant in new[]{new[]{"village-cross-market-5","village-cross-5","Crown_Village_CrossMarket5"},new[]{"village-square-farm-2","village-square-2","Crown_Village_FarmSquare2"}})
+                foreach(var variant in new[]{new[]{"village-cross-market-5","village-cross-5","Crown_Village_CrossMarket5"}})
                     if(draft.Template(variant[0])==null)
                     {
                         var model=JsonUtility.FromJson<CrownBuildingTemplate>(JsonUtility.ToJson(draft.Template(variant[1])));
@@ -98,9 +95,6 @@ namespace HighLevelWar.Editor
                 {
                     switch(template.SpriteKey)
                     {
-                        case "Crown_Village_Square2":
-                            template.UseMapGround=true;template.UseChromaMatte=false;
-                            SetNativeArtwork(template,"钟楼庭院 · 2×2",580,new Vector2(337,337),new Rect(.10f,.385f,.79f,.48f),new Rect(.735f,.68f,.135f,.31f),new Rect(.165f,.215f,.16f,.16f));break;
                         case "Crown_Village_CornerNW":
                             template.UseMapGround=true;
                             template.UseChromaMatte=false;
@@ -108,7 +102,7 @@ namespace HighLevelWar.Editor
                         case "Crown_Village_CornerSE":
                             template.UseMapGround=true;
                             template.UseChromaMatte=false;
-                            SetNativeArtwork(template,"谷仓农庄 · 东南",535,new Vector2(852.5f,992.5f),new Rect(.51f,.46f,.49f,.49f),new Rect(.04f,.15f,.46f,.38f),new Rect(.84f,.23f,.14f,.16f));
+                            SetNativeArtwork(template,"仓房农庄 · 东南",535,new Vector2(852.5f,992.5f),new Rect(.51f,.46f,.49f,.49f),new Rect(.04f,.15f,.46f,.38f),new Rect(.84f,.23f,.14f,.16f));
                             template.OwnershipTintRegions=new List<Rect>{new(.52f,.59f,.48f,.35f),new(.51f,.51f,.19f,.20f),new(.04f,.22f,.47f,.28f),new(.84f,.30f,.14f,.11f)};break;
                         case "Crown_Village_CornerNE":
                             template.UseMapGround=true;
@@ -139,11 +133,6 @@ namespace HighLevelWar.Editor
                             template.UseMapGround=true;
                             template.UseChromaMatte=false;
                             SetNativeArtwork(template,"商贸集市 · 十字",380,new Vector2(627,684),new Rect(.355f,.59f,.30f,.39f),new Rect(.06f,.365f,.25f,.305f),new Rect(.67f,.365f,.30f,.31f),new Rect(.345f,.365f,.31f,.18f));break;
-                        case "Crown_Village_FarmSquare2":
-                            template.UseMapGround=true;template.UseChromaMatte=true;
-                            // Portrait source: 512 pixels per square cell, front fence at y=1320.
-                            // Calibrate both axes uniformly; the courtyard carries the extra depth.
-                            SetNativeArtwork(template,"谷仓菜园 · 2×2",512,new Vector2(256,552),new Rect(.05f,.52f,.535f,.43f),new Rect(.585f,.49f,.38f,.385f),new Rect(.11f,.34f,.215f,.17f));break;
                         default:throw new InvalidOperationException("村庄尚未配齐新版素材: "+template.Id);
                     }
                     ConfigureOwnershipTint(template);
@@ -228,7 +217,6 @@ namespace HighLevelWar.Editor
             {
                 // Main roof and belfry share the upper region; the well keeps its own
                 // narrow region so courtyard timber does not become team-colored.
-                case "Crown_Village_Square2": template.OwnershipTintRegions=new List<Rect>{new Rect(.15f,.59f,.72f,.41f),new Rect(.18f,.46f,.28f,.15f),new Rect(.09f,.51f,.15f,.12f),new Rect(.74f,.55f,.14f,.20f)}; break;
                 case "Crown_Village_L3": template.OwnershipTintRegions=new List<Rect>{new Rect(.045f,.651f,.405f,.178f),new Rect(.025f,.318f,.46f,.19f),new Rect(.535f,.352f,.39f,.15f)}; break;
                 case "Crown_Village_Cross5": template.OwnershipTintRegions=new List<Rect>{
                     new Rect(.28f,.68f,.50f,.25f),new Rect(.43f,.52f,.15f,.065f),
@@ -237,7 +225,6 @@ namespace HighLevelWar.Editor
                 case "Crown_Village_CrossFarm5": template.OwnershipTintRegions=new List<Rect>{new Rect(.085f,.435f,.315f,.21f)}; break;
                 case "Crown_Village_Rectangle6": template.OwnershipTintRegions=new List<Rect>{new Rect(.475f,.505f,.455f,.38f),new Rect(.06f,.545f,.39f,.26f),new Rect(.07f,.275f,.285f,.19f),new Rect(.64f,.40f,.115f,.085f)}; break;
                 case "Crown_Village_CrossMarket5": template.OwnershipTintRegions=new List<Rect>{new Rect(.37f,.832f,.238f,.14f)}; break;
-                case "Crown_Village_FarmSquare2": template.OwnershipTintRegions=new List<Rect>{new Rect(.065f,.665f,.52f,.29f),new Rect(.05f,.57f,.125f,.14f),new Rect(.582f,.658f,.38f,.175f),new Rect(.74f,.57f,.085f,.04f)}; break;
             }
         }
         private static void Set(CrownBuildingTemplate template,string name,Vector2 size,Vector2 offset,params Rect[] occluders)
@@ -248,7 +235,7 @@ namespace HighLevelWar.Editor
         {
             if(template==null || !float.IsFinite(pixelsPerCell) || pixelsPerCell<=0 || !float.IsFinite(anchor.x) || !float.IsFinite(anchor.y))
                 throw new ArgumentException("村庄原生像素标定无效");
-            string path="Assets/Resources/Crown/Art/Buildings/"+template.SpriteKey+".png";
+            string path=CrownAnimationResolutionAssets.RuntimePath(template.SpriteKey);
             var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);
             if(sprite==null)throw new InvalidOperationException("缺少村庄Sprite: "+path);
             var importer=AssetImporter.GetAtPath(path) as TextureImporter;
@@ -343,7 +330,7 @@ namespace HighLevelWar.Editor
         }
         private static void ImportVillage(string key)
         {
-            string path="Assets/Resources/Crown/Art/Buildings/"+key+".png";
+            string path=CrownAnimationResolutionAssets.RuntimePath(key);
             AssetDatabase.ImportAsset(path);
             var importer=AssetImporter.GetAtPath(path) as TextureImporter;
             if(importer==null)throw new InvalidOperationException("缺少完整村庄模型: "+path);
@@ -360,12 +347,11 @@ namespace HighLevelWar.Editor
             if(EditorApplication.isPlaying)throw new InvalidOperationException("请在Edit Mode安装村庄模板");
             var catalog=AssetDatabase.LoadAssetAtPath<CrownMapCatalogData>("Assets/Resources/Crown/Data/CrownMapCatalogData.asset");
             var templates=new[]{
-                new CrownBuildingTemplate{Id="village-square-2",Name="方形村庄 · 2×2",SpriteKey="Crown_Village_Square2",Footprint=new List<CrownCell>{new(0,0),new(1,0),new(0,1),new(1,1)}},
                 new CrownBuildingTemplate{Id="village-l-3",Name="L形村庄 · 3格",SpriteKey="Crown_Village_L3",Footprint=new List<CrownCell>{new(0,0),new(0,1),new(1,1)}}};
             foreach(var template in templates)
             {
                 template.Validate();
-                string path="Assets/Resources/Crown/Art/Buildings/"+template.SpriteKey+".png";
+                string path=CrownAnimationResolutionAssets.RuntimePath(template.SpriteKey);
                 var importer=AssetImporter.GetAtPath(path) as TextureImporter;
                 if(importer==null)throw new InvalidOperationException("缺少村庄模型: "+path);
                 importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;

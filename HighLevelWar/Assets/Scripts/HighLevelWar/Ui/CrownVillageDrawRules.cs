@@ -19,8 +19,8 @@ namespace HighLevelWar
         {
             var front=village.Anchor;
             foreach(var cell in village.Members)
-                // Map Y increases downward: only units entirely above this row go behind the village.
-                if(cell.Y<front.Y || cell.Y==front.Y && cell.X>front.X)front=cell;
+                // Match the lower-left footprint anchor used by units.
+                if(cell.Y>front.Y || cell.Y==front.Y && cell.X<front.X)front=cell;
             return front;
         }
 

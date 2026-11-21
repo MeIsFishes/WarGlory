@@ -361,7 +361,7 @@ namespace HighLevelWar.Editor
                     Check(CrownActionRules.Execute(s,action)==null && home.Order==CrownOrderKind.Upgrade,id+" submits through real upgrade rule");
                     Check(!plan.HasGoal && plan.ReserveFood==0 && plan.ReserveGold==0,id+" paid upgrade releases reserve");
                     battle.AnnouncedTurnPlayer=s.CurrentPlayer;battle.AnnouncedOwnTurn=army.Info.OwnTurn;
-                    if(s.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,1,true);
+                    if(s.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
                     CrownEconomyRules.BeginTurn(s);
                     army.Economy.Food=army.Economy.Gold=0;CrownResourceRules.Changed(s);
                     CrownAiPlanner.Next(s);
@@ -537,7 +537,7 @@ namespace HighLevelWar.Editor
             void Settle(CrownBattleComponent battle,CrownAction action)
             {
                 string error=CrownActionRules.Execute(battle.State,action);Check(error==null,"ordinary action accepted: "+action.Kind);
-                if(battle.State.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,1,true);
+                if(battle.State.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
             }
             long UnpaidPopulation(CrownBattleState s)
             {
@@ -757,7 +757,7 @@ namespace HighLevelWar.Editor
                 Check(state.Armies[0].Ai.Squads.Count>0 && state.Armies[0].Ai.Squads.All(q=>q.FormationSlots.Count==1 && !q.FormationSlots[0].Optional),
                     "committed neutral squads contain exactly one confirmed slot");
                 Check(CrownActionRules.Execute(state,action)==null,"solo recruitment is accepted by ordinary action rules");
-                if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,1,true);
+                if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
                 var filledIds=state.Armies[0].Ai.Squads.Where(q=>q.FormationSlots.All(slot=>slot.MemberId>0)).Select(q=>q.MobilizationId).ToArray();
                 Check(filledIds.Length>0,"solo recruitment fills its original formation");
                 CrownAiPlanner.Next(state);
@@ -809,7 +809,7 @@ namespace HighLevelWar.Editor
                         (state.FrontTopology.MarchSearchCount-before)+","+(state.FrontTopology.MarchBuildCount-builds)+","+
                         state.Armies[player].Ai.AiPlan.Trace.Count(r=>r.Stage=="operation-template" && r.Revision==revision));
                     string error=CrownActionRules.Execute(state,action);if(error!=null)throw new InvalidOperationException(error);
-                    if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,1,true);
+                    if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
                 }
                 string result="decisions="+calls+" totalMs="+total.ToString("F3")+" coldFirstMs="+first.ToString("F3")+
                     " warmRemainderMs="+(total-first).ToString("F3")+" maxMs="+maximum.ToString("F3")+" marchSearches="+searches;
