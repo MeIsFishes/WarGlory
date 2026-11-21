@@ -1,0 +1,9 @@
+{
+  "pose": "Attack_02",
+  "prompt": "Use case: precise-object-edit. Image1 is the target complete Burst Samurai DOWNWARD SLASH. Keep the entire goblin, skin/armor colors, body scale and pose, both exact hands/wrists, straight hilt/guard/long curved blade, ONE dark root tube and TWO iron bands unchanged. Image2 is ONLY reference for clean white wind contour and transparent margin, not a command to remove the tube.\nFix ONLY the unwanted white spatter/noisy fragments surrounding the broad white crescent in image1: remove ALL disconnected white particles, rough white opaque fuzz, bottom flecks and the large white blotches touching the TOP canvas border. Keep ONE smooth broad neutral WHITE/light-gray continuous descending crescent, as clean as image2, from the existing upper taper down to CURRENT LOWER RIGHT sword tip. Keep its existing proper high-to-low direction, width and lower-right endpoint. Crescent's upper taper starts inside original margin, never touches top border. Restore genuine alpha transparency everywhere around that single smooth crescent, with at least the existing image2 clear top/right/bottom margins. No cyan/blue, glow haze, extra arc or floor shadow. Preserve the original 1493x1054 full canvas and all unit/weapon positions; do not crop, zoom, shrink, move or redraw the goblin. ONE complete pose, not a sheet.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-burst-samurai-20261112/iterations/Attack_02-edge-spatter-rejected.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-burst-samurai-20261112/reference/Crown_GOB_GrizzikFusion_Samurai_Attack_02.png"
+  ],
+  "transparent_background": true
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-12",
+  "tool": "built-in image_gen",
+  "attempts": 2,
+  "outputs": 2,
+  "adopted": 2,
+  "historical": 0,
+  "requests": [
+    {
+      "request": "request-attack01.json",
+      "cache": "exec-96061deb-3d05-456a-9b74-18fee132bbaa.png",
+      "archive": "current/Crown_GOB_GrizzikFusion_Samurai_Attack_01.png",
+      "sourceSize": "1608x978",
+      "sha256": "ce7360d0fb2627578cec8c385cf89cb699b614e22b42839b45abc353dc7c0b4a",
+      "bytes": 863454,
+      "status": "adopted upward neutral broad white ribbon"
+    },
+    {
+      "request": "request-attack02.json",
+      "cache": "exec-0fd38047-850b-4946-9241-76748e812b61.png",
+      "archive": "current/Crown_GOB_GrizzikFusion_Samurai_Attack_02.png",
+      "sourceSize": "1493x1054",
+      "sha256": "6ec3eb7661c279e48342632ee59eca75aa49b7a1c5f0b40539ebc7b87446a2a4",
+      "bytes": 1017382,
+      "status": "adopted downward neutral broad white ribbon"
+    }
+  ],
+  "inputArchive": "reference contains all 10 complete originals before this edit; first input of each request is the corresponding original, second input is Northern_VikingWarrior/Primary/Crown_NOR_VKW_PrimaryAttack_02.png as ribbon-style reference only",
+  "note": "All calls terminal. Full independent pose per call; no code painting/extraction/recoloring. Authored dimensions, pose parameters and layout are unchanged. Existing rejected OgreSwordsman/FireLancer/Spearman requests were not retried. FrameBakeSources is provenance only."
+}

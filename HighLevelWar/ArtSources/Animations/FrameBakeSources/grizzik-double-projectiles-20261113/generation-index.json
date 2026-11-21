@@ -1,0 +1,51 @@
+{
+  "tool": "builtin image_gen only",
+  "count": 2,
+  "generated": 2,
+  "adopted": 2,
+  "apiFallbackUsed": false,
+  "canonicalPixels": "exact builtin PNG bytes; no cropping/resizing/repainting",
+  "promptFiles": [
+    "explosive-arrow-prompt.json",
+    "ogre-arrow-prompt.json"
+  ],
+  "outputs": [
+    {
+      "key": "Crown_GOB_GrizzikFusion_ExplosiveArcher_Arrow",
+      "candidate": "ArtSources/Animations/FrameBakeSources/grizzik-double-projectiles-20261113/explosive-arrow-candidate-01.png",
+      "width": 2172,
+      "height": 724,
+      "pixelFormat": "Format32bppArgb",
+      "alpha64Bounds": [
+        80,
+        206,
+        2092,
+        466
+      ],
+      "edgeAlpha64Pixels": 0,
+      "sha256": "AC92411BAD6DF4CB4674DD83C05860B7C3CA35515C67A6DB73F0D06BD9EE9B4C",
+      "review": "complete original and light-background native crop inspected; one straight coaxial shaft; no detached mechanical joint; fuse sparks intentionally detached",
+      "source": "ArtSources/General/Originals/Crown/Art/Projectiles/Crown_GOB_GrizzikFusion_ExplosiveArcher_Arrow.png",
+      "runtime": "Assets/Resources/Crown/Art/Projectiles/Crown_GOB_GrizzikFusion_ExplosiveArcher_Arrow.png"
+    },
+    {
+      "key": "Crown_GOB_GrizzikFusion_OgreArcher_Arrow",
+      "candidate": "ArtSources/Animations/FrameBakeSources/grizzik-double-projectiles-20261113/ogre-arrow-candidate-01.png",
+      "width": 2172,
+      "height": 724,
+      "pixelFormat": "Format32bppArgb",
+      "alpha64Bounds": [
+        67,
+        270,
+        2127,
+        479
+      ],
+      "edgeAlpha64Pixels": 0,
+      "sha256": "01301F88C82B7D54737DFFCD621048DB9620E813545A4F0A100E86BFA6F8C45B",
+      "review": "complete original and light-background native crop inspected; one straight thick coaxial shaft; short steel socket, broad point and feather roots remain attached; no powder or sparks",
+      "source": "ArtSources/General/Originals/Crown/Art/Projectiles/Crown_GOB_GrizzikFusion_OgreArcher_Arrow.png",
+      "runtime": "Assets/Resources/Crown/Art/Projectiles/Crown_GOB_GrizzikFusion_OgreArcher_Arrow.png"
+    }
+  ],
+  "runtimeUse": "unbound art preparation; no gameplay projectile row or animation binding"
+}

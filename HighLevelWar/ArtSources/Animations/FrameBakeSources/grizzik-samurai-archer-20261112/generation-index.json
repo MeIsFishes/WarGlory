@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-12",
+  "tool": "image_gen.imagegen",
+  "formalImport": false,
+  "allCallsSingleCompletePose": true,
+  "entries": [
+    {
+      "sequence": 1,
+      "request": "idle-a-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-346ebea0-51da-4be9-95ba-4c583c32144b.png",
+      "workspace": "iterations/Idle_A_initial.png",
+      "status": "superseded"
+    },
+    {
+      "sequence": 2,
+      "request": "idle-a-correction-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-fca77592-1f3b-4268-822c-198c4d304988.png",
+      "workspace": "iterations/Idle_A_four_waist_plates.png",
+      "status": "rejected-four-plates"
+    },
+    {
+      "sequence": 3,
+      "request": "idle-a-three-plates-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-eeac7451-e767-43df-8971-607dc7f43a28.png",
+      "workspace": "iterations/superseded-bow-in-hand/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_A.png",
+      "status": "superseded"
+    },
+    {
+      "sequence": 4,
+      "request": "idle-b-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-1d930c75-bf86-4fea-bdf8-292916c83851.png",
+      "workspace": "iterations/superseded-bow-in-hand/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_B.png",
+      "status": "superseded"
+    },
+    {
+      "sequence": 5,
+      "request": "fatigue-a-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-74b9130f-68cc-474b-9c65-f91a5f6b6bb2.png",
+      "workspace": "iterations/superseded-bow-in-hand/Crown_GOB_GrizzikFusion_SamuraiArcher_Fatigue_A.png",
+      "status": "superseded"
+    },
+    {
+      "sequence": 6,
+      "request": "fatigue-b-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-ddeaa154-0fd1-4cc2-b314-0cc0652c5dd9.png",
+      "workspace": "iterations/superseded-bow-in-hand/Crown_GOB_GrizzikFusion_SamuraiArcher_Fatigue_B.png",
+      "status": "superseded"
+    },
+    {
+      "sequence": 7,
+      "request": "move-a-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-34e17dbc-f27d-4c0a-9c86-7261c6b9e54c.png",
+      "workspace": "iterations/superseded-bow-in-hand/Crown_GOB_GrizzikFusion_SamuraiArcher_Move_A.png",
+      "status": "superseded-in-flight"
+    },
+    {
+      "sequence": 8,
+      "request": "held-nodachi-idle-a-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-2f863d23-44ba-456b-b401-d1db522757cd.png",
+      "workspace": "iterations/superseded-vertical-back-bow/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_A.png",
+      "status": "superseded"
+    },
+    {
+      "sequence": 9,
+      "request": "held-nodachi-idle-b-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-2f3be228-f347-4bc5-a329-5b94f365594e.png",
+      "workspace": "iterations/superseded-vertical-back-bow/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_B.png",
+      "status": "superseded"
+    },
+    {
+      "sequence": 10,
+      "request": "held-nodachi-fatigue-a-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-3b9adaba-1cf7-48c2-b55c-32ffc1dbfca9.png",
+      "workspace": "iterations/superseded-vertical-back-bow/Crown_GOB_GrizzikFusion_SamuraiArcher_Fatigue_A.png",
+      "status": "superseded"
+    },
+    {
+      "sequence": 11,
+      "request": "held-nodachi-fatigue-b-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-2f6ac53e-2b22-423f-8659-0bf856080e6c.png",
+      "workspace": "iterations/superseded-vertical-back-bow/Crown_GOB_GrizzikFusion_SamuraiArcher_Fatigue_B.png",
+      "status": "superseded-in-flight"
+    },
+    {
+      "sequence": 12,
+      "request": "diagonal-sword-bow-idle-a-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-01116d20-c1b4-4817-8017-8db7c447f8ed.png",
+      "workspace": "current/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_A.png",
+      "status": "current-candidate-only"
+    }
+  ]
+}

@@ -1,0 +1,422 @@
+﻿{
+    "units":  [
+                  {
+                      "UnitId":  "Goblin_Bat",
+                      "ModelId":  "Goblin_Bat",
+                      "VisualId":  "Goblin_Bat",
+                      "IdleGroup":  "Goblin_Bat_Idle",
+                      "MoveVisualId":  "",
+                      "BaselineIdleAsset":  "Assets/Resources/Crown/Data/Animations/Goblin_Bat_Idle.asset",
+                      "BaselineSpriteKeys":  "Crown_GOB_BAT_Idle_01;Crown_GOB_BAT_Idle_05",
+                      "BaselineOriginalPaths":  "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BAT/Crown_GOB_BAT_Idle_01.png;ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BAT/Crown_GOB_BAT_Idle_05.png",
+                      "FatigueFrames":  "Pending",
+                      "Category":  "Unit",
+                      "source":  "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BAT/Crown_GOB_BAT_Idle_01.png",
+                      "code":  "BAT",
+                      "specific":  "One natural giant BAT, NO rider. Exact warm golden/russet-brown fur, pale tan cheek/neck ruff, dark brown wing membranes with salmon/peach bony wing fingers, large upright pink-inner ears, small pink piglike nose, black hooked wing thumbs, two dangling clawed hind feet. Same right-facing three-quarter view: nearer wing is larger, farther wing smaller in perspective; retain same fur, snout and body/head proportions, no clothing, saddle, straps, jewels or changed species. Fatigue: droop head/neck and open mouth slightly panting. A must be a real DOWNSTROKE, both open wings now sweeping outward and BELOW body, taut brown membranes still fully attached to correct shoulders. Both wings complete, including all finger tips and hooks, not closed/resting. Chest/body remains suspended, not landing; preserve same body size, feet tuck naturally. B will be upstroke. If wing needs room, use transparent canvas space; never shrink body just to match wing span.",
+                      "promptA":  "Use case identity-preserve. Asset: full transparent tactical game fatigue idle sprite A. Input1 EXACT ordinary idle identity/style/equipment reference. Change ONLY posture into exhausted pause, preserve same species, body/head proportions, clothes/equipment, color palette, dark outer and internal structural outlines, shading and detail density. One natural giant BAT, NO rider. Exact warm golden/russet-brown fur, pale tan cheek/neck ruff, dark brown wing membranes with salmon/peach bony wing fingers, large upright pink-inner ears, small pink piglike nose, black hooked wing thumbs, two dangling clawed hind feet. Same right-facing three-quarter view: nearer wing is larger, farther wing smaller in perspective; retain same fur, snout and body/head proportions, no clothing, saddle, straps, jewels or changed species. Fatigue: droop head/neck and open mouth slightly panting. A must be a real DOWNSTROKE, both open wings now sweeping outward and BELOW body, taut brown membranes still fully attached to correct shoulders. Both wings complete, including all finger tips and hooks, not closed/resting. Chest/body remains suspended, not landing; preserve same body size, feet tuck naturally. B will be upstroke. If wing needs room, use transparent canvas space; never shrink body just to match wing span.\nA is exhalation phase, not an attack or hit reaction. Keep natural anatomy and connected limbs/grips. Continue flying with active downstroke, never settle on ground.\nRight-facing complete coherent full-body sprite on TRUE transparent RGBA background. Keep original canvas dimensions, body and mechanical structure at SAME pixel scale as reference, full safe margin around wings/feet/tusks/blade/spikes/barrel. No cropped parts, background, floor shadow, haze, comic punctuation, stars, sweat drops, text, damage or added ornaments. One single complete figure/group as reference, no sprite sheet or collage.",
+                      "fly":  true,
+                      "script":  "疲劳低头张口喘息，褐毛躯干保持原悬空位置；完整双翼A下拍/B上拍持续维持飞行，各0.4秒。",
+                      "supportMode":  "manual torso",
+                      "sourceTorso":  [
+                                          0.53,
+                                          0.73
+                                      ],
+                      "supportMinX":  0,
+                      "frames":  [
+                                     {
+                                         "key":  "Crown_GOB_BAT_Fatigue_01",
+                                         "generated":  "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-e8ca5f8d-9d7b-4aa8-849b-7c08c19b6fa2.png",
+                                         "relativeScale":  1,
+                                         "torsoFraction":  [
+                                                               0.53,
+                                                               0.43
+                                                           ],
+                                         "prompt":  "Use case identity-preserve. Asset: full transparent tactical game fatigue idle sprite A. Input1 EXACT ordinary idle identity/style/equipment reference. Change ONLY posture into exhausted pause, preserve same species, body/head proportions, clothes/equipment, color palette, dark outer and internal structural outlines, shading and detail density. One natural giant BAT, NO rider. Exact warm golden/russet-brown fur, pale tan cheek/neck ruff, dark brown wing membranes with salmon/peach bony wing fingers, large upright pink-inner ears, small pink piglike nose, black hooked wing thumbs, two dangling clawed hind feet. Same right-facing three-quarter view: nearer wing is larger, farther wing smaller in perspective; retain same fur, snout and body/head proportions, no clothing, saddle, straps, jewels or changed species. Fatigue: droop head/neck and open mouth slightly panting. A must be a real DOWNSTROKE, both open wings now sweeping outward and BELOW body, taut brown membranes still fully attached to correct shoulders. Both wings complete, including all finger tips and hooks, not closed/resting. Chest/body remains suspended, not landing; preserve same body size, feet tuck naturally. B will be upstroke. If wing needs room, use transparent canvas space; never shrink body just to match wing span.\nA is exhalation phase, not an attack or hit reaction. Keep natural anatomy and connected limbs/grips. Continue flying with active downstroke, never settle on ground.\nRight-facing complete coherent full-body sprite on TRUE transparent RGBA background. Keep original canvas dimensions, body and mechanical structure at SAME pixel scale as reference, full safe margin around wings/feet/tusks/blade/spikes/barrel. No cropped parts, background, floor shadow, haze, comic punctuation, stars, sweat drops, text, damage or added ornaments. One single complete figure/group as reference, no sprite sheet or collage.",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_Bat/Fatigue/Crown_GOB_BAT_Fatigue_01.png",
+                                         "scale":  1.46906447,
+                                         "offsetX":  2.677831,
+                                         "offsetY":  -12.2935953,
+                                         "seconds":  0.4,
+                                         "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Bat/Fatigue/Crown_GOB_BAT_Fatigue_01.png",
+                                         "asset":  "Assets\\Resources\\Crown\\Data\\Animations/Goblin_Bat_Fatigue.asset",
+                                         "baselineScale":  1.46906447,
+                                         "baselineOffsetX":  2.677831,
+                                         "baselineOffsetY":  0.932244062,
+                                         "anchorBefore":  [
+                                                              0.0299999714,
+                                                              -0.15002577
+                                                          ],
+                                         "anchorAfter":  [
+                                                             0.0299999714,
+                                                             0.04568943
+                                                         ]
+                                     },
+                                     {
+                                         "key":  "Crown_GOB_BAT_Fatigue_02",
+                                         "generated":  "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-e2b4993c-9b9b-4adc-9cce-47d3c8b5592b.png",
+                                         "relativeScale":  1,
+                                         "torsoFraction":  [
+                                                               0.515,
+                                                               0.71
+                                                           ],
+                                         "prompt":  "Use case identity-preserve. Asset: complete fatigue idle B. Input1 approved fatigue A, input2 ORIGINAL normal idle identity. Preserve A\u0027s full coherent character/vehicle group, same body proportions, same equipment, exact fur/skin/cloth/metal colors, dark outer and internal outlines and detail density.\nOne natural giant BAT, NO rider. Exact warm golden/russet-brown fur, pale tan cheek/neck ruff, dark brown wing membranes with salmon/peach bony wing fingers, large upright pink-inner ears, small pink piglike nose, black hooked wing thumbs, two dangling clawed hind feet. Same right-facing three-quarter view: nearer wing is larger, farther wing smaller in perspective; retain same fur, snout and body/head proportions, no clothing, saddle, straps, jewels or changed species. Fatigue: droop head/neck and open mouth slightly panting. A must be a real DOWNSTROKE, both open wings now sweeping outward and BELOW body, taut brown membranes still fully attached to correct shoulders. Both wings complete, including all finger tips and hooks, not closed/resting. Chest/body remains suspended, not landing; preserve same body size, feet tuck naturally. B will be upstroke. If wing needs room, use transparent canvas space; never shrink body just to match wing span.\nIMPORTANT change to complementary UPSTROKE: both wings visibly RAISED HIGH ABOVE body, opened brown membranes and salmon finger bones, nearer wing larger in perspective. Keep torso/chest/head/hip pixel size and hanging hind feet same as A. Keep head drooped panting and body suspended. If upward wing tips need more room extend transparent canvas; NEVER shrink body to normalize wing span. Full tips/hooks and natural shoulder/elbow/finger connections must remain. No landing, no folded motionless wings.\n\nKeep complete right-facing full-body image, true transparent RGBA background, no cropped wing/weapon/feet/tusks/spikes or cart. No floor shadow/haze/comic marks/sweat/effects/text/new ornaments or extra crew/riders. Preserve body physical size if canvas expands.",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_Bat/Fatigue/Crown_GOB_BAT_Fatigue_02.png",
+                                         "scale":  1.46906447,
+                                         "offsetX":  3.69148445,
+                                         "offsetY":  0.0566164255,
+                                         "seconds":  0.4,
+                                         "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Bat/Fatigue/Crown_GOB_BAT_Fatigue_02.png",
+                                         "asset":  "Assets\\Resources\\Crown\\Data\\Animations/Goblin_Bat_Fatigue.asset",
+                                         "baselineScale":  1.46906447,
+                                         "baselineOffsetX":  2.677831,
+                                         "baselineOffsetY":  0.932244062,
+                                         "anchorBefore":  [
+                                                              0.0299999714,
+                                                              -0.15002577
+                                                          ],
+                                         "anchorAfter":  [
+                                                             0.0149999857,
+                                                             -0.137068287
+                                                         ]
+                                     }
+                                 ]
+                  },
+                  {
+                      "UnitId":  "Goblin_ArmoredBoarRider",
+                      "ModelId":  "Goblin_ArmoredBoarRider",
+                      "VisualId":  "Goblin_ArmoredBoarRider",
+                      "IdleGroup":  "Goblin_ArmoredBoarRider_Idle",
+                      "MoveVisualId":  "",
+                      "BaselineIdleAsset":  "Assets/Resources/Crown/Data/Animations/Goblin_ArmoredBoarRider_Idle.asset",
+                      "BaselineSpriteKeys":  "Crown_GOB_ABR_Idle_01;Crown_GOB_ABR_Idle_05",
+                      "BaselineOriginalPaths":  "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-ABR/Crown_GOB_ABR_Idle_01.png;ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-ABR/Crown_GOB_ABR_Idle_05.png",
+                      "FatigueFrames":  "Pending",
+                      "Category":  "Unit",
+                      "source":  "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-ABR/Crown_GOB_ABR_Idle_01.png",
+                      "code":  "ABR",
+                      "specific":  "Exact ARMORED goblin riding tusked boar. Green bald goblin with pointed ears and red eyes, silver helmet with bronze riveted central band and cheek guards, red scarf/sash, patched torn TAN fur clothes/pants exposing skin, small riveted steel chest plate and shoulder/forearm plates, brown harness straps; feet bare green, no gloves/boots/stirrups added. ONE same broad straight clipped/beveled steel CLEAVER sword with short guard, brown hilt and silver pommel; ONE round broken orange plank shield with ONE horizontal steel band through central domed boss (no full new iron rim). Same shaggy rusty brown boar with dark mane/tail, ivory tusks/pink snout, forehead silver plate, existing leather bridle and brown saddle/harness with gold buckle, FOUR complete hooves. Keep boar torso, hoof positions, headplate and tack precisely same, stationary not charging. Rider stays seated, folds clearly forward tired over saddle, head bowed and mouth gently open; cleaver arm forearm rests on thigh while hand still holds hilt and blade hangs low along boar flank; shield arm hangs low still holding shield. No added barding, extra weapons/ornaments.",
+                      "promptA":  "Use case identity-preserve. Asset: full transparent tactical game fatigue idle sprite A. Input1 EXACT ordinary idle identity/style/equipment reference. Change ONLY posture into exhausted pause, preserve same species, body/head proportions, clothes/equipment, color palette, dark outer and internal structural outlines, shading and detail density. Exact ARMORED goblin riding tusked boar. Green bald goblin with pointed ears and red eyes, silver helmet with bronze riveted central band and cheek guards, red scarf/sash, patched torn TAN fur clothes/pants exposing skin, small riveted steel chest plate and shoulder/forearm plates, brown harness straps; feet bare green, no gloves/boots/stirrups added. ONE same broad straight clipped/beveled steel CLEAVER sword with short guard, brown hilt and silver pommel; ONE round broken orange plank shield with ONE horizontal steel band through central domed boss (no full new iron rim). Same shaggy rusty brown boar with dark mane/tail, ivory tusks/pink snout, forehead silver plate, existing leather bridle and brown saddle/harness with gold buckle, FOUR complete hooves. Keep boar torso, hoof positions, headplate and tack precisely same, stationary not charging. Rider stays seated, folds clearly forward tired over saddle, head bowed and mouth gently open; cleaver arm forearm rests on thigh while hand still holds hilt and blade hangs low along boar flank; shield arm hangs low still holding shield. No added barding, extra weapons/ornaments.\nA is exhalation phase, not an attack or hit reaction. Keep natural anatomy and connected limbs/grips. Keep grounded support footprint; fatigue folds torso rather than shrinking it.\nRight-facing complete coherent full-body sprite on TRUE transparent RGBA background. Keep original canvas dimensions, body and mechanical structure at SAME pixel scale as reference, full safe margin around wings/feet/tusks/blade/spikes/barrel. No cropped parts, background, floor shadow, haze, comic punctuation, stars, sweat drops, text, damage or added ornaments. One single complete figure/group as reference, no sprite sheet or collage.",
+                      "fly":  false,
+                      "script":  "骑手保持简鞍无镫骑乘，俯身低头喘息，放低砍刀并垂圆盾；野猪四蹄稳定，双帧各0.8秒。",
+                      "supportMode":  "hoof support band",
+                      "sourceTorso":  [
+                                          0.53,
+                                          0.73
+                                      ],
+                      "supportMinX":  0,
+                      "frames":  [
+                                     {
+                                         "key":  "Crown_GOB_ABR_Fatigue_01",
+                                         "generated":  "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-0ca3e1ff-7a7d-4e81-971f-efc04b89b445.png",
+                                         "relativeScale":  1,
+                                         "torsoFraction":  [
+                                                               0.53,
+                                                               0.43
+                                                           ],
+                                         "prompt":  "Use case identity-preserve. Asset: full transparent tactical game fatigue idle sprite A. Input1 EXACT ordinary idle identity/style/equipment reference. Change ONLY posture into exhausted pause, preserve same species, body/head proportions, clothes/equipment, color palette, dark outer and internal structural outlines, shading and detail density. Exact ARMORED goblin riding tusked boar. Green bald goblin with pointed ears and red eyes, silver helmet with bronze riveted central band and cheek guards, red scarf/sash, patched torn TAN fur clothes/pants exposing skin, small riveted steel chest plate and shoulder/forearm plates, brown harness straps; feet bare green, no gloves/boots/stirrups added. ONE same broad straight clipped/beveled steel CLEAVER sword with short guard, brown hilt and silver pommel; ONE round broken orange plank shield with ONE horizontal steel band through central domed boss (no full new iron rim). Same shaggy rusty brown boar with dark mane/tail, ivory tusks/pink snout, forehead silver plate, existing leather bridle and brown saddle/harness with gold buckle, FOUR complete hooves. Keep boar torso, hoof positions, headplate and tack precisely same, stationary not charging. Rider stays seated, folds clearly forward tired over saddle, head bowed and mouth gently open; cleaver arm forearm rests on thigh while hand still holds hilt and blade hangs low along boar flank; shield arm hangs low still holding shield. No added barding, extra weapons/ornaments.\nA is exhalation phase, not an attack or hit reaction. Keep natural anatomy and connected limbs/grips. Keep grounded support footprint; fatigue folds torso rather than shrinking it.\nRight-facing complete coherent full-body sprite on TRUE transparent RGBA background. Keep original canvas dimensions, body and mechanical structure at SAME pixel scale as reference, full safe margin around wings/feet/tusks/blade/spikes/barrel. No cropped parts, background, floor shadow, haze, comic punctuation, stars, sweat drops, text, damage or added ornaments. One single complete figure/group as reference, no sprite sheet or collage.",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/Fatigue/Crown_GOB_ABR_Fatigue_01.png",
+                                         "scale":  1.0,
+                                         "offsetX":  0.0,
+                                         "offsetY":  -0.023,
+                                         "seconds":  0.8,
+                                         "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/Fatigue/Crown_GOB_ABR_Fatigue_01.png",
+                                         "asset":  "Assets\\Resources\\Crown\\Data\\Animations/Goblin_ArmoredBoarRider_Fatigue.asset",
+                                         "baselineScale":  1.0,
+                                         "baselineOffsetX":  0.0,
+                                         "baselineOffsetY":  -0.023,
+                                         "anchorBefore":  [
+                                                              -0.00598086137,
+                                                              -0.434609264
+                                                          ],
+                                         "anchorAfter":  [
+                                                             -0.00598086137,
+                                                             -0.434609264
+                                                         ],
+                                         "currentSelected":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-50ddea0f-c74d-4f8e-8137-eeaeea0e1a3c.png",
+                                         "correctionRecord":  "ArtSources/Animations/FrameBakeSources/fatigue-weapon-handles-2026-11-08/selected-prompts.json"
+                                     },
+                                     {
+                                         "key":  "Crown_GOB_ABR_Fatigue_02",
+                                         "generated":  "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-424e1a95-dbf6-46c8-ab74-3f4dbfecee5c.png",
+                                         "relativeScale":  1,
+                                         "torsoFraction":  [
+                                                               0.515,
+                                                               0.71
+                                                           ],
+                                         "prompt":  "Use case identity-preserve. Asset: complete fatigue idle B. Input1 approved fatigue A, input2 ORIGINAL normal idle identity. Preserve A\u0027s full coherent character/vehicle group, same body proportions, same equipment, exact fur/skin/cloth/metal colors, dark outer and internal outlines and detail density.\nExact ARMORED goblin riding tusked boar. Green bald goblin with pointed ears and red eyes, silver helmet with bronze riveted central band and cheek guards, red scarf/sash, patched torn TAN fur clothes/pants exposing skin, small riveted steel chest plate and shoulder/forearm plates, brown harness straps; feet bare green, no gloves/boots/stirrups added. ONE same broad straight clipped/beveled steel CLEAVER sword with short guard, brown hilt and silver pommel; ONE round broken orange plank shield with ONE horizontal steel band through central domed boss (no full new iron rim). Same shaggy rusty brown boar with dark mane/tail, ivory tusks/pink snout, forehead silver plate, existing leather bridle and brown saddle/harness with gold buckle, FOUR complete hooves. Keep boar torso, hoof positions, headplate and tack precisely same, stationary not charging. Rider stays seated, folds clearly forward tired over saddle, head bowed and mouth gently open; cleaver arm forearm rests on thigh while hand still holds hilt and blade hangs low along boar flank; shield arm hangs low still holding shield. No added barding, extra weapons/ornaments.\nMake a subtle INHALING breathing phase: head/shoulders lift just a few pixels and chest expands while still bent forward, exhausted and resting. Keep SAME grounded hoof/boot/wheel/foot footprint, same body and mount/vehicle pixel scale and placement. No whole-sprite scaling/translation for breathing.\n\nKeep complete right-facing full-body image, true transparent RGBA background, no cropped wing/weapon/feet/tusks/spikes or cart. No floor shadow/haze/comic marks/sweat/effects/text/new ornaments or extra crew/riders. Keep same canvas dimensions as A.",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/Fatigue/Crown_GOB_ABR_Fatigue_02.png",
+                                         "scale":  1.0,
+                                         "offsetX":  -0.01834132,
+                                         "offsetY":  0.013681354,
+                                         "seconds":  0.8,
+                                         "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/Fatigue/Crown_GOB_ABR_Fatigue_02.png",
+                                         "asset":  "Assets\\Resources\\Crown\\Data\\Animations/Goblin_ArmoredBoarRider_Fatigue.asset",
+                                         "baselineScale":  1.0,
+                                         "baselineOffsetX":  0.0,
+                                         "baselineOffsetY":  -0.023,
+                                         "anchorBefore":  [
+                                                              -0.00598086137,
+                                                              -0.434609264
+                                                          ],
+                                         "anchorAfter":  [
+                                                             -0.005582137,
+                                                             -0.435406685
+                                                         ],
+                                         "currentSelected":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-8d561f4c-7ec2-45d7-8b0e-4a28bb34298b.png",
+                                         "correctionRecord":  "ArtSources/Animations/FrameBakeSources/fatigue-weapon-handles-2026-11-08/selected-prompts.json"
+                                     }
+                                 ]
+                  },
+                  {
+                      "UnitId":  "Goblin_OgreWarrior",
+                      "ModelId":  "Goblin_OgreWarrior",
+                      "VisualId":  "Goblin_OgreWarrior",
+                      "IdleGroup":  "Goblin_OgreWarrior_Idle",
+                      "MoveVisualId":  "",
+                      "BaselineIdleAsset":  "Assets/Resources/Crown/Data/Animations/Goblin_OgreWarrior_Idle.asset",
+                      "BaselineSpriteKeys":  "Crown_GOB_OGW_Idle_01;Crown_GOB_OGW_Idle_05",
+                      "BaselineOriginalPaths":  "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-OGW/Crown_GOB_OGW_Idle_01.png;ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-OGW/Crown_GOB_OGW_Idle_05.png",
+                      "FatigueFrames":  "Pending",
+                      "Category":  "Unit",
+                      "source":  "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-OGW/Crown_GOB_OGW_Idle_01.png",
+                      "code":  "OGW",
+                      "specific":  "Exact massive GOLDEN-YELLOW skinned OGRE WARRIOR, NOT green. Preserve yellow/gold face, torso and limbs precisely. Bald heavy brow head with pointed ears, TWO lower ivory tusks; huge muscular chest, belly, arms and thighs, not skinny goblin. Same red fur/cloth shoulder drape and ragged red loincloth, crisscross brown straps with square buckles and ONE large dark round central chest disk, broad belt with round steel disk, spiked silver shoulder plate, riveted silver/leather wrist bracers, fur-trimmed knee plates with same spikes, brown wrapped boots with metal ankle bands. ONE straight long wooden club with EXACT same metal collar bands and spike arrangement, silver capped handle. Fatigue: bow head and fold forward at waist, gently panting; keep knees flexed, boots steady. Plant LOWER SILVER HANDLE CAP on ground just OUTSIDE viewer-right boot, spiked club head remains upright above. One hand braces club midshaft naturally, opposite forearm rests on thigh. No new shield/helmet/armor or changes to straps, spikes or skin hue.",
+                      "promptA":  "Use case identity-preserve. Asset: full transparent tactical game fatigue idle sprite A. Input1 EXACT ordinary idle identity/style/equipment reference. Change ONLY posture into exhausted pause, preserve same species, body/head proportions, clothes/equipment, color palette, dark outer and internal structural outlines, shading and detail density. Exact massive GOLDEN-YELLOW skinned OGRE WARRIOR, NOT green. Preserve yellow/gold face, torso and limbs precisely. Bald heavy brow head with pointed ears, TWO lower ivory tusks; huge muscular chest, belly, arms and thighs, not skinny goblin. Same red fur/cloth shoulder drape and ragged red loincloth, crisscross brown straps with square buckles and ONE large dark round central chest disk, broad belt with round steel disk, spiked silver shoulder plate, riveted silver/leather wrist bracers, fur-trimmed knee plates with same spikes, brown wrapped boots with metal ankle bands. ONE straight long wooden club with EXACT same metal collar bands and spike arrangement, silver capped handle. Fatigue: bow head and fold forward at waist, gently panting; keep knees flexed, boots steady. Plant LOWER SILVER HANDLE CAP on ground just OUTSIDE viewer-right boot, spiked club head remains upright above. One hand braces club midshaft naturally, opposite forearm rests on thigh. No new shield/helmet/armor or changes to straps, spikes or skin hue.\nA is exhalation phase, not an attack or hit reaction. Keep natural anatomy and connected limbs/grips. Keep grounded support footprint; fatigue folds torso rather than shrinking it.\nRight-facing complete coherent full-body sprite on TRUE transparent RGBA background. Keep original canvas dimensions, body and mechanical structure at SAME pixel scale as reference, full safe margin around wings/feet/tusks/blade/spikes/barrel. No cropped parts, background, floor shadow, haze, comic punctuation, stars, sweat drops, text, damage or added ornaments. One single complete figure/group as reference, no sprite sheet or collage.",
+                      "fly":  false,
+                      "script":  "保持黄色巨型体格，俯身低头喘息，一手扶银色棒尾接地的直轴狼牙棒、另一手扶腿；双靴稳定，双帧各0.8秒。",
+                      "supportMode":  "brown boot sole",
+                      "sourceTorso":  [
+                                          0.53,
+                                          0.73
+                                      ],
+                      "supportMinX":  0,
+                      "frames":  [
+                                     {
+                                         "key":  "Crown_GOB_OGW_Fatigue_01",
+                                         "generated":  "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-e7386753-65af-42a5-9a26-a3f36f6a1623.png",
+                                         "relativeScale":  1,
+                                         "torsoFraction":  [
+                                                               0.53,
+                                                               0.43
+                                                           ],
+                                         "prompt":  "Use case identity-preserve. Asset: full transparent tactical game fatigue idle sprite A. Input1 EXACT ordinary idle identity/style/equipment reference. Change ONLY posture into exhausted pause, preserve same species, body/head proportions, clothes/equipment, color palette, dark outer and internal structural outlines, shading and detail density. Exact massive GOLDEN-YELLOW skinned OGRE WARRIOR, NOT green. Preserve yellow/gold face, torso and limbs precisely. Bald heavy brow head with pointed ears, TWO lower ivory tusks; huge muscular chest, belly, arms and thighs, not skinny goblin. Same red fur/cloth shoulder drape and ragged red loincloth, crisscross brown straps with square buckles and ONE large dark round central chest disk, broad belt with round steel disk, spiked silver shoulder plate, riveted silver/leather wrist bracers, fur-trimmed knee plates with same spikes, brown wrapped boots with metal ankle bands. ONE straight long wooden club with EXACT same metal collar bands and spike arrangement, silver capped handle. Fatigue: bow head and fold forward at waist, gently panting; keep knees flexed, boots steady. Plant LOWER SILVER HANDLE CAP on ground just OUTSIDE viewer-right boot, spiked club head remains upright above. One hand braces club midshaft naturally, opposite forearm rests on thigh. No new shield/helmet/armor or changes to straps, spikes or skin hue.\nA is exhalation phase, not an attack or hit reaction. Keep natural anatomy and connected limbs/grips. Keep grounded support footprint; fatigue folds torso rather than shrinking it.\nRight-facing complete coherent full-body sprite on TRUE transparent RGBA background. Keep original canvas dimensions, body and mechanical structure at SAME pixel scale as reference, full safe margin around wings/feet/tusks/blade/spikes/barrel. No cropped parts, background, floor shadow, haze, comic punctuation, stars, sweat drops, text, damage or added ornaments. One single complete figure/group as reference, no sprite sheet or collage.",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/Fatigue/Crown_GOB_OGW_Fatigue_01.png",
+                                         "scale":  1.0,
+                                         "offsetX":  0.440191329,
+                                         "offsetY":  -0.036,
+                                         "seconds":  0.8,
+                                         "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/Fatigue/Crown_GOB_OGW_Fatigue_01.png",
+                                         "asset":  "Assets\\Resources\\Crown\\Data\\Animations/Goblin_OgreWarrior_Fatigue.asset",
+                                         "baselineScale":  1.0,
+                                         "baselineOffsetX":  0.0,
+                                         "baselineOffsetY":  -0.036,
+                                         "anchorBefore":  [
+                                                              -0.0303030312,
+                                                              -0.451355666
+                                                          ],
+                                         "anchorAfter":  [
+                                                             -0.0398724079,
+                                                             -0.451355666
+                                                         ]
+                                     },
+                                     {
+                                         "key":  "Crown_GOB_OGW_Fatigue_02",
+                                         "generated":  "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-540809ba-cbea-4687-9651-72b533647270.png",
+                                         "relativeScale":  1,
+                                         "torsoFraction":  [
+                                                               0.515,
+                                                               0.71
+                                                           ],
+                                         "prompt":  "Use case identity-preserve. Asset: complete fatigue idle B. Input1 approved fatigue A, input2 ORIGINAL normal idle identity. Preserve A\u0027s full coherent character/vehicle group, same body proportions, same equipment, exact fur/skin/cloth/metal colors, dark outer and internal outlines and detail density.\nExact massive GOLDEN-YELLOW skinned OGRE WARRIOR, NOT green. Preserve yellow/gold face, torso and limbs precisely. Bald heavy brow head with pointed ears, TWO lower ivory tusks; huge muscular chest, belly, arms and thighs, not skinny goblin. Same red fur/cloth shoulder drape and ragged red loincloth, crisscross brown straps with square buckles and ONE large dark round central chest disk, broad belt with round steel disk, spiked silver shoulder plate, riveted silver/leather wrist bracers, fur-trimmed knee plates with same spikes, brown wrapped boots with metal ankle bands. ONE straight long wooden club with EXACT same metal collar bands and spike arrangement, silver capped handle. Fatigue: bow head and fold forward at waist, gently panting; keep knees flexed, boots steady. Plant LOWER SILVER HANDLE CAP on ground just OUTSIDE viewer-right boot, spiked club head remains upright above. One hand braces club midshaft naturally, opposite forearm rests on thigh. No new shield/helmet/armor or changes to straps, spikes or skin hue.\nMake a subtle INHALING breathing phase: head/shoulders lift just a few pixels and chest expands while still bent forward, exhausted and resting. Keep SAME grounded hoof/boot/wheel/foot footprint, same body and mount/vehicle pixel scale and placement. No whole-sprite scaling/translation for breathing.\n\nKeep complete right-facing full-body image, true transparent RGBA background, no cropped wing/weapon/feet/tusks/spikes or cart. No floor shadow/haze/comic marks/sweat/effects/text/new ornaments or extra crew/riders. Keep same canvas dimensions as A.",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/Fatigue/Crown_GOB_OGW_Fatigue_02.png",
+                                         "scale":  1.0,
+                                         "offsetX":  1.46730459,
+                                         "offsetY":  -0.036,
+                                         "seconds":  0.8,
+                                         "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_OgreWarrior/Fatigue/Crown_GOB_OGW_Fatigue_02.png",
+                                         "asset":  "Assets\\Resources\\Crown\\Data\\Animations/Goblin_OgreWarrior_Fatigue.asset",
+                                         "baselineScale":  1.0,
+                                         "baselineOffsetX":  0.0,
+                                         "baselineOffsetY":  -0.036,
+                                         "anchorBefore":  [
+                                                              -0.0303030312,
+                                                              -0.451355666
+                                                          ],
+                                         "anchorAfter":  [
+                                                             -0.062200956,
+                                                             -0.451355666
+                                                         ]
+                                     }
+                                 ]
+                  },
+                  {
+                      "UnitId":  "Goblin_BoarRider",
+                      "ModelId":  "Goblin_BoarRider",
+                      "VisualId":  "Goblin_BoarRider",
+                      "IdleGroup":  "Goblin_BoarRider_Idle",
+                      "MoveVisualId":  "",
+                      "BaselineIdleAsset":  "Assets/Resources/Crown/Data/Animations/Goblin_BoarRider_Idle.asset",
+                      "BaselineSpriteKeys":  "Crown_GOB_BOAR_Idle_01;Crown_GOB_BOAR_Idle_05",
+                      "BaselineOriginalPaths":  "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BOAR/Crown_GOB_BOAR_Idle_01.png;ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BOAR/Crown_GOB_BOAR_Idle_05.png",
+                      "FatigueFrames":  "Pending",
+                      "Category":  "Unit",
+                      "source":  "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BOAR/Crown_GOB_BOAR_Idle_01.png",
+                      "code":  "BOAR",
+                      "specific":  "Exact BAREBACK goblin rider: green bald wiry goblin, pointed ears/red eyes, bare torso, only rope belt and tan straw/leaf skirt, green bare feet. ONE same broad angular straight steel CLEAVER, short guard and brown wrapped hilt, no shield. Same brown shaggy wild boar with dark mane/tail and lower legs, FOUR complete metal-gray hoof tips, ivory tusks and pink snout. CRITICAL boar has NO saddle, bridle, reins or armor in reference: do NOT add any tack/stirrups or rider clothing. Preserve boar anatomy, scale and current hoof footprint. Rider remains securely seated bareback, hunches low over mane tired, head down with mouth gently open; free forearm rests on boar mane, weapon forearm on own thigh while holding cleaver hilt, blade safely hangs low beside boar flank. Not attacking or dismounting.",
+                      "promptA":  "Use case identity-preserve. Asset: full transparent tactical game fatigue idle sprite A. Input1 EXACT ordinary idle identity/style/equipment reference. Change ONLY posture into exhausted pause, preserve same species, body/head proportions, clothes/equipment, color palette, dark outer and internal structural outlines, shading and detail density. Exact BAREBACK goblin rider: green bald wiry goblin, pointed ears/red eyes, bare torso, only rope belt and tan straw/leaf skirt, green bare feet. ONE same broad angular straight steel CLEAVER, short guard and brown wrapped hilt, no shield. Same brown shaggy wild boar with dark mane/tail and lower legs, FOUR complete metal-gray hoof tips, ivory tusks and pink snout. CRITICAL boar has NO saddle, bridle, reins or armor in reference: do NOT add any tack/stirrups or rider clothing. Preserve boar anatomy, scale and current hoof footprint. Rider remains securely seated bareback, hunches low over mane tired, head down with mouth gently open; free forearm rests on boar mane, weapon forearm on own thigh while holding cleaver hilt, blade safely hangs low beside boar flank. Not attacking or dismounting.\nA is exhalation phase, not an attack or hit reaction. Keep natural anatomy and connected limbs/grips. Keep grounded support footprint; fatigue folds torso rather than shrinking it.\nRight-facing complete coherent full-body sprite on TRUE transparent RGBA background. Keep original canvas dimensions, body and mechanical structure at SAME pixel scale as reference, full safe margin around wings/feet/tusks/blade/spikes/barrel. No cropped parts, background, floor shadow, haze, comic punctuation, stars, sweat drops, text, damage or added ornaments. One single complete figure/group as reference, no sprite sheet or collage.",
+                      "fly":  false,
+                      "script":  "保持无鞍无镫骑乘，俯身低头，空闲手扶鬃毛、持刀臂倚腿放低砍刀；野猪稳定休整，双帧各0.8秒。",
+                      "supportMode":  "hoof support band",
+                      "sourceTorso":  [
+                                          0.53,
+                                          0.73
+                                      ],
+                      "supportMinX":  0,
+                      "frames":  [
+                                     {
+                                         "key":  "Crown_GOB_BOAR_Fatigue_01",
+                                         "generated":  "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-64710e29-6a6c-424d-b1a2-dbb2cf4ae4d7.png",
+                                         "relativeScale":  1,
+                                         "torsoFraction":  [
+                                                               0.53,
+                                                               0.43
+                                                           ],
+                                         "prompt":  "Use case identity-preserve. Asset: full transparent tactical game fatigue idle sprite A. Input1 EXACT ordinary idle identity/style/equipment reference. Change ONLY posture into exhausted pause, preserve same species, body/head proportions, clothes/equipment, color palette, dark outer and internal structural outlines, shading and detail density. Exact BAREBACK goblin rider: green bald wiry goblin, pointed ears/red eyes, bare torso, only rope belt and tan straw/leaf skirt, green bare feet. ONE same broad angular straight steel CLEAVER, short guard and brown wrapped hilt, no shield. Same brown shaggy wild boar with dark mane/tail and lower legs, FOUR complete metal-gray hoof tips, ivory tusks and pink snout. CRITICAL boar has NO saddle, bridle, reins or armor in reference: do NOT add any tack/stirrups or rider clothing. Preserve boar anatomy, scale and current hoof footprint. Rider remains securely seated bareback, hunches low over mane tired, head down with mouth gently open; free forearm rests on boar mane, weapon forearm on own thigh while holding cleaver hilt, blade safely hangs low beside boar flank. Not attacking or dismounting.\nA is exhalation phase, not an attack or hit reaction. Keep natural anatomy and connected limbs/grips. Keep grounded support footprint; fatigue folds torso rather than shrinking it.\nRight-facing complete coherent full-body sprite on TRUE transparent RGBA background. Keep original canvas dimensions, body and mechanical structure at SAME pixel scale as reference, full safe margin around wings/feet/tusks/blade/spikes/barrel. No cropped parts, background, floor shadow, haze, comic punctuation, stars, sweat drops, text, damage or added ornaments. One single complete figure/group as reference, no sprite sheet or collage.",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Fatigue/Crown_GOB_BOAR_Fatigue_01.png",
+                                         "scale":  1.103,
+                                         "offsetX":  0.5904609,
+                                         "offsetY":  -1.862022,
+                                         "seconds":  0.8,
+                                         "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Fatigue/Crown_GOB_BOAR_Fatigue_01.png",
+                                         "asset":  "Assets\\Resources\\Crown\\Data\\Animations/Goblin_BoarRider_Fatigue.asset",
+                                         "baselineScale":  1.103,
+                                         "baselineOffsetX":  0.55,
+                                         "baselineOffsetY":  -1.862022,
+                                         "anchorBefore":  [
+                                                              -0.00318979262,
+                                                              -0.466507167
+                                                          ],
+                                         "anchorAfter":  [
+                                                             -0.00398724061,
+                                                             -0.466507167
+                                                         ],
+                                         "currentSelected":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-cc617e3d-846a-46a7-9977-730f2942c406.png",
+                                         "correctionRecord":  "ArtSources/Animations/FrameBakeSources/fatigue-weapon-handles-2026-11-08/selected-prompts.json"
+                                     },
+                                     {
+                                         "key":  "Crown_GOB_BOAR_Fatigue_02",
+                                         "generated":  "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-ef4846ae-68a5-4029-89a9-22d651f4a3d0.png",
+                                         "relativeScale":  1,
+                                         "torsoFraction":  [
+                                                               0.515,
+                                                               0.71
+                                                           ],
+                                         "prompt":  "Use case identity-preserve. Asset: complete fatigue idle B. Input1 approved fatigue A, input2 ORIGINAL normal idle identity. Preserve A\u0027s full coherent character/vehicle group, same body proportions, same equipment, exact fur/skin/cloth/metal colors, dark outer and internal outlines and detail density.\nExact BAREBACK goblin rider: green bald wiry goblin, pointed ears/red eyes, bare torso, only rope belt and tan straw/leaf skirt, green bare feet. ONE same broad angular straight steel CLEAVER, short guard and brown wrapped hilt, no shield. Same brown shaggy wild boar with dark mane/tail and lower legs, FOUR complete metal-gray hoof tips, ivory tusks and pink snout. CRITICAL boar has NO saddle, bridle, reins or armor in reference: do NOT add any tack/stirrups or rider clothing. Preserve boar anatomy, scale and current hoof footprint. Rider remains securely seated bareback, hunches low over mane tired, head down with mouth gently open; free forearm rests on boar mane, weapon forearm on own thigh while holding cleaver hilt, blade safely hangs low beside boar flank. Not attacking or dismounting.\nMake a subtle INHALING breathing phase: head/shoulders lift just a few pixels and chest expands while still bent forward, exhausted and resting. Keep SAME grounded hoof/boot/wheel/foot footprint, same body and mount/vehicle pixel scale and placement. No whole-sprite scaling/translation for breathing.\n\nKeep complete right-facing full-body image, true transparent RGBA background, no cropped wing/weapon/feet/tusks/spikes or cart. No floor shadow/haze/comic marks/sweat/effects/text/new ornaments or extra crew/riders. Keep same canvas dimensions as A.",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Fatigue/Crown_GOB_BOAR_Fatigue_02.png",
+                                         "scale":  1.103,
+                                         "offsetX":  0.55,
+                                         "offsetY":  -1.862022,
+                                         "seconds":  0.8,
+                                         "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Fatigue/Crown_GOB_BOAR_Fatigue_02.png",
+                                         "asset":  "Assets\\Resources\\Crown\\Data\\Animations/Goblin_BoarRider_Fatigue.asset",
+                                         "baselineScale":  1.103,
+                                         "baselineOffsetX":  0.55,
+                                         "baselineOffsetY":  -1.862022,
+                                         "anchorBefore":  [
+                                                              -0.00318979262,
+                                                              -0.466507167
+                                                          ],
+                                         "anchorAfter":  [
+                                                             -0.00318979262,
+                                                             -0.466507167
+                                                         ],
+                                         "currentSelected":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-d947cb29-f872-446f-81e7-ec9c82e6312c.png",
+                                         "correctionRecord":  "ArtSources/Animations/FrameBakeSources/fatigue-weapon-handles-2026-11-08/selected-prompts.json"
+                                     }
+                                 ]
+                  },
+                  {
+                      "UnitId":  "Goblin_GoblinMortar",
+                      "ModelId":  "Goblin_GoblinMortar",
+                      "VisualId":  "Goblin_GoblinMortar",
+                      "IdleGroup":  "Goblin_GoblinMortar_Idle",
+                      "MoveVisualId":  "",
+                      "BaselineIdleAsset":  "Assets/Resources/Crown/Data/Animations/Goblin_GoblinMortar_Idle.asset",
+                      "BaselineSpriteKeys":  "Crown_GOB_MORTAR_IdleA;Crown_GOB_MORTAR_IdleB",
+                      "BaselineOriginalPaths":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Crown_GOB_MORTAR_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Crown_GOB_MORTAR_IdleB.png",
+                      "FatigueFrames":  "Pending",
+                      "Category":  "Unit",
+                      "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Crown_GOB_MORTAR_IdleA.png",
+                      "code":  "MORTAR",
+                      "specific":  "Exact crewed goblin MORTAR cart. ONE olive/yellow-green bald goblin with pointed pink-inner ears, tusks, only same tan tattered leaf/fur loincloth and bare feet, no gloves/helmet/clothes added. Heavy short broad rusty gray/orange mortar barrel at same upward angle, same elliptical open dark bore and rim, ONE diamond orange four-rivet plate on barrel, same thick tan rope lashings/knot ends, rectangular weathered brown plank cart, EXACT THREE visible wooden cross-spoke wheels with bronze hubs/rims, same iron/orange corner straps/rivets and small torn tan cloth on cart front. Preserve reference\u0027s painterly texture and drawn dark outlines; do not simplify/restyle it. Edit ONLY the goblin crew pose: tired waist fold, bowed head/neck, shoulders droop and mouth gently open panting; one forearm rests on original rear vertical wooden handle/post, other palm braces own thigh. Both original bare feet keep support footprint. CRITICAL cannon and cart hardware, wheel diameters/positions, body scale, angle, rope layout and ground line stay unchanged. No other crew, weapons, ammunition, smoke or firing; do not change barrel elevation or add wheels.",
+                      "promptA":  "Use case identity-preserve. Asset: full transparent tactical game fatigue idle sprite A. Input1 EXACT ordinary idle identity/style/equipment reference. Change ONLY posture into exhausted pause, preserve same species, body/head proportions, clothes/equipment, color palette, dark outer and internal structural outlines, shading and detail density. Exact crewed goblin MORTAR cart. ONE olive/yellow-green bald goblin with pointed pink-inner ears, tusks, only same tan tattered leaf/fur loincloth and bare feet, no gloves/helmet/clothes added. Heavy short broad rusty gray/orange mortar barrel at same upward angle, same elliptical open dark bore and rim, ONE diamond orange four-rivet plate on barrel, same thick tan rope lashings/knot ends, rectangular weathered brown plank cart, EXACT THREE visible wooden cross-spoke wheels with bronze hubs/rims, same iron/orange corner straps/rivets and small torn tan cloth on cart front. Preserve reference\u0027s painterly texture and drawn dark outlines; do not simplify/restyle it. Edit ONLY the goblin crew pose: tired waist fold, bowed head/neck, shoulders droop and mouth gently open panting; one forearm rests on original rear vertical wooden handle/post, other palm braces own thigh. Both original bare feet keep support footprint. CRITICAL cannon and cart hardware, wheel diameters/positions, body scale, angle, rope layout and ground line stay unchanged. No other crew, weapons, ammunition, smoke or firing; do not change barrel elevation or add wheels.\nA is exhalation phase, not an attack or hit reaction. Keep natural anatomy and connected limbs/grips. Keep grounded support footprint; fatigue folds torso rather than shrinking it.\nRight-facing complete coherent full-body sprite on TRUE transparent RGBA background. Keep original canvas dimensions, body and mechanical structure at SAME pixel scale as reference, full safe margin around wings/feet/tusks/blade/spikes/barrel. No cropped parts, background, floor shadow, haze, comic punctuation, stars, sweat drops, text, damage or added ornaments. One single complete figure/group as reference, no sprite sheet or collage.",
+                      "fly":  false,
+                      "script":  "炮手俯身低头喘息，一臂倚原车后缘、另一手扶腿；炮管、绳绑、车架和三只可见木轮稳定，双帧各0.8秒。",
+                      "supportMode":  "wheel support band",
+                      "sourceTorso":  [
+                                          0.53,
+                                          0.73
+                                      ],
+                      "supportMinX":  0.35,
+                      "frames":  [
+                                     {
+                                         "key":  "Crown_GOB_MORTAR_Fatigue_01",
+                                         "generated":  "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-042cb2b4-b710-4224-89af-ebbea1bfcbab.png",
+                                         "relativeScale":  1,
+                                         "torsoFraction":  [
+                                                               0.53,
+                                                               0.43
+                                                           ],
+                                         "prompt":  "Use case identity-preserve. Asset: full transparent tactical game fatigue idle sprite A. Input1 EXACT ordinary idle identity/style/equipment reference. Change ONLY posture into exhausted pause, preserve same species, body/head proportions, clothes/equipment, color palette, dark outer and internal structural outlines, shading and detail density. Exact crewed goblin MORTAR cart. ONE olive/yellow-green bald goblin with pointed pink-inner ears, tusks, only same tan tattered leaf/fur loincloth and bare feet, no gloves/helmet/clothes added. Heavy short broad rusty gray/orange mortar barrel at same upward angle, same elliptical open dark bore and rim, ONE diamond orange four-rivet plate on barrel, same thick tan rope lashings/knot ends, rectangular weathered brown plank cart, EXACT THREE visible wooden cross-spoke wheels with bronze hubs/rims, same iron/orange corner straps/rivets and small torn tan cloth on cart front. Preserve reference\u0027s painterly texture and drawn dark outlines; do not simplify/restyle it. Edit ONLY the goblin crew pose: tired waist fold, bowed head/neck, shoulders droop and mouth gently open panting; one forearm rests on original rear vertical wooden handle/post, other palm braces own thigh. Both original bare feet keep support footprint. CRITICAL cannon and cart hardware, wheel diameters/positions, body scale, angle, rope layout and ground line stay unchanged. No other crew, weapons, ammunition, smoke or firing; do not change barrel elevation or add wheels.\nA is exhalation phase, not an attack or hit reaction. Keep natural anatomy and connected limbs/grips. Keep grounded support footprint; fatigue folds torso rather than shrinking it.\nRight-facing complete coherent full-body sprite on TRUE transparent RGBA background. Keep original canvas dimensions, body and mechanical structure at SAME pixel scale as reference, full safe margin around wings/feet/tusks/blade/spikes/barrel. No cropped parts, background, floor shadow, haze, comic punctuation, stars, sweat drops, text, damage or added ornaments. One single complete figure/group as reference, no sprite sheet or collage.",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Fatigue/Crown_GOB_MORTAR_Fatigue_01.png",
+                                         "scale":  0.9281948,
+                                         "offsetX":  1.30017066,
+                                         "offsetY":  -1.76923048,
+                                         "seconds":  0.8,
+                                         "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Fatigue/Crown_GOB_MORTAR_Fatigue_01.png",
+                                         "asset":  "Assets\\Resources\\Crown\\Data\\Animations/Goblin_GoblinMortar_Fatigue.asset",
+                                         "baselineScale":  0.9281948,
+                                         "baselineOffsetX":  1.30017066,
+                                         "baselineOffsetY":  -1.86553943,
+                                         "anchorBefore":  [
+                                                              0.0928571448,
+                                                              -0.286466151
+                                                          ],
+                                         "anchorAfter":  [
+                                                             0.0928571448,
+                                                             -0.2887218
+                                                         ]
+                                     },
+                                     {
+                                         "key":  "Crown_GOB_MORTAR_Fatigue_02",
+                                         "generated":  "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-c1ad3296-9088-4211-b5da-6bb1b8cd9df5.png",
+                                         "relativeScale":  1,
+                                         "torsoFraction":  [
+                                                               0.515,
+                                                               0.71
+                                                           ],
+                                         "prompt":  "Use case identity-preserve. Asset: complete fatigue idle B. Input1 approved fatigue A, input2 ORIGINAL normal idle identity. Preserve A\u0027s full coherent character/vehicle group, same body proportions, same equipment, exact fur/skin/cloth/metal colors, dark outer and internal outlines and detail density.\nExact crewed goblin MORTAR cart. ONE olive/yellow-green bald goblin with pointed pink-inner ears, tusks, only same tan tattered leaf/fur loincloth and bare feet, no gloves/helmet/clothes added. Heavy short broad rusty gray/orange mortar barrel at same upward angle, same elliptical open dark bore and rim, ONE diamond orange four-rivet plate on barrel, same thick tan rope lashings/knot ends, rectangular weathered brown plank cart, EXACT THREE visible wooden cross-spoke wheels with bronze hubs/rims, same iron/orange corner straps/rivets and small torn tan cloth on cart front. Preserve reference\u0027s painterly texture and drawn dark outlines; do not simplify/restyle it. Edit ONLY the goblin crew pose: tired waist fold, bowed head/neck, shoulders droop and mouth gently open panting; one forearm rests on original rear vertical wooden handle/post, other palm braces own thigh. Both original bare feet keep support footprint. CRITICAL cannon and cart hardware, wheel diameters/positions, body scale, angle, rope layout and ground line stay unchanged. No other crew, weapons, ammunition, smoke or firing; do not change barrel elevation or add wheels.\nMake a subtle INHALING breathing phase: head/shoulders lift just a few pixels and chest expands while still bent forward, exhausted and resting. Keep SAME grounded hoof/boot/wheel/foot footprint, same body and mount/vehicle pixel scale and placement. No whole-sprite scaling/translation for breathing.\nCRITICAL the wooden part under the resting forearm is the EXISTING REAR CART EDGE BOARD, not a new handle: no raised pushbar, lever or elongated posts. Keep mortar/cart/THREE visible wheels/ropes/diamond plate/rust and their geometry exactly same as A, ONLY crew breath pose changes.\nKeep complete right-facing full-body image, true transparent RGBA background, no cropped wing/weapon/feet/tusks/spikes or cart. No floor shadow/haze/comic marks/sweat/effects/text/new ornaments or extra crew/riders. Keep same canvas dimensions as A.",
+                                         "runtime":  "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Fatigue/Crown_GOB_MORTAR_Fatigue_02.png",
+                                         "scale":  0.9281948,
+                                         "offsetX":  1.26806808,
+                                         "offsetY":  -1.705024,
+                                         "seconds":  0.8,
+                                         "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Fatigue/Crown_GOB_MORTAR_Fatigue_02.png",
+                                         "asset":  "Assets\\Resources\\Crown\\Data\\Animations/Goblin_GoblinMortar_Fatigue.asset",
+                                         "baselineScale":  0.9281948,
+                                         "baselineOffsetX":  1.30017066,
+                                         "baselineOffsetY":  -1.86553943,
+                                         "anchorBefore":  [
+                                                              0.0928571448,
+                                                              -0.286466151
+                                                          ],
+                                         "anchorAfter":  [
+                                                             0.09360902,
+                                                             -0.290225565
+                                                         ]
+                                     }
+                                 ]
+                  }
+              ]
+}

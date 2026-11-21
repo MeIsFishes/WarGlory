@@ -1,0 +1,113 @@
+{
+    "tool":  "built-in image_gen",
+    "frames":  [
+                   {
+                       "unit":  "Republic_Halberdier",
+                       "key":  "Crown_REP_HAL_Fatigue_01",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-HAL-Fatigue/Crown_REP_HAL_Fatigue_01.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-39143cf0-b2f6-4b78-9436-e05985872904.png",
+                       "references":  [
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-HAL/Crown_REP_HAL_Idle_Flat_01.png"
+                                      ],
+                       "prompt":  "Use case identity-preserve. Asset ONE complete transparent game sprite FATIGUE IDLE A. Image1 is the SAME UNIT\u0027s normal idle edit target and exact identity/style/equipment/colors reference. Preserve head/body/limb proportions, ALL costume/equipment designs and their size, color palette/materials and reference linework/shading. Same normalized scale/framing and right-facing three-quarter view, whole subject/weapon visible with padding. True clean transparent alpha; NO background, ground/shadow, halo/vignette, text, VFX, blur or ghosting. Draw natural tired posture, no injury or new equipment. Same clean-shaven halberd soldier: plain steel kettle helmet, gray chain collar and mail skirt inset, plain steel chest/shoulder/forearm/knee/shin armor, blue tunic with ivory edging, brown gloves/belt/ankle boots. Same LONG straight brown wooden halberd with steel spear point, simple curved axe blade and rear hook exactly as reference. No shield or scarf or beard added. Fatigue: slump chest/head forward, gently bend knees, keep both boots planted, use one/both brown-gloved hands to support body against same straight nearly VERTICAL halberd shaft, wooden butt grounded beside feet, full weapon head higher than helmet retained. Halberd length unchanged, no short cane, blade shape not redesigned. No bend in pole or impossible joints."
+                   },
+                   {
+                       "unit":  "Republic_Halberdier",
+                       "key":  "Crown_REP_HAL_Fatigue_02",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-HAL-Fatigue/Crown_REP_HAL_Fatigue_02.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-87fa59dd-8483-44a7-aa77-bdcc1736dea0.png",
+                       "references":  [
+                                          "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-39143cf0-b2f6-4b78-9436-e05985872904.png",
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-HAL/Crown_REP_HAL_Idle_Flat_01.png"
+                                      ],
+                       "prompt":  "Use case identity-preserve. ONE complete transparent game sprite FATIGUE IDLE B. Image1 EDIT TARGET fatigue A, image2 normal idle identity/equipment/colors reference ONLY. Preserve ALL identity, head/body/limb proportions, materials, clothing/feather colors, equipment shapes/dimensions, canvas scale and registration. Independent hand-drawn breathing variant, no whole-image scaling or translation. Clean true transparent alpha, all parts visible with padding, no background/ground/shadow/halo/text/blur/VFX. Keep the same slumped support posture against same upright straight grounded halberd, both boots EXACTLY fixed. Tiny shoulder/chest inhale and head rising 6-10 source pixels, still weary. Keep armor pieces, mail collar/skirt, blue ivory tunic, brown gloves/boots, same clean-shaven face, same steel kettle helmet. Halberd position/full spear+axe+hook head geometry, shaft length/width and grounded butt stay EXACTLY stationary. Hand grips stable, natural joints; no new scarf/shield."
+                   },
+                   {
+                       "unit":  "Republic_WarhammerInfantry",
+                       "key":  "Crown_REP_HAM_Fatigue_01",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-HAM-Fatigue/Crown_REP_HAM_Fatigue_01.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-93d704d1-6ec7-4fba-a647-fdcfc6cadadb.png",
+                       "references":  [
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/HammerPolish/Crown_HammerPolish_Idle_Flat_01.png"
+                                      ],
+                       "prompt":  "Use case identity-preserve. Asset ONE complete transparent game sprite FATIGUE IDLE A. Image1 is the SAME UNIT\u0027s normal idle edit target and exact identity/style/equipment/colors reference. Preserve head/body/limb proportions, ALL costume/equipment designs and their size, color palette/materials and reference linework/shading. Same normalized scale/framing and right-facing three-quarter view, whole subject/weapon visible with padding. True clean transparent alpha; NO background, ground/shadow, halo/vignette, text, VFX, blur or ghosting. Draw natural tired posture, no injury or new equipment. Same stocky adult soldier with gray short beard, riveted steel kettle helmet, blue scarf and diagonal blue sash, ivory-trim blue tunic, ivory-edged steel shoulder plates, steel breastplate/bracers/knee/shin plates, brown gloves/boots/belt. Same long straight wooden pole hammer: chunky steel square hammer face plus original pointed pick on opposite side, end metal cap, NO axe blade. Fatigue: slumped forward with downturned head, knees gently bent, planted boots. Holds same nearly vertical LONG straight shaft with both hands at upper waist/chest height for support, BUTT on ground and full original hammer head ABOVE helmet in canvas. Maintain weapon length and helmet/body proportions; do not shrink hammer into cane, invert head, add shield or ornament. Natural grips."
+                   },
+                   {
+                       "unit":  "Republic_WarhammerInfantry",
+                       "key":  "Crown_REP_HAM_Fatigue_02",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-HAM-Fatigue/Crown_REP_HAM_Fatigue_02.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-a1866b30-53aa-47aa-81e6-c80ad4e3b6ce.png",
+                       "references":  [
+                                          "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-93d704d1-6ec7-4fba-a647-fdcfc6cadadb.png",
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/HammerPolish/Crown_HammerPolish_Idle_Flat_01.png"
+                                      ],
+                       "prompt":  "Use case identity-preserve. ONE complete transparent game sprite FATIGUE IDLE B. Image1 EDIT TARGET fatigue A, image2 normal idle identity/equipment/colors reference ONLY. Preserve ALL identity, head/body/limb proportions, materials, clothing/feather colors, equipment shapes/dimensions, canvas scale and registration. Independent hand-drawn breathing variant, no whole-image scaling or translation. Clean true transparent alpha, all parts visible with padding, no background/ground/shadow/halo/text/blur/VFX. Same stocky gray-bearded plated warrior, blue scarf/sash and ivory-edge armor/tunic, brown gloves/boots. Keep upright straight LONG pole hammer exactly fixed, same square hammer-face/opposite pick geometry, same grounded butt/end cap and same hand grips, both boots fixed. ONLY tiny shoulder/chest breathing and head rises 6-10 pixels, still leaning tired on shaft. Preserve weapon length, head/body volumes and all gear. No axehead or shield."
+                   },
+                   {
+                       "unit":  "Republic_CrossbowMilitia_TowerShield",
+                       "key":  "Crown_REP_XMIL_TowerShield_Fatigue_01",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-XMIL-TowerShield-Fatigue/Crown_REP_XMIL_TowerShield_Fatigue_01.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-bd58519a-9cb5-43f6-8670-0c6915861183.png",
+                       "references":  [
+                                          "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-eb652fb1-6f08-4484-80de-e70c39dbe4ff.png",
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/TowerShield/Crown_REP_XMIL_TowerShield_Breath01.png"
+                                      ],
+                       "prompt":  "Use case precise-object-edit. ONE transparent complete sprite. Image1 edit target is tower-shield crossbowman FATIGUE A. Image2 ordinary idle is exact SHIELD DIMENSIONS/design and costume reference. Correct only the pavise\u0027s current squat/low placement: in image1 shield is a little TOO SHORT and its bottom hangs below boot soles. Make shield about 4 percent TALLER and 3 percent NARROWER, restoring reference height-to-width proportions relative to same character. RAISE shield bottom to same ground baseline as visible left boot sole (about15 source pixels up), extend its top upward ~40 source pixels to achieve taller height. Adjust supporting bare left forearm/hand and resting crossbow upward with shield top naturally, retain right trigger-grip hand, shoulder/arm anatomy. Keep tired head/torso lean, all character head/body/limb proportions, CLOTHING/COLORS, hips, BOTH BOOTS and their source positions EXACTLY unchanged. Same blue ivory hood/tunic, sleeves, bracers, bare fingers, bolt pouch/belt and pants. Same whole crossbow stock/steel limbs/string/single bolt, no shooting. Same scalloped steel rim with rivets, blue worn planks and ivory TOWER logo; retain design and correct aspect ratio. No extra hands or gear. Same canvas/camera/scale and transparent clean alpha; no background, shadows, halo, text or VFX. The shield should be grounded AT BOOT SOLE level, never below ground. Preserve breathing difference between A/B."
+                   },
+                   {
+                       "unit":  "Republic_CrossbowMilitia_TowerShield",
+                       "key":  "Crown_REP_XMIL_TowerShield_Fatigue_02",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-XMIL-TowerShield-Fatigue/Crown_REP_XMIL_TowerShield_Fatigue_02.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-adc39e35-0ee1-4485-bf82-0a5b15c4b0a0.png",
+                       "references":  [
+                                          "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-4063241c-9f1e-4285-94a5-ec526d385cb9.png",
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/TowerShield/Crown_REP_XMIL_TowerShield_Breath01.png"
+                                      ],
+                       "prompt":  "Use case precise-object-edit. ONE transparent complete sprite. Image1 edit target is tower-shield crossbowman FATIGUE B. Image2 ordinary idle is exact SHIELD DIMENSIONS/design and costume reference. Correct only the pavise\u0027s current squat/low placement: in image1 shield is a little TOO SHORT and its bottom hangs below boot soles. Make shield about 4 percent TALLER and 3 percent NARROWER, restoring reference height-to-width proportions relative to same character. RAISE shield bottom to same ground baseline as visible left boot sole (about15 source pixels up), extend its top upward ~40 source pixels to achieve taller height. Adjust supporting bare left forearm/hand and resting crossbow upward with shield top naturally, retain right trigger-grip hand, shoulder/arm anatomy. Keep tired head/torso lean, all character head/body/limb proportions, CLOTHING/COLORS, hips, BOTH BOOTS and their source positions EXACTLY unchanged. Same blue ivory hood/tunic, sleeves, bracers, bare fingers, bolt pouch/belt and pants. Same whole crossbow stock/steel limbs/string/single bolt, no shooting. Same scalloped steel rim with rivets, blue worn planks and ivory TOWER logo; retain design and correct aspect ratio. No extra hands or gear. Same canvas/camera/scale and transparent clean alpha; no background, shadows, halo, text or VFX. The shield should be grounded AT BOOT SOLE level, never below ground. Preserve breathing difference between A/B."
+                   },
+                   {
+                       "unit":  "Shared_Falcon",
+                       "key":  "Crown_FALCON_Fatigue_01",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FALCON-Fatigue/Crown_FALCON_Fatigue_01.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-b029396b-715b-4f93-8197-543127cc24c8.png",
+                       "references":  [
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Additional/FALCON/Crown_FALCON_Idle_01.png"
+                                      ],
+                       "prompt":  "Use case identity-preserve. Asset ONE complete transparent game sprite FATIGUE IDLE A. Image1 is the SAME UNIT\u0027s normal idle edit target and exact identity/style/equipment/colors reference. Preserve head/body/limb proportions, ALL costume/equipment designs and their size, color palette/materials and reference linework/shading. Same normalized scale/framing and right-facing three-quarter view, whole subject/weapon visible with padding. True clean transparent alpha; NO background, ground/shadow, halo/vignette, text, VFX, blur or ghosting. Draw natural tired posture, no injury or new equipment. Same unarmored FLYING falcon, brown wings/back with dark primary tips and cream inner feather band, pale cream chest with same brown streak markings, brown/cream fanned tail, amber eye, black hooked beak with yellow cere, yellow feet and black talons. No tack, clothes or rider. Fatigue while still airborne: body hunches subtly, head droops and eyes remain watchful with lowered lid; beak very slightly parted for panting (no tongue). BOTH fully feathered wings spread out at a LOW-MID downward angle, still supporting flight, anatomically complete, NOT folded/perched/on ground or falling. Same original wing lengths/body/head/talon proportions and feather pattern/colors. Tail down and talons lightly tucked, keep chest center at reference hover anchor, NOT fitted to low claw/wingtip. Complete wings/tail in canvas, no broken feathers, sweat marks or speech."
+                   },
+                   {
+                       "unit":  "Shared_Falcon",
+                       "key":  "Crown_FALCON_Fatigue_02",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FALCON-Fatigue/Crown_FALCON_Fatigue_02.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-dd101486-ba8c-4539-a33b-3401b7c25a28.png",
+                       "references":  [
+                                          "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-b029396b-715b-4f93-8197-543127cc24c8.png",
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Additional/FALCON/Crown_FALCON_Idle_01.png"
+                                      ],
+                       "prompt":  "Use case identity-preserve. ONE complete transparent game sprite FATIGUE IDLE B. Image1 EDIT TARGET fatigue A, image2 normal idle identity/equipment/colors reference ONLY. Preserve ALL identity, head/body/limb proportions, materials, clothing/feather colors, equipment shapes/dimensions, canvas scale and registration. Independent hand-drawn breathing variant, no whole-image scaling or translation. Clean true transparent alpha, all parts visible with padding, no background/ground/shadow/halo/text/blur/VFX. Same weary AIRBORNE falcon. Keep torso/chest center, head size/location and tail/talons approximately fixed as hover anchor; do not align to claw tips. Wings only lift slightly ~10-15 degrees from A for gentle slow wingbeat, same anatomically complete feather layers, same wing lengths and volume (no stretching) and same markings/color bands. Head remains lowered, beak slightly parted for panting, amber eye hooded but awake. Preserve brown/cream chest streaks and tail, black beak/cere/yellow feet/talons. Still supports flight, no folded/perched wings or falling, no ground/contact/shadow."
+                   }
+               ],
+    "supersededTowerFrames":  [
+                                  {
+                                      "unit":  "Republic_CrossbowMilitia_TowerShield",
+                                      "key":  "Crown_REP_XMIL_TowerShield_Fatigue_01",
+                                      "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-XMIL-TowerShield-Fatigue/Crown_REP_XMIL_TowerShield_Fatigue_01.png",
+                                      "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-eb652fb1-6f08-4484-80de-e70c39dbe4ff.png",
+                                      "references":  [
+                                                         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/TowerShield/Crown_REP_XMIL_TowerShield_Breath01.png"
+                                                     ],
+                                      "prompt":  "Use case identity-preserve. Asset ONE complete transparent game sprite FATIGUE IDLE A. Image1 is the SAME UNIT\u0027s normal idle edit target and exact identity/style/equipment/colors reference. Preserve head/body/limb proportions, ALL costume/equipment designs and their size, color palette/materials and reference linework/shading. Same normalized scale/framing and right-facing three-quarter view, whole subject/weapon visible with padding. True clean transparent alpha; NO background, ground/shadow, halo/vignette, text, VFX, blur or ghosting. Draw natural tired posture, no injury or new equipment. Same young bare-fingered blue ivory-edged hooded crossbowman, ivory sleeves/brown bracers, blue tunic, gray-brown pants/brown boots/belt/cross-body strap and hip bolt pouch. Same enormous tall rectangular BLUE PLANK PAVISE with riveted steel rim, scalloped top, ivory TOWER emblem and existing worn paint. Same compact wood/steel crossbow, string and single bolt. Fatigue: head/shoulders slumped forward, left forearm supports on TOP of upright grounded tower shield, right BARE hand retains crossbow trigger/stock. Crossbow rests horizontally/slightly downward along shield\u0027s top instead of aiming; no shot. Shield stays complete same height/width/shape and logo, resting beside boots, shielding lower body as in reference. Keep natural arm/hand connections, no extra hands/shield/weapon, no loss of bowstring. No new face/beard."
+                                  },
+                                  {
+                                      "unit":  "Republic_CrossbowMilitia_TowerShield",
+                                      "key":  "Crown_REP_XMIL_TowerShield_Fatigue_02",
+                                      "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-XMIL-TowerShield-Fatigue/Crown_REP_XMIL_TowerShield_Fatigue_02.png",
+                                      "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-4063241c-9f1e-4285-94a5-ec526d385cb9.png",
+                                      "references":  [
+                                                         "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-eb652fb1-6f08-4484-80de-e70c39dbe4ff.png",
+                                                         "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/TowerShield/Crown_REP_XMIL_TowerShield_Breath01.png"
+                                                     ],
+                                      "prompt":  "Use case identity-preserve. ONE complete transparent game sprite FATIGUE IDLE B. Image1 EDIT TARGET fatigue A, image2 normal idle identity/equipment/colors reference ONLY. Preserve ALL identity, head/body/limb proportions, materials, clothing/feather colors, equipment shapes/dimensions, canvas scale and registration. Independent hand-drawn breathing variant, no whole-image scaling or translation. Clean true transparent alpha, all parts visible with padding, no background/ground/shadow/halo/text/blur/VFX. Keep whole SAME tall BLUE pavise, steel riveted rim, scalloped top, ivory tower logo, worn plank pattern, fixed grounded position/height/width. Same fully intact compact wood/steel crossbow and single bolt rest across its top. Left bare hand/forearm support on shield, right bare hand stays on stock trigger grip, natural joints. Only slight shoulders/chest inhale/head rise, still slumped with lowered gaze. Same blue ivory hood/tunic, sleeves/bracers, bolt pouch/belt/boots/pants, feet stationary. No extra hand or lost bowstring."
+                                  }
+                              ]
+}

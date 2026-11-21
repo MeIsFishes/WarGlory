@@ -1,0 +1,9 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. One full-body transparent game sprite. Image 1 is the original Ranger downward cut, edit target. Image 2 supplies only the white/pale-blue trail style. Keep EVERY character, equipment and pose element of image 1 unchanged. Redesign ONLY the existing dark motion arc as a broad white-core, pale icy-blue edged DOWNWARD motion ribbon on a TIGHTER curve farther INSIDE the frame. On the 1448x1086 canvas: begin tapered near (1210,80), curve through approximately (1330,300) and (1360,600), then (1300,900), and converge at the unchanged sword tip around (1206,1056). The ENTIRE ribbon, including feathery edges, must stay LEFT of x=1390, leaving a real transparent margin on the right. This tighter path is intentional; do not retain the old arc's extreme right boundary. Keep current long STRAIGHT single-handed sword and the NORMAL sword hand/wrist/grip exactly intact, long complete recurved bow in other hand/string, empty long straight scabbard on two straps/rings, three spare arrows. Keep same green goblin head/limbs/body proportions and clothing/colors, planted feet and stance. No body scaling or shifting to make room. The only change is the color, width and TIGHTER curvature of the downward motion arc. One smooth broad white ribbon from high to low ending at current lower sword tip, no other effects. Complete transparent full-body sprite, no background/haze/ground/text/sheets.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Ranger/Crown_GOB_GrizzikFusion_Ranger_Attack_02.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_VikingWarrior/Primary/Crown_NOR_VKW_PrimaryAttack_02.png"
+  ],
+  "transparent_background": true
+}

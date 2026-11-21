@@ -1,0 +1,1 @@
+{"result":"input validation failed before generation","error":"AbsolutePathBuf deserialized without a base path","cause":"orchestration path binding did not persist across continuation","correction":"restored full observed workspace path; prompt unchanged","output":null}

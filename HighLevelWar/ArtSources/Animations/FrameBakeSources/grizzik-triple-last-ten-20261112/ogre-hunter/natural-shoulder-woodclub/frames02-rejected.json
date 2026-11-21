@@ -1,0 +1,14 @@
+[
+  {
+    "pose": "Attack_01",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-5cdaebca-819e-4b13-901e-c46b9b6b6d65.png",
+    "request": "attack-01-request.json",
+    "reason": "Back bow visible string segments not collinear; right motion ribbon margin requires full alpha check; whole redraw required."
+  },
+  {
+    "pose": "Attack_01 revision1",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-ed081973-16e2-4cb4-9d6f-fc7f15b741d2.png",
+    "request": "attack-01-bowstring-revision-request.json",
+    "reason": "Neutral grid confirms upper and lower bow string segments retain different chord lines. Not adopted."
+  }
+]

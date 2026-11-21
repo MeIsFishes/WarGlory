@@ -1,0 +1,8 @@
+{
+  "prompt": "Precise object edit, ONE complete transparent Boar Archer game sprite. Image1 is target; image2 correct new +15% bow baseline. Preserve EXACT all image1 anatomy/pose, rider and mount volumes, clothing/armor/colors, hands/fingers, loose arrow, boar four legs/hooves/head/tusks, saddle/quiver/rein and full1536x1024 canvas. Only correct the wooden BOW and its matching relaxed string: image1 bow has grown slightly TOO LARGE compared with image2. Reduce the WHOLE BOW by approximately 8% about its FIXED wrapped GRIP at existing hand, NOT about image centre: shorten upper and lower limbs by that modest proportion, preserve the same curved design, wood thickness and orientation. Final full end-to-end chord about505 to520 pixels, same physical weapon as image2. Both tips and ONE relaxed straight string fully visible; no extra limbs or strings, loose arrow stays separate. Do NOT shrink or move any body, hand, head, torso, limb, boar, equipment, saddle or tusks. No other changes. Preserve existing tusk white wind exactly if present; no wind on bow/arrow. This is ONLY a slight correction to match the user requested longer bow, not another length increase. Genuine transparent alpha/no background/floor/shadow/haze/text.",
+  "transparent_background": true,
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-archer-20261112/iterations/Fatigue_B-bow-unify-overshoot.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-archer-20261112/current/Crown_GOB_GrizzikFusion_BoarArcher_Idle_A.png"
+  ]
+}

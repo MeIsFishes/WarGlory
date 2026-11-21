@@ -1,0 +1,212 @@
+{
+  "tool": "Built-in ImageGen",
+  "baseIdleReferences": [
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_01.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_05.png"
+  ],
+  "styleReferences": [
+    "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1/George_L1_Idle_A.png"
+  ],
+  "frames": [
+    {
+      "level": 1,
+      "frame": "A",
+      "file": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Morgan_L1_Idle_A.png",
+      "prompt": "Edit the supplied LARGE full 1254x1254 transparent Level 1 game sprite very locally. Remove the tiny visible brown square repair patch and stitches from the old woman's red shoulder cape. Repaint that area as uninterrupted clean solid crimson cloth with the same broad simple fabric shading and preserve the existing ivory hem. The garment is modest but well-made and fully intact, with no tears, patches, mending, fraying or symbols. Make no other visual changes. Maintain the current large subject, same camera and pose, precisely the same hue, broad matte shading and dark outline, age and silver bun, her open book and oak staff and how she holds them, her untarnished gray robe, the existing Imperial wyvern including the original wing pose, scale, olive scales, tan membranes and saddle. Fully alpha-transparent background, no shadow. Keep all of the rider and beast inside the same square image.",
+      "referencePathsAtGeneration": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-d270b38c-2b36-4145-8fdd-423c0f957740.png"
+      ],
+      "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-c7ddf6bc-4399-4704-bc72-70b0a64ed420.png",
+      "intermediateSprite": {
+        "prompt": "Create one transparent PNG for a medieval tactical game's existing sprite set by locally editing the supplied actual in-game Imperial Wyvern Knight idle sprite. Preserve the EXISTING mount exactly, its olive gray-green low-detail painted scales, tan bat wing membranes, cream underside, horns, small open mouth, curled tail, two tucked hind feet, brown leather harness and crimson-and-ivory saddle tack. Preserve its existing downward right-facing three-quarter camera angle, exact pose, canvas placement, same mount proportions / wing span / saddle and belly center, same outline and shading, fixed pixel scale. Only replace the human rider seated astride the same saddle. Same compact human scale as the original rider. Paint the rider in the in-game reference's bold dark outlines and simplified matte light and dark blocks, small readable low-frequency detail. She is Morgan, an unmistakably elderly woman, a weathered nose, gray-white hair in a compact low bun, no helmet. No human armor. Her right hand holds the narrow grip of a forked brown oak wand-like staff diagonally upright as tall as she is, her left palm holds an open leather grimoire with cream pages in front of her, fully visible. Both hands clearly separate. Draped imperial crimson cloth, thin ivory borders, dark brown-charcoal full-length underrobe. Remove sword and shield, no lingering outlines. Her boots fit the stirrups. True transparent background only, no ground, drop shadow, effects, text, or scenery. Entire sprite inside canvas. Unadorned heavy studio illustration and smooth gradient lighting are inappropriate here. Level 1 costume: small patched crimson shoulder cape, simple charcoal layered riding robe, unadorned oak fork, simple open leather book, plain belt. Frame A wings up: use the actual wings-up source. Preserve wing shapes, body and saddle as given. Woman upright and focused on the open book.",
+        "referencePathsAtGeneration": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_01.png"
+        ],
+        "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-5ee23ef2-a4e3-4281-a416-7a5fff9c5461.png"
+      },
+      "sha256": "5F359E90049D4BA1ED11745D62D6BB46A293504EE8998E50511F84A12892C8CD",
+      "largeDraft": {
+        "prompt": "Redraw the supplied first image as a large, high pixel-density transparent in-game sprite of Morgan riding the olive green imperial wyvern, with an actually alpha-transparent square canvas. Zoom the character and mount substantially so the sprite takes up about 76–82 percent of the canvas width or height, with at least 7 percent transparent margin on every side. Draw every wingtip, tail and the staff entirely inside the canvas. Use first image for anatomy, exact wing pose (both wings raised on the upstroke), three-quarter right-facing view, pose, proportion and identity. The other two game sprites are style references only for large matte shaded color blocks, thick dark outlines and sparse interior lines. She is explicitly elderly with a silver bun, a few clear folds in the face and a long nose. Holding a rustic genuine forked oak staff firmly in one hand and visibly supporting an open spellbook in her other hand. Retain the compact rider-to-wyvern ratio, leather saddle and cropped red and ivory tack, olive scales, tan-orange membranes, same orange eye, face, tail and two tucked hind feet. Her specific Level 1 costume uses short patched crimson shoulder cape with a single broad pale edging, plain belt, plain wooden forked staff and plain dark open book. Shape her robe with a few broad red, ivory and charcoal areas, no fine pattern or texture; use flat leather and simplify scale drawing, preserving mount colors. Keep dark outlines, simple forms and readability of a medieval fantasy tactical game animation frame. No scenery, vignette, shadow, text or visible magic. High native resolution.",
+        "referencePathsAtGeneration": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Morgan_L1_Idle_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png"
+        ],
+        "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-d270b38c-2b36-4145-8fdd-423c0f957740.png"
+      }
+    },
+    {
+      "level": 1,
+      "frame": "B",
+      "file": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Morgan_L1_Idle_B.png",
+      "prompt": "Edit the supplied LARGE full 1254x1254 transparent Level 1 game sprite very locally. Remove the tiny visible brown square repair patch and stitches from the old woman's red shoulder cape. Repaint that area as uninterrupted clean solid crimson cloth with the same broad simple fabric shading and preserve the existing ivory hem. The garment is modest but well-made and fully intact, with no tears, patches, mending, fraying or symbols. Make no other visual changes. Maintain the current large subject, same camera and pose, precisely the same hue, broad matte shading and dark outline, age and silver bun, her open book and oak staff and how she holds them, her untarnished gray robe, the existing Imperial wyvern including the original wing pose, scale, olive scales, tan membranes and saddle. Fully alpha-transparent background, no shadow. Keep all of the rider and beast inside the same square image.",
+      "referencePathsAtGeneration": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-2b3bd9a9-42e6-4d66-bfff-28d8fbac7163.png"
+      ],
+      "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-be94a863-c612-4f24-aa6a-5296a43dc8ae.png",
+      "intermediateSprite": {
+        "prompt": "Create one transparent PNG for a medieval tactical game's existing sprite set by locally editing the supplied actual in-game Imperial Wyvern Knight idle sprite. Preserve the EXISTING mount exactly, its olive gray-green low-detail painted scales, tan bat wing membranes, cream underside, horns, small open mouth, curled tail, two tucked hind feet, brown leather harness and crimson-and-ivory saddle tack. Preserve its existing downward right-facing three-quarter camera angle, exact pose, canvas placement, same mount proportions / wing span / saddle and belly center, same outline and shading, fixed pixel scale. Only replace the human rider seated astride the same saddle. Same compact human scale as the original rider. Paint the rider in the in-game reference's bold dark outlines and simplified matte light and dark blocks, small readable low-frequency detail. She is Morgan, an unmistakably elderly woman, a weathered nose, gray-white hair in a compact low bun, no helmet. No human armor. Her right hand holds the narrow grip of a forked brown oak wand-like staff diagonally upright as tall as she is, her left palm holds an open leather grimoire with cream pages in front of her, fully visible. Both hands clearly separate. Draped imperial crimson cloth, thin ivory borders, dark brown-charcoal full-length underrobe. Remove sword and shield, no lingering outlines. Her boots fit the stirrups. True transparent background only, no ground, drop shadow, effects, text, or scenery. Entire sprite inside canvas. Unadorned heavy studio illustration and smooth gradient lighting are inappropriate here. Image 1 fixes the mount and wing position; Image 2 fixes Morgan's body, age, face, hairstyle, and style. Paint her according to the requested level costume below. Level 1 costume: small patched crimson shoulder cape, simple charcoal layered riding robe, unadorned oak fork, simple open leather book, plain belt. Frame B wings down: use the actual wings-down source as the base. Preserve the original wings-down shapes, body and saddle as given. Woman at same scale and seat height, shoulders leaning a few degrees forward; same equipment and face as Morgan A when provided.",
+        "referencePathsAtGeneration": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_05.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Morgan_L1_Idle_A.png"
+        ],
+        "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-e8518c25-ca13-40c9-915a-38245eb643ac.png"
+      },
+      "sha256": "E385CD22C56423F084EEADF20BD31B8860EF8E720CC84582EA69E77DF2EC8110",
+      "largeDraft": {
+        "prompt": "Redraw the supplied first image as a large, high pixel-density transparent in-game sprite of Morgan riding the olive green imperial wyvern, with an actually alpha-transparent square canvas. Zoom the character and mount substantially so the sprite takes up about 76–82 percent of the canvas width or height, with at least 7 percent transparent margin on every side. Draw every wingtip, tail and the staff entirely inside the canvas. Use first image for anatomy, exact wing pose (both wings on the downstroke), three-quarter right-facing view, pose, proportion and identity. The other two game sprites are style references only for large matte shaded color blocks, thick dark outlines and sparse interior lines. She is explicitly elderly with a silver bun, a few clear folds in the face and a long nose. Holding a rustic genuine forked oak staff firmly in one hand and visibly supporting an open spellbook in her other hand. Retain the compact rider-to-wyvern ratio, leather saddle and cropped red and ivory tack, olive scales, tan-orange membranes, same orange eye, face, tail and two tucked hind feet. Her specific Level 1 costume uses short patched crimson shoulder cape with a single broad pale edging, plain belt, plain wooden forked staff and plain dark open book. Shape her robe with a few broad red, ivory and charcoal areas, no fine pattern or texture; use flat leather and simplify scale drawing, preserving mount colors. Keep dark outlines, simple forms and readability of a medieval fantasy tactical game animation frame. No scenery, vignette, shadow, text or visible magic. High native resolution.",
+        "referencePathsAtGeneration": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Morgan_L1_Idle_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png"
+        ],
+        "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-2b3bd9a9-42e6-4d66-bfff-28d8fbac7163.png"
+      }
+    },
+    {
+      "level": 2,
+      "frame": "A",
+      "file": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Morgan_L2_Idle_A.png",
+      "prompt": "Redraw the supplied first image as a large, high pixel-density transparent in-game sprite of Morgan riding the olive green imperial wyvern, with an actually alpha-transparent square canvas. Zoom the character and mount substantially so the sprite takes up about 76–82 percent of the canvas width or height, with at least 7 percent transparent margin on every side. Draw every wingtip, tail and the staff entirely inside the canvas. Use first image for anatomy, exact wing pose (both wings raised on the upstroke), three-quarter right-facing view, pose, proportion and identity. The other two game sprites are style references only for large matte shaded color blocks, thick dark outlines and sparse interior lines. She is explicitly elderly with a silver bun, a few clear folds in the face and a long nose. Holding a rustic genuine forked oak staff firmly in one hand and visibly supporting an open spellbook in her other hand. Retain the compact rider-to-wyvern ratio, leather saddle and cropped red and ivory tack, olive scales, tan-orange membranes, same orange eye, face, tail and two tucked hind feet. Her specific Level 2 costume uses one small upright collar and a split crimson cape with a plain ivory hem flowing behind the saddle, a single silver staff hoop and plain brass book clasp. Shape her robe with a few broad red, ivory and charcoal areas, no fine pattern or texture; use flat leather and simplify scale drawing, preserving mount colors. Keep dark outlines, simple forms and readability of a medieval fantasy tactical game animation frame. No scenery, vignette, shadow, text or visible magic. High native resolution.",
+      "referencePathsAtGeneration": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Morgan_L2_Idle_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png"
+      ],
+      "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-7a9b06c7-5a1c-44f5-9eb0-d39c9d5916a7.png",
+      "intermediateSprite": {
+        "prompt": "Edit only the rider's clothing and details in the FIRST attached actual sprite of elderly archmage Morgan on the Imperial wyvern. Keep the image square and 1254 by 1254 with genuinely transparent background. Preserve the exact absolute size and position of the dragon head, torso, saddle, tail, wing roots and tips, and rider head seen in the first sprite. Very wide transparent margins. Subject fills only the center 40% of the canvas width, at roughly x=400–900, y=375–830. Match existing wing phase exactly. Edit Morgan to level 2 with a small upright collar and a plain split crimson cape extending just behind her saddle, one silver hoop on the same brown forked oak staff, and a tiny clasp on the open book. Both hands still visibly grip staff and support her open book. No zooming or reframing. The second and third in-game pictures are style references only for clear dark contour, big simple red / cream shapes, and sparse restrained detail. Keep her older face, silver bun, charcoal robe, and the olive green creature with tan wings. No effects, no text, no ground. One complete sprite.",
+        "referencePathsAtGeneration": [
+          "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-5ee23ef2-a4e3-4281-a416-7a5fff9c5461.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png"
+        ],
+        "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-f053997a-4914-4959-be1f-3834e0e49aeb.png"
+      },
+      "sha256": "868B89701F157955725F33B1C9E03197042324F206C4C83081E2636D0717E288"
+    },
+    {
+      "level": 2,
+      "frame": "B",
+      "file": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Morgan_L2_Idle_B.png",
+      "prompt": "Redraw the supplied first image as a large, high pixel-density transparent in-game sprite of Morgan riding the olive green imperial wyvern, with an actually alpha-transparent square canvas. Zoom the character and mount substantially so the sprite takes up about 76–82 percent of the canvas width or height, with at least 7 percent transparent margin on every side. Draw every wingtip, tail and the staff entirely inside the canvas. Use first image for anatomy, exact wing pose (both wings on the downstroke), three-quarter right-facing view, pose, proportion and identity. The other two game sprites are style references only for large matte shaded color blocks, thick dark outlines and sparse interior lines. She is explicitly elderly with a silver bun, a few clear folds in the face and a long nose. Holding a rustic genuine forked oak staff firmly in one hand and visibly supporting an open spellbook in her other hand. Retain the compact rider-to-wyvern ratio, leather saddle and cropped red and ivory tack, olive scales, tan-orange membranes, same orange eye, face, tail and two tucked hind feet. Her specific Level 2 costume uses one small upright collar and a split crimson cape with a plain ivory hem flowing behind the saddle, a single silver staff hoop and plain brass book clasp. Shape her robe with a few broad red, ivory and charcoal areas, no fine pattern or texture; use flat leather and simplify scale drawing, preserving mount colors. Keep dark outlines, simple forms and readability of a medieval fantasy tactical game animation frame. No scenery, vignette, shadow, text or visible magic. High native resolution.",
+      "referencePathsAtGeneration": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level2/Morgan_L2_Idle_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png"
+      ],
+      "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-587b66f1-972d-4119-8450-f91de0d3e44d.png",
+      "intermediateSprite": {
+        "prompt": "Create one transparent PNG for a medieval tactical game's existing sprite set by locally editing the supplied actual in-game Imperial Wyvern Knight idle sprite. Preserve the EXISTING mount exactly, its olive gray-green low-detail painted scales, tan bat wing membranes, cream underside, horns, small open mouth, curled tail, two tucked hind feet, brown leather harness and crimson-and-ivory saddle tack. Preserve its existing downward right-facing three-quarter camera angle, exact pose, canvas placement, same mount proportions / wing span / saddle and belly center, same outline and shading, fixed pixel scale. Only replace the human rider seated astride the same saddle. Same compact human scale as the original rider. Paint the rider in the in-game reference's bold dark outlines and simplified matte light and dark blocks, small readable low-frequency detail. She is Morgan, an unmistakably elderly woman, a weathered nose, gray-white hair in a compact low bun, no helmet. No human armor. Her right hand holds the narrow grip of a forked brown oak wand-like staff diagonally upright as tall as she is, her left palm holds an open leather grimoire with cream pages in front of her, fully visible. Both hands clearly separate. Draped imperial crimson cloth, thin ivory borders, dark brown-charcoal full-length underrobe. Remove sword and shield, no lingering outlines. Her boots fit the stirrups. True transparent background only, no ground, drop shadow, effects, text, or scenery. Entire sprite inside canvas. Unadorned heavy studio illustration and smooth gradient lighting are inappropriate here. Image 1 fixes the mount and wing position; Image 2 fixes Morgan's body, age, face, hairstyle, and style. Paint her according to the requested level costume below. Level 2 costume: high short cloth collar, longer split crimson cape with ivory edge swinging behind saddle, silver hoop on oak, brass clasp on grimoire. Frame B wings down: use the actual wings-down source as the base. Preserve the original wings-down shapes, body and saddle as given. Woman at same scale and seat height, shoulders leaning a few degrees forward; same equipment and face as Morgan A when provided.",
+        "referencePathsAtGeneration": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_05.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Morgan_L1_Idle_A.png"
+        ],
+        "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-cfe8e065-f5c0-41b4-b513-34d20c468e40.png"
+      },
+      "sha256": "BD350315E73F2BAF5BAF483A4EDF2B79FE5E51F2D44C34FE4039933CBF67262F"
+    },
+    {
+      "level": 3,
+      "frame": "A",
+      "file": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Morgan_L3_Idle_A.png",
+      "prompt": "Redraw the supplied first image as a large, high pixel-density transparent in-game sprite of Morgan riding the olive green imperial wyvern, with an actually alpha-transparent square canvas. Zoom the character and mount substantially so the sprite takes up about 76–82 percent of the canvas width or height, with at least 7 percent transparent margin on every side. Draw every wingtip, tail and the staff entirely inside the canvas. Use first image for anatomy, exact wing pose (both wings raised on the upstroke), three-quarter right-facing view, pose, proportion and identity. The other two game sprites are style references only for large matte shaded color blocks, thick dark outlines and sparse interior lines. She is explicitly elderly with a silver bun, a few clear folds in the face and a long nose. Holding a rustic genuine forked oak staff firmly in one hand and visibly supporting an open spellbook in her other hand. Retain the compact rider-to-wyvern ratio, leather saddle and cropped red and ivory tack, olive scales, tan-orange membranes, same orange eye, face, tail and two tucked hind feet. Her specific Level 3 costume uses compact two-step crimson shoulder mantle with a simple solid ivory edge, one small belt scroll, two dark iron rings on the wooden staff and simple dark iron book corners. Shape her robe with a few broad red, ivory and charcoal areas, no fine pattern or texture; use flat leather and simplify scale drawing, preserving mount colors. Keep dark outlines, simple forms and readability of a medieval fantasy tactical game animation frame. No scenery, vignette, shadow, text or visible magic. High native resolution.",
+      "referencePathsAtGeneration": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Morgan_L3_Idle_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png"
+      ],
+      "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-8f16af00-69d4-43f7-8eae-a0f7126b6acb.png",
+      "intermediateSprite": {
+        "prompt": "Precisely edit the supplied transparent 1254 by 1254 in-game sprite of Morgan (the FIRST image). Keep the large empty transparent margins, the same exact absolute pixel coordinates, and the same size and pose of the wyvern. The visible sprite should occupy only the central 40% of the canvas width, around x=400–900 and y=374–830, with the two wings raised. Only refine the costume from her existing level 1 to level 3. Add a compact crimson double-layered stepped shoulder mantle with a plain ivory edge, one small scroll at the belt, two iron rings on the plain oak staff and plain iron corners on the open book. The rider, staff grip, book grip, old face, silver bun, same two wings, saddle, tail, claws and wyvern head stay in the identical places. The in-game mage and archer in images two and three guide bold dark outline and sparse, big color blocks only. No engravings, embroidery, fine details, scenery, contact shadow, gradient background or effects. Return a single genuinely transparent PNG game sprite.",
+        "referencePathsAtGeneration": [
+          "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-5ee23ef2-a4e3-4281-a416-7a5fff9c5461.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png"
+        ],
+        "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-5968113c-ecc5-43c9-a561-6c49e0da8579.png"
+      },
+      "sha256": "C223B2F514FE21D6B6D546D14CD5E5D4977FE00680117AB2451827C83AE06367"
+    },
+    {
+      "level": 3,
+      "frame": "B",
+      "file": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Morgan_L3_Idle_B.png",
+      "prompt": "Redraw the supplied first image as a large, high pixel-density transparent in-game sprite of Morgan riding the olive green imperial wyvern, with an actually alpha-transparent square canvas. Zoom the character and mount substantially so the sprite takes up about 76–82 percent of the canvas width or height, with at least 7 percent transparent margin on every side. Draw every wingtip, tail and the staff entirely inside the canvas. Use first image for anatomy, exact wing pose (both wings on the downstroke), three-quarter right-facing view, pose, proportion and identity. The other two game sprites are style references only for large matte shaded color blocks, thick dark outlines and sparse interior lines. She is explicitly elderly with a silver bun, a few clear folds in the face and a long nose. Holding a rustic genuine forked oak staff firmly in one hand and visibly supporting an open spellbook in her other hand. Retain the compact rider-to-wyvern ratio, leather saddle and cropped red and ivory tack, olive scales, tan-orange membranes, same orange eye, face, tail and two tucked hind feet. Her specific Level 3 costume uses compact two-step crimson shoulder mantle with a simple solid ivory edge, one small belt scroll, two dark iron rings on the wooden staff and simple dark iron book corners. Shape her robe with a few broad red, ivory and charcoal areas, no fine pattern or texture; use flat leather and simplify scale drawing, preserving mount colors. Keep dark outlines, simple forms and readability of a medieval fantasy tactical game animation frame. No scenery, vignette, shadow, text or visible magic. High native resolution.",
+      "referencePathsAtGeneration": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level3/Morgan_L3_Idle_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png"
+      ],
+      "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-9ff4d201-754f-4987-90cc-e502c117f164.png",
+      "intermediateSprite": {
+        "prompt": "Edit only the rider's clothing and details in the FIRST attached actual sprite of elderly archmage Morgan on the Imperial wyvern. Keep the image square and 1254 by 1254 with genuinely transparent background. Preserve the exact absolute size and position of the dragon head, torso, saddle, tail, wing roots and tips, and rider head seen in the first sprite. Very wide transparent margins. Subject fills only the center 40% of the canvas width, at roughly x=410–900, y=455–825. Match existing wing phase exactly. Edit Morgan to level 3 with a compact two-step crimson shoulder mantle with a solid ivory edge, one small belt scroll, two iron rings on her oak staff and simple dark iron book corners. Both hands still visibly grip staff and support her open book. No zooming or reframing. The second and third in-game pictures are style references only for clear dark contour, big simple red / cream shapes, and sparse restrained detail. Keep her older face, silver bun, charcoal robe, and the olive green creature with tan wings. No effects, no text, no ground. One complete sprite.",
+        "referencePathsAtGeneration": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level1/Morgan_L1_Idle_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png"
+        ],
+        "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-d29de71c-66d7-4b7d-82f5-e82a75015397.png"
+      },
+      "sha256": "1AE536CAF4ABC96FF527C5FCE6673A94D72F6B0DB8F53EA3434B1111D93840C0"
+    },
+    {
+      "level": 4,
+      "frame": "A",
+      "file": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Morgan_L4_Idle_A.png",
+      "prompt": "Generate one actual transparent PNG game sprite. Image 1 is the precise pose, scale, framing and placement reference for the existing olive green Imperial wyvern with ochre tan membranes and crimson saddle, keep the mount the same and in exactly that wing phase. Image 2 is Morgan's level-1 identity reference, an older woman in charcoal robes and muted crimson with ivory edging, gray bun, visibly old cheek and nose, left hand supporting the open book and right hand gripping a forked oak staff. Image 3, the in-game Imperial mage, is the primary visual reference for simple cloth, face, and magic gear; Image 4, the in-game Imperial archer, shows the shape language and texture density at actual unit scale. The rider is her own character, with no knight armor, weapon, shield, uniform insignia or borrowed costume. Match the game's clean thick dark contour, solid color shapes and two or three matte broad value blocks per material, plain wide bands, a few large expressive folds, solid hair shapes. Minimize interior detail, no ornate embroidery, fine filigree, scrollwork, line hatching, painterly pores, lens effects, stylized background or floor shadow. No text. Keep the existing pose, riding proportions, same torso / saddle placement and same transparent margins as the source. Both feet remain tucked or in stirrups. Show the whole creature and rider. Level 4 costume: a strongly readable crescent cloth collar with a simple ivory lining, one crimson brooch, angular three-panel cape with solid colors, a blocky violet inset in the same oak fork, larger plain dark brown leather book with broad cream pages. Only big shapes. Frame A: wings up exactly as reference 1.",
+      "referencePathsAtGeneration": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_01.png",
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-5ee23ef2-a4e3-4281-a416-7a5fff9c5461.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png"
+      ],
+      "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-65a7990d-4b20-4ebb-9d39-bb54902e492f.png",
+      "sha256": "F6E8564C3B73A6B4427643E2FF52E4BE1129BA0040D255687A3FACA16F62BA06"
+    },
+    {
+      "level": 4,
+      "frame": "B",
+      "file": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Morgan_L4_Idle_B.png",
+      "prompt": "Generate one actual transparent PNG game sprite. Image 1 is the precise pose, scale, framing and placement reference for the existing olive green Imperial wyvern with ochre tan membranes and crimson saddle, keep the mount the same and in exactly that wing phase. Image 2 is Morgan's level-1 identity reference, an older woman in charcoal robes and muted crimson with ivory edging, gray bun, visibly old cheek and nose, left hand supporting the open book and right hand gripping a forked oak staff. Image 3, the in-game Imperial mage, is the primary visual reference for simple cloth, face, and magic gear; Image 4, the in-game Imperial archer, shows the shape language and texture density at actual unit scale. The rider is her own character, with no knight armor, weapon, shield, uniform insignia or borrowed costume. Match the game's clean thick dark contour, solid color shapes and two or three matte broad value blocks per material, plain wide bands, a few large expressive folds, solid hair shapes. Minimize interior detail, no ornate embroidery, fine filigree, scrollwork, line hatching, painterly pores, lens effects, stylized background or floor shadow. No text. Keep the existing pose, riding proportions, same torso / saddle placement and same transparent margins as the source. Both feet remain tucked or in stirrups. Show the whole creature and rider. Level 4 costume: a strongly readable crescent cloth collar with a simple ivory lining, one crimson brooch, angular three-panel cape with solid colors, a blocky violet inset in the same oak fork, larger plain dark brown leather book with broad cream pages. Only big shapes. Frame B: wings down exactly as reference 1.",
+      "referencePathsAtGeneration": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_05.png",
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-5ee23ef2-a4e3-4281-a416-7a5fff9c5461.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png"
+      ],
+      "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-ad2dcd1a-1c1b-43ae-b80c-aa17bc3292c4.png",
+      "sha256": "4A6DF8E0FB823949DDF1FCC0AEDF11B403A8DE6CFBE27DD4FAC22F388B135664"
+    },
+    {
+      "level": 5,
+      "frame": "A",
+      "file": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Morgan_L5_Idle_A.png",
+      "prompt": "Generate one actual transparent PNG game sprite. Image 1 is the precise pose, scale, framing and placement reference for the existing olive green Imperial wyvern with ochre tan membranes and crimson saddle, keep the mount the same and in exactly that wing phase. Image 2 is Morgan's level-1 identity reference, an older woman in charcoal robes and muted crimson with ivory edging, gray bun, visibly old cheek and nose, left hand supporting the open book and right hand gripping a forked oak staff. Image 3, the in-game Imperial mage, is the primary visual reference for simple cloth, face, and magic gear; Image 4, the in-game Imperial archer, shows the shape language and texture density at actual unit scale. The rider is her own character, with no knight armor, weapon, shield, uniform insignia or borrowed costume. Match the game's clean thick dark contour, solid color shapes and two or three matte broad value blocks per material, plain wide bands, a few large expressive folds, solid hair shapes. Minimize interior detail, no ornate embroidery, fine filigree, scrollwork, line hatching, painterly pores, lens effects, stylized background or floor shadow. No text. Keep the existing pose, riding proportions, same torso / saddle placement and same transparent margins as the source. Both feet remain tucked or in stirrups. Show the whole creature and rider. Level 5 costume: a small plain silver brow circlet, broader flared split shoulder mantle with a single solid ivory border, and two long dark-crimson cloak tails flowing over the saddle with large simple shapes. The same forked oak staff holds one deep plum crystal in an unadorned dark metal fitting. The book is open and held in her palm, broad charcoal cover with only one simple metal clasp and ivory pages. Keep the face legibly old. Reserve a small amethyst cloth lining as an accent. Superior appearance through silhouette and clean blocks rather than ornament. Frame A: wings up exactly as reference 1.",
+      "referencePathsAtGeneration": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_01.png",
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-5ee23ef2-a4e3-4281-a416-7a5fff9c5461.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png"
+      ],
+      "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-82d581bc-1711-4f08-8b85-8ec33da1544d.png",
+      "sha256": "DAC696915F3E004993F9D2AFD161DF05DD22F47304FB237D55077C5D26007A30"
+    },
+    {
+      "level": 5,
+      "frame": "B",
+      "file": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Morgan_L5_Idle_B.png",
+      "prompt": "Generate one actual transparent PNG game sprite. Image 1 is the precise pose, scale, framing and placement reference for the existing olive green Imperial wyvern with ochre tan membranes and crimson saddle, keep the mount the same and in exactly that wing phase. Image 2 is Morgan's level-1 identity reference, an older woman in charcoal robes and muted crimson with ivory edging, gray bun, visibly old cheek and nose, left hand supporting the open book and right hand gripping a forked oak staff. Image 3, the in-game Imperial mage, is the primary visual reference for simple cloth, face, and magic gear; Image 4, the in-game Imperial archer, shows the shape language and texture density at actual unit scale. The rider is her own character, with no knight armor, weapon, shield, uniform insignia or borrowed costume. Match the game's clean thick dark contour, solid color shapes and two or three matte broad value blocks per material, plain wide bands, a few large expressive folds, solid hair shapes. Minimize interior detail, no ornate embroidery, fine filigree, scrollwork, line hatching, painterly pores, lens effects, stylized background or floor shadow. No text. Keep the existing pose, riding proportions, same torso / saddle placement and same transparent margins as the source. Both feet remain tucked or in stirrups. Show the whole creature and rider. Level 5 costume: a small plain silver brow circlet, broader flared split shoulder mantle with a single solid ivory border, and two long dark-crimson cloak tails flowing over the saddle with large simple shapes. The same forked oak staff holds one deep plum crystal in an unadorned dark metal fitting. The book is open and held in her palm, broad charcoal cover with only one simple metal clasp and ivory pages. Keep the face legibly old. Reserve a small amethyst cloth lining as an accent. Superior appearance through silhouette and clean blocks rather than ornament. Frame B: wings down exactly as reference 1.",
+      "referencePathsAtGeneration": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_05.png",
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-5ee23ef2-a4e3-4281-a416-7a5fff9c5461.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/Additional/IMP-MAG/Crown_IMP_MAG_Idle_01.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-BOW/Crown_IMP_BOW_Idle_Flat_01.png"
+      ],
+      "builtInImageGenOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-87d26d24-6327-4375-9c0d-2d5a16e30a01.png",
+      "sha256": "E4278BAE9895F91F52B8A2D26A827681C472D59F334FB0DDD1C18C87077B3301"
+    }
+  ]
+}

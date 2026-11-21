@@ -1,0 +1,413 @@
+{
+  "tool": "builtin image_gen",
+  "oneWholeSpritePerCall": true,
+  "noProgrammaticArtworkEdits": true,
+  "current": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Idle_A.png",
+  "currentHash": "88DF1B5FF37AEE51B7A460FC6E1199229051F43E2DD849CCD83880D689A167E5",
+  "inputArchiveMapping": {
+    "firstEleven": "rejected-saddle-carried/",
+    "backFirstFour": "rejected-short-spear-wavy-bow/",
+    "note": "Older request reference paths in Originals refer to their archived historical versions at the time of that request, not the present Idle_A replacement. Exact generated input versions also remain in listed builtin output caches.",
+    "withdrawnOneHand": "rejected-one-hand-reins-upright-bow/"
+  },
+  "currentPrompt": "frames02-idle-a-bow-result.json",
+  "outputs": [
+    {
+      "index": 1,
+      "sessionKey": "forestIdleResult",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-75dbfe8e-fec0-4c09-8513-3dcbd91bdc5a.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 2,
+      "sessionKey": "forestIdleResult2",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-841b31ce-144f-4b0b-857a-4e4fe76fbbd8.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 3,
+      "sessionKey": "forestIdleResult3",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-e70cdc6a-c8d4-4b91-8d5d-65da288e9f13.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 4,
+      "sessionKey": "forestResultIdle_B",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-1c2cf55d-f542-417d-9da9-ac73e38a1da5.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 5,
+      "sessionKey": "forestResultFatigue_A",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-6dfadc69-ab1c-4179-bb39-21da741a01e6.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 6,
+      "sessionKey": "forestResultFatigue_B",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-8fa2658c-7978-457f-8684-7813239a1d65.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 7,
+      "sessionKey": "forestResultFatigue_B2",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-334f5a4d-9a34-4ed8-ae9f-eaa8b88ec3fd.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 8,
+      "sessionKey": "forestResultMove_A",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-a36ce880-4087-49bd-b22e-a872af837a72.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 9,
+      "sessionKey": "forestResultMove_B",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-a424c525-a309-45da-8b93-6713c424aa4d.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 10,
+      "sessionKey": "forestResultAttack_01",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-dd443bd5-f82f-4d3d-a0ea-fd8c676c6a92.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 11,
+      "sessionKey": "forestResultAttack_01v2",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-b70c88e6-1af9-4edd-9a5d-c8dda415eb3e.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 12,
+      "sessionKey": "forestResultAttack_02",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-b6908394-03d8-4bb2-86f6-7f788ba67908.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 13,
+      "sessionKey": "forestResultAttack_02v2",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-1c429cd1-8fdc-40bb-855d-2232f1ea287a.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 14,
+      "sessionKey": "forestResultRanged",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-f8ded8c7-599e-44db-b850-1c2b2cd60600.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 15,
+      "sessionKey": "forestResultHit_Light",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-875b294b-29af-4298-8b61-e8622c617fd6.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 16,
+      "sessionKey": "forestResultHit_Heavy",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-a6c80f2f-5717-4688-8baf-fd3e18669ebc.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 17,
+      "sessionKey": "forestBackIdleResult",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-ce8aaa9e-93aa-4337-b7d2-a039bb7de2a3.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 18,
+      "sessionKey": "forestBackIdleFinal",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-f1791b32-5a56-4815-b3a4-633fbb30ef69.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 19,
+      "sessionKey": "fcBack_Idle_B",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-ae3120ba-213c-4d16-b985-90b2e8ed3aac.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 20,
+      "sessionKey": "fcBack_Ranged",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-92294e2a-2775-4592-ac62-b7e3239f7b99.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 21,
+      "sessionKey": "fcBack_Ranged2",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-c2bf3913-3401-46c4-a611-2db3f51f5e50.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 22,
+      "sessionKey": "fcBack_Attack_01",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-782c0d30-1829-4281-aa4e-c19f9d06bfeb.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 23,
+      "sessionKey": "fcBack_Fatigue_A",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-2884358b-af27-4054-aefa-d26da764d29f.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 24,
+      "sessionKey": "fcSimpleIdleResult",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-357f001b-b8b0-4d3c-a29b-bd821866eb0b.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 25,
+      "sessionKey": "fcSimpleIdleFinalResult",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-d01bffd0-111c-49dc-9a21-2c8c6ca1c393.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 26,
+      "sessionKey": "fcProportionResult",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-1e89c2c6-b4b7-41cb-8baf-b2831b111d82.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 27,
+      "sessionKey": "fcFreshTwoHandResult",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-7f5ce77a-8e17-4b04-a192-7d934d8080c6.png",
+      "status": "superseded; historical only; do not import"
+    },
+    {
+      "index": 28,
+      "pose": "Idle_B",
+      "result": "frames02-idle-b-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-966eef40-d84e-4d8a-86e0-4411ceb8168c.png",
+      "status": "superseded"
+    },
+    {
+      "index": 29,
+      "pose": "Fatigue_A",
+      "result": "frames02-fatigue-a-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-e286a722-4be2-4275-b07f-e5c9d994a412.png",
+      "status": "superseded"
+    },
+    {
+      "index": 30,
+      "pose": "Fatigue_B",
+      "result": "frames02-fatigue-b-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-3a1a32bc-61a7-451d-b14c-0f644ef66106.png",
+      "status": "superseded"
+    },
+    {
+      "index": 31,
+      "pose": "Move_A",
+      "result": "frames02-move-a-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-8afb6489-e5ce-46a9-9b68-cd7c504ed4db.png",
+      "status": "superseded"
+    },
+    {
+      "index": 32,
+      "pose": "Move_B",
+      "result": "frames02-move-b-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-17b4cb10-4b4d-4ab5-a81d-c66e24b1cfb0.png",
+      "status": "superseded"
+    },
+    {
+      "index": 33,
+      "pose": "Fatigue_A",
+      "result": "frames02-fatigue-a-string-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-556288c0-376d-43ee-82d8-9f1265beabec.png",
+      "status": "adopted"
+    },
+    {
+      "index": 34,
+      "pose": "Fatigue_B",
+      "result": "frames02-fatigue-b-string-first-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-59032404-035d-486d-b279-9a3c7ce36962.png",
+      "status": "rejected string"
+    },
+    {
+      "index": 35,
+      "pose": "Fatigue_B",
+      "result": "frames02-fatigue-b-string-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-0be2e307-9fa2-4cf6-b554-28ccea97803b.png",
+      "status": "adopted"
+    },
+    {
+      "index": 36,
+      "pose": "Idle_A",
+      "result": "frames02-idle-a-bow-first-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-e4747610-8a51-4c0d-ab4a-20610e1274f5.png",
+      "status": "rejected head occlusion"
+    },
+    {
+      "index": 37,
+      "pose": "Idle_A",
+      "result": "frames02-idle-a-bow-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-f2272b4f-43b7-43c1-94c7-829c8420d1a1.png",
+      "status": "adopted"
+    },
+    {
+      "index": 38,
+      "pose": "Idle_B",
+      "result": "frames02-idle-b-bow-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-82d9b590-883f-4299-a0ac-19b8c7518f21.png",
+      "status": "adopted"
+    },
+    {
+      "index": 39,
+      "pose": "Move_A",
+      "result": "frames02-move-a-bow-first-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-7d12aedc-27ed-4b47-a5af-098834079507.png",
+      "status": "rejected geometry"
+    },
+    {
+      "index": 40,
+      "pose": "Move_A",
+      "result": "frames02-move-a-bow-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-27f7b5a0-8245-44a0-8077-6159de56747d.png",
+      "status": "adopted"
+    },
+    {
+      "index": 41,
+      "pose": "Move_B",
+      "result": "frames02-move-b-bow-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-53717a3b-a63d-435f-85c8-aab94b18273c.png",
+      "status": "adopted"
+    },
+    {
+      "index": 42,
+      "pose": "Attack_01",
+      "result": "frames02-attack-01-first-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-a44302c6-7119-42a1-82d6-bbc14257fa85.png",
+      "status": "rejected wind clipped"
+    },
+    {
+      "index": 43,
+      "pose": "Attack_01",
+      "result": "combat03-attack-01-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-539d17b8-328f-49df-a4c7-0cbaabc3fce3.png",
+      "status": "adopted"
+    },
+    {
+      "index": 44,
+      "pose": "Attack_02",
+      "result": "combat03-attack-02-first-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-94cf079d-066a-4e86-affd-6fea762ea706.png",
+      "status": "rejected off-axis/color wake and tip near top"
+    },
+    {
+      "index": 45,
+      "pose": "Attack_02",
+      "result": "combat03-attack-02-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-2807f42b-9054-493b-825b-4f4bc7fc0bd1.png",
+      "status": "adopted"
+    },
+    {
+      "index": 46,
+      "pose": "Hit_Light",
+      "result": "combat03-hit-light-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-ae784ad9-422f-4625-bf60-bdd705b44904.png",
+      "status": "adopted"
+    },
+    {
+      "index": 47,
+      "pose": "Hit_Heavy",
+      "result": "combat03-hit-heavy-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-d8a36c09-40d9-4e7b-8efa-136438149fce.png",
+      "status": "adopted"
+    },
+    {
+      "index": 48,
+      "pose": "Ranged",
+      "result": "combat03-ranged-first-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-6619221b-f500-4e6d-a09c-29879f69af7f.png",
+      "status": "rejected shortened spear/metal bow nocks"
+    },
+    {
+      "index": 49,
+      "pose": "Ranged",
+      "result": "combat03-ranged-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-877e425b-e55f-4209-8ceb-66e3fefcb5b9.png",
+      "status": "adopted"
+    }
+  ],
+  "remaining": "All other poses require the new two-hand-spear/diagonal-back-bow design, then official import and fixed-camera same-species registration. No ForestCavalry runtime assets or CSV written.",
+  "currentSources": [
+    {
+      "pose": "Fatigue_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Fatigue_A.png",
+      "hash": "DB153754136C226D68E923C3D113FE0F612569FC6DF8143BABD9A24B55CF834A",
+      "result": "frames02-fatigue-a-string-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-556288c0-376d-43ee-82d8-9f1265beabec.png"
+    },
+    {
+      "pose": "Fatigue_B",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Fatigue_B.png",
+      "hash": "32992E08726A8D4C86185AFA7E56CAB17E4ED043586DCFE7CF9364FAEDC82F41",
+      "result": "frames02-fatigue-b-string-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-0be2e307-9fa2-4cf6-b554-28ccea97803b.png"
+    },
+    {
+      "pose": "Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Idle_A.png",
+      "hash": "88DF1B5FF37AEE51B7A460FC6E1199229051F43E2DD849CCD83880D689A167E5",
+      "result": "frames02-idle-a-bow-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-f2272b4f-43b7-43c1-94c7-829c8420d1a1.png"
+    },
+    {
+      "pose": "Idle_B",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Idle_B.png",
+      "hash": "E5A94304A38B0184A7913B16088401FE423C100273EB30D3E0B29849D6AF57DA",
+      "result": "frames02-idle-b-bow-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-82d9b590-883f-4299-a0ac-19b8c7518f21.png"
+    },
+    {
+      "pose": "Move_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Move_A.png",
+      "hash": "FD832299502CD44E360D4507A41E3C73DA80C7409C8FD6CFAF14193D21D9295E",
+      "result": "frames02-move-a-bow-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-27f7b5a0-8245-44a0-8077-6159de56747d.png"
+    },
+    {
+      "pose": "Move_B",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Move_B.png",
+      "hash": "8E5EF1C6FE32C0406A5B0BDA2C253C6AEEFAFF7C4A5D5911F0738D54701F66C0",
+      "result": "frames02-move-b-bow-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-53717a3b-a63d-435f-85c8-aab94b18273c.png"
+    },
+    {
+      "pose": "Attack_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Attack_01.png",
+      "hash": "26C98FA4EF5EF35C1D8FCCB5582E2CE5EEBFC969F328984DCBA93BBB37E09580",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-539d17b8-328f-49df-a4c7-0cbaabc3fce3.png",
+      "result": "combat03-attack-01-result.json"
+    },
+    {
+      "pose": "Attack_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Attack_02.png",
+      "hash": "DB5442C30F90DD614F04F65E3FB8C6A4625C9BEB0598AE50A82CC5554F69A294",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-2807f42b-9054-493b-825b-4f4bc7fc0bd1.png",
+      "result": "combat03-attack-02-result.json"
+    },
+    {
+      "pose": "Hit_Light",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Hit_Light.png",
+      "hash": "C217CBE3F64076B054E1663B0CDFCF28F3AC57C6D8C38F27E57DD50161D8AC6D",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-ae784ad9-422f-4625-bf60-bdd705b44904.png",
+      "result": "combat03-hit-light-result.json"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Hit_Heavy.png",
+      "hash": "EE7E7FCA2C633BBC1FFB6B510CF4E275AEC536E4963FE6FFEC332770FFAA80C8",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-d8a36c09-40d9-4e7b-8efa-136438149fce.png",
+      "result": "combat03-hit-heavy-result.json"
+    },
+    {
+      "pose": "Ranged",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Ranged.png",
+      "hash": "5FD7A936860DD78E1820CF9BCC79C22FA0A20787CDDEC3666E78B8FAD8D8B831",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-877e425b-e55f-4209-8ceb-66e3fefcb5b9.png",
+      "result": "combat03-ranged-result.json"
+    }
+  ],
+  "currentStage": "combat03-generation-index.json"
+}

@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-08",
+  "mode": "built-in imagegen",
+  "frames": [
+    {
+      "unit": "Northern_Hunter",
+      "key": "Crown_NOR_HUN_Fatigue_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Fatigue/Crown_NOR_HUN_Fatigue_01.png",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-c42c9edf-9c8e-442d-b492-e78072758c8f.png",
+      "prompt": "Use case: identity-preserve. Input is normal idle A identity/equipment/colors reference. Create ONE independent complete game sprite FATIGUE IDLE A. Preserve EXACT character anatomy, limb thickness, head/body proportions, clothing, materials, colors and every piece of equipment. Same simple hand-drawn cartoon game style, bold clean outlines and restrained cel shading. Do not add photoreal detail, jewelry or ornament. Match original full-body canvas scale and feet position so head can naturally lower from bending. Keep both boots intact, full weapons with clear padding; transparent background/alpha, no ground/shadow/text/halo/VFX. Fatigue conveyed by genuine torso/joint posture, not whole image scale/translation. Same purple-gray padded coat with cream fur cap/earflaps/cuffs/hem, 3 beige toggle clasps, brown beard, brown gloves/belt/buckle/boots, gray-brown pants, bow and arrow quiver on back. FATIGUE A: bend torso forward, lower head, free right hand rests firmly on own forward thigh above knee; left hand still holds exact short wood handled steel hatchet down beside shin, whole axe visible. Feet stationary flat. Preserve coat and waist silhouette, do not turn into robe or add armor.",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Idle/Crown_NOR_HUN_Idle_A.png"
+      ],
+      "initialGenerated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-c42c9edf-9c8e-442d-b492-e78072758c8f.png",
+      "correctionPrompt": null
+    },
+    {
+      "unit": "Northern_Hunter",
+      "key": "Crown_NOR_HUN_Fatigue_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Fatigue/Crown_NOR_HUN_Fatigue_02.png",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-9d17115c-d325-4d57-992a-d93ad79432cf.png",
+      "prompt": "Use case: precise-object-edit. Image1 EDIT TARGET fatigue A; image2 normal idle identity/color/equipment reference ONLY. Output ONE transparent fatigue idle B. Same exact canvas, pixel scale, pose, body proportions, head size, clothes/material colors, boots at same positions, all complete equipment. Change ONLY tiny inhale in shoulders/chest and tilt lowered exhausted head a few pixels upward, still leaning and visibly tired; no whole-image scale or translation, no leg/foot stance change, no hand grip shift, no new details. Preserve simple outlined cel-shaded cartoon style, no photoreal detail. Keep axe grip and front hand on thigh, axe safely hanging to side, same bow/quiver. True transparent alpha and safe padding, no text/background/ground/shadow/blur/VFX.",
+      "references": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-c42c9edf-9c8e-442d-b492-e78072758c8f.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Idle/Crown_NOR_HUN_Idle_A.png"
+      ],
+      "initialGenerated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-9d17115c-d325-4d57-992a-d93ad79432cf.png",
+      "correctionPrompt": null
+    },
+    {
+      "unit": "Northern_BorderGuard",
+      "key": "Crown_NOR_BDG_Fatigue_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Fatigue/Crown_NOR_BDG_Fatigue_01.png",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-e6c0bb4f-905b-45c6-a8c1-293563ffb018.png",
+      "prompt": "Use case: identity-preserve. Input is normal idle A identity/equipment/colors reference. Create ONE independent complete game sprite FATIGUE IDLE A. Preserve EXACT character anatomy, limb thickness, head/body proportions, clothing, materials, colors and every piece of equipment. Same simple hand-drawn cartoon game style, bold clean outlines and restrained cel shading. Do not add photoreal detail, jewelry or ornament. Match original full-body canvas scale and feet position so head can naturally lower from bending. Keep both boots intact, full weapons with clear padding; transparent background/alpha, no ground/shadow/text/halo/VFX. Fatigue conveyed by genuine torso/joint posture, not whole image scale/translation. Same purple-gray long coat with cream fur cap/earflaps/cuffs/hem, beige toggles, brown beard/gloves/belt/boots, pouch, gray pants, bow and arrow quiver on back. FATIGUE A: torso bent, head lowered, BOTH gloved hands rest on the same straight wood long spear to support himself, butt planted on ground just outside front boot, whole steel diamond spearhead visible above head; spear shaft straight continuous through both grips. No axe or shield.",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Crown_NOR_BDG_Idle_A.png"
+      ],
+      "initialGenerated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-e4ae0d1e-a152-41e1-b5b6-8f8e7f7f1f9d.png",
+      "correctionPrompt": "Use case: precise-object-edit. Image1 is EDIT TARGET fatigue A, image2 ordinary idle clothing reference ONLY. Keep every existing pixel position, exact body/canvas size, pose, face, boots, weapons, colors, outlines and transparent background. ONLY correct clothing detail to match image2: The ordinary coat has exactly FOUR beige wood toggle clasps total, two above the belt and two below the belt. Current image has extra toggles. Remove extras and leave exactly TWO above waist belt and exactly TWO below waist belt. Do not alter cream front trim or long coat shape, arm or gloves, planted straight spear, bow/quiver/pouch. No other changes, no recenter or zoom, no added details. Return one complete same-size transparent sprite."
+    },
+    {
+      "unit": "Northern_BorderGuard",
+      "key": "Crown_NOR_BDG_Fatigue_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Fatigue/Crown_NOR_BDG_Fatigue_02.png",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-7860638f-50f6-4950-8cff-236ea0f1192a.png",
+      "prompt": "Use case: precise-object-edit. Image1 EDIT TARGET fatigue A; image2 normal idle identity/color/equipment reference ONLY. Output ONE transparent fatigue idle B. Same exact canvas, pixel scale, pose, body proportions, head size, clothes/material colors, boots at same positions, all complete equipment. Change ONLY tiny inhale in shoulders/chest and tilt lowered exhausted head a few pixels upward, still leaning and visibly tired; no whole-image scale or translation, no leg/foot stance change, no hand grip shift, no new details. Preserve simple outlined cel-shaded cartoon style, no photoreal detail. Keep both gloved hands supporting SAME straight planted long spear at same height, same bow/quiver/pouch. True transparent alpha and safe padding, no text/background/ground/shadow/blur/VFX.",
+      "references": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-e4ae0d1e-a152-41e1-b5b6-8f8e7f7f1f9d.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Crown_NOR_BDG_Idle_A.png"
+      ],
+      "initialGenerated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-7734f353-dd20-4cb4-8bfa-c8dfb2e89d26.png",
+      "correctionPrompt": "Use case: precise-object-edit. Image1 is EDIT TARGET fatigue B, image2 ordinary idle clothing reference ONLY. Keep every existing pixel position, exact body/canvas size, pose, face, boots, weapons, colors, outlines and transparent background. ONLY correct clothing detail to match image2: The ordinary coat has exactly FOUR beige wood toggle clasps total, two above the belt and two below the belt. Current image has extra toggles. Remove extras and leave exactly TWO above waist belt and exactly TWO below waist belt. Do not alter cream front trim or long coat shape, arm or gloves, planted straight spear, bow/quiver/pouch. No other changes, no recenter or zoom, no added details. Return one complete same-size transparent sprite."
+    },
+    {
+      "unit": "Northern_Streltsy",
+      "key": "Crown_NOR_STR_Fatigue_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Streltsy/Fatigue/Crown_NOR_STR_Fatigue_01.png",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-2b2dbcb8-9e06-4a16-a4c4-21c90577f1d7.png",
+      "prompt": "Use case: identity-preserve. Input is normal idle A identity/equipment/colors reference. Create ONE independent complete game sprite FATIGUE IDLE A. Preserve EXACT character anatomy, limb thickness, head/body proportions, clothing, materials, colors and every piece of equipment. Same simple hand-drawn cartoon game style, bold clean outlines and restrained cel shading. Do not add photoreal detail, jewelry or ornament. Match original full-body canvas scale and feet position so head can naturally lower from bending. Keep both boots intact, full weapons with clear padding; transparent background/alpha, no ground/shadow/text/halo/VFX. Fatigue conveyed by genuine torso/joint posture, not whole image scale/translation. Same purple-gray fur trimmed pointed cap and long quilted coat, cream collar/cuffs/front/hem, beige toggle clasps, brown beard/gloves/belt/pouch/boots, gray pants, diagonal brown chest strap, SAME steel/wood matchlock long gun and short wood handled axe holstered at belt. FATIGUE A: torso leaning forward exhausted, lower head; one gloved hand braces on own front thigh, other retains the complete matchlock near vertical beside body with wooden stock at ground next to boot, muzzle upward. Do not support gun by muzzle. Preserve lock/trigger/metal barrel bands, and whole belt axe.",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Streltsy/Crown_NOR_STR_Pose_01.png"
+      ],
+      "initialGenerated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-2b2dbcb8-9e06-4a16-a4c4-21c90577f1d7.png",
+      "correctionPrompt": null
+    },
+    {
+      "unit": "Northern_Streltsy",
+      "key": "Crown_NOR_STR_Fatigue_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Streltsy/Fatigue/Crown_NOR_STR_Fatigue_02.png",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-1b8ef3c9-081a-49b1-8de3-f6cd7300ebcb.png",
+      "prompt": "Use case: precise-object-edit. Image1 EDIT TARGET fatigue A; image2 normal idle identity/color/equipment reference ONLY. Output ONE transparent fatigue idle B. Same exact canvas, pixel scale, pose, body proportions, head size, clothes/material colors, boots at same positions, all complete equipment. Change ONLY tiny inhale in shoulders/chest and tilt lowered exhausted head a few pixels upward, still leaning and visibly tired; no whole-image scale or translation, no leg/foot stance change, no hand grip shift, no new details. Preserve simple outlined cel-shaded cartoon style, no photoreal detail. Keep same gun hand grip on wood fore-end, full matchlock firmly beside body stock on ground, belt axe and other hand on thigh unchanged. True transparent alpha and safe padding, no text/background/ground/shadow/blur/VFX.",
+      "references": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-2b2dbcb8-9e06-4a16-a4c4-21c90577f1d7.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Streltsy/Crown_NOR_STR_Pose_01.png"
+      ],
+      "initialGenerated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-1b8ef3c9-081a-49b1-8de3-f6cd7300ebcb.png",
+      "correctionPrompt": null
+    },
+    {
+      "unit": "Northern_VikingWarrior",
+      "key": "Crown_NOR_VKW_Fatigue_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_VikingWarrior/Fatigue/Crown_NOR_VKW_Fatigue_01.png",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-e416d764-f6ef-4fa2-9664-8ec926cf9e0c.png",
+      "prompt": "Use case: identity-preserve. Input is normal idle A identity/equipment/colors reference. Create ONE independent complete game sprite FATIGUE IDLE A. Preserve EXACT character anatomy, limb thickness, head/body proportions, clothing, materials, colors and every piece of equipment. Same simple hand-drawn cartoon game style, bold clean outlines and restrained cel shading. Do not add photoreal detail, jewelry or ornament. Match original full-body canvas scale and feet position so head can naturally lower from bending. Keep both boots intact, full weapons with clear padding; transparent background/alpha, no ground/shadow/text/halo/VFX. Fatigue conveyed by genuine torso/joint posture, not whole image scale/translation. Same steel conical helmet without horns, blond long braid/beard, cream fur shoulder cape and circular clasp, gray-blue short tunic with cream edging, brown leather crossbody/belt/pouch/wristwraps/shin boots, dark gray-brown pants. Exact SAME large brown vertical-plank round shield with silver riveted rim and central domed steel boss, SAME straight short steel sword. FATIGUE A: bend knees slightly, lean forward head low, sword held right hand point planted on ground for support, shield left arm lowered at side angled outward while fully visible. Bare hands stay bare. No axe, no new insignia, no extra fingers.",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_VikingWarrior/Idle/Crown_NOR_VKW_Idle_A.png"
+      ],
+      "initialGenerated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-d5406dad-105a-4e51-8cb4-95c637676168.png",
+      "correctionPrompt": "Use case: precise-object-edit. Image1 is EDIT TARGET fatigue A, image2 ordinary idle clothing reference ONLY. Keep every existing pixel position, exact body/canvas size, pose, face, boots, weapons, colors, outlines and transparent background. ONLY correct clothing detail to match image2: Remove the added silver rectangular buckle at the middle of the diagonal chest strap. Replace just that tiny buckle with continuous plain brown leather strap of same width and diagonal route, as normal idle. Keep the separate waist belt/buckle and round silver fur cape clasp, blond braid, helmet, sword and shield untouched. No other changes, no recenter or zoom, no added details. Return one complete same-size transparent sprite."
+    },
+    {
+      "unit": "Northern_VikingWarrior",
+      "key": "Crown_NOR_VKW_Fatigue_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_VikingWarrior/Fatigue/Crown_NOR_VKW_Fatigue_02.png",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-d4d4015b-3d10-4966-b332-9f15f78945a0.png",
+      "prompt": "Use case: precise-object-edit. Image1 EDIT TARGET fatigue A; image2 normal idle identity/color/equipment reference ONLY. Output ONE transparent fatigue idle B. Same exact canvas, pixel scale, pose, body proportions, head size, clothes/material colors, boots at same positions, all complete equipment. Change ONLY tiny inhale in shoulders/chest and tilt lowered exhausted head a few pixels upward, still leaning and visibly tired; no whole-image scale or translation, no leg/foot stance change, no hand grip shift, no new details. Preserve simple outlined cel-shaded cartoon style, no photoreal detail. Keep grounded straight sword, bare hands, complete round wood-plank steel rim/boss shield and blond braid, no new belt strap or decoration. True transparent alpha and safe padding, no text/background/ground/shadow/blur/VFX.",
+      "references": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-d5406dad-105a-4e51-8cb4-95c637676168.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_VikingWarrior/Idle/Crown_NOR_VKW_Idle_A.png"
+      ],
+      "initialGenerated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-4c6c8d70-7fd0-40b3-be78-ce9fdd7fc14c.png",
+      "correctionPrompt": "Use case: precise-object-edit. Image1 is EDIT TARGET fatigue B, image2 ordinary idle clothing reference ONLY. Keep every existing pixel position, exact body/canvas size, pose, face, boots, weapons, colors, outlines and transparent background. ONLY correct clothing detail to match image2: Remove the added silver rectangular buckle at the middle of the diagonal chest strap. Replace just that tiny buckle with continuous plain brown leather strap of same width and diagonal route, as normal idle. Keep the separate waist belt/buckle and round silver fur cape clasp, blond braid, helmet, sword and shield untouched. No other changes, no recenter or zoom, no added details. Return one complete same-size transparent sprite."
+    }
+  ]
+}

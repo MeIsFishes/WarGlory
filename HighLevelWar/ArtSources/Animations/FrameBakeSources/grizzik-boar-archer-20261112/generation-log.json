@@ -1,0 +1,263 @@
+[
+  {
+    "status": "superseded by user bow length +15%",
+    "id": "98bd51a4-8493-4239-80d5-e346eec52dd4",
+    "request": "request-idle-a.json",
+    "file": "iterations/Idle_A-before-bow-plus15.png",
+    "pose": "Idle_A",
+    "SHA256": "a51d222f507198c047e7b87f10601ee0f9df4a98d4dc74458ea626ebc09311e6",
+    "Bytes": 1934314
+  },
+  {
+    "pose": "Idle_B",
+    "file": "iterations/Idle_B-before-bow-unify.png",
+    "status": "superseded by user new bow length",
+    "id": "aaa90251-85a4-4a15-af21-19bc82205aea",
+    "request": "request-idle-b.json",
+    "SHA256": "448bc6fefb3cd0f3a6f15198a11190191c5e4249cbc29bf099b88fb5cc4c14c5",
+    "Bytes": 1875845
+  },
+  {
+    "status": "superseded by user +15% bow baseline",
+    "id": "69ed8a89-ba8a-4c3e-9c54-2e71331d93d5",
+    "file": "iterations/Fatigue_A-before-bow-unify.png",
+    "request": "request-fatigue-a.json",
+    "pose": "Fatigue_A",
+    "SHA256": "3ee3bb809d82f3de6234e70aa786daa038817c57f5cc17d7992628ce5233129b",
+    "Bytes": 1949421
+  },
+  {
+    "pose": "Fatigue_B",
+    "request": "request-fatigue-b.json",
+    "id": "71a8eebf-cbd7-4339-93f1-953e85454ea0",
+    "status": "superseded; lower bow limb hidden",
+    "file": "iterations/Fatigue_B-lower-limb-hidden.png",
+    "SHA256": "6b88dcb40bcafed8095d2d5c4734cae69e3fbe3c3b3c21d7956e9840bead700a",
+    "Bytes": 1889275
+  },
+  {
+    "pose": "Fatigue_B",
+    "request": "request-fatigue-b-bow-fix.json",
+    "id": "b90d01f2-e750-4dd4-8bc8-fbd52544d3bb",
+    "status": "superseded by user +15% bow baseline",
+    "file": "iterations/Fatigue_B-before-bow-unify.png",
+    "SHA256": "8bb523b5c9774e2d3b00c5a553c0d1f88d8c95af47ec27ba709a18d8a5d78b5b",
+    "Bytes": 1903493
+  },
+  {
+    "file": "iterations/Move_A-before-bow-unify.png",
+    "pose": "Move_A",
+    "status": "superseded by user +15% bow baseline",
+    "id": "88d782ef-6746-4ec4-8520-81590d010d62",
+    "request": "request-move-a.json",
+    "SHA256": "35d62c97e1dfc82db31fa7418f68482a2c2770cf01c78b92426431a67dc49bfe",
+    "Bytes": 1928574
+  },
+  {
+    "file": "iterations/Move_B-same-leg-phase-rejected.png",
+    "id": "6a2ef541-080e-4e57-a3cf-9897ed7ccabc",
+    "pose": "Move_B",
+    "status": "rejected; same leg phase as A",
+    "request": "request-move-b.json",
+    "SHA256": "12ba8f8c5a0b93cada62dafdfa331e960ff1587bbd6048f75ec57d355a79d60a",
+    "Bytes": 1955232
+  },
+  {
+    "file": "iterations/Move_B-before-bow-unify.png",
+    "id": "94bd36c4-b66f-40c1-9d9b-7cf0e2565617",
+    "pose": "Move_B",
+    "status": "superseded by user +15% bow baseline",
+    "request": "request-move-b-support-fix.json",
+    "SHA256": "16e2350d923a46da9d09e5aa5c93f2e5284908c8f1085acdd3df6397c0e957ed",
+    "Bytes": 1930215
+  },
+  {
+    "id": "08c26052-9156-441e-9746-e00198b9dc27",
+    "file": "iterations/Hit_Light-before-bow-unify.png",
+    "request": "request-hit-light.json",
+    "status": "superseded by user +15% bow baseline",
+    "pose": "Hit_Light",
+    "SHA256": "91c4e987d0ab32fa3c4388594eed1a7c448b8ec0b863cdc539a55fa5f9d244e6",
+    "Bytes": 1956875
+  },
+  {
+    "id": "6a6e6ab6-6f76-41ff-a3ec-e65ecd9cb26a",
+    "file": "iterations/Hit_Heavy-before-bow-unify.png",
+    "pose": "Hit_Heavy",
+    "status": "superseded by user +15% bow baseline",
+    "request": "request-hit-heavy.json",
+    "SHA256": "8061651d6e53b3cb053f05b74d37c78ad39faf9966c815538394a12d77445343",
+    "Bytes": 2017686
+  },
+  {
+    "pose": "Attack_01",
+    "file": "iterations/Attack_01-thin-speedlines-rejected.png",
+    "status": "rejected; wind too thin",
+    "id": "2e81632c-383e-4705-996d-577e19b48df9",
+    "request": "request-attack-01.json",
+    "SHA256": "60069e80ad95cd0ca84fe76f2e68e18b2d826e41ca3ba94406f74e9ed14b8d8a",
+    "Bytes": 2096976
+  },
+  {
+    "pose": "Attack_01",
+    "file": "iterations/Attack_01-before-bow-unify.png",
+    "status": "superseded by user +15% bow baseline",
+    "id": "335a0e4a-025e-4028-a7e5-96922cc4bae6",
+    "request": "request-attack-01-wind-fix.json",
+    "SHA256": "189c5b3d48f2dd9bd8974e17e0696dd5cbaeb83f97ea78c79b42ab416f6d50e8",
+    "Bytes": 2101252
+  },
+  {
+    "file": "iterations/Attack_02-before-bow-unify.png",
+    "request": "request-attack-02.json",
+    "id": "028acf0f-14de-48e1-b1d4-a9c7af9a2ce3",
+    "status": "superseded by user +15% bow baseline",
+    "pose": "Attack_02",
+    "SHA256": "93d0accb8dfd697cf7a80880164784b881fe3c8d2674e868eeb80e29f9d911a7",
+    "Bytes": 2050769
+  },
+  {
+    "file": "iterations/Ranged_01-before-bow-unify.png",
+    "request": "request-ranged-01.json",
+    "id": "77140260-0e31-43ee-981b-85e1ab6f82f1",
+    "pose": "Ranged_01",
+    "status": "superseded by user +15% bow baseline",
+    "SHA256": "136a3ab66c5826ef528a6cf72a5fc8021ecafec4dba7e6bdfb5cb0ecd6707d39",
+    "Bytes": 1968833
+  },
+  {
+    "file": "current/Crown_GOB_GrizzikFusion_BoarArcher_Idle_A.png",
+    "request": "request-idle-a-bow-plus15.json",
+    "id": "4aadbf01-28eb-4a31-b848-3fc4a818a432",
+    "pose": "Idle_A",
+    "status": "new +15% bow baseline; not imported",
+    "SHA256": "e3205882d578d218945817eab8cdf78f27ee0ffc4242f64d3a22ca8037646bbf",
+    "Bytes": 1883117
+  },
+  {
+    "pose": "Idle_B",
+    "id": "bd55700a-07b3-4a5f-b31e-df23aaec158c",
+    "status": "rejected bow length overshoot",
+    "file": "iterations/Idle_B-bow-unify-overshoot.png",
+    "request": "request-idle-b-bow-unify.json",
+    "SHA256": "72b26b0a3a0de261e7f069ea3d2621f752579b0b9e7d1a6776dd1943d15d4858",
+    "Bytes": 1873570
+  },
+  {
+    "pose": "Idle_B",
+    "id": "dc39c375-a5c7-4f98-b983-b8222964e332",
+    "status": "unified new +15% bow source candidate, not imported",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarArcher_Idle_B.png",
+    "request": "request-idle-b-bow-length-fix.json",
+    "SHA256": "1e5fe1f8cc018c395d047a6c166d52c300deea49734b069da9575baf4ed2e828",
+    "Bytes": 1892609
+  },
+  {
+    "pose": "Fatigue_A",
+    "id": "163d191c-f135-497b-9762-704edd5cfd07",
+    "status": "superseded; slightly overlong bow, size corrected",
+    "request": "request-fatigue-a-bow-unify.json",
+    "file": "iterations/Fatigue_A-bow-unify-overshoot.png",
+    "SHA256": "5c18464a63598463f5fc40c6805ea63c61c9e3bb6844c7d6744e0dc84922e71c",
+    "Bytes": 1953022
+  },
+  {
+    "status": "superseded; slightly overlong bow, size corrected",
+    "pose": "Fatigue_B",
+    "request": "request-fatigue-b-bow-unify.json",
+    "id": "8795dcea-fb5e-478d-bf52-b040a04b31a0",
+    "file": "iterations/Fatigue_B-bow-unify-overshoot.png",
+    "SHA256": "c2c55879561257dd04b489e5bf54c70a49525f38d2293bf2378a06cb34f4f1a6",
+    "Bytes": 1898020
+  },
+  {
+    "file": "current/Crown_GOB_GrizzikFusion_BoarArcher_Move_A.png",
+    "pose": "Move_A",
+    "id": "18f26fb1-f457-4f6f-88fb-9cf5e1b5427e",
+    "request": "request-move-a-bow-unify.json",
+    "status": "unified new bow source candidate; NOT imported/native-reviewed",
+    "SHA256": "18f205da5e43040b551918c04da82a18e625d117bd4c5486b8bbae59dcb96320",
+    "Bytes": 2097430
+  },
+  {
+    "pose": "Move_B",
+    "id": "26de4a2d-83f4-42dd-9cda-0cc1a80f9cfc",
+    "status": "unified new bow source candidate; NOT imported/native-reviewed",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarArcher_Move_B.png",
+    "request": "request-move-b-bow-unify.json",
+    "SHA256": "2d84314a04840548e03dd08e799c3357bd624e0c269b3b4624e236663022a79e",
+    "Bytes": 1926655
+  },
+  {
+    "request": "request-hit-light-bow-unify.json",
+    "pose": "Hit_Light",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarArcher_Hit_Light.png",
+    "id": "bb7cc229-a658-4d35-8e39-8332dd8e7c75",
+    "status": "unified new bow source candidate; NOT imported/native-reviewed",
+    "SHA256": "a6c389343b85db35a21a0b7ea1e200365b69dfb87be0b7c913f4eecff8277314",
+    "Bytes": 1969781
+  },
+  {
+    "status": "unified new bow source candidate; NOT imported/native-reviewed",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarArcher_Hit_Heavy.png",
+    "pose": "Hit_Heavy",
+    "request": "request-hit-heavy-bow-unify.json",
+    "id": "5ac45946-1805-4de4-b91e-953ae1942769",
+    "SHA256": "4381d4fdf97d27176bcd0918a4f15aa7d8c4be1b3c604abaa0dcf900843d5dbf",
+    "Bytes": 1999637
+  },
+  {
+    "file": "iterations/Attack_01-bow-unify-overshoot.png",
+    "request": "request-attack-01-bow-unify.json",
+    "status": "superseded; slightly overlong bow, size corrected",
+    "id": "a2c01b06-91ba-4249-beb1-a1183b585b2b",
+    "pose": "Attack_01",
+    "SHA256": "ef022c589807c60751f44ffbf543bf05dbb218453fbec580d440872e266baef4",
+    "Bytes": 2078419
+  },
+  {
+    "status": "unified new bow source candidate; NOT imported/native-reviewed",
+    "id": "6fbe125c-c47e-4196-970c-cd7a051e8c75",
+    "pose": "Attack_02",
+    "request": "request-attack-02-bow-unify.json",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarArcher_Attack_02.png",
+    "SHA256": "2234b104dbf43c9e47215f426991a465cf416251a6dffddc6f24aa15c7a70c1d",
+    "Bytes": 2050886
+  },
+  {
+    "file": "current/Crown_GOB_GrizzikFusion_BoarArcher_Ranged_01.png",
+    "pose": "Ranged_01",
+    "id": "11ea1327-572b-4ac6-8662-cb0f8490135c",
+    "request": "request-ranged-01-bow-unify.json",
+    "status": "unified new bow source candidate; NOT imported/native-reviewed",
+    "SHA256": "c3344bc2c3369215611ef5563a37a90bc15b41fd377ed4253f58accf14c79759",
+    "Bytes": 1972080
+  },
+  {
+    "status": "unified new bow source candidate; NOT imported/native-reviewed",
+    "id": "9234f409-6945-49ce-b3bb-4f9c45024870",
+    "pose": "Fatigue_A",
+    "request": "request-fatigue-a-bow-length-fix.json",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarArcher_Fatigue_A.png",
+    "SHA256": "2ecfc2e167485deef3a3a63363d42bda3ab63302a89cc4120b35c7ebc0fc7656",
+    "Bytes": 1953128
+  },
+  {
+    "request": "request-fatigue-b-bow-length-fix.json",
+    "id": "c6a9f12f-17b7-4b46-8935-db4df9170ae9",
+    "status": "unified new bow source candidate; NOT imported/native-reviewed",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarArcher_Fatigue_B.png",
+    "pose": "Fatigue_B",
+    "SHA256": "bb7dd02843f6ec1269ea9b21e2d19ab53f6058b845fd35ca7e0bbf5237147ac1",
+    "Bytes": 1878950
+  },
+  {
+    "id": "73eef53c-b7e7-4b60-a555-36d12184e076",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarArcher_Attack_01.png",
+    "status": "unified new bow source candidate; NOT imported/native-reviewed",
+    "request": "request-attack-01-bow-length-fix.json",
+    "pose": "Attack_01",
+    "SHA256": "188343f1ffe414d0910105471270d3491dc0d00b18e8b77dae02c6abaf9eba0e",
+    "Bytes": 2060470
+  }
+]

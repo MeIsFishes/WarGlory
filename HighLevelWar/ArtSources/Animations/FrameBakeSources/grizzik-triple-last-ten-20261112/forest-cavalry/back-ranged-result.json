@@ -1,0 +1,13 @@
+{
+  "output": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-c2bf3913-3401-46c4-a611-2db3f51f5e50.png",
+  "request": {
+    "pose": "Ranged",
+    "references": [
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-92294e2a-2775-4592-ac62-b7e3239f7b99.png",
+      "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Idle_A.png",
+      "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Crown_NOR_BDG_PrimaryAttack_01.png"
+    ],
+    "prompt": "Use case: stylized-concept. Full-frame newly painted ONE transparent Goblin Forest Cavalry archery sprite, SAME pose/body/equipment as reference1. Reference2 is authoritative identity and THREE STEEL BANDS of the large hunting bow; reference3 Northern Border Guard shows correct rider-back carried spear. Preserve reference1 ordinary large boar and small adult olive goblin, same blue scarf/tab, tan patched fur tunic, steel shoulder/cuirass/diagonal leather shoulder sling, brown clothing/wrists, shin plates and bare feet, saddle/bridle/girth/reins, quiver high on rider back. Preserve archery: left forward arm holds central bow grip, right hand at cheek drawing same ordinary thin long feathered arrow, straight arrow above gripping hand, small steel tip forward. Exactly two straight string segments meet at arrow REAR NOCK next to drawing fingers; no third string. Same spear slung diagonally on goblin's own BACK, tip behind shoulder and iron butt behind hip, ONE straight shaft, leather retaining loops on shoulder sling/waist only, no mount/animal attachment. Specific consistency correction: bow has THREE narrow riveted STEEL REINFORCEMENT BANDS, exactly as back-carried baseline reference2. One on UPPER limb above grip, second on LOWER limb just below wrapped grip, THIRD another short distance farther down LOWER limb before its curved tip. All THREE distinct steel bands visible, SAME bow material and long wooden length, not miniaturized. Keep other geometry of ref1, natural flexed limbs and joints, braced four-hoof stance. Give bow top and all spear/arrow/hoof ends at least40px clear transparent margin by using ample full canvas, no clipping. Crisp dark outlines, matching painterly cel shading, same colors/sizes. Full redraw not added cutout bands/patches. Genuine transparency, no scenery, ground, glow/haze, breath, symbols, melee wind or motion trails."
+  },
+  "status": "selected full source; three bow bands, rider-back spear, ordinary nocked arrow"
+}

@@ -1,0 +1,402 @@
+{
+  "units": [
+    {
+      "UnitId": "Goblin_GoblinBoy",
+      "ModelId": "Goblin_GoblinBoy",
+      "VisualId": "Goblin_GoblinBoy",
+      "IdleGroup": "Goblin_GoblinBoy_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Goblin_GoblinBoy_Idle.asset",
+      "BaselineSpriteKeys": "Crown_GOB_BOY_Idle_01;Crown_GOB_BOY_Idle_05",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BOY/Crown_GOB_BOY_Idle_01.png;ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BOY/Crown_GOB_BOY_Idle_05.png",
+      "FatigueFrames": "Pending",
+      "Category": "Unit",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BOY/Crown_GOB_BOY_Idle_01.png",
+      "code": "BOY",
+      "specific": "Small bald wiry green goblin, long pointed ears pink inside, narrow face, red eyes, ONE lower tusk visible. Bare torso, ONLY current rope waist belt and jagged tan straw/leaf skirt, bare green feet. One rough long knotted wooden club with SAME narrow handle and bulbous thick end; ONE tall ragged rectangular plank shield held on opposite arm, identical rope cross-bars and central small wooden cleat, no metal rim or shield boss. Hunch markedly forward at waist, head down and mouth open panting. Weapon hand/forearm braces on its thigh while still holding club hilt; club hangs low beside leg pointing outward/down with full thick end visible. Shield arm hangs down close to side, shield still held and complete. Do not add clothing, shoes, armor, backpack, accessories or spare weapons.",
+      "promptA": "Use case identity-preserve. Asset: FULL independent 2D tactical game fatigue idle sprite A. Image1 EXACT normal idle character reference, with its specific proportions, species, clothes/equipment, colors, bold dark drawn outlines and internal structure lines. Change ONLY posture into exhausted idle; preserve drawing style, shading, detail density, skin color/materials and all existing costume/equipment. Small bald wiry green goblin, long pointed ears pink inside, narrow face, red eyes, ONE lower tusk visible. Bare torso, ONLY current rope waist belt and jagged tan straw/leaf skirt, bare green feet. One rough long knotted wooden club with SAME narrow handle and bulbous thick end; ONE tall ragged rectangular plank shield held on opposite arm, identical rope cross-bars and central small wooden cleat, no metal rim or shield boss. Hunch markedly forward at waist, head down and mouth open panting. Weapon hand/forearm braces on its thigh while still holding club hilt; club hangs low beside leg pointing outward/down with full thick end visible. Shield arm hangs down close to side, shield still held and complete. Do not add clothing, shoes, armor, backpack, accessories or spare weapons.\nA is an exhalation pause. Two legs remain stably planted with ordinary idle's similar foot footprint and same limb proportions; bend knees mildly, natural shoulders/elbows/neck anatomy. Torso bends at waist (not shrink it); character stays same species/age/muscle mass/head size. No attack gesture. Full body right-facing, complete transparent RGBA PNG, preserve whole weapon and shield/feathers, no cropped extremities. Keep subject body occupying roughly same fraction of canvas as original, with complete safe margins around equipment. No ground, floor shadow, smoke, background, sweat beads, comic signs/exclamations/stars, text or effects. One coherent complete figure, no collage, no sprite sheet, no parts assembly.",
+      "script": "低头俯身喘息，持棒前臂扶腿，木棒放低、破方盾垂持；双脚维持普通待机支撑，两张独立姿态头肩胸部微动，每帧0.8秒。",
+      "frames": [
+        {
+          "key": "Crown_GOB_BOY_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-81f87e82-2df4-4bd5-9098-89680d01e0a5.png",
+          "relativeScale": 1,
+          "prompt": "Use case identity-preserve. Asset: FULL independent 2D tactical game fatigue idle sprite A. Image1 EXACT normal idle character reference, with its specific proportions, species, clothes/equipment, colors, bold dark drawn outlines and internal structure lines. Change ONLY posture into exhausted idle; preserve drawing style, shading, detail density, skin color/materials and all existing costume/equipment. Small bald wiry green goblin, long pointed ears pink inside, narrow face, red eyes, ONE lower tusk visible. Bare torso, ONLY current rope waist belt and jagged tan straw/leaf skirt, bare green feet. One rough long knotted wooden club with SAME narrow handle and bulbous thick end; ONE tall ragged rectangular plank shield held on opposite arm, identical rope cross-bars and central small wooden cleat, no metal rim or shield boss. Hunch markedly forward at waist, head down and mouth open panting. Weapon hand/forearm braces on its thigh while still holding club hilt; club hangs low beside leg pointing outward/down with full thick end visible. Shield arm hangs down close to side, shield still held and complete. Do not add clothing, shoes, armor, backpack, accessories or spare weapons.\nA is an exhalation pause. Two legs remain stably planted with ordinary idle's similar foot footprint and same limb proportions; bend knees mildly, natural shoulders/elbows/neck anatomy. Torso bends at waist (not shrink it); character stays same species/age/muscle mass/head size. No attack gesture. Full body right-facing, complete transparent RGBA PNG, preserve whole weapon and shield/feathers, no cropped extremities. Keep subject body occupying roughly same fraction of canvas as original, with complete safe margins around equipment. No ground, floor shadow, smoke, background, sweat beads, comic signs/exclamations/stars, text or effects. One coherent complete figure, no collage, no sprite sheet, no parts assembly.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinBoy/Fatigue/Crown_GOB_BOY_Fatigue_01.png",
+          "scale": 0.977325559,
+          "offsetX": 1.19278419,
+          "offsetY": 0.8377105,
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinBoy/Fatigue/Crown_GOB_BOY_Fatigue_01.png",
+          "asset": "Assets\\Resources\\Crown\\Data\\Animations/Goblin_GoblinBoy_Fatigue.asset",
+          "baselineScale": 0.977325559,
+          "baselineOffsetX": -0.0733652338,
+          "baselineOffsetY": 1.91307032,
+          "feetBefore": [
+            -0.000771604944,
+            -0.474537045
+          ],
+          "feetAfter": [
+            -0.0289351847,
+            -0.450617284
+          ]
+        },
+        {
+          "key": "Crown_GOB_BOY_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-c574ae37-8c15-40e2-a9b0-7f2968b820d7.png",
+          "relativeScale": 1,
+          "prompt": "Use case identity-preserve. Asset: full fatigue idle sprite B. Input1 is approved fatigue A and exact same pose geometry/gear. Input2 is ordinary idle design reference. Small bald wiry green goblin, long pointed ears pink inside, narrow face, red eyes, ONE lower tusk visible. Bare torso, ONLY current rope waist belt and jagged tan straw/leaf skirt, bare green feet. One rough long knotted wooden club with SAME narrow handle and bulbous thick end; ONE tall ragged rectangular plank shield held on opposite arm, identical rope cross-bars and central small wooden cleat, no metal rim or shield boss. Hunch markedly forward at waist, head down and mouth open panting. Weapon hand/forearm braces on its thigh while still holding club hilt; club hangs low beside leg pointing outward/down with full thick end visible. Shield arm hangs down close to side, shield still held and complete. Do not add clothing, shoes, armor, backpack, accessories or spare weapons.\nMake a small INHALING phase: chest expands subtly and head/shoulders lift just a few pixels while STILL bent forward and exhausted, jaw slightly different panting. Preserve A's exact body scale, limb size, hip location, same foot footprint, grounded staff/club and natural joint/hand connections. Preserve SAME two hand positions/equipment roles as A, original silhouette, all clothing patterns and ornament counts, exact skin/material colors, dark outer and internal structural outlines. Do not stand upright again, do not translate or uniformly scale whole image for breathing. Full independently drawn coherent character on TRUE transparent RGBA background, right-facing same view, complete full canvas and margins around all toes/staff/feathers/weapon/shield. No new ornaments, armor/clothes, missing equipment, floor shadow, haze, effects, comic signs, sweat beads, stars or text. Keep exactly same canvas dimensions as A.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinBoy/Fatigue/Crown_GOB_BOY_Fatigue_02.png",
+          "scale": 0.977325559,
+          "offsetX": 1.1060617,
+          "offsetY": 0.907089353,
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinBoy/Fatigue/Crown_GOB_BOY_Fatigue_02.png",
+          "asset": "Assets\\Resources\\Crown\\Data\\Animations/Goblin_GoblinBoy_Fatigue.asset",
+          "baselineScale": 0.977325559,
+          "baselineOffsetX": -0.0733652338,
+          "baselineOffsetY": 1.91307032,
+          "feetBefore": [
+            -0.000771604944,
+            -0.474537045
+          ],
+          "feetAfter": [
+            -0.0270061735,
+            -0.4521605
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Goblin_GoblinJavelinThrower",
+      "ModelId": "Goblin_GoblinJavelinThrower",
+      "VisualId": "Goblin_GoblinJavelinThrower",
+      "IdleGroup": "Goblin_GoblinJavelinThrower_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Goblin_GoblinJavelinThrower_Idle.asset",
+      "BaselineSpriteKeys": "Crown_GOB_JAV_Idle_01;Crown_GOB_JAV_Idle_05",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-JAV/Crown_GOB_JAV_Idle_01.png;ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-JAV/Crown_GOB_JAV_Idle_05.png",
+      "FatigueFrames": "Pending",
+      "Category": "Unit",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-JAV/Crown_GOB_JAV_Idle_01.png",
+      "code": "JAV",
+      "specific": "Small bald wiry green goblin, long pointed pink-inner ears, red eyes, visible lower tusk. Bare chest, rope belt and short jagged tan straw/leaf skirt, bare green feet. ONE straight long wooden javelin with SAME single steel leaf tip and tan grip wrappings; ONE rough ROUND planked shield with exact rope lattice and broken edges, no metal boss/rim. Exhausted bent torso, bowed head and mouth partly open panting. Javelin now upright with butt planted beside front foot, one hand leans on shaft, point intact above head; shield hangs low on other arm near side. Keep javelin continuous and straight through grip; do not add other javelins or quiver, no clothes/armor/shoes.",
+      "promptA": "Use case identity-preserve. Asset: FULL independent 2D tactical game fatigue idle sprite A. Image1 EXACT normal idle character reference, with its specific proportions, species, clothes/equipment, colors, bold dark drawn outlines and internal structure lines. Change ONLY posture into exhausted idle; preserve drawing style, shading, detail density, skin color/materials and all existing costume/equipment. Small bald wiry green goblin, long pointed pink-inner ears, red eyes, visible lower tusk. Bare chest, rope belt and short jagged tan straw/leaf skirt, bare green feet. ONE straight long wooden javelin with SAME single steel leaf tip and tan grip wrappings; ONE rough ROUND planked shield with exact rope lattice and broken edges, no metal boss/rim. Exhausted bent torso, bowed head and mouth partly open panting. Javelin now upright with butt planted beside front foot, one hand leans on shaft, point intact above head; shield hangs low on other arm near side. Keep javelin continuous and straight through grip; do not add other javelins or quiver, no clothes/armor/shoes.\nA is an exhalation pause. Two legs remain stably planted with ordinary idle's similar foot footprint and same limb proportions; bend knees mildly, natural shoulders/elbows/neck anatomy. Torso bends at waist (not shrink it); character stays same species/age/muscle mass/head size. No attack gesture. Full body right-facing, complete transparent RGBA PNG, preserve whole weapon and shield/feathers, no cropped extremities. Keep subject body occupying roughly same fraction of canvas as original, with complete safe margins around equipment. No ground, floor shadow, smoke, background, sweat beads, comic signs/exclamations/stars, text or effects. One coherent complete figure, no collage, no sprite sheet, no parts assembly.",
+      "script": "低头俯身喘息，右手扶接地直立标枪，左臂垂持原破圆盾；双脚稳定，双帧头肩胸部微动，每帧0.8秒。",
+      "frames": [
+        {
+          "key": "Crown_GOB_JAV_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-9942a078-f6d3-4726-97a1-95237bf7144d.png",
+          "relativeScale": 1,
+          "prompt": "Use case identity-preserve. Asset: FULL independent 2D tactical game fatigue idle sprite A. Image1 EXACT normal idle character reference, with its specific proportions, species, clothes/equipment, colors, bold dark drawn outlines and internal structure lines. Change ONLY posture into exhausted idle; preserve drawing style, shading, detail density, skin color/materials and all existing costume/equipment. Small bald wiry green goblin, long pointed pink-inner ears, red eyes, visible lower tusk. Bare chest, rope belt and short jagged tan straw/leaf skirt, bare green feet. ONE straight long wooden javelin with SAME single steel leaf tip and tan grip wrappings; ONE rough ROUND planked shield with exact rope lattice and broken edges, no metal boss/rim. Exhausted bent torso, bowed head and mouth partly open panting. Javelin now upright with butt planted beside front foot, one hand leans on shaft, point intact above head; shield hangs low on other arm near side. Keep javelin continuous and straight through grip; do not add other javelins or quiver, no clothes/armor/shoes.\nA is an exhalation pause. Two legs remain stably planted with ordinary idle's similar foot footprint and same limb proportions; bend knees mildly, natural shoulders/elbows/neck anatomy. Torso bends at waist (not shrink it); character stays same species/age/muscle mass/head size. No attack gesture. Full body right-facing, complete transparent RGBA PNG, preserve whole weapon and shield/feathers, no cropped extremities. Keep subject body occupying roughly same fraction of canvas as original, with complete safe margins around equipment. No ground, floor shadow, smoke, background, sweat beads, comic signs/exclamations/stars, text or effects. One coherent complete figure, no collage, no sprite sheet, no parts assembly.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinJavelinThrower/Fatigue/Crown_GOB_JAV_Fatigue_01.png",
+          "scale": 0.919427156,
+          "offsetX": 2.181628,
+          "offsetY": 0.06022668,
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinJavelinThrower/Fatigue/Crown_GOB_JAV_Fatigue_01.png",
+          "asset": "Assets\\Resources\\Crown\\Data\\Animations/Goblin_GoblinJavelinThrower_Fatigue.asset",
+          "baselineScale": 0.919427156,
+          "baselineOffsetX": -0.0733652338,
+          "baselineOffsetY": 0.1604482,
+          "feetBefore": [
+            0.0007898894,
+            -0.458925754
+          ],
+          "feetAfter": [
+            -0.0525276475,
+            -0.456556082
+          ]
+        },
+        {
+          "key": "Crown_GOB_JAV_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-e7902128-3bde-4b4e-9054-d4a252db0dc9.png",
+          "relativeScale": 1,
+          "prompt": "Use case identity-preserve. Full fatigue idle sprite B, from input1 corrected tired A and input2 original ordinary identity. Change only a small inhaling phase, head and shoulders lift a few pixels and chest expands, still hunched tired and panting. Keep EXACT same body scale, same hip position, both foot locations, green skin and tan jagged straw skirt, same blunt tusks/face and dark outlines.\nIMPORTANT keep corrected hand roles: weapon RIGHT arm is on VIEWER'S LEFT, closed hand gripping the upright straight javelin planted beside left side of image; steel leaf point above and complete. Shield LEFT arm on VIEWER'S RIGHT holds SAME round rope-lattice plank shield hanging down. Never swap arms, exactly two connected arms/hands. Preserve same spear length/point/wrappings and round shield's planks, broken edges and rope lattice. No quiver, extra spears, armor, new accessories, damage or colors. Preserve A canvas and full margins, do not scale/translate whole sprite. Full-body right-facing same camera, true transparent RGBA background, no floor shadow, effects, comics, text or sweat beads.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinJavelinThrower/Fatigue/Crown_GOB_JAV_Fatigue_02.png",
+          "scale": 0.919427156,
+          "offsetX": 2.16492414,
+          "offsetY": 0.127041936,
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinJavelinThrower/Fatigue/Crown_GOB_JAV_Fatigue_02.png",
+          "asset": "Assets\\Resources\\Crown\\Data\\Animations/Goblin_GoblinJavelinThrower_Fatigue.asset",
+          "baselineScale": 0.919427156,
+          "baselineOffsetX": -0.0733652338,
+          "baselineOffsetY": 0.1604482,
+          "feetBefore": [
+            0.0007898894,
+            -0.458925754
+          ],
+          "feetAfter": [
+            -0.0521327,
+            -0.458135873
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Goblin_GoblinHighPriest",
+      "ModelId": "Goblin_GoblinHighPriest",
+      "VisualId": "Goblin_GoblinHighPriest",
+      "IdleGroup": "Goblin_GoblinHighPriest_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Goblin_GoblinHighPriest_Idle.asset",
+      "BaselineSpriteKeys": "Crown_GOB_HPR_Idle_01;Crown_GOB_HPR_Idle_05",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-HPR/Crown_GOB_HPR_Idle_01.png;ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-HPR/Crown_GOB_HPR_Idle_05.png",
+      "FatigueFrames": "Pending",
+      "Category": "Unit",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-HPR/Crown_GOB_HPR_Idle_01.png",
+      "code": "HPR",
+      "specific": "Green goblin high priest, same long ears/tusks. Same red/ivory/brown feather headdress, red headband with SINGLE round gold disk and TWO long ivory side ribbons with red stripe; layered cream/red/olive-green ceremonial robes with EXACT triangular patterns, fringes and tasseled medallions, feather shoulder mantle, round gold chest clasp and waist clasp, bare feet. ONE straight brown staff with forked wooden prongs enclosing angular PALE IVORY crystal, red/ivory wrappings and TWO matching streamers. Lean on upright staff butt planted beside feet, both hands rest on shaft below crystal, clearly bend waist and droop head/shoulders with mouth slightly open tired. Do not create another crystal, crown, new amulet, different robe cut, missing ribbons or extra feathers; no magic aura.",
+      "promptA": "Use case identity-preserve. Asset: FULL independent 2D tactical game fatigue idle sprite A. Image1 EXACT normal idle character reference, with its specific proportions, species, clothes/equipment, colors, bold dark drawn outlines and internal structure lines. Change ONLY posture into exhausted idle; preserve drawing style, shading, detail density, skin color/materials and all existing costume/equipment. Green goblin high priest, same long ears/tusks. Same red/ivory/brown feather headdress, red headband with SINGLE round gold disk and TWO long ivory side ribbons with red stripe; layered cream/red/olive-green ceremonial robes with EXACT triangular patterns, fringes and tasseled medallions, feather shoulder mantle, round gold chest clasp and waist clasp, bare feet. ONE straight brown staff with forked wooden prongs enclosing angular PALE IVORY crystal, red/ivory wrappings and TWO matching streamers. Lean on upright staff butt planted beside feet, both hands rest on shaft below crystal, clearly bend waist and droop head/shoulders with mouth slightly open tired. Do not create another crystal, crown, new amulet, different robe cut, missing ribbons or extra feathers; no magic aura.\nA is an exhalation pause. Two legs remain stably planted with ordinary idle's similar foot footprint and same limb proportions; bend knees mildly, natural shoulders/elbows/neck anatomy. Torso bends at waist (not shrink it); character stays same species/age/muscle mass/head size. No attack gesture. Full body right-facing, complete transparent RGBA PNG, preserve whole weapon and shield/feathers, no cropped extremities. Keep subject body occupying roughly same fraction of canvas as original, with complete safe margins around equipment. No ground, floor shadow, smoke, background, sweat beads, comic signs/exclamations/stars, text or effects. One coherent complete figure, no collage, no sprite sheet, no parts assembly.",
+      "script": "俯身低头喘息，双手倚接地水晶木杖，保留羽冠、长袍、垂带与饰件；双帧胸肩自然起伏，每帧0.8秒。",
+      "frames": [
+        {
+          "key": "Crown_GOB_HPR_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-6d2ee2c3-a7a5-4ca9-919f-498d739b8b61.png",
+          "relativeScale": 1,
+          "prompt": "Use case identity-preserve. Asset: FULL independent 2D tactical game fatigue idle sprite A. Image1 EXACT normal idle character reference, with its specific proportions, species, clothes/equipment, colors, bold dark drawn outlines and internal structure lines. Change ONLY posture into exhausted idle; preserve drawing style, shading, detail density, skin color/materials and all existing costume/equipment. Green goblin high priest, same long ears/tusks. Same red/ivory/brown feather headdress, red headband with SINGLE round gold disk and TWO long ivory side ribbons with red stripe; layered cream/red/olive-green ceremonial robes with EXACT triangular patterns, fringes and tasseled medallions, feather shoulder mantle, round gold chest clasp and waist clasp, bare feet. ONE straight brown staff with forked wooden prongs enclosing angular PALE IVORY crystal, red/ivory wrappings and TWO matching streamers. Lean on upright staff butt planted beside feet, both hands rest on shaft below crystal, clearly bend waist and droop head/shoulders with mouth slightly open tired. Do not create another crystal, crown, new amulet, different robe cut, missing ribbons or extra feathers; no magic aura.\nA is an exhalation pause. Two legs remain stably planted with ordinary idle's similar foot footprint and same limb proportions; bend knees mildly, natural shoulders/elbows/neck anatomy. Torso bends at waist (not shrink it); character stays same species/age/muscle mass/head size. No attack gesture. Full body right-facing, complete transparent RGBA PNG, preserve whole weapon and shield/feathers, no cropped extremities. Keep subject body occupying roughly same fraction of canvas as original, with complete safe margins around equipment. No ground, floor shadow, smoke, background, sweat beads, comic signs/exclamations/stars, text or effects. One coherent complete figure, no collage, no sprite sheet, no parts assembly.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinHighPriest/Fatigue/Crown_GOB_HPR_Fatigue_01.png",
+          "scale": 1.0,
+          "offsetX": 3.4665072,
+          "offsetY": 0.0216813534,
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinHighPriest/Fatigue/Crown_GOB_HPR_Fatigue_01.png",
+          "asset": "Assets\\Resources\\Crown\\Data\\Animations/Goblin_GoblinHighPriest_Fatigue.asset",
+          "baselineScale": 1.0,
+          "baselineOffsetX": 0.0,
+          "baselineOffsetY": -0.015,
+          "feetBefore": [
+            0.0147527913,
+            -0.4449761
+          ],
+          "feetAfter": [
+            -0.0606060624,
+            -0.4457735
+          ]
+        },
+        {
+          "key": "Crown_GOB_HPR_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-525c68fe-9099-48f0-88a9-ff8034fe93af.png",
+          "relativeScale": 1,
+          "prompt": "Use case identity-preserve. Asset: full fatigue idle sprite B. Input1 is approved fatigue A and exact same pose geometry/gear. Input2 is ordinary idle design reference. Green goblin high priest, same long ears/tusks. Same red/ivory/brown feather headdress, red headband with SINGLE round gold disk and TWO long ivory side ribbons with red stripe; layered cream/red/olive-green ceremonial robes with EXACT triangular patterns, fringes and tasseled medallions, feather shoulder mantle, round gold chest clasp and waist clasp, bare feet. ONE straight brown staff with forked wooden prongs enclosing angular PALE IVORY crystal, red/ivory wrappings and TWO matching streamers. Lean on upright staff butt planted beside feet, both hands rest on shaft below crystal, clearly bend waist and droop head/shoulders with mouth slightly open tired. Do not create another crystal, crown, new amulet, different robe cut, missing ribbons or extra feathers; no magic aura.\nMake a small INHALING phase: chest expands subtly and head/shoulders lift just a few pixels while STILL bent forward and exhausted, jaw slightly different panting. Preserve A's exact body scale, limb size, hip location, same foot footprint, grounded staff/club and natural joint/hand connections. Preserve SAME two hand positions/equipment roles as A, original silhouette, all clothing patterns and ornament counts, exact skin/material colors, dark outer and internal structural outlines. Do not stand upright again, do not translate or uniformly scale whole image for breathing. Full independently drawn coherent character on TRUE transparent RGBA background, right-facing same view, complete full canvas and margins around all toes/staff/feathers/weapon/shield. No new ornaments, armor/clothes, missing equipment, floor shadow, haze, effects, comic signs, sweat beads, stars or text. Keep exactly same canvas dimensions as A.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinHighPriest/Fatigue/Crown_GOB_HPR_Fatigue_02.png",
+          "scale": 1.0,
+          "offsetX": 3.4665072,
+          "offsetY": 0.05836408,
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinHighPriest/Fatigue/Crown_GOB_HPR_Fatigue_02.png",
+          "asset": "Assets\\Resources\\Crown\\Data\\Animations/Goblin_GoblinHighPriest_Fatigue.asset",
+          "baselineScale": 1.0,
+          "baselineOffsetX": 0.0,
+          "baselineOffsetY": -0.015,
+          "feetBefore": [
+            0.0147527913,
+            -0.4449761
+          ],
+          "feetAfter": [
+            -0.0606060624,
+            -0.446570963
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Goblin_ArmoredGoblin",
+      "ModelId": "Goblin_ArmoredGoblin",
+      "VisualId": "Goblin_ArmoredGoblin",
+      "IdleGroup": "Goblin_ArmoredGoblin_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Goblin_ArmoredGoblin_Idle.asset",
+      "BaselineSpriteKeys": "Crown_GOB_ARM_Idle_01;Crown_GOB_ARM_Idle_05",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-ARM/Crown_GOB_ARM_Idle_01.png;ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-ARM/Crown_GOB_ARM_Idle_05.png",
+      "FatigueFrames": "Pending",
+      "Category": "Unit",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-ARM/Crown_GOB_ARM_Idle_01.png",
+      "code": "ARM",
+      "specific": "Green armored goblin with SAME riveted plain steel round-conical helmet and cheek guards, red scarf, patched tan tunic, stitched steel breastplate, brown crossing strap/square buckle and belt/square buckle, shoulder plates, forearm guards, thigh tassets, knee/shin plates and bare green toes. ONE short straight brown-handled SINGLE-headed broad steel axe (not double axe); ONE brown plank kite shield with steel riveted rim and ONE central domed steel boss. Bend forward tired at waist, head bowed, weapon forearm rests on thigh while holding axe hilt, axe lowered beside calf complete blade visible; other arm loosely holds shield hanging low. Preserve all armor segments/rivets/stitches and skirt shape; do not replace axe with sword/spear or add equipment.",
+      "promptA": "Use case identity-preserve. Asset: FULL independent 2D tactical game fatigue idle sprite A. Image1 EXACT normal idle character reference, with its specific proportions, species, clothes/equipment, colors, bold dark drawn outlines and internal structure lines. Change ONLY posture into exhausted idle; preserve drawing style, shading, detail density, skin color/materials and all existing costume/equipment. Green armored goblin with SAME riveted plain steel round-conical helmet and cheek guards, red scarf, patched tan tunic, stitched steel breastplate, brown crossing strap/square buckle and belt/square buckle, shoulder plates, forearm guards, thigh tassets, knee/shin plates and bare green toes. ONE short straight brown-handled SINGLE-headed broad steel axe (not double axe); ONE brown plank kite shield with steel riveted rim and ONE central domed steel boss. Bend forward tired at waist, head bowed, weapon forearm rests on thigh while holding axe hilt, axe lowered beside calf complete blade visible; other arm loosely holds shield hanging low. Preserve all armor segments/rivets/stitches and skirt shape; do not replace axe with sword/spear or add equipment.\nA is an exhalation pause. Two legs remain stably planted with ordinary idle's similar foot footprint and same limb proportions; bend knees mildly, natural shoulders/elbows/neck anatomy. Torso bends at waist (not shrink it); character stays same species/age/muscle mass/head size. No attack gesture. Full body right-facing, complete transparent RGBA PNG, preserve whole weapon and shield/feathers, no cropped extremities. Keep subject body occupying roughly same fraction of canvas as original, with complete safe margins around equipment. No ground, floor shadow, smoke, background, sweat beads, comic signs/exclamations/stars, text or effects. One coherent complete figure, no collage, no sprite sheet, no parts assembly.",
+      "script": "俯身低头喘息，持斧前臂扶腿、斧头放低，另一手扶垂落鸢盾；保留全部衣甲及原脚底支撑，双帧各0.8秒。",
+      "frames": [
+        {
+          "key": "Crown_GOB_ARM_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-3a52c28b-0988-4f6c-bf4e-56990ca0bf54.png",
+          "relativeScale": 1,
+          "prompt": "Use case identity-preserve. Asset: FULL independent 2D tactical game fatigue idle sprite A. Image1 EXACT normal idle character reference, with its specific proportions, species, clothes/equipment, colors, bold dark drawn outlines and internal structure lines. Change ONLY posture into exhausted idle; preserve drawing style, shading, detail density, skin color/materials and all existing costume/equipment. Green armored goblin with SAME riveted plain steel round-conical helmet and cheek guards, red scarf, patched tan tunic, stitched steel breastplate, brown crossing strap/square buckle and belt/square buckle, shoulder plates, forearm guards, thigh tassets, knee/shin plates and bare green toes. ONE short straight brown-handled SINGLE-headed broad steel axe (not double axe); ONE brown plank kite shield with steel riveted rim and ONE central domed steel boss. Bend forward tired at waist, head bowed, weapon forearm rests on thigh while holding axe hilt, axe lowered beside calf complete blade visible; other arm loosely holds shield hanging low. Preserve all armor segments/rivets/stitches and skirt shape; do not replace axe with sword/spear or add equipment.\nA is an exhalation pause. Two legs remain stably planted with ordinary idle's similar foot footprint and same limb proportions; bend knees mildly, natural shoulders/elbows/neck anatomy. Torso bends at waist (not shrink it); character stays same species/age/muscle mass/head size. No attack gesture. Full body right-facing, complete transparent RGBA PNG, preserve whole weapon and shield/feathers, no cropped extremities. Keep subject body occupying roughly same fraction of canvas as original, with complete safe margins around equipment. No ground, floor shadow, smoke, background, sweat beads, comic signs/exclamations/stars, text or effects. One coherent complete figure, no collage, no sprite sheet, no parts assembly.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Fatigue/Crown_GOB_ARM_Fatigue_01.png",
+          "scale": 1.103,
+          "offsetX": 3.26263571,
+          "offsetY": -3.62512469,
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Fatigue/Crown_GOB_ARM_Fatigue_01.png",
+          "asset": "Assets\\Resources\\Crown\\Data\\Animations/Goblin_ArmoredGoblin_Fatigue.asset",
+          "baselineScale": 1.103,
+          "baselineOffsetX": -0.48,
+          "baselineOffsetY": -3.058673,
+          "feetBefore": [
+            0.0123604462,
+            -0.4553429
+          ],
+          "feetAfter": [
+            -0.06140351,
+            -0.444178641
+          ]
+        },
+        {
+          "key": "Crown_GOB_ARM_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-c39f2eff-9f7e-466b-b0dc-8ffea641c2d4.png",
+          "relativeScale": 1,
+          "prompt": "Use case identity-preserve. Asset: full fatigue idle sprite B. Input1 is approved fatigue A and exact same pose geometry/gear. Input2 is ordinary idle design reference. Green armored goblin with SAME riveted plain steel round-conical helmet and cheek guards, red scarf, patched tan tunic, stitched steel breastplate, brown crossing strap/square buckle and belt/square buckle, shoulder plates, forearm guards, thigh tassets, knee/shin plates and bare green toes. ONE short straight brown-handled SINGLE-headed broad steel axe (not double axe); ONE brown plank kite shield with steel riveted rim and ONE central domed steel boss. Bend forward tired at waist, head bowed, weapon forearm rests on thigh while holding axe hilt, axe lowered beside calf complete blade visible; other arm loosely holds shield hanging low. Preserve all armor segments/rivets/stitches and skirt shape; do not replace axe with sword/spear or add equipment.\nMake a small INHALING phase: chest expands subtly and head/shoulders lift just a few pixels while STILL bent forward and exhausted, jaw slightly different panting. Preserve A's exact body scale, limb size, hip location, same foot footprint, grounded staff/club and natural joint/hand connections. Preserve SAME two hand positions/equipment roles as A, original silhouette, all clothing patterns and ornament counts, exact skin/material colors, dark outer and internal structural outlines. Do not stand upright again, do not translate or uniformly scale whole image for breathing. Full independently drawn coherent character on TRUE transparent RGBA background, right-facing same view, complete full canvas and margins around all toes/staff/feathers/weapon/shield. No new ornaments, armor/clothes, missing equipment, floor shadow, haze, effects, comic signs, sweat beads, stars or text. Keep exactly same canvas dimensions as A.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Fatigue/Crown_GOB_ARM_Fatigue_02.png",
+          "scale": 1.103,
+          "offsetX": 3.26263571,
+          "offsetY": -3.58466387,
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Fatigue/Crown_GOB_ARM_Fatigue_02.png",
+          "asset": "Assets\\Resources\\Crown\\Data\\Animations/Goblin_ArmoredGoblin_Fatigue.asset",
+          "baselineScale": 1.103,
+          "baselineOffsetX": -0.48,
+          "baselineOffsetY": -3.058673,
+          "feetBefore": [
+            0.0123604462,
+            -0.4553429
+          ],
+          "feetAfter": [
+            -0.06140351,
+            -0.4449761
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Goblin_Ogre",
+      "ModelId": "Goblin_Ogre",
+      "VisualId": "Goblin_Ogre",
+      "IdleGroup": "Goblin_Ogre_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Goblin_Ogre_Idle.asset",
+      "BaselineSpriteKeys": "Crown_GOB_OGR_Idle_01;Crown_GOB_OGR_Idle_05",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-OGR/Crown_GOB_OGR_Idle_01.png;ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-OGR/Crown_GOB_OGR_Idle_05.png",
+      "FatigueFrames": "Pending",
+      "Category": "Unit",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-OGR/Crown_GOB_OGR_Idle_01.png",
+      "code": "OGR",
+      "specific": "Large stocky muscular green OGRE, broad heavy brow and jaw, red eyes, TWO lower tusks, bald head and short pointed ears. Same SINGLE RED diagonal shoulder strap with square metal buckle and forked end across bare huge chest, red ragged loincloth/rope waistband, brown layered forearm leather wraps and crossed ankle wraps, green bare toes. ONE long thick tapering WOOD club, no spikes or metal head. Keep massive belly, chest, upper arms and thighs, not a slim goblin. Visibly fold waist forward and bow large head panting; use club as support with THICK club head planted on ground and thinner handle upwards, both hands rest on handle naturally; no shield or new clothing, armor, necklace or extra straps.",
+      "promptA": "Use case identity-preserve. Asset: FULL independent 2D tactical game fatigue idle sprite A. Image1 EXACT normal idle character reference, with its specific proportions, species, clothes/equipment, colors, bold dark drawn outlines and internal structure lines. Change ONLY posture into exhausted idle; preserve drawing style, shading, detail density, skin color/materials and all existing costume/equipment. Large stocky muscular green OGRE, broad heavy brow and jaw, red eyes, TWO lower tusks, bald head and short pointed ears. Same SINGLE RED diagonal shoulder strap with square metal buckle and forked end across bare huge chest, red ragged loincloth/rope waistband, brown layered forearm leather wraps and crossed ankle wraps, green bare toes. ONE long thick tapering WOOD club, no spikes or metal head. Keep massive belly, chest, upper arms and thighs, not a slim goblin. Visibly fold waist forward and bow large head panting; use club as support with THICK club head planted on ground and thinner handle upwards, both hands rest on handle naturally; no shield or new clothing, armor, necklace or extra straps.\nA is an exhalation pause. Two legs remain stably planted with ordinary idle's similar foot footprint and same limb proportions; bend knees mildly, natural shoulders/elbows/neck anatomy. Torso bends at waist (not shrink it); character stays same species/age/muscle mass/head size. No attack gesture. Full body right-facing, complete transparent RGBA PNG, preserve whole weapon and shield/feathers, no cropped extremities. Keep subject body occupying roughly same fraction of canvas as original, with complete safe margins around equipment. No ground, floor shadow, smoke, background, sweat beads, comic signs/exclamations/stars, text or effects. One coherent complete figure, no collage, no sprite sheet, no parts assembly.",
+      "script": "保持大型食人魔体格，俯身低头喘息，木棒粗头接地、双手扶棒柄上端；双脚稳定，胸肩微动，双帧各0.8秒。",
+      "frames": [
+        {
+          "key": "Crown_GOB_OGR_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-93c1ad93-13fc-4546-a88a-25e31a37a61b.png",
+          "relativeScale": 1,
+          "prompt": "Use case identity-preserve. Asset: FULL independent 2D tactical game fatigue idle sprite A. Image1 EXACT normal idle character reference, with its specific proportions, species, clothes/equipment, colors, bold dark drawn outlines and internal structure lines. Change ONLY posture into exhausted idle; preserve drawing style, shading, detail density, skin color/materials and all existing costume/equipment. Large stocky muscular green OGRE, broad heavy brow and jaw, red eyes, TWO lower tusks, bald head and short pointed ears. Same SINGLE RED diagonal shoulder strap with square metal buckle and forked end across bare huge chest, red ragged loincloth/rope waistband, brown layered forearm leather wraps and crossed ankle wraps, green bare toes. ONE long thick tapering WOOD club, no spikes or metal head. Keep massive belly, chest, upper arms and thighs, not a slim goblin. Visibly fold waist forward and bow large head panting; use club as support with THICK club head planted on ground and thinner handle upwards, both hands rest on handle naturally; no shield or new clothing, armor, necklace or extra straps.\nA is an exhalation pause. Two legs remain stably planted with ordinary idle's similar foot footprint and same limb proportions; bend knees mildly, natural shoulders/elbows/neck anatomy. Torso bends at waist (not shrink it); character stays same species/age/muscle mass/head size. No attack gesture. Full body right-facing, complete transparent RGBA PNG, preserve whole weapon and shield/feathers, no cropped extremities. Keep subject body occupying roughly same fraction of canvas as original, with complete safe margins around equipment. No ground, floor shadow, smoke, background, sweat beads, comic signs/exclamations/stars, text or effects. One coherent complete figure, no collage, no sprite sheet, no parts assembly.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_Ogre/Fatigue/Crown_GOB_OGR_Fatigue_01.png",
+          "scale": 2.25,
+          "offsetX": 11.452034,
+          "offsetY": 13.7907085,
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Fatigue/Crown_GOB_OGR_Fatigue_01.png",
+          "asset": "Assets\\Resources\\Crown\\Data\\Animations/Goblin_Ogre_Fatigue.asset",
+          "baselineScale": 2.25,
+          "baselineOffsetX": 3.9,
+          "baselineOffsetY": 14.8636789,
+          "feetBefore": [
+            -0.0303030312,
+            -0.462519944
+          ],
+          "feetAfter": [
+            -0.10326954,
+            -0.452153116
+          ]
+        },
+        {
+          "key": "Crown_GOB_OGR_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-6bd064b6-b657-44f3-8ae6-b6e40bb16132.png",
+          "relativeScale": 1,
+          "prompt": "Use case identity-preserve. Asset: full fatigue idle sprite B. Input1 is approved fatigue A and exact same pose geometry/gear. Input2 is ordinary idle design reference. Large stocky muscular green OGRE, broad heavy brow and jaw, red eyes, TWO lower tusks, bald head and short pointed ears. Same SINGLE RED diagonal shoulder strap with square metal buckle and forked end across bare huge chest, red ragged loincloth/rope waistband, brown layered forearm leather wraps and crossed ankle wraps, green bare toes. ONE long thick tapering WOOD club, no spikes or metal head. Keep massive belly, chest, upper arms and thighs, not a slim goblin. Visibly fold waist forward and bow large head panting; use club as support with THICK club head planted on ground and thinner handle upwards, both hands rest on handle naturally; no shield or new clothing, armor, necklace or extra straps.\nMake a small INHALING phase: chest expands subtly and head/shoulders lift just a few pixels while STILL bent forward and exhausted, jaw slightly different panting. Preserve A's exact body scale, limb size, hip location, same foot footprint, grounded staff/club and natural joint/hand connections. Preserve SAME two hand positions/equipment roles as A, original silhouette, all clothing patterns and ornament counts, exact skin/material colors, dark outer and internal structural outlines. Do not stand upright again, do not translate or uniformly scale whole image for breathing. Full independently drawn coherent character on TRUE transparent RGBA background, right-facing same view, complete full canvas and margins around all toes/staff/feathers/weapon/shield. No new ornaments, armor/clothes, missing equipment, floor shadow, haze, effects, comic signs, sweat beads, stars or text. Keep exactly same canvas dimensions as A.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_Ogre/Fatigue/Crown_GOB_OGR_Fatigue_02.png",
+          "scale": 2.25,
+          "offsetX": 11.452034,
+          "offsetY": 13.7907085,
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Fatigue/Crown_GOB_OGR_Fatigue_02.png",
+          "asset": "Assets\\Resources\\Crown\\Data\\Animations/Goblin_Ogre_Fatigue.asset",
+          "baselineScale": 2.25,
+          "baselineOffsetX": 3.9,
+          "baselineOffsetY": 14.8636789,
+          "feetBefore": [
+            -0.0303030312,
+            -0.462519944
+          ],
+          "feetAfter": [
+            -0.10326954,
+            -0.452153116
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Goblin_GoblinShaman",
+      "ModelId": "Goblin_GoblinShaman",
+      "VisualId": "Goblin_GoblinShaman",
+      "IdleGroup": "Goblin_GoblinShaman_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Goblin_GoblinShaman_Idle.asset",
+      "BaselineSpriteKeys": "Crown_GOB_SHM_Idle_01;Crown_GOB_SHM_Idle_05",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-SHM/Crown_GOB_SHM_Idle_01.png;ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-SHM/Crown_GOB_SHM_Idle_05.png",
+      "FatigueFrames": "Pending",
+      "Category": "Unit",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-SHM/Crown_GOB_SHM_Idle_01.png",
+      "code": "SHM",
+      "specific": "Green hunched goblin shaman with same pointed ears/red eyes/tusks. Same small red/ivory/brown/orange feather headband with tan band and gold circular fitting, tattered brown fur vest/robe with holes, SINGLE red hanging sash with TWO cream diagonal stripes, rope and gold round waist fitting with beads and ivory/red feathers, small brown pouch behind hip, bare feet. ONE upright twisted brown forked staff with SAME curved ivory crescent/tooth hung between prongs, rope knots, small beads and red/ivory/brown hanging feathers. Already stooped in ordinary idle: make fatigue clearly deeper waist fold, head much lower, shoulders drooping and mouth gently open; one palm braces thigh/knee, other leans on SAME vertical staff planted beside foot. Keep staff straight trunk/prongs intact, no extra skulls, crystals or glowing effects, no clothing or ornament changes.",
+      "promptA": "Use case identity-preserve. Asset: FULL independent 2D tactical game fatigue idle sprite A. Image1 EXACT normal idle character reference, with its specific proportions, species, clothes/equipment, colors, bold dark drawn outlines and internal structure lines. Change ONLY posture into exhausted idle; preserve drawing style, shading, detail density, skin color/materials and all existing costume/equipment. Green hunched goblin shaman with same pointed ears/red eyes/tusks. Same small red/ivory/brown/orange feather headband with tan band and gold circular fitting, tattered brown fur vest/robe with holes, SINGLE red hanging sash with TWO cream diagonal stripes, rope and gold round waist fitting with beads and ivory/red feathers, small brown pouch behind hip, bare feet. ONE upright twisted brown forked staff with SAME curved ivory crescent/tooth hung between prongs, rope knots, small beads and red/ivory/brown hanging feathers. Already stooped in ordinary idle: make fatigue clearly deeper waist fold, head much lower, shoulders drooping and mouth gently open; one palm braces thigh/knee, other leans on SAME vertical staff planted beside foot. Keep staff straight trunk/prongs intact, no extra skulls, crystals or glowing effects, no clothing or ornament changes.\nA is an exhalation pause. Two legs remain stably planted with ordinary idle's similar foot footprint and same limb proportions; bend knees mildly, natural shoulders/elbows/neck anatomy. Torso bends at waist (not shrink it); character stays same species/age/muscle mass/head size. No attack gesture. Full body right-facing, complete transparent RGBA PNG, preserve whole weapon and shield/feathers, no cropped extremities. Keep subject body occupying roughly same fraction of canvas as original, with complete safe margins around equipment. No ground, floor shadow, smoke, background, sweat beads, comic signs/exclamations/stars, text or effects. One coherent complete figure, no collage, no sprite sheet, no parts assembly.",
+      "script": "比普通佝偻待机更深地俯身低头，扶腿并倚接地骨弧木杖，张口喘息；保留破袍、羽饰与垂布，双帧各0.8秒。",
+      "frames": [
+        {
+          "key": "Crown_GOB_SHM_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-1d457fb4-5822-4d0c-890c-f79690fed99c.png",
+          "relativeScale": 1,
+          "prompt": "Use case identity-preserve. Asset: FULL independent 2D tactical game fatigue idle sprite A. Image1 EXACT normal idle character reference, with its specific proportions, species, clothes/equipment, colors, bold dark drawn outlines and internal structure lines. Change ONLY posture into exhausted idle; preserve drawing style, shading, detail density, skin color/materials and all existing costume/equipment. Green hunched goblin shaman with same pointed ears/red eyes/tusks. Same small red/ivory/brown/orange feather headband with tan band and gold circular fitting, tattered brown fur vest/robe with holes, SINGLE red hanging sash with TWO cream diagonal stripes, rope and gold round waist fitting with beads and ivory/red feathers, small brown pouch behind hip, bare feet. ONE upright twisted brown forked staff with SAME curved ivory crescent/tooth hung between prongs, rope knots, small beads and red/ivory/brown hanging feathers. Already stooped in ordinary idle: make fatigue clearly deeper waist fold, head much lower, shoulders drooping and mouth gently open; one palm braces thigh/knee, other leans on SAME vertical staff planted beside foot. Keep staff straight trunk/prongs intact, no extra skulls, crystals or glowing effects, no clothing or ornament changes.\nA is an exhalation pause. Two legs remain stably planted with ordinary idle's similar foot footprint and same limb proportions; bend knees mildly, natural shoulders/elbows/neck anatomy. Torso bends at waist (not shrink it); character stays same species/age/muscle mass/head size. No attack gesture. Full body right-facing, complete transparent RGBA PNG, preserve whole weapon and shield/feathers, no cropped extremities. Keep subject body occupying roughly same fraction of canvas as original, with complete safe margins around equipment. No ground, floor shadow, smoke, background, sweat beads, comic signs/exclamations/stars, text or effects. One coherent complete figure, no collage, no sprite sheet, no parts assembly.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinShaman/Fatigue/Crown_GOB_SHM_Fatigue_01.png",
+          "scale": 1.16,
+          "offsetX": 0.665933,
+          "offsetY": -2.452982,
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinShaman/Fatigue/Crown_GOB_SHM_Fatigue_01.png",
+          "asset": "Assets\\Resources\\Crown\\Data\\Animations/Goblin_GoblinShaman_Fatigue.asset",
+          "baselineScale": 1.16,
+          "baselineOffsetX": -0.1,
+          "baselineOffsetY": -2.495535,
+          "feetBefore": [
+            -0.0442583747,
+            -0.448165864
+          ],
+          "feetAfter": [
+            -0.05861244,
+            -0.4489633
+          ]
+        },
+        {
+          "key": "Crown_GOB_SHM_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-f02b5ff6-61cc-4552-a420-6bdd34c3f425.png",
+          "relativeScale": 1,
+          "prompt": "Use case identity-preserve. Asset: full fatigue idle sprite B. Input1 is approved fatigue A and exact same pose geometry/gear. Input2 is ordinary idle design reference. Green hunched goblin shaman with same pointed ears/red eyes/tusks. Same small red/ivory/brown/orange feather headband with tan band and gold circular fitting, tattered brown fur vest/robe with holes, SINGLE red hanging sash with EXACT same cream diagonal sash bands, rope and gold round waist fitting with beads and ivory/red feathers, small brown pouch behind hip, bare feet. ONE upright twisted brown forked staff with SAME curved ivory crescent/tooth hung between prongs, rope knots, small beads and red/ivory/brown hanging feathers. Already stooped in ordinary idle: make fatigue clearly deeper waist fold, head much lower, shoulders drooping and mouth gently open; one palm braces thigh/knee, other leans on SAME vertical staff planted beside foot. Keep staff straight trunk/prongs intact, no extra skulls, crystals or glowing effects, no clothing or ornament changes.\nMake a small INHALING phase: chest expands subtly and head/shoulders lift just a few pixels while STILL bent forward and exhausted, jaw slightly different panting. Preserve A's exact body scale, limb size, hip location, same foot footprint, grounded staff/club and natural joint/hand connections. Preserve SAME two hand positions/equipment roles as A, original silhouette, all clothing patterns and ornament counts, exact skin/material colors, dark outer and internal structural outlines. Do not stand upright again, do not translate or uniformly scale whole image for breathing. Full independently drawn coherent character on TRUE transparent RGBA background, right-facing same view, complete full canvas and margins around all toes/staff/feathers/weapon/shield. No new ornaments, armor/clothes, missing equipment, floor shadow, haze, effects, comic signs, sweat beads, stars or text. Keep exactly same canvas dimensions as A.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinShaman/Fatigue/Crown_GOB_SHM_Fatigue_02.png",
+          "scale": 1.16,
+          "offsetX": 0.6233811,
+          "offsetY": -2.452982,
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GoblinShaman/Fatigue/Crown_GOB_SHM_Fatigue_02.png",
+          "asset": "Assets\\Resources\\Crown\\Data\\Animations/Goblin_GoblinShaman_Fatigue.asset",
+          "baselineScale": 1.16,
+          "baselineOffsetX": -0.1,
+          "baselineOffsetY": -2.495535,
+          "feetBefore": [
+            -0.0442583747,
+            -0.448165864
+          ],
+          "feetAfter": [
+            -0.057814993,
+            -0.4489633
+          ]
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "id": "Goblin_GoblinJavelinThrower",
+      "originalA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-e5fc0aa8-975a-413a-8a07-e79660fd1f7f.png",
+      "correctedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-9942a078-f6d3-4726-97a1-95237bf7144d.png",
+      "prompt": "Use case precise-object-edit. Input1 fatigue pose to correct. Input2 ORIGINAL ordinary idle shows weapon hand and shield arm. Correct ONLY which arm carries equipment: keep SAME right-facing bowed head and bent torso/legs/feet/green skin/tan straw skirt, but right weapon arm must be on VIEWER'S LEFT side, holding the UPRIGHT spear planted beside VIEWER'S LEFT foot, upper end steel point intact. Left shield arm must be on VIEWER'S RIGHT, holding SAME ROUND broken wooden rope-lattice shield hanging low beside right side of image. Current fatigue1 has swapped weapon/shield hands; restore original arm roles from image2. Redraw both arms anatomically, exactly TWO arms/hands, no crossing disconnected limbs. Keep same identity/head size/body proportions, colors, outline thickness, spear length/tip/wrappings, exact round shield shape/rope lattice and ALL feet location. Still panting tired, not attacking. One complete full-body transparent RGBA sprite, full canvas, no cropped spear tip/feet, no extra equipment/effects/background."
+    }
+  ]
+}

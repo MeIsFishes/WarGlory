@@ -1,0 +1,13 @@
+{
+  "tool": "built-in image_gen",
+  "frames": [
+    {
+      "key": "Crown_GOB_OGR_Hit_Heavy_04",
+      "prompt": "Use case: precise-object-edit. Asset: complete transparent game sprite redraw. Input image is edit target. Redraw the ENTIRE green ogre heavy-hit pose as one coherent illustration, keeping its exact 1280x1280 canvas, character size, head position, both foot positions, anatomy, crouched braced stance, green skin, red shoulder strap and ragged red loincloth, brown wrist and ankle wraps, dark outlines and flat painterly cel shading. Fix the club geometry: one rigid straight wooden club whose butt, shaft between both gripping fists, neck and thick wooden head all share ONE STRAIGHT CENTERLINE from lower left to upper right. In target the club bends sharply upward after the right-side fist; REMOVE THAT BEND. Continue the existing handle direction straight through that fist into a tapered thick head, so the head moves LOWER than the old bent head; adjust fingers naturally around the same straight shaft. The club may taper thicker toward head but must have no elbow, hook or curve. Preserve pose and silhouette of body and all equipment. Full figure and entire weapon with transparent margins. No additional weapon, no wind trail, no floor, no shadow, no text. Actual transparent RGBA background. This is a full-frame redraw, no pasted limbs."
+    },
+    {
+      "key": "Crown_GOB_OGW_Hit_Heavy_04",
+      "prompt": "Use case: precise-object-edit. Asset: full transparent game sprite redraw. Input is edit target. Redraw the ENTIRE yellow armored ogre warrior heavy-hit pose as a coherent full figure, keeping the exact square canvas, head and foot placement, body proportions, yellow skin, braced crouching stance, red cloth, brown harness, steel spiked left shoulder, bracers, knees and boots, bold outlines and simple painted cel shading. Fix the spiked wooden club: ONE RIGID STRAIGHT CENTRAL AXIS from lower-left steel butt cap, through the shaft and BOTH gripping fists, into the center of the large spiked club head. Currently the head bends up after the right-side fist; REMOVE this kink, continuing the existing handle centerline straight, which places the head LOWER than the old head. Both edges taper evenly along this same straight axis. Keep steel rings and spikes attached naturally to the straight club head. Maintain plausible fingers wrapping the same single shaft, full limbs and all equipment. Entire weapon in frame with clear transparent margins. Full-frame redraw, no pasted body parts. No new effects, no wind trail, no ground, no shadow, no text. Actual transparent background."
+    }
+  ]
+}

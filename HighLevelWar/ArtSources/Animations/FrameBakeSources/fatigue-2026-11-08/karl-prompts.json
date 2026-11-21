@@ -1,0 +1,339 @@
+{
+  "units": [
+    {
+      "UnitId": "Empire_Karl",
+      "ModelId": "Empire_Karl_Level1",
+      "VisualId": "Empire_Karl_Level1",
+      "IdleGroup": "Empire_Karl_Level1_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_Idle.asset",
+      "BaselineSpriteKeys": "Crown_IMP_KARL_L1_Rigid_IdleA;Crown_IMP_KARL_L1_Rigid_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/RigidPoses/Crown_IMP_KARL_L1_Rigid_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/RigidPoses/Crown_IMP_KARL_L1_Rigid_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/RigidPoses/Crown_IMP_KARL_L1_Rigid_IdleA.png",
+      "promptA": "Use case identity-preserve. Input exact ordinary idle A is identity, clothing, weapon AND canvas reference for Karl level 1. ONE whole transparent fatigue idle sprite A. Level1: riveted open kettle steel helmet, brown hair/beard visible, chainmail sleeves and skirt beneath RED sleeveless cream-edge tabard, brown leather gloves, grey cloth trousers, tall brown cuff boots. NO steel pauldrons, bracers or greaves. Single-crossguard Scottish straight greatsword: long SILVER straight blade, extended WHITE cloth wrapped ricasso above simple crossguard, short brown grip with both hands close together and compact diamond silver pommel. Preserve stocky adult male proportions, SAME body/limb/hand/head sizes, colors, detail density, bold BLACK OUTER AND internal structure outlines and painted shading. NO shield. FATIGUE: noticeably hinge torso forward, shoulders slumped, head bowed, knees slightly bent, weary panting (closed visor stays closed). Use BOTH hands on the original handle of SAME complete greatsword, rotate whole sword rigidly point DOWN toward ground to viewer RIGHT of boots, oblique enough that original LONG blade fits between ground tip and chest-height crossguard; pommel farther up-left. Hands grip handle behind main crossguard, never sharp blade, retain all component lengths. Two hands and sword can rest together near chest while head leans toward them. Entire sword perfectly straight shared rigid axis: pommel-handle-main guard-ricasso-extra guard if present-blade-tip; NO bent grip, disconnected guard, shortened sword, lost white wrapping, added guard at low levels. Sword tip rests on ground beside boots, retain full original blade length, long German handle at L4/5. COMPOSITION: preserve large transparent padding of input; character is only about 30% canvas height, centered in LOWER middle (head around y=.50, boot soles y=.82). SAME normalized body width and clothing scale as input, do NOT enlarge character to fill canvas, do NOT crop transparent padding. Full sprite right three-quarter, whole helmet/boots/weapon inside complete square canvas with transparent borders. No ground shadow, background, effects, lettering, sweat drops or comic symbols.",
+      "firstA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-edcc25e2-8392-4153-84c9-de19abeb96a3.png",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-5d74849b-5916-428f-8c40-9594e3a63a2f.png",
+      "repairInput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-d8ba5459-5547-440b-8d58-4f07b5b73966.png",
+      "precisePromptA": "Create a nonviolent fantasy strategy-game idle sprite: an adult knight resting tiredly, no combat, no injuries. Reference 1 is edit target, reference 2 exact original identity and full-size ceremonial greatsword. Keep the character's exact tired bent posture, stocky body, boots, armor, colors, black contours, pixel scale and full transparent padding. Edit ONLY the sword and hand orientation. The sword is ONE perfectly straight RIGID object diagonally from upper left to lower right, at exactly 45 degrees to horizontal. The POMMEL, HANDLE, center of MAIN GUARD, RICASSO, center of EXTRA GUARD if any, BLADE CENTER and TIP must ALL lie on ONE ruler-straight diagonal. Rotate the handle AND both gripping hands to this SAME 45-degree diagonal; do not leave a nearly vertical handle above a diagonal blade. Natural fingers grip the handle behind main guard. Keep full original sword size: guard-to-tip length about .30 of canvas width (approximately the character's entire body height), with tip far to viewer right at ground level, around (.78 canvas width,.82 height); handle and pommel extend back from guard around (.55,.60) to (.49,.54), both hands may slightly reposition but torso/head/feet stay. Scottish sword as reference2: one plain crossguard, long WHITE cloth-wrapped ricasso on blade side, LONG straight silver blade, short brown handle and diamond steel pommel. No extra guard. Complete squared canvas, preserve body only about .30 canvas height in lower middle. TRUE transparent RGBA, one full sprite. No shadows, floor, markings or extra items.",
+      "promptB": "Use case identity-preserve. Image1 edit target fatigue A; image2 ordinary A identity/equipment reference. Produce one independent fatigue B breath frame of a resting fantasy adult knight, no combat or injuries. Keep complete square canvas and huge transparent margins, SAME body size in lower middle, SAME boot support footprint and armor/colors/dark outer and inner outlines. Only tiny breathing movement: shoulders/chest rise subtly, bowed head raises a few pixels or relaxes, weary expression changes slightly; still bent at waist and knees, BOTH hands naturally support same greatsword. Do not enlarge body, straighten stance or scale entire image. Most critical: keep ENTIRE SAME sword pixel size and EXACT straight rigid 45-degree diagonal axis, unchanged blade thickness/length, same main guard, WHITE cloth ricasso above single guard, short brown grip and diamond steel pommel; keep its ground tip location and both hands' grip behind guard. Shaft never bends at palm, no changed part shapes. Same level-specific clothes/armor, no added gear or missing plates, visor stays closed if present. True transparent RGBA, no floor/shadow/effects/text/symbols.",
+      "generatedB": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-4567b6a9-69e6-465f-a224-904b497bdcf3.png",
+      "frames": [
+        {
+          "key": "Crown_IMP_KARL_L1_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-5d74849b-5916-428f-8c40-9594e3a63a2f.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Fatigue/Crown_IMP_KARL_L1_Fatigue_01.png",
+          "scale": 1.21819293,
+          "offsetX": -0.8442692,
+          "offsetY": 0.389063865,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Fatigue/Crown_IMP_KARL_L1_Fatigue_01.png",
+          "baselineScale": 1.21819293,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": 0.289566875,
+          "anchorBefore": [
+            -0.0009765625,
+            -0.31640625
+          ],
+          "anchorAfter": [
+            -0.0115629984,
+            -0.3181818
+          ]
+        },
+        {
+          "key": "Crown_IMP_KARL_L1_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-4567b6a9-69e6-465f-a224-904b497bdcf3.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Fatigue/Crown_IMP_KARL_L1_Fatigue_02.png",
+          "scale": 1.21819293,
+          "offsetX": -0.866612434,
+          "offsetY": 0.389063865,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Fatigue/Crown_IMP_KARL_L1_Fatigue_02.png",
+          "baselineScale": 1.21819293,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": 0.289566875,
+          "anchorBefore": [
+            -0.0009765625,
+            -0.31640625
+          ],
+          "anchorAfter": [
+            -0.0111642741,
+            -0.3181818
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Empire_Karl",
+      "ModelId": "Empire_Karl_Level2",
+      "VisualId": "Empire_Karl_Level2",
+      "IdleGroup": "Empire_Karl_Level2_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level2_Idle.asset",
+      "BaselineSpriteKeys": "Crown_IMP_KARL_L2_Rigid_IdleA;Crown_IMP_KARL_L2_Rigid_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/RigidPoses/Crown_IMP_KARL_L2_Rigid_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/RigidPoses/Crown_IMP_KARL_L2_Rigid_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/RigidPoses/Crown_IMP_KARL_L2_Rigid_IdleA.png",
+      "promptA": "Use case identity-preserve. Input exact ordinary idle A is identity, clothing, weapon AND canvas reference for Karl level 2. ONE whole transparent fatigue idle sprite A. Level2: same open kettle helmet/red cream-edge tabard/chainmail, brown leather gloves, ADD steel shoulder caps and steel strapped shin greaves over brown leather boots, grey cloth thighs. NO steel forearm bracers. Same Scottish straight greatsword, long SILVER blade plus WHITE cloth wrapped ricasso above single simple crossguard, short brown handle and diamond steel pommel. Preserve stocky adult male proportions, SAME body/limb/hand/head sizes, colors, detail density, bold BLACK OUTER AND internal structure outlines and painted shading. NO shield. FATIGUE: noticeably hinge torso forward, shoulders slumped, head bowed, knees slightly bent, weary panting (closed visor stays closed). Use BOTH hands on the original handle of SAME complete greatsword, rotate whole sword rigidly point DOWN toward ground to viewer RIGHT of boots, oblique enough that original LONG blade fits between ground tip and chest-height crossguard; pommel farther up-left. Hands grip handle behind main crossguard, never sharp blade, retain all component lengths. Two hands and sword can rest together near chest while head leans toward them. Entire sword perfectly straight shared rigid axis: pommel-handle-main guard-ricasso-extra guard if present-blade-tip; NO bent grip, disconnected guard, shortened sword, lost white wrapping, added guard at low levels. Sword tip rests on ground beside boots, retain full original blade length, long German handle at L4/5. COMPOSITION: preserve large transparent padding of input; character is only about 30% canvas height, centered in LOWER middle (head around y=.50, boot soles y=.82). SAME normalized body width and clothing scale as input, do NOT enlarge character to fill canvas, do NOT crop transparent padding. Full sprite right three-quarter, whole helmet/boots/weapon inside complete square canvas with transparent borders. No ground shadow, background, effects, lettering, sweat drops or comic symbols.",
+      "firstA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-fbc95c9b-45ab-461c-886b-c384dcf9e69b.png",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-e0518366-12e8-46b7-abde-97c3e79ae924.png",
+      "repairInput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-7640eb69-70c9-4ef3-9af6-4386a50d30dc.png",
+      "precisePromptA": "Create a nonviolent fantasy strategy-game idle sprite: an adult knight resting tiredly, no combat, no injuries. Reference 1 is edit target, reference 2 exact original identity and full-size ceremonial greatsword. Keep the character's exact tired bent posture, stocky body, boots, armor, colors, black contours, pixel scale and full transparent padding. Edit ONLY the sword and hand orientation. The sword is ONE perfectly straight RIGID object diagonally from upper left to lower right, at exactly 45 degrees to horizontal. The POMMEL, HANDLE, center of MAIN GUARD, RICASSO, center of EXTRA GUARD if any, BLADE CENTER and TIP must ALL lie on ONE ruler-straight diagonal. Rotate the handle AND both gripping hands to this SAME 45-degree diagonal; do not leave a nearly vertical handle above a diagonal blade. Natural fingers grip the handle behind main guard. Keep full original sword size: guard-to-tip length about .30 of canvas width (approximately the character's entire body height), with tip far to viewer right at ground level, around (.78 canvas width,.82 height); handle and pommel extend back from guard around (.55,.60) to (.49,.54), both hands may slightly reposition but torso/head/feet stay. Scottish sword as reference2: one plain crossguard, long WHITE cloth-wrapped ricasso on blade side, LONG straight silver blade, short brown handle and diamond steel pommel. No extra guard. Complete squared canvas, preserve body only about .30 canvas height in lower middle. TRUE transparent RGBA, one full sprite. No shadows, floor, markings or extra items.",
+      "beforeBodyFixA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-903b001f-a7fb-4d38-a7a3-89c9af9226b2.png",
+      "bodyFixPrompt": "Edit image1 tired knight sprite using image2 original ordinary stance as exact body proportions. This is a peaceful resting idle game character, no action or injuries. Preserve armor/clothing/colors/black contours, straight 45-degree sword and full length, exact boots footprint, full canvas transparent padding. Correct the tired body: it currently stands taller than the original despite leaning. Bend knees more naturally and lower the pelvis slightly, lean torso farther forward and LOWER head/shoulders by about .035 of full canvas height, keeping natural original limb lengths. Helmet should begin around y=.54 of canvas instead of .50; boot soles remain y=.82. Preserve head/helmet size and boot size from image2, no elongated thighs or shins, no bigger torso. Original compact adult proportions. Both hands continue to grip diagonal handle naturally, sword tip rests at same location; pommel, grip, guard, white wrap, blade and tip stay one straight 45degree line. Brown leather gloves, chainmail sleeves/skirt, RED cream-edge tabard, silver shoulder caps, NO steel forearm bracers, strapped steel shin greaves over BROWN boots and grey CLOTH thighs. Do not uniformly scale/translate entire image; redraw joint posture so a bent tired person is lower while each body part matches the reference. Scottish sword single guard and WHITE wrap stay. One whole sprite, true transparent RGBA, no shadow/background/symbols.",
+      "generatedB": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-bb506237-c1dc-48c5-8000-92617c62be7f.png",
+      "promptB": "Use case identity-preserve. Image1 is edited target fatigue A of Karl level2; image2 supports original outfit only. Produce ONE B breath phase of this peaceful resting character. Keep exact lowered/bent body dimensions, knees, head/helmet proportions, boots footprint and original equipment, black outer/internal contours, colors and COMPLETE square transparent padding. Only subtle chest/shoulder breathing and a few pixels head lift; still noticeably bent and tired. Do NOT raise pelvis, extend shins, enlarge character or scale/translate whole image. Keep ENTIRE SAME long greatsword and its shared straight 45-degree diagonal axis: pommel, brown grip, single crossguard, WHITE ricasso wrap, long silver blade, tip all collinear. Preserve both hands on grip behind guard, original blade length and ground tip location. Red cream-edge tunic, chainmail sleeves/skirt, silver shoulder caps and strapped shin greaves, brown gloves and leather boots, grey cloth thighs, NO steel forearm guards. One whole sprite, true transparent RGBA, no floor, shadow, background, effects or symbols.",
+      "frames": [
+        {
+          "key": "Crown_IMP_KARL_L2_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-e0518366-12e8-46b7-abde-97c3e79ae924.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Fatigue/Crown_IMP_KARL_L2_Fatigue_01.png",
+          "scale": 1.30620754,
+          "offsetX": -0.651767,
+          "offsetY": 2.388362,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level2_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Fatigue/Crown_IMP_KARL_L2_Fatigue_01.png",
+          "baselineScale": 1.30620754,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": 1.56004822,
+          "anchorBefore": [
+            0.00390625,
+            -0.3219401
+          ],
+          "anchorAfter": [
+            -0.009170654,
+            -0.335725665
+          ]
+        },
+        {
+          "key": "Crown_IMP_KARL_L2_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-bb506237-c1dc-48c5-8000-92617c62be7f.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Fatigue/Crown_IMP_KARL_L2_Fatigue_02.png",
+          "scale": 1.30620754,
+          "offsetX": -0.6757246,
+          "offsetY": 2.436277,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level2_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Fatigue/Crown_IMP_KARL_L2_Fatigue_02.png",
+          "baselineScale": 1.30620754,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": 1.56004822,
+          "anchorBefore": [
+            0.00390625,
+            -0.3219401
+          ],
+          "anchorAfter": [
+            -0.00877193,
+            -0.336523116
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Empire_Karl",
+      "ModelId": "Empire_Karl_Level3",
+      "VisualId": "Empire_Karl_Level3",
+      "IdleGroup": "Empire_Karl_Level3_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level3_Idle.asset",
+      "BaselineSpriteKeys": "Crown_IMP_KARL_L3_Rigid_IdleA;Crown_IMP_KARL_L3_Rigid_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/RigidPoses/Crown_IMP_KARL_L3_Rigid_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/RigidPoses/Crown_IMP_KARL_L3_Rigid_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/RigidPoses/Crown_IMP_KARL_L3_Rigid_IdleA.png",
+      "promptA": "Use case identity-preserve. Input exact ordinary idle A is identity, clothing, weapon AND canvas reference for Karl level 3. ONE whole transparent fatigue idle sprite A. Level3: same open kettle helmet/red cream-edge tabard/chainmail, brown leather gloves, steel shoulders and steel forearm bracers, grey CLOTH thighs. FULL enclosed silver steel war boots cover toes, ankle, heel, whole calf. Scottish SILVER straight greatsword plus WHITE cloth wrapped ricasso above single crossguard, short brown handle and steel diamond pommel. Preserve stocky adult male proportions, SAME body/limb/hand/head sizes, colors, detail density, bold BLACK OUTER AND internal structure outlines and painted shading. NO shield. FATIGUE: noticeably hinge torso forward, shoulders slumped, head bowed, knees slightly bent, weary panting (closed visor stays closed). Use BOTH hands on the original handle of SAME complete greatsword, rotate whole sword rigidly point DOWN toward ground to viewer RIGHT of boots, oblique enough that original LONG blade fits between ground tip and chest-height crossguard; pommel farther up-left. Hands grip handle behind main crossguard, never sharp blade, retain all component lengths. Two hands and sword can rest together near chest while head leans toward them. Entire sword perfectly straight shared rigid axis: pommel-handle-main guard-ricasso-extra guard if present-blade-tip; NO bent grip, disconnected guard, shortened sword, lost white wrapping, added guard at low levels. Sword tip rests on ground beside boots, retain full original blade length, long German handle at L4/5. COMPOSITION: preserve large transparent padding of input; character is only about 30% canvas height, centered in LOWER middle (head around y=.50, boot soles y=.82). SAME normalized body width and clothing scale as input, do NOT enlarge character to fill canvas, do NOT crop transparent padding. Full sprite right three-quarter, whole helmet/boots/weapon inside complete square canvas with transparent borders. No ground shadow, background, effects, lettering, sweat drops or comic symbols.",
+      "firstA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-a10ae9b9-5d51-43da-afba-3e89513f89af.png",
+      "repairInput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-a10ae9b9-5d51-43da-afba-3e89513f89af.png",
+      "precisePromptA": "Create a nonviolent fantasy strategy-game idle sprite: an adult knight resting tiredly, no combat, no injuries. Reference 1 is edit target, reference 2 exact original identity and full-size ceremonial greatsword. Keep the character's exact tired bent posture, stocky body, boots, armor, colors, black contours, pixel scale and full transparent padding. Edit ONLY the sword and hand orientation. The sword is ONE perfectly straight RIGID object diagonally from upper left to lower right, at exactly 45 degrees to horizontal. The POMMEL, HANDLE, center of MAIN GUARD, RICASSO, center of EXTRA GUARD if any, BLADE CENTER and TIP must ALL lie on ONE ruler-straight diagonal. Rotate the handle AND both gripping hands to this SAME 45-degree diagonal; do not leave a nearly vertical handle above a diagonal blade. Natural fingers grip the handle behind main guard. Keep full original sword size: guard-to-tip length about .30 of canvas width (approximately the character's entire body height), with tip far to viewer right at ground level, around (.78 canvas width,.82 height); handle and pommel extend back from guard around (.55,.60) to (.49,.54), both hands may slightly reposition but torso/head/feet stay. Scottish sword as reference2: one plain crossguard, long WHITE cloth-wrapped ricasso on blade side, LONG straight silver blade, short brown handle and diamond steel pommel. No extra guard. Complete squared canvas, preserve body only about .30 canvas height in lower middle. TRUE transparent RGBA, one full sprite. No shadows, floor, markings or extra items.",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-d739527e-bb5a-4baa-b765-57b1b0e50093.png",
+      "beforeBodyFixA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-7f1bc106-ec25-4b87-8f18-17437e180bf4.png",
+      "bodyFixPrompt": "Edit image1 tired knight sprite using image2 original ordinary stance as exact body proportions. This is a peaceful resting idle game character, no action or injuries. Preserve armor/clothing/colors/black contours, straight 45-degree sword and full length, exact boots footprint, full canvas transparent padding. Correct the tired body: it currently stands taller than the original despite leaning. Bend knees more naturally and lower the pelvis slightly, lean torso farther forward and LOWER head/shoulders by about .035 of full canvas height, keeping natural original limb lengths. Helmet should begin around y=.54 of canvas instead of .50; boot soles remain y=.82. Preserve head/helmet size and boot size from image2, no elongated thighs or shins, no bigger torso. Original compact adult proportions. Both hands continue to grip diagonal handle naturally, sword tip rests at same location; pommel, grip, guard, white wrap, blade and tip stay one straight 45degree line. Brown leather gloves, chainmail sleeves/skirt, RED cream-edge tabard, silver shoulder caps and forearm bracers, FULL enclosed silver war boots and grey CLOTH thighs. Do not uniformly scale/translate entire image; redraw joint posture so a bent tired person is lower while each body part matches the reference. Scottish sword single guard and WHITE wrap stay. One whole sprite, true transparent RGBA, no shadow/background/symbols.",
+      "generatedB": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-43e9da8a-0a50-43db-8473-35c72bb545e2.png",
+      "promptB": "Use case identity-preserve. Image1 edit target final fatigue A Karl level3; image2 supports original identity/outfit. Draw ONE independent B breath phase of this peaceful resting knight. Preserve EXACT lowered bent body dimensions, knees, helmet/head size, complete full boots, hands, all garments, black outlines and color palette. Only tiny natural chest/shoulder inhale and few-pixel head lift, still noticeably tired and bent. Keep exact boot footprint and sword-tip position; same complete transparent square canvas and wide padding. Never grow torso, extend shins, raise pelvis, scale or translate entire sprite. Same fully LONG straight Scottish greatsword aligned rigidly at 45 degrees: diamond pommel, short brown grip, SINGLE crossguard, WHITE cloth ricasso on blade side and long silver blade all one line. Both hands grasp behind guard; no kink at palms, added guard, changed weapon length or lost wrap. Red cream-edge tabard, chainmail sleeves/skirt, silver shoulders/bracers/fully enclosed war boots, brown leather gloves, GREY cloth upper thighs and trousers. One complete right-facing sprite, true transparent RGBA, no background, floor, shadow, effects, lettering or symbols.",
+      "frames": [
+        {
+          "key": "Crown_IMP_KARL_L3_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-d739527e-bb5a-4baa-b765-57b1b0e50093.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Fatigue/Crown_IMP_KARL_L3_Fatigue_01.png",
+          "scale": 1.26279616,
+          "offsetX": 0.182391047,
+          "offsetY": 2.671052,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level3_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Fatigue/Crown_IMP_KARL_L3_Fatigue_01.png",
+          "baselineScale": 1.26279616,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": 0.933408439,
+          "anchorBefore": [
+            0.002766927,
+            -0.320963532
+          ],
+          "anchorAfter": [
+            -0.0251196176,
+            -0.3508772
+          ]
+        },
+        {
+          "key": "Crown_IMP_KARL_L3_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-43e9da8a-0a50-43db-8473-35c72bb545e2.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Fatigue/Crown_IMP_KARL_L3_Fatigue_02.png",
+          "scale": 1.26279616,
+          "offsetX": 0.112907052,
+          "offsetY": 2.7173748,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level3_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Fatigue/Crown_IMP_KARL_L3_Fatigue_02.png",
+          "baselineScale": 1.26279616,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": 0.933408439,
+          "anchorBefore": [
+            0.002766927,
+            -0.320963532
+          ],
+          "anchorAfter": [
+            -0.0239234455,
+            -0.351674646
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Empire_Karl",
+      "ModelId": "Empire_Karl_Level4",
+      "VisualId": "Empire_Karl_Level4",
+      "IdleGroup": "Empire_Karl_Level4_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level4_Idle.asset",
+      "BaselineSpriteKeys": "Crown_IMP_KARL_L4_Rigid_IdleA;Crown_IMP_KARL_L4_Rigid_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/RigidPoses/Crown_IMP_KARL_L4_Rigid_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/RigidPoses/Crown_IMP_KARL_L4_Rigid_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/RigidPoses/Crown_IMP_KARL_L4_Rigid_IdleA.png",
+      "promptA": "Use case identity-preserve. Input exact ordinary idle A is identity, clothing, weapon AND canvas reference for Karl level 4. ONE whole transparent fatigue idle sprite A. Level4: OPEN face steel kettle helmet brown beard visible, silver grey HALF plate cuirass and gauntlets/segmented waist armor, RED rounded shoulder plates and RED knee caps, BROWN CLOTH thighs, complete silver steel war boots. German greatsword: fully straight LONG silver blade, EXTRA small blade-side guard above long brown leather ricasso segment, MAIN metal crossguard below that, LONG brown leather handle accommodating separated two hands, pointed metal pommel; exact same component lengths and proportions. Preserve stocky adult male proportions, SAME body/limb/hand/head sizes, colors, detail density, bold BLACK OUTER AND internal structure outlines and painted shading. NO shield. FATIGUE: noticeably hinge torso forward, shoulders slumped, head bowed, knees slightly bent, weary panting (closed visor stays closed). Use BOTH hands on the original handle of SAME complete greatsword, rotate whole sword rigidly point DOWN toward ground to viewer RIGHT of boots, oblique enough that original LONG blade fits between ground tip and chest-height crossguard; pommel farther up-left. Hands grip handle behind main crossguard, never sharp blade, retain all component lengths. Two hands and sword can rest together near chest while head leans toward them. Entire sword perfectly straight shared rigid axis: pommel-handle-main guard-ricasso-extra guard if present-blade-tip; NO bent grip, disconnected guard, shortened sword, lost white wrapping, added guard at low levels. Sword tip rests on ground beside boots, retain full original blade length, long German handle at L4/5. COMPOSITION: preserve large transparent padding of input; character is only about 30% canvas height, centered in LOWER middle (head around y=.50, boot soles y=.82). SAME normalized body width and clothing scale as input, do NOT enlarge character to fill canvas, do NOT crop transparent padding. Full sprite right three-quarter, whole helmet/boots/weapon inside complete square canvas with transparent borders. No ground shadow, background, effects, lettering, sweat drops or comic symbols.",
+      "firstA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-2d6583a9-b8d1-4c2f-8d29-f511ad968a05.png",
+      "repairInput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-2d6583a9-b8d1-4c2f-8d29-f511ad968a05.png",
+      "precisePromptA": "Create a nonviolent fantasy strategy-game idle sprite: an adult knight resting tiredly, no combat, no injuries. Reference 1 is edit target, reference 2 exact original identity and full-size ceremonial greatsword. Keep the character's exact tired bent posture, stocky body, boots, armor, colors, black contours, pixel scale and full transparent padding. Edit ONLY the sword and hand orientation. The sword is ONE perfectly straight RIGID object diagonally from upper left to lower right, at exactly 45 degrees to horizontal. The POMMEL, HANDLE, center of MAIN GUARD, RICASSO, center of EXTRA GUARD if any, BLADE CENTER and TIP must ALL lie on ONE ruler-straight diagonal. Rotate the handle AND both gripping hands to this SAME 45-degree diagonal; do not leave a nearly vertical handle above a diagonal blade. Natural fingers grip the handle behind main guard. Keep full original sword size: guard-to-tip length about .30 of canvas width (approximately the character's entire body height), with tip far to viewer right at ground level, around (.78 canvas width,.82 height); handle and pommel extend back from guard around (.55,.60) to (.49,.54), both hands may slightly reposition but torso/head/feet stay. German greatsword as reference2: main crossguard, long brown leather handle and pointed pommel, TWO hands with the original long grip spare length, brown leather ricasso segment on blade side between MAIN guard and EXTRA blade-side guard, then LONG silver blade. Retain both guards, fully long handle and exposed brown section. Complete squared canvas, preserve body only about .30 canvas height in lower middle. TRUE transparent RGBA, one full sprite. No shadows, floor, markings or extra items.",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-59656032-7e58-4561-8d3a-a2033735ee68.png",
+      "promptB": "Use case identity-preserve. Image1 edit target fatigue A; image2 ordinary A identity/equipment reference. Produce one independent fatigue B breath frame of a resting fantasy adult knight, no combat or injuries. Keep complete square canvas and huge transparent margins, SAME body size in lower middle, SAME boot support footprint and armor/colors/dark outer and inner outlines. Only tiny breathing movement: shoulders/chest rise subtly, bowed head raises a few pixels or relaxes, weary expression changes slightly; still bent at waist and knees, BOTH hands naturally support same greatsword. Do not enlarge body, straighten stance or scale entire image. Most critical: keep ENTIRE SAME sword pixel size and EXACT straight rigid 45-degree diagonal axis, unchanged blade thickness/length, same main guard, extra blade-side guard, brown leather ricasso, LONG brown handle with spare length and original metal pommel; keep its ground tip location and both hands' grip behind guard. Shaft never bends at palm, no changed part shapes. Same level-specific clothes/armor, no added gear or missing plates, visor stays closed if present. True transparent RGBA, no floor/shadow/effects/text/symbols.",
+      "generatedB": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-6b9a9b36-e338-4382-bfde-f6c62f3a6156.png",
+      "frames": [
+        {
+          "key": "Crown_IMP_KARL_L4_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-59656032-7e58-4561-8d3a-a2033735ee68.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Fatigue/Crown_IMP_KARL_L4_Fatigue_01.png",
+          "scale": 1.15884531,
+          "offsetX": -0.3066815,
+          "offsetY": -0.606963038,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level4_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Fatigue/Crown_IMP_KARL_L4_Fatigue_01.png",
+          "baselineScale": 1.15884531,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": -0.567111254,
+          "anchorBefore": [
+            -0.00390625,
+            -0.322916657
+          ],
+          "anchorAfter": [
+            -0.0251196176,
+            -0.322169065
+          ]
+        },
+        {
+          "key": "Crown_IMP_KARL_L4_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-6b9a9b36-e338-4382-bfde-f6c62f3a6156.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Fatigue/Crown_IMP_KARL_L4_Fatigue_02.png",
+          "scale": 1.15884531,
+          "offsetX": -0.285426736,
+          "offsetY": -0.606963038,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level4_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Fatigue/Crown_IMP_KARL_L4_Fatigue_02.png",
+          "baselineScale": 1.15884531,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": -0.567111254,
+          "anchorBefore": [
+            -0.00390625,
+            -0.322916657
+          ],
+          "anchorAfter": [
+            -0.025518341,
+            -0.322169065
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Empire_Karl",
+      "ModelId": "Empire_Karl_Level5",
+      "VisualId": "Empire_Karl_Level5",
+      "IdleGroup": "Empire_Karl_Level5_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level5_Idle.asset",
+      "BaselineSpriteKeys": "Crown_IMP_KARL_L5_Rigid_IdleA;Crown_IMP_KARL_L5_Rigid_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/RigidPoses/Crown_IMP_KARL_L5_Rigid_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/RigidPoses/Crown_IMP_KARL_L5_Rigid_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/RigidPoses/Crown_IMP_KARL_L5_Rigid_IdleA.png",
+      "promptA": "Use case identity-preserve. Input exact ordinary idle A is identity, clothing, weapon AND canvas reference for Karl level 5. ONE whole transparent fatigue idle sprite A. Level5: CLOSED VISOR with vertical narrow slots hiding face, steel gorget and FULL silver-grey plate including steel upper thighs, silver gauntlets/whole enclosed war boots, RED rounded shoulders and RED knee caps. German greatsword with fully straight LONG silver blade, EXTRA small blade-side guard above brown leather ricasso segment, MAIN crossguard, LONG brown handle and pointed metal pommel. Keep both guards, exposed brown ricasso and original long handle. Preserve stocky adult male proportions, SAME body/limb/hand/head sizes, colors, detail density, bold BLACK OUTER AND internal structure outlines and painted shading. NO shield. FATIGUE: noticeably hinge torso forward, shoulders slumped, head bowed, knees slightly bent, weary panting (closed visor stays closed). Use BOTH hands on the original handle of SAME complete greatsword, rotate whole sword rigidly point DOWN toward ground to viewer RIGHT of boots, oblique enough that original LONG blade fits between ground tip and chest-height crossguard; pommel farther up-left. Hands grip handle behind main crossguard, never sharp blade, retain all component lengths. Two hands and sword can rest together near chest while head leans toward them. Entire sword perfectly straight shared rigid axis: pommel-handle-main guard-ricasso-extra guard if present-blade-tip; NO bent grip, disconnected guard, shortened sword, lost white wrapping, added guard at low levels. Sword tip rests on ground beside boots, retain full original blade length, long German handle at L4/5. COMPOSITION: preserve large transparent padding of input; character is only about 30% canvas height, centered in LOWER middle (head around y=.50, boot soles y=.82). SAME normalized body width and clothing scale as input, do NOT enlarge character to fill canvas, do NOT crop transparent padding. Full sprite right three-quarter, whole helmet/boots/weapon inside complete square canvas with transparent borders. No ground shadow, background, effects, lettering, sweat drops or comic symbols.",
+      "firstA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-932e3c8e-8737-4c89-9324-a28ff652d9a1.png",
+      "repairInput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-932e3c8e-8737-4c89-9324-a28ff652d9a1.png",
+      "precisePromptA": "Create a nonviolent fantasy strategy-game idle sprite: an adult knight resting tiredly, no combat, no injuries. Reference 1 is edit target, reference 2 exact original identity and full-size ceremonial greatsword. Keep the character's exact tired bent posture, stocky body, boots, armor, colors, black contours, pixel scale and full transparent padding. Edit ONLY the sword and hand orientation. The sword is ONE perfectly straight RIGID object diagonally from upper left to lower right, at exactly 45 degrees to horizontal. The POMMEL, HANDLE, center of MAIN GUARD, RICASSO, center of EXTRA GUARD if any, BLADE CENTER and TIP must ALL lie on ONE ruler-straight diagonal. Rotate the handle AND both gripping hands to this SAME 45-degree diagonal; do not leave a nearly vertical handle above a diagonal blade. Natural fingers grip the handle behind main guard. Keep full original sword size: guard-to-tip length about .30 of canvas width (approximately the character's entire body height), with tip far to viewer right at ground level, around (.78 canvas width,.82 height); handle and pommel extend back from guard around (.55,.60) to (.49,.54), both hands may slightly reposition but torso/head/feet stay. German greatsword as reference2: main crossguard, long brown leather handle and pointed pommel, TWO hands with the original long grip spare length, brown leather ricasso segment on blade side between MAIN guard and EXTRA blade-side guard, then LONG silver blade. Retain both guards, fully long handle and exposed brown section. Complete squared canvas, preserve body only about .30 canvas height in lower middle. TRUE transparent RGBA, one full sprite. No shadows, floor, markings or extra items.",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-f7551b5c-e6f0-4c52-a6db-7df3effb9522.png",
+      "promptB": "Use case identity-preserve. Image1 edit target fatigue A; image2 ordinary A identity/equipment reference. Produce one independent fatigue B breath frame of a resting fantasy adult knight, no combat or injuries. Keep complete square canvas and huge transparent margins, SAME body size in lower middle, SAME boot support footprint and armor/colors/dark outer and inner outlines. Only tiny breathing movement: shoulders/chest rise subtly, bowed head raises a few pixels or relaxes, weary expression changes slightly; still bent at waist and knees, BOTH hands naturally support same greatsword. Do not enlarge body, straighten stance or scale entire image. Most critical: keep ENTIRE SAME sword pixel size and EXACT straight rigid 45-degree diagonal axis, unchanged blade thickness/length, same main guard, extra blade-side guard, brown leather ricasso, LONG brown handle with spare length and original metal pommel; keep its ground tip location and both hands' grip behind guard. Shaft never bends at palm, no changed part shapes. Same level-specific clothes/armor, no added gear or missing plates, visor stays closed if present. True transparent RGBA, no floor/shadow/effects/text/symbols.",
+      "generatedB": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-0e224656-1ec9-4262-9324-693554a84819.png",
+      "frames": [
+        {
+          "key": "Crown_IMP_KARL_L5_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-f7551b5c-e6f0-4c52-a6db-7df3effb9522.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Fatigue/Crown_IMP_KARL_L5_Fatigue_01.png",
+          "scale": 1.15740776,
+          "offsetX": -1.23433781,
+          "offsetY": -0.6545311,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level5_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Fatigue/Crown_IMP_KARL_L5_Fatigue_01.png",
+          "baselineScale": 1.15740776,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": -0.58786124,
+          "anchorBefore": [
+            -0.00455729151,
+            -0.32421875
+          ],
+          "anchorAfter": [
+            -0.008373206,
+            -0.322966516
+          ]
+        },
+        {
+          "key": "Crown_IMP_KARL_L5_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-0e224656-1ec9-4262-9324-693554a84819.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Fatigue/Crown_IMP_KARL_L5_Fatigue_02.png",
+          "scale": 1.15740776,
+          "offsetX": -1.25556624,
+          "offsetY": -0.612074256,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level5_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Fatigue/Crown_IMP_KARL_L5_Fatigue_02.png",
+          "baselineScale": 1.15740776,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": -0.58786124,
+          "anchorBefore": [
+            -0.00455729151,
+            -0.32421875
+          ],
+          "anchorAfter": [
+            -0.007974481,
+            -0.323763967
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "Rejected: user required complete redraw with actual 3D sword; superseded by ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/"
+}

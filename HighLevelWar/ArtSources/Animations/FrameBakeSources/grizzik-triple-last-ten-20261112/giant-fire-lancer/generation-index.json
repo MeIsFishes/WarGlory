@@ -1,0 +1,116 @@
+{
+  "completed_outputs": 12,
+  "adopted_sources": [
+    {
+      "pose": "Idle_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-60dec8d6-48a9-4f5b-9724-d383bb82fb5e.png",
+      "status": "adopted-original; formal runtime, author and registry verified",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Idle_A.png",
+      "sha256": "790F8E99BCB0B78B1838D2F8F7FB2D87368D98548CF6BDBC682B00ECAFA0ACF8",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Idle_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-cf4eabf3-cc18-4992-a53a-cb85ea6acf11.png",
+      "status": "adopted-original; formal runtime, author and registry verified",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Idle_B.png",
+      "sha256": "796F22A6AA16E357BEF7467531AB2A4588F70387FC3BD92301AC5F1887C0714F",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Fatigue_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-c5037ffc-46bc-4a72-84c9-c722fe99381a.png",
+      "status": "adopted-original; formal runtime, author and registry verified",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Fatigue_A.png",
+      "sha256": "05118A27A88625D7CFFCF0755C6C83DB2CA3C47137140673EABB6CA76848141D",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Fatigue_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-5056c805-e580-406a-af53-27f8eb491bc4.png",
+      "status": "adopted-original; formal runtime, author and registry verified",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Fatigue_B.png",
+      "sha256": "90CB0D457E9E95AAFA7B503ED006471A7BF27D3C9CCA8C45AFB941843334A575",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Move_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-6feba87e-a2fa-401e-9f66-9b006132e5ec.png",
+      "status": "adopted-original; formal runtime, author and registry verified",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Move_A.png",
+      "sha256": "3A2E67362A12134C759448E5C8F2D062369C70C8D15866FDC50088FB426768AF",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Move_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-c4a86e6b-54b2-4978-9d2a-fd9dc434c86a.png",
+      "status": "adopted-original; formal runtime, author and registry verified",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Move_B.png",
+      "sha256": "88B9C4D77A4A3BF2286A6A314C1568AFD7D5537E1D9BA54457A372FD69611153",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "pose": "Attack_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-939f4249-1a18-4c12-a14c-9a90acf10763.png",
+      "status": "adopted-original; formal runtime, author and registry verified",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Attack_01.png",
+      "sha256": "67EC007AD5C00414C9D967E338904FC8B57396B00EA5BED4DE785C866E7495DB",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "pose": "Attack_02",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-4baf50fd-b5e6-4755-8e88-3a5acff48136.png",
+      "status": "adopted-original; formal runtime, author and registry verified",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Attack_02.png",
+      "sha256": "5D554EDF9FF5A59BC375897898BB86FF6B48E69D2EF4DB44C2BA48A7D877B34F",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Hit_Light",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-ab432a67-1381-4a84-8c79-b1ac79532411.png",
+      "status": "adopted-original; formal runtime, author and registry verified",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Hit_Light.png",
+      "sha256": "1671E6ECEE9DEE7E21F6730BA8A97F1DED3FBD38160771D5CFEB587D23188CFA",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Hit_Heavy",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-ce78d0d0-8552-4413-af51-8598cc113bbe.png",
+      "status": "adopted-original; formal runtime, author and registry verified",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Hit_Heavy.png",
+      "sha256": "4D7E9FF71A05079F3482EA510A2B3E314233BD151B70A80CC71BD151AFB26508",
+      "width": 1374,
+      "height": 1145
+    }
+  ],
+  "prior_rejected": [
+    {
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-7da56e69-75b4-4b93-a785-3a78ad727c35.png",
+      "reason": "actual pale translucent haze behind fuse; whole-frame revision adopted",
+      "halo_alpha_sample": 54
+    },
+    {
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-39f08ba5-b1a4-43db-9d20-923b913b4405.png",
+      "reason": "tip wake too faint on true-alpha neutral diagnostic; whole-frame revision adopted; apparent RGB outside glow alpha0 is not actual backdrop"
+    }
+  ]
+}

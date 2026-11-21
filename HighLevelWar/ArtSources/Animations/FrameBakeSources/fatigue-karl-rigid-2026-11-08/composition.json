@@ -1,0 +1,1196 @@
+[
+  {
+    "VisualId": "Empire_Karl_Level1",
+    "level": 1,
+    "frame": 0,
+    "body": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level1-A.png",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level1-structure.obj",
+    "weapon": "ArtSources/Animations/Work/KarlAttackList20261107/Outlined/karl-level1-outlined.png",
+    "bodyPixelScale": 0.559286833,
+    "bodyFoot": [
+      623.0,
+      85.0
+    ],
+    "targetFoot": [
+      625.7754,
+      230.226563
+    ],
+    "sourceGrip": [
+      1301.20459,
+      1017.80139
+    ],
+    "targetGrip": [
+      648.9858,
+      413.393
+    ],
+    "weaponScale": 0.7347656,
+    "weaponAngle": 2.34000921,
+    "upperHandPolygon": [
+      [
+        610.0,
+        469.0
+      ],
+      [
+        644.0,
+        482.0
+      ],
+      [
+        668.0,
+        477.0
+      ],
+      [
+        674.0,
+        460.0
+      ],
+      [
+        674.0,
+        427.0
+      ],
+      [
+        658.0,
+        419.0
+      ],
+      [
+        625.0,
+        421.0
+      ],
+      [
+        608.0,
+        434.0
+      ]
+    ],
+    "lowerHandPolygon": [
+      [
+        647.0,
+        408.0
+      ],
+      [
+        662.0,
+        415.0
+      ],
+      [
+        683.0,
+        414.0
+      ],
+      [
+        705.0,
+        400.0
+      ],
+      [
+        705.0,
+        373.0
+      ],
+      [
+        690.0,
+        360.0
+      ],
+      [
+        670.0,
+        357.0
+      ],
+      [
+        651.0,
+        370.0
+      ]
+    ],
+    "rodRepaintRegion": [
+      [
+        631.2551,
+        483.0045
+      ],
+      [
+        674.7201,
+        335.223541
+      ],
+      [
+        697.7449,
+        341.9955
+      ],
+      [
+        654.2799,
+        489.776459
+      ]
+    ],
+    "candidate": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level1-A.png",
+    "backgroundPatchSourceShift": [
+      -32,
+      0
+    ],
+    "weaponRegistration": "short-grip actual",
+    "weaponWarped": false,
+    "handsIndependentlyScaled": false
+  },
+  {
+    "VisualId": "Empire_Karl_Level1",
+    "level": 1,
+    "frame": 1,
+    "body": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level1-B.png",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level1-structure.obj",
+    "weapon": "ArtSources/Animations/Work/KarlAttackList20261107/Outlined/karl-level1-outlined.png",
+    "bodyPixelScale": 0.559286833,
+    "bodyFoot": [
+      623.0,
+      85.0
+    ],
+    "targetFoot": [
+      625.7754,
+      230.226563
+    ],
+    "sourceGrip": [
+      1301.20459,
+      1017.80139
+    ],
+    "targetGrip": [
+      648.9858,
+      417.8673
+    ],
+    "weaponScale": 0.7347656,
+    "weaponAngle": 2.34000921,
+    "upperHandPolygon": [
+      [
+        610.0,
+        477.0
+      ],
+      [
+        644.0,
+        490.0
+      ],
+      [
+        668.0,
+        485.0
+      ],
+      [
+        674.0,
+        468.0
+      ],
+      [
+        674.0,
+        435.0
+      ],
+      [
+        658.0,
+        427.0
+      ],
+      [
+        625.0,
+        429.0
+      ],
+      [
+        608.0,
+        442.0
+      ]
+    ],
+    "lowerHandPolygon": [
+      [
+        647.0,
+        416.0
+      ],
+      [
+        662.0,
+        423.0
+      ],
+      [
+        683.0,
+        422.0
+      ],
+      [
+        705.0,
+        408.0
+      ],
+      [
+        705.0,
+        381.0
+      ],
+      [
+        690.0,
+        368.0
+      ],
+      [
+        670.0,
+        365.0
+      ],
+      [
+        651.0,
+        378.0
+      ]
+    ],
+    "rodRepaintRegion": [
+      [
+        631.2551,
+        491.0045
+      ],
+      [
+        674.7201,
+        343.223541
+      ],
+      [
+        697.7449,
+        349.9955
+      ],
+      [
+        654.2799,
+        497.776459
+      ]
+    ],
+    "candidate": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level1-B.png",
+    "backgroundPatchSourceShift": [
+      -32,
+      0
+    ],
+    "weaponRegistration": "short-grip actual",
+    "weaponWarped": false,
+    "handsIndependentlyScaled": false
+  },
+  {
+    "VisualId": "Empire_Karl_Level2",
+    "level": 2,
+    "frame": 0,
+    "body": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level2-A.png",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level2-structure.obj",
+    "weapon": "ArtSources/Animations/Work/KarlAttackList20261107/Outlined/karl-level2-outlined.png",
+    "bodyPixelScale": 0.556892455,
+    "bodyFoot": [
+      611.5,
+      109.0
+    ],
+    "targetFoot": [
+      631.898438,
+      223.287109
+    ],
+    "sourceGrip": [
+      1301.29333,
+      1017.44934
+    ],
+    "targetGrip": [
+      662.5275,
+      412.073669
+    ],
+    "weaponScale": 0.7347656,
+    "weaponAngle": 2.0719583,
+    "upperHandPolygon": [
+      [
+        610.0,
+        481.0
+      ],
+      [
+        626.0,
+        494.0
+      ],
+      [
+        640.0,
+        500.0
+      ],
+      [
+        660.0,
+        500.0
+      ],
+      [
+        670.0,
+        492.0
+      ],
+      [
+        675.0,
+        478.0
+      ],
+      [
+        672.0,
+        460.0
+      ],
+      [
+        658.0,
+        449.0
+      ],
+      [
+        636.0,
+        447.0
+      ],
+      [
+        616.0,
+        454.0
+      ]
+    ],
+    "lowerHandPolygon": [
+      [
+        648.0,
+        442.0
+      ],
+      [
+        671.0,
+        451.0
+      ],
+      [
+        694.0,
+        439.0
+      ],
+      [
+        707.0,
+        417.0
+      ],
+      [
+        696.0,
+        391.0
+      ],
+      [
+        674.0,
+        384.0
+      ],
+      [
+        651.0,
+        405.0
+      ]
+    ],
+    "rodRepaintRegion": [
+      [
+        632.3066,
+        523.0777
+      ],
+      [
+        677.6374,
+        366.257629
+      ],
+      [
+        700.6934,
+        372.9223
+      ],
+      [
+        655.3626,
+        529.7424
+      ]
+    ],
+    "candidate": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level2-A.png",
+    "backgroundPatchSourceShift": [
+      -32,
+      0
+    ],
+    "weaponRegistration": "short-grip actual",
+    "weaponWarped": false,
+    "handsIndependentlyScaled": false
+  },
+  {
+    "VisualId": "Empire_Karl_Level2",
+    "level": 2,
+    "frame": 1,
+    "body": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level2-B.png",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level2-structure.obj",
+    "weapon": "ArtSources/Animations/Work/KarlAttackList20261107/Outlined/karl-level2-outlined.png",
+    "bodyPixelScale": 0.556892455,
+    "bodyFoot": [
+      612.0,
+      109.0
+    ],
+    "targetFoot": [
+      631.898438,
+      223.287109
+    ],
+    "sourceGrip": [
+      1301.29333,
+      1017.44934
+    ],
+    "targetGrip": [
+      662.2491,
+      416.5288
+    ],
+    "weaponScale": 0.7347656,
+    "weaponAngle": 2.0719583,
+    "upperHandPolygon": [
+      [
+        610.0,
+        489.0
+      ],
+      [
+        626.0,
+        502.0
+      ],
+      [
+        640.0,
+        508.0
+      ],
+      [
+        660.0,
+        508.0
+      ],
+      [
+        670.0,
+        500.0
+      ],
+      [
+        675.0,
+        486.0
+      ],
+      [
+        672.0,
+        468.0
+      ],
+      [
+        658.0,
+        457.0
+      ],
+      [
+        636.0,
+        455.0
+      ],
+      [
+        616.0,
+        462.0
+      ]
+    ],
+    "lowerHandPolygon": [
+      [
+        648.0,
+        450.0
+      ],
+      [
+        671.0,
+        459.0
+      ],
+      [
+        694.0,
+        447.0
+      ],
+      [
+        707.0,
+        425.0
+      ],
+      [
+        696.0,
+        399.0
+      ],
+      [
+        674.0,
+        392.0
+      ],
+      [
+        651.0,
+        413.0
+      ]
+    ],
+    "rodRepaintRegion": [
+      [
+        632.3066,
+        531.0777
+      ],
+      [
+        677.6374,
+        374.257629
+      ],
+      [
+        700.6934,
+        380.9223
+      ],
+      [
+        655.3626,
+        537.7424
+      ]
+    ],
+    "candidate": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level2-B.png",
+    "backgroundPatchSourceShift": [
+      -32,
+      0
+    ],
+    "weaponRegistration": "short-grip actual",
+    "weaponWarped": false,
+    "handsIndependentlyScaled": false
+  },
+  {
+    "VisualId": "Empire_Karl_Level3",
+    "level": 3,
+    "frame": 0,
+    "body": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level3-A.png",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level3-structure.obj",
+    "weapon": "ArtSources/Animations/Work/KarlAttackList20261107/Outlined/karl-level3-outlined.png",
+    "bodyPixelScale": 0.588318765,
+    "bodyFoot": [
+      621.0,
+      99.0
+    ],
+    "targetFoot": [
+      630.4697,
+      224.511719
+    ],
+    "sourceGrip": [
+      1301.23291,
+      1017.683
+    ],
+    "targetGrip": [
+      663.7097,
+      381.004517
+    ],
+    "weaponScale": 0.7347656,
+    "weaponAngle": 8.570201,
+    "upperHandPolygon": [
+      [
+        619.0,
+        406.0
+      ],
+      [
+        641.0,
+        416.0
+      ],
+      [
+        673.0,
+        411.0
+      ],
+      [
+        682.0,
+        393.0
+      ],
+      [
+        678.0,
+        363.0
+      ],
+      [
+        659.0,
+        353.0
+      ],
+      [
+        633.0,
+        363.0
+      ],
+      [
+        617.0,
+        381.0
+      ]
+    ],
+    "lowerHandPolygon": [
+      [
+        658.0,
+        349.0
+      ],
+      [
+        682.0,
+        367.0
+      ],
+      [
+        710.0,
+        357.0
+      ],
+      [
+        724.0,
+        333.0
+      ],
+      [
+        717.0,
+        313.0
+      ],
+      [
+        688.0,
+        306.0
+      ],
+      [
+        664.0,
+        322.0
+      ]
+    ],
+    "rodRepaintRegion": [
+      [
+        638.1539,
+        428.230774
+      ],
+      [
+        694.6923,
+        292.538452
+      ],
+      [
+        716.8461,
+        301.769226
+      ],
+      [
+        660.3077,
+        437.461548
+      ]
+    ],
+    "candidate": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level3-A.png",
+    "backgroundPatchSourceShift": [
+      -32,
+      0
+    ],
+    "weaponRegistration": "short-grip actual",
+    "weaponWarped": false,
+    "handsIndependentlyScaled": false
+  },
+  {
+    "VisualId": "Empire_Karl_Level3",
+    "level": 3,
+    "frame": 1,
+    "body": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level3-B.png",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level3-structure.obj",
+    "weapon": "ArtSources/Animations/Work/KarlAttackList20261107/Outlined/karl-level3-outlined.png",
+    "bodyPixelScale": 0.588318765,
+    "bodyFoot": [
+      620.5,
+      99.0
+    ],
+    "targetFoot": [
+      630.4697,
+      224.511719
+    ],
+    "sourceGrip": [
+      1301.23291,
+      1017.683
+    ],
+    "targetGrip": [
+      664.0039,
+      382.181152
+    ],
+    "weaponScale": 0.7347656,
+    "weaponAngle": 8.570201,
+    "upperHandPolygon": [
+      [
+        619.0,
+        408.0
+      ],
+      [
+        641.0,
+        418.0
+      ],
+      [
+        673.0,
+        413.0
+      ],
+      [
+        682.0,
+        395.0
+      ],
+      [
+        678.0,
+        365.0
+      ],
+      [
+        659.0,
+        355.0
+      ],
+      [
+        633.0,
+        365.0
+      ],
+      [
+        617.0,
+        383.0
+      ]
+    ],
+    "lowerHandPolygon": [
+      [
+        658.0,
+        351.0
+      ],
+      [
+        682.0,
+        369.0
+      ],
+      [
+        710.0,
+        359.0
+      ],
+      [
+        724.0,
+        335.0
+      ],
+      [
+        717.0,
+        315.0
+      ],
+      [
+        688.0,
+        308.0
+      ],
+      [
+        664.0,
+        324.0
+      ]
+    ],
+    "rodRepaintRegion": [
+      [
+        638.1539,
+        430.230774
+      ],
+      [
+        694.6923,
+        294.538452
+      ],
+      [
+        716.8461,
+        303.769226
+      ],
+      [
+        660.3077,
+        439.461548
+      ]
+    ],
+    "candidate": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level3-B.png",
+    "backgroundPatchSourceShift": [
+      -32,
+      0
+    ],
+    "weaponRegistration": "short-grip actual",
+    "weaponWarped": false,
+    "handsIndependentlyScaled": false
+  },
+  {
+    "VisualId": "Empire_Karl_Level4",
+    "level": 4,
+    "frame": 0,
+    "body": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level4-A.png",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level4-structure.obj",
+    "weapon": "ArtSources/Animations/Work/KarlFullGermanSword20261107/Outlined/karl-level4-full-outlined.png",
+    "bodyPixelScale": 0.659409761,
+    "bodyFoot": [
+      614.0,
+      132.0
+    ],
+    "targetFoot": [
+      622.101563,
+      222.0625
+    ],
+    "sourceGrip": [
+      1309.1322,
+      986.003052
+    ],
+    "targetGrip": [
+      650.126465,
+      405.378418
+    ],
+    "weaponScale": 0.7347656,
+    "weaponAngle": 3.101015,
+    "upperHandPolygon": [
+      [
+        604.0,
+        446.0
+      ],
+      [
+        622.0,
+        455.0
+      ],
+      [
+        647.0,
+        445.0
+      ],
+      [
+        659.0,
+        429.0
+      ],
+      [
+        656.0,
+        402.0
+      ],
+      [
+        639.0,
+        392.0
+      ],
+      [
+        615.0,
+        405.0
+      ],
+      [
+        603.0,
+        419.0
+      ]
+    ],
+    "lowerHandPolygon": [
+      [
+        636.0,
+        390.0
+      ],
+      [
+        656.0,
+        407.0
+      ],
+      [
+        681.0,
+        397.0
+      ],
+      [
+        691.0,
+        376.0
+      ],
+      [
+        680.0,
+        358.0
+      ],
+      [
+        655.0,
+        356.0
+      ],
+      [
+        640.0,
+        369.0
+      ]
+    ],
+    "rodRepaintRegion": [
+      [
+        626.111267,
+        467.795776
+      ],
+      [
+        663.955261,
+        345.129028
+      ],
+      [
+        686.888733,
+        352.204224
+      ],
+      [
+        649.044739,
+        474.870972
+      ]
+    ],
+    "candidate": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level4-A.png",
+    "backgroundPatchSourceShift": [
+      -32,
+      0
+    ],
+    "weaponRegistration": "full original",
+    "weaponWarped": false,
+    "handsIndependentlyScaled": false
+  },
+  {
+    "VisualId": "Empire_Karl_Level4",
+    "level": 4,
+    "frame": 1,
+    "body": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level4-B.png",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level4-structure.obj",
+    "weapon": "ArtSources/Animations/Work/KarlFullGermanSword20261107/Outlined/karl-level4-full-outlined.png",
+    "bodyPixelScale": 0.659409761,
+    "bodyFoot": [
+      615.5,
+      130.0
+    ],
+    "targetFoot": [
+      622.101563,
+      222.0625
+    ],
+    "sourceGrip": [
+      1309.1322,
+      986.003052
+    ],
+    "targetGrip": [
+      649.1374,
+      411.9725
+    ],
+    "weaponScale": 0.7347656,
+    "weaponAngle": 3.101015,
+    "upperHandPolygon": [
+      [
+        604.0,
+        454.0
+      ],
+      [
+        622.0,
+        463.0
+      ],
+      [
+        647.0,
+        453.0
+      ],
+      [
+        659.0,
+        437.0
+      ],
+      [
+        656.0,
+        410.0
+      ],
+      [
+        639.0,
+        400.0
+      ],
+      [
+        615.0,
+        413.0
+      ],
+      [
+        603.0,
+        427.0
+      ]
+    ],
+    "lowerHandPolygon": [
+      [
+        636.0,
+        398.0
+      ],
+      [
+        656.0,
+        415.0
+      ],
+      [
+        681.0,
+        405.0
+      ],
+      [
+        691.0,
+        384.0
+      ],
+      [
+        680.0,
+        366.0
+      ],
+      [
+        655.0,
+        364.0
+      ],
+      [
+        640.0,
+        377.0
+      ]
+    ],
+    "rodRepaintRegion": [
+      [
+        626.111267,
+        475.795776
+      ],
+      [
+        663.955261,
+        353.129028
+      ],
+      [
+        686.888733,
+        360.204224
+      ],
+      [
+        649.044739,
+        482.870972
+      ]
+    ],
+    "candidate": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level4-B.png",
+    "backgroundPatchSourceShift": [
+      -32,
+      0
+    ],
+    "weaponRegistration": "full original",
+    "weaponWarped": false,
+    "handsIndependentlyScaled": false
+  },
+  {
+    "VisualId": "Empire_Karl_Level5",
+    "level": 5,
+    "frame": 0,
+    "body": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level5-A.png",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level5-structure.obj",
+    "weapon": "ArtSources/Animations/Work/KarlFullGermanSword20261107/Outlined/karl-level5-full-outlined.png",
+    "bodyPixelScale": 0.6050484,
+    "bodyFoot": [
+      617.0,
+      150.0
+    ],
+    "targetFoot": [
+      621.285156,
+      220.429688
+    ],
+    "sourceGrip": [
+      1309.19568,
+      985.780151
+    ],
+    "targetGrip": [
+      655.4704,
+      381.9776
+    ],
+    "weaponScale": 0.7347656,
+    "weaponAngle": 3.01987934,
+    "upperHandPolygon": [
+      [
+        628.0,
+        469.0
+      ],
+      [
+        649.0,
+        477.0
+      ],
+      [
+        672.0,
+        468.0
+      ],
+      [
+        686.0,
+        449.0
+      ],
+      [
+        682.0,
+        424.0
+      ],
+      [
+        663.0,
+        415.0
+      ],
+      [
+        641.0,
+        425.0
+      ],
+      [
+        627.0,
+        440.0
+      ]
+    ],
+    "lowerHandPolygon": [
+      [
+        658.0,
+        405.0
+      ],
+      [
+        679.0,
+        420.0
+      ],
+      [
+        704.0,
+        410.0
+      ],
+      [
+        716.0,
+        390.0
+      ],
+      [
+        704.0,
+        368.0
+      ],
+      [
+        679.0,
+        360.0
+      ],
+      [
+        659.0,
+        380.0
+      ]
+    ],
+    "rodRepaintRegion": [
+      [
+        640.126038,
+        484.817444
+      ],
+      [
+        683.930969,
+        342.1386
+      ],
+      [
+        706.873962,
+        349.182556
+      ],
+      [
+        663.069031,
+        491.8614
+      ]
+    ],
+    "candidate": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level5-A.png",
+    "backgroundPatchSourceShift": [
+      -32,
+      0
+    ],
+    "weaponRegistration": "full original",
+    "weaponWarped": false,
+    "handsIndependentlyScaled": false
+  },
+  {
+    "VisualId": "Empire_Karl_Level5",
+    "level": 5,
+    "frame": 1,
+    "body": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level5-B.png",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level5-structure.obj",
+    "weapon": "ArtSources/Animations/Work/KarlFullGermanSword20261107/Outlined/karl-level5-full-outlined.png",
+    "bodyPixelScale": 0.6050484,
+    "bodyFoot": [
+      618.0,
+      150.0
+    ],
+    "targetFoot": [
+      621.285156,
+      220.429688
+    ],
+    "sourceGrip": [
+      1309.19568,
+      985.780151
+    ],
+    "targetGrip": [
+      654.865356,
+      385.6079
+    ],
+    "weaponScale": 0.7347656,
+    "weaponAngle": 3.01987934,
+    "upperHandPolygon": [
+      [
+        628.0,
+        475.0
+      ],
+      [
+        649.0,
+        483.0
+      ],
+      [
+        672.0,
+        474.0
+      ],
+      [
+        686.0,
+        455.0
+      ],
+      [
+        682.0,
+        430.0
+      ],
+      [
+        663.0,
+        421.0
+      ],
+      [
+        641.0,
+        431.0
+      ],
+      [
+        627.0,
+        446.0
+      ]
+    ],
+    "lowerHandPolygon": [
+      [
+        658.0,
+        411.0
+      ],
+      [
+        679.0,
+        426.0
+      ],
+      [
+        704.0,
+        416.0
+      ],
+      [
+        716.0,
+        396.0
+      ],
+      [
+        704.0,
+        374.0
+      ],
+      [
+        679.0,
+        366.0
+      ],
+      [
+        659.0,
+        386.0
+      ]
+    ],
+    "rodRepaintRegion": [
+      [
+        640.126038,
+        490.817444
+      ],
+      [
+        683.930969,
+        348.1386
+      ],
+      [
+        706.873962,
+        355.182556
+      ],
+      [
+        663.069031,
+        497.8614
+      ]
+    ],
+    "candidate": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level5-B.png",
+    "backgroundPatchSourceShift": [
+      -32,
+      0
+    ],
+    "weaponRegistration": "full original",
+    "weaponWarped": false,
+    "handsIndependentlyScaled": false
+  }
+]

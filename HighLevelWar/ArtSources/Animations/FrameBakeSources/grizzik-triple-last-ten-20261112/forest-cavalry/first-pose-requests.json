@@ -1,0 +1,27 @@
+{
+  "tool": "builtin image_gen",
+  "base": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Idle_A.png",
+  "common": "Use case: stylized-concept. Asset ONE complete transparent PNG sprite for the SAME Goblin Forest Cavalry in reference1. Entire frame freshly drawn as one scene, never paste/reuse body parts. Preserve exact adult olive-green angular goblin face, amber eye, pink ears, bald head, adult limb proportions, blue scarf and split waist tab, tan fur-edged patched short riding tunic, one fitted riveted steel breastplate, diagonal buckled leather strap, layered steel shoulder plates, brown cropped trousers, wrapped wrists, steel shin plates and bare toes. Same stocky ordinary warm-brown boar with dark mane, pink snout, two large ivory tusks/small lower teeth, FOUR naturally attached legs and cloven hooves. Same curved leather saddle, belly girth with ONE square silver buckle, bridle and continuous reins. Same large honey-brown recurved hunting bow with two steel bands and brown wrapped central grip. ONE long thin straight spear normally secured nearly vertical on the left-rear of saddle behind quiver, entire shaft straight, small leaf steel tip and iron butt, two leather holder loops. ONE separate rear-left quiver with three ordinary tan feathered long thin arrows. No swords, no explosive parts, no magical effects. Goblin naturally straddles saddle, far leg on far side, knees and wrists bend naturally. Three-quarter side view facing right, same image scale and1536x1024 landscape canvas with transparent margins for every extremity and weapon. Match reference1 crisp bold dark outlines and painterly cel shading, same olive skin, blue cloth, warm fur, steel and wood; no color or body-size drift. Truly transparent background, no haze/glow/scenery/ground/text/extra figures. ",
+  "requests": [
+    {
+      "pose": "Idle_B",
+      "action": "Draw second quiet idle B, NOT copy of A: rider shoulders relax just slightly and chin turns a little higher as he scans forward; torso remains upright, spine and pelvic placement over saddle unchanged. Near forward left hand raises same full-size bow a small amount with slight outward wrist rotation and natural bent elbow; both tips visible forward of boar head. Resting string is one clear continuous line between tips, not gripped. Right hand keeps reins. Boar neck relaxes a little and ears rotate, four hooves grounded, same legs same body proportions. Rear vertical straight spear and quiver stay in same holders. Subtle breathing/attention difference only, keep head same size."
+    },
+    {
+      "pose": "Fatigue_A",
+      "action": "Draw tired riding idle A: goblin bends torso moderately forward from hips, head lowered and mouth slightly open breathing, remains seated securely, right forearm rests lightly over saddle pommel while retaining loose continuous reins. Left hand still supports large bow upright-forward, both tips visible. Boar neck and head lower slightly with fatigue, all four hooves grounded, natural knees. Rear straight vertical spear and ordinary quiver remain mounted. No sweat icons or trails."
+    },
+    {
+      "pose": "Fatigue_B",
+      "action": "Draw second tired riding idle B, distinct from fatigue A: goblin lifts head a little while exhaling, shoulders slump, torso still slightly forward, right hand with reins braces on near thigh, left hand holds large bow angled a little farther forward clear of tusks. Boar head remains slightly lowered but ears shift. Remains securely seated, all four hooves grounded. Same rear straight vertical spear and quiver. No sweat symbols or trails."
+    },
+    {
+      "pose": "Move_A",
+      "action": "Draw complete slow forward walking pose A, no attack: boar NEAR FORELEG steps forward low to ground, NEAR HINDLEG reaches backward, FAR FORELEG planted farther back, FAR HINDLEG reaches forward under belly. Four separate anatomically connected legs with naturally folded joints and cloven hooves, low hoof lift. Rider inclines slightly forward at hips but remains seated, knees straddling and feet low. Forward left hand carries large bow safely tilted slightly ahead, other hand holds continuous reins. Rear straight vertical spear and quiver secured in brackets. No dust or speed trails."
+    },
+    {
+      "pose": "Move_B",
+      "action": "Draw complete slow walking pose B with leg phase EXCHANGED from A: boar NEAR FORELEG is planted/reaches BACK below shoulder, NEAR HINDLEG steps FORWARD under belly, FAR FORELEG steps FORWARD low, FAR HINDLEG stretches BACKWARD. Four leg joints complete and anatomically natural; no gallop or all legs same direction, low hoof lift. Rider inclines slightly forward securely seated, natural knees and hands; same big bow carried forward in left hand, other hand continuous reins. Same rear straight vertical spear and quiver in holders. No dust or speed trails."
+    }
+  ]
+}

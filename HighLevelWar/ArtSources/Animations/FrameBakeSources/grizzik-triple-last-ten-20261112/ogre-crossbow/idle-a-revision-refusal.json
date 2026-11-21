@@ -1,0 +1,10 @@
+{
+  "tool": "builtin image_gen",
+  "request": "idle-a-revision-request.json",
+  "status": "moderation_blocked",
+  "stage": "input",
+  "category": "violence",
+  "requestId": "48f1d151-1e54-4910-97ab-7f5a9abb65cd",
+  "output": null,
+  "note": "No output. Do not rephrase/retry or switch channel for this blocked revision; no production source adopted."
+}

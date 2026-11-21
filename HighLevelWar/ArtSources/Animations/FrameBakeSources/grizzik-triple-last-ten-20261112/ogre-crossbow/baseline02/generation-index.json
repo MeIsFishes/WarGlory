@@ -1,0 +1,36 @@
+{
+  "unit": "Goblin_GrizzikFusion_OgreCrossbow",
+  "stage": "baseline02",
+  "tool": "builtin image_gen",
+  "outputs": [
+    {
+      "pose": "Idle_A initial",
+      "request": "idle-a-request.json",
+      "output": "idle-a-background-candidate.png",
+      "status": "superseded by alpha-extraction output",
+      "generatorFile": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-38d1f7e5-bfa1-4842-b17a-04b9f3a69a59.png"
+    },
+    {
+      "pose": "Idle_A alpha extraction",
+      "request": "idle-a-transparent-request.json",
+      "output": "idle-a-transparent-candidate.png",
+      "status": "adopted complete source only; no runtime import yet",
+      "generatorFile": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-9da23589-3013-406f-a7a4-fc0698f5832b.png",
+      "adoptedSource": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Idle_A.png",
+      "sha256": "1720CBD14F12DE39EBAF4D50EB4955BFBA2674DDBA4499DE244DFB63A874753F"
+    }
+  ],
+  "review": {
+    "anatomy": "adult ogre barrel torso, thick limbs, olive green skin, stable two-foot weight",
+    "weapon": "one complete spear along crossbow groove; matching limbs, two straight string segments meet rear latch; hands outside string travel; carry sling attached to shoulder",
+    "alpha": "actual alpha compositing diagnostic shows no glow/background; transparent RGB alone caused misleading display",
+    "margin": "opaque left/top/right/bottom 71/11/20/19 pixels, outer alpha max1; requested60 not attained but complete silhouette safely inside; no program padding/retouch",
+    "notProven": [
+      "other ten poses",
+      "formal author/layout/registration",
+      "red blue mirrored fixed map rendering",
+      "actual game animation"
+    ],
+    "priorBlockedEditNotResubmitted": true
+  }
+}

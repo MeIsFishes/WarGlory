@@ -1,0 +1,9 @@
+{
+  "pose": "Attack_01",
+  "prompt": "Use case: precise-object-edit. Image 1 is the edit target, ONE full-body transparent game sprite. Image 2 is this same ogre's authoritative idle armor reference. Change ONLY the viewer-RIGHT shoulder of image 1 (the shoulder attached to the outstretched punching arm): it has become one oversized iron plate. Restore exactly TWO separately outlined overlapping iron shoulder plates of the same coarse riveted gray iron design as image 2, with a clear second lower overlapping edge over the tan sleeve. They follow the raised horizontal upper arm naturally, neither floating nor disconnected. Do not add a third plate. Preserve the other shoulder, full anatomy, pose, head/body sizes, all colors, fist/gauntlet/chamber and its bands, off-hand, feet, clothing and the short white wedge absolutely unchanged. The gauntlet is a worn melee fist, not a gun, do not add muzzle, flash, projectiles or explosions. Preserve 1536x1024 framing and genuine alpha transparency; no backdrop/floor/haze/text. Return one complete sprite, no cropping or multi-pose sheet.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-blast-fist-20261112/iterations/Attack_01-one-shoulder-layer-rejected.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-blast-fist-20261112/current/Crown_GOB_GrizzikFusion_BlastFist_Idle_A.png"
+  ],
+  "transparent_background": true
+}

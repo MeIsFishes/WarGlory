@@ -1,0 +1,5 @@
+{
+  "tool": "builtin image_gen",
+  "prompt": "Use case: style-transfer. Edit reference1 HEAD-AND-SHOULDERS PORTRAIT only. Keep EXACT crop/composition of reference1: head and shoulders bust ending at chest, no arms, no hands, no staff, no legs or boots. Match reference2 Will's MEDIUM hand-painted outlined style: strong black outline, broad soft connected light/shadow facets, clean surfaces, no fine fabric grain, tiny wrinkles, scratches or filigree. Do not use flat vector/cel shading. Keep brown-bearded priest, tall plain slate blue-gray hat, slate blue-gray garment, broad warm ivory stole with thin muted brass edge and brass cross pendant. No purple or bright yellow gold. Transparent square canvas, full hat intact with margin, head/shoulders fill the image, facing right. Do not introduce any objects.",
+  "file": "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-babaa4d5-e395-4a63-b8bb-bcd86d79d665.png"
+}

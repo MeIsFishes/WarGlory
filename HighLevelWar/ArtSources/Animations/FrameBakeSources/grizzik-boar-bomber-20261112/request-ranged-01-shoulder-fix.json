@@ -1,0 +1,8 @@
+{
+  "prompt": "Use case: precise-object-edit. Image1 is edit target full mounted goblin grenadier throwing sprite. Image2 is ONLY exact outfit reference. Output ONE full complete transparent landscape game sprite. Change ONE small equipment detail: the NEAR (viewer-left/foreground, THROWING ARM) shoulder incorrectly has THREE separate silver curved plate segments. Match image2 TWO overlapping riveted iron shoulder plate segments ONLY: two medium width curved sheets covering same shoulder area, one upper/inner and one lower/outer; a single clear overlap seam between two, NOT three strips. Keep all anatomy, shoulder size, upper-arm, elbow, wrist/palm and fingertips supporting the same round grey prop with UNLIT tan wick precisely as image1; the throw pose is good. Keep full rider face/body/helmet, THREE chest plates/three toggles (partial hidden), pale tan FABRIC diagonal sash, coat, BLUE scarf/waistcloth, wristwraps/greave/barefoot. Keep far hand holding ONE continuous leather rein to bridle, identical tan boar/four planted legs/ivory tusks/mane/saddle/bellystrap/buckle, TWO rear canvas pockets with ONE matching spare round prop each/two short attachment straps. Same proportions, colors, painted black-outline style, safe full canvas, no extra objects/background/fire/sparks/smoke/wind. Actual alpha transparent. Do not change pose to reference, do not collage.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/iterations/Ranged_01-three-shoulder-plates.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png"
+  ],
+  "transparent_background": true
+}

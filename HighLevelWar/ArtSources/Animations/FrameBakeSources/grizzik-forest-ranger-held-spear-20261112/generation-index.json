@@ -1,0 +1,181 @@
+﻿{
+    "date":  "2026-11-12",
+    "tool":  "builtin image_gen.imagegen",
+    "visual":  "Goblin_GrizzikFusion_ForestRanger",
+    "requests":  18,
+    "outputs":  [
+                    {
+                        "pose":  "Idle_A",
+                        "id":  "00e64de1-29e9-4fbd-b5c6-94f58ffcbf2e",
+                        "request":  "request-idle-a-axis-backbow-fix.json",
+                        "file":  "current/Crown_GOB_GrizzikFusion_ForestRanger_Idle_A.png",
+                        "status":  "adopted; final formal EditMode red/blue left/right reviewed",
+                        "SHA256":  "5fae17c162d7ff4332e3f042827482fb4431d2f67c618af89084104c68adc784",
+                        "Bytes":  902764
+                    },
+                    {
+                        "pose":  "Idle_B",
+                        "id":  "70060c56-7508-4673-bfa5-05782ab6baed",
+                        "request":  "request-idle-b.json",
+                        "file":  "current/Crown_GOB_GrizzikFusion_ForestRanger_Idle_B.png",
+                        "status":  "adopted; final formal EditMode red/blue left/right reviewed",
+                        "SHA256":  "860b5818f78d5ef844896d4f274eda8f69ea57b347b1fa9558ebe98583394355",
+                        "Bytes":  1111836
+                    },
+                    {
+                        "pose":  "Fatigue_A",
+                        "id":  "de088e97-d76c-412f-9be0-c9324a65b64a",
+                        "request":  "request-fatigue-a.json",
+                        "file":  "current/Crown_GOB_GrizzikFusion_ForestRanger_Fatigue_A.png",
+                        "status":  "adopted; final formal EditMode red/blue left/right reviewed",
+                        "SHA256":  "d61d3e9d6974050d42a0507200329e448192c9bc1262294268f42c27c7e3ace6",
+                        "Bytes":  1099681
+                    },
+                    {
+                        "pose":  "Fatigue_B",
+                        "id":  "91dd61af-471f-4ede-bc0c-5f710af9b572",
+                        "request":  "request-fatigue-b.json",
+                        "file":  "current/Crown_GOB_GrizzikFusion_ForestRanger_Fatigue_B.png",
+                        "status":  "adopted; final formal EditMode red/blue left/right reviewed",
+                        "SHA256":  "4deace44b79806517b917689afe5ddaaa9c00e5894d19eca8ec001ad7ff33224",
+                        "Bytes":  1144616
+                    },
+                    {
+                        "pose":  "Move_A",
+                        "id":  "886a61c6-a61d-4044-b0f4-26df2d25db6b",
+                        "request":  "request-move-a.json",
+                        "file":  "current/Crown_GOB_GrizzikFusion_ForestRanger_Move_A.png",
+                        "status":  "adopted; final formal EditMode red/blue left/right reviewed",
+                        "SHA256":  "a98f31160d35562cc033bedbe3f39f1e2bb2b2c8335a75067322c31b727292ad",
+                        "Bytes":  960443
+                    },
+                    {
+                        "pose":  "Move_B",
+                        "id":  "cff38f09-4c7f-433e-8ef2-4adfc5c924dd",
+                        "request":  "request-move-b-support-fix.json",
+                        "file":  "current/Crown_GOB_GrizzikFusion_ForestRanger_Move_B.png",
+                        "status":  "adopted; final formal EditMode red/blue left/right reviewed",
+                        "SHA256":  "25cb0b5ec02df225a089c0c0102db4869e48a94b8c83d9f04cb9e25eb7a67541",
+                        "Bytes":  1148148
+                    },
+                    {
+                        "pose":  "Hit_Light",
+                        "id":  "55b52906-4fa9-4e0e-8b69-e3cb458eca99",
+                        "request":  "request-hit-light.json",
+                        "file":  "current/Crown_GOB_GrizzikFusion_ForestRanger_Hit_Light.png",
+                        "status":  "adopted; final formal EditMode red/blue left/right reviewed",
+                        "SHA256":  "872932eca0c59cec8fd44738f1a50d24bf14712e1c1d17103c6ffe19b33e1084",
+                        "Bytes":  962909
+                    },
+                    {
+                        "pose":  "Hit_Heavy",
+                        "id":  "004601c3-3451-4dc2-9326-6a3e7853e0fb",
+                        "request":  "request-hit-heavy.json",
+                        "file":  "current/Crown_GOB_GrizzikFusion_ForestRanger_Hit_Heavy.png",
+                        "status":  "adopted; final formal EditMode red/blue left/right reviewed",
+                        "SHA256":  "59f89bedd698eef66c7374cf43bbaa8171212bff929267b65b12e653a093ceaf",
+                        "Bytes":  1029766
+                    },
+                    {
+                        "pose":  "Attack_01",
+                        "id":  "2e7bdb9e-42f9-4a5c-b481-eb9ba1dd0ee2",
+                        "request":  "request-attack-01-head-wrap-wind.json",
+                        "file":  "current/Crown_GOB_GrizzikFusion_ForestRanger_Attack_01.png",
+                        "status":  "adopted; final formal EditMode red/blue left/right reviewed",
+                        "SHA256":  "df2bac43f8e4f93a0e26c478c1bdd6e48895b53c3af71769a9ca13d36ad76eb9",
+                        "Bytes":  1654113
+                    },
+                    {
+                        "pose":  "Attack_02",
+                        "id":  "bf28a77b-3908-45dd-afe9-a59e3f1567d6",
+                        "request":  "request-attack-02-downward-swing-wind.json",
+                        "file":  "current/Crown_GOB_GrizzikFusion_ForestRanger_Attack_02.png",
+                        "status":  "adopted; final formal EditMode red/blue left/right reviewed",
+                        "SHA256":  "0bca0724bc6803b5a9f81dac2800441acd4dfabdc2fb30d6194109ca2af7b0b5",
+                        "Bytes":  1150041
+                    },
+                    {
+                        "pose":  "Ranged_01",
+                        "id":  "4f0e1425-159f-47a0-9de5-cb2a3a2b4c39",
+                        "request":  "request-ranged-01-spear-length-fix.json",
+                        "file":  "current/Crown_GOB_GrizzikFusion_ForestRanger_Ranged_01.png",
+                        "status":  "adopted; final formal EditMode red/blue left/right reviewed",
+                        "SHA256":  "63aa66ca8a9a56355ec5a07c7a0e3dc29407cad7c15deed6dfa243c617bcd126",
+                        "Bytes":  1159744
+                    }
+                ],
+    "rejects":  [
+                    {
+                        "pose":  "Idle_A",
+                        "id":  "cd9971ad-f49c-408f-b0f1-c3656fafcee0",
+                        "request":  "request-idle-a.json",
+                        "file":  "iterations/Idle_A-first-candidate.png",
+                        "reason":  "背弓竖挂且前握点矛轴轻折",
+                        "SHA256":  "493126e82f821ed37c7a4562a66a0f93ec6ee2597addcfe58de1e5b2daa70635",
+                        "Bytes":  912779
+                    },
+                    {
+                        "pose":  "Move_B",
+                        "id":  "628260eb-dc59-496f-a6ae-12adc33ef138",
+                        "request":  "request-move-b.json",
+                        "file":  "iterations/Move_B-same-support-rejected.png",
+                        "reason":  "与A仍是同一支撑腿，未换步",
+                        "SHA256":  "bfb25192505f3e981f66334178850efabd8f25bc9532c236201db0d9d52b5c69",
+                        "Bytes":  990036
+                    },
+                    {
+                        "pose":  "Attack_02",
+                        "id":  "99762093-10b7-41d1-8c6e-f09eb373d1a2",
+                        "request":  "request-attack-02.json",
+                        "file":  "iterations/Attack_02-short-spear-rejected.png",
+                        "reason":  "相同主体尺度下长矛偏短",
+                        "SHA256":  "b4bd525d886d47c02146234f3b811e332dee8f08eb642bdf0936b1011071adfe",
+                        "Bytes":  1796395
+                    },
+                    {
+                        "pose":  "Ranged_01",
+                        "id":  "86e0b691-cf0c-4478-9ef3-026928a87b69",
+                        "request":  "request-ranged-01.json",
+                        "file":  "iterations/Ranged_01-short-back-spear-rejected.png",
+                        "reason":  "背负长矛缩短，扩高画布并延长",
+                        "SHA256":  "7f254126563bd2970fe4096a38fc2c7e48d66f130f8e625a310a2079ceff8793",
+                        "Bytes":  972370
+                    },
+                    {
+                        "pose":  "Attack_01",
+                        "id":  "ede5a253-8378-4f01-aaab-13b26e9bc589",
+                        "request":  "request-attack-01.json",
+                        "file":  "iterations/Attack_01-user-wind-superseded.png",
+                        "reason":  "用户拒绝尖端前方针束，改包覆矛头的前刺风",
+                        "SHA256":  "a8fe4248ec1cd1e0eddedc124d853f7dcdfbd3e54171d0008e275feaf8942cdd",
+                        "Bytes":  1611206
+                    },
+                    {
+                        "pose":  "Attack_02",
+                        "id":  "a37f9763-a021-4ce0-add0-b6f470a2076f",
+                        "request":  "request-attack-02-length-fix.json",
+                        "file":  "iterations/Attack_02-user-wind-superseded.png",
+                        "reason":  "旧针束不符",
+                        "SHA256":  "11fe314fd4148748c7b3e1ffb1f7024ce37c2de41a72d1fd6571dc9a872d8a7f",
+                        "Bytes":  1032895
+                    },
+                    {
+                        "pose":  "Attack_02",
+                        "id":  "4b822dfb-4d0c-48d0-a639-cae959f89a45",
+                        "request":  "request-attack-02-head-wrap-wind.json",
+                        "file":  "iterations/Attack_02-thrust-wind-user-rejected.png",
+                        "reason":  "用户明确该帧向下挥矛，不能按斜下前刺画",
+                        "SHA256":  "1876272be5ee2e99af20c4ba703a7076e29cf52a681c5b82338d87310b410637",
+                        "Bytes":  1021530
+                    }
+                ],
+    "unexecutedRequests":  [
+                               "request-idle-a-axis-fix.json"
+                           ],
+    "notes":  [
+                  "每次仅生成一个完整姿态；保留完整alpha，未代码改画/改色/拼身",
+                  "Idle_A-axis-diagonal-bow-candidate.png是采用A的同字节历史副本，不另算调用",
+                  "此前长箭兼矛16次与持弓背矛3次均由用户新设定替代、未导入；另目录索引保留，当前15次不混算",
+                  "仅美术预备；常态双手持矛/弓斜背，远程普通箭/暂背同一长矛，无玩法框架改动"
+              ]
+}

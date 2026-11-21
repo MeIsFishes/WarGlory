@@ -1,0 +1,87 @@
+[
+    {
+        "File":  "Grizzik_Level_01_v2.png",
+        "Width":  1254,
+        "Height":  1254,
+        "TransparentPixels":  1236695,
+        "VisiblePixels":  327178,
+        "Bounds":  [
+                       382,
+                       29,
+                       882,
+                       1193
+                   ],
+        "BorderVisible":  0,
+        "CrownGoldPixels":  0,
+        "Bytes":  613353,
+        "SHA256":  "9F19C5A44189781505B57032BC19461B9922850EB73EB3E3DF0D85464DDADC09"
+    },
+    {
+        "File":  "Grizzik_Level_02_v3.png",
+        "Width":  1254,
+        "Height":  1254,
+        "TransparentPixels":  1226417,
+        "VisiblePixels":  336281,
+        "Bounds":  [
+                       382,
+                       31,
+                       880,
+                       1194
+                   ],
+        "BorderVisible":  0,
+        "CrownGoldPixels":  0,
+        "Bytes":  639059,
+        "SHA256":  "5CBD12D6B6E52D0DF48E5B97C60372C71A3D6A3CDAB27E347A699BABFFD763AA"
+    },
+    {
+        "File":  "Grizzik_Level_03_v3.png",
+        "Width":  1254,
+        "Height":  1254,
+        "TransparentPixels":  1224132,
+        "VisiblePixels":  339279,
+        "Bounds":  [
+                       381,
+                       27,
+                       880,
+                       1193
+                   ],
+        "BorderVisible":  0,
+        "CrownGoldPixels":  0,
+        "Bytes":  665662,
+        "SHA256":  "C4F5147CF507C8164636ED5393416244CF64323C29463894715A2089523590E4"
+    },
+    {
+        "File":  "Grizzik_Level_04_v3.png",
+        "Width":  1254,
+        "Height":  1254,
+        "TransparentPixels":  1193203,
+        "VisiblePixels":  370525,
+        "Bounds":  [
+                       344,
+                       27,
+                       878,
+                       1194
+                   ],
+        "BorderVisible":  0,
+        "CrownGoldPixels":  0,
+        "Bytes":  716264,
+        "SHA256":  "0A713BF3A38F88D316DDCB83DB627B8A1F212677E8CDD156DB84DAFB70E219E7"
+    },
+    {
+        "File":  "Grizzik_Level_05_v3.png",
+        "Width":  1254,
+        "Height":  1254,
+        "TransparentPixels":  1065299,
+        "VisiblePixels":  498830,
+        "Bounds":  [
+                       263,
+                       24,
+                       936,
+                       1194
+                   ],
+        "BorderVisible":  0,
+        "CrownGoldPixels":  12966,
+        "Bytes":  878691,
+        "SHA256":  "44140B87BF7483C69ACA439F67CB405BCC249EDD40A1C4876229ED685AFB71A7"
+    }
+]

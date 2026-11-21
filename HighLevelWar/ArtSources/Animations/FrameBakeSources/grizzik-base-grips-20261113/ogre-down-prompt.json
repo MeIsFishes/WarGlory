@@ -1,0 +1,12 @@
+{
+  "tool": "builtin image_gen.imagegen",
+  "prompt": "Use case: precise-object-edit. Edit target is this ONE full-body fictional adult green ogre game sprite, holding a straight wooden club in two hands after a downward swing toward the lower right. Change ONLY the thin blue motion line into one BROAD NEUTRAL WHITE downward-swing crescent behind the club head. The arc must show the club head moving from HIGH RIGHT down to its CURRENT LOWER-RIGHT END: a thin tail starts high in the existing empty upper-right canvas, the white ribbon is about 80-110 pixels thick in its middle, then meets the CURRENT wooden club head at lower right. Clean white core, pale neutral gray interior edge, no blue color, no glow haze, no opaque background. Avoid a circle or upward-swirl; endpoint at the current club head, low. Keep the entire character, pixel positions, original body pose, full feet, olive green palette, face and tusks, red cloth shoulder strap and buckle, bare muscular torso, rope belt/ring and red ragged loincloth, brown wrist and ankle wraps, both opposing natural hand grips, straight continuous wooden handle through the two hands, and exact wooden club shape/length unchanged. Do not change hand anatomy, club angle, or shrink/repose the body. Use the abundant empty upper-right area for the stroke and keep its edge inside the canvas with transparent margin; whole sprite remains complete. Match existing bold outlined flat painted game style. No text, no opponent, no injury, no environment. One frame, not a sheet; real alpha transparency preserved.",
+  "candidate": "ogre-down-wind-candidate-01.png",
+  "source": "Crown_GOB_GrizzikFusion_Ogre_Attack_02",
+  "status": "adopted; current formal source/runtime verified",
+  "adoptedKey": "Crown_GOB_OGR_GrizzikFusion_Attack_02",
+  "adoptedSource": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Ogre/Crown_GOB_OGR_GrizzikFusion_Attack_02.png",
+  "adoptedRuntime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Ogre/Crown_GOB_OGR_GrizzikFusion_Attack_02.png",
+  "sourceSHA256": "8ab59708927b3e7d20f9cc13331e5aa16e6074a3257f04ff848a1095a7194ff0",
+  "builtinOutput": "exec-7fb15a50-f150-47ac-a6c8-0b86963a6a46.png"
+}

@@ -1,0 +1,119 @@
+﻿{
+    "date":  "2026-11-12",
+    "mode":  "builtin image_gen",
+    "visual":  "Goblin_GrizzikFusion_BlastFist",
+    "calls":  12,
+    "adopted":  10,
+    "rejected":  2,
+    "note":  "One complete independently drawn pose per call; reference/current/iterations are provenance only, all formal author parameters live in .asset",
+    "entries":  [
+                    {
+                        "pose":  "Idle_A",
+                        "request":  "request-idle-a.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-6a424758-0df0-4e65-914f-65e7693269dc.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BlastFist_Idle_A.png",
+                        "sha256":  "58cd7fe531206591df57e37d233b9c68fdb6d335bf2af1951d114f568780756c",
+                        "bytes":  1786948
+                    },
+                    {
+                        "pose":  "Idle_B",
+                        "request":  "request-idle-b.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-1c4c50bc-3233-4f30-8bcf-76a6cc463277.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BlastFist_Idle_B.png",
+                        "sha256":  "721cfe99ae678d9b239f9e62543d39ebd93a497fad03ce639b68436aa7a327b1",
+                        "bytes":  1788312
+                    },
+                    {
+                        "pose":  "Fatigue_A",
+                        "request":  "request-fatigue-a.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-45ee2fe5-099c-4141-8c2c-bfb4a82a7eac.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BlastFist_Fatigue_A.png",
+                        "sha256":  "4d0c7874181bd8f83001719d4ac3a9a0cd1bd116505d8bc3273c41b4f765c430",
+                        "bytes":  1834324
+                    },
+                    {
+                        "pose":  "Fatigue_B",
+                        "request":  "request-fatigue-b.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-aec8129b-3b6e-46a2-8dae-3f60a4782c2c.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BlastFist_Fatigue_B.png",
+                        "sha256":  "02daa7036990e43c9bf5096894210cc388193f137bf1522aadfdf10a7a4e2b63",
+                        "bytes":  1832164
+                    },
+                    {
+                        "pose":  "Move_A",
+                        "request":  "request-move-a.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-686badf0-84a0-4749-9bd7-7da97577d4ba.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BlastFist_Move_A.png",
+                        "sha256":  "e7c3b993f6cae914d6df694169c286e3d2d2f18b2a1a621b23f3d7bcd9aae1cd",
+                        "bytes":  1773599
+                    },
+                    {
+                        "pose":  "Move_B",
+                        "request":  "request-move-b.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-0a4a8b3c-169b-4ff4-8a17-b670c646f4d5.png",
+                        "status":  "rejected-same-leg-phase",
+                        "saved":  "iterations/Move_B-same-leg-phase-rejected.png",
+                        "sha256":  "74a7faeb784f6479896fdb9fd25019ca8647b9b833ed35d0d892bcd5dff3df77",
+                        "bytes":  1766414
+                    },
+                    {
+                        "pose":  "Move_B",
+                        "request":  "request-move-b-revision.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-4fe33561-ab03-472a-b8cc-919592c44d17.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BlastFist_Move_B.png",
+                        "sha256":  "f4c23f48663f99c3488a64218bb6802ba076691e7a5c53904e05cc8ae1d2a00d",
+                        "bytes":  1723327
+                    },
+                    {
+                        "pose":  "Attack_01",
+                        "request":  "request-attack-01.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-6449a3db-ee8e-4080-86ad-75c8f463972a.png",
+                        "status":  "rejected-one-shoulder-layer",
+                        "saved":  "iterations/Attack_01-one-shoulder-layer-rejected.png",
+                        "sha256":  "1637022d8cfc34ea92793117a712ca9a3e7fcbe3a9ae0ed70a62c25cf6fcf525",
+                        "bytes":  1890925
+                    },
+                    {
+                        "pose":  "Attack_01",
+                        "request":  "request-attack-01-shoulder-repair.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-8f2dbb39-0206-42ef-a53a-f511e460193d.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BlastFist_Attack_01.png",
+                        "sha256":  "65caf0eb35fad53c62203e6f8aebd3bcfd68700419e14685719256555061ce35",
+                        "bytes":  1947215
+                    },
+                    {
+                        "pose":  "Attack_02",
+                        "request":  "request-attack-02.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-17ae0dcf-584c-4142-9523-3c1352b5376b.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BlastFist_Attack_02.png",
+                        "sha256":  "6e4fc0181c6d71e4bdcd05586a18fa375a98ca207e92c766dda50fc3fd6cb361",
+                        "bytes":  1916120
+                    },
+                    {
+                        "pose":  "Hit_Light",
+                        "request":  "request-hit-light.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-4bd4d11b-da72-4a10-85df-155a2a94349b.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BlastFist_Hit_Light.png",
+                        "sha256":  "c0b396077f6a7bb446f390085e5c993792754b04ff68ba240f2e4a5d22b62786",
+                        "bytes":  1798419
+                    },
+                    {
+                        "pose":  "Hit_Heavy",
+                        "request":  "request-hit-heavy.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-e0b1b2d4-bec7-4c1c-9a0d-8ecd97d0fcd8.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BlastFist_Hit_Heavy.png",
+                        "sha256":  "5d4dc92f4d705605302c7013cd85ab19a1d3c7e1a989487db91a736c9c92a45c",
+                        "bytes":  2007253
+                    }
+                ]
+}

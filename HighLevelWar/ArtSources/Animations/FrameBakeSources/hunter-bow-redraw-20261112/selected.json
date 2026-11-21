@@ -1,0 +1,127 @@
+﻿{
+    "date":  "2026-11-12",
+    "tool":  "built-in imagegen",
+    "method":  "Each of eleven complete character frames redrawn separately. Existing generic CleanSpecks and equal transparent padding preserve retained character pixels.",
+    "hatchet":  "wooden handle approximately +15%; same steel head; accepted Idle_B defines revised proportions",
+    "padding":  32,
+    "frames":  [
+                   {
+                       "candidate":  "candidates/Idle_A_v4.png",
+                       "prompt":  "prompts/Idle_A_v4.json",
+                       "target":  "Idle/Crown_NOR_HUN_Idle_A.png",
+                       "final":  "final/Idle/Crown_NOR_HUN_Idle_A.png",
+                       "SourceHash":  "10CBD3A48977BD8D4CCB8C9F3CF87DB8701B34BD64D5E82FACD06A6569FCF658",
+                       "RuntimeHash":  "137394E6294035568569D71171A632116BC8557B307CA113E70DAE3A0C5EDAAA"
+                   },
+                   {
+                       "candidate":  "candidates/Idle_B.png",
+                       "prompt":  "prompts/Idle_B.json",
+                       "target":  "Idle/Crown_NOR_HUN_Idle_B.png",
+                       "final":  "final/Idle/Crown_NOR_HUN_Idle_B.png",
+                       "SourceHash":  "0731964F3B20BF19D3AFC8272A339728C5C8522F2875EA815168A27557F27259",
+                       "RuntimeHash":  "A833F85787FA75C328CEE010D8E000B061D35EA1BF6A24D510541486A4C02AD2"
+                   },
+                   {
+                       "candidate":  "candidates/Fatigue_01.png",
+                       "prompt":  "prompts/Fatigue_01.json",
+                       "target":  "Fatigue/Crown_NOR_HUN_Fatigue_01.png",
+                       "final":  "final/Fatigue/Crown_NOR_HUN_Fatigue_01.png",
+                       "SourceHash":  "BA635E93CC5C6C20E5079DB5A3568C2D6DECFE3DA860E1403246B8450809FFFA",
+                       "RuntimeHash":  "18AC802D49E663D5885E6E3B0EA8DEC0D0D32848AA16873AD46BC510ADB68F95"
+                   },
+                   {
+                       "candidate":  "candidates/Fatigue_02.png",
+                       "prompt":  "prompts/Fatigue_02.json",
+                       "target":  "Fatigue/Crown_NOR_HUN_Fatigue_02.png",
+                       "final":  "final/Fatigue/Crown_NOR_HUN_Fatigue_02.png",
+                       "SourceHash":  "1CCF599769437A8460ADA7E16194BCC67F6DDC47280324F439FCF13C854F9AEA",
+                       "RuntimeHash":  "9BE1283BAC99470423FD978B5C0376EDEEE73579161DB5905AA2518671E0C26F"
+                   },
+                   {
+                       "candidate":  "candidates/Movement_A.png",
+                       "prompt":  "prompts/Movement_A.json",
+                       "target":  "Movement/Crown_NOR_HUN_Movement_A.png",
+                       "final":  "final/Movement/Crown_NOR_HUN_Movement_A.png",
+                       "SourceHash":  "A8AF492834A8B618C9ACFE392A87C18365835C1C3971677C385D2ACE291C2976",
+                       "RuntimeHash":  "D17460EE66384D450C8055EC2C356D0C86EB893E1FF3C44C6C1798DCADD9A211"
+                   },
+                   {
+                       "candidate":  "candidates/Movement_B.png",
+                       "prompt":  "prompts/Movement_B.json",
+                       "target":  "Movement/Crown_NOR_HUN_Movement_B.png",
+                       "final":  "final/Movement/Crown_NOR_HUN_Movement_B.png",
+                       "SourceHash":  "93B69172EC8BD79A950D5BD7C5339122FACC39A4AE2324C048BC150D68E7990C",
+                       "RuntimeHash":  "B9FAC2E702AEB12F90A3B3F2012372E5234FD4B06B86C4C8DDEFAAF5A238D66D"
+                   },
+                   {
+                       "candidate":  "candidates/MeleeAttack_01.png",
+                       "prompt":  "prompts/MeleeAttack_01.json",
+                       "target":  "Melee/Crown_NOR_HUN_MeleeAttack_01.png",
+                       "final":  "final/Melee/Crown_NOR_HUN_MeleeAttack_01.png",
+                       "SourceHash":  "C41D2563E7C59C13EEF7F0FD8C99E3D3A4AC774868C34A5CC41A8EAB0004710E",
+                       "RuntimeHash":  "7CE225C86D1D5FB1C3EA79F758F32D49F1EFF347AECF4A108E1E0312204E64D7"
+                   },
+                   {
+                       "candidate":  "candidates/MeleeAttack_02_v3.png",
+                       "prompt":  "prompts/MeleeAttack_02_v3.json",
+                       "target":  "Melee/Crown_NOR_HUN_MeleeAttack_02.png",
+                       "final":  "final/Melee/Crown_NOR_HUN_MeleeAttack_02.png",
+                       "SourceHash":  "70AB1FFA818307CB22FE136EEFD234711993CD6EC2F8D694BCFF3B6A7955C3FD",
+                       "RuntimeHash":  "1F71C4C554F6FADC6FCA6411D6D8D03BC32E27CEBE7B94C05E31A3E56391591D"
+                   },
+                   {
+                       "candidate":  "candidates/PrimaryAttack_01.png",
+                       "prompt":  "prompts/PrimaryAttack_01.json",
+                       "target":  "Primary/Crown_NOR_HUN_PrimaryAttack_01.png",
+                       "final":  "final/Primary/Crown_NOR_HUN_PrimaryAttack_01.png",
+                       "SourceHash":  "10C650DD6232B5BA28B89B9E15013928936D02F68B3869B92A356C94565725DB",
+                       "RuntimeHash":  "0C2D3A4CCCCFEA37E3B885A2D60D3CF9B0FC3A4523EF2537570F3F5010D3E5BD"
+                   },
+                   {
+                       "candidate":  "candidates/Hit_Light.png",
+                       "prompt":  "prompts/Hit_Light.json",
+                       "target":  "Hit/Crown_NOR_HUN_Hit_Light.png",
+                       "final":  "final/Hit/Crown_NOR_HUN_Hit_Light.png",
+                       "SourceHash":  "0F1F14DDBB2EE8462C85675B10B46042F743CFDEA4F875CA89D586358D4731C1",
+                       "RuntimeHash":  "AAC60DE547FF55F70AF333347443D280CF2D4910F5ECF165A48F6D9548A6B197"
+                   },
+                   {
+                       "candidate":  "candidates/Hit_Heavy.png",
+                       "prompt":  "prompts/Hit_Heavy.json",
+                       "target":  "Hit/Crown_NOR_HUN_Hit_Heavy.png",
+                       "final":  "final/Hit/Crown_NOR_HUN_Hit_Heavy.png",
+                       "SourceHash":  "A65E1F0D0C214FB59C3FCC22BE3E0E1F19481A9D88843B000051EE5D7C75969D",
+                       "RuntimeHash":  "2F9A31645FED8AFF385CECF6ACAD17CE3541AF9AB24716BCB16DD1458ADBE1E0"
+                   }
+               ],
+    "rejected":  [
+                     {
+                         "candidate":  "candidates/Idle_A.png",
+                         "reason":  "Initial unlengthened-handle master, reference only"
+                     },
+                     {
+                         "candidate":  "candidates/Idle_A_v2.png",
+                         "reason":  "Head/blade proportions inconsistent"
+                     },
+                     {
+                         "candidate":  "candidates/Idle_A_v3.png",
+                         "reason":  "Colored haze/background and changed canvas; not adopted"
+                     },
+                     {
+                         "candidate":  "candidates/MeleeAttack_02.png",
+                         "reason":  "User identified deformed body and axe; replaced by complete new redraw v2"
+                     },
+                     {
+                         "candidate":  "candidates/MeleeAttack_02_v2.png",
+                         "reason":  "Natural body and axe accepted; superseded by v3 to clarify close-back bow and quiver attachment"
+                     }
+                 ],
+    "failures":  [
+                     {
+                         "id":  "Idle_A_handle15",
+                         "type":  "Image tool moderation blocked a non-graphic game asset edit; no image produced"
+                     }
+                 ],
+    "SourceCanvas":  "1318x1318; raw 1254x1254 with equal 32px transparent margin",
+    "RuntimeSizes":  "444x444; Movement_B 428x428; Preview 512x512"
+}

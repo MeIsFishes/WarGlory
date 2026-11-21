@@ -1,0 +1,7 @@
+{
+  "prompt": "ONE complete full-body goblin sprite, exact local alpha-background cleanup. Target is the attached full Forest Ranger FATIGUE B. Preserve the existing complete canvas and all opaque/antialiased subject pixels as closely as possible: exact head/chest/hips/leg/hand pose and proportions, facial expression, colors/clothing/armor, three feathered rear arrows in back quiver, tall wood bow/one complete string/normal grasp, complete long straight spear-arrow with narrow leaf iron point/three front bands and three cream rear feathers/forked nock. Do not resize, move, repaint anatomy, change weapons or colors.\nRemove ONLY the faint gray-brown colored backdrop haze outside the subject and in all open gaps between feet, legs, bow/string and shaft. It currently has real low alpha (for example alpha4/255 in empty foot gap), so it is not just hidden transparent RGB. Make these background areas genuinely ALPHA ZERO, not a painted black/gray/checkerboard background. Preserve the clean natural anti-aliased outer contour of character, feathers, string and shaft, with fully empty transparent canvas around them. No glow, drop shadow, floor, matte fog, text, watermark or new object. Preserve all exact physical weapons and body sizes, full uncropped frame. Genuine transparent background.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-forest-ranger-20261112/iterations/Fatigue_B-faint-haze-rejected.png"
+  ],
+  "transparent_background": true
+}

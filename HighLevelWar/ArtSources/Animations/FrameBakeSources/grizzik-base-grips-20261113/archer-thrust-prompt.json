@@ -1,0 +1,12 @@
+{
+  "tool": "builtin image_gen.imagegen",
+  "prompt": "Use case: precise-object-edit. Edit target is one complete fictional adult goblin archer game sprite performing a melee thrust with a held arrow, while the other hand holds a wooden bow. Change ONLY the tiny thin detached gray dash in front of the steel arrow point into a clearly readable compact BROAD WHITE THRUST WEDGE around and just ahead of that point, aligned with the straight horizontal arrow shaft toward screen right. Give the wedge a solid white center with subtle pale neutral-gray edge, no glow or blue color. Steel arrowhead remains visible in front of the short wedge. The wedge is roughly 50 source pixels high and 80 pixels long, thicker than the current line but not a large explosion. One forward point, short backward trailing notches; no curved slash arc, no floating dash. Preserve the full exact character and pose, pixel positions, olive green skin, right-facing head, extended arrow arm, normal grip around the straight arrow shaft, thin leaf steel arrowhead and white feathers, separate natural bow grip, full bow/string, quiver/strap, brown fur-trimmed leather vest with THREE wooden toggles, blue scarf/waistcloth, brown pants, metal shin guards and bare feet. Keep entire body and tip effect inside the same wide canvas with transparent margin. No extra arrows or characters, no injury, no scenery, no ground shadow, no text. Actual alpha-transparent background. One frame only, no sheet.",
+  "candidate": "archer-thrust-wind-candidate-01.png",
+  "source": "Crown_GOB_GrizzikFusion_Archer_Attack_01",
+  "status": "adopted; current formal source/runtime verified",
+  "adoptedKey": "Crown_GOB_GrizzikFusion_Archer_Attack_01",
+  "adoptedSource": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Archer/Crown_GOB_GrizzikFusion_Archer_Attack_01.png",
+  "adoptedRuntime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Archer/Crown_GOB_GrizzikFusion_Archer_Attack_01.png",
+  "sourceSHA256": "d112af21ff731a15e8c74169e98d92012fefad34ac3fc8a91a3e6187e1c191d2",
+  "builtinOutput": "exec-6e706dfe-b42f-4ed6-9d2d-a852c2def4e9.png"
+}

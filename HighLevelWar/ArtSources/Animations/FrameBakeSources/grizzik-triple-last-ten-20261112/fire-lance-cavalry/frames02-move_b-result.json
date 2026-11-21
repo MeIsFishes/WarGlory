@@ -1,0 +1,7 @@
+{
+  "tool": "builtin image_gen",
+  "pose": "Move_B",
+  "request": "frames02-core-requests.json#Move_B",
+  "output": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-e95ffaf3-bd3a-4d65-ada3-5430131ffcb7.png",
+  "status": "whole frame candidate inspected; opposite fore phase; registration pending"
+}

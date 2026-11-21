@@ -1,0 +1,242 @@
+{
+  "units": [
+    {
+      "UnitId": "Northern_FrostDragon",
+      "ModelId": "Northern_FrostDragon",
+      "VisualId": "Northern_FrostDragon",
+      "IdleGroup": "Northern_FrostDragon_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Northern_FrostDragon/Northern_FrostDragon_Idle.asset",
+      "BaselineSpriteKeys": "Crown_NOR_FDR_Pose_01;Crown_NOR_FDR_Pose_02",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_FrostDragon/Crown_NOR_FDR_Pose_01.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_FrostDragon/Crown_NOR_FDR_Pose_02.png",
+      "FatigueFrames": "Pending",
+      "Category": "Unit",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_FrostDragon/Crown_NOR_FDR_Pose_01.png",
+      "code": "FDR",
+      "fly": true,
+      "specific": "Large frost dragon: EXACT pale mint ice-white overlapping angular scales, white throat plates, swept-back ivory crown/horns, broad white wing membranes with ONLY existing dark navy blue outer wing panels, two wings which are its forelimbs, ONLY TWO clawed hind legs, long plated tapering tail. Do not give it four legs, saddle or rider. Preserve long serpentine neck shape but droop head forward/down with fatigue; same hovering torso attitude and tucked thighs/claws at same suspension height.",
+      "promptA": "Use case: identity-preserve. Asset: complete transparent 2D tactical game fatigue idle sprite A. Input 1 is EXACT normal idle identity, proportions, equipment, palette and drawing style reference. Change pose into visibly exhausted idle, NEVER restyle. Preserve its visible dark outlines and internal structural lines, controlled shading and same detail density. Large frost dragon: EXACT pale mint ice-white overlapping angular scales, white throat plates, swept-back ivory crown/horns, broad white wing membranes with ONLY existing dark navy blue outer wing panels, two wings which are its forelimbs, ONLY TWO clawed hind legs, long plated tapering tail. Do not give it four legs, saddle or rider. Preserve long serpentine neck shape but droop head forward/down with fatigue; same hovering torso attitude and tucked thighs/claws at same suspension height.\nRemain FLYING continuously while tired. Frame A is DOWNSTROKE: both COMPLETE wings lowered and swept out/down from shoulders, open membranes taut, natural elbow joints. B will be raised upstroke; this must form a real flap cycle, never closed motionless wings. Bowed head and slightly open mouth panting, no breath effect. Same torso length/ribcage/neck diameter/leg sizes, NEVER shrink body to match wing span.\nRight-facing complete full body on true transparent RGBA PNG, centered, body at similar fraction of full canvas as reference, negative space around ALL wing/weapon/tail/hooves, no cropping. No floor shadow/ground/background. No comic symbols, exclamations, stars, sweat, text, motion lines, damage, torn clothes, extra patches, changed armor or color shift. One independently drawn coherent complete figure, not sprite sheet/collage/assembled parts.",
+      "script": "疲劳时低头张口喘息，躯干保持原悬空锚点；完整双翼A下拍、B上拍持续飞行，每帧0.4秒。",
+      "frames": [
+        {
+          "key": "Crown_NOR_FDR_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-98422074-7161-4eb0-8876-8345e8d45cc7.png",
+          "scale": 1.0,
+          "offsetX": 2.76,
+          "offsetY": -1.38000035,
+          "prompt": "Use case: identity-preserve. Asset: complete transparent 2D tactical game fatigue idle sprite A. Input 1 is EXACT normal idle identity, proportions, equipment, palette and drawing style reference. Change pose into visibly exhausted idle, NEVER restyle. Preserve its visible dark outlines and internal structural lines, controlled shading and same detail density. Large frost dragon: EXACT pale mint ice-white overlapping angular scales, white throat plates, swept-back ivory crown/horns, broad white wing membranes with ONLY existing dark navy blue outer wing panels, two wings which are its forelimbs, ONLY TWO clawed hind legs, long plated tapering tail. Do not give it four legs, saddle or rider. Preserve long serpentine neck shape but droop head forward/down with fatigue; same hovering torso attitude and tucked thighs/claws at same suspension height.\nRemain FLYING continuously while tired. Frame A is DOWNSTROKE: both COMPLETE wings lowered and swept out/down from shoulders, open membranes taut, natural elbow joints. B will be raised upstroke; this must form a real flap cycle, never closed motionless wings. Bowed head and slightly open mouth panting, no breath effect. Same torso length/ribcage/neck diameter/leg sizes, NEVER shrink body to match wing span.\nRight-facing complete full body on true transparent RGBA PNG, centered, body at similar fraction of full canvas as reference, negative space around ALL wing/weapon/tail/hooves, no cropping. No floor shadow/ground/background. No comic symbols, exclamations, stars, sweat, text, motion lines, damage, torn clothes, extra patches, changed armor or color shift. One independently drawn coherent complete figure, not sprite sheet/collage/assembled parts.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Northern_FrostDragon/Fatigue/Crown_NOR_FDR_Fatigue_01.png",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_FrostDragon/Fatigue/Crown_NOR_FDR_Fatigue_01.png",
+          "anchorBefore": [
+            0.0,
+            -0.15
+          ],
+          "anchorNow": [
+            -0.06,
+            -0.12
+          ]
+        },
+        {
+          "key": "Crown_NOR_FDR_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-7240c3e7-3cab-44ae-982a-9a9118736eb7.png",
+          "scale": 0.96,
+          "offsetX": 3.40031981,
+          "offsetY": -1.48304045,
+          "prompt": "Use case: identity-preserve. Asset: complete transparent fatigue idle sprite B. Image1 is approved fatigue A pose and exact design. Image2 is original ordinary idle identity/proportions/palette. Large frost dragon: EXACT pale mint ice-white overlapping angular scales, white throat plates, swept-back ivory crown/horns, broad white wing membranes with ONLY existing dark navy blue outer wing panels, two wings which are its forelimbs, ONLY TWO clawed hind legs, long plated tapering tail. Do not give it four legs, saddle or rider. Preserve long serpentine neck shape but droop head forward/down with fatigue; same hovering torso attitude and tucked thighs/claws at same suspension height. Preserve image1's SAME torso scale and body location in the full canvas, same character, equipment, colors, clear dark outlines and internal structure.\nCreate the complementary UPSTROKE: both wings clearly raised high above back, membrane fully spread, upper wing tips up, very different from A's lowered wings. Keep EXACT same torso length, mass, body position, lower body suspension, tucked TWO hind feet and tail; no extra forelegs. Head remains bowed and mouth slightly open with tired panting, chest expands slightly inhaling. Full wing tips visible with safe margin; if space needed extend transparent canvas rather than shrinking torso. Both wings remain attached naturally to shoulder/wing elbows and retain original membrane color/block arrangement. This is real tired flying flap, not injured landing.\nSingle right-facing complete full-body figure on actual transparent RGBA background, no cropped tips/tail/weapon/feet. No ground/shadow, sweat, comic punctuation, stars, effects/text. One independently redrawn coherent full sprite.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Northern_FrostDragon/Fatigue/Crown_NOR_FDR_Fatigue_02.png",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_FrostDragon/Fatigue/Crown_NOR_FDR_Fatigue_02.png",
+          "anchorBefore": [
+            0.0,
+            -0.15
+          ],
+          "anchorNow": [
+            -0.077,
+            -0.122666664
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Northern_FrostWyvern",
+      "ModelId": "Northern_FrostWyvern",
+      "VisualId": "Northern_FrostWyvern",
+      "IdleGroup": "Northern_FrostWyvern_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Northern_FrostWyvern/Northern_FrostWyvern_Idle.asset",
+      "BaselineSpriteKeys": "Crown_NOR_FWY_Idle_A;Crown_NOR_FWY_Idle_B",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_FrostWyvern/Crown_NOR_FWY_Idle_A.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_FrostWyvern/Crown_NOR_FWY_Idle_B.png",
+      "FatigueFrames": "Pending",
+      "Category": "Unit",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_FrostWyvern/Crown_NOR_FWY_Idle_A.png",
+      "code": "FWY",
+      "fly": true,
+      "specific": "Small frost wyvern: EXACT blue-gray icy plated body, pointed white-blue ice crown, long narrow head and horizontal neck, dark navy wing membranes with pale blue inner patches, ONLY TWO clawed hind feet (wings ARE forelimbs), long angular tapering tail. Do not add forelegs, rider, armor or accessories. Keep torso horizontal and airborne; droop head/neck slightly, jaw subtly parted panting, feet tucked without ground contact.",
+      "promptA": "Use case: identity-preserve. Asset: complete transparent 2D tactical game fatigue idle sprite A. Input 1 is EXACT normal idle identity, proportions, equipment, palette and drawing style reference. Change pose into visibly exhausted idle, NEVER restyle. Preserve its visible dark outlines and internal structural lines, controlled shading and same detail density. Small frost wyvern: EXACT blue-gray icy plated body, pointed white-blue ice crown, long narrow head and horizontal neck, dark navy wing membranes with pale blue inner patches, ONLY TWO clawed hind feet (wings ARE forelimbs), long angular tapering tail. Do not add forelegs, rider, armor or accessories. Keep torso horizontal and airborne; droop head/neck slightly, jaw subtly parted panting, feet tucked without ground contact.\nRemain FLYING continuously while tired. Frame A is DOWNSTROKE: both COMPLETE wings lowered and swept out/down from shoulders, open membranes taut, natural elbow joints. B will be raised upstroke; this must form a real flap cycle, never closed motionless wings. Bowed head and slightly open mouth panting, no breath effect. Same torso length/ribcage/neck diameter/leg sizes, NEVER shrink body to match wing span.\nRight-facing complete full body on true transparent RGBA PNG, centered, body at similar fraction of full canvas as reference, negative space around ALL wing/weapon/tail/hooves, no cropping. No floor shadow/ground/background. No comic symbols, exclamations, stars, sweat, text, motion lines, damage, torn clothes, extra patches, changed armor or color shift. One independently drawn coherent complete figure, not sprite sheet/collage/assembled parts.",
+      "script": "疲劳时平悬低头喘息，两只后足仍悬空；完整双翼A下拍、B上拍持续飞行，每帧0.4秒。",
+      "frames": [
+        {
+          "key": "Crown_NOR_FWY_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-b8310654-acaf-4fff-883c-8b34d01d3ce0.png",
+          "scale": 1.0,
+          "offsetX": -0.59799993,
+          "offsetY": -5.1198,
+          "prompt": "Use case: identity-preserve. Asset: complete transparent 2D tactical game fatigue idle sprite A. Input 1 is EXACT normal idle identity, proportions, equipment, palette and drawing style reference. Change pose into visibly exhausted idle, NEVER restyle. Preserve its visible dark outlines and internal structural lines, controlled shading and same detail density. Small frost wyvern: EXACT blue-gray icy plated body, pointed white-blue ice crown, long narrow head and horizontal neck, dark navy wing membranes with pale blue inner patches, ONLY TWO clawed hind feet (wings ARE forelimbs), long angular tapering tail. Do not add forelegs, rider, armor or accessories. Keep torso horizontal and airborne; droop head/neck slightly, jaw subtly parted panting, feet tucked without ground contact.\nRemain FLYING continuously while tired. Frame A is DOWNSTROKE: both COMPLETE wings lowered and swept out/down from shoulders, open membranes taut, natural elbow joints. B will be raised upstroke; this must form a real flap cycle, never closed motionless wings. Bowed head and slightly open mouth panting, no breath effect. Same torso length/ribcage/neck diameter/leg sizes, NEVER shrink body to match wing span.\nRight-facing complete full body on true transparent RGBA PNG, centered, body at similar fraction of full canvas as reference, negative space around ALL wing/weapon/tail/hooves, no cropping. No floor shadow/ground/background. No comic symbols, exclamations, stars, sweat, text, motion lines, damage, torn clothes, extra patches, changed armor or color shift. One independently drawn coherent complete figure, not sprite sheet/collage/assembled parts.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Northern_FrostWyvern/Fatigue/Crown_NOR_FWY_Fatigue_01.png",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_FrostWyvern/Fatigue/Crown_NOR_FWY_Fatigue_01.png",
+          "anchorBefore": [
+            -0.029,
+            -0.1233
+          ],
+          "anchorNow": [
+            -0.016,
+            -0.012
+          ]
+        },
+        {
+          "key": "Crown_NOR_FWY_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-454bbf4c-c797-455e-9c89-d52aeade94cf.png",
+          "scale": 0.94,
+          "offsetX": -1.80963981,
+          "offsetY": -0.8000934,
+          "prompt": "Use case: identity-preserve. Asset: complete transparent fatigue idle sprite B. Image1 is approved fatigue A pose and exact design. Image2 is original ordinary idle identity/proportions/palette. Small frost wyvern: EXACT blue-gray icy plated body, pointed white-blue ice crown, long narrow head and horizontal neck, dark navy wing membranes with pale blue inner patches, ONLY TWO clawed hind feet (wings ARE forelimbs), long angular tapering tail. Do not add forelegs, rider, armor or accessories. Keep torso horizontal and airborne; droop head/neck slightly, jaw subtly parted panting, feet tucked without ground contact. Preserve image1's SAME torso scale and body location in the full canvas, same character, equipment, colors, clear dark outlines and internal structure.\nCreate the complementary UPSTROKE: both wings clearly raised high above back, membrane fully spread, upper wing tips up, very different from A's lowered wings. Keep EXACT same torso length, mass, body position, lower body suspension, tucked TWO hind feet and tail; no extra forelegs. Head remains bowed and mouth slightly open with tired panting, chest expands slightly inhaling. Full wing tips visible with safe margin; if space needed extend transparent canvas rather than shrinking torso. Both wings remain attached naturally to shoulder/wing elbows and retain original membrane color/block arrangement. This is real tired flying flap, not injured landing.\nSingle right-facing complete full-body figure on actual transparent RGBA background, no cropped tips/tail/weapon/feet. No ground/shadow, sweat, comic punctuation, stars, effects/text. One independently redrawn coherent full sprite.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Northern_FrostWyvern/Fatigue/Crown_NOR_FWY_Fatigue_02.png",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_FrostWyvern/Fatigue/Crown_NOR_FWY_Fatigue_02.png",
+          "anchorBefore": [
+            -0.029,
+            -0.1233
+          ],
+          "anchorNow": [
+            0.011,
+            -0.112666667
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Northern_BearCavalry",
+      "ModelId": "Northern_BearCavalry",
+      "VisualId": "Northern_BearCavalry",
+      "IdleGroup": "Northern_BearCavalry_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_Idle.asset",
+      "BaselineSpriteKeys": "Crown_NOR_BRC_Idle_A;Crown_NOR_BRC_Idle_B",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BearCavalry/Crown_NOR_BRC_Idle_A.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BearCavalry/Crown_NOR_BRC_Idle_B.png",
+      "FatigueFrames": "Pending",
+      "Category": "Unit",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BearCavalry/Crown_NOR_BRC_Idle_A.png",
+      "code": "BRC",
+      "fly": false,
+      "specific": "EXACT mounted brown bear rider. Rust-brown bear FOUR thick paws, silver brow/nose plate and brown bridle/circular fittings, cream-trimmed navy saddlecloth with SAME diamond/zigzag pattern. Rider with brown mustache/beard, steel helmet, pale fur collar with ONE round brooch, slate navy tunic/cloak, brown chest strap/belt, beige trousers, brown leather gauntlets/boots. ONE existing straight long brown axe shaft, silver socket and side-mounted concave crescent blade with two pointed ends; convex edge faces bear's head. Shaft continuous through eye with short upper end; no spear/sword. SAME bear anatomy/scale and paw footprint; rider stays seated both legs and stirrups connected. Rider hunches visibly at waist over saddle, one forearm braces on thigh/pommel, other hand loosely steadies upright axe; head bowed, shoulders slumped. No weapon duplication or attack pose.",
+      "promptA": "Use case: identity-preserve. Asset: complete transparent 2D tactical game fatigue idle sprite A. Input 1 is EXACT normal idle identity, proportions, equipment, palette and drawing style reference. Change pose into visibly exhausted idle, NEVER restyle. Preserve its visible dark outlines and internal structural lines, controlled shading and same detail density. EXACT mounted brown bear rider. Rust-brown bear FOUR thick paws, silver brow/nose plate and brown bridle/circular fittings, cream-trimmed navy saddlecloth with SAME diamond/zigzag pattern. Rider with brown mustache/beard, steel helmet, pale fur collar with ONE round brooch, slate navy tunic/cloak, brown chest strap/belt, beige trousers, brown leather gauntlets/boots. ONE existing straight long brown axe shaft, silver socket and side-mounted concave crescent blade with two pointed ends; convex edge faces bear's head. Shaft continuous through eye with short upper end; no spear/sword. SAME bear anatomy/scale and paw footprint; rider stays seated both legs and stirrups connected. Rider hunches visibly at waist over saddle, one forearm braces on thigh/pommel, other hand loosely steadies upright axe; head bowed, shoulders slumped. No weapon duplication or attack pose.\nFrame A is exhalation pause: head/shoulders lowered, torso folded forward, natural joints, secure saddle, stable paws/hooves.\nRight-facing complete full body on true transparent RGBA PNG, centered, body at similar fraction of full canvas as reference, negative space around ALL wing/weapon/tail/hooves, no cropping. No floor shadow/ground/background. No comic symbols, exclamations, stars, sweat, text, motion lines, damage, torn clothes, extra patches, changed armor or color shift. One independently drawn coherent complete figure, not sprite sheet/collage/assembled parts.",
+      "script": "骑手保持乘熊，低头俯身扶腿并握稳竖直月刃斧，熊四爪支撑不变；头肩胸部微动呼吸，双帧各0.8秒。",
+      "frames": [
+        {
+          "key": "Crown_NOR_BRC_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-dd2d4ecf-f3ee-4731-a1e9-d0ed4ecdfbc0.png",
+          "scale": 1,
+          "offsetX": 0.364347637,
+          "offsetY": -0.459523857,
+          "prompt": "Use case: identity-preserve. Asset: complete transparent 2D tactical game fatigue idle sprite A. Input 1 is EXACT normal idle identity, proportions, equipment, palette and drawing style reference. Change pose into visibly exhausted idle, NEVER restyle. Preserve its visible dark outlines and internal structural lines, controlled shading and same detail density. EXACT mounted brown bear rider. Rust-brown bear FOUR thick paws, silver brow/nose plate and brown bridle/circular fittings, cream-trimmed navy saddlecloth with SAME diamond/zigzag pattern. Rider with brown mustache/beard, steel helmet, pale fur collar with ONE round brooch, slate navy tunic/cloak, brown chest strap/belt, beige trousers, brown leather gauntlets/boots. ONE existing straight long brown axe shaft, silver socket and side-mounted concave crescent blade with two pointed ends; convex edge faces bear's head. Shaft continuous through eye with short upper end; no spear/sword. SAME bear anatomy/scale and paw footprint; rider stays seated both legs and stirrups connected. Rider hunches visibly at waist over saddle, one forearm braces on thigh/pommel, other hand loosely steadies upright axe; head bowed, shoulders slumped. No weapon duplication or attack pose.\nFrame A is exhalation pause: head/shoulders lowered, torso folded forward, natural joints, secure saddle, stable paws/hooves.\nRight-facing complete full body on true transparent RGBA PNG, centered, body at similar fraction of full canvas as reference, negative space around ALL wing/weapon/tail/hooves, no cropping. No floor shadow/ground/background. No comic symbols, exclamations, stars, sweat, text, motion lines, damage, torn clothes, extra patches, changed armor or color shift. One independently drawn coherent complete figure, not sprite sheet/collage/assembled parts.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Northern_BearCavalry/Fatigue/Crown_NOR_BRC_Fatigue_01.png",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BearCavalry/Fatigue/Crown_NOR_BRC_Fatigue_01.png",
+          "anchorBefore": [
+            -0.0247747749,
+            -0.493243247
+          ],
+          "anchorNow": [
+            -0.0326953754,
+            -0.4832536
+          ]
+        },
+        {
+          "key": "Crown_NOR_BRC_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-60c5298f-6e6f-44f6-99e3-1a3ec934c628.png",
+          "scale": 1,
+          "offsetX": 0.364347637,
+          "offsetY": -0.422841132,
+          "prompt": "Use case: identity-preserve. Asset: complete transparent fatigue idle sprite B. Image1 is approved fatigue A pose and exact design. Image2 is original ordinary idle identity/proportions/palette. EXACT mounted brown bear rider. Rust-brown bear FOUR thick paws, silver brow/nose plate and brown bridle/circular fittings, cream-trimmed navy saddlecloth with SAME diamond/zigzag pattern. Rider with brown mustache/beard, steel helmet, pale fur collar with ONE round brooch, slate navy tunic/cloak, brown chest strap/belt, beige trousers, brown leather gauntlets/boots. ONE existing straight long brown axe shaft, silver socket and side-mounted concave crescent blade with two pointed ends; convex edge faces bear's head. Shaft continuous through eye with short upper end; no spear/sword. SAME bear anatomy/scale and paw footprint; rider stays seated both legs and stirrups connected. Rider hunches visibly at waist over saddle, one forearm braces on thigh/pommel, other hand loosely steadies upright axe; head bowed, shoulders slumped. No weapon duplication or attack pose. Preserve image1's SAME torso scale and body location in the full canvas, same character, equipment, colors, clear dark outlines and internal structure.\nSecond phase of small breathing cycle: head and shoulders rise just a few pixels and chest expands slightly while remaining visibly hunched/exhausted on saddle. SAME boots/stirrups, unchanged mount paws/hooves and torso silhouette, hands keep same holds. Do not return to upright ordinary idle, no whole image scaling/translation.\nSingle right-facing complete full-body figure on actual transparent RGBA background, no cropped tips/tail/weapon/feet. No ground/shadow, sweat, comic punctuation, stars, effects/text. One independently redrawn coherent full sprite.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Northern_BearCavalry/Fatigue/Crown_NOR_BRC_Fatigue_02.png",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BearCavalry/Fatigue/Crown_NOR_BRC_Fatigue_02.png",
+          "anchorBefore": [
+            -0.0247747749,
+            -0.493243247
+          ],
+          "anchorNow": [
+            -0.0326953754,
+            -0.484051049
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Northern_BoyarCavalry",
+      "ModelId": "Northern_BoyarCavalry",
+      "VisualId": "Northern_BoyarCavalry",
+      "IdleGroup": "Northern_BoyarCavalry_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Northern_BoyarCavalry/Northern_BoyarCavalry_Idle.asset",
+      "BaselineSpriteKeys": "Crown_NOR_BOY_Pose_01;Crown_NOR_BOY_Pose_02",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BoyarCavalry/Crown_NOR_BOY_Pose_01.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BoyarCavalry/Crown_NOR_BOY_Pose_02.png",
+      "FatigueFrames": "Pending",
+      "Category": "Unit",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BoyarCavalry/Crown_NOR_BOY_Pose_01.png",
+      "code": "BOY",
+      "fly": false,
+      "specific": "EXACT mounted boyar on brown warhorse: black mane/tail, silver forehead/nose plate, FOUR metal hoof shoes, brown tack, gold rings/buckles, navy cream-edged saddlecloth. Rider brown beard, conical silver helmet, pale fur collar, silver segmented arm/leg armor and breastplate, brown chest strap/gold buckle, navy cloak with TWO cream hem bands. Keep back-carried brown bow and white-feather arrow quiver, ONE straight brown long axe handle and side-mounted concave double-point silver crescent blade perpendicular to handle, same metal sleeve and short upper shaft end. No extra weapon/ornaments. Same horse torso and all four hoof positions/scale. Rider mounted with both boots in stirrups; clearly folded forward at waist with low shoulders and lowered head, one armored forearm rests on thigh/front saddle, other loosely holds upright axe. Horse head droops slightly, not collapsing.",
+      "promptA": "Use case: identity-preserve. Asset: complete transparent 2D tactical game fatigue idle sprite A. Input 1 is EXACT normal idle identity, proportions, equipment, palette and drawing style reference. Change pose into visibly exhausted idle, NEVER restyle. Preserve its visible dark outlines and internal structural lines, controlled shading and same detail density. EXACT mounted boyar on brown warhorse: black mane/tail, silver forehead/nose plate, FOUR metal hoof shoes, brown tack, gold rings/buckles, navy cream-edged saddlecloth. Rider brown beard, conical silver helmet, pale fur collar, silver segmented arm/leg armor and breastplate, brown chest strap/gold buckle, navy cloak with TWO cream hem bands. Keep back-carried brown bow and white-feather arrow quiver, ONE straight brown long axe handle and side-mounted concave double-point silver crescent blade perpendicular to handle, same metal sleeve and short upper shaft end. No extra weapon/ornaments. Same horse torso and all four hoof positions/scale. Rider mounted with both boots in stirrups; clearly folded forward at waist with low shoulders and lowered head, one armored forearm rests on thigh/front saddle, other loosely holds upright axe. Horse head droops slightly, not collapsing.\nFrame A is exhalation pause: head/shoulders lowered, torso folded forward, natural joints, secure saddle, stable paws/hooves.\nRight-facing complete full body on true transparent RGBA PNG, centered, body at similar fraction of full canvas as reference, negative space around ALL wing/weapon/tail/hooves, no cropping. No floor shadow/ground/background. No comic symbols, exclamations, stars, sweat, text, motion lines, damage, torn clothes, extra patches, changed armor or color shift. One independently drawn coherent complete figure, not sprite sheet/collage/assembled parts.",
+      "script": "骑手保持骑乘，俯身扶腿并扶直立长斧，背弓箭袋与马具完整；胸肩微动喘息，马四蹄支撑稳定，双帧各0.8秒。",
+      "frames": [
+        {
+          "key": "Crown_NOR_BOY_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-3014343f-ac6d-489a-ae0b-2bf1503b03c5.png",
+          "scale": 1,
+          "offsetX": -0.0183413085,
+          "offsetY": 0.036682725,
+          "prompt": "Use case: identity-preserve. Asset: complete transparent 2D tactical game fatigue idle sprite A. Input 1 is EXACT normal idle identity, proportions, equipment, palette and drawing style reference. Change pose into visibly exhausted idle, NEVER restyle. Preserve its visible dark outlines and internal structural lines, controlled shading and same detail density. EXACT mounted boyar on brown warhorse: black mane/tail, silver forehead/nose plate, FOUR metal hoof shoes, brown tack, gold rings/buckles, navy cream-edged saddlecloth. Rider brown beard, conical silver helmet, pale fur collar, silver segmented arm/leg armor and breastplate, brown chest strap/gold buckle, navy cloak with TWO cream hem bands. Keep back-carried brown bow and white-feather arrow quiver, ONE straight brown long axe handle and side-mounted concave double-point silver crescent blade perpendicular to handle, same metal sleeve and short upper shaft end. No extra weapon/ornaments. Same horse torso and all four hoof positions/scale. Rider mounted with both boots in stirrups; clearly folded forward at waist with low shoulders and lowered head, one armored forearm rests on thigh/front saddle, other loosely holds upright axe. Horse head droops slightly, not collapsing.\nFrame A is exhalation pause: head/shoulders lowered, torso folded forward, natural joints, secure saddle, stable paws/hooves.\nRight-facing complete full body on true transparent RGBA PNG, centered, body at similar fraction of full canvas as reference, negative space around ALL wing/weapon/tail/hooves, no cropping. No floor shadow/ground/background. No comic symbols, exclamations, stars, sweat, text, motion lines, damage, torn clothes, extra patches, changed armor or color shift. One independently drawn coherent complete figure, not sprite sheet/collage/assembled parts.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Northern_BoyarCavalry/Fatigue/Crown_NOR_BOY_Fatigue_01.png",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BoyarCavalry/Fatigue/Crown_NOR_BOY_Fatigue_01.png",
+          "anchorBefore": [
+            -0.00239234441,
+            -0.386762351
+          ],
+          "anchorNow": [
+            -0.0019936203,
+            -0.3875598
+          ]
+        },
+        {
+          "key": "Crown_NOR_BOY_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-bc2af3a3-d0a4-44b8-ae44-0a8841ab0c96.png",
+          "scale": 1,
+          "offsetX": -0.0366826132,
+          "offsetY": 0.036682725,
+          "prompt": "Use case identity-preserve. Generate fatigue idle B from input1 APPROVED corrected fatigue A, input2 ordinary identity reference. EXACT mounted boyar on brown warhorse: black mane/tail, silver forehead/nose plate, FOUR metal hoof shoes, brown tack, gold rings/buckles, navy cream-edged saddlecloth. Rider brown beard, conical silver helmet, pale fur collar, silver segmented arm/leg armor and breastplate, brown chest strap/gold buckle, navy cloak with TWO cream hem bands. Keep back-carried brown bow and white-feather arrow quiver, ONE straight brown long axe handle and side-mounted concave double-point silver crescent blade perpendicular to handle, same metal sleeve and short upper shaft end. No extra weapon/ornaments. Same horse torso and all four hoof positions/scale. Rider mounted with both boots in stirrups; clearly folded forward at waist with low shoulders and lowered head, one armored forearm rests on thigh/front saddle, other loosely holds upright axe. Horse head droops slightly, not collapsing. Preserve plain sharp conical helmet tip with NO ball/crest. Keep A's complete full canvas, same body scale and horse four hoof positions, same clear black outline and navy/cream/steel/brown palette, all weapons/tack. Small inhaling phase: head and shoulders rise slightly, chest expands, still hunched tired and bracing hand on thigh, other hand holds same upright axe. Changes only small shoulder/head and breathing, no straightening to normal idle, no whole image scale. Complete full-body right-facing sprite, actual transparent RGBA background, no shadow/floor/comic symbols/added ornaments.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Northern_BoyarCavalry/Fatigue/Crown_NOR_BOY_Fatigue_02.png",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BoyarCavalry/Fatigue/Crown_NOR_BOY_Fatigue_02.png",
+          "anchorBefore": [
+            -0.00239234441,
+            -0.386762351
+          ],
+          "anchorNow": [
+            -0.00159489631,
+            -0.3875598
+          ]
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "id": "Northern_FrostDragon",
+      "prompt": "Use case background-extraction. Input1 is the EXACT approved raised-wing fatigue sprite. Remove ONLY the smoky gray/blue mottled background/glow completely. Every pixel outside the solid dragon/wyvern silhouette MUST have alpha=0, including open spaces between wings, body and legs, and around tail, teeth and spikes. True transparent RGBA PNG, no gray haze, no halo, no drop shadow, no solid black fill, no simulated checkerboard. Preserve all solid character pixels, outlines, exact upstroke wing pose, colors, body scale, exact canvas dimensions and complete uncropped wing tips/tail. Do not redraw or restyle the character and do not change anatomy."
+    },
+    {
+      "id": "Northern_FrostWyvern",
+      "prompt": "Use case background-extraction. Input1 is the EXACT approved raised-wing fatigue sprite. Remove ONLY the smoky gray/blue mottled background/glow completely. Every pixel outside the solid dragon/wyvern silhouette MUST have alpha=0, including open spaces between wings, body and legs, and around tail, teeth and spikes. True transparent RGBA PNG, no gray haze, no halo, no drop shadow, no solid black fill, no simulated checkerboard. Preserve all solid character pixels, outlines, exact upstroke wing pose, colors, body scale, exact canvas dimensions and complete uncropped wing tips/tail. Do not redraw or restyle the character and do not change anatomy."
+    },
+    {
+      "id": "Northern_BoyarCavalry",
+      "prompt": "Use case precise-object-edit. Input 1 is the fatigue sprite to correct; input2 the ORIGINAL normal idle identity. Change ONLY the helmet top: REMOVE the newly added round ball/knob and its little stem. Restore exactly the original helmet's plain sharp conical steel apex from image2, no ball, no pommel, no crest. Preserve everything else in image1 EXACTLY: folded exhausted posture, hand resting on thigh, long axe, bow/quiver, fur collar, armor segmentation, body scale, horse and all hoof positions, cloak TWO cream bands, colors and clear dark outlines. Full identical uncropped canvas, transparent background. One complete sprite."
+    }
+  ]
+}

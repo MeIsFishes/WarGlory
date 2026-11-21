@@ -1,0 +1,48 @@
+{
+  "tool": "builtin image_gen",
+  "base": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Idle_A.png",
+  "baseSHA256": "65770C50852E857A660B5CCE38F02E874B829D50A29EC00205A97FB86BBC7C2F",
+  "common": "Use case: stylized-concept. Draw ONE new complete transparent PNG single-pose sprite of the EXACT Goblin Forest Cavalry in reference1, same three-quarter side view facing RIGHT, same native body scale and canvas proportions. Full-frame freshly painted, no body-part compositing. Preserve adult olive goblin face/head/limb proportions, bald head/pink ears/amber eye/underbite, blue scarf and plain split blue waist tab, ochre patched tunic with cream fur edging, same riveted steel shoulder plates and segmented cuirass, diagonal buckled brown shoulder sling, brown trousers/wrists, steel shin plates/bare toes. Same LARGE ordinary warm-brown boar with dark mane, pink snout, big ivory tusks/small teeth, FOUR anatomical legs with dark cloven hooves, same body/head/leg volume. Same stitched brown saddle/flaps/cantle and girth/square silver buckle, brow/cheek/nose bridle and loose rein loop draped over saddle pommel. NO hand holds reins. Rider securely straddles with pelvis seated, thighs opposite sides and natural low knees/feet. SAME slender long STRAIGHT spear with steel leaf tip, short brown binding, iron butt; total length approx full STANDING goblin height, never shorten to seated height. Except archery, BOTH HANDS grip same rigid spear, fore/rear grips separated by a forearm, natural thumbs/fingers, straight wrists. Unused simple brown wooden bow is SLUNG DIAGONALLY ON RIDER'S BACK, lower limb behind near LEFT hip and upper limb behind opposite RIGHT shoulder, middle naturally hidden by torso; same shallow smooth C curve/grip/string, no S-wave/hooks/metal bands or vertical side bow. High back quiver with ordinary long feather arrows. Sling loops attach weapons only to RIDER shoulder/waist, never saddle or pig. Keep every item and exact olive/blue/ochre/cream/steel/brown palette and crisp dark painterly cel shading. Complete rider/boar/all hooves/full weapon ends fit with generous truly TRANSPARENT margins, no scenery/ground/glow/haze/text/breath/sweat symbols/extra figures.",
+  "requests": [
+    {
+      "pose": "Idle_B",
+      "action": "Second quiet IDLE B: same seated pelvis, rider slightly straightens shoulders and raises chin a little scanning forward, forearm rotates spear only a little higher, BOTH hands remain on pole. Boar ears subtly turn, head relaxes a little, four hooves grounded. Same bow slant/back sling follows torso, no large position/size change, no wind or symbols."
+    },
+    {
+      "pose": "Fatigue_A",
+      "action": "FATIGUE A: rider moderately bows torso/head forward breathing with slightly open mouth, shoulders droop while securely seated. BOTH hands keep spear resting across lap just above thighs, shaft still gently upward-right, full tip and iron butt exposed and straight. Boar neck/head lowers moderately and eyes tired, four grounded hooves. Back bow/quiver tilt WITH rider torso while retaining same diagonal back carry and shape, no mounting on animal. Exhale only via facial anatomy, NO visible puff."
+    },
+    {
+      "pose": "Fatigue_B",
+      "action": "FATIGUE B, distinct from A: torso still bowed, rider lifts chin slightly after breathing, half-lidded eyes, slack shoulders, BOTH hands support same straight spear over lap, one elbow closer to thigh. Boar head remains low and ears turn slightly outwards, four grounded hooves. Same diagonal bow/quiver on rider back, all limbs/joints natural. No visible breath puff, sweat or icons."
+    },
+    {
+      "pose": "Move_A",
+      "action": "Slow WALK A: boar NEAR FORELEG reaches FORWARD low, NEAR HINDLEG extends BACK, FAR FORELEG planted BACK, FAR HINDLEG reaches FORWARD under belly. Four distinct natural connected legs, low hoof lifts and realistic knees/hocks, no gallop. Rider slightly inclines forward securely seated, BOTH hands carry straight spear forward/up, rein loop stays on pommel, back bow/quiver secured diagonally to rider. Preserve boar trunk/head/rider sizes. No dust/speed lines."
+    },
+    {
+      "pose": "Move_B",
+      "action": "Slow WALK B with exchanged phase: boar NEAR FORELEG reaches/plants BACK under shoulder, NEAR HINDLEG steps FORWARD under belly; FAR FORELEG steps FORWARD low and FAR HINDLEG extends BACK. FOUR anatomically connected legs/cloven hooves, low lifts, distinct from A, no gallop. Rider slightly forward securely seated, BOTH hands carry same spear, rein loop on pommel, same diagonal rider-back bow/quiver. Same trunk/head/limb volume. No dust/speed marks."
+    },
+    {
+      "pose": "Attack_01",
+      "action": "Melee A HORIZONTAL FORWARD SPEAR THRUST right. Rider leans forward from hips and shoulders, pelvis stays seated, BOTH hands actively push SAME rigid straight pole (forward hand near chest reach, rear hand near waist), natural elbows/thumb grip/wrists; full iron butt, wood shaft/binding/steel leaf point COLLINEAR, same total spear length. Boar braces in short low step, four normal legs. Bow remains diagonal on rider back following torso, no unused spear duplicate, reins on pommel. Preplanned direction LEFT-to-RIGHT: ONE short faint neutral-white tapered jab wake only around spearhead base/current tip along SAME horizontal axis, no sweeping slash arc/detached arrow icon/beam. Point/rightward wake and all ends within margins. No target/impact."
+    },
+    {
+      "pose": "Attack_02",
+      "action": "Melee B DIAGONAL UPWARD-RIGHT SPEAR JAB about25degrees above horizontal. Rider straightens/turns shoulders and raises forward elbow while securely seated, BOTH hands grip/push same straight shaft, rear hand lower near waist; full iron butt and small leaf head visible, SAME rod length/diameter, no stretched lance. Boar four-hoof brace, head a little up, no rearing. Same diagonal rider-back bow/quiver, reins on saddle. Preplanned straight lower-left-to-upper-right jab: ONE very SHORT faint neutral-white tapered wake at steel head base ALIGNED to shaft into current tip; no sweeping arc, detached streak/long beam beyond tip or edge clipping. Pose clearly differs from horizontal thrust."
+    },
+    {
+      "pose": "Ranged",
+      "action": "ARCHERY release instant. Reference2 Northern Border Guard supplies back-spear/archery geometry ONLY. Keep goblin/boar/costume/weapon sizes of ref1. Take SAME simple smooth C wooden bow into forward LEFT hand at shoulder level, right drawing hand anchored at cheek with elbow naturally behind shoulder. ONE ordinary thin long wooden arrow, feather tails/rear notch at cheek nocked directly on DRAWN STRING, small steel point to right beyond bow; arrow straight at cheek level resting ABOVE bow gripping hand. Exactly TWO taut straight string segments upper tip-to-nock and nock-to-lower tip; all connected with no spare string, normal bow limb flex without changing design. UNUSED SAME LONG SPEAR is now diagonally SLUNG ON RIDER'S OWN BACK: one perfectly straight shaft with head emerging above far shoulder and iron butt behind near hip, same full standing-height length, rider shoulder/waist loops ONLY, no saddle weapon rack/rod stuck in pig. Quiver high on back with ordinary arrows. Reins stay loose over pommel with neither hand gripping them. Seated natural archery shoulder/pelvis rotation, boar braced four grounded hooves. Allow a TALLER/LARGER canvas and extra top margin for long back spear if necessary, DO NOT shrink spear or rider/boar. No melee wind, beam, target, magic or particles."
+    },
+    {
+      "pose": "Hit_Light",
+      "action": "LIGHT HIT reaction: rider flinches a little backward at shoulders with pained brow, still securely seated, natural knees; BOTH hands retain same straight spear across front with modest outward tilt, normal wrists. Back bow/quiver stay diagonally slung and follow torso, reins on pommel never in hand. Boar small flinch/ears back with four low natural hooves, same trunk volume. Modest recoil clearly distinct from idle. No blood/wound/impact stars/symbols/trails."
+    },
+    {
+      "pose": "Hit_Heavy",
+      "action": "HEAVY HIT: rider recoils clearly backward at hips/torso, pained open mouth and moderately raised chin/shoulders, still seated gripping saddle with thighs, no dislocated spine. BOTH hands retain same straight spear across front, bent natural elbows/wrists, point angles a little higher, full iron butt visible. Same diagonal back bow/quiver tilt WITH torso, stay on rider shoulder/waist sling, no pig attachment. Boar crouches/rocks backward a little on FOUR naturally bent attached legs and low cloven hooves, head jerks up a little, no rearing. Keep exact body/limb sizes/colors. Stronger recoil than light, no blood/wound/impact stars or wind."
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+﻿{
+    "date":  "2026-11-12",
+    "tool":  "builtin image_gen",
+    "purpose":  "来源追溯，不供当前参数/导入读取；参数唯一来源为正式asset",
+    "requests":  12,
+    "adopted":  10,
+    "rejected":  2,
+    "observedArmor":  "最终A形成三窄叠胸甲/三木扣（上扣部分遮挡），两肩各两片；后续按实图统一，前四请求中的两扣描述与实图有偏差。",
+    "outputs":  [
+                    {
+                        "pose":  "Idle_A",
+                        "exec":  "7eea11e6-b273-4605-8379-03edcdaff64e",
+                        "file":  "current/Crown_GOB_GrizzikFusion_BoarLancer_Idle_A.png",
+                        "status":  "adopted; formal EditMode red/blue left/right complete review",
+                        "SHA256":  "ff42a30738ee53e63b707bc150d8500995e1ea5c5bdb0c951807dac4490cb5f6",
+                        "Bytes":  1804447
+                    },
+                    {
+                        "pose":  "Idle_B",
+                        "exec":  "634edb95-d4ae-4a5d-ab75-3834066cad4c",
+                        "file":  "current/Crown_GOB_GrizzikFusion_BoarLancer_Idle_B.png",
+                        "status":  "adopted; formal EditMode red/blue left/right complete review",
+                        "SHA256":  "2f87ade4783428f70003ba628c82b9a36ff7252a3bd70b57fd9fd7cd705bcce2",
+                        "Bytes":  1764178
+                    },
+                    {
+                        "pose":  "Fatigue_A",
+                        "exec":  "264a87f1-a3ff-4139-9924-5a636d7d72db",
+                        "file":  "current/Crown_GOB_GrizzikFusion_BoarLancer_Fatigue_A.png",
+                        "status":  "adopted; formal EditMode red/blue left/right complete review",
+                        "SHA256":  "e71d2129f120676360716bf0e6d99fab8ed6b40c9e5b9022237403c27a03fd79",
+                        "Bytes":  1736995
+                    },
+                    {
+                        "pose":  "Fatigue_B",
+                        "exec":  "f953ac36-8e7f-468c-b058-ffbc88e47b8f",
+                        "file":  "current/Crown_GOB_GrizzikFusion_BoarLancer_Fatigue_B.png",
+                        "status":  "adopted; formal EditMode red/blue left/right complete review",
+                        "SHA256":  "d49ac65dd949a7423311a6f18c971ae30f566d06d6972e87b197bb914535b732",
+                        "Bytes":  1766917
+                    },
+                    {
+                        "pose":  "Move_A",
+                        "exec":  "ce905e2f-d58c-4325-9e91-96bf4e14a49e",
+                        "file":  "current/Crown_GOB_GrizzikFusion_BoarLancer_Move_A.png",
+                        "status":  "adopted; formal EditMode red/blue left/right complete review",
+                        "SHA256":  "3a8e719337db238cd4dc3977526e59e5cca4541f4ab6988e5430d5b0e75a75ba",
+                        "Bytes":  1844925
+                    },
+                    {
+                        "pose":  "Move_B",
+                        "exec":  "41e96a62-e7ad-4308-b180-c36ee973bfcb",
+                        "file":  "current/Crown_GOB_GrizzikFusion_BoarLancer_Move_B.png",
+                        "status":  "adopted; formal EditMode red/blue left/right complete review",
+                        "SHA256":  "6c19dea763ab05353bda238ce1d8dfd7411f5ea1725c5b4f114a27d1dd6a26d9",
+                        "Bytes":  1756076
+                    },
+                    {
+                        "pose":  "Hit_Light",
+                        "exec":  "37d02113-4514-413a-a11b-9824be845712",
+                        "file":  "current/Crown_GOB_GrizzikFusion_BoarLancer_Hit_Light.png",
+                        "status":  "adopted; formal EditMode red/blue left/right complete review",
+                        "SHA256":  "8035c814b610fe1035ed6a19f8dfce00700d9c9e6b7d1cf3896010f34a9ebcd1",
+                        "Bytes":  1756315
+                    },
+                    {
+                        "pose":  "Hit_Heavy",
+                        "exec":  "ad108958-a655-401b-88d5-0e56e9b1cece",
+                        "file":  "current/Crown_GOB_GrizzikFusion_BoarLancer_Hit_Heavy.png",
+                        "status":  "adopted; formal EditMode red/blue left/right complete review",
+                        "SHA256":  "a11614f8ef908a176ae64d1261b1eb72839495ca0c3056766b2b5ee7dd9fb1a3",
+                        "Bytes":  1916629
+                    },
+                    {
+                        "pose":  "Attack_01",
+                        "exec":  "6c3e4e5e-b9cd-4898-adce-03223bf77778",
+                        "file":  "current/Crown_GOB_GrizzikFusion_BoarLancer_Attack_01.png",
+                        "status":  "adopted; formal EditMode red/blue left/right complete review",
+                        "SHA256":  "bc1631ff55247aa62481722c836283236dbb5055891e84965e42aeb3c5ff2d5e",
+                        "Bytes":  1861323
+                    },
+                    {
+                        "pose":  "Attack_02",
+                        "exec":  "2af18ca7-cb1f-48c0-87ee-a1c423fddf83",
+                        "file":  "current/Crown_GOB_GrizzikFusion_BoarLancer_Attack_02.png",
+                        "status":  "adopted; formal EditMode red/blue left/right complete review",
+                        "SHA256":  "152555de180a8d0db537685243499a5523991dd52f371a36bacfbe9a0fcb6619",
+                        "Bytes":  1846837
+                    }
+                ],
+    "rejects":  [
+                    {
+                        "exec":  "b015b971-0294-40b9-9650-289d4b97e15a",
+                        "file":  "iterations/Idle_A-waist-carry-rejected.png",
+                        "reason":  "腰前托持而非腋下夹持",
+                        "SHA256":  "f8af82c102a4ff8acf307a44eef0be1b8b9271f2601f036117e65658afd73f44"
+                    },
+                    {
+                        "exec":  "95450750-6bae-474d-95ad-b12fdf38901d",
+                        "file":  "iterations/Move_B-hind-phase-rejected.png",
+                        "reason":  "后腿重复A步相，修正为近前/远后",
+                        "SHA256":  "7f65ce2ab698491408f59fb439c3a91e10e9b5f432b4da31f3fbc70892edec59"
+                    }
+                ],
+    "background":  "预览显示透明区RGB暗雾，实际alpha另做全边/背景抽样；保留工具alpha，不代码清理"
+}

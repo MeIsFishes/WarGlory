@@ -1,0 +1,13 @@
+{
+  "output": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-1c429cd1-8fdc-40bb-855d-2232f1ea287a.png",
+  "request": {
+    "pose": "Attack_02",
+    "references": [
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-b6908394-03d8-4bb2-86f6-7f788ba67908.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-b70c88e6-1af9-4edd-9a5d-c8dda415eb3e.png",
+      "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Idle_A.png"
+    ],
+    "prompt": "Use case: stylized-concept. Full-frame redraw ONE Goblin Forest Cavalry diagonal jab sprite. Reference1 has desired upward jab gesture but spear is TOO LONG and white trail is incorrectly ahead of the point/cut by edge. Reference2 shows correct spear size and stowed full-size bow, reference3 identity. Correct the whole drawing: keep SAME ordinary body size, rider/saddle/boar and equipment as ref2. Angle spear only about22 degrees upward-right. Total spear length about700px on1536x1024, equal to baseline ref3, NEVER extend it to950px. Iron butt around(650,440), small steel point around(1300,180), wooden shaft along ONE perfectly straight line through the hand around(1020,290), natural forward elbow/straight wrist/thumb toward point. Other hand at saddle controls continuous reins, no extra hand. Rider lifts shoulder and sits a little more upright than horizontal jab, same adult olive goblin anatomy and blue scarf/tab, steel armor, tan fur tunic, brown clothing/shin plates/bare toes. Boar four natural braced legs/hooves, normal trunk, pink nose, dark mane and ivory tusks, same harness/saddle/girth/buckle. Keep large recurved bow in two leather straps VERTICALLY at rear-left exactly as ref2, full-size ~650px, two steel bands and center wrapped grip, tips and string visible; independent ordinary arrow quiver; no spare vertical spear. WIND: the jab runs from LOWER-LEFT to UPPER-RIGHT. Paint ONE VERY SHORT faint neutral-white tapered wake BEHIND the steel spearhead along that same diagonal, near the head's base, narrowing into the CURRENT tip. Empty transparent space AHEAD of the tip: NO long white beam, no detached streak, no curved arc, no effect reaching the canvas edge. All weapon points surrounded by at least60px transparent margin. True transparent background, no haze/glow/ground/scene/text/breath icons. Crisp dark outlines and reference painterly cel shading. Whole-frame redraw, not image patches."
+  },
+  "status": "selected source; shortened spear, diagonal tip wind within margin, formal preview pending"
+}

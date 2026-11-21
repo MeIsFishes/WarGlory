@@ -1,0 +1,93 @@
+[
+  {
+    "pose": "Idle_A",
+    "id": "17c53b3c-cb10-463f-80bc-26e996a21a30",
+    "request": "request-idle-a.json",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+    "status": "source candidate; observed THREE chest plates/three toggles accepted as visual baseline; not imported"
+  },
+  {
+    "file": "current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_B.png",
+    "id": "b3a733fe-e59d-40d0-bcee-1b5d57c92257",
+    "status": "source candidate; not imported",
+    "request": "request-idle-b.json",
+    "pose": "Idle_B"
+  },
+  {
+    "status": "source candidate; not imported",
+    "pose": "Fatigue_A",
+    "request": "request-fatigue-a.json",
+    "id": "446865a5-4994-4364-9431-a4df82fff060",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarBomber_Fatigue_A.png"
+  },
+  {
+    "file": "current/Crown_GOB_GrizzikFusion_BoarBomber_Fatigue_B.png",
+    "pose": "Fatigue_B",
+    "status": "source candidate; not imported",
+    "id": "5bd9b4d0-86b4-47a6-a2b5-833d91ec25b2",
+    "request": "request-fatigue-b.json"
+  },
+  {
+    "pose": "Move_A",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarBomber_Move_A.png",
+    "status": "source candidate; not imported",
+    "id": "53a82204-361f-4b4c-9d41-fc48f619a086",
+    "request": "request-move-a.json"
+  },
+  {
+    "pose": "Move_B",
+    "id": "c37909b8-0c7c-4ab5-a8d2-0adb5847a63e",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarBomber_Move_B.png",
+    "status": "source candidate; not imported",
+    "request": "request-move-b.json"
+  },
+  {
+    "id": "d5258b9b-81d5-49d1-9153-41e753f72ea5",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarBomber_Hit_Light.png",
+    "pose": "Hit_Light",
+    "status": "source candidate; not imported",
+    "request": "request-hit-light.json"
+  },
+  {
+    "id": "35677f45-5997-4ad0-a23d-54fa8c397f13",
+    "status": "source candidate; not imported",
+    "pose": "Hit_Heavy",
+    "request": "request-hit-heavy.json",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarBomber_Hit_Heavy.png"
+  },
+  {
+    "pose": "Attack_01",
+    "id": "6e200f8a-242e-4d02-a562-36ca60930e46",
+    "status": "rejected: wind detached ahead of snout, not at current near tusk point",
+    "file": "iterations/Attack_01-wind-ahead-detached.png",
+    "request": "request-attack-01.json"
+  },
+  {
+    "status": "source candidate; not imported",
+    "pose": "Attack_01",
+    "request": "request-attack-01-wind-fix.json",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarBomber_Attack_01.png",
+    "id": "04a09660-0a4a-44c3-ac5c-4d3cc8bcad5a"
+  },
+  {
+    "pose": "Attack_02",
+    "status": "source candidate; not imported",
+    "id": "3936e750-148f-4eb5-92da-182aa4892a93",
+    "file": "current/Crown_GOB_GrizzikFusion_BoarBomber_Attack_02.png",
+    "request": "request-attack-02.json"
+  },
+  {
+    "status": "rejected: near throwing shoulder gained third plate",
+    "file": "iterations/Ranged_01-three-shoulder-plates.png",
+    "pose": "Ranged_01",
+    "request": "request-ranged-01.json",
+    "id": "f96c40fd-c763-4417-a803-7c9406d119ee"
+  },
+  {
+    "file": "current/Crown_GOB_GrizzikFusion_BoarBomber_Ranged_01.png",
+    "status": "source candidate; not imported",
+    "request": "request-ranged-01-shoulder-fix.json",
+    "pose": "Ranged_01",
+    "id": "ca847283-61e4-4ec9-b47c-aa09cfb30561"
+  }
+]

@@ -1,0 +1,686 @@
+{
+  "date": "2026-11-12",
+  "visual": "Goblin_GrizzikFusion_OgreHunter",
+  "completed_outputs": 62,
+  "rejected": [
+    {
+      "pose": "Idle_A first",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-fff1f4e8-0fce-4b2c-b025-0faf0565008a.png",
+      "archive": "rejected-idle-a-front-bone.png",
+      "reason": "bone handle across front torso; replaced with whole coherent back-carry redraw"
+    },
+    {
+      "pose": "Attack_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-5cdaebca-819e-4b13-901e-c46b9b6b6d65.png",
+      "request": "natural-shoulder-woodclub/attack-01-request.json",
+      "reason": "Back bow visible string segments not collinear; right motion ribbon margin requires full alpha check; whole redraw required.",
+      "archive": "natural-shoulder-woodclub/rejected-attack-01-bowstring.png"
+    },
+    {
+      "pose": "Attack_01 revision1",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-ed081973-16e2-4cb4-9d6f-fc7f15b741d2.png",
+      "request": "natural-shoulder-woodclub/attack-01-bowstring-revision-request.json",
+      "reason": "Neutral grid confirms upper and lower bow string segments retain different chord lines. Not adopted.",
+      "archive": "natural-shoulder-woodclub/rejected-attack-01-bowstring-revision1.png"
+    },
+    {
+      "pose": "Hit_Light",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-6df21348-158b-41ae-9a06-715c81b4dea5.png",
+      "request": "long-meat-strips-woodclub/hit_light-request.json",
+      "archive": "long-meat-strips-woodclub/rejected-hit-light-bent-string-v1.png",
+      "reason": "Close diagnostic confirms UNDRAWN bowstring bends near hand; must be a single straight chord.",
+      "sha256": "15533B582FF704B343B904B9BFF1E0896F8C9E76E66FB92B95C82A2F236BA888"
+    },
+    {
+      "pose": "Ranged_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-8d137bb6-0e72-40b7-88d3-7ab4f188a09e.png",
+      "request": "long-meat-strips-woodclub/ranged-request.json",
+      "archive": "long-meat-strips-woodclub/rejected-ranged-nock-v1.png",
+      "reason": "Close diagnostic upper string extrapolation does not meet arrow-tail/finger nock shared with lower segment.",
+      "sha256": "B7CD2AF7C0A87CE104558069497935DBF41096770A06B82ABDB48AC4D6356B45"
+    },
+    {
+      "pose": "Ranged_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-51f1d2dd-6c3f-4c45-b004-acfbba2af73d.png",
+      "request": "long-meat-strips-woodclub/ranged-single-nock-request.json",
+      "archive": "long-meat-strips-woodclub/rejected-ranged-nock-v2.png",
+      "reason": "Revision close detail still has V intersection inside fletching instead of actual arrow-tail/drawing fingers; reject, redesign draw-hand from baseline.",
+      "sha256": "B71361DCC603C4EA6311699B4F779348B926000D60E189D0717F0F99B13F352C"
+    },
+    {
+      "sha256": "27F1F5E4990CC5AFA9A8CE6743F0BA04344C708AC75A8FC3688FB7921038823C",
+      "reason": "Undrawn back bow upper and lower exposed string pieces did not share one straight tip-to-tip chord; coherent whole-frame redraw adopted instead.",
+      "archive": "straight-pork-woodclub/rejected-attack-01-string-v1.png",
+      "request": "straight-pork-woodclub/attack-01-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-d1d1f5b3-baec-4fb2-8a68-e2687f3f0ab6.png",
+      "pose": "Attack_01"
+    },
+    {
+      "pose": "Move_A",
+      "archive": "straight-pork-woodclub/rejected-move-a-foot-margin-v1.png",
+      "reason": "Source support sole only 1-2 pixels from bottom; source outer-edge alpha104 becomes alpha175 on runtime downsample. Whole-frame redraw adds clear transparent safety margin; old original/runtime replaced while retaining Sprite GUID.",
+      "sha256": "3182E7351D085632422B3ED73472589EA470B1179F45474AEA5D79AF4C54019B",
+      "request": "straight-pork-woodclub/move-a-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-97626de1-0548-4fe8-bcad-23c306c9934f.png"
+    },
+    {
+      "pose": "Move_A",
+      "archive": "straight-pork-woodclub/rejected-move-a-meat-offset-v1.png",
+      "reason": "User identified front pork misregistration across arm/hand occlusion. This safety-margin redraw was imported briefly but is superseded; lower front pork shifted toward image-left relative to its upper lane.",
+      "sha256": "6ECAA7E96914E3C82988657674059A9352549E28D1163232E0D34CDA0C6BFBB6",
+      "request": "straight-pork-woodclub/move-a-margin-revision-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-b2f96f4d-4e84-4317-81a1-f41cc7b51002.png"
+    },
+    {
+      "pose": "Move_A",
+      "archive": "straight-pork-woodclub/rejected-move-a-meat-occlusion-v2.png",
+      "reason": "Front meat alignment improved but hand still hides critical continuity; not imported. Superseded by whole-frame near-arm redesign exposing continuous front pork.",
+      "sha256": "E7A33AEB93BC3F3EF2EE70ADA3E271B0D34C517C27717EA2387B31D6C4BA3FAB",
+      "request": "straight-pork-woodclub/move-a-meat-continuity-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-18f38d7c-435a-4e52-9c6c-ba79122f088e.png"
+    }
+  ],
+  "unexecuted_requests": [
+    {
+      "request": "fatigue_b-request.json",
+      "replacement": "fatigue-b-exact-request.json"
+    },
+    {
+      "request": "attack-01-margin-revision-request.json",
+      "reason": "cancelled after real Alpha bounds/neutral composition proved first full strike complete; no generation or extra output"
+    },
+    {
+      "request": "shoulder-redesign/hit_heavy-request.json",
+      "reason": "not executed after user clarified natural meat without straps and separate wooden club"
+    }
+  ],
+  "production": "Built-in imagegen; one independent complete figure per image; no pasted limbs/weapons/wind, no program production pixel edits. Request/result files/provenance are not authored animation parameter sources.",
+  "current": "Current 11 complete independent thick nearly straight pork food strip sources/runtime,7 official staged animation authors/Crown registration,existing Idle/layout preserved. This phase13 outputs=nine adopted remaining poses+four rejects (upward back-string,MoveA bottom safety margin,imported margin-only MoveA with user-identified front meat offset,ambiguous occlusion revision). Final Move_A redesign moves near arm outward to expose both uninterrupted front pork boundaries from shoulder to thigh; whole-frame redraw,not pasted or program padded. 62 cumulative completed outputs=11 current+41 superseded+10 rejects. 134 current fixed-camera formal Controller/species samples viewed at neutral/high/low red-blue and both facings. No gameplay binding/Play/real arrow flight; full goal active.",
+  "superseded_back_ham_sources": [
+    {
+      "pose": "Idle_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-58264679-86ec-4766-bafa-2acbafd3b81d.png",
+      "request": "idle-a-backcarry-revision-request.json",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/superseded-back-ham-set/Crown_GOB_GrizzikFusion_OgreHunter_Idle_A.png",
+      "sha256": "DF985B69959CC9214BE65BDC4006AD4DEC6E6A0027F872C0C5D1A1E80B63B358",
+      "width": 1199,
+      "height": 1312,
+      "status": "superseded by user natural shoulder meat / separate wooden club correction; official staging withdrawn"
+    },
+    {
+      "pose": "Idle_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-6f3ed620-b625-49bd-aec2-8480799b75d2.png",
+      "request": "idle_b-request.json",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/superseded-back-ham-set/Crown_GOB_GrizzikFusion_OgreHunter_Idle_B.png",
+      "sha256": "F2258340F5E69F406FA6942415197F8309100C5404641A2EE40EE0681F2C0430",
+      "width": 1200,
+      "height": 1311,
+      "status": "superseded by user natural shoulder meat / separate wooden club correction; official staging withdrawn"
+    },
+    {
+      "pose": "Fatigue_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-9d2f78dd-8374-424a-8fee-86879472bec9.png",
+      "request": "fatigue_a-request.json",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/superseded-back-ham-set/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_A.png",
+      "sha256": "1158BAB64770377E233610BCC0BCAF6EBC4FE5B0909DE35E4C4ACCA0659F8173",
+      "width": 1199,
+      "height": 1312,
+      "status": "superseded by user natural shoulder meat / separate wooden club correction; official staging withdrawn"
+    },
+    {
+      "pose": "Fatigue_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-5f72161a-1f1b-4f2e-917b-95eda3d926ca.png",
+      "request": "fatigue-b-exact-request.json",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/superseded-back-ham-set/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_B.png",
+      "sha256": "257225CF686372271542B068FD8CBFA45F420DDDDF8E125F761A3F9CAA50F225",
+      "width": 1199,
+      "height": 1312,
+      "status": "superseded by user natural shoulder meat / separate wooden club correction; official staging withdrawn"
+    },
+    {
+      "pose": "Move_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-eeaf33a9-292d-46da-a27c-ae80b0a31c12.png",
+      "request": "move-b-request.json",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/superseded-back-ham-set/Crown_GOB_GrizzikFusion_OgreHunter_Move_B.png",
+      "sha256": "F2C2C33BA489478B96E9B168392B4DCC5C29A0AEA122758397FD01714F52C60D",
+      "width": 1350,
+      "height": 1165,
+      "status": "superseded by user natural shoulder meat / separate wooden club correction; official staging withdrawn"
+    },
+    {
+      "pose": "Move_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-ae2d97c6-92fb-46aa-adda-49173226706b.png",
+      "request": "move-a-request.json",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/superseded-back-ham-set/Crown_GOB_GrizzikFusion_OgreHunter_Move_A.png",
+      "sha256": "CCFE3A55D30C887EB4E14A9986C59EEEEB17E4D6A6989E64A621C4CC14C615F6",
+      "width": 1378,
+      "height": 1142,
+      "status": "superseded by user natural shoulder meat / separate wooden club correction; official staging withdrawn"
+    },
+    {
+      "pose": "Attack_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-a8278f97-68f6-4f65-afc3-aeb9ea2f928f.png",
+      "request": "attack-01-request.json",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/superseded-back-ham-set/Crown_GOB_GrizzikFusion_OgreHunter_Attack_01.png",
+      "sha256": "AC5BE6AD729103481BBA4048CA5318854F890C05EE11E707FD4475E5D483ADDE",
+      "width": 1430,
+      "height": 1100,
+      "status": "superseded by user natural shoulder meat / separate wooden club correction; official staging withdrawn"
+    },
+    {
+      "pose": "Attack_02",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-8d9ffb23-8774-4750-a0ea-1f96e7f1ef3a.png",
+      "request": "attack-02-request.json",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/superseded-back-ham-set/Crown_GOB_GrizzikFusion_OgreHunter_Attack_02.png",
+      "sha256": "2F457D20B896829E8211A85424F6E306D4159962D120E6027D12494B697E89C9",
+      "width": 1448,
+      "height": 1086,
+      "status": "superseded by user natural shoulder meat / separate wooden club correction; official staging withdrawn"
+    },
+    {
+      "pose": "Ranged_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-e7b04099-b0e8-46e8-9ff6-b4bfed9d4f4f.png",
+      "request": "ranged-request.json",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/superseded-back-ham-set/Crown_GOB_GrizzikFusion_OgreHunter_Ranged_01.png",
+      "sha256": "558CC42C975D68ACCF60408F37ED61F2741860E83525729672245A6815CB755C",
+      "width": 1402,
+      "height": 1122,
+      "status": "superseded by user natural shoulder meat / separate wooden club correction; official staging withdrawn"
+    },
+    {
+      "pose": "Hit_Light",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-1798fe0e-f2f7-47ea-8b43-e52806af5734.png",
+      "request": "hit_light-request.json",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/superseded-back-ham-set/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Light.png",
+      "sha256": "26472ADEE0EB4F8610E85DF9E087D769BAF93B23FA05F6E27DDEDE5DD156A771",
+      "width": 1199,
+      "height": 1312,
+      "status": "superseded by user natural shoulder meat / separate wooden club correction; official staging withdrawn"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-5ed6a43b-fd9a-4a60-8a21-223201037f7b.png",
+      "request": "hit_heavy-request.json",
+      "whole_frame": true,
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/superseded-back-ham-set/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Heavy.png",
+      "sha256": "542EA3B205081CA9B894E908EDE9EEC4230A02348D1770F799FE6CCD521E3BCB",
+      "width": 1199,
+      "height": 1312,
+      "status": "superseded by user natural shoulder meat / separate wooden club correction; official staging withdrawn"
+    }
+  ],
+  "superseded_strapped_shoulder_candidates": [
+    {
+      "pose": "Idle_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-12885705-2cb1-43d4-9e78-0839367962ce.png",
+      "request": "shoulder-redesign/idle-a-request.json",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/shoulder-redesign/Crown_GOB_GrizzikFusion_OgreHunter_Idle_A.png",
+      "whole_frame": true,
+      "status": "superseded: meat retaining strap removed and independent wood club required",
+      "sha256": "7838B4F848D363280EB15D6F073C4A5DE9F67F2C6BFF85C896EA4407E4325460",
+      "width": 1199,
+      "height": 1312
+    },
+    {
+      "pose": "Idle_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-6edd732f-6725-4db1-9d25-aad812986439.png",
+      "request": "shoulder-redesign/idle_b-request.json",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/shoulder-redesign/Crown_GOB_GrizzikFusion_OgreHunter_Idle_B.png",
+      "whole_frame": true,
+      "status": "superseded: meat retaining strap removed and independent wood club required",
+      "sha256": "B9402C36F97C0BB7C999A693DE2BF9EEDA4285ECA6D7ED64D7BAD81B06BAD4AE",
+      "width": 1199,
+      "height": 1312
+    },
+    {
+      "pose": "Fatigue_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-3b151e39-723c-43bb-a020-468aedcd4c8d.png",
+      "request": "shoulder-redesign/fatigue_a-request.json",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/shoulder-redesign/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_A.png",
+      "whole_frame": true,
+      "status": "superseded: meat retaining strap removed and independent wood club required",
+      "sha256": "716EA841777E39A5B0AB8CD788DADB3F6AC54F4399348B7910A9908493B0E41D",
+      "width": 1200,
+      "height": 1310
+    },
+    {
+      "pose": "Fatigue_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-1a9f1175-ad7f-4a39-899a-6e6c6330cdb4.png",
+      "request": "shoulder-redesign/fatigue-b-exact-request.json",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/shoulder-redesign/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_B.png",
+      "whole_frame": true,
+      "status": "superseded: meat retaining strap removed and independent wood club required",
+      "sha256": "D96334EDD696C7EAF67FBA885EE5502205113616F45293AB837177EEEA6BD410",
+      "width": 1200,
+      "height": 1310
+    },
+    {
+      "pose": "Move_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-bf8c16ee-5826-476b-a5bb-3aa40fac5367.png",
+      "request": "shoulder-redesign/move-b-request.json",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/shoulder-redesign/Crown_GOB_GrizzikFusion_OgreHunter_Move_B.png",
+      "whole_frame": true,
+      "status": "superseded: meat retaining strap removed and independent wood club required",
+      "sha256": "3CAB54619275A538F0EDD2C4430B6E33FD98E4E5CA13198F81D8E1DF052FC3DC",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Move_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-94b1a123-04e7-44f1-b1ed-5a8859cdbaac.png",
+      "request": "shoulder-redesign/move-a-request.json",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/shoulder-redesign/Crown_GOB_GrizzikFusion_OgreHunter_Move_A.png",
+      "whole_frame": true,
+      "status": "superseded: meat retaining strap removed and independent wood club required",
+      "sha256": "44BEF318009656B5D8CDA13AC0B4233429CEC0D63210B55EF9AF57976307EC0D",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Ranged_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-afbba75a-3e20-4634-985f-6d096993fce0.png",
+      "request": "shoulder-redesign/ranged-request.json",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/shoulder-redesign/Crown_GOB_GrizzikFusion_OgreHunter_Ranged_01.png",
+      "whole_frame": true,
+      "status": "superseded: meat retaining strap removed and independent wood club required",
+      "sha256": "00054D7B027D2D40A62600B5DD355B12CADBDE9CD8E6E14A53FD9E5F923D0A8E",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "pose": "Hit_Light",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-982f0135-a15f-4899-8996-602663175fca.png",
+      "request": "shoulder-redesign/hit_light-request.json",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/shoulder-redesign/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Light.png",
+      "whole_frame": true,
+      "status": "superseded: meat retaining strap removed and independent wood club required",
+      "sha256": "DC36DAB0D24FF252EB8FB09F32BC79A9B87D209B88F1B8FF107BB6B2D405A7A1",
+      "width": 1199,
+      "height": 1312
+    }
+  ],
+  "superseded_unstrapped_slab_sources": [
+    {
+      "pose": "Idle_A",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Idle_A.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-804a933c-af36-4de7-8d75-bc028e64a5d4.png",
+      "request": "natural-shoulder-woodclub/idle-a-request.json",
+      "prior_phase": true,
+      "sha256": "821B16D102BDF50B69454245B70F1B642F89355B4D532896C0AB907A4304EEF0",
+      "width": 1199,
+      "height": 1312,
+      "status": "superseded by user long narrow meat strips correction; never imported in Frames02"
+    },
+    {
+      "pose": "Idle_B",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Idle_B.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-0e367396-caab-47d1-82ea-f668689aa479.png",
+      "request": "natural-shoulder-woodclub/idle_b-request.json",
+      "sha256": "1282B58CF4FA3584F8F699EB4CB7B179B16CDE4F37F30257DE314B51DD3E53A7",
+      "width": 1199,
+      "height": 1312,
+      "status": "superseded by user long narrow meat strips correction; never imported in Frames02"
+    },
+    {
+      "pose": "Fatigue_A",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_A.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-260cc196-7622-49c4-a2ec-bae05b9ab634.png",
+      "request": "natural-shoulder-woodclub/fatigue_a-request.json",
+      "sha256": "E040532002054EBA0D7D6684C4259227EAA3BD5CC6D8EB0B1CBB931528B1A5B9",
+      "width": 1199,
+      "height": 1312,
+      "status": "superseded by user long narrow meat strips correction; never imported in Frames02"
+    },
+    {
+      "pose": "Fatigue_B",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_B.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-63e5c2e9-2666-4508-a0da-60130b0d6ad6.png",
+      "request": "natural-shoulder-woodclub/fatigue-b-exact-request.json",
+      "sha256": "4FC007F3C0BFDCC11980FDC60F4101FD3B330407D97A6D8BDAF6A431D19A7620",
+      "width": 1199,
+      "height": 1312,
+      "status": "superseded by user long narrow meat strips correction; never imported in Frames02"
+    },
+    {
+      "pose": "Move_B",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Move_B.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-7f8dfe91-96f8-403d-9315-d653caeae681.png",
+      "request": "natural-shoulder-woodclub/move-b-request.json",
+      "sha256": "91277A418570C362CE1C3079DCA19751254809210241EDEEA5A5A62FA7232D70",
+      "width": 1334,
+      "height": 1179,
+      "status": "superseded by user long narrow meat strips correction; never imported in Frames02"
+    },
+    {
+      "pose": "Move_A",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Move_A.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-3c6c647b-8cc7-4852-ae8e-ee48a5a61b54.png",
+      "request": "natural-shoulder-woodclub/move-a-request.json",
+      "sha256": "560EF4840F9A3E0BA0BD1459C23F2A20D99059EDDB6D6482733D84126BC75B7E",
+      "width": 1325,
+      "height": 1187,
+      "status": "superseded by user long narrow meat strips correction; never imported in Frames02"
+    },
+    {
+      "pose": "Attack_01",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Attack_01.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-0498b18d-1505-4ea1-bcda-23ddde64f645.png",
+      "request": "natural-shoulder-woodclub/attack-01-straight-chord-request.json",
+      "density_note": "Body drawn smaller on canvas to fit high club; registration must compare anatomical scale, not normalize weapon/full alpha box.",
+      "sha256": "9B2AA4FCFD5BA710438349E962CCE06D9292D6BA65A6A850AA80FC2E622134F4",
+      "width": 1254,
+      "height": 1254,
+      "status": "superseded by user long narrow meat strips correction; never imported in Frames02"
+    },
+    {
+      "pose": "Attack_02",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Attack_02.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-285d6d1d-865d-46f2-bb15-2b652ed9a93b.png",
+      "request": "natural-shoulder-woodclub/attack-02-request.json",
+      "density_note": "Canvas changed to include low club; body/head scale must be anatomically compared.",
+      "sha256": "C8D8DCF86F8562A3927FBEBC6A0B040F21B3508EFD7F105EA80DD81F0E8E6414",
+      "width": 1312,
+      "height": 1199,
+      "status": "superseded by user long narrow meat strips correction; never imported in Frames02"
+    },
+    {
+      "pose": "Ranged_01",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Ranged_01.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-fd6a798d-5adf-4ce2-9577-6011b6ebc045.png",
+      "request": "natural-shoulder-woodclub/ranged-request.json",
+      "sha256": "F1AC7477A022BA64843F323E2AB349185A5FCFD6129F47E7E1B57D12E6BA7C54",
+      "width": 1379,
+      "height": 1141,
+      "status": "superseded by user long narrow meat strips correction; never imported in Frames02"
+    },
+    {
+      "pose": "Hit_Light",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Light.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-0a3283f2-1829-4442-bf5d-170b2a82cf3f.png",
+      "request": "natural-shoulder-woodclub/hit_light-request.json",
+      "sha256": "F76CDC457A8C75C59CA9BA34392A0BCDA0CD27B7F81D0AF7DE7956588C916F96",
+      "width": 1199,
+      "height": 1312,
+      "status": "superseded by user long narrow meat strips correction; never imported in Frames02"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Heavy.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-2bf45541-d614-4e19-a229-f9ec4c170c14.png",
+      "request": "natural-shoulder-woodclub/hit_heavy-request.json",
+      "sha256": "D659DD388EC2BBD20122A476A4DC4F9037D9112ECC4E849E29873CA5CE8BE478",
+      "width": 1312,
+      "height": 1199,
+      "status": "superseded by user long narrow meat strips correction; never imported in Frames02"
+    }
+  ],
+  "adopted_sources": [
+    {
+      "pose": "Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Idle_A.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-747c6ac9-dc2f-4d46-bf20-3790fcd562ae.png",
+      "request": "straight-pork-woodclub/idle-a-request.json",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/straight-pork-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Idle_A.png",
+      "whole_frame": true,
+      "status": "adopted current thick nearly straight pork; official Idle author/layout and 2runtime frames",
+      "sha256": "1B22624CD03D92C9BF56D101AF0EB1498A1D257CC2DE1AB4C586D662A2CC5E00",
+      "width": 1199,
+      "height": 1312
+    },
+    {
+      "pose": "Idle_B",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Idle_B.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-d622b297-e792-43d1-a8f2-638dab4cb403.png",
+      "request": "straight-pork-woodclub/idle_b-request.json",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/straight-pork-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Idle_B.png",
+      "whole_frame": true,
+      "status": "adopted current thick nearly straight pork; official Idle author/layout and 2runtime frames",
+      "sha256": "C3990CCC86FF39EA15BA8B2351964AE6CDA741496C5BC3BEABB4691F9F4974B0",
+      "width": 1199,
+      "height": 1312
+    },
+    {
+      "status": "Current full-frame thick straight pork/separate wood club staged source; Move_A front pork exposed continuously after near-arm redesign",
+      "sha256": "DEE9CB7A3208D6F81151654E6ACC3C7A81C523D8C969149CA38B41E09235C2F2",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/straight-pork-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_A.png",
+      "height": 1199,
+      "whole_frame": true,
+      "request": "straight-pork-woodclub/fatigue_a-request.json",
+      "pose": "Fatigue_A",
+      "width": 1312,
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-a10543a8-11d5-4e45-8b64-ae671996dfc6.png",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_A.png"
+    },
+    {
+      "status": "Current full-frame thick straight pork/separate wood club staged source; Move_A front pork exposed continuously after near-arm redesign",
+      "sha256": "227FE60204E7D0F46CCC2DA3E7ECD4397274B1C0D740575BDC1E543E9F7AE9AE",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/straight-pork-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_B.png",
+      "height": 1199,
+      "whole_frame": true,
+      "request": "straight-pork-woodclub/fatigue-b-exact-request.json",
+      "pose": "Fatigue_B",
+      "width": 1312,
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-11c00b32-4e48-4e33-961d-79febd322af4.png",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_B.png"
+    },
+    {
+      "status": "Current full-frame thick straight pork/separate wood club staged source; Move_A front pork exposed continuously after near-arm redesign",
+      "sha256": "B75C507258B2FCACF908F9C26131CC621932AE8254F780E9D3169F62C6846530",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/straight-pork-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Move_B.png",
+      "height": 1179,
+      "whole_frame": true,
+      "request": "straight-pork-woodclub/move-b-request.json",
+      "pose": "Move_B",
+      "width": 1334,
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-f252c795-c9d1-4873-8a15-d373fed454c6.png",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Move_B.png"
+    },
+    {
+      "status": "Current full-frame thick straight pork/separate wood club staged source; Move_A front pork exposed continuously after near-arm redesign",
+      "sha256": "FFD5F470EE5863F29F86CD4AA61E75683DB808401FD18F9AD52B759F7003ABE5",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/straight-pork-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Move_A.png",
+      "height": 1179,
+      "whole_frame": true,
+      "request": "straight-pork-woodclub/move-a-open-meat-request.json",
+      "pose": "Move_A",
+      "width": 1334,
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-a8d702af-a977-4de0-ab62-5b8bb82483ca.png",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Move_A.png"
+    },
+    {
+      "status": "Current full-frame thick straight pork/separate wood club staged source; Move_A front pork exposed continuously after near-arm redesign",
+      "sha256": "6A7ECD535E3CBDF0CEF091EE71C33CCAD272BC2A467C1952CD7BDB5E61B14BF0",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/straight-pork-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Attack_01.png",
+      "height": 1254,
+      "whole_frame": true,
+      "request": "straight-pork-woodclub/attack-01-string-revision-request.json",
+      "pose": "Attack_01",
+      "width": 1254,
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-f0754ddc-91d2-4d17-9080-acbfcc3692a1.png",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Attack_01.png"
+    },
+    {
+      "status": "Current full-frame thick straight pork/separate wood club staged source; Move_A front pork exposed continuously after near-arm redesign",
+      "sha256": "DCC850056DBBCAE8383A0037E11F002B02648FE080379F2AA52002D3B796A1C3",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/straight-pork-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Attack_02.png",
+      "height": 1199,
+      "whole_frame": true,
+      "request": "straight-pork-woodclub/attack-02-request.json",
+      "pose": "Attack_02",
+      "width": 1312,
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-b5b35af8-78ea-494e-b07b-a17f72875047.png",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Attack_02.png"
+    },
+    {
+      "status": "Current full-frame thick straight pork/separate wood club staged source; Move_A front pork exposed continuously after near-arm redesign",
+      "sha256": "64FC59AAF75E1E6C024B1F82533ACA40CE6309A871A2B4C985672017E7684653",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/straight-pork-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Ranged_01.png",
+      "height": 1199,
+      "whole_frame": true,
+      "request": "straight-pork-woodclub/ranged-request.json",
+      "pose": "Ranged_01",
+      "width": 1312,
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-678ca029-08cb-4fa6-9558-85ad648bd216.png",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Ranged_01.png"
+    },
+    {
+      "status": "Current full-frame thick straight pork/separate wood club staged source; Move_A front pork exposed continuously after near-arm redesign",
+      "sha256": "12AA8BADA6A08FA592E660F4CECB14B59A11FDBC2E573365AAE870FB23371676",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/straight-pork-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Light.png",
+      "height": 1311,
+      "whole_frame": true,
+      "request": "straight-pork-woodclub/hit_light-request.json",
+      "pose": "Hit_Light",
+      "width": 1200,
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-455689c9-f723-454a-9322-bb8264e8afa4.png",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Light.png"
+    },
+    {
+      "status": "Current full-frame thick straight pork/separate wood club staged source; Move_A front pork exposed continuously after near-arm redesign",
+      "sha256": "F2DDB12194F1B54D8E60A344B74C11E9E8A8CC0837673B4A39ADB11E45B5B8C0",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/straight-pork-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Heavy.png",
+      "height": 1323,
+      "whole_frame": true,
+      "request": "straight-pork-woodclub/hit_heavy-request.json",
+      "pose": "Hit_Heavy",
+      "width": 1189,
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-aad62746-bfa2-4bf5-9da5-f738b337ed78.png",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Heavy.png"
+    }
+  ],
+  "superseded_wavy_long_meat_sources": [
+    {
+      "pose": "Idle_A",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Idle_A.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-253eda34-c98e-431e-b6d2-5d34a5f2b7ac.png",
+      "request": "long-meat-strips-woodclub/idle-a-request.json",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Idle_A.png",
+      "status": "superseded: user clarified thick heavy nearly straight pork food cut, no ribbon-like repeated waves",
+      "whole_frame": true,
+      "sha256": "AE023162E027B5F0006DA45155A23E379B9CA4625FB2FD63A1FF294492D0E21F",
+      "width": 1199,
+      "height": 1312
+    },
+    {
+      "pose": "Idle_B",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Idle_B.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-9d8103b0-1896-4e35-9acf-c6d929bdd83e.png",
+      "request": "long-meat-strips-woodclub/idle_b-request.json",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Idle_B.png",
+      "status": "superseded: user clarified thick heavy nearly straight pork food cut, no ribbon-like repeated waves",
+      "whole_frame": true,
+      "sha256": "E28DA6158F97716AF051EC4113860E488878AC71466400489F26A43608A719F7",
+      "width": 1199,
+      "height": 1312
+    },
+    {
+      "pose": "Fatigue_A",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_A.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-d68a63cb-7c64-4ea1-a44e-e279cfc8fe87.png",
+      "request": "long-meat-strips-woodclub/fatigue_a-request.json",
+      "sha256": "05A5E6C42E47B05D454FF331BDBDDB24C6BDB4EDE2FEE810AE25ADFC4B64ECDB",
+      "width": 1312,
+      "height": 1199,
+      "whole_frame": true,
+      "status": "superseded wavy meat; never imported; user requires thicker straighter pork"
+    },
+    {
+      "pose": "Fatigue_B",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_B.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-1235b6d7-6658-471a-93dc-712cbeaca3f2.png",
+      "request": "long-meat-strips-woodclub/fatigue-b-exact-request.json",
+      "sha256": "A5D6C78C2626ADF9695492E16BF8E72D0117A17C749CC80D648A966A516D6675",
+      "width": 1312,
+      "height": 1199,
+      "whole_frame": true,
+      "status": "superseded wavy meat; never imported; user requires thicker straighter pork"
+    },
+    {
+      "pose": "Move_B",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Move_B.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-9ed9fb96-9166-41d1-88bf-7bdbfea4747b.png",
+      "request": "long-meat-strips-woodclub/move-b-request.json",
+      "sha256": "B058949193AD5614F0C2D3B4C7B408003F09CCC4C97B92DF2AC792CE3D55B7BE",
+      "width": 1334,
+      "height": 1179,
+      "whole_frame": true,
+      "status": "superseded wavy meat; never imported; user requires thicker straighter pork"
+    },
+    {
+      "pose": "Move_A",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Move_A.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-f403b61f-632d-49da-ad4b-8953d01afdd0.png",
+      "request": "long-meat-strips-woodclub/move-a-request.json",
+      "sha256": "283FBEBD408205068903D4D8C265BBD091AC6C76A6DCCD5E51103554FBF5CA80",
+      "width": 1334,
+      "height": 1179,
+      "whole_frame": true,
+      "status": "superseded wavy meat; never imported; user requires thicker straighter pork"
+    },
+    {
+      "pose": "Attack_01",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Attack_01.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-d8fc478e-f621-4f3d-9d89-7b37954826db.png",
+      "request": "long-meat-strips-woodclub/attack-01-request.json",
+      "sha256": "2A581236D37696777B1D58442D2D2EA79E8CA609032F64724C507922C056AE83",
+      "width": 1254,
+      "height": 1254,
+      "whole_frame": true,
+      "status": "superseded wavy meat; never imported; user requires thicker straighter pork"
+    },
+    {
+      "pose": "Attack_02",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Attack_02.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-94a89c35-6730-41b5-9dfd-a122fb88f765.png",
+      "request": "long-meat-strips-woodclub/attack-02-request.json",
+      "sha256": "F21FC5E92799D9EA0CD8749A4B1ED6B18116324653C44D854DB1C46C75B03C8E",
+      "width": 1312,
+      "height": 1199,
+      "whole_frame": true,
+      "status": "superseded wavy meat; never imported; user requires thicker straighter pork"
+    },
+    {
+      "pose": "Ranged_01",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Ranged_01.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-9ccd0825-861a-436d-b0b8-65d7361ecda8.png",
+      "request": "long-meat-strips-woodclub/ranged-new-hook-grip-request.json",
+      "sha256": "3F4FA5CF6D4714B4A9EFEC71C3DDB661582097B1021D77F91F27E822CD7BE611",
+      "width": 1312,
+      "height": 1199,
+      "whole_frame": true,
+      "status": "superseded wavy meat; never imported; user requires thicker straighter pork"
+    },
+    {
+      "pose": "Hit_Light",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Light.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-6e81c542-a97c-43e3-9ca4-609b961f054b.png",
+      "request": "long-meat-strips-woodclub/hit-light-straight-chord-request.json",
+      "sha256": "D437FF15C20FC01D0F92FEF9F16D522E6EC8AC83BEA412DDB17C03D5ACC213F0",
+      "width": 1200,
+      "height": 1311,
+      "whole_frame": true,
+      "status": "superseded wavy meat; never imported; user requires thicker straighter pork"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Heavy.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-497b2111-ab94-4511-9241-4a7fa5cbab8f.png",
+      "request": "long-meat-strips-woodclub/hit_heavy-request.json",
+      "sha256": "01680D828D7E7AFAC88805CE785366C321366EB384E26EE4297D8B90A2499118",
+      "width": 1190,
+      "height": 1322,
+      "whole_frame": true,
+      "status": "superseded wavy meat; never imported; user requires thicker straighter pork"
+    }
+  ]
+}

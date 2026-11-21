@@ -1,0 +1,101 @@
+﻿{
+    "date":  "2026-11-12",
+    "mode":  "builtin image_gen",
+    "visual":  "Goblin_GrizzikFusion_BurstBoarSwordsman",
+    "calls":  10,
+    "adopted":  10,
+    "rejected":  0,
+    "note":  "One complete independently drawn pose per call. Provenance only; formal author parameters live in .asset. Low carry blade crosses in front of rear tail hair in projection, not a full transparent gap.",
+    "entries":  [
+                    {
+                        "pose":  "Idle_A",
+                        "request":  "request-idle-a.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-8ac804b7-31e3-43c7-afc8-4cf5245dad60.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstBoarSwordsman_Idle_A.png",
+                        "sha256":  "6e9264a218f8827b4f7e4e9415336b3c81421e3eb269f18dc5f24d946af0e1f2",
+                        "bytes":  1739785
+                    },
+                    {
+                        "pose":  "Idle_B",
+                        "request":  "request-idle-b.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-883776cb-66b2-40eb-9483-4ce249f10c83.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstBoarSwordsman_Idle_B.png",
+                        "sha256":  "3c3226da5ad201591a102575968f6f2af952eff7b4e72915fd92f414b1a84ff5",
+                        "bytes":  1704267
+                    },
+                    {
+                        "pose":  "Fatigue_A",
+                        "request":  "request-fatigue-a.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-2b4a4724-c33c-4df9-86dc-da4b0d412836.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstBoarSwordsman_Fatigue_A.png",
+                        "sha256":  "ce914b53423ed21a18082a33f56fcd20ec974e96ec20f92ba2b30b29de23356b",
+                        "bytes":  1683875
+                    },
+                    {
+                        "pose":  "Fatigue_B",
+                        "request":  "request-fatigue-b.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-ef541da6-9a95-4277-a021-0499aa910748.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstBoarSwordsman_Fatigue_B.png",
+                        "sha256":  "63f6b5f527ea49f237732c2034bb1d6703b982f32789bdf93182f0a7ab66f5f1",
+                        "bytes":  1718367
+                    },
+                    {
+                        "pose":  "Move_A",
+                        "request":  "request-move-a.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-49e06060-9892-4875-a736-1b6e8beff755.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstBoarSwordsman_Move_A.png",
+                        "sha256":  "ac11a8b9425dc89f4fe004c8f94bd44d6a3de9d83f5b6debed4ae10cc2ca754b",
+                        "bytes":  1758006
+                    },
+                    {
+                        "pose":  "Move_B",
+                        "request":  "request-move-b.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-ea196e57-534b-4ca0-b9a4-4b061b5d8bb2.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstBoarSwordsman_Move_B.png",
+                        "sha256":  "a2e87934d8b391f4ae8395fea96bfb045510c4fc5c0fd44708c09d7f0510cd25",
+                        "bytes":  1809668
+                    },
+                    {
+                        "pose":  "Attack_01",
+                        "request":  "request-attack-01.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-a83198a8-cf0e-4b66-be84-687b1533c54c.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstBoarSwordsman_Attack_01.png",
+                        "sha256":  "bfeba68cf8b99ca3d48a7632895c44e05ebc27c755492fa39570ab720521ae3a",
+                        "bytes":  1843615
+                    },
+                    {
+                        "pose":  "Attack_02",
+                        "request":  "request-attack-02.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-ba045273-026e-4ee4-ba21-5f9a3c3fbd0f.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstBoarSwordsman_Attack_02.png",
+                        "sha256":  "36651f91be009dc25d9e60f4fd7941e167ee0180a024f6108457424e0eef5f15",
+                        "bytes":  1881437
+                    },
+                    {
+                        "pose":  "Hit_Light",
+                        "request":  "request-hit-light.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-860aa773-f4fd-4d66-aaf1-375b38c74b00.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstBoarSwordsman_Hit_Light.png",
+                        "sha256":  "5c4d01592b9a2dd11d78437eb7bb00cc555ee88234d8e0c3a981634a3da1c5fd",
+                        "bytes":  1725607
+                    },
+                    {
+                        "pose":  "Hit_Heavy",
+                        "request":  "request-hit-heavy.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-47780091-5037-4e85-99db-22fd4ce87040.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstBoarSwordsman_Hit_Heavy.png",
+                        "sha256":  "ab8b825e96d9ba6d58981c0beac5c4a56a9d0950554589a4934d880c7451ec9c",
+                        "bytes":  1950298
+                    }
+                ]
+}

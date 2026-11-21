@@ -1,0 +1,324 @@
+{
+  "units": [
+    {
+      "UnitId": "Republic_Elliott",
+      "ModelId": "Republic_Elliott_Level1",
+      "VisualId": "Republic_Elliott_Level1",
+      "IdleGroup": "Republic_Elliott_Level1_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_Idle.asset",
+      "BaselineSpriteKeys": "Crown_REP_ELLIOTT_L1_Pose_IdleA;Crown_REP_ELLIOTT_L1_Pose_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level1/Crown_REP_ELLIOTT_L1_Pose_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level1/Crown_REP_ELLIOTT_L1_Pose_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level1/Crown_REP_ELLIOTT_L1_Pose_IdleA.png",
+      "candidateA": "ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/elliott-candidates/Republic_Elliott_Level1-A.png",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-b09fdbe4-5b9e-4870-b55e-8b1a9b44371f.png",
+      "promptA": "Use case identity-preserve. Input is exact normal idle A of Elliott Level 1, the only identity/equipment/style reference. Generate ONE complete transparent fatigue idle frame A. Preserve original adult male face, beard, head/body and limb proportions, all colors and garment layers, black outer AND internal structural outlines, painted bold shaded shapes and detail density. Level1 cloth only: blue cream-trim tunic, dark grey sleeves/trousers, BROWN leather forearm guards and brown cuff boots; NO breastplate, chain mail or metal gauntlets. BLUE worn plank round shield bronze riveted rim and silver boss. All levels keep blue cape/scarf with ONE gold fleur brooch, original simple gold crossguard and round gold pommel STRAIGHT sword. FATIGUE: lower head, visibly fold torso forward at waist, slightly bend knees, mouth gently open panting. RIGHT sword hand (viewer LEFT) holds straight brown grip of same sword point down, blade tip planted beside viewer-left boot; handle, pommel, fist, crossguard center and straight blade root exactly collinear upright. Natural closed fingers grasp grip, never grip blade or kink handle at palm. LEFT shield arm still bears same full diameter shield, lowering it beside body, shield bottom near but not below boots. Same stable boot footprint; do not shrink weapon/body/shield, no new accessories or missing armor. Shoulder/chest will subtly rise in next breath frame. Keep SAME complete square canvas and SAME pixel scale of body as original; use transparent margins as needed, all feet, cape, helmet, sword pommel/tip and shield fit completely. Single full sprite facing right three-quarter, TRUE transparent RGBA, no floor/shadow/background/glow, no text, comic signs, sweat drops or effects.",
+      "frames": [
+        {
+          "key": "Crown_REP_ELLIOTT_L1_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-b09fdbe4-5b9e-4870-b55e-8b1a9b44371f.png",
+          "prompt": "Use case identity-preserve. Input is exact normal idle A of Elliott Level 1, the only identity/equipment/style reference. Generate ONE complete transparent fatigue idle frame A. Preserve original adult male face, beard, head/body and limb proportions, all colors and garment layers, black outer AND internal structural outlines, painted bold shaded shapes and detail density. Level1 cloth only: blue cream-trim tunic, dark grey sleeves/trousers, BROWN leather forearm guards and brown cuff boots; NO breastplate, chain mail or metal gauntlets. BLUE worn plank round shield bronze riveted rim and silver boss. All levels keep blue cape/scarf with ONE gold fleur brooch, original simple gold crossguard and round gold pommel STRAIGHT sword. FATIGUE: lower head, visibly fold torso forward at waist, slightly bend knees, mouth gently open panting. RIGHT sword hand (viewer LEFT) holds straight brown grip of same sword point down, blade tip planted beside viewer-left boot; handle, pommel, fist, crossguard center and straight blade root exactly collinear upright. Natural closed fingers grasp grip, never grip blade or kink handle at palm. LEFT shield arm still bears same full diameter shield, lowering it beside body, shield bottom near but not below boots. Same stable boot footprint; do not shrink weapon/body/shield, no new accessories or missing armor. Shoulder/chest will subtly rise in next breath frame. Keep SAME complete square canvas and SAME pixel scale of body as original; use transparent margins as needed, all feet, cape, helmet, sword pommel/tip and shield fit completely. Single full sprite facing right three-quarter, TRUE transparent RGBA, no floor/shadow/background/glow, no text, comic signs, sweat drops or effects.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Elliott_Level1/Fatigue/Crown_REP_ELLIOTT_L1_Fatigue_01.png",
+          "scale": 1.1196003,
+          "offsetX": -11.3450651,
+          "offsetY": 0.195513859,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level1/Fatigue/Crown_REP_ELLIOTT_L1_Fatigue_01.png",
+          "baselineScale": 1.1196003,
+          "baselineOffsetX": -13.3574886,
+          "baselineOffsetY": 0.195513859,
+          "anchorBefore": [
+            0.0386762358,
+            -0.420255184
+          ],
+          "anchorAfter": [
+            -0.000398724078,
+            -0.420255184
+          ]
+        },
+        {
+          "key": "Crown_REP_ELLIOTT_L1_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-3c3c3d40-29e8-46c2-80af-f881d3f3711c.png",
+          "prompt": "Use case identity-preserve. Input1 is approved fatigue A of Elliott Level1; input2 exact ORIGINAL normal A identity/equipment reference. Create ONE full transparent fatigue B, complementary INHALING phase. Preserve A's exact body proportions and pixel size, head/beard/skin color, blue and cream clothes/cape/scarf, gold brooch/belts, original tier-specific armor and shield: Level1 cloth only: blue cream-trim tunic, dark grey sleeves/trousers, BROWN leather forearm guards and brown cuff boots; NO breastplate, chain mail or metal gauntlets. BLUE worn plank round shield bronze riveted rim and silver boss. Keep SAME feet and planted sword-tip positions, SAME full square canvas, placement/scale, shield angle/diameter. Only raise shoulders/head a few pixels and gently expand chest while remaining clearly folded forward, tired and panting. No whole-image scaling or translation, no new step or pose reset. Preserve original black external outlines AND internal structural outlines, all garment seams/armor edges and shading style. Keep same natural sword-hand support; straight sword grip, gold pommel, crossguard center and blade root on ONE continuous straight vertical axis; no bent hilt, detached fingers, extra sword or shortened blade. Other arm continues bearing/resting on same lowered shield. Full helmet/cape/sword/shield/feet in frame, TRUE transparent RGBA, no shadow/background/halo/text/comic marks/sweat/effects. Return single complete sprite, not sheet.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Elliott_Level1/Fatigue/Crown_REP_ELLIOTT_L1_Fatigue_02.png",
+          "scale": 1.1196003,
+          "offsetX": -11.3656006,
+          "offsetY": 0.236583844,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level1/Fatigue/Crown_REP_ELLIOTT_L1_Fatigue_02.png",
+          "baselineScale": 1.1196003,
+          "baselineOffsetX": -13.3574886,
+          "baselineOffsetY": 0.195513859,
+          "anchorBefore": [
+            0.0386762358,
+            -0.420255184
+          ],
+          "anchorAfter": [
+            0.0,
+            -0.421052635
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Republic_Elliott",
+      "ModelId": "Republic_Elliott_Level2",
+      "VisualId": "Republic_Elliott_Level2",
+      "IdleGroup": "Republic_Elliott_Level2_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level2_Idle.asset",
+      "BaselineSpriteKeys": "Crown_REP_ELLIOTT_L2_Pose_IdleA;Crown_REP_ELLIOTT_L2_Pose_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level2/Crown_REP_ELLIOTT_L2_Pose_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level2/Crown_REP_ELLIOTT_L2_Pose_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level2/Crown_REP_ELLIOTT_L2_Pose_IdleA.png",
+      "candidateA": "ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/elliott-candidates/Republic_Elliott_Level2-A.png",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-30bfca62-a98f-4ce4-87f8-b424ae63f16a.png",
+      "promptA": "Use case identity-preserve. Input is exact normal idle A of Elliott Level 2, the only identity/equipment/style reference. Generate ONE complete transparent fatigue idle frame A. Preserve original adult male face, beard, head/body and limb proportions, all colors and garment layers, black outer AND internal structural outlines, painted bold shaded shapes and detail density. Level2 brown leather breast armor, STEEL forearm bracers over dark grey sleeves, bare hands and brown cuff boots; NO chain mail, steel shoulder/leg armor or gauntlets. BLUE worn plank round shield bronze riveted rim and silver boss. All levels keep blue cape/scarf with ONE gold fleur brooch, original simple gold crossguard and round gold pommel STRAIGHT sword. FATIGUE: lower head, visibly fold torso forward at waist, slightly bend knees, mouth gently open panting. RIGHT sword hand (viewer LEFT) holds straight brown grip of same sword point down, blade tip planted beside viewer-left boot; handle, pommel, fist, crossguard center and straight blade root exactly collinear upright. Natural closed fingers grasp grip, never grip blade or kink handle at palm. LEFT shield arm still bears same full diameter shield, lowering it beside body, shield bottom near but not below boots. Same stable boot footprint; do not shrink weapon/body/shield, no new accessories or missing armor. Shoulder/chest will subtly rise in next breath frame. Keep SAME complete square canvas and SAME pixel scale of body as original; use transparent margins as needed, all feet, cape, helmet, sword pommel/tip and shield fit completely. Single full sprite facing right three-quarter, TRUE transparent RGBA, no floor/shadow/background/glow, no text, comic signs, sweat drops or effects.",
+      "frames": [
+        {
+          "key": "Crown_REP_ELLIOTT_L2_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-30bfca62-a98f-4ce4-87f8-b424ae63f16a.png",
+          "prompt": "Use case identity-preserve. Input is exact normal idle A of Elliott Level 2, the only identity/equipment/style reference. Generate ONE complete transparent fatigue idle frame A. Preserve original adult male face, beard, head/body and limb proportions, all colors and garment layers, black outer AND internal structural outlines, painted bold shaded shapes and detail density. Level2 brown leather breast armor, STEEL forearm bracers over dark grey sleeves, bare hands and brown cuff boots; NO chain mail, steel shoulder/leg armor or gauntlets. BLUE worn plank round shield bronze riveted rim and silver boss. All levels keep blue cape/scarf with ONE gold fleur brooch, original simple gold crossguard and round gold pommel STRAIGHT sword. FATIGUE: lower head, visibly fold torso forward at waist, slightly bend knees, mouth gently open panting. RIGHT sword hand (viewer LEFT) holds straight brown grip of same sword point down, blade tip planted beside viewer-left boot; handle, pommel, fist, crossguard center and straight blade root exactly collinear upright. Natural closed fingers grasp grip, never grip blade or kink handle at palm. LEFT shield arm still bears same full diameter shield, lowering it beside body, shield bottom near but not below boots. Same stable boot footprint; do not shrink weapon/body/shield, no new accessories or missing armor. Shoulder/chest will subtly rise in next breath frame. Keep SAME complete square canvas and SAME pixel scale of body as original; use transparent margins as needed, all feet, cape, helmet, sword pommel/tip and shield fit completely. Single full sprite facing right three-quarter, TRUE transparent RGBA, no floor/shadow/background/glow, no text, comic signs, sweat drops or effects.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Elliott_Level2/Fatigue/Crown_REP_ELLIOTT_L2_Fatigue_01.png",
+          "scale": 1.12047219,
+          "offsetX": -11.0028105,
+          "offsetY": 1.98017633,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level2_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level2/Fatigue/Crown_REP_ELLIOTT_L2_Fatigue_01.png",
+          "baselineScale": 1.12047219,
+          "baselineOffsetX": -12.7085371,
+          "baselineOffsetY": 1.98017633,
+          "anchorBefore": [
+            0.0514354073,
+            -0.452153116
+          ],
+          "anchorAfter": [
+            0.0183413085,
+            -0.452153116
+          ]
+        },
+        {
+          "key": "Crown_REP_ELLIOTT_L2_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-f31cf7d9-ce09-4491-bbdc-e1ab0cb2dfb5.png",
+          "prompt": "Use case identity-preserve. Input1 is approved fatigue A of Elliott Level2; input2 exact ORIGINAL normal A identity/equipment reference. Create ONE full transparent fatigue B, complementary INHALING phase. Preserve A's exact body proportions and pixel size, head/beard/skin color, blue and cream clothes/cape/scarf, gold brooch/belts, original tier-specific armor and shield: Level2 brown leather breast armor, STEEL forearm bracers over dark grey sleeves, bare hands and brown cuff boots; NO chain mail, steel shoulder/leg armor or gauntlets. BLUE worn plank round shield bronze riveted rim and silver boss. Keep SAME feet and planted sword-tip positions, SAME full square canvas, placement/scale, shield angle/diameter. Only raise shoulders/head a few pixels and gently expand chest while remaining clearly folded forward, tired and panting. No whole-image scaling or translation, no new step or pose reset. Preserve original black external outlines AND internal structural outlines, all garment seams/armor edges and shading style. Keep same natural sword-hand support; straight sword grip, gold pommel, crossguard center and blade root on ONE continuous straight vertical axis; no bent hilt, detached fingers, extra sword or shortened blade. Other arm continues bearing/resting on same lowered shield. Full helmet/cape/sword/shield/feet in frame, TRUE transparent RGBA, no shadow/background/halo/text/comic marks/sweat/effects. Return single complete sprite, not sheet.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Elliott_Level2/Fatigue/Crown_REP_ELLIOTT_L2_Fatigue_02.png",
+          "scale": 1.12047219,
+          "offsetX": -11.0233612,
+          "offsetY": 1.98017633,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level2_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level2/Fatigue/Crown_REP_ELLIOTT_L2_Fatigue_02.png",
+          "baselineScale": 1.12047219,
+          "baselineOffsetX": -12.7085371,
+          "baselineOffsetY": 1.98017633,
+          "anchorBefore": [
+            0.0514354073,
+            -0.452153116
+          ],
+          "anchorAfter": [
+            0.0187400319,
+            -0.452153116
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Republic_Elliott",
+      "ModelId": "Republic_Elliott_Level3",
+      "VisualId": "Republic_Elliott_Level3",
+      "IdleGroup": "Republic_Elliott_Level3_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level3_Idle.asset",
+      "BaselineSpriteKeys": "Crown_REP_ELLIOTT_L3_Pose_IdleA;Crown_REP_ELLIOTT_L3_Pose_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level3/Crown_REP_ELLIOTT_L3_Pose_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level3/Crown_REP_ELLIOTT_L3_Pose_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level3/Crown_REP_ELLIOTT_L3_Pose_IdleA.png",
+      "candidateA": "ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/elliott-candidates/Republic_Elliott_Level3-A.png",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-4aa41a16-48c3-4198-8b5b-f140bc445a0c.png",
+      "promptA": "Use case identity-preserve. Input is exact normal idle A of Elliott Level 3, the only identity/equipment/style reference. Generate ONE complete transparent fatigue idle frame A. Preserve original adult male face, beard, head/body and limb proportions, all colors and garment layers, black outer AND internal structural outlines, painted bold shaded shapes and detail density. Level3 silver shoulder caps, chain mail sleeves/neck/skirt, silver bracers AND articulated steel gloves, grey trousers and brown cuff boots; NO steel greaves or breastplate. BLUE worn plank round shield bronze riveted rim and silver boss. All levels keep blue cape/scarf with ONE gold fleur brooch, original simple gold crossguard and round gold pommel STRAIGHT sword. FATIGUE: lower head, visibly fold torso forward at waist, slightly bend knees, mouth gently open panting. RIGHT sword hand (viewer LEFT) holds straight brown grip of same sword point down, blade tip planted beside viewer-left boot; handle, pommel, fist, crossguard center and straight blade root exactly collinear upright. Natural closed fingers grasp grip, never grip blade or kink handle at palm. LEFT shield arm still bears same full diameter shield, lowering it beside body, shield bottom near but not below boots. Same stable boot footprint; do not shrink weapon/body/shield, no new accessories or missing armor. Shoulder/chest will subtly rise in next breath frame. Keep SAME complete square canvas and SAME pixel scale of body as original; use transparent margins as needed, all feet, cape, helmet, sword pommel/tip and shield fit completely. Single full sprite facing right three-quarter, TRUE transparent RGBA, no floor/shadow/background/glow, no text, comic signs, sweat drops or effects.",
+      "frames": [
+        {
+          "key": "Crown_REP_ELLIOTT_L3_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-4aa41a16-48c3-4198-8b5b-f140bc445a0c.png",
+          "prompt": "Use case identity-preserve. Input is exact normal idle A of Elliott Level 3, the only identity/equipment/style reference. Generate ONE complete transparent fatigue idle frame A. Preserve original adult male face, beard, head/body and limb proportions, all colors and garment layers, black outer AND internal structural outlines, painted bold shaded shapes and detail density. Level3 silver shoulder caps, chain mail sleeves/neck/skirt, silver bracers AND articulated steel gloves, grey trousers and brown cuff boots; NO steel greaves or breastplate. BLUE worn plank round shield bronze riveted rim and silver boss. All levels keep blue cape/scarf with ONE gold fleur brooch, original simple gold crossguard and round gold pommel STRAIGHT sword. FATIGUE: lower head, visibly fold torso forward at waist, slightly bend knees, mouth gently open panting. RIGHT sword hand (viewer LEFT) holds straight brown grip of same sword point down, blade tip planted beside viewer-left boot; handle, pommel, fist, crossguard center and straight blade root exactly collinear upright. Natural closed fingers grasp grip, never grip blade or kink handle at palm. LEFT shield arm still bears same full diameter shield, lowering it beside body, shield bottom near but not below boots. Same stable boot footprint; do not shrink weapon/body/shield, no new accessories or missing armor. Shoulder/chest will subtly rise in next breath frame. Keep SAME complete square canvas and SAME pixel scale of body as original; use transparent margins as needed, all feet, cape, helmet, sword pommel/tip and shield fit completely. Single full sprite facing right three-quarter, TRUE transparent RGBA, no floor/shadow/background/glow, no text, comic signs, sweat drops or effects.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Elliott_Level3/Fatigue/Crown_REP_ELLIOTT_L3_Fatigue_01.png",
+          "scale": 1.12134421,
+          "offsetX": 1.53587818,
+          "offsetY": 1.58749723,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level3_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level3/Fatigue/Crown_REP_ELLIOTT_L3_Fatigue_01.png",
+          "baselineScale": 1.12134421,
+          "baselineOffsetX": -1.199522,
+          "baselineOffsetY": 1.71089756,
+          "anchorBefore": [
+            0.0530303046,
+            -0.4473684
+          ],
+          "anchorAfter": [
+            0.0,
+            -0.4449761
+          ]
+        },
+        {
+          "key": "Crown_REP_ELLIOTT_L3_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-4326ee5f-cb68-4c4e-b4a3-80aa9c2b992a.png",
+          "prompt": "Use case identity-preserve. Input1 is approved fatigue A of Elliott Level3; input2 exact ORIGINAL normal A identity/equipment reference. Create ONE full transparent fatigue B, complementary INHALING phase. Preserve A's exact body proportions and pixel size, head/beard/skin color, blue and cream clothes/cape/scarf, gold brooch/belts, original tier-specific armor and shield: Level3 silver shoulder caps, chain mail sleeves/neck/skirt, silver bracers AND articulated steel gloves, grey trousers and brown cuff boots; NO steel greaves or breastplate. BLUE worn plank round shield bronze riveted rim and silver boss. Keep SAME feet and planted sword-tip positions, SAME full square canvas, placement/scale, shield angle/diameter. Only raise shoulders/head a few pixels and gently expand chest while remaining clearly folded forward, tired and panting. No whole-image scaling or translation, no new step or pose reset. Preserve original black external outlines AND internal structural outlines, all garment seams/armor edges and shading style. Keep same natural sword-hand support; straight sword grip, gold pommel, crossguard center and blade root on ONE continuous straight vertical axis; no bent hilt, detached fingers, extra sword or shortened blade. Other arm continues bearing/resting on same lowered shield. Full helmet/cape/sword/shield/feet in frame, TRUE transparent RGBA, no shadow/background/halo/text/comic marks/sweat/effects. Return single complete sprite, not sheet.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Elliott_Level3/Fatigue/Crown_REP_ELLIOTT_L3_Fatigue_02.png",
+          "scale": 1.12134421,
+          "offsetX": 1.57701206,
+          "offsetY": 1.62862968,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level3_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level3/Fatigue/Crown_REP_ELLIOTT_L3_Fatigue_02.png",
+          "baselineScale": 1.12134421,
+          "baselineOffsetX": -1.199522,
+          "baselineOffsetY": 1.71089756,
+          "anchorBefore": [
+            0.0530303046,
+            -0.4473684
+          ],
+          "anchorAfter": [
+            -0.000797448156,
+            -0.4457735
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Republic_Elliott",
+      "ModelId": "Republic_Elliott_Level4",
+      "VisualId": "Republic_Elliott_Level4",
+      "IdleGroup": "Republic_Elliott_Level4_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level4_Idle.asset",
+      "BaselineSpriteKeys": "Crown_REP_ELLIOTT_L4_Pose_IdleA;Crown_REP_ELLIOTT_L4_Pose_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level4/Crown_REP_ELLIOTT_L4_Pose_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level4/Crown_REP_ELLIOTT_L4_Pose_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level4/Crown_REP_ELLIOTT_L4_Pose_IdleA.png",
+      "candidateA": "ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/elliott-candidates/Republic_Elliott_Level4-A.png",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-b05c3ffd-8ea6-41b6-a6ad-db98a23ebecd.png",
+      "promptA": "Use case identity-preserve. Input is exact normal idle A of Elliott Level 4, the only identity/equipment/style reference. Generate ONE complete transparent fatigue idle frame A. Preserve original adult male face, beard, head/body and limb proportions, all colors and garment layers, black outer AND internal structural outlines, painted bold shaded shapes and detail density. Level4 full steel plate breast/arms/gloves/knees/greaves/boots over mail, narrow bronze/gold edges. ORIGINAL plain kettle helmet, GRAY weathered WOOD round shield with bronze rim and silver boss (not solid silver). Blue cream trimmed split tunic; no tower chest emblem. All levels keep blue cape/scarf with ONE gold fleur brooch, original simple gold crossguard and round gold pommel STRAIGHT sword. FATIGUE: lower head, visibly fold torso forward at waist, slightly bend knees, mouth gently open panting. RIGHT sword hand (viewer LEFT) holds straight brown grip of same sword point down, blade tip planted beside viewer-left boot; handle, pommel, fist, crossguard center and straight blade root exactly collinear upright. Natural closed fingers grasp grip, never grip blade or kink handle at palm. LEFT shield arm still bears same full diameter shield, lowering it beside body, shield bottom near but not below boots. Same stable boot footprint; do not shrink weapon/body/shield, no new accessories or missing armor. Shoulder/chest will subtly rise in next breath frame. Keep SAME complete square canvas and SAME pixel scale of body as original; use transparent margins as needed, all feet, cape, helmet, sword pommel/tip and shield fit completely. Single full sprite facing right three-quarter, TRUE transparent RGBA, no floor/shadow/background/glow, no text, comic signs, sweat drops or effects.",
+      "frames": [
+        {
+          "key": "Crown_REP_ELLIOTT_L4_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-b05c3ffd-8ea6-41b6-a6ad-db98a23ebecd.png",
+          "prompt": "Use case identity-preserve. Input is exact normal idle A of Elliott Level 4, the only identity/equipment/style reference. Generate ONE complete transparent fatigue idle frame A. Preserve original adult male face, beard, head/body and limb proportions, all colors and garment layers, black outer AND internal structural outlines, painted bold shaded shapes and detail density. Level4 full steel plate breast/arms/gloves/knees/greaves/boots over mail, narrow bronze/gold edges. ORIGINAL plain kettle helmet, GRAY weathered WOOD round shield with bronze rim and silver boss (not solid silver). Blue cream trimmed split tunic; no tower chest emblem. All levels keep blue cape/scarf with ONE gold fleur brooch, original simple gold crossguard and round gold pommel STRAIGHT sword. FATIGUE: lower head, visibly fold torso forward at waist, slightly bend knees, mouth gently open panting. RIGHT sword hand (viewer LEFT) holds straight brown grip of same sword point down, blade tip planted beside viewer-left boot; handle, pommel, fist, crossguard center and straight blade root exactly collinear upright. Natural closed fingers grasp grip, never grip blade or kink handle at palm. LEFT shield arm still bears same full diameter shield, lowering it beside body, shield bottom near but not below boots. Same stable boot footprint; do not shrink weapon/body/shield, no new accessories or missing armor. Shoulder/chest will subtly rise in next breath frame. Keep SAME complete square canvas and SAME pixel scale of body as original; use transparent margins as needed, all feet, cape, helmet, sword pommel/tip and shield fit completely. Single full sprite facing right three-quarter, TRUE transparent RGBA, no floor/shadow/background/glow, no text, comic signs, sweat drops or effects.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Elliott_Level4/Fatigue/Crown_REP_ELLIOTT_L4_Fatigue_01.png",
+          "scale": 1.12123239,
+          "offsetX": 1.45006561,
+          "offsetY": -0.125637233,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level4_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level4/Fatigue/Crown_REP_ELLIOTT_L4_Fatigue_01.png",
+          "baselineScale": 1.12123239,
+          "baselineOffsetX": -1.264497,
+          "baselineOffsetY": 0.73808676,
+          "anchorBefore": [
+            0.0426634774,
+            -0.436204135
+          ],
+          "anchorAfter": [
+            -0.009968102,
+            -0.419457734
+          ]
+        },
+        {
+          "key": "Crown_REP_ELLIOTT_L4_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-5af7e642-38ad-4ad2-9b92-b15e409a63ae.png",
+          "prompt": "Use case identity-preserve. Input1 is approved fatigue A of Elliott Level4; input2 exact ORIGINAL normal A identity/equipment reference. Create ONE full transparent fatigue B, complementary INHALING phase. Preserve A's exact body proportions and pixel size, head/beard/skin color, blue and cream clothes/cape/scarf, gold brooch/belts, original tier-specific armor and shield: Level4 full steel plate breast/arms/gloves/knees/greaves/boots over mail, narrow bronze/gold edges. ORIGINAL plain kettle helmet, GRAY weathered WOOD round shield with bronze rim and silver boss (not solid silver). Blue cream trimmed split tunic; no tower chest emblem. Keep SAME feet and planted sword-tip positions, SAME full square canvas, placement/scale, shield angle/diameter. Only raise shoulders/head a few pixels and gently expand chest while remaining clearly folded forward, tired and panting. No whole-image scaling or translation, no new step or pose reset. Preserve original black external outlines AND internal structural outlines, all garment seams/armor edges and shading style. Keep same natural sword-hand support; straight sword grip, gold pommel, crossguard center and blade root on ONE continuous straight vertical axis; no bent hilt, detached fingers, extra sword or shortened blade. Other arm continues bearing/resting on same lowered shield. Full helmet/cape/sword/shield/feet in frame, TRUE transparent RGBA, no shadow/background/halo/text/comic marks/sweat/effects. Return single complete sprite, not sheet.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Elliott_Level4/Fatigue/Crown_REP_ELLIOTT_L4_Fatigue_02.png",
+          "scale": 1.12123239,
+          "offsetX": 1.45006561,
+          "offsetY": -0.125637233,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level4_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level4/Fatigue/Crown_REP_ELLIOTT_L4_Fatigue_02.png",
+          "baselineScale": 1.12123239,
+          "baselineOffsetX": -1.264497,
+          "baselineOffsetY": 0.73808676,
+          "anchorBefore": [
+            0.0426634774,
+            -0.436204135
+          ],
+          "anchorAfter": [
+            -0.009968102,
+            -0.419457734
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Republic_Elliott",
+      "ModelId": "Republic_Elliott_Level5",
+      "VisualId": "Republic_Elliott_Level5",
+      "IdleGroup": "Republic_Elliott_Level5_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_Idle.asset",
+      "BaselineSpriteKeys": "Crown_REP_ELLIOTT_L5_Pose_IdleA;Crown_REP_ELLIOTT_L5_Pose_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level5/Crown_REP_ELLIOTT_L5_Pose_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level5/Crown_REP_ELLIOTT_L5_Pose_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level5/Crown_REP_ELLIOTT_L5_Pose_IdleA.png",
+      "candidateA": "ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/elliott-candidates/Republic_Elliott_Level5-A.png",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-d373a827-9c7a-44a7-a231-2075f90d9af2.png",
+      "promptA": "Use case identity-preserve. Input is exact normal idle A of Elliott Level 5, the only identity/equipment/style reference. Generate ONE complete transparent fatigue idle frame A. Preserve original adult male face, beard, head/body and limb proportions, all colors and garment layers, black outer AND internal structural outlines, painted bold shaded shapes and detail density. Level5 full steel plate armor/gorget, cheek-and-neck-guard helmet with side disk, BLUE CREAM tower-emblem tabard, blue cape and gold brooch. SILVER METAL round shield with bronze rim, silver central boss. Full steel gloves and armored boots. All levels keep blue cape/scarf with ONE gold fleur brooch, original simple gold crossguard and round gold pommel STRAIGHT sword. FATIGUE: lower head, visibly fold torso forward at waist, slightly bend knees, mouth gently open panting. RIGHT sword hand (viewer LEFT) holds straight brown grip of same sword point down, blade tip planted beside viewer-left boot; handle, pommel, fist, crossguard center and straight blade root exactly collinear upright. Natural closed fingers grasp grip, never grip blade or kink handle at palm. LEFT shield arm still bears same full diameter shield, lowering it beside body, shield bottom near but not below boots. Same stable boot footprint; do not shrink weapon/body/shield, no new accessories or missing armor. Shoulder/chest will subtly rise in next breath frame. Keep SAME complete square canvas and SAME pixel scale of body as original; use transparent margins as needed, all feet, cape, helmet, sword pommel/tip and shield fit completely. Single full sprite facing right three-quarter, TRUE transparent RGBA, no floor/shadow/background/glow, no text, comic signs, sweat drops or effects.",
+      "frames": [
+        {
+          "key": "Crown_REP_ELLIOTT_L5_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-d373a827-9c7a-44a7-a231-2075f90d9af2.png",
+          "prompt": "Use case identity-preserve. Input is exact normal idle A of Elliott Level 5, the only identity/equipment/style reference. Generate ONE complete transparent fatigue idle frame A. Preserve original adult male face, beard, head/body and limb proportions, all colors and garment layers, black outer AND internal structural outlines, painted bold shaded shapes and detail density. Level5 full steel plate armor/gorget, cheek-and-neck-guard helmet with side disk, BLUE CREAM tower-emblem tabard, blue cape and gold brooch. SILVER METAL round shield with bronze rim, silver central boss. Full steel gloves and armored boots. All levels keep blue cape/scarf with ONE gold fleur brooch, original simple gold crossguard and round gold pommel STRAIGHT sword. FATIGUE: lower head, visibly fold torso forward at waist, slightly bend knees, mouth gently open panting. RIGHT sword hand (viewer LEFT) holds straight brown grip of same sword point down, blade tip planted beside viewer-left boot; handle, pommel, fist, crossguard center and straight blade root exactly collinear upright. Natural closed fingers grasp grip, never grip blade or kink handle at palm. LEFT shield arm still bears same full diameter shield, lowering it beside body, shield bottom near but not below boots. Same stable boot footprint; do not shrink weapon/body/shield, no new accessories or missing armor. Shoulder/chest will subtly rise in next breath frame. Keep SAME complete square canvas and SAME pixel scale of body as original; use transparent margins as needed, all feet, cape, helmet, sword pommel/tip and shield fit completely. Single full sprite facing right three-quarter, TRUE transparent RGBA, no floor/shadow/background/glow, no text, comic signs, sweat drops or effects.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Elliott_Level5/Fatigue/Crown_REP_ELLIOTT_L5_Fatigue_01.png",
+          "scale": 1.11698437,
+          "offsetX": -11.4360437,
+          "offsetY": 1.48781133,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level5/Fatigue/Crown_REP_ELLIOTT_L5_Fatigue_01.png",
+          "baselineScale": 1.11698437,
+          "baselineOffsetX": -12.7062349,
+          "baselineOffsetY": 1.733654,
+          "anchorBefore": [
+            0.04505582,
+            -0.448165864
+          ],
+          "anchorAfter": [
+            0.0203349274,
+            -0.4433812
+          ]
+        },
+        {
+          "key": "Crown_REP_ELLIOTT_L5_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-ad847ad8-a644-4446-8519-e3f7c7b696f2.png",
+          "prompt": "Use case identity-preserve. Input1 is approved fatigue A of Elliott Level5; input2 exact ORIGINAL normal A identity/equipment reference. Create ONE full transparent fatigue B, complementary INHALING phase. Preserve A's exact body proportions and pixel size, head/beard/skin color, blue and cream clothes/cape/scarf, gold brooch/belts, original tier-specific armor and shield: Level5 full steel plate armor/gorget, cheek-and-neck-guard helmet with side disk, BLUE CREAM tower-emblem tabard, blue cape and gold brooch. SILVER METAL round shield with bronze rim, silver central boss. Full steel gloves and armored boots. Keep SAME feet and planted sword-tip positions, SAME full square canvas, placement/scale, shield angle/diameter. Only raise shoulders/head a few pixels and gently expand chest while remaining clearly folded forward, tired and panting. No whole-image scaling or translation, no new step or pose reset. Preserve original black external outlines AND internal structural outlines, all garment seams/armor edges and shading style. Keep same natural sword-hand support; straight sword grip, gold pommel, crossguard center and blade root on ONE continuous straight vertical axis; no bent hilt, detached fingers, extra sword or shortened blade. Other arm continues bearing/resting on same lowered shield. Full helmet/cape/sword/shield/feet in frame, TRUE transparent RGBA, no shadow/background/halo/text/comic marks/sweat/effects. Return single complete sprite, not sheet.",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Elliott_Level5/Fatigue/Crown_REP_ELLIOTT_L5_Fatigue_02.png",
+          "scale": 1.11698437,
+          "offsetX": -11.4360437,
+          "offsetY": 1.52878547,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Elliott_Level5/Fatigue/Crown_REP_ELLIOTT_L5_Fatigue_02.png",
+          "baselineScale": 1.11698437,
+          "baselineOffsetX": -12.7062349,
+          "baselineOffsetY": 1.733654,
+          "anchorBefore": [
+            0.04505582,
+            -0.448165864
+          ],
+          "anchorAfter": [
+            0.0203349274,
+            -0.444178641
+          ]
+        }
+      ]
+    }
+  ]
+}

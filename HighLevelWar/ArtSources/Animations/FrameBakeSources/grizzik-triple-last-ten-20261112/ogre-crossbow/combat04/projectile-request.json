@@ -1,0 +1,8 @@
+{
+  "pose": "Projectile",
+  "prompt": "Use case: stylized-concept. ONE isolated full-length game projectile SPEAR on genuinely transparent background, pointing exactly horizontally RIGHT. Input image is character/style/equipment reference ONLY: copy the exact spear's material and proportions from its crossbow groove, but draw NO ogre, NO crossbow, NO hands, NO sling. One continuous perfectly straight medium-brown wooden shaft with warm highlight and visible wood grain, plain small SILVER METAL BUTT on left (not feathers), and same broad long silver STEEL LEAF-SHAPED point on right with central ridge, faceted grey side planes, short broad silver socket at shaft join. Steel leaf head roughly20% of total spear length, shaft rest with consistent thickness about1/35 of total length. Complete butt-to-tip visible with about5% transparent margin at left and right and substantial transparent margin vertically. Exact horizontal centerline, side view, not foreshortened, shaft and socket/head on same single straight axis. Crisp dark outline and painterly cel shading matching reference, no colored markings/ribbons/feathers, no arrow fletching, no duplicate spear, no wind, glow, fire, streaks, sparks, shadow, floor, scenery, labels or text. Wide high-resolution canvas around1800x650 if useful, one sprite only, not a sheet. Preserve true alpha, including all empty surroundings.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Idle_A.png"
+  ],
+  "transparent_background": true
+}

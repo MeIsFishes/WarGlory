@@ -1,0 +1,71 @@
+[
+  {
+    "pose": "Idle_A",
+    "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Idle_A.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-804a933c-af36-4de7-8d75-bc028e64a5d4.png",
+    "request": "idle-a-request.json",
+    "prior_phase": true
+  },
+  {
+    "pose": "Idle_B",
+    "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Idle_B.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-0e367396-caab-47d1-82ea-f668689aa479.png",
+    "request": "idle_b-request.json"
+  },
+  {
+    "pose": "Fatigue_A",
+    "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_A.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-260cc196-7622-49c4-a2ec-bae05b9ab634.png",
+    "request": "fatigue_a-request.json"
+  },
+  {
+    "pose": "Fatigue_B",
+    "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_B.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-63e5c2e9-2666-4508-a0da-60130b0d6ad6.png",
+    "request": "fatigue-b-exact-request.json"
+  },
+  {
+    "pose": "Move_B",
+    "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Move_B.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-7f8dfe91-96f8-403d-9315-d653caeae681.png",
+    "request": "move-b-request.json"
+  },
+  {
+    "pose": "Move_A",
+    "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Move_A.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-3c6c647b-8cc7-4852-ae8e-ee48a5a61b54.png",
+    "request": "move-a-request.json"
+  },
+  {
+    "pose": "Attack_01",
+    "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Attack_01.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-0498b18d-1505-4ea1-bcda-23ddde64f645.png",
+    "request": "attack-01-straight-chord-request.json",
+    "density_note": "Body drawn smaller on canvas to fit high club; registration must compare anatomical scale, not normalize weapon/full alpha box."
+  },
+  {
+    "pose": "Attack_02",
+    "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Attack_02.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-285d6d1d-865d-46f2-bb15-2b652ed9a93b.png",
+    "request": "attack-02-request.json",
+    "density_note": "Canvas changed to include low club; body/head scale must be anatomically compared."
+  },
+  {
+    "pose": "Ranged_01",
+    "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Ranged_01.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-fd6a798d-5adf-4ce2-9577-6011b6ebc045.png",
+    "request": "ranged-request.json"
+  },
+  {
+    "pose": "Hit_Light",
+    "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Light.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-0a3283f2-1829-4442-bf5d-170b2a82cf3f.png",
+    "request": "hit_light-request.json"
+  },
+  {
+    "pose": "Hit_Heavy",
+    "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Heavy.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-2bf45541-d614-4e19-a229-f9ec4c170c14.png",
+    "request": "hit_heavy-request.json"
+  }
+]

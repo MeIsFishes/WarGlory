@@ -1,0 +1,23 @@
+{
+  "tool": "Built-in ImageGen",
+  "frames": [
+    {
+      "frame": "A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Morgan_L4_Idle_A_V3.png",
+      "hat": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Morgan_L5_Idle_A_V2.png",
+      "output": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Morgan_L4_Idle_A_V4.png",
+      "prompt": "Precise local image edit to Image 1, the existing Level 4 fantasy game unit sprite. Image 2 is the exact SAME character at level 5 and a reference for her hat ONLY. Replace the tall pointed plum hood of Image 1 with the exact same hat she wears in Image 2: a broad slightly oval dark plum brim with a fine unmistakable warm off-white upper edge, a short soft pointed crown folding backward, and a simple narrow muted crimson hatband. Match its profile, width relative to her head, angle, hue and all visible details. The silver hair and old face are visible under the brim, including her face-framing hair and small silver bun toward the back. Join the hat and her exposed head naturally to her existing narrow collar. Preserve the rest of Image 1: the narrow black-purple riding robe, pale collar frame, thin wine-red vertical edging, dark belt, near boot and stirrup, both hands and fingers, the wooden Y-fork staff with the same small free violet faceted diamond, and the open unadorned black leather grimoire supported in her palm. Preserve the exact pose and camera, relative head placement, saddle, existing olive-green Imperial wyvern, ochre bat wings, feet, curled tail, large original framing, and wing phase shown in Image 1 (upstroke). Only use the hat from Image 2. Flat matte color blocks and bold dark contours consistent with the existing game sprite. One full complete 1254 by 1254 genuinely alpha-transparent PNG, no shadow or scenery, no crop or zoom. Everything stays inside original margins.",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-dd4508d8-3194-4c65-9d80-6bdb899f8cef.png",
+      "sha256": "74BFE114FEC57495EE487DFF5C4B57CBCDAEB998450FC47A036326693EE39301"
+    },
+    {
+      "frame": "B",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Morgan_L4_Idle_B_V3.png",
+      "hat": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level5/Morgan_L5_Idle_B_V3.png",
+      "output": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Morgan_Level4/Morgan_L4_Idle_B_V4.png",
+      "prompt": "Precise local image edit to Image 1, the existing Level 4 fantasy game unit sprite. Image 2 is the exact SAME character at level 5 and a reference for her hat ONLY. Replace the tall pointed plum hood of Image 1 with the exact same hat she wears in Image 2: a broad slightly oval dark plum brim with a fine unmistakable warm off-white upper edge, a short soft pointed crown folding backward, and a simple narrow muted crimson hatband. Match its profile, width relative to her head, angle, hue and all visible details. The silver hair and old face are visible under the brim, including her face-framing hair and small silver bun toward the back. Join the hat and her exposed head naturally to her existing narrow collar. Preserve the rest of Image 1: the narrow black-purple riding robe, pale collar frame, thin wine-red vertical edging, dark belt, near boot and stirrup, both hands and fingers, the wooden Y-fork staff with the same small free violet faceted diamond, and the open unadorned black leather grimoire supported in her palm. Preserve the exact pose and camera, relative head placement, saddle, existing olive-green Imperial wyvern, ochre bat wings, feet, curled tail, large original framing, and wing phase shown in Image 1 (downstroke). Only use the hat from Image 2. Flat matte color blocks and bold dark contours consistent with the existing game sprite. One full complete 1254 by 1254 genuinely alpha-transparent PNG, no shadow or scenery, no crop or zoom. Everything stays inside original margins.",
+      "path": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1fc8e-8bf7-7cf2-983c-8bedd7a39e24\\exec-c0901187-eb40-4d9b-a993-34b219b94a22.png",
+      "sha256": "D0C4ED30F1382C05B231A6AA37C8998249CBA81612E812BACD22A69A003E5420"
+    }
+  ]
+}

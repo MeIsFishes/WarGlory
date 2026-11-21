@@ -1,0 +1,7 @@
+{
+  "tool": "builtin image_gen",
+  "pose": "Attack_02",
+  "request": "frames02-combat-requests.json#Attack_02",
+  "output": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-9f5b5221-1bae-4d02-b06d-28e1313b5b64.png",
+  "status": "superseded for missing crisp axial wake; apparent background in tool preview was not actual alpha background: four sampled outside alpha=0, edge max1; see attack2-alpha-audit.txt"
+}

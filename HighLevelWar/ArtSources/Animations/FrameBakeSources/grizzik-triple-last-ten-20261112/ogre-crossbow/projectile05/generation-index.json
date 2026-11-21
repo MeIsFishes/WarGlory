@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-13",
+  "tool": "builtin image_gen",
+  "mode": "one complete independent high-resolution object; new text-only request, no pixel compositing",
+  "completedOutputs": 1,
+  "request": "projectile-request.json",
+  "output": "Projectile.png",
+  "generatedFile": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-f7b43412-a207-4c35-a78f-63440d66bdf5.png",
+  "source": "ArtSources/General/Originals/Crown/Art/Projectiles/Crown_GOB_GrizzikFusion_OgreCrossbow_Spear.png",
+  "runtime": "Assets/Resources/Crown/Art/Projectiles/Crown_GOB_GrizzikFusion_OgreCrossbow_Spear.png",
+  "sha256": "3736B9DD0E561D47F8C3741809DB7E364732F16ACEE48FBDC671E2366811508C",
+  "sourceSize": [
+    2172,
+    724
+  ],
+  "runtimeSize": [
+    768,
+    256
+  ],
+  "note": "Earlier specific edit-input refusals remain in historical indices and are not counted as outputs. This independent object job succeeded. Mounted archer subsequently reuses an existing separately drawn explosive arrow; no new generated output for that reuse."
+}

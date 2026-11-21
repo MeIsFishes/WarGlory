@@ -1,0 +1,1 @@
+{"request":"karl-ribbon-attack-02-request.json","result":"input-path validation failure before generation","error":"AbsolutePathBuf deserialized without a base path","correction":"replaced nonpersisting orchestration binding with observed absolute file paths; subsequent image calls read serialized requests from disk","output":null}

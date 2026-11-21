@@ -1,0 +1,11 @@
+{
+  "pose": "Ranged_01",
+  "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-afbba75a-3e20-4634-985f-6d096993fce0.png",
+  "request": "shoulder-redesign/ranged-request.json",
+  "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/shoulder-redesign/Crown_GOB_GrizzikFusion_OgreHunter_Ranged_01.png",
+  "whole_frame": true,
+  "status": "superseded: meat retaining strap removed and independent wood club required",
+  "sha256": "00054D7B027D2D40A62600B5DD355B12CADBDE9CD8E6E14A53FD9E5F923D0A8E",
+  "width": 1448,
+  "height": 1086
+}

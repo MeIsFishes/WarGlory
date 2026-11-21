@@ -1,0 +1,9 @@
+{
+  "tool": "builtin image_gen",
+  "request": "projectile-request.json",
+  "status": "moderation_blocked",
+  "stage": "input",
+  "category": "violence",
+  "requestId": "e7307e33-c469-4bc0-8141-10cc0324ba10",
+  "output": null
+}

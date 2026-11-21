@@ -1,0 +1,257 @@
+{
+  "VisualId": "Goblin_GrizzikFusion_BoarBomber",
+  "Tool": "built-in image_gen",
+  "OneCompletePosePerCall": true,
+  "SuccessfulOutputs": 13,
+  "Adopted": 11,
+  "Superseded": 2,
+  "NotImported": false,
+  "CompleteFormalSources": 11,
+  "Records": [
+    {
+      "Pose": "Idle_A",
+      "ImageId": "17c53b3c-cb10-463f-80bc-26e996a21a30",
+      "Request": "request-idle-a.json",
+      "RequestSHA256": "abdd7534b8acaaadd666420223e42137058a37865da667440340c24efcd8138a",
+      "File": "current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+      "ImageSHA256": "76e2a7c8f1b8047c4e609a427221e778a706aaeb07f80f7a808e86acdebc8d31",
+      "Bytes": 1829910,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/reference/Crown_GOB_GrizzikFusion_BoarSwordsman_Idle_A.png",
+          "SHA256": "fd397e9ff4d4feca44c7f39b497d6a157ae97d6d935f5c9816c08c911691b99a"
+        },
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/reference/Crown_GOB_GrizzikFusion_Bomber_Idle_A.png",
+          "SHA256": "daf10839c42675220695fa2c1b1a6ca946f5bcb27e58ca60bf93a2b48146ebe5"
+        },
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/reference/Crown_GOB_ARM_Idle_01.png",
+          "SHA256": "5e19fe2f97e3a7c96f57fb060edac4c0a5c33a84733b4a73a4146c69cf79e068"
+        }
+      ]
+    },
+    {
+      "Pose": "Idle_B",
+      "ImageId": "b3a733fe-e59d-40d0-bcee-1b5d57c92257",
+      "Request": "request-idle-b.json",
+      "RequestSHA256": "feaeb6a76f02b95fdd38549b4bde0ff790153eb4c694071ea9074ed0b8267b4b",
+      "File": "current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_B.png",
+      "ImageSHA256": "d01c49772e07ea5328c23bfb161ea2a4d6b463677bc24cf57e9fba219d5860e9",
+      "Bytes": 1784190,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+          "SHA256": "76e2a7c8f1b8047c4e609a427221e778a706aaeb07f80f7a808e86acdebc8d31"
+        }
+      ]
+    },
+    {
+      "Pose": "Fatigue_A",
+      "ImageId": "446865a5-4994-4364-9431-a4df82fff060",
+      "Request": "request-fatigue-a.json",
+      "RequestSHA256": "7113b414b16e135af95e3a43ffc2a14acae77cb4da0443217f82fbd8a32a778c",
+      "File": "current/Crown_GOB_GrizzikFusion_BoarBomber_Fatigue_A.png",
+      "ImageSHA256": "64a102fd0b036d4b277f9b0640c4397199b3d30ac8b7fd5188a2d95ec25f39a8",
+      "Bytes": 1794335,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+          "SHA256": "76e2a7c8f1b8047c4e609a427221e778a706aaeb07f80f7a808e86acdebc8d31"
+        }
+      ]
+    },
+    {
+      "Pose": "Fatigue_B",
+      "ImageId": "5bd9b4d0-86b4-47a6-a2b5-833d91ec25b2",
+      "Request": "request-fatigue-b.json",
+      "RequestSHA256": "6522c5118887f145b3111507160b35a559df5e3e8d126b51608b866302712036",
+      "File": "current/Crown_GOB_GrizzikFusion_BoarBomber_Fatigue_B.png",
+      "ImageSHA256": "f5f6fa7b7d4542d148a7152345ad6429eabcf1f6efca49675eb9af495344b431",
+      "Bytes": 1751836,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+          "SHA256": "76e2a7c8f1b8047c4e609a427221e778a706aaeb07f80f7a808e86acdebc8d31"
+        }
+      ]
+    },
+    {
+      "Pose": "Move_A",
+      "ImageId": "53a82204-361f-4b4c-9d41-fc48f619a086",
+      "Request": "request-move-a.json",
+      "RequestSHA256": "54d76963bdcc2d3dbc5081b8ce320771626305dbf6d30ae273fa137947d971a6",
+      "File": "current/Crown_GOB_GrizzikFusion_BoarBomber_Move_A.png",
+      "ImageSHA256": "59d3e78af25b74bf994cf40147c2e8d43902986c08542658965e5ce2170538e4",
+      "Bytes": 1949431,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+          "SHA256": "76e2a7c8f1b8047c4e609a427221e778a706aaeb07f80f7a808e86acdebc8d31"
+        }
+      ]
+    },
+    {
+      "Pose": "Move_B",
+      "ImageId": "c37909b8-0c7c-4ab5-a8d2-0adb5847a63e",
+      "Request": "request-move-b.json",
+      "RequestSHA256": "ac4de506b2efa84a8ca2f7845e6b6a6493e942a83d607fc67dbc02924171f291",
+      "File": "current/Crown_GOB_GrizzikFusion_BoarBomber_Move_B.png",
+      "ImageSHA256": "bead0bd51793bd963b1a70d219df025e01d9f9ca3a96c55c20946336d5a62689",
+      "Bytes": 1850657,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+          "SHA256": "76e2a7c8f1b8047c4e609a427221e778a706aaeb07f80f7a808e86acdebc8d31"
+        },
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/current/Crown_GOB_GrizzikFusion_BoarBomber_Move_A.png",
+          "SHA256": "59d3e78af25b74bf994cf40147c2e8d43902986c08542658965e5ce2170538e4"
+        }
+      ]
+    },
+    {
+      "Pose": "Hit_Light",
+      "ImageId": "d5258b9b-81d5-49d1-9153-41e753f72ea5",
+      "Request": "request-hit-light.json",
+      "RequestSHA256": "2e85b9409c0af59d8372613ce7b8e83a2fa0b4f700ca610c834934dcc991d5c5",
+      "File": "current/Crown_GOB_GrizzikFusion_BoarBomber_Hit_Light.png",
+      "ImageSHA256": "e3824ec49edbc0fdc3a0424006e79cc261ac3ed4bf7d3511c3fac85003c727d8",
+      "Bytes": 1844437,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+          "SHA256": "76e2a7c8f1b8047c4e609a427221e778a706aaeb07f80f7a808e86acdebc8d31"
+        }
+      ]
+    },
+    {
+      "Pose": "Hit_Heavy",
+      "ImageId": "35677f45-5997-4ad0-a23d-54fa8c397f13",
+      "Request": "request-hit-heavy.json",
+      "RequestSHA256": "86a71cd58b17fc5acb98a3fddbedbbe6f87ee11d5501ceb86166b75f46307dfa",
+      "File": "current/Crown_GOB_GrizzikFusion_BoarBomber_Hit_Heavy.png",
+      "ImageSHA256": "6fe41f10262d1b9cd188425803e2ee6ccec460e0fbf10e5a9e47591205fd8deb",
+      "Bytes": 2025226,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+          "SHA256": "76e2a7c8f1b8047c4e609a427221e778a706aaeb07f80f7a808e86acdebc8d31"
+        }
+      ]
+    },
+    {
+      "Pose": "Attack_01",
+      "ImageId": "6e200f8a-242e-4d02-a562-36ca60930e46",
+      "Request": "request-attack-01.json",
+      "RequestSHA256": "35214e73c5ca99a1f18f3fbf3960d8eabb4ccd63882589bc6514fad282e67871",
+      "File": "iterations/Attack_01-wind-ahead-detached.png",
+      "ImageSHA256": "1992712ea21c580cdff85255c35c9b9e602f5dd1013a99986f544553417f45a4",
+      "Bytes": 2065720,
+      "Adopted": false,
+      "Status": "rejected: wind detached ahead of snout, not at current near tusk point",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+          "SHA256": "76e2a7c8f1b8047c4e609a427221e778a706aaeb07f80f7a808e86acdebc8d31"
+        }
+      ]
+    },
+    {
+      "Pose": "Attack_01",
+      "ImageId": "04a09660-0a4a-44c3-ac5c-4d3cc8bcad5a",
+      "Request": "request-attack-01-wind-fix.json",
+      "RequestSHA256": "ceca486fc4e00c2a4bf9751a09da772fa6ce9ef914062072fd35c465ec8dfc0e",
+      "File": "current/Crown_GOB_GrizzikFusion_BoarBomber_Attack_01.png",
+      "ImageSHA256": "40f90156666563469e4b4dd7be6f4c2825108f2a3bedcc678686ca7f61f9cc74",
+      "Bytes": 2023443,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/iterations/Attack_01-wind-ahead-detached.png",
+          "SHA256": "1992712ea21c580cdff85255c35c9b9e602f5dd1013a99986f544553417f45a4"
+        },
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/reference/Crown_GOB_GrizzikFusion_BoarArcher_Attack_01.png",
+          "SHA256": "188343f1ffe414d0910105471270d3491dc0d00b18e8b77dae02c6abaf9eba0e"
+        }
+      ]
+    },
+    {
+      "Pose": "Attack_02",
+      "ImageId": "3936e750-148f-4eb5-92da-182aa4892a93",
+      "Request": "request-attack-02.json",
+      "RequestSHA256": "fc4775ff60fc21f48bede56bffbab68aa0ab34efff6dae2145a79728541a6544",
+      "File": "current/Crown_GOB_GrizzikFusion_BoarBomber_Attack_02.png",
+      "ImageSHA256": "0e134b69c1eaad13737fc393c05e487005f09f374a126487dc69c58174b52d59",
+      "Bytes": 2059752,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+          "SHA256": "76e2a7c8f1b8047c4e609a427221e778a706aaeb07f80f7a808e86acdebc8d31"
+        },
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/reference/Crown_GOB_GrizzikFusion_BoarArcher_Attack_02.png",
+          "SHA256": "2234b104dbf43c9e47215f426991a465cf416251a6dffddc6f24aa15c7a70c1d"
+        }
+      ]
+    },
+    {
+      "Pose": "Ranged_01",
+      "ImageId": "f96c40fd-c763-4417-a803-7c9406d119ee",
+      "Request": "request-ranged-01.json",
+      "RequestSHA256": "411305c77e5d3b16192a8a0595085895b68926a2c74195b181d484fdcd996dae",
+      "File": "iterations/Ranged_01-three-shoulder-plates.png",
+      "ImageSHA256": "3afc9fcf8ed1f2eaa3cbf84c7509cf8c88720734bc9ef1ae93debca8d9ff84c5",
+      "Bytes": 1861362,
+      "Adopted": false,
+      "Status": "rejected: near throwing shoulder gained third plate",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+          "SHA256": "76e2a7c8f1b8047c4e609a427221e778a706aaeb07f80f7a808e86acdebc8d31"
+        }
+      ]
+    },
+    {
+      "Pose": "Ranged_01",
+      "ImageId": "ca847283-61e4-4ec9-b47c-aa09cfb30561",
+      "Request": "request-ranged-01-shoulder-fix.json",
+      "RequestSHA256": "5fd98645a8caf712c4358e12519e0997e9420f51946f67d800331f215a2126e3",
+      "File": "current/Crown_GOB_GrizzikFusion_BoarBomber_Ranged_01.png",
+      "ImageSHA256": "b8dc93b35ecdcae92aa7f8fecb29bc7b584d8c96b8ee44a69effeda075a8cac0",
+      "Bytes": 1875605,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/iterations/Ranged_01-three-shoulder-plates.png",
+          "SHA256": "3afc9fcf8ed1f2eaa3cbf84c7509cf8c88720734bc9ef1ae93debca8d9ff84c5"
+        },
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-bomber-20261112/current/Crown_GOB_GrizzikFusion_BoarBomber_Idle_A.png",
+          "SHA256": "76e2a7c8f1b8047c4e609a427221e778a706aaeb07f80f7a808e86acdebc8d31"
+        }
+      ]
+    }
+  ]
+}

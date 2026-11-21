@@ -1,0 +1,106 @@
+{
+    "tool":  "built-in image_gen",
+    "frames":  [
+                   {
+                       "unit":  "Empire_Catapult",
+                       "key":  "Crown_IMP_CAT_Fatigue_01",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-CAT-Fatigue/Crown_IMP_CAT_Fatigue_01.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-5536dbbc-6e54-429f-8495-66341f1c5bda.png",
+                       "references":  [
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Breathing/IMP-CAT/Crown_IMP_CAT_Breath01.png"
+                                      ],
+                       "prompt":  "Use case identity-preserve. ONE complete transparent game sprite, FATIGUE IDLE frame A. Image 1 NORMAL IDLE is exact identity/style/equipment/color reference and edit target. Draw same unit, same right-facing three-quarter camera, same normalized scale and framing, all parts fully visible with clear padding. Preserve ALL body/structure proportions, materials/colors, equipment/accessories/emblems and reference linework/shading. Only pose changes. True clean transparent alpha, NO ground/shadow/vignette/background/gray halo/text/VFX, no blur/ghosting. This is an uncrewed wooden catapult, NO humans or animals. Same rigid brown four-wheel chassis, wheels with iron tires and metal hub caps, diagonal A-frame supports, rope spindle/winch and crank, same red ivory-crown front banner, same one loaded gray stone in wooden throwing spoon. Fatigue is a resting LOWERED THROWING ARM: same straight rigid throwing beam rotates at existing axle so bowl and stone rest at about 25 degrees above horizontal instead of steep raised normal angle. Keep stone supported INSIDE same spoon, no release. Front banner hangs limply, crank rests downward. Keep chassis/wheels stationary and geometry exact. Do not bend wood, break parts, sag chassis or change wheel count/diameter/metal bands. Whole spoon/stone/crank in canvas. No added operator, effects or damage."
+                   },
+                   {
+                       "unit":  "Empire_Catapult",
+                       "key":  "Crown_IMP_CAT_Fatigue_02",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-CAT-Fatigue/Crown_IMP_CAT_Fatigue_02.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-c3220b41-46b4-4991-b1f9-a565bf2b6940.png",
+                       "references":  [
+                                          "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-7ab8deee-4a86-40b9-a279-d7dae4077995.png",
+                                          "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-5536dbbc-6e54-429f-8495-66341f1c5bda.png"
+                                      ],
+                       "prompt":  "Use case precise-object-edit. ONE transparent complete sprite. Image1 EDIT TARGET is catapult fatigue B. Image2 fatigue A is reference ONLY for winch hand crank position. Correct ONLY the left WINCH HAND CRANK in image1 to match image2: crank metal bent arm points DOWN and wooden grip is near lower left wheel/frame, same lengths and angle as A. In image1 it points left-up too far; remove that old crank and draw same crank as A attached to same axle, no duplicates. Keep all other parts of image1 intact: same lower rigid chassis, wheel locations/sizes, wooden A-frame, rope spool, low throwing arm and stone, sagging red ivory-crown banner and subtle B folds/upper variation. Preserve geometry/material colors, canvas scale/placement, whole sprite and genuine clean alpha. No background/halo/shadow/text/people, no broken wood or new fittings."
+                   },
+                   {
+                       "unit":  "Republic_Ballista",
+                       "key":  "Crown_REP_BAL_Fatigue_01",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-BAL-Fatigue/Crown_REP_BAL_Fatigue_01.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-35720bbf-d78e-4e46-a30f-9e108ddebdcb.png",
+                       "references":  [
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Breathing/REP-BAL/Crown_REP_BAL_Breath01.png"
+                                      ],
+                       "prompt":  "Use case identity-preserve. ONE complete transparent game sprite, FATIGUE IDLE frame A. Image 1 NORMAL IDLE is exact identity/style/equipment/color reference and edit target. Draw same unit, same right-facing three-quarter camera, same normalized scale and framing, all parts fully visible with clear padding. Preserve ALL body/structure proportions, materials/colors, equipment/accessories/emblems and reference linework/shading. Only pose changes. True clean transparent alpha, NO ground/shadow/vignette/background/gray halo/text/VFX, no blur/ghosting. This is an uncrewed wooden ballista, NO humans/animals. Same rigid golden-brown four-wheel wood chassis, diagonal supports, steel rim wheels with steel hub caps, bolts/iron fittings, wooden bow arms and their metal endcaps, white taut bowstring, left winding handle, same blue ivory-tower banner on right. Fatigue is subtle resting lowered launcher: intact upper launcher/bow assembly angles modestly down at its existing mount, bow tips slightly relaxed inward; all limbs stay rigid and bowstring remains visibly attached end-to-end. Blue tower banner hangs limply rather than spread out, crank in resting down angle. Keep lower wheelbase, wheel sizes/positions and straight structural beams unchanged. No broken wood, no new mechanism, people, ammunition, decorations or emblem changes. Preserve exact equipment geometry and materials."
+                   },
+                   {
+                       "unit":  "Republic_Ballista",
+                       "key":  "Crown_REP_BAL_Fatigue_02",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-BAL-Fatigue/Crown_REP_BAL_Fatigue_02.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-6c857a55-fb3e-4e4a-8898-b8dab91580b3.png",
+                       "references":  [
+                                          "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-35720bbf-d78e-4e46-a30f-9e108ddebdcb.png",
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Breathing/REP-BAL/Crown_REP_BAL_Breath01.png"
+                                      ],
+                       "prompt":  "Use case identity-preserve. ONE complete transparent game sprite FATIGUE B. Image1 edit target FATIGUE A; image2 normal idle is ONLY exact style/equipment/color reference. Keep the same fatigue resting lowered upper mechanism. Create tiny distinct idle movement ONLY in soft banner cloth folds (sagging, no strong wind) and a very small 1-2 degree settling of the upper arm/launcher. Keep lower chassis, diagonal supports, frame geometry and FOUR wheels/axles EXACTLY fixed in positions and size. No whole-image scaling/translation. Same wood/metal/rope colors, emblems and full equipment. NO operators, animals, broken/bent wood, new mechanisms, dirt, shadow, vignette, background, halo, blur, VFX or text. Clean alpha padding, all parts retained. Same bow arms and metal fittings/endcaps, taut white bowstring stays attached, blue ivory-tower flag hanging limply. Preserve identical unloaded original configuration, no new bolt."
+                   },
+                   {
+                       "unit":  "Republic_CitizenCavalry",
+                       "key":  "Crown_REP_CAV_Fatigue_01",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-CAV-Fatigue/Crown_REP_CAV_Fatigue_01.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-3376cc9b-161e-48a5-bdcf-25eebb3e2df8.png",
+                       "references":  [
+                                          "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-a195640d-a49b-4fef-8983-38140280ab3f.png",
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-CAV/Crown_REP_CAV_Idle_Flat_01.png"
+                                      ],
+                       "prompt":  "Use case precise-object-edit, preserve identity. Image 1 edit target is fatigue A; image 2 ordinary idle is reference ONLY for horse coat/markings. Remove the added WHITE VERTICAL BLAZE/STRIPE on the horse\u0027s forehead/nose in image1. Restore the ordinary idle horse\u0027s warm brown facial coat, with only its same lighter gray-tan muzzle at nose end. Do not recolor entire horse. Keep all other pixels/designs: SAME weary rider pose, head/body proportions, blue quilted vest/ivory sleeves and saddlecloth, kettle helmet, brown boots/gloves, spear, all horse body/legs/tack/colors and same planted hooves and canvas registration. One complete clean transparent right-facing sprite; no shadow, background, halo, VFX or text.",
+                       "originalAPrompt":  "Use case identity-preserve. ONE complete transparent game sprite, FATIGUE IDLE frame A. Image 1 NORMAL IDLE is exact identity/style/equipment/color reference and edit target. Draw same unit, same right-facing three-quarter camera, same normalized scale and framing, all parts fully visible with clear padding. Preserve ALL body/structure proportions, materials/colors, equipment/accessories/emblems and reference linework/shading. Only pose changes. True clean transparent alpha, NO ground/shadow/vignette/background/gray halo/text/VFX, no blur/ghosting. Same kettle-helmet citizen rider in blue ivory-trim sleeveless vest over ivory sleeves, gray-brown trousers, brown gloves/belt/cuff boots, no steel cuirass. Same thin long straight wooden spear and steel point. Same brown horse with dark mane/tail and dark legs/light hoof edges, brown bridle/reins/saddle and blue ivory-trim saddlecloth. Tired rider slumps forward at waist toward horse neck, head down; one hand retains upright spear with full tip visible, other glove supports at reins/horse neck. Horse stands on all four hooves at same support positions, lowers head mildly; no rearing or walking. Maintain rider/horse/head/limb volumes, horse markings and all tack. No shield, additional armor or sword."
+                   },
+                   {
+                       "unit":  "Republic_CitizenCavalry",
+                       "key":  "Crown_REP_CAV_Fatigue_02",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-CAV-Fatigue/Crown_REP_CAV_Fatigue_02.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-41853b3f-6024-424b-b165-cca482a6245d.png",
+                       "references":  [
+                                          "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-3376cc9b-161e-48a5-bdcf-25eebb3e2df8.png",
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-CAV/Crown_REP_CAV_Idle_Flat_01.png"
+                                      ],
+                       "prompt":  "Use case identity-preserve. ONE complete transparent game sprite FATIGUE IDLE frame B. Image1 is EDIT TARGET fatigue A, image2 normal idle is identity/equipment/material/colors reference only. Keep exact tired forward-slumped rider and gently lowered horse head, same whole canvas/framing/scale/registration. Make an independent tiny breathing pose: upper chest/shoulders and head of rider rise a little, still exhausted. Horse\u0027s four planted legs/hooves, body proportions, markings, saddle/bridle/reins/stirrups and all equipment sizes remain fixed. No whole-image scaling/translation. Preserve exact clothing/head/limb proportions, palette and reference shading. Keep all weapons visible and hand grips coherent, no added/dropped gear. True clean transparent alpha, no halo, scenery, vignette, ground/shadow, blur, VFX or text. Same steel kettle helmet, blue ivory-edged vest and saddlecloth, ivory sleeves, gray-brown pants, brown leather gloves/boots; one hand keeps same long thin straight spear upright, other hand rests at reins/neck. Same BROWN horse face with NO WHITE FOREHEAD/NOSE BLAZE, lighter gray-tan muzzle tip only, dark mane/tail/legs and reference fetlocks."
+                   },
+                   {
+                       "unit":  "Republic_PistolCavalry",
+                       "key":  "Crown_REP_PCV_Fatigue_01",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-PCV-Fatigue/Crown_REP_PCV_Fatigue_01.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-89e217c6-9034-4322-8c8c-121a427d10c1.png",
+                       "references":  [
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Additional/REP-PCV/Crown_REP_PCV_Idle_01.png"
+                                      ],
+                       "prompt":  "Use case identity-preserve. ONE complete transparent game sprite, FATIGUE IDLE frame A. Image 1 NORMAL IDLE is exact identity/style/equipment/color reference and edit target. Draw same unit, same right-facing three-quarter camera, same normalized scale and framing, all parts fully visible with clear padding. Preserve ALL body/structure proportions, materials/colors, equipment/accessories/emblems and reference linework/shading. Only pose changes. True clean transparent alpha, NO ground/shadow/vignette/background/gray halo/text/VFX, no blur/ghosting. Same kettle-helmet rider, plain steel breastplate over blue ivory-trim tunic and ivory sleeves, brown gloves/bracers, belt/pouches, gray-brown pants, tall brown cuff boots. Retain BOTH original curved steel saber with gold guard AND same brown steel flintlock pistol. Same brown horse with dark mane/tail, dark legs/light fetlocks, white nose blaze, brown bridle/reins/saddle and blue ivory-edged saddlecloth. Rider tired slumped forward with head down toward horse neck, lowers both arms: saber hangs down safely beside horse flank with entire curved blade visible, pistol pointed downward-forward, not firing. Reins remain held across same hand area, saddle and stirrups natural. Horse stays on all four planted hooves, head lowered mildly, same body/leg/head volumes and markings. No extra pistol/holster, cape, shield or new armor."
+                   },
+                   {
+                       "unit":  "Republic_PistolCavalry",
+                       "key":  "Crown_REP_PCV_Fatigue_02",
+                       "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-PCV-Fatigue/Crown_REP_PCV_Fatigue_02.png",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-a71d5250-e064-46ab-8376-16e6ac03ebab.png",
+                       "references":  [
+                                          "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-89e217c6-9034-4322-8c8c-121a427d10c1.png",
+                                          "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Additional/REP-PCV/Crown_REP_PCV_Idle_01.png"
+                                      ],
+                       "prompt":  "Use case identity-preserve. ONE complete transparent game sprite FATIGUE IDLE frame B. Image1 is EDIT TARGET fatigue A, image2 normal idle is identity/equipment/material/colors reference only. Keep exact tired forward-slumped rider and gently lowered horse head, same whole canvas/framing/scale/registration. Make an independent tiny breathing pose: upper chest/shoulders and head of rider rise a little, still exhausted. Horse\u0027s four planted legs/hooves, body proportions, markings, saddle/bridle/reins/stirrups and all equipment sizes remain fixed. No whole-image scaling/translation. Preserve exact clothing/head/limb proportions, palette and reference shading. Keep all weapons visible and hand grips coherent, no added/dropped gear. True clean transparent alpha, no halo, scenery, vignette, ground/shadow, blur, VFX or text. Keep steel cuirass, blue ivory tunic, ivory sleeves, brown gloves/bracers/belt/pouches/boots, gray pants. Same lowered curved steel saber with gold guard alongside horse, same flintlock pistol downward-forward, both retained. Same horse white narrow nose blaze and light REAR fetlocks, dark front legs; do not change marking placement."
+                   }
+               ],
+    "rejectedCitizenA":  {
+                             "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-a195640d-a49b-4fef-8983-38140280ab3f.png",
+                             "reason":  "Added white facial blaze corrected before import"
+                         },
+    "supersededCatapultB":  {
+                                "unit":  "Empire_Catapult",
+                                "key":  "Crown_IMP_CAT_Fatigue_02",
+                                "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-CAT-Fatigue/Crown_IMP_CAT_Fatigue_02.png",
+                                "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-7ab8deee-4a86-40b9-a279-d7dae4077995.png",
+                                "references":  [
+                                                   "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-5536dbbc-6e54-429f-8495-66341f1c5bda.png",
+                                                   "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/Breathing/IMP-CAT/Crown_IMP_CAT_Breath01.png"
+                                               ],
+                                "prompt":  "Use case identity-preserve. ONE complete transparent game sprite FATIGUE B. Image1 edit target FATIGUE A; image2 normal idle is ONLY exact style/equipment/color reference. Keep the same fatigue resting lowered upper mechanism. Create tiny distinct idle movement ONLY in soft banner cloth folds (sagging, no strong wind) and a very small 1-2 degree settling of the upper arm/launcher. Keep lower chassis, diagonal supports, frame geometry and FOUR wheels/axles EXACTLY fixed in positions and size. No whole-image scaling/translation. Same wood/metal/rope colors, emblems and full equipment. NO operators, animals, broken/bent wood, new mechanisms, dirt, shadow, vignette, background, halo, blur, VFX or text. Clean alpha padding, all parts retained. Keep one gray stone nested inside same spoon; straight lowered throwing arm remains approximately25 degrees, crank stays at rest. Red flag with same ivory crown, no new symbol."
+                            }
+}

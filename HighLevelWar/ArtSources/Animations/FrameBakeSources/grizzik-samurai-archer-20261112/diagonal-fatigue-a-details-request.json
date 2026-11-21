@@ -1,0 +1,8 @@
+{
+  "key": "Fatigue_A_Fix",
+  "prompt": "Edit reference1 FATIGUE A locally to restore two missing equipment details from reference2 IDLE A. Restore the nodachi's round flat SILVER IRON POMMEL CAP at the low left end of the brown wrapped handle, immediately outside the rear hand; same flat round metal disc and central rivet as reference2, not an uncapped wooden stick. Restore the quiver's gray iron rim band with several silver rivets near its top, matching reference2. Keep all other pixels, full olive goblin body/face, natural bent pose, both hands and finger grips, handle axis, guard, long blade/curve and tip, diagonal back bow, armor, straps, clothes, feet, colors, transparency and whole canvas exactly unchanged. Only one complete full-body pose, no extra equipment, no background or wind.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-samurai-archer-20261112/iterations/Fatigue_A_missing_pommel.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-samurai-archer-20261112/current/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_A.png"
+  ]
+}

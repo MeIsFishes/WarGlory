@@ -1,0 +1,17 @@
+{
+  "pose": "Idle_A",
+  "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/natural-shoulder-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Idle_A.png",
+  "request": "natural-shoulder-woodclub/idle-a-request.json",
+  "sha256": "821B16D102BDF50B69454245B70F1B642F89355B4D532896C0AB907A4304EEF0",
+  "width": 1199,
+  "height": 1312,
+  "alpha128_bounds": [
+    146,
+    9,
+    1135,
+    1284
+  ],
+  "outer_max_alpha": 1,
+  "whole_frame": true,
+  "status": "latest single candidate, natural unstrapped shoulder slab plus separate back-slung plain wooden club; trace-only"
+}

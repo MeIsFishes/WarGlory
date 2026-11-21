@@ -1,0 +1,8 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Edit this ONE complete transparent samurai-archer idle image. Keep the exact goblin face, body and limb proportions, olive skin, bow, quiver, back-sheathed long nodachi and straps, pose, colors, thick outlines and the same complete 1536x1024 canvas. Only correct the lamellar WAIST armor: there must be THREE separate stacked riveted iron plates on EACH hip/side, like the three stacked shoulder plates. Currently there are only two waist plates each side. Add one natural third lower plate under each pair, keeping cloth skirt visible below, no change to the blue loincloth. Both shoulder stacks remain three plates, chest stays three broad iron sections with three tan X laces. Preserve both hands, bowstring and full feet, all equipment connected naturally, no extra weapons. Genuine transparent background, no ground shadow, haze, halo or scenery. One full-body idle pose only, no labels.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-samurai-archer-20261112/iterations/Idle_A_initial.png"
+  ],
+  "transparent_background": true
+}

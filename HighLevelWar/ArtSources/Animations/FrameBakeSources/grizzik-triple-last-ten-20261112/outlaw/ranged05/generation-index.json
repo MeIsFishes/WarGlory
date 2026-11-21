@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-13",
+  "tool": "built-in image_gen",
+  "mode": "one complete high-resolution pose/equipment sprite per call; no pixel patches",
+  "requests": [
+    {
+      "request": "shoot-request.json",
+      "output": "attempt01-charge-misplaced-rejected.png",
+      "status": "quality rejected: charge left at waist instead of nocked arrow"
+    },
+    {
+      "request": "shoot-request-02.json",
+      "output": "attempt02-arrow-too-long.png",
+      "status": "quality rejected: arrow protruding too long"
+    },
+    {
+      "request": "shoot-request-03.json",
+      "output": "attempt03-bow-short-not-final.png",
+      "status": "intermediate imported then replaced: fixed-scale check found physically shorter bow; duplicate shoot03-adopted.png historical"
+    },
+    {
+      "request": "projectile-request.json",
+      "output": "projectile-adopted.png",
+      "status": "adopted independent matching arrow",
+      "inputShootingSnapshot": "attempt03-bow-short-not-final.png"
+    },
+    {
+      "request": "shoot-request-04.json",
+      "output": "shoot04-final.png",
+      "status": "adopted final complete-frame larger bow",
+      "inputPoseSnapshot": "attempt03-bow-short-not-final.png"
+    }
+  ],
+  "currentCharacterSource": "../../../../Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Outlaw/Crown_GOB_GrizzikFusion_Outlaw_Ranged_01.png",
+  "note": "Source paths in requests document actual tool input at call time; snapshots above retain then-current version. Existing Idle_A unchanged. Tool outputs four character frames plus one equipment frame. No moderation rejection this phase; prior specific refusal belongs historical request and was not replayed."
+}

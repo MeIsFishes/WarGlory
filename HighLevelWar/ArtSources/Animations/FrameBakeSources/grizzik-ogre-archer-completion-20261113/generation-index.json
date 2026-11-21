@@ -1,0 +1,122 @@
+{
+  "tool": "builtin_image_gen",
+  "newRequests": 13,
+  "successfulOutputs": 12,
+  "refusals": 1,
+  "adoptedSources": 11,
+  "supersededOutputs": 1,
+  "requestDirectory": "requests/",
+  "cliUsed": false,
+  "finalSources": [
+    {
+      "key": "Crown_GOB_GrizzikFusion_OgreArcher_Fatigue_A",
+      "file": "current/Crown_GOB_GrizzikFusion_OgreArcher_Fatigue_A.png",
+      "sha256": "13a250d11abd3b96c5b063fc12508cda6e93736128394197cfa0657d8014c254",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Fatigue_A.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Fatigue_A.png",
+      "guid": "33845e4c94877e84b8ba99c5d1e58a14",
+      "width": 972,
+      "height": 648
+    },
+    {
+      "key": "Crown_GOB_GrizzikFusion_OgreArcher_Fatigue_B",
+      "file": "current/Crown_GOB_GrizzikFusion_OgreArcher_Fatigue_B.png",
+      "sha256": "48ffe6e712bc5577898cb842c1c0fe43f9948d4d158be56e405f80644864b9fa",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Fatigue_B.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Fatigue_B.png",
+      "guid": "21453a5d0c32aa04aa16b71225cf4820",
+      "width": 972,
+      "height": 648
+    },
+    {
+      "key": "Crown_GOB_GrizzikFusion_OgreArcher_Hit_Heavy",
+      "file": "current/Crown_GOB_GrizzikFusion_OgreArcher_Hit_Heavy.png",
+      "sha256": "e2f0c1ae233e2f1b8cb81f58899669b4077aac8083d2242f026818bc024b89e7",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Hit_Heavy.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Hit_Heavy.png",
+      "guid": "5a252199d5c32f24eaf61ff2d0edbf61",
+      "width": 972,
+      "height": 648
+    },
+    {
+      "key": "Crown_GOB_GrizzikFusion_OgreArcher_Hit_Light",
+      "file": "current/Crown_GOB_GrizzikFusion_OgreArcher_Hit_Light.png",
+      "sha256": "d224297f1e2a818004a7814c11b9193feffc3d1fc071ca65c0305f45692c9448",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Hit_Light.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Hit_Light.png",
+      "guid": "7bfe4fe259c105e4db1c4ea918a064fc",
+      "width": 972,
+      "height": 648
+    },
+    {
+      "key": "Crown_GOB_GrizzikFusion_OgreArcher_Idle_A",
+      "file": "current/Crown_GOB_GrizzikFusion_OgreArcher_Idle_A.png",
+      "sha256": "03efdbbad8b7b5cd619611925f3415c317e57efa88a4c1031199e87d63f2cdb7",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Idle_A.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Idle_A.png",
+      "guid": "8a4b95785000da54a8ffe9e189ef9902",
+      "width": 972,
+      "height": 648
+    },
+    {
+      "key": "Crown_GOB_GrizzikFusion_OgreArcher_Idle_B",
+      "file": "current/Crown_GOB_GrizzikFusion_OgreArcher_Idle_B.png",
+      "sha256": "fb24e7273fba2bbfca9416948ffa936b140ce7bed0a2fcd5800f4036cc26ea3c",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Idle_B.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Idle_B.png",
+      "guid": "3fec836a9d1450e4ab6f13d768f9af70",
+      "width": 972,
+      "height": 648
+    },
+    {
+      "key": "Crown_GOB_GrizzikFusion_OgreArcher_Attack_01",
+      "file": "current/Crown_GOB_GrizzikFusion_OgreArcher_Attack_01.png",
+      "sha256": "3788f99735f8ac9c2f0704b3018026ac6fb130ae189d9e02a92bec7ee7c5e21a",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Attack_01.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Attack_01.png",
+      "guid": "ba125882c6958a848bc233e9e640216d",
+      "width": 972,
+      "height": 648
+    },
+    {
+      "key": "Crown_GOB_GrizzikFusion_OgreArcher_Attack_02",
+      "file": "current/Crown_GOB_GrizzikFusion_OgreArcher_Attack_02.png",
+      "sha256": "74587880ab6cf441b523bed4c45dc7459c8589c619cdcf25c0837c3208b0c26d",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Attack_02.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Attack_02.png",
+      "guid": "4d6e4d07111f8fa4585a5d43cb7d243b",
+      "width": 972,
+      "height": 648
+    },
+    {
+      "key": "Crown_GOB_GrizzikFusion_OgreArcher_Move_A",
+      "file": "current/Crown_GOB_GrizzikFusion_OgreArcher_Move_A.png",
+      "sha256": "90838e0c0aa33289939836c67e7a98f76eb7da563e85abf6094e65a9d85e6841",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Move_A.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Move_A.png",
+      "guid": "25a0b2818c49a2b41b7b3cefc5286976",
+      "width": 972,
+      "height": 648
+    },
+    {
+      "key": "Crown_GOB_GrizzikFusion_OgreArcher_Move_B",
+      "file": "current/Crown_GOB_GrizzikFusion_OgreArcher_Move_B.png",
+      "sha256": "4b363b87a584655fab95d0e53c86b487bf4bb97af468d26335e35a9d349c5336",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Move_B.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Move_B.png",
+      "guid": "c8b7204388373bf40aaeb295ba3c0c64",
+      "width": 972,
+      "height": 648
+    },
+    {
+      "key": "Crown_GOB_GrizzikFusion_OgreArcher_Ranged_01",
+      "file": "current/Crown_GOB_GrizzikFusion_OgreArcher_Ranged_01.png",
+      "sha256": "f56d17731264d01c834ee3059a2110716b01f0e37633e22f680644504580b23b",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Ranged_01.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Ranged_01.png",
+      "guid": "7c65c439900caa049b9ffc84a4bcb0bf",
+      "width": 972,
+      "height": 648
+    }
+  ]
+}

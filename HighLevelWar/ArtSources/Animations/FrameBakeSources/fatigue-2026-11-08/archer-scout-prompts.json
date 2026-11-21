@@ -1,0 +1,30 @@
+{
+  "tool": "built-in image_gen",
+  "baseGeneratedDirectory": "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9",
+  "frames": [
+    {
+      "unit": "Empire_Archer",
+      "key": "Crown_IMP_BOW_Fatigue_01",
+      "prompt": "Use case: stylized-concept. Asset: one complete transparent PNG fatigue idle frame A for the exact imperial archer in reference. Reference is character identity, equipment, hand-painted strategy-game style and canvas registration. Red tunic and cape with ivory borders, steel nasal helmet, brown leather gloves and boots, back quiver full of arrows, slender wooden single-curved bow with continuous taut bowstring. Repaint the full body in an exhausted resting pose: bend forward at hips, lower head and shoulders, lightly bend knees. His free right gloved palm braces firmly on his right thigh just above the knee; his left hand still grips the bow, now lowered with the lower bow tip close to the ground beside his left boot, string visible, do not use the fragile bow as a weight-bearing crutch. Keep original stout adult proportions, exact equipment and warm red/cream/steel/brown palette, dark outlines with simple clean shading. Face right in same three-quarter view, same complete square canvas, same character pixel scale and boot sole baseline as reference. No extra arm, no dropped or missing quiver, arrows, bow or helmet, no text/effects/shadow blob/terrain. One single tired character, real transparent alpha background, full bow and boots uncut with transparent safety margin. Natural fatigue, not injury or attack.",
+      "generated": "exec-f5c4740d-c593-4df3-ab10-62bb50abac76.png"
+    },
+    {
+      "unit": "Empire_Archer",
+      "key": "Crown_IMP_BOW_Fatigue_02",
+      "prompt": "Use case: precise-object-edit. Make fatigue idle frame B from this exact archer frame A. Keep identical 1280-square transparent canvas, same pixel scale, same boots and sole contact positions, hips, quiver and arrows, red ivory-edged cape and tunic, helmet shape, gloves, leather belt, bow structure and continuous bowstring. He remains bent forward tired, right palm firmly on right thigh, left hand holding lowered bow. Redraw only a subtle inhaling breath: shoulders and chest rise slightly and the bowed helmet lifts about 10 pixels, mouth slightly less open; related small cloth fold and elbow changes. Do not straighten him or change stance. Hold his hips, boot soles, bracing hand contact and bow endpoints fixed so the two frames loop without sliding. Same clean dark outlines, palette and simple hand-painted strategy-game shading. One full character only, no extra arm/fingers, no missing items, no added details, no resizing or global warping. Preserve real alpha transparency, full uncut figure and all safety padding; no text, scenery or effects.",
+      "generated": "exec-40109f8c-e89a-4eac-9842-c9214ad48dd9.png"
+    },
+    {
+      "unit": "Empire_ScoutCavalry",
+      "key": "Crown_IMP_SCT_Fatigue_01",
+      "prompt": "Use case: stylized-concept. Asset: one complete transparent PNG fatigue idle frame A, repaint EXACT mounted scout rider and horse shown in reference. Keep identity, original proportions, warm brown horse, black mane/tail, all four legs, gray hooves, bridle with round brass fittings, saddle, stirrups, reins, red ivory-edged saddlecloth, rider's red ivory-trimmed tunic/cape, steel shoulder armor, leather gloves/boots and short brown hair, same dark outlines and clean hand-painted strategy-game shading. Tired mounted idle: horse stands supported on four planted hooves and lowers its head/neck slightly, ears relaxed. Rider remains seated in saddle, bends forward exhausted toward the horse neck, head bowed; his left forearm rests lightly along the mane/neck while that hand keeps the reins. His right hand holds his ONLY straight steel sword lowered alongside his right thigh, blade diagonally downward and forward outside the horse body, safely away from neck/legs. Clear anatomically correct hand, sword hilt, reins and saddle relationships. Same right-facing three-quarter view, complete square canvas, same body and horse pixel scale and hoof baseline as reference; natural leaning lowers rider head, do not enlarge to fill the frame. Remove ALL original vignette and backdrop: genuinely transparent alpha background, no landscape, ground, shadow patch, text or effects. One rider and one horse, no shield/helmet added, no duplicated limbs or weapons, full sword tip, ears, tail and all hooves uncut.",
+      "generated": "exec-6fa45f7c-e393-4916-a74d-6007a2693bb0.png"
+    },
+    {
+      "unit": "Empire_ScoutCavalry",
+      "key": "Crown_IMP_SCT_Fatigue_02",
+      "prompt": "Use case: precise-object-edit. Make fatigue idle frame B for this exact mounted scout frame A, a subtle inhaling breath. Keep identical 1280-square transparent canvas and camera, pixel scale, horse body size, all FOUR leg positions and hoof contact points, tail, saddle, bridle brass fittings, stirrups, reins, sword hilt/blade/tip position, rider equipment and red/cream clothing. Rider stays seated and leaned exhausted toward mane, left forearm supported along neck and right hand holding lowered sword. Raise the rider's bowed head and shoulders only about 8 pixels with a small chest/cloth inhalation; horse head lifts a tiny amount and ears shift subtly, remaining lowered and tired. Keep hands, hips, sword grip and horse torso/hooves stable; draw natural localized breathing changes, not full-image scaling/translation or a step. Same adult face, short brown hair, muted brown horse, gray mane, simple clean painted shadows and dark outlines. One rider and one horse only, no shield, helmet, extra limbs or weapons. Entire figure including all hooves, ears, tail and sword uncut, real transparent alpha background, no ground, vignette, text or effects.",
+      "generated": "exec-84075281-f5c5-40fc-a628-0ec683d48000.png"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+﻿{
+    "output":  "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-1e89c2c6-b4b7-41cb-8baf-b2831b111d82.png",
+    "source":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Idle_A.png",
+    "request":  {
+                    "pose":  "Idle_A",
+                    "revision":  "simple-weapons-proportion-final",
+                    "references":  [
+                                       "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-d01bffd0-111c-49dc-9a21-2c8c6ca1c393.png",
+                                       "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Spearman/Crown_GOB_GrizzikFusion_Spearman_Idle_A.png",
+                                       "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Archer/Crown_GOB_GrizzikFusion_Archer_Idle_A.png"
+                                   ],
+                    "prompt":  "Use case: stylized-concept. Newly paint ONE complete transparent sprite of exactly the same Goblin Forest Cavalry as reference1, same pose, image scale, body proportions, costume, colors and equipment roles. Reference2 goblin spearman and ref3 archer confirm plain wood/leafhead/simple bow. Make ONE proportion refinement: the now fully visible held spear in ref1 is a little too long. SHORTEN ITS COMPLETE END-TO-END LENGTH BY ABOUT20-25 PERCENT while keeping same natural forward left-hand grip and rigid straight axis at10-15degrees upward-right. In this exact composition, current spear spans almost from x270 to x1380; new full spear should span from iron butt around x450 y400 to steel leaf point around x1280 y245, total about845px, rather than1120px. This is approximately the rider\u0027s FULL STANDING HEIGHT if he straightened his folded legs (NOT his seated height), as requested. Reduce exposed rear and front portions proportionately around fist, keep small narrow steel leaf tip and short binding, ordinary slender straight brown shaft, small iron butt. Do not make a short dart or oversized cavalry lance. Entire iron butt/rear shaft, normal fist grip and forward shaft/point remain clearly visible on ONE STRAIGHT LINE, no V or misalignment through body. Preserve all other geometry: other hand continuous reins; SAME simple shallow single-C wooden bow slung on RIDER\u0027S OWN BACK, plain wood tips/wrapped grip/one straight undrawn string, no metal bands or overbent S/deep hooks; high back arrow quiver, shoulder sling/waist loops attaching weapons only to rider, not saddle/pig. Same adult olive goblin angular bald face/amber eye/pink ears/underbite, blue scarf/tab, patched tan fur tunic, steel shoulder plates/fitted cuirass, diagonal leather buckle sling, brown trousers/wrist wraps, steel shin plates/bare toes. Same ordinary large warm-brown boar/dark mane/pink snout/ivory tusks/four complete natural legs/cloven hooves, saddle/girth square buckle and bridle. Preserve all colors, body dimensions and crisp dark painterly cel-shaded style. Entire full sprite with clear transparent margins, no scenery/ground/glow/haze/text/particles/wind. Full-frame redraw, no composited patches."
+                },
+    "tool":  "builtin image_gen",
+    "status":  "withdrawn by user: one-hand spear/reins and upright back bow rejected; archived in rejected-one-hand-reins-upright-bow; superseded by fresh-twohand-idle-result.json",
+    "supersedes":  [
+                       "rejected-saddle-carried eleven sprites",
+                       "rejected-short-spear-wavy-bow four sprites",
+                       "all intermediate cached revision candidates"
+                   ]
+}

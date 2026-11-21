@@ -1,0 +1,7 @@
+{
+  "key": "Idle_B_Clean",
+  "prompt": "Precise cleanup of this complete transparent character image: remove ONLY the isolated gray noisy patch in the far bottom-right transparent corner, entirely outside the character. That area should be fully transparent like all other empty canvas. Keep every character pixel, sword, bow, quiver, straps, face, hands, armor, colors, body size, pose and full canvas absolutely unchanged. Do not add a ground shadow or mist. Output the same ONE complete full-body character with genuine transparency, not a crop.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-samurai-archer-20261112/iterations/Idle_B_stray_patch.png"
+  ]
+}

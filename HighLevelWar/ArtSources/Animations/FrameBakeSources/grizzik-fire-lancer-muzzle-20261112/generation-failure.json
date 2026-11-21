@@ -1,0 +1,1 @@
+{"pose":"Fatigue_A","tool":"builtin image_gen","terminal":true,"httpStatus":400,"code":"moderation_blocked","stage":"input","categories":["violence"],"requestId":"071298b6-71be-4636-8c92-b241e5ec0df6","promptFile":"request-fata.json","output":null,"action":"No retry/reframing/channel switch; remaining seven similar edits not executed"}

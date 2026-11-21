@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-13",
+  "visual": "Goblin_GrizzikFusion_RocketOgre",
+  "tool": "built-in image_gen",
+  "completeOutputs": 8,
+  "adoptedBasics": 6,
+  "qualityRejected": 2,
+  "requests": [
+    {
+      "request": "idle-a-request.json",
+      "output": "idle-a-attempt01-bore-small.png",
+      "status": "not adopted; bore smaller than whole projectile fins"
+    },
+    {
+      "request": "idle-a-request-02.json",
+      "output": "Idle_A.png",
+      "status": "adopted large complete tube baseline; source body102.1178"
+    },
+    {
+      "request": "Idle_B-request.json",
+      "output": "Idle_B-attempt01-scalp-clipped.png",
+      "status": "not adopted; scalp clipped at top"
+    },
+    {
+      "request": "Idle_B-request-02.json",
+      "output": "Idle_B.png",
+      "status": "adopted complete relaxed ordinary variation"
+    },
+    {
+      "request": "Fatigue_A-request.json",
+      "output": "Fatigue_A.png",
+      "status": "adopted tired low-headed forward lean"
+    },
+    {
+      "request": "Fatigue_B-request.json",
+      "output": "Fatigue_B.png",
+      "status": "adopted tired breathing recovery"
+    },
+    {
+      "request": "Move_B-request.json",
+      "output": "Move_B.png",
+      "status": "adopted near leg back/far leg front"
+    },
+    {
+      "request": "Move_A-request.json",
+      "output": "Move_A.png",
+      "status": "adopted near leg crossing foreground front/far leg back; crossbow reference lower limbs only"
+    }
+  ],
+  "production": "each request produces one complete full-body pose; no production pixel collage/edited effects",
+  "sourceArchive": "pre-tube02-originals/ (all ten old original PNGs, hash verified)",
+  "formalCurrent": "six closed-tube basic full sources/runtime replace six old same-key frames; three existing basic authors updated through official serialization; old four rail combat/hit frames and three corresponding authors remain unchanged/not counted as latest tube design",
+  "remaining": "five closed-tube combat/hit poses: two melee, one shooting, light and heavy hit; final independent preview; full ten-unit goal active",
+  "notes": "Original projectile and all six CSV unchanged. Existing previous specific refusal records retained; this phase eight outputs, no input refusal. Parameters remain in formal .asset only."
+}

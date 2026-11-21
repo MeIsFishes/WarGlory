@@ -1,0 +1,11 @@
+{
+  "pose": "Idle_B",
+  "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-6edd732f-6725-4db1-9d25-aad812986439.png",
+  "request": "shoulder-redesign/idle_b-request.json",
+  "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/shoulder-redesign/Crown_GOB_GrizzikFusion_OgreHunter_Idle_B.png",
+  "whole_frame": true,
+  "status": "superseded: meat retaining strap removed and independent wood club required",
+  "sha256": "B9402C36F97C0BB7C999A693DE2BF9EEDA4285ECA6D7ED64D7BAD81B06BAD4AE",
+  "width": 1199,
+  "height": 1312
+}

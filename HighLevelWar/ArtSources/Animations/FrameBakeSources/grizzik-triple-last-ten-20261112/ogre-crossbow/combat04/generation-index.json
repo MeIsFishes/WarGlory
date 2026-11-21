@@ -1,0 +1,66 @@
+{
+  "tool": "builtin image_gen",
+  "phase": "combat04",
+  "completedOutputs": 7,
+  "currentNewCharacters": 5,
+  "rejectedNewCharacters": 2,
+  "outputs": [
+    {
+      "pose": "Attack_01",
+      "generatedFile": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-001fabe2-c8b6-44d3-b46f-320107cd4acf.png",
+      "workspace": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/combat04/Crown_GOB_GrizzikFusion_OgreCrossbow_Attack_01.png",
+      "status": "superseded: spear too long",
+      "actualPose": "Attack_01"
+    },
+    {
+      "pose": "Attack_01_Revision",
+      "generatedFile": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-d50741cb-42cd-44ad-b95a-5b56470d3f17.png",
+      "workspace": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/combat04/Crown_GOB_GrizzikFusion_OgreCrossbow_Attack_01_Revision.png",
+      "status": "adopted",
+      "actualPose": "Attack_01"
+    },
+    {
+      "pose": "Attack_02",
+      "generatedFile": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-6dd4308e-ed3c-4223-8dd4-2025c4d4668c.png",
+      "workspace": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/combat04/Crown_GOB_GrizzikFusion_OgreCrossbow_Attack_02.png",
+      "status": "superseded: spear too long",
+      "actualPose": "Attack_02"
+    },
+    {
+      "pose": "Attack_02_Revision",
+      "generatedFile": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-0e50fc93-0d76-41d9-bbe4-acf3dda54e11.png",
+      "workspace": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/combat04/Crown_GOB_GrizzikFusion_OgreCrossbow_Attack_02_Revision.png",
+      "status": "adopted",
+      "actualPose": "Attack_02"
+    },
+    {
+      "pose": "Ranged_01",
+      "generatedFile": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-4c54b123-fede-4d2c-b872-c2e89d8ac8b4.png",
+      "workspace": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/combat04/Crown_GOB_GrizzikFusion_OgreCrossbow_Ranged_01.png",
+      "status": "adopted",
+      "actualPose": "Ranged_01"
+    },
+    {
+      "pose": "Hit_Light",
+      "generatedFile": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-8d4177b5-5fb3-44b4-9a84-31bac0d475a3.png",
+      "workspace": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/combat04/Crown_GOB_GrizzikFusion_OgreCrossbow_Hit_Light.png",
+      "status": "adopted",
+      "actualPose": "Hit_Light"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "generatedFile": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-c3ede6f5-91a1-471e-a2c4-fc0c127e7733.png",
+      "workspace": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/combat04/Crown_GOB_GrizzikFusion_OgreCrossbow_Hit_Heavy.png",
+      "status": "adopted",
+      "actualPose": "Hit_Heavy"
+    }
+  ],
+  "refusedRequest": {
+    "request": "projectile-request.json",
+    "record": "projectile-refusal.json",
+    "output": null
+  },
+  "projectileStatus": "No matching independent spear. Existing Crown_GOB_JAV_Projectile was inspected but has rope bindings, a different head and wooden butt, not adopted; no projectile row or fallback sprite assigned.",
+  "identityInputArchive": "input-identity-idle-a.png",
+  "notes": "Every character is a whole generated PNG. Both spear lengths corrected via full imagegen redraw; no code edits production pixels. Formal .asset is sole animation parameter source."
+}

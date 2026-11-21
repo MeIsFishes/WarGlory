@@ -1,0 +1,151 @@
+{
+  "date": "2026-11-12",
+  "visual": "Goblin_GrizzikFusion_RocketOgre",
+  "completeOutputs": 29,
+  "adoptedProjectile": {
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-f90747a3-8c54-4e2b-8480-b439d8fbe4fe.png",
+    "source": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Projectiles/Crown_GOB_GrizzikFusion_Rocket_Projectile.png"
+  },
+  "rejectedCount": 6,
+  "rejected": [
+    {
+      "result": "move-a-opposite-result.json",
+      "reason": "repeated B leg phase"
+    },
+    {
+      "result": "move-a-clear-crossing-result.json",
+      "reason": "repeated B leg phase"
+    },
+    {
+      "result": "attack-01-first-result.json",
+      "reason": "white wind ahead of toe"
+    },
+    {
+      "result": "ranged-result.json",
+      "status": "withdrawn after size review",
+      "archive": "withdrawn-ranged-overlong-rail.png",
+      "reason": "rail~30percent longer than ordinary pose/extra guide; first formal author/runtime removed"
+    },
+    {
+      "result": "tube-basics02/idle-a-attempt01-bore-small.png",
+      "reason": "new baseline bore below current projectile full-fin span"
+    },
+    {
+      "result": "tube-basics02/Idle_B-attempt01-scalp-clipped.png",
+      "reason": "scalp touches/crosses upper source edge; replaced by complete frame"
+    }
+  ],
+  "mapping": "first move-a request adopted as actual B; opposite A independently redrawn with new hip/support geometry. No pixel edits, leg swaps or effect compositing.",
+  "production": "one full pose or one complete standalone projectile per image; request/result files retained; provenance not runtime parameter source",
+  "current": "Eleven complete closed large-bore tube character source/runtime poses, seven official authors, matching independent rocket/formal row/LaunchOffset and796-square idle preview. Edit Mode art set complete; gameplay deferred; full last-ten goal active.",
+  "formalOldRailUnitSources": [
+    {
+      "pose": "Idle_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-f565339b-e14a-412d-986f-162619457d33.png"
+    },
+    {
+      "pose": "Idle_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-07e5418d-5be1-427a-ab17-c7cccbb206ef.png"
+    },
+    {
+      "pose": "Fatigue_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-13a3f460-b8a6-49dd-8336-307abae6a0bd.png"
+    },
+    {
+      "pose": "Fatigue_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-f8e1fd63-ae23-47bf-bb53-c241a4797729.png"
+    },
+    {
+      "pose": "Move_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-68abb826-2255-4925-b277-2bd5ee89cf8e.png"
+    },
+    {
+      "pose": "Move_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-18503e4b-ff21-44d0-8b22-7b144fbd9b26.png"
+    },
+    {
+      "pose": "Hit_Light",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-42334975-58b8-44f8-a656-c1e42a8a7f68.png"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-21c0cb3c-9f26-44a8-ac47-5e47009890e5.png"
+    },
+    {
+      "pose": "Attack_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-355da7c0-a090-435a-9f69-9e3c05645c0e.png"
+    },
+    {
+      "pose": "Attack_02",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-d5a4e213-9ed3-44ba-bd2f-fbf4e5f1dab4.png"
+    }
+  ],
+  "formalOldRailUnitSourceCount": 10,
+  "currentQualifiedTubeUnitSourceCount": 11,
+  "tubeCandidate": {
+    "source": "tube-idle-a-first-candidate.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-ffad36cd-d6d0-44ba-948f-54f76e928a53.png",
+    "status": "candidate only; complete closed large-bore tube; bore/fin clearance unresolved; no runtime import",
+    "sha256": "E8B546890936ADBDA24801CBB41C43CD3FC7E4376D64438F1C43E5D567928CC5"
+  },
+  "independentProjectileSourceCount": 1,
+  "failedRequests": [
+    {
+      "result": "ranged-rail-size-revision-result.json",
+      "request_id": "1d9f1817-15e4-4dc2-bc16-dd991f03f905",
+      "status": "moderation_blocked/input violence",
+      "output": false,
+      "retried": false
+    },
+    {
+      "result": "tube-idle-a-bore-revision-result.json",
+      "request_id": "022a7e9b-c9de-4593-8e03-6305d50c96e0",
+      "status": "moderation_blocked/input violence",
+      "output": false,
+      "retried": false
+    }
+  ],
+  "phases": [
+    "tube-basics02/generation-index.json",
+    "tube-combat03/generation-index.json"
+  ],
+  "latestPhase": "tube-combat03/generation-index.json",
+  "preTubeOriginalArchive": "tube-basics02/pre-tube02-originals/",
+  "currentCombatSources": [
+    {
+      "pose": "Attack_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-25598405-2e13-4365-83fe-1765297210c5.png",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Attack_01.png",
+      "request": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Attack_01-request.json",
+      "adopted": true
+    },
+    {
+      "pose": "Attack_02",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-30299dcc-fff5-4e33-a308-15550d29f054.png",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Attack_02.png",
+      "request": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Attack_02-request.json",
+      "adopted": true
+    },
+    {
+      "pose": "Ranged_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-23628240-d100-448a-abad-7eb461c59ccb.png",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Ranged_01.png",
+      "request": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Ranged_01-request.json",
+      "adopted": true
+    },
+    {
+      "pose": "Hit_Light",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-efb4c3af-1b27-4d4f-a2ad-80f96e1caae3.png",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Hit_Light.png",
+      "request": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Hit_Light-request.json",
+      "adopted": true
+    },
+    {
+      "pose": "Hit_Heavy",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-56f30e31-0f35-4c4f-abea-b43ae2c3eddd.png",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Hit_Heavy.png",
+      "request": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Hit_Heavy-request.json",
+      "adopted": true
+    }
+  ]
+}

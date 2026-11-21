@@ -1,0 +1,688 @@
+{
+  "purpose": "Independent game animation pose redraw and icon revision",
+  "bodyRef": "Approved tier-specific idle and correction notes",
+  "poses": [
+    {
+      "visual": "Empire_George_Level1",
+      "pose": "IdleA",
+      "generation": "exec-ab19b53b-de48-4871-838e-69f1e661da18.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1",
+      "runtimeFilename": "Empire_George_Level1_George_L1_Idle_A.png"
+    },
+    {
+      "visual": "Empire_George_Level1",
+      "pose": "IdleB",
+      "generation": "exec-81126c27-b79e-4cd2-9a8f-4234890f195a.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1",
+      "runtimeFilename": "Empire_George_Level1_George_L1_Idle_B.png"
+    },
+    {
+      "visual": "Empire_George_Level1",
+      "pose": "WalkA",
+      "generation": "exec-66a26041-1669-4ec3-a504-58a133ebd628.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1",
+      "runtimeFilename": "Empire_George_Level1_Motion_01.png"
+    },
+    {
+      "visual": "Empire_George_Level1",
+      "pose": "WalkB",
+      "generation": "exec-cdeec841-070c-4960-bd3b-a9ddc2dda36d.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1",
+      "runtimeFilename": "Empire_George_Level1_Motion_02.png"
+    },
+    {
+      "visual": "Empire_George_Level1",
+      "pose": "Thrust",
+      "generation": "exec-d26058b7-49c0-49eb-9164-f55f80eac161.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1",
+      "runtimeFilename": "Empire_George_Level1_Motion_03.png"
+    },
+    {
+      "visual": "Empire_George_Level1",
+      "pose": "Upward",
+      "generation": "exec-001684b7-acf6-4ead-b973-7538ba4e40b6.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1",
+      "runtimeFilename": "Empire_George_Level1_Motion_04.png"
+    },
+    {
+      "visual": "Empire_George_Level1",
+      "pose": "HitLight",
+      "generation": "exec-1326a4bb-4610-4076-8f02-cdc61d01c439.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1",
+      "runtimeFilename": "Empire_George_Level1_Motion_05.png"
+    },
+    {
+      "visual": "Empire_George_Level1",
+      "pose": "HitHeavy",
+      "generation": "exec-f3c13bcf-8345-40b7-833d-14bb569b5a99.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1",
+      "runtimeFilename": "Empire_George_Level1_Motion_06.png"
+    },
+    {
+      "visual": "Empire_George_Level1",
+      "pose": "FatigueA",
+      "generation": "exec-90515f17-04ac-49e8-abca-94e756d1e2ab.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1",
+      "runtimeFilename": "Empire_George_Level1_Motion_07.png"
+    },
+    {
+      "visual": "Empire_George_Level1",
+      "pose": "FatigueB",
+      "generation": "exec-c56f7f13-b93b-408a-bb9f-f86e813620d3.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1",
+      "runtimeFilename": "Empire_George_Level1_Motion_08.png"
+    },
+    {
+      "visual": "Empire_George_Level1",
+      "pose": "Charge",
+      "generation": "exec-215dd47d-bf67-4a65-99f9-84b2ebedc603.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1",
+      "runtimeFilename": "Empire_George_Level1_Motion_Charge.png"
+    },
+    {
+      "visual": "Empire_George_Level2",
+      "pose": "IdleA",
+      "generation": "exec-9566e7d7-f29d-4d20-86ec-a9ce4647d94f.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level2",
+      "runtimeFilename": "Empire_George_Level2_George_L2_Idle_A.png"
+    },
+    {
+      "visual": "Empire_George_Level2",
+      "pose": "IdleB",
+      "generation": "exec-09ff2149-93d2-41eb-ae96-78c4cdd070aa.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level2",
+      "runtimeFilename": "Empire_George_Level2_George_L2_Idle_B.png"
+    },
+    {
+      "visual": "Empire_George_Level2",
+      "pose": "WalkA",
+      "generation": "exec-3e3cb7f9-c689-4c47-9088-b8497dcf48c8.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level2",
+      "runtimeFilename": "Empire_George_Level2_Motion_01.png"
+    },
+    {
+      "visual": "Empire_George_Level2",
+      "pose": "WalkB",
+      "generation": "exec-65f07ea8-4037-42f3-b782-1a347e64ae60.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level2",
+      "runtimeFilename": "Empire_George_Level2_Motion_02.png"
+    },
+    {
+      "visual": "Empire_George_Level2",
+      "pose": "Thrust",
+      "generation": "exec-a22bff30-5d83-4681-a56a-b25fb74de1da.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level2",
+      "runtimeFilename": "Empire_George_Level2_Motion_03.png"
+    },
+    {
+      "visual": "Empire_George_Level2",
+      "pose": "Upward",
+      "generation": "exec-1265620d-0710-4702-8c00-f05d818f54d1.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level2",
+      "runtimeFilename": "Empire_George_Level2_Motion_04.png"
+    },
+    {
+      "visual": "Empire_George_Level2",
+      "pose": "HitLight",
+      "generation": "exec-b86e6134-99fb-47e8-88a2-1f5ec994055a.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level2",
+      "runtimeFilename": "Empire_George_Level2_Motion_05.png"
+    },
+    {
+      "visual": "Empire_George_Level2",
+      "pose": "HitHeavy",
+      "generation": "exec-4922d5c0-3db9-4a04-b386-9b7fce4256de.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level2",
+      "runtimeFilename": "Empire_George_Level2_Motion_06.png"
+    },
+    {
+      "visual": "Empire_George_Level2",
+      "pose": "FatigueA",
+      "generation": "exec-fead4e1f-a24e-49e8-a04a-194dfd998b54.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level2",
+      "runtimeFilename": "Empire_George_Level2_Motion_07.png"
+    },
+    {
+      "visual": "Empire_George_Level2",
+      "pose": "FatigueB",
+      "generation": "exec-dcf046e8-02f8-4bdc-8af9-d789965f290a.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level2",
+      "runtimeFilename": "Empire_George_Level2_Motion_08.png"
+    },
+    {
+      "visual": "Empire_George_Level2",
+      "pose": "Charge",
+      "generation": "exec-0dfc09bf-78ac-4a0f-b30c-70ca68bc90bd.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level2",
+      "runtimeFilename": "Empire_George_Level2_Motion_Charge.png"
+    },
+    {
+      "visual": "Empire_George_Level3",
+      "pose": "IdleA",
+      "generation": "exec-7db28fc9-adaa-43e6-b641-6febdc9f0251.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level3",
+      "runtimeFilename": "Empire_George_Level3_George_L3_Idle_A.png"
+    },
+    {
+      "visual": "Empire_George_Level3",
+      "pose": "IdleB",
+      "generation": "exec-1ce8d17b-5437-4a46-b66f-0cf9bf31a341.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level3",
+      "runtimeFilename": "Empire_George_Level3_George_L3_Idle_B.png"
+    },
+    {
+      "visual": "Empire_George_Level3",
+      "pose": "WalkA",
+      "generation": "exec-d235b1a3-1241-41e1-9b46-2d22845ce34f.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level3",
+      "runtimeFilename": "Empire_George_Level3_Motion_01.png"
+    },
+    {
+      "visual": "Empire_George_Level3",
+      "pose": "WalkB",
+      "generation": "exec-823d316e-d475-4f53-8b80-9bf069721978.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level3",
+      "runtimeFilename": "Empire_George_Level3_Motion_02.png"
+    },
+    {
+      "visual": "Empire_George_Level3",
+      "pose": "Thrust",
+      "generation": "exec-8edd51a9-b899-4817-b5f5-67fb4f4088d3.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level3",
+      "runtimeFilename": "Empire_George_Level3_Motion_03.png"
+    },
+    {
+      "visual": "Empire_George_Level3",
+      "pose": "Upward",
+      "generation": "exec-3bcf9fc6-d35c-4e7b-a3c1-85b2285d5921.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level3",
+      "runtimeFilename": "Empire_George_Level3_Motion_04.png"
+    },
+    {
+      "visual": "Empire_George_Level3",
+      "pose": "HitLight",
+      "generation": "exec-b54fa90d-65dd-429a-b276-47a10148bac3.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level3",
+      "runtimeFilename": "Empire_George_Level3_Motion_05.png"
+    },
+    {
+      "visual": "Empire_George_Level3",
+      "pose": "HitHeavy",
+      "generation": "exec-71571a4e-2eed-4522-92d9-f5e1d0483946.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level3",
+      "runtimeFilename": "Empire_George_Level3_Motion_06.png"
+    },
+    {
+      "visual": "Empire_George_Level3",
+      "pose": "FatigueA",
+      "generation": "exec-876f5072-eb2a-4f0f-b9bf-915249cb4138.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level3",
+      "runtimeFilename": "Empire_George_Level3_Motion_07.png"
+    },
+    {
+      "visual": "Empire_George_Level3",
+      "pose": "FatigueB",
+      "generation": "exec-1713e8a7-1d3c-46c0-9260-c26e7288421f.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level3",
+      "runtimeFilename": "Empire_George_Level3_Motion_08.png"
+    },
+    {
+      "visual": "Empire_George_Level3",
+      "pose": "Charge",
+      "generation": "exec-4b0e7afc-c2b8-4ed4-8d1c-f0d4b420a94a.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level3",
+      "runtimeFilename": "Empire_George_Level3_Motion_Charge.png"
+    },
+    {
+      "visual": "Empire_George_Level4",
+      "pose": "IdleA",
+      "generation": "exec-420245d9-6de5-4874-85b6-47f9a7b37b4d.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level4",
+      "runtimeFilename": "Empire_George_Level4_George_L4_Idle_A.png"
+    },
+    {
+      "visual": "Empire_George_Level4",
+      "pose": "IdleB",
+      "generation": "exec-0da4551b-4aae-42d8-9b8d-8a361bf2d441.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level4",
+      "runtimeFilename": "Empire_George_Level4_George_L4_Idle_B.png"
+    },
+    {
+      "visual": "Empire_George_Level4",
+      "pose": "WalkA",
+      "generation": "exec-92f79dfb-960f-4473-b667-c3194654567b.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level4",
+      "runtimeFilename": "Empire_George_Level4_Motion_01.png"
+    },
+    {
+      "visual": "Empire_George_Level4",
+      "pose": "WalkB",
+      "generation": "exec-9616fa39-b6b8-4fbe-b07d-aa22b08219d4.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level4",
+      "runtimeFilename": "Empire_George_Level4_Motion_02.png"
+    },
+    {
+      "visual": "Empire_George_Level4",
+      "pose": "Thrust",
+      "generation": "exec-dfd7448f-1750-41f7-883c-f56131da0ea4.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level4",
+      "runtimeFilename": "Empire_George_Level4_Motion_03.png"
+    },
+    {
+      "visual": "Empire_George_Level4",
+      "pose": "Upward",
+      "generation": "exec-cb4a8340-0775-4d6d-b1af-120baabce281.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level4",
+      "runtimeFilename": "Empire_George_Level4_Motion_04.png"
+    },
+    {
+      "visual": "Empire_George_Level4",
+      "pose": "HitLight",
+      "generation": "exec-0de5e11b-e6e1-4d89-9521-0dc78d48a896.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level4",
+      "runtimeFilename": "Empire_George_Level4_Motion_05.png"
+    },
+    {
+      "visual": "Empire_George_Level4",
+      "pose": "HitHeavy",
+      "generation": "exec-1498e2a6-0f76-4c8d-89c9-56b7893bc333.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level4",
+      "runtimeFilename": "Empire_George_Level4_Motion_06.png"
+    },
+    {
+      "visual": "Empire_George_Level4",
+      "pose": "FatigueA",
+      "generation": "exec-890bfc63-4140-47ed-bc62-33b024e208b3.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level4",
+      "runtimeFilename": "Empire_George_Level4_Motion_07.png"
+    },
+    {
+      "visual": "Empire_George_Level4",
+      "pose": "FatigueB",
+      "generation": "exec-3f437bec-577f-4de1-b319-c8865616ab16.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level4",
+      "runtimeFilename": "Empire_George_Level4_Motion_08.png"
+    },
+    {
+      "visual": "Empire_George_Level4",
+      "pose": "Charge",
+      "generation": "exec-23cb781b-c066-4767-9832-0d5c6318f2f1.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level4",
+      "runtimeFilename": "Empire_George_Level4_Motion_Charge.png"
+    },
+    {
+      "visual": "Empire_George_Level5",
+      "pose": "IdleA",
+      "generation": "exec-b326b455-2f41-49ec-bf82-a05ecc8a7801.png",
+      "padded": true,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level5",
+      "runtimeFilename": "Empire_George_Level5_George_L5_Idle_A.png"
+    },
+    {
+      "visual": "Empire_George_Level5",
+      "pose": "IdleB",
+      "generation": "exec-6bfbfacf-d67f-4211-ba05-f9b0b421b283.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level5",
+      "runtimeFilename": "Empire_George_Level5_George_L5_Idle_B.png"
+    },
+    {
+      "visual": "Empire_George_Level5",
+      "pose": "WalkA",
+      "generation": "exec-fa16afc6-81ea-4d9c-aedd-0ee110a1c862.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level5",
+      "runtimeFilename": "Empire_George_Level5_Motion_01.png"
+    },
+    {
+      "visual": "Empire_George_Level5",
+      "pose": "WalkB",
+      "generation": "exec-0e1523aa-596b-4a42-ad7a-e6af89bb78ef.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level5",
+      "runtimeFilename": "Empire_George_Level5_Motion_02.png"
+    },
+    {
+      "visual": "Empire_George_Level5",
+      "pose": "Thrust",
+      "generation": "exec-9e0b9ebe-b191-4fb8-806f-4e1e3bb0717c.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level5",
+      "runtimeFilename": "Empire_George_Level5_Motion_03.png"
+    },
+    {
+      "visual": "Empire_George_Level5",
+      "pose": "Upward",
+      "generation": "exec-902f8dc8-9ceb-45db-b4aa-43773fa49cad.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level5",
+      "runtimeFilename": "Empire_George_Level5_Motion_04.png"
+    },
+    {
+      "visual": "Empire_George_Level5",
+      "pose": "HitLight",
+      "generation": "exec-bc8a359a-bc38-4aa4-ae25-938f5f35968e.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level5",
+      "runtimeFilename": "Empire_George_Level5_Motion_05.png"
+    },
+    {
+      "visual": "Empire_George_Level5",
+      "pose": "HitHeavy",
+      "generation": "exec-3216c771-5db9-40a5-b80a-b7e01938d6c8.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level5",
+      "runtimeFilename": "Empire_George_Level5_Motion_06.png"
+    },
+    {
+      "visual": "Empire_George_Level5",
+      "pose": "FatigueA",
+      "generation": "exec-94e77029-9186-44fc-aef1-b02c33fa99f9.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level5",
+      "runtimeFilename": "Empire_George_Level5_Motion_07.png"
+    },
+    {
+      "visual": "Empire_George_Level5",
+      "pose": "FatigueB",
+      "generation": "exec-3e3aea28-2ad5-49fa-bee9-108fed22dd66.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level5",
+      "runtimeFilename": "Empire_George_Level5_Motion_08.png"
+    },
+    {
+      "visual": "Empire_George_Level5",
+      "pose": "Charge",
+      "generation": "exec-b9a4eaf2-1d17-40b7-bc60-18ac6da64013.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level5",
+      "runtimeFilename": "Empire_George_Level5_Motion_Charge.png"
+    },
+    {
+      "visual": "Empire_OrderKnight",
+      "pose": "IdleA",
+      "generation": "exec-138b92f4-c0a2-42c7-851c-01c038112381.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_OrderKnight",
+      "runtimeFilename": "Empire_OrderKnight_OrderKnight_Idle_A.png"
+    },
+    {
+      "visual": "Empire_OrderKnight",
+      "pose": "IdleB",
+      "generation": "exec-f68325f5-9c5a-4bb5-ab64-75b6eea9cfba.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_OrderKnight",
+      "runtimeFilename": "Empire_OrderKnight_OrderKnight_Idle_B.png"
+    },
+    {
+      "visual": "Empire_OrderKnight",
+      "pose": "WalkA",
+      "generation": "exec-b36e2c52-5ba8-4c3e-86dd-28dd5c4dc4a4.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_OrderKnight",
+      "runtimeFilename": "Empire_OrderKnight_Motion_01.png"
+    },
+    {
+      "visual": "Empire_OrderKnight",
+      "pose": "WalkB",
+      "generation": "exec-437fbe5e-1608-427c-b86d-9003e2d47793.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_OrderKnight",
+      "runtimeFilename": "Empire_OrderKnight_Motion_02.png"
+    },
+    {
+      "visual": "Empire_OrderKnight",
+      "pose": "Thrust",
+      "generation": "exec-1e5e1dac-e511-464f-82fb-da9e314ad858.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_OrderKnight",
+      "runtimeFilename": "Empire_OrderKnight_Motion_03.png"
+    },
+    {
+      "visual": "Empire_OrderKnight",
+      "pose": "Upward",
+      "generation": "exec-6ce354be-0224-4656-8ce7-3134096da925.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_OrderKnight",
+      "runtimeFilename": "Empire_OrderKnight_Motion_04.png"
+    },
+    {
+      "visual": "Empire_OrderKnight",
+      "pose": "HitLight",
+      "generation": "exec-4054d243-5982-4b3d-98be-987bc9ff19c3.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_OrderKnight",
+      "runtimeFilename": "Empire_OrderKnight_Motion_05.png"
+    },
+    {
+      "visual": "Empire_OrderKnight",
+      "pose": "HitHeavy",
+      "generation": "exec-567dafa2-79e4-4cf3-8f1a-fb801015dea5.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_OrderKnight",
+      "runtimeFilename": "Empire_OrderKnight_Motion_06.png"
+    },
+    {
+      "visual": "Empire_OrderKnight",
+      "pose": "FatigueA",
+      "generation": "exec-365ea054-baa0-4ef4-b348-8ee4a9b4fdd9.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_OrderKnight",
+      "runtimeFilename": "Empire_OrderKnight_Motion_07.png"
+    },
+    {
+      "visual": "Empire_OrderKnight",
+      "pose": "FatigueB",
+      "generation": "exec-3e11ee0f-efd6-4117-bc61-bb98bcdf4e7b.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_OrderKnight",
+      "runtimeFilename": "Empire_OrderKnight_Motion_08.png"
+    },
+    {
+      "visual": "Empire_OrderKnight",
+      "pose": "Charge",
+      "generation": "exec-5c1c84e3-8ece-4d9c-bca7-b3ef673a99bf.png",
+      "padded": false,
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_OrderKnight",
+      "runtimeFilename": "Empire_OrderKnight_Motion_Charge.png"
+    },
+    {
+      "visual": "Empire_SquireCavalry",
+      "pose": "WalkA",
+      "generation": "exec-8509102b-b674-4d1a-b236-403b4365dda8.png",
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_SquireCavalry",
+      "runtimeFilename": "Empire_SquireCavalry_Motion_01.png"
+    },
+    {
+      "visual": "Empire_SquireCavalry",
+      "pose": "WalkB",
+      "generation": "exec-9edad078-1dfb-4725-a143-985e4e684cb0.png",
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_SquireCavalry",
+      "runtimeFilename": "Empire_SquireCavalry_Motion_02.png"
+    },
+    {
+      "visual": "Empire_SquireCavalry",
+      "pose": "Thrust",
+      "generation": "exec-22a5b325-c8eb-4d22-9152-91556b29fb3a.png",
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_SquireCavalry",
+      "runtimeFilename": "Empire_SquireCavalry_Motion_03.png"
+    },
+    {
+      "visual": "Empire_SquireCavalry",
+      "pose": "Upward",
+      "generation": "exec-d0fd2968-5087-48df-9639-a33c2b53aaf6.png",
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_SquireCavalry",
+      "runtimeFilename": "Empire_SquireCavalry_Motion_04.png"
+    },
+    {
+      "visual": "Empire_SquireCavalry",
+      "pose": "HitLight",
+      "generation": "exec-aa5aeb11-3845-4a34-8e18-ce2251f8c83c.png",
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_SquireCavalry",
+      "runtimeFilename": "Empire_SquireCavalry_Motion_05.png"
+    },
+    {
+      "visual": "Empire_SquireCavalry",
+      "pose": "HitHeavy",
+      "generation": "exec-5debc1c6-d108-461f-923f-65f817d49fa6.png",
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_SquireCavalry",
+      "runtimeFilename": "Empire_SquireCavalry_Motion_06.png"
+    },
+    {
+      "visual": "Empire_SquireCavalry",
+      "pose": "FatigueA",
+      "generation": "exec-67f987a1-756b-4114-86aa-f0182a0c4b16.png",
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_SquireCavalry",
+      "runtimeFilename": "Empire_SquireCavalry_Motion_07.png"
+    },
+    {
+      "visual": "Empire_SquireCavalry",
+      "pose": "FatigueB",
+      "generation": "exec-999527cb-4fa4-49eb-baf9-e7bcaddb7bd2.png",
+      "sourceDirectory": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_SquireCavalry",
+      "runtimeFilename": "Empire_SquireCavalry_Motion_08.png"
+    }
+  ],
+  "icons": [
+    {
+      "icon": "Crown_George_KnightScout",
+      "generation": "exec-61bdf0da-b5f6-49d6-879e-2b175bc16347.png",
+      "background": "#000F49",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_KnightScout.png"
+    },
+    {
+      "icon": "Crown_George_KnightKnight",
+      "generation": "exec-4b255c4f-7d13-4a07-bf3e-2e40a6b99d62.png",
+      "background": "#000F49",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_KnightKnight.png"
+    },
+    {
+      "icon": "Crown_George_Lance1",
+      "generation": "exec-df16e694-1f38-433b-9801-6b92b6ad1da1.png",
+      "background": "#0C213F",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_Lance1.png"
+    },
+    {
+      "icon": "Crown_George_Lance2",
+      "generation": "exec-75092f91-8101-4d62-8a99-90311cf451ec.png",
+      "background": "#0C213F",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_Lance2.png"
+    },
+    {
+      "icon": "Crown_George_Fitness1",
+      "generation": "exec-25d52667-fd58-4109-b976-45176616d2ae.png",
+      "background": "#0C213F",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_Fitness1.png"
+    },
+    {
+      "icon": "Crown_George_Fitness2",
+      "generation": "exec-08201cd5-483d-4f1f-bc67-11e76b914dfe.png",
+      "background": "#0C213F",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_Fitness2.png"
+    },
+    {
+      "icon": "Crown_George_Armor1",
+      "generation": "exec-5a723ca0-dfdf-4148-a8b5-58a412fba54b.png",
+      "background": "#0C213F",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_Armor1.png"
+    },
+    {
+      "icon": "Crown_George_Armor2",
+      "generation": "exec-7be6c375-81b7-4351-a109-445fa147bf90.png",
+      "background": "#0C213F",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_Armor2.png"
+    },
+    {
+      "icon": "Crown_George_Riding",
+      "generation": "exec-4cb8910e-ca97-42ef-b808-ec766ea14352.png",
+      "background": "#0C213F",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_Riding.png"
+    },
+    {
+      "icon": "Crown_George_HolyLance",
+      "generation": "exec-2c618ae0-d693-43ae-9e86-b89bb3dc9e58.png",
+      "background": "#0C213F",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_HolyLance.png"
+    },
+    {
+      "icon": "Crown_George_Shield",
+      "generation": "exec-98e2f666-eae5-4319-a77b-a2ab7c29984e.png",
+      "background": "#0C213F",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_Shield.png"
+    },
+    {
+      "icon": "Crown_George_Legend",
+      "generation": "exec-6ae6a136-6417-4aa1-8229-2e83975c98c4.png",
+      "background": "#0C213F",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_Legend.png"
+    },
+    {
+      "icon": "Crown_George_Charge",
+      "generation": "exec-101fa274-9855-4f66-8a29-98b04b288b11.png",
+      "background": "#0C213F",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_Charge.png"
+    },
+    {
+      "icon": "Crown_George_Meditation",
+      "generation": "exec-584bb6d2-21d7-44bf-9290-6d92b8d5a3b9.png",
+      "background": "#0C213F",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_Meditation.png"
+    },
+    {
+      "icon": "Crown_George_Saint",
+      "generation": "exec-a847b3aa-9f66-4916-960d-8b1deba78872.png",
+      "background": "#0C213F",
+      "subject": "ArtSources/General/Originals/Crown/Art/Heroes/George/Icons/Subjects/Crown_George_Saint.png"
+    }
+  ],
+  "finalReference": {
+    "walkA": "Empire_George_Level1_Motion_01",
+    "targetReductionPercent": 20,
+    "measuredReductionPercent": 20.0,
+    "trimMeasurement": "guard center approximately y=900; original tip y=26, applied tip y=201 on 1024x1536, 874 to 699 px"
+  }
+}

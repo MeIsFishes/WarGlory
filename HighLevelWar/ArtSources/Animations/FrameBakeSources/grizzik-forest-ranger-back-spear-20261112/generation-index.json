@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-12",
+  "tool": "builtin image_gen",
+  "status": "USER_SUPERSEDED_NOT_IMPORTED",
+  "reason": "用户最新要求参考北境边防军：手持长矛，背负弓＋普通箭袋。此前手持弓/背矛设定被替代。",
+  "calls": 3,
+  "candidates": 2,
+  "technicalRejects": 1,
+  "newStage": "../grizzik-forest-ranger-held-spear-20261112",
+  "outputs": [
+    {
+      "exec": "6b3fdb3b-e532-4f1c-88ad-d3285dd2cab8",
+      "file": "iterations/Idle_A-short-crooked-back-spear-rejected.png",
+      "status": "technical reject: short/crooked shaft"
+    },
+    {
+      "exec": "0b57ff1f-eb0b-4be7-bc85-cb9312a9b58d",
+      "file": "current/Crown_GOB_GrizzikFusion_ForestRanger_Idle_A.png",
+      "status": "superseded by user; not imported"
+    },
+    {
+      "exec": "eaa5fe18-4362-46a9-bb9a-d6f7b01b6d71",
+      "file": "current/Crown_GOB_GrizzikFusion_ForestRanger_Idle_B.png",
+      "status": "superseded by user; not imported"
+    }
+  ],
+  "notExecuted": [
+    "Fatigue_A",
+    "Fatigue_B",
+    "Move_A",
+    "Move_B",
+    "Hit_Light",
+    "Hit_Heavy"
+  ]
+}

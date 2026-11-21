@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-12",
+  "status": "USER_SUPERSEDED_NOT_IMPORTED",
+  "reason": "用户要求巡林客背后独立长矛＋普通箭袋；不射击长矛，原长箭兼短矛整批失效。正式1148动画/PD/2389manifest尚未为此分支变更。",
+  "tool": "builtin image_gen",
+  "requests": 16,
+  "candidatesBeforeSteering": 9,
+  "technicalRejects": 7,
+  "notExecuted": [
+    "request-attack-01.json",
+    "request-attack-02.json"
+  ],
+  "newStage": "../grizzik-forest-ranger-back-spear-20261112/",
+  "candidates": [
+    {
+      "pose": "Idle_A",
+      "exec": "fb000d37-3c64-4e00-85b5-b288bfaa6c17",
+      "file": "current/Crown_GOB_GrizzikFusion_ForestRanger_Idle_A.png",
+      "status": "superseded; no formal use"
+    },
+    {
+      "pose": "Idle_B",
+      "exec": "9a8d53df-d729-4514-97c2-7bb27360b663",
+      "file": "current/Crown_GOB_GrizzikFusion_ForestRanger_Idle_B.png",
+      "status": "superseded; no formal use"
+    },
+    {
+      "pose": "Fatigue_A",
+      "exec": "5ef8bfd9-d3c9-490e-8a4a-2adc6df780aa",
+      "file": "current/Crown_GOB_GrizzikFusion_ForestRanger_Fatigue_A.png",
+      "status": "superseded; no formal use"
+    },
+    {
+      "pose": "Fatigue_B",
+      "exec": "c458ff55-8c39-4aef-95fe-2fffa5b92eac",
+      "file": "current/Crown_GOB_GrizzikFusion_ForestRanger_Fatigue_B.png",
+      "status": "superseded; no formal use"
+    },
+    {
+      "pose": "Move_A",
+      "exec": "ef784953-0f9a-4fda-a40c-70d84cbf4aee",
+      "file": "current/Crown_GOB_GrizzikFusion_ForestRanger_Move_A.png",
+      "status": "superseded; no formal use"
+    },
+    {
+      "pose": "Move_B",
+      "exec": "26a3a601-d942-422a-91d2-d035076b910f",
+      "file": "current/Crown_GOB_GrizzikFusion_ForestRanger_Move_B.png",
+      "status": "superseded; no formal use"
+    },
+    {
+      "pose": "Ranged_01",
+      "exec": "63b81075-776d-43c3-840a-26d62a94fff4",
+      "file": "current/Crown_GOB_GrizzikFusion_ForestRanger_Ranged_01.png",
+      "status": "superseded; no formal use"
+    },
+    {
+      "pose": "Hit_Light",
+      "exec": "32b44cf3-3c90-4be3-a36f-2600a8c7dae5",
+      "file": "current/Crown_GOB_GrizzikFusion_ForestRanger_Hit_Light.png",
+      "status": "superseded; no formal use"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "exec": "aaf78dd8-f321-47c8-809d-a2c5ef992a9a",
+      "file": "current/Crown_GOB_GrizzikFusion_ForestRanger_Hit_Heavy.png",
+      "status": "superseded; no formal use"
+    }
+  ],
+  "rejects": [
+    {
+      "exec": "91d52f05-b66d-4b48-9c1a-650777ca0924",
+      "file": "iterations/Idle_A-quiver-heads-rejected.png",
+      "reason": "stored heads up"
+    },
+    {
+      "exec": "1b9dee54-c07b-4cfa-9f4a-770e6af30644",
+      "file": "iterations/Ranged_01-small-bow-arrow-rejected.png",
+      "reason": "bow/arrow too short/thin"
+    },
+    {
+      "exec": "c37de67b-23aa-4731-b955-0776f89ab63b",
+      "file": "iterations/Ranged_01-triangular-head-rejected.png",
+      "reason": "arrowhead differs prior leaf"
+    },
+    {
+      "exec": "5ab6568d-98a4-41a2-beae-e82563c94af7",
+      "file": "iterations/Fatigue_A-short-lower-limb-rejected.png",
+      "reason": "short lower bow limb"
+    },
+    {
+      "exec": "3dd780f3-4101-47a1-b739-928d8abc7be8",
+      "file": "iterations/Fatigue_B-faint-haze-rejected.png",
+      "reason": "real alpha4 haze"
+    },
+    {
+      "exec": "2ce0b204-8f51-4bef-ae1a-6654ec853dda",
+      "file": "iterations/Move_B-same-contact-rejected.png",
+      "reason": "same support phase"
+    },
+    {
+      "exec": "fee0b19c-13df-438a-979a-c9ef469b0d1f",
+      "file": "iterations/Move_B-rear-foot-facing-rejected.png",
+      "reason": "lifted far foot faces backwards"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pose": "Idle_A",
+  "status": "adopted complete frame; formal source/runtime/authors and 134 sample coverage verified",
+  "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-58264679-86ec-4766-bafa-2acbafd3b81d.png",
+  "request": "idle-a-backcarry-revision-request.json",
+  "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Idle_A.png",
+  "sha256": "DF985B69959CC9214BE65BDC4006AD4DEC6E6A0027F872C0C5D1A1E80B63B358",
+  "whole_frame": true
+}

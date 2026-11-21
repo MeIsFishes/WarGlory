@@ -1,0 +1,26 @@
+[
+  {
+    "pose": "Hit_Light",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-6df21348-158b-41ae-9a06-715c81b4dea5.png",
+    "request": "hit_light-request.json",
+    "archive": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/rejected-hit-light-bent-string-v1.png",
+    "reason": "Close diagnostic confirms UNDRAWN bowstring bends near hand; must be a single straight chord.",
+    "status": "rejected whole-frame output; use archive path, not active pose filename"
+  },
+  {
+    "pose": "Ranged_01",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-8d137bb6-0e72-40b7-88d3-7ab4f188a09e.png",
+    "request": "ranged-request.json",
+    "archive": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/rejected-ranged-nock-v1.png",
+    "reason": "Close diagnostic upper string extrapolation does not meet arrow-tail/finger nock shared with lower segment.",
+    "status": "rejected whole-frame output; use archive path, not active pose filename"
+  },
+  {
+    "pose": "Ranged_01",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-51f1d2dd-6c3f-4c45-b004-acfbba2af73d.png",
+    "request": "ranged-single-nock-request.json",
+    "archive": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/rejected-ranged-nock-v2.png",
+    "reason": "Revision close detail still has V intersection inside fletching instead of actual arrow-tail/drawing fingers; reject, redesign draw-hand from baseline.",
+    "status": "rejected whole-frame output; use archive path, not active pose filename"
+  }
+]

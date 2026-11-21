@@ -1,0 +1,17 @@
+﻿{
+    "tool":  "built-in image_gen",
+    "unit":  "Empire_Spearman",
+    "reference":  "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-SPR/Crown_IMP_SPR_Idle_Flat_01.png",
+    "frames":  [
+                   {
+                       "key":  "Crown_IMP_SPR_Fatigue_01",
+                       "prompt":  "Use case: stylized-concept. Asset type: a SINGLE full-body transparent PNG game unit pose, fatigue idle frame A. Input image is the exact character identity, equipment, rendering style and canvas registration reference. Repaint this SAME imperial spearman exhausted after combat: lean torso forward at the hips, head lowered, knees slightly bent, tired shoulders. His right hand grips the straight wooden spear shaft at about waist height; rotate the spear to nearly upright and plant its blunt butt on the ground beside his right boot for support, with the metal spearhead pointing upward. Left arm retains the exact red kite shield with cream border and cream crown emblem, hanging lower beside the body, no equipment disappearing. Preserve steel nasal helmet, red hood/cape, cream edged red tunic, gray armor, brown gloves and boots, same stout adult body proportions, same clean dark outlines and hand-painted game shading, facing right three-quarter view. Same complete canvas as reference, same character pixel scale and feet ground baseline, ample transparent padding above for complete uncut spear; natural fatigued bending lowers head, do not enlarge the body to fill canvas. Single character only, exactly two arms, two legs; continuous straight spear firmly passing through gripping hand. Real transparent alpha background, no floor, shadow blob, text, diagram, duplicated figure, motion lines or decorative effects. This is a resting breathing pose, not an attack or wound.",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-218b5e11-880c-4291-81e8-d18f9113ac6f.png"
+                   },
+                   {
+                       "key":  "Crown_IMP_SPR_Fatigue_02",
+                       "status":  "generated",
+                       "generated":  "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-823b8413-618d-4c38-bcfe-5ca808832e72.png"
+                   }
+               ]
+}

@@ -1,0 +1,8 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Precise local correction of this full transparent character image. Each hanging hip armor panel now has FOUR horizontal iron plates. Replace those four plates with EXACTLY THREE larger overlapping horizontal iron plates on the left hip and EXACTLY THREE on the right hip. Count visually top/middle/bottom, no fourth strip, no extra lower metal edge that could read as another plate. Keep their overall panel outline and length, each of the three plates spans about one third of the panel height. Do not change any other pixels or equipment: face, green body proportions, three shoulder plates on each side, three chest sections with X ties, bow and bowstring, diagonal back scabbard and sheathed nodachi hilt, ordinary arrow quiver, cloth colors, hands, feet, pose and full 1536x1024 canvas remain identical. Genuine transparent background, no shadow/halo/floor. One complete idle pose.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-samurai-archer-20261112/iterations/Idle_A_four_waist_plates.png"
+  ],
+  "transparent_background": true
+}

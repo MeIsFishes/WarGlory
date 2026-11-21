@@ -1,0 +1,7 @@
+{
+  "tool": "builtin image_gen",
+  "pose": "Idle_B",
+  "request": "core-requests.json#Idle_B",
+  "output": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-2ecfdcfe-12e0-4d0c-a91e-7dec06d2cc3c.png",
+  "status": "candidate; check top helmet alpha before adoption"
+}

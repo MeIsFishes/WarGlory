@@ -1,0 +1,11 @@
+{
+  "pose": "Hit_Light",
+  "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-982f0135-a15f-4899-8996-602663175fca.png",
+  "request": "shoulder-redesign/hit_light-request.json",
+  "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/shoulder-redesign/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Light.png",
+  "whole_frame": true,
+  "status": "superseded: meat retaining strap removed and independent wood club required",
+  "sha256": "DC36DAB0D24FF252EB8FB09F32BC79A9B87D209B88F1B8FF107BB6B2D405A7A1",
+  "width": 1199,
+  "height": 1312
+}

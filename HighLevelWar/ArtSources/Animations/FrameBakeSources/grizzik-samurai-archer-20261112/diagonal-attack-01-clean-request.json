@@ -1,0 +1,8 @@
+{
+  "key": "Attack_01_Clean",
+  "prompt": "Edit this ONE complete samurai-archer upward slash image locally. Clean the broad WHITE upward wind band: keep its exact low-front-to-high-right arc and tapered connection to the current high sword TIP, but make both edges smooth and continuous, removing all detached white flecks/splashes/dots in surrounding transparent space, especially near the top/right margin and below the arc. Keep all blade/body/hand pixels and poses unchanged. Also restore the quiver's narrow SILVER-GRAY IRON top rim with 3-4 visible silver rivets, matching the iron trim in reference2 idle A; currently the rim is plain brown. Do not change the quiver size or arrows. Preserve the character's exact head/body proportions, skin/clothing/armor colors, all nodachi blade/handle/guard/pommel geometry, grips, diagonal back bow, harness and feet, complete canvas and genuine transparency. One full pose, no ground/halo/fog or labels.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-samurai-archer-20261112/iterations/Attack_01_speckled.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-samurai-archer-20261112/current/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_A.png"
+  ]
+}

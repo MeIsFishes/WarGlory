@@ -1,0 +1,179 @@
+{
+  "tool": "builtin_image_gen",
+  "outputs": 17,
+  "adopted": 9,
+  "supersededForAlpha": 8,
+  "reusedExistingIdleA": "current/Crown_GOB_GrizzikFusion_FireLancer_Idle_A.png",
+  "calls": [
+    {
+      "request": "01-Fatigue_A.json",
+      "pose": "Fatigue_A",
+      "output": "iterations/01-fatigue-a.png",
+      "sha256": "ce8562d1f8d8a7c3c6b976dcf82da63c80aa06027e0483819a4fba875103849d",
+      "selected": false,
+      "status": "superseded-nonzero-background-alpha",
+      "inputSnapshot": "reference/Crown_GOB_GrizzikFusion_FireLancer_Fatigue_A.png",
+      "rawOutput": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-51643084-2682-4c7c-b003-416d06fc6989.png"
+    },
+    {
+      "request": "02-Fatigue_B.json",
+      "pose": "Fatigue_B",
+      "output": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/02-fatigue_b.png",
+      "sha256": "7bd8650935e8af62976a67db34f4c76d0f8beb8930256835a9bb937572fffa36",
+      "selected": false,
+      "status": "superseded-nonzero-background-alpha",
+      "inputSnapshot": "reference/Crown_GOB_GrizzikFusion_FireLancer_Fatigue_B.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-20133c62-27c4-4775-ae91-7274425ee849.png"
+    },
+    {
+      "request": "03-Move_A.json",
+      "pose": "Move_A",
+      "output": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/03-move_a.png",
+      "sha256": "3f0327480e9123dd64eaf4e8bb8634af086bd5bbd1e40b2831416153683ce57b",
+      "selected": false,
+      "status": "superseded-nonzero-background-alpha",
+      "inputSnapshot": "reference/Crown_GOB_GrizzikFusion_FireLancer_Move_A.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-7ca05363-aedb-41d5-9ab5-05b6860da4d4.png"
+    },
+    {
+      "request": "04-Move_B.json",
+      "pose": "Move_B",
+      "output": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/04-move_b.png",
+      "sha256": "c5ae809adace5a124c5ed137582a7cf07a5d6b4ad3722110393133c5e481052d",
+      "selected": false,
+      "status": "superseded-nonzero-background-alpha",
+      "inputSnapshot": "reference/Crown_GOB_GrizzikFusion_FireLancer_Move_B.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-1addeeb0-f8bf-442e-b1cd-30de86f3dcc2.png"
+    },
+    {
+      "request": "05-Idle_B.json",
+      "pose": "Idle_B",
+      "output": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/05-idle_b.png",
+      "sha256": "9bfda642f1083c6481cc1a6470b8d106630e98a72ccf93d92e37fe4875e3975f",
+      "selected": false,
+      "status": "superseded-nonzero-background-alpha",
+      "inputSnapshot": "reference/Crown_GOB_GrizzikFusion_FireLancer_Idle_B.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-10bf3a47-e449-42a7-8920-d5fbb8610e42.png"
+    },
+    {
+      "request": "06-Attack_01.json",
+      "pose": "Attack_01",
+      "output": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/06-attack_01.png",
+      "sha256": "5bdb2f86169522bdb68f1c13f749c5c78245d9975d85228fcb0d5977d7d3afae",
+      "selected": false,
+      "status": "superseded-nonzero-background-alpha",
+      "inputSnapshot": "reference/Crown_GOB_GrizzikFusion_FireLancer_Attack_01.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-fc5100f0-4733-42d2-856e-95e46efe9535.png"
+    },
+    {
+      "request": "07-Attack_02.json",
+      "pose": "Attack_02",
+      "output": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/07-attack_02.png",
+      "sha256": "c5247973239f17c9ed78bc31b472efc82786fdce7ccac9747d19353b479134a7",
+      "selected": false,
+      "status": "superseded-nonzero-background-alpha",
+      "inputSnapshot": "reference/Crown_GOB_GrizzikFusion_FireLancer_Attack_02.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-d6c697ce-e513-4b0b-b372-5b4a64074206.png"
+    },
+    {
+      "request": "08-Hit_Light.json",
+      "pose": "Hit_Light",
+      "output": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/08-hit_light.png",
+      "sha256": "aecf49e80080c2a6bf39ee4aefe423cd351c8243fe64fcf03ff00c481837fcaa",
+      "selected": false,
+      "status": "superseded-nonzero-background-alpha",
+      "inputSnapshot": "reference/Crown_GOB_GrizzikFusion_FireLancer_Hit_Light.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-9f75e913-0676-4b87-8b72-32a9afa3e8ee.png"
+    },
+    {
+      "request": "09-Hit_Heavy.json",
+      "pose": "Hit_Heavy",
+      "output": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/09-hit_heavy.png",
+      "sha256": "d8c0cba94250711aa1c36b1a5ab3cf03fbd0fe2d802178c613462cc84349ba9c",
+      "selected": true,
+      "status": "formally-adopted",
+      "inputSnapshot": "reference/Crown_GOB_GrizzikFusion_FireLancer_Hit_Heavy.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-f0c4423a-bf28-4a08-9518-561b9037a6da.png"
+    },
+    {
+      "request": "10-Fatigue_A-clean.json",
+      "pose": "Fatigue_A",
+      "output": "iterations/10-fatigue-a-clean.png",
+      "sha256": "fdad4e91f2e995b34f22627e13413c47222825ef1da6ad400890a91738bc91ce",
+      "selected": true,
+      "status": "formally-adopted",
+      "inputSnapshot": null,
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-c6371423-e216-4410-b94f-c55be7e5f778.png"
+    },
+    {
+      "request": "11-Fatigue_B-clean.json",
+      "pose": "Fatigue_B",
+      "output": "iterations/11-fatigue_b-clean.png",
+      "sha256": "32db6d52a301ea053952f15ffcba4f1d9d3f102fd657517f22228d6e1856d508",
+      "selected": true,
+      "status": "formally-adopted",
+      "inputSnapshot": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/02-fatigue_b.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-8ad1f6de-2244-4121-b4db-543e9cc67f56.png"
+    },
+    {
+      "request": "12-Move_A-clean.json",
+      "pose": "Move_A",
+      "output": "iterations/12-move_a-clean.png",
+      "sha256": "2b2ee1c454720d08805b3ef76f216c9426982fdac12d51fb4696dcc250cf8484",
+      "selected": true,
+      "status": "formally-adopted",
+      "inputSnapshot": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/03-move_a.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-119eb94b-22c5-4e77-b1bc-eda72d43af37.png"
+    },
+    {
+      "request": "13-Move_B-clean.json",
+      "pose": "Move_B",
+      "output": "iterations/13-move_b-clean.png",
+      "sha256": "42d801a469c91ca68405f1a4a34875f197bfbd8ec5f6ab36922c53dd29d80f05",
+      "selected": true,
+      "status": "formally-adopted",
+      "inputSnapshot": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/04-move_b.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-45576412-87ad-414f-8baa-b73a42af8a87.png"
+    },
+    {
+      "request": "14-Idle_B-clean.json",
+      "pose": "Idle_B",
+      "output": "iterations/14-idle_b-clean.png",
+      "sha256": "3cda58a977d0af2084603e078d362310024350fa9c92943542f75c824233080c",
+      "selected": true,
+      "status": "formally-adopted",
+      "inputSnapshot": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/05-idle_b.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-d70a3207-7717-4434-a748-3c63d254fe5b.png"
+    },
+    {
+      "request": "15-Attack_01-clean.json",
+      "pose": "Attack_01",
+      "output": "iterations/15-attack_01-clean.png",
+      "sha256": "a1d06b066ae8520ab00fccaf6f3d83bcbcfe9feffb482f13519df79324764dc4",
+      "selected": true,
+      "status": "formally-adopted",
+      "inputSnapshot": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/06-attack_01.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-3d041d7a-e619-400e-b1d7-cb189a6766ff.png"
+    },
+    {
+      "request": "16-Attack_02-clean.json",
+      "pose": "Attack_02",
+      "output": "iterations/16-attack_02-clean.png",
+      "sha256": "cd2bf4e83cf63b66a8330c990d91b34464062b2d414d1bb631bd3541c94f3e5d",
+      "selected": true,
+      "status": "formally-adopted",
+      "inputSnapshot": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/07-attack_02.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-e1ee428d-dcd1-45e9-808b-6f38ddcbbcce.png"
+    },
+    {
+      "request": "17-Hit_Light-clean.json",
+      "pose": "Hit_Light",
+      "output": "iterations/17-hit_light-clean.png",
+      "sha256": "42031ba994a94d4a1dbb50931a58b5bfaa6014eff2268ed65c24899090c7400a",
+      "selected": true,
+      "status": "formally-adopted",
+      "inputSnapshot": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-fire-lancer-repair-20261112/iterations/08-hit_light.png",
+      "rawOutput": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1c69a-f3d3-7862-9ae6-2a525e7666ce\\exec-fc46e045-4506-4095-9708-e8f9762e1af7.png"
+    }
+  ]
+}

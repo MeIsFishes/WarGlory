@@ -1,0 +1,19 @@
+[
+  {
+    "prompt": "Use case: precise-object-edit. Edit this ONE existing transparent 2D fictional adult goblin spearman game sprite. Change ONLY the spear-tip motion effect. It currently has two very thin disconnected streaks above and behind the blade; erase those and replace with one short, broad, solid white thrust wedge closely wrapping the steel leaf tip, tapering forward in the spear's actual direction toward screen right, matching the straight spear shaft axis. Make the white center broad enough to read when the sprite is reduced to about 372 pixels. Light neutral-gray rim only, no colored glow or blur, no long curved slash. Preserve the exact existing full-body pose, source positions, stance, muscular size, face, olive green color, leather vest with exactly THREE wooden horizontal toggles, single riveted shoulder caps, brown wrist wraps, blue waistcloth, bare feet, both normal opposing hand grips, straight wooden shaft, bindings and steel leaf spearhead. Keep the entire source image composition and original square aspect ratio; full feet and long shaft remain uncropped, add slight transparent margin on the right if the new white point needs it without shrinking the unit. No extra characters, injury, environment, labels or text. This is a single full sprite frame. Actual alpha-transparent background, no gray plate, no ground shadow, no haze. Only a clean neutral white short forward thrust effect at the tip, not lines floating above it.",
+    "file": "ArtSources/Animations/FrameBakeSources/grizzik-spearman-rise-20261113/attempt-03-thrust-wind-too-thin-not-adopted.png",
+    "adopted": false,
+    "reason": "White effect remained a thin spearhead rim at target runtime size."
+  },
+  {
+    "prompt": "Use case: precise-object-edit. Image 1 is the EDIT TARGET, the simple flat-shaded fictional goblin spearman sprite. Image 2 is ONLY a reference for the thickness and forward-pointing shape of a white spear-thrust motion effect; do NOT copy its character, armor, gunpowder apparatus or rendering texture. In Image 1 change ONLY the thin white rim at the spearhead into a BROAD SOLID WHITE THRUST WEDGE like Image 2, extending above and below the steel leaf tip with a clearly thick white body, short taper pointed forward to the RIGHT, aligned with the same spear shaft axis. At this source size the effect should extend about 35-45 pixels above and below the existing steel blade edges, not just trace the blade with a thin outline. Keep the steel spear blade clearly visible in front of the effect. The white shape is compact around the tip, a short forward motion wedge with a subtle pale-gray inner edge and one or two backward-pointing notches; it is not a curved swing arc, not an extra spearhead, not floating parallel lines. Preserve the target's entire character, exact stance, proportions and pixel placement, face, skin palette, brown leather vest/three wooden toggles/single riveted shoulder caps, wrist wraps, blue waistcloth, bare feet, both opposing hand grips, continuous perfectly straight shaft and bindings. Original square composition, no shrinking character; whole sprite inside with transparent margin. Actual alpha transparent background, no glow haze or scenery, no text, one frame only.",
+    "file": "ArtSources/Animations/FrameBakeSources/grizzik-spearman-rise-20261113/attempt-04-thrust-wide-candidate.png",
+    "adopted": true,
+    "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Spearman/Crown_GOB_GrizzikFusion_Spearman_Attack_01.png",
+    "sourceSha256": "1510ca68b7f40cbf6897dbe77bb0a48b6e8c8939862e2ab241b124a7e6f910ba",
+    "references": [
+      "attempt-03-thrust-wind-too-thin-not-adopted.png",
+      "Goblin_GrizzikFusion_FireLancer_Attack_01 (white wedge thickness reference only)"
+    ]
+  }
+]

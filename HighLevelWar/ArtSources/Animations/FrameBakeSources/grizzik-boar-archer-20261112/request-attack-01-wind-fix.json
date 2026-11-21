@@ -1,0 +1,7 @@
+{
+  "prompt": "Use case: precise-object-edit. ONE complete transparent game Boar Archer. Preserve EXACT entire goblin and boar anatomy, low forward tusk-ram pose, head/limbs/local volume, all clothing/armor/colors/saddle/quiver/rein/bow/arrow and full canvas. Change ONLY the tiny thin motion lines behind the ivory near tusk. Replace those three HAIRLINE speed marks with a SHORT, BROAD, SOLID WHITE/neutral-grey double brush wedge that clearly follows LEFT-to-RIGHT horizontal forward movement of the tusk. Its final front convergence is at the actual CURRENT TIP of the large near tusk (upper pointed ivory end), not at its lower base or on snout; older tail extends toward LEFT behind the point, not ahead. Two compact broad tapered WHITE streaks above/below the short path, visible width about ONE tusk-base thickness, combined overall length about ONE to1.5 large tusk lengths. A few grey feathered tails allowed behind but main white wind has substantial readable width at small map size, NOT fine hairlines. Leave ivory outline and face/eye/rein clearly readable, avoid opaque cloud. No giant arc, no blue color, no wind on rider/bow/arrow, no added objects or pose alteration. Full genuine transparent alpha/no haze/floor/shadow/text.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-archer-20261112/iterations/Attack_01-thin-speedlines-rejected.png"
+  ],
+  "transparent_background": true
+}

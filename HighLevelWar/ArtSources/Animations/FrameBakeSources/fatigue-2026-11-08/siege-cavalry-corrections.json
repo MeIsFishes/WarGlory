@@ -1,0 +1,11 @@
+{
+  "unit": "Empire_Catapult",
+  "frame": "B",
+  "file": "exec-c3220b41-46b4-4991-b1f9-a565bf2b6940.png",
+  "prompt": "Use case precise-object-edit. ONE transparent complete sprite. Image1 EDIT TARGET is catapult fatigue B. Image2 fatigue A is reference ONLY for winch hand crank position. Correct ONLY the left WINCH HAND CRANK in image1 to match image2: crank metal bent arm points DOWN and wooden grip is near lower left wheel/frame, same lengths and angle as A. In image1 it points left-up too far; remove that old crank and draw same crank as A attached to same axle, no duplicates. Keep all other parts of image1 intact: same lower rigid chassis, wheel locations/sizes, wooden A-frame, rope spool, low throwing arm and stone, sagging red ivory-crown banner and subtle B folds/upper variation. Preserve geometry/material colors, canvas scale/placement, whole sprite and genuine clean alpha. No background/halo/shadow/text/people, no broken wood or new fittings.",
+  "references": [
+    "exec-7ab8deee-4a86-40b9-a279-d7dae4077995.png",
+    "exec-5536dbbc-6e54-429f-8495-66341f1c5bda.png"
+  ],
+  "reason": "Match resting winch crank to A to remove excessive idle rotation."
+}

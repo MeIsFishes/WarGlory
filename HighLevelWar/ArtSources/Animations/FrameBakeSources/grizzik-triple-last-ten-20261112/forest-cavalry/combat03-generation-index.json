@@ -1,0 +1,96 @@
+{
+  "tool": "builtin image_gen",
+  "oneWholeSpritePerCall": true,
+  "noProgrammaticArtworkEdits": true,
+  "outputs": [
+    {
+      "index": 43,
+      "pose": "Attack_01",
+      "result": "combat03-attack-01-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-539d17b8-328f-49df-a4c7-0cbaabc3fce3.png",
+      "status": "adopted"
+    },
+    {
+      "index": 44,
+      "pose": "Attack_02",
+      "result": "combat03-attack-02-first-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-94cf079d-066a-4e86-affd-6fea762ea706.png",
+      "status": "rejected off-axis/color wake and tip near top"
+    },
+    {
+      "index": 45,
+      "pose": "Attack_02",
+      "result": "combat03-attack-02-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-2807f42b-9054-493b-825b-4f4bc7fc0bd1.png",
+      "status": "adopted"
+    },
+    {
+      "index": 46,
+      "pose": "Hit_Light",
+      "result": "combat03-hit-light-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-ae784ad9-422f-4625-bf60-bdd705b44904.png",
+      "status": "adopted"
+    },
+    {
+      "index": 47,
+      "pose": "Hit_Heavy",
+      "result": "combat03-hit-heavy-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-d8a36c09-40d9-4e7b-8efa-136438149fce.png",
+      "status": "adopted"
+    },
+    {
+      "index": 48,
+      "pose": "Ranged",
+      "result": "combat03-ranged-first-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-6619221b-f500-4e6d-a09c-29879f69af7f.png",
+      "status": "rejected shortened spear/metal bow nocks"
+    },
+    {
+      "index": 49,
+      "pose": "Ranged",
+      "result": "combat03-ranged-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-877e425b-e55f-4209-8ceb-66e3fefcb5b9.png",
+      "status": "adopted"
+    }
+  ],
+  "current": [
+    {
+      "pose": "Attack_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Attack_01.png",
+      "hash": "26C98FA4EF5EF35C1D8FCCB5582E2CE5EEBFC969F328984DCBA93BBB37E09580",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-539d17b8-328f-49df-a4c7-0cbaabc3fce3.png",
+      "result": "combat03-attack-01-result.json"
+    },
+    {
+      "pose": "Attack_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Attack_02.png",
+      "hash": "DB5442C30F90DD614F04F65E3FB8C6A4625C9BEB0598AE50A82CC5554F69A294",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-2807f42b-9054-493b-825b-4f4bc7fc0bd1.png",
+      "result": "combat03-attack-02-result.json"
+    },
+    {
+      "pose": "Hit_Light",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Hit_Light.png",
+      "hash": "C217CBE3F64076B054E1663B0CDFCF28F3AC57C6D8C38F27E57DD50161D8AC6D",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-ae784ad9-422f-4625-bf60-bdd705b44904.png",
+      "result": "combat03-hit-light-result.json"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Hit_Heavy.png",
+      "hash": "EE7E7FCA2C633BBC1FFB6B510CF4E275AEC536E4963FE6FFEC332770FFAA80C8",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-d8a36c09-40d9-4e7b-8efa-136438149fce.png",
+      "result": "combat03-hit-heavy-result.json"
+    },
+    {
+      "pose": "Ranged",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Ranged.png",
+      "hash": "5FD7A936860DD78E1820CF9BCC79C22FA0A20787CDDEC3666E78B8FAD8D8B831",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-877e425b-e55f-4209-8ceb-66e3fefcb5b9.png",
+      "result": "combat03-ranged-result.json"
+    }
+  ],
+  "authoritativeParameters": "formal .asset only",
+  "evidence": "AutoDoc/Temp/Grizzik/evidence/forest-cavalry-combat03-20261112/",
+  "status": "five adopted/imported/validated combat sources; staged art only; no playable binding"
+}

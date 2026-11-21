@@ -1,0 +1,7 @@
+{
+  "request": "idle-a-final-request.json",
+  "status": "local execution cell terminated after new user requirement superseded unlit attachment",
+  "cell": "g2:123",
+  "output": null,
+  "note": "Cell was explicitly terminated; no result received or adopted. Do not infer the remote service's output state. This is not a retry after observation timeout; replacement implements user's new visible-burning attachment requirement."
+}

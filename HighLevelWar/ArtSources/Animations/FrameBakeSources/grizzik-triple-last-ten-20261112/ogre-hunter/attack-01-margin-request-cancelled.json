@@ -1,0 +1,1 @@
+{"request":"attack-01-margin-revision-request.json","executed":false,"reason":"Initial preview edge RGB suggested clipping, but actual alpha128 bounds 52,8..1375,1086 in 1430x1100 and outer alpha<=1 prove complete clear silhouette; neutral composition confirms full ham/white arc/bow. Adopted original first attack; no extra generation counted."}

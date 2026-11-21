@@ -1,0 +1,7 @@
+{
+  "prompt": "Use case: precise-object-edit. Input is the candidate full-body butcher ogre rising slash sprite. Keep ENTIRE character anatomy, proportions, pose, outfit, hanging meat, knife structure and neutral facial expression unchanged. Correct ONLY the WIND and SAFE CANVAS MARGINS. Current up-slash direction low-left to high-right is correct, but white band is noisy and crowds right edge. Draw ONE clean smooth WHITE/very pale gray crescent with smooth solid edges (no splatter, fragments, speckles, smoke or extra line); tail starts thin at current lower apron-left, arc passes in front and narrows to connect PRECISELY current high-right cleaver cutting corner. Preserve rising direction. Expand transparent canvas around ALL parts to generous safe margin: minimum about 60 pixels at top, bottom, left and right, no body/blade/meat/wind anywhere touching edge. Do not shrink head/limbs relative to body, don't crop or distort. Re-render ONE whole sprite at sufficient detail, actual alpha transparency, no ground/background/shadow, labels or other poses. Keep short wooden handle and rectangular iron cleaver onehanded, no armor: cream rolled work shirt and soft denimblue apron exactly as input.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-butcher-20261112/iterations/Attack_01-wind-edge.png"
+  ],
+  "transparent_background": true
+}

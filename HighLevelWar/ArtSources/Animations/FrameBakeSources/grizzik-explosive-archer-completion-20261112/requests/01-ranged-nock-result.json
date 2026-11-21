@@ -1,0 +1,1 @@
+{"tool":"builtin_image_gen","request":"01-ranged-nock-retry.json","result":"rejected-no-output","requestId":"f11a154a-be20-48e4-b4cb-e50015421eb8","code":"moderation_blocked","stage":"input","category":"violence","note":"Same benign request retried unchanged. No output, no formal ranged frame."}

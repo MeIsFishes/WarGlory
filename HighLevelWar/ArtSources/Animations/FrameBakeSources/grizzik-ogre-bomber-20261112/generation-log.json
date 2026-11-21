@@ -1,0 +1,86 @@
+[
+  {
+    "id": "c508a424-5446-4e21-a5ef-9f2f6d85ce15",
+    "status": "superseded: fuse root/gap continuity unclear",
+    "file": "iterations/Idle_A-unclear-fuse-gap.png",
+    "pose": "Idle_A",
+    "request": "request-idle-a.json"
+  },
+  {
+    "id": "d230410b-32f9-4b57-a096-78cf1f3e6335",
+    "status": "candidate: single fuse from visible short neck through index-middle gap; not imported",
+    "file": "current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_A.png",
+    "pose": "Idle_A",
+    "request": "request-idle-a-fuse-fix.json"
+  },
+  {
+    "file": "current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_B.png",
+    "request": "request-idle-b.json",
+    "id": "7ba74981-9b05-4a8f-a2d3-29f32df1eb79",
+    "status": "source candidate; not imported",
+    "pose": "Idle_B"
+  },
+  {
+    "id": "bf64737c-9765-4b1e-bb55-149445fc7408",
+    "pose": "Fatigue_A",
+    "status": "source candidate; not imported",
+    "file": "current/Crown_GOB_GrizzikFusion_OgreBomber_Fatigue_A.png",
+    "request": "request-fatigue-a.json"
+  },
+  {
+    "pose": "Fatigue_B",
+    "status": "source candidate; not imported",
+    "file": "current/Crown_GOB_GrizzikFusion_OgreBomber_Fatigue_B.png",
+    "request": "request-fatigue-b.json",
+    "id": "c126b5bb-ab74-472c-bd2a-0a9793b66fa3"
+  },
+  {
+    "status": "candidate; actual near leg back-left/far leg forward-right, use actual to design B",
+    "request": "request-move-a.json",
+    "id": "cd9fbad1-3750-4789-af81-e1d5cec527f4",
+    "pose": "Move_A",
+    "file": "current/Crown_GOB_GrizzikFusion_OgreBomber_Move_A.png"
+  },
+  {
+    "id": "b90ab002-ad35-4f93-a0de-e02a4143f262",
+    "status": "source candidate; not imported",
+    "request": "request-move-b.json",
+    "pose": "Move_B",
+    "file": "current/Crown_GOB_GrizzikFusion_OgreBomber_Move_B.png"
+  },
+  {
+    "status": "source candidate; not imported",
+    "request": "request-hit-light.json",
+    "file": "current/Crown_GOB_GrizzikFusion_OgreBomber_Hit_Light.png",
+    "pose": "Hit_Light",
+    "id": "e79b4e65-bc2b-4926-8a79-2daf21f99e48"
+  },
+  {
+    "id": "627f2922-852f-4edc-9284-0519654680bb",
+    "status": "source candidate; not imported",
+    "file": "current/Crown_GOB_GrizzikFusion_OgreBomber_Hit_Heavy.png",
+    "pose": "Hit_Heavy",
+    "request": "request-hit-heavy.json"
+  },
+  {
+    "status": "source candidate; not imported",
+    "id": "09a2f927-f65d-4e4c-8dd5-9368e6cdf8ca",
+    "request": "request-attack-01.json",
+    "file": "current/Crown_GOB_GrizzikFusion_OgreBomber_Attack_01.png",
+    "pose": "Attack_01"
+  },
+  {
+    "pose": "Attack_02",
+    "request": "request-attack-02.json",
+    "file": "current/Crown_GOB_GrizzikFusion_OgreBomber_Attack_02.png",
+    "status": "source candidate; not imported",
+    "id": "6e843df1-da92-4696-b82e-e23e358531a9"
+  },
+  {
+    "pose": "Ranged_01",
+    "request": "request-ranged-01.json",
+    "file": "current/Crown_GOB_GrizzikFusion_OgreBomber_Ranged_01.png",
+    "status": "source candidate; not imported",
+    "id": "10e43cb7-07e0-4443-85d1-bf7b12ea0485"
+  }
+]

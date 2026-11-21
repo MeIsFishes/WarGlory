@@ -1,0 +1,9 @@
+{
+  "generator": "Built-in ImageGen",
+  "selectedFrame": "Crown_REP_ASN_Move_B",
+  "references": [
+    "ArtSources/Animations/FrameBakeSources/republic-assassin-movement-2026-11-20/pose-guide.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Assassin/Crown_REP_ASN_Idle_A.png"
+  ],
+  "prompt": "Sketch-to-render, one transparent RGBA full-body game sprite. FOLLOW image 1 EXACTLY as the pose and composition guide, including which shoulder is in front, knee/arm directions, the overlap between legs, the unit height and boot baseline (gray line is a guide, do not render). Blue lines indicate NEAR left limbs: near arm bends and its gloved hand is IN FRONT OF the body on the RIGHT; near leg extends from the visible hip diagonally BACK to the LEFT, heel raised. Violet lines indicate FAR right limbs: the far arm goes BEHIND to the LEFT, the far leg bears weight in FRONT to the RIGHT. Both knees and boots readable, front boot sole flat, back heel lifted. Image 2 is a costume and painting-style sample only; disregard its body pose. It depicts an original Republic Assassin for a tactics game's fixed side-view camera. Redraw the entire sprite from scratch in guide pose with the reference's exact gray-brown hood, masked face, leather gloves, bracers and straps, charcoal split calf-length coat with taupe edging, blue sash, wide leather boot cuffs, and two short steel daggers in downward reverse grip. The near arm must cross the chest to its RIGHT and the far arm must recede BEHIND the torso against the LEFT silhouette. Put the front coat slit toward the right so the far planted leg and the back near knee and boot have distinct visible silhouettes. No garment or weapon redesign. Thin dark outlines and muted, hand-painted faceted shading, color and face same as reference. Exactly one figure, full body, original angle, consistent scale, no shadow, floor, guide, background, text, third blade or effects."
+}

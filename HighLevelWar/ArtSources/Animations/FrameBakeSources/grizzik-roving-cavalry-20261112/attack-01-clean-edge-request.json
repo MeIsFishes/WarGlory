@@ -1,0 +1,8 @@
+{
+  "key": "RovingCavalry_Attack_01",
+  "prompt": "Use case: precise-object-edit. INPUT1 is the ONLY palette/material reference, INPUT2 is full upcut edit target. Change ONLY ragged white specks/overspray around sword wind. Keep the SOLID WHITE UPWARD CRESCENT band shape/path/width/taper/current high saber tip unchanged, clean its outer border to a smooth near-solid edge with faint pale cool gray antialiasing ONLY. ALL random white flecks/frayed fuzzy particles/spray outside the intended slender crescent must be removed to genuinely transparent empty space. No smokygray cloud, no blue glow or aura. Preserve entire INPUT2 character/boar/saber/bow/quiver/EMPTY sheath/reins and all colors/rough texture, body scale, natural two arms, saber FULL blade length and root-hilt tangent, feet, wide canvas and exact pose. Do not repaint or brighten outfit/skin. Same complete1312-ish wide transparent single pose, no cropping/background/text.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-roving-cavalry-20261112/current/Crown_GOB_GrizzikFusion_RovingCavalry_Idle_A.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-roving-cavalry-20261112/iterations/Attack_01_edge_candidate.png"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "pose": "Tube_Idle_A",
+  "status": "moderation_blocked",
+  "request_id": "022a7e9b-c9de-4593-8e03-6305d50c96e0",
+  "http_status": 400,
+  "moderation_stage": "input",
+  "categories": [
+    "violence"
+  ],
+  "output": false,
+  "retried": false,
+  "action": "Preserve first closed-tube concept as candidate only. No alternate wording/channel or attempt to perform refused image edit programmatically. Full tube set/bore clearance remain incomplete."
+}

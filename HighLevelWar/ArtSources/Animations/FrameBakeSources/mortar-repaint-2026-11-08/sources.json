@@ -1,0 +1,56 @@
+{
+  "reference": "ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-BOY/Crown_GOB_BOY_Idle_01.png",
+  "method": "Built-in image_gen, independent faithful redraw of every existing frame; green base #7c9c39, highlight #a6bd57, shadow #405820; broad cel-painted skin planes; preserve exact pose/canvas/equipment and actual alpha.",
+  "mappings": [
+    {
+      "frame": "IdleA",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1bb43-b1e9-7962-862a-e25502e594e5/exec-c4888a81-9ebf-4556-aef9-66499a0f6e82.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Crown_GOB_MORTAR_IdleA.png"
+    },
+    {
+      "frame": "IdleB",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1bb43-b1e9-7962-862a-e25502e594e5/exec-3f56882c-d80b-4a64-a4d3-0c50f796dadf.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Crown_GOB_MORTAR_IdleB.png"
+    },
+    {
+      "frame": "MoveA",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1bb43-b1e9-7962-862a-e25502e594e5/exec-a992ba96-d7a6-4829-a700-142e2a89cb54.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Crown_GOB_MORTAR_MoveA.png"
+    },
+    {
+      "frame": "MoveB",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1bb43-b1e9-7962-862a-e25502e594e5/exec-df16b70f-fb03-4185-97ff-07160d8a5567.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Crown_GOB_MORTAR_MoveB.png"
+    },
+    {
+      "frame": "Fire",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1bb43-b1e9-7962-862a-e25502e594e5/exec-4e252776-4ad9-44c0-a731-4975f95c3c27.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Crown_GOB_MORTAR_Fire.png"
+    },
+    {
+      "frame": "HitLight",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1bb43-b1e9-7962-862a-e25502e594e5/exec-c45c7660-9fab-4bc4-a27b-26867c723658.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Crown_GOB_MORTAR_HitLight.png"
+    },
+    {
+      "frame": "HitHeavy",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1bb43-b1e9-7962-862a-e25502e594e5/exec-6b81a9d6-2121-41af-9274-63bf82191f6e.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Crown_GOB_MORTAR_HitHeavy.png"
+    },
+    {
+      "frame": "Fatigue_01",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1bb43-b1e9-7962-862a-e25502e594e5/exec-32e07831-c018-4fb0-8e72-b1afef3b0edd.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Fatigue/Crown_GOB_MORTAR_Fatigue_01.png"
+    },
+    {
+      "frame": "Fatigue_02",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1bb43-b1e9-7962-862a-e25502e594e5/exec-36396169-5c1c-4d82-bb10-de0e9f4d97de.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GoblinMortar/Fatigue/Crown_GOB_MORTAR_Fatigue_02.png"
+    },
+    {
+      "frame": "Portrait",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1bb43-b1e9-7962-862a-e25502e594e5/exec-3c1b9b94-3e2c-41e7-abf3-cfe968faf214.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/Portraits/Crown_GOB_MORTAR_Portrait.png"
+    }
+  ]
+}

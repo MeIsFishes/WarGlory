@@ -1,0 +1,108 @@
+{
+  "status": "superseded",
+  "note": "以下元数据为重设计前版本，destination路径已用于最新源图；旧source仅作历史追溯。",
+  "images": [
+    {
+      "name": "george-armored-l1-a",
+      "visual": "Empire_George_Level1",
+      "prompt": "Use case: stylized-concept. ONE complete mounted game unit idle sprite, transparent alpha tall rectangular canvas. STYLE: match Will and Grizzik references: strong clean dark outline, simple angular painted shading in 3-4 broad tones, broad highlights, grouped hair, few large cloth folds, plain functional equipment, sparse large rivets. No fine textures, engraving, tiny buckles, ornate chains, individual hair strands, photorealism, glossy 3D. Human adult proportions. Right-facing slight three-quarter side view, calm upright mounted rider, four anatomically attached legs and planted hooves, connected reins held in left hand, boots in stirrups. Full uncropped silhouette and weapon, 6% transparent margin, baseline at 91% canvas. No ground, text, scene, effects. No shield anywhere. Transparent PNG CUTOUT ONLY. HARD clean silhouette edge, entirely EMPTY transparent alpha background. NO drop shadow, NO glow, NO gradient, NO vignette, NO fog, NO dark backdrop, NO soft ambient haze, no ground shadow. Tall portrait rectangular 2:3 with clear margin around full lance tip, wings, tail, all four hooves. CRITICAL: right hand holds ONE thick CONICAL KNIGHTLY CHARGE LANCE EXACTLY VERTICAL, axis parallel to canvas sides. Fist on recessed brown grip BELOW circular hand guard, continuous broad cone starts immediately ABOVE guard and narrows upward to point; short butt below fist. NO diagonal, NO thin spear, NO gaps, NO floating weapon. Left hand holds connected reins. No shield anywhere.  Reference1 is George identity and SIMPLIFIED rendering reference only, change equipment and lance pose as specified; reference2 Will/reference3 Grizzik control sparse broad shading. Same middle-aged man swept grey hair/short beard (barehead levels1-4), same white horse grey mane/tail, right-facing slight side-three-quarter view, calm grounded upright idle A, four hooves planted. ONE rider/horse per image. LEVEL 1. RIDER: CHAINMAIL shirt/ivory surcoat with single crimson cross, short crimson ivory-edge cape, brown gloves/boots, NO plate armor. WEAPON: Natural BROWN WOOD tapering cone lance, wooden point and simple wooden circular guard. HORSE: White horse, grey mane/tail. LIGHT armor: SMALL steel brow plate and SMALL single steel chest plate attached by brown straps; exposed neck/flanks/hindquarters, plain crimson saddle blanket.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-1235ff6f-3498-4e7c-878d-0ec90ec2f6a9.png",
+      "destination": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1/George_L1_Idle_A.png",
+      "phase": "A"
+    },
+    {
+      "name": "george-armored-l2-a",
+      "visual": "Empire_George_Level2",
+      "prompt": "Use case: stylized-concept. ONE complete mounted game unit idle sprite, transparent alpha tall rectangular canvas. STYLE: match Will and Grizzik references: strong clean dark outline, simple angular painted shading in 3-4 broad tones, broad highlights, grouped hair, few large cloth folds, plain functional equipment, sparse large rivets. No fine textures, engraving, tiny buckles, ornate chains, individual hair strands, photorealism, glossy 3D. Human adult proportions. Right-facing slight three-quarter side view, calm upright mounted rider, four anatomically attached legs and planted hooves, connected reins held in left hand, boots in stirrups. Full uncropped silhouette and weapon, 6% transparent margin, baseline at 91% canvas. No ground, text, scene, effects. No shield anywhere. Transparent PNG CUTOUT ONLY. HARD clean silhouette edge, entirely EMPTY transparent alpha background. NO drop shadow, NO glow, NO gradient, NO vignette, NO fog, NO dark backdrop, NO soft ambient haze, no ground shadow. Tall portrait rectangular 2:3 with clear margin around full lance tip, wings, tail, all four hooves. CRITICAL: right hand holds ONE thick CONICAL KNIGHTLY CHARGE LANCE EXACTLY VERTICAL, axis parallel to canvas sides. Fist on recessed brown grip BELOW circular hand guard, continuous broad cone starts immediately ABOVE guard and narrows upward to point; short butt below fist. NO diagonal, NO thin spear, NO gaps, NO floating weapon. Left hand holds connected reins. No shield anywhere.  Reference1 is George identity and SIMPLIFIED rendering reference only, change equipment and lance pose as specified; reference2 Will/reference3 Grizzik control sparse broad shading. Same middle-aged man swept grey hair/short beard (barehead levels1-4), same white horse grey mane/tail, right-facing slight side-three-quarter view, calm grounded upright idle A, four hooves planted. ONE rider/horse per image. LEVEL 2. RIDER: Same chainmail/ivory crimson-cross surcoat, short cape, brown gloves/boots; add SMALL steel shoulder caps and forearm bracers only. WEAPON: Natural BROWN WOOD conical lance with small STEEL POINT and one iron reinforcing ring, wood guard. HORSE: White horse grey mane/tail. Steel full brow plate and broader simple chest plate, SHORT TWO-SEGMENT upper-neck collar; exposed flanks/hindquarters, crimson saddle blanket.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-fd78dba7-4338-4570-9317-dccc889a9424.png",
+      "destination": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level2/George_L2_Idle_A.png",
+      "phase": "A"
+    },
+    {
+      "name": "george-armored-l3-a",
+      "visual": "Empire_George_Level3",
+      "prompt": "Use case: stylized-concept. ONE complete mounted game unit idle sprite, transparent alpha tall rectangular canvas. STYLE: match Will and Grizzik references: strong clean dark outline, simple angular painted shading in 3-4 broad tones, broad highlights, grouped hair, few large cloth folds, plain functional equipment, sparse large rivets. No fine textures, engraving, tiny buckles, ornate chains, individual hair strands, photorealism, glossy 3D. Human adult proportions. Right-facing slight three-quarter side view, calm upright mounted rider, four anatomically attached legs and planted hooves, connected reins held in left hand, boots in stirrups. Full uncropped silhouette and weapon, 6% transparent margin, baseline at 91% canvas. No ground, text, scene, effects. No shield anywhere. Transparent PNG CUTOUT ONLY. HARD clean silhouette edge, entirely EMPTY transparent alpha background. NO drop shadow, NO glow, NO gradient, NO vignette, NO fog, NO dark backdrop, NO soft ambient haze, no ground shadow. Tall portrait rectangular 2:3 with clear margin around full lance tip, wings, tail, all four hooves. CRITICAL: right hand holds ONE thick CONICAL KNIGHTLY CHARGE LANCE EXACTLY VERTICAL, axis parallel to canvas sides. Fist on recessed brown grip BELOW circular hand guard, continuous broad cone starts immediately ABOVE guard and narrows upward to point; short butt below fist. NO diagonal, NO thin spear, NO gaps, NO floating weapon. Left hand holds connected reins. No shield anywhere.  Reference1 is George identity and SIMPLIFIED rendering reference only, change equipment and lance pose as specified; reference2 Will/reference3 Grizzik control sparse broad shading. Same middle-aged man swept grey hair/short beard (barehead levels1-4), same white horse grey mane/tail, right-facing slight side-three-quarter view, calm grounded upright idle A, four hooves planted. ONE rider/horse per image. LEVEL 3. RIDER: Plain silver BREASTPLATE small crimson cross over chainmail; simple shoulder caps/bracers/shin guards, brown gloves/boots, medium crimson cape. WEAPON: Brown WOOD conical lance with STEEL POINT and plain steel BELL HAND GUARD. HORSE: White horse grey mane/tail. HALF ARMOR: steel brow, THREE broad neck plates, chest plate and one small forward-flank plate; hindquarters uncovered. Small ivory-edged crimson saddlecloth.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-2beaafe8-b14f-45dd-a099-488fde90a16f.png",
+      "destination": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level3/George_L3_Idle_A.png",
+      "phase": "A"
+    },
+    {
+      "name": "george-l4-final-a",
+      "visual": "Empire_George_Level4",
+      "refs": [
+        "C:/Users/Administrator/.codex/generated_images/01a1ea43-880e-7a00-894a-e5752281a452/exec-6d142e88-fe4f-4854-b5ab-986d66d3b64f.png",
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-2beaafe8-b14f-45dd-a099-488fde90a16f.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Image1 EDIT TARGET George level4 with robust solid horse barding. Image2 WEAPON DESIGN REFERENCE George level3. Change ONLY entire lance in image1 to EXACT same lance design and material/colors as image2: broad NATURAL BROWN WOOD conical shaft, SMALL SILVER STEEL POINT, PLAIN SILVER STEEL BELL HAND GUARD, brown recessed grip and brown short butt. This is same iron-reinforced wood weapon as level3. REMOVE all ivory paint, REMOVE crimson ring/stripe on lance. Lance remains EXACTLY VERTICAL, same overall length and same grip position as image1, continuous shaft. Keep ALL other pixels/design/pose/canvas/horse barding/rider equipment/cape/colors the same. No shield, no added ornaments, no wings. Same simplified painterly shading. Transparent background and full uncropped unit.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-ca945a9c-5911-47c3-8961-6cbdac52337b.png",
+      "destination": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level4/George_L4_Idle_A.png",
+      "phase": "A"
+    },
+    {
+      "name": "squire-straight-sword-a",
+      "visual": "Empire_SquireCavalry",
+      "refs": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-d8d5c6fa-5f42-4056-a9b3-9c1af73a1e3a.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Reference EDIT TARGET squire cavalry normal idle A. Change ONLY sword geometry. Blade must be a RIGID PERFECTLY STRAIGHT LONGSWORD: exactly vertical single straight centerline from grip center through crossguard center and blade ridge to spearpoint tip, with BOTH long edges STRAIGHT and SYMMETRIC about central ridge, parallel along lower two-thirds then two straight edges converging symmetrically into point. No bow, no curved cutting edge, no bent tip, no wavy ridge, no sideways bulge. Simple silver steel blade broad central highlight, short straight horizontal crossguard at 90 degrees to blade. Right fist wraps leather grip, correct aligned pommel below. Retain same sword approximate length and same guard/grip location, full tip visible. Keep exact young face, kettle helmet, body/horse size, horse head/tail/feet positions, LIGHT horse brow/chest armor, crimson ivory cloth, all other composition and simple shading unchanged. No crosses/insignia/shield. Same canvas and full unit. Transparent cutout.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-909928b8-b566-4d45-abee-713dce5c00dd.png",
+      "destination": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_SquireCavalry/SquireCavalry_Idle_A.png",
+      "phase": "A"
+    },
+    {
+      "name": "george-armored-l1-b",
+      "visual": "Empire_George_Level1",
+      "prompt": "Use case: precise-object-edit. Single complete normal IDLE B sprite for same game unit. Reference is IDLE A edit target. Redraw a SECOND subtly different relaxed idle pose: rider shoulders settle slightly, horse head lowers a very small amount and ears turn slightly, tail gently curves differently; all FOUR hooves stay planted at EXACT SAME locations. Keep EXACT SAME character, anatomy, body scale, head size, armor panels, cloth colors, symbols, reins, saddle, horse armor coverage and weapon design as reference. Weapon held EXACTLY VERTICAL, fist remains just below guard, all pieces continuous. Do NOT change gear, no added ornaments/shield, no global image rescale/pan/crop. SAME portrait canvas and baseline. Simplified broad shading and dark outlines remain. Entire head/weapon/horse visible. Transparent PNG CUTOUT ONLY. HARD clean silhouette edge, entirely EMPTY transparent alpha background. NO drop shadow, NO glow, NO gradient, NO vignette, NO fog, NO dark backdrop, NO soft ambient haze, no ground shadow. Tall portrait rectangular 2:3 with clear margin around full lance tip, wings, tail, all four hooves. ",
+      "refs": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-1235ff6f-3498-4e7c-878d-0ec90ec2f6a9.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-28de784c-1ddd-4566-acea-6a0e5fdca83b.png",
+      "destination": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level1/George_L1_Idle_B.png",
+      "phase": "B"
+    },
+    {
+      "name": "george-armored-l2-b",
+      "visual": "Empire_George_Level2",
+      "prompt": "Use case: precise-object-edit. Single complete normal IDLE B sprite for same game unit. Reference is IDLE A edit target. Redraw a SECOND subtly different relaxed idle pose: rider shoulders settle slightly, horse head lowers a very small amount and ears turn slightly, tail gently curves differently; all FOUR hooves stay planted at EXACT SAME locations. Keep EXACT SAME character, anatomy, body scale, head size, armor panels, cloth colors, symbols, reins, saddle, horse armor coverage and weapon design as reference. Weapon held EXACTLY VERTICAL, fist remains just below guard, all pieces continuous. Do NOT change gear, no added ornaments/shield, no global image rescale/pan/crop. SAME portrait canvas and baseline. Simplified broad shading and dark outlines remain. Entire head/weapon/horse visible. Transparent PNG CUTOUT ONLY. HARD clean silhouette edge, entirely EMPTY transparent alpha background. NO drop shadow, NO glow, NO gradient, NO vignette, NO fog, NO dark backdrop, NO soft ambient haze, no ground shadow. Tall portrait rectangular 2:3 with clear margin around full lance tip, wings, tail, all four hooves. ",
+      "refs": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-fd78dba7-4338-4570-9317-dccc889a9424.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-92af2ddc-f53b-472b-8945-5d1c8dea7f42.png",
+      "destination": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level2/George_L2_Idle_B.png",
+      "phase": "B"
+    },
+    {
+      "name": "george-armored-l3-b",
+      "visual": "Empire_George_Level3",
+      "prompt": "Use case: precise-object-edit. Reference is IDLE A of a complete game unit. Create a SECOND independently drawn NORMAL IDLE B. Small natural differences ONLY: horse head lowers a tiny amount, ears turn slightly, tail curves differently, rider shoulders settle slightly. ALL FOUR HOOVES stay planted in EXACT SAME locations. KEEP same canvas, body size, human/horse anatomy, face or helmet, ALL equipment, colors, insignia, horse armor panels and coverage, weapon length/shape, and outlines/simple broad shading. Keep weapon grip and reins continuous. Do not add/remove armor or ornaments. No global rescale/pan/crop. No shield. Entire weapon and headgear remain visible. Transparent PNG CUTOUT ONLY. HARD clean silhouette edge, entirely EMPTY transparent alpha background. NO drop shadow, NO glow, NO gradient, NO vignette, NO fog, NO dark backdrop, NO soft ambient haze, no ground shadow. Tall portrait rectangular 2:3 with clear margin around full lance tip, wings, tail, all four hooves.  Lance EXACTLY VERTICAL, single continuous cone above guard, right fist below guard.",
+      "refs": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-2beaafe8-b14f-45dd-a099-488fde90a16f.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-f5efe409-4757-4925-9d56-6f78d016ffae.png",
+      "destination": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level3/George_L3_Idle_B.png",
+      "phase": "B"
+    },
+    {
+      "name": "george-l4-final-b",
+      "visual": "Empire_George_Level4",
+      "prompt": "Use case: precise-object-edit. Reference is IDLE A of a complete game unit. Create a SECOND independently drawn NORMAL IDLE B. Small natural differences ONLY: horse head lowers a tiny amount, ears turn slightly, tail curves differently, rider shoulders settle slightly. ALL FOUR HOOVES stay planted in EXACT SAME locations. KEEP same canvas, body size, human/horse anatomy, face or helmet, ALL equipment, colors, insignia, horse armor panels and coverage, weapon length/shape, and outlines/simple broad shading. Keep weapon grip and reins continuous. Do not add/remove armor or ornaments. No global rescale/pan/crop. No shield. Entire weapon and headgear remain visible. Transparent PNG CUTOUT ONLY. HARD clean silhouette edge, entirely EMPTY transparent alpha background. NO drop shadow, NO glow, NO gradient, NO vignette, NO fog, NO dark backdrop, NO soft ambient haze, no ground shadow. Tall portrait rectangular 2:3 with clear margin around full lance tip, wings, tail, all four hooves.  Lance remains EXACTLY VERTICAL. Keep every HORSE ARMOR SHELL and its FULL WRAPAROUND BULKY VOLUME unchanged; no shrinking horse armor back to thin plates. Lance remains BROWN WOOD with STEEL TIP and STEEL HAND GUARD, NO ivory paint or red stripe.",
+      "refs": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-ca945a9c-5911-47c3-8961-6cbdac52337b.png"
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-9ddf4aee-00cd-4887-9237-08f29acc1276.png",
+      "destination": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_George_Level4/George_L4_Idle_B.png",
+      "phase": "B"
+    },
+    {
+      "name": "squire-straight-sword-b",
+      "visual": "Empire_SquireCavalry",
+      "refs": [
+        "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-7b6ade34-ec41-4313-9c80-0cf686e0951c.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Reference EDIT TARGET squire cavalry normal idle B. Change ONLY sword geometry. Blade must be a RIGID PERFECTLY STRAIGHT LONGSWORD: exactly vertical single straight centerline from grip center through crossguard center and blade ridge to spearpoint tip, with BOTH long edges STRAIGHT and SYMMETRIC about central ridge, parallel along lower two-thirds then two straight edges converging symmetrically into point. No bow, no curved cutting edge, no bent tip, no wavy ridge, no sideways bulge. Simple silver steel blade broad central highlight, short straight horizontal crossguard at 90 degrees to blade. Right fist wraps leather grip, correct aligned pommel below. Retain same sword approximate length and same guard/grip location, full tip visible. Keep exact young face, kettle helmet, body/horse size, horse head/tail/feet positions, LIGHT horse brow/chest armor, crimson ivory cloth, all other composition and simple shading unchanged. No crosses/insignia/shield. Same canvas and full unit. Transparent cutout.",
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1ea43-880e-7a00-894a-e5752281a452\\exec-1fb3ba8d-5e0a-4bdd-ba0e-abd7ee0f16d2.png",
+      "destination": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_SquireCavalry/SquireCavalry_Idle_B.png",
+      "phase": "B"
+    }
+  ]
+}

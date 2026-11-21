@@ -1,0 +1,8 @@
+{
+  "key": "WarfireRanger_Fatigue_A",
+  "prompt": "Use case: precise-object-edit. INPUT1 edit target tired goblin; INPUT2 original Idle A reference for EXACT sword length/palette only. Change ONLY the excessive blade length in input1. Preserve EVERY other part of input1: entire goblin pose, head, clothes, colors, textures, empty scabbard, near hand/grip/guard/pommel, sling/two cords/pouch/bomb, TWO waist bombs, feet, canvas/resolution/transparency. Current sword blade starts at guard near pixel(206,670) but tip erroneously reaches y0 and is about660px long. REPLACE only blade above guard with a SHORTER complete499px LONG straight steel blade: on this1086x1448 canvas, sharp tip at x206,y171, blade root x206,y670. Upper170px above new tip must be EMPTY TRANSPARENT. This returns blade to same actual499px length as master Idle A and the existing empty sheath about503px. Keep tip, blade/root, guard center, brown grip and round pommel on ONE vertical straight x206 axis. Guard stays horizontal/perpendicular. Same steel texture and thin black outline as input1, no redrawing body or scaling character, no dagger shape, no residual old blade/ghost tip, no text or measurement guide. One complete full pose, transparent background.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-warfire-ranger-20261112/iterations/Fatigue_A_long_blade_tip_clipped_rejected.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-warfire-ranger-20261112/current-sling/Crown_GOB_GrizzikFusion_WarfireRanger_Idle_A.png"
+  ]
+}

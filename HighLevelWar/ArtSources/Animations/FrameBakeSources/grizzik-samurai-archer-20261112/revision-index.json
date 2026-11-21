@@ -1,0 +1,351 @@
+﻿{
+    "Tool":  "image_gen.imagegen built-in",
+    "SingleCompletePosePerCall":  true,
+    "Calls":  38,
+    "SelectedCount":  11,
+    "Baseline":  "Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_A.png",
+    "Entries":  [
+                    {
+                        "Sequence":  1,
+                        "Request":  "idle-a-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-346ebea0-51da-4be9-95ba-4c583c32144b.png",
+                        "Workspace":  "iterations/Idle_A_initial.png",
+                        "SHA256":  "821C38A84362AFC5BF4E58923F54ABE0E45E2FFCCC9F9A130F2DF5DA00F3797D",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded"
+                    },
+                    {
+                        "Sequence":  2,
+                        "Request":  "idle-a-correction-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-fca77592-1f3b-4268-822c-198c4d304988.png",
+                        "Workspace":  "iterations/Idle_A_four_waist_plates.png",
+                        "SHA256":  "E86FDC43AEB91BD645A0759BC92607BC498226E0C260720B863B5A89A069F313",
+                        "SelectedCurrent":  null,
+                        "Status":  "rejected-four-plates"
+                    },
+                    {
+                        "Sequence":  3,
+                        "Request":  "idle-a-three-plates-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-eeac7451-e767-43df-8971-607dc7f43a28.png",
+                        "Workspace":  "iterations/superseded-bow-in-hand/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_A.png",
+                        "SHA256":  "7A0BB0F3061D584C4A3A7BD00FEB1620419CB0BF2BF771BFF6DF748F386FA82A",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded"
+                    },
+                    {
+                        "Sequence":  4,
+                        "Request":  "idle-b-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-1d930c75-bf86-4fea-bdf8-292916c83851.png",
+                        "Workspace":  "iterations/superseded-bow-in-hand/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_B.png",
+                        "SHA256":  "66885E5BAD7C81BA878CF79751B6DD09BBBA17276C497D30EA029A4BF88242DD",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded"
+                    },
+                    {
+                        "Sequence":  5,
+                        "Request":  "fatigue-a-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-74b9130f-68cc-474b-9c65-f91a5f6b6bb2.png",
+                        "Workspace":  "iterations/superseded-bow-in-hand/Crown_GOB_GrizzikFusion_SamuraiArcher_Fatigue_A.png",
+                        "SHA256":  "2284ADB0630C588463EDD52C4F7C2B3EE030160DC6986CFC3E1D94EEE5A4711E",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded"
+                    },
+                    {
+                        "Sequence":  6,
+                        "Request":  "fatigue-b-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-ddeaa154-0fd1-4cc2-b314-0cc0652c5dd9.png",
+                        "Workspace":  "iterations/superseded-bow-in-hand/Crown_GOB_GrizzikFusion_SamuraiArcher_Fatigue_B.png",
+                        "SHA256":  "761BDC6ACAC8286A30DC6A4EA6F042BC6DA19CFD7863747C3918066242E6744D",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded"
+                    },
+                    {
+                        "Sequence":  7,
+                        "Request":  "move-a-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-34e17dbc-f27d-4c0a-9c86-7261c6b9e54c.png",
+                        "Workspace":  "iterations/superseded-bow-in-hand/Crown_GOB_GrizzikFusion_SamuraiArcher_Move_A.png",
+                        "SHA256":  "EAA1F67B46D7ED8706301FA02DA6F243044735E73345789DDA0A0A942E878966",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-in-flight"
+                    },
+                    {
+                        "Sequence":  8,
+                        "Request":  "held-nodachi-idle-a-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-2f863d23-44ba-456b-b401-d1db522757cd.png",
+                        "Workspace":  "iterations/superseded-vertical-back-bow/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_A.png",
+                        "SHA256":  "B6E426C3B843B7C1C29BC9F9B4EB60AA5230857CA67206F7B01A3E9ABA7DC65A",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded"
+                    },
+                    {
+                        "Sequence":  9,
+                        "Request":  "held-nodachi-idle-b-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-2f3be228-f347-4bc5-a329-5b94f365594e.png",
+                        "Workspace":  "iterations/superseded-vertical-back-bow/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_B.png",
+                        "SHA256":  "8F08695F4B36DA457CFBDEB0CD4BED7E50C11B7A5DD3D80A32DFD8F12106BD78",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded"
+                    },
+                    {
+                        "Sequence":  10,
+                        "Request":  "held-nodachi-fatigue-a-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-3b9adaba-1cf7-48c2-b55c-32ffc1dbfca9.png",
+                        "Workspace":  "iterations/superseded-vertical-back-bow/Crown_GOB_GrizzikFusion_SamuraiArcher_Fatigue_A.png",
+                        "SHA256":  "217B1ADD0692FC2F3583733A953872487169B80D6AE697B46F67AA22C3973FE2",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded"
+                    },
+                    {
+                        "Sequence":  11,
+                        "Request":  "held-nodachi-fatigue-b-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-2f6ac53e-2b22-423f-8659-0bf856080e6c.png",
+                        "Workspace":  "iterations/superseded-vertical-back-bow/Crown_GOB_GrizzikFusion_SamuraiArcher_Fatigue_B.png",
+                        "SHA256":  "7CF5C6BD4BC3F842A484FCE43B2571FABD2418E2884ADF44797C28179AFE1CD7",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-in-flight"
+                    },
+                    {
+                        "Sequence":  12,
+                        "Request":  "diagonal-sword-bow-idle-a-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-01116d20-c1b4-4817-8017-8db7c447f8ed.png",
+                        "Workspace":  "current/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_A.png",
+                        "SHA256":  "95B7CA67211C8EBA2ABD88820A28594AEE2DAF94E574BAFD645F011616695A0C",
+                        "SelectedCurrent":  "Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_A.png",
+                        "Status":  "selected"
+                    },
+                    {
+                        "Sequence":  13,
+                        "Request":  "diagonal-idle-b-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-d6087084-0ace-4323-aaf9-36be2f3d89c2.png",
+                        "Workspace":  "iterations/revision-13-diagonal-idle-b.png",
+                        "SHA256":  "1530AF4372845E12E8B5D95B85B3E04D84F6BFAE3C747D3BC0A902FFA2641073",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  14,
+                        "Request":  "diagonal-idle-b-clean-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-3290f9fa-dcaa-42a9-aca1-f52f4efd0ec9.png",
+                        "Workspace":  "iterations/revision-14-diagonal-idle-b-clean.png",
+                        "SHA256":  "D09A391D37AABB0A38DA274840C86093329D13119E2183741492D052E639E349",
+                        "SelectedCurrent":  "Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_B.png",
+                        "Status":  "selected"
+                    },
+                    {
+                        "Sequence":  15,
+                        "Request":  "diagonal-fatigue-a-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-277f533f-9bdf-4518-837d-b79e54da7722.png",
+                        "Workspace":  "iterations/revision-15-diagonal-fatigue-a.png",
+                        "SHA256":  "0087C38C1F86AFC25B3679F6409DA348BF222787C1F5C8B1C21D54DC0D60BB77",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  16,
+                        "Request":  "diagonal-fatigue-a-details-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-768a91ce-9f01-4876-9162-b99191ef5767.png",
+                        "Workspace":  "iterations/revision-16-diagonal-fatigue-a-details.png",
+                        "SHA256":  "03CF539D91691C2B04943960F0C4584FE1D0FEFB74393731AB3487F3FA670A44",
+                        "SelectedCurrent":  "Crown_GOB_GrizzikFusion_SamuraiArcher_Fatigue_A.png",
+                        "Status":  "selected"
+                    },
+                    {
+                        "Sequence":  17,
+                        "Request":  "diagonal-fatigue-b-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-6091eb57-f189-48bf-b6ac-ae9e6ccf0b69.png",
+                        "Workspace":  "iterations/revision-17-diagonal-fatigue-b.png",
+                        "SHA256":  "4233784A1403758B4C3CB17A16E495903CF9AA5668B079972F708AF8BBB3D706",
+                        "SelectedCurrent":  "Crown_GOB_GrizzikFusion_SamuraiArcher_Fatigue_B.png",
+                        "Status":  "selected"
+                    },
+                    {
+                        "Sequence":  18,
+                        "Request":  "diagonal-move-a-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-f420a1eb-5259-4257-b5f3-16bdf2284d1f.png",
+                        "Workspace":  "iterations/revision-18-diagonal-move-a.png",
+                        "SHA256":  "AFDA5EFE10969E804C8C42E5C1DB7AD27F6013E2A1D5862FA3C9DAB3AB87F26A",
+                        "SelectedCurrent":  "Crown_GOB_GrizzikFusion_SamuraiArcher_Move_A.png",
+                        "Status":  "selected"
+                    },
+                    {
+                        "Sequence":  19,
+                        "Request":  "diagonal-move-b-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-4e3b7209-ddca-4b6d-bd79-c23a71df0992.png",
+                        "Workspace":  "iterations/revision-19-diagonal-move-b.png",
+                        "SHA256":  "BE7ECAE1905B97EB977FF6AF5CCA7CE2AB73060CF8554A1ED6FE1137FF7023CC",
+                        "SelectedCurrent":  "Crown_GOB_GrizzikFusion_SamuraiArcher_Move_B.png",
+                        "Status":  "selected"
+                    },
+                    {
+                        "Sequence":  20,
+                        "Request":  "diagonal-attack-01-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-1933767b-c45b-4d3f-9545-28d5ccc38743.png",
+                        "Workspace":  "iterations/revision-20-diagonal-attack-01.png",
+                        "SHA256":  "CAB22F0F1721C2BAA3F05ACB2CD9580F16B51C3ACAFCF2334300B6DB513DCE23",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  21,
+                        "Request":  "diagonal-attack-01-clean-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-a1f0556d-61a9-4da6-9100-df6161ab2575.png",
+                        "Workspace":  "iterations/revision-21-diagonal-attack-01-clean.png",
+                        "SHA256":  "C6A7B22137FEED32CD68536825A163E9739674A6170B221B586A7403A2955F35",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  22,
+                        "Request":  "diagonal-attack-02-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-4f7c9edb-41d9-4513-b6dd-bed959e9a91f.png",
+                        "Workspace":  "iterations/revision-22-diagonal-attack-02.png",
+                        "SHA256":  "B5B5F159455D82E0499EB8A18523A7E72DE22CFCFD259B3B881EC9F2D4885F64",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  23,
+                        "Request":  "diagonal-hit-light-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-8752d961-609f-4c8c-8989-65fcc9853199.png",
+                        "Workspace":  "iterations/revision-23-diagonal-hit-light.png",
+                        "SHA256":  "E709BF64D59741EBCCC8A99CF3B60EF7766FBD20B43FCB90BD88443B51ACD739",
+                        "SelectedCurrent":  "Crown_GOB_GrizzikFusion_SamuraiArcher_Hit_Light.png",
+                        "Status":  "selected"
+                    },
+                    {
+                        "Sequence":  24,
+                        "Request":  "diagonal-hit-heavy-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-c75df082-fb4e-4ff1-b384-4a826f72253f.png",
+                        "Workspace":  "iterations/revision-24-diagonal-hit-heavy.png",
+                        "SHA256":  "53043FDAAF1EAC0B40EB3D0DB567D51D46654FB7C274E386CFBE423562F69E66",
+                        "SelectedCurrent":  "Crown_GOB_GrizzikFusion_SamuraiArcher_Hit_Heavy.png",
+                        "Status":  "selected"
+                    },
+                    {
+                        "Sequence":  25,
+                        "Request":  "diagonal-ranged-01-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-ded62fc5-bb2b-4a42-9c64-7ec49664c271.png",
+                        "Workspace":  "iterations/revision-25-diagonal-ranged-01.png",
+                        "SHA256":  "C0012CCE801A63BA7677425C5D4A12AB474CC6BAB0C19DDC0073E13E9F734306",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  26,
+                        "Request":  "diagonal-ranged-01-sheath-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-f8ba6ea4-3f20-48f6-9707-72be4ddaa1ff.png",
+                        "Workspace":  "iterations/revision-26-diagonal-ranged-01-sheath.png",
+                        "SHA256":  "79878A440D75041FC34651B71FABBB833B65BAE77FB78ACEFCBA1B92BA2E9099",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  27,
+                        "Request":  "diagonal-ranged-01-alpha-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-148fcf0c-4ec5-42b2-82b4-c699c44ba73a.png",
+                        "Workspace":  "iterations/revision-27-diagonal-ranged-01-alpha.png",
+                        "SHA256":  "CD6E5818DC7317C24EA391253A15D6AC7B8125296798EB4D063B5EEFB2DD0710",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  28,
+                        "Request":  "diagonal-ranged-01-palette-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-99a4ee95-fc1c-4051-a41e-20b50cb27ace.png",
+                        "Workspace":  "iterations/revision-28-diagonal-ranged-01-palette.png",
+                        "SHA256":  "4DD5F590FD769D974957000BAE7C2BBC975F0849DF83CC888B607CF258FEF1EE",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  29,
+                        "Request":  "planted-sword-ranged-01-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-ef57385f-719f-465c-b527-f6e65ac30e3b.png",
+                        "Workspace":  "iterations/revision-29-planted-sword-ranged-01.png",
+                        "SHA256":  "51734B06E3FE4A3F9C10A66F4832F7488ABBDB63156E8FA503249836B3590BBC",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  30,
+                        "Request":  "lobbed-ranged-01-redraw-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-575251ef-2623-419f-be7b-8c898828acbb.png",
+                        "Workspace":  "iterations/revision-30-lobbed-ranged-01-redraw.png",
+                        "SHA256":  "D6DC0C3171AE35DC2C8D8D0AA37D89BBAFFAEDDA9BD02DD34D448D9A20FF391F",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  31,
+                        "Request":  "compact-wind-attack-02-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-d9e7e01d-3ad7-43e9-904c-972cb3a1cefc.png",
+                        "Workspace":  "iterations/revision-31-compact-wind-attack-02.png",
+                        "SHA256":  "E923B9515CF5030F3357B04F27808BEBEAF7C85A8CDDDED046FE55BA4D41531B",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  32,
+                        "Request":  "compact-wind-attack-01-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-3c6779df-4d9c-4179-9a99-6b9a8e4201ff.png",
+                        "Workspace":  "iterations/revision-32-compact-wind-attack-01.png",
+                        "SHA256":  "BCBBE2F60ED6A4A41DF725860B2F16B4704BAA41719E5C86E6FF5C22968B2F25",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  33,
+                        "Request":  "lobbed-ranged-01-dimensions-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-48525c4a-b5ff-421a-b2a9-17429ab1309f.png",
+                        "Workspace":  "iterations/revision-33-lobbed-ranged-01-dimensions.png",
+                        "SHA256":  "337AE373155894869C9C574DA31D16001EED1FC1D062462E1B59AF73B5DD20E8",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  34,
+                        "Request":  "karl-ribbon-attack-02-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-acd20205-3570-4314-ac62-b043a3e96b08.png",
+                        "Workspace":  "iterations/revision-34-karl-ribbon-attack-02.png",
+                        "SHA256":  "58722F25DE41EEA2B87D2D3CFC641E925D7278F099F07164245E7C5427856532",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  35,
+                        "Request":  "karl-ribbon-attack-01-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-cb7b609b-2f7d-4016-8877-854741efc9fe.png",
+                        "Workspace":  "iterations/revision-35-karl-ribbon-attack-01.png",
+                        "SHA256":  "482CBB16965D4F3E9014D4C6FD9D63523F8E6E458AE8AB638B63E6BC014681E7",
+                        "SelectedCurrent":  null,
+                        "Status":  "superseded-or-rejected"
+                    },
+                    {
+                        "Sequence":  36,
+                        "Request":  "lobbed-ranged-01-square-sword-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-5e91f73d-3b17-4fb0-be0a-d5eb1657a719.png",
+                        "Workspace":  "iterations/revision-36-lobbed-ranged-01-square-sword.png",
+                        "SHA256":  "55AA8AA0846900F5D1359C66C27FB99A95FBBFB69F70D8C165E65ED56903AB34",
+                        "SelectedCurrent":  "Crown_GOB_GrizzikFusion_SamuraiArcher_Ranged_01.png",
+                        "Status":  "selected"
+                    },
+                    {
+                        "Sequence":  37,
+                        "Request":  "idle-master-downstroke-redraw-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-97e60eb1-c665-4302-819f-ebe8c1d19950.png",
+                        "Workspace":  "iterations/revision-37-idle-master-downstroke-redraw.png",
+                        "SHA256":  "A1647B4CD4D71A5390660750B05F1B2815C35850A55F3199604388DA72D9AED6",
+                        "SelectedCurrent":  "Crown_GOB_GrizzikFusion_SamuraiArcher_Attack_02.png",
+                        "Status":  "selected"
+                    },
+                    {
+                        "Sequence":  38,
+                        "Request":  "idle-master-upstroke-redraw-request.json",
+                        "Cache":  "C:/Users/Administrator/.codex/generated_images/01a1cd6b-6c38-7163-b846-0d20da78e20f/exec-59282e42-7a73-4aa2-bb3f-dc3dffc110cb.png",
+                        "Workspace":  "iterations/revision-38-idle-master-upstroke-redraw.png",
+                        "SHA256":  "41C0549E106CB4955CE4D409235BD08BD5EBE4CD884295A96D0DB4E844E4C545",
+                        "SelectedCurrent":  "Crown_GOB_GrizzikFusion_SamuraiArcher_Attack_01.png",
+                        "Status":  "selected"
+                    }
+                ]
+}

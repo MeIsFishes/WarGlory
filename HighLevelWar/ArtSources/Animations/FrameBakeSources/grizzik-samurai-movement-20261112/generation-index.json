@@ -1,0 +1,20 @@
+﻿{
+    "date":  "2026-11-12",
+    "mode":  "builtin image_gen",
+    "visual":  "Goblin_GrizzikFusion_Samurai",
+    "calls":  1,
+    "adopted":  1,
+    "rejected":  0,
+    "note":  "One complete pose; remove only variant tube/bands from verified opposite-step full artwork. Other nine ordinary Samurai sources retained.",
+    "entries":  [
+                    {
+                        "pose":  "Move_B",
+                        "request":  "request-move-b.json",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-50bc4b36-af3d-43b0-9a46-c7bdeb14293b.png",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_Samurai_Move_B.png",
+                        "sha256":  "5d67365600e8f068b1420bdf07d5c0b93595620bc7c62879ddc2705b1f238a94",
+                        "bytes":  831513
+                    }
+                ]
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "level": 1,
+    "VisualId": "Empire_Karl_Level1",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level1-structure.obj",
+    "render": "ArtSources/Animations/Work/KarlAttackList20261107/Outlined/karl-level1-outlined.png",
+    "guide": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Guides/Empire_Karl_Level1-Sword.png",
+    "sourceTipBottomLeft": [
+      1169.02319,
+      1546.00586
+    ],
+    "tipBottomLeft": [
+      978.119934,
+      230.226563
+    ],
+    "uniformScale": 0.7347656,
+    "angle": -149.04953,
+    "gripBottomLeft": [
+      681.412964,
+      526.9336
+    ],
+    "mainGuardBottomLeft": [
+      720.52594,
+      487.820526
+    ],
+    "pommelBottomLeft": [
+      642.2999,
+      566.046631
+    ],
+    "ordinaryReference": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/RigidPoses/Crown_IMP_KARL_L1_Rigid_IdleA.png",
+    "bodyReference": "ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L1_Body_IdleA.png",
+    "baselineScale": 1.21819293
+  },
+  {
+    "level": 2,
+    "VisualId": "Empire_Karl_Level2",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level2-structure.obj",
+    "render": "ArtSources/Animations/Work/KarlAttackList20261107/Outlined/karl-level2-outlined.png",
+    "guide": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Guides/Empire_Karl_Level2-Sword.png",
+    "sourceTipBottomLeft": [
+      1167.95374,
+      1550.23865
+    ],
+    "tipBottomLeft": [
+      978.119934,
+      223.287125
+    ],
+    "uniformScale": 0.7347656,
+    "angle": -149.050644,
+    "gripBottomLeft": [
+      678.7612,
+      522.645935
+    ],
+    "mainGuardBottomLeft": [
+      717.490845,
+      483.91626
+    ],
+    "pommelBottomLeft": [
+      640.0316,
+      561.3755
+    ],
+    "ordinaryReference": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/RigidPoses/Crown_IMP_KARL_L2_Rigid_IdleA.png",
+    "bodyReference": "ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L2_Body_IdleA.png",
+    "baselineScale": 1.30620754
+  },
+  {
+    "level": 3,
+    "VisualId": "Empire_Karl_Level3",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level3-structure.obj",
+    "render": "ArtSources/Animations/Work/KarlAttackList20261107/Outlined/karl-level3-outlined.png",
+    "guide": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Guides/Empire_Karl_Level3-Sword.png",
+    "sourceTipBottomLeft": [
+      1170.4928,
+      1540.12329
+    ],
+    "tipBottomLeft": [
+      978.119934,
+      224.511734
+    ],
+    "uniformScale": 0.7347656,
+    "angle": -149.049667,
+    "gripBottomLeft": [
+      684.1145,
+      518.517334
+    ],
+    "mainGuardBottomLeft": [
+      722.7787,
+      479.853027
+    ],
+    "pommelBottomLeft": [
+      645.450134,
+      557.1816
+    ],
+    "ordinaryReference": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/RigidPoses/Crown_IMP_KARL_L3_Rigid_IdleA.png",
+    "bodyReference": "ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L3_Body_IdleA.png",
+    "baselineScale": 1.26279616
+  },
+  {
+    "level": 4,
+    "VisualId": "Empire_Karl_Level4",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level4-structure.obj",
+    "render": "ArtSources/Animations/Work/KarlFullGermanSword20261107/Outlined/karl-level4-full-outlined.png",
+    "guide": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Guides/Empire_Karl_Level4-Sword.png",
+    "sourceTipBottomLeft": [
+      1159.74451,
+      1583.18628
+    ],
+    "tipBottomLeft": [
+      978.119934,
+      222.062515
+    ],
+    "uniformScale": 0.7347656,
+    "angle": -149.04454,
+    "gripBottomLeft": [
+      658.288147,
+      541.8943
+    ],
+    "mainGuardBottomLeft": [
+      699.982666,
+      500.1997
+    ],
+    "pommelBottomLeft": [
+      616.5936,
+      583.5888
+    ],
+    "ordinaryReference": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/RigidPoses/Crown_IMP_KARL_L4_Rigid_IdleA.png",
+    "bodyReference": "ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L4_Body_IdleA.png",
+    "baselineScale": 1.15884531
+  },
+  {
+    "level": 5,
+    "VisualId": "Empire_Karl_Level5",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level5-structure.obj",
+    "render": "ArtSources/Animations/Work/KarlFullGermanSword20261107/Outlined/karl-level5-full-outlined.png",
+    "guide": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Guides/Empire_Karl_Level5-Sword.png",
+    "sourceTipBottomLeft": [
+      1166.7262,
+      1555.18164
+    ],
+    "tipBottomLeft": [
+      978.119934,
+      220.429688
+    ],
+    "uniformScale": 0.7347656,
+    "angle": -149.047531,
+    "gripBottomLeft": [
+      673.1632,
+      525.3865
+    ],
+    "mainGuardBottomLeft": [
+      714.7373,
+      483.812347
+    ],
+    "pommelBottomLeft": [
+      631.589,
+      566.9607
+    ],
+    "ordinaryReference": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/RigidPoses/Crown_IMP_KARL_L5_Rigid_IdleA.png",
+    "bodyReference": "ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L5_Body_IdleA.png",
+    "baselineScale": 1.15740776
+  }
+]

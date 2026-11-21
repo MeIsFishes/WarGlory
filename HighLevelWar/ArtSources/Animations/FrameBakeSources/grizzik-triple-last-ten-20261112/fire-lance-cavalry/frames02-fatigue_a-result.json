@@ -1,0 +1,7 @@
+{
+  "tool": "builtin image_gen",
+  "pose": "Fatigue_A",
+  "request": "frames02-core-requests.json#Fatigue_A",
+  "output": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-811f3eb1-704c-4bdf-9a58-5cf51c808ab4.png",
+  "status": "whole-frame candidate inspected; formal registration pending"
+}

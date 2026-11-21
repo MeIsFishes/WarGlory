@@ -1,0 +1,11 @@
+{
+  "pose": "Move_B",
+  "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-bf8c16ee-5826-476b-a5bb-3aa40fac5367.png",
+  "request": "shoulder-redesign/move-b-request.json",
+  "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/shoulder-redesign/Crown_GOB_GrizzikFusion_OgreHunter_Move_B.png",
+  "whole_frame": true,
+  "status": "superseded: meat retaining strap removed and independent wood club required",
+  "sha256": "3CAB54619275A538F0EDD2C4430B6E33FD98E4E5CA13198F81D8E1DF052FC3DC",
+  "width": 1374,
+  "height": 1145
+}

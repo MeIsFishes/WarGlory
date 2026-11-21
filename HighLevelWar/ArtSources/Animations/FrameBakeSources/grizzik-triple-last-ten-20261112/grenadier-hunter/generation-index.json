@@ -1,0 +1,178 @@
+{
+  "date": "2026-11-13",
+  "visual": "Goblin_GrizzikFusion_GrenadierHunter",
+  "completed_outputs": 14,
+  "current_sources": [
+    {
+      "pose": "Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Idle_A.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-a12a3c9b-fcf7-4277-8a86-ed0edcb16c22.png",
+      "request": "idle-a-closed-bag-request.json",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Idle_A.png",
+      "whole_frame": true,
+      "status": "adopted: current eleven-pose staged set,7 official authors/1 unchanged layout",
+      "sha256": "ECF5D443B7F3DBB6E62A2A548251B04503B81812C2C2EA92DA55485EE3C33759",
+      "width": 1182,
+      "height": 1330
+    },
+    {
+      "pose": "Idle_B",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Idle_B.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-0d95c831-9605-4883-83ac-af9eb00fd8be.png",
+      "request": "idle-b-request.json",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Idle_B.png",
+      "whole_frame": true,
+      "status": "adopted: current eleven-pose staged set,7 official authors/1 unchanged layout",
+      "sha256": "228A1D998B603A8FDADCF34D8BBCB9BAAFE30E4B1CCD6C6601733EDBB61BC12D",
+      "width": 1182,
+      "height": 1330
+    },
+    {
+      "pose": "Fatigue_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Fatigue_A.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-1bec1f32-27ef-4727-8f24-f1c925bd0bfb.png",
+      "request": "fatigue-a-request.json",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Fatigue_A.png",
+      "whole_frame": true,
+      "status": "adopted: current eleven-pose staged set,7 official authors/1 unchanged layout",
+      "sha256": "2DD5DA596B5C9F6F4F5B0E40B3B7CDC75E64008FEFC424813518B6A78D55171A",
+      "width": 1182,
+      "height": 1330
+    },
+    {
+      "pose": "Fatigue_B",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Fatigue_B.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-8d8b5890-5b88-4016-9444-11679227d557.png",
+      "request": "fatigue-b-request.json",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Fatigue_B.png",
+      "whole_frame": true,
+      "status": "adopted: current eleven-pose staged set,7 official authors/1 unchanged layout",
+      "sha256": "54E8B7141448A92678FB6AE7B0FCB347F63D9937DAA87607BD686C0B887D5FDB",
+      "width": 1189,
+      "height": 1323
+    },
+    {
+      "pose": "Move_B",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Move_B.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-1aee11c7-80d8-4ea4-b894-04a14b049e12.png",
+      "request": "move-b-meat-continuity-request.json",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Move_B.png",
+      "whole_frame": true,
+      "status": "adopted: current eleven-pose staged set,7 official authors/1 unchanged layout",
+      "sha256": "4415BB1B2E509FA03CBF9DEB632532FFD90A7FA07FA9FA1B368D461EA00EFD0F",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Move_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Move_A.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-dc7d750d-6aaf-4989-88a0-4f27cab2ddd6.png",
+      "request": "move-a-request.json",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Move_A.png",
+      "whole_frame": true,
+      "status": "adopted: current eleven-pose staged set,7 official authors/1 unchanged layout",
+      "sha256": "572C2185E404A67DA52D72561DED9E0D1EB3990A45FC3EF2D46A69C7829DF610",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Attack_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Attack_01.png",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/combat02/Crown_GOB_GrizzikFusion_GrenadierHunter_Attack_01.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-e9094d55-d634-49c1-bc34-c37d702166e4.png",
+      "request": "combat02/attack-01-request.json",
+      "sha256": "B29C2C82B93D4A9ACE8DFC1531D2B83E774865F600607CEE51C5103590A9E549",
+      "width": 1392,
+      "height": 1130,
+      "whole_frame": true,
+      "status": "adopted: current eleven-pose staged set,7 official authors/1 unchanged layout"
+    },
+    {
+      "pose": "Attack_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Attack_02.png",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/combat02/Crown_GOB_GrizzikFusion_GrenadierHunter_Attack_02.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-3d90636c-bdc5-47f6-8958-bf6d1abdb68c.png",
+      "request": "combat02/attack-02-request.json",
+      "sha256": "33005D4C5A4513BE473D8738B91E77A2E75BAC558C57A82D5857D6EEA2F75570",
+      "width": 1206,
+      "height": 1305,
+      "whole_frame": true,
+      "status": "adopted: current eleven-pose staged set,7 official authors/1 unchanged layout"
+    },
+    {
+      "pose": "Ranged_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Ranged_01.png",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/combat02/Crown_GOB_GrizzikFusion_GrenadierHunter_Ranged_01.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-e6b62ad1-cab2-47c1-9430-153bf70d419e.png",
+      "request": "combat02/ranged-01-request.json",
+      "sha256": "6E240A36D79659334C2B3BAE1A5B1BE5CAFB66F8B660203BF80F252DD3F3C8FD",
+      "width": 1223,
+      "height": 1286,
+      "whole_frame": true,
+      "status": "adopted: current eleven-pose staged set,7 official authors/1 unchanged layout"
+    },
+    {
+      "pose": "Hit_Light",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Hit_Light.png",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/combat02/Crown_GOB_GrizzikFusion_GrenadierHunter_Hit_Light.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-8313f9df-d9b6-4f43-857c-28a9ed488543.png",
+      "request": "combat02/hit-light-request.json",
+      "sha256": "16765EEA1476AE8C126783FB5073F8BBAE668E70D646DE6F1BAF12F708F9597E",
+      "width": 1182,
+      "height": 1330,
+      "whole_frame": true,
+      "status": "adopted: current eleven-pose staged set,7 official authors/1 unchanged layout"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Hit_Heavy.png",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/combat02/Crown_GOB_GrizzikFusion_GrenadierHunter_Hit_Heavy.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-d69ec8d8-d01b-46c7-95f5-2a461000bef4.png",
+      "request": "combat02/hit-heavy-request.json",
+      "sha256": "7582586BEF1E4BACF74EC697E0E3087633F0F2E0B64E471058EDD1741D4C9B82",
+      "width": 1198,
+      "height": 1313,
+      "whole_frame": true,
+      "status": "adopted: current eleven-pose staged set,7 official authors/1 unchanged layout"
+    }
+  ],
+  "rejected": [
+    {
+      "pose": "Idle_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-896b8fa3-77a6-4edb-ac91-70cf1ac91fd3.png",
+      "archive": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/rejected-idle-a-small-spare-bombs.png",
+      "request": "idle-a-request.json",
+      "reason": "Two visible spare bombs are roughly half held bomb diameter; replaced with one roomy closed bomb bag, no exposed undersized spares.",
+      "sha256": "B39E69A328AA90AD648B22A53E6182B6411A21CF8DA1651132AC7AE8F6CED24B"
+    },
+    {
+      "pose": "Move_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-57f98317-7b0d-44d0-a1c9-c8c8188c510d.png",
+      "archive": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/rejected-move-b-front-pork-offset.png",
+      "request": "move-b-request.json",
+      "reason": "Front pork lower cut end shifted image-left under near forearm; whole-frame meat continuity revision moves lower lane under upper edge.",
+      "sha256": "18B0B18C271B5DAB6CA870F841E647AA758BAD5722CF4B3BED6040705B802244"
+    }
+  ],
+  "production": "Built-in image_gen; one complete transparent figure per request. No programming production pixels or pasted meat/limbs/bombs; diagnostic boards only.",
+  "references": "Actual bound ordinary Ogre/OgreWarrior; prepared OgreBomber/OgreHunter distinguished as staged references. Obsolete unbound Grenadier image not an adopted input.",
+  "remaining": [
+    "complete Unit/Model/Attack/summon bindings",
+    "real gameplay/flight/impact/death validation"
+  ],
+  "noPlay": true,
+  "current_projectiles": [
+    {
+      "source": "ArtSources/General/Originals/Crown/Art/Effects/GrizzikFusion/Crown_GOB_GrizzikFusion_GrenadierHunter_Bomb.png",
+      "trace_source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/grenadier-hunter/combat02/Crown_GOB_GrizzikFusion_GrenadierHunter_Bomb.png",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-74f84547-ae9e-494e-b589-1be9a5d42ccb.png",
+      "request": "combat02/projectile-request.json",
+      "sha256": "4C0EA1252C71ECFF9638F3F472AD6896A6E9347A40B23E9AB962B0F37DA25DE5",
+      "width": 1254,
+      "height": 1254,
+      "whole_frame": true,
+      "status": "adopted independent projectile;static configuration only,not real unit flight"
+    }
+  ],
+  "current": "Eleven character originals/runtime,7 official staged authors/1 unchanged layout;one independent burning-fuse bomb original/runtime and projectile row.14 completed outputs=11 current characters+1 current projectile+2 rejects.134 current fixed-camera samples:84 old unchanged and previously reviewed,50 new reviewed. No gameplay binding or Play."
+}

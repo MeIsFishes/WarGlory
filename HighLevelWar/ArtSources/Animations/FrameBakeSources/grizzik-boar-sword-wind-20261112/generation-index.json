@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-12",
+  "tool": "built-in image_gen",
+  "attempts": 2,
+  "outputs": 2,
+  "adopted": 2,
+  "historical": 0,
+  "requests": [
+    {
+      "request": "request-attack01.json",
+      "cache": "exec-b7c54927-49ba-44c6-b044-a5dca1675dd0.png",
+      "archive": "current/Crown_GOB_GrizzikFusion_BoarSwordsman_Attack_01.png",
+      "sha256": "32121daeaf7158ebc48a19245f256148a63c38dc90aba1aed7418d0079502e86",
+      "size": "1536x1024",
+      "bytes": 1820633,
+      "status": "adopted neutral broad upward ribbon"
+    },
+    {
+      "request": "request-attack02.json",
+      "cache": "exec-cefb0748-3515-4b06-8b04-1b17642b4e4e.png",
+      "archive": "current/Crown_GOB_GrizzikFusion_BoarSwordsman_Attack_02.png",
+      "sha256": "6799ae78b041c2a96efcf31b48848462cea2b614ab71e1c04498d17bdb0fa1b1",
+      "size": "1536x1024",
+      "bytes": 1832031,
+      "status": "adopted neutral broad downward ribbon"
+    }
+  ],
+  "inputArchive": "reference/ contains all 10 complete original PNGs before editing; second reference is Northern_VikingWarrior/Primary/Crown_NOR_VKW_PrimaryAttack_02.png for ribbon style only",
+  "note": "All calls terminal; complete rider-plus-mount per call. No pixel painting/extraction/recoloring in code. Source preview RGB haze has alpha0 at tested background points and is not an opaque in-game backdrop. Earlier refused requests for other visuals not retried. Formal asset parameters remain the sole author configuration source."
+}

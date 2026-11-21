@@ -1,0 +1,6 @@
+{
+  "tool": "builtin image_gen",
+  "request": "combat03-attack-01-request.json",
+  "output": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-539d17b8-328f-49df-a4c7-0cbaabc3fce3.png",
+  "status": "whole sprite candidate inspected; correct horizontal two-hand jab and short same-axis wake; registration pending"
+}

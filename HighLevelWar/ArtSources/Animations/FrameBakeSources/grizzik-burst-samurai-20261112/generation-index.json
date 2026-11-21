@@ -1,0 +1,111 @@
+﻿{
+    "date":  "2026-11-12",
+    "mode":  "builtin image_gen",
+    "visual":  "Goblin_GrizzikFusion_BurstSamurai",
+    "calls":  11,
+    "adopted":  10,
+    "rejected":  1,
+    "note":  "One complete independently drawn pose per call; artwork provenance only, formal author parameters in .asset. Move B deliberately swaps near/far legs.",
+    "entries":  [
+                    {
+                        "pose":  "Idle_A",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-6ff33b2b-2e80-41ba-ae77-7b8dab8014bf.png",
+                        "request":  "request-idle-a.json",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstSamurai_Idle_A.png",
+                        "sha256":  "cfd2d8abd395488468a56bb06fd880e71a25abb1430ab9af8eb7450bd9d3550a",
+                        "bytes":  837925
+                    },
+                    {
+                        "pose":  "Idle_B",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-64680a9d-7b04-440c-9f86-2d544537e999.png",
+                        "request":  "request-idle-b.json",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstSamurai_Idle_B.png",
+                        "sha256":  "d86ebad42add71bfd209b96915eae94d7e757b3c4bf79b752155fd446326bd8d",
+                        "bytes":  858791
+                    },
+                    {
+                        "pose":  "Fatigue_A",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-1cc96090-645c-4693-8fe1-a7522de25684.png",
+                        "request":  "request-fatigue-a.json",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstSamurai_Fatigue_A.png",
+                        "sha256":  "ad6f0e0969d92c54bec7ec82bea7c287d8530c9a3c303a9fb3d403d3468aa344",
+                        "bytes":  805856
+                    },
+                    {
+                        "pose":  "Fatigue_B",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-21e326cd-e005-4168-b83f-e19433e618be.png",
+                        "request":  "request-fatigue-b.json",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstSamurai_Fatigue_B.png",
+                        "sha256":  "e6023137ff6bc3d29c677ded16e6e27ac5b5faa4d90580406d3848956517d8eb",
+                        "bytes":  818946
+                    },
+                    {
+                        "pose":  "Move_A",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-649235e1-c0f9-4dbc-8f40-3bab68dd2317.png",
+                        "request":  "request-move-a.json",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstSamurai_Move_A.png",
+                        "sha256":  "5dd17a813f19b41934b81411f730f64317d90426f1e449e151889a93566f0264",
+                        "bytes":  868180
+                    },
+                    {
+                        "pose":  "Move_B",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-75a262f0-a860-4b3d-abb9-ad4aea369b95.png",
+                        "request":  "request-move-b.json",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstSamurai_Move_B.png",
+                        "sha256":  "ce0b16883462fe688c581fa67a0cc12998863701b5a8cd489c528ae04a9b9649",
+                        "bytes":  841829
+                    },
+                    {
+                        "pose":  "Attack_01",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-16eb20b4-5cf3-4711-bcbb-b7f38faa44cb.png",
+                        "request":  "request-attack-01.json",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstSamurai_Attack_01.png",
+                        "sha256":  "c582e25ec3d8cc43ab85ae314a69eef3d23bb17483b934e9fa04e8491477f152",
+                        "bytes":  872699
+                    },
+                    {
+                        "pose":  "Attack_02",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-74a782a2-8230-45d8-b490-2137e0ca0c39.png",
+                        "request":  "request-attack-02-clean-wind.json",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstSamurai_Attack_02.png",
+                        "sha256":  "81fdef2ca3049ff5edffd1519a357e116e24dbaf457785af4ceda7d30efd3fa9",
+                        "bytes":  998936
+                    },
+                    {
+                        "pose":  "Hit_Light",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-dc609e52-2cf6-4bb6-ab5d-5beb5d332523.png",
+                        "request":  "request-hit-light.json",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstSamurai_Hit_Light.png",
+                        "sha256":  "6034b28fcd621a5340901231f6d15b1e33e9b7c9bf05b35762abd8a88b34e29f",
+                        "bytes":  855049
+                    },
+                    {
+                        "pose":  "Hit_Heavy",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-99501fab-e0f6-47e2-9226-37efe010ee58.png",
+                        "request":  "request-hit-heavy.json",
+                        "status":  "adopted",
+                        "saved":  "current/Crown_GOB_GrizzikFusion_BurstSamurai_Hit_Heavy.png",
+                        "sha256":  "35d252a070c8952fb18ddf82380758e60f8a8876cd694f53872f36829f4d9256",
+                        "bytes":  896616
+                    },
+                    {
+                        "pose":  "Attack_02",
+                        "cache":  "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-44b5e5dd-d6c7-452d-b32f-1d8d1f519462.png",
+                        "request":  "request-attack-02.json",
+                        "status":  "rejected",
+                        "saved":  "iterations/Attack_02-edge-spatter-rejected.png",
+                        "reason":  "White wind spatter touches top border",
+                        "sha256":  "2ed875b116c9497a6c2e28af56b749132bdd63d020130c29bfc599fee06a195c",
+                        "bytes":  1109461
+                    }
+                ]
+}

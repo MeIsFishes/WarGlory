@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-12",
+  "tool": "builtin image_gen",
+  "requests": 2,
+  "successfulImages": 1,
+  "adoptedFormalFrames": 0,
+  "qualifiedCurrentSources": 0,
+  "notImported": true,
+  "outputs": [
+    {
+      "SHA256": "2c87890f5a8cf3e6c49487c3f738d28866f77f8ff977aad1523674754cded524",
+      "status": "unqualified draft; arrow too slender/short for planned stake-like ogre arrow",
+      "Bytes": 2023962,
+      "pose": "Idle_A",
+      "request": "request-idle-a.json",
+      "id": "e2f9f2f1-026a-4760-9109-7ea11834ab53",
+      "file": "iterations/Idle_A-slender-arrow.png"
+    }
+  ],
+  "refusedRequests": {
+    "request": "request-idle-a-stout-arrow-fix.json",
+    "output": null,
+    "code": "moderation_blocked",
+    "stage": "input",
+    "http": 400,
+    "requestId": "b58d7160-5da3-4560-b858-72ebe27a8f45",
+    "category": "violence",
+    "retried": false
+  },
+  "notes": [
+    "先校核基准，首稿箭比例未通过；未批量制作其余姿态",
+    "拒绝后不改写措辞/换渠道/重试，未正式导入，不计入11/15双项库存",
+    "后续先推进其他独立双项美术；完整goal保持active"
+  ]
+}

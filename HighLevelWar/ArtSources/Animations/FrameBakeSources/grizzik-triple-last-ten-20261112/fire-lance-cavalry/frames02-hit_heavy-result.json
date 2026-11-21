@@ -1,0 +1,7 @@
+{
+  "tool": "builtin image_gen",
+  "pose": "Hit_Heavy",
+  "request": "frames02-combat-requests.json#Hit_Heavy",
+  "output": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-f5f276ed-2a28-452f-90c5-5e9c2dd64cb7.png",
+  "status": "whole-frame candidate inspected; source/registration validation pending"
+}

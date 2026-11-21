@@ -1,0 +1,38 @@
+[
+  {
+    "tool": "builtin image_gen.imagegen",
+    "prompt": "Use case: precise-object-edit. Edit target: this ONE transparent fantasy strategy game sprite of an adult fictional goblin archer. Correct ONLY the arrow nock / bowstring / drawing fingers connection. Currently both string segments meet too far forward, at the front of the white feathers. Move the V-shaped string apex backward to the actual REARMOST END of the straight arrow shaft immediately beside the drawing fingers near the cheek, BEHIND all white fletching. Upper and lower straight taut strings must both end at ONE identical rear nock point in contact with the pulling fingertips. The fingers naturally hook the string at that nock, thumb and wrist anatomically coherent. White feathers must all be FORWARD of this nock, on the shaft, and the straight horizontal shaft continues uninterrupted to the right-pointing steel tip, passing on top of the bow-holding fist with a visible arrow rest. Remove the obsolete string segments ending forward in the feathers; only one string with two taut segments remains. Preserve the entire original body, exact framing and pixel positions, head, olive green skin and face, the extended bow arm and full hand grip, wooden bow size and shape, bracer, drawing glove, three wooden vest toggles, leather shoulder/fur trim, quiver/strap, blue scarf/waistcloth, brown pants, metal shin guards and bare feet. Same bold outline/flat polygonal shading and pose. Do not redesign equipment, move the body, shorten the arrow, add motion wind or shrink the unit. One complete full-body sprite on genuinely alpha-transparent background, no scenery, no glow, no shadow, no haze, no text, not a sheet.",
+    "candidate": "archer-ranged-nock-candidate-01.png",
+    "source": "Crown_GOB_GrizzikFusion_Archer_Ranged_01",
+    "status": "adopted; current formal source/runtime verified",
+    "adoptedKey": "Crown_GOB_GrizzikFusion_Archer_Ranged_01",
+    "adoptedSource": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Archer/Crown_GOB_GrizzikFusion_Archer_Ranged_01.png",
+    "adoptedRuntime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Archer/Crown_GOB_GrizzikFusion_Archer_Ranged_01.png",
+    "sourceSHA256": "9dd7cb5fe6f369fed2201a2619cb1fb5ad64317290310159c22a3206c2c10ff5",
+    "builtinOutput": "exec-2a373de6-12c5-4937-81bb-d0b84bd1e0d2.png"
+  },
+  {
+    "tool": "builtin image_gen.imagegen",
+    "prompt": "Use case: precise-object-edit. Edit target is one complete fictional adult goblin archer game sprite performing a melee thrust with a held arrow, while the other hand holds a wooden bow. Change ONLY the tiny thin detached gray dash in front of the steel arrow point into a clearly readable compact BROAD WHITE THRUST WEDGE around and just ahead of that point, aligned with the straight horizontal arrow shaft toward screen right. Give the wedge a solid white center with subtle pale neutral-gray edge, no glow or blue color. Steel arrowhead remains visible in front of the short wedge. The wedge is roughly 50 source pixels high and 80 pixels long, thicker than the current line but not a large explosion. One forward point, short backward trailing notches; no curved slash arc, no floating dash. Preserve the full exact character and pose, pixel positions, olive green skin, right-facing head, extended arrow arm, normal grip around the straight arrow shaft, thin leaf steel arrowhead and white feathers, separate natural bow grip, full bow/string, quiver/strap, brown fur-trimmed leather vest with THREE wooden toggles, blue scarf/waistcloth, brown pants, metal shin guards and bare feet. Keep entire body and tip effect inside the same wide canvas with transparent margin. No extra arrows or characters, no injury, no scenery, no ground shadow, no text. Actual alpha-transparent background. One frame only, no sheet.",
+    "candidate": "archer-thrust-wind-candidate-01.png",
+    "source": "Crown_GOB_GrizzikFusion_Archer_Attack_01",
+    "status": "adopted; current formal source/runtime verified",
+    "adoptedKey": "Crown_GOB_GrizzikFusion_Archer_Attack_01",
+    "adoptedSource": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Archer/Crown_GOB_GrizzikFusion_Archer_Attack_01.png",
+    "adoptedRuntime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Archer/Crown_GOB_GrizzikFusion_Archer_Attack_01.png",
+    "sourceSHA256": "d112af21ff731a15e8c74169e98d92012fefad34ac3fc8a91a3e6187e1c191d2",
+    "builtinOutput": "exec-6e706dfe-b42f-4ed6-9d2d-a852c2def4e9.png"
+  },
+  {
+    "tool": "builtin image_gen.imagegen",
+    "prompt": "Use case: precise-object-edit. Edit target is this ONE full-body fictional adult green ogre game sprite, holding a straight wooden club in two hands after a downward swing toward the lower right. Change ONLY the thin blue motion line into one BROAD NEUTRAL WHITE downward-swing crescent behind the club head. The arc must show the club head moving from HIGH RIGHT down to its CURRENT LOWER-RIGHT END: a thin tail starts high in the existing empty upper-right canvas, the white ribbon is about 80-110 pixels thick in its middle, then meets the CURRENT wooden club head at lower right. Clean white core, pale neutral gray interior edge, no blue color, no glow haze, no opaque background. Avoid a circle or upward-swirl; endpoint at the current club head, low. Keep the entire character, pixel positions, original body pose, full feet, olive green palette, face and tusks, red cloth shoulder strap and buckle, bare muscular torso, rope belt/ring and red ragged loincloth, brown wrist and ankle wraps, both opposing natural hand grips, straight continuous wooden handle through the two hands, and exact wooden club shape/length unchanged. Do not change hand anatomy, club angle, or shrink/repose the body. Use the abundant empty upper-right area for the stroke and keep its edge inside the canvas with transparent margin; whole sprite remains complete. Match existing bold outlined flat painted game style. No text, no opponent, no injury, no environment. One frame, not a sheet; real alpha transparency preserved.",
+    "candidate": "ogre-down-wind-candidate-01.png",
+    "source": "Crown_GOB_GrizzikFusion_Ogre_Attack_02",
+    "status": "adopted; current formal source/runtime verified",
+    "adoptedKey": "Crown_GOB_OGR_GrizzikFusion_Attack_02",
+    "adoptedSource": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Ogre/Crown_GOB_OGR_GrizzikFusion_Attack_02.png",
+    "adoptedRuntime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Ogre/Crown_GOB_OGR_GrizzikFusion_Attack_02.png",
+    "sourceSHA256": "8ab59708927b3e7d20f9cc13331e5aa16e6074a3257f04ff848a1095a7194ff0",
+    "builtinOutput": "exec-7fb15a50-f150-47ac-a6c8-0b86963a6a46.png"
+  }
+]

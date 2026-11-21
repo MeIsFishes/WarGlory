@@ -1,0 +1,9 @@
+{
+  "pose": "Hit_Heavy",
+  "status": "adopted complete frame; formal source/runtime/authors and 134 sample coverage verified",
+  "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-5ed6a43b-fd9a-4a60-8a21-223201037f7b.png",
+  "request": "hit_heavy-request.json",
+  "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Hit_Heavy.png",
+  "sha256": "542EA3B205081CA9B894E908EDE9EEC4230A02348D1770F799FE6CCD521E3BCB",
+  "whole_frame": true
+}

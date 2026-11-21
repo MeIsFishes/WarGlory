@@ -1,0 +1,11 @@
+{
+  "pose": "Fatigue_B",
+  "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-1a9f1175-ad7f-4a39-899a-6e6c6330cdb4.png",
+  "request": "shoulder-redesign/fatigue-b-exact-request.json",
+  "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/shoulder-redesign/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_B.png",
+  "whole_frame": true,
+  "status": "superseded: meat retaining strap removed and independent wood club required",
+  "sha256": "D96334EDD696C7EAF67FBA885EE5502205113616F45293AB837177EEEA6BD410",
+  "width": 1200,
+  "height": 1310
+}

@@ -1,0 +1,156 @@
+{
+  "tool": "builtin image_gen",
+  "oneWholeSpritePerCall": true,
+  "noProgrammaticArtworkEdits": true,
+  "completedOutputs": 11,
+  "adoptedOutputs": 8,
+  "outputs": [
+    {
+      "index": 6,
+      "pose": "Fatigue_A",
+      "result": "frames02-fatigue_a-result.json",
+      "request": "frames02-core-requests.json#Fatigue_A",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-811f3eb1-704c-4bdf-9a58-5cf51c808ab4.png",
+      "status": "adopted"
+    },
+    {
+      "index": 7,
+      "pose": "Fatigue_B",
+      "result": "frames02-fatigue_b-result.json",
+      "request": "frames02-core-requests.json#Fatigue_B",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-90eba0c6-97bf-429e-93b5-ef81545fddd2.png",
+      "status": "adopted"
+    },
+    {
+      "index": 8,
+      "pose": "Move_A",
+      "result": "frames02-move_a-first-result.json",
+      "request": "frames02-core-requests.json#Move_A",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-ab555a27-2429-44a5-ae08-8aaaa58bbfbd.png",
+      "status": "rejected ambiguous hind support"
+    },
+    {
+      "index": 9,
+      "pose": "Move_B",
+      "result": "frames02-move_b-result.json",
+      "request": "frames02-core-requests.json#Move_B",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-e95ffaf3-bd3a-4d65-ada3-5430131ffcb7.png",
+      "status": "adopted"
+    },
+    {
+      "index": 10,
+      "pose": "Move_A",
+      "result": "frames02-move_a-result.json",
+      "request": "frames02-move_a-revision-request.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-f3a44010-6e1f-467a-973c-5ad0a2528176.png",
+      "status": "adopted"
+    },
+    {
+      "index": 11,
+      "pose": "Attack_01",
+      "result": "frames02-attack_01-result.json",
+      "request": "frames02-combat-requests.json#Attack_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-6e1647b4-d040-4b30-abb7-1fffd1ad0b76.png",
+      "status": "superseded elongated body/too tight tip margin"
+    },
+    {
+      "index": 12,
+      "pose": "Attack_02",
+      "result": "frames02-attack_02-first-result.json",
+      "request": "frames02-combat-requests.json#Attack_02",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-9f5b5221-1bae-4d02-b06d-28e1313b5b64.png",
+      "status": "superseded missing clear axial wake; apparent halo was alpha-preview artifact"
+    },
+    {
+      "index": 13,
+      "pose": "Attack_02",
+      "result": "frames02-attack_02-result.json",
+      "request": "frames02-attack_02-revision-request.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-ba662d78-7857-404c-a6d0-3a6710afd2ee.png",
+      "status": "adopted"
+    },
+    {
+      "index": 14,
+      "pose": "Hit_Light",
+      "result": "frames02-hit_light-result.json",
+      "request": "frames02-combat-requests.json#Hit_Light",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-74bdc5c7-a0e5-4661-8a5e-c80c5bf2e3b9.png",
+      "status": "adopted"
+    },
+    {
+      "index": 15,
+      "pose": "Hit_Heavy",
+      "result": "frames02-hit_heavy-result.json",
+      "request": "frames02-combat-requests.json#Hit_Heavy",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-f5f276ed-2a28-452f-90c5-5e9c2dd64cb7.png",
+      "status": "adopted"
+    },
+    {
+      "index": 16,
+      "pose": "Attack_01",
+      "result": "frames02-attack_01-revision-result.json",
+      "request": "frames02-attack_01-revision-request.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-7c53a94a-9f12-497f-9a31-49e439451019.png",
+      "status": "adopted"
+    }
+  ],
+  "current": [
+    {
+      "pose": "Fatigue_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLanceCavalry/Crown_GOB_GrizzikFusion_FireLanceCavalry_Fatigue_A.png",
+      "hash": "5157E2B506B21CD0FC9EC3D3F39917F4470575ACC12395F827847DFEB8D1F651",
+      "result": "frames02-fatigue_a-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-811f3eb1-704c-4bdf-9a58-5cf51c808ab4.png"
+    },
+    {
+      "pose": "Fatigue_B",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLanceCavalry/Crown_GOB_GrizzikFusion_FireLanceCavalry_Fatigue_B.png",
+      "hash": "D9466DF286CD84AD60CB0E94874A5BD5258E4776CC2BE3804A770D571D836F84",
+      "result": "frames02-fatigue_b-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-90eba0c6-97bf-429e-93b5-ef81545fddd2.png"
+    },
+    {
+      "pose": "Move_B",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLanceCavalry/Crown_GOB_GrizzikFusion_FireLanceCavalry_Move_B.png",
+      "hash": "55468E2BE894752F9AE5CC2E0BB62631FAE2CFF16E245BC94007EA0DF505108F",
+      "result": "frames02-move_b-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-e95ffaf3-bd3a-4d65-ada3-5430131ffcb7.png"
+    },
+    {
+      "pose": "Move_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLanceCavalry/Crown_GOB_GrizzikFusion_FireLanceCavalry_Move_A.png",
+      "hash": "76C6EE4AC809C6538E71196C971B959404BDCA81D8C943721578A7B64F2BBE92",
+      "result": "frames02-move_a-result.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-f3a44010-6e1f-467a-973c-5ad0a2528176.png"
+    },
+    {
+      "pose": "Attack_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLanceCavalry/Crown_GOB_GrizzikFusion_FireLanceCavalry_Attack_02.png",
+      "hash": "42860F04493290BB521BEB547EBA0DFB0CB97F66D7E17C92EC28188D7F7BA16B",
+      "result": "frames02-attack_02-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-ba662d78-7857-404c-a6d0-3a6710afd2ee.png"
+    },
+    {
+      "pose": "Hit_Light",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLanceCavalry/Crown_GOB_GrizzikFusion_FireLanceCavalry_Hit_Light.png",
+      "hash": "FBD4F6D612F1FC53CD60228D21A9D8CF59861B64D9003ED43EB693FF40F13CA7",
+      "result": "frames02-hit_light-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-74bdc5c7-a0e5-4661-8a5e-c80c5bf2e3b9.png"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLanceCavalry/Crown_GOB_GrizzikFusion_FireLanceCavalry_Hit_Heavy.png",
+      "hash": "640FB4FC6E0863EFD4BA7381605A92CB62C839CEDA507E4CC4BAB8B315ED29CA",
+      "result": "frames02-hit_heavy-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-f5f276ed-2a28-452f-90c5-5e9c2dd64cb7.png"
+    },
+    {
+      "pose": "Attack_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLanceCavalry/Crown_GOB_GrizzikFusion_FireLanceCavalry_Attack_01.png",
+      "hash": "8F72D42C2E98AE3D8C7EE4D61AEF86341DD3166BEB783324D8F118011B16125E",
+      "result": "frames02-attack_01-revision-result.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-7c53a94a-9f12-497f-9a31-49e439451019.png"
+    }
+  ],
+  "note": "All exact requests/results retained; apparent attack2 backdrop in tool preview had outside alpha0, no program removal."
+}

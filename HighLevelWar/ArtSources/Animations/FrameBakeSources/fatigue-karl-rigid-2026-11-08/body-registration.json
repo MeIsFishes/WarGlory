@@ -1,0 +1,209 @@
+[
+  {
+    "level": 1,
+    "VisualId": "Empire_Karl_Level1",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level1-structure.obj",
+    "render": "ArtSources/Animations/Work/KarlAttackList20261107/Outlined/karl-level1-outlined.png",
+    "guide": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Guides/Empire_Karl_Level1-Sword.png",
+    "sourceTipBottomLeft": [
+      1169.02319,
+      1546.00586
+    ],
+    "tipBottomLeft": [
+      978.119934,
+      230.226563
+    ],
+    "uniformScale": 0.7347656,
+    "angle": -149.04953,
+    "gripBottomLeft": [
+      681.412964,
+      526.9336
+    ],
+    "mainGuardBottomLeft": [
+      720.52594,
+      487.820526
+    ],
+    "pommelBottomLeft": [
+      642.2999,
+      566.046631
+    ],
+    "ordinaryReference": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/RigidPoses/Crown_IMP_KARL_L1_Rigid_IdleA.png",
+    "bodyReference": "ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L1_Body_IdleA.png",
+    "baselineScale": 1.21819293,
+    "gear": "Steel open kettle helmet, visible brown beard, chainmail sleeves/skirt, red cream-edge tabard, brown gloves, GREY CLOTH thighs, tall BROWN leather cuff boots. NO steel shoulders or bracers/greaves.",
+    "bodyPromptA": "Use case identity-preserve. Draw a completely NEW fatigue body frame A for Karl level 1. Input1 is the exact clean ordinary body identity/clothing/style reference; input2 is the fixed actual 3D sword layout guide; input3 is the exact ordinary full frame for NORMALIZED body size. This is a peaceful tired resting adult knight. Preserve original stocky compact adult head/body/limb proportions, all colors, body part widths, vivid RED garments/armor accents, crisp BLACK OUTER AND INTERNAL structure outlines and original painted shading. Steel open kettle helmet, visible brown beard, chainmail sleeves/skirt, red cream-edge tabard, brown gloves, GREY CLOTH thighs, tall BROWN leather cuff boots. NO steel shoulders or bracers/greaves. Output a BODY LAYER ONLY: full head, torso, BOTH arms and natural closed hands, hips, legs, boots. The real 3D sword will be composited later, so DO NOT paint blade, guards, pommel or sword decorations. Only a very SHORT smooth BROWN cylindrical grip guide may run through both hands, with no ends beyond fists. Pose the tired body around the exact sword guide grip: hands near (666,712) and (696,742) in a 1254 square, both closed fists behind the main guard, aligned diagonally down-right at 45 degrees, upper hand near pommel and lower near guard; do NOT grip blade or grow hands. Noticeably hinge torso forward, bend knees, lower bowed head toward hands, slump shoulders, weary mouth slightly open unless visor closed. Character same compact body part sizes as ordinary; only posture changes. Large transparent padding: BODY about .28-.30 canvas height in LOWER MIDDLE, helmet top around y=.54, boot soles around y=0.816; feet around x=.40 and .58. Do NOT enlarge to fill canvas. Full boots, helmet, elbows and all original equipment fit. BODY ONLY, not sword from guide, no background/floor/shadow/effects/symbols/text, true transparent RGBA.",
+    "bodyA": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level1-A.png",
+    "bodyPromptB": "Use case identity-preserve. Image1 is NEW fatigue body A to edit; image2 exact original identity/clothing reference. Draw one independently rendered B phase of the same peaceful tired adult knight. BODY LAYER ONLY, same complete canvas and character pixel dimensions and location as image1. Preserve boots footprint, knees, pelvis, hands and their tiny brown grip guide EXACTLY, matching original compact stocky proportions and ALL same clothes/armor/black outlines/colors. Slight inhale: chest/shoulders rise a little, head lifts a few pixels or face pants slightly differently. Still deeply bent at waist and knees. Do not enlarge torso/head, stretch limbs, remove bracers, change plate segments, steel boots, cloth thighs, gloves or visor. Steel open kettle helmet, visible brown beard, chainmail sleeves/skirt, red cream-edge tabard, brown gloves, GREY CLOTH thighs, tall BROWN leather cuff boots. NO steel shoulders or bracers/greaves. No sword blade, crossguard, pommel or new equipment: real 3D sword layers are added later. Only the SAME tiny smooth cylindrical brown grip through closed hands, do not change hand pose or rod angle. Whole full body, true transparent RGBA with same wide padding, no background/shadow/floor/effects/text/symbols.",
+    "originalBodyPixelScale": 1.00336993,
+    "originalHelmetCapWidth": 198,
+    "newHelmetCapWidthA": 145,
+    "bodyPixelScale": 0.559286833,
+    "bodyB": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level1-B.png"
+  },
+  {
+    "level": 2,
+    "VisualId": "Empire_Karl_Level2",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level2-structure.obj",
+    "render": "ArtSources/Animations/Work/KarlAttackList20261107/Outlined/karl-level2-outlined.png",
+    "guide": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Guides/Empire_Karl_Level2-Sword.png",
+    "sourceTipBottomLeft": [
+      1167.95374,
+      1550.23865
+    ],
+    "tipBottomLeft": [
+      978.119934,
+      223.287125
+    ],
+    "uniformScale": 0.7347656,
+    "angle": -149.050644,
+    "gripBottomLeft": [
+      678.7612,
+      522.645935
+    ],
+    "mainGuardBottomLeft": [
+      717.490845,
+      483.91626
+    ],
+    "pommelBottomLeft": [
+      640.0316,
+      561.3755
+    ],
+    "ordinaryReference": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/RigidPoses/Crown_IMP_KARL_L2_Rigid_IdleA.png",
+    "bodyReference": "ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L2_Body_IdleA.png",
+    "baselineScale": 1.30620754,
+    "gear": "Open kettle steel helmet, brown beard, red cream-edge tabard/chainmail, silver shoulder caps, strapped shin greaves over BROWN boots, grey cloth thighs, brown gloves; NO steel forearm bracers.",
+    "bodyPromptA": "Use case identity-preserve. Draw a completely NEW fatigue body frame A for Karl level 2. Input1 is the exact clean ordinary body identity/clothing/style reference; input2 is the fixed actual 3D sword layout guide; input3 is the exact ordinary full frame for NORMALIZED body size. This is a peaceful tired resting adult knight. Preserve original stocky compact adult head/body/limb proportions, all colors, body part widths, vivid RED garments/armor accents, crisp BLACK OUTER AND INTERNAL structure outlines and original painted shading. Open kettle steel helmet, brown beard, red cream-edge tabard/chainmail, silver shoulder caps, strapped shin greaves over BROWN boots, grey cloth thighs, brown gloves; NO steel forearm bracers. Output a BODY LAYER ONLY: full head, torso, BOTH arms and natural closed hands, hips, legs, boots. The real 3D sword will be composited later, so DO NOT paint blade, guards, pommel or sword decorations. Only a very SHORT smooth BROWN cylindrical grip guide may run through both hands, with no ends beyond fists. Pose the tired body around the exact sword guide grip: hands near (664,716) and (694,746) in a 1254 square, both closed fists behind the main guard, aligned diagonally down-right at 45 degrees, upper hand near pommel and lower near guard; do NOT grip blade or grow hands. Noticeably hinge torso forward, bend knees, lower bowed head toward hands, slump shoulders, weary mouth slightly open unless visor closed. Character same compact body part sizes as ordinary; only posture changes. Large transparent padding: BODY about .28-.30 canvas height in LOWER MIDDLE, helmet top around y=.54, boot soles around y=0.822; feet around x=.40 and .58. Do NOT enlarge to fill canvas. Full boots, helmet, elbows and all original equipment fit. BODY ONLY, not sword from guide, no background/floor/shadow/effects/symbols/text, true transparent RGBA.",
+    "bodyA": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level2-A.png",
+    "bodyPromptB": "Use case identity-preserve. Image1 is NEW fatigue body A to edit; image2 exact original identity/clothing reference. Draw one independently rendered B phase of the same peaceful tired adult knight. BODY LAYER ONLY, same complete canvas and character pixel dimensions and location as image1. Preserve boots footprint, knees, pelvis, hands and their tiny brown grip guide EXACTLY, matching original compact stocky proportions and ALL same clothes/armor/black outlines/colors. Slight inhale: chest/shoulders rise a little, head lifts a few pixels or face pants slightly differently. Still deeply bent at waist and knees. Do not enlarge torso/head, stretch limbs, remove bracers, change plate segments, steel boots, cloth thighs, gloves or visor. Open kettle steel helmet, brown beard, red cream-edge tabard/chainmail, silver shoulder caps, strapped shin greaves over BROWN boots, grey cloth thighs, brown gloves; NO steel forearm bracers. No sword blade, crossguard, pommel or new equipment: real 3D sword layers are added later. Only the SAME tiny smooth cylindrical brown grip through closed hands, do not change hand pose or rod angle. Whole full body, true transparent RGBA with same wide padding, no background/shadow/floor/effects/text/symbols.",
+    "originalBodyPixelScale": 1.00414586,
+    "originalHelmetCapWidth": 197,
+    "newHelmetCapWidthA": 145,
+    "bodyPixelScale": 0.556892455,
+    "bodyB": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level2-B.png",
+    "helmetRegistrationNote": "Manual complete cap width; connected grey region was divided by helmet seam."
+  },
+  {
+    "level": 3,
+    "VisualId": "Empire_Karl_Level3",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level3-structure.obj",
+    "render": "ArtSources/Animations/Work/KarlAttackList20261107/Outlined/karl-level3-outlined.png",
+    "guide": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Guides/Empire_Karl_Level3-Sword.png",
+    "sourceTipBottomLeft": [
+      1170.4928,
+      1540.12329
+    ],
+    "tipBottomLeft": [
+      978.119934,
+      224.511734
+    ],
+    "uniformScale": 0.7347656,
+    "angle": -149.049667,
+    "gripBottomLeft": [
+      684.1145,
+      518.517334
+    ],
+    "mainGuardBottomLeft": [
+      722.7787,
+      479.853027
+    ],
+    "pommelBottomLeft": [
+      645.450134,
+      557.1816
+    ],
+    "ordinaryReference": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/RigidPoses/Crown_IMP_KARL_L3_Rigid_IdleA.png",
+    "bodyReference": "ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L3_Body_IdleA.png",
+    "baselineScale": 1.26279616,
+    "gear": "Open kettle steel helmet, brown beard, red cream-edge tabard/chainmail, silver shoulder caps and forearm bracers, grey CLOTH thighs, brown gloves, COMPLETE enclosing silver war boots.",
+    "bodyPromptA": "Use case identity-preserve. Draw a completely NEW fatigue body frame A for Karl level 3. Input1 is the exact clean ordinary body identity/clothing/style reference; input2 is the fixed actual 3D sword layout guide; input3 is the exact ordinary full frame for NORMALIZED body size. This is a peaceful tired resting adult knight. Preserve original stocky compact adult head/body/limb proportions, all colors, body part widths, vivid RED garments/armor accents, crisp BLACK OUTER AND INTERNAL structure outlines and original painted shading. Open kettle steel helmet, brown beard, red cream-edge tabard/chainmail, silver shoulder caps and forearm bracers, grey CLOTH thighs, brown gloves, COMPLETE enclosing silver war boots. Output a BODY LAYER ONLY: full head, torso, BOTH arms and natural closed hands, hips, legs, boots. The real 3D sword will be composited later, so DO NOT paint blade, guards, pommel or sword decorations. Only a very SHORT smooth BROWN cylindrical grip guide may run through both hands, with no ends beyond fists. Pose the tired body around the exact sword guide grip: hands near (669,720) and (699,750) in a 1254 square, both closed fists behind the main guard, aligned diagonally down-right at 45 degrees, upper hand near pommel and lower near guard; do NOT grip blade or grow hands. Noticeably hinge torso forward, bend knees, lower bowed head toward hands, slump shoulders, weary mouth slightly open unless visor closed. Character same compact body part sizes as ordinary; only posture changes. Large transparent padding: BODY about .28-.30 canvas height in LOWER MIDDLE, helmet top around y=.54, boot soles around y=0.821; feet around x=.40 and .58. Do NOT enlarge to fill canvas. Full boots, helmet, elbows and all original equipment fit. BODY ONLY, not sword from guide, no background/floor/shadow/effects/symbols/text, true transparent RGBA.",
+    "bodyA": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level3-A.png",
+    "bodyPromptB": "Use case identity-preserve. Image1 is NEW fatigue body A to edit; image2 exact original identity/clothing reference. Draw one independently rendered B phase of the same peaceful tired adult knight. BODY LAYER ONLY, same complete canvas and character pixel dimensions and location as image1. Preserve boots footprint, knees, pelvis, hands and their tiny brown grip guide EXACTLY, matching original compact stocky proportions and ALL same clothes/armor/black outlines/colors. Slight inhale: chest/shoulders rise a little, head lifts a few pixels or face pants slightly differently. Still deeply bent at waist and knees. Do not enlarge torso/head, stretch limbs, remove bracers, change plate segments, steel boots, cloth thighs, gloves or visor. Open kettle steel helmet, brown beard, red cream-edge tabard/chainmail, silver shoulder caps and forearm bracers, grey CLOTH thighs, brown gloves, COMPLETE enclosing silver war boots. No sword blade, crossguard, pommel or new equipment: real 3D sword layers are added later. Only the SAME tiny smooth cylindrical brown grip through closed hands, do not change hand pose or rod angle. Whole full body, true transparent RGBA with same wide padding, no background/shadow/floor/effects/text/symbols.",
+    "originalBodyPixelScale": 0.956337,
+    "originalHelmetCapWidth": 214,
+    "newHelmetCapWidthA": 142,
+    "bodyPixelScale": 0.588318765,
+    "bodyB": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level3-B.png"
+  },
+  {
+    "level": 4,
+    "VisualId": "Empire_Karl_Level4",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level4-structure.obj",
+    "render": "ArtSources/Animations/Work/KarlFullGermanSword20261107/Outlined/karl-level4-full-outlined.png",
+    "guide": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Guides/Empire_Karl_Level4-Sword.png",
+    "sourceTipBottomLeft": [
+      1159.74451,
+      1583.18628
+    ],
+    "tipBottomLeft": [
+      978.119934,
+      222.062515
+    ],
+    "uniformScale": 0.7347656,
+    "angle": -149.04454,
+    "gripBottomLeft": [
+      658.288147,
+      541.8943
+    ],
+    "mainGuardBottomLeft": [
+      699.982666,
+      500.1997
+    ],
+    "pommelBottomLeft": [
+      616.5936,
+      583.5888
+    ],
+    "ordinaryReference": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/RigidPoses/Crown_IMP_KARL_L4_Rigid_IdleA.png",
+    "bodyReference": "ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L4_Body_IdleA.png",
+    "baselineScale": 1.15884531,
+    "gear": "OPEN face kettle helmet, brown beard, silver HALF plate and gauntlets, segmented steel waist armor, RED round shoulder plates and RED kneecaps, BROWN CLOTH upper thighs, full silver war boots.",
+    "bodyPromptA": "Use case identity-preserve. Draw a completely NEW fatigue body frame A for Karl level 4. Input1 is the exact clean ordinary body identity/clothing/style reference; input2 is the fixed actual 3D sword layout guide; input3 is the exact ordinary full frame for NORMALIZED body size. This is a peaceful tired resting adult knight. Preserve original stocky compact adult head/body/limb proportions, all colors, body part widths, vivid RED garments/armor accents, crisp BLACK OUTER AND INTERNAL structure outlines and original painted shading. OPEN face kettle helmet, brown beard, silver HALF plate and gauntlets, segmented steel waist armor, RED round shoulder plates and RED kneecaps, BROWN CLOTH upper thighs, full silver war boots. Output a BODY LAYER ONLY: full head, torso, BOTH arms and natural closed hands, hips, legs, boots. The real 3D sword will be composited later, so DO NOT paint blade, guards, pommel or sword decorations. Only a very SHORT smooth BROWN cylindrical grip guide may run through both hands, with no ends beyond fists. Pose the tired body around the exact sword guide grip: hands near (643,697) and (673,727) in a 1254 square, both closed fists behind the main guard, aligned diagonally down-right at 45 degrees, upper hand near pommel and lower near guard; do NOT grip blade or grow hands. Noticeably hinge torso forward, bend knees, lower bowed head toward hands, slump shoulders, weary mouth slightly open unless visor closed. Character same compact body part sizes as ordinary; only posture changes. Large transparent padding: BODY about .28-.30 canvas height in LOWER MIDDLE, helmet top around y=.54, boot soles around y=0.823; feet around x=.40 and .58. Do NOT enlarge to fill canvas. Full boots, helmet, elbows and all original equipment fit. BODY ONLY, not sword from guide, no background/floor/shadow/effects/symbols/text, true transparent RGBA.",
+    "bodyA": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level4-A.png",
+    "bodyPromptB": "Use case identity-preserve. Image1 is NEW fatigue body A to edit; image2 exact original identity/clothing reference. Draw one independently rendered B phase of the same peaceful tired adult knight. BODY LAYER ONLY, same complete canvas and character pixel dimensions and location as image1. Preserve boots footprint, knees, pelvis, hands and their tiny brown grip guide EXACTLY, matching original compact stocky proportions and ALL same clothes/armor/black outlines/colors. Slight inhale: chest/shoulders rise a little, head lifts a few pixels or face pants slightly differently. Still deeply bent at waist and knees. Do not enlarge torso/head, stretch limbs, remove bracers, change plate segments, steel boots, cloth thighs, gloves or visor. OPEN face kettle helmet, brown beard, silver HALF plate and gauntlets, segmented steel waist armor, RED round shoulder plates and RED kneecaps, BROWN CLOTH upper thighs, full silver war boots. No sword blade, crossguard, pommel or new equipment: real 3D sword layers are added later. Only the SAME tiny smooth cylindrical brown grip through closed hands, do not change hand pose or rod angle. Whole full body, true transparent RGBA with same wide padding, no background/shadow/floor/effects/text/symbols.",
+    "originalBodyPixelScale": 0.987186551,
+    "originalHelmetCapWidth": 216,
+    "newHelmetCapWidthA": 132,
+    "bodyPixelScale": 0.659409761,
+    "bodyB": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level4-B.png"
+  },
+  {
+    "level": 5,
+    "VisualId": "Empire_Karl_Level5",
+    "nativeObj": "ArtSources/Animations/Weapons/Karl/karl-level5-structure.obj",
+    "render": "ArtSources/Animations/Work/KarlFullGermanSword20261107/Outlined/karl-level5-full-outlined.png",
+    "guide": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Guides/Empire_Karl_Level5-Sword.png",
+    "sourceTipBottomLeft": [
+      1166.7262,
+      1555.18164
+    ],
+    "tipBottomLeft": [
+      978.119934,
+      220.429688
+    ],
+    "uniformScale": 0.7347656,
+    "angle": -149.047531,
+    "gripBottomLeft": [
+      673.1632,
+      525.3865
+    ],
+    "mainGuardBottomLeft": [
+      714.7373,
+      483.812347
+    ],
+    "pommelBottomLeft": [
+      631.589,
+      566.9607
+    ],
+    "ordinaryReference": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/RigidPoses/Crown_IMP_KARL_L5_Rigid_IdleA.png",
+    "bodyReference": "ArtSources/Animations/Work/KarlRigidSwordBodies20261030/Karl_L5_Body_IdleA.png",
+    "baselineScale": 1.15740776,
+    "gear": "CLOSED visor with narrow slots hiding face, steel gorget, silver FULL plate armor including steel thighs, steel gauntlets, RED round shoulder plates and RED kneecaps, full silver war boots.",
+    "bodyPromptA": "Use case identity-preserve. Draw a completely NEW fatigue body frame A for Karl level 5. Input1 is the exact clean ordinary body identity/clothing/style reference; input2 is the fixed actual 3D sword layout guide; input3 is the exact ordinary full frame for NORMALIZED body size. This is a peaceful tired resting adult knight. Preserve original stocky compact adult head/body/limb proportions, all colors, body part widths, vivid RED garments/armor accents, crisp BLACK OUTER AND INTERNAL structure outlines and original painted shading. CLOSED visor with narrow slots hiding face, steel gorget, silver FULL plate armor including steel thighs, steel gauntlets, RED round shoulder plates and RED kneecaps, full silver war boots. Output a BODY LAYER ONLY: full head, torso, BOTH arms and natural closed hands, hips, legs, boots. The real 3D sword will be composited later, so DO NOT paint blade, guards, pommel or sword decorations. Only a very SHORT smooth BROWN cylindrical grip guide may run through both hands, with no ends beyond fists. Pose the tired body around the exact sword guide grip: hands near (658,714) and (688,744) in a 1254 square, both closed fists behind the main guard, aligned diagonally down-right at 45 degrees, upper hand near pommel and lower near guard; do NOT grip blade or grow hands. Noticeably hinge torso forward, bend knees, lower bowed head toward hands, slump shoulders, weary mouth slightly open unless visor closed. Character same compact body part sizes as ordinary; only posture changes. Large transparent padding: BODY about .28-.30 canvas height in LOWER MIDDLE, helmet top around y=.54, boot soles around y=0.824; feet around x=.40 and .58. Do NOT enlarge to fill canvas. Full boots, helmet, elbows and all original equipment fit. BODY ONLY, not sword from guide, no background/floor/shadow/effects/symbols/text, true transparent RGBA.",
+    "bodyA": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level5-A.png",
+    "bodyPromptB": "Use case identity-preserve. Image1 is NEW fatigue body A to edit; image2 exact original identity/clothing reference. Draw one independently rendered B phase of the same peaceful tired adult knight. BODY LAYER ONLY, same complete canvas and character pixel dimensions and location as image1. Preserve boots footprint, knees, pelvis, hands and their tiny brown grip guide EXACTLY, matching original compact stocky proportions and ALL same clothes/armor/black outlines/colors. Slight inhale: chest/shoulders rise a little, head lifts a few pixels or face pants slightly differently. Still deeply bent at waist and knees. Do not enlarge torso/head, stretch limbs, remove bracers, change plate segments, steel boots, cloth thighs, gloves or visor. CLOSED visor with narrow slots hiding face, steel gorget, silver FULL plate armor including steel thighs, steel gauntlets, RED round shoulder plates and RED kneecaps, full silver war boots. No sword blade, crossguard, pommel or new equipment: real 3D sword layers are added later. Only the SAME tiny smooth cylindrical brown grip through closed hands, do not change hand pose or rod angle. Whole full body, true transparent RGBA with same wide padding, no background/shadow/floor/effects/text/symbols.",
+    "originalBodyPixelScale": 1.07461226,
+    "originalHelmetCapWidth": 200,
+    "newHelmetCapWidthA": 145,
+    "bodyPixelScale": 0.6050484,
+    "bodyB": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Bodies/Empire_Karl_Level5-B.png",
+    "helmetRegistrationNote": "Manual full helmet cap; grey component initially selected only a metal panel."
+  }
+]

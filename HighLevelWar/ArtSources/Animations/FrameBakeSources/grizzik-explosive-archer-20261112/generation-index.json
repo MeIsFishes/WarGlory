@@ -1,0 +1,165 @@
+{
+  "date": "2026-11-12",
+  "tool": "builtin image_gen.imagegen",
+  "status": "partial source art; NOT imported; range rejected and correction request refused",
+  "visual": "Goblin_GrizzikFusion_ExplosiveArcher",
+  "requests": 16,
+  "successfulOutputs": 15,
+  "outputs": [
+    {
+      "pose": "Idle_A",
+      "id": "bf8f4e52-c178-4e80-8bba-868c694a50fa",
+      "request": "request-idle-a-powder-sparks-fix.json",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Idle_A.png",
+      "status": "retained source candidate; source inspected, formal import/native scale/colour review NOT done",
+      "SHA256": "ba6c91e667ef8ab1a70037613468f873cc550e802d88ccef3ff49dd7365cca36",
+      "Bytes": 1510069
+    },
+    {
+      "pose": "Idle_B",
+      "id": "e74fe400-21d5-4e70-9525-406d5726bcd5",
+      "request": "request-idle-b.json",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Idle_B.png",
+      "status": "retained source candidate; source inspected, formal import/native scale/colour review NOT done",
+      "SHA256": "e67faf6454d4f99d1963773de99672fd26cb2baea893bf6580228d9265b7e437",
+      "Bytes": 1468841
+    },
+    {
+      "pose": "Fatigue_A",
+      "id": "1dfdce27-8424-44be-bdd2-92f159a2f9ce",
+      "request": "request-fatigue-a.json",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Fatigue_A.png",
+      "status": "retained source candidate; source inspected, formal import/native scale/colour review NOT done",
+      "SHA256": "6139ace3ef1fffa1da0843b76e681c0d8e39d356731139c29633c2d4df7ee0ee",
+      "Bytes": 1535642
+    },
+    {
+      "pose": "Fatigue_B",
+      "id": "712dc095-f2bc-421f-81ed-1a57c5dea64e",
+      "request": "request-fatigue-b.json",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Fatigue_B.png",
+      "status": "retained source candidate; source inspected, formal import/native scale/colour review NOT done",
+      "SHA256": "672d144cb8ffe92c4e0d96693e36e5ec0eabd766c041b36ac29cc321b3e02caf",
+      "Bytes": 1545766
+    },
+    {
+      "pose": "Move_A",
+      "id": "e8426d0a-e0b4-43a2-b2f5-8926fa762e43",
+      "request": "request-move-a.json",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_A.png",
+      "status": "retained source candidate; source inspected, formal import/native scale/colour review NOT done",
+      "SHA256": "cab5d4357c12345a76e103c97a62641e27fe24da615904d7283186fa60c3b236",
+      "Bytes": 1483619
+    },
+    {
+      "pose": "Move_B",
+      "id": "a803700f-e7ae-4a3b-af70-84014e611b39",
+      "request": "request-move-b-support-fix.json",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_B.png",
+      "status": "retained source candidate; source inspected, formal import/native scale/colour review NOT done",
+      "SHA256": "b9b71a7bae5032f7870a111e1056acbfba1843f61c66ed7dd3703b7859eb0623",
+      "Bytes": 1491311
+    },
+    {
+      "pose": "Hit_Light",
+      "id": "3ba67f86-04de-4840-b208-985ddbba64b0",
+      "request": "request-hit-light-arrow-length-fix.json",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Hit_Light.png",
+      "status": "retained source candidate; source inspected, formal import/native scale/colour review NOT done",
+      "SHA256": "293ec2c138056d18bcaa999195df1e227d3273443143cce6fb59622446beb622",
+      "Bytes": 1443195
+    },
+    {
+      "pose": "Hit_Heavy",
+      "id": "b05f4a9a-ae05-4201-bb95-9076040931c9",
+      "request": "request-hit-heavy.json",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Hit_Heavy.png",
+      "status": "retained source candidate; source inspected, formal import/native scale/colour review NOT done",
+      "SHA256": "4d518123ca7dfab3df1b64197f7ca8fe6ad2b4c2fe6c67e30562bb950eeb4458",
+      "Bytes": 1575723
+    },
+    {
+      "pose": "Attack_01",
+      "id": "936960d5-fa42-4bda-90ed-50e4b9728ac3",
+      "request": "request-attack-01.json",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Attack_01.png",
+      "status": "retained source candidate; source inspected, formal import/native scale/colour review NOT done",
+      "SHA256": "2046d366bc6fd10a6b6e77fdc2f900f25eb5a07474ba826d79352f21842071b9",
+      "Bytes": 1825188
+    },
+    {
+      "pose": "Attack_02",
+      "id": "fb56494c-c1c9-43e4-812b-9f0a45a7433d",
+      "request": "request-attack-02.json",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Attack_02.png",
+      "status": "retained source candidate; source inspected, formal import/native scale/colour review NOT done",
+      "SHA256": "0cee2471d1b7f88949fea56a416594e761fc8e6dabf2e42c6d528e162f0e3961",
+      "Bytes": 1312752
+    }
+  ],
+  "rejects": [
+    {
+      "pose": "Idle_A",
+      "id": "139ad112-84f3-4a26-b1c8-259850addb9b",
+      "request": "request-idle-a.json",
+      "file": "iterations/Idle_A-unlit-superseded.png",
+      "reason": "用户追加明显装药装置与火星，首稿只有小金属圈/未点燃引信，已替代",
+      "SHA256": "4412010c9aef4c3cb97a1a1084a05fc557e2ceffe88f7c0414e911ad514e68b5",
+      "Bytes": 1551805
+    },
+    {
+      "pose": "Move_B",
+      "id": "7a2f6e7f-dd53-44d4-8073-8392856b1798",
+      "request": "request-move-b.json",
+      "file": "iterations/Move_B-unclear-support-rejected.png",
+      "reason": "近远腿交换不够明确，支撑构图仍像A",
+      "SHA256": "b591d69a2ab50b1b54aeca21da9928d7de01dfe9a3b658497d23f57c4f6e4314",
+      "Bytes": 1572035
+    },
+    {
+      "pose": "Hit_Light",
+      "id": "d0456eaa-e6c9-4688-9737-78482124c334",
+      "request": "request-hit-light.json",
+      "file": "iterations/Hit_Light-false-half-draw-rejected.png",
+      "reason": "误成半拉弓，箭尾与弦不连",
+      "SHA256": "69cf06af0e57f6ca26d13de6d5ae9e587ba5f7188487685ebcfae16c182eb06f",
+      "Bytes": 1434962
+    },
+    {
+      "pose": "Hit_Light",
+      "id": "387fc34f-27eb-4c2a-ac58-eed3c0542afd",
+      "request": "request-hit-light-loose-arrow-fix.json",
+      "file": "iterations/Hit_Light-long-arrow-rejected.png",
+      "reason": "放下箭后杆被拉长，已修短",
+      "SHA256": "5e0b27c7634ebaae3bc422f565af895041088f87a217029caa6156c66d7d6f87",
+      "Bytes": 1496203
+    },
+    {
+      "pose": "Ranged_01",
+      "id": "160ffc4a-b9ca-4d4c-b6e3-f097c133b81c",
+      "request": "request-ranged-01.json",
+      "file": "iterations/Ranged_01-string-before-nock-rejected.png",
+      "reason": "V弦汇合处在尾羽前部而非箭尾/指尖，未采用",
+      "SHA256": "892170f50e2a0bfdb8a6e18807c0682dd33cbe72918386fef20318d4a26606fc",
+      "Bytes": 1730091
+    }
+  ],
+  "refusedRequests": [
+    {
+      "request": "request-ranged-01-nock-string-fix.json",
+      "requestId": "9b68ef2d-9ed8-4cc3-93fb-9f8aa9ab9776",
+      "http": 400,
+      "code": "moderation_blocked",
+      "stage": "input",
+      "category": "violence",
+      "output": null,
+      "retried": false
+    }
+  ],
+  "notes": [
+    "每次生成一个完整姿态。未代码改画/改色/拆拼。",
+    "所有保留源都有完整装药筒、短引信与暖色火星；备用箭头在袋内不点燃。",
+    "尚缺合格远程帧，完整11源/七动画/布局/运行帧/红蓝原生验收未完成，不能计为第11个完成双项。",
+    "拒绝后不重试、不换措辞/渠道；整体goal有其他美术可推进，保持active。"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Precise local anatomy edit of this ONE complete 1536x1024 alpha-transparent game sprite. Preserve ALL rider/lance/rein/head/saddle/body/colors/four legs except correct ONLY rear hind-leg walking phase. Current visible NEAR hind leg wrongly stretches back to viewer-LEFT, repeating first-step phase. For this second step, bring that NEAR hind leg FORWARD toward viewer-RIGHT under the rump/belly: thigh angles forward, hock flexes naturally, split gray hoof lands around x540 y940 under rear belly, not at far left. FAR hind leg (behind rump) should instead extend BACK toward viewer-LEFT with hoof around x260 y930, readable as a separate farther silhouette. Thus swap both hind-leg phase/occlusion, keep TWO hind legs total and same body size, hocks anatomically sensible for a boar, no extra/doubled legs. Keep front legs exactly as current: near front bent and pulled back, far front long extended right. Keep full long straight lance, normal forward hand and tucked under-armpit brace unchanged; blue scarf, THREE chest plates/THREE toggles with partial occlusion, two shoulder layers, olive skin, brown fur all unchanged. Genuine alpha transparent, no ground, shadow, background or new effects. This is opposite diagonal walking support, no uniform body shift, no shrinking.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-lancer-20261112/iterations/Move_B-hind-phase-rejected.png"
+  ],
+  "transparent_background": true
+}

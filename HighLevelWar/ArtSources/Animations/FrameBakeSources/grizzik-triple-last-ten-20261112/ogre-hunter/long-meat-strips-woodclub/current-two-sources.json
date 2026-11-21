@@ -1,0 +1,14 @@
+[
+  {
+    "pose": "Idle_A",
+    "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Idle_A.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-253eda34-c98e-431e-b6d2-5d34a5f2b7ac.png",
+    "request": "idle-a-request.json"
+  },
+  {
+    "pose": "Idle_B",
+    "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-hunter/long-meat-strips-woodclub/Crown_GOB_GrizzikFusion_OgreHunter_Idle_B.png",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-9d8103b0-1896-4e35-9acf-c6d929bdd83e.png",
+    "request": "idle_b-request.json"
+  }
+]

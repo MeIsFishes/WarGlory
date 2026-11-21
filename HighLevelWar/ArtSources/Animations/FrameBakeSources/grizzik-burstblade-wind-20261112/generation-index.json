@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-12",
+  "mode": "builtin image_gen",
+  "visual": "Goblin_GrizzikFusion_BurstBlade",
+  "calls": 2,
+  "adopted": 2,
+  "rejected": 0,
+  "scope": "Two independently edited complete transparent attack poses; source stage is provenance only, no author parameters",
+  "entries": [
+    {
+      "pose": "Attack_01",
+      "request": "request-attack-01.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-b8b8d383-cf1e-4a28-a0eb-ab229dcb0019.png",
+      "current": "current/Crown_GOB_GrizzikFusion_BurstBlade_Attack_01.png",
+      "sha256": "7eee28ac6fdccbcc3fbca2de7d223bd07ae6e22ca4a3eb625b36dc74c3d00fae",
+      "bytes": 1692249,
+      "status": "adopted"
+    },
+    {
+      "pose": "Attack_02",
+      "request": "request-attack-02.json",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1c69a-f3d3-7862-9ae6-2a525e7666ce/exec-671d46b0-7b07-4550-b189-cd355e93cfe7.png",
+      "current": "current/Crown_GOB_GrizzikFusion_BurstBlade_Attack_02.png",
+      "sha256": "7f6e5c81f5cbf3657fab6a793d516635fda069e20ebb9409b4f28ac89915e52c",
+      "bytes": 1927406,
+      "status": "adopted"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-archer-20261112/iterations/Fatigue_B-lower-limb-hidden.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-archer-20261112/current/Crown_GOB_GrizzikFusion_BoarArcher_Idle_A.png"
+  ],
+  "prompt": "Use case: precise-object-edit. ONE full transparent Boar Archer. Image1 is edit target; image2 is identity/equipment reference. Preserve the EXACT tired nodding rider, all armor/clothes/head/body volumes and colors, boar anatomy/pose/four hooves, saddle/rein/quiver/three arrows, loose arrow and near hand, full canvas. Change ONLY the far bow-holding forearm/wrist position and the same bow orientation: move the bow hand a little farther to viewer RIGHT/forward, carrying the UNDRAWN ordinary shortbow diagonally across open space in FRONT OF the boar neck, not behind mane/pommel. Both upper AND LOWER full curved wood limbs and ONE taut relaxed string must be completely visible with their two tips separated from mane/coat by clear air. Keep original bow total length and curved shape (see image2), central hand gripping its wrapped middle; one limb extends up/right, other down/left, no missing lower half or second string. Bare hand has correct fingers/thumb/wrist connected naturally to existing elbow. No drawing arrow, no new equipment, no wind/effects. Genuine alpha transparent/no opaque halo/floor/shadow, full sprite safe margins.",
+  "transparent_background": true
+}

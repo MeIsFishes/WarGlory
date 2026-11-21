@@ -1,0 +1,17 @@
+{
+  "unit": "Republic_CrossbowMilitia_TowerShield",
+  "corrections": [
+    {
+      "frame": "A",
+      "file": "exec-bd58519a-9cb5-43f6-8670-0c6915861183.png",
+      "reference": "exec-eb652fb1-6f08-4484-80de-e70c39dbe4ff.png",
+      "prompt": "Use case precise-object-edit. ONE transparent complete sprite. Image1 edit target is tower-shield crossbowman FATIGUE A. Image2 ordinary idle is exact SHIELD DIMENSIONS/design and costume reference. Correct only the pavise's current squat/low placement: in image1 shield is a little TOO SHORT and its bottom hangs below boot soles. Make shield about 4 percent TALLER and 3 percent NARROWER, restoring reference height-to-width proportions relative to same character. RAISE shield bottom to same ground baseline as visible left boot sole (about15 source pixels up), extend its top upward ~40 source pixels to achieve taller height. Adjust supporting bare left forearm/hand and resting crossbow upward with shield top naturally, retain right trigger-grip hand, shoulder/arm anatomy. Keep tired head/torso lean, all character head/body/limb proportions, CLOTHING/COLORS, hips, BOTH BOOTS and their source positions EXACTLY unchanged. Same blue ivory hood/tunic, sleeves, bracers, bare fingers, bolt pouch/belt and pants. Same whole crossbow stock/steel limbs/string/single bolt, no shooting. Same scalloped steel rim with rivets, blue worn planks and ivory TOWER logo; retain design and correct aspect ratio. No extra hands or gear. Same canvas/camera/scale and transparent clean alpha; no background, shadows, halo, text or VFX. The shield should be grounded AT BOOT SOLE level, never below ground. Preserve breathing difference between A/B."
+    },
+    {
+      "frame": "B",
+      "file": "exec-adc39e35-0ee1-4485-bf82-0a5b15c4b0a0.png",
+      "reference": "exec-4063241c-9f1e-4285-94a5-ec526d385cb9.png",
+      "prompt": "Use case precise-object-edit. ONE transparent complete sprite. Image1 edit target is tower-shield crossbowman FATIGUE B. Image2 ordinary idle is exact SHIELD DIMENSIONS/design and costume reference. Correct only the pavise's current squat/low placement: in image1 shield is a little TOO SHORT and its bottom hangs below boot soles. Make shield about 4 percent TALLER and 3 percent NARROWER, restoring reference height-to-width proportions relative to same character. RAISE shield bottom to same ground baseline as visible left boot sole (about15 source pixels up), extend its top upward ~40 source pixels to achieve taller height. Adjust supporting bare left forearm/hand and resting crossbow upward with shield top naturally, retain right trigger-grip hand, shoulder/arm anatomy. Keep tired head/torso lean, all character head/body/limb proportions, CLOTHING/COLORS, hips, BOTH BOOTS and their source positions EXACTLY unchanged. Same blue ivory hood/tunic, sleeves, bracers, bare fingers, bolt pouch/belt and pants. Same whole crossbow stock/steel limbs/string/single bolt, no shooting. Same scalloped steel rim with rivets, blue worn planks and ivory TOWER logo; retain design and correct aspect ratio. No extra hands or gear. Same canvas/camera/scale and transparent clean alpha; no background, shadows, halo, text or VFX. The shield should be grounded AT BOOT SOLE level, never below ground. Preserve breathing difference between A/B."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "key": "RovingCavalry_Attack_02",
+  "prompt": "Use case: precise-object-edit. Edit this ONE image. Keep EVERY character/boar/weapon pixel and color/texture, all pose/limbs/gear, blade length/tip/root/handle/guard, feet and canvas unchanged. Change ONLY WHITE SWORD WIND. Delete ALL current white crescent AND scattered chalklike white specks/red-yellow edge flecks surrounding it, leaving transparent space. Draw ONE smooth opaque clean white RIBBON crescent inside a single clean closed silhouette, following SAME simple downward C arc from current high start to current saber tip at lower-right. Moderate widest width around35pixels on1415-wide canvas, tapered both ends, no angular corners/S bends. Crisp softly antialiased pale gray outeredge only, NO particles/white spray/fuzzy frayed edge/no broad translucent halo/graycloud/glow/color border. All empty space outside that one ribbon is fully transparent. The lower tapered endpoint meets CURRENT DOWNWARD saber tip, never old extended tip. Entire exposed saber and guard unobscured. Absolutely no other repaint/rescale or changes. Full transparent single sprite.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-roving-cavalry-20261112/iterations/Attack_02_correct_length_pending_edge.png"
+  ]
+}

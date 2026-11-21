@@ -1,0 +1,105 @@
+{
+  "tool": "built-in image_gen",
+  "frames": [
+    {
+      "unit": "Republic_PegasusKnight",
+      "key": "Crown_REP_PEG_Fatigue_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-PEG-Fatigue/Crown_REP_PEG_Fatigue_01.png",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-4580c0f1-10fe-4ae1-8dbc-1cccc5cffdea.png",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-REP-PEG/Crown_FlyingIdle_REP_PEG_Idle_Flat_01.png"
+      ],
+      "prompt": "Use case identity-preserve. ONE complete game sprite FATIGUE IDLE A. Image1 normal idle is EDIT TARGET and exact unit identity/style/equipment/palette reference. Keep original head/body/limb proportions, costume/material colors and all equipment design/dimensions. Same right-facing three-quarter game view, reference illustration/contour style. Preserve normalized subject scale and approximate central placement with WIDE transparent margins like reference, not a close-up. Complete subject and all weapons/wings/tail visible. Clean genuine alpha: NO ground, shadows, scenery, vignette, halos, labels/text, blur or VFX. Fatigue changes posture only, no injury or added equipment. Same YOUNG BROWN-HAIRED unhelmeted rider in dark blue ivory-edged tunic, pale trousers/sleeves, brown gloves/boots and saddle, same long slender straight brown spear with steel point and round steel butt pommel, no shield/new armor. Same WHITE PEGASUS with gray mane/tail/hooves, brown bridle/reins/chest straps with brass medallion, blue ivory saddlecloth and TWO white/gray FEATHERED WINGS attached to shoulder/withers. Fatigue airborne: rider droops forward toward mane, head down, one glove still holds spear near-upright, other supports on reins/neck. Pegasus gently lowers head; keep all four legs naturally bent/TUCKED in flight as reference, no planted hooves or added legs. Both full wings at low-mid spread/down angle, still supporting flight, not folded. Preserve wing lengths/feather layers, horse body/head and rider volumes. Spear full length/point/pommel in canvas. No steel cuirass, helmet, dark horse or extra wing."
+    },
+    {
+      "unit": "Republic_PegasusKnight",
+      "key": "Crown_REP_PEG_Fatigue_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-PEG-Fatigue/Crown_REP_PEG_Fatigue_02.png",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-b673a3ef-448d-4fa0-9894-391f5dde1baa.png",
+      "references": [
+        "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-4580c0f1-10fe-4ae1-8dbc-1cccc5cffdea.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-REP-PEG/Crown_FlyingIdle_REP_PEG_Idle_Flat_01.png"
+      ],
+      "prompt": "Use case identity-preserve. ONE transparent complete sprite FATIGUE B. Image1 is EDIT TARGET fatigue A, image2 ordinary idle is exact identity/palette/equipment reference ONLY. Same original proportions, character/costume and ALL gear, material colors and reference illustration style. Preserve canvas, normalized scale, margins and body registration. Distinct hand-drawn small breathing pose, NOT whole-image scaling/translation. True clean alpha, complete subject/weapon/wings, no background, ground/shadow, halo/vignette, VFX, text or blur. Same weary brown-haired unhelmeted rider and white pegasus. Keep mount torso/chest center at EXACT same hover position and body/legs volume; same four BENT TUCKED legs, gray mane/tail/hooves, blue ivory saddlecloth, brown tack/medallion/reins. Rider slightly inhales/lifts head and shoulders a little, still slumped toward mane. Both white/gray feathered wings lift gently about10degrees from A, same wing lengths/layers and shoulder attachment, still flying. Spear same full long straight shaft/steel point/round butt pommel, held unchanged with natural gloves. No new helmet/armor, wings, legs or marking."
+    },
+    {
+      "unit": "Empire_WyvernKnight",
+      "key": "Crown_IMP_WYV_Fatigue_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-WYV-Fatigue/Crown_IMP_WYV_Fatigue_01.png",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-8fe26785-6c5e-46ef-847e-4cc597e8a6a5.png",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_01.png"
+      ],
+      "prompt": "Use case identity-preserve. ONE complete game sprite FATIGUE IDLE A. Image1 normal idle is EDIT TARGET and exact unit identity/style/equipment/palette reference. Keep original head/body/limb proportions, costume/material colors and all equipment design/dimensions. Same right-facing three-quarter game view, reference illustration/contour style. Preserve normalized subject scale and approximate central placement with WIDE transparent margins like reference, not a close-up. Complete subject and all weapons/wings/tail visible. Clean genuine alpha: NO ground, shadows, scenery, vignette, halos, labels/text, blur or VFX. Fatigue changes posture only, no injury or added equipment. Same steel-armored rider, steel nasal helmet, red ivory-edged cape/tabard and crown heater shield, straight steel sword with gold guard. Same OLIVE GRAY-GREEN TWO-LEGGED WYVERN, dark brown back/neck ridges, tan/brown membrane bat wings, long curled tail to left, brown harness/saddle and red ivory barding. Exactly TWO hind legs plus TWO WING forelimbs, NOT four-legged dragon. Airborne tired idle: rider slumps toward saddle/neck, head down, retains shield and lowers sword safely along flank. Wyvern droops long head/neck slightly, original mouth mildly parted, hind claws tucked as reference. Both intact large membrane wings are low-mid spread/down to support flight, with original bone membranes and proportions; keep curled tail, chest/body at reference hover anchor. Do not add front legs, new horns, fire, breath, scales colors or extra ornament. Keep old large transparent padding and original normalized torso size; wings may extend with pose, NOT whole-body enlargement."
+    },
+    {
+      "unit": "Empire_WyvernKnight",
+      "key": "Crown_IMP_WYV_Fatigue_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-WYV-Fatigue/Crown_IMP_WYV_Fatigue_02.png",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-5746fbbd-7cbc-4207-a0ba-3ee9a8e462bf.png",
+      "references": [
+        "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-8fe26785-6c5e-46ef-847e-4cc597e8a6a5.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FlyingIdle-IMP-WYV/Crown_FlyingIdle_IMP_WYV_Idle_Flat_01.png"
+      ],
+      "prompt": "Use case identity-preserve. ONE transparent complete sprite FATIGUE B. Image1 is EDIT TARGET fatigue A, image2 ordinary idle is exact identity/palette/equipment reference ONLY. Same original proportions, character/costume and ALL gear, material colors and reference illustration style. Preserve canvas, normalized scale, margins and body registration. Distinct hand-drawn small breathing pose, NOT whole-image scaling/translation. True clean alpha, complete subject/weapon/wings, no background, ground/shadow, halo/vignette, VFX, text or blur. Same tired red ivory armored rider with nasal steel helmet, crown shield and lowered gold-hilt straight sword, all intact. Same olive-gray-green TWO-LEGGED wyvern, dark brown spine/neck ridges, tan membrane wings, curled tail and brown/red tack. Keep torso/chest at EXACT same hover anchor, same two hind claws/leg position and volume, curled tail unchanged. Both membrane wings lift gently ~10degrees from A, same bones/membrane shape and lengths. Rider tiny inhale/head/shoulder lift, still slumped; wyvern head stays mildly drooped, mouth partly open. No added front legs, horns, flame, damage, colors or equipment."
+    },
+    {
+      "unit": "Empire_LongbowGuard",
+      "key": "Crown_IMP_LBG_Fatigue_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG-Fatigue/Crown_IMP_LBG_Fatigue_01.png",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-d02df83b-334b-41f2-a70e-8911a368c006.png",
+      "references": [
+        "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-e851a7e5-9a2e-47ac-ac8b-ea9863d2749f.png"
+      ],
+      "prompt": "Use case background-extraction / precise-object-edit. ONE complete transparent game sprite. Image1 is edit target longbow guard FATIGUE A. Remove ONLY unwanted stray RED/ORANGE HALO/PIXEL SMEARS outside the sprite, especially along the long vertical bow's inner/outer edges and empty gap between bow and body. Make those empty spaces genuinely clean transparent alpha. KEEP all legitimate red tunic/scarf fabric and ivory trim exactly unchanged. Keep whole figure, body/head/limb proportions, pose, registered boot positions, full golden-wood bow and its THIN TAUT STRING, grip/hands, armor/brass helmet, quiver/arrows, sidearm, colors/shading and original canvas size/placement. No erasing string or recoloring the bow/subject, no crop, no VFX or background/shadow/ground. This is edge cleanup only, not new costume or pose.",
+      "initialPrompt": "Use case identity-preserve. ONE complete game sprite FATIGUE IDLE A. Image1 normal idle is EDIT TARGET and exact unit identity/style/equipment/palette reference. Keep original head/body/limb proportions, costume/material colors and all equipment design/dimensions. Same right-facing three-quarter game view, reference illustration/contour style. Preserve normalized subject scale and approximate central placement with WIDE transparent margins like reference, not a close-up. Complete subject and all weapons/wings/tail visible. Clean genuine alpha: NO ground, shadows, scenery, vignette, halos, labels/text, blur or VFX. Fatigue changes posture only, no injury or added equipment. Same clean-shaven imperial guard with steel cheek/nasal helmet and warm brass/copper bands, steel breastplate/shoulder/bracers/waist plates, red scarf and red ivory-edged split tunic, gray pants, tall brown buckle boots, brown cross-body belts/hip pouch, back arrow quiver and sheathed sidearm. Same very LONG slender golden-wood curved bow with full taut string, unchanged length/shape. Fatigue: torso slumps forward, head down, knees softly bent and both boots planted. One hand rests on thigh/knee for support, other keeps longbow lowered NEAR VERTICAL at side, grip correct, no weight-bearing bend. Entire bow limbs and string in canvas, same quiver/arrow fletching/sidearm. No new shield, helmet plume, beard, missing armor or bow shortened to cane. Same hand color and material as reference.",
+      "initialReferences": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Idle_Flat_01.png"
+      ]
+    },
+    {
+      "unit": "Empire_LongbowGuard",
+      "key": "Crown_IMP_LBG_Fatigue_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG-Fatigue/Crown_IMP_LBG_Fatigue_02.png",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-c008303f-2b1c-40c8-9643-fcc394876816.png",
+      "references": [
+        "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-b5435824-8e01-43d4-90e4-3e3a985d8bf1.png"
+      ],
+      "prompt": "Use case background-extraction / precise-object-edit. ONE complete transparent game sprite. Image1 is edit target longbow guard FATIGUE B. Remove ONLY unwanted stray RED/ORANGE HALO/PIXEL SMEARS outside the sprite, especially along the long vertical bow's inner/outer edges and empty gap between bow and body. Make those empty spaces genuinely clean transparent alpha. KEEP all legitimate red tunic/scarf fabric and ivory trim exactly unchanged. Keep whole figure, body/head/limb proportions, pose, registered boot positions, full golden-wood bow and its THIN TAUT STRING, grip/hands, armor/brass helmet, quiver/arrows, sidearm, colors/shading and original canvas size/placement. No erasing string or recoloring the bow/subject, no crop, no VFX or background/shadow/ground. This is edge cleanup only, not new costume or pose.",
+      "initialPrompt": "Use case identity-preserve. ONE transparent complete sprite FATIGUE B. Image1 is EDIT TARGET fatigue A, image2 ordinary idle is exact identity/palette/equipment reference ONLY. Same original proportions, character/costume and ALL gear, material colors and reference illustration style. Preserve canvas, normalized scale, margins and body registration. Distinct hand-drawn small breathing pose, NOT whole-image scaling/translation. True clean alpha, complete subject/weapon/wings, no background, ground/shadow, halo/vignette, VFX, text or blur. Same red ivory tunic/scarf, steel/brass cheek/nasal helmet, breastplate/shoulder/waist/bracer armor, brown straps/pouch, back quiver/arrows, sheathed sidearm, gray pants and brown buckle boots. Boots and lower body planted EXACTLY at A positions. Same LONG vertical golden-wood bow with full taut string, same size/shape and hand grip at side, other hand rests on thigh. ONLY chest/shoulder inhale and head lifts 8-12 source pixels, still slumped/exhausted. Keep same hands/color/material and all proportions, no helmet plume/shield/beard, no shortened/bent bow.",
+      "initialReferences": [
+        "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-e851a7e5-9a2e-47ac-ac8b-ea9863d2749f.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-LBG/Crown_IMP_LBG_Idle_Flat_01.png"
+      ]
+    },
+    {
+      "unit": "Republic_Assassin",
+      "key": "Crown_REP_ASN_Fatigue_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-ASN-Fatigue/Crown_REP_ASN_Fatigue_01.png",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-3c307aae-2beb-47f7-a0af-23e61abe0dde.png",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Assassin/Crown_REP_ASN_Idle_A.png"
+      ],
+      "prompt": "Use case identity-preserve. ONE complete game sprite FATIGUE IDLE A. Image1 normal idle is EDIT TARGET and exact unit identity/style/equipment/palette reference. Keep original head/body/limb proportions, costume/material colors and all equipment design/dimensions. Same right-facing three-quarter game view, reference illustration/contour style. Preserve normalized subject scale and approximate central placement with WIDE transparent margins like reference, not a close-up. Complete subject and all weapons/wings/tail visible. Clean genuine alpha: NO ground, shadows, scenery, vignette, halos, labels/text, blur or VFX. Fatigue changes posture only, no injury or added equipment. Same hooded fully MASKED assassin, ONLY eyes visible, charcoal gray long split coat/hood/mask/trousers with taupe edging, brown leather gloves/bracers/boots and cross chest strap, same blue waist sash/tails and TWO identical short straight steel DAGGERS with gray round pommels. Fatigue: bend knees softly, lean torso/head forward; both hands lower toward outer thighs for support while retaining both daggers in reverse grips, tips safely downward OUTSIDE legs, never stabbing into body. Complete coat tails and two blades visible, natural hands/joints, feet planted. Keep mouth/nose covered, no face reveal, beard, armor, extra cape or new weapon. Subtle chest slump/panting only, not dying pose."
+    },
+    {
+      "unit": "Republic_Assassin",
+      "key": "Crown_REP_ASN_Fatigue_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-ASN-Fatigue/Crown_REP_ASN_Fatigue_02.png",
+      "generated": "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-f6fbea40-00b7-4208-8a1f-bf0c76be6ac7.png",
+      "references": [
+        "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-3c307aae-2beb-47f7-a0af-23e61abe0dde.png"
+      ],
+      "prompt": "Use case precise-object-edit / identity-preserve. ONE transparent game sprite FATIGUE IDLE B from image1 FATIGUE A. This is a MINIMAL BREATHING EDIT, NOT a redraw/new pose. Keep EXACT image1 whole canvas, overall scale, hood/head dimensions, shoulders/torso/arms/hips/legs volume, TWO boots at SAME pixels, full coat hem, sash, both gloved hands and BOTH daggers at SAME pixels. Change ONLY chest slightly expanded and head/hood shifted UP just 5 source pixels with neck anatomy adjusted. Do not enlarge or straighten the body, widen feet, lengthen legs, expose face or recolor clothes. Same charcoal/taupe hood/mask/long split coat/pants, blue sash/tails, brown strap/gloves/bracers/boots, same gray-pommel daggers safely outside legs. Still slumped exhausted. All unedited subject geometry stays exactly in A position and size. Preserve clean true alpha, no halos/background/shadows/VFX/text. Full sprite.",
+      "initialPrompt": "Use case identity-preserve. ONE transparent complete sprite FATIGUE B. Image1 is EDIT TARGET fatigue A, image2 ordinary idle is exact identity/palette/equipment reference ONLY. Same original proportions, character/costume and ALL gear, material colors and reference illustration style. Preserve canvas, normalized scale, margins and body registration. Distinct hand-drawn small breathing pose, NOT whole-image scaling/translation. True clean alpha, complete subject/weapon/wings, no background, ground/shadow, halo/vignette, VFX, text or blur. Same hooded FULLY MASKED assassin, only eyes visible. Keep charcoal/taupe long split coat/hood/mask/trousers, blue sash/tails, brown leather cross strap, gloves/bracers and boots, SAME TWO short straight steel daggers with round gray pommels. Keep both boot positions, lower body/coat hem and dagger/hand positions exactly fixed. Tiny chest/shoulder inhale and head raises8-12sourcepixels while staying tired/slumped. Hands continue resting at outer thighs with daggers safely pointing down outside legs. Same head/body proportions, no face reveal, extra blade, costume/skin recoloring or cloak replacement.",
+      "initialReferences": [
+        "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-3c307aae-2beb-47f7-a0af-23e61abe0dde.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Assassin/Crown_REP_ASN_Idle_A.png"
+      ]
+    }
+  ],
+  "rejectedAssassinB": {
+    "generated": "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-50d3b91f-e7d6-45b1-b2de-485a337cc00f.png",
+    "reason": "Body occupied too much canvas and widened stance compared with fatigue A; replaced with minimal A-only breathing edit."
+  }
+}

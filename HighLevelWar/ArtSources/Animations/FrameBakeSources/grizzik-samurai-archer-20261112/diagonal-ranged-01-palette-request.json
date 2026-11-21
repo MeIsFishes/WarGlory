@@ -1,0 +1,8 @@
+{
+  "key": "Ranged_01_Palette",
+  "prompt": "Edit ONLY the color palette of reference1 (the samurai-archer shooting pose) to match reference2 (idle A) exactly. Its cleanup pass made green skin too bright yellow-green and tan cloth too orange. Restore reference2's MUTED OLIVE YELLOW-GREEN skin with the same midtone/highlight/shadow hues and saturation; restore the same muted patched TAN cloth/leather sleeves/skirt and BROWN trousers/straps. Gray iron armor stays neutral as in reference2; blue scarf/loincloth keep the same subdued blue as reference2, not electric saturated blue. Preserve ALL geometry, head/limb/body proportions, entire pose, every armor plate/strap, held bow/arrow, both fine bowstring segments, hand grips, back-sheathed nodachi's LONG hilt/guard/pommel and scabbard/iron chape, quiver and all pixels' positions. No reshaping, no changing equipment or image size. Keep genuine transparent background with clean empty edges and gaps, no halo/shadow/mist. Output the SAME one complete full-body pose in the SAME1536x1024 canvas. Reference2 supplies COLOR PALETTE ONLY, not pose.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-samurai-archer-20261112/current/Crown_GOB_GrizzikFusion_SamuraiArcher_Ranged_01.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-samurai-archer-20261112/current/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_A.png"
+  ]
+}

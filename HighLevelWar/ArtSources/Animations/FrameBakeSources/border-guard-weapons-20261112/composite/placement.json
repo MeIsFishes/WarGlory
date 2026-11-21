@@ -1,0 +1,12 @@
+﻿{
+    "sourceCanvas":  1254,
+    "sourceAxisTopLeft":  {
+                              "intercept":  381.10180744,
+                              "slope":  -0.1774803212
+                          },
+    "headAlignDegrees":  1.6,
+    "rigidTranslateX":  85,
+    "rigidTranslateY":  0,
+    "foreground":  "archer-without-spear-final.png",
+    "tool":  "CrownSpriteRepairAssets.ComposeLayers"
+}

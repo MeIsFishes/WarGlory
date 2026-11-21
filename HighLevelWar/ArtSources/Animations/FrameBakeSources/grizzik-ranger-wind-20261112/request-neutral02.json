@@ -1,0 +1,8 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Edit ONLY the motion ribbon's COLOR in this complete transparent game sprite. The current broad WHITE ribbon has a PALE BLUE/CYAN edge which the game incorrectly interprets as team-color fabric. Make the ENTIRE ribbon achromatic: pure white highlights with LIGHT NEUTRAL GRAY shading, R=G=B in the ribbon and its antialiased edges. Absolutely NO blue/cyan/turquoise hue anywhere in the ribbon. Keep its existing broad width, exact shape, position, smooth curve, tapered tail and connection at the current sword tip unchanged. Keep ALL character pixels and equipment colors unchanged, especially the BLUE scarf and BLUE split waist cloth must REMAIN BLUE because those are intentional team-color fabric. Keep the same body, proportions, stance, face, normal hand grips/wrists, long straight sword, complete long recurved bow/string, empty long scabbard with two straps, three spare arrows, armor and feet. Do not shift or scale anything; keep 1448x1086 canvas. Preserve transparent alpha, unclipped complete sprite, no background or haze. One complete full-body pose. Only recolor the existing motion ribbon to neutral white/light gray.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ranger-wind-20261112/current/Crown_GOB_GrizzikFusion_Ranger_Attack_02.png"
+  ],
+  "transparent_background": true
+}

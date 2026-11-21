@@ -1,0 +1,38 @@
+﻿{
+    "tool":  "builtin image_gen",
+    "attempts":  3,
+    "outputs":  2,
+    "failed":  1,
+    "selectedSources":  1,
+    "calls":  [
+                  {
+                      "pose":  "Idle_A",
+                      "promptFile":  "request-idlea.json",
+                      "cache":  "exec-6ed7f3f2-cbdf-48f7-98a1-b23646618a1c.png",
+                      "currentFile":  "current/Crown_GOB_GrizzikFusion_FireLancer_Idle_A.png",
+                      "status":  "selected-source"
+                  },
+                  {
+                      "pose":  "Idle_B",
+                      "promptFile":  "request-idleb.json",
+                      "cache":  "exec-7d688492-c5ce-4832-9970-ac33b6cef139.png",
+                      "status":  "rejected-source-background-alpha-nonzero",
+                      "archiveFile":  "iterations/Idle_B_Muzzle_OpaqueHazeCandidate.png"
+                  },
+                  {
+                      "pose":  "Fatigue_A",
+                      "promptFile":  "request-fata.json",
+                      "status":  "rejected-input-no-output",
+                      "requestId":  "071298b6-71be-4636-8c92-b241e5ec0df6"
+                  }
+              ],
+    "notExecuted":  [
+                        "request-fatb.json",
+                        "request-movea.json",
+                        "request-moveb.json",
+                        "request-attack01.json",
+                        "request-attack02.json",
+                        "request-hitlight.json",
+                        "request-hitheavy.json"
+                    ]
+}

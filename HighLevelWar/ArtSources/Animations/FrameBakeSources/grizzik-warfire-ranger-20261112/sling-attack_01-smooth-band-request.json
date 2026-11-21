@@ -1,0 +1,7 @@
+{
+  "key": "WarfireRanger_Attack_01",
+  "prompt": "Use case: precise-object-edit. Edit INPUT1 ONLY slash effect. Retain all goblin body/face/armor/clothes/arms/sword/blade length/hilt/sling/3 bombs/sheath/feet/canvas EXACTLY unchanged. The main bright white crescent band path is correct, but ALL the WHITE SPRAY / jagged irregular splatter outside it is WRONG. REMOVE every speck/particle/spray and fringe around the crescent. Draw ONLY ONE SOLID CLEAN SMOOTH curved ribbon with sharply defined two edges, almost like the clean edge of a single painted brush stroke: continuous white core, very thin pale blue outline, NO fuzzy halo at all. Main band has the same moderate width and upward path as now, width about60pixels at widest, tapering to tip high-right(1278,26) and to thin end near waist(440,650). Curve near right side must stay INSIDE canvas with transparent margin. Everything outside the SMOOTH EDGES of that single band must be fully transparent, except actual unchanged goblin/equipment. NO water-splash texture, NO torn edge, NO sparks, NO semitransparent cloud, NO mist, NO gray or white splatter. Do not alter character or sword. Transparent full-pose PNG, no text.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-warfire-ranger-20261112/iterations/Attack_01_white_splatter_rejected.png"
+  ]
+}

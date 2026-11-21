@@ -1,0 +1,7 @@
+{
+  "key": "OgreBattleAnchor_Attack_01",
+  "prompt": "Use case: precise-object-edit. Edit this ONE target. Preserve EVERY ogre/anchor/chain/hand/armor/clothing pixel, body/weapon dimensions, pose and palette/texture exactly. Change ONLY outward-sweep WHITE WIND below forward anchor head. Current core too thin/wispy: replace with ONE clean solid white smoothly curved BAND along same low-left to upper-right centerline. Make widest core about35-40sourcepixels on1536-wide canvas, around1.8times current width, taper both ends. Same moderate arc extent, do not grow giant sail or fullcircle. Raise/extend the final taper a few pixels so it MEETS CURRENT lower-outside edge of the forward heavy anchor CROWN/FLUKE near imagex1430,y430, without covering its structure; do not end detached below weapon or at eye. This shows head swept OUTWARD-RIGHT from lower-near. Smooth simple curve, no Sbend/waves/particles/graycloud/glow/colorededge. Faint cool gray antialiasing edge only, white core. ALL outside band and existing sprite truly transparent, ignore RGB color of fullytransparent pixels, no background. No body/weapon recolor, pose rescale, broken chain or changed shank, same1536x1024 canvas.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-battle-anchor-20261112/iterations/Attack_01_sweep_candidate.png"
+  ]
+}

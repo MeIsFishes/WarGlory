@@ -1,0 +1,7 @@
+{
+  "key": "Ranged_01_Alpha",
+  "prompt": "Remove the background from this ONE full-body samurai-archer firing image. Make ALL empty space truly transparent, including every canvas edge/corner, gaps between bowstring segments, space between limbs and inside the bow. There are unwanted opaque white/gray patches and haze outside the character, especially touching canvas edges; remove those completely. Keep the complete character, hairless green head/face, all armor/clothes/straps, both hands, FULL ordinary arrow, both fine continuous bowstring segments, wooden bow, quiver and back-sheathed long nodachi with long hilt/iron pommel and sheath iron chape exactly unchanged in size, position, colors and pose. Preserve every fine weapon/string edge and the same whole1536x1024 canvas. Do not crop, resize or add shadows, halos, mist, floor or labels. Output genuine transparent PNG containing only this entire unit and all its equipment, one pose.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-samurai-archer-20261112/current/Crown_GOB_GrizzikFusion_SamuraiArcher_Ranged_01.png"
+  ]
+}

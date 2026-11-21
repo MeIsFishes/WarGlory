@@ -1,0 +1,14 @@
+{
+  "tool": "builtin image_gen",
+  "request": {
+    "pose": "Idle_A",
+    "revision": "back-chord-head-occlusion",
+    "references": [
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-e4747610-8a51-4c0d-ab4a-20610e1274f5.png",
+      "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-0be2e307-9fa2-4cf6-b554-28ccea97803b.png"
+    ],
+    "prompt": "Use case: stylized-concept. FULL-FRAME REDRAW one complete transparent Goblin Forest Cavalry quiet IDLE A, preserve exact pose, body sizes, colors, costume, large brown boar/four hooves, all harness/saddle, two hands on same straight full-length spear, reins loose on pommel, high back quiver and diagonal rider shoulder/waist bow sling of reference1. Reference2 supplies CORRECT string occlusion behind head, do not copy fatigue pose. Fix only the back-bow STRING GEOMETRY while painting whole scene fresh. The actual upper nock in ref1 is near(818,64), lower nock near(365,510). ONE taut very THIN tan bowstring is the straight line between them. It passes through(770,111), (730,150), (675,204), (450,426). Therefore after a SHORT upper exposed segment from upper nock toward(770,111), the HEAD must hide the string; the string must NOT be drawn as a shifted long visible line beside face/neck to(720,205). Do not bend or move it around face. Lower exposed segment leaves lower nock toward(450,426), then naturally hidden by arm/body. The two exposed pieces lie on exactly same chord. ONE string only; no midpoint attachment, no thick bar. Keep simple smooth C wooden bow, BOTH wooden limbs on SAME side of this chord, same bow length/slant, upper limb behind far right shoulder/lower behind near left hip, center hidden by torso, rider sling only no animal rack. Normal wood tips/bindings/grip, no metal plates/S wave/deep hooks. All other pixels are newly painted faithful to ref1 anatomy and colors; whole frame not pasted wire. Native high-res full scene with transparent margins around spear/bow/hooves, original crisp dark painterly cel shading and olive/blue/ochre/cream/steel/brown palette. No scene/ground/glow/haze/text/puff/sweat/particles/attack wind."
+  },
+  "output": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-f2272b4f-43b7-43c1-94c7-829c8420d1a1.png",
+  "status": "selected whole-frame replacement; upper chord now hidden by head, lower chord aligns, coherent C limbs and original gesture"
+}

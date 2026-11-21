@@ -1,0 +1,9 @@
+{
+  "pose": "Ranged_01",
+  "status": "adopted complete frame; formal source/runtime/authors and 134 sample coverage verified",
+  "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-e7b04099-b0e8-46e8-9ff6-b4bfed9d4f4f.png",
+  "request": "ranged-request.json",
+  "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Ranged_01.png",
+  "sha256": "558CC42C975D68ACCF60408F37ED61F2741860E83525729672245A6815CB755C",
+  "whole_frame": true
+}

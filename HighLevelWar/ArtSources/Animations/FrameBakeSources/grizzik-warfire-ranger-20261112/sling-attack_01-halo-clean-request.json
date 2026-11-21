@@ -1,0 +1,8 @@
+{
+  "key": "WarfireRanger_Attack_01",
+  "prompt": "Use case: precise-object-edit. Edit INPUT2; INPUT1 approved Idle A remains sole palette/texture reference. Keep INPUT2 character pixels/geometry, muted denim scarf and waist strips, olive skin, ochre leather clothes, gray iron, brown pants/leather, all texture and entire pose/equipment unchanged. Correct ONLY unintended slash halo. There is a huge smoky gray semi-transparent cloud outside the crisp WHITE upward slash on upper/right side; completely remove all that gray cloud/overspray/fog and retain genuine transparent empty space immediately outside the crisp white crescent. Keep the existing slender solid WHITE crescent exactly the same path, thickness, taper and endpoints. Its edge should be a hairline low-saturation pale gray-blue, not electric blue. No particles, no glow, no mist, no long streaks beyond crescent silhouette. Retain entire long straight sword blade/root/handle/pommel axis and same length, two natural arms, sling pouch/bombs, body size, feet positions, full1312x1199 transparent canvas. Do not alter ANY other materials or parts. Single full pose, no text.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-warfire-ranger-20261112/current-sling/Crown_GOB_GrizzikFusion_WarfireRanger_Idle_A.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-warfire-ranger-20261112/iterations/Attack_01_palette_candidate02.png"
+  ]
+}

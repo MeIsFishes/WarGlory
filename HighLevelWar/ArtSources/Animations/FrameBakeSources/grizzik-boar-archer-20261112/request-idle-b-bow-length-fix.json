@@ -1,0 +1,8 @@
+{
+  "transparent_background": true,
+  "prompt": "Precise object edit, ONE complete transparent sprite. Image1 target, image2 correct bow physical size reference. Keep EXACT entire image1 unit/pose/body volumes/colors/equipment/hand/arrow/rein/saddle/boar/four hooves/full1536x1024 canvas. Image1 bow upper limb overshot length. Correct ONLY upper WOOD BOW LIMB and corresponding string endpoint: shorten upper limb about50 source pixels (roughly15% of that limb) so top tip moves DOWN from y40 toward y90 while wrapped central grip stays fixed at hand aroundy385 and bottom curved tip stays near y600. Keep full bow overall curved design, wood thickness, bottom limb and grip absolutely unchanged; this yields overall bow tip-to-tip approximately510px, same physical weapon as image2, not current570px. Reconnect ONE relaxed straight string between revised upper tip and unchanged lower tip. No extra limbs/strings, no anatomy or armor modifications. Full genuine alpha transparent, safe margins, no background/shadow/haze/text. This fine correction is to match the user's +15% new baseline in image2, not another increase.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-archer-20261112/iterations/Idle_B-bow-unify-overshoot.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-boar-archer-20261112/current/Crown_GOB_GrizzikFusion_BoarArcher_Idle_A.png"
+  ]
+}

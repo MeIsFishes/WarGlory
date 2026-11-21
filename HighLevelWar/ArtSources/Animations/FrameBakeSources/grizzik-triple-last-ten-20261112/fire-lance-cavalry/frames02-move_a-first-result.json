@@ -1,0 +1,7 @@
+{
+  "tool": "builtin image_gen",
+  "pose": "Move_A",
+  "request": "frames02-core-requests.json#Move_A",
+  "output": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-ab555a27-2429-44a5-ae08-8aaaa58bbfbd.png",
+  "status": "rejected gait; hind near/far support exchange not clear enough"
+}

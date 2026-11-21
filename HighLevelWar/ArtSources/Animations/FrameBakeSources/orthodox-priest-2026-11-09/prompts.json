@@ -1,0 +1,108 @@
+{
+  "tool": "builtin image_gen",
+  "base": "Use case: style-transfer. Reference1 is priest identity, pose and Northern palette. References2 (swordsman) and3 (Will) are STRICT final rendering style targets. Repaint priest matching their MEDIUM level of detail: strong near-black silhouette outline and meaningful inner drawing, broad hand-painted dimensional shadow planes, softly connected wide tonal facets on cloth and leather, 5-8 big structural folds. Completely clean surfaces: NO woven fabric grain, filigree, scratches, tiny wrinkles, etching or tiny glints. Preserve broad painterly volume like Will; DO NOT make flat vector/cel shading with harsh solid flat polygons. Avoid hyperreal painting or gritty realism. Retain priest's cool desaturated slate blue-gray cloth, cream ivory stole, very thin dull brass edging and small cross symbols; restrained dark brass staff cross. Same brown boots/pouch/rope, brown beard, tall simple dark hat. Same pose and body size as reference1, boots planted at same locations, straight staff with three-bar cross. Full transparent square canvas identical composition and complete safe margins, no text/shadow/background/effects.",
+  "paletteCorrection": "Use case: style-transfer / palette correction. Reference1 is the priest edit target. Reference2 Northern border guard and reference3 Northern warrior monk specify FACTION PALETTE. Preserve priest identity, anatomical proportions, strong black outlines, full body and crisp painted material shading of target; change its COLOR BALANCE to match Northern units: the robe and tall hat should be muted cool slate blue-GRAY, not rich royal purple or vivid navy. Fabric light planes are restrained desaturated gray-blue, shadow planes charcoal blue-gray. Stole panels primarily broad warm ivory/cream, with ONLY a thin muted antique brass edging and small subdued brass cross near bottoms. Reduce currently oversized bright yellow/gold bands by about two thirds; maintain priest ceremonial identity without a golden costume. Staff cross and foot are aged dull brass with low saturated restrained highlights, not glowing yellow gold. Hair and leather subdued natural brown as Northern reference. No new fur or armor. Keep one straight staff with gold THREE-bar orthodox cross and geometric straight shaft. Pose exactly neutral idle priest right-facing, same entire full square transparent canvas, same head/body size and planted boots, no cropping, no ground shadow, no text, no effects. Maintain distinct material planes and dark outlines equal to swordsman/Will drawing style; do not flatten to vector.",
+  "final": [
+    {
+      "pose": "Idle_B",
+      "prompt": "Use case: style-transfer. Reference1 EDIT TARGET specifies the exact complete pose, transparent canvas, anatomy, facing and equipment; reference2 is FINAL approved rendering/style/color model. Repaint target at reference2's MEDIUM simplicity, strongly outlined painterly game art: broad dimensional hand-painted shadow planes and softly connected wide tonal facets. Remove woven cloth grain, tiny wrinkles, scratches and noisy surface texture. Keep only major structural cloth folds and large material highlights. Do NOT flatten to vector/cel shapes, do NOT add realistic fine detail. Same cool low saturation slate blue-gray cloth, warm cream ivory stole with thin dull brass edge and small crosses, brown boots/pouch, muted brass three-bar cross atop perfectly straight brown staff. Match reference2 head/body volumes and thickness; don't change anatomy. Preserve exact action and anatomical joint pose of edit target. One complete figure (except portrait bust), safe transparent margins, no text, exclamation marks, ground shadow, light or spell effects. For full-body target keep boot baseline at90% of image and maintain consistent human size from reference2; lean/crouch lowers head naturally without resizing whole figure. Do not change number of crossbars or staff structure."
+    },
+    {
+      "pose": "Move_A",
+      "prompt": "Use case: style-transfer. Reference1 EDIT TARGET specifies the exact complete pose, transparent canvas, anatomy, facing and equipment; reference2 is FINAL approved rendering/style/color model. Repaint target at reference2's MEDIUM simplicity, strongly outlined painterly game art: broad dimensional hand-painted shadow planes and softly connected wide tonal facets. Remove woven cloth grain, tiny wrinkles, scratches and noisy surface texture. Keep only major structural cloth folds and large material highlights. Do NOT flatten to vector/cel shapes, do NOT add realistic fine detail. Same cool low saturation slate blue-gray cloth, warm cream ivory stole with thin dull brass edge and small crosses, brown boots/pouch, muted brass three-bar cross atop perfectly straight brown staff. Match reference2 head/body volumes and thickness; don't change anatomy. Preserve exact action and anatomical joint pose of edit target. One complete figure (except portrait bust), safe transparent margins, no text, exclamation marks, ground shadow, light or spell effects. For full-body target keep boot baseline at90% of image and maintain consistent human size from reference2; lean/crouch lowers head naturally without resizing whole figure. Do not change number of crossbars or staff structure."
+    },
+    {
+      "pose": "Move_B",
+      "prompt": "Use case: style-transfer. Reference1 EDIT TARGET specifies the exact complete pose, transparent canvas, anatomy, facing and equipment; reference2 is FINAL approved rendering/style/color model. Repaint target at reference2's MEDIUM simplicity, strongly outlined painterly game art: broad dimensional hand-painted shadow planes and softly connected wide tonal facets. Remove woven cloth grain, tiny wrinkles, scratches and noisy surface texture. Keep only major structural cloth folds and large material highlights. Do NOT flatten to vector/cel shapes, do NOT add realistic fine detail. Same cool low saturation slate blue-gray cloth, warm cream ivory stole with thin dull brass edge and small crosses, brown boots/pouch, muted brass three-bar cross atop perfectly straight brown staff. Match reference2 head/body volumes and thickness; don't change anatomy. Preserve real opposite walking stride: NEAR boot left/back trails, FAR boot right/front bears weight. Low knees. One complete figure (except portrait bust), safe transparent margins, no text, exclamation marks, ground shadow, light or spell effects. For full-body target keep boot baseline at90% of image and maintain consistent human size from reference2; lean/crouch lowers head naturally without resizing whole figure. Do not change number of crossbars or staff structure."
+    },
+    {
+      "pose": "Channel_A",
+      "prompt": "Use case: style-transfer. Reference1 EDIT TARGET specifies the exact complete pose, transparent canvas, anatomy, facing and equipment; reference2 is FINAL approved rendering/style/color model. Repaint target at reference2's MEDIUM simplicity, strongly outlined painterly game art: broad dimensional hand-painted shadow planes and softly connected wide tonal facets. Remove woven cloth grain, tiny wrinkles, scratches and noisy surface texture. Keep only major structural cloth folds and large material highlights. Do NOT flatten to vector/cel shapes, do NOT add realistic fine detail. Same cool low saturation slate blue-gray cloth, warm cream ivory stole with thin dull brass edge and small crosses, brown boots/pouch, muted brass three-bar cross atop perfectly straight brown staff. Match reference2 head/body volumes and thickness; don't change anatomy. Preserve exact action and anatomical joint pose of edit target. One complete figure (except portrait bust), safe transparent margins, no text, exclamation marks, ground shadow, light or spell effects. For full-body target keep boot baseline at90% of image and maintain consistent human size from reference2; lean/crouch lowers head naturally without resizing whole figure. Do not change number of crossbars or staff structure."
+    },
+    {
+      "pose": "PrimaryAttack_01",
+      "prompt": "Use case: style-transfer. Reference1 EDIT TARGET specifies the exact complete pose, transparent canvas, anatomy, facing and equipment; reference2 is FINAL approved rendering/style/color model. Repaint target at reference2's MEDIUM simplicity, strongly outlined painterly game art: broad dimensional hand-painted shadow planes and softly connected wide tonal facets. Remove woven cloth grain, tiny wrinkles, scratches and noisy surface texture. Keep only major structural cloth folds and large material highlights. Do NOT flatten to vector/cel shapes, do NOT add realistic fine detail. Same cool low saturation slate blue-gray cloth, warm cream ivory stole with thin dull brass edge and small crosses, brown boots/pouch, muted brass three-bar cross atop perfectly straight brown staff. Match reference2 head/body volumes and thickness; don't change anatomy. Preserve exact action and anatomical joint pose of edit target. One complete figure (except portrait bust), safe transparent margins, no text, exclamation marks, ground shadow, light or spell effects. For full-body target keep boot baseline at90% of image and maintain consistent human size from reference2; lean/crouch lowers head naturally without resizing whole figure. Do not change number of crossbars or staff structure."
+    },
+    {
+      "pose": "MeleeAttack_01",
+      "prompt": "Use case: style-transfer. Reference1 EDIT TARGET specifies the exact complete pose, transparent canvas, anatomy, facing and equipment; reference2 is FINAL approved rendering/style/color model. Repaint target at reference2's MEDIUM simplicity, strongly outlined painterly game art: broad dimensional hand-painted shadow planes and softly connected wide tonal facets. Remove woven cloth grain, tiny wrinkles, scratches and noisy surface texture. Keep only major structural cloth folds and large material highlights. Do NOT flatten to vector/cel shapes, do NOT add realistic fine detail. Same cool low saturation slate blue-gray cloth, warm cream ivory stole with thin dull brass edge and small crosses, brown boots/pouch, muted brass three-bar cross atop perfectly straight brown staff. Match reference2 head/body volumes and thickness; don't change anatomy. Preserve exact action and anatomical joint pose of edit target. One complete figure (except portrait bust), safe transparent margins, no text, exclamation marks, ground shadow, light or spell effects. For full-body target keep boot baseline at90% of image and maintain consistent human size from reference2; lean/crouch lowers head naturally without resizing whole figure. Do not change number of crossbars or staff structure."
+    },
+    {
+      "pose": "MeleeAttack_02",
+      "prompt": "Use case: style-transfer. Reference1 EDIT TARGET specifies the exact complete pose, transparent canvas, anatomy, facing and equipment; reference2 is FINAL approved rendering/style/color model. Repaint target at reference2's MEDIUM simplicity, strongly outlined painterly game art: broad dimensional hand-painted shadow planes and softly connected wide tonal facets. Remove woven cloth grain, tiny wrinkles, scratches and noisy surface texture. Keep only major structural cloth folds and large material highlights. Do NOT flatten to vector/cel shapes, do NOT add realistic fine detail. Same cool low saturation slate blue-gray cloth, warm cream ivory stole with thin dull brass edge and small crosses, brown boots/pouch, muted brass three-bar cross atop perfectly straight brown staff. Match reference2 head/body volumes and thickness; don't change anatomy. Preserve exact action and anatomical joint pose of edit target. One complete figure (except portrait bust), safe transparent margins, no text, exclamation marks, ground shadow, light or spell effects. For full-body target keep boot baseline at90% of image and maintain consistent human size from reference2; lean/crouch lowers head naturally without resizing whole figure. Do not change number of crossbars or staff structure."
+    },
+    {
+      "pose": "Hit_Light",
+      "prompt": "Use case: style-transfer. Reference1 EDIT TARGET specifies the exact complete pose, transparent canvas, anatomy, facing and equipment; reference2 is FINAL approved rendering/style/color model. Repaint target at reference2's MEDIUM simplicity, strongly outlined painterly game art: broad dimensional hand-painted shadow planes and softly connected wide tonal facets. Remove woven cloth grain, tiny wrinkles, scratches and noisy surface texture. Keep only major structural cloth folds and large material highlights. Do NOT flatten to vector/cel shapes, do NOT add realistic fine detail. Same cool low saturation slate blue-gray cloth, warm cream ivory stole with thin dull brass edge and small crosses, brown boots/pouch, muted brass three-bar cross atop perfectly straight brown staff. Match reference2 head/body volumes and thickness; don't change anatomy. Preserve exact action and anatomical joint pose of edit target. One complete figure (except portrait bust), safe transparent margins, no text, exclamation marks, ground shadow, light or spell effects. For full-body target keep boot baseline at90% of image and maintain consistent human size from reference2; lean/crouch lowers head naturally without resizing whole figure. Do not change number of crossbars or staff structure."
+    },
+    {
+      "pose": "Hit_Heavy",
+      "prompt": "Use case: style-transfer. Reference1 EDIT TARGET specifies the exact complete pose, transparent canvas, anatomy, facing and equipment; reference2 is FINAL approved rendering/style/color model. Repaint target at reference2's MEDIUM simplicity, strongly outlined painterly game art: broad dimensional hand-painted shadow planes and softly connected wide tonal facets. Remove woven cloth grain, tiny wrinkles, scratches and noisy surface texture. Keep only major structural cloth folds and large material highlights. Do NOT flatten to vector/cel shapes, do NOT add realistic fine detail. Same cool low saturation slate blue-gray cloth, warm cream ivory stole with thin dull brass edge and small crosses, brown boots/pouch, muted brass three-bar cross atop perfectly straight brown staff. Match reference2 head/body volumes and thickness; don't change anatomy. Preserve exact action and anatomical joint pose of edit target. One complete figure (except portrait bust), safe transparent margins, no text, exclamation marks, ground shadow, light or spell effects. For full-body target keep boot baseline at90% of image and maintain consistent human size from reference2; lean/crouch lowers head naturally without resizing whole figure. Do not change number of crossbars or staff structure."
+    },
+    {
+      "pose": "Fatigue_01",
+      "prompt": "Use case: style-transfer. Reference1 EDIT TARGET specifies the exact complete pose, transparent canvas, anatomy, facing and equipment; reference2 is FINAL approved rendering/style/color model. Repaint target at reference2's MEDIUM simplicity, strongly outlined painterly game art: broad dimensional hand-painted shadow planes and softly connected wide tonal facets. Remove woven cloth grain, tiny wrinkles, scratches and noisy surface texture. Keep only major structural cloth folds and large material highlights. Do NOT flatten to vector/cel shapes, do NOT add realistic fine detail. Same cool low saturation slate blue-gray cloth, warm cream ivory stole with thin dull brass edge and small crosses, brown boots/pouch, muted brass three-bar cross atop perfectly straight brown staff. Match reference2 head/body volumes and thickness; don't change anatomy. Keep left palm supporting knee and bowed exhausted torso. One complete figure (except portrait bust), safe transparent margins, no text, exclamation marks, ground shadow, light or spell effects. For full-body target keep boot baseline at90% of image and maintain consistent human size from reference2; lean/crouch lowers head naturally without resizing whole figure. Do not change number of crossbars or staff structure."
+    },
+    {
+      "pose": "Fatigue_02",
+      "prompt": "Use case: style-transfer. Reference1 EDIT TARGET specifies the exact complete pose, transparent canvas, anatomy, facing and equipment; reference2 is FINAL approved rendering/style/color model. Repaint target at reference2's MEDIUM simplicity, strongly outlined painterly game art: broad dimensional hand-painted shadow planes and softly connected wide tonal facets. Remove woven cloth grain, tiny wrinkles, scratches and noisy surface texture. Keep only major structural cloth folds and large material highlights. Do NOT flatten to vector/cel shapes, do NOT add realistic fine detail. Same cool low saturation slate blue-gray cloth, warm cream ivory stole with thin dull brass edge and small crosses, brown boots/pouch, muted brass three-bar cross atop perfectly straight brown staff. Match reference2 head/body volumes and thickness; don't change anatomy. IMPORTANT pose correction: actually bend forward deeply at hips like an exhausted person, head bowed, LEFT palm firmly planted on knee through robe, RIGHT hand rests weight on the straight staff. Keep same body anatomy as style ref but bend it, do not stand straight. Subtle exhalation versus fatigue A. One complete figure (except portrait bust), safe transparent margins, no text, exclamation marks, ground shadow, light or spell effects. For full-body target keep boot baseline at90% of image and maintain consistent human size from reference2; lean/crouch lowers head naturally without resizing whole figure. Do not change number of crossbars or staff structure."
+    }
+  ],
+  "files": [
+    [
+      "Idle_A",
+      "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-03dfcf2f-2c13-4586-bf38-ce63575c5329.png"
+    ],
+    [
+      "Idle_B",
+      "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-51637fd1-b466-4279-8f0a-94e2e08ca1fc.png"
+    ],
+    [
+      "Move_A",
+      "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-8a0d53c6-f555-4ebd-9420-1c45e83604e0.png"
+    ],
+    [
+      "Move_B",
+      "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-63a5b30e-3813-4f6d-a909-b3b09b6dc122.png"
+    ],
+    [
+      "Channel_A",
+      "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-9d54c42f-8ce7-46d3-b856-77a2e8db6a91.png"
+    ],
+    [
+      "PrimaryAttack_01",
+      "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-3a19339c-7a5a-4e60-9420-244d26c684fa.png"
+    ],
+    [
+      "MeleeAttack_01",
+      "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-222086bc-c57c-41c3-98fd-dd479d10b2c3.png"
+    ],
+    [
+      "MeleeAttack_02",
+      "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-8955c1e0-d375-4e08-9fce-190d20e07376.png"
+    ],
+    [
+      "Hit_Light",
+      "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-2a2baccc-b782-447f-ba4b-c671ec069b6d.png"
+    ],
+    [
+      "Hit_Heavy",
+      "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-48621140-bc56-4c50-b087-be852d4fb979.png"
+    ],
+    [
+      "Fatigue_01",
+      "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-9fed4f2d-419f-4a1f-b19b-7724fb3f1134.png"
+    ],
+    [
+      "Fatigue_02",
+      "C:/Users/Administrator/.codex/generated_images/01a1b9f8-ab77-76c1-81f1-0167f58432c9/exec-454fc5ef-fd4e-49dc-a29e-2cf56583940e.png"
+    ]
+  ],
+  "refs": [
+    "Empire swordsman",
+    "Will L1",
+    "Northern border guard",
+    "Northern warrior monk"
+  ],
+  "discarded": "Bright gold/purple and finely textured trials and overly flat cel trial were not adopted."
+}

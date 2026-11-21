@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-08",
+  "frames": [
+    {
+      "id": "Republic_PegasusKnight",
+      "path": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-PEG-Fatigue/Crown_REP_PEG_Fatigue_01.png",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-a24fcfa2-e45d-43e1-bccb-e60b8a499eda.png",
+      "prompt": "Use case: precise-object-edit. Edit target: supplied complete fatigue idle A sprite. Deliver ONE complete transparent fatigue idle B sprite for Republic_PegasusKnight. Critical correction: the flying creature MUST CONTINUE FLAPPING WHILE FATIGUED. A is wings down. B must have BOTH wings conspicuously RAISED UP above the back in a strong clear UPSTROKE, at least 65 degrees of angular change at shoulders; not a tiny wingtip change and not limp gliding. Keep the SAME lowered exhausted head, hunched tired rider if any, exact fixed torso location/size on same canvas, all body proportions and clothing/colors/weapons/tack unchanged. Rotate/articulate only the complete wings naturally at shoulders, preserve wing length/width/anatomy/materials/pattern. Wings may extend into currently empty transparent space above torso. Every feather or wing membrane tip must remain complete with safe padding. No whole-sprite scaling/translation, no shadow, no motion blur, no ground, no text. Exact same white pegasus, four tucked airborne legs and two long feather wings, brown-haired blue-ivory rider and straight long spear. Raise wings high on both sides of rider without changing spear.",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/REP-PEG-Fatigue/Crown_REP_PEG_Fatigue_02.png",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-PEG-Fatigue/Crown_REP_PEG_Fatigue_02.png",
+      "change": "User correction: fatigue still flaps; B raised wings, A downstroke preserved; built-in imagegen"
+    },
+    {
+      "id": "Empire_WyvernKnight",
+      "path": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-WYV-Fatigue/Crown_IMP_WYV_Fatigue_01.png",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-f6755147-0494-49b3-aafd-b8969a769007.png",
+      "prompt": "Use case: precise-object-edit. Edit target: supplied complete fatigue idle A sprite. Deliver ONE complete transparent fatigue idle B sprite for Empire_WyvernKnight. Critical correction: the flying creature MUST CONTINUE FLAPPING WHILE FATIGUED. A is wings down. B must have BOTH wings conspicuously RAISED UP above the back in a strong clear UPSTROKE, at least 65 degrees of angular change at shoulders; not a tiny wingtip change and not limp gliding. Keep the SAME lowered exhausted head, hunched tired rider if any, exact fixed torso location/size on same canvas, all body proportions and clothing/colors/weapons/tack unchanged. Rotate/articulate only the complete wings naturally at shoulders, preserve wing length/width/anatomy/materials/pattern. Wings may extend into currently empty transparent space above torso. Every feather or wing membrane tip must remain complete with safe padding. No whole-sprite scaling/translation, no shadow, no motion blur, no ground, no text. Exact same olive green two-legged wyvern, 2 wings as forelimbs and only 2 tucked hind legs. Same weary steel-armored rider with red cape, shield and lowered straight sword. Raise both membrane wings high into the empty upper half of canvas.",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/IMP-WYV-Fatigue/Crown_IMP_WYV_Fatigue_02.png",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-WYV-Fatigue/Crown_IMP_WYV_Fatigue_02.png",
+      "change": "User correction: fatigue still flaps; B raised wings, A downstroke preserved; built-in imagegen"
+    },
+    {
+      "id": "Shared_Falcon",
+      "path": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FALCON-Fatigue/Crown_FALCON_Fatigue_01.png",
+      "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-f45efe11-4ee5-4c63-bd75-1e9ba4127ab3.png",
+      "prompt": "Use case: precise-object-edit. Edit target: supplied complete fatigue idle A sprite. Deliver ONE complete transparent fatigue idle B sprite for Shared_Falcon. Critical correction: the flying creature MUST CONTINUE FLAPPING WHILE FATIGUED. A is wings down. B must have BOTH wings conspicuously RAISED UP above the back in a strong clear UPSTROKE, at least 65 degrees of angular change at shoulders; not a tiny wingtip change and not limp gliding. Keep the SAME lowered exhausted head, hunched tired rider if any, exact fixed torso location/size on same canvas, all body proportions and clothing/colors/weapons/tack unchanged. Rotate/articulate only the complete wings naturally at shoulders, preserve wing length/width/anatomy/materials/pattern. Wings may extend into currently empty transparent space above torso. Every feather or wing membrane tip must remain complete with safe padding. No whole-sprite scaling/translation, no shadow, no motion blur, no ground, no text. Same brown falcon with cream chest and wing bands, black beak, yellow claws, lowered weary head and parted beak. BOTH wings raised into a high V while same torso/feet/tail remain anchored.",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/FALCON-Fatigue/Crown_FALCON_Fatigue_02.png",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/FALCON-Fatigue/Crown_FALCON_Fatigue_02.png",
+      "change": "User correction: fatigue still flaps; B raised wings, A downstroke preserved; built-in imagegen"
+    }
+  ]
+}

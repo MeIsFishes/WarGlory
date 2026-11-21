@@ -1,0 +1,7 @@
+{
+  "key": "OgreBattleAnchor_Attack_02",
+  "prompt": "Use case: background-extraction. Remove ONLY ALL residual background from this image. Keep the complete ogre, iron anchor/link chain, white descending wind band, their original colors/texture/geometry and all fine edges unchanged. The empty space currently has faint semitransparent WHITE/GRAY wash, including corners with tiny nonzero alpha; erase this wash completely to TRANSPARENT ALPHA ZERO. Every empty area outside foreground sprite and solid white crescent must be truly fully transparent, no fog/glow/shadow/matte tint/white field/checkerboard pixels. Preserve the white wind itself as a clean solid white moderate curved band ending exactly on current anchor crown; do not erase white metal highlights, eyes/tusks, iron chain or wind. No repaint/recolor/rescale/pose changes, no new particles, same1536x1024 full canvas and all feet/weapon safe margins. Actual transparent cutout PNG, no background illustration or text.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-battle-anchor-20261112/iterations/Attack_02_corrected_candidate.png"
+  ]
+}

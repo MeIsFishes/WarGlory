@@ -1,0 +1,127 @@
+{
+  "tool": "built-in image_gen",
+  "unit": "Goblin_GrizzikFusion_BoarKingCavalry",
+  "calls": 13,
+  "selected": 10,
+  "superseded": 3,
+  "entries": [
+    {
+      "sequence": 1,
+      "request": "idle-a-request.json",
+      "cacheId": "acd257c7-4967-48c3-a51d-f153ac114986",
+      "workspace": "current/Crown_GOB_GrizzikFusion_BoarKingCavalry_Idle_A.png",
+      "status": "selected",
+      "SHA256": "F3A8FE29CB8204C4830A65CEB83D7F7AEA191F5C88E5F50CCB19D5C4025F0F82",
+      "bytes": 2140784
+    },
+    {
+      "sequence": 2,
+      "request": "idle-b-request.json",
+      "cacheId": "367e8c2e-0824-41f4-8934-9c3b71eea202",
+      "workspace": "current/Crown_GOB_GrizzikFusion_BoarKingCavalry_Idle_B.png",
+      "status": "selected",
+      "SHA256": "BF1A06CF873D29029231C56A87025F127AF9D810EAF049B001CE97218B0D693C",
+      "bytes": 1993243
+    },
+    {
+      "sequence": 3,
+      "request": "fatigue_a-request.json",
+      "cacheId": "810c4953-b96a-4840-8fbb-014b8a4f46ad",
+      "workspace": "current/Crown_GOB_GrizzikFusion_BoarKingCavalry_Fatigue_A.png",
+      "status": "selected",
+      "SHA256": "2F4F9F43534F38D9AADFC52E3B11817000EB0771849027BC7522DD818CB31F96",
+      "bytes": 2069375
+    },
+    {
+      "sequence": 4,
+      "request": "fatigue_b-request.json",
+      "cacheId": "f8404f16-77c7-4ab0-b0b7-adb5ee12204f",
+      "workspace": "current/Crown_GOB_GrizzikFusion_BoarKingCavalry_Fatigue_B.png",
+      "status": "selected",
+      "SHA256": "55B9FF7B2C3935AF3B83329C81D3D4B026575D4910362F923A8C282DED415877",
+      "bytes": 2132069
+    },
+    {
+      "sequence": 5,
+      "request": "move_a-request.json",
+      "cacheId": "3e66c4ab-3921-4de5-b1e9-83e9c94aaa2a",
+      "workspace": "current/Crown_GOB_GrizzikFusion_BoarKingCavalry_Move_A.png",
+      "status": "selected",
+      "SHA256": "9B33960D8FDF7264F6DF9A3ABD7576BC468476246B2B0721BA681985D87BAC2E",
+      "bytes": 2185093
+    },
+    {
+      "sequence": 6,
+      "request": "move_b-request.json",
+      "cacheId": "62af5595-d8a1-4531-89be-d8e43bcd1a53",
+      "workspace": "iterations/Move_B_rear_phase_rejected.png",
+      "status": "rejected-repeated-hind-leg-phase",
+      "SHA256": "4A895F7A6D1B2E4170D81604395BAC1687076402DC3BD3F8D18A2BF335247C92",
+      "bytes": 2115087
+    },
+    {
+      "sequence": 7,
+      "request": "move-b-rear-phase-redraw-request.json",
+      "cacheId": "e20f9bd7-6d72-4506-b2b4-8142137a8cf6",
+      "workspace": "current/Crown_GOB_GrizzikFusion_BoarKingCavalry_Move_B.png",
+      "status": "selected",
+      "SHA256": "9E3E2B2F2366F91A55F6849D818C3276A7C84D5A3E0E21DBC22A6C1B37461D18",
+      "bytes": 2141811
+    },
+    {
+      "sequence": 8,
+      "request": "attack_01-request.json",
+      "cacheId": "44fa6e42-0b38-4367-b9c0-5320b85636b4",
+      "workspace": "iterations/Attack_01_background_glow_rejected.png",
+      "status": "superseded-shorter-wind-and-style-review-alpha-actually-clean",
+      "SHA256": "FA958D5A0596FE884D60E0AA4B681AE88DB7D150A03B2B60391E8B0704AAD3FE",
+      "bytes": 2649854
+    },
+    {
+      "sequence": 9,
+      "request": "attack-01-clean-alpha-redraw-request.json",
+      "cacheId": "06af5228-eada-4eb9-838a-71733d205321",
+      "workspace": "current/Crown_GOB_GrizzikFusion_BoarKingCavalry_Attack_01.png",
+      "status": "selected",
+      "SHA256": "333B6785E5F143EA7D8E71DE504B12165E282662F360026E63B2AED80930600E",
+      "bytes": 2564713
+    },
+    {
+      "sequence": 10,
+      "request": "attack_02-request.json",
+      "cacheId": "bd29bf07-5b17-4123-a82c-65de40922f39",
+      "workspace": "iterations/Attack_02_broad_wind_rejected.png",
+      "status": "rejected-wind-too-broad",
+      "SHA256": "1A1CA2B17C2243F7F31A78BFFC270C658156FFCEA6C9212ACC21E64CB1AF8E82",
+      "bytes": 2160893
+    },
+    {
+      "sequence": 11,
+      "request": "hit_light-request.json",
+      "cacheId": "8460371d-84af-4c99-a307-28fbedcda03e",
+      "workspace": "current/Crown_GOB_GrizzikFusion_BoarKingCavalry_Hit_Light.png",
+      "status": "selected",
+      "SHA256": "0E88ACA94CBE42AA45CB82A609A366772DC79903A2CA0A874DAD83C0C5BD3BBA",
+      "bytes": 2190236
+    },
+    {
+      "sequence": 12,
+      "request": "hit_heavy-request.json",
+      "cacheId": "4f2317e5-4045-4d71-b8ae-53379018ae51",
+      "workspace": "current/Crown_GOB_GrizzikFusion_BoarKingCavalry_Hit_Heavy.png",
+      "status": "selected",
+      "SHA256": "A1FB1BAB06334E15D1B426AFA17786A04282D3F7F6BBF3052AD88F1E4F6B0129",
+      "bytes": 2253424
+    },
+    {
+      "sequence": 13,
+      "request": "attack-02-medium-wind-request.json",
+      "cacheId": "f964cb04-7c10-40b0-9aca-a1e385939977",
+      "workspace": "current/Crown_GOB_GrizzikFusion_BoarKingCavalry_Attack_02.png",
+      "status": "selected",
+      "SHA256": "67FB27C41300E8B27E511E28C3AE887CCDCFBDB85203DE54405122F20937B3A8",
+      "bytes": 2071307
+    }
+  ],
+  "note": "Call8 raw RGB looked like haze but alpha-composite proved outside pixels transparent. Superseded for revised wind/finish, not claimed as opaque background failure. One independent complete pose per call; no CLI/API fallback."
+}

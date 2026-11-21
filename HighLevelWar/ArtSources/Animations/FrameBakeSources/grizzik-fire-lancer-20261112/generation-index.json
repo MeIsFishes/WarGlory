@@ -1,0 +1,169 @@
+﻿{
+    "tool":  "builtin image_gen",
+    "actualCalls":  24,
+    "currentSourceCount":  10,
+    "notExecuted":  [
+                        "request-charge-fatb.json"
+                    ],
+    "calls":  [
+                  {
+                      "pose":  "Idle_A",
+                      "cache":  "exec-053be887-ba97-468d-8b46-1d98fa7b394f.png",
+                      "promptFile":  "prompts.jsonl",
+                      "status":  "superseded-no-visible-projector"
+                  },
+                  {
+                      "pose":  "Idle_B",
+                      "cache":  "exec-f6615389-d802-4a7e-b3c5-376989763016.png",
+                      "promptFile":  "prompts-poses.jsonl",
+                      "status":  "superseded-no-visible-projector"
+                  },
+                  {
+                      "pose":  "Fatigue_A",
+                      "cache":  "exec-df7d18c0-912e-4fd6-bd28-1911a75720d9.png",
+                      "promptFile":  "prompts-poses.jsonl",
+                      "status":  "superseded-no-visible-projector"
+                  },
+                  {
+                      "pose":  "Fatigue_B",
+                      "cache":  "exec-14ed99bb-0558-43e3-8f55-eb351d1731f0.png",
+                      "promptFile":  "prompts-continuation.jsonl",
+                      "status":  "superseded-no-visible-projector"
+                  },
+                  {
+                      "pose":  "Move_Candidate",
+                      "cache":  "exec-87969df9-61ba-4d20-9486-ae471bba5627.png",
+                      "promptFile":  "request-move-a.json",
+                      "status":  "superseded-before-user-weapon-correction;actual-near-leg-back"
+                  },
+                  {
+                      "pose":  "Idle_A",
+                      "cache":  "exec-c71368c1-bde5-4e12-b27f-90a728f1271d.png",
+                      "promptFile":  "request-charge-baseline.json",
+                      "status":  "user-rejected-wrapped-packet-not-projector"
+                  },
+                  {
+                      "pose":  "Idle_B",
+                      "cache":  "exec-a8cb2701-db2c-4963-82fa-e8d9385f72d5.png",
+                      "promptFile":  "request-charge-idleb.json",
+                      "status":  "superseded-wrapped-packet"
+                  },
+                  {
+                      "pose":  "Fatigue_A",
+                      "cache":  "exec-e4dcd54a-520b-4df0-96f4-bf6e9a3c2768.png",
+                      "promptFile":  "request-charge-fata.json",
+                      "status":  "superseded-wrapped-packet"
+                  },
+                  {
+                      "pose":  "Idle_A",
+                      "cache":  "exec-e09182d5-7941-46c3-92d2-a73ef08aaf32.png",
+                      "promptFile":  "request-projector-baseline.json",
+                      "status":  "rejected-axis-skew-sidewall-ambiguous"
+                  },
+                  {
+                      "pose":  "Idle_A",
+                      "cache":  "exec-8823e787-dfe5-4428-a13b-e119211843db.png",
+                      "promptFile":  "request-projector-axis.json",
+                      "status":  "selected-baseline-source-not-user-approved-or-imported",
+                      "currentFile":  "current/Crown_GOB_GrizzikFusion_FireLancer_Idle_A.png"
+                  },
+                  {
+                      "pose":  "Idle_B",
+                      "cache":  "exec-3b936dce-fd22-430b-981e-a7f5fd08e755.png",
+                      "promptFile":  "request-projector-idleb.json",
+                      "status":  "selected-source",
+                      "currentFile":  "current/Crown_GOB_GrizzikFusion_FireLancer_Idle_B.png"
+                  },
+                  {
+                      "pose":  "Fatigue_A",
+                      "cache":  "exec-48ada252-8639-4ff7-9f66-b011ecda71bf.png",
+                      "promptFile":  "request-projector-fata.json",
+                      "status":  "superseded-upturned-steelpoint",
+                      "archiveFile":  "iterations/Fatigue_A_Projector_LeafAxisCandidate.png"
+                  },
+                  {
+                      "pose":  "Fatigue_A",
+                      "cache":  "exec-da3c1105-b93e-4dab-ad90-ce22f27ee56f.png",
+                      "promptFile":  "request-projector-fat-axis.json",
+                      "status":  "superseded-opaque-background-alpha220to241",
+                      "archiveFile":  "iterations/Fatigue_A_Projector_OpaqueHazeCandidate.png"
+                  },
+                  {
+                      "pose":  "Fatigue_B",
+                      "cache":  "exec-35c5cd96-bed0-4b5b-94cf-f461ff29761d.png",
+                      "promptFile":  "request-projector-fatb.json",
+                      "status":  "selected-source",
+                      "currentFile":  "current/Crown_GOB_GrizzikFusion_FireLancer_Fatigue_B.png"
+                  },
+                  {
+                      "pose":  "Move_A",
+                      "cache":  "exec-8fc43613-7e32-42a6-b39d-13cec9c25201.png",
+                      "promptFile":  "request-projector-movea.json",
+                      "status":  "selected-source-near-leg-back",
+                      "currentFile":  "current/Crown_GOB_GrizzikFusion_FireLancer_Move_A.png"
+                  },
+                  {
+                      "pose":  "Move_B",
+                      "cache":  "exec-692ccaab-b466-4ec4-b3ec-dda125774886.png",
+                      "promptFile":  "request-projector-moveb.json",
+                      "status":  "selected-source-near-leg-front",
+                      "currentFile":  "current/Crown_GOB_GrizzikFusion_FireLancer_Move_B.png"
+                  },
+                  {
+                      "pose":  "Attack_01",
+                      "cache":  "exec-4e7aea3e-33ed-432d-8200-0bb64a8f4bc1.png",
+                      "promptFile":  "request-projector-attack01.json",
+                      "status":  "superseded-long-thrust-wind-upturned-point",
+                      "archiveFile":  "iterations/Attack_01_Projector_LongWindCandidate.png"
+                  },
+                  {
+                      "pose":  "Attack_01",
+                      "cache":  "exec-8ee6cc9a-9628-43f0-bc96-48897e9a4b48.png",
+                      "promptFile":  "request-projector-attack01-fix.json",
+                      "status":  "selected-source",
+                      "currentFile":  "current/Crown_GOB_GrizzikFusion_FireLancer_Attack_01.png"
+                  },
+                  {
+                      "pose":  "Attack_02",
+                      "cache":  "exec-34a1e660-fbf1-4ecd-89bd-a60044e93f49.png",
+                      "promptFile":  "request-projector-attack02.json",
+                      "status":  "selected-source",
+                      "currentFile":  "current/Crown_GOB_GrizzikFusion_FireLancer_Attack_02.png"
+                  },
+                  {
+                      "pose":  "Hit_Light",
+                      "cache":  "exec-8b8018d9-e638-4935-a08d-8ea97b5c6e17.png",
+                      "promptFile":  "request-projector-hitlight.json",
+                      "status":  "superseded-upturned-steelpoint",
+                      "archiveFile":  "iterations/Hit_Light_Projector_LeafAxisCandidate.png"
+                  },
+                  {
+                      "pose":  "Hit_Heavy",
+                      "cache":  "exec-8f52e854-4b9f-4eb8-ab2a-f789697762eb.png",
+                      "promptFile":  "request-projector-hitheavy.json",
+                      "status":  "superseded-body-localmass-inflated",
+                      "archiveFile":  "iterations/Hit_Heavy_Projector_BulkCandidate.png"
+                  },
+                  {
+                      "pose":  "Hit_Heavy",
+                      "cache":  "exec-e0aacda0-99e6-4a72-830e-0a2e6d149150.png",
+                      "promptFile":  "request-projector-hitheavy-fix.json",
+                      "status":  "selected-source",
+                      "currentFile":  "current/Crown_GOB_GrizzikFusion_FireLancer_Hit_Heavy.png"
+                  },
+                  {
+                      "pose":  "Hit_Light",
+                      "cache":  "exec-e016d993-6940-4b00-9e50-8f4ee7e9eaba.png",
+                      "promptFile":  "request-projector-hitlight-fix.json",
+                      "status":  "selected-source",
+                      "currentFile":  "current/Crown_GOB_GrizzikFusion_FireLancer_Hit_Light.png"
+                  },
+                  {
+                      "pose":  "Fatigue_A",
+                      "cache":  "exec-e6899760-106a-4c7b-bac6-357d214e249b.png",
+                      "promptFile":  "request-projector-fat-alpha.json",
+                      "status":  "selected-source",
+                      "currentFile":  "current/Crown_GOB_GrizzikFusion_FireLancer_Fatigue_A.png"
+                  }
+              ]
+}

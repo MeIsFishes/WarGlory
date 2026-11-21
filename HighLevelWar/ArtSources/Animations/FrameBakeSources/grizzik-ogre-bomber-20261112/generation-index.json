@@ -1,0 +1,228 @@
+{
+  "VisualId": "Goblin_GrizzikFusion_OgreBomber",
+  "Tool": "built-in image_gen",
+  "OneCompletePosePerCall": true,
+  "SuccessfulOutputs": 12,
+  "Adopted": 11,
+  "Superseded": 1,
+  "NotImported": false,
+  "CompleteFormalSources": 11,
+  "Records": [
+    {
+      "Pose": "Idle_A",
+      "ImageId": "c508a424-5446-4e21-a5ef-9f2f6d85ce15",
+      "Request": "request-idle-a.json",
+      "RequestSHA256": "64741054cac41c60739a39071691f57677b8e36e2da7d7e93c958e68d1ec68df",
+      "File": "iterations/Idle_A-unclear-fuse-gap.png",
+      "ImageSHA256": "c4920f4175fd0b60af997477e407c2d354fbc2072178a0736dfb33e6bd343d62",
+      "Bytes": 1303451,
+      "Adopted": false,
+      "Status": "superseded: fuse root/gap continuity unclear",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/reference/Crown_GOB_GrizzikFusion_OgreSpearman_Idle_A.png",
+          "SHA256": "73f44cbc4bbfaa74754f28aa95d6e2aed72820bc89a2b39f2b1039213ed57c7f"
+        },
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/reference/Crown_GOB_GrizzikFusion_HappyOgre_Idle_A.png",
+          "SHA256": "6891d40578672ed9a84f62f27cef4ff0f3f5351d390429711d817236aada0d98"
+        },
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/reference/Crown_GOB_GrizzikFusion_Bomber_Idle_A.png",
+          "SHA256": "daf10839c42675220695fa2c1b1a6ca946f5bcb27e58ca60bf93a2b48146ebe5"
+        }
+      ]
+    },
+    {
+      "Pose": "Idle_A",
+      "ImageId": "d230410b-32f9-4b57-a096-78cf1f3e6335",
+      "Request": "request-idle-a-fuse-fix.json",
+      "RequestSHA256": "1a2713b00516699432dec799ca95ca874d38b61cbb3cf2363674049cedaf06bf",
+      "File": "current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_A.png",
+      "ImageSHA256": "7d9f341334e7948648e8866fb08309836aa0a0b55531cb33728880bd4d0ed8ff",
+      "Bytes": 1260462,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/iterations/Idle_A-unclear-fuse-gap.png",
+          "SHA256": "c4920f4175fd0b60af997477e407c2d354fbc2072178a0736dfb33e6bd343d62"
+        }
+      ]
+    },
+    {
+      "Pose": "Idle_B",
+      "ImageId": "7ba74981-9b05-4a8f-a2d3-29f32df1eb79",
+      "Request": "request-idle-b.json",
+      "RequestSHA256": "78929fc295c48f81d27913f39fab33f86b65ccb0ab6d3e1bd6f457f3b0ca011c",
+      "File": "current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_B.png",
+      "ImageSHA256": "d5f208fe207d96bd2cedbc197cc2d19ade0058eccec694d88ca9205bffcecf92",
+      "Bytes": 1248388,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_A.png",
+          "SHA256": "7d9f341334e7948648e8866fb08309836aa0a0b55531cb33728880bd4d0ed8ff"
+        }
+      ]
+    },
+    {
+      "Pose": "Fatigue_A",
+      "ImageId": "bf64737c-9765-4b1e-bb55-149445fc7408",
+      "Request": "request-fatigue-a.json",
+      "RequestSHA256": "6f62b8d7940dc8cfe75aae20ae3686dc747feabd7f80ca32361a6eee1edf5d10",
+      "File": "current/Crown_GOB_GrizzikFusion_OgreBomber_Fatigue_A.png",
+      "ImageSHA256": "93dae43aa2db6a69c06aff43c08d7257b667ecc8f7217a24d9a9962fc896f5e8",
+      "Bytes": 1386487,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_A.png",
+          "SHA256": "7d9f341334e7948648e8866fb08309836aa0a0b55531cb33728880bd4d0ed8ff"
+        }
+      ]
+    },
+    {
+      "Pose": "Fatigue_B",
+      "ImageId": "c126b5bb-ab74-472c-bd2a-0a9793b66fa3",
+      "Request": "request-fatigue-b.json",
+      "RequestSHA256": "9a1fe1f7e359cb5aaea623171f07698f152f21a4479be9f55405dc3c1c95c7fd",
+      "File": "current/Crown_GOB_GrizzikFusion_OgreBomber_Fatigue_B.png",
+      "ImageSHA256": "0a47df758a907ab4ee1d8431c15b5ab7354953e80ca77fac1027cb1aeffadb57",
+      "Bytes": 1261503,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_A.png",
+          "SHA256": "7d9f341334e7948648e8866fb08309836aa0a0b55531cb33728880bd4d0ed8ff"
+        }
+      ]
+    },
+    {
+      "Pose": "Move_A",
+      "ImageId": "cd9fbad1-3750-4789-af81-e1d5cec527f4",
+      "Request": "request-move-a.json",
+      "RequestSHA256": "61536b834fa2e0febb0eba429942329c1c07cfe7c2612c8650e55a9c3d0210d8",
+      "File": "current/Crown_GOB_GrizzikFusion_OgreBomber_Move_A.png",
+      "ImageSHA256": "3161d7d2074fcc56f73432688da290888c6096221957ed78c586dac897d45968",
+      "Bytes": 1261420,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_A.png",
+          "SHA256": "7d9f341334e7948648e8866fb08309836aa0a0b55531cb33728880bd4d0ed8ff"
+        }
+      ]
+    },
+    {
+      "Pose": "Move_B",
+      "ImageId": "b90ab002-ad35-4f93-a0de-e02a4143f262",
+      "Request": "request-move-b.json",
+      "RequestSHA256": "1ddf1304cc3d1bae9ef028774ea16b14150f08816ea7996155feec22064ddd2e",
+      "File": "current/Crown_GOB_GrizzikFusion_OgreBomber_Move_B.png",
+      "ImageSHA256": "6413b692e67ec9d0fd83f6babdf96a7fd026105b9e1769f1473864029b406ff6",
+      "Bytes": 1214406,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_A.png",
+          "SHA256": "7d9f341334e7948648e8866fb08309836aa0a0b55531cb33728880bd4d0ed8ff"
+        },
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/current/Crown_GOB_GrizzikFusion_OgreBomber_Move_A.png",
+          "SHA256": "3161d7d2074fcc56f73432688da290888c6096221957ed78c586dac897d45968"
+        }
+      ]
+    },
+    {
+      "Pose": "Hit_Light",
+      "ImageId": "e79b4e65-bc2b-4926-8a79-2daf21f99e48",
+      "Request": "request-hit-light.json",
+      "RequestSHA256": "c6281333bb2167e96bfd10070f5a35c356c3c262fc287e72a73f10c16cd4ab07",
+      "File": "current/Crown_GOB_GrizzikFusion_OgreBomber_Hit_Light.png",
+      "ImageSHA256": "5f41e68f4ac70364a2c3f372bb117390bd45fa5ec0223368d4a48674aa2e237b",
+      "Bytes": 1268127,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_A.png",
+          "SHA256": "7d9f341334e7948648e8866fb08309836aa0a0b55531cb33728880bd4d0ed8ff"
+        }
+      ]
+    },
+    {
+      "Pose": "Hit_Heavy",
+      "ImageId": "627f2922-852f-4edc-9284-0519654680bb",
+      "Request": "request-hit-heavy.json",
+      "RequestSHA256": "7ee83c72c09e7e39f656df1e69429b5674c694a724cc800a3ea076601143ef96",
+      "File": "current/Crown_GOB_GrizzikFusion_OgreBomber_Hit_Heavy.png",
+      "ImageSHA256": "3bc249c652434436141f80265b07a3ec752aa5f9f0840e9181fb19953e0e402d",
+      "Bytes": 1485011,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_A.png",
+          "SHA256": "7d9f341334e7948648e8866fb08309836aa0a0b55531cb33728880bd4d0ed8ff"
+        }
+      ]
+    },
+    {
+      "Pose": "Attack_01",
+      "ImageId": "09a2f927-f65d-4e4c-8dd5-9368e6cdf8ca",
+      "Request": "request-attack-01.json",
+      "RequestSHA256": "17d564aa34008382d92b0a32a1f7a9fbc5ba5d7a212b7cc0ffcfbc0d5d8f3067",
+      "File": "current/Crown_GOB_GrizzikFusion_OgreBomber_Attack_01.png",
+      "ImageSHA256": "7a30aa1268273a2f9f43aa4fabea1a22f256debf4936fd702d691fb06c89bb4a",
+      "Bytes": 1293412,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_A.png",
+          "SHA256": "7d9f341334e7948648e8866fb08309836aa0a0b55531cb33728880bd4d0ed8ff"
+        }
+      ]
+    },
+    {
+      "Pose": "Attack_02",
+      "ImageId": "6e843df1-da92-4696-b82e-e23e358531a9",
+      "Request": "request-attack-02.json",
+      "RequestSHA256": "e9bd00f8b8a5b174742be21d46a765e9f62393274bb19814025fb0a815f952de",
+      "File": "current/Crown_GOB_GrizzikFusion_OgreBomber_Attack_02.png",
+      "ImageSHA256": "98722af2768977a40bc0b7cf439d51db83aa3f6598247e89c39bef94c4dbc5ae",
+      "Bytes": 1238389,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_A.png",
+          "SHA256": "7d9f341334e7948648e8866fb08309836aa0a0b55531cb33728880bd4d0ed8ff"
+        }
+      ]
+    },
+    {
+      "Pose": "Ranged_01",
+      "ImageId": "10e43cb7-07e0-4443-85d1-bf7b12ea0485",
+      "Request": "request-ranged-01.json",
+      "RequestSHA256": "1c24767e602979018a8fbc49682a003fd3ed6302256d024f3f1d31a2f999310e",
+      "File": "current/Crown_GOB_GrizzikFusion_OgreBomber_Ranged_01.png",
+      "ImageSHA256": "951c3822ff20710ad58ae5de947b5dab3b80e4c7f3677515f025c9b72cb03085",
+      "Bytes": 1327129,
+      "Adopted": true,
+      "Status": "formal adopted; original and runtime imported; EditMode reviewed",
+      "ReferenceHashes": [
+        {
+          "Path": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-ogre-bomber-20261112/current/Crown_GOB_GrizzikFusion_OgreBomber_Idle_A.png",
+          "SHA256": "7d9f341334e7948648e8866fb08309836aa0a0b55531cb33728880bd4d0ed8ff"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+﻿{
+    "date":  "2026-11-12",
+    "tool":  "image_gen.imagegen built-in",
+    "formalImport":  true,
+    "currentBaseline":  "current/Crown_GOB_GrizzikFusion_HalberdCavalry_Idle_A.png",
+    "currentDirection":  "Bald goblin halberd cavalry",
+    "callsSingleCompletePose":  true,
+    "callCount":  19,
+    "selectedCount":  10,
+    "entries":  [
+                    {
+                        "sequence":  1,
+                        "request":  "iterations/hair-requests/idle-a-request.json",
+                        "cacheId":  "44884911-2cac-48a8-9b46-fbff8a477d6a",
+                        "workspace":  "iterations/Idle_A_initial.png",
+                        "status":  "superseded-hair",
+                        "SHA256":  "F72518375B8631062EA54A29A16B5B5EB0079D3609ED68D60B1EA36BD4BB0C28",
+                        "bytes":  1329686
+                    },
+                    {
+                        "sequence":  2,
+                        "request":  "iterations/hair-requests/idle-a-bindings-request.json",
+                        "cacheId":  "73a96371-7ab6-481f-b8e3-e883b7409cb5",
+                        "workspace":  "iterations/Idle_A_hair_retired.png",
+                        "status":  "superseded-hair",
+                        "SHA256":  "E3233F48A36AB65F2F31A9129F3C8CCE7579F432AC3A54CD7517243FE8B29744",
+                        "bytes":  1300856
+                    },
+                    {
+                        "sequence":  3,
+                        "request":  "iterations/hair-requests/idle_b-request.json",
+                        "cacheId":  "b3378858-baf1-420e-afcb-9b5801cc7562",
+                        "workspace":  "iterations/Idle_B_hair_retired.png",
+                        "status":  "superseded-hair",
+                        "SHA256":  "55B9227EBCB68FC20D5C2F0089252FBC9DB0D5ABEF19856B867C6453313C2DDD",
+                        "bytes":  1289139
+                    },
+                    {
+                        "sequence":  4,
+                        "request":  "iterations/hair-requests/fatigue_a-request.json",
+                        "cacheId":  "5641a0dd-866e-4711-8faa-596845e7a528",
+                        "workspace":  "iterations/Fatigue_A_hair_retired.png",
+                        "status":  "superseded-hair",
+                        "SHA256":  "311B58BB0E3AC05B279A78BC61DFB2E5179950EF9F57ED380364C82B486406D5",
+                        "bytes":  1291575
+                    },
+                    {
+                        "sequence":  5,
+                        "request":  "iterations/hair-requests/fatigue_b-request.json",
+                        "cacheId":  "62313b1a-f0c1-4224-b91a-3feaeab99c23",
+                        "workspace":  "iterations/Fatigue_B_hair_retired.png",
+                        "status":  "superseded-hair",
+                        "SHA256":  "15E6A6636CB0E9F4FEB46AF6963EA89A6CE9E9115B372AE702D115F461388762",
+                        "bytes":  1282774
+                    },
+                    {
+                        "sequence":  6,
+                        "request":  "iterations/hair-requests/move_a-request.json",
+                        "cacheId":  "c1b0f42d-935c-411e-8a7e-27da05ae03a4",
+                        "workspace":  "iterations/Move_A_hair_retired.png",
+                        "status":  "superseded-hair",
+                        "SHA256":  "14AE83718B763B76212A16E9541AE9268E964C29619408C8483CDC38742E36DE",
+                        "bytes":  1470099
+                    },
+                    {
+                        "sequence":  7,
+                        "request":  "idle-a-bald-full-redraw-request.json",
+                        "cacheId":  "59b11e48-c85b-40ad-afda-dca717db2245",
+                        "workspace":  "current/Crown_GOB_GrizzikFusion_HalberdCavalry_Idle_A.png",
+                        "status":  "selected-full-redraw-bald",
+                        "SHA256":  "228877BFF610BDA4AE3D2EC6BD4D61BA197E4FFF656E1ACD7A20C38DD4F32E12",
+                        "bytes":  1281072
+                    },
+                    {
+                        "sequence":  8,
+                        "request":  "idle_b-request.json",
+                        "cacheId":  "494073cd-d5e7-4b37-acf2-89987c28607c",
+                        "workspace":  "current/Crown_GOB_GrizzikFusion_HalberdCavalry_Idle_B.png",
+                        "status":  "selected",
+                        "SHA256":  "160416FBD4D4FAB3FE96B7C604745225CB6757FB4C5AF9493CDD322EE8BAB8EB",
+                        "bytes":  1259126
+                    },
+                    {
+                        "sequence":  9,
+                        "request":  "fatigue_a-request.json",
+                        "cacheId":  "d0af3523-ed89-4405-8659-640e47512b3c",
+                        "workspace":  "current/Crown_GOB_GrizzikFusion_HalberdCavalry_Fatigue_A.png",
+                        "status":  "selected",
+                        "SHA256":  "4FD57DCC86F7CBC0EF6186CB8CE70CC3304774A3B48F07DA325DE9B029A5C202",
+                        "bytes":  1235634
+                    },
+                    {
+                        "sequence":  10,
+                        "request":  "fatigue_b-request.json",
+                        "cacheId":  "781665db-7fe8-4b04-b5dd-1c974d6b1655",
+                        "workspace":  "current/Crown_GOB_GrizzikFusion_HalberdCavalry_Fatigue_B.png",
+                        "status":  "selected",
+                        "SHA256":  "BE7F85231AF54E9A00E30817486A33C9C09828F7750017AA340A954A0329A75C",
+                        "bytes":  1288716
+                    },
+                    {
+                        "sequence":  11,
+                        "request":  "move_a-request.json",
+                        "cacheId":  "9e1ce186-4da0-453d-8277-a1b7016d207f",
+                        "workspace":  "current/Crown_GOB_GrizzikFusion_HalberdCavalry_Move_A.png",
+                        "status":  "selected",
+                        "SHA256":  "E2879B2E20EF1BBBB98FADC1FEBFC714A281B13300C8AEF2A28735F71C2300FC",
+                        "bytes":  1349422
+                    },
+                    {
+                        "sequence":  12,
+                        "request":  "move_b-request.json",
+                        "cacheId":  "6a0d7b34-94e8-4fe5-871e-ed3590996440",
+                        "workspace":  "iterations/Move_B_repeated_leg_phase.png",
+                        "status":  "rejected-repeated-leg-phase",
+                        "SHA256":  "267518B73D0AADF6D6072DBF6596891C931B03A2B01ADC9D95D32F3401B1958E",
+                        "bytes":  1294408
+                    },
+                    {
+                        "sequence":  13,
+                        "request":  "move-b-opposite-phase-request.json",
+                        "cacheId":  "2ed6d462-92cc-488f-bc19-e4d404417ee4",
+                        "workspace":  "current/Crown_GOB_GrizzikFusion_HalberdCavalry_Move_B.png",
+                        "status":  "selected",
+                        "SHA256":  "3F30357FE6ACA9230518C905652FC58E1AF810B1B353E53C0B9E573EF5DEEE20",
+                        "bytes":  1320066
+                    },
+                    {
+                        "sequence":  14,
+                        "request":  "attack_01-request.json",
+                        "cacheId":  "e4d3eae1-de9f-4092-8c2a-dedf6d30c4e5",
+                        "workspace":  "iterations/Attack_01_body_reduced_rejected.png",
+                        "status":  "rejected-body-reduced",
+                        "SHA256":  "83C8D0162ED5657F71FAC476562D013498EDD69EBCBB8BA3D1F94884D733CE7C",
+                        "bytes":  1300693
+                    },
+                    {
+                        "sequence":  15,
+                        "request":  "attack_02-request.json",
+                        "cacheId":  "1eb0c1c5-c1be-4b83-a5e4-a9ee81eefbee",
+                        "workspace":  "iterations/Attack_02_wavy_wind_rejected.png",
+                        "status":  "rejected-wavy-wind-user",
+                        "SHA256":  "9339EFB59FD41CEC8D56158A91625803A495FE150D6D76C3D4D150F2D3246E3F",
+                        "bytes":  1556549
+                    },
+                    {
+                        "sequence":  16,
+                        "request":  "hit_light-request.json",
+                        "cacheId":  "4e7b18d1-aa07-4db4-b2e6-a1493a6e7ec3",
+                        "workspace":  "current/Crown_GOB_GrizzikFusion_HalberdCavalry_Hit_Light.png",
+                        "status":  "selected",
+                        "SHA256":  "8C559E538EFF182E9E56DFCB8F95527043E9176AD537A1F441A70A88F2030150",
+                        "bytes":  1320634
+                    },
+                    {
+                        "sequence":  17,
+                        "request":  "hit_heavy-request.json",
+                        "cacheId":  "e023500a-7002-4caa-b22b-1bf93fd12885",
+                        "workspace":  "current/Crown_GOB_GrizzikFusion_HalberdCavalry_Hit_Heavy.png",
+                        "status":  "selected",
+                        "SHA256":  "0B12C05AC317F738F3FE642F5520698384D6E397F9584B94E5DC03D4BB7FA074",
+                        "bytes":  1332221
+                    },
+                    {
+                        "sequence":  18,
+                        "request":  "attack-01-body-scale-redraw-request.json",
+                        "cacheId":  "971fe832-5cb9-4cec-9631-e85784c7d5bc",
+                        "workspace":  "current/Crown_GOB_GrizzikFusion_HalberdCavalry_Attack_01.png",
+                        "status":  "selected",
+                        "SHA256":  "82C2EEB57175EC0E8026326A92102D086D6F656F9326334D63CBD69B1D082AED",
+                        "bytes":  1361443
+                    },
+                    {
+                        "sequence":  19,
+                        "request":  "attack-02-smooth-arc-request.json",
+                        "cacheId":  "27531135-97db-4479-bdc6-9656c1b9749e",
+                        "workspace":  "current/Crown_GOB_GrizzikFusion_HalberdCavalry_Attack_02.png",
+                        "status":  "selected",
+                        "SHA256":  "E24AD8CE8AF30E4221A3262A44AF5ED9BAEC4335A4D733A2B3A1DEDA352EF869",
+                        "bytes":  1463286
+                    }
+                ],
+    "inputValidationFailure":  "One attempt before call13 had malformed reference array; rejected before generation, corrected references exist. No image output from that failed attempt."
+}

@@ -1,0 +1,122 @@
+{
+  "tool": "builtin_image_gen",
+  "status": "10 non-ranged poses formally imported; ranged pose still missing",
+  "newAttempts": 4,
+  "newOutputs": 3,
+  "newRefusals": 1,
+  "requestDirectory": "requests/",
+  "legacySourceDirectory": "../grizzik-explosive-archer-20261112/",
+  "poses": [
+    {
+      "pose": "Attack_01",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Attack_01.png",
+      "sha256": "2046d366bc6fd10a6b6e77fdc2f900f25eb5a07474ba826d79352f21842071b9",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Attack_01.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Attack_01.png",
+      "width": 412,
+      "height": 275,
+      "guid": "7838051b330f24547bad9c2b3ef4d161",
+      "complete": true
+    },
+    {
+      "pose": "Attack_02",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Attack_02.png",
+      "sha256": "d16deac989915ccdc948cb444164aadcd3e7baa3d6dda358460f2accac800eff",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Attack_02.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Attack_02.png",
+      "width": 247,
+      "height": 312,
+      "guid": "d271371dfaeeeff469ff7d857b514f75",
+      "complete": true
+    },
+    {
+      "pose": "Fatigue_A",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Fatigue_A.png",
+      "sha256": "b128b831e37afe2fe285cf4f3dbadbdeae2cc0500ab7143c95797a9608e93de9",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Fatigue_A.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Fatigue_A.png",
+      "width": 234,
+      "height": 312,
+      "guid": "1412d456e5c17324bba5f9a1d4309c18",
+      "complete": true
+    },
+    {
+      "pose": "Fatigue_B",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Fatigue_B.png",
+      "sha256": "672d144cb8ffe92c4e0d96693e36e5ec0eabd766c041b36ac29cc321b3e02caf",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Fatigue_B.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Fatigue_B.png",
+      "width": 234,
+      "height": 312,
+      "guid": "da01fcd1c7a306e4bb243d96e00892a9",
+      "complete": true
+    },
+    {
+      "pose": "Hit_Heavy",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Hit_Heavy.png",
+      "sha256": "4d518123ca7dfab3df1b64197f7ca8fe6ad2b4c2fe6c67e30562bb950eeb4458",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Hit_Heavy.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Hit_Heavy.png",
+      "width": 234,
+      "height": 312,
+      "guid": "51f9e00e89932b64ead360b6c1abcc22",
+      "complete": true
+    },
+    {
+      "pose": "Hit_Light",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Hit_Light.png",
+      "sha256": "15c82a4434f3b2c524375d97eb36f387a737f54277beba783a822bee858b8b3e",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Hit_Light.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Hit_Light.png",
+      "width": 234,
+      "height": 312,
+      "guid": "99c35262f45cae44ea091460bb8022e1",
+      "complete": true
+    },
+    {
+      "pose": "Idle_A",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Idle_A.png",
+      "sha256": "ba6c91e667ef8ab1a70037613468f873cc550e802d88ccef3ff49dd7365cca36",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Idle_A.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Idle_A.png",
+      "width": 234,
+      "height": 312,
+      "guid": "a63264f0376fb1e4fbd5b973e34462d7",
+      "complete": true
+    },
+    {
+      "pose": "Idle_B",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Idle_B.png",
+      "sha256": "e67faf6454d4f99d1963773de99672fd26cb2baea893bf6580228d9265b7e437",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Idle_B.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Idle_B.png",
+      "width": 234,
+      "height": 312,
+      "guid": "35511662113402a4c8d220ee40e2e7d3",
+      "complete": true
+    },
+    {
+      "pose": "Move_A",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_A.png",
+      "sha256": "cab5d4357c12345a76e103c97a62641e27fe24da615904d7283186fa60c3b236",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_A.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_A.png",
+      "width": 234,
+      "height": 312,
+      "guid": "2d08b23f998bb14499e2f1912453cd99",
+      "complete": true
+    },
+    {
+      "pose": "Move_B",
+      "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_B.png",
+      "sha256": "b9b71a7bae5032f7870a111e1056acbfba1843f61c66ed7dd3703b7859eb0623",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_B.png",
+      "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_B.png",
+      "width": 234,
+      "height": 312,
+      "guid": "06876576a5d35af41aa74742cd742019",
+      "complete": true
+    }
+  ],
+  "cliUsed": false
+}

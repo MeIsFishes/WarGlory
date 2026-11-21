@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-13",
+  "visual": "Goblin_GrizzikFusion_RocketOgre",
+  "tool": "Built-in image_gen",
+  "completeOutputs": 5,
+  "adopted": 5,
+  "qualityRejected": 0,
+  "production": "One new complete full-body sprite per call. No pixel edits, copied limbs, pasted equipment or wind.",
+  "items": [
+    {
+      "pose": "Attack_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-25598405-2e13-4365-83fe-1765297210c5.png",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Attack_01.png",
+      "request": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Attack_01-request.json",
+      "adopted": true,
+      "sha256": "a08d73a875e1de1aa3517686c3881e080f529d31fda08dd2757899932def2778"
+    },
+    {
+      "pose": "Attack_02",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-30299dcc-fff5-4e33-a308-15550d29f054.png",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Attack_02.png",
+      "request": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Attack_02-request.json",
+      "adopted": true,
+      "sha256": "0d1255284c1e10c40562f898d90d2a3fbcef40fa80b1db94ae5ac8b0b9625fd3"
+    },
+    {
+      "pose": "Ranged_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-23628240-d100-448a-abad-7eb461c59ccb.png",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Ranged_01.png",
+      "request": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Ranged_01-request.json",
+      "adopted": true,
+      "sha256": "f60c7c485791673cdd1ee90f4821445d3050484c921b3d68c4d4682e1762fbe6"
+    },
+    {
+      "pose": "Hit_Light",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-efb4c3af-1b27-4d4f-a2ad-80f96e1caae3.png",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Hit_Light.png",
+      "request": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Hit_Light-request.json",
+      "adopted": true,
+      "sha256": "2c90530b61073ae23a32562a233b831d5af8ed1e7af51097b92f0e4ac8478ae8"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-56f30e31-0f35-4c4f-abea-b43ae2c3eddd.png",
+      "source": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Hit_Heavy.png",
+      "request": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/rocket-ogre/tube-combat03/Hit_Heavy-request.json",
+      "adopted": true,
+      "sha256": "c2d3a1bce247449475a977f75314ba9832d1fff598cc4e775525ebe4c81bc187"
+    }
+  ]
+}

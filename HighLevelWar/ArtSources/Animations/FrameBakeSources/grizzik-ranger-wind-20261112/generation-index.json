@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-12",
+  "tool": "built-in image_gen",
+  "attempts": 6,
+  "outputs": 6,
+  "adopted": 2,
+  "historical": 4,
+  "requests": [
+    {
+      "request": "request-attack01.json",
+      "cache": "exec-b05fa1cc-4f51-47cc-ad8e-96c05d89de84.png",
+      "archive": "iterations/Attack01_BlueEdge_DyesRed.png",
+      "status": "superseded; blue edge dyes red"
+    },
+    {
+      "request": "request-attack02.json",
+      "cache": "exec-1a2cfa67-330c-498f-b8a4-0cae88c621a7.png",
+      "archive": "iterations/Attack02_ClippedRight.png",
+      "status": "rejected; 92 right-edge pixels alpha>10"
+    },
+    {
+      "request": "request-attack02-complete-margin.json",
+      "cache": "exec-f119c9a1-5088-4c6c-9397-570d8e6ec0c0.png",
+      "archive": "iterations/Attack02_MarginAttempt.png",
+      "status": "superseded; insufficient clear margin"
+    },
+    {
+      "request": "request-attack02-tightcurve.json",
+      "cache": "exec-d8af9d7d-bf12-400f-bd2b-75f0c5b05d02.png",
+      "archive": "iterations/Attack02_BlueEdge_DyesRed.png",
+      "status": "superseded; outline dyes red"
+    },
+    {
+      "request": "request-neutral01.json",
+      "cache": "exec-9751fcf8-6522-47b6-85e2-cb8db1e3576b.png",
+      "archive": "current/Crown_GOB_GrizzikFusion_Ranger_Attack_01.png",
+      "sha256": "cf8e0274e19b28ab200125e7a8ebb6533602112def563bb32b294e36a0004f87",
+      "status": "adopted; neutral wide white upward ribbon"
+    },
+    {
+      "request": "request-neutral02.json",
+      "cache": "exec-657040f7-7b1f-497b-ae14-d3d6f84c2f30.png",
+      "archive": "current/Crown_GOB_GrizzikFusion_Ranger_Attack_02.png",
+      "sha256": "b9880221d595b6f117385f27b5ee0cd3add11e6adef3680eec323ac1cd4b0b31",
+      "status": "adopted; neutral wide white downward ribbon with clear margin"
+    }
+  ],
+  "note": "All calls terminal. Earlier FireLancer and OgreSwordsman refused requests were not retried. No code painting or recoloring. FrameBakeSources is provenance only; formal assets remain sole author parameter source."
+}

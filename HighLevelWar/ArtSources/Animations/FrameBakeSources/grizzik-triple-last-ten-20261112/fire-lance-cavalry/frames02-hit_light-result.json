@@ -1,0 +1,7 @@
+{
+  "tool": "builtin image_gen",
+  "pose": "Hit_Light",
+  "request": "frames02-combat-requests.json#Hit_Light",
+  "output": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-74bdc5c7-a0e5-4661-8a5e-c80c5bf2e3b9.png",
+  "status": "whole-frame candidate inspected; source/registration validation pending"
+}

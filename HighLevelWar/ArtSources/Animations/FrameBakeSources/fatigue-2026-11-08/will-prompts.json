@@ -1,0 +1,319 @@
+{
+  "units": [
+    {
+      "UnitId": "Republic_Will",
+      "ModelId": "Republic_Will_Level1",
+      "VisualId": "Republic_Will_Level1",
+      "IdleGroup": "Republic_Will_Level1_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_Idle.asset",
+      "BaselineSpriteKeys": "Crown_REP_WILL_L1_Pose_IdleA;Crown_REP_WILL_L1_Pose_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level1/Crown_REP_WILL_L1_Pose_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level1/Crown_REP_WILL_L1_Pose_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level1/Crown_REP_WILL_L1_Pose_IdleA.png",
+      "promptA": "Use case identity-preserve. Reference is exact normal idle A of Will level 1; preserve SAME male face brown beard/hair, stocky muscular adult proportions, BLUE rolled sleeve shirt with light grey cuffs, grey trousers and brown cuff boots, same equipment and materials. Level1: cloth brown flat cap, bare forearms/no bracers, brown leather apron, rough grey STONE hammer head tied crossed beige rope, no metal bands. Bold BLACK OUTER CONTOURS AND INTERNAL structure outlines, painted shaded shapes matching original. Draw ONE complete fatigue idle frame A: bend torso visibly forward at waist, head lowered, knees slightly bent, relaxed open mouth panting. SAME long hammer, rotate so hammer HEAD rests flat on ground just to viewer RIGHT of rightmost boot; keep entire head and handle. Right hand nearer viewer-left rests on thigh/knee; left hand viewer-right loosely supports upper straight wooden hammer handle around waist height. Handle stays perfectly straight single rigid axis from upper end through fingers into head socket, natural closed grip, no bends across palm, no duplicate handle. Hammer length/head dimensions and body size remain original. Same boot footprint. No added gear, cape, symbols, sweat or effects. Single sprite three-quarter facing right, SAME complete square canvas, SAME pixel body scale as reference, transparent margin all around. Full boots, hammer, helmet fit; true RGBA transparent background, no ground or shadow, no text.",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-15e9502c-d64b-4e78-8e09-84fc33bddc4a.png",
+      "promptB": "Use case identity-preserve. IMAGE 1 is EDIT TARGET selected fatigue A for Will, IMAGE 2 exact ordinary A is supporting identity/equipment reference only. Generate ONE fatigue idle B next breath phase. KEEP exact complete canvas, pixel body scale, boots footprint, hammer head touching ground in SAME position, rigid perfectly straight wooden handle through hand into socket, SAME gear, ALL black outer and internal outlines, blue shirt/brown apron/grey trousers/colors. Only subtle natural breath: lift shoulders/chest a little, raise lowered head a few pixels, slightly less open mouth; torso still bent forward, one palm on knee, other on hammer. Keep same hand/boot size, stocky torso, original face and every level-specific armor/hammer feature from image1. No new gear, no symbols, effects, background, shadow, copy panel or text. FULL single body, true transparent RGBA. Do NOT simply scale or translate whole sprite. Preserve hammerhead dimensions and shaft thickness/length; no rigid-axis kink across fingers.",
+      "generatedB": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-878647f0-7212-4e27-aa3d-e1b3824ff50a.png",
+      "frames": [
+        {
+          "key": "Crown_REP_WILL_L1_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-15e9502c-d64b-4e78-8e09-84fc33bddc4a.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Will_Level1/Fatigue/Crown_REP_WILL_L1_Fatigue_01.png",
+          "scale": 1.16212916,
+          "offsetX": 6.0055685,
+          "offsetY": 24.0392017,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level1/Fatigue/Crown_REP_WILL_L1_Fatigue_01.png",
+          "baselineScale": 1.16212916,
+          "baselineOffsetX": 4.982652,
+          "baselineOffsetY": 24.6622868,
+          "anchorBefore": [
+            -0.08293839,
+            -0.448657185
+          ],
+          "anchorAfter": [
+            -0.102073364,
+            -0.4370016
+          ]
+        },
+        {
+          "key": "Crown_REP_WILL_L1_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-878647f0-7212-4e27-aa3d-e1b3824ff50a.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Will_Level1/Fatigue/Crown_REP_WILL_L1_Fatigue_02.png",
+          "scale": 1.16212916,
+          "offsetX": 5.984254,
+          "offsetY": 24.0392017,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level1/Fatigue/Crown_REP_WILL_L1_Fatigue_02.png",
+          "baselineScale": 1.16212916,
+          "baselineOffsetX": 4.982652,
+          "baselineOffsetY": 24.6622868,
+          "anchorBefore": [
+            -0.08293839,
+            -0.448657185
+          ],
+          "anchorAfter": [
+            -0.101674639,
+            -0.4370016
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Republic_Will",
+      "ModelId": "Republic_Will_Level2",
+      "VisualId": "Republic_Will_Level2",
+      "IdleGroup": "Republic_Will_Level2_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_Idle.asset",
+      "BaselineSpriteKeys": "Crown_REP_WILL_L2_Pose_IdleA;Crown_REP_WILL_L2_Pose_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level2/Crown_REP_WILL_L2_Pose_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level2/Crown_REP_WILL_L2_Pose_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level2/Crown_REP_WILL_L2_Pose_IdleA.png",
+      "promptA": "Use case identity-preserve. Reference is exact normal idle A of Will level 2; preserve SAME male face brown beard/hair, stocky muscular adult proportions, BLUE rolled sleeve shirt with light grey cuffs, grey trousers and brown cuff boots, same equipment and materials. Level2: brown flat cap, leather bracers with silver rims, brown apron, grey stone hammer head with TWO dark iron bands and crossed beige rope. Bold BLACK OUTER CONTOURS AND INTERNAL structure outlines, painted shaded shapes matching original. Draw ONE complete fatigue idle frame A: bend torso visibly forward at waist, head lowered, knees slightly bent, relaxed open mouth panting. SAME long hammer, rotate so hammer HEAD rests flat on ground just to viewer RIGHT of rightmost boot; keep entire head and handle. Right hand nearer viewer-left rests on thigh/knee; left hand viewer-right loosely supports upper straight wooden hammer handle around waist height. Handle stays perfectly straight single rigid axis from upper end through fingers into head socket, natural closed grip, no bends across palm, no duplicate handle. Hammer length/head dimensions and body size remain original. Same boot footprint. No added gear, cape, symbols, sweat or effects. Single sprite three-quarter facing right, SAME complete square canvas, SAME pixel body scale as reference, transparent margin all around. Full boots, hammer, helmet fit; true RGBA transparent background, no ground or shadow, no text.",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-b4a2b452-671b-45a7-a3c4-5bd89eee8408.png",
+      "promptB": "Use case identity-preserve. IMAGE 1 is EDIT TARGET selected fatigue A for Will, IMAGE 2 exact ordinary A is supporting identity/equipment reference only. Generate ONE fatigue idle B next breath phase. KEEP exact complete canvas, pixel body scale, boots footprint, hammer head touching ground in SAME position, rigid perfectly straight wooden handle through hand into socket, SAME gear, ALL black outer and internal outlines, blue shirt/brown apron/grey trousers/colors. Only subtle natural breath: lift shoulders/chest a little, raise lowered head a few pixels, slightly less open mouth; torso still bent forward, one palm on knee, other on hammer. Keep same hand/boot size, stocky torso, original face and every level-specific armor/hammer feature from image1. No new gear, no symbols, effects, background, shadow, copy panel or text. FULL single body, true transparent RGBA. Do NOT simply scale or translate whole sprite. Preserve hammerhead dimensions and shaft thickness/length; no rigid-axis kink across fingers.",
+      "generatedB": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-f156eb29-4582-47d3-83f2-967e7ceef999.png",
+      "frames": [
+        {
+          "key": "Crown_REP_WILL_L2_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-b4a2b452-671b-45a7-a3c4-5bd89eee8408.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Will_Level2/Fatigue/Crown_REP_WILL_L2_Fatigue_01.png",
+          "scale": 1.16212916,
+          "offsetX": 5.578499,
+          "offsetY": 24.5479679,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level2/Fatigue/Crown_REP_WILL_L2_Fatigue_01.png",
+          "baselineScale": 1.16212916,
+          "baselineOffsetX": 4.909403,
+          "baselineOffsetY": 24.7193584,
+          "anchorBefore": [
+            -0.08477237,
+            -0.4489796
+          ],
+          "anchorAfter": [
+            -0.0972886756,
+            -0.4457735
+          ]
+        },
+        {
+          "key": "Crown_REP_WILL_L2_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-f156eb29-4582-47d3-83f2-967e7ceef999.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Will_Level2/Fatigue/Crown_REP_WILL_L2_Fatigue_02.png",
+          "scale": 1.16212916,
+          "offsetX": 5.578499,
+          "offsetY": 24.5906,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level2/Fatigue/Crown_REP_WILL_L2_Fatigue_02.png",
+          "baselineScale": 1.16212916,
+          "baselineOffsetX": 4.909403,
+          "baselineOffsetY": 24.7193584,
+          "anchorBefore": [
+            -0.08477237,
+            -0.4489796
+          ],
+          "anchorAfter": [
+            -0.0972886756,
+            -0.446570963
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Republic_Will",
+      "ModelId": "Republic_Will_Level3",
+      "VisualId": "Republic_Will_Level3",
+      "IdleGroup": "Republic_Will_Level3_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_Idle.asset",
+      "BaselineSpriteKeys": "Crown_REP_WILL_L3_Pose_IdleA;Crown_REP_WILL_L3_Pose_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level3/Crown_REP_WILL_L3_Pose_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level3/Crown_REP_WILL_L3_Pose_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level3/Crown_REP_WILL_L3_Pose_IdleA.png",
+      "promptA": "Use case identity-preserve. Reference is exact normal idle A of Will level 3; preserve SAME male face brown beard/hair, stocky muscular adult proportions, BLUE rolled sleeve shirt with light grey cuffs, grey trousers and brown cuff boots, same equipment and materials. Level3: brown flat cap, plain steel pauldrons and steel bracers, brown apron, rectangular rough STEEL hammerhead with dark socket, NO rope. Bold BLACK OUTER CONTOURS AND INTERNAL structure outlines, painted shaded shapes matching original. Draw ONE complete fatigue idle frame A: bend torso visibly forward at waist, head lowered, knees slightly bent, relaxed open mouth panting. SAME long hammer, rotate so hammer HEAD rests flat on ground just to viewer RIGHT of rightmost boot; keep entire head and handle. Right hand nearer viewer-left rests on thigh/knee; left hand viewer-right loosely supports upper straight wooden hammer handle around waist height. Handle stays perfectly straight single rigid axis from upper end through fingers into head socket, natural closed grip, no bends across palm, no duplicate handle. Hammer length/head dimensions and body size remain original. Same boot footprint. No added gear, cape, symbols, sweat or effects. Single sprite three-quarter facing right, SAME complete square canvas, SAME pixel body scale as reference, transparent margin all around. Full boots, hammer, helmet fit; true RGBA transparent background, no ground or shadow, no text.",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-c6c6a20f-55a3-4f93-a519-62f14eb86b47.png",
+      "promptB": "Use case identity-preserve. IMAGE 1 is EDIT TARGET selected fatigue A for Will, IMAGE 2 exact ordinary A is supporting identity/equipment reference only. Generate ONE fatigue idle B next breath phase. KEEP exact complete canvas, pixel body scale, boots footprint, hammer head touching ground in SAME position, rigid perfectly straight wooden handle through hand into socket, SAME gear, ALL black outer and internal outlines, blue shirt/brown apron/grey trousers/colors. Only subtle natural breath: lift shoulders/chest a little, raise lowered head a few pixels, slightly less open mouth; torso still bent forward, one palm on knee, other on hammer. Keep same hand/boot size, stocky torso, original face and every level-specific armor/hammer feature from image1. No new gear, no symbols, effects, background, shadow, copy panel or text. FULL single body, true transparent RGBA. Do NOT simply scale or translate whole sprite. Preserve hammerhead dimensions and shaft thickness/length; no rigid-axis kink across fingers.",
+      "generatedB": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-d4ad548e-a194-49dc-92b6-bc4a42f96384.png",
+      "frames": [
+        {
+          "key": "Crown_REP_WILL_L3_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-c6c6a20f-55a3-4f93-a519-62f14eb86b47.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Will_Level3/Fatigue/Crown_REP_WILL_L3_Fatigue_01.png",
+          "scale": 1.16212916,
+          "offsetX": 5.53917027,
+          "offsetY": 24.210825,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level3/Fatigue/Crown_REP_WILL_L3_Fatigue_01.png",
+          "baselineScale": 1.16212916,
+          "baselineOffsetX": 3.20069361,
+          "baselineOffsetY": 25.0342827,
+          "anchorBefore": [
+            -0.05075337,
+            -0.454797775
+          ],
+          "anchorAfter": [
+            -0.0944976062,
+            -0.439393938
+          ]
+        },
+        {
+          "key": "Crown_REP_WILL_L3_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-d4ad548e-a194-49dc-92b6-bc4a42f96384.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Will_Level3/Fatigue/Crown_REP_WILL_L3_Fatigue_02.png",
+          "scale": 1.16212916,
+          "offsetX": 5.64574528,
+          "offsetY": 24.2534561,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level3/Fatigue/Crown_REP_WILL_L3_Fatigue_02.png",
+          "baselineScale": 1.16212916,
+          "baselineOffsetX": 3.20069361,
+          "baselineOffsetY": 25.0342827,
+          "anchorBefore": [
+            -0.05075337,
+            -0.454797775
+          ],
+          "anchorAfter": [
+            -0.0964912251,
+            -0.4401914
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Republic_Will",
+      "ModelId": "Republic_Will_Level4",
+      "VisualId": "Republic_Will_Level4",
+      "IdleGroup": "Republic_Will_Level4_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_Idle.asset",
+      "BaselineSpriteKeys": "Crown_REP_WILL_L4_Pose_IdleA;Crown_REP_WILL_L4_Pose_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level4/Crown_REP_WILL_L4_Pose_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level4/Crown_REP_WILL_L4_Pose_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level4/Crown_REP_WILL_L4_Pose_IdleA.png",
+      "promptA": "Use case identity-preserve. Reference is exact normal idle A of Will level 4; preserve SAME male face brown beard/hair, stocky muscular adult proportions, BLUE rolled sleeve shirt with light grey cuffs, grey trousers and brown cuff boots, same equipment and materials. Level4: round brimmed riveted steel helmet, steel pauldrons/bracers, brown leather apron with TWO vertical riveted grey plates at hem, rectangular steel hammerhead NO gold, NO rope. Bold BLACK OUTER CONTOURS AND INTERNAL structure outlines, painted shaded shapes matching original. Draw ONE complete fatigue idle frame A: bend torso visibly forward at waist, head lowered, knees slightly bent, relaxed open mouth panting. SAME long hammer, rotate so hammer HEAD rests flat on ground just to viewer RIGHT of rightmost boot; keep entire head and handle. Right hand nearer viewer-left rests on thigh/knee; left hand viewer-right loosely supports upper straight wooden hammer handle around waist height. Handle stays perfectly straight single rigid axis from upper end through fingers into head socket, natural closed grip, no bends across palm, no duplicate handle. Hammer length/head dimensions and body size remain original. Same boot footprint. No added gear, cape, symbols, sweat or effects. Single sprite three-quarter facing right, SAME complete square canvas, SAME pixel body scale as reference, transparent margin all around. Full boots, hammer, helmet fit; true RGBA transparent background, no ground or shadow, no text.",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-e614fff4-99bb-4328-8923-8e8359b49496.png",
+      "promptB": "Use case identity-preserve. IMAGE 1 is EDIT TARGET selected fatigue A for Will, IMAGE 2 exact ordinary A is supporting identity/equipment reference only. Generate ONE fatigue idle B next breath phase. KEEP exact complete canvas, pixel body scale, boots footprint, hammer head touching ground in SAME position, rigid perfectly straight wooden handle through hand into socket, SAME gear, ALL black outer and internal outlines, blue shirt/brown apron/grey trousers/colors. Only subtle natural breath: lift shoulders/chest a little, raise lowered head a few pixels, slightly less open mouth; torso still bent forward, one palm on knee, other on hammer. Keep same hand/boot size, stocky torso, original face and every level-specific armor/hammer feature from image1. No new gear, no symbols, effects, background, shadow, copy panel or text. FULL single body, true transparent RGBA. Do NOT simply scale or translate whole sprite. Preserve hammerhead dimensions and shaft thickness/length; no rigid-axis kink across fingers.",
+      "generatedB": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-0cec29e0-8992-4ec7-bbdf-b801422d7afa.png",
+      "frames": [
+        {
+          "key": "Crown_REP_WILL_L4_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-e614fff4-99bb-4328-8923-8e8359b49496.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Will_Level4/Fatigue/Crown_REP_WILL_L4_Fatigue_01.png",
+          "scale": 1.16212916,
+          "offsetX": 5.404911,
+          "offsetY": 24.8100758,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level4/Fatigue/Crown_REP_WILL_L4_Fatigue_01.png",
+          "baselineScale": 1.16212916,
+          "baselineOffsetX": 4.138135,
+          "baselineOffsetY": 24.8100758,
+          "anchorBefore": [
+            -0.07819905,
+            -0.4514218
+          ],
+          "anchorAfter": [
+            -0.101895735,
+            -0.4514218
+          ]
+        },
+        {
+          "key": "Crown_REP_WILL_L4_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-0cec29e0-8992-4ec7-bbdf-b801422d7afa.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Will_Level4/Fatigue/Crown_REP_WILL_L4_Fatigue_02.png",
+          "scale": 1.16212916,
+          "offsetX": 6.017186,
+          "offsetY": 24.8100758,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level4/Fatigue/Crown_REP_WILL_L4_Fatigue_02.png",
+          "baselineScale": 1.16212916,
+          "baselineOffsetX": 4.138135,
+          "baselineOffsetY": 24.8100758,
+          "anchorBefore": [
+            -0.07819905,
+            -0.4514218
+          ],
+          "anchorAfter": [
+            -0.113349132,
+            -0.4514218
+          ]
+        }
+      ]
+    },
+    {
+      "UnitId": "Republic_Will",
+      "ModelId": "Republic_Will_Level5",
+      "VisualId": "Republic_Will_Level5",
+      "IdleGroup": "Republic_Will_Level5_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_Idle.asset",
+      "BaselineSpriteKeys": "Crown_REP_WILL_L5_Pose_IdleA;Crown_REP_WILL_L5_Pose_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level5/Crown_REP_WILL_L5_Pose_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level5/Crown_REP_WILL_L5_Pose_IdleB.png",
+      "FatigueFrames": "Pending",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level5/Crown_REP_WILL_L5_Pose_IdleA.png",
+      "promptA": "Use case identity-preserve. Reference is exact normal idle A of Will level 5; preserve SAME male face brown beard/hair, stocky muscular adult proportions, BLUE rolled sleeve shirt with light grey cuffs, grey trousers and brown cuff boots, same equipment and materials. Level5: steel helmet with small brass rivets, silver breastplate, gold trim pauldrons/bracers and front skirt plates, brown leather gloves, gold bands and socket on grey steel hammerhead. Bold BLACK OUTER CONTOURS AND INTERNAL structure outlines, painted shaded shapes matching original. Draw ONE complete fatigue idle frame A: bend torso visibly forward at waist, head lowered, knees slightly bent, relaxed open mouth panting. SAME long hammer, rotate so hammer HEAD rests flat on ground just to viewer RIGHT of rightmost boot; keep entire head and handle. Right hand nearer viewer-left rests on thigh/knee; left hand viewer-right loosely supports upper straight wooden hammer handle around waist height. Handle stays perfectly straight single rigid axis from upper end through fingers into head socket, natural closed grip, no bends across palm, no duplicate handle. Hammer length/head dimensions and body size remain original. Same boot footprint. No added gear, cape, symbols, sweat or effects. Single sprite three-quarter facing right, SAME complete square canvas, SAME pixel body scale as reference, transparent margin all around. Full boots, hammer, helmet fit; true RGBA transparent background, no ground or shadow, no text.",
+      "generatedA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-eb98d3f8-c334-464f-92c7-f7b4631a9918.png",
+      "promptB": "Use case identity-preserve. IMAGE 1 is EDIT TARGET selected fatigue A for Will, IMAGE 2 exact ordinary A is supporting identity/equipment reference only. Generate ONE fatigue idle B next breath phase. KEEP exact complete canvas, pixel body scale, boots footprint, hammer head touching ground in SAME position, rigid perfectly straight wooden handle through hand into socket, SAME gear, ALL black outer and internal outlines, blue shirt/brown apron/grey trousers/colors. Only subtle natural breath: lift shoulders/chest a little, raise lowered head a few pixels, slightly less open mouth; torso still bent forward, one palm on knee, other on hammer. Keep same hand/boot size, stocky torso, original face and every level-specific armor/hammer feature from image1. No new gear, no symbols, effects, background, shadow, copy panel or text. FULL single body, true transparent RGBA. Do NOT simply scale or translate whole sprite. Preserve hammerhead dimensions and shaft thickness/length; no rigid-axis kink across fingers.",
+      "generatedB": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-01d39325-3b06-41b6-bd13-25b2e556ee84.png",
+      "frames": [
+        {
+          "key": "Crown_REP_WILL_L5_Fatigue_01",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-eb98d3f8-c334-464f-92c7-f7b4631a9918.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Will_Level5/Fatigue/Crown_REP_WILL_L5_Fatigue_01.png",
+          "scale": 1.16212916,
+          "offsetX": 5.329398,
+          "offsetY": 24.1668243,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level5/Fatigue/Crown_REP_WILL_L5_Fatigue_01.png",
+          "baselineScale": 1.16212916,
+          "baselineOffsetX": 4.15596437,
+          "baselineOffsetY": 24.91734,
+          "anchorBefore": [
+            -0.0789266,
+            -0.4534333
+          ],
+          "anchorAfter": [
+            -0.100877196,
+            -0.439393938
+          ]
+        },
+        {
+          "key": "Crown_REP_WILL_L5_Fatigue_02",
+          "generated": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-01d39325-3b06-41b6-bd13-25b2e556ee84.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Republic_Will_Level5/Fatigue/Crown_REP_WILL_L5_Fatigue_02.png",
+          "scale": 1.16212916,
+          "offsetX": 5.15887833,
+          "offsetY": 24.1668243,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_Will_Level5/Fatigue/Crown_REP_WILL_L5_Fatigue_02.png",
+          "baselineScale": 1.16212916,
+          "baselineOffsetX": 4.15596437,
+          "baselineOffsetY": 24.91734,
+          "anchorBefore": [
+            -0.0789266,
+            -0.4534333
+          ],
+          "anchorAfter": [
+            -0.0976874,
+            -0.439393938
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pose": "Fatigue_B",
+  "status": "adopted complete frame; formal source/runtime/authors and 134 sample coverage verified",
+  "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-5f72161a-1f1b-4f2e-917b-95eda3d926ca.png",
+  "request": "fatigue-b-exact-request.json",
+  "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_B.png",
+  "sha256": "257225CF686372271542B068FD8CBFA45F420DDDDF8E125F761A3F9CAA50F225",
+  "whole_frame": true
+}

@@ -1,0 +1,33 @@
+{
+  "tool": "builtin image_gen",
+  "oneWholeSpritePerCall": true,
+  "noProgrammaticArtworkEdits": true,
+  "status": "five selected source candidates; formal body/hoof registration pending",
+  "selected": [
+    {
+      "pose": "Attack_01",
+      "request": "combat03-attack-01-request.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-539d17b8-328f-49df-a4c7-0cbaabc3fce3.png"
+    },
+    {
+      "pose": "Attack_02",
+      "request": "combat03-attack-02-revision-request.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-2807f42b-9054-493b-825b-4f4bc7fc0bd1.png"
+    },
+    {
+      "pose": "Hit_Light",
+      "request": "combat03-hit-light-request.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-ae784ad9-422f-4625-bf60-bdd705b44904.png"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "request": "combat03-hit-heavy-request.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-d8a36c09-40d9-4e7b-8efa-136438149fce.png"
+    },
+    {
+      "pose": "Ranged",
+      "request": "combat03-ranged-revision-request.json",
+      "cache": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-877e425b-e55f-4209-8ceb-66e3fefcb5b9.png"
+    }
+  ]
+}

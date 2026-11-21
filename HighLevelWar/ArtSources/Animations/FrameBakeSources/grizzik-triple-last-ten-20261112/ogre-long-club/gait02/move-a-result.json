@@ -1,0 +1,16 @@
+{
+  "pose": "Move_A",
+  "status": "adopted complete redraw",
+  "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-ab3440d5-ce4f-445f-8958-52fb0078b271.png",
+  "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Move_A.png",
+  "sha256": "7A236E3D733890494799BCF3CD1AC51D5C70786947F30B2F3E20D9672735CB2A",
+  "request": "gait02/move-a-request.json",
+  "whole_frame": true,
+  "pixel_edits": false,
+  "phase": "near leg crosses foreground toward front/right flat support; far rear toe pushes off",
+  "imported_runtime": "752x627",
+  "mips": 10,
+  "source_alpha_edge_max": 1,
+  "bodyHeight": 101.5722017809439,
+  "foot": -43.55651
+}

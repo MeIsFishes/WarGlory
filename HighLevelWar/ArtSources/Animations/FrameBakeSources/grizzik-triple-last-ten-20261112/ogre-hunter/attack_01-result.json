@@ -1,0 +1,9 @@
+{
+  "pose": "Attack_01",
+  "status": "adopted complete frame; formal source/runtime/authors and 134 sample coverage verified",
+  "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-a8278f97-68f6-4f65-afc3-aeb9ea2f928f.png",
+  "request": "attack-01-request.json",
+  "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Attack_01.png",
+  "sha256": "AC5BE6AD729103481BBA4048CA5318854F890C05EE11E707FD4475E5D483ADDE",
+  "whole_frame": true
+}

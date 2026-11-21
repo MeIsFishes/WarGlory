@@ -1,0 +1,9 @@
+{
+  "pose": "Move_B",
+  "status": "adopted complete frame; formal source/runtime/authors and 134 sample coverage verified",
+  "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-eeaf33a9-292d-46da-a27c-ae80b0a31c12.png",
+  "request": "move-b-request.json",
+  "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Move_B.png",
+  "sha256": "F2C2C33BA489478B96E9B168392B4DCC5C29A0AEA122758397FD01714F52C60D",
+  "whole_frame": true
+}

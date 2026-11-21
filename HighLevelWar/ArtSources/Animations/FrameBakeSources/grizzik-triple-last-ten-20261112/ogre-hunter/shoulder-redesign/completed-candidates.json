@@ -1,0 +1,42 @@
+[
+  {
+    "pose": "Idle_A",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-12885705-2cb1-43d4-9e78-0839367962ce.png",
+    "request": "idle-a-request.json"
+  },
+  {
+    "pose": "Idle_B",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-6edd732f-6725-4db1-9d25-aad812986439.png",
+    "request": "idle_b-request.json"
+  },
+  {
+    "pose": "Fatigue_A",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-3b151e39-723c-43bb-a020-468aedcd4c8d.png",
+    "request": "fatigue_a-request.json"
+  },
+  {
+    "pose": "Fatigue_B",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-1a9f1175-ad7f-4a39-899a-6e6c6330cdb4.png",
+    "request": "fatigue-b-exact-request.json"
+  },
+  {
+    "pose": "Move_B",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-bf8c16ee-5826-476b-a5bb-3aa40fac5367.png",
+    "request": "move-b-request.json"
+  },
+  {
+    "pose": "Move_A",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-94b1a123-04e7-44f1-b1ed-5a8859cdbaac.png",
+    "request": "move-a-request.json"
+  },
+  {
+    "pose": "Ranged_01",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-afbba75a-3e20-4634-985f-6d096993fce0.png",
+    "request": "ranged-request.json"
+  },
+  {
+    "pose": "Hit_Light",
+    "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-982f0135-a15f-4899-8996-602663175fca.png",
+    "request": "hit_light-request.json"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "tool": "builtin image_gen",
+  "completedOutputs": 16,
+  "currentSources": [
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Fatigue_A.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Fatigue_B.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Hit_Heavy.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Hit_Light.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Idle_A.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Idle_B.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Attack_01.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Attack_02.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Move_A.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Move_B.png",
+    "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Ranged_01.png"
+  ],
+  "rejected": [
+    {
+      "result": "idle-a-first-result.json",
+      "file": "rejected/idle-a-first.png",
+      "hash": "CADDC7092900228DD5B8B7C83BB7071DEB815E623B796452FD7213EEF632C41E"
+    }
+  ],
+  "refusal": "idle-a-revision-refusal.json",
+  "status": "eleven complete independent character source/runtime frames, seven registered authors, matching independent spear/projectile row and complete936 preview; static art audit complete, gameplay deferred",
+  "phases": [
+    "baseline02/generation-index.json",
+    "basics03/generation-index.json",
+    "combat04/generation-index.json",
+    "projectile05/generation-index.json"
+  ],
+  "currentEquipmentSources": [
+    "ArtSources/General/Originals/Crown/Art/Projectiles/Crown_GOB_GrizzikFusion_OgreCrossbow_Spear.png"
+  ]
+}

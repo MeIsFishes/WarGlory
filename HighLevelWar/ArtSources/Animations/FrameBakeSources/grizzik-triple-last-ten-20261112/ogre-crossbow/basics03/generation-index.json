@@ -1,0 +1,60 @@
+{
+  "tool": "builtin image_gen",
+  "phase": "basics03",
+  "completedOutputs": 5,
+  "adoptedNewOutputs": 5,
+  "rejectedNewOutputs": 0,
+  "baselineUnchanged": "../baseline02/generation-index.json",
+  "outputs": [
+    {
+      "pose": "Idle_B",
+      "generatedFile": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-77fdbf3f-39f1-4145-becb-3b592480fe63.png",
+      "workspace": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/basics03/Crown_GOB_GrizzikFusion_OgreCrossbow_Idle_B.png",
+      "actualPose": "Idle_B",
+      "request": "idle-b-request.json"
+    },
+    {
+      "pose": "Fatigue_A",
+      "generatedFile": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-01ae492d-e063-4b35-ae25-7da8fc0cc2eb.png",
+      "workspace": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/basics03/Crown_GOB_GrizzikFusion_OgreCrossbow_Fatigue_A.png",
+      "actualPose": "Fatigue_A",
+      "request": "fatigue-a-request.json"
+    },
+    {
+      "pose": "Fatigue_B",
+      "generatedFile": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-0e987e9f-ade3-4aca-b7cc-a8ad596b5be5.png",
+      "workspace": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/basics03/Crown_GOB_GrizzikFusion_OgreCrossbow_Fatigue_B.png",
+      "actualPose": "Fatigue_B",
+      "request": "fatigue-b-request.json"
+    },
+    {
+      "pose": "Move_A",
+      "generatedFile": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-63273fee-90d2-411a-8c5d-d6281678199f.png",
+      "workspace": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/basics03/Crown_GOB_GrizzikFusion_OgreCrossbow_Move_A.png",
+      "actualPose": "Move_B",
+      "request": "move-a-request.json"
+    },
+    {
+      "pose": "Move_A_Opposite",
+      "generatedFile": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05\\exec-6c6f6917-fbfc-468e-9956-112304c9af57.png",
+      "workspace": "ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/basics03/Crown_GOB_GrizzikFusion_OgreCrossbow_Move_A_Opposite.png",
+      "actualPose": "Move_A",
+      "request": "move-a-opposite-request.json"
+    }
+  ],
+  "note": "First requested Move_A actually has near leg behind; adopted as Move_B. Opposite was fully generated with original identity reference, this movement counterpart and OgreHunter_Move_A as leg-phase-only reference. No pasted upper body or legs. Formal .asset is sole animation parameter source; JSON is provenance only.",
+  "inputArchives": [
+    {
+      "input": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Idle_A.png",
+      "archive": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/basics03/input-identity-idle-a.png",
+      "sha256": "1720cbd14f12de39ebaf4d50eb4955bfba2674ddba4499de244dfb63a874753f",
+      "matches": true
+    },
+    {
+      "input": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Move_A.png",
+      "archive": "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/basics03/input-walk-phase-reference.png",
+      "sha256": "ffd5f470ee5863f29f86cd4aa61e75683db808401fd18f9ad52b759f7003abe5",
+      "matches": true
+    }
+  ]
+}

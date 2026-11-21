@@ -1,0 +1,15 @@
+{
+  "status": "idle",
+  "lastCompleted": "Ranged05: eleven complete character poses, seven staged authors, matching isolated burning arrow and formal projectile row, idle preview and fixed-scale validation",
+  "currentAppearance": "all eleven current poses use same adult proportions and burning arrow; original Idle_A unchanged",
+  "ranged": "adopted whole-frame large-bow shooting pose shoot04-final.png",
+  "remainingScope": "Other two art gaps: OgreCrossbow matching spear projectile and RocketOgre latest complete closed-barrel set. Gameplay deferred by user.",
+  "liveToolHandle": null,
+  "historicalBurningSet04": {
+    "lastCompleted": "BurningSet04: nine complete redraws, ten runtime frames, six staged animations, one layout, native dye/profile and fixed-camera validation",
+    "currentAppearance": "all ten non-ranged poses burning-v2",
+    "ranged": "unadopted; rejected nock-fix request not retried",
+    "remainingScope": "valid ranged/complete unit binding and nine other triple-last-ten units"
+  },
+  "latestPhase": "ranged05/generation-index.json"
+}

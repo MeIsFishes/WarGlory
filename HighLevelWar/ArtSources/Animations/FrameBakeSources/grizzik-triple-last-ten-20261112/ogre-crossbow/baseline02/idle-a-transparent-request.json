@@ -1,0 +1,7 @@
+{
+  "prompt": "Use case: background-extraction. Edit this single complete fantasy strategy-game unit sprite. Remove every pixel of the dark brown/black background, diffuse yellow halo, mist and cast shadow. The background must be genuinely transparent alpha=0, including the holes between crossbow strings, wood, arms and torso. Preserve the complete existing character and crossbow exactly: same olive skin, blue scarf/tab, brown hide outfit, face, physique, grounded feet, hands, long wooden shaft with metal leaf point, both curved wooden crossbow limbs, both taut straight string segments meeting the single rear latch, and brown shoulder carry sling. No anatomy or equipment redesign. Re-render the entire sprite cleanly, not a pasted cutout with fringe. Add ample fully transparent safe margins around every component, at least 60px on all four sides; keep complete bald head and feet and long point comfortably inside. One high-resolution standalone full-body pose on a wide canvas, no grid, no text, no floor and no glow. Preserve sharp dark contours and interior linework. Transparent background is essential.",
+  "referenced_image_paths": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/grizzik-triple-last-ten-20261112/ogre-crossbow/baseline02/idle-a-background-candidate.png"
+  ],
+  "transparent_background": true
+}

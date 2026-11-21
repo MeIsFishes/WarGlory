@@ -1,0 +1,330 @@
+{
+  "status": "3D composite final import",
+  "scope": "Only current ten fatigue frames; original 145 poses unchanged",
+  "units": [
+    {
+      "UnitId": "Empire_Karl",
+      "ModelId": "Empire_Karl_Level1",
+      "VisualId": "Empire_Karl_Level1",
+      "IdleGroup": "Empire_Karl_Level1_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_Idle.asset",
+      "BaselineSpriteKeys": "Crown_IMP_KARL_L1_Rigid_IdleA;Crown_IMP_KARL_L1_Rigid_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/RigidPoses/Crown_IMP_KARL_L1_Rigid_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/RigidPoses/Crown_IMP_KARL_L1_Rigid_IdleB.png",
+      "FatigueFrames": "Integrated",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/RigidPoses/Crown_IMP_KARL_L1_Rigid_IdleA.png",
+      "promptA": "Use case identity-preserve. Draw a completely NEW fatigue body frame A for Karl level 1. Input1 is the exact clean ordinary body identity/clothing/style reference; input2 is the fixed actual 3D sword layout guide; input3 is the exact ordinary full frame for NORMALIZED body size. This is a peaceful tired resting adult knight. Preserve original stocky compact adult head/body/limb proportions, all colors, body part widths, vivid RED garments/armor accents, crisp BLACK OUTER AND INTERNAL structure outlines and original painted shading. Steel open kettle helmet, visible brown beard, chainmail sleeves/skirt, red cream-edge tabard, brown gloves, GREY CLOTH thighs, tall BROWN leather cuff boots. NO steel shoulders or bracers/greaves. Output a BODY LAYER ONLY: full head, torso, BOTH arms and natural closed hands, hips, legs, boots. The real 3D sword will be composited later, so DO NOT paint blade, guards, pommel or sword decorations. Only a very SHORT smooth BROWN cylindrical grip guide may run through both hands, with no ends beyond fists. Pose the tired body around the exact sword guide grip: hands near (666,712) and (696,742) in a 1254 square, both closed fists behind the main guard, aligned diagonally down-right at 45 degrees, upper hand near pommel and lower near guard; do NOT grip blade or grow hands. Noticeably hinge torso forward, bend knees, lower bowed head toward hands, slump shoulders, weary mouth slightly open unless visor closed. Character same compact body part sizes as ordinary; only posture changes. Large transparent padding: BODY about .28-.30 canvas height in LOWER MIDDLE, helmet top around y=.54, boot soles around y=0.816; feet around x=.40 and .58. Do NOT enlarge to fill canvas. Full boots, helmet, elbows and all original equipment fit. BODY ONLY, not sword from guide, no background/floor/shadow/effects/symbols/text, true transparent RGBA.",
+      "generatedA": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level1-A.png",
+      "promptB": "Use case identity-preserve. Image1 is NEW fatigue body A to edit; image2 exact original identity/clothing reference. Draw one independently rendered B phase of the same peaceful tired adult knight. BODY LAYER ONLY, same complete canvas and character pixel dimensions and location as image1. Preserve boots footprint, knees, pelvis, hands and their tiny brown grip guide EXACTLY, matching original compact stocky proportions and ALL same clothes/armor/black outlines/colors. Slight inhale: chest/shoulders rise a little, head lifts a few pixels or face pants slightly differently. Still deeply bent at waist and knees. Do not enlarge torso/head, stretch limbs, remove bracers, change plate segments, steel boots, cloth thighs, gloves or visor. Steel open kettle helmet, visible brown beard, chainmail sleeves/skirt, red cream-edge tabard, brown gloves, GREY CLOTH thighs, tall BROWN leather cuff boots. NO steel shoulders or bracers/greaves. No sword blade, crossguard, pommel or new equipment: real 3D sword layers are added later. Only the SAME tiny smooth cylindrical brown grip through closed hands, do not change hand pose or rod angle. Whole full body, true transparent RGBA with same wide padding, no background/shadow/floor/effects/text/symbols.",
+      "generatedB": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level1-B.png",
+      "frames": [
+        {
+          "key": "Crown_IMP_KARL_L1_Fatigue_01",
+          "generated": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level1-A.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Fatigue/Crown_IMP_KARL_L1_Fatigue_01.png",
+          "scale": 1.21819293,
+          "offsetX": -1.42519379,
+          "offsetY": 0.2996906,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Fatigue/Crown_IMP_KARL_L1_Fatigue_01.png",
+          "baselineScale": 1.21819293,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": 0.289566875,
+          "anchorBefore": [
+            -0.0009765625,
+            -0.31640625
+          ],
+          "anchorAfter": [
+            -0.0011961722,
+            -0.3165869
+          ]
+        },
+        {
+          "key": "Crown_IMP_KARL_L1_Fatigue_02",
+          "generated": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level1-B.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Fatigue/Crown_IMP_KARL_L1_Fatigue_02.png",
+          "scale": 1.21819293,
+          "offsetX": -1.42519379,
+          "offsetY": 0.2996906,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level1/Fatigue/Crown_IMP_KARL_L1_Fatigue_02.png",
+          "baselineScale": 1.21819293,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": 0.289566875,
+          "anchorBefore": [
+            -0.0009765625,
+            -0.31640625
+          ],
+          "anchorAfter": [
+            -0.0011961722,
+            -0.3165869
+          ]
+        }
+      ],
+      "composition": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/composition.json"
+    },
+    {
+      "UnitId": "Empire_Karl",
+      "ModelId": "Empire_Karl_Level2",
+      "VisualId": "Empire_Karl_Level2",
+      "IdleGroup": "Empire_Karl_Level2_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level2_Idle.asset",
+      "BaselineSpriteKeys": "Crown_IMP_KARL_L2_Rigid_IdleA;Crown_IMP_KARL_L2_Rigid_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/RigidPoses/Crown_IMP_KARL_L2_Rigid_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/RigidPoses/Crown_IMP_KARL_L2_Rigid_IdleB.png",
+      "FatigueFrames": "Integrated",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/RigidPoses/Crown_IMP_KARL_L2_Rigid_IdleA.png",
+      "promptA": "Use case identity-preserve. Draw a completely NEW fatigue body frame A for Karl level 2. Input1 is the exact clean ordinary body identity/clothing/style reference; input2 is the fixed actual 3D sword layout guide; input3 is the exact ordinary full frame for NORMALIZED body size. This is a peaceful tired resting adult knight. Preserve original stocky compact adult head/body/limb proportions, all colors, body part widths, vivid RED garments/armor accents, crisp BLACK OUTER AND INTERNAL structure outlines and original painted shading. Open kettle steel helmet, brown beard, red cream-edge tabard/chainmail, silver shoulder caps, strapped shin greaves over BROWN boots, grey cloth thighs, brown gloves; NO steel forearm bracers. Output a BODY LAYER ONLY: full head, torso, BOTH arms and natural closed hands, hips, legs, boots. The real 3D sword will be composited later, so DO NOT paint blade, guards, pommel or sword decorations. Only a very SHORT smooth BROWN cylindrical grip guide may run through both hands, with no ends beyond fists. Pose the tired body around the exact sword guide grip: hands near (664,716) and (694,746) in a 1254 square, both closed fists behind the main guard, aligned diagonally down-right at 45 degrees, upper hand near pommel and lower near guard; do NOT grip blade or grow hands. Noticeably hinge torso forward, bend knees, lower bowed head toward hands, slump shoulders, weary mouth slightly open unless visor closed. Character same compact body part sizes as ordinary; only posture changes. Large transparent padding: BODY about .28-.30 canvas height in LOWER MIDDLE, helmet top around y=.54, boot soles around y=0.822; feet around x=.40 and .58. Do NOT enlarge to fill canvas. Full boots, helmet, elbows and all original equipment fit. BODY ONLY, not sword from guide, no background/floor/shadow/effects/symbols/text, true transparent RGBA.",
+      "generatedA": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level2-A.png",
+      "beforeBodyFixA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-903b001f-a7fb-4d38-a7a3-89c9af9226b2.png",
+      "bodyFixPrompt": "Edit image1 tired knight sprite using image2 original ordinary stance as exact body proportions. This is a peaceful resting idle game character, no action or injuries. Preserve armor/clothing/colors/black contours, straight 45-degree sword and full length, exact boots footprint, full canvas transparent padding. Correct the tired body: it currently stands taller than the original despite leaning. Bend knees more naturally and lower the pelvis slightly, lean torso farther forward and LOWER head/shoulders by about .035 of full canvas height, keeping natural original limb lengths. Helmet should begin around y=.54 of canvas instead of .50; boot soles remain y=.82. Preserve head/helmet size and boot size from image2, no elongated thighs or shins, no bigger torso. Original compact adult proportions. Both hands continue to grip diagonal handle naturally, sword tip rests at same location; pommel, grip, guard, white wrap, blade and tip stay one straight 45degree line. Brown leather gloves, chainmail sleeves/skirt, RED cream-edge tabard, silver shoulder caps, NO steel forearm bracers, strapped steel shin greaves over BROWN boots and grey CLOTH thighs. Do not uniformly scale/translate entire image; redraw joint posture so a bent tired person is lower while each body part matches the reference. Scottish sword single guard and WHITE wrap stay. One whole sprite, true transparent RGBA, no shadow/background/symbols.",
+      "generatedB": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level2-B.png",
+      "promptB": "Use case identity-preserve. Image1 is NEW fatigue body A to edit; image2 exact original identity/clothing reference. Draw one independently rendered B phase of the same peaceful tired adult knight. BODY LAYER ONLY, same complete canvas and character pixel dimensions and location as image1. Preserve boots footprint, knees, pelvis, hands and their tiny brown grip guide EXACTLY, matching original compact stocky proportions and ALL same clothes/armor/black outlines/colors. Slight inhale: chest/shoulders rise a little, head lifts a few pixels or face pants slightly differently. Still deeply bent at waist and knees. Do not enlarge torso/head, stretch limbs, remove bracers, change plate segments, steel boots, cloth thighs, gloves or visor. Open kettle steel helmet, brown beard, red cream-edge tabard/chainmail, silver shoulder caps, strapped shin greaves over BROWN boots, grey cloth thighs, brown gloves; NO steel forearm bracers. No sword blade, crossguard, pommel or new equipment: real 3D sword layers are added later. Only the SAME tiny smooth cylindrical brown grip through closed hands, do not change hand pose or rod angle. Whole full body, true transparent RGBA with same wide padding, no background/shadow/floor/effects/text/symbols.",
+      "frames": [
+        {
+          "key": "Crown_IMP_KARL_L2_Fatigue_01",
+          "generated": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level2-A.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Fatigue/Crown_IMP_KARL_L2_Fatigue_01.png",
+          "scale": 1.30620754,
+          "offsetX": -1.44236636,
+          "offsetY": 1.573806,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level2_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Fatigue/Crown_IMP_KARL_L2_Fatigue_01.png",
+          "baselineScale": 1.30620754,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": 1.56004822,
+          "anchorBefore": [
+            0.00390625,
+            -0.3219401
+          ],
+          "anchorAfter": [
+            0.00398724061,
+            -0.322169065
+          ]
+        },
+        {
+          "key": "Crown_IMP_KARL_L2_Fatigue_02",
+          "generated": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level2-B.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Fatigue/Crown_IMP_KARL_L2_Fatigue_02.png",
+          "scale": 1.30620754,
+          "offsetX": -1.44236636,
+          "offsetY": 1.573806,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level2_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level2/Fatigue/Crown_IMP_KARL_L2_Fatigue_02.png",
+          "baselineScale": 1.30620754,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": 1.56004822,
+          "anchorBefore": [
+            0.00390625,
+            -0.3219401
+          ],
+          "anchorAfter": [
+            0.00398724061,
+            -0.322169065
+          ]
+        }
+      ],
+      "composition": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/composition.json"
+    },
+    {
+      "UnitId": "Empire_Karl",
+      "ModelId": "Empire_Karl_Level3",
+      "VisualId": "Empire_Karl_Level3",
+      "IdleGroup": "Empire_Karl_Level3_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level3_Idle.asset",
+      "BaselineSpriteKeys": "Crown_IMP_KARL_L3_Rigid_IdleA;Crown_IMP_KARL_L3_Rigid_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/RigidPoses/Crown_IMP_KARL_L3_Rigid_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/RigidPoses/Crown_IMP_KARL_L3_Rigid_IdleB.png",
+      "FatigueFrames": "Integrated",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/RigidPoses/Crown_IMP_KARL_L3_Rigid_IdleA.png",
+      "promptA": "Use case identity-preserve. Draw a completely NEW fatigue body frame A for Karl level 3. Input1 is the exact clean ordinary body identity/clothing/style reference; input2 is the fixed actual 3D sword layout guide; input3 is the exact ordinary full frame for NORMALIZED body size. This is a peaceful tired resting adult knight. Preserve original stocky compact adult head/body/limb proportions, all colors, body part widths, vivid RED garments/armor accents, crisp BLACK OUTER AND INTERNAL structure outlines and original painted shading. Open kettle steel helmet, brown beard, red cream-edge tabard/chainmail, silver shoulder caps and forearm bracers, grey CLOTH thighs, brown gloves, COMPLETE enclosing silver war boots. Output a BODY LAYER ONLY: full head, torso, BOTH arms and natural closed hands, hips, legs, boots. The real 3D sword will be composited later, so DO NOT paint blade, guards, pommel or sword decorations. Only a very SHORT smooth BROWN cylindrical grip guide may run through both hands, with no ends beyond fists. Pose the tired body around the exact sword guide grip: hands near (669,720) and (699,750) in a 1254 square, both closed fists behind the main guard, aligned diagonally down-right at 45 degrees, upper hand near pommel and lower near guard; do NOT grip blade or grow hands. Noticeably hinge torso forward, bend knees, lower bowed head toward hands, slump shoulders, weary mouth slightly open unless visor closed. Character same compact body part sizes as ordinary; only posture changes. Large transparent padding: BODY about .28-.30 canvas height in LOWER MIDDLE, helmet top around y=.54, boot soles around y=0.821; feet around x=.40 and .58. Do NOT enlarge to fill canvas. Full boots, helmet, elbows and all original equipment fit. BODY ONLY, not sword from guide, no background/floor/shadow/effects/symbols/text, true transparent RGBA.",
+      "generatedA": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level3-A.png",
+      "beforeBodyFixA": "C:\\Users\\Administrator\\.codex\\generated_images\\01a1b9f8-ab77-76c1-81f1-0167f58432c9\\exec-7f1bc106-ec25-4b87-8f18-17437e180bf4.png",
+      "bodyFixPrompt": "Edit image1 tired knight sprite using image2 original ordinary stance as exact body proportions. This is a peaceful resting idle game character, no action or injuries. Preserve armor/clothing/colors/black contours, straight 45-degree sword and full length, exact boots footprint, full canvas transparent padding. Correct the tired body: it currently stands taller than the original despite leaning. Bend knees more naturally and lower the pelvis slightly, lean torso farther forward and LOWER head/shoulders by about .035 of full canvas height, keeping natural original limb lengths. Helmet should begin around y=.54 of canvas instead of .50; boot soles remain y=.82. Preserve head/helmet size and boot size from image2, no elongated thighs or shins, no bigger torso. Original compact adult proportions. Both hands continue to grip diagonal handle naturally, sword tip rests at same location; pommel, grip, guard, white wrap, blade and tip stay one straight 45degree line. Brown leather gloves, chainmail sleeves/skirt, RED cream-edge tabard, silver shoulder caps and forearm bracers, FULL enclosed silver war boots and grey CLOTH thighs. Do not uniformly scale/translate entire image; redraw joint posture so a bent tired person is lower while each body part matches the reference. Scottish sword single guard and WHITE wrap stay. One whole sprite, true transparent RGBA, no shadow/background/symbols.",
+      "generatedB": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level3-B.png",
+      "promptB": "Use case identity-preserve. Image1 is NEW fatigue body A to edit; image2 exact original identity/clothing reference. Draw one independently rendered B phase of the same peaceful tired adult knight. BODY LAYER ONLY, same complete canvas and character pixel dimensions and location as image1. Preserve boots footprint, knees, pelvis, hands and their tiny brown grip guide EXACTLY, matching original compact stocky proportions and ALL same clothes/armor/black outlines/colors. Slight inhale: chest/shoulders rise a little, head lifts a few pixels or face pants slightly differently. Still deeply bent at waist and knees. Do not enlarge torso/head, stretch limbs, remove bracers, change plate segments, steel boots, cloth thighs, gloves or visor. Open kettle steel helmet, brown beard, red cream-edge tabard/chainmail, silver shoulder caps and forearm bracers, grey CLOTH thighs, brown gloves, COMPLETE enclosing silver war boots. No sword blade, crossguard, pommel or new equipment: real 3D sword layers are added later. Only the SAME tiny smooth cylindrical brown grip through closed hands, do not change hand pose or rod angle. Whole full body, true transparent RGBA with same wide padding, no background/shadow/floor/effects/text/symbols.",
+      "frames": [
+        {
+          "key": "Crown_IMP_KARL_L3_Fatigue_01",
+          "generated": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level3-A.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Fatigue/Crown_IMP_KARL_L3_Fatigue_01.png",
+          "scale": 1.26279616,
+          "offsetX": -1.415741,
+          "offsetY": 0.9107906,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level3_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Fatigue/Crown_IMP_KARL_L3_Fatigue_01.png",
+          "baselineScale": 1.26279616,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": 0.933408439,
+          "anchorBefore": [
+            0.002766927,
+            -0.320963532
+          ],
+          "anchorAfter": [
+            0.00239234441,
+            -0.320574164
+          ]
+        },
+        {
+          "key": "Crown_IMP_KARL_L3_Fatigue_02",
+          "generated": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level3-B.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Fatigue/Crown_IMP_KARL_L3_Fatigue_02.png",
+          "scale": 1.26279616,
+          "offsetX": -1.39257967,
+          "offsetY": 0.9107906,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level3_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level3/Fatigue/Crown_IMP_KARL_L3_Fatigue_02.png",
+          "baselineScale": 1.26279616,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": 0.933408439,
+          "anchorBefore": [
+            0.002766927,
+            -0.320963532
+          ],
+          "anchorAfter": [
+            0.0019936203,
+            -0.320574164
+          ]
+        }
+      ],
+      "composition": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/composition.json"
+    },
+    {
+      "UnitId": "Empire_Karl",
+      "ModelId": "Empire_Karl_Level4",
+      "VisualId": "Empire_Karl_Level4",
+      "IdleGroup": "Empire_Karl_Level4_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level4_Idle.asset",
+      "BaselineSpriteKeys": "Crown_IMP_KARL_L4_Rigid_IdleA;Crown_IMP_KARL_L4_Rigid_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/RigidPoses/Crown_IMP_KARL_L4_Rigid_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/RigidPoses/Crown_IMP_KARL_L4_Rigid_IdleB.png",
+      "FatigueFrames": "Integrated",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/RigidPoses/Crown_IMP_KARL_L4_Rigid_IdleA.png",
+      "promptA": "Use case identity-preserve. Draw a completely NEW fatigue body frame A for Karl level 4. Input1 is the exact clean ordinary body identity/clothing/style reference; input2 is the fixed actual 3D sword layout guide; input3 is the exact ordinary full frame for NORMALIZED body size. This is a peaceful tired resting adult knight. Preserve original stocky compact adult head/body/limb proportions, all colors, body part widths, vivid RED garments/armor accents, crisp BLACK OUTER AND INTERNAL structure outlines and original painted shading. OPEN face kettle helmet, brown beard, silver HALF plate and gauntlets, segmented steel waist armor, RED round shoulder plates and RED kneecaps, BROWN CLOTH upper thighs, full silver war boots. Output a BODY LAYER ONLY: full head, torso, BOTH arms and natural closed hands, hips, legs, boots. The real 3D sword will be composited later, so DO NOT paint blade, guards, pommel or sword decorations. Only a very SHORT smooth BROWN cylindrical grip guide may run through both hands, with no ends beyond fists. Pose the tired body around the exact sword guide grip: hands near (643,697) and (673,727) in a 1254 square, both closed fists behind the main guard, aligned diagonally down-right at 45 degrees, upper hand near pommel and lower near guard; do NOT grip blade or grow hands. Noticeably hinge torso forward, bend knees, lower bowed head toward hands, slump shoulders, weary mouth slightly open unless visor closed. Character same compact body part sizes as ordinary; only posture changes. Large transparent padding: BODY about .28-.30 canvas height in LOWER MIDDLE, helmet top around y=.54, boot soles around y=0.823; feet around x=.40 and .58. Do NOT enlarge to fill canvas. Full boots, helmet, elbows and all original equipment fit. BODY ONLY, not sword from guide, no background/floor/shadow/effects/symbols/text, true transparent RGBA.",
+      "generatedA": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level4-A.png",
+      "promptB": "Use case identity-preserve. Image1 is NEW fatigue body A to edit; image2 exact original identity/clothing reference. Draw one independently rendered B phase of the same peaceful tired adult knight. BODY LAYER ONLY, same complete canvas and character pixel dimensions and location as image1. Preserve boots footprint, knees, pelvis, hands and their tiny brown grip guide EXACTLY, matching original compact stocky proportions and ALL same clothes/armor/black outlines/colors. Slight inhale: chest/shoulders rise a little, head lifts a few pixels or face pants slightly differently. Still deeply bent at waist and knees. Do not enlarge torso/head, stretch limbs, remove bracers, change plate segments, steel boots, cloth thighs, gloves or visor. OPEN face kettle helmet, brown beard, silver HALF plate and gauntlets, segmented steel waist armor, RED round shoulder plates and RED kneecaps, BROWN CLOTH upper thighs, full silver war boots. No sword blade, crossguard, pommel or new equipment: real 3D sword layers are added later. Only the SAME tiny smooth cylindrical brown grip through closed hands, do not change hand pose or rod angle. Whole full body, true transparent RGBA with same wide padding, no background/shadow/floor/effects/text/symbols.",
+      "generatedB": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level4-B.png",
+      "frames": [
+        {
+          "key": "Crown_IMP_KARL_L4_Fatigue_01",
+          "generated": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level4-A.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Fatigue/Crown_IMP_KARL_L4_Fatigue_01.png",
+          "scale": 1.15884531,
+          "offsetX": -1.4331826,
+          "offsetY": -0.5644534,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level4_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Fatigue/Crown_IMP_KARL_L4_Fatigue_01.png",
+          "baselineScale": 1.15884531,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": -0.567111254,
+          "anchorBefore": [
+            -0.00390625,
+            -0.322916657
+          ],
+          "anchorAfter": [
+            -0.00398724061,
+            -0.322966516
+          ]
+        },
+        {
+          "key": "Crown_IMP_KARL_L4_Fatigue_02",
+          "generated": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level4-B.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Fatigue/Crown_IMP_KARL_L4_Fatigue_02.png",
+          "scale": 1.15884531,
+          "offsetX": -1.4331826,
+          "offsetY": -0.5644534,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level4_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level4/Fatigue/Crown_IMP_KARL_L4_Fatigue_02.png",
+          "baselineScale": 1.15884531,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": -0.567111254,
+          "anchorBefore": [
+            -0.00390625,
+            -0.322916657
+          ],
+          "anchorAfter": [
+            -0.00398724061,
+            -0.322966516
+          ]
+        }
+      ],
+      "composition": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/composition.json"
+    },
+    {
+      "UnitId": "Empire_Karl",
+      "ModelId": "Empire_Karl_Level5",
+      "VisualId": "Empire_Karl_Level5",
+      "IdleGroup": "Empire_Karl_Level5_Idle",
+      "MoveVisualId": "",
+      "BaselineIdleAsset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level5_Idle.asset",
+      "BaselineSpriteKeys": "Crown_IMP_KARL_L5_Rigid_IdleA;Crown_IMP_KARL_L5_Rigid_IdleB",
+      "BaselineOriginalPaths": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/RigidPoses/Crown_IMP_KARL_L5_Rigid_IdleA.png;ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/RigidPoses/Crown_IMP_KARL_L5_Rigid_IdleB.png",
+      "FatigueFrames": "Integrated",
+      "Category": "Hero",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/RigidPoses/Crown_IMP_KARL_L5_Rigid_IdleA.png",
+      "promptA": "Use case identity-preserve. Draw a completely NEW fatigue body frame A for Karl level 5. Input1 is the exact clean ordinary body identity/clothing/style reference; input2 is the fixed actual 3D sword layout guide; input3 is the exact ordinary full frame for NORMALIZED body size. This is a peaceful tired resting adult knight. Preserve original stocky compact adult head/body/limb proportions, all colors, body part widths, vivid RED garments/armor accents, crisp BLACK OUTER AND INTERNAL structure outlines and original painted shading. CLOSED visor with narrow slots hiding face, steel gorget, silver FULL plate armor including steel thighs, steel gauntlets, RED round shoulder plates and RED kneecaps, full silver war boots. Output a BODY LAYER ONLY: full head, torso, BOTH arms and natural closed hands, hips, legs, boots. The real 3D sword will be composited later, so DO NOT paint blade, guards, pommel or sword decorations. Only a very SHORT smooth BROWN cylindrical grip guide may run through both hands, with no ends beyond fists. Pose the tired body around the exact sword guide grip: hands near (658,714) and (688,744) in a 1254 square, both closed fists behind the main guard, aligned diagonally down-right at 45 degrees, upper hand near pommel and lower near guard; do NOT grip blade or grow hands. Noticeably hinge torso forward, bend knees, lower bowed head toward hands, slump shoulders, weary mouth slightly open unless visor closed. Character same compact body part sizes as ordinary; only posture changes. Large transparent padding: BODY about .28-.30 canvas height in LOWER MIDDLE, helmet top around y=.54, boot soles around y=0.824; feet around x=.40 and .58. Do NOT enlarge to fill canvas. Full boots, helmet, elbows and all original equipment fit. BODY ONLY, not sword from guide, no background/floor/shadow/effects/symbols/text, true transparent RGBA.",
+      "generatedA": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level5-A.png",
+      "promptB": "Use case identity-preserve. Image1 is NEW fatigue body A to edit; image2 exact original identity/clothing reference. Draw one independently rendered B phase of the same peaceful tired adult knight. BODY LAYER ONLY, same complete canvas and character pixel dimensions and location as image1. Preserve boots footprint, knees, pelvis, hands and their tiny brown grip guide EXACTLY, matching original compact stocky proportions and ALL same clothes/armor/black outlines/colors. Slight inhale: chest/shoulders rise a little, head lifts a few pixels or face pants slightly differently. Still deeply bent at waist and knees. Do not enlarge torso/head, stretch limbs, remove bracers, change plate segments, steel boots, cloth thighs, gloves or visor. CLOSED visor with narrow slots hiding face, steel gorget, silver FULL plate armor including steel thighs, steel gauntlets, RED round shoulder plates and RED kneecaps, full silver war boots. No sword blade, crossguard, pommel or new equipment: real 3D sword layers are added later. Only the SAME tiny smooth cylindrical brown grip through closed hands, do not change hand pose or rod angle. Whole full body, true transparent RGBA with same wide padding, no background/shadow/floor/effects/text/symbols.",
+      "generatedB": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level5-B.png",
+      "frames": [
+        {
+          "key": "Crown_IMP_KARL_L5_Fatigue_01",
+          "generated": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level5-A.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Fatigue/Crown_IMP_KARL_L5_Fatigue_01.png",
+          "scale": 1.15740776,
+          "offsetX": -1.42539322,
+          "offsetY": -0.612074256,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level5_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Fatigue/Crown_IMP_KARL_L5_Fatigue_01.png",
+          "baselineScale": 1.15740776,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": -0.58786124,
+          "anchorBefore": [
+            -0.00455729151,
+            -0.32421875
+          ],
+          "anchorAfter": [
+            -0.004784689,
+            -0.323763967
+          ]
+        },
+        {
+          "key": "Crown_IMP_KARL_L5_Fatigue_02",
+          "generated": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/Composed/Empire_Karl_Level5-B.png",
+          "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Fatigue/Crown_IMP_KARL_L5_Fatigue_02.png",
+          "scale": 1.15740776,
+          "offsetX": -1.40416479,
+          "offsetY": -0.5696174,
+          "seconds": 0.8,
+          "asset": "Assets/Resources/Crown/Data/Animations/Empire_Karl_Level5_Fatigue.asset",
+          "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Karl_Level5/Fatigue/Crown_IMP_KARL_L5_Fatigue_02.png",
+          "baselineScale": 1.15740776,
+          "baselineOffsetX": -1.4375,
+          "baselineOffsetY": -0.58786124,
+          "anchorBefore": [
+            -0.00455729151,
+            -0.32421875
+          ],
+          "anchorAfter": [
+            -0.005183413,
+            -0.324561417
+          ]
+        }
+      ],
+      "composition": "ArtSources/Animations/FrameBakeSources/fatigue-karl-rigid-2026-11-08/composition.json"
+    }
+  ]
+}

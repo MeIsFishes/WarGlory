@@ -1,0 +1,12 @@
+{
+  "pose": "Ranged_01",
+  "status": "moderation_blocked",
+  "request_id": "1d9f1817-15e4-4dc2-bc16-dd991f03f905",
+  "moderation_stage": "input",
+  "categories": [
+    "violence"
+  ],
+  "http_status": 400,
+  "output": false,
+  "action": "No retry, rephrasing or alternate channel. First ranged source and formal author/runtime will be withdrawn for overlong rail/extra guide; proceed independent accepted10poses and standalone projectile."
+}

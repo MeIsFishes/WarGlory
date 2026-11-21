@@ -1,0 +1,10 @@
+{
+  "tool": "builtin_image_gen",
+  "output": null,
+  "status": "input rejected",
+  "requestId": "88b8b312-9aa9-4aa9-857d-35ceac5f0472",
+  "category": "violence",
+  "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 88b8b312-9aa9-4aa9-857d-35ceac5f0472. safety_violations=[violence].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"input\\\",\\n      \\\"categories\\\": [\\n        \\\"violence\\\"\\n      ]\\n    }\\n  }\\n}\")",
+  "retry": false,
+  "cliUsed": false
+}

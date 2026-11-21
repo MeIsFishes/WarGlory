@@ -1,0 +1,11 @@
+﻿{
+  "status": "failed_before_output",
+  "tool": "builtin_image_gen",
+  "http_status": 400,
+  "code": "moderation_blocked",
+  "category": "violence",
+  "request_id": "16c091b1-893b-4578-902a-a5bf8af2f31a",
+  "new_image": null,
+  "formal_asset_replaced": false,
+  "retry": false
+}

@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-12",
+  "visual": "Goblin_GrizzikFusion_ExplosiveMountedArcher",
+  "outputs": 15,
+  "adopted": [
+    {
+      "pose": "Idle_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-c1643764-cc19-4be8-b963-e51f633b6d05.png"
+    },
+    {
+      "pose": "Ranged_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-e1cb4aba-b095-46d3-82f0-d8c6af89990a.png"
+    },
+    {
+      "pose": "Idle_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-f573242c-c705-4579-adaf-62cace78cdec.png"
+    },
+    {
+      "pose": "Fatigue_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-52acc580-dbbb-4da3-a57e-17a4906b4ae4.png"
+    },
+    {
+      "pose": "Fatigue_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-12900b90-4d5d-47fb-949a-5d6e5440da9a.png"
+    },
+    {
+      "pose": "Move_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-19567041-ac0e-4af6-b594-ba6b17130543.png"
+    },
+    {
+      "pose": "Move_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-5f32549e-0b2b-4d41-87eb-77671f3acbb9.png"
+    },
+    {
+      "pose": "Hit_Light",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-8485d371-1a73-4431-9192-95fb37787529.png"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-738de4e9-2762-42c6-9b16-f3b1f6e6251a.png"
+    },
+    {
+      "pose": "Attack_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-1a761a5f-4e2a-4cab-be2f-9dfd8052f39f.png"
+    },
+    {
+      "pose": "Attack_02",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-d6abdf05-aa90-4d32-bfd8-a78cd60a1a21.png"
+    }
+  ],
+  "rejected": [
+    {
+      "pose": "Idle_A",
+      "request": "idle-a-request.json",
+      "result": "idle-a-first-result.json",
+      "reason": "bow too short"
+    },
+    {
+      "pose": "Move_A",
+      "request": "move-a-request.json",
+      "result": "move-a-first-result.json",
+      "reason": "nearfore/hind phase unclear"
+    },
+    {
+      "pose": "Attack_01",
+      "request": "attack-01-request.json",
+      "result": "attack-01-first-result.json",
+      "reason": "wind ahead of tip"
+    },
+    {
+      "pose": "Attack_01",
+      "request": "attack-01-revision-request.json",
+      "result": "attack-01-revision-result.json",
+      "reason": "wind missing"
+    }
+  ],
+  "production": "one whole newly painted transparent pose per output; no compositing/pixel editing; no production contact sheet",
+  "adoptedCount": 11
+}

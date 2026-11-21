@@ -1,0 +1,138 @@
+{
+  "completed_outputs": 12,
+  "adopted_sources": [
+    {
+      "pose": "Idle_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-397db869-0aae-43e0-bc64-a97e0de419ab.png",
+      "request": "idle-a-request.json",
+      "whole_frame": true,
+      "status": "adopted original; formal runtime/author/registry verified",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Idle_A.png",
+      "sha256": "C3290CBB8B29C59C57565E117619C0B76B6352E2A565634DCE01DD5308313BEA",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Idle_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-dabb6632-055b-4a3f-b704-276199406614.png",
+      "request": "remaining-requests.json:0",
+      "whole_frame": true,
+      "status": "adopted original; formal runtime/author/registry verified",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Idle_B.png",
+      "sha256": "E5A46E5888C939D8ED4585CF251857F0EB8B5E19C957EB80B1202516526FFF8F",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "pose": "Fatigue_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-c065d014-ae2f-4e44-b283-d034a8179fad.png",
+      "request": "fatigue-a-revision-request.json",
+      "whole_frame": true,
+      "status": "adopted original; formal runtime/author/registry verified",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Fatigue_A.png",
+      "sha256": "FCDFE140551F67A39359C466544673E9B1B3F16BEDDA92754AC4A538C45AC3BD",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "pose": "Fatigue_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-23d03329-09bf-4d7c-ba83-03c08b3b1225.png",
+      "request": "fatigue-b-exact-request.json",
+      "whole_frame": true,
+      "status": "adopted original; formal runtime/author/registry verified",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Fatigue_B.png",
+      "sha256": "6457975F8A6A5BA1DDA6A9A53F79F4092680642B108FB65BA5D8A044D69EBDE1",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Move_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-ab3440d5-ce4f-445f-8958-52fb0078b271.png",
+      "request": "gait02/move-a-request.json",
+      "whole_frame": true,
+      "status": "adopted at Gait02; near thigh crosses foreground to front/right flat support, far rear toe; formal runtime/registration/20 native movement samples verified",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Move_A.png",
+      "sha256": "7A236E3D733890494799BCF3CD1AC51D5C70786947F30B2F3E20D9672735CB2A",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Move_B",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-6957cae4-7d3e-426a-8e5a-6f5001c87cfb.png",
+      "request": "remaining-requests.json:3; requested A, actual near-back phase adopted B",
+      "whole_frame": true,
+      "status": "adopted original; formal runtime/author/registry verified",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Move_B.png",
+      "sha256": "586E198C84987CB3837963E0B2D2335F5C6AD9D579FADE5C8DA1AC0872C6DF3E",
+      "width": 1374,
+      "height": 1145
+    },
+    {
+      "pose": "Attack_01",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-f7d7d2f7-ed1c-425b-8e57-b28c1e0996f6.png",
+      "request": "remaining-requests.json:5",
+      "whole_frame": true,
+      "status": "adopted original; formal runtime/author/registry verified",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Attack_01.png",
+      "sha256": "739B3C120FAC9469767EA798BA4D15933DCF7F007780DD2C88A58A9625899635",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "pose": "Attack_02",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-26873998-a2f9-4d98-b497-9c86c8091e20.png",
+      "request": "remaining-requests.json:6",
+      "whole_frame": true,
+      "status": "adopted original; formal runtime/author/registry verified",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Attack_02.png",
+      "sha256": "AC952C5D5C7D58F5CEC6EF2BEE5DC66A4BC98DFA7C7B9454B8D0900423A0CB35",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "pose": "Hit_Light",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-3a84fdad-edb2-4cd5-ad03-5ce304205883.png",
+      "request": "remaining-requests.json:7",
+      "whole_frame": true,
+      "status": "adopted original; formal runtime/author/registry verified",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Hit_Light.png",
+      "sha256": "C7DF2E0A384C3F0FAAA30BD63386E773FD4E47EDB52458A57B5F421C54416E51",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "pose": "Hit_Heavy",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-f279a11d-8d6e-4621-bede-a2357b150d58.png",
+      "request": "remaining-requests.json:8",
+      "whole_frame": true,
+      "status": "adopted original; formal runtime/author/registry verified",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Hit_Heavy.png",
+      "sha256": "767371A9580778C5748C72F6DD2661410255EBB41343DBCC3E32B4E3B7EBE7B2",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "rejected": [
+    {
+      "pose": "Fatigue_A first",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-65d4f7ce-c417-45e3-9cfa-02beddbf33ae.png",
+      "reason": "fatigue slump too mild/too similar to normal idle; replaced by independent whole-frame pose redraw"
+    },
+    {
+      "pose": "Move_A",
+      "cache": "C:/Users/Administrator/.codex/generated_images/01a1cd6b-b8e9-7c32-abe6-52f1e64fdd05/exec-0bd8f5d1-6250-47c8-a81f-ec44f4ef904c.png",
+      "request": "move-a-opposite-exact-request.json",
+      "whole_frame": true,
+      "status": "superseded at Gait02; inspection found same near-back/far-front support as B",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Move_A.png",
+      "sha256": "07A4A8B191D0E0CCB173E88843BCA0CDAD34BC36606490DFAE167E60327E2BE2",
+      "width": 1374,
+      "height": 1145,
+      "archive": "gait02/superseded-move-a-same-support.png"
+    }
+  ],
+  "unexecuted_requests": [
+    "remaining-requests.json:4 original B specification was not executed; original replacement A later superseded at Gait02 after same-phase review"
+  ],
+  "latest_audit": "AutoDoc/Temp/2026-11-12-Grizzik-OgreLongClub-Gait02-Report.md"
+}

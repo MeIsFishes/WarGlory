@@ -1,0 +1,21 @@
+{
+  "tool": "builtin_image_gen",
+  "newRequests": 4,
+  "successfulOutputs": 4,
+  "refusals": 0,
+  "adoptedSources": 1,
+  "supersededOutputs": 3,
+  "requestDirectory": "requests/",
+  "legacyTenSources": "../grizzik-explosive-archer-completion-20261112/current/",
+  "cliUsed": false,
+  "userDirective": "仅用内置工具",
+  "ranged": {
+    "file": "current/Crown_GOB_GrizzikFusion_ExplosiveArcher_Ranged_01.png",
+    "sha256": "c3c19a103e71c31dc8b8c2a39d6e8e9ca85d3d43644a218f69fb237ad2e89551",
+    "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Ranged_01.png",
+    "runtime": "Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Ranged_01.png",
+    "guid": "866c39dbd28f4ce40a8e1d1c3775a00e",
+    "width": 420,
+    "height": 280
+  }
+}

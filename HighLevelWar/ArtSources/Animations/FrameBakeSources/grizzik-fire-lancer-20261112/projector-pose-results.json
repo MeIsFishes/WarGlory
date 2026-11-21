@@ -1,0 +1,106 @@
+{
+  "actualCalls": 14,
+  "selectedNewSources": 9,
+  "superseded": 5,
+  "tool": "builtin image_gen",
+  "calls": [
+    {
+      "pose": "Idle_B",
+      "cache": "exec-3b936dce-fd22-430b-981e-a7f5fd08e755.png",
+      "promptFile": "request-projector-idleb.json",
+      "status": "selected-source",
+      "currentFile": "current/Crown_GOB_GrizzikFusion_FireLancer_Idle_B.png"
+    },
+    {
+      "pose": "Fatigue_A",
+      "cache": "exec-48ada252-8639-4ff7-9f66-b011ecda71bf.png",
+      "promptFile": "request-projector-fata.json",
+      "status": "superseded-upturned-steelpoint",
+      "archiveFile": "iterations/Fatigue_A_Projector_LeafAxisCandidate.png"
+    },
+    {
+      "pose": "Fatigue_A",
+      "cache": "exec-da3c1105-b93e-4dab-ad90-ce22f27ee56f.png",
+      "promptFile": "request-projector-fat-axis.json",
+      "status": "superseded-opaque-background-alpha220to241",
+      "archiveFile": "iterations/Fatigue_A_Projector_OpaqueHazeCandidate.png"
+    },
+    {
+      "pose": "Fatigue_B",
+      "cache": "exec-35c5cd96-bed0-4b5b-94cf-f461ff29761d.png",
+      "promptFile": "request-projector-fatb.json",
+      "status": "selected-source",
+      "currentFile": "current/Crown_GOB_GrizzikFusion_FireLancer_Fatigue_B.png"
+    },
+    {
+      "pose": "Move_A",
+      "cache": "exec-8fc43613-7e32-42a6-b39d-13cec9c25201.png",
+      "promptFile": "request-projector-movea.json",
+      "status": "selected-source-near-leg-back",
+      "currentFile": "current/Crown_GOB_GrizzikFusion_FireLancer_Move_A.png"
+    },
+    {
+      "pose": "Move_B",
+      "cache": "exec-692ccaab-b466-4ec4-b3ec-dda125774886.png",
+      "promptFile": "request-projector-moveb.json",
+      "status": "selected-source-near-leg-front",
+      "currentFile": "current/Crown_GOB_GrizzikFusion_FireLancer_Move_B.png"
+    },
+    {
+      "pose": "Attack_01",
+      "cache": "exec-4e7aea3e-33ed-432d-8200-0bb64a8f4bc1.png",
+      "promptFile": "request-projector-attack01.json",
+      "status": "superseded-long-thrust-wind-upturned-point",
+      "archiveFile": "iterations/Attack_01_Projector_LongWindCandidate.png"
+    },
+    {
+      "pose": "Attack_01",
+      "cache": "exec-8ee6cc9a-9628-43f0-bc96-48897e9a4b48.png",
+      "promptFile": "request-projector-attack01-fix.json",
+      "status": "selected-source",
+      "currentFile": "current/Crown_GOB_GrizzikFusion_FireLancer_Attack_01.png"
+    },
+    {
+      "pose": "Attack_02",
+      "cache": "exec-34a1e660-fbf1-4ecd-89bd-a60044e93f49.png",
+      "promptFile": "request-projector-attack02.json",
+      "status": "selected-source",
+      "currentFile": "current/Crown_GOB_GrizzikFusion_FireLancer_Attack_02.png"
+    },
+    {
+      "pose": "Hit_Light",
+      "cache": "exec-8b8018d9-e638-4935-a08d-8ea97b5c6e17.png",
+      "promptFile": "request-projector-hitlight.json",
+      "status": "superseded-upturned-steelpoint",
+      "archiveFile": "iterations/Hit_Light_Projector_LeafAxisCandidate.png"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "cache": "exec-8f52e854-4b9f-4eb8-ab2a-f789697762eb.png",
+      "promptFile": "request-projector-hitheavy.json",
+      "status": "superseded-body-localmass-inflated",
+      "archiveFile": "iterations/Hit_Heavy_Projector_BulkCandidate.png"
+    },
+    {
+      "pose": "Hit_Heavy",
+      "cache": "exec-e0aacda0-99e6-4a72-830e-0a2e6d149150.png",
+      "promptFile": "request-projector-hitheavy-fix.json",
+      "status": "selected-source",
+      "currentFile": "current/Crown_GOB_GrizzikFusion_FireLancer_Hit_Heavy.png"
+    },
+    {
+      "pose": "Hit_Light",
+      "cache": "exec-e016d993-6940-4b00-9e50-8f4ee7e9eaba.png",
+      "promptFile": "request-projector-hitlight-fix.json",
+      "status": "selected-source",
+      "currentFile": "current/Crown_GOB_GrizzikFusion_FireLancer_Hit_Light.png"
+    },
+    {
+      "pose": "Fatigue_A",
+      "cache": "exec-e6899760-106a-4c7b-bac6-357d214e249b.png",
+      "promptFile": "request-projector-fat-alpha.json",
+      "status": "selected-source",
+      "currentFile": "current/Crown_GOB_GrizzikFusion_FireLancer_Fatigue_A.png"
+    }
+  ]
+}
