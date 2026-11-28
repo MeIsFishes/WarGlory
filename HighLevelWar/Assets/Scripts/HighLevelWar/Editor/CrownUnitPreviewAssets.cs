@@ -16,7 +16,8 @@ namespace HighLevelWar.Editor
     {
         private const string Output="Assets/Resources/Crown/Art/Units/Previews/";
         private const string Evidence="AutoDoc/Temp/CombatAnimation20260926/unit-previews/";
-        public static string Build(string onlyVisual=null,string[] visuals=null,bool includeStaged=false)
+        public static string Build(string onlyVisual=null,string[] visuals=null,bool includeStaged=false,
+            bool preserveImporterSettings=false)
         {
             if(EditorApplication.isPlaying || EditorApplication.isCompiling)throw new InvalidOperationException("Idle Edit Mode required");
             if(includeStaged && onlyVisual==null && (visuals==null || visuals.Length==0))
@@ -120,8 +121,18 @@ namespace HighLevelWar.Editor
                     }
                     if(opaque<1000)throw new InvalidOperationException("Empty unit preview "+layout.UnitId);
                     pixels.SetPixels(colors);pixels.Apply();string key=string.IsNullOrEmpty(layout.PreviewSpriteKey)?layout.UnitId+"_Preview":layout.PreviewSpriteKey;string path=Output+key+".png";
+                    if(preserveImporterSettings && AssetImporter.GetAtPath(path) is not TextureImporter)
+                        throw new InvalidOperationException("Existing preview importer required: "+path);
                     File.WriteAllBytes(path,pixels.EncodeToPNG());AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
-                    var importer=(TextureImporter)AssetImporter.GetAtPath(path);importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;importer.alphaIsTransparency=true;importer.mipmapEnabled=false;importer.npotScale=TextureImporterNPOTScale.None;importer.maxTextureSize=stagedPreview?Mathf.NextPowerOfTwo(pixels.width):512;importer.textureCompression=TextureImporterCompression.Uncompressed;importer.wrapMode=TextureWrapMode.Clamp;importer.SaveAndReimport();
+                    if(!preserveImporterSettings)
+                    {
+                        var importer=(TextureImporter)AssetImporter.GetAtPath(path);
+                        importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;
+                        importer.alphaIsTransparency=true;importer.mipmapEnabled=false;importer.npotScale=TextureImporterNPOTScale.None;
+                        importer.maxTextureSize=stagedPreview?Mathf.NextPowerOfTwo(pixels.width):512;
+                        importer.textureCompression=TextureImporterCompression.Uncompressed;
+                        importer.wrapMode=TextureWrapMode.Clamp;importer.SaveAndReimport();
+                    }
                     layout.PreviewSpriteKey=key;layout.PreviewScale=extent/46;layout.PreviewOffset=new Vector2(center.x,center.y)-new Vector2(0,3);
                     rows.Add(layout.UnitId+"\t"+clip.Id+"\t"+key+"\t"+layout.PreviewScale+"\t"+layout.PreviewOffset+"\t"+new FileInfo(path).Length);
                 }

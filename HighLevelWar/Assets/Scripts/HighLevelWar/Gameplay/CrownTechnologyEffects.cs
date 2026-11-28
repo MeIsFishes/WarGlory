@@ -6,7 +6,7 @@ namespace HighLevelWar
     public enum ECrownTechnologyEffect { Invalid=0, RewardDeaths=1, ApplySpawnMovement=2, InstantReload=5, HealingSplash=6, ApplyArmorShred=7, ExpireArmorShred=8, ConsumeSpawnMovement=9, RestoreSp=10 }
     public static class CrownTechnologyEffects
     {
-        private const string SpawnSource="technology:spawn-movement";
+        internal const string SpawnSource="technology:spawn-movement";
         public static int MovementNextOwnTurn(CrownBattleState state,CrownUnitState unit)
         {
             var stats=CrownAttributeRules.ForUnit(unit);
@@ -85,7 +85,7 @@ namespace HighLevelWar
                     foreach(var subject in state.Units)
                     {
                         if(subject==context.Target || CrownBoardRules.Distance(context.Target,context.Target.Cell,subject)>range)continue;
-                        CrownHealingRules.ApplySingle(state,context.Unit,subject,amount,multiplier,context.AttackId);
+                        CrownHealingRules.ApplySingle(state,context.Unit,subject,amount,multiplier,context.AttackId,splash:true);
                     }
                     return true;
                 case ECrownTechnologyEffect.RewardDeaths:
@@ -140,6 +140,49 @@ namespace HighLevelWar
             source.AllTags==0 && source.AnyTags==0 && source.ExcludedTags==0 && (source.AnyUnitIds==null || source.AnyUnitIds.Length==0);
 
     }
+    public enum CrownHitStatusOperation { StunWithDamage, Bleed }
+
+    [TaskComment("在正式攻击命中后，根据攻击和来源筛选施加击晕或流血")]
+    public sealed class TaskOnceCrownHitStatus : TaskOnceBase
+    {
+        private CrownHitStatusOperation operation;
+        public enum EField { Operation }
+        protected override void RegisterFields()
+            =>RegisterField(EField.Operation,operation,(f,c)=>operation=ReadEnum<CrownHitStatusOperation>(f,c));
+        protected override void OnTaskCollect()=>operation=default;
+
+        protected override EOnceState OnExecute()
+        {
+            var c=(TaskContextCrownBuff)TaskContext;
+            var damage=c.Damage;var round=damage?.AttackRound;var target=damage?.Target;
+            if(c.Event!=CrownCombatEventKind.DamageCompleted || round==null || c.Unit!=damage.Actor || target==null ||
+                damage.Loss.DamageRoll<=0 || !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner) ||
+                damage.AttackId!=CrownTaskInputs.Text(c,"AttackIdFilter"))return EOnceState.Succeeded;
+            int amount=checked((int)c.GetBlackBoardLongValue("Amount")),turns=checked((int)c.GetBlackBoardLongValue("Turns"));
+            if(amount<=0 || turns<=0)return EOnceState.Failed;
+            switch(operation)
+            {
+                case CrownHitStatusOperation.StunWithDamage:
+                    if(round.Counter || round.Skill || round.ForcedContact || round.HitStatusRolled)return EOnceState.Succeeded;
+                    double chance=c.GetBlackBoardDoubleValue("Probability");
+                    if(!double.IsFinite(chance) || chance<0 || chance>1)return EOnceState.Failed;
+                    round.HitStatusRolled=true;
+                    if(CrownCombatRules.NextRandom(c.State,10000)<Math.Round(chance*10000) && target.Hp>0)
+                    {
+                        CrownCombatRules.ApplyEffectDamage(c.State,c.Unit.Id,c.Unit.Owner,target,amount,c.SkillId,ECrownAttackTag.None);
+                        if(target.Hp>0)CrownBuffRules.Stun(c.State,target,turns);
+                    }
+                    return EOnceState.Succeeded;
+                case CrownHitStatusOperation.Bleed:
+                    int maximum=checked((int)c.GetBlackBoardLongValue("MaxLayers"));
+                    if(maximum<=0)return EOnceState.Failed;
+                    if(target.Hp>0)CrownBuffRules.Bleed(c.Unit,target,c.SkillId,amount,turns,maximum);
+                    return EOnceState.Succeeded;
+                default:return EOnceState.Failed;
+            }
+        }
+    }
+
     [TaskComment("执行已具备科技能力的事件效果，参数来自本次事件黑板；错误事件或操作失败")]
     public sealed class TaskOnceCrownTechnologyEffect : TaskOnceBase
     {

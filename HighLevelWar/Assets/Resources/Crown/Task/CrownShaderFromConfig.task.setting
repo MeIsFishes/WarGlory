@@ -1,0 +1,21 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownAnimationEvent",
+    "Root": "Root",
+    "Nodes": [
+        {
+            "Name": "Root",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": { "Tasks": ["SubmitShader"] },
+            "Conditions": { "Enter": [], "During": [], "Exit": [] }
+        },
+        {
+            "Name": "SubmitShader",
+            "Type": "HighLevelWar.TaskOnceCrownShader",
+            "Fields": { "Config": { "Source": "Blackboard", "Value": "Crown.Shader.Config" } },
+            "ConnectPoints": {},
+            "Conditions": { "Enter": [], "During": [], "Exit": [] }
+        }
+    ]
+}

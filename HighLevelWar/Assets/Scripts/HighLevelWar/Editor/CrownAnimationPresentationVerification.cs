@@ -28,7 +28,7 @@ namespace HighLevelWar.Editor
                 float Fill()=>view.HealthFill.rectTransform.rect.width;
                 var green=view.HealthFill.color;
                 Check(green.g>green.r && green.a==1 && view.HealthTrail.color.a>0 && view.HealthTrail.color.a<1,"opaque green fill and translucent green trail");
-                Check(view.HealthTrail.transform.GetSiblingIndex()<view.HealthFill.transform.GetSiblingIndex() && !view.HealthTrail.raycastTarget,"trail behind fill without input interception");
+                Check(view.HealthTrail.Renderer.sortingOrder<view.HealthFill.Renderer.sortingOrder && view.HealthTrail.GetComponentInChildren<UnityEngine.UI.Graphic>(true)==null && view.HealthTrail.GetComponentInChildren<Collider2D>(true)==null,"trail behind fill without input interception");
                 controller.UnitStatus(unit,false);float full=Fill();
                 Check(!view.HealthTrail.enabled,"initial display has no damage trail");
                 unit.Hp=maximum/2;controller.UnitStatus(unit,false);
@@ -92,7 +92,7 @@ namespace HighLevelWar.Editor
                     for(int i=0;i<3;i++)Set(i,maxima[i]);ui.Bind();Refresh();
                     float full=Fill(row);var color=fills[row].color;var translucent=trails[row].color;
                     Check(Mathf.Approximately(color.r,translucent.r) && Mathf.Approximately(color.g,translucent.g) && Mathf.Approximately(color.b,translucent.b) && translucent.a>0 && translucent.a<1,name+" trail matches fill with lower alpha");
-                    Check(trails[row].transform.GetSiblingIndex()<fills[row].transform.GetSiblingIndex() && !trails[row].raycastTarget && trails[row].material==fills[row].material,name+" serialized trail order material and input");
+                    Check(trails[row].Renderer.sortingOrder<fills[row].Renderer.sortingOrder && trails[row].GetComponentInChildren<UnityEngine.UI.Graphic>(true)==null && trails[row].GetComponentInChildren<Collider2D>(true)==null && trails[row].Renderer.sharedMaterial==fills[row].Renderer.sharedMaterial,name+" serialized trail order material and input");
                     Check(!trails[row].enabled && tracks[row].gameObject.activeSelf,name+" initial display is settled");
                     Set(row,maxima[row]/2);Refresh();float half=Fill(row);
                     Check(half<full && Mathf.Approximately(Trail(row),full) && trails[row].enabled,name+" loss immediate with retained trail");
@@ -189,6 +189,53 @@ namespace HighLevelWar.Editor
             }
         }
         public static string RunTowerTemplates()=>CrownProjectileTaskAssets.VerifyAll();
+        public static string RunConcurrentCast()
+        {
+            ResourceApi.Initialize();
+            using var data=new CrownVerificationDataScope();
+            for(int level=1;level<=5;level++)
+            {
+                var battle=new CrownBattleComponent{State=new CrownBattleState{Phase=CrownPhase.Presenting,
+                    ActiveMap=new CrownMapDefinition{Width=12,Height=12}}};
+                battle.AnnouncedTurnPlayer=battle.State.CurrentPlayer;
+                battle.AnnouncedOwnTurn=battle.State.Armies[battle.State.CurrentPlayer].Info.OwnTurn;
+                var actor=new CrownUnitState{Id=1,UnitId="Empire_Morgan",HeroLevel=level,Hp=50,Cell=new CrownCell(3,4)};
+                var target=new CrownUnitState{Id=2,UnitId="Empire_Spearman",Hp=50,Cell=new CrownCell(5,4)};
+                battle.VisualUnits.Add(actor);battle.VisualUnits.Add(target);
+                try
+                {
+                    foreach(string attack in new[]{"Fireball","Lightning","Thunder"})
+                    {
+                        var strike=new CrownBattleEvent{Kind="散射",Actor=1,Target=2,Cell=target.Cell,
+                            AttackId="Empire_Morgan_"+attack,StrikeCount=1,StrikeIndex=1};
+                        var before=CrownPresentation.SampleActionPose(battle,strike,actor,1.199f);
+                        var after=CrownPresentation.SampleActionPose(battle,strike,actor,1.201f);
+                        if(before.Clip!=CrownAnimationRules.Action(battle,strike,actor) || ReferenceEquals(before.Clip,after.Clip) ||
+                            !before.Style.Overlay.Sample(1.199f,out _) || before.Style.Overlay.Sample(1.201f,out _))
+                            throw new InvalidOperationException("Incorrect pose or staff lifetime: "+attack+", level "+level);
+                    }
+                    var cast=new CrownBattleEvent{Kind="技能动画",SubjectId="MorganCast",Actor=1,Target=1,Cell=target.Cell};
+                    battle.PresentationEvents.Add(cast);
+                    battle.PresentationEvents.Add(new CrownBattleEvent{Kind="区域伤害",Actor=1,Target=2,Cell=target.Cell,
+                        HitType=CrownHitType.FireHeavy,HpAfter=45,HpLoss=5,AttackId="Empire_Morgan_Burn"});
+                    if(Mathf.Abs(CrownPresentation.Duration(battle,cast)-.6f)>.0001f)
+                        throw new InvalidOperationException("Burn propagation moved from original cast time");
+                    CrownPresentation.Tick(battle,.599f,false);
+                    if(target.Hp!=50 || battle.PresentationIndex!=0)throw new InvalidOperationException("Early burn");
+                    CrownPresentation.Tick(battle,.002f,false);
+                    if(target.Hp!=45 || battle.PresentationIndex!=1 || battle.ContinuingPose.Clip==null ||
+                        Mathf.Abs(battle.ContinuingPose.Seconds-.601f)>.0001f)
+                        throw new InvalidOperationException("Burn impact and casting tail did not overlap");
+                    CrownPresentation.Tick(battle,.598f,false);
+                    if(!battle.ContinuingPose.Style.Overlay.Sample(battle.ContinuingPose.Seconds,out _))
+                        throw new InvalidOperationException("Burn lost its staff overlay before 1.2 s");
+                    CrownPresentation.Tick(battle,.002f,false);
+                    if(battle.ContinuingPose.Clip!=null)throw new InvalidOperationException("Burn pose outlived 1.2 s");
+                }
+                finally{battle.Animations.Clear();battle.VisualUnits.Clear();}
+            }
+            return "20 cast poses and staff overlays: 1.2 s. Burn impact: 0.6 s at levels 1–5.";
+        }
         public static string RunMultiStrikeEcho()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");

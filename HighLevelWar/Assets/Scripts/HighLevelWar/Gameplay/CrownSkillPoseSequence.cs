@@ -51,6 +51,24 @@ namespace HighLevelWar
 
     public static partial class CrownPresentation
     {
+        // Preserve the visual sample before advancing releases the current event's animation leases.
+        private static void ContinueCastPose(CrownBattleComponent battle,CrownBattleEvent entry,float eventDuration)
+        {
+            bool skill=entry.Kind=="技能动画" && !string.IsNullOrEmpty(entry.SubjectId);
+            if(!skill && !CrownProjectileSystem.IsAttack(entry) || entry.Pose.Enabled || entry.ChainIndex>1)return;
+            var actor=battle.VisualUnits.Find(u=>u.Id==entry.Actor);
+            if(actor==null)return;
+            var clip=skill?battle.Animations.Event(battle,entry.SubjectId,CrownBoardRules.UnitData(actor).VisualId,entry):
+                CrownAnimationRules.Action(battle,entry,actor);
+            if(battle.PresentationTime>=clip.ActionSettings.ConcurrentPoseSeconds)return;
+            var target=battle.VisualUnits.Find(u=>u.Id==entry.Target);
+            var style=Style(battle,clip,entry,actor,target);
+            battle.Playback.RetainPose(new CrownActionPoseSample{Event=entry,Clip=clip,Frame=style.HasFrame?style.Frame:0,
+                Seconds=battle.PresentationTime,Style=style});
+            if(style.Overlay.Sample(Math.Max(0,eventDuration-.00001f),out var local))
+                battle.Playback.ContinuingOverlayFrame=style.Overlay.Animation.FrameAt(local);
+        }
+
         public static CrownActionPoseSample SampleActionPose(CrownBattleComponent battle,CrownBattleEvent entry,CrownUnitState actor,float seconds)
         {
             if(entry.Pose.Enabled)
@@ -88,6 +106,7 @@ namespace HighLevelWar
             var style=Style(battle,action,entry,actor,target);
             int frame=style.HasFrame?style.Frame:0;
             float hold=style.HoldSeconds>0?style.HoldSeconds:Math.Max(action.PoseSeconds(frame),style.Duration);
+            if(action.ActionSettings.ConcurrentPoseSeconds>0)hold=action.ActionSettings.ConcurrentPoseSeconds;
             var flight=FlightForStrike(battle,entry);
             if(flight.ReturnsToCaster)hold=Math.Max(hold,2*flight.FlightSeconds);
             var selected=seconds>=hold?battle.Animations.Event(battle,"Idle",CrownBoardRules.UnitData(actor).VisualId,entry):action;

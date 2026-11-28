@@ -7,6 +7,7 @@ namespace HighLevelWar
     public struct CrownProjectileStyle
     {
         public string SpriteKey,AnimationId;
+        [NonSerialized] public CrownProjectileCsvData SurfaceDefinition;
         public string TetherKey;
         public bool ReturnProjectile;
         public float SpinSpeed;
@@ -21,7 +22,7 @@ namespace HighLevelWar
             if(!Finite(SpinSpeed) || Beam && ReturnProjectile)throw new InvalidOperationException("Invalid projectile return/spin mode");
             if(BeamHoldSeconds<0 || !Finite(BeamHoldSeconds) || Beam && (ArcHeight!=0 || HasBallisticTrajectory))
                 throw new InvalidOperationException("Invalid beam style");
-            if(string.IsNullOrWhiteSpace(SpriteKey) || !CrownUnitPoses.PositiveFinite(Speed) ||
+            if(SurfaceDefinition==null && string.IsNullOrWhiteSpace(SpriteKey) && string.IsNullOrWhiteSpace(AnimationId) || !CrownUnitPoses.PositiveFinite(Speed) ||
                 !CrownUnitPoses.PositiveFinite(Size) || ArcHeight<0 || float.IsNaN(ArcHeight) || float.IsInfinity(ArcHeight))
                 throw new InvalidOperationException("Invalid projectile style");
             if(HasBallisticTrajectory && (!Finite(Velocity.x) || !Finite(Velocity.y) ||
@@ -43,7 +44,7 @@ namespace HighLevelWar
             if(context.HasProjectileStyle)throw new InvalidOperationException("Projectile style already submitted");
             var row=CrownProjectileCsvData.Require(ProjectileId);row.Validate();
             float Gravity=row.Gravity,ArcHeight=row.ArcHeight,FlightTimeScaleMin=row.FlightTimeScaleMin,FlightTimeScaleMax=row.FlightTimeScaleMax;
-            var style=new CrownProjectileStyle{SpriteKey=row.SpriteKey,AnimationId=row.AnimationId,Speed=row.Speed,Size=row.Size,ArcHeight=row.ArcHeight,
+            var style=new CrownProjectileStyle{SpriteKey=row.SpriteKey,AnimationId=row.AnimationId,SurfaceDefinition=row.HasSurface?row:null,Speed=row.Speed,Size=row.Size,ArcHeight=row.ArcHeight,
                 Beam=row.Beam,BeamHoldSeconds=row.BeamHoldSeconds,ReturnProjectile=row.ReturnProjectile,SpinSpeed=row.SpinSpeed,TetherKey=row.TetherKey};
             style.Validate();
             if(!CrownProjectileStyle.Finite(Gravity) || Gravity<0)throw new InvalidOperationException("Invalid projectile gravity");
@@ -101,8 +102,12 @@ namespace HighLevelWar
     {
         public static CrownProjectileStyle Resolve(CrownAttackAnimation action,CrownAnimationData animation,
             CrownBattleEvent e,CrownUnitState actor,CrownUnitState interaction,Vector2? start=null,Vector2? end=null)
+            =>Resolve(action.ProjectileId,animation,e,actor,interaction,start,end);
+
+        public static CrownProjectileStyle Resolve(string projectileId,CrownAnimationData animation,
+            CrownBattleEvent e,CrownUnitState actor,CrownUnitState interaction,Vector2? start=null,Vector2? end=null)
         {
-            var definition=CrownProjectileCsvData.Require(action.ProjectileId);
+            var definition=CrownProjectileCsvData.Require(projectileId);
             var context=TaskApi.CreateContext<TaskContextCrownAnimationEvent>();
             try
             {
@@ -120,7 +125,7 @@ namespace HighLevelWar
                 context.SetBlackBoardDoubleValue("Crown.Projectile.HeavyAttack",e.HeavyAttack?1:0);
                 var state=TaskApi.RunImmediate("CrownProjectileStyle",context);
                 if(state!=ETaskRunState.Succeeded || !context.HasProjectileStyle)
-                    throw new InvalidOperationException("Projectile Task must synchronously submit one style: "+action.ProjectileTaskKey);
+                    throw new InvalidOperationException("Projectile Task must synchronously submit one style: "+projectileId);
                 var resolved=context.ProjectileStyle;
                 resolved.Validate();
                 return resolved;

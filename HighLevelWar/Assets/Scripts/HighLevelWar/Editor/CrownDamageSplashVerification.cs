@@ -30,38 +30,197 @@ namespace HighLevelWar.Editor
             }
             CrownUnitState Unit(CrownBattleState s,string id,int owner,int x,int y)
                 =>CrownEconomyRules.AddUnit(s,id,owner,new CrownCell(x,y),false,shield:0);
-            void Strike(CrownBattleState s,CrownUnitState actor,CrownUnitState target,bool counter=false)
+            void ReleaseState(CrownBattleState state)
             {
+                state.AttackPreviewCache?.CollectToPool();state.AttackPreviewCache=null;
+                foreach(var unit in state.Units)unit.CollectToPool();
+                state.Units.Clear();
+            }
+            void Strike(CrownBattleState s,CrownUnitState actor,CrownUnitState target,bool counter=false,string attackId=null)
+            {
+                attackId??=weapon.Id;
                 var context=TaskApi.CreateContext<TaskContextCrownAttack>();
-                var payload=CrownAttackData.Acquire(s,actor,target,weapon.Id);
+                var payload=CrownAttackData.Acquire(s,actor,target,attackId);
                 try
                 {
                     void Input(string name,object value)=>typeof(TaskContextCrownAttack).GetField(name,
                         System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(context,value);
-                    Input("State",s);Input("Attacker",actor);Input("Target",target);Input("AttackId",weapon.Id);Input("Counter",counter);
+                    Input("State",s);Input("Attacker",actor);Input("Target",target);Input("AttackId",attackId);Input("Counter",counter);
                     payload.Process(context,target,target.Cell,counter?"反击":"攻击",1,1);
                 }
                 finally{payload.Release();context.CollectToPool();}
             }
             try
             {
+                Check(oldMin==18 && oldMax==26,"half-mammoth normal attack is configured for 18 to 26");
                 weapon.DamageMin=weapon.DamageMax=40;weapon.Strikes=1;
                 var skill=DataApi.GetData<CrownSkillCsvData>("mammoth-splash");
                 Check(skill!=null && skill.IsPassive && skill.PassiveTask=="CrownPassiveDamage","splash uses the unit-owned passive mount");
+                Check(weapon.BuildTask=="CrownAttackMammothSweep" &&
+                    TaskApi.ValidateImmediateDefinition(weapon.BuildTask,typeof(TaskContextCrownAttackBuild))==null,
+                    "half-mammoth normal attack selects its own valid build graph");
                 Check(TaskApi.ValidateImmediateDefinition("CrownDamageSplash",typeof(TaskContextCrownBuff))==null,"splash effect graph validates");
-                Check(ResourceApi.LoadSprite(skill.IconKey)!=null,"explosion icon resolves through the resource API");
-                var large=DataApi.GetEnumerator<CrownUnitCsvData>().Where(u=>u.FootprintWidth==2 && u.FootprintHeight==2).ToArray();
-                Check(large.Length==5 && large.All(u=>u.SkillIds.Count(id=>id=="goblin-poor-defense")==1),"all five 2x2 unit definitions have exactly one existing poor-defense skill");
-                var roster=State();
-                for(int i=0;i<large.Length;i++)
+                Check(ResourceApi.LoadSprite(skill.IconKey)!=null,"sweep icon resolves through the resource API");
+                void CheckFusionSplash(string recipe,bool ranged,bool expected)
                 {
-                    var born=Unit(roster,large[i].Id,0,2+i*3,12);
-                    Check(CrownBoardRules.UnitData(born).CounterDamageReduction==50,"innate poor-defense applies on birth: "+large[i].Id);
+                    var arena=State();
+                    string id="Goblin_GrizzikFusion_"+recipe;
+                    var attacker=Unit(arena,id,0,3,4);
+                    int x=ranged?5:4;
+                    var main=Unit(arena,"Shared_Priest",1,x,4);
+                    var nearby=Unit(arena,"Shared_Priest",1,x,5);
+                    int hp=nearby.Hp;
+                    Strike(arena,attacker,main,attackId:id+(ranged?"_Ranged":"_Melee"));
+                    Check((nearby.Hp<hp)==expected,recipe+(ranged?" ranged":" melee")+(expected?" splashes":" hits only its target"));
+                }
+                foreach(string recipe in new[]{"Bomber","ExplosiveArcher","WandererSaboteur","WandererNightFlower"})
+                {
+                    CheckFusionSplash(recipe,false,false);
+                    CheckFusionSplash(recipe,true,true);
+                }
+                CheckFusionSplash("BurstBlade",false,true);
+                CheckFusionSplash("FireLancer",false,true);
+                CheckFusionSplash("WandererBlastRaider",false,true);
+                CheckFusionSplash("WandererArsonist",false,true);
+                CheckFusionSplash("WandererArsonist",true,false);
+                CheckFusionSplash("WandererOutlaw",false,true);
+                CheckFusionSplash("WandererOutlaw",true,true);
+                CheckFusionSplash("WandererThunderRider",false,false);
+                CheckFusionSplash("WandererThunderRider",true,false);
+                var blast=State();
+                var bomber=Unit(blast,"Goblin_GrizzikFusion_Bomber",0,1,0);
+                var blastTarget=Unit(blast,"Shared_Priest",1,3,0);
+                var allyTarget=Unit(blast,"Shared_Priest",2,3,1);
+                var enemyTarget=Unit(blast,"Shared_Priest",1,4,0);
+                var offAxis=Unit(blast,"Shared_Priest",1,4,1);
+                allyTarget.Hp=enemyTarget.Hp=blastTarget.Hp=60;
+                blastTarget.TemporaryArmor=100;allyTarget.TemporaryArmor=5;
+                int diagonalHpBefore=offAxis.Hp;
+                var battle=new CrownBattleComponent{State=blast,AnnouncedTurnPlayer=0,AnnouncedOwnTurn=1};
+                var bomb=DataApi.GetData<CrownAttackCsvData>("Goblin_GrizzikFusion_Bomber_Ranged");
+                int bombMin=bomb.DamageMin,bombMax=bomb.DamageMax;
+                try
+                {
+                    CrownNavigationCache.For(blast);CrownResourceRules.Initialize(blast);CrownBoardRules.UpdateVisibility(blast);
+                    CrownPresentation.Capture(battle);
+                    bomb.DamageMin=bomb.DamageMax=40;
+                    Strike(blast,bomber,blastTarget,attackId:bomb.Id);
+                    var header=blast.Events[0];
+                    Check(header.ChainBlast && header.ChainBlastCenter.Equals(blastTarget.Cell) && header.AreaResultCount==2,
+                        "the ranged blast records center and both orthogonal secondary results");
+                    Check(blastTarget.Hp==59 && allyTarget.Hp==37 && enemyTarget.Hp==32 && offAxis.Hp==diagonalHpBefore,
+                        "blast applies 70 percent pre-mitigation damage to enemy and allied targets, each with their own armor");
+                    Check(blast.Events.Take(3).All(e=>(e.HitPresentation&CrownHitPresentationOptions.MuteSound)!=0),
+                        "the primary and both delayed hits suppress ordinary impact sound");
+                    Check(header.ChainBlastBlockedDirections==8,"the blast marks the off-board direction without affecting other branches");
+                    blast.Phase=CrownPhase.Presenting;blast.PhaseAfterPresentation=CrownPhase.Ready;
+                    float impact=CrownPresentation.ImpactAt(battle,header);
+                    CrownPresentation.Tick(battle,impact+.01f,false);
+                    int VisualHp(int id)=>battle.VisualUnits.Single(u=>u.Id==id).Hp;
+                    Check(VisualHp(blastTarget.Id)==59 && VisualHp(allyTarget.Id)==60 && VisualHp(enemyTarget.Id)==60,
+                        "projectile impact reveals only the primary damage");
+                    CrownPresentation.Tick(battle,.58f,false);
+                    Check(VisualHp(allyTarget.Id)==60 && VisualHp(enemyTarget.Id)==60,"secondary health waits the full independent delay");
+                    CrownPresentation.Tick(battle,.02f,false);
+                    Check(VisualHp(allyTarget.Id)==37 && VisualHp(enemyTarget.Id)==32,"both secondary targets react after 0.6 seconds");
+                }
+                finally
+                {
+                    bomb.DamageMin=bombMin;bomb.DamageMax=bombMax;
+                    CrownPresentation.ClearSnapshot(battle);
+                }
+                int covered=0,explosions=0;
+                foreach(var definition in DataApi.GetEnumerator<CrownUnitCsvData>().Where(u=>u.Id.StartsWith("Goblin_GrizzikFusion_",StringComparison.Ordinal)))
+                    foreach(string attackId in definition.AttackIds)
+                    {
+                        var arena=State();
+                        try
+                        {
+                            var attacker=Unit(arena,definition.Id,0,2,5);
+                            var main=Unit(arena,"Shared_Priest",1,6,5);
+                            var adjacentAlly=Unit(arena,"Shared_Priest",2,7,5);
+                            var tags=DataApi.GetData<CrownAttackCsvData>(attackId).EffectiveTags;
+                            bool expected=(tags&ECrownAttackTag.Melee)!=0 && definition.SkillIds.Contains("grizzik-chain-blast") ||
+                                (tags&ECrownAttackTag.Ranged)!=0 && definition.SkillIds.Contains("grizzik-ranged-splash");
+                            Strike(arena,attacker,main,attackId:attackId);
+                            Check(arena.Events.Any(e=>e.AttackId==attackId && e.ChainBlast)==expected &&
+                                arena.Events.Count(e=>e.Kind=="区域伤害" && e.Target==adjacentAlly.Id)==(expected?1:0),
+                                attackId+" fires its matching blast exactly once");
+                            covered++;if(expected)explosions++;
+                        }
+                        finally{states.RemoveAt(states.Count-1);ReleaseState(arena);}
+                    }
+                Check(covered==93 && explosions==30,"all 93 fusion attacks route exactly 30 chain blasts");
+                foreach(string recipe in new[]{"WandererSaboteur","WandererNightFlower","WandererOutlaw"})
+                {
+                    var savedBattle=State();
+                    var definition=DataApi.GetData<CrownUnitCsvData>("Goblin_GrizzikFusion_"+recipe);
+                    var innateSkills=definition.SkillIds;
+                    CrownUnitState restored;
+                    try
+                    {
+                        definition.SkillIds=innateSkills.Where(id=>id!="grizzik-ranged-splash").ToArray();
+                        restored=Unit(savedBattle,definition.Id,0,2,5);
+                    }
+                    finally{definition.SkillIds=innateSkills;}
+                    var target=Unit(savedBattle,"Shared_Priest",1,4,5);
+                    var adjacentAlly=Unit(savedBattle,"Shared_Priest",2,4,6);
+                    Strike(savedBattle,restored,target,attackId:definition.Id+"_Ranged");
+                    Check(restored.Skills.Count(s=>s.Id=="grizzik-ranged-splash")==1 &&
+                        restored.Skills.Any(s=>s.Id=="grizzik-chain-blast")==innateSkills.Contains("grizzik-chain-blast") &&
+                        savedBattle.Events.Count(e=>e.Kind=="区域伤害" && e.Target==adjacentAlly.Id)==1,
+                        "restored "+recipe+" recovers the configured demolition routes");
+                }
+                var obsolete=State();
+                var wanderer=Unit(obsolete,"Goblin_GrizzikFusion_WandererPursuer",0,2,5);
+                var wandererTarget=Unit(obsolete,"Shared_Priest",1,6,5);
+                var wandererNeighbor=Unit(obsolete,"Shared_Priest",2,7,5);
+                CrownSkillRules.Grant(wanderer,"grizzik-ranged-splash");
+                Strike(obsolete,wanderer,wandererTarget,attackId:"Goblin_GrizzikFusion_WandererPursuer_Ranged");
+                Check(!wanderer.Skills.Any(s=>s.Id=="grizzik-ranged-splash") &&
+                    !obsolete.Events.Any(e=>e.Kind=="区域伤害" && e.Target==wandererNeighbor.Id),
+                    "restored Wanderer summon discards obsolete ranged demolition");
+                var obsoleteMelee=State();
+                var fieldSkirmisher=Unit(obsoleteMelee,"Goblin_GrizzikFusion_WandererThunderRider",0,3,4);
+                var fieldTarget=Unit(obsoleteMelee,"Shared_Priest",1,4,4);
+                var fieldNeighbor=Unit(obsoleteMelee,"Shared_Priest",1,4,5);
+                CrownSkillRules.Grant(fieldSkirmisher,"grizzik-chain-blast");
+                Strike(obsoleteMelee,fieldSkirmisher,fieldTarget,attackId:"Goblin_GrizzikFusion_WandererThunderRider_Melee");
+                Check(!fieldSkirmisher.Skills.Any(s=>s.Id=="grizzik-chain-blast") &&
+                    !obsoleteMelee.Events.Any(e=>e.Kind=="区域伤害" && e.Target==fieldNeighbor.Id),
+                    "restored Battlefield Skirmisher discards obsolete melee demolition");
+                var dual=DataApi.GetData<CrownUnitCsvData>("Goblin_GrizzikFusion_BoarBomber");
+                var currentSkills=dual.SkillIds;
+                foreach(string oldId in new[]{"mammoth-splash","grizzik-chain-blast"})
+                {
+                    var restored=State();
+                    CrownUnitState attacker;
+                    try
+                    {
+                        dual.SkillIds=new[]{oldId};
+                        attacker=Unit(restored,dual.Id,0,2,5);
+                    }
+                    finally{dual.SkillIds=currentSkills;}
+                    var main=Unit(restored,"Shared_Priest",1,6,5);
+                    var restoredAlly=Unit(restored,"Shared_Priest",2,7,5);
+                    Strike(restored,attacker,main,attackId:dual.Id+"_Ranged");
+                    Check(!attacker.Skills.Any(s=>s.Id=="mammoth-splash") &&
+                        attacker.Skills.Count(s=>s.Id=="grizzik-chain-blast")==1 &&
+                        attacker.Skills.Count(s=>s.Id=="grizzik-ranged-splash")==1 &&
+                        restored.Events.Count(e=>e.Kind=="区域伤害" && e.Target==restoredAlly.Id)==1,
+                        oldId+" restores both demolition passives and one ranged blast");
+                }
+                var large=DataApi.GetEnumerator<CrownUnitCsvData>().Where(u=>u.FootprintWidth==2 && u.FootprintHeight==2).ToArray();
+                Check(large.Length>0 && large.All(u=>u.SkillIds.Count(id=>id=="goblin-poor-defense")==1),"all 2x2 unit definitions have exactly one existing poor-defense skill");
+                foreach(var definition in large)
+                {
+                    var born=Unit(State(),definition.Id,0,2,12);
+                    Check(CrownBoardRules.UnitData(born).CounterDamageReduction==50,"innate poor-defense applies on birth: "+definition.Id);
                 }
                 var s=State();var actor=Unit(s,"Northern_HalfMammoth",0,3,4);var primary=Unit(s,"Shared_Priest",1,5,4);primary.TemporaryArmor=100;
-                var armored=Unit(s,"Shared_Priest",1,6,4);armored.TemporaryArmor=5;
-                var diagonal=Unit(s,"Shared_Priest",1,6,5);var ally=Unit(s,"Shared_Priest",2,5,5);
-                var far=Unit(s,"Shared_Priest",1,7,4);var big=Unit(s,"Goblin_Ogre",1,5,3);var chain=Unit(s,"Shared_Priest",1,8,3);
+                var armored=Unit(s,"Shared_Priest",1,5,5);armored.TemporaryArmor=5;armored.Hp=100;
+                var diagonal=Unit(s,"Shared_Priest",1,6,5);var ally=Unit(s,"Shared_Priest",2,5,3);
+                var far=Unit(s,"Shared_Priest",1,7,4);var big=Unit(s,"Goblin_Ogre",1,5,2);var chain=Unit(s,"Shared_Priest",1,8,3);
                 int primaryHp=primary.Hp,armoredHp=armored.Hp,diagonalHp=diagonal.Hp,allyHp=ally.Hp,farHp=far.Hp,chainHp=chain.Hp;
                 CrownSkillRules.Grant(actor,skill.Id);CrownSkillRules.Grant(actor,skill.Id);
                 Check(actor.Skills.Count(x=>x.Id==skill.Id)==1,"repeated grant keeps one splash skill");
@@ -71,49 +230,92 @@ namespace HighLevelWar.Editor
                     "ordinary single-target preview leaves HP, events, RNG and skill ownership unchanged");
                 var randomProbe=new CrownBattleState{RandomState=rng};CrownCombatRules.RollDamage(randomProbe,40,40);
                 Strike(s,actor,primary);
+                var mainHit=s.Events[events];
+                Check(mainHit.Kind=="攻击" && mainHit.AreaResultCount==2 &&
+                    s.Events.Skip(events+1).Take(mainHit.AreaResultCount).All(e=>e.Kind=="区域伤害"),
+                    "the primary hit owns both splash results on its impact clock");
                 Check(primaryHp-primary.Hp==1,"primary armor can reduce the hit to the normal minimum");
-                Check(armoredHp-armored.Hp==9 && diagonal.Hp==diagonalHp,"splash uses 40 x 35 percent before each target armor and excludes diagonal neighbors");
+                Check(armoredHp-armored.Hp==35 && diagonal.Hp==diagonalHp,"sweep uses all 40 damage before each target armor and excludes the second column");
                 Check(ally.Hp==allyHp && far.Hp==farHp && chain.Hp==chainHp,"same-team allies, distant enemies and chained neighbors are untouched");
-                Check(s.Events.Count(e=>e.Kind=="区域伤害" && e.Target==big.Id)==1,"a 2x2 secondary touching the cross is hit once");
+                Check(s.Events.Count(e=>e.Kind=="区域伤害" && e.Target==big.Id)==1,"a 2x2 secondary touching the sweep is hit once");
                 Check(s.Events.Count(e=>e.Kind=="区域伤害" && e.Target==primary.Id)==0,"primary target is not splashed again");
                 Check(s.RandomState==randomProbe.RandomState,"secondary targets do not reroll attack damage");
 
-                var cross=State();var crossActor=Unit(cross,"Northern_HalfMammoth",0,3,8);var crossPrimary=Unit(cross,"Shared_Priest",1,8,8);
-                var cardinal=new[]{Unit(cross,"Shared_Priest",1,7,8),Unit(cross,"Shared_Priest",1,9,8),Unit(cross,"Shared_Priest",1,8,7),Unit(cross,"Shared_Priest",1,8,9)};
-                var corners=new[]{Unit(cross,"Shared_Priest",1,7,7),Unit(cross,"Shared_Priest",1,9,7),Unit(cross,"Shared_Priest",1,7,9),Unit(cross,"Shared_Priest",1,9,9)};
-                Strike(cross,crossActor,crossPrimary);
-                Check(cardinal.All(u=>cross.Events.Count(e=>e.Kind=="区域伤害" && e.Target==u.Id)==1),"all four cardinal neighbors are splashed exactly once");
-                Check(corners.All(u=>!cross.Events.Any(e=>e.Kind=="区域伤害" && e.Target==u.Id)),"all four diagonal neighbors are excluded");
+                var guards=State();guards.Armies[2].Info.Team=3;
+                var sweeper=Unit(guards,"Northern_HalfMammoth",0,3,4);
+                var guardedMain=Unit(guards,"Republic_Martin",1,5,4);guardedMain.HeroUpgrades.Add("MARTIN-BLESSING");
+                var guardedSecondary=Unit(guards,"Republic_Martin",2,5,5);guardedSecondary.HeroUpgrades.Add("MARTIN-BLESSING");
+                var unguarded=Unit(guards,"Shared_Priest",1,5,3);
+                int mainBefore=guardedMain.Hp,secondaryBefore=guardedSecondary.Hp,unguardedBefore=unguarded.Hp;
+                Strike(guards,sweeper,guardedMain);
+                Check(guardedMain.Hp==mainBefore && guardedSecondary.Hp==secondaryBefore && unguarded.Hp<unguardedBefore &&
+                    guardedMain.Buffs.Any(b=>b.Kind==CrownBuffKind.MeleeGuardSpent) &&
+                    guardedSecondary.Buffs.Any(b=>b.Kind==CrownBuffKind.MeleeGuardSpent),
+                    "each target resolves its own melee guard without cancelling the rest of the sweep");
 
-                var nearest=State();var nearActor=Unit(nearest,"Northern_HalfMammoth",0,3,6);var largePrimary=Unit(nearest,"Northern_PolarBear",1,6,6);
-                var nearSide=Unit(nearest,"Shared_Priest",1,5,6);var tiedSide=Unit(nearest,"Shared_Priest",1,5,5);
-                var farSide=Unit(nearest,"Shared_Priest",1,8,6);var below=Unit(nearest,"Shared_Priest",1,6,7);
-                Strike(nearest,nearActor,largePrimary);
-                Check(nearest.Events.Any(e=>e.Kind=="区域伤害" && e.Target==nearSide.Id) && nearest.Events.Any(e=>e.Kind=="区域伤害" && e.Target==below.Id),
-                    "large primary uses its nearest cell to the attacker's complete footprint");
-                Check(!nearest.Events.Any(e=>e.Kind=="区域伤害" && (e.Target==tiedSide.Id || e.Target==farSide.Id)),
-                    "equidistant primary cells use stable CellAt order and do not expand around the whole primary");
+                void CheckSweepDirection(CrownCell aim,CrownCell anchor,int width,int height,string group,string sprite,bool mirror)
+                {
+                    var arena=State();
+                    var mammoth=Unit(arena,"Northern_HalfMammoth",0,8,8);
+                    mammoth.FacingLeft=!mirror;
+                    bool previousFacing=mammoth.FacingLeft;
+                    var main=Unit(arena,"Shared_Priest",1,aim.X,aim.Y);main.TemporaryArmor=100;
+                    var expected=new CrownUnitFootprint(anchor,width,height);
+                    var secondaries=new HashSet<int>();
+                    for(int i=0;i<4;i++)
+                    {
+                        var cell=expected.CellAt(i);
+                        if(!cell.Equals(aim))secondaries.Add(Unit(arena,"Shared_Priest",1,cell.X,cell.Y).Id);
+                    }
+                    var payload=CrownAttackData.Acquire(arena,mammoth,main,weapon.Id);
+                    try
+                    {
+                        Check(payload.Directional.TryResolve(CrownBoardRules.Footprint(mammoth,mammoth.Cell),CrownBoardRules.Footprint(main),
+                            out var area,out var key,out bool flip) && area.Anchor.Equals(anchor) &&
+                            area.Width==width && area.Height==height && key==group && flip==mirror,
+                            sprite+" preview resolves the four expected cells and configured animation group");
+                    }
+                    finally{payload.Release();}
+                    CrownCombatRules.Resolve(arena,mammoth,main,main.Cell,false);
+                    var hit=arena.Events.First(e=>e.Kind=="攻击" && e.Actor==mammoth.Id);
+                    var burst=arena.Events.Where(e=>e.Kind=="区域伤害" && e.Actor==mammoth.Id).ToArray();
+                    Check(hit.AttackPoseGroup==group && hit.AttackPoseMirror==mirror && mammoth.FacingLeft==previousFacing,
+                        sprite+" uses transient presentation facing and retains the original battle facing");
+                    Check(burst.Length==3 && secondaries.SetEquals(burst.Select(e=>e.Target)),
+                        sprite+" hits the same cells as the preview exactly once");
+                    var battle=new CrownBattleComponent{State=arena};
+                    var clip=CrownAnimationRules.Action(battle,hit,mammoth);
+                    Check(clip!=null && clip.Frames.Length==1 && clip.Frames[0].SpriteKey==sprite && ResourceApi.LoadSprite(sprite)!=null,
+                        sprite+" resolves to the imported animation and sprite");
+                    var active=CrownPresentation.SampleActionPose(battle,hit,mammoth,0);
+                    var recovery=CrownPresentation.SampleActionPose(battle,hit,mammoth,2);
+                    Check(active.Clip==clip && recovery.Clip.Kind==CrownAnimationKind.Idle &&
+                        CrownPresentation.FacesLeft(battle,mammoth.Id)==previousFacing,
+                        sprite+" samples the attack frame then returns to idle in the original direction");
+                }
+                CheckSweepDirection(new CrownCell(8,6),new CrownCell(7,6),4,1,"SweepUp","Crown_NOR_MAM_Sweep_Up",false);
+                CheckSweepDirection(new CrownCell(10,8),new CrownCell(10,9),1,4,"Primary","Crown_NOR_MAM_Sweep_Right",false);
+                CheckSweepDirection(new CrownCell(8,9),new CrownCell(7,9),4,1,"SweepDown","Crown_NOR_MAM_Sweep_Down",false);
+                CheckSweepDirection(new CrownCell(7,8),new CrownCell(7,9),1,4,"Primary","Crown_NOR_MAM_Sweep_Right",true);
 
-                var above=State();var aboveActor=Unit(above,"Northern_HalfMammoth",0,6,3);var abovePrimary=Unit(above,"Northern_PolarBear",1,6,6);
-                var aboveNeighbor=Unit(above,"Shared_Priest",1,6,4);var belowNeighbor=Unit(above,"Shared_Priest",1,6,7);
-                Strike(above,aboveActor,abovePrimary);
-                Check(above.Events.Any(e=>e.Kind=="区域伤害" && e.Target==aboveNeighbor.Id) && !above.Events.Any(e=>e.Kind=="区域伤害" && e.Target==belowNeighbor.Id),
-                    "attacking from above selects the primary's top row rather than its anchor");
-
-                var right=State();var rightActor=Unit(right,"Northern_HalfMammoth",0,9,6);var rightPrimary=Unit(right,"Northern_PolarBear",1,6,6);
-                var rightNeighbor=Unit(right,"Shared_Priest",1,8,6);var leftNeighbor=Unit(right,"Shared_Priest",1,5,6);
-                Strike(right,rightActor,rightPrimary);
-                Check(right.Events.Any(e=>e.Kind=="区域伤害" && e.Target==rightNeighbor.Id) && !right.Events.Any(e=>e.Kind=="区域伤害" && e.Target==leftNeighbor.Id),
-                    "attacking from the right selects the primary's right column");
+                var edge=State();var edgeActor=Unit(edge,"Northern_HalfMammoth",0,0,2);var edgeTarget=Unit(edge,"Shared_Priest",1,0,0);
+                var edgeAttack=CrownAttackData.Acquire(edge,edgeActor,edgeTarget,weapon.Id);
+                try
+                {
+                    Check(edgeAttack.Directional.TryResolve(CrownBoardRules.Footprint(edgeActor),CrownBoardRules.Footprint(edgeTarget),
+                        out var edgeArea,out _,out _) && Enumerable.Range(0,4).Select(edgeArea.CellAt).Count(edge.ActiveMap.InBounds)==3,
+                        "a map-edge sweep retains the configured shape with three in-bounds preview cells");
+                }
+                finally{edgeAttack.Release();}
 
                 var counter=State();var counterActor=Unit(counter,"Northern_HalfMammoth",0,3,4);var counterPrimary=Unit(counter,"Shared_Priest",1,5,4);
-                var counterNeighbor=Unit(counter,"Shared_Priest",1,6,4);int counterHp=counterNeighbor.Hp;
+                var counterNeighbor=Unit(counter,"Shared_Priest",1,5,5);int counterHp=counterNeighbor.Hp;
                 Check(CrownBoardRules.UnitData(counterActor).CounterDamageReduction==50,"newly born mammoth gets the existing counterattack penalty");
                 Strike(counter,counterActor,counterPrimary,true);
-                Check(counterHp-counterNeighbor.Hp==7,"counterattack splash uses the reduced outgoing pre-mitigation base");
+                Check(counterHp-counterNeighbor.Hp==20,"counterattack splash uses the reduced outgoing pre-mitigation base");
 
                 var critical=State();var criticalActor=Unit(critical,"Northern_HalfMammoth",0,3,4);var criticalPrimary=Unit(critical,"Shared_Priest",1,5,4);criticalPrimary.TemporaryArmor=100;
-                var criticalNeighbor=Unit(critical,"Shared_Priest",1,6,4);int criticalHp=criticalNeighbor.Hp;
+                var criticalNeighbor=Unit(critical,"Shared_Priest",1,5,5);criticalNeighbor.Hp=100;int criticalHp=criticalNeighbor.Hp;
                 var criticalSkill=DataApi.GetData<CrownSkillCsvData>("karl-devastate");var savedBlackboard=criticalSkill.PassiveBlackboard;
                 try
                 {
@@ -121,14 +323,14 @@ namespace HighLevelWar.Editor
                     criticalSkill.PassiveBlackboard=forced;CrownSkillRules.Grant(criticalActor,criticalSkill.Id);
                     var criticalProbe=new CrownBattleState{RandomState=critical.RandomState};CrownCombatRules.RollDamage(criticalProbe,40,40);CrownCombatRules.NextRandom(criticalProbe,1000000);
                     Strike(critical,criticalActor,criticalPrimary);
-                    Check(criticalHp-criticalNeighbor.Hp==21 && critical.RandomState==criticalProbe.RandomState,"splash carries primary empowerment once without independently rolling another critical");
+                    Check(criticalHp-criticalNeighbor.Hp==60 && critical.RandomState==criticalProbe.RandomState,"splash carries primary empowerment once without independently rolling another critical");
                 }
                 finally{criticalSkill.PassiveBlackboard=savedBlackboard;}
 
                 var shield=State();var shieldActor=Unit(shield,"Northern_HalfMammoth",0,3,4);var shieldPrimary=Unit(shield,"Shared_Priest",1,5,4);
-                var protectedUnit=Unit(shield,"Shared_Priest",1,6,4);protectedUnit.TemporaryShield=5;protectedUnit.Shield=3;int protectedHp=protectedUnit.Hp;
+                var protectedUnit=Unit(shield,"Shared_Priest",1,5,5);protectedUnit.Hp=100;protectedUnit.TemporaryShield=5;protectedUnit.Shield=3;int protectedHp=protectedUnit.Hp;
                 Strike(shield,shieldActor,shieldPrimary);
-                Check(protectedUnit.TemporaryShield==0 && protectedUnit.Shield==0 && protectedHp-protectedUnit.Hp==6,"splash follows ordinary temporary shield, shield and HP absorption");
+                Check(protectedUnit.TemporaryShield==0 && protectedUnit.Shield==0 && protectedHp-protectedUnit.Hp==32,"splash follows ordinary temporary shield, shield and HP absorption");
                 int count=shield.Events.Count(e=>e.Kind=="区域伤害");
                 CrownCombatRules.ApplyEffectDamage(shield,shieldActor.Id,0,protectedUnit,1,"verification-effect",ECrownAttackTag.Physical);
                 Check(shield.Events.Count(e=>e.Kind=="区域伤害")==count+1,"fixed secondary effects do not recursively trigger splash");
@@ -142,18 +344,18 @@ namespace HighLevelWar.Editor
                 weapon.Strikes=1;
 
                 var deaths=State();var killer=Unit(deaths,"Northern_HalfMammoth",0,3,4);var victim=Unit(deaths,"Shared_Priest",1,5,4);victim.Hp=1;
-                var collateral=Unit(deaths,"Shared_Priest",1,6,4);collateral.Hp=1;int victimId=victim.Id,collateralId=collateral.Id;
+                var collateral=Unit(deaths,"Shared_Priest",1,5,5);collateral.Hp=1;int victimId=victim.Id,collateralId=collateral.Id;
                 CrownCombatRules.Resolve(deaths,killer,victim,victim.Cell,false);
                 Check(deaths.Units.All(u=>u.Id!=victimId && u.Id!=collateralId) && deaths.Armies[1].Info.Lost==2 && deaths.PendingAttackDeaths.Count==0,
                     "lethal primary and splash hits share ordinary loss and deferred death settlement");
                 var recycled=ObjectPool<CrownDamageEvent>.Alloc();recycled.PreMitigationAmount=123;recycled.CollectToPool();recycled=ObjectPool<CrownDamageEvent>.Alloc();
                 try{Check(recycled.PreMitigationAmount==0,"pooled damage events clear the borrowed pre-mitigation amount");}finally{recycled.CollectToPool();}
-                string report=string.Join("\n",records);File.WriteAllText("AutoDoc/Temp/MammothSplash/verification.txt",report);return report;
+                Directory.CreateDirectory("AutoDoc/Temp/MammothSplash");string report=string.Join("\n",records);File.WriteAllText("AutoDoc/Temp/MammothSplash/verification.txt",report);return report;
             }
             finally
             {
                 weapon.DamageMin=oldMin;weapon.DamageMax=oldMax;weapon.Strikes=oldStrikes;
-                foreach(var state in states){state.AttackPreviewCache?.CollectToPool();state.AttackPreviewCache=null;foreach(var unit in state.Units)unit.CollectToPool();state.Units.Clear();}
+                foreach(var state in states)ReleaseState(state);
             }
         }
     }

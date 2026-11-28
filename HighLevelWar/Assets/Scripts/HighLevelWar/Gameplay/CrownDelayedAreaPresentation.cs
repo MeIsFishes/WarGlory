@@ -6,11 +6,14 @@ namespace HighLevelWar
     public struct CrownDelayedAreaBurstStyle
     {
         public CrownAnimationOverlay Overlay;
-        public float Duration=>Overlay.Duration;
+        public bool UsesChaosOrb;
+        public float Duration=>UsesChaosOrb?CrownDelayedAreaPresentation.ChaosBurstSeconds:Overlay.Duration;
     }
 
     public static class CrownDelayedAreaPresentation
     {
+        public const float ChaosBurstSeconds=3.5f,ChaosRelease=.44f,ChaosRainStart=.90f,ChaosFirstLanding=2.05f;
+        public static bool IsChaosOrb(CrownDelayedAreaState area)=>area.SkillId=="goblin-chaos-orb";
         public static int BurstBatchEnd(CrownBattleComponent battle)
         {
             int index=battle.PresentationIndex;var events=battle.PresentationEvents;
@@ -20,7 +23,9 @@ namespace HighLevelWar
         public static float CameraSeconds(CrownBattleComponent battle)=>Math.Max(0,battle.EventCameraPanSeconds);
         public static float ImpactAt(CrownBattleComponent battle,CrownBattleEvent e)
         {
-            var overlay=battle.Animations.AreaBurst(battle,e).Overlay;
+            var style=battle.Animations.AreaBurst(battle,e);
+            if(style.UsesChaosOrb)return CameraSeconds(battle)+ChaosFirstLanding;
+            var overlay=style.Overlay;
             return CameraSeconds(battle)+overlay.Delay+(overlay.Duration-overlay.Delay)*.5f;
         }
         // Adjacent cast/area events share one presentation clock; keep both journal entries.
@@ -62,7 +67,7 @@ namespace HighLevelWar
                 context.SetBlackBoardObjectValue("Burst.AnimationKey",key);
                 if(TaskApi.RunImmediate(task,context)!=ETaskRunState.Succeeded || !context.HasOverlay)
                     throw new InvalidOperationException("Area burst Task must synchronously submit an animation: "+task);
-                var result=new CrownDelayedAreaBurstStyle{Overlay=context.PresentationStyle.Overlay};
+                var result=new CrownDelayedAreaBurstStyle{Overlay=context.PresentationStyle.Overlay,UsesChaosOrb=IsChaosOrb(e.Area)};
                 result.Overlay.Validate();
                 if(result.Overlay.AimMode!=ECrownOverlayAimMode.None || !CrownUnitPoses.PositiveFinite(result.Overlay.Animation.EffectSize))
                     throw new InvalidOperationException("Invalid area burst presentation output");

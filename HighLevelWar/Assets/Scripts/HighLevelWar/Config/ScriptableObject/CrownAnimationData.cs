@@ -9,8 +9,16 @@ namespace HighLevelWar
     {
         public string ProjectileId;
         public Vector2 LaunchOffset;
+        public bool OverrideTetherOrigin;
+        public Vector2 TetherOriginOffset;
         [Tooltip("动作开始后到接触或投射物发射的表现秒数；零表示立即生效。")]
         public float ContactSeconds;
+        [Min(0),Tooltip("施法姿态独立显示的秒数；后续事件继续使用原动作时序。零表示随事件结束。")]
+        public float ConcurrentPoseSeconds;
+        [Tooltip("技能动画事件按配置的帧时长播放完整序列。")]
+        public bool PlaySkillFrameSequence;
+        [Tooltip("召唤入场现身的开始和结束秒数。零向量表示立即显示。")]
+        public Vector2 SpawnReveal;
         private CrownProjectileCsvData Definition=>string.IsNullOrEmpty(ProjectileId)?null:CrownProjectileCsvData.Require(ProjectileId);
         public string ProjectileKey=>Definition?.SpriteKey;
         public bool ReturnProjectile=>Definition?.ReturnProjectile??false;
@@ -43,6 +51,10 @@ namespace HighLevelWar
             {
                 if(!string.IsNullOrWhiteSpace(CompanionTaskKey))yield return new FrameAnimationDependency{Kind=FrameAnimationDependencyKind.Task,Key=CompanionTaskKey};
                 if(!string.IsNullOrWhiteSpace(InteractionTaskKey))yield return new FrameAnimationDependency{Kind=FrameAnimationDependencyKind.Task,Key=InteractionTaskKey};
+                if(!string.IsNullOrWhiteSpace(ImpactShaderTask) || !string.IsNullOrWhiteSpace(ImpactShaderConfig))
+                    yield return new FrameAnimationDependency{Kind=FrameAnimationDependencyKind.Task,Key=string.IsNullOrWhiteSpace(ImpactShaderTask)?CrownShaderPresentation.ConfigTaskKey:ImpactShaderTask};
+            if(!string.IsNullOrWhiteSpace(GroundTetherSpriteKey))
+                yield return new FrameAnimationDependency{Kind=FrameAnimationDependencyKind.Sprite,Key=GroundTetherSpriteKey};
                 if(string.IsNullOrEmpty(ActionSettings.ProjectileId))yield break;
                 var row=CrownProjectileCsvData.Require(ActionSettings.ProjectileId);
                 yield return new FrameAnimationDependency{Kind=FrameAnimationDependencyKind.Task,Key="CrownProjectileStyle"};
@@ -68,14 +80,33 @@ namespace HighLevelWar
             }
         }
         public float EffectSize;
+        [Tooltip("可选的程序化命中或动作叠加材质，使用动画的播放时钟。")]
+        public Material ImpactSurface;
+        [Tooltip("程序化材质的宽高倍率。零值沿用该类特效的默认比例。")]
+        public Vector2 ImpactSurfaceSize;
+        public string ImpactShaderTask;
+        [TextArea] public string ImpactShaderConfig;
+        [NonSerialized] private CrownShaderPresentation impactShader;
+        public CrownShaderPresentation ImpactShader=>impactShader??=CrownShaderPresentation.Resolve(ImpactShaderTask,ImpactShaderConfig);
+        public float ImpactDuration=>ImpactShader is { Duration: >0 } shader?shader.Duration:Duration;
         public bool EffectScaleWithModel=true;
+        [Min(0)] public float EffectFootprintGrowth=1;
+        [Tooltip("将地面特效锚点对齐当前目标的脚底基线。")]
+        public bool AlignImpactToFootBaseline;
         public Vector2 GroundAnchor;
+        [Tooltip("可选的插地特效锁链贴图。")]
+        public string GroundTetherSpriteKey;
+        [Tooltip("锁链在插地贴图上的归一化连接点。")]
+        public Vector2 GroundTetherAttachment;
+        [Tooltip("锁链贴图的重复间距与绘制高度，单位为地图显示像素。")]
+        public Vector2 GroundTetherLinkSize=new(8,5);
         [NonSerialized] private CrownAttackAnimation action;
         public CrownAttackAnimation Action=>action!=null && ReferenceEquals(action.Frames,Frames)?action:action=CreateAction(Frames,FrameSeconds);
         private CrownAttackAnimation CreateAction(FrameAnimationFrame[] frames,float seconds)=>new CrownAttackAnimation
         {
             Script=Script,Frames=frames,FrameSeconds=seconds,
-            ProjectileId=ActionSettings.ProjectileId,LaunchOffset=ActionSettings.LaunchOffset,ContactSeconds=ActionSettings.ContactSeconds
+            ProjectileId=ActionSettings.ProjectileId,LaunchOffset=ActionSettings.LaunchOffset,ContactSeconds=ActionSettings.ContactSeconds,
+            OverrideTetherOrigin=ActionSettings.OverrideTetherOrigin,TetherOriginOffset=ActionSettings.TetherOriginOffset
         };
         public override void Validate()
         {
@@ -84,6 +115,12 @@ namespace HighLevelWar
                 string.IsNullOrWhiteSpace(ConditionTask) || string.IsNullOrWhiteSpace(Script) || Sequence==null || ActionSettings==null ||
                 !Enum.IsDefined(typeof(CrownAnimationKind),Kind))throw new ArgumentException("Invalid animation asset: "+Id);
             base.Validate();
+            if(!CrownProjectileStyle.Finite(ActionSettings.ConcurrentPoseSeconds) || ActionSettings.ConcurrentPoseSeconds<0)
+                throw new ArgumentException(Id+": invalid concurrent pose duration");
+            var reveal=ActionSettings.SpawnReveal;
+            if(reveal!=Vector2.zero && (!float.IsFinite(reveal.x) || !float.IsFinite(reveal.y) ||
+                reveal.x<0 || reveal.y<=reveal.x || reveal.y>Sequence.Duration))
+                throw new ArgumentException(Id+": invalid summon reveal interval");
             if(Kind==CrownAnimationKind.Idle && (!CrownUnitPoses.PositiveFinite(IdleFrameInterval.x) ||
                     !CrownUnitPoses.PositiveFinite(IdleFrameInterval.y) || IdleFrameInterval.y<IdleFrameInterval.x))
                 throw new ArgumentException(Id+": invalid idle interval");
@@ -96,7 +133,15 @@ namespace HighLevelWar
             if(Kind==CrownAnimationKind.Action && Sequence.Frames.Length>1 && string.IsNullOrWhiteSpace(PresentationTaskKey))
                 throw new ArgumentException(Id+": attack candidate list requires a frame-selection presentation Task");
             if(Kind==CrownAnimationKind.Action || Kind==CrownAnimationKind.SkillAction)CreateAction(Sequence.Frames,Sequence.DefaultFrameSeconds).Validate(Id);
-            if(Kind==CrownAnimationKind.Impact && !CrownUnitPoses.PositiveFinite(EffectSize))throw new ArgumentException(Id+": invalid effect size");
+            if(Kind==CrownAnimationKind.Impact && (!CrownUnitPoses.PositiveFinite(EffectSize) ||
+                !CrownProjectileStyle.Finite(EffectFootprintGrowth) || EffectFootprintGrowth<0))
+                throw new ArgumentException(Id+": invalid effect size or footprint growth");
+            if(!string.IsNullOrWhiteSpace(GroundTetherSpriteKey) &&
+                (Kind!=CrownAnimationKind.Impact || string.IsNullOrWhiteSpace(PresentationTaskKey) || EffectScaleWithModel ||
+                !float.IsFinite(GroundTetherAttachment.x) || !float.IsFinite(GroundTetherAttachment.y) ||
+                GroundTetherAttachment.x<0 || GroundTetherAttachment.x>1 || GroundTetherAttachment.y<0 || GroundTetherAttachment.y>1 ||
+                !CrownUnitPoses.PositiveFinite(GroundTetherLinkSize.x) || !CrownUnitPoses.PositiveFinite(GroundTetherLinkSize.y)))
+                throw new ArgumentException(Id+": ground tether requires a fixed-size impact, valid attachment and positive link size");
         }
         public override void ValidatePreparedSequence(FrameAnimationSequence sequence)
         {
@@ -126,12 +171,20 @@ namespace HighLevelWar
             if(frame<0 || frame>=Frames.Length)throw new ArgumentOutOfRangeException(nameof(frame));
             return Frames[frame].Seconds>0?Frames[frame].Seconds:FrameSeconds;
         }
+#if UNITY_EDITOR
+        protected override void OnValidate()
+        {
+            base.OnValidate();
+            CrownAnimationRules.MarkCandidatesDirty();
+        }
+#endif
         protected override void OnLoad()
         {
             base.OnLoad();DataApi.SetData(Id,this);DataApi.SetData(ResourceKey,this);
         }
         protected override void OnUnload()
         {
+            CrownAnimationRules.ReleaseCandidates();
             if(ReferenceEquals(DataApi.GetData<CrownAnimationData>(Id),this))DataApi.ReleaseData<CrownAnimationData>(Id);
             if(ReferenceEquals(DataApi.GetData<CrownAnimationData>(ResourceKey),this))DataApi.ReleaseData<CrownAnimationData>(ResourceKey);
             base.OnUnload();

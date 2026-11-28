@@ -145,7 +145,7 @@ namespace HighLevelWar
             float bottom=info.anchoredPosition.y-info.rect.height*info.pivot.y+infoInset-trayInset;
             float left=info.anchoredPosition.x+info.rect.width*(1-info.pivot.x)-infoInset+8+m_View.HeroUpgradeSidebar.rect.width-trayInset;
             if(columns>CrownHeroUpgradeChoiceView.Columns || rows>CrownHeroUpgradeChoiceView.MaxRows)
-                throw new System.InvalidOperationException("Hero upgrade tray supports at most sixteen options.");
+                throw new System.InvalidOperationException("Hero upgrade tray supports up to eight options per row and three rows.");
             float contentWidth=columns*CrownHeroUpgradeChoiceView.Width+Mathf.Max(0,columns-1)*CrownHeroUpgradeChoiceView.Spacing;
             float contentHeight=rows*CrownHeroUpgradeChoiceView.Height+(rows-1)*CrownHeroUpgradeChoiceView.RowSpacing;
             float width=contentWidth+40,height=contentHeight+36;

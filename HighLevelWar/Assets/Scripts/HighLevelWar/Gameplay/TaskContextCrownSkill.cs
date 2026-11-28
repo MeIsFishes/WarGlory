@@ -105,14 +105,21 @@ namespace HighLevelWar
         internal int MinimumRange,MaximumRange;
         internal Color GridColor;
         internal readonly List<CrownCell> Cells=new(),HintCells=new(),TargetCells=new();
+        // Borrowed only while exploring candidate cells of one caster, skill and board state.
+        internal TaskContextCrownSkill GridSource;
+        internal (int min,int max,string unitId,string excluded)? GridKey;
+        internal readonly List<CrownCell> GridCells=new();
         internal TaskContextCrownBuff CombatEvents;
         internal int EffectEventStart;
+        internal int SpellCastCount;
+        internal CrownUnitState SpellTarget;
+        internal readonly Dictionary<int,int> FriendlySpellTargetCounts=new();
         internal bool ScanPreview,FilterAiCells;
         internal readonly List<CrownCell> AiCells=new();
         public enum EField { }
         public override Type GetFieldEnumType()=>typeof(EField);
         protected override void RegisterFields() { }
-        protected override void OnContextCollect(){ScanPreview=FilterAiCells=false;AiCells.Clear();State=null;Unit=Target=null;Skill=null;Cell=default;RelocationCell=null;AimArea=null;Resolved=OwnerOnly=WoundedOnly=CheckTargetCell=FacingLeft=DeclaringPoses=false;PoseSteps.Clear();Recovery=default;ChainSpec=default;ChainSteps.Clear();ChainVisited.Clear();Problem=TargetUnitId=ExcludedTargetSourceId=null;TargetType=default;MinimumRange=MaximumRange=EffectEventStart=0;GridColor=default;Cells.Clear();HintCells.Clear();TargetCells.Clear();CombatEvents?.CollectToPool();CombatEvents=null;}
+        protected override void OnContextCollect(){GridSource=null;GridKey=null;GridCells.Clear();ScanPreview=FilterAiCells=false;AiCells.Clear();State=null;Unit=Target=SpellTarget=null;FriendlySpellTargetCounts.Clear();Skill=null;Cell=default;RelocationCell=null;AimArea=null;Resolved=OwnerOnly=WoundedOnly=CheckTargetCell=FacingLeft=DeclaringPoses=false;PoseSteps.Clear();Recovery=default;ChainSpec=default;ChainSteps.Clear();ChainVisited.Clear();Problem=TargetUnitId=ExcludedTargetSourceId=null;TargetType=default;MinimumRange=MaximumRange=EffectEventStart=SpellCastCount=0;GridColor=default;Cells.Clear();HintCells.Clear();TargetCells.Clear();CombatEvents?.CollectToPool();CombatEvents=null;}
     }
     [TaskComment("仅为本次技能真实命中的存活敌人附加冻结；状态生命周期由Buff规则管理")]
     public sealed class TaskOnceCrownSkillFreezeHits : TaskOnceBase
@@ -194,8 +201,10 @@ namespace HighLevelWar
     [TaskComment("将技能攻击请求交给既有攻击结算；不复制伤害规则")]
     public sealed class TaskOnceCrownSkillAttack : TaskOnceBase
     {
-        public enum EField { }
-        protected override void RegisterFields() { }
+        private CrownHitType hitType=CrownHitType.Inherit;
+        public enum EField { HitType }
+        protected override void RegisterFields()=>RegisterField(EField.HitType,hitType,(f,c)=>hitType=ReadEnum<CrownHitType>(f,c));
+        protected override void OnTaskCollect()=>hitType=CrownHitType.Inherit;
         protected override EOnceState OnExecute()
         {
             var c=(TaskContextCrownSkill)TaskContext;
@@ -207,7 +216,7 @@ namespace HighLevelWar
             {
                 if(!CrownCombatRules.Resolve(c.State,c.Unit,null,c.Cell,true,c.Skill.AttackId,true,c.TargetCells,
                     c.PoseSteps.Count>0?c.PoseSteps:null,
-                    c.PoseSteps.Count>0?c.GetBlackBoardDoubleValue("DamageScale")+CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"DamagePercentModifier"))/100d:1))return EOnceState.Failed;
+                    c.PoseSteps.Count>0?c.GetBlackBoardDoubleValue("DamageScale")+CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"DamagePercentModifier"))/100d:1,hitType))return EOnceState.Failed;
             }
             else foreach(var cell in c.TargetCells)
             {
@@ -218,7 +227,7 @@ namespace HighLevelWar
                 {
                     if(CrownHealingRules.Resolve(c.State,c.Unit,target,c.Skill.AttackId,true)!=null)return EOnceState.Failed;
                 }
-                else CrownCombatRules.Resolve(c.State,c.Unit,target,cell,false,c.Skill.AttackId,true,c.TargetCells);
+                else CrownCombatRules.Resolve(c.State,c.Unit,target,cell,false,c.Skill.AttackId,true,c.TargetCells,hitType:hitType);
             }
             // Listeners belong to this effect graph and must receive deaths before it is recycled.
             if(c.CombatEvents!=null && c.State.PendingAttackDeaths.Count>0)
@@ -228,7 +237,7 @@ namespace HighLevelWar
             }
             c.Resolved=true;return EOnceState.Succeeded;
         }
-        private static EOnceState ResolveChain(TaskContextCrownSkill c)
+        private EOnceState ResolveChain(TaskContextCrownSkill c)
         {
             var spec=c.ChainSpec;var target=c.Target;
             if(!CrownSkillChainRules.Eligible(c.State,c.Unit,target,spec,first:true))return EOnceState.Failed;
@@ -247,7 +256,7 @@ namespace HighLevelWar
                         spec.HealingScale(c.ChainSteps.Count))!=null)
                         return c.Resolved?EOnceState.Succeeded:EOnceState.Failed;
                 }
-                else CrownCombatRules.Resolve(c.State,c.Unit,target,target.Cell,false,c.Skill.AttackId,true,c.TargetCells);
+                else CrownCombatRules.Resolve(c.State,c.Unit,target,target.Cell,false,c.Skill.AttackId,true,c.TargetCells,hitType:hitType);
                 c.ChainSteps.Add(step);c.Resolved=true;
                 for(int i=firstEvent;i<c.State.Events.Count;i++)
                 {
@@ -306,14 +315,17 @@ namespace HighLevelWar
             if(DurationOwnTurns<1)throw new ArgumentException("Timed attributes require positive own-turn duration.");
             var c=(TaskContextCrownSkill)TaskContext;
             bool hitTarget=c.GetBlackBoardLongValue(InputPrefix+"ApplyToHitTarget")!=0;
+            bool selectedFriendly=c.GetBlackBoardLongValue(InputPrefix+"ApplyToSelectedFriendly")!=0;
             if(hitTarget && !c.Resolved)return EOnceState.Failed;
-            var target=hitTarget?c.Target:c.Unit;
+            var target=hitTarget || selectedFriendly?c.Target:c.Unit;
+            if(selectedFriendly && (target==null || target==c.Unit || !CrownTeamRules.SameTeam(c.State,c.Unit.Owner,target.Owner)))return EOnceState.Failed;
             if(hitTarget && (target==null || target.Hp<=0 || !WasHit(c,target)))return EOnceState.Succeeded;
             string sourceId=CrownBuffRules.SkillStatusPrefix+c.Skill.Id+(InputPrefix.Length>0?":"+InputPrefix:"");
             int existing=target.Buffs.FindIndex(b=>b.Kind==CrownBuffKind.TimedAttributes && b.SourceId==sourceId);
-            if(target.Hp<=0 || !hitTarget && existing>=0)return EOnceState.Failed;
-            int expires=checked(CrownBuffRules.OwnTurn(c.State,target.Owner)+DurationOwnTurns-
-                (target.Owner==c.State.CurrentPlayer?1:0));
+            if(target.Hp<=0 || !hitTarget && !selectedFriendly && existing>=0)return EOnceState.Failed;
+            bool sourceTurnStart=c.GetBlackBoardLongValue(InputPrefix+"ExpireAtCasterTurnStart")!=0;
+            int expires=sourceTurnStart?checked(CrownBuffRules.OwnTurn(c.State,c.Unit.Owner)+DurationOwnTurns):
+                checked(CrownBuffRules.OwnTurn(c.State,target.Owner)+DurationOwnTurns-(target.Owner==c.State.CurrentPlayer?1:0));
             var source=CrownTaskInputs.Source(c,c.Skill.Id,c.Skill.DisplayName,InputPrefix);
             if(hitTarget)
             {
@@ -322,10 +334,10 @@ namespace HighLevelWar
                 reduction=Math.Clamp(reduction,0,Math.Max(0,CrownBoardRules.UnitData(target).Move-1));
                 if(reduction>0)source.Changes.Add(new CrownAttributeChange{Attribute=ECrownAttribute.Move,Flat=-reduction,Multiplier=1});
             }
-            source.Id=sourceId;source.Duration=LocApi.GetLocText("CROWN_SKILL_UNTIL_OWN_END",expires);
+            source.Id=sourceId;source.Duration=sourceTurnStart?LocApi.GetLocText("CROWN_SKILL_UNTIL_CASTER_TURN"):LocApi.GetLocText("CROWN_SKILL_UNTIL_OWN_END",expires);
             CrownAttributeRules.SetTemporary(target,source);
             var buff=new CrownUnitBuff{Kind=CrownBuffKind.TimedAttributes,SourceId=sourceId,
-                DisplayName=c.Skill.DisplayName,ExpiresOnOwnTurn=expires};
+                DisplayName=c.Skill.DisplayName,ExpiresOnOwnTurn=expires,SourcePlayer=c.Unit.Owner,ExpiresAtSourceTurnStart=sourceTurnStart};
             if(existing<0)target.Buffs.Add(buff);else target.Buffs[existing]=buff;
             target.AttributesReady=false;
             if(!hitTarget)CrownSkillUtility.RequestAnimation(c);
@@ -385,6 +397,8 @@ namespace HighLevelWar
                 c.MinimumRange=Math.Max(0,checked(MinRange+attack.MinRange-definition.MinRange));
                 c.MaximumRange=Math.Max(c.MinimumRange,checked(Range+attack.MaxRange-definition.MaxRange));
             }
+            c.MaximumRange=Math.Max(c.MinimumRange,checked(c.MaximumRange+
+                CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"SpellRangeModifier"))));
             c.Cells.Clear();c.HintCells.Clear();
             if(TargetType==ECrownSkillTarget.Instant || c.Skill.CastMode!=ECrownSkillCastMode.Default)
             {
@@ -398,9 +412,34 @@ namespace HighLevelWar
                 CrownSkillAreaRules.QuerySides(c,AreaWidth,AreaDepth);return EOnceState.Succeeded;
             }
             if(Shape!=ECrownSkillAreaShape.HoverDistance && Shape!=ECrownSkillAreaShape.ManhattanDistance)throw new ArgumentException("Unknown skill area shape");
-            var map=CrownBoardRules.Map(c.State);var footprint=CrownBoardRules.Footprint(c.Unit);
+            var map=CrownBoardRules.Map(c.State);
             var summon=string.IsNullOrEmpty(c.Skill.SummonId)?null:DataApi.GetData<CrownSummonCsvData>(c.Skill.SummonId);
-            var placed=summon?.ControlMode==CrownSummonControlMode.Controlled?DataApi.GetData<CrownUnitCsvData>(summon.UnitId):null;
+            var placed=summon==null?null:DataApi.GetData<CrownUnitCsvData>(summon.UnitId);
+            var source=c.GridSource;
+            var key=(c.MinimumRange,c.MaximumRange,c.TargetUnitId,c.ExcludedTargetSourceId);
+            if(source!=null && source!=c && source.GridKey==key)c.Cells.AddRange(source.GridCells);
+            else
+            {
+                CollectRange(c,map,placed,filterUnits);
+                if(source==c)
+                {
+                    c.GridKey=key;
+                    c.GridCells.Clear();
+                    c.GridCells.AddRange(c.Cells);
+                }
+            }
+            if(placed!=null)
+            {
+                var area=CrownSkillAreaRules.FromRecordedCell(c.Cell,placed.FootprintWidth,placed.FootprintHeight);
+                for(int i=0;i<area.Width*area.Height;i++)if(map.InBounds(area.CellAt(i)))c.HintCells.Add(area.CellAt(i));
+                return EOnceState.Succeeded;
+            }
+            AddAreaHints(c,map,c.Cell);
+            return EOnceState.Succeeded;
+        }
+        private static void CollectRange(TaskContextCrownSkill c,CrownMapDefinition map,CrownUnitCsvData placed,bool filterUnits)
+        {
+            var footprint=CrownBoardRules.Footprint(c.Unit);
             int extraWidth=(placed?.FootprintWidth??1)-1,extraHeight=(placed?.FootprintHeight??1)-1;
             int scanRange=placed!=null && (extraWidth>0 || extraHeight>0)?Math.Max(1,c.MaximumRange):c.MaximumRange;
             for(int y=(int)Math.Max(0,(long)footprint.Top-scanRange);y<=Math.Min(map.Height-1,(long)footprint.Bottom+scanRange+extraHeight);y++)
@@ -426,14 +465,6 @@ namespace HighLevelWar
                     }
                     c.Cells.Add(cell);
                 }
-            if(placed!=null)
-            {
-                var area=CrownSkillAreaRules.FromRecordedCell(c.Cell,placed.FootprintWidth,placed.FootprintHeight);
-                for(int i=0;i<area.Width*area.Height;i++)if(map.InBounds(area.CellAt(i)))c.HintCells.Add(area.CellAt(i));
-                return EOnceState.Succeeded;
-            }
-            AddAreaHints(c,map,c.Cell);
-            return EOnceState.Succeeded;
         }
         private void AddAreaHints(TaskContextCrownSkill c,CrownMapDefinition map,CrownCell center)
         {

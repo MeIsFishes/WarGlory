@@ -48,7 +48,7 @@ MonoBehaviour:
     rid: -2
   ActionSettings:
     ProjectileId: Projectile_GOB_SHM_HealLink_01
-    LaunchOffset: {x: 23, y: 35}
+    LaunchOffset: {x: 9.2, y: 23.5}
     ContactSeconds: 0
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.09;Echo.FromAlpha,float,.6;Echo.ToAlpha,float,0;Echo.Duration,float,.45

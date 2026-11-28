@@ -15,13 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_WarfireRanger_PrimaryAttack
-  Script: "\u6218\u706B\u6E38\u4FA0\uFF1A\u8FD1\u4FA7\u957F\u76F4\u5251\uFF0C\u8FDC\u4FA7\u53CC\u8F6F\u7EF3\u8FDE\u63A5\u88C5\u5F39\u76AE\u515C\uFF0C\u8170\u6302\u4E24\u5F39\u3001\u53CC\u6302\u7A7A\u9798\u3002\u666E\u901A\u53CC\u547C\u5438\u3001\u75B2\u52B3\u4FEF\u8EAB\uFF1B\u53CC\u4F4E\u6B65\u771F\u5B9E\u6362\u817F\u54040.6\u79D2\u3002\u8FD1\u6218\u4E0A\u6311\u4F4E\u5230\u9AD8/\u4E0B\u5288\u9AD8\u5230\u4F4E\uFF0C\u5E73\u6ED1\u767D\u84DD\u98CE\u6536\u5F53\u524D\u5251\u5C16\uFF1B\u6295\u5F39\u524D\u8FDC\u4FA7\u80A9\u81C2\u81EA\u7136\u5916\u4E3E\u3001\u8098\u8155\u8FDE\u7EED\uFF0C\u8FD1\u624B\u4FDD\u7559\u957F\u5251\uFF0C\u65E0\u5F13\u7BAD\u3002\u8F7B\u91CD\u540E\u4EF0\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002"
+  Script: "\u6218\u706B\u6E38\u4FA0\u4EE5\u4E09\u5206\u4E4B\u56DB\u4FA7\u80CC\u5411\u524D\u4FA7\u8E0F\uFF0C\u91CD\u5FC3\u79FB\u5230\u524D\u811A\uFF0C\u4E00\u624B\u4E3E\u8FC7\u5934\u9876\u7529\u7EF3\u91CA\u653E\u5F39\u4F53\uFF0C\u53E6\u4E00\u624B\u6301\u5251\u671D\u524D\u4E0A\u3002\u8170\u6302\u548C\u5251\u9798\u88AB\u8EAB\u4F53\u6321\u4F4F\uFF0C\u5F39\u4F53\u4ECE\u7FFB\u5F00\u7684\u76AE\u515C\u8FB9\u7F18\u51FA\u53D1\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_WarfireRanger_Ranged_01
-      Offset: {x: 5.773915, y: 0.038608517}
+      Offset: {x: 5.2055163, y: 1.503386}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.1844753
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -30,7 +30,11 @@ MonoBehaviour:
         width: 1
         height: 1
     DefaultFrameSeconds: 1.2
-    Events: []
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Sfx_BombRelease;Audio.Volume,float,0.65
+      RandomStrings: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_WarfireRanger_PrimaryAttack
   VisualId: Goblin_GrizzikFusion_WarfireRanger
@@ -44,12 +48,18 @@ MonoBehaviour:
     rid: -2
   ActionSettings:
     ProjectileId: Projectile_Grizzik_Bomb
-    LaunchOffset: {x: 27.529072, y: 17.177586}
+    LaunchOffset: {x: 25.636541, y: 29.359402}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

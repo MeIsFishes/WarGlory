@@ -14,14 +14,24 @@ namespace HighLevelWar
         public static int Distance(CrownUnitState healer,CrownCell origin,CrownUnitState target)=>healer==target?0:CrownBoardRules.Distance(healer,origin,target);
         public static string Error(CrownBattleState state,CrownUnitState healer,CrownCell origin,CrownUnitState target,string attackId=null,bool skill=false,bool allowFull=false)
         {
-            if(healer==null || healer.Hp<=0 || healer.Owner<0 || !skill && !CrownBoardRules.UnitData(healer).Healer)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0220");
-            if(!skill && healer.Acted)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0221");
-            if(target==null)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0222");
-            if(target.Hp<=0)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0223");
-            if(!CrownTeamRules.SameTeam(state,healer.Owner,target.Owner))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0224");
-            if(!CrownBoardRules.UnitVisible(state,healer.Owner,target))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0225");
-            if(!CrownAttackRules.Select(CrownBoardRules.UnitData(healer),skill?new CrownAttackProfile(CrownBoardRules.UnitData(healer),attackId).MinRange:Distance(healer,origin,target),true,attackId,allowSkill:skill).HasValue)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0226");
-            if(!allowFull && target.Hp>=CrownBoardRules.UnitData(target).Hp && !(CrownSkillRules.HasActiveSkill(target) && target.Sp<CrownBoardRules.UnitData(target).SpMax && CrownTechnologyRules.HasCapability(state,healer,"HealingSp")))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0227");
+            string problem=HealingProblem(state,healer,origin,target,attackId,out _,skill,allowFull);
+            return problem==null?null:BbxCommon.LocApi.GetLocText(problem);
+        }
+        internal static string HealingProblem(CrownBattleState state,CrownUnitState healer,CrownCell origin,CrownUnitState target,string attackId,
+            out CrownAttackProfile? selected,bool skill=false,bool allowFull=false)
+        {
+            selected=null;
+            if(healer==null || healer.Hp<=0 || healer.Owner<0 || !skill && !CrownBoardRules.UnitData(healer).Healer)return "CROWN_TEXT_0220";
+            if(!skill && healer.Acted)return "CROWN_TEXT_0221";
+            if(target==null)return "CROWN_TEXT_0222";
+            if(target.Hp<=0)return "CROWN_TEXT_0223";
+            if(!CrownTeamRules.SameTeam(state,healer.Owner,target.Owner))return "CROWN_TEXT_0224";
+            if(!CrownBoardRules.UnitVisible(state,healer.Owner,target))return "CROWN_TEXT_0225";
+            var data=CrownBoardRules.UnitData(healer);
+            selected=CrownAttackRules.Select(data,skill?new CrownAttackProfile(data,attackId).MinRange:Distance(healer,origin,target),true,attackId,allowSkill:skill);
+            if(!selected.HasValue)return "CROWN_TEXT_0226";
+            if(!allowFull && target.Hp>=CrownBoardRules.UnitData(target).Hp && !CrownBuffRules.IsBurning(target) &&
+                !(CrownSkillRules.HasActiveSkill(target) && target.Sp<CrownBoardRules.UnitData(target).SpMax && CrownTechnologyRules.HasCapability(state,healer,"HealingSp")))return "CROWN_TEXT_0227";
             return null;
         }
         public static CrownHealingPreview Preview(CrownUnitState healer,CrownCell origin,CrownUnitState target,string attackId=null)
@@ -52,17 +62,21 @@ namespace HighLevelWar
             =>Resolve(state,healer,target,attackId,skill,allowFull,out _);
 
         internal static string Resolve(CrownBattleState state,CrownUnitState healer,CrownUnitState target,string attackId,bool skill,bool allowFull,
-            out int actual,double scale=1)
+            out int actual,double scale=1,CrownAttackProfile? weapon=null)
         {
             actual=0;
             using var resources=CrownResourceRules.Batch(state);
-            string error=Error(state,healer,healer==null?default:healer.Cell,target,attackId,skill,allowFull);if(error!=null)return error;
-            var data=CrownBoardRules.UnitData(healer);uint randomBefore=state.RandomState;
-            var attack=skill?new CrownAttackProfile(data,attackId):CrownAttackRules.Select(data,Distance(healer,healer.Cell,target),true,attackId).Value;
+            if(!weapon.HasValue)
+            {
+                var problem=HealingProblem(state,healer,healer==null?default:healer.Cell,target,attackId,out weapon,skill,allowFull);
+                if(problem!=null)return BbxCommon.LocApi.GetLocText(problem);
+            }
+            uint randomBefore=state.RandomState;
+            var attack=weapon.Value;
             CrownBoardRules.FaceToward(healer,target);
             var payload=scale==1?CrownAttackData.Acquire(state,healer,target,attack.Definition.Id):
                 CrownAttackData.CreateForTarget(state,healer,target,attack);
-            int roll;
+            int roll, first=state.Events.Count, pendingFirst=state.PendingLog?.Entries.Count??0;
             try
             {
                 if(scale!=1)
@@ -74,7 +88,9 @@ namespace HighLevelWar
             }
             finally{payload.Release();}
             if(!skill)healer.Acted=true;
+            int firstFollowup=state.Events.Count;
             int callbacks=CrownBuffRules.Dispatch(state,CrownCombatEventKind.HealCompleted,healer,target:target,healingRoll:roll,primaryHealing:actual,attackId:attack.Definition.Id);
+            CrownBattleLog.CompleteHealingImpactBatch(state,first,pendingFirst,firstFollowup,healer.Id,target.Id,attack.Definition.Id);
             UnityEngine.Debug.Log("[CrownFlow] heal player="+healer.Owner+" turn="+state.Armies[healer.Owner].Info.OwnTurn+" actor="+healer.Id+" target="+target.Id+
                 " distance="+CrownBoardRules.Distance(healer,healer.Cell,target)+" raw="+roll+" actual="+actual+" hp="+target.Hp+" callbacks="+callbacks+" rng="+randomBefore+"->"+state.RandomState);
             return null;
@@ -88,10 +104,12 @@ namespace HighLevelWar
             return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0229")+technology.Value.EffectRange+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0230")+minimum+"～"+maximum+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0231")+(technology.Value.EffectMultiplier*100).ToString("0.#")+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0232");
         }
         // Secondary effects call this leaf; it never dispatches another HealCompleted event.
-        internal static int ApplySingle(CrownBattleState state,CrownUnitState healer,CrownUnitState target,int amount,double multiplier=1,string attackId=null,bool regeneration=false,CrownAttackData payload=null)
+        internal static int ApplySingle(CrownBattleState state,CrownUnitState healer,CrownUnitState target,int amount,double multiplier=1,string attackId=null,bool regeneration=false,CrownAttackData payload=null,bool splash=false)
         {
             if(amount<0 || target==null || target.Hp<=0 || !CrownTeamRules.SameTeam(state,healer.Owner,target.Owner) ||
                 !CrownBoardRules.UnitVisible(state,healer.Owner,target))return 0;
+            bool dispelsFire=!regeneration && amount>0 && CrownBuffRules.IsBurning(target);
+            if(dispelsFire)CrownBuffRules.DispelBurning(target);
             int missing=Math.Max(0,CrownBoardRules.UnitData(target).Hp-target.Hp);if(missing==0)return 0;
             if(!regeneration)amount=ReceivedHealing(target,amount);
             int healed=Math.Min(amount,missing);target.Hp+=healed;target.Healed=true;
@@ -99,6 +117,8 @@ namespace HighLevelWar
             var attack=regeneration?(CrownAttackProfile?)null:CrownAttackRules.Select(stats,Distance(healer,healer.Cell,target),true,attackId);
             if(!regeneration && !attack.HasValue && attackId!=null)attack=new CrownAttackProfile(stats,attackId);
             CrownBattleLog.Add(state,new CrownBattleEvent{Kind="治疗",AttackId=attack?.Definition.Id,Actor=healer.Id,Target=target.Id,Cell=target.Cell,HpLoss=-healed,HpAfter=target.Hp,ShieldAfter=target.Shield,
+                HitPresentation=(splash?CrownHitPresentationOptions.Simultaneous|CrownHitPresentationOptions.MuteSound:CrownHitPresentationOptions.None)|
+                    (dispelsFire?CrownHitPresentationOptions.DispelBurning:CrownHitPresentationOptions.None),
                 HasDamageRoll=!regeneration,DamageRoll=amount,DamageMinimum=regeneration?amount:ReceivedHealing(target,payload?.DamageMinimum??(int)Math.Round((attack?.Minimum??stats.HealMin)*multiplier,MidpointRounding.AwayFromZero)),DamageMaximum=regeneration?amount:ReceivedHealing(target,payload?.DamageMaximum??(int)Math.Round((attack?.Maximum??stats.HealMax)*multiplier,MidpointRounding.AwayFromZero))});
             CrownResourceRules.Changed(state);
             return healed;

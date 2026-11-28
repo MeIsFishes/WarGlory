@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_Geori_L1_Cast
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_Geori_L1_Cast
+  Script: "\u4FA7\u8EAB\u6A2A\u6301\u6728\u68D2\uFF0C\u540E\u624B\u63E1\u7EC6\u67C4\uFF0C\u524D\u638C\u4ECE\u7C97\u68D2\u5934\u80CC\u9762\u62B5\u4F4F\uFF0C\u624B\u6307\u9732\u5728\u68D2\u5934\u4E0A\u65B9\uFF0C\u62C7\u6307\u9732\u5728\u4E0B\u65B9\u3002\u65BD\u6CD5\u5168\u7A0B\u4FDD\u7559\u4E00\u5F20\u59FF\u6001\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_OGR_Geori_L1_Cast
+      Offset: {x: 10.841938, y: 2.3929527}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.4032032
+      Seconds: 0.65
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.65
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_Geori_L1_Cast
+  VisualId: Goblin_Geori_L1
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,false;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -15,14 +15,26 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_ExplosiveArcher_Movement
-  Script: "\u7206\u7834\u5F13\u624B\u7F8E\u672F\u9884\u5907\uFF1A\u5B8C\u6574\u88C5\u836F\u7B52\u3001\u7AEF\u76D6/\u56FA\u5B9A\u7B8D\u3001\u5F15\u4FE1\u548C\u660E\u663E\u6696\u8272\u706B\u661F\u96C6\u4E2D\u5728\u666E\u901A\u7BAD\u4E0A\uFF1B\u6A44\u6984\u7EFF\u54E5\u5E03\u6797\u3001\u6BDB\u9886\u6709\u8896\u76AE\u8863\u3001\u4E09\u6728\u6263\u3001\u8FD1\u80A9\u53CC\u5C42\u94C1\u7247\u3001\u72EC\u7ACB\u4E09\u5907\u7528\u7BAD\u888B\u3001\u84DD\u56F4\u5DFE\u8170\u5E03\u3002\u5341\u4E2A\u975E\u5C04\u51FB\u5B8C\u6574\u59FF\u6001\uFF0C\u4EC5\u7F8E\u672F\uFF1B\u5C04\u51FB\u5B8C\u6574\u59FF\u6001\u5DF2\u72EC\u7ACB\u767B\u8BB0\uFF0C\u5C1A\u672A\u7ED1\u5B9A\u73A9\u6CD5\u3002\u8FD1\u621801\u77ED\u7BAD\u524D\u523A\uFF0C\u77ED\u767D\u98CE\u6CBF\u7BAD\u5C16\u5411\u524D\uFF1B02\u4F4E\u8E22\u65E0\u5251\u98CE\u3002\u4E3B\u4F53\u6392\u9664\u5F13\u7BAD/\u836F\u7B52/\u706B\u661F\uFF0C\u5C40\u90E8\u4F53\u91CF\u8865\u507F\uFF0C\u9AA8\u76C6\u6A2A\u951A\u53CA\u652F\u6491\u8DB3\u914D\u51C6\u3002"
+  Script: "\u7206\u7834\u5F13\u624B\u7F8E\u672F\u9884\u5907\uFF1A\u5B8C\u6574\u88C5\u836F\u7B52\u3001\u7AEF\u76D6/\u56FA\u5B9A\u7B8D\u3001\u5F15\u4FE1\u548C\u660E\u663E\u6696\u8272\u706B\u661F\u96C6\u4E2D\u5728\u666E\u901A\u7BAD\u4E0A\uFF1B\u6A44\u6984\u7EFF\u54E5\u5E03\u6797\u3001\u6BDB\u9886\u6709\u8896\u76AE\u8863\u3001\u4E09\u6728\u6263\u3001\u8FD1\u80A9\u53CC\u5C42\u94C1\u7247\u3001\u72EC\u7ACB\u4E09\u5907\u7528\u7BAD\u888B\u3001\u84DD\u56F4\u5DFE\u8170\u5E03\u3002\u5341\u4E2A\u975E\u5C04\u51FB\u5B8C\u6574\u59FF\u6001\uFF0C\u4EC5\u7F8E\u672F\uFF1B\u5C04\u51FB\u5B8C\u6574\u59FF\u6001\u5DF2\u72EC\u7ACB\u767B\u8BB0\uFF0C\u5C1A\u672A\u7ED1\u5B9A\u73A9\u6CD5\u3002\u8FD1\u621801\u77ED\u7BAD\u524D\u523A\uFF0C\u77ED\u767D\u98CE\u6CBF\u7BAD\u5C16\u5411\u524D\uFF1B02\u4F4E\u8E22\u65E0\u5251\u98CE\u3002\u4E3B\u4F53\u6392\u9664\u5F13\u7BAD/\u836F\u7B52/\u706B\u661F\uFF0C\u5C40\u90E8\u4F53\u91CF\u8865\u507F\uFF0C\u9AA8\u76C6\u6A2A\u951A\u53CA\u652F\u6491\u8DB3\u914D\u51C6\u3002
+    \u79FB\u52A8\u6309\u63A5\u89E6A\u3001\u8FC7\u6B65A\u3001\u63A5\u89E6B\u3001\u8FC7\u6B65B\u5FAA\u73AF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_A
       Offset: {x: -0.17472371, y: -0.06353567}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_PassingA
+      Offset: {x: 1.226626, y: -0.248492}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.988945
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -30,17 +42,28 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_B
-      Offset: {x: 0, y: 0.6988953}
+      Offset: {x: 0, y: -0.22237545}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_PassingB
+      Offset: {x: 1.995837, y: -0.223124}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.990125
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_ExplosiveArcher_Movement
@@ -56,11 +79,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

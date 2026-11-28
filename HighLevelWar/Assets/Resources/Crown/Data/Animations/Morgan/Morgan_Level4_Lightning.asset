@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_Morgan_L4_Cast
-      Offset: {x: -0.95835614, y: 2.557285}
+      Offset: {x: -0.27, y: 2.42}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.79526067
+      Scale: 0.75340486
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -54,13 +54,15 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ProjectileId: Projectile_GOB_SHM_LightningLink_01
-    LaunchOffset: {x: 33, y: 26}
+    ProjectileId: Projectile_Morgan_Lightning
+    LaunchOffset: {x: -10.88, y: 64.32}
     ContactSeconds: 0
-  PresentationTaskKey: 
-  PresentationTaskParameters: 
+    ConcurrentPoseSeconds: 1.2
+  PresentationTaskKey: CrownAnimationAimedOverlayPresentation
+  PresentationTaskParameters: Overlay.AnimationKey,string,Morgan_StaffArcs;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,-10.88;Overlay.OriginOffsetY,float,64.32
   EffectSize: 0
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

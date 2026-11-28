@@ -70,6 +70,8 @@
 ## 7. 动画清单
 
 第3章每个完成态VisualId对应同前缀的`_Idle`、`_TowerShot`、`_Spawn`、`_Departure`与`_Death`等正式组；实际候选与条件以模型表和动画资产为准。24个完成态及木、石施工态均不配置MoveGroup或移动动画。26个外观的模型布局关闭CanTurn，保留原画初始朝向。
+
+箭塔射击候选的首帧使用 `CrownAnimationSound` 播放 `Crown_Sfx_BowRelease`。
  瞭望塔各外观具有构装体被动，不会疲劳，沿普通待机播放，不配置疲劳帧。
 
 ## 8. 动画剧本

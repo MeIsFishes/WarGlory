@@ -56,11 +56,11 @@ namespace HighLevelWar.Editor
                 Check(visualFriend.Hp==initialFriend && visualEnemy.Hp==initialEnemy && !battle.ImpactShown,"camera prelude does not expose damage or healing");
                 float impact=CrownPresentation.ImpactAt(battle,headers[0].e),span=CrownPresentation.Duration(battle,headers[0].e);
                 CrownPresentation.Tick(battle,impact-battle.PresentationTime-.01f,false);
-                Check(visualFriend.Hp==initialFriend && visualEnemy.Hp==initialEnemy,"all results remain unchanged before burst midpoint");
+                Check(visualFriend.Hp==initialFriend && visualEnemy.Hp==initialEnemy,"all results remain unchanged before the first drop lands");
                 CrownPresentation.Tick(battle,.011f,false);
                 var firstResults=state.Events.Skip(1).Take(headers[0].e.AreaResultCount).ToArray();
                 Check(visualFriend.Hp==firstResults.Last(e=>e.Kind=="区域治疗" && e.Target==friend.Id).HpAfter &&
-                    visualEnemy.Hp==firstResults.Last(e=>e.Kind=="区域伤害" && e.Target==enemy.Id).HpAfter,"all damage and healing appear together at midpoint");
+                    visualEnemy.Hp==firstResults.Last(e=>e.Kind=="区域伤害" && e.Target==enemy.Id).HpAfter,"all damage and healing appear together when the rain reaches the ground");
                 Check(battle.VisualUnits.Any(u=>u.Id==dyingId && u.Hp==0) && battle.VisualVisible[0].Contains(dyingId),"lethal victims remain visible for the shared death reaction");
                 CrownPresentation.Tick(battle,span-battle.PresentationTime+.001f,false);
                 Check(battle.PresentationIndex==headers[1].i && !battle.ImpactShown && battle.PresentationTime<.01f,"next ball begins only after the prior explosion and feedback finish");
@@ -74,17 +74,15 @@ namespace HighLevelWar.Editor
                 var view=root.GetComponent<CrownAreaEffectView>();var controller=root.AddComponent<CrownAreaEffectController>();controller.SetView(view);
                 for(int level=0;level<spec.Stages.Length;level++)
                 {
-                    var area=new CrownDelayedAreaState{Id=1,Injections=level,Spec=spec};
+                    var area=new CrownDelayedAreaState{Id=1,Injections=level,Spec=spec,SkillId="goblin-chaos-orb"};
                     var burst=new CrownBattleEvent{Kind="区域爆炸",Area=area};
-                    var style=CrownDelayedAreaPresentation.Resolve(burst);await prepared.PrepareAsync(style.Overlay.Animation);
-                    var stage=spec.Stage(level);float diameter=(stage.Radius*2+1)*48*(stage.Square?Mathf.Sqrt(2):1);
-                    controller.Burst(style.Overlay,Vector2.zero,style.Duration*.1f,area);float earlySize=view.Sprite.rectTransform.sizeDelta.x,earlyAlpha=view.Sprite.color.a;
-                    controller.Burst(style.Overlay,Vector2.zero,style.Duration*.5f,area);
-                    Check(view.Sprite.rectTransform.sizeDelta.x>earlySize && view.Sprite.rectTransform.sizeDelta.x>=diameter-.01f && view.Sprite.color.a<earlyAlpha,"stage "+level+" expands to its influence range and fades by midpoint");
-                    float middleSize=view.Sprite.rectTransform.sizeDelta.x,middleAlpha=view.Sprite.color.a;
-                    controller.Burst(style.Overlay,Vector2.zero,style.Duration*.9f,area);
-                    Check(view.Sprite.rectTransform.sizeDelta.x>middleSize && view.Sprite.color.a<middleAlpha,"stage "+level+" continues expanding and fading through its tail");
-                    controller.Burst(style.Overlay,Vector2.zero,style.Duration,area);Check(view.Sprite.sprite==null,"stage "+level+" ends and releases its display");
+                    var style=CrownDelayedAreaPresentation.Resolve(burst);await prepared.PrepareAsync(CrownDelayedAreaPresentation.Loop(area));
+                    Check(style.UsesChaosOrb && style.Duration==3.5f,"native burst duration at level "+level);
+                    controller.ChaosRupture(area,Vector2.zero,0,1.65f);float initialSize=view.Sprite.rectTransform.sizeDelta.x;
+                    controller.ChaosRupture(area,Vector2.zero,.44f,1.65f);
+                    Check(Mathf.Abs(view.Sprite.rectTransform.sizeDelta.x/initialSize-.30f)<.001f,"native orb compresses to 30 percent at level "+level);
+                    controller.ChaosRupture(area,Vector2.zero,1.38f,1.65f);
+                    Check(view.Sprite.rectTransform.sizeDelta.x>initialSize*.99f && view.Sprite.color.a==1,"orb rebounds before the copies take over at level "+level);
                 }
                 boardCanvas=new GameObject("Burst timeline board",typeof(RectTransform),typeof(Canvas));SceneManager.MoveGameObjectToScene(boardCanvas,scene);
                 var boardSource=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownBoard.prefab").GetComponent<CrownBoardView>();
@@ -104,9 +102,58 @@ namespace HighLevelWar.Editor
                 var center=new Vector2((onlyBurst.Cell.X-(map.Width-1)*.5f)*48,((map.Height-1)*.5f-onlyBurst.Cell.Y)*48);
                 Check(Vector2.Distance(viewport.Pan,-center)<.01f,"production board camera reaches orb before explosion");
                 battle.PresentationTime+=.01f;Call("RenderDelayedAreas");
-                Check(owned.Count==1 && owned.Contains((onlyBurst.Area.Id,true)),"explosion starts its independent voice after camera arrival and stops original orb scope");
+                Check(owned.Count==0,"burst compression stops the original sound and precedes the explosion voice");
+                battle.PresentationTime=battle.EventCameraPanSeconds+CrownDelayedAreaPresentation.ChaosRelease+.01f;Call("RenderDelayedAreas");
+                Check(owned.Count==1 && owned.Contains((onlyBurst.Area.Id,true)),"explosion voice starts at the compression rebound");
                 var companion=owned[(onlyBurst.Area.Id,true)];Call("RenderDelayedAreas");Call("RenderDelayedAreas");
                 Check(ReferenceEquals(companion,owned[(onlyBurst.Area.Id,true)]),"redrawing the same explosion never restarts its sound");
+                var boardView=board.GetComponentInChildren<CrownBoardView>(true);
+                var fullArea=onlyBurst.Area.Copy();
+                fullArea.Injections=4;
+                onlyBurst.Area=fullArea;
+                state.Events[0]=onlyBurst;
+                viewport.Board.gameObject.SetActive(true);
+                var camera=viewport.Camera;
+                var cameraTarget=camera.targetTexture;
+                var activeTarget=RenderTexture.active;
+                using(var pixels=new CrownChaosBurstCapture(camera,center))
+                {
+                    try
+                    {
+                        foreach(float time in new[]{0,.44f,.77f,1.23f,1.52f,1.8f,2.17f,2.60f})
+                        {
+                            battle.PresentationTime=battle.EventCameraPanSeconds+time;
+                            Call("RenderDelayedAreas");
+                            pixels.AddFrame();
+                        }
+                        pixels.Save("AutoDoc/Temp/ChaosOrb-UnityBurst.png");
+                    }
+                    finally{camera.targetTexture=cameraTarget;RenderTexture.active=activeTarget;}
+                }
+                var block=new MaterialPropertyBlock();
+                var affected=new List<CrownCell>();
+                CrownDelayedAreaRules.Cells(map,fullArea.Cell,fullArea.Spec,4,affected);
+                foreach(var targetCell in affected)
+                {
+                    var expected=new Vector2((targetCell.X-(map.Width-1)*.5f)*48,((map.Height-1)*.5f-targetCell.Y)*48);
+                    bool hit=false;
+                    for(int i=0;i<boardView.AreaEffects.ItemWrapper.Count;i++)
+                    {
+                        var item=boardView.AreaEffects.GetItem<CrownAreaEffectController>(i);
+                        if(!item.IsShown() || ((RectTransform)item.transform).anchoredPosition!=expected)continue;
+                        item.GetComponentInChildren<CrownAreaEffectView>(true).Sprite.Renderer.GetPropertyBlock(block);
+                        if(block.GetVector("_Effect").x==4){hit=true;break;}
+                    }
+                    Check(hit,"native splash is centered on "+targetCell);
+                }
+                fullArea=fullArea.Copy();
+                fullArea.Cell=new CrownCell(0,0);
+                onlyBurst.Area=fullArea;
+                state.Events[0]=onlyBurst;
+                battle.PresentationTime=battle.EventCameraPanSeconds+1.8f;Call("RenderDelayedAreas");
+                Check(Enumerable.Range(0,boardView.AreaEffects.ItemWrapper.Count)
+                    .Count(i=>boardView.AreaEffects.GetItem<CrownAreaEffectController>(i).IsShown())==6,
+                    "maximum-stage rain clips to the six valid cells at a map corner");
                 onlyBurst.CellMask=0;state.Events[0]=onlyBurst;Call("RenderDelayedAreas");Check(owned.Count==0,"invisible explosion releases its voice scope");
                 string output="AutoDoc/Temp/2026-11-10-ChaosBurst-Verification.txt";File.WriteAllLines(output,checks);
                 return checks.Count+" burst timeline checks passed; "+output;
@@ -121,6 +168,45 @@ namespace HighLevelWar.Editor
                 foreach(var unit in state.Units)unit.CollectToPool();state.Units.Clear();
             }
         }
+
+        private sealed class CrownChaosBurstCapture : IDisposable
+        {
+            private const int CellSize=256;
+            private readonly RenderTexture target=new(CellSize,CellSize,24);
+            private readonly Texture2D sheet=new(CellSize*4,CellSize*2,TextureFormat.RGB24,false);
+            private readonly Camera camera;
+            private int frame;
+
+            public CrownChaosBurstCapture(Camera camera,Vector2 center)
+            {
+                this.camera=camera;
+                target.Create();
+                camera.targetTexture=target;
+                camera.aspect=1;
+                camera.orthographicSize=153;
+                camera.transform.position=new Vector3(center.x,center.y+27,-100);
+                camera.clearFlags=CameraClearFlags.SolidColor;
+                camera.backgroundColor=new Color(.10f,.08f,.15f,1);
+            }
+
+            public void AddFrame()
+            {
+                camera.Render();
+                RenderTexture.active=target;
+                sheet.ReadPixels(new Rect(0,0,CellSize,CellSize),(frame%4)*CellSize,(1-frame/4)*CellSize,false);
+                frame++;
+            }
+
+            public void Save(string path){sheet.Apply(false);File.WriteAllBytes(path,sheet.EncodeToPNG());}
+
+            public void Dispose()
+            {
+                target.Release();
+                UnityEngine.Object.DestroyImmediate(target);
+                UnityEngine.Object.DestroyImmediate(sheet);
+            }
+        }
+
         public static async System.Threading.Tasks.Task<string> Run()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
@@ -204,13 +290,12 @@ namespace HighLevelWar.Editor
                         else
                         {
                             var previous=view.AreaEffects.GetItem<CrownAreaEffectController>(0).GetComponentInChildren<CrownAreaEffectView>(true).Sprite;
-                            var next=view.AreaEffects.GetItem<CrownAreaEffectController>(1).GetComponentInChildren<CrownAreaEffectView>(true).Sprite;
-                            var beam=view.AreaEffects.GetItem<CrownAreaEffectController>(2).GetComponentInChildren<CrownAreaEffectView>(true).Sprite;
-                            Check(previous.sprite!=null && previous.sprite.name.StartsWith("Crown_ChaosOrb_L"+level+"_") && next.sprite.name.StartsWith("Crown_ChaosOrb_L"+(level+1)+"_"),
-                                "concurrent cast samples captured previous and next orb levels: "+level+" at "+fraction);
+                            var beam=view.AreaEffects.GetItem<CrownAreaEffectController>(1).GetComponentInChildren<CrownAreaEffectView>(true).Sprite;
+                            Check(fraction==0?previous.sprite.name.StartsWith("Crown_ChaosOrb_L"+level+"_"):
+                                fraction<.85f?previous.material!=null && previous.material.shader.name=="Crown/ChaosOrb VFX":
+                                previous.sprite.name.StartsWith("Crown_ChaosOrb_L"+(level+1)+"_"),
+                                "concurrent cast samples the old orb, one fusion surface and the new orb: "+level+" at "+fraction);
                             Check(beam.sprite!=null && beam.sprite.name.StartsWith("Crown_ChaosInjection_"),"beam begins with caster and stays on the same clock: "+level+" at "+fraction);
-                            Check(fraction==0?previous.color.a>.7f && next.color.a==0:fraction<.625f?previous.color.a>0 && next.color.a==0:previous.color.a==0 && next.color.a>0,
-                                "old orb fades before new orb appears during casting: "+level+" at "+fraction);
                         }
                     }
                     if(level>0)
@@ -226,7 +311,7 @@ namespace HighLevelWar.Editor
                         Check(token==(((long)battle.PresentationRevision<<32)|(uint)castIndex),"injection audio starts in the casting event: "+level);
                         battle.PresentationIndex=areaIndex;battle.PresentationTime=0;battle.VisualKnowledge=battle.KnowledgeFrames[areaIndex+1];Call("RenderDelayedAreas");
                         var result=view.AreaEffects.GetItem<CrownAreaEffectController>(0).GetComponentInChildren<CrownAreaEffectView>(true).Sprite;
-                        Check(result.sprite.name.StartsWith("Crown_ChaosOrb_L"+(level+1)+"_") && !view.AreaEffects.GetItem<CrownAreaEffectController>(2).IsShown(),
+                        Check(result.sprite.name.StartsWith("Crown_ChaosOrb_L"+(level+1)+"_") && !view.AreaEffects.GetItem<CrownAreaEffectController>(1).IsShown(),
                             "paired area event keeps new orb and never restarts the beam: "+level);
                         Check((long)tokenField.GetValue(companion)==token,"paired area event never repeats injection audio: "+level);
                         battle.PresentationIndex=castIndex;battle.PresentationTime=CrownPresentation.Duration(battle,state.Events[castIndex])-.001f;
@@ -265,23 +350,23 @@ namespace HighLevelWar.Editor
                 state.Events.Clear();state.Events.Add(new CrownBattleEvent{Kind="区域注入",Area=area.Copy(),HasEffectOrigin=true,EffectOrigin=CrownBoardRules.Footprint(second).Center});
                 state.Phase=CrownPhase.Presenting;battle.PresentationIndex=0;battle.PresentationTime=.3f;
                 Call("RenderDelayedAreas");
-                Check(view.AreaEffects.ItemWrapper.Count==3,"injection board renders previous orb, next orb and one overhead stream");
+                Check(view.AreaEffects.ItemWrapper.Count==2,"injection board renders one orb and one overhead stream");
                 var oldOrb=view.AreaEffects.GetItem<CrownAreaEffectController>(0).GetComponentInChildren<CrownAreaEffectView>(true).Sprite;
-                var nextOrb=view.AreaEffects.GetItem<CrownAreaEffectController>(1).GetComponentInChildren<CrownAreaEffectView>(true).Sprite;
-                var injectionView=view.AreaEffects.GetItem<CrownAreaEffectController>(2).GetComponentInChildren<CrownAreaEffectView>(true).Sprite;
-                Check(oldOrb.color.a>.7f && nextOrb.color.a==0,"previous level remains visible until the fine beam enters");
+                var injectionView=view.AreaEffects.GetItem<CrownAreaEffectController>(1).GetComponentInChildren<CrownAreaEffectView>(true).Sprite;
+                Check(oldOrb.color.a>.7f && oldOrb.sprite.name.StartsWith("Crown_ChaosOrb_L4_"),"previous level remains visible until the fine beam enters");
                 Check(injectionView.sprite!=null && injectionView.sprite.name.StartsWith("Crown_ChaosInjection_"),"injection uses its dedicated redrawn fine filament");
                 float injectDuration=CrownPresentation.Duration(battle,state.Events[0]);
                 battle.PresentationTime=injectDuration*.45f;Call("RenderDelayedAreas");
-                Check(oldOrb.color.a>0 && oldOrb.color.a<.7f && nextOrb.color.a==0,"old level fades before new level appears");
+                Check(oldOrb.material!=null && oldOrb.material.shader.name=="Crown/ChaosOrb VFX","one shader surface bridges both levels");
+                float growing=oldOrb.rectTransform.sizeDelta.x;
                 battle.PresentationTime=injectDuration*.625f;Call("RenderDelayedAreas");
-                Check(oldOrb.color.a==0 && nextOrb.color.a==0,"old level fully disappears at the handoff");
+                Check(oldOrb.rectTransform.sizeDelta.x>growing && oldOrb.color.a==1,"sphere remains visible and grows through the middle of fusion");
                 battle.PresentationTime=injectDuration*.8f;Call("RenderDelayedAreas");
-                Check(oldOrb.color.a==0 && nextOrb.color.a>0 && nextOrb.color.a<.7f,"new level fades in after old level disappears");
+                Check(oldOrb.material!=null && oldOrb.color.a==1,"surface remains active while the final energy arc is spreading");
                 battle.PresentationTime=injectDuration;Call("RenderDelayedAreas");
-                Check(oldOrb.color.a==0 && nextOrb.color.a>.7f,"next level reaches full opacity at injection end");
+                Check(oldOrb.sprite.name.StartsWith("Crown_ChaosOrb_L5_") && oldOrb.material==null,"completed fusion displays the new loop and clears the shader");
                 state.Phase=CrownPhase.Ready;state.Events.Clear();Call("RenderDelayedAreas");
-                Check(!view.AreaEffects.GetItem<CrownAreaEffectController>(1).IsShown() && !view.AreaEffects.GetItem<CrownAreaEffectController>(2).IsShown(),"board hides old transition layers and stream after the presentation ends");
+                Check(!view.AreaEffects.GetItem<CrownAreaEffectController>(1).IsShown(),"board hides the stream after the presentation ends");
                 board.Hide();
 
                 var canvas=new GameObject("Chaos effects canvas",typeof(RectTransform),typeof(Canvas)).GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;
@@ -291,14 +376,14 @@ namespace HighLevelWar.Editor
                 var items=new List<CrownAreaEffectController>();
                 CrownAreaEffectController Item()
                 {var item=Open<CrownAreaEffectController,CrownAreaEffectView>("CrownAreaEffect",canvas.transform);item.Show();items.Add(item);foreach(var child in item.GetComponentsInChildren<Transform>(true))child.gameObject.layer=30;return item;}
-                var levels=Enumerable.Range(0,5).Select(_=>Item()).ToArray();var previousReceiver=Item();var receiver=Item();var stream=Item();
+                var levels=Enumerable.Range(0,5).Select(_=>Item()).ToArray();var receiver=Item();var stream=Item();
                 var energy=CrownDelayedAreaPresentation.Injection(area);
                 var injectSound=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Resources/Sound/RubberduckWaterSlime/ChaosOrb/Crown_ChaosOrb_Inject.wav");
                 Check(Mathf.Abs(energy.Duration-injectSound.length)<.001f,"injection animation spans its audio clip");
                 Check(injection.Frames.Length==12 && injection.Frames[0].Offset.y>injection.Frames[2].Offset.y,"twelve drawn stream frames descend from above");
                 void Capture(int frame)
                 {
-                    Canvas.ForceUpdateCanvases();foreach(var item in items)item.GetComponentInChildren<CrownAreaEffectView>(true).Sprite.Refresh();camera.Render();
+                    Canvas.ForceUpdateCanvases();camera.Render();
                     RenderTexture.active=target;image.ReadPixels(new Rect(0,0,1000,400),0,0);image.Apply();contact.SetPixels((frame%4)*1000,(2-frame/4)*400,1000,400,image.GetPixels());
                 }
                 contact=new Texture2D(4000,1200,TextureFormat.RGBA32,false);
@@ -312,10 +397,7 @@ namespace HighLevelWar.Editor
                         float size=levels[level].GetComponentInChildren<CrownAreaEffectView>(true).Sprite.rectTransform.sizeDelta.x;
                         if(level==0)firstSize=size;if(level==4)lastSize=size;
                     }
-                    previousReceiver.Orb(area,new Vector2(175,-65),progress*energy.Duration,
-                        opacity:1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.25f,.625f,progress)),injections:area.Injections-1);
-                    receiver.Orb(area,new Vector2(175,-65),progress*energy.Duration,
-                        opacity:Mathf.SmoothStep(0,1,Mathf.InverseLerp(.625f,1,progress)));
+                    receiver.ChaosFusion(area,new Vector2(175,-65),progress*energy.Duration,energy.Duration);
                     stream.Inject(energy,new Vector2(175,-65),progress*energy.Duration);
                     Capture(frame);
                 }
@@ -392,8 +474,8 @@ namespace HighLevelWar.Editor
                     Check(style.Overlay.Animation.Id==sample.Spec.Stage(level).BurstAnimationKey && style.Overlay.Animation.Kind==CrownAnimationKind.Impact,
                         "burst Task selects independent level animation: "+level);
                     Check(runtime.FrameCount==12 && runtime.Sequence.Frames.Select(f=>f.SpriteKey).Distinct().Count()==12,"burst has twelve distinct authored frames: "+level);
-                    Check(style.Overlay.FadeOutSeconds>0 && Math.Abs(CrownPresentation.Duration(battle,ev)-runtime.Duration-style.Overlay.FadeOutSeconds)<.00001f,
-                        "Task output covers twelve frames and the existing final fade: "+level);
+                    Check(style.UsesChaosOrb && style.Duration==3.5f,
+                        "native shader burst owns its gameplay presentation duration: "+level);
                     var item=levels[level];item.Show();var visual=item.GetComponentInChildren<CrownAreaEffectView>(true).Sprite;
                     for(int frame=0;frame<12;frame++)
                     {
@@ -411,16 +493,14 @@ namespace HighLevelWar.Editor
                     item.Burst(style.Overlay,Vector2.zero,.4001f);var paused=visual.sprite;
                     item.Burst(style.Overlay,Vector2.zero,.4001f);Check(visual.sprite==paused,"same paused presentation time holds burst frame: "+level);
                     item.Hide();Check(visual.sprite==null,"burst hide releases display: "+level);
-                    state.Phase=CrownPhase.Presenting;battle.PresentationTime=.599f;Call("RenderDelayedAreas");
+                    state.Phase=CrownPhase.Presenting;battle.PresentationTime=battle.EventCameraPanSeconds+.599f;Call("RenderDelayedAreas");
                     Check(Enumerable.Range(0,view.AreaEffects.ItemWrapper.Count).Count(i=>view.AreaEffects.GetItem<CrownAreaEffectController>(i).IsShown())==1,
                         "board shows exactly one level burst: "+level);
-                    battle.PresentationTime=.8001f;Call("RenderDelayedAreas");
-                    Check(Enumerable.Range(0,view.AreaEffects.ItemWrapper.Count).Count(i=>view.AreaEffects.GetItem<CrownAreaEffectController>(i).IsShown())==1,
-                        "board never emits extra droplet items: "+level);
-                    battle.PresentationTime=runtime.Duration+style.Overlay.FadeOutSeconds*.5f;Call("RenderDelayedAreas");
-                    Check(Enumerable.Range(0,view.AreaEffects.ItemWrapper.Count).Count(i=>view.AreaEffects.GetItem<CrownAreaEffectController>(i).IsShown())==1,
-                        "board keeps only the fading final burst frame: "+level);
-                    battle.PresentationTime=style.Duration;Call("RenderDelayedAreas");
+                    battle.PresentationTime=battle.EventCameraPanSeconds+1.80f;Call("RenderDelayedAreas");
+                    var affectedCells=new List<CrownCell>();CrownDelayedAreaRules.Cells(map,sample.Cell,sample.Spec,level,affectedCells);
+                    Check(Enumerable.Range(0,view.AreaEffects.ItemWrapper.Count).Count(i=>view.AreaEffects.GetItem<CrownAreaEffectController>(i).IsShown())==affectedCells.Count,
+                        "after detachment one droplet remains per affected cell: "+level);
+                    battle.PresentationTime=battle.EventCameraPanSeconds+style.Duration+.0001f;Call("RenderDelayedAreas");
                     Check(Enumerable.Range(0,view.AreaEffects.ItemWrapper.Count).All(i=>!view.AreaEffects.GetItem<CrownAreaEffectController>(i).IsShown()),"board releases the burst completely at its authored end: "+level);
                     state.Phase=CrownPhase.Ready;state.Events.Clear();state.DelayedAreas.Clear();Call("RenderDelayedAreas");
                     Check(Enumerable.Range(0,view.AreaEffects.ItemWrapper.Count).All(i=>!view.AreaEffects.GetItem<CrownAreaEffectController>(i).IsShown()),"skip/end hides all old burst items: "+level);

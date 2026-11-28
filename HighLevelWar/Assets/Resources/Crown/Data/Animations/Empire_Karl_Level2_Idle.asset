@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32,9 +32,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_IMP_KARL_L2_Rigid_IdleB
-      Offset: {x: -1.4375, y: 1.5600482}
+      Offset: {x: -1.4434645, y: 2.760579}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.3062075
+      Scale: 1.3858726
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -49,25 +49,26 @@ MonoBehaviour:
   VisualId: Empire_Karl_Level2
   ConditionTask: CrownAnimationNotMoving
   Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0.5, y: 0.5}
   references:
     version: 2

@@ -1,0 +1,21 @@
+{
+  "sources": [
+    {
+      "name": "2026-11-23-point-7x7-hold2-protected3-2000",
+      "count": 2000,
+      "indexSha256": "28d6804f0535099aac0748894c865c6f649f01ad5578d12c20cedaccf246042c"
+    },
+    {
+      "name": "2026-11-23-point-7x7-hold2-extra5000",
+      "count": 5000,
+      "indexSha256": "5519d3e0124b7ffee04896b5552b054f50c168ff620ab099a3c84bd781e49216"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "2026-11-23-point-7x7-protected3-2000",
+      "reason": "different_build_and_overlapping_seeds",
+      "games": 2000
+    }
+  ]
+}

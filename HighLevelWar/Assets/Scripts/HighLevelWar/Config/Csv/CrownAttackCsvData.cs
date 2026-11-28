@@ -7,11 +7,15 @@ namespace HighLevelWar
 {
     public enum CrownAttackTarget { Enemy, Friendly }
     public enum CrownDamageType { Physical, Magical, Healing, Other }
+    public enum CrownHitType { Inherit=-1, Physical=0, FireLight, FireHeavy, FrostLight, FrostHeavy, LightningLight, LightningHeavy, HolyLight, HealingLight }
 
     /// <summary>One selectable attack or treatment. Units reference ordered attack IDs.</summary>
     public sealed class CrownAttackCsvData : CsvDataBase<CrownAttackCsvData>
     {
         public string Id,AnimationGroupId,ImpactAnimationGroupId,BuildTask;
+        public string AttackEffectTask,ProjectileId,ReactionShaderConfig;
+        public TaskBlackboardInjection AttackEffectBlackboard=TaskBlackboardInjection.Empty;
+        public const string OwnMeleeDamageSource="@melee";
         public string DamageSourceAttackId;
         public double DamageMultiplier=1;
         public TaskBlackboardInjection BuildBlackboard;
@@ -19,6 +23,7 @@ namespace HighLevelWar
         public string DisplayName { get => LocApi.GetLocText(DisplayNameKey); set => DisplayNameKey=value; }
         public CrownAttackTarget Target;
         public CrownDamageType DamageType;
+        public CrownHitType HitType;
         public ECrownAttackTag Tags;
         public int DamageMin, DamageMax, Strikes, MinRange, MaxRange, ScatterCount;
         public int ReloadTurns;
@@ -29,6 +34,14 @@ namespace HighLevelWar
         // Known modifier channels plus configured OR groups; rebuilt only during validation.
         public ECrownUnitTag[] BonusKinds { get; private set; }=CrownAttackRules.BonusTagKinds;
         public bool Indirect, Scatter, Reload, SkillOnly;
+        public bool ImpactAtTargetCenter,MuteHitSound;
+        public string ReactionShaderTask,ReactionAudioTask,ReactionAudioKey;
+        public float ReactionAudioVolume=1;
+        private CrownShaderPresentation reactionShader;
+        public CrownShaderPresentation ReactionShader=>reactionShader??=CrownShaderPresentation.Resolve(ReactionShaderTask,ReactionShaderConfig);
+        public string ResolveProjectileId(CrownAnimationActionSettings action)
+            =>InheritsProjectile?action.ProjectileId:ProjectileId;
+        public bool InheritsProjectile=>ProjectileId==null || ProjectileId=="Inherit";
         public Color GridColor;
         public bool IsHealing => DamageType == CrownDamageType.Healing;
         public ECrownAttackTag EffectiveTags => Tags | (SkillOnly ? ECrownAttackTag.Skill : ECrownAttackTag.None);
@@ -36,7 +49,7 @@ namespace HighLevelWar
         {
             get
             {
-                if(string.IsNullOrEmpty(DamageSourceAttackId))return this;
+                if(string.IsNullOrEmpty(DamageSourceAttackId) || DamageSourceAttackId==OwnMeleeDamageSource)return this;
                 var source=DataApi.GetData<CrownAttackCsvData>(DamageSourceAttackId);
                 if(source==null || source.IsHealing || source.SkillOnly || !string.IsNullOrEmpty(source.DamageSourceAttackId))
                     throw new ArgumentException("Invalid ordinary damage source: "+Id);
@@ -56,8 +69,33 @@ namespace HighLevelWar
             BuildTask=GetStringFromKey(nameof(BuildTask));BuildBlackboard=ParseTaskBlackboardInjectionFromKey(nameof(BuildBlackboard));
             AnimationGroupId=GetStringFromKey(nameof(AnimationGroupId));
             ImpactAnimationGroupId=GetStringFromKey(nameof(ImpactAnimationGroupId));
+            ProjectileId=GetStringFromKey(nameof(ProjectileId),null);
+            AttackEffectTask=GetStringFromKey(nameof(AttackEffectTask),null);
+            if(!TaskBlackboardInjection.TryParse(GetStringFromKey(nameof(AttackEffectBlackboard),""),out AttackEffectBlackboard,out var effectError))
+                throw new ArgumentException(Id+": "+effectError);
+            ReactionShaderTask=GetStringFromKey(nameof(ReactionShaderTask),"");
+            ReactionShaderConfig=GetStringFromKey(nameof(ReactionShaderConfig),"");
+            ReactionAudioTask=GetStringFromKey(nameof(ReactionAudioTask),"");
+            ReactionAudioKey=GetStringFromKey(nameof(ReactionAudioKey),"");
+            ReactionAudioVolume=ParseFloatFromKey(nameof(ReactionAudioVolume),1);
+            MuteHitSound=GetStringFromKey(nameof(MuteHitSound),"") switch
+            {
+                "" or "0"=>false,
+                "1"=>true,
+                _=>throw new ArgumentException("Invalid hit sound setting: "+Id)
+            };
+            ImpactAtTargetCenter=GetStringFromKey(nameof(ImpactAtTargetCenter),"") switch
+            {
+                "" or "0"=>false,
+                "1"=>true,
+                _=>throw new ArgumentException("Invalid impact placement: "+Id)
+            };
             Target=ParseEnumFromKey<CrownAttackTarget>(nameof(Target));
             DamageType=ParseEnumFromKey<CrownDamageType>(nameof(DamageType));
+            string hitType=GetStringFromKey(nameof(HitType),"");
+            HitType=hitType.Length==0?CrownHitType.Physical:Enum.Parse<CrownHitType>(hitType);
+            if(!Enum.IsDefined(typeof(CrownHitType),HitType) || HitType==CrownHitType.Inherit)
+                throw new ArgumentException("Invalid attack hit type: "+Id);
             Tags=CrownTaskInputs.AttackTags(GetStringFromKey(nameof(Tags)).Replace(';','|'));
             DamageMin=ParseIntFromKey(nameof(DamageMin)); DamageMax=ParseIntFromKey(nameof(DamageMax));
             Strikes=ParseIntFromKey(nameof(Strikes)); MinRange=ParseIntFromKey(nameof(MinRange));
@@ -90,6 +128,10 @@ namespace HighLevelWar
 
         public void Validate()
         {
+            if(!(ReactionAudioVolume>=0 && ReactionAudioVolume<=1))
+                throw new ArgumentException("Invalid reaction sound volume: "+Id);
+            if((string.IsNullOrWhiteSpace(AttackEffectTask) || AttackEffectTask=="Inherit") && AttackEffectBlackboard.Entries.Count>0)
+                throw new ArgumentException("Attack effect parameters require a Task: "+Id);
             if(DamageMultiplier<=0 || double.IsNaN(DamageMultiplier) || double.IsInfinity(DamageMultiplier) ||
                 DamageSourceAttackId==Id || IsHealing && !string.IsNullOrEmpty(DamageSourceAttackId))
                 throw new ArgumentException("Invalid attack damage source or multiplier: "+Id);

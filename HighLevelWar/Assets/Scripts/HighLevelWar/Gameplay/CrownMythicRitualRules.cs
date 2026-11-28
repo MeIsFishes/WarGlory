@@ -30,7 +30,7 @@ namespace HighLevelWar
             var stats=CrownAttributeRules.ForPlayer(state,building.Owner,unitId);
             if(CrownEconomyRules.SupplyUsed(state,building.Owner)+stats.Supply>CrownEconomyRules.SupplyCapacity(state,building.Owner))return LocApi.GetLocText("CROWN_SUPPLY_INSUFFICIENT");
             CrownAiFiveLayers.RecruitResources(state,building.Owner,out long food,out _);
-            if(food<stats.Food)return LocApi.GetLocText("CROWN_TEXT_0200");
+            if(food<CrownEconomyRules.RecruitmentCost(state,building,stats).Food)return LocApi.GetLocText("CROWN_TEXT_0200");
             return null;
         }
         public static string Start(CrownBattleState state,CrownBuildingState building,string unitId)
@@ -38,10 +38,11 @@ namespace HighLevelWar
             using var resources=CrownResourceRules.Batch(state);
             string error=Problem(state,building,unitId,true);if(error!=null)return error;
             var row=Candidate(unitId);var stats=CrownAttributeRules.ForPlayer(state,building.Owner,unitId);
-            state.Armies[building.Owner].Economy.Food-=stats.Food;
+            int cost=CrownEconomyRules.RecruitmentCost(state,building,stats).Food;
+            state.Armies[building.Owner].Economy.Food-=cost;
             building.Order=CrownOrderKind.Ritual;building.UnitId=unitId;building.Remaining=row.Turns;
             building.SubmittedOwner=building.Owner;building.SubmittedTurn=state.Armies[building.Owner].Info.OwnTurn;
-            building.PaidFood=stats.Food;building.PaidGold=building.PaidTribute=0;building.PauseReason=null;
+            building.PaidFood=cost;building.PaidGold=building.PaidTribute=0;building.PauseReason=null;
             CrownAiFiveLayers.PaidDevelopment(state,building.Owner);CrownResourceRules.Changed(state);
             return null;
         }

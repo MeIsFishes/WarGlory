@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_Morgan_L5_Hit_Heavy
-      Offset: {x: 0.004327774, y: -0.65166163}
+      Offset: {x: -0.30294412, y: -4.104212}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.7813087
+      Scale: 0.7616118
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2

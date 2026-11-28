@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Crown_MageBolt
+  m_Shader: {fileID: 4800000, guid: 159f343a20e42674bb19950885f173e0, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _FrostMode: 2
+    - _Holy: 0
+    - _Impact: 0.75
+    - _PulseRate: 25.132742
+    m_Colors:
+    - _ChargeShape: {r: 1, g: 1, b: 1, a: 0}
+    - _CoreColor: {r: 1, g: 0.91, b: 0.57, a: 1}
+    - _CoreScale: {r: 1, g: 1, b: 0, a: 0}
+    - _FrostShape: {r: 0.28, g: 0.72, b: 0.96, a: 1.35}
+    - _GlowColor: {r: 1, g: 0.32, b: 0.046, a: 1}
+    - _ImpactShape: {r: 1, g: 1, b: 1, a: 1}
+    - _Playback: {r: 1.35, g: 1, b: 1, a: 0}
+    - _RayShape: {r: 45, g: 18, b: 0.6, a: 0.045}
+    - _SparkShape: {r: 10, g: 1, b: 1, a: 1}
+    - _WakeGrowth: {r: 0.3, g: 3, b: 0, a: 0}
+    - _WakeScale: {r: 1, g: 1, b: 0, a: 0}
+  m_BuildTextureStacks: []

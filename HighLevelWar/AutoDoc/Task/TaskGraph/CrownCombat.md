@@ -6,9 +6,13 @@
 
 入口配置 `Assets/Resources/Crown/Task/CrownAttackGroup.json` 绑定 `HighLevelWar.TaskContextCrownAttack`。同步执行主动、反击、散射或技能攻击载荷的一组结算；技能载荷沿相同科技回调、抽样与事件流程，由技能调用方管理动作消耗及死亡回收。无效组失败；有效组依序派发前事件、逐击及死亡、后事件。反击由外部入口合法性判断后另启一组。
 
+攻击事件按AttackId读取攻击表中的施法叠层、投射物与受击配置。主动攻击或治疗技能的EffectTask留空时使用CrownSkillCatapult，链式伤害逐跳调用同一攻击组。链目标图同时提供正式选目标的初始规格和只读预览。
+
 ## 2. 入口图与关联图
 
 ### 入口图：CrownAttackGroup
+
+普通魔法攻击可以从科技的 UnitModifiers 获取弹射规格。副目标沿公共链式选敌规则确定，并与首目标一起计入原攻击组。
 
 - json路径：`Assets/Resources/Crown/Task/CrownAttackGroup.json`。
 - 驱动类型：行为树。

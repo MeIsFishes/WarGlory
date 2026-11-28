@@ -128,7 +128,7 @@ namespace HighLevelWar
                     if(template.Placeable && template.Problem(m_Catalog)==null)CrownSettlementResources.AddTemplate(template,clips,models,transitions);
                 using var prepared=await CrownSettlementResources.PrepareAsync(clips);
                 int draws=CrownSettlementRenderPreparation.Render((RectTransform)m_View.transform,clips);
-                draws+=CrownSettlementRenderPreparation.RenderWhole((RectTransform)m_View.transform,m_Catalog,models,transitions);
+                draws+=CrownSettlementRenderPreparation.RenderWhole((RectTransform)m_View.transform,m_Catalog,models);
                 Debug.Log("[CrownEditor] settlement-resources-ready clips="+clips.Count+" draws="+draws);
             }
             finally{clips.CollectToPool();models.CollectToPool();transitions.CollectToPool();}

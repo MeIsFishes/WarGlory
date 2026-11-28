@@ -1,0 +1,44 @@
+# 食人魔伏击者
+
+## 1. 基本信息与一句话描述
+
+单位 `Goblin_GrizzikFusion_WandererOgreArcher` 属于铁冠王的「游荡者＋弓箭手＋食人魔」召唤配方。以树叶伪装，使用巨弓射击。由铁冠王召唤。
+
+## 2. 单位定位
+
+可远程攻击，也能在近距离交战。
+
+## 3. 外观与武装
+
+以树叶伪装，使用巨弓射击。由铁冠王召唤。大型地面单位，以完整占地和双足为配准基准。
+
+## 4. 攻击与特殊行为
+
+近战使用独立动作候选。巨弓接触时直接命中，重箭斜插目标格并播放脱手声，沿用巨弓射手的命中表现。召唤物受玩家指挥，到期撤离。
+
+## 5. 天生技能
+
+- `goblin-poor-defense` 防御薄弱，沿哥布林大型单位通用被动生效。
+- `grizzik-skirmisher` 散兵，首次近战与首次远程分别取得优势。
+
+## 6. 可获得技能
+
+无。铁冠王的升级决定召唤的单位组合。
+
+## 7. 动画清单
+
+- `Goblin_GrizzikFusion_WandererOgreArcher_Idle`
+- `Goblin_GrizzikFusion_WandererOgreArcher_Movement`
+- `Goblin_GrizzikFusion_WandererOgreArcher_Fatigue`
+- `Goblin_GrizzikFusion_WandererOgreArcher_MeleeAttack`
+- `Goblin_GrizzikFusion_WandererOgreArcher_HitReaction_Light`
+- `Goblin_GrizzikFusion_WandererOgreArcher_HitReaction_Heavy`
+- `Goblin_GrizzikFusion_WandererOgreArcher_PrimaryAttack`
+
+## 8. 动画剧本
+
+普通待机和疲劳各交替两幅姿态。移动使用交替支撑的两帧。近战选择单帧命中姿势。远程帧双脚压地，前手平举巨弓，后手在脸侧拉满弓弦，单箭平搭。接触时在目标格播放重箭插地与脱手声。轻重受击按反应条件分流，致死复用重受击。
+
+## 9. 配置与资源索引
+
+召唤配方 `WandererOgreArcher`。攻击 `Goblin_GrizzikFusion_WandererOgreArcher_Ranged`、`Goblin_GrizzikFusion_WandererOgreArcher_Melee`。透明头像 `Crown_Avatar_Goblin_GrizzikFusion_WandererOgreArcher_Transparent`。动画位于 `Assets/Resources/Crown/Data/Animations/`，正式帧位于 `Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_WandererOgreArcher`。

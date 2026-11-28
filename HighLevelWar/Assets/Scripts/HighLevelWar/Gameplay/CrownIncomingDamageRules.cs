@@ -25,7 +25,13 @@ namespace HighLevelWar
             return listeners==null?null:new CrownIncomingDamageListeners(listeners.ToArray());
         }
         public static int Reduction(ECrownAttackTag sourceTags,ICrownUnitStats target)
-            =>(target as CrownUnitStats)?.IncomingDamageListeners?.Reduction(sourceTags)??0;
+        {
+            if(target is not CrownUnitStats stats)return 0;
+            int existing=stats.IncomingDamageListeners?.Reduction(sourceTags)??0;
+            if((sourceTags&ECrownAttackTag.Magical)==0)return existing;
+            int temporary=Math.Clamp(stats.Attribute(ECrownAttribute.MagicalDamageReduction).Value(),0,100);
+            return 100-(100-existing)*(100-temporary)/100;
+        }
         public int Reduction(ECrownAttackTag sourceTags)
         {
             var context=TaskApi.CreateContext<TaskContextCrownIncomingDamage>();

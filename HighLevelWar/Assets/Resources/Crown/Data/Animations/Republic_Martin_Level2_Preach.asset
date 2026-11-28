@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_MARTIN_L2_Cast
-      Offset: {x: -2.3433514, y: -0.09948203}
+      Offset: {x: -2.303324, y: -0.113958165}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.92628235
+      Scale: 0.92560965
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2

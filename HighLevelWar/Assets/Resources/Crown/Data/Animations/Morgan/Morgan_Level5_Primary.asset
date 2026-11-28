@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_Morgan_L5_Primary
-      Offset: {x: -0.6374614, y: 2.8781798}
+      Offset: {x: -0.39811745, y: 2.4719121}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.76735675
+      Scale: 0.7609932
       Seconds: 0.55
       SourceUv:
         serializedVersion: 2
@@ -55,7 +55,7 @@ MonoBehaviour:
     rid: -2
   ActionSettings:
     ProjectileId: Projectile_Arcane_Projectile
-    LaunchOffset: {x: 33, y: 26}
+    LaunchOffset: {x: 41.9, y: 33.74}
     ContactSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 

@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_RocketOgre_Fatigue_A
-      Offset: {x: 3.0971472, y: -0.21061635}
+      Offset: {x: 2.9334285, y: -0.032203734}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.2113407
+      Scale: 1.2232555
       Seconds: 2
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_GrizzikFusion_RocketOgre_Fatigue_B
-      Offset: {x: 2.1539419, y: -0.4282791}
+      Offset: {x: 2.2046418, y: -0.4094149}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.2113407
+      Scale: 1.2126157
       Seconds: 2
       SourceUv:
         serializedVersion: 2
@@ -56,11 +56,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

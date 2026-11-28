@@ -36,16 +36,21 @@ namespace HighLevelWar.Editor
                 var repeat=CrownProjectileStyles.Resolve(clip.Action,clip,e,null,null,new Vector2(1,2),new Vector2(6,3));
                 Check(JsonUtility.ToJson(style)==JsonUtility.ToJson(repeat),"repeat preparation stable "+clip.Id);
             }
-            foreach(var row in DataApi.GetEnumerator<CrownProjectileCsvData>())Check(ResourceApi.LoadSprite(row.SpriteKey)!=null,"projectile sprite resolves "+row.Id);
+            foreach(var row in DataApi.GetEnumerator<CrownProjectileCsvData>())
+                if(!row.HasSurface && !string.IsNullOrEmpty(row.SpriteKey))
+                    Check(ResourceApi.LoadSprite(row.SpriteKey)!=null,"projectile sprite resolves "+row.Id);
             var mage=DataApi.GetData<CrownAnimationData>("Empire_Mage_PrimaryAttack_Light");
             var stronger=CrownProjectileCsvData.Require(mage.ActionSettings.ProjectileId).Strong;
             var savedMode=(stronger.ReturnProjectile,stronger.SpinSpeed,stronger.AnimationId,stronger.Beam,stronger.BeamHoldSeconds,stronger.Gravity,stronger.ArcHeight);
+            var savedSurface=(stronger.VisualMode,stronger.ShaderTask,stronger.ShaderConfig,stronger.MaterialPath,stronger.ChargeSeconds);
             var battle=new CrownBattleComponent{State=new CrownBattleState{Revision=1,ActiveMap=new CrownMapDefinition{Width=12,Height=12}}};
             var caster=new CrownUnitState{Id=1,UnitId="Empire_Mage",Hp=100,Cell=new CrownCell(4,5)};
             var victim=new CrownUnitState{Id=2,UnitId="Empire_Spearman",Hp=100,Cell=new CrownCell(7,5)};
             battle.VisualUnits.Add(caster);battle.VisualUnits.Add(victim);
             try
             {
+                (stronger.VisualMode,stronger.ShaderTask,stronger.ShaderConfig,stronger.MaterialPath,stronger.ChargeSeconds)=
+                    (CrownProjectileVisualMode.Frames,null,null,null,0);
                 stronger.ReturnProjectile=true;stronger.SpinSpeed=123;stronger.AnimationId="Republic_Will_Watchtower_Musket_Projectile";
                 stronger.Beam=false;stronger.Gravity=stronger.ArcHeight=0;
                 var e=new CrownBattleEvent{Kind="攻击",Actor=1,Target=2,Cell=victim.Cell,AttackId="Empire_Mage_PrimaryAttack",HasDamageRoll=true,DamageMinimum=3,DamageMaximum=7,DamageRoll=7};
@@ -58,6 +63,7 @@ namespace HighLevelWar.Editor
             finally
             {
                 (stronger.ReturnProjectile,stronger.SpinSpeed,stronger.AnimationId,stronger.Beam,stronger.BeamHoldSeconds,stronger.Gravity,stronger.ArcHeight)=savedMode;
+                (stronger.VisualMode,stronger.ShaderTask,stronger.ShaderConfig,stronger.MaterialPath,stronger.ChargeSeconds)=savedSurface;
                 battle.Animations.Clear();battle.VisualUnits.Clear();battle.State=null;caster.CollectToPool();victim.CollectToPool();
             }
             bool rejected=false;try{CrownProjectileCsvData.Require("missing-projectile-verification");}catch(InvalidOperationException){rejected=true;}Check(rejected,"missing projectile rejected");

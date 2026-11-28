@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_Morgan_L4_Hit_Light
-      Offset: {x: -0.95835614, y: 1.5946012}
+      Offset: {x: 0.39960396, y: 1.7054245}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.7813087
+      Scale: 0.74050343
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2

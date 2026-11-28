@@ -24,6 +24,8 @@ namespace BbxCommon.Ui
             /// Item count in the <see cref="UiList"/>.
             /// </summary>
             public readonly int Count => m_Ref.m_UiItems.Count;
+            public readonly int VisibleCount => m_Ref.VisibleCount;
+            public void SetItemVisible(int index, bool visible) => m_Ref.SetItemVisible(index, visible);
             public T AddItem<T>(int index) where T :UiControllerBase => m_Ref.AddItem<T>(index);
             public T AddItem<T>() where T : UiControllerBase => m_Ref.AddItem<T>();
             public T GetItem<T>(int index) where T : UiControllerBase => m_Ref.GetItem<T>(index);
@@ -45,6 +47,7 @@ namespace BbxCommon.Ui
             public Vector3 FromPosition;
             public Vector3 ToPosition;
             public bool IsInTranslation;
+            public bool Hidden;
             public float TranslationElapsedTime;
         }
 
@@ -99,6 +102,8 @@ namespace BbxCommon.Ui
         #endregion
 
         #region Life Cycle
+        private bool m_ListShown;
+
         bool IUiPreInit.OnUiPreInit(UiViewBase uiView)
         {
             return true;
@@ -118,30 +123,23 @@ namespace BbxCommon.Ui
 
         void IUiShow.OnUiShow(UiControllerBase uiController)
         {
+            m_ListShown = true;
             for (int i = 0; i < m_UiItems.Count; i++)
-            {
-                if (m_UiItems[i].UiController != null)
-                    m_UiItems[i].UiController.Show();
-                else
-                    m_UiItems[i].GameObject.SetActive(true);
-            }
+                if (!m_UiItems[i].Hidden) SetItemShown(m_UiItems[i], true);
         }
 
         void IUiHide.OnUiHide(UiControllerBase uiController)
         {
+            m_ListShown = false;
             for (int i = 0; i < m_UiItems.Count; i++)
-            {
-                if (m_UiItems[i].UiController != null)
-                    m_UiItems[i].UiController.Hide();
-                else
-                    m_UiItems[i].GameObject.SetActive(false);
-            }
+                SetItemShown(m_UiItems[i], false);
         }
 
         void IUiClose.OnUiClose(UiControllerBase uiController)
         {
-            m_InTranslationItemIndexes.CollectToPool();
             ClearItems();
+            m_InTranslationItemIndexes.CollectToPool();
+            m_InTranslationItemIndexes = null;
         }
 
         void IUiDestroy.OnUiDestroy(UiControllerBase uiController)
@@ -175,6 +173,7 @@ namespace BbxCommon.Ui
             itemInfo.GameObject = uiController.gameObject;
             itemInfo.UiController = uiController;
             itemInfo.GameObject.transform.localPosition = Vector3.zero;   // create at center point
+            if (index < m_UiItems.Count) ShiftTranslationIndexes(index, 1);
             m_UiItems.Insert(index, itemInfo);
             RefreshLayout();
             return uiController;
@@ -190,6 +189,32 @@ namespace BbxCommon.Ui
             return (T)(m_UiItems[index].UiController);
         }
 
+        /// <summary>Hides or shows an owned item without closing it or changing its item index.</summary>
+        public void SetItemVisible(int index, bool visible)
+        {
+            var item = m_UiItems[index];
+            bool hidden = !visible;
+            if (item.Hidden == hidden) return;
+
+            item.Hidden = hidden;
+            if (item.Hidden && item.IsInTranslation)
+            {
+                item.IsInTranslation = false;
+                m_InTranslationItemIndexes.Remove(index);
+            }
+            m_UiItems[index] = item;
+            m_LayoutItemIndexes ??= new List<int>(m_UiItems.Count);
+            RefreshLayout();
+            if (!visible || m_ListShown) SetItemShown(item, visible);
+        }
+
+        private static void SetItemShown(ItemInfo item, bool shown)
+        {
+            if (item.UiController == null) item.GameObject.SetActive(shown);
+            else if (shown) item.UiController.Show();
+            else item.UiController.Hide();
+        }
+
         public void RemoveItem(int index)
         {
             if (m_UiItems[index].UiController != null)
@@ -198,6 +223,7 @@ namespace BbxCommon.Ui
                 m_UiItems[index].GameObject.Destroy();
             m_UiItems.RemoveAt(index);
             m_InTranslationItemIndexes.Remove(index);
+            if (index < m_UiItems.Count) ShiftTranslationIndexes(index + 1, -1);
             RefreshLayout();
         }
 
@@ -230,12 +256,21 @@ namespace BbxCommon.Ui
 
         #region Layout
         private List<ItemInfo> m_UiItems = new();
+        // Ordinary lists use their item order directly. Only a filtered list needs a slot map.
+        private List<int> m_LayoutItemIndexes;
+        public int VisibleCount => m_LayoutItemIndexes?.Count ?? m_UiItems.Count;
 
         /// <summary>
         /// Reapply the configured automatic layout. Manual lists preserve caller-assigned positions.
         /// </summary>
         public void RefreshLayout()
         {
+            if (m_LayoutItemIndexes != null)
+            {
+                m_LayoutItemIndexes.Clear();
+                for (int i = 0; i < m_UiItems.Count; i++)
+                    if (!m_UiItems[i].Hidden) m_LayoutItemIndexes.Add(i);
+            }
             switch (ArragementType)
             {
                 case EArrangement.ConstantSlot:
@@ -329,7 +364,8 @@ namespace BbxCommon.Ui
 
         private void RefreshConstantSlot()
         {
-            if (m_UiItems.Count == 0)
+            int count = VisibleCount;
+            if (count == 0)
                 return;
 
             m_ConstantSlotHelper.ForceLockRefreshInfo();
@@ -341,7 +377,7 @@ namespace BbxCommon.Ui
                         for (int j = 0; j < m_ConstantSlotHelper.HorizontalCapacity; j++)
                         {
                             int index = i * m_ConstantSlotHelper.HorizontalCapacity + j;
-                            if (index >= m_UiItems.Count)
+                            if (index >= count)
                                 goto ConstHoriEndLoop;
                             SetToLocalPosition(index, m_ConstantSlotHelper.GetLocalPosition(i, j));
                         }
@@ -350,7 +386,7 @@ namespace BbxCommon.Ui
                     break;
                 /*
                  * In fact, the most easy way to set position is writting like this:
-                 * for (int i = 0; i < m_UiItems.Count; i++)
+                 * for (int i = 0; i < count; i++)
                  * {
                  *     SetToLocalPosition(i, m_ConstantSlotHelper.GetLocalPosition(i % m_ConstantSlotHelper.HorizontalCapacity, i / m_ConstantSlotHelper.HorizontalCapacity));
                  * }
@@ -362,7 +398,7 @@ namespace BbxCommon.Ui
                         for (int j = 0; j < m_ConstantSlotHelper.VerticalCapacity; j++)
                         {
                             int index = i * m_ConstantSlotHelper.VerticalCapacity + j;
-                            if (index >= m_UiItems.Count)
+                            if (index >= count)
                                 goto ConstVertEndLoop;
                             SetToLocalPosition(index, m_ConstantSlotHelper.GetLocalPosition(j, i));
                         }
@@ -377,11 +413,12 @@ namespace BbxCommon.Ui
         #region AreaFit
         private void RefreshAreaFit()
         {
-            if (m_UiItems.Count == 0)
+            int count = VisibleCount;
+            if (count == 0)
                 return;
 
             var rect = ((RectTransform)transform).rect;
-            if (m_UiItems.Count == 1)   // keep it in center
+            if (count == 1)   // keep it in center
                 SetToLocalPosition(0, rect.position);
 
             // initialize variables
@@ -400,20 +437,20 @@ namespace BbxCommon.Ui
             }
 
             // if area size can hold the items' requirement
-            var requireSize = slotSize * m_UiItems.Count;
+            var requireSize = slotSize * count;
             if (requireSize <= areaSize + 0.01f)
             {
                 var startPos = (areaSize - requireSize) * 0.5f;
                 switch (AreaDirection)
                 {
                     case EDirection.Horizontal:
-                        for (int i = 0; i < m_UiItems.Count; i++)
+                        for (int i = 0; i < count; i++)
                         {
                             SetToLocalPosition(i, new Vector2(rect.xMin + startPos + slotSize * (0.5f + i), rect.center.y));
                         }
                         break;
                     case EDirection.Vertical:
-                        for (int i = 0; i < m_UiItems.Count; i++)
+                        for (int i = 0; i < count; i++)
                         {
                             SetToLocalPosition(i, new Vector2(rect.center.x, rect.yMin + startPos + slotSize * (0.5f + i)));
                         }
@@ -428,27 +465,27 @@ namespace BbxCommon.Ui
                 {
                     case EDirection.Horizontal:
                         SetToLocalPosition(0, new Vector2(rect.xMin + slotSize * 0.5f, rect.center.y));
-                        SetToLocalPosition(m_UiItems.Count - 1, new Vector2(rect.xMax - slotSize * 0.5f, rect.center.y));
+                        SetToLocalPosition(count - 1, new Vector2(rect.xMax - slotSize * 0.5f, rect.center.y));
                         break;
                     case EDirection.Vertical:
                         SetToLocalPosition(0, new Vector2(rect.center.x, rect.yMin + slotSize * 0.5f));
-                        SetToLocalPosition(m_UiItems.Count - 1, new Vector2(rect.center.x, rect.yMax - slotSize * 0.5f));
+                        SetToLocalPosition(count - 1, new Vector2(rect.center.x, rect.yMax - slotSize * 0.5f));
                         break;
                 }
                 // then spread other ones
-                if (m_UiItems.Count > 2)
+                if (count > 2)
                 {
-                    var interval = (areaSize - slotSize) / (m_UiItems.Count - 1);
+                    var interval = (areaSize - slotSize) / (count - 1);
                     switch (AreaDirection)
                     {
                         case EDirection.Horizontal:
-                            for (int i = 1; i < m_UiItems.Count - 1; i++)
+                            for (int i = 1; i < count - 1; i++)
                             {
                                 SetToLocalPosition(i, new Vector2(rect.xMin + slotSize * 0.5f + interval * i, rect.center.y));
                             }
                             break;
                         case EDirection.Vertical:
-                            for (int i = 1; i < m_UiItems.Count - 1; i++)
+                            for (int i = 1; i < count - 1; i++)
                             {
                                 SetToLocalPosition(i, new Vector2(rect.center.x, rect.yMin + slotSize * 0.5f + interval * i));
                             }
@@ -463,6 +500,12 @@ namespace BbxCommon.Ui
         #region Translation
         private List<int> m_InTranslationItemIndexes;
         private float m_TranslationCurveTime;
+
+        private void ShiftTranslationIndexes(int firstIndex, int offset)
+        {
+            for (int i = 0; i < m_InTranslationItemIndexes.Count; i++)
+                if (m_InTranslationItemIndexes[i] >= firstIndex) m_InTranslationItemIndexes[i] += offset;
+        }
 
         private void CancelTranslations()
         {
@@ -481,8 +524,9 @@ namespace BbxCommon.Ui
         /// <summary>
         /// Set position translation request, and enable its translation.
         /// </summary>
-        private void SetToLocalPosition(int index, Vector2 toPosition)
+        private void SetToLocalPosition(int slot, Vector2 toPosition)
         {
+            int index = m_LayoutItemIndexes == null ? slot : m_LayoutItemIndexes[slot];
             if (UseTranslation)
             {
                 var item = m_UiItems[index];
@@ -505,6 +549,7 @@ namespace BbxCommon.Ui
 
         private void UpdateTranslation(float deltaTime)
         {
+            if (m_InTranslationItemIndexes == null) return;
             var translationEndIndexs = SimplePool<List<int>>.Alloc();
             // translate position
             for (int i = 0; i < m_InTranslationItemIndexes.Count; i++)

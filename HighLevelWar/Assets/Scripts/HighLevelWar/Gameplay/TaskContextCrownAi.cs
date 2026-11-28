@@ -19,9 +19,11 @@ namespace HighLevelWar
             if(State!=null)throw new InvalidOperationException("AI context is already initialized");
             if(state==null)throw new ArgumentNullException(nameof(state));
             var role=CrownSetupRules.Role(state.Armies[state.CurrentPlayer].Info.RoleId);
-            if(role==null)throw new ArgumentException("AI context requires a configured role");
-            State=state;ApplyBlackBoardInjection(role.Blackboard);
-            if(!string.IsNullOrEmpty(role.FrontPolicyId))ApplyBlackBoardInjection(CrownFrontOperations.Policy(state,state.CurrentPlayer).Blackboard);
+            if(role==null && state.PointScenario==null)throw new ArgumentException("AI context requires a configured role or point scenario");
+            State=state;
+            if(role!=null)ApplyBlackBoardInjection(role.Blackboard);
+            if(state.PointScenario!=null || !string.IsNullOrEmpty(role?.FrontPolicyId))
+                ApplyBlackBoardInjection(CrownFrontOperations.Policy(state,state.CurrentPlayer).Blackboard);
             SetBlackBoardDoubleValue("Front.Fact.InfantryPlainG",CrownBoardRules.Cost(CrownTerrain.Plain,CrownMovement.Foot));
         }
         internal readonly List<CrownAiUnitInfo> Enemies=new();

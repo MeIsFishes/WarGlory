@@ -20,7 +20,20 @@ namespace HighLevelWar
             view.Title=CrownUiEditor.Text("Title",panel.transform,"CROWN_BONUS_UI_Overview",0,389,940,66,37);
             view.Title.color=CrownUiColors.Ink;view.Title.fontStyle=FontStyles.Bold;
             view.Scroll=CrownUnitBonusUiParts.Scroll("Roster",panel.transform,0,-38,948,764,false,out view.Groups);
+            ConfigurePanelAnchors(view);
             CrownUiEditor.Save(view,"CrownUnitOverview");
+        }
+
+        public static void ConfigurePanelAnchors(CrownUnitOverviewView view)
+        {
+            var title=view.Title.rectTransform;
+            title.anchorMin=title.anchorMax=new Vector2(.5f,1);
+            title.anchoredPosition=new Vector2(0,-47);
+            var viewport=view.Scroll.viewport;
+            viewport.anchorMin=new Vector2(.5f,0);
+            viewport.anchorMax=new Vector2(.5f,1);
+            viewport.sizeDelta=new Vector2(948,-108);
+            viewport.anchoredPosition=new Vector2(0,-38);
         }
     }
 }

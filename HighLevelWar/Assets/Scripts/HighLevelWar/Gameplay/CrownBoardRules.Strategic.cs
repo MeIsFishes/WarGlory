@@ -30,7 +30,8 @@ namespace HighLevelWar
             var parents=SimplePool<Dictionary<CrownCell,CrownCell>>.Alloc();
             var open=SimplePool<List<CrownCell>>.Alloc();var sources=SimplePool<HashSet<CrownCell>>.Alloc();
             int Distance(CrownCell cell){int d=int.MaxValue;foreach(var goal in goals)d=Math.Min(d,cell.Distance(goal));return d;}
-            bool Occupied(CrownCell cell,bool transit)=>!ignoreUnitOccupancy && Occupant(s,unit,cell,transit,true)!=null;
+            bool canFlyOver=!ignoreUnitOccupancy && unit!=null && CanFlyOverUnits(UnitData(unit));
+            bool Occupied(CrownCell cell,bool transit)=>!ignoreUnitOccupancy && (!transit || !canFlyOver) && Occupant(s,unit,cell,transit,true)!=null;
             bool Free(CrownCell cell)=>nav.Cost(query,cell)>=0 && !query.At(cell).Intersects(reserved) && !Occupied(cell,false);
             try
             {

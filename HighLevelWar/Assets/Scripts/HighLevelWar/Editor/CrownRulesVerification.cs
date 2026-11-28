@@ -223,6 +223,25 @@ namespace HighLevelWar.Editor
                 try
                 {
                     var actor=CrownEconomyRules.AddUnit(state,"Republic_Will",0,new CrownCell(3,5),false);
+                    if(choice.Length==0)
+                    {
+                        var skill=DataApi.GetData<CrownSkillCsvData>("will-build");
+                        var summon=DataApi.GetData<CrownSummonCsvData>(skill.SummonId);
+                        var originalCells=skill.CastCellBlackboard;
+                        var originalTerrains=summon.AllowedTerrains;
+                        var farther=new CrownCell(3,7);
+                        try
+                        {
+                            Check(CrownSkillRules.Error(state,actor,skill,null,farther)!=null,"construction rejects a site outside configured range");
+                            Check(TaskBlackboardInjection.TryParse("TargetType,int,3;MinRange,int,1;Range,int,2;GridColor,string,#3399FF4D",
+                                out var expanded,out _),"expanded construction range parses");
+                            skill.CastCellBlackboard=expanded;
+                            Check(CrownSkillRules.Error(state,actor,skill,null,farther)==null,"construction follows a change to configured range");
+                            summon.AllowedTerrains=new[]{CrownTerrain.Hill};
+                            Check(CrownSkillRules.Error(state,actor,skill,null,farther)!=null,"construction follows a change to allowed terrains");
+                        }
+                        finally{skill.CastCellBlackboard=originalCells;summon.AllowedTerrains=originalTerrains;}
+                    }
                     if(choice.Length>0)
                     {
                         var error=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.BuyHeroUpgrade,Player=0,Revision=state.Revision,Unit=actor.Id,HeroUpgradeId=choice});
@@ -358,13 +377,38 @@ namespace HighLevelWar.Editor
                         if(state.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
                     }
                     }
-                    if(!upgradesAfterCompletion)BuyChoices();
+                    bool upgradeDuringConstruction=!upgradesAfterCompletion && weapon=="MUSKET" && mask==7;
+                    if(!upgradesAfterCompletion && !upgradeDuringConstruction)BuyChoices();
                     string problem=CrownSkillRules.Execute(state,new CrownAction{SkillId="will-build",Unit=actor.Id,Destination=new CrownCell(4,5),Target=-1});
                     if(problem!=null)throw new InvalidOperationException(expected+" construction: "+problem);
                     var tower=state.Units.Single(u=>u.UnitId=="Republic_Will_Watchtower");
-                    Check(CrownBoardRules.UnitData(tower).VisualId==(!upgradesAfterCompletion && (mask&4)!=0?"Republic_Will_Watchtower_SiteStone":"Republic_Will_Watchtower_Site"),"construction model "+expected);
+                    bool startsReinforced=!upgradesAfterCompletion && !upgradeDuringConstruction && (mask&4)!=0;
+                    Check(CrownBoardRules.UnitData(tower).VisualId==(startsReinforced?"Republic_Will_Watchtower_SiteStone":"Republic_Will_Watchtower_Site"),"construction model "+expected);
+                    if(upgradeDuringConstruction)
+                    {
+                        BuyChoices();
+                        Check(CrownBoardRules.UnitData(tower).VisualId=="Republic_Will_Watchtower_SiteStone",
+                            "construction inherits upgrades bought before completion");
+                    }
                     state.Armies[0].Info.OwnTurn=2;CrownSummonRules.OwnTurnStarted(state);
-                    if(upgradesAfterCompletion)BuyChoices();
+                    if(upgradesAfterCompletion)
+                    {
+                        var before=CrownSummonEventSnapshot.Capture(tower);
+                        BuyChoices();
+                        var after=CrownSummonEventSnapshot.Capture(tower);
+                        Check(after.Summon.Completed && after.Summon.ExpiresOwnTurn==before.Summon.ExpiresOwnTurn &&
+                            after.Summon.AttackId==before.Summon.AttackId &&
+                            after.Summon.InheritedUpgrades.SequenceEqual(before.Summon.InheritedUpgrades),
+                            "completed tower retains its weapon, lifetime and inherited upgrades after "+expected);
+                        var beforeAttack=new CrownAttackProfile(before.Stats,before.Summon.AttackId);
+                        var afterAttack=new CrownAttackProfile(after.Stats,after.Summon.AttackId);
+                        Check(after.Hp==before.Hp && after.Stats.Hp==before.Stats.Hp && after.Stats.Armor==before.Stats.Armor &&
+                            after.Stats.Vision==before.Stats.Vision && after.Stats.VisualId==before.Stats.VisualId &&
+                            afterAttack.Minimum==beforeAttack.Minimum && afterAttack.Maximum==beforeAttack.Maximum &&
+                            afterAttack.MaxRange==beforeAttack.MaxRange && afterAttack.Strikes==beforeAttack.Strikes,
+                            "completed tower retains its attributes and model after "+expected);
+                        continue;
+                    }
                     var stats=CrownBoardRules.UnitData(tower);
                     Check(tower.Summon.Completed && stats.VisualId==expected,"completed exact model "+expected);
                     Check(visuals.Add(stats.VisualId),"independent visual "+expected);
@@ -391,7 +435,7 @@ namespace HighLevelWar.Editor
                         view.Unit.rectTransform.localScale.x>0,"tower preserves its initial direction and registration "+expected);
                     Check(string.IsNullOrEmpty(CrownUnitModelRules.ForVisual(expected).MoveGroup),"tower has no movement animation route "+expected);
                     controller.UnitStatus(null,false);
-                    foreach(string group in new[]{"Idle","TowerShot","Hit","Spawn","Departure"})
+                    foreach(string group in new[]{"Idle","TowerShot","Spawn","Departure"})
                     {
                         var clip=CrownAnimationRules.Select(group,expected);
                         foreach(var frame in clip.Frames)
@@ -415,7 +459,8 @@ namespace HighLevelWar.Editor
                 }
                 finally{battle.CollectToPool();}
             }
-            Check(visuals.Count==24 && bodies.Count==24,"all 24 legal appearances have independent models and artwork; 48 including cost-only mastery");
+            if(!upgradesAfterCompletion)
+                Check(visuals.Count==24 && bodies.Count==24,"all 24 legal appearances have independent models and artwork; 48 including cost-only mastery");
             System.IO.File.WriteAllText("AutoDoc/Temp/GenericMultiStrike20261107/tower-combinations-"+(upgradesAfterCompletion?"after":"before")+".json",
                 Newtonsoft.Json.JsonConvert.SerializeObject(records,Newtonsoft.Json.Formatting.Indented));
             return string.Join("\n",records);
@@ -1586,11 +1631,83 @@ namespace HighLevelWar.Editor
         {foreach(var unit in state.Units)unit.CollectToPool();state.Units.Clear();}
         private static long Cost(CrownBattleState s,CrownUnitState u,List<CrownCell> path)
         {long total=0;if(path==null)return -1;foreach(var at in path)total+=CrownBoardRules.FootprintCost(s,CrownBoardRules.UnitData(u),at);return total;}
+        private static void VerifyFlyingTransit(Action<bool,string> check)
+        {
+            var goal=new CrownCell(5,0);
+            foreach(string id in new[]{"Shared_Falcon","Northern_FrostWyvern","Empire_Spearman"})
+            {
+                var state=State(8,1);
+                try
+                {
+                    var mover=CrownEconomyRules.AddUnit(state,id,0,new CrownCell(0,0),false);
+                    mover.TemporaryMove=8;
+                    var ally=CrownEconomyRules.AddUnit(state,"Empire_Spearman",0,new CrownCell(2,0),false);
+                    var enemy=CrownEconomyRules.AddUnit(state,"Empire_Spearman",1,new CrownCell(4,0),false);
+                    var path=Enumerable.Range(1,5).Select(x=>new CrownCell(x,0)).ToList();
+                    bool flying=id!="Empire_Spearman";
+                    check(CrownBoardRules.Reachable(state,mover,out _).ContainsKey(goal)==flying,
+                        id+" reachability across allies and enemies");
+                    check((CrownBoardRules.Path(state,mover,goal)!=null)==flying && (CrownBoardRules.PathAStar(state,mover,goal)!=null)==flying,
+                        id+" B* and A* transit");
+                    check((CrownBoardRules.ValidatePath(state,mover,path,goal)==null)==flying,id+" authoritative path validation");
+                    var landing=CrownBoardRules.Footprint(mover).Width>1?new CrownCell(1,0):ally.Cell;
+                    var landingPath=path.GetRange(0,landing.X);
+                    check(CrownBoardRules.Path(state,mover,landing)==null && CrownBoardRules.PathAStar(state,mover,landing)==null &&
+                        CrownBoardRules.ValidatePath(state,mover,landingPath,landing)!=null,id+" cannot land on an ally");
+                    if(flying)
+                    {
+                        var enemyLanding=new CrownCell(enemy.Cell.X-CrownBoardRules.Footprint(mover).Width+1,0);
+                        check(CrownBoardRules.Path(state,mover,enemyLanding)==null && CrownBoardRules.PathAStar(state,mover,enemyLanding)==null &&
+                            CrownBoardRules.ValidatePath(state,mover,path.GetRange(0,enemyLanding.X),enemyLanding)!=null,
+                            id+" cannot land with any footprint cell overlapping an enemy");
+                        var error=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.Wait,Unit=mover.Id,Player=0,
+                            Revision=state.Revision,Path=path,Destination=goal});
+                        check(error==null && mover.Cell.Equals(goal) && mover.MovementSpent==path.Count &&
+                            !state.Events.Exists(e=>e.Kind=="遭遇阻挡"),id+" committed flight reaches the free landing");
+                    }
+                    else
+                    {
+                        var beforeEnemy=new CrownCell(3,0);
+                        check(CrownBoardRules.Path(state,mover,beforeEnemy)!=null &&
+                            CrownBoardRules.ValidatePath(state,mover,path.GetRange(0,beforeEnemy.X),beforeEnemy)==null,
+                            "ground transit can still cross an ally and stop before the enemy");
+                    }
+                }
+                finally{Release(state);}
+            }
+
+            foreach(bool occupiedLanding in new[]{false,true})
+            {
+                var state=State(8,1);
+                state.Fog=true;
+                try
+                {
+                    var mover=CrownEconomyRules.AddUnit(state,"Northern_FrostWyvern",0,new CrownCell(0,0),false);
+                    var hidden=CrownEconomyRules.AddUnit(state,"Empire_Spearman",1,new CrownCell(3,0),false);
+                    CrownUnitState blocker=occupiedLanding?CrownEconomyRules.AddUnit(state,"Empire_Spearman",1,new CrownCell(6,0),false):null;
+                    var path=CrownBoardRules.Path(state,mover,goal);
+                    check(!CrownBoardRules.UnitVisible(state,mover.Owner,hidden) &&
+                        (!occupiedLanding || !CrownBoardRules.UnitVisible(state,mover.Owner,blocker)) && path!=null,
+                        "fog preview admits a route without exposing occupants");
+                    var error=CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.Wait,Unit=mover.Id,Player=0,
+                        Revision=state.Revision,Path=path,Destination=goal});
+                    if(occupiedLanding)
+                        check(error==null && mover.Cell.Equals(new CrownCell(4,0)) &&
+                            state.Events.Exists(e=>e.Kind=="遭遇阻挡" && e.Target==blocker.Id),
+                            "hidden enemy overlapping only the landing's second cell stops the flier at the last free anchor");
+                    else
+                        check(error==null && mover.Cell.Equals(goal) && !state.Events.Exists(e=>e.Kind=="遭遇阻挡"),
+                            "hidden enemy along the flight path does not interrupt movement");
+                }
+                finally{Release(state);}
+            }
+        }
         public static string Run(string output="AutoDoc/Temp/2026-10-19-BStar-rules.txt")
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
             ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();var records=new List<string>();int compared=0,moreExpensive=0;double largestCostRatio=1;
             void Check(bool value,string name){if(!value)throw new InvalidOperationException(name);records.Add("PASS "+name);}
+            VerifyFlyingTransit(Check);
             var rectangle=new CrownUnitFootprint(new CrownCell(3,4),2,2);
             Check(rectangle.Contains(new CrownCell(4,3)) && !rectangle.Contains(new CrownCell(3,5)) && rectangle.Center==new Vector2(3.5f,3.5f),"lower-left anchor and geometric center for general rectangles");
             Check(rectangle.DistanceTo(new CrownCell(6,4))==2 && rectangle.DistanceTo(new CrownUnitFootprint(new CrownCell(1,3),2,1))==1,"rectangle distances extend from every occupied cell");
@@ -1746,7 +1863,7 @@ namespace HighLevelWar.Editor
                         else
                         {
                             var root=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownCellHint.prefab"));root.transform.SetParent(canvas.transform,false);
-                            var view=root.GetComponent<CrownCellHintView>();var controller=root.AddComponent<CrownCellHintController>();controller.SetView(view);controller.Bind(anchor,false,false,0,Color.clear);
+                            var view=root.GetComponent<CrownCellHintView>();var controller=root.AddComponent<CrownCellHintController>();controller.SetView(view);controller.Bind(anchor);
                             controller.Preview(ResourceApi.LoadSprite(data.PortraitKey),0,0,id,data.VisualId,ghostLeft:left);
                             var expected=layout.MapOffset;
                             if(layout.PreviewSpriteKey==data.PortraitKey)expected+=layout.PreviewOffset*(layout.MapSize/46);

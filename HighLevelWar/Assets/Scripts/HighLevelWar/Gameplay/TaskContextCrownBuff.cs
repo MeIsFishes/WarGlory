@@ -113,10 +113,10 @@ namespace HighLevelWar
                     string attackId=string.IsNullOrEmpty(c.AttackId)?(stats.AttackIds.Length>0?stats.AttackIds[0]:null):c.AttackId;
                     if(attackId!=null)
                     {
-                        var attack=new CrownAttackProfile(stats,attackId).Definition;
+                        var attack=new CrownAttackProfile(stats,attackId);
                         int turns=UseAttackReloadTurns?attack.ReloadTurns:Turns;
                         if(turns<0)throw new InvalidOperationException("Negative reload turns");
-                        if(attack.Reload && turns>0)
+                        if(attack.Definition.Reload && turns>0)
                             CrownBuffRules.Apply(c.Unit,Kind,checked(CrownBuffRules.OwnTurn(c.State,c.Unit.Owner)+turns+1));
                     }
                 }

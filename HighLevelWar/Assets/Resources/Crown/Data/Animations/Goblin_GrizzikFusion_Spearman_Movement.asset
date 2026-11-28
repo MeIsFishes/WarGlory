@@ -15,14 +15,26 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_Spearman_Movement
-  Script: "\u957F\u77DB\u624BMovement\uFF0C\u53CC\u624B\u6301\u7EC6\u957F\u76F4\u6746\uFF0C\u4E09\u6263\u76AE\u7532\u3001\u84DD\u8170\u5E03\u3001\u88F8\u8DB3\u4FDD\u6301\u3002"
+  Script: "\u957F\u77DB\u624BMovement\uFF0C\u53CC\u624B\u6301\u7EC6\u957F\u76F4\u6746\uFF0C\u4E09\u6263\u76AE\u7532\u3001\u84DD\u8170\u5E03\u3001\u88F8\u8DB3\u4FDD\u6301\u3002
+    \u79FB\u52A8\u6309\u63A5\u89E6A\u3001\u8FC7\u6B65A\u3001\u63A5\u89E6B\u3001\u8FC7\u6B65B\u5FAA\u73AF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_Spearman_Move_A
       Offset: {x: -0.11004785, y: -0.36682615}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_Spearman_Move_PassingA
+      Offset: {x: -1.134086, y: -0.482538}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.013156
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,14 +45,25 @@ MonoBehaviour:
       Offset: {x: -0.33014354, y: -0.33014354}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_GOB_GrizzikFusion_Spearman_Move_PassingB
+      Offset: {x: 4.886695, y: -0.58665}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.02066
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_Spearman_Movement
@@ -56,11 +79,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

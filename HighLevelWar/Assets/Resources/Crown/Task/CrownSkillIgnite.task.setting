@@ -1,0 +1,300 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Sequence"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Sequence",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Roll",
+          "Select0",
+          "Effect0",
+          "Fortune0",
+          "Select1",
+          "Effect1",
+          "Fortune1",
+          "Select2",
+          "Effect2",
+          "Fortune2",
+          "Select3",
+          "Effect3",
+          "Fortune3"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Roll",
+      "Type": "HighLevelWar.TaskOnceCrownRollSpellCount",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Select0",
+      "Type": "HighLevelWar.TaskOnceCrownSelectSpellTarget",
+      "Fields": {
+        "CastIndex": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "TargetMode": {
+          "Source": "Value",
+          "Value": "EnemySquare"
+        },
+        "Radius": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Effect0",
+      "Type": "HighLevelWar.TaskOnceCrownSpellEffect",
+      "Fields": {
+        "CastIndex": {
+          "Source": "Value",
+          "Value": 0
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Ignite"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Fortune0",
+      "Type": "HighLevelWar.TaskOnceCrownSpellFortune",
+      "Fields": {
+        "CastIndex": {
+          "Source": "Value",
+          "Value": 0
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Select1",
+      "Type": "HighLevelWar.TaskOnceCrownSelectSpellTarget",
+      "Fields": {
+        "CastIndex": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "TargetMode": {
+          "Source": "Value",
+          "Value": "EnemySquare"
+        },
+        "Radius": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Effect1",
+      "Type": "HighLevelWar.TaskOnceCrownSpellEffect",
+      "Fields": {
+        "CastIndex": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Ignite"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Fortune1",
+      "Type": "HighLevelWar.TaskOnceCrownSpellFortune",
+      "Fields": {
+        "CastIndex": {
+          "Source": "Value",
+          "Value": 1
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Select2",
+      "Type": "HighLevelWar.TaskOnceCrownSelectSpellTarget",
+      "Fields": {
+        "CastIndex": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "TargetMode": {
+          "Source": "Value",
+          "Value": "EnemySquare"
+        },
+        "Radius": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Effect2",
+      "Type": "HighLevelWar.TaskOnceCrownSpellEffect",
+      "Fields": {
+        "CastIndex": {
+          "Source": "Value",
+          "Value": 2
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Ignite"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Fortune2",
+      "Type": "HighLevelWar.TaskOnceCrownSpellFortune",
+      "Fields": {
+        "CastIndex": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Select3",
+      "Type": "HighLevelWar.TaskOnceCrownSelectSpellTarget",
+      "Fields": {
+        "CastIndex": {
+          "Source": "Value",
+          "Value": 3
+        },
+        "TargetMode": {
+          "Source": "Value",
+          "Value": "EnemySquare"
+        },
+        "Radius": {
+          "Source": "Value",
+          "Value": 2
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Effect3",
+      "Type": "HighLevelWar.TaskOnceCrownSpellEffect",
+      "Fields": {
+        "CastIndex": {
+          "Source": "Value",
+          "Value": 3
+        },
+        "Operation": {
+          "Source": "Value",
+          "Value": "Ignite"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Fortune3",
+      "Type": "HighLevelWar.TaskOnceCrownSpellFortune",
+      "Fields": {
+        "CastIndex": {
+          "Source": "Value",
+          "Value": 3
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

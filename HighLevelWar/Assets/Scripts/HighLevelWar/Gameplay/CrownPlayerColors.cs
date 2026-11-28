@@ -25,6 +25,7 @@ namespace HighLevelWar
         }
         public static int SourceProfile(string spriteName)=>
             spriteName.StartsWith("Grizzik_L",System.StringComparison.Ordinal)?0:
+            spriteName.StartsWith("Crown_Morgan_L",System.StringComparison.Ordinal)?8:
             spriteName.StartsWith("Crown_NOR_FWY_",System.StringComparison.Ordinal)?2:
             spriteName.StartsWith("Crown_Northern_Streltsy_",System.StringComparison.Ordinal)?7:
             spriteName.StartsWith("Crown_NOR_",System.StringComparison.Ordinal)?7:
@@ -39,7 +40,6 @@ namespace HighLevelWar
             spriteName=="Crown_Empire_SquireCavalry_Preview" ||
             spriteName.StartsWith("Empire_George_Level",System.StringComparison.Ordinal) ||
             spriteName.StartsWith("Crown_Empire_George_Level",System.StringComparison.Ordinal) ||
-            spriteName.StartsWith("Crown_Morgan_L",System.StringComparison.Ordinal) ||
             spriteName.StartsWith("Crown_John_L",System.StringComparison.Ordinal)?0:
             spriteName.StartsWith("Crown_GOB_BOAR_",System.StringComparison.Ordinal)?6:
             spriteName.StartsWith("Crown_GOB_ABR_",System.StringComparison.Ordinal) ||

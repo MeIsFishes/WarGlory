@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using BbxCommon;
+using UnityEngine;
 
 namespace HighLevelWar
 {
@@ -10,6 +11,23 @@ namespace HighLevelWar
         public readonly HashSet<int> Participants=new();
         public readonly List<CrownPresentation.KnowledgeFrame> KnowledgeFrames=new();
         public readonly CrownAnimationChoices Animations=new();
+        public CrownActionPoseSample ContinuingPose;
+        internal int ContinuingOverlayFrame;
+        private FrameAnimationResourceScope continuingResources;
+        internal void RetainPose(CrownActionPoseSample sample)
+        {
+            ClearContinuingPose();
+            ContinuingPose=sample;
+            if(!Animations.ResourcesEnabled)return;
+            // Keep both sequences resident when the event's own resource scope advances.
+            continuingResources=new FrameAnimationResourceScope();
+            continuingResources.Request(sample.Clip);
+            continuingResources.Request(sample.Style.Overlay.Animation);
+        }
+        internal void ClearContinuingPose()
+        {
+            continuingResources?.Dispose();continuingResources=null;ContinuingPose=default;ContinuingOverlayFrame=-1;
+        }
         public readonly CrownProjectileFlight Projectile=new();
         public readonly CrownProjectileFlight[] ScatterProjectiles=new CrownProjectileFlight[CrownSettlementAttributeInfo.MaximumAttackCount];
         public CrownPresentationTrack(){for(int i=0;i<ScatterProjectiles.Length;i++)ScatterProjectiles[i]=new CrownProjectileFlight();}
@@ -18,18 +36,93 @@ namespace HighLevelWar
         public int MovingActor=-1,MovementEvent=-1;
         public float PresentationTime,CompletedMoveSeconds;
         public bool ImpactShown,Sealed,Exclusive,Started;
+        internal bool AreaFollowupShown;
+        internal int SpellAppliedEvents;
+        internal readonly List<CrownChainBlast.Pulse> BlastPulses=new(CrownChainBlast.MaximumPulses);
+        internal int BlastEvent=-1;
+        internal uint BlastAudioMask;
         protected override void OnCollect()
         {
+            ClearContinuingPose();
             Events.Clear();Participants.Clear();foreach(var frame in KnowledgeFrames)frame.CollectToPool();KnowledgeFrames.Clear();
             Animations.Clear();Animations.ResourcesEnabled=false;Projectile.Reset();foreach(var stone in ScatterProjectiles)stone.Reset();
             ScatterEventIndices.Clear();Revision=-1;PresentationIndex=ScatterEndIndex=ScatterKnowledgeIndex=0;
             MovingActor=MovementEvent=-1;PresentationTime=CompletedMoveSeconds=0;ImpactShown=Sealed=Exclusive=Started=false;
+            AreaFollowupShown=false;SpellAppliedEvents=0;BlastPulses.Clear();BlastEvent=-1;BlastAudioMask=0;
+        }
+    }
+
+    internal static class CrownChainBlast
+    {
+        internal const int Steps=5,MaximumPulses=1+4*Steps;
+        internal const float HitDelay=.6f,Travel=1f,Jitter=.5f,TimeScatter=.2f,PulseDuration=.42f;
+        internal const float VisualDuration=Travel+TimeScatter+PulseDuration;
+        private static readonly CrownCell[] Directions={new(1,0),new(-1,0),new(0,1),new(0,-1)};
+
+        internal struct Pulse
+        {
+            internal CrownCell Cell;
+            internal Vector2 Offset;
+            internal float Time,Duration,Size,Variation;
+        }
+
+        internal static int BlockedDirections(CrownMapDefinition map,CrownUnitFootprint source,CrownCell center)
+        {
+            int mask=0;
+            for(int i=0;i<Directions.Length;i++)
+            {
+                var cell=new CrownCell(center.X+Directions[i].X,center.Y+Directions[i].Y);
+                if(!map.InBounds(cell) || source.Contains(cell))mask|=1<<i;
+            }
+            return mask;
+        }
+
+        internal static void Schedule(List<Pulse> pulses,CrownBattleEvent entry,int revision,int index)
+        {
+            pulses.Clear();
+            int seed=unchecked(revision*486187739+index*16777619+entry.Actor*31+entry.StrikeIndex);
+            var clock=new System.Random(seed^0x31415926);
+            var position=new System.Random(seed^0x27D4EB2D);
+            Vector2 Scatter()
+            {
+                float angle=(float)position.NextDouble()*Mathf.PI*2f;
+                float radius=Mathf.Sqrt((float)position.NextDouble())*Jitter;
+                return new Vector2(Mathf.Cos(angle),Mathf.Sin(angle))*radius;
+            }
+            var center=entry.ChainBlastCenter;
+            pulses.Add(new Pulse{Cell=center,Offset=Scatter(),Duration=PulseDuration,Size=1,Variation=(float)position.NextDouble()});
+            for(int direction=0;direction<Directions.Length;direction++)
+            {
+                var delta=Directions[direction];
+                var cell=new CrownCell(center.X+delta.X,center.Y+delta.Y);
+                bool blocked=(entry.ChainBlastBlockedDirections&(1<<direction))!=0;
+                int first=pulses.Count;
+                for(int step=1;step<=(blocked?1:Steps);step++)
+                {
+                    float progress=step/(float)Steps;
+                    float nominal=Travel*progress;
+                    float time=Mathf.Lerp(Mathf.Max(0,nominal-TimeScatter),nominal+TimeScatter,(float)clock.NextDouble());
+                    bool arrives=step==Steps;
+                    var origin=new Vector2(delta.X,-delta.Y)*(1.14f*progress);
+                    pulses.Add(new Pulse{Cell=blocked?center:cell,Offset=origin+Scatter(),Time=time,
+                        Duration=PulseDuration*(arrives?1:.65f),Size=arrives?.9f:.48f+progress*.28f,Variation=(float)position.NextDouble()});
+                }
+                // Keep every anchor in spatial order, with the sampled time values sorted within this branch.
+                for(int i=first+1;i<pulses.Count;i++)
+                    for(int j=i;j>first && pulses[j].Time<pulses[j-1].Time;j--)
+                    {
+                        var later=pulses[j-1];var earlier=pulses[j];
+                        (later.Time,earlier.Time)=(earlier.Time,later.Time);
+                        pulses[j-1]=later;pulses[j]=earlier;
+                    }
+            }
         }
     }
 
     /// <summary>Shared availability rules for human intents, AI planning and command execution.</summary>
     public static class CrownActionScheduling
     {
+        private static readonly Unity.Profiling.ProfilerMarker sealPresentationMarker=new("HighLevelWar.Presentation.Seal");
         public static bool IsUnitAction(CrownAction action)=>action.Kind is CrownActionKind.Wait or CrownActionKind.Attack or CrownActionKind.Heal or CrownActionKind.Scatter or CrownActionKind.Skill;
         public static bool HasPendingActions(CrownBattleComponent c)
             =>c.Commands.Count>0 || c.Movements.Count>0 || c.Presentations.Count>0 || c.State.Phase==CrownPhase.Presenting;
@@ -121,6 +214,7 @@ namespace HighLevelWar
         }
         public static void Seal(CrownBattleComponent c)
         {
+            using var profile=sealPresentationMarker.Auto();
             var track=c.CurrentPresentation;if(track==null || track.Sealed)return;
             track.Events.AddRange(c.State.Events);track.Revision=c.State.Revision;track.Sealed=true;
             foreach(var e in track.Events){if(e.Actor>0)track.Participants.Add(e.Actor);if(e.Target>0)track.Participants.Add(e.Target);}

@@ -89,7 +89,7 @@ namespace HighLevelWar
         {
             // Start halfway through fade-in and finish before fade-out, without extending the timeline.
             // World-to-local mapping also keeps the band continuous across batched UI meshes.
-            float progress=Mathf.Clamp01((highlightTime-.15f)/.85f);
+            float progress=Mathf.InverseLerp(.10f,.75f,highlightTime/m_View.Fade.Duration);
             var portrait=m_View.Portrait.rectTransform;var name=m_View.PlayerName.rectTransform;
             float position=Mathf.Lerp(portrait.localPosition.x+portrait.rect.xMin-120,
                 name.localPosition.x+name.rect.xMax+120,progress);

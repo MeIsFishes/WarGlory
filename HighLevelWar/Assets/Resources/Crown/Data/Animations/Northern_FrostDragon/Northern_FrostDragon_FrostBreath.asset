@@ -22,14 +22,14 @@ MonoBehaviour:
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 2.4
+      Seconds: 1.8
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 2.4
+    DefaultFrameSeconds: 1.8
     Events: []
     Dependencies: []
   GroupId: Northern_FrostDragon_FrostBreath
@@ -45,12 +45,25 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
-    ContactSeconds: 1.2
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0.9
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
   PresentationTaskKey: CrownAnimationAreaOverlayPresentation
-  PresentationTaskParameters: Pose.HoldSeconds,float,2.4;Overlay.AnimationKey,string,Northern_FrostDragon_IceWind;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,0.9;Overlay.AimMode,int,4;Overlay.OriginOffsetX,float,46;Overlay.OriginOffsetY,float,28;Overlay.FadeOutSeconds,float,1;Overlay.Placement,int,1
+  PresentationTaskParameters: Pose.HoldSeconds,float,1.8;Overlay.AnimationKey,string,Northern_FrostDragon_IceWind;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1.5;Overlay.Opacity,float,0.9;Overlay.AimMode,int,4;Overlay.OriginOffsetX,float,46;Overlay.OriginOffsetY,float,28;Overlay.FadeOutSeconds,float,0.6;Overlay.Placement,int,1
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

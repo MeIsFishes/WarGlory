@@ -9,7 +9,7 @@ namespace HighLevelWar
         internal const string AttackId = "Empire_John_Baptism";
         internal const string CostModifier = "BaptismSpCost";
 
-        internal static int HealingBonus(CrownBattleState state, CrownUnitState healer, CrownUnitState target)
+        internal static int HealingBonus(CrownBattleState state, CrownUnitState healer, CrownUnitState target,CrownUnitFootprint origin)
         {
             if (healer.Id != target.Id)
                 return (long)target.Hp * 4 < CrownBoardRules.UnitData(target).Hp
@@ -19,7 +19,6 @@ namespace HighLevelWar
 
             int bonusPerEnemy = CrownHeroRules.ModifierAmount(healer, "BaptismSelfHealPerEnemy");
             if (bonusPerEnemy == 0) return 0;
-            var origin = CrownBoardRules.Footprint(healer);
             int enemies = 0;
             foreach (var enemy in state.Units)
                 if (enemy.Hp > 0 && CrownTeamRules.IsEnemy(state, healer.Owner, enemy.Owner) &&
@@ -32,8 +31,10 @@ namespace HighLevelWar
     [TaskComment("按实际主治疗量结算邻域魔法溅射，复用现有治疗、区域伤害与死亡归属")]
     public sealed class TaskOnceCrownSkillBaptism : TaskOnceBase
     {
-        public enum EField { }
-        protected override void RegisterFields() { }
+        private CrownHitType hitType=CrownHitType.Physical;
+        public enum EField { HitType }
+        protected override void RegisterFields()=>RegisterField(EField.HitType,hitType,(f,c)=>hitType=ReadEnum<CrownHitType>(f,c));
+        protected override void OnTaskCollect()=>hitType=CrownHitType.Physical;
 
         protected override EOnceState OnExecute()
         {
@@ -48,12 +49,20 @@ namespace HighLevelWar
             if (percent <= 0) return EOnceState.Failed;
             bool diagonals = CrownHeroRules.ModifierRange(caster, CrownBaptismRules.CostModifier) > 0;
             var origin = CrownBoardRules.Footprint(target);
+            int healStart = context.State.Events.Count;
+            int pendingHealStart = context.State.PendingLog?.Entries.Count ?? 0;
             if (CrownHealingRules.Resolve(context.State, caster, target, context.Skill.AttackId, true, false, out int actual) != null)
                 return EOnceState.Failed;
 
             int damage = checked((int)((long)actual * percent / 100));
             if (damage > 0)
             {
+                var presentation = CrownHitPresentationOptions.None;
+                if (context.GetBlackBoardLongValue("KeepHitPosition") != 0) presentation |= CrownHitPresentationOptions.KeepPosition;
+                if (context.GetBlackBoardLongValue("KeepHitFacing") != 0) presentation |= CrownHitPresentationOptions.KeepFacing;
+                if (context.GetBlackBoardLongValue("MuteHitSound") != 0) presentation |= CrownHitPresentationOptions.MuteSound;
+                bool simultaneous = context.GetBlackBoardLongValue("SimultaneousHits") != 0;
+                if (simultaneous) presentation |= CrownHitPresentationOptions.Simultaneous;
                 var victims = SimplePool<List<CrownUnitState>>.Alloc();
                 victims.Clear();
                 try
@@ -64,8 +73,11 @@ namespace HighLevelWar
                             victims.Add(enemy);
 
                     using var resources = CrownResourceRules.Batch(context.State);
+                    int first = context.State.Events.Count;
                     foreach (var enemy in victims)
-                        CrownCombatRules.ApplyAreaDamage(context.State, caster.Id, caster.Owner, enemy, damage, context.Skill.Id);
+                        CrownCombatRules.ApplyAreaDamage(context.State, caster.Id, caster.Owner, enemy, damage, context.Skill.Id,
+                            hitType==CrownHitType.Inherit?CrownHitType.Physical:hitType,presentation);
+                    if (simultaneous) CrownBattleLog.CompleteHealingImpactBatch(context.State,healStart,pendingHealStart,first,caster.Id,target.Id,context.Skill.AttackId);
                 }
                 finally { victims.Clear(); victims.CollectToPool(); }
             }

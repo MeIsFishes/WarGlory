@@ -1,10 +1,10 @@
-﻿## 1. 节点声明
+## 1. 节点声明
 
 TaskOnceCrownSkillHornCells；HighLevelWar.TaskOnceCrownSkillHornCells。
 
 ## 2. 节点功能
 
-只读枚举施法者四侧紧邻的两格抓取区，以Cell模式从选格确定目标，计算完整足迹轴对称落点并检查通行、占位与可见性。返回Cells/HintCells/Problem，不消费随机数或改变战局。上下镜像保留X，左右保留Y；默认查询不要求当前选格合法。
+只读枚举施法者四侧的抓取格。选格确定方向，收集同侧所有可抛单位并按单位去重，核验各自完整占地的轴对称落点、通行、占位与可见性。返回 Cells、全部落点 HintCells 和批次失败原因。
 
 ## 3. 字段列表
 

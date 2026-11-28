@@ -17,3 +17,4 @@ AttackData 的 TargetFromBehindFact 表示攻击者位于目标四向朝向后�
 攻击数据的Counter由调用方明确提供，本身不是新的Context注册字段；反击预览与正式反击共用。DependsOnTargetHealth标记动态构建对目标生命的依赖，供多击击杀概率在每个可能剩余生命状态重新构建，不能把首次比例加伤复用于后续命中。
 
 - `AttackData`，`CrownAttackData`，不可空，默认null；注册的Object字段，保存本次构建的输入、结算因素及独立的本地化说明集合；说明含LocKey与提示颜色，不参与结算，重建及数据回池清空。
+- `AttackData.Directional` 是可选构建输出，由方向攻击图提供形状和动作组。调用方从预计或实际占地解析方向，复用同一几何方法。重建及回池清空。

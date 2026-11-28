@@ -59,6 +59,9 @@ namespace BbxCommon
         /// </summary>
         public static Material[] LoadNativeMaterials(string resourcesFolder) => ResourceManager.LoadNativeMaterials(resourcesFolder);
 
+        /// <summary>Loads a Unity shader included in the built-in Resources catalog.</summary>
+        public static Shader LoadNativeShader(string resourcePath) => ResourceManager.LoadNativeShader(resourcePath);
+
         /// <summary>
         /// Loads the highest-priority audio resource with the specified key.
         /// Resources AudioClips are loaded directly; supported Mod audio files are decoded asynchronously.

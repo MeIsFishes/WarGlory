@@ -15,13 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_RocketOgre_PrimaryAttack
-  Script: "\u53CC\u811A\u5BBD\u7AD9\u3001\u5FAE\u5C48\u819D\u627F\u6258\u540C\u6B3E\u5927\u53E3\u5F84\u5B8C\u6574\u94C1\u7B52\uFF0C\u53CC\u624B\u63E1\u524D\u540E\u4E0B\u628A\uFF0C\u5411\u53F3\u7784\u51C6\u3002\u7B52\u53E3\u7A7A\u819B\u4EC5\u5185\u7F18\u5FAE\u6696\u5149\uFF0C\u65E0\u70D8\u7119\u5F39\u4F53\u6216\u5916\u7130\uFF1B\u72EC\u7ACB\u540C\u6B3E\u706B\u7BAD\u4F7F\u7528\u6B63\u5F0F\u6295\u5C04\u884C\u4E0E\u79BB\u7B52\u70B9\u3002\u73A9\u6CD5\u6682\u7F13\uFF0C\u6B64\u4E3A\u6B63\u5F0F\u9884\u5907\u7F8E\u672F\u3002"
+  Script: "\u53CC\u624B\u6301\u53D1\u5C04\u7B52\u653E\u5E73\u70AE\u53E3\uFF0C\u5F00\u706B\u65F6\u70AE\u53E3\u51FA\u70DF\uFF0C\u8EAB\u4F53\u968F\u5373\u7F13\u7F13\u540E\u5750\u3002\u76EE\u6807\u5728\u5F00\u706B\u77AC\u95F4\u4E2D\u5F39\u5E76\u7206\u70B8\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_RocketOgre_Ranged_01
-      Offset: {x: 2.698099, y: -0.31944773}
+      Offset: {x: 0.6214268, y: -0.2762838}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.2113407
+      Scale: 1.2166888
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -33,7 +33,7 @@ MonoBehaviour:
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
-      Parameters: Audio.Key,string,Crown_Sfx_Arrow;Audio.Volume,float,0.65
+      Parameters: Audio.Key,string,CannonFire;Audio.Volume,float,0.95
       RandomStrings: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_RocketOgre_PrimaryAttack
@@ -47,14 +47,25 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ProjectileId: Projectile_GOB_GrizzikFusion_Rocket
-    LaunchOffset: {x: 78.16645, y: 23.912367}
+    ProjectileId: 
+    LaunchOffset: {x: 64.260086, y: 12.36923}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
   PresentationTaskKey: CrownAnimationActionPresentation
-  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  PresentationTaskParameters: Recoil.Enabled,float,1;Recoil.HoldEnd,bool,true;Recoil.FromDistance,float,0;Recoil.ToDistance,float,0.32;Recoil.Delay,float,0;Recoil.Duration,float,0.94;Echo.Enabled,bool,false
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0.5, y: 0.17}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

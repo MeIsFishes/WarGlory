@@ -4,7 +4,7 @@ using BbxCommon.Ui;
 using UnityEngine;
 namespace HighLevelWar
 {
-    public sealed class CrownAreaEffectController : CrownUiControllerBase<CrownAreaEffectView>
+    public sealed partial class CrownAreaEffectController : CrownUiControllerBase<CrownAreaEffectView>
     {
         private string m_Key;
         private string animationKey;
@@ -36,6 +36,7 @@ namespace HighLevelWar
         }
         public void Burst(CrownAnimationOverlay effect,Vector2 position,float seconds,CrownDelayedAreaState area=null)
         {
+            ClearSurface();
             if(!effect.Sample(seconds,out float localTime)){ReleaseAnimation();m_View.Sprite.sprite=null;return;}
             var runtime=PrepareAnimation(effect.Animation.Id);
             if(runtime==null)return;
@@ -62,6 +63,7 @@ namespace HighLevelWar
         }
         public void Orb(CrownDelayedAreaState area,Vector2 position,float clock,float arrival=1,float opacity=1,int injections=-1)
         {
+            ClearSurface();
             if(injections<0)injections=area.Injections;
             ((RectTransform)transform).anchoredPosition=position;
             Animate(area,clock,injections);m_View.Sprite.preserveAspect=true;
@@ -80,21 +82,43 @@ namespace HighLevelWar
             // The dedicated violet filament is already painted at its authored thickness and color.
             m_View.Sprite.color=new Color(1,1,1,energy.Opacity);
         }
-        public void Link(string key,Vector2 from,Vector2 to,float width,Color tint)
+        public void Surface(Material material,Vector2 position,Vector2 size,float angle,Vector4 playback,bool ground=false,
+            Vector4 spellLayout=default,Vector2 spellScale=default,Sprite spellFrame=null)
         {
             if(animationKey!=null)ReleaseAnimation();
-            Image(key);
-            var delta=to-from;
-            ((RectTransform)transform).anchoredPosition=(from+to)*.5f;
-            var sprite=m_View.Sprite;
-            sprite.preserveAspect=false;
-            sprite.rectTransform.anchoredPosition=Vector2.zero;
-            sprite.rectTransform.sizeDelta=new Vector2(delta.magnitude*1.1f,width);
-            sprite.rectTransform.localEulerAngles=new Vector3(0,0,Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg);
-            sprite.color=tint;
+            m_Key=null;
+            usingSurface=true;
+            var visual=m_View.Sprite;
+            visual.Renderer.sortingOrder=ground?CrownSpriteOrder.Ground:CrownSpriteOrder.Effects;
+            ((RectTransform)transform).anchoredPosition=position;
+            visual.texture=Texture2D.whiteTexture;
+            visual.material=material;
+            visual.preserveAspect=false;
+            visual.rectTransform.anchoredPosition=Vector2.zero;
+            visual.rectTransform.sizeDelta=size;
+            visual.rectTransform.localEulerAngles=new Vector3(0,0,angle);
+            visual.color=Color.white;
+            surfaceProperties??=new MaterialPropertyBlock();
+            surfaceProperties.Clear();
+            surfaceProperties.SetVector(Effect,playback);
+            if(spellScale!=default)
+            {
+                surfaceProperties.SetVector("_SpellLayout",spellLayout);
+                surfaceProperties.SetVector("_SpellScale",new Vector4(spellScale.x,spellScale.y,0,0));
+            }
+            if(spellFrame!=null)
+            {
+                var texture=spellFrame.texture;
+                var rect=spellFrame.packed?spellFrame.textureRect:spellFrame.rect;
+                surfaceProperties.SetTexture("_ReactionTex",texture);
+                surfaceProperties.SetVector("_ReactionRect",new Vector4(rect.x/texture.width,rect.y/texture.height,
+                    rect.width/texture.width,rect.height/texture.height));
+                surfaceProperties.SetVector("_SpellScale",new Vector4(size.x/1.6f,size.y/1.6f,0,0));
+            }
+            CommitSurface();
         }
-        protected override void OnUiHide(){ReleaseAnimation();m_View.Sprite.sprite=null;}
-        protected override void OnUiClose(){ReleaseAnimation();m_View.Sprite.sprite=null;}
-        protected override void OnCrownDestroy(){ReleaseAnimation();}
+        protected override void OnUiHide(){ClearSurface();ReleaseAnimation();m_View.Sprite.sprite=null;}
+        protected override void OnUiClose(){ClearSurface();ReleaseAnimation();m_View.Sprite.sprite=null;}
+        protected override void OnCrownDestroy(){ClearSurface();ReleaseAnimation();}
     }
 }

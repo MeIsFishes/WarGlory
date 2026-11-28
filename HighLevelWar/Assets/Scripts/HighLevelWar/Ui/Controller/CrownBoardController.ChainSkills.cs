@@ -6,6 +6,22 @@ namespace HighLevelWar
 {
     public sealed partial class CrownBoardController
     {
+        private static string AttackChainSummary(CrownBattleState state,CrownCombatPreview preview)
+        {
+            var text=new StringBuilder();
+            foreach(var hit in preview.Hits)
+            {
+                if(hit.ChainIndex<=1)continue;
+                var target=state.Units.Find(unit=>unit.Id==hit.Target);
+                if(target==null)continue;
+                var name=CrownBoardRules.UnitData(target).DisplayName;
+                string amount=LocApi.GetLocText("CROWN_CHAIN_DAMAGE_AMOUNT",hit.DamageMinimum,hit.DamageMaximum);
+                if(text.Length>0)text.Append('\n');
+                text.Append(LocApi.GetLocText("CROWN_CHAIN_TARGET",hit.ChainIndex,name,hit.Cell.ToString(),amount));
+            }
+            return text.ToString();
+        }
+
         private string ChainSummary(TaskContextCrownSkill query)
         {
             var text=new StringBuilder();

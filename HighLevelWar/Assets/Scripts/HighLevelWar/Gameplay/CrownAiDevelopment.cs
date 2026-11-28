@@ -75,7 +75,7 @@ namespace HighLevelWar
             {
                 p.GoalFood+=rules.UpgradeFood[i-1];p.GoalGold+=rules.UpgradeGold[i-1];
                 if(p.Technology==null && !p.Upgrade)
-                {p.Upgrade=true;p.Food=rules.UpgradeFood[i-1];p.Gold=rules.UpgradeGold[i-1];p.Turns=rules.UpgradeTurns[i-1];}
+                {p.Upgrade=true;p.Food=rules.UpgradeFood[i-1];p.Gold=rules.UpgradeGold[i-1];}
             }
             if(research)AddTechnology(technology);
             if(a.Ai.AiDevelopmentGoal!=p.Goal){a.Ai.AiDevelopmentGoal=p.Goal;a.Ai.AiDevelopmentSinceTurn=a.Info.OwnTurn;}

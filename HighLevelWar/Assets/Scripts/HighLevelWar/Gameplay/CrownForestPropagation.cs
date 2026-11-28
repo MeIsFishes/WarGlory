@@ -35,8 +35,13 @@ namespace HighLevelWar
     public sealed class TaskOnceCrownSkillForestPropagation : TaskOnceBase
     {
         public bool Resolve;
-        public enum EField { Resolve }
-        protected override void RegisterFields()=>RegisterField(EField.Resolve,Resolve,(f,c)=>Resolve=ReadBool(f,c));
+        private CrownHitType hitType=CrownHitType.Inherit;
+        public enum EField { Resolve,HitType }
+        protected override void RegisterFields()
+        {
+            RegisterField(EField.Resolve,Resolve,(f,c)=>Resolve=ReadBool(f,c));
+            RegisterField(EField.HitType,hitType,(f,c)=>hitType=ReadEnum<CrownHitType>(f,c));
+        }
         protected override EOnceState OnExecute()
         {
             var context=(TaskContextCrownSkill)TaskContext;
@@ -72,9 +77,19 @@ namespace HighLevelWar
             finally{reached.Clear();reached.CollectToPool();}
         }
 
-        private static void Apply(TaskContextCrownSkill context,List<(CrownCell Cell,int Depth)> reached,string attackId,double retention)
+        private void Apply(TaskContextCrownSkill context,List<(CrownCell Cell,int Depth)> reached,string attackId,double retention)
         {
+            var cells=new CrownPropagationCell[reached.Count];
+            for(int i=0;i<cells.Length;i++)
+            {
+                var entry=reached[i];
+                int mask=0;
+                for(int player=0;player<context.State.Armies.Length;player++)
+                    if(CrownBoardRules.CellVisible(context.State,player,entry.Cell))mask|=1<<player;
+                cells[i]=new CrownPropagationCell{Cell=entry.Cell,Depth=entry.Depth,VisibilityMask=mask};
+            }
             CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind="技能动画",Actor=context.Unit.Id,
+                PropagationCells=cells,PropagationSkillId=context.Skill.Id,
                 Target=context.Target?.Id??context.Unit.Id,Cell=context.Cell,SubjectId=context.Skill.AnimationGroup});
             var struck=SimplePool<HashSet<int>>.Alloc();
             struck.Clear();
@@ -84,11 +99,11 @@ namespace HighLevelWar
                 {
                     var target=CrownBoardRules.UnitAt(context.State,entry.Cell);
                     if(target==null || target.Hp<=0 || !struck.Add(target.Id))continue;
-                    CrownCombatRules.SkillImpact(context.State,context.Unit,target,attackId,Math.Pow(retention,entry.Depth));
+                    CrownCombatRules.SkillImpact(context.State,context.Unit,target,attackId,Math.Pow(retention,entry.Depth),hitType);
                 }
             }
             finally{struck.Clear();struck.CollectToPool();}
         }
-        protected override void OnTaskCollect()=>Resolve=false;
+        protected override void OnTaskCollect(){Resolve=false;hitType=CrownHitType.Inherit;}
     }
 }

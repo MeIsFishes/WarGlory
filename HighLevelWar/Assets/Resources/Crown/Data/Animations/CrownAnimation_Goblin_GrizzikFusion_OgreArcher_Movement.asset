@@ -15,14 +15,26 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_OgreArcher_Movement
-  Script: "\u5F13\uFF0B\u9B54\u5DE8\u5F13\u5C04\u624B\u7F8E\u672F\u9884\u5907\uFF1A\u56DB\u94C1\u7B8D\u786C\u5F13\u3001\u7C97\u6728\u6869\u7BAD\u3001\u76AE\u6BDB\u8865\u7F00\u8863\u4E0E\u4E24\u6728X\u94C1\u80F8\u7247\u3002\u5341\u975E\u5C04\u51FB\u59FF\u6001\uFF1A\u53CC\u666E\u901A/\u75B2\u52B3\u3001\u771F\u5B9E\u6362\u817F\u54040.6\u79D2\u3001\u77ED\u7BAD\u524D\u523A\u539A\u767D\u6954/\u4F4E\u8E22\u65E0\u98CE\u3001\u8F7B\u91CD\u53D7\u51FB\u3002\u7BAD\u6746/\u5F13\u63E1\u70B9\u6B63\u5E38\uFF0C\u4F4E\u8E22\u5F13\u5F26\u88AB\u524D\u666F\u817F\u8FDE\u7EED\u906E\u6321\u3002\u5C04\u51FB\u642D\u7BAD\u7A7F\u5F13\u8BEF\u8BFB\u5DF2\u4FEE\u590D\u5E76\u72EC\u7ACB\u767B\u8BB0\uFF1B\u65E0\u5355\u4F4D/\u53EC\u5524/\u73A9\u6CD5\u7ED1\u5B9A\u3002"
+  Script: "\u5F13\uFF0B\u9B54\u5DE8\u5F13\u5C04\u624B\u7F8E\u672F\u9884\u5907\uFF1A\u56DB\u94C1\u7B8D\u786C\u5F13\u3001\u7C97\u6728\u6869\u7BAD\u3001\u76AE\u6BDB\u8865\u7F00\u8863\u4E0E\u4E24\u6728X\u94C1\u80F8\u7247\u3002\u5341\u975E\u5C04\u51FB\u59FF\u6001\uFF1A\u53CC\u666E\u901A/\u75B2\u52B3\u3001\u771F\u5B9E\u6362\u817F\u54040.6\u79D2\u3001\u77ED\u7BAD\u524D\u523A\u539A\u767D\u6954/\u4F4E\u8E22\u65E0\u98CE\u3001\u8F7B\u91CD\u53D7\u51FB\u3002\u7BAD\u6746/\u5F13\u63E1\u70B9\u6B63\u5E38\uFF0C\u4F4E\u8E22\u5F13\u5F26\u88AB\u524D\u666F\u817F\u8FDE\u7EED\u906E\u6321\u3002\u5C04\u51FB\u642D\u7BAD\u7A7F\u5F13\u8BEF\u8BFB\u5DF2\u4FEE\u590D\u5E76\u72EC\u7ACB\u767B\u8BB0\uFF1B\u65E0\u5355\u4F4D/\u53EC\u5524/\u73A9\u6CD5\u7ED1\u5B9A\u3002
+    \u79FB\u52A8\u6309\u63A5\u89E6A\u3001\u8FC7\u6B65A\u3001\u63A5\u89E6B\u3001\u8FC7\u6B65B\u5FAA\u73AF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_OgreArcher_Move_A
       Offset: {x: -0.35937503, y: -0.17968754}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreArcher_Move_PassingA
+      Offset: {x: -2.465435, y: -0.82268}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.663403
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,14 +45,25 @@ MonoBehaviour:
       Offset: {x: 0.38932288, y: -0.44921863}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreArcher_Move_PassingB
+      Offset: {x: -0.709709, y: -0.872261}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.665923
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_OgreArcher_Movement
@@ -56,11 +79,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2549461263256174818}
   - component: {fileID: 2446018975737293753}
-  - component: {fileID: 3309380463038662000}
+  - component: {fileID: 8357703249295313924}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Background
@@ -46,7 +46,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 732331804748056731}
   m_CullTransparentMesh: 1
---- !u!114 &3309380463038662000
+--- !u!114 &8357703249295313924
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -55,27 +55,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 732331804748056731}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.101960786, g: 0.3019608, b: 0.5294118, a: 1}
+  m_Color: {r: 0.84, g: 0.84, b: 0.84, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_Texture: {fileID: 2800000, guid: 707b25358b8c47d4aaeba7039839912c, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0.13
+    y: 0.46
+    width: 0.74
+    height: 0.08
 --- !u!1 &1545109882819987889
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,7 +133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.21960784, g: 0.45490196, b: 0.67058825, a: 1}
+  m_Color: {r: 0.66, g: 0.55, b: 0.33, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -163,6 +160,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6271151536632792259}
   - component: {fileID: 253931424426872523}
+  - component: {fileID: 3258303716102785588}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: CrownBattleMessage
@@ -190,7 +188,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 416, y: 48}
+  m_SizeDelta: {x: 416, y: 38}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &253931424426872523
 MonoBehaviour:
@@ -207,6 +205,20 @@ MonoBehaviour:
   DefaultShow: 1
   BbxUiItems: []
   Message: {fileID: 6230905234664237051}
+  Background: {fileID: 8357703249295313924}
+  Fade: {fileID: 3258303716102785588}
+--- !u!225 &3258303716102785588
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8874384923982820790}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &9169352601090497454
 GameObject:
   m_ObjectHideFlags: 0
@@ -243,7 +255,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -28, y: -20}
+  m_SizeDelta: {x: -28, y: -10}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4209679000824951991
 CanvasRenderer:
@@ -304,7 +316,7 @@ MonoBehaviour:
   m_fontSize: 20
   m_fontSizeBase: 20
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 12
   m_fontSizeMax: 20
   m_fontStyle: 0

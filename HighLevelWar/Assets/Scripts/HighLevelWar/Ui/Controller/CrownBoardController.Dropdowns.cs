@@ -31,7 +31,7 @@ namespace HighLevelWar
                 Color border=current?new Color(.56f,.38f,.15f):new Color(.59f,.47f,.29f,.37f);
                 for(int side=0;side<4;side++)m_View.HeadquartersTierBorders[i*4+side].color=border;
                 m_View.HeadquartersTierCards[i].color=current?new Color(.83f,.64f,.34f,.30f):new Color(1,.96f,.85f,.14f);
-                m_View.HeadquartersTierChecks[i].SetActive(tier.Tier<home.Tier);
+                m_View.HeadquartersTierChecks[i].SetActive(tier.Tier<=home.Tier);
                 m_View.HeadquartersTierModels[i].sprite=ResourceApi.LoadSprite(tier.ModelKey);
                 m_View.HeadquartersTierNames[i].text=tier.DisplayName;
                 m_View.HeadquartersTierLevels[i].text=LocApi.GetLocText("CROWN_BUILD_OPTION_Level",tier.Tier);
@@ -39,11 +39,12 @@ namespace HighLevelWar
 
             bool hasNext=home.Tier<family.LevelCount;
             bool cancelling=home.Order==CrownOrderKind.Upgrade;
+            bool resourcesMissing=false;
             headquartersUpgradeProblem=!hasNext?LocApi.GetLocText("CROWN_TEXT_0202"):
                 !manageable || !CanAct() || state.Phase!=CrownPhase.Ready?LocApi.GetLocText("CROWN_BUILD_OPTION_ReadOnly"):
                 queued?LocApi.GetLocText("CROWN_BUILD_OPTION_Queued"):
-                cancelling?null:CrownEconomyRules.UpgradeProblem(state,home);
-            m_View.HeadquartersUpgradeAction.interactable=headquartersUpgradeProblem==null;
+                cancelling?null:CrownEconomyRules.UpgradeProblem(state,home,out resourcesMissing);
+            m_View.HeadquartersUpgradeAction.interactable=headquartersUpgradeProblem==null || resourcesMissing;
             m_View.HeadquartersUpgradeLabel.text=!hasNext?LocApi.GetLocText("CROWN_TEXT_0202"):
                 cancelling?LocApi.GetLocText("CROWN_TEXT_0975"):
                 LocApi.GetLocText("CROWN_BUILD_OPTION_UpgradeTarget",family.GetLevel(home.Tier+1).DisplayName);

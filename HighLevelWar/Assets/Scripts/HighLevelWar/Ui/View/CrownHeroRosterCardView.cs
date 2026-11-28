@@ -10,6 +10,9 @@ namespace HighLevelWar
         public const float PortraitSize=88,PortraitStride=96;
         public Button Select;
         public Image Portrait;
+        public RawImage DeathOverlay;
+        public UnityEngine.RectTransform RevivalCost;
+        public TextMeshProUGUI RevivalPrice;
         public UnityEngine.GameObject RecruitedCheck;
         public TextMeshProUGUI Name,Title,Status;
         public UiEventListener Hover;

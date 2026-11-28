@@ -49,11 +49,12 @@ namespace HighLevelWar
         }
         internal static void Choose(TaskContextCrownUnit c)
         {
-            var role=CrownSetupRules.Role(c.Planner.State.Armies[c.Unit.Owner].Info.RoleId);
-            if(role==null)throw new InvalidOperationException("Unit decision requires an AI role");
-            c.ApplyBlackBoardInjection(role.Blackboard);
-            string key=role.Tactics.Behavior(c.Unit.UnitId)?.BehaviorTask;bool found=false;
-            for(int i=0;i<role.UnitOverrideIds.Length;i++)
+            var state=c.Planner.State;
+            var role=CrownSetupRules.Role(state.Armies[c.Unit.Owner].Info.RoleId);
+            var tactics=state.PointScenario?.Tactics ?? role?.Tactics ?? throw new InvalidOperationException("Missing unit decision configuration");
+            if(role!=null)c.ApplyBlackBoardInjection(role.Blackboard);
+            string key=tactics.Behavior(c.Unit.UnitId)?.BehaviorTask;bool found=false;
+            for(int i=0;role!=null && i<role.UnitOverrideIds.Length;i++)
                 if(role.UnitOverrideIds[i]==c.Unit.UnitId)
                 {
                     if(found)throw new InvalidOperationException("Duplicate unit behavior override");

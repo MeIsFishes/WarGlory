@@ -20,11 +20,6 @@ namespace HighLevelWar
             view.HeroDivider=CrownUiEditor.Image("Divider",view.HeroMenu,0,-260,392,1,new Color(.60f,.46f,.24f)).rectTransform;PinHeroTop(view.HeroDivider);
             AddHeroSection(view.HeroMenu,"Recruit",null,0,-320,CrownHeroRosterCardView.PortraitSize,out view.HeroRecruitRoster,out view.HeroRecruitScroll);
             view.HeroMenu.gameObject.SetActive(false);
-            view.VillageHeroRecruit=CrownUiEditor.Button("HeroRecruit",view.VillageActions,"CROWN_HERO_RECRUIT",0,-198,340);
-            var button=(RectTransform)view.VillageHeroRecruit.transform;button.anchorMin=button.anchorMax=new Vector2(.5f,1);button.sizeDelta=new Vector2(340,64);CrownEditorSkin.StyleMenuRow(view.VillageHeroRecruit);
-            var label=view.VillageHeroRecruit.GetComponentInChildren<TMPro.TextMeshProUGUI>();label.color=CrownUiEditor.Ink;label.fontSize=20;label.alignment=TMPro.TextAlignmentOptions.MidlineLeft;
-            label.rectTransform.anchorMin=Vector2.zero;label.rectTransform.anchorMax=Vector2.one;label.rectTransform.offsetMin=new Vector2(18,6);label.rectTransform.offsetMax=new Vector2(-12,-6);
-            view.VillageHeroRecruit.gameObject.SetActive(false);
         }
         private static void AddHeroSection(RectTransform menu,string name,string title,float titleY,float centerY,float height,out UiList list,out ScrollRect scroll)
         {

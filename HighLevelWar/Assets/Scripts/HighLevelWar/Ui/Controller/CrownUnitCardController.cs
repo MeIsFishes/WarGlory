@@ -56,7 +56,8 @@ namespace HighLevelWar
             m_View.ResourceValues[2].text=cost.ToString();
             bool outside=cost>unit.Tribute;
             m_View.Name.text=unit.DisplayName+(outside?" <size=60%>"+LocApi.GetLocText("CROWN_TRIBUTE_OUTSIDE")+"</size>":string.Empty);
-            m_View.ResourceValues[0].text=stats.Food.ToString();m_View.ResourceValues[1].text=stats.Gold.ToString();
+            var payment=CrownEconomyRules.RecruitmentCost(state,building,stats);
+            m_View.ResourceValues[0].text=payment.Food.ToString();m_View.ResourceValues[1].text=payment.Gold.ToString();
             SetResourceLayout(tribute);
         }
         private void SetResourceLayout(bool tribute)

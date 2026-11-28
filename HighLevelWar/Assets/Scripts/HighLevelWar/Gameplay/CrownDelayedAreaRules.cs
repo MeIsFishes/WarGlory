@@ -100,8 +100,15 @@ namespace HighLevelWar
             if(created)
             {
                 int id=Math.Max(1,state.NextAreaId),next=checked(id+1),ready=checked(state.Armies[caster.Owner].Info.OwnTurn+skill.DelayedArea.Delay);
+                var spec=skill.DelayedArea.Copy();
+                var infusion=CrownTechnologyRules.Capability(state,caster.Owner,CrownBoardRules.UnitData(caster),"DelayedAreaInfusion");
+                if(infusion.HasValue)
+                {
+                    spec.DamageStep=checked(spec.DamageStep+infusion.Value.EffectAmount);
+                    spec.HealingStep=checked(spec.HealingStep+infusion.Value.SecondaryAmount);
+                }
                 area=new CrownDelayedAreaState{Id=id,Owner=caster.Owner,CreatorId=caster.Id,SkillId=skill.Id,Cell=cell,
-                    CreatedOwnTurn=state.Armies[caster.Owner].Info.OwnTurn,ReadyOwnTurn=ready,Spec=skill.DelayedArea.Copy()};
+                    CreatedOwnTurn=state.Armies[caster.Owner].Info.OwnTurn,ReadyOwnTurn=ready,Spec=spec};
                 state.DelayedAreas.Add(area);state.NextAreaId=next;
             }
             else area.Injections++;

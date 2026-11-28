@@ -8,13 +8,13 @@ CrownBoardController将当前CrownBattleComponent传入科技面板；面板读�
 
 ### 1.2 Csv和ScriptableObject配置项
 
-CrownTechnologyCsvData提供阵营、等级、建筑归属、名称、说明、费用及IconKey。Prerequisites 是分号分隔的前置科技 ID，要求同阵营、同建筑分区且前置等级低于后续等级；研发前必须全部完成。Excludes 是分号分隔的被锁科技 ID，从开始研发起生效，并覆盖目标的所有后续科技。后续科技继承其前置的互斥选择；双向互斥在两条路线入口分别配置。取消未完成研究后解除该选择，已完成选择继续生效。研究下单和 AI 候选共用 CrownTechnologyRules.Problems。科技目录保留 CSV 相对顺序，先安排有依赖的连通组，再排独立项。Building只控制视觉行，不要求玩家建造对应建筑。CrownFactionCsvData提供阵营名称，CrownHeadquartersCsvData提供等级标题。效果配置为ResponseTargets、TaskKeys、TaskBlackboard，详见科技Task图集；旧的专用效果列已移除。名称、建筑和描述列保存本地化 key，显示属性查询 LocApi。Description 与 Targets 通过 CrownTechnologyText.Get(key, Responses.Blackboard) 传入完整 TaskBlackboardInjection；译文中的 `{Food}`、`{Crown.AlchemyAmount}` 等直接匹配黑板 key，`{Changes.DamageMax.Flat}`、`{Changes.Hp.Multiplier}` 读取 Changes 内对应属性项。占位符可指定标准数字格式，TMP 的粗体和颜色标记原样保留；未知黑板 key 抛出格式异常。效果数值只在 TaskBlackboard 中维护，描述模板不重复录入。
+CrownTechnologyCsvData提供阵营、等级、建筑归属、名称、说明、费用及IconKey。Prerequisites 是分号分隔的前置科技 ID，要求同阵营、同建筑分区，前置等级可以等于后续等级，目录校验拒绝循环；研发前必须全部完成。Excludes 是分号分隔的被锁科技 ID，从开始研发起生效，并覆盖目标的所有后续科技。后续科技继承其前置的互斥选择；双向互斥在两条路线入口分别配置。取消未完成研究后解除该选择，已完成选择继续生效。研究下单和 AI 候选共用 CrownTechnologyRules.Problems。科技目录保留 CSV 相对顺序，先安排有依赖的连通组，再排独立项。Building只控制视觉行，不要求玩家建造对应建筑。CrownFactionCsvData提供阵营名称，CrownHeadquartersCsvData提供等级标题。效果配置为ResponseTargets、TaskKeys、TaskBlackboard，详见科技Task图集；旧的专用效果列已移除。名称、建筑和描述列保存本地化 key，显示属性查询 LocApi。Description 与 Targets 通过 CrownTechnologyText.Get(key, Responses.Blackboard) 传入完整 TaskBlackboardInjection；译文中的 `{Food}`、`{Crown.AlchemyAmount}` 等直接匹配黑板 key，`{Changes.DamageMax.Flat}`、`{Changes.Hp.Multiplier}` 读取 Changes 内对应属性项。占位符可指定标准数字格式，TMP 的粗体和颜色标记原样保留；未知黑板 key 抛出格式异常。效果数值只在 TaskBlackboard 中维护，描述模板不重复录入。
 
 Prefab为CrownTechnology、CrownTechnologyCard、共用的CrownAttributeTooltip及CrownBoard；各自由同名UiBuilder维护。卡片与连线通过PreLoadUiData和UiList复用。所有未完成研发的图标使用 CrownTechnologyGrayscale 材质及 Crown/UI Grayscale 着色器，已完成研发恢复彩色；灰度着色器支持 RectMask2D 的软裁剪。
 
-科技卡在 Icon 下使用深蓝 IconBackground，透明科技插图与已有蓝底插图共用黄铜边框。科技继续沿用建筑分区和时代列布局；每条前置链在分区内独立占行，直线连接前后科技卡的边框，互不关联的科技按原紧凑布局排在链后。有分支时连通组按同列最大数量预留行高。内容高度由配置计算，可见窗口以改动前帝国完整面板高度为上限；超出后上下滚动，短目录关闭滚动并隐藏滚动条及箭头。ScrollRect 使用征召列表相同的滚轮速度和 CrownScrollbarSkin 皮肤，箭头复用 UiScrollbarArrows。Panel、SlideClip 维持窗口高度，Paper 保留外框留边；Scroll.viewport 作为 Paper 的子节点伸展，上下内收并使用 RectMask2D.softness 渐隐，滚动内容不会越过羊皮纸进入蓝框。Content 首尾预留缓冲，保证首末卡片停在完整可见区域；滚动开关比较 Content 与实际视口高度。Content 承载分类、标题、分隔线、连线、卡片和等级遮罩。Builder 保存 typed View 引用；CrownTechnologyConnectionUiBuilder 维护独立连线 Prefab，并导出预加载映射；连线和卡片均使用 UiList 的 Controller 池。
+科技卡在 Icon 下使用深蓝 IconBackground，透明科技插图与已有蓝底插图共用黄铜边框。科技继续沿用建筑分区和时代列布局；每条前置链在分区内独立占行，直线连接前后科技卡的边框，互不关联的科技按原紧凑布局排在链后。有分支时连通组按同列最大数量预留行高。内容高度由配置计算，可见窗口受资源栏与单位详情之间的可用高度约束；超出后上下滚动，短目录关闭滚动并隐藏滚动条及箭头。ScrollRect 使用征召列表相同的滚轮速度和 CrownScrollbarSkin 皮肤，箭头复用 UiScrollbarArrows。Panel 与 SlideClip 同步调整窗口高度，Paper 保留外框留边；Scroll.viewport 作为 Paper 的子节点伸展，上下内收并使用 RectMask2D.softness 渐隐，滚动内容不会越过羊皮纸进入蓝框。Content 首尾预留缓冲，保证首末卡片停在完整可见区域；滚动开关比较 Content 与实际视口高度。Content 承载分类、标题、分隔线、连线、卡片和等级遮罩。Builder 保存 typed View 引用；CrownTechnologyConnectionUiBuilder 维护独立连线 Prefab，并导出预加载映射；连线和卡片均使用 UiList 的 Controller 池。
 
-Buildings按当前阵营返回四个分类：帝国王宫、铁匠铺、马厩、训练场；共和国市民广场、军械库、军营、兽栏。宗教科技合并到首行，锥头箭、淬火、步兵护甲、骑兵护甲在铁匠铺或军械库各占分阶段卡片；骑兵护甲使用Crown_Tech_CavalryArmor，步兵护甲复用锁子甲插图。卡片数量和内容高度直接来自当前 CSV，不以旧目录数量作限制。攻防各级在同一装备分支内依次前置；共和国公民义务→战时条例和募兵制→职业军人互斥，城镇驻军、公民体育场、塔盾独立。
+Buildings按当前阵营返回分类。帝国使用王宫、铁匠铺、马厩和训练场，共和国使用市民广场、军械库、军营和兽栏，北境使用王廷、铁匠铺和军营，哥布林使用军械作坊、斗场和巫术棚。面板根据分类数显示建筑标签与分割线。宗教科技合并到首行，同等级前置沿同一等级列连线，锥头箭、淬火、步兵护甲、骑兵护甲在铁匠铺或军械库各占分阶段卡片；骑兵护甲使用Crown_Tech_CavalryArmor，步兵护甲复用锁子甲插图。卡片数量和内容高度直接来自当前 CSV，不以旧目录数量作限制。攻防各级在同一装备分支内依次前置；共和国公民义务→战时条例和募兵制→职业军人互斥，城镇驻军、公民体育场、塔盾独立。
 
 ## 2. UI界面
 
@@ -25,6 +25,8 @@ CrownTechnologyController管理建筑行与等级列、向下展开、离开后�
 未解锁等级列使用一整块连续深灰蒙版，覆盖等级标题、纸面、分割线，蒙版位于科技卡片之上，连同图标整体压暗，上下随视口裁剪及渐隐，限制在羊皮纸内部并露出外侧蓝色边框，不拦截射线。首末列蒙版在纸面内的滚动视口边界裁剪。左上角“科技”标题由 Prefab 的 UiLocText 提供，固定在滚动区域上方绘制，三列等级标题的上沿偏移由 Builder 写入 Prefab。未完成的科技全部置灰，包括研发中；已完成科技显示彩色并保留金边。未完成且 CrownTechnologyRules.Problems 无阻碍、又未处于锁定或互斥预览的科技显示金边；资源、总部等级、前置、阶段或研究忙碌等条件不满足时取消金边。悬停与移出只控制预览，不再修改金边。完整面板和说明栏按Canvas共同缩放。
 
 ### 2.2 每个Controller监听的Component变量
+
+卡片悬停目标变化时更新科技状态和费用预览。关闭面板先清空目标，再回收卡片，每张卡片正常收起自己的提示。
 
 中英文科技描述使用简短效果句；攻击加成以区间显示，其余以属性加减或倍率显示。译文保留黑板占位符、条件效果范围与未开放提示。描述区分受益单位身份、具体攻击标签与目标身份：近战物理和魔法加成描述为攻击效果，标签克制目标描述为弓弩手或魔法师；弩车由弩手标签覆盖，立即装填列出弩手与火器单位并说明仅实际装填攻击触发。
 

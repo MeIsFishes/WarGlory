@@ -17,3 +17,6 @@ ArtSources/Audio/ChaosOrb/
 
 The requested gain is baked into these WAV files. Do not multiply it a second time.
 These are imported audio assets; this archive operation does not add gameplay playback.
+
+BurstWet: combat export of the approved ChaosOrbPreview mix. Uses the original Burst plus the first bubble_01 transient and a short bass impact. Mixed by Tools/ChaosOrbPreview/prepare-assets.mjs.
+Land: archived bubble_03-decoded.wav, copied without signal processing.

@@ -15,14 +15,26 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_RovingCavalry_Movement
-  Script: "\u6E38\u9A91\u5175\u7F8E\u672F\u9884\u5907\uFF1A\u5149\u5934\u6A44\u6984\u7EFF\u54E5\u5E03\u6797/\u8F7B\u7532\u6BDB\u8FB9\u9A91\u8863/\u84DD\u5E03/\u4F4E\u77EE\u68D5\u6BDB\u666E\u901A\u91CE\u732A\uFF1B\u771F\u5B9E\u8DE8\u5750\u53CC\u8179\u5E26\uFF0C\u5E38\u6001\u6301\u5F13\u63E1\u7F30\u3001\u666E\u901A\u7BAD\u888B\u80CC\u8D1F\uFF0C\u5F27\u5200\u6536\u978D\u540E\u53CC\u6302\u9798\u3002\u8FD1\u6218\u53D6\u5F27\u5200\u3001\u5F13\u6536\u80CC\uFF0C\u5206\u522B\u4E0A\u6311/\u4E0B\u5288\uFF0C\u98CE\u6536\u5F53\u524D\u5C16\uFF1B\u5C04\u666E\u901A\u7EC6\u7BAD\u3001\u7F30\u642D\u978D\u524D\u3002\u53CC\u4F4E\u6B65\u771F\u5B9E\u6362\u76F8\u54040.6\u79D2\uFF0C\u8F7B\u91CD\u540E\u4EF0\u4E0D\u540C\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002\u6309\u5934\u80F8\u9ACB/\u732A\u8EAF\u5E72\u4E0E\u5B9E\u9645\u652F\u6491\u8E44\u914D\u51C6\uFF0C\u6B66\u5668\u4E0D\u8BA1\u4E3B\u4F53\uFF1B\u5C1A\u65E0\u878D\u5408\u73A9\u6CD5\u7ED1\u5B9A\u3002"
+  Script: "\u6E38\u9A91\u5175\u7F8E\u672F\u9884\u5907\uFF1A\u5149\u5934\u6A44\u6984\u7EFF\u54E5\u5E03\u6797/\u8F7B\u7532\u6BDB\u8FB9\u9A91\u8863/\u84DD\u5E03/\u4F4E\u77EE\u68D5\u6BDB\u666E\u901A\u91CE\u732A\uFF1B\u771F\u5B9E\u8DE8\u5750\u53CC\u8179\u5E26\uFF0C\u5E38\u6001\u6301\u5F13\u63E1\u7F30\u3001\u666E\u901A\u7BAD\u888B\u80CC\u8D1F\uFF0C\u5F27\u5200\u6536\u978D\u540E\u53CC\u6302\u9798\u3002\u8FD1\u6218\u53D6\u5F27\u5200\u3001\u5F13\u6536\u80CC\uFF0C\u5206\u522B\u4E0A\u6311/\u4E0B\u5288\uFF0C\u98CE\u6536\u5F53\u524D\u5C16\uFF1B\u5C04\u666E\u901A\u7EC6\u7BAD\u3001\u7F30\u642D\u978D\u524D\u3002\u53CC\u4F4E\u6B65\u771F\u5B9E\u6362\u76F8\u54040.6\u79D2\uFF0C\u8F7B\u91CD\u540E\u4EF0\u4E0D\u540C\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002\u6309\u5934\u80F8\u9ACB/\u732A\u8EAF\u5E72\u4E0E\u5B9E\u9645\u652F\u6491\u8E44\u914D\u51C6\uFF0C\u6B66\u5668\u4E0D\u8BA1\u4E3B\u4F53\uFF1B\u5C1A\u65E0\u878D\u5408\u73A9\u6CD5\u7ED1\u5B9A\u3002
+    \u79FB\u52A8\u6309\u63A5\u89E6A\u3001\u8FC7\u6B65A\u3001\u63A5\u89E6B\u3001\u8FC7\u6B65B\u5FAA\u73AF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_RovingCavalry_Move_A
       Offset: {x: -0.6026201, y: -0.13391566}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9737991
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_RovingCavalry_Move_PassingA
+      Offset: {x: -0.6026201, y: -0.35788944}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9737991
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,14 +45,25 @@ MonoBehaviour:
       Offset: {x: 0, y: -0.7030568}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_GOB_GrizzikFusion_RovingCavalry_Move_PassingB
+      Offset: {x: 0, y: -0.7030568}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_RovingCavalry_Movement
@@ -56,12 +79,22 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

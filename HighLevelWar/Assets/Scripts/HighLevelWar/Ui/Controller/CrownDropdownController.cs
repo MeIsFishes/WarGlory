@@ -14,13 +14,15 @@ namespace HighLevelWar
         public float Reveal=>Mathf.SmoothStep(0,1,progress);
         public bool IsClosing=>closing;
         public bool OpenedThisFrame=>Time.frameCount==openFrame;
+        internal RectTransform Frame { get; set; }
+        internal RectTransform Panel { get; set; }
         public void Open(bool restart=false)
         {
             if(restart)progress=0;
             closing=dismissing=false;outsideSeconds=0;openFrame=Time.frameCount;
         }
         public void Dismiss(){dismissing=closing=true;}
-        public void Reset(){progress=outsideSeconds=0;closing=dismissing=false;openFrame=-1;}
+        public void Reset(){progress=outsideSeconds=0;closing=dismissing=false;openFrame=-1;Frame=Panel=null;}
         public void TrackHover(float deltaTime,bool inside)
         {
             outsideSeconds=inside?0:outsideSeconds+Mathf.Max(0,deltaTime);

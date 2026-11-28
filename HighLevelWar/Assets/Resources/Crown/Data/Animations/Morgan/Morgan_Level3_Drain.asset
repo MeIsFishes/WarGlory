@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_Morgan_L3_Drain_A
-      Offset: {x: 0.004327774, y: 2.8781798}
+      Offset: {x: 0.44740516, y: 2.946695}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.7394529
+      Scale: 0.7013908
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_Morgan_L3_Drain_B
-      Offset: {x: -0.6374614, y: -0.33076692}
+      Offset: {x: -0.21410792, y: -4.7077837}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.76735675
+      Scale: 0.7681719
       Seconds: 0.5
       SourceUv:
         serializedVersion: 2

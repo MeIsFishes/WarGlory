@@ -50,20 +50,12 @@ namespace HighLevelWar
             foreach(var village in villageDrawings)
                 village.Controller.SetDrawOrder(CrownSpriteOrder.Cell(village.SortCell.X,village.SortCell.Y,drawingMap.Width));
             foreach(var part in settlementDrawings)
-            {
-                if(part.Controller.DrawRoot.parent==m_View.UnitLayer)
-                    part.Controller.SetDrawOrder(StaticCellOrder(part.GroundCell));
-                else part.Controller.SetDrawOrder(CrownSpriteOrder.Effects-1);
-                part.Site.SetDrawOrder(StaticCellOrder(part.SiteGroundCell));
-            }
+                part.Controller.SetDrawOrder(CrownSpriteOrder.Effects-1);
             staticDepthDirty=false;
 #if UNITY_EDITOR
             DepthRebuilds++;
 #endif
         }
-        private int StaticCellOrder(Vector2 cell)=>CrownSpriteOrder.Cell(
-            Mathf.Clamp(Mathf.FloorToInt(cell.x),0,drawingMap.Width-1),
-            Mathf.Clamp(Mathf.CeilToInt(cell.y),0,drawingMap.Height-1),drawingMap.Width);
         private void OnUnitDepthChanged(CrownUnitController drawing)
         {
             int id=drawing.DrawnUnitId;if(id<0)return;EnsureDrawingMap();if(drawingMap==null)return;

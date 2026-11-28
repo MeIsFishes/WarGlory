@@ -70,7 +70,8 @@ namespace HighLevelWar.Editor
             }
             finally{UnityEngine.Object.DestroyImmediate(texture);}
         }
-        public static void ImportImage(string relative,int width,int height,bool pixelArt,bool circularSafeArea=false,bool preserveImporterSettings=false)
+        public static void ImportImage(string relative,int width,int height,bool pixelArt,bool circularSafeArea=false,
+            bool preserveImporterSettings=false,Color32? solidBackground=null)
         {
             string source="ArtSources/General/Originals/"+relative,path="Assets/Resources/"+relative;
             if(preserveImporterSettings && AssetImporter.GetAtPath(path)==null)throw new InvalidOperationException("Existing importer required when preserving settings: "+path);
@@ -81,26 +82,31 @@ namespace HighLevelWar.Editor
                 if(!original.LoadImage(File.ReadAllBytes(source)) || original.width<width || original.height<height)
                     throw new InvalidOperationException("Missing or undersized recruitment art: "+source);
                 float fit=1;
-                if(circularSafeArea)
+                bool fitSubject=circularSafeArea || solidBackground.HasValue;
+                if(fitSubject)
                 {
-                    var sourcePixels=original.GetPixels32();float radiusSquared=0,longEdge=Mathf.Max(original.width,original.height);
+                    var sourcePixels=original.GetPixels32();float extentSquared=0,longEdge=Mathf.Max(original.width,original.height);
                     for(int y=0;y<original.height;y++)for(int x=0;x<original.width;x++)
                     {
-                        if(sourcePixels[y*original.width+x].a<=12)continue;
+                        var pixel=sourcePixels[y*original.width+x];
+                        if(pixel.a<=12 || solidBackground is Color32 bg &&
+                            pixel.r==bg.r && pixel.g==bg.g && pixel.b==bg.b)continue;
                         float dx=(x+.5f-original.width*.5f)/longEdge,dy=(y+.5f-original.height*.5f)/longEdge;
-                        radiusSquared=Mathf.Max(radiusSquared,dx*dx+dy*dy);
+                        float x2=dx*dx,y2=dy*dy;
+                        extentSquared=Mathf.Max(extentSquared,circularSafeArea?x2+y2:Mathf.Max(x2,y2));
                     }
-                    if(radiusSquared>0)fit=Mathf.Min(1,.47f/Mathf.Sqrt(radiusSquared));
+                    if(extentSquared>0)fit=(circularSafeArea?.47f:.445f)/Mathf.Sqrt(extentSquared);
                 }
-                float aspectX=circularSafeArea?Mathf.Max(original.width,original.height)/(float)original.width:1;
-                float aspectY=circularSafeArea?Mathf.Max(original.width,original.height)/(float)original.height:1;
+                float aspectX=fitSubject?Mathf.Max(original.width,original.height)/(float)original.width:1;
+                float aspectY=fitSubject?Mathf.Max(original.width,original.height)/(float)original.height:1;
+                Color outside=solidBackground.HasValue?(Color)solidBackground.Value:Color.clear;
                 var paintedPixels=pixelArt?null:original.GetPixels32();
                 float footprintX=original.width*aspectX/(width*fit),footprintY=original.height*aspectY/(height*fit);
                 var colors=new Color[width*height];
                 for(int y=0;y<height;y++)for(int x=0;x<width;x++)
                 {
                     float u=((x+.5f)/width-.5f)/fit*aspectX+.5f,v=((y+.5f)/height-.5f)/fit*aspectY+.5f;
-                    colors[y*width+x]=u<0 || u>=1 || v<0 || v>=1?Color.clear:pixelArt?
+                    colors[y*width+x]=u<0 || u>=1 || v<0 || v>=1?outside:pixelArt?
                         original.GetPixel(Mathf.Min(original.width-1,(int)(u*original.width)),Mathf.Min(original.height-1,(int)(v*original.height))):
                         SamplePaintedImage(original,paintedPixels,u,v,footprintX,footprintY);
                 }

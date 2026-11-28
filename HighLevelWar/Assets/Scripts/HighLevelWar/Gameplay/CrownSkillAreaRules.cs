@@ -75,6 +75,31 @@ namespace HighLevelWar
         internal static void QuerySides(TaskContextCrownSkill context,int width,int depth)
         {
             var map=CrownBoardRules.Map(context.State);var origin=CrownBoardRules.Footprint(context.Unit);
+            int laneDepth=checked((int)context.GetBlackBoardLongValue("AdjacentLaneDepth"));
+            if(laneDepth>0)
+            {
+                // Each edge cell selects its own lane; traversal order drives the strike journal.
+                for(int side=0;side<4;side++)
+                {
+                    int dx=side==1?1:side==3?-1:0,dy=side==0?-1:side==2?1:0;
+                    for(int n=0;n<(dx==0?origin.Width:origin.Height);n++)
+                    {
+                        var entry=new CrownCell(dx==0?origin.Anchor.X+n:dx>0?origin.Right+1:origin.Anchor.X-1,
+                            dy==0?origin.Top+n:dy>0?origin.Bottom+1:origin.Top-1);
+                        if(!map.InBounds(entry) || !CrownBoardRules.CellVisible(context.State,context.Unit.Owner,entry))continue;
+                        context.Cells.Add(entry);
+                        if(!entry.Equals(context.Cell))continue;
+                        for(int i=0;i<laneDepth;i++)
+                        {
+                            var cell=new CrownCell(entry.X+dx*i,entry.Y+dy*i);
+                            if(!map.InBounds(cell))break;
+                            context.HintCells.Add(cell);
+                        }
+                    }
+                }
+                if(context.CheckTargetCell && context.HintCells.Count==0)context.Problem=BbxCommon.LocApi.GetLocText("CROWN_SKILL_OUT_OF_RANGE");
+                return;
+            }
             bool selected=false;
             for(int side=0;side<4;side++)
             {

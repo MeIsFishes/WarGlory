@@ -17,9 +17,10 @@ namespace HighLevelWar
                 UnityEngine.SceneManagement.SceneManager.SetActiveScene(temporary);
                 var root=CrownUiEditor.Rect("CrownUnitAttribute",null,0,0,220,36);
                 var view=root.gameObject.AddComponent<CrownUnitAttributeView>();
-                view.Icon=CrownUiEditor.Rect("Icon",root,-94,0,30,30).gameObject.AddComponent<RawImage>();
+                view.Icon=CrownSpriteEditor.StatusImage("Icon",root,-94,0,30,30,Color.white);
                 view.Icon.texture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_AttributeIcons.png");
-                view.Icon.raycastTarget=false;
+                view.Icon.Renderer.gameObject.layer=CrownBattleSpriteViewport.HudIconLayer;
+                view.Icon.Renderer.forceRenderingOff=true;
                 view.Label=CrownUiEditor.Text("Label",root,"",-39,0,62,32,22);
                 view.Label.color=CrownUiColors.Ink;view.Label.enableWordWrapping=false;
                 view.Label.enableAutoSizing=true;view.Label.fontSizeMin=14;view.Label.fontSizeMax=22;

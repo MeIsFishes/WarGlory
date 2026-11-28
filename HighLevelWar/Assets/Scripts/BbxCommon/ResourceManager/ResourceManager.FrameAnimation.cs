@@ -455,6 +455,13 @@ namespace BbxCommon.Internal
             return new AnimationSpriteLease(sprite, () => ReleaseSpriteRecord(record));
         }
 
+        internal static async UniTask<AnimationSpriteLease> AcquireAnimationSpriteAsync(string key)
+        {
+            Init();
+            var record=await AcquireSpriteRecordAsync(key,animationGeneration);
+            return new AnimationSpriteLease(record.Sprite,()=>ReleaseSpriteRecord(record));
+        }
+
         private static async UniTask<SpriteRecord> AcquireSpriteRecordAsync(string key, int generation)
         {
             string identity = SpriteIdentity(key, generation);

@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_Morgan_L4_Idle_A
-      Offset: {x: -0.95835614, y: 2.557285}
+      Offset: {x: -0.27, y: 2.42}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.79526067
+      Scale: 0.75340486
       Seconds: 0.4
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_Morgan_L4_Idle_B
-      Offset: {x: -0.31656682, y: -0.33076692}
+      Offset: {x: -0.3397734, y: -3.92464}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.79526067
+      Scale: 0.7764638
       Seconds: 0.4
       SourceUv:
         serializedVersion: 2

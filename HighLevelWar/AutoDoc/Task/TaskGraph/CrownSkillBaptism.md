@@ -14,7 +14,7 @@
 - 驱动类型为行为树。
 - `Apply` 通过 `TaskOnceCrownSkillBaptism` 调用正式治疗和区域魔法伤害入口。主治疗验证失败时返回失败，正常结算后设置已解决。
 - 字段来源为 `TaskContextCrownSkill` 的施法者、主目标和技能载荷。
-- `SplashPercent` 由 `john-baptism` 的 EffectBlackboard 注入，强度与区域修正来自英雄升级。
+- `SplashPercent`、`SimultaneousHits`、`KeepHitPosition`、`KeepHitFacing` 和 `MuteHitSound` 由 `john-baptism` 的 EffectBlackboard 注入。正式配置在治疗命中时同步播放原地溅射受击并静音受击声。强度与区域修正来自英雄升级。
 
 ### 同一技能的施放查询 · CrownSkillBaptismCells
 

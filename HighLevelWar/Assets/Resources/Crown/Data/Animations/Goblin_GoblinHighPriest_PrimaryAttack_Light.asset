@@ -15,11 +15,11 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GoblinHighPriest_PrimaryAttack_Light
-  Script: "\u5355\u5E27\u53D1\u5C04\u59FF\u6001\uFF1B\u7B2C0\u5E27\u91CA\u653E\u6295\u5C04\u7269\uFF0C\u5F39\u9053\u6CBF\u6B63\u5F0F\u52A8\u4F5C\u914D\u7F6E\u6267\u884C\u3002"
+  Script: "\u5355\u624B\u4E3E\u6756\u5F15\u96F7\u3002\u96F7\u4ECE\u76EE\u6807\u4E0A\u7A7A\u5288\u81F3\u76EE\u6807\u4E2D\u5FC3\uFF0C\u547D\u4E2D\u65F6\u64AD\u653E\u91CD\u96F7\u97F3\u6548\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_HPR_PrimaryAttack_01
-      Offset: {x: 0, y: 6.6228404}
+      Offset: {x: 0, y: 6.5247836}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.3452994
       Seconds: 1.2
@@ -30,26 +30,30 @@ MonoBehaviour:
         width: 1
         height: 1
     DefaultFrameSeconds: 1.2
-    Events:
-    - Frame: 0
-      TaskKey: CrownAnimationSound
-      Parameters: Audio.Key,string,impactGlass_light_000;Audio.Volume,float,0.6
-      RandomStrings: []
+    Events: []
     Dependencies: []
   GroupId: Goblin_GoblinHighPriest_PrimaryAttack
   VisualId: Goblin_GoblinHighPriest
   ConditionTask: CrownAnimationNotMoving
   Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
-    ProjectileId: Projectile_Goblin_Lightning
-    LaunchOffset: {x: 35.2, y: 38.2}
+    ProjectileId: Projectile_Goblin_HighPriestThunder
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0.1
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: CrownAnimationActionPresentation
-  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  PresentationTaskParameters: Motion.Enabled,bool,false;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0.5, y: 0.5}
   references:
     version: 2

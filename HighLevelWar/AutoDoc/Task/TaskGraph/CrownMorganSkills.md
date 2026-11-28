@@ -12,8 +12,8 @@
 | CrownMorganChannelAnimation | BehaviorTree / TaskContextCrownChannelAnimation | 复用 TaskNodeCrownChannelAnimation，每 0.5 秒切换一张持续施法帧。 |
 | CrownSkillForestCells | BehaviorTree / TaskContextCrownSkill | TaskOnceCrownSkillCells 选格，TaskOnceCrownSkillForestPropagation 限制树林并返回传播提示格。 |
 | CrownSkillForestDamage | BehaviorTree / TaskContextCrownSkill | TaskOnceCrownSkillForestPropagation 在 Resolve 模式重算传播后逐单位提交魔法载荷。 |
-| CrownSkillLineCells | BehaviorTree / TaskContextCrownSkill | TaskOnceCrownSkillCells 通过 SideRectangle 枚举宽一格的方向区域。 |
-| CrownSkillLineTargets | BehaviorTree / TaskContextCrownSkill | 同形状选格后通过 TaskOnceCrownSkillTargets 的 AllCells 提交，同一多格单位由攻击结算过滤。 |
+| CrownSkillLineCells | BehaviorTree / TaskContextCrownSkill | TaskOnceCrownSkillCells 按 SideRectangle 和技能黑板的 AdjacentLaneDepth 枚举完整占地四边的紧邻格，提示由选中格向外延伸。 |
+| CrownSkillLineTargets | BehaviorTree / TaskContextCrownSkill | 同形状选格后通过 TaskOnceCrownSkillTargets 的 AllCells 由近及远提交，同一多格单位由攻击结算过滤。 |
 
 每张图的作者文件为对应同名 `.task.setting`，运行产物与编辑器图由 ConvertTaskSetting 生成。图内的查询与提交不跨帧持有上下文。
 

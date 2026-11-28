@@ -23,6 +23,19 @@ MonoBehaviour:
     TaskKey: CrownSoundMagic
   - EventKind: "\u6563\u5C04\u843D\u7A7A"
     TaskKey: CrownSoundHeavy
+  ChannelLinks:
+  - SkillId: morgan-life-drain
+    Material: {fileID: 2100000, guid: 80ff50979513db84f8cb37f55b8761c5, type: 2}
+    CasterOffset: {x: 44, y: 43.5}
+    TargetOffset: {x: -3, y: 11}
+    Width: 24
+  PropagatingCells:
+  - SkillId: morgan-burn
+    Material: {fileID: 2100000, guid: 9619229c57f3d92429a9d4245c3b5641, type: 2}
+    Size: {x: 79.2, y: 79.2}
+    Offset: {x: 0, y: 9}
+    SecondsPerLayer: 0.32
+    FadeSeconds: 1.5
   Slash: Crown_FX_Slash
   Spear: Crown_FX_Spear
   Arrow: Crown_FX_Arrow
@@ -313,8 +326,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Republic_PegasusKnight
     PreviewSpriteKey: Crown_IdlePreview_Republic_PegasusKnight
-    PreviewScale: 1.0321558
-    PreviewOffset: {x: 0.64059067, y: 0.020046234}
+    PreviewScale: 1.0622169
+    PreviewOffset: {x: 0.10283025, y: 1.17239}
     MapSize: 86.598595
     MapOffset: {x: -1.4502158, y: 15.831885}
     FacingCenterX: 0
@@ -958,8 +971,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Empire_Karl_Level3
     PreviewSpriteKey: Crown_IdlePreview_Empire_Karl_Level3
-    PreviewScale: 0.6889615
-    PreviewOffset: {x: -1.2614591, y: -2.8808086}
+    PreviewScale: 0.7073727
+    PreviewOffset: {x: -1.2614594, y: -2.6189945}
     MapSize: 137.6256
     MapOffset: {x: 4.275207, y: 32.805954}
     FacingCenterX: 0
@@ -1050,8 +1063,8 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_ArmoredBoarRider
     PreviewScale: 0.96467394
     PreviewOffset: {x: 0.046875, y: 1.1019993}
-    MapSize: 81.12931
-    MapOffset: {x: 0, y: 15.117916}
+    MapSize: 91.12444
+    MapOffset: {x: 0, y: 19.474861}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -1110,8 +1123,8 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_BoarRider
     PreviewScale: 1.0891918
     PreviewOffset: {x: 1.7345443, y: -1.6045127}
-    MapSize: 56.29328
-    MapOffset: {x: 0, y: 11.200882}
+    MapSize: 63.22861
+    MapOffset: {x: 0, y: 15.050238}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -1318,10 +1331,10 @@ MonoBehaviour:
       height: 0
   - UnitId: Northern_HalfMammoth
     PreviewSpriteKey: Crown_IdlePreview_Northern_HalfMammoth
-    PreviewScale: 0.7730978
-    PreviewOffset: {x: 1.640625, y: -0.1875}
-    MapSize: 140
-    MapOffset: {x: 0, y: 8.033199}
+    PreviewScale: 0.80774456
+    PreviewOffset: {x: 4.290209, y: 0.140625}
+    MapSize: 151.20001
+    MapOffset: {x: 0, y: 12.070206}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -1395,8 +1408,8 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Northern_FrostWyvern
     PreviewScale: 0.96189535
     PreviewOffset: {x: -0.29203123, y: -2.2433593}
-    MapSize: 86.4
-    MapOffset: {x: -4, y: 13.8}
+    MapSize: 103.68
+    MapOffset: {x: -4, y: 17.37372}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -1408,8 +1421,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Northern_BearCavalry
     PreviewSpriteKey: Crown_IdlePreview_Northern_BearCavalry
-    PreviewScale: 1.0421196
-    PreviewOffset: {x: 1.03125, y: 0}
+    PreviewScale: 1.0115489
+    PreviewOffset: {x: 1.265625, y: -0.515625}
     MapSize: 84
     MapOffset: {x: 2.4, y: 21.5}
     FacingCenterX: 0
@@ -1678,8 +1691,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_BurstBlade
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_BurstBlade_Idle_A_Preview
-    PreviewScale: 1.0033967
-    PreviewOffset: {x: 0.1875, y: 0.234375}
+    PreviewScale: 0.92407286
+    PreviewOffset: {x: 5.8770285, y: -1.508501}
     MapSize: 56.368153
     MapOffset: {x: 0.39741266, y: 7.6803527}
     FacingCenterX: 0
@@ -1695,8 +1708,8 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_BoarSwordsman_Idle_A_Preview
     PreviewScale: 0.6508152
     PreviewOffset: {x: 0.375, y: -0.140625}
-    MapSize: 83.00873
-    MapOffset: {x: 1.7766354, y: 4.97306}
+    MapSize: 97.67519
+    MapOffset: {x: 2.0905416, y: 9.394007}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -1768,8 +1781,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_BlastFist
     PreviewSpriteKey: Goblin_GrizzikFusion_BlastFist_Preview
-    PreviewScale: 0.69972825
-    PreviewOffset: {x: 0.1875, y: 0}
+    PreviewScale: 0.7004944
+    PreviewOffset: {x: 0.77433884, y: 0.046845436}
     MapSize: 156.22725
     MapOffset: {x: 6.4331856, y: 7.4004226}
     FacingCenterX: 0
@@ -1783,8 +1796,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_BurstSamurai
     PreviewSpriteKey: Goblin_GrizzikFusion_BurstSamurai_Preview
-    PreviewScale: 0.9850544
-    PreviewOffset: {x: -0.15845871, y: -0.035669327}
+    PreviewScale: 0.9994229
+    PreviewOffset: {x: -0.51281106, y: 0.0044674873}
     MapSize: 82.20484
     MapOffset: {x: 23.652056, y: 5.313743}
     FacingCenterX: 0
@@ -1800,8 +1813,8 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_BoarLancer_Idle_A_Preview
     PreviewScale: 0.8179348
     PreviewOffset: {x: 4.012369, y: -1.0950527}
-    MapSize: 83.00873
-    MapOffset: {x: 1.7766354, y: 4.97306}
+    MapSize: 98.99512
+    MapOffset: {x: 2.118792, y: 9.791876}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -1813,8 +1826,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_SamuraiArcher
     PreviewSpriteKey: Goblin_GrizzikFusion_SamuraiArcher_Preview
-    PreviewScale: 0.97078806
-    PreviewOffset: {x: 0.890625, y: -0.09375}
+    PreviewScale: 0.9552157
+    PreviewOffset: {x: 1.722594, y: 2.146553}
     MapSize: 80.19562
     MapOffset: {x: 18.92757, y: 8.074127}
     FacingCenterX: 0
@@ -1828,8 +1841,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_Outlaw
     PreviewSpriteKey: Goblin_GrizzikFusion_Outlaw_Preview
-    PreviewScale: 1.0298913
-    PreviewOffset: {x: 0.515625, y: 0}
+    PreviewScale: 1.0273633
+    PreviewOffset: {x: 6.4073515, y: -0.015904188}
     MapSize: 49.20476
     MapOffset: {x: 1.1379092, y: 5.1707606}
     FacingCenterX: 0
@@ -1860,8 +1873,8 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_HalberdCavalry_Preview
     PreviewScale: 0.98913044
     PreviewOffset: {x: 0.46875, y: -0.234375}
-    MapSize: 76.986015
-    MapOffset: {x: 4.5415854, y: 3.6954832}
+    MapSize: 90.79422
+    MapOffset: {x: 5.356164, y: 7.953306}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -1873,10 +1886,10 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_BoarKingCavalry
     PreviewSpriteKey: Goblin_GrizzikFusion_BoarKingCavalry_Preview
-    PreviewScale: 0.9789402
-    PreviewOffset: {x: 0.046875, y: 0.046875}
-    MapSize: 202.72
-    MapOffset: {x: 20.16, y: 31.06349}
+    PreviewScale: 0.98168737
+    PreviewOffset: {x: -0.007743381, y: 0.046825647}
+    MapSize: 147.32677
+    MapOffset: {x: 14.651279, y: 10.635319}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -1890,8 +1903,8 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_ForestCavalry_Preview
     PreviewScale: 0.8688859
     PreviewOffset: {x: 0.890625, y: -0.09375}
-    MapSize: 65.3748
-    MapOffset: {x: 0.09235895, y: 5.6515403}
+    MapSize: 77.100426
+    MapOffset: {x: 0.10892444, y: 10.259844}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -1905,8 +1918,8 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_BoarArcher_Idle_A_Preview
     PreviewScale: 0.7201087
     PreviewOffset: {x: 0.28125, y: 0.1875}
-    MapSize: 78.643196
-    MapOffset: {x: -0.76044106, y: 4.8375897}
+    MapSize: 88.33204
+    MapOffset: {x: -0.8541274, y: 7.9095078}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -1920,8 +1933,8 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_FireLanceCavalry_Preview
     PreviewScale: 0.9789402
     PreviewOffset: {x: 1.171875, y: -0.140625}
-    MapSize: 80.46675
-    MapOffset: {x: 11.045462, y: 3.376448}
+    MapSize: 94.89926
+    MapOffset: {x: 13.026575, y: 7.5770874}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -1934,7 +1947,7 @@ MonoBehaviour:
   - UnitId: Goblin_GrizzikFusion_WarfireRanger
     PreviewSpriteKey: Goblin_GrizzikFusion_WarfireRanger_Preview
     PreviewScale: 1.0237771
-    PreviewOffset: {x: -0.703125, y: 0.140625}
+    PreviewOffset: {x: -0.75, y: 0.046875}
     MapSize: 50.916603
     MapOffset: {x: 0.10549019, y: 5.6847057}
     FacingCenterX: 0
@@ -1950,8 +1963,8 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_BoarBomber_Idle_A_Preview
     PreviewScale: 0.69972825
     PreviewOffset: {x: 0.09375, y: 0.28125}
-    MapSize: 78.6432
-    MapOffset: {x: 0.340359, y: 4.42799}
+    MapSize: 88.33205
+    MapOffset: {x: 0.38229123, y: 7.4494457}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -1963,8 +1976,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_OgreBomber
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_OgreBomber_Idle_A_Preview
-    PreviewScale: 0.7894022
-    PreviewOffset: {x: -0.75, y: -0.65625}
+    PreviewScale: 0.7927715
+    PreviewOffset: {x: -0.6212721, y: -0.54638696}
     MapSize: 139.54337
     MapOffset: {x: -0.83262414, y: 10.091047}
     FacingCenterX: 0
@@ -1980,8 +1993,8 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_RovingCavalry_Preview
     PreviewScale: 0.9076087
     PreviewOffset: {x: 0.46875, y: 0}
-    MapSize: 60.810776
-    MapOffset: {x: 1.6375537, y: 5.2106395}
+    MapSize: 71.7178
+    MapOffset: {x: 1.9312651, y: 9.747292}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -1993,8 +2006,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_OgreBattleAnchor
     PreviewSpriteKey: Goblin_GrizzikFusion_OgreBattleAnchor_Preview
-    PreviewScale: 1.0319463
-    PreviewOffset: {x: 0.27929688, y: 0.27929688}
+    PreviewScale: 1.0028023
+    PreviewOffset: {x: -1.7875, y: 0.8378906}
     MapSize: 109.37781
     MapOffset: {x: 12.609494, y: 6.7381763}
     FacingCenterX: 0
@@ -2023,8 +2036,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_OgreLongClub
     PreviewSpriteKey: Goblin_GrizzikFusion_OgreLongClub_Preview
-    PreviewScale: 0.91779894
-    PreviewOffset: {x: 2.296875, y: -0.1875}
+    PreviewScale: 0.921875
+    PreviewOffset: {x: 2.390625, y: -0.140625}
     MapSize: 124.94199
     MapOffset: {x: 10.639165, y: 7.8661222}
     FacingCenterX: 0
@@ -2038,10 +2051,10 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_ExplosiveHammerCavalry
     PreviewSpriteKey: Goblin_GrizzikFusion_ExplosiveHammerCavalry_Preview
-    PreviewScale: 0.7914402
-    PreviewOffset: {x: 1.640625, y: 0.328125}
-    MapSize: 77.33792
-    MapOffset: {x: 5.05786, y: 2.8531632}
+    PreviewScale: 0.8097826
+    PreviewOffset: {x: 1.875, y: 0.328125}
+    MapSize: 91.20924
+    MapOffset: {x: 5.965038, y: 6.968979}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -2055,8 +2068,8 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_ExplosiveMountedArcher_Preview
     PreviewScale: 0.9830163
     PreviewOffset: {x: 0.234375, y: 0.328125}
-    MapSize: 64.27254
-    MapOffset: {x: 0.29175183, y: 9.579158}
+    MapSize: 75.80045
+    MapOffset: {x: 0.34408042, y: 14.892662}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -2068,8 +2081,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_ArmoredOgre
     PreviewSpriteKey: Goblin_GrizzikFusion_ArmoredOgre_Preview
-    PreviewScale: 1.0298913
-    PreviewOffset: {x: -1.125, y: 0.09375}
+    PreviewScale: 1.0360054
+    PreviewOffset: {x: -0.7604141, y: 0.140625}
     MapSize: 103.94416
     MapOffset: {x: -6.5908065, y: 7.22446}
     FacingCenterX: 0
@@ -2083,8 +2096,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_RocketOgre
     PreviewSpriteKey: Goblin_GrizzikFusion_RocketOgre_Preview
-    PreviewScale: 1.0262564
-    PreviewOffset: {x: 1.7286556, y: -0.31944656}
+    PreviewScale: 1.0330802
+    PreviewOffset: {x: 1.7883824, y: -0.31944656}
     MapSize: 128.84285
     MapOffset: {x: 7.4079947, y: 8.346339}
     FacingCenterX: 0
@@ -2098,8 +2111,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_ExplosiveArcher
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_ExplosiveArcher_Idle_A_Preview
-    PreviewScale: 0.9850544
-    PreviewOffset: {x: 0.5625, y: 0}
+    PreviewScale: 0.9870924
+    PreviewOffset: {x: 0.515625, y: 0.046875}
     MapSize: 51.743286
     MapOffset: {x: -1.2328339, y: 5.1563964}
     FacingCenterX: 0
@@ -2113,8 +2126,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_OgreHunter
     PreviewSpriteKey: Goblin_GrizzikFusion_OgreHunter_Preview
-    PreviewScale: 1.0319294
-    PreviewOffset: {x: 1.875, y: 0.234375}
+    PreviewScale: 1.0395821
+    PreviewOffset: {x: 1.777967, y: 0.3755417}
     MapSize: 107.52693
     MapOffset: {x: 3.6470642, y: 8.813694}
     FacingCenterX: 0
@@ -2128,8 +2141,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_OgreArcher
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_OgreArcher_Idle_A_Preview
-    PreviewScale: 0.7404891
-    PreviewOffset: {x: 0.1875, y: 0.046875}
+    PreviewScale: 0.73641306
+    PreviewOffset: {x: 0.09375, y: 0.20020866}
     MapSize: 161.70406
     MapOffset: {x: -2.2107975, y: 9.29208}
     FacingCenterX: 0
@@ -2143,8 +2156,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_GrizzikFusion_GrenadierHunter
     PreviewSpriteKey: Goblin_GrizzikFusion_GrenadierHunter_Preview
-    PreviewScale: 1.013587
-    PreviewOffset: {x: -0.09375, y: 0.09375}
+    PreviewScale: 1.0134312
+    PreviewOffset: {x: -0.20968041, y: 0.09881306}
     MapSize: 105.77622
     MapOffset: {x: 3.419833, y: 7.184266}
     FacingCenterX: 0
@@ -2280,8 +2293,8 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level1_Preview
     PreviewScale: 0.9932065
     PreviewOffset: {x: 3.140625, y: -0.09375}
-    MapSize: 51.4
-    MapOffset: {x: 1.35, y: 5.3063803}
+    MapSize: 59.367
+    MapOffset: {x: 1.35, y: 9.073869}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -2295,8 +2308,8 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level2_Preview
     PreviewScale: 0.98913044
     PreviewOffset: {x: 3.046875, y: 0}
-    MapSize: 51.4
-    MapOffset: {x: 1.35, y: 5.183414}
+    MapSize: 59.367
+    MapOffset: {x: 1.35, y: 8.931843}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -2310,8 +2323,8 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level3_Preview
     PreviewScale: 0.98913044
     PreviewOffset: {x: 2.90625, y: -0.09375}
-    MapSize: 51.4
-    MapOffset: {x: 1.35, y: 5.2653913}
+    MapSize: 59.367
+    MapOffset: {x: 1.35, y: 9.026526}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -2325,8 +2338,8 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level4_Preview
     PreviewScale: 0.99524456
     PreviewOffset: {x: 1.828125, y: -0.140625}
-    MapSize: 51.4
-    MapOffset: {x: 1.35, y: 5.388358}
+    MapSize: 59.367
+    MapOffset: {x: 1.35, y: 9.168553}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -2340,8 +2353,8 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level5_Preview
     PreviewScale: 1.0013587
     PreviewOffset: {x: -1.921875, y: 0}
-    MapSize: 51.4
-    MapOffset: {x: 1.35, y: 5.388358}
+    MapSize: 59.367
+    MapOffset: {x: 1.35, y: 9.168553}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1
@@ -2353,8 +2366,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Morgan_Level1
     PreviewSpriteKey: Crown_Morgan_Level1_Preview
-    PreviewScale: 0.70582163
-    PreviewOffset: {x: -0.14384653, y: 3.8108673}
+    PreviewScale: 0.7687664
+    PreviewOffset: {x: -0.27000046, y: 1.2744808}
     MapSize: 164.05905
     MapOffset: {x: -3.738325, y: 11.474908}
     FacingCenterX: 0
@@ -2368,8 +2381,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Morgan_Level2
     PreviewSpriteKey: Crown_Morgan_Level2_Preview
-    PreviewScale: 0.7232832
-    PreviewOffset: {x: -0.41515484, y: 3.7674031}
+    PreviewScale: 0.7703228
+    PreviewOffset: {x: -0.23420298, y: 1.2744808}
     MapSize: 164.05905
     MapOffset: {x: -3.738325, y: 11.474908}
     FacingCenterX: 0
@@ -2383,8 +2396,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Morgan_Level3
     PreviewSpriteKey: Crown_Morgan_Level3_Preview
-    PreviewScale: 0.69031394
-    PreviewOffset: {x: 0.32086438, y: 3.5815945}
+    PreviewScale: 0.7703228
+    PreviewOffset: {x: -0.23420298, y: 1.3102779}
     MapSize: 164.05905
     MapOffset: {x: -3.738325, y: 11.474908}
     FacingCenterX: 0
@@ -2398,8 +2411,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Morgan_Level4
     PreviewSpriteKey: Crown_Morgan_Level4_Preview
-    PreviewScale: 0.738059
-    PreviewOffset: {x: -0.7322886, y: 4.0267167}
+    PreviewScale: 0.7687664
+    PreviewOffset: {x: -0.27000046, y: 1.3102779}
     MapSize: 164.05905
     MapOffset: {x: -3.738325, y: 11.474908}
     FacingCenterX: 0
@@ -2413,8 +2426,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Morgan_Level5
     PreviewSpriteKey: Crown_Morgan_Level5_Preview
-    PreviewScale: 0.7538905
-    PreviewOffset: {x: -0.773102, y: 4.1379128}
+    PreviewScale: 0.7656536
+    PreviewOffset: {x: -0.27000046, y: 1.2744808}
     MapSize: 164.05905
     MapOffset: {x: -3.738325, y: 11.474908}
     FacingCenterX: 0
@@ -2492,6 +2505,411 @@ MonoBehaviour:
     PreviewOffset: {x: 0.17001708, y: -0.38941097}
     MapSize: 62
     MapOffset: {x: 0, y: 9}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_Geori_L1
+    PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L1
+    PreviewScale: 0.93905663
+    PreviewOffset: {x: 1.04849, y: 3.2969437}
+    MapSize: 118
+    MapOffset: {x: 0, y: 0}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_Geori_L2
+    PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L2
+    PreviewScale: 0.96753454
+    PreviewOffset: {x: 1.0748308, y: 3.851223}
+    MapSize: 118
+    MapOffset: {x: 0, y: 0}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_Geori_L3
+    PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L3
+    PreviewScale: 0.9601124
+    PreviewOffset: {x: 1.0681098, y: 3.781681}
+    MapSize: 118
+    MapOffset: {x: 0, y: 0}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_Geori_L4
+    PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L4
+    PreviewScale: 0.9666678
+    PreviewOffset: {x: -1.3143969, y: 3.8309221}
+    MapSize: 118
+    MapOffset: {x: 0, y: 0}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_Geori_L5
+    PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L5
+    PreviewScale: 0.96580267
+    PreviewOffset: {x: -1.487483, y: 3.8478603}
+    MapSize: 118
+    MapOffset: {x: 0, y: 0}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_Wanderer
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_Wanderer_Idle_A_Preview
+    PreviewScale: 0.7282609
+    PreviewOffset: {x: -0.046875, y: -4.40625}
+    MapSize: 71.154236
+    MapOffset: {x: 0, y: 11.896753}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererKiller
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererKiller_Idle_A_Preview
+    PreviewScale: 0.7567935
+    PreviewOffset: {x: -0.09375, y: -3.75}
+    MapSize: 68.443596
+    MapOffset: {x: 0, y: 10.722949}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererMob
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererMob_Idle_A_Preview
+    PreviewScale: 0.73029894
+    PreviewOffset: {x: 0, y: -4.359375}
+    MapSize: 71.40728
+    MapOffset: {x: 0, y: 12.006338}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererAmbusher
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererAmbusher_Idle_A_Preview
+    PreviewScale: 0.73641306
+    PreviewOffset: {x: 0, y: -4.21875}
+    MapSize: 70.70369
+    MapOffset: {x: 0, y: 11.57497}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererSaboteur
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererSaboteur_Idle_A_Preview
+    PreviewScale: 0.8138587
+    PreviewOffset: {x: 0, y: -2.4375}
+    MapSize: 63.98854
+    MapOffset: {x: 0, y: 8.7515745}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererProwler
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererProwler_Idle_A_Preview
+    PreviewScale: 0.7629076
+    PreviewOffset: {x: -0.046875, y: -4.171875}
+    MapSize: 84.907196
+    MapOffset: {x: 0, y: 16.846577}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererOgreAssassin
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOgreAssassin_Idle_A_Preview
+    PreviewScale: 0.7649456
+    PreviewOffset: {x: 1.40625, y: -3.65625}
+    MapSize: 145.95389
+    MapOffset: {x: 0, y: 19.646738}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererBounty
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererBounty_Idle_A_Preview
+    PreviewScale: 0.76086956
+    PreviewOffset: {x: 0, y: -4.453125}
+    MapSize: 71.84205
+    MapOffset: {x: 0, y: 12.213968}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererNinja
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererNinja_Idle_A_Preview
+    PreviewScale: 0.7527174
+    PreviewOffset: {x: -0.046875, y: -3.84375}
+    MapSize: 69.187675
+    MapOffset: {x: 0, y: 11.000004}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererBlastRaider
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererBlastRaider_Idle_A_Preview
+    PreviewScale: 0.7425272
+    PreviewOffset: {x: -0.046875, y: -4.078125}
+    MapSize: 71.62914
+    MapOffset: {x: 0, y: 12.097987}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererHuntRider
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererHuntRider_Idle_A_Preview
+    PreviewScale: 0.73845106
+    PreviewOffset: {x: -0.046875, y: -4.640625}
+    MapSize: 87.48014
+    MapOffset: {x: 0, y: 17.960754}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererOgreAssault
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOgreAssault_Idle_A_Preview
+    PreviewScale: 0.7445652
+    PreviewOffset: {x: 0, y: -4.03125}
+    MapSize: 148.78795
+    MapOffset: {x: 0, y: 20.873987}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererPursuer
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererPursuer_Idle_A_Preview
+    PreviewScale: 0.72214675
+    PreviewOffset: {x: 0, y: -4.546875}
+    MapSize: 73.23919
+    MapOffset: {x: 0, y: 12.700184}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererArsonist
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererArsonist_Idle_A_Preview
+    PreviewScale: 0.7506794
+    PreviewOffset: {x: -0.046875, y: -3.890625}
+    MapSize: 69.45662
+    MapOffset: {x: 0, y: 10.980356}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererSoulReaper
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererSoulReaper_Idle_A_Preview
+    PreviewScale: 0.8118206
+    PreviewOffset: {x: -0.046875, y: -4.875}
+    MapSize: 83.647156
+    MapOffset: {x: 0, y: 16.178696}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererOgreSpearman
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOgreSpearman_Idle_A_Preview
+    PreviewScale: 0.78532606
+    PreviewOffset: {x: 0, y: -4.3125}
+    MapSize: 150.82614
+    MapOffset: {x: 0, y: 21.967798}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererNightFlower
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererNightFlower_Idle_A_Preview
+    PreviewScale: 0.73029894
+    PreviewOffset: {x: 0, y: -4.359375}
+    MapSize: 71.64411
+    MapOffset: {x: 0, y: 11.917255}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererThunderRider
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererThunderRider_Idle_A_Preview
+    PreviewScale: 0.69972825
+    PreviewOffset: {x: 0, y: -5.0625}
+    MapSize: 86.321045
+    MapOffset: {x: 0, y: 17.283283}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererOgreArcher
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOgreArcher_Idle_A_Preview
+    PreviewScale: 0.73845106
+    PreviewOffset: {x: 0, y: -4.171875}
+    MapSize: 166.51787
+    MapOffset: {x: 0, y: 29.03619}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererOutlaw
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOutlaw_Idle_A_Preview
+    PreviewScale: 0.7241848
+    PreviewOffset: {x: 0, y: -4.5}
+    MapSize: 84.577194
+    MapOffset: {x: 0, y: 16.528133}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererOgreBomber
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOgreBomber_Idle_A_Preview
+    PreviewScale: 0.72214675
+    PreviewOffset: {x: 0, y: -4.546875}
+    MapSize: 155.02124
+    MapOffset: {x: 0, y: 23.573809}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: Goblin_GrizzikFusion_WandererOgreShapeshifter
+    PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOgreShapeshifter_Idle_A_Preview
+    PreviewScale: 0.7506794
+    PreviewOffset: {x: -0.046875, y: -3.890625}
+    MapSize: 147.35728
+    MapOffset: {x: 0, y: 20.254457}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1

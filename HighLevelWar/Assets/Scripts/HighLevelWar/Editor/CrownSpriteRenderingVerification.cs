@@ -234,13 +234,24 @@ namespace HighLevelWar.Editor
                 var residentView=resident.GetComponentInChildren<CrownUnitView>(true);
                 foreach(var graphic in residentView.OverlayLayer.GetComponentsInChildren<Graphic>(true))
                     Check(graphic.gameObject.layer==CrownBattleSpriteViewport.Layer,"unit status uses normal world channel "+graphic.name);
-                Check(residentView.HealthTrack.material.shader.name=="Crown/WorldUi","actual unit bar uses an alpha-preserving world material");
+                Check(residentView.HealthTrack.Renderer.sharedMaterial==residentView.HealthTrack.DefaultMaterial &&
+                    residentView.HealthTrack.Renderer.sharedMaterial.shader.name=="Crown/SpriteSurface","unit bar draws with its authored native sprite material");
                 resident.SetForeground(boardView.UnitLayer,boardView.OverlayLayer,boardView.ForegroundStatus,true);
-                Check(residentView.OverlayLayer.parent==boardView.ForegroundStatus,"raised unit moves status into foreground canvas once");
-                foreach(var graphic in residentView.OverlayLayer.GetComponentsInChildren<Graphic>(true))
+                Check(residentView.OverlayLayer.parent==boardView.OverlayLayer && residentView.StatusTextLayer.parent==residentView.OverlayLayer,
+                    "raising a unit with hidden text keeps its sprite and text roots in place");
+                resident.Animate(Vector2.zero,1,"99",.5f);
+                Check(residentView.StatusTextLayer.parent==boardView.ForegroundStatus && residentView.OverlayLayer.parent==boardView.OverlayLayer &&
+                    residentView.StatusTextLayer.GetComponentsInChildren<SpriteRenderer>(true).Length==0,"visible feedback alone moves to the foreground canvas");
+                var movingOffset=new Vector2(48,-48);
+                resident.AttachLayers(boardView.UnitLayer,boardView.OverlayLayer,movingOffset,boardView.OccludedUnits,boardView.ForegroundStatus);
+                Check(residentView.StatusTextLayer.anchoredPosition==movingOffset,"raised feedback follows a moving unit");
+                resident.AttachLayers(boardView.UnitLayer,boardView.OverlayLayer,Vector2.zero,boardView.OccludedUnits,boardView.ForegroundStatus);
+                foreach(var graphic in residentView.StatusTextLayer.GetComponentsInChildren<Graphic>(true))
                     Check(graphic.gameObject.layer==CrownBattleSpriteViewport.ForegroundLayer,"raised unit status uses foreground world channel "+graphic.name);
+                resident.Animate(Vector2.zero,1,"",0);
+                Check(residentView.StatusTextLayer.parent==residentView.OverlayLayer,"ending the last visible caption returns its text while the unit is still raised");
                 resident.SetForeground(boardView.UnitLayer,boardView.OverlayLayer,boardView.ForegroundStatus,false);
-                foreach(var graphic in residentView.OverlayLayer.GetComponentsInChildren<Graphic>(true))
+                foreach(var graphic in residentView.StatusTextLayer.GetComponentsInChildren<Graphic>(true))
                     Check(graphic.gameObject.layer==CrownBattleSpriteViewport.Layer,"ending foreground restores unit status channel "+graphic.name);
                 var feedbackSafe=world.Viewport.rect;feedbackSafe.min+=Vector2.one*16;feedbackSafe.max-=Vector2.one*16;
                 resident.SetFeedbackRegion(world,feedbackSafe);
@@ -252,8 +263,8 @@ namespace HighLevelWar.Editor
                     Check(low.x>=feedbackSafe.xMin-.01f && low.y>=feedbackSafe.yMin-.01f && high.x<=feedbackSafe.xMax+.01f && high.y<=feedbackSafe.yMax+.01f,"feedback stays in safe viewport after camera changes "+feedbackZoom);
                 }
                 resident.Animate(Vector2.zero,1,"",0);
-                resident.SetForeground(boardView.UnitLayer,boardView.OverlayLayer,boardView.ForegroundStatus,true);resident.Hide();resident.Show();
-                Check(residentView.OverlayLayer.parent==boardView.OverlayLayer && residentView.HealthTrack.gameObject.layer==CrownBattleSpriteViewport.Layer,"independent unit Hide/Show restores its normal world canvas");resident.Hide();
+                resident.SetForeground(boardView.UnitLayer,boardView.OverlayLayer,boardView.ForegroundStatus,true);resident.Animate(Vector2.zero,1,"99",.5f);resident.Hide();resident.Show();
+                Check(residentView.StatusTextLayer.parent==residentView.OverlayLayer && residentView.OverlayLayer.parent==boardView.OverlayLayer && residentView.HealthTrack.Renderer.gameObject.layer==CrownBattleSpriteViewport.Layer,"independent unit Hide/Show restores its normal world canvas");resident.Hide();
                 units[1].Hide();world.Zoom=1;world.Pan=Vector2.zero;
                 quad.transform.SetParent(boardView.UnitLayer,false);quad.rectTransform.anchoredPosition=Vector2.zero;quad.rectTransform.sizeDelta=Vector2.one*80;
                 quad.sprite=source.Unit.DefaultSprite;quad.color=Color.red;quadObject.SetActive(true);quad.Renderer.gameObject.layer=CrownBattleSpriteViewport.ForegroundLayer;

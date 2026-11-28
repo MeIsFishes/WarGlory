@@ -26,7 +26,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/CrownMapCatalogData.asset
         - Assets/Resources/Crown/Data/CrownRulesData.asset
         - Assets/Resources/Crown/Data/CrownPresentationData.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementStableDemolish.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_ActionSurge.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Halberdier_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Archer_MeleeAttack_Heavy.asset
@@ -86,9 +85,7 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinShaman_HealHit.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinBoy_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Shared_Priest_HitReaction_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementSmithy2Build.asset
         - Assets/Resources/Crown/Data/Animations/Republic_CrossbowMilitia_HitReaction_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementCrossStable2Build.asset
         - Assets/Resources/Crown/Data/Animations/Empire_PeasantLevy_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level2_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Halberdier_Movement.asset
@@ -129,7 +126,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_SiteStone_Spawn.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level2_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire05_Spawn.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementCrossSmithy2Build.asset
         - Assets/Resources/Crown/Data/Animations/Republic_SpearMilitia_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinJavelinThrower_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Shared_Falcon_HitReaction_Heavy.asset
@@ -137,7 +133,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination05_Departure.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire07_TowerShot.asset
         - Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_MeleeAttack_Light.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementGranaryBuild.asset
         - Assets/Resources/Crown/Data/Animations/Empire_WyvernKnight_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinHighPriest_Idle.asset
@@ -147,7 +142,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_CrossbowMilitia_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket_Impact.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Spearman_HitReaction_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementPostBuild.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Archer_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level4_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire01_Spawn.asset
@@ -178,7 +172,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level4_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination09_Idle.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementStable2Build.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level4_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Catapult_Reload.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_BoarRider_Idle.asset
@@ -207,7 +200,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_SpearMilitia_Movement.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementGranaryDemolish.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementMillBuild.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinHighPriest_Cast_Chaos.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level3_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_PrimaryAttack_Light.asset
@@ -215,7 +207,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire04_TowerShot.asset
         - Assets/Resources/Crown/Data/Animations/Shared_Priest_MeleeAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Swordsman_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementSmithy2Demolish.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination00_Spawn.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket06_Departure.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinHighPriest_HitReaction_Light.asset
@@ -226,7 +217,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Empire_WyvernKnight_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket04_TowerShot.asset
         - Assets/Resources/Crown/Data/Animations/Republic_PegasusKnight_Idle.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementMarketBuild.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire05_TowerShot.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire04_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket07_Spawn.asset
@@ -265,7 +255,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_PegasusKnight_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_LongbowGuard_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Republic_CrossbowMilitia_TowerShield_MeleeAttack_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementSmithyDemolish.asset
         - Assets/Resources/Crown/Data/Animations/Shared_Falcon_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket02_Spawn.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_Movement.asset
@@ -281,7 +270,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Mage_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Ballista_HitReaction_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementStable2Demolish.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Mage_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination02_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_SiteStone_Departure.asset
@@ -329,7 +317,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level3_ActionSurge.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire_Impact.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementSmithyBuild.asset
         - Assets/Resources/Crown/Data/Animations/Republic_SpearMilitia_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Shared_Effects_HealingImpact_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_SpearMilitia_HitReaction_Light.asset
@@ -374,7 +361,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination05_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Shared_Effects_HolyImpact_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementStableBuild.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinShaman_LightningHit.asset
         - Assets/Resources/Crown/Data/Animations/Republic_CrossbowMilitia_MeleeAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Spearman_Movement.asset
@@ -504,46 +490,30 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_ConstructionPoses.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_ConstructionPoses.asset
         - Assets/Resources/Crown/Data/Animations/Shared_Effects_WhiteColumn.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Armorer_Body_Build1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Armorer_Body_Cancel1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Armorer_Body_Cancel2.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Armorer_Body_Demolish1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Armorer_Body_Demolish2.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Armorer_Body_Loss1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Armorer_Body_Loss2.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Armorer_Body_Upgrade2.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Armorer_Build.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Armorer_Upgrade.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Blade_Body_Build1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Blade_Body_Cancel1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Blade_Body_Cancel2.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Blade_Body_Demolish1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Blade_Body_Demolish2.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Blade_Body_Loss1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Blade_Body_Loss2.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Blade_Body_Upgrade2.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Blade_Build.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Blade_Upgrade.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Hospital_Body_Build1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Hospital_Body_Cancel1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Hospital_Body_Cancel2.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Hospital_Body_Demolish1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Hospital_Body_Demolish2.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Hospital_Body_Loss1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Hospital_Body_Loss2.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Hospital_Body_Upgrade2.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Hospital_Build.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Hospital_Upgrade.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Recruitment_Body_Build1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Recruitment_Body_Cancel1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Recruitment_Body_Cancel2.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Recruitment_Body_Demolish1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Recruitment_Body_Demolish2.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Recruitment_Body_Loss1.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Recruitment_Body_Loss2.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Recruitment_Body_Upgrade2.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Recruitment_Build.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBonus_Recruitment_Upgrade.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseFaction_Recruitment_Empire_Build.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseFaction_Recruitment_Empire_Upgrade.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseFaction_Recruitment_Republic_Build.asset
@@ -1491,127 +1461,271 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Martin_Level5_Preach.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Martin_Level5_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Martin_Level5_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Morgan/Morgan_StaffFlame.asset
+        - Assets/Resources/Crown/Data/Animations/Morgan/Morgan_StaffArcs.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_Mage_BoltImpact_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Empire_Mage_BoltImpact_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Shared_Priest_BoltImpact_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Shared_Priest_BoltImpact_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L1_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L1_Move.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L1_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L1_Attack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L1_Hit_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L1_Hit_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L1_Cast.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L2_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L2_Move.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L2_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L2_Attack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L2_Hit_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L2_Hit_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L2_Cast.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L3_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L3_Move.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L3_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L3_Attack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L3_Hit_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L3_Hit_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L3_Cast.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L4_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L4_Move.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L4_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L4_Attack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L4_Hit_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L4_Hit_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L4_Cast.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L5_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L5_Move.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L5_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L5_Attack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L5_Hit_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L5_Hit_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L5_Cast.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L1_Attack_Sweep.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L2_Attack_Sweep.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L3_Attack_Sweep.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L4_Attack_Sweep.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_Geori_L5_Attack_Sweep.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Goblin_GrizzikFusion_OgreArcher_GroundImpact.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Goblin_GrizzikFusion_OgreHunter_GroundImpact.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Goblin_GrizzikFusion_OgreCrossbow_GroundImpact.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Goblin_GrizzikFusion_OgreBattleAnchor_GroundImpact.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererPursuer_PrimaryAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreArcher_PrimaryAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_SweepUp_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_SweepDown_A.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Goblin_GrizzikFusion_RocketOgre_MuzzleSmoke.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_Goblin_GrizzikFusion_RocketOgre_CannonImpact.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererMob_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNightFlower_PrimaryAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererAmbusher_PrimaryAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreAssassin_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreAssault_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreSpearman_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreBomber_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreBomber_PrimaryAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreAssassin_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreAssassin_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreAssassin_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreAssassin_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreAssassin_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Wanderer_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererKiller_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererAmbusher_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererSaboteur_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererProwler_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererBounty_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererHuntRider_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererPursuer_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererArsonist_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererSoulReaper_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNightFlower_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererThunderRider_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreArcher_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererSaboteur_PrimaryAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNinja_PrimaryAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererArsonist_PrimaryAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererThunderRider_PrimaryAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOutlaw_PrimaryAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNinja_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererBlastRaider_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOutlaw_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreShapeshifter_MeleeAttack.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererThunderRider_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererThunderRider_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererThunderRider_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererThunderRider_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererThunderRider_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/GrizzikSummonSmoke.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Warrior_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Spearman_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Archer_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Bomber_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Boar_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Ogre_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Samurai_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Ranger_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_BurstBlade_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_BoarSwordsman_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_OgreSwordsman_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_ForestRanger_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_FireLancer_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_BoarLancer_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_OgreSpearman_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_ExplosiveArcher_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_BoarArcher_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_OgreArcher_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_BoarBomber_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_OgreBomber_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_HappyOgre_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_SamuraiArcher_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_BurstSamurai_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_HalberdCavalry_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_BoarKingCavalry_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WarfireRanger_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_RovingCavalry_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_OgreBattleAnchor_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_ExplosiveHammerCavalry_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_BlastFist_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_ArmoredOgre_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Outlaw_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_ForestCavalry_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_OgreCrossbow_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_FireLanceCavalry_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_GiantFireLancer_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_OgreLongClub_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_ExplosiveMountedArcher_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_RocketOgre_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_OgreHunter_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_GrenadierHunter_Spawn.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Wanderer_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererKiller_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererMob_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererAmbusher_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererSaboteur_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererProwler_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererBounty_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNinja_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererBlastRaider_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererHuntRider_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreAssault_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererPursuer_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererArsonist_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererSoulReaper_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreSpearman_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNightFlower_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreArcher_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOutlaw_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreBomber_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreShapeshifter_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererAmbusher_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererAmbusher_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererAmbusher_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererAmbusher_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererArsonist_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererArsonist_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererArsonist_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererArsonist_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererBlastRaider_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererBlastRaider_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererBlastRaider_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererBlastRaider_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererBounty_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererBounty_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererBounty_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererBounty_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererHuntRider_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererHuntRider_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererHuntRider_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererHuntRider_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererKiller_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererKiller_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererKiller_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererKiller_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererMob_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererMob_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererMob_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererMob_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNightFlower_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNightFlower_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNightFlower_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNightFlower_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNinja_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNinja_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNinja_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererNinja_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreArcher_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreArcher_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreArcher_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreArcher_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreAssault_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreAssault_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreAssault_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreAssault_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreBomber_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreBomber_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreBomber_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreBomber_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreShapeshifter_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreShapeshifter_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreShapeshifter_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreShapeshifter_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreSpearman_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreSpearman_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreSpearman_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOgreSpearman_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOutlaw_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOutlaw_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOutlaw_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererOutlaw_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererProwler_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererProwler_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererProwler_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererProwler_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererPursuer_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererPursuer_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererPursuer_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererPursuer_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererSaboteur_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererSaboteur_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererSaboteur_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererSaboteur_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererSoulReaper_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererSoulReaper_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererSoulReaper_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_WandererSoulReaper_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Wanderer_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Wanderer_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Wanderer_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Wanderer_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_CrushingCharge.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_BoyarCavalry/Northern_BoyarCavalry_CrushingCharge.asset
     - Key: GameEngineDefault
       Value:
         m_Items:
         - Assets/Resources/BbxCommon/FrameAnimationCacheSettings.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_village_empty_Demolish_anse_village_empty_anse_farm.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_Demolish_village_cross_5_empty_smithy_2.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_south_empty_Build_forest_village_south_market_market.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_granary_Demolish_village_cross_5_empty_stable.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_Build_village_cross_5_smithy_stable_stable.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_north_empty_Cancel_forest_village_north_empty_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_granary_smithy_Demolish_village_cross_5_empty_.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_farm_empty_Demolish_forest_farm_empty_mill.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_south_empty_Cancel_forest_village_south_empty_granary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_village_empty_Demolish_anse_village_empty_anse_trade.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_Build_village_cross_5_granary_smithy_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_granary_Cancel_village_cross_5_granary_stable.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_granary_Demolish_village_cross_5_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_Demolish_village_cross_5_empty_market.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_farm_empty_Cancel_forest_farm_empty_mill.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_Cancel_village_cross_5_smithy_smithy_2.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_market_Demolish_village_cross_5_empty_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_Build_village_cross_5_market_stable_market.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_Build_village_cross_5_smithy_stable_smithy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_granary_Demolish_village_cross_5_empty_smithy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_farm_mill_Demolish_forest_farm_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ew_empty_Cancel_anse_military_ew_empty_anse_forge.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseStablesBuild.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_Build_village_cross_5_smithy_2_smithy_2.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_empty_Build_village_cross_5_stable_stable.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_Build_village_cross_5_market_smithy_market.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_north_empty_Build_forest_village_north_granary_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_empty_Demolish_village_cross_5_empty_smithy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_market_Cancel_village_cross_5_market_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ns_empty_Demolish_anse_military_ns_empty_anse_stables.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_Build_village_cross_5_granary_stable_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_granary_Cancel_village_cross_5_granary_smithy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_Cancel_village_cross_5_stable_smithy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_Cancel_village_cross_5_smithy_stable.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ew_empty_Build_anse_military_ew_anse_forge_anse_forge.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_empty_Build_village_cross_5_smithy_smithy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_empty_Demolish_village_cross_5_empty_market.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ew_anse_forge_Demolish_anse_military_ew_empty_.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_south_empty_Demolish_forest_village_south_empty_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_empty_Build_village_cross_5_granary_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ew_empty_Cancel_anse_military_ew_empty_anse_cavalry_school.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_village_empty_Build_anse_village_anse_farm_anse_farm.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_farm_empty_Build_forest_farm_post_post.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_Demolish_village_cross_5_empty_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseTradeBuild.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ew_empty_Demolish_anse_military_ew_empty_anse_forge.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseCavalrySchoolBuild.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_Demolish_village_cross_5_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_farm_empty_Build_forest_farm_mill_mill.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_farm_empty_Demolish_forest_farm_empty_post.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_market_Demolish_village_cross_5_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_stable_Demolish_village_cross_5_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_granary_Demolish_village_cross_5_empty_market.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_village_empty_Cancel_anse_village_empty_anse_farm.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ns_empty_Cancel_anse_military_ns_empty_anse_stables.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_north_market_Demolish_forest_village_north_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_south_empty_Build_forest_village_south_granary_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ns_empty_Build_anse_military_ns_anse_stables_anse_stables.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_empty_Cancel_village_cross_5_empty_market.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_market_Demolish_village_cross_5_empty_stable.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_empty_Demolish_village_cross_5_empty_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_Cancel_village_cross_5_smithy_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_market_smithy_Demolish_village_cross_5_empty_.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_north_empty_Demolish_forest_village_north_empty_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_market_Build_village_cross_5_granary_market_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_market_Build_village_cross_5_market_smithy_smithy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_north_empty_Demolish_forest_village_north_empty_market.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_south_granary_Demolish_forest_village_south_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_Demolish_village_cross_5_empty_granary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_village_empty_Cancel_anse_village_empty_anse_trade.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_2_Demolish_village_cross_5_empty_.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_village_anse_trade_Demolish_anse_village_empty_.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_south_empty_Cancel_forest_village_south_empty_market.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_south_market_Demolish_forest_village_south_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_granary_Build_village_cross_5_granary_stable_stable.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_empty_Cancel_village_cross_5_empty_smithy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_market_Build_village_cross_5_market_stable_stable.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_Cancel_village_cross_5_smithy_market.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_farm_empty_Cancel_forest_farm_empty_post.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_empty_Cancel_village_cross_5_empty_stable.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseFarmBuild.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_Cancel_village_cross_5_stable_granary.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_village_anse_farm_Demolish_anse_village_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_empty_Demolish_village_cross_5_empty_stable.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_2_Demolish_village_cross_5_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_village_empty_Build_anse_village_anse_trade_anse_trade.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ew_empty_Build_anse_military_ew_anse_cavalry_school_anse_cavalry_school.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_empty_Cancel_village_cross_5_empty_granary.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_north_empty_Build_forest_village_north_market_market.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_Demolish_village_cross_5_empty_stable_2.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_granary_Build_village_cross_5_granary_market_market.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_empty_Build_village_cross_5_market_market.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_Demolish_village_cross_5_empty_stable.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_granary_market_Demolish_village_cross_5_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_granary_Build_village_cross_5_granary_smithy_smithy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_granary_Cancel_village_cross_5_granary_market.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_farm_post_Demolish_forest_farm_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseForgeBuild.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_market_Cancel_village_cross_5_market_stable.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ns_anse_stables_Demolish_anse_military_ns_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_Demolish_village_cross_5_empty_market.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_smithy_Demolish_village_cross_5_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_Cancel_village_cross_5_stable_stable_2.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ew_anse_cavalry_school_Demolish_anse_military_ew_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_granary_stable_Demolish_village_cross_5_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_Cancel_village_cross_5_stable_market.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_market_Cancel_village_cross_5_market_smithy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_market_Demolish_village_cross_5_empty_smithy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_Demolish_village_cross_5_empty_smithy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ns_anse_barracks_Demolish_anse_military_ns_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_market_stable_Demolish_village_cross_5_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ew_empty_Demolish_anse_military_ew_empty_anse_cavalry_school.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ns_empty_Demolish_anse_military_ns_empty_anse_barracks.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_AnseBarracksBuild.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ns_empty_Cancel_anse_military_ns_empty_anse_barracks.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_village_cross_5_stable_Build_village_cross_5_stable_2_stable_2.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_north_empty_Cancel_forest_village_north_empty_market.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_south_empty_Demolish_forest_village_south_empty_market.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_forest_village_north_granary_Demolish_forest_village_north_empty_.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementWhole_anse_military_ns_empty_Build_anse_military_ns_anse_barracks_anse_barracks.asset

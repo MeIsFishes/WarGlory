@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_RocketOgre_MuzzleSmoke
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_RocketOgre_MuzzleSmoke
+  Script: "\u53D1\u5C04\u77AC\u95F4\u70AE\u53E3\u55B7\u51FA\u7070\u8910\u8272\u70DF\u56E2\u3002\u70DF\u56E2\u8DDF\u968F\u70AE\u53E3\u540E\u5750\uFF0C\u5411\u524D\u4E0A\u65B9\u6269\u6563\u540E\u6D88\u6563\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_ArcaneImpact_Light_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.95
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.95
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_RocketOgre_MuzzleSmoke
+  VisualId: Goblin_GrizzikFusion_RocketOgre
+  ConditionTask: CrownAnimationAlways
+  Kind: 5
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 225.59999
+  ImpactSurface: {fileID: 2100000, guid: 79f56ec189dd4ed4b98a887229fbe81d, type: 2}
+  ImpactSurfaceSize: {x: 1, y: 1}
+  ImpactShaderTask: 
+  EffectScaleWithModel: 0
+  EffectFootprintGrowth: 1
+  GroundAnchor: {x: 0.33, y: 0.375}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

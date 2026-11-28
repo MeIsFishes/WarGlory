@@ -11,8 +11,10 @@ namespace HighLevelWar
         private static readonly string[] Labels={"CROWN_TEXT_0854","CROWN_TEXT_0855","CROWN_TEXT_0112","CROWN_TEXT_0081","CROWN_TEXT_0018","CROWN_TEXT_0857"};
         private Action<int,RectTransform> m_Hover;
         private int m_Group=-1,m_UnitId=-1;
+        public SpriteRenderer IconRenderer=>m_View.Icon.Renderer;
         protected override void OnCrownInit()
         {
+            m_View.Icon.Renderer.forceRenderingOff=true;
             MaterialReferenceManager.AddFontAsset(m_View.AttackCountFont);
             m_View.Hover.AddCallback(EUiEvent.Hover,_=>m_Hover?.Invoke(m_Group,(RectTransform)m_View.Hover.transform));
             // The tooltip owns the short pointer-exit grace period so its scrollbars remain reachable.

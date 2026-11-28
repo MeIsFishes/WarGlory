@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_A
-      Offset: {x: 2.441051, y: 0.17401823}
+      Offset: {x: 2.7355216, y: -0.4648011}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0942452
+      Scale: 1.0612006
       Seconds: 2
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_GrizzikFusion_OgreHunter_Fatigue_B
-      Offset: {x: 2.2492244, y: 0.13565293}
+      Offset: {x: 2.497875, y: -0.5995382}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.0942452
+      Scale: 1.054626
       Seconds: 2
       SourceUv:
         serializedVersion: 2
@@ -56,11 +56,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0.5, y: 0.5}
   references:
     version: 2

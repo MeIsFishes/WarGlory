@@ -45,7 +45,7 @@ namespace HighLevelWar
                 view.PlayerName.text="共和国市长";
                 view.Portrait.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_Role_Mayor.png");view.Portrait.color=Color.white;
                 foreach(var item in root.GetComponentsInChildren<Transform>(true))item.gameObject.layer=30;
-                Check(view.Animation.Tweens.Count==1 && view.Animation.Tweens[0]==view.Fade && Mathf.Approximately(view.Fade.Duration,1.4f),"single authored fade timeline lasts 1.4 seconds");
+                Check(view.Animation.Tweens.Count==1 && view.Animation.Tweens[0]==view.Fade && Mathf.Approximately(view.Fade.Duration,1f),"single authored fade timeline lasts 1 second");
                 Check(view.GetComponentsInChildren<UiTweenPos>(true).Length==0,"no banner slide or name drift tweens remain");
                 Check(view.Brush.sprite==view.PlayerColor.sprite && view.Brush.sprite!=null,"navy body and muted player edge reuse brush");
                 Check(brushMaterial.GetTexture("_NoiseTex")!=null && brushMaterial.GetTexture("_NoiseTex")==nameMaterial.GetTexture("_NoiseTex"),"images and text share the generated noise texture");
@@ -58,7 +58,7 @@ namespace HighLevelWar
                 Check(view.Portrait.rectTransform.rect.height>maskHeight && view.Portrait.rectTransform.rect.height<maskHeight*1.25f,"portrait slightly exceeds banner height");
                 Check(view.IdentityRoot.childCount==2,"identity has only portrait and name; no portrait frame");
                 var bannerPosition=view.Banner.localPosition;var identityPosition=view.IdentityRoot.localPosition;
-                foreach(var sample in new[]{new Vector2(0,0),new Vector2(.15f,.5f),new Vector2(.3f,1),new Vector2(.7f,1),new Vector2(1.1f,1),new Vector2(1.25f,.5f),new Vector2(1.4f,0)})
+                foreach(var sample in new[]{new Vector2(0,0),new Vector2(.1f,.5f),new Vector2(.2f,1),new Vector2(.5f,1),new Vector2(.8f,1),new Vector2(.9f,.5f),new Vector2(1f,0)})
                 {
                     view.Fade.ApplyTime(sample.x);
                     Check(Mathf.Abs(view.Opacity.alpha-sample.y)<.001f,"opacity at "+sample.x+"s is "+sample.y);
@@ -66,12 +66,12 @@ namespace HighLevelWar
                 }
                 bool completed=false;view.Animation.OnPlayingFinishes=()=>completed=true;
                 view.Animation.Play();
-                ((IUiUpdate)view.Animation).OnUiUpdate(null,.3f);
-                Check(!completed && Mathf.Approximately(view.Opacity.alpha,1),"real tween group finishes fade-in after 0.3 seconds");
-                ((IUiUpdate)view.Animation).OnUiUpdate(null,.8f);
-                Check(!completed && Mathf.Approximately(view.Opacity.alpha,1),"real tween group holds for another 0.8 seconds");
-                ((IUiUpdate)view.Animation).OnUiUpdate(null,.3f);
-                Check(completed && view.Animation.Finished && view.Opacity.alpha<.001f,"real tween group finishes and invokes completion after final 0.3 seconds");
+                ((IUiUpdate)view.Animation).OnUiUpdate(null,.2f);
+                Check(!completed && Mathf.Approximately(view.Opacity.alpha,1),"real tween group finishes fade-in after 0.2 seconds");
+                ((IUiUpdate)view.Animation).OnUiUpdate(null,.6f);
+                Check(!completed && Mathf.Approximately(view.Opacity.alpha,1),"real tween group holds for another 0.6 seconds");
+                ((IUiUpdate)view.Animation).OnUiUpdate(null,.2f);
+                Check(completed && view.Animation.Finished && view.Opacity.alpha<.001f,"real tween group finishes and invokes completion after final 0.2 seconds");
                 view.Animation.Play();
                 Check(Mathf.Approximately(view.Opacity.alpha,0),"replay resets the fade before displaying");
                 ((IUiUpdate)view.Animation).OnUiUpdate(null,.6f);view.Animation.Stop();
@@ -106,24 +106,24 @@ namespace HighLevelWar
                     long total=0;for(int i=0;i<a.Length;i++)total+=Math.Abs(a[i].r-b[i].r)+Math.Abs(a[i].g-b[i].g)+Math.Abs(a[i].b-b[i].b);return total;
                 }
                 var hidden=Capture("fade-start",1280,720,0);
-                var early=Capture("fade-in-early",1280,720,.075f);
-                var middle=Capture("fade-in",1280,720,.15f);
-                var late=Capture("fade-in-late",1280,720,.225f);
-                var full=Capture("hold-start",1280,720,.3f);
-                var holdEnd=Capture("hold-end",1280,720,1.1f);
-                var fadeOut=Capture("fade-out",1280,720,1.25f);
-                var end=Capture("fade-end",1280,720,1.4f);
+                var early=Capture("fade-in-early",1280,720,.05f);
+                var middle=Capture("fade-in",1280,720,.1f);
+                var late=Capture("fade-in-late",1280,720,.15f);
+                var full=Capture("hold-start",1280,720,.2f);
+                var holdEnd=Capture("hold-end",1280,720,.8f);
+                var fadeOut=Capture("fade-out",1280,720,.9f);
+                var end=Capture("fade-end",1280,720,1f);
                 Check(Difference(hidden,end)==0,"both endpoints render completely hidden");
-                Check(Difference(full,holdEnd)==0,"full-opacity 0.8 second hold has no movement");
-                Check(Difference(hidden,early)<Difference(hidden,middle) && Difference(hidden,middle)<Difference(hidden,late) && Difference(hidden,late)<Difference(hidden,full),"rendered reveal progressively increases across 0.3 seconds");
+                Check(Difference(full,holdEnd)==0,"full-opacity 0.6 second hold has no movement");
+                Check(Difference(hidden,early)<Difference(hidden,middle) && Difference(hidden,middle)<Difference(hidden,late) && Difference(hidden,late)<Difference(hidden,full),"rendered reveal progressively increases across 0.2 seconds");
                 Check(Difference(middle,fadeOut)==0,"fade-out reverses the same noise transition");
                 var noise=brushMaterial.GetTexture("_NoiseTex");brushMaterial.SetTexture("_NoiseTex",Texture2D.grayTexture);
-                var uniform=Capture("uniform-fade-control",1280,720,.15f);brushMaterial.SetTexture("_NoiseTex",noise);
+                var uniform=Capture("uniform-fade-control",1280,720,.1f);brushMaterial.SetTexture("_NoiseTex",noise);
                 Check(Difference(middle,uniform)>10000,"generated noise visibly shapes the partial reveal");
                 view.PortraitMask.enabled=false;portraitMaterial.SetFloat("_PortraitMaskEnabled",0);
-                var unmasked=Capture("unmasked-control",1280,720,.3f);
+                var unmasked=Capture("unmasked-control",1280,720,.2f);
                 view.PortraitMask.enabled=true;portraitMaterial.SetFloat("_PortraitMaskEnabled",1);
-                var remasked=Capture("masked-portrait",1280,720,.3f);
+                var remasked=Capture("masked-portrait",1280,720,.2f);
                 int cropped=0;for(int i=0;i<full.Length;i++)
                 {
                     int y=i/1280;if((y<272 || y>448) && !full[i].Equals(unmasked[i]))cropped++;
@@ -131,9 +131,9 @@ namespace HighLevelWar
                 Check(cropped>100,"brush clipping removes portrait overflow pixels: "+cropped);
                 Check(Difference(full,remasked)==0,"reenabling brush mask restores identical cropped portrait");
                 view.PlayerColor.transform.SetAsFirstSibling();
-                var borderBehind=Capture("border-behind-control",1280,720,.3f);
+                var borderBehind=Capture("border-behind-control",1280,720,.2f);
                 view.PlayerColor.transform.SetAsLastSibling();
-                var borderAbove=Capture("border-above-portrait",1280,720,.3f);
+                var borderAbove=Capture("border-above-portrait",1280,720,.2f);
                 long centerDifference=0;
                 for(int y=0;y<720;y++)for(int x=304;x<510;x++)
                 {
@@ -179,7 +179,7 @@ namespace HighLevelWar
                 }
                 var originalPortrait=view.Portrait.sprite;var originalTint=view.Portrait.color;
                 view.Portrait.sprite=null;view.Portrait.color=Color.magenta;
-                foreach(var sample in new[]{new Vector3(1280,720,.15f),new Vector3(1280,720,.3f),new Vector3(1280,720,1.25f),new Vector3(1366,768,.3f),new Vector3(1920,1080,.3f),new Vector3(2560,1440,.3f)})
+                foreach(var sample in new[]{new Vector3(1280,720,.1f),new Vector3(1280,720,.2f),new Vector3(1280,720,.9f),new Vector3(1366,768,.2f),new Vector3(1920,1080,.2f),new Vector3(2560,1440,.2f)})
                 {
                     int width=(int)sample.x,height=(int)sample.y;
                     view.Portrait.enabled=false;var withoutPortrait=Capture("clip-empty-"+width+"-"+sample.z,width,height,sample.z);

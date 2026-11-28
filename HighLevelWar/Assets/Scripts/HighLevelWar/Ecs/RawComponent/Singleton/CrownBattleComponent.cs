@@ -6,7 +6,7 @@ namespace HighLevelWar
 {
     public enum CrownPhase { Ready=1, Presenting=2, Finished=3 }
     public enum CrownOrderKind { None, Recruit, Upgrade, Construction=4, Ritual=5 }
-    public enum CrownActionKind { Wait, Attack, Capture, Heal, Scatter, Recruit, Upgrade, Deploy, CancelOrder, Command, EndTurn, Surrender, Research=13, Construction, Skill, BuyHeroUpgrade, AssignUnitBonus, BeginRitual }
+    public enum CrownActionKind { Wait, Attack, Capture, Heal, Scatter, Recruit, Upgrade, Deploy, CancelOrder, Command, EndTurn, Surrender, Research=13, Construction, Skill, BuyHeroUpgrade, AssignUnitBonus, BeginRitual, ReviveHero, Defer }
 
     [Serializable] public sealed class CrownUnitBonusCapacity
     {
@@ -30,6 +30,8 @@ namespace HighLevelWar
     [Serializable] public sealed class CrownUnitState : PooledObject
     {
         public int HeroLevel,HeroExperience,HeroUpgradePoints;
+        // One-based recruiter keeps zero compatible with units from older battle snapshots.
+        public int HeroRecruiter,HeroDeathOwnTurn;
         public List<string> HeroUpgrades=new();
         public int Id,Owner,Hp,Shield,CaptureProgress,TemporaryArmor,TemporaryMove;
         public int Sp;
@@ -72,6 +74,7 @@ namespace HighLevelWar
             CrownSkillRules.ClearPassives(this);
             ResourceState=null;MovementPresentationOperation=0;
             HeroLevel=HeroExperience=HeroUpgradePoints=0;HeroUpgrades.Clear();
+            HeroRecruiter=HeroDeathOwnTurn=0;
             Buffs.Clear();Skills.Clear();Sp=SpRecoveryBlockedOwnTurn=UsedFirstAttackModes=0;
             Channel=null;Summon=null;
             GrantedShieldRemaining=GrantedShieldCapacity=0;
@@ -125,7 +128,7 @@ namespace HighLevelWar
         public string UnitId,PauseReason;
         public int SubmittedTurn,Remaining,PaidFood,PaidGold,PaidTribute,ProductionTotal,ProductionRemaining;
         public int SubmittedOwner=-1;
-        public bool RecruitmentUsedThisTurn;
+        public bool RecruitmentUsedThisTurn,SecondRecruitmentUsedThisTurn;
         public int UsedBuilds;
         public string ConstructionStageId;
         public List<CrownSettlementBuiltStage> CompletedConstruction=new();
@@ -147,6 +150,7 @@ namespace HighLevelWar
         [NonSerialized] internal bool RuleDiagnosticsEnabled;
 #endif
         [NonSerialized] public readonly ListenableVariable<int> ResourceObserver=new(-1);
+        [NonSerialized] internal bool ObserveUnitDetails;
         [NonSerialized] public readonly ListenableVariable<CrownUnitChange> UnitChanges=new(default);
         [NonSerialized] public readonly ListenableVariable<CrownSettlementChange> SettlementChanges=new(default);
         [NonSerialized] public readonly ListenableVariable<int> TerritoryInitialized=new(0);
@@ -158,6 +162,7 @@ namespace HighLevelWar
         [NonSerialized] public int PendingMovements;
         public int NextTechnologyBuffId=1;
         [NonSerialized] public CrownMapDefinition ActiveMap;
+        [NonSerialized] internal CrownPointScenario PointScenario;
         [NonSerialized] public CrownNavigationCache Navigation;
         [NonSerialized] public CrownFrontTopology FrontTopology;
         [NonSerialized] public CrownAttackDataCache AttackPreviewCache;
@@ -180,6 +185,9 @@ namespace HighLevelWar
         public CrownArmyState[] Armies={new(),new()};
         public CrownIntel[] Intel={new(),new()};
         public List<CrownUnitState> Units=new();
+        // A fallen hero and a field unit are mutually exclusive owners of the same pooled instance.
+        [UnityEngine.SerializeField] private List<CrownUnitState> fallenHeroes=new();
+        public List<CrownUnitState> FallenHeroes=>fallenHeroes??=new();
         public List<CrownBuildingState> Buildings=new();
         public List<CrownBattleEvent> Events=new();
         [NonSerialized] public readonly List<CrownAttackDeath> PendingAttackDeaths=new();
@@ -207,18 +215,40 @@ namespace HighLevelWar
         }
     }
     [Serializable] public sealed class CrownPlayerLog { public List<string> Lines=new(); }
+    [Flags]
+    public enum CrownHitPresentationOptions { None=0, KeepPosition=1, KeepFacing=2, Simultaneous=4, MuteSound=8, ReplaceImpactEffect=16, CenteredFireBurst=32, BurningTick=64, DispelBurning=128 }
+
+    [Serializable] public struct CrownPropagationCell
+    {
+        public CrownCell Cell;
+        public int Depth,VisibilityMask;
+    }
     [Serializable] public struct CrownBattleEvent
     {
         public CrownDelayedAreaState Area;
-        // The following committed journal entries belong to this burst's shared impact.
+        public CrownPropagationCell[] PropagationCells;
+        public string PropagationSkillId;
+        // The following committed journal entries belong to this event's shared impact.
         public int AreaResultCount;
+        public float AreaFlightSeconds;
+        public int SpellBeat, SpellEventCount;
+        public ECrownSpellEffect SpellEffect;
+        public CrownUnitBuff SpellStatus;
+        public bool ChainBlast;
+        public CrownCell ChainBlastCenter;
+        public int ChainBlastBlockedDirections;
         public string Kind; public int Actor,Target,ShieldLoss,HpLoss,HpAfter,ShieldAfter;
         public int TemporaryShieldLoss,TemporaryShieldAfter;
         public bool EmpoweredDamage;
         // Inverse transport of CrownDamageEvent.PlayHitReaction; default false preserves older journals.
         public bool SuppressHitReaction;
+        public CrownHitType HitType;
+        public int FrozenUntilOwnTurn;
+        public CrownHitPresentationOptions HitPresentation;
         public float FixedImpactTime,ActionDuration;
         public CrownActionPose Pose;
+        public string AttackPoseGroup;
+        public bool AttackPoseMirror;
         public string SubjectId,AttackId;
         public int ChainIndex;
         public bool HasEffectOrigin;
@@ -313,7 +343,8 @@ namespace HighLevelWar
         public readonly List<CrownPresentationTrack> Presentations=new();
         internal CrownPresentationTrack CurrentPresentation;
         private readonly CrownPresentationTrack idlePresentation=new();
-        private CrownPresentationTrack Playback=>CurrentPresentation??idlePresentation;
+        internal CrownPresentationTrack Playback=>CurrentPresentation??idlePresentation;
+        public CrownActionPoseSample ContinuingPose=>Playback.ContinuingPose;
         public List<CrownBattleEvent> PresentationEvents=>CurrentPresentation?.Sealed==true?CurrentPresentation.Events:State.Events;
         public int PresentationRevision=>CurrentPresentation?.Sealed==true?CurrentPresentation.Revision:State.Revision;
         public int SchedulingVersion;
@@ -387,6 +418,7 @@ namespace HighLevelWar
             Terrain?.Dispose();Terrain=null;
             foreach(var move in Movements){CrownMovementPresentation.End(State?.Units.Find(u=>u.Id==move.Action.Unit),move.PresentationOperation);move.CollectToPool();}Movements.Clear();
             if(State!=null){CrownDelayedAreaRules.Clear(State);State.AttackPreviewCache?.CollectToPool();State.AttackPreviewCache=null;State.Navigation=null;State.FrontTopology=null;CrownBattleLog.Abort(State);foreach(var u in State.Units)u.CollectToPool();}
+            if(State!=null){foreach(var hero in State.FallenHeroes)hero.CollectToPool();State.FallenHeroes.Clear();}
             CrownPresentation.ClearAllSnapshots(this);
             Animations.ResourcesEnabled=false;
             CrownResourceRules.Release(State);

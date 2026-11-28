@@ -8,10 +8,10 @@ namespace HighLevelWar
         public static Vector2Int Cell(string[] ids,int index)
         {
             int row=DataApi.GetData<CrownHeroUpgradeCsvData>(ids[index]).Row;
-            if(row==0)return new Vector2Int(index%CrownHeroUpgradeChoiceView.Columns,index/CrownHeroUpgradeChoiceView.Columns);
             int column=0;
-            for(int i=0;i<index;i++)if(DataApi.GetData<CrownHeroUpgradeCsvData>(ids[i]).Row==row)column++;
-            return new Vector2Int(column,row-1);
+            for(int i=0;i<index;i++)
+                if(DataApi.GetData<CrownHeroUpgradeCsvData>(ids[i]).Row==row)column++;
+            return new Vector2Int(column,row);
         }
         public static Vector2Int Size(string[] ids)
         {

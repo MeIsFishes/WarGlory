@@ -14,6 +14,7 @@ namespace HighLevelWar
         public float AttackHoldSeconds,ReactionDuration;
         public CrownBattleEvent? CombatEvent;
         public CrownProjectileStyle ProjectileStyle;
+        public CrownShaderPresentation ShaderPresentation;
         public bool HasProjectileStyle;
         public Vector2 ProjectileStart,ProjectileEnd;
         public bool HasProjectileEndpoints;
@@ -31,7 +32,7 @@ namespace HighLevelWar
             RegisterFloat(EField.AttackHoldSeconds,AttackHoldSeconds);RegisterFloat(EField.ReactionDuration,ReactionDuration);
         }
         protected override void OnContextCollect()
-        {base.OnContextCollect();Actor=Interaction=null;CombatEvent=null;ProjectileStyle=default;HasProjectileStyle=HasProjectileEndpoints=false;ProjectileStart=ProjectileEnd=default;PresentationStyle=default;HasMotion=HasEcho=HasOverlay=false;FirstCandidateFrame=LastCandidateFrame=0;PreviousCandidateFrame=-1;AttackHoldSeconds=ReactionDuration=0;}
+        {base.OnContextCollect();Actor=Interaction=null;CombatEvent=null;ProjectileStyle=default;ShaderPresentation=null;HasProjectileStyle=HasProjectileEndpoints=false;ProjectileStart=ProjectileEnd=default;PresentationStyle=default;HasMotion=HasEcho=HasOverlay=false;FirstCandidateFrame=LastCandidateFrame=0;PreviousCandidateFrame=-1;AttackHoldSeconds=ReactionDuration=0;}
     }
 
 

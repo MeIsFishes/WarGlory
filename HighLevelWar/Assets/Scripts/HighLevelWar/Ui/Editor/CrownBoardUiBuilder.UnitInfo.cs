@@ -37,10 +37,10 @@ namespace HighLevelWar
         {
             var panel=CrownUiEditor.Image("UnitPanel",root,0,0,CrownBoardController.UnitInfoWidth,CrownBoardController.UnitInfoHeight,Color.white,true);
             var detail=panel.rectTransform;
-            Pin(detail,Vector2.zero,Vector2.one*24+detail.sizeDelta*.5f);
             panel.raycastTarget=true;
             panel.pixelsPerUnitMultiplier=4;
             view.UnitPanel=panel.gameObject;
+            Pin(detail,Vector2.zero,CrownBoardController.UnitInfoPosition(view));
 
             var paper=CrownUiEditor.Image("Paper",detail,0,-28.5f,732,295,CrownUiColors.Parchment,true);
             paper.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_Parchment.png");
@@ -134,6 +134,27 @@ namespace HighLevelWar
                 finally{UnityEngine.Object.DestroyImmediate(source);}
             }
         }
+        public static void ConfigureUnitAttributeIcons(CrownBoardView view)
+        {
+            if(view.UnitAttributeIconSurface==null)
+            {
+                var rect=CrownUiEditor.Rect("AttributeIconSurface",view.UnitAttributes.transform,0,0,0,0);
+                rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=rect.offsetMax=Vector2.zero;
+                rect.SetAsFirstSibling();view.UnitAttributeIconSurface=rect.gameObject.AddComponent<RawImage>();
+            }
+            view.UnitAttributeIconSurface.raycastTarget=false;
+            view.UnitAttributeIconSurface.material=AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/Art/UI/Crown_SpriteComposite.mat");
+            if(view.UnitAttributeIconCamera==null)
+            {
+                var camera=new GameObject("AttributeIconCamera",typeof(Camera));
+                camera.transform.SetParent(view.UnitAttributes.transform,false);
+                view.UnitAttributeIconCamera=camera.GetComponent<Camera>();
+            }
+            var cam=view.UnitAttributeIconCamera;
+            cam.enabled=false;cam.orthographic=true;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=Color.clear;
+            cam.cullingMask=1<<CrownBattleSpriteViewport.HudIconLayer;
+            cam.nearClipPlane=.01f;cam.farClipPlane=30;cam.allowHDR=false;cam.allowMSAA=false;cam.useOcclusionCulling=false;
+        }
         private static void AddUnitAttributes(CrownBoardView view,RectTransform summary)
         {
             var list=CrownUiEditor.Rect("Attributes",summary,0,107,440,108);
@@ -142,6 +163,7 @@ namespace HighLevelWar
             view.UnitAttributes.ArragementType=UiList.EArrangement.ConstantSlot;
             view.UnitAttributes.ConstantSlotDirection=UiList.EDirection.Vertical;
             view.UnitAttributes.ConstantSlotSize=new Vector2(220,36);view.UnitAttributes.UseTranslation=false;
+            ConfigureUnitAttributeIcons(view);
             view.UnitTagsRoot=CrownUiEditor.Rect("Tags",summary,0,-13,440,126);view.UnitTagsRoot.pivot=new Vector2(.5f,1);
             var label=CrownUiEditor.Text("Label",view.UnitTagsRoot,"CROWN_TEXT_0858",-190,-16,56,32,22);
             label.rectTransform.anchorMin=label.rectTransform.anchorMax=new Vector2(.5f,1);label.color=CrownUiColors.Ink;

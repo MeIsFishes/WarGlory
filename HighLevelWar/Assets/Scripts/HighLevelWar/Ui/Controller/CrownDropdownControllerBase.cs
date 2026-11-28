@@ -5,8 +5,11 @@ namespace HighLevelWar
 {
     public abstract class CrownDropdownControllerBase<TView> : CrownUiControllerBase<TView> where TView : UiViewBase
     {
+        internal const float DropdownLeftMargin=12f;
         protected readonly CrownDropdownController Dropdown=new();
         protected virtual CrownDropdownController ActiveDropdown=>Dropdown;
+        internal CrownDropdownController VisibleDropdown=>IsShown()?ActiveDropdown:null;
+        internal RectTransform VisibleDropdownFrame=>VisibleDropdown?.Frame;
         public void Dismiss(){if(IsShown())ActiveDropdown.Dismiss();}
         protected override void OnCrownShow()
         {
@@ -22,11 +25,12 @@ namespace HighLevelWar
         protected virtual void OnDropdownHide(){}
 
         protected void LayoutDropdown(CrownDropdownController dropdown,RectTransform panel,RectTransform toolbar,
-            RectTransform clip=null,float scale=1)
+            RectTransform clip=null,float scale=1,Vector3? above=null,float bottomInset=0,float maxHeight=float.PositiveInfinity)
         {
-            const float edge=12;
             const float gap=8;
             var frame=clip!=null?clip:panel;
+            dropdown.Frame=frame;
+            dropdown.Panel=panel;
             var parent=(RectTransform)frame.parent;
             var anchorRect=toolbar;
             if(anchorRect==null)
@@ -34,10 +38,23 @@ namespace HighLevelWar
                 var canvas=parent.GetComponentInParent<Canvas>();
                 anchorRect=UiCanvasViewport.GetContentRoot(canvas.gameObject);
             }
-            float anchorY=toolbar!=null?toolbar.rect.yMin-gap:anchorRect.rect.yMax-edge;
-            var anchor=parent.InverseTransformPoint(anchorRect.TransformPoint(new Vector2(anchorRect.rect.xMin+edge,anchorY)));
+            float leftMargin=DropdownLeftMargin;
+            if(toolbar!=null && UiApi.GetUiController<CrownBoardController>() is CrownBoardController board)
+                leftMargin=board.DropdownPanelLeft(panel,scale);
+            float anchorY=toolbar!=null?toolbar.rect.yMin-gap:anchorRect.rect.yMax-DropdownLeftMargin;
+            var anchor=parent.InverseTransformPoint(anchorRect.TransformPoint(new Vector2(anchorRect.rect.xMin+leftMargin,anchorY)));
             float left=anchor.x;
             float top=anchor.y;
+
+            if(above.HasValue)
+            {
+                const float panelGap=12;
+                float floor=parent.InverseTransformPoint(above.Value).y+panelGap;
+                float height=Mathf.Clamp((top-floor)/scale+bottomInset,120,maxHeight);
+                if(!Mathf.Approximately(panel.rect.height,height))panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height);
+                if(clip!=null && !Mathf.Approximately(clip.rect.height,height))
+                    clip.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height);
+            }
 
             if(clip!=null)
             {

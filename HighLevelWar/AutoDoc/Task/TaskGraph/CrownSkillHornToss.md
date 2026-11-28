@@ -1,4 +1,4 @@
-﻿# 巨角轴对称抛投
+# 巨角轴对称抛投
 
 ## 1. Task图集概览
 
@@ -18,4 +18,4 @@
 - 配置：Assets/Resources/Crown/Task/CrownSkillHornToss.json（由同名.task.setting转换）。
 - 结构：Root→Execute（HighLevelWar.TaskOnceCrownSkillHornToss）。
 - 字段来源：TossImpactAttackId从独立EffectBlackboard注入Northern_HalfMammoth_HornImpact。
-- 副作用：目标位置通知、一次SkillOnly物理冲击，设置Resolved；无关联等待或重复扣费子图。抛物弧线与落地尘土沿既有事件表现。
+- 副作用：先提交同侧全部目标的位移和位置通知，再逐目标结算 SkillOnly 物理冲击并设置 Resolved。抬角、多人飞行和落地使用同一个范围表现批次。

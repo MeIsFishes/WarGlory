@@ -10,6 +10,10 @@ TaskContextCrownSkill；HighLevelWar.TaskContextCrownSkill。
 
 ## 3. 字段列表
 
+- `GridSource`，`TaskContextCrownSkill`，同一施法者、技能与盘面的范围查询，可空。默认为空，借用只持续到本次施放格任务结束。
+- `GridKey`，可空元组，记录有效射程和单位筛选条件。默认为空表示尚无可复用范围。
+- `GridCells`，`List<CrownCell>`，通用范围节点在选格前生成的原始可选格，不可空，默认空列表。
+
 - `State`，`CrownBattleState`，当前战局；不可空，默认null。
 - `Unit`，`CrownUnitState`，技能施放者；不可空，默认null。
 - `Target`，`CrownUnitState`，单位目标；条件可空，Self为施法者，SelfCell与默认模式的Instant为null，Enemy/Friendly需要目标，Cell可空，默认null。
@@ -46,3 +50,7 @@ TaskContextCrownSkill；HighLevelWar.TaskContextCrownSkill。
 - FilterAiCells，bool，是否使用查询输出的AI候选名单；可空，默认false，true时AI只选AiCells，false保持原AI选格；回池清零。
 - AiCells，List<CrownCell>，本次查询允许AI选取的可见方向；可空（集合始终存在），默认空，FilterAiCells=true时生效，不改变玩家Cells；回池清空。
 - RelocationCell，CrownCell?，选中单位位移的权威落点记录格。非位移技能为空，回池清空。落点的记录格沿受控召唤规则还原目标完整占地。
+
+- `SpellCastCount`，int，效果阶段读取的本次多重施法重数，查询阶段为零，回池清零。
+- `SpellTarget`，CrownUnitState，当前单重结算指定的存活单位，按槽位更新，回池清空。
+- `FriendlySpellTargetCounts`，Dictionary<int,int>，本次技能按单位 ID 记录友方方形策略的选择次数，回池清空。

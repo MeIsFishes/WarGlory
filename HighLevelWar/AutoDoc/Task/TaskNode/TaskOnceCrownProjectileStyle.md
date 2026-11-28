@@ -8,4 +8,4 @@ TaskOnceCrownProjectileStyle；HighLevelWar.TaskOnceCrownProjectileStyle。
 
 ## 3. 字段列表
 
-- ProjectileId，string，投射物配置行ID；不可空，默认null；必须存在且参数有效。所选行提供图片、动画、速度、尺寸、弧高、重力、时间倍率、光束、回旋和旋转，节点不再接受独立物理数值字段。
+- ProjectileId，string，投射物配置行ID；不可空，默认null；必须存在且参数有效。所选行提供图片、动画、速度、尺寸、弧高、重力、时间倍率、光束、回旋和旋转。可选的 MaterialPath 指向独立材质，SurfaceHeight 指定绘制高度。地面横扫的足底偏移、落雷时间、驻留时间分别读取 GroundOffset、DescentSeconds、HoldSeconds，弹体的命中余焰读取 AfterglowSeconds。材质随同一条投射物样式交给已有飞行时钟绘制。

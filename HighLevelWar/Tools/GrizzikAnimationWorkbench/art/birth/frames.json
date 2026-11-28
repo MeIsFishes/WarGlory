@@ -1,0 +1,207 @@
+{
+  "Warrior": {
+    "x": 0.23664,
+    "y": 2.62743,
+    "scale": 1.16494
+  },
+  "Spearman": {
+    "x": 0.03581,
+    "y": 2.3587,
+    "scale": 1.1957
+  },
+  "Archer": {
+    "x": 0.96975,
+    "y": 2.77522,
+    "scale": 1.18109
+  },
+  "Bomber": {
+    "x": 0.8267,
+    "y": 3.25839,
+    "scale": 1.20468
+  },
+  "Boar": {
+    "x": 1.2069,
+    "y": -8.71585,
+    "scale": 1
+  },
+  "Ogre": {
+    "x": 9.52442,
+    "y": 20.77432,
+    "scale": 2.66385
+  },
+  "Samurai": {
+    "x": -0.20191,
+    "y": 2.91171,
+    "scale": 1
+  },
+  "Ranger": {
+    "x": 1.99038,
+    "y": 2.54351,
+    "scale": 1.19288
+  },
+  "BurstBlade": {
+    "x": 5.92926,
+    "y": 1.5481,
+    "scale": 1.14022
+  },
+  "BoarSwordsman": {
+    "x": 0.38199,
+    "y": 0.74931,
+    "scale": 1
+  },
+  "OgreSwordsman": {
+    "x": 2.24773,
+    "y": 4.15507,
+    "scale": 1.01474
+  },
+  "ForestRanger": {
+    "x": 0.805,
+    "y": 2.41533,
+    "scale": 1.00506
+  },
+  "FireLancer": {
+    "x": 1.67281,
+    "y": 4.30394,
+    "scale": 1
+  },
+  "BoarLancer": {
+    "x": 4.01111,
+    "y": 1.55186,
+    "scale": 1
+  },
+  "OgreSpearman": {
+    "x": 0.3274,
+    "y": -3.80349,
+    "scale": 1
+  },
+  "ExplosiveArcher": {
+    "x": 0.55267,
+    "y": 3.31728,
+    "scale": 1.22355
+  },
+  "BoarArcher": {
+    "x": 0.2594,
+    "y": 1.51586,
+    "scale": 1
+  },
+  "OgreArcher": {
+    "x": 0.14826,
+    "y": 2.96548,
+    "scale": 1
+  },
+  "BoarBomber": {
+    "x": 0.08647,
+    "y": 1.53568,
+    "scale": 1
+  },
+  "OgreBomber": {
+    "x": -0.58318,
+    "y": 2.60005,
+    "scale": 1
+  },
+  "HappyOgre": {
+    "x": -1.41393,
+    "y": 2.37227,
+    "scale": 1
+  },
+  "SamuraiArcher": {
+    "x": 1.75312,
+    "y": 5.02626,
+    "scale": 1.01561
+  },
+  "BurstSamurai": {
+    "x": -0.5149,
+    "y": 6.01237,
+    "scale": 1
+  },
+  "HalberdCavalry": {
+    "x": 0.46939,
+    "y": 5.94069,
+    "scale": 1
+  },
+  "BoarKingCavalry": {
+    "x": -0.05368,
+    "y": 3.42886,
+    "scale": 1
+  },
+  "WarfireRanger": {
+    "x": -0.73066,
+    "y": 3.92944,
+    "scale": 1.28894
+  },
+  "RovingCavalry": {
+    "x": 0.50218,
+    "y": 1.72983,
+    "scale": 1.01848
+  },
+  "OgreBattleAnchor": {
+    "x": -1.82795,
+    "y": 3.65578,
+    "scale": 1.21461
+  },
+  "ExplosiveHammerCavalry": {
+    "x": 1.85245,
+    "y": 3.57152,
+    "scale": 1
+  },
+  "BlastFist": {
+    "x": 0.82364,
+    "y": 3.20497,
+    "scale": 1
+  },
+  "ArmoredOgre": {
+    "x": -0.79041,
+    "y": 2.22902,
+    "scale": 1.21459
+  },
+  "Outlaw": {
+    "x": 6.45318,
+    "y": 4.11215,
+    "scale": 1.30493
+  },
+  "ForestCavalry": {
+    "x": 0.97176,
+    "y": 1.93319,
+    "scale": 1
+  },
+  "OgreCrossbow": {
+    "x": 0.78206,
+    "y": 4.00771,
+    "scale": 1
+  },
+  "FireLanceCavalry": {
+    "x": 1.13614,
+    "y": 2.62201,
+    "scale": 1
+  },
+  "GiantFireLancer": {
+    "x": 0.48012,
+    "y": 3.98434,
+    "scale": 1.10967
+  },
+  "OgreLongClub": {
+    "x": 2.41622,
+    "y": 3.942,
+    "scale": 1.11965
+  },
+  "ExplosiveMountedArcher": {
+    "x": 0.28572,
+    "y": 1.57749,
+    "scale": 1.11937
+  },
+  "RocketOgre": {
+    "x": 1.70915,
+    "y": 3.86883,
+    "scale": 1.09901
+  },
+  "OgreHunter": {
+    "x": 1.76012,
+    "y": 1.59235,
+    "scale": 1.17817
+  },
+  "GrenadierHunter": {
+    "x": -0.23529,
+    "y": -0.44748,
+    "scale": 1.06366
+  }
+}

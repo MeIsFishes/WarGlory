@@ -217,19 +217,75 @@ namespace HighLevelWar
         protected override void OnTaskCollect(){UnitId=-1;X=Y=0;AnimationGroup=PresentationValueKey=null;}
     }
 
+    [TaskComment("沿可通行正交路线冲锋，每个单位只参与一次交锋")]
+    public sealed class TaskOnceCrownSkillContactCharge : TaskOnceBase
+    {
+        public enum EField { }
+        protected override void RegisterFields() { }
+        protected override EOnceState OnExecute()
+        {
+            var c=(TaskContextCrownSkill)TaskContext;
+            CrownScanRules.RequireEffect(c);
+            var origin=c.Unit.Cell;
+            int dx=c.Cell.X-origin.X,dy=c.Cell.Y-origin.Y;
+            int range=CrownScanRules.Integer(c.GetBlackBoardDoubleValue("Range"),"Range");
+            if(Math.Abs(dx)+Math.Abs(dy)!=1 || range<1)return EOnceState.Failed;
+            var state=c.State;var unit=c.Unit;var map=CrownBoardRules.Map(state);
+            var visited=SimplePool<HashSet<int>>.Alloc();
+            int traveledCells=0;
+            float runSeconds=0;
+            try
+            {
+                for(int step=1;step<=range && unit.Hp>0;step++)
+                {
+                    var cell=new CrownCell(origin.X+dx*step,origin.Y+dy*step);
+                    var footprint=CrownBoardRules.Footprint(unit,cell);
+                    if(!footprint.InBounds(map) || CrownBoardRules.FootprintCost(state,CrownBoardRules.UnitData(unit),cell)<0)break;
+                    c.Resolved=true;
+                    for(int i=0;i<footprint.Width*footprint.Height && unit.Hp>0;i++)
+                    {
+                        var target=CrownBoardRules.UnitAt(state,footprint.CellAt(i));
+                        if(target==null || target==unit || target.Hp<=0 || !visited.Add(target.Id))continue;
+                        int start=state.Events.Count;
+                        int pendingStart=state.PendingLog?.Entries.Count??-1;
+                        CrownBattleLog.Add(state,new CrownBattleEvent{Kind=CrownPresentation.ChargeContactKind,
+                            Actor=unit.Id,Target=target.Id,Cell=cell,PresentationValue=runSeconds});
+                        CrownCombatRules.ResolveContactExchange(state,unit,target);
+                        CrownBattleLog.CompleteAreaBurst(state,start,pendingStart);
+                    }
+                    if(unit.Hp>0 && CrownBoardRules.Occupant(state,unit,cell)==null && !unit.Cell.Equals(cell))
+                    {
+                        traveledCells+=Math.Abs(cell.X-unit.Cell.X)+Math.Abs(cell.Y-unit.Cell.Y);
+                        float arrival=CrownPresentation.ChargeArrivalTime(traveledCells);
+                        float duration=arrival-runSeconds;
+                        CrownBoardRules.FaceHorizontally(unit,dx);
+                        CrownScanRules.Move(state,unit,cell);
+                        CrownBattleLog.Add(state,new CrownBattleEvent{Kind="移动",Actor=unit.Id,Target=unit.Id,Cell=cell,
+                            SubjectId=CrownPresentation.ChargeRunGroup,ActionDuration=duration,PresentationValue=runSeconds});
+                        runSeconds=arrival;
+                    }
+                }
+                return c.Resolved?EOnceState.Succeeded:EOnceState.Failed;
+            }
+            finally{visited.Clear();visited.CollectToPool();}
+        }
+    }
+
     [TaskComment("验证或提交攻击载荷、抽样载荷或固定效果伤害，输出伤害供图计算")]
     public sealed class TaskOnceCrownSkillDamage : TaskOnceBase
     {
         public ECrownSkillDamageMode Mode;
         public string AttackId,OutputKey;
         public double TargetId=-1,SourceId=-1,Scale=1,Amount;
-        public enum EField { Mode,AttackId,OutputKey,TargetId,SourceId,Scale,Amount }
+        private CrownHitType hitType=CrownHitType.Inherit;
+        public enum EField { Mode,AttackId,OutputKey,TargetId,SourceId,Scale,Amount,HitType }
         protected override void RegisterFields()
         {
             RegisterField(EField.Mode,Mode,(f,c)=>Mode=ReadEnum<ECrownSkillDamageMode>(f,c));
             RegisterField(EField.AttackId,AttackId,(f,c)=>AttackId=ReadString(f,c));RegisterField(EField.OutputKey,OutputKey,(f,c)=>OutputKey=ReadString(f,c));
             RegisterField(EField.TargetId,TargetId,(f,c)=>TargetId=ReadDouble(f,c));RegisterField(EField.SourceId,SourceId,(f,c)=>SourceId=ReadDouble(f,c));
             RegisterField(EField.Scale,Scale,(f,c)=>Scale=ReadDouble(f,c));RegisterField(EField.Amount,Amount,(f,c)=>Amount=ReadDouble(f,c));
+            RegisterField(EField.HitType,hitType,(f,c)=>hitType=ReadEnum<CrownHitType>(f,c));
         }
         protected override EOnceState OnExecute()
         {
@@ -247,12 +303,13 @@ namespace HighLevelWar
                 var target=CrownScanRules.Unit(c,TargetId);if(target==null)return EOnceState.Failed;
                 if(target.Hp>0)
                 {
-                    if(Mode==ECrownSkillDamageMode.Impact)damage=CrownCombatRules.SkillImpact(c.State,c.Unit,target,AttackId,Scale);
+                    if(Mode==ECrownSkillDamageMode.Impact)damage=CrownCombatRules.SkillImpact(c.State,c.Unit,target,AttackId,Scale,hitType);
                     else
                     {
                         int sourceId=CrownScanRules.Integer(SourceId,nameof(SourceId));var source=c.State.Units.Find(u=>u.Id==sourceId);
                         damage=(int)Math.Min(int.MaxValue,Math.Floor(Amount));
-                        CrownCombatRules.ApplyEffectDamage(c.State,sourceId,source?.Owner??-1,target,damage,c.Skill.Id,ECrownAttackTag.None);
+                        CrownCombatRules.ApplyEffectDamage(c.State,sourceId,source?.Owner??-1,target,damage,c.Skill.Id,ECrownAttackTag.None,
+                            hitType==CrownHitType.Inherit?CrownHitType.Physical:hitType);
                     }
                     c.Resolved=true;
                 }
@@ -260,6 +317,6 @@ namespace HighLevelWar
             if(!string.IsNullOrEmpty(OutputKey))c.SetBlackBoardDoubleValue(OutputKey,damage);
             return EOnceState.Succeeded;
         }
-        protected override void OnTaskCollect(){Mode=default;AttackId=OutputKey=null;TargetId=SourceId=-1;Scale=1;Amount=0;}
+        protected override void OnTaskCollect(){Mode=default;AttackId=OutputKey=null;TargetId=SourceId=-1;Scale=1;Amount=0;hitType=CrownHitType.Inherit;}
     }
 }

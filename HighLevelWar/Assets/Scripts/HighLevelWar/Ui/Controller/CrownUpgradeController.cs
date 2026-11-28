@@ -115,7 +115,7 @@ namespace HighLevelWar
             if(s.Units.Exists(u=>u.Owner!=b.Owner && def.Contains(u.Cell) && CrownBoardRules.UnitVisible(s,b.Owner,u)))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0186"));
             if(b.Tier<3)
             {
-                int i=b.Tier-1;m_View.Cost.text=b.Order==CrownOrderKind.Upgrade?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0847" ,CrownUiText.BaseName(a.Info.Faction,b.Tier+1)):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0848" ,CrownUiText.BaseName(a.Info.Faction,b.Tier+1),r.UpgradeTurns[i]);
+                int i=b.Tier-1;m_View.Cost.text=BbxCommon.LocApi.GetLocText(b.Order==CrownOrderKind.Upgrade?"CROWN_TEXT_0847":"CROWN_BUILD_OPTION_UpgradeTarget",CrownUiText.BaseName(a.Info.Faction,b.Tier+1));
                 m_View.ResourceValues[0].text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0695")+r.UpgradeFood[i];m_View.ResourceValues[1].text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0696")+r.UpgradeGold[i];
                 if(b.Order!=CrownOrderKind.Upgrade)
                 {if(a.Economy.Food<r.UpgradeFood[i])errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0192"));if(a.Economy.Gold<r.UpgradeGold[i])errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0193"));}

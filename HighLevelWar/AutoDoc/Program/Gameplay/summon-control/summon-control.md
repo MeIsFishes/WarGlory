@@ -8,7 +8,7 @@ CrownBattleComponent.State中CrownUnitState保存技能槽身份、各技能冷�
 
 ### 1.2 Csv和ScriptableObject配置项
 
-CrownHeroUpgradeCsvData的GroupId/GroupCapacity限定升级组，ComponentId声明组合类型；Row用于布局。CrownSummonRecipeCsvData通过Components无序集合选择SkillId，两槽复用同一目录。技能的SummonId关联CrownSummonCsvData，其ControlMode区分原Automatic施工炮塔和即时Controlled兵员；占地从正式CrownUnitCsvData读取。描述占位符Summon.Hp/Armor/Move/FootprintWidth/FootprintHeight由召唤定义关联的单位读取，升级文案可使用Skill.<技能ID>.Summon.<字段>跨表展示当前值。单位属性、攻击和模型仍由原CSV维护。
+CrownHeroUpgradeCsvData的GroupId/GroupCapacity限定升级组，ComponentId声明组合类型；Row用于布局。CrownSummonRecipeCsvData通过Components无序集合选择SkillId，两槽复用同一目录。技能的SummonId关联CrownSummonCsvData，其ControlMode区分原Automatic施工炮塔和即时Controlled兵员；两种召唤均从 CrownUnitCsvData 读取占地，以技能施放格图和召唤定义的可选 AllowedTerrains 复验完整落点。描述占位符Summon.Hp/Armor/Move/FootprintWidth/FootprintHeight由召唤定义关联的单位读取，升级文案可使用Skill.<技能ID>.Summon.<字段>跨表展示当前值。单位属性、攻击和模型仍由原CSV维护。融合单位和攻击配置记录按各组件叠加后的属性与伤害，游荡者的远程伤害增量仅写入已有远程攻击。对应召唤技能通过 SpCost 和 CastCellBlackboard 的 Range 配置施法消耗和距离。
 
 ## 2. 逻辑驱动
 
@@ -30,7 +30,7 @@ CrownBattleSystem驱动正式指令与回合，CrownProjectileSystem驱动表现
 
 ### 2.4 调用链路梳理
 
-升级提交后由组合表替换技能槽，施放时通过正式召唤入口生成固定组合并登记到期状态。关键入口：CrownHeroSummonRules.Synchronize、CrownSummonRules.SpawnControlled、CrownSkillRules.SetActiveSlot。替换保留槽内冷却和顺序；已生成部队不会继承后续组合变化。范围与效果共用完整占地校验，覆盖边界、地形、可见性、建筑和单位。
+升级提交后由组合表替换技能槽，施放时通过正式召唤入口生成固定组合并登记到期状态。关键入口：CrownHeroSummonRules.Synchronize、CrownSummonRules.SpawnControlled、CrownSkillRules.SetActiveSlot。替换保留槽内冷却和顺序；已生成部队保留原配方。即时召唤进入场地时完成，施工召唤在引导结束时完成。两者均在完成时确定从召唤者继承的属性、武器及到期回合。范围与效果共用完整占地校验，覆盖边界、地形、可见性、建筑和单位。
 
 受控召唤位置以CrownSkillAreaRules统一编码：宽高均为奇数时有中心单元格，记录中心格；否则记录左下格。Cells、Context.Cell、行动Destination及AI均使用此记录格，生成末端还原Anchor，不能把记录格直接当单位位置。鼠标以几何中心最近吸附，合法候选提示也放在几何中心，选中区域展开为完整占地格。
 

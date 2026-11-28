@@ -6,30 +6,25 @@ namespace HighLevelWar
     public readonly struct CrownCombatPreviewDisplay
     {
         public readonly string Amount,Calculation,Factors;
-        public readonly long Minimum,Maximum;
-        public readonly int HpMinimum,HpMaximum,ShieldMinimum,ShieldMaximum,TemporaryMinimum,TemporaryMaximum;
-        public readonly int HealMinimum,HealMaximum;
+        public readonly CrownAttackForecast Forecast;
+        public long Minimum=>Forecast.Minimum;
+        public long Maximum=>Forecast.Maximum;
+        public int HpMinimum=>Forecast.HpMinimum;
+        public int HpMaximum=>Forecast.HpMaximum;
+        public int ShieldMinimum=>Forecast.ShieldMinimum;
+        public int ShieldMaximum=>Forecast.ShieldMaximum;
+        public int TemporaryMinimum=>Forecast.TemporaryMinimum;
+        public int TemporaryMaximum=>Forecast.TemporaryMaximum;
+        public int HealMinimum=>Forecast.HealMinimum;
+        public int HealMaximum=>Forecast.HealMaximum;
         public readonly bool Healing,MinimumLethal,MaximumLethal;
-        public readonly CrownAttackRollMode RollMode;
+        public CrownAttackRollMode RollMode=>Forecast.RollMode;
         private CrownCombatPreviewDisplay(CrownAttackData data,CrownUnitState target,string calculation,string factors)
         {
-            Calculation=calculation;Factors=factors;Healing=data.Healing;RollMode=data.RollInfo.Mode;
-            HealMinimum=HealMaximum=0;
-            if(Healing)
-            {
-                int missing=Math.Max(0,data.TargetMaxHp-target.Hp);
-                HealMinimum=Math.Min(missing,CrownHealingRules.ReceivedHealing(target,data.Minimum));
-                HealMaximum=Math.Min(missing,CrownHealingRules.ReceivedHealing(target,data.Maximum));
-                Minimum=HealMinimum;Maximum=HealMaximum;
-            }
-            else {Minimum=(long)data.DamageMinimum*data.Strikes;Maximum=(long)data.DamageMaximum*data.Strikes;}
-            Amount=Healing?Range(Minimum,Maximum):Range(data.DamageMinimum,data.DamageMaximum)+(data.Strikes>1?" × "+data.Strikes:"");
-            TemporaryMinimum=Healing?0:(int)Math.Min(target.TemporaryShield,Minimum);
-            TemporaryMaximum=Healing?0:(int)Math.Min(target.TemporaryShield,Maximum);
-            long lower=Healing?0:Math.Max(0,Minimum-target.TemporaryShield),upper=Healing?0:Math.Max(0,Maximum-target.TemporaryShield);
-            ShieldMinimum=(int)Math.Min(target.Shield,lower);ShieldMaximum=(int)Math.Min(target.Shield,upper);
-            HpMinimum=(int)Math.Min(target.Hp,Math.Max(0,lower-target.Shield));HpMaximum=(int)Math.Min(target.Hp,Math.Max(0,upper-target.Shield));
-            MinimumLethal=!Healing && target.Hp>0 && HpMinimum==target.Hp;MaximumLethal=!Healing && target.Hp>0 && HpMaximum==target.Hp;
+            Calculation=calculation;Factors=factors;Healing=data.Healing;
+            Forecast=new CrownAttackForecast(data,target,data.Strikes);
+            Amount=Healing?Range(Forecast.Minimum,Forecast.Maximum):Range(data.DamageMinimum,data.DamageMaximum)+(data.Strikes>1?" × "+data.Strikes:"");
+            MinimumLethal=!Healing && target.Hp>0 && Forecast.HpMinimum==target.Hp;MaximumLethal=!Healing && target.Hp>0 && Forecast.HpMaximum==target.Hp;
         }
         public static string Range(long minimum,long maximum)=>minimum==maximum?minimum.ToString():minimum+" ~ "+maximum;
         public static CrownCombatPreviewDisplay Build(CrownBattleState state,CrownUnitState actor,CrownUnitState target,CrownAttackProfile attack)

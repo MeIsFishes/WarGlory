@@ -108,9 +108,10 @@ namespace HighLevelWar
     {
         // Compare occupied-body centres so the clicked cell of a wide unit cannot change the result.
         public static bool FromBehind(CrownUnitState actor,CrownUnitState target)
+            =>actor!=null && target!=null && FromBehind(CrownBoardRules.Footprint(actor),target);
+        internal static bool FromBehind(CrownUnitFootprint origin,CrownUnitState target)
         {
-            if(actor==null || target==null)return false;
-            float deltaX=CrownBoardRules.Footprint(actor).Center.x-CrownBoardRules.Footprint(target).Center.x;
+            float deltaX=origin.Center.x-CrownBoardRules.Footprint(target).Center.x;
             return target.FacingLeft?deltaX>0:deltaX<0;
         }
         internal static bool MatchesTargetHealth(int belowPercent,int currentHp,int maximumHp)

@@ -18,7 +18,7 @@
 
 ## 5. 天生技能
 
-`northern-frost-breath`：选择完整占地一侧的固定相邻2×2区域，消耗SP并占用攻击，对相交敌军去重结算魔法伤害与冰冻。冻结持续到目标下个己方回合结束，限制移动、攻击、反击和主动技能并中断持续施法；受攻击时攻击者获得一层优势。
+`northern-frost-breath` 消耗 SP 和一次攻击行动，对指定侧相邻 2×2 区域内的单位各造成一次魔法伤害。命中后存活的敌军冻结至下个己方回合结束。冻结限制移动、攻击、反击和主动技能，并中断持续施法。攻击者对冰冻目标获得一层优势。
 
 防守不周（`goblin-poor-defense`）：天生负面被动，降低自身发起反击时的伤害，沿用食人魔的同名能力；不改变主动攻击或反击资格。
 
@@ -48,7 +48,7 @@
 [疲劳双向对照](../../../media/art/fatigue/northern-frost-dragon-fatigue-native-frames.png)及[全部动作、双向与红蓝染色](../../../media/art/fatigue/northern-frost-dragon-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。
 
 
-移动以相反翼相位飞行，保持既定悬空高度。普通吐息叠加Northern_FrostBreath_Stream十二帧，朝捕获目标方向。主动吐息保持前探张口、展翼稳身的单姿态2.4秒；独立Northern_FrostDragon_IceWind采用十二张新绘完整透明喷流，每帧0.15秒，共1.8秒。窄流从已配准的龙口喷出，前沿逐帧推进并展开，最终席卷捕获的完整2×2区域；左侧镜像同一正序喷流，上下目标保持巨龙原左右朝向，由喷口导向该区域。原序列后保持末帧额外1秒渐隐；主体仍按独立配置在2.4秒恢复待机，完整独立特效跨度2.8秒。出伤、伤害数字与受击反馈在施放后约1.2秒开始；首帧触发Crown_Sfx_IceWind寒风与冰晶碎响；不重复倒放声音。主动技能暂不叠加独立冰冻命中动画或战场冻结图标，冰冻规则与详情状态说明仍保留。普通攻击及女巫共享冰霜命中特效不变。暂停、跳过和清理沿共用表现生命周期。
+移动以相反翼相位飞行，保持既定悬空高度。普通吐息从龙口发射弧形 Shader 冰弹，弹体抵达后扩散成冰雾并触发冰霜轻受击与音效。主动吐息使用前探张口、展翼稳身的姿态，起手播放 `Crown_Sfx_IceWind`。冷雾从龙口向选区上方推进、翻卷和扩散，上下目标保留巨龙原有的左右朝向。第 0.9 秒显示伤害数字和受击，第 1.8 秒冷雾散尽、巨龙恢复待机。敌军受冰霜重受击时身体渐蓝、冰棱依次显现，冰层保留至冰冻解除后再淡出。友军受到普通受击。暂停、跳过和清理沿共用表现生命周期。
 
 [冰风右向喷流全帧](../../../media/art/ice-wind/frost-dragon-ice-wind.png)与[左向喷流全帧](../../../media/art/ice-wind/frost-dragon-ice-wind-left.png)使用固定镜头和生产Controller在Edit Mode采样。前十二格为连续喷出过程，末四格为渐隐起点、中点、结束前与清理；网格仅标记目标2×2范围，不是游戏运行截图。
 
@@ -60,7 +60,7 @@
 
 单位/攻击/模型/技能及仪式见对应CSV。主体`Crown/Art/Units/FlatFrames/Northern_FrostDragon/`，特效`Crown/Art/Effects/Northern_FrostBreath/`，头像`Crown_NOR_FDR_Portrait`，预览`Crown_NOR_FDR_Preview`，双语`CROWN_NOR_FDR_NAME/DESC`。仪式`northern-frost-dragon`，普通招募排除，北境AI具有独立战术与技能候选。
 
-主动吐息冰风运行帧位于`Crown/Art/Effects/Northern_IceWind/`，正式作者资产为`Crown/Data/Animations/Northern_FrostDragon_IceWind.asset`，音频为`Crown/Audio/Crown_Sfx_IceWind.wav`。完整透明帧归档于`ArtSources/Animations/Originals/Crown/Art/Effects/Northern_IceWind/`，当前完整源帧和最终提示词见`ArtSources/Animations/ProductionSheets/NorthernIceWind/BreathSweep/`。
+主动吐息的方向、速度和材质由 `Crown/Data/Animations/Northern_FrostDragon_IceWind.asset` 配置，使用 `Crown_MageBolt` 的冷雾分支。音频为 `Crown/Audio/Crown_Sfx_IceWind.wav`。逐帧素材保留在 `Crown/Art/Effects/Northern_IceWind/`，完整源帧和提示词见 `ArtSources/Animations/ProductionSheets/NorthernIceWind/BreathSweep/`。
 
 疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Northern_FrostDragon/Northern_FrostDragon_Fatigue.asset)。完整源图与运行帧沿Originals/Resources的本外观Fatigue子目录镜像保存。[当前成稿与提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/northern-flyers-cavalry-prompts.json)，实际动画参数以正式资产为准。
 

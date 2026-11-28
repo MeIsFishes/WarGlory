@@ -10,6 +10,6 @@
 
 ## 3. 字段列表
 
-无可配置字段，输入由 TaskContextCrownAttack 表达。
+- `HitType`，`CrownHitType`，命中时的受击表现。可空，默认 `Inherit`，沿用攻击载荷。`Physical` 使用物理受击，`FireLight` 和 `FireHeavy` 为火焰轻重击，`FrostLight` 和 `FrostHeavy` 为冰霜轻重击，`LightningLight` 和 `LightningHeavy` 为闪电轻重击。
 
 随机区域散射对存活且可见的落点占用者结算伤害，无视敌我；空格与多格重复目标记录落空。带PoseSteps的定向姿态序列仍跳过友军。各模式均复用原伤害、护盾、死亡和投射物表现流程。

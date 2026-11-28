@@ -7,26 +7,36 @@ namespace HighLevelWar
     public sealed class CrownHeroRosterCardController : CrownUiControllerBase<CrownHeroRosterCardView>
     {
         private string m_UnitId;
+        private int m_OwnedId;
+        private Action<int> m_SelectSlot;
         private Action<string> m_Select,m_Hover;
         protected override void OnCrownInit()
         {
-            m_View.Select.onClick.AddListener(()=>m_Select?.Invoke(m_UnitId));
+            m_View.Select.onClick.AddListener(()=>{if(m_SelectSlot!=null)m_SelectSlot(m_OwnedId);else m_Select?.Invoke(m_UnitId);});
             m_View.Hover.AddCallback(EUiEvent.Hover,_=>{if(m_UnitId!=null)m_Hover?.Invoke(m_UnitId);});
         }
-        public void BindSlot(CrownBattleState state,int player,string unitId,int index,Action<string> hover)
+        public void BindSlot(CrownBattleState state,int player,int index,Action<int> select,Action<string> hover)
         {
-            m_UnitId=unitId;m_Select=null;m_Hover=hover;Configure(false);
+            var owned=CrownHeroRules.HeroInSlot(state,player,index,out var unitId);
+            m_UnitId=unitId;m_OwnedId=owned?.Id??0;m_Select=null;m_SelectSlot=owned!=null?select:null;m_Hover=hover;Configure(false);
             var hero=CrownHeroRules.Definition(unitId);
             bool occupied=hero!=null,locked=!occupied && index>0 && CrownHeroRules.OccupiedSlots(state,player)==0;
-            m_View.Name.gameObject.SetActive(occupied);m_View.Title.gameObject.SetActive(occupied);m_View.Status.gameObject.SetActive(occupied);
+            bool fallen=owned!=null && state.FallenHeroes.Contains(owned);
+            m_View.Name.gameObject.SetActive(occupied);m_View.Title.gameObject.SetActive(occupied);m_View.Status.gameObject.SetActive(occupied && owned==null);
+            m_View.DeathOverlay.gameObject.SetActive(fallen);m_View.RevivalCost.gameObject.SetActive(fallen);
             m_View.Portrait.gameObject.SetActive(occupied);m_View.RecruitmentPrompt.SetActive(!occupied&&!locked);m_View.SlotLock.gameObject.SetActive(locked);
-            m_View.Select.interactable=false;
+            m_View.Select.interactable=owned!=null && (fallen?CrownObserver.CanControl(state) && CrownHeroRules.CanChooseRevival(state,owned):
+                owned.Hp>0 && CrownBoardRules.UnitVisible(state,player,owned));
             if(occupied)
             {
-                var owned=state.Units.Find(unit=>unit.Owner==player && unit.UnitId==unitId && unit.Hp>0);
                 m_View.Name.text=hero.Name;
                 m_View.Title.text=LocApi.GetLocText("CROWN_HERO_ROSTER_LEVEL",owned?.HeroLevel??DataApi.GetData<CrownHeroProgressionData>().InitialLevel);
-                m_View.Status.text=LocApi.GetLocText(owned==null?"CROWN_HERO_RECRUIT_PENDING":"CROWN_HERO_RECRUITED");
+                if(owned==null)m_View.Status.text=LocApi.GetLocText("CROWN_HERO_RECRUIT_PENDING");
+                if(fallen)
+                {
+                    m_View.RevivalPrice.text=LocApi.GetLocText("CROWN_HERO_REVIVE_PRICE",CrownHeroRules.RevivalCost(state,owned));
+                    var color=m_View.RevivalPrice.color;color.a=m_View.Select.interactable?1f:.6f;m_View.RevivalPrice.color=color;
+                }
                 m_View.Status.color=new Color(.19f,.32f,.17f);m_View.Portrait.sprite=ResourceApi.LoadSprite(hero.PortraitKey);
             }
             else
@@ -51,7 +61,7 @@ namespace HighLevelWar
         public void BindPortrait(CrownBattleState state,int player,CrownHeroCsvData hero,int index,Action<string> select,Action<string> hover)
         {
             if(player!=CrownObserver.Player(state) || !CrownObserver.IsLocal(state,player))return;
-            m_UnitId=hero.UnitId;m_Select=select;m_Hover=hover;Configure(true);
+            m_UnitId=hero.UnitId;m_OwnedId=0;m_SelectSlot=null;m_Select=select;m_Hover=hover;Configure(true);
             bool recruited=CrownHeroRules.OwnedOrPending(state,player,hero.UnitId);
             m_View.RecruitedCheck.SetActive(recruited);m_View.Portrait.gameObject.SetActive(true);
             m_View.RecruitmentPrompt.SetActive(false);m_View.SlotLock.gameObject.SetActive(false);
@@ -76,10 +86,12 @@ namespace HighLevelWar
             m_View.Portrait.rectTransform.sizeDelta=Vector2.one*(portraitOnly?76:68);
             m_View.Portrait.rectTransform.anchoredPosition=new Vector2(portraitOnly?0:-152,0);m_View.Portrait.color=Color.white;
             m_View.RecruitedCheck.SetActive(false);((RectTransform)m_View.RecruitedCheck.transform).anchoredPosition=new Vector2(25,-24);
+            m_View.DeathOverlay.gameObject.SetActive(false);m_View.RevivalCost.gameObject.SetActive(false);
         }
         protected override void OnUiClose()
         {
-            m_UnitId=null;m_Select=m_Hover=null;m_View.Portrait.sprite=null;m_View.RecruitedCheck.SetActive(false);
+            m_UnitId=null;m_OwnedId=0;m_SelectSlot=null;m_Select=m_Hover=null;m_View.Portrait.sprite=null;m_View.RecruitedCheck.SetActive(false);
+            m_View.DeathOverlay.gameObject.SetActive(false);m_View.RevivalCost.gameObject.SetActive(false);
             m_View.RecruitmentPrompt.SetActive(false);m_View.SlotLock.gameObject.SetActive(false);
         }
     }

@@ -93,8 +93,11 @@ Shader "Crown/UnitDye"
                 // Saturated red textiles share a hue with pink skin. Keep pale skin out of this palette.
                 if(_SourceProfile>5.5 && _SourceProfile<6.5)mask=red*smoothstep(.54,.68,chroma/scale);
                 // Muted blue textiles retain their hue while excluding near-neutral steel and fur.
-                if(_SourceProfile>6.5)mask=smoothstep(.035,.08,(rgb.b-rgb.r)/scale)*
+                if(_SourceProfile>6.5 && _SourceProfile<7.5)mask=smoothstep(.035,.08,(rgb.b-rgb.r)/scale)*
                     smoothstep(.025,.065,(rgb.b-rgb.g)/scale)*smoothstep(.085,.13,chroma/scale);
+                // Morgan's wine-red cloth is cooler than the warm wyvern membranes and leather.
+                if(_SourceProfile>7.5)mask=smoothstep(.15,.35,(rgb.r-max(rgb.g,rgb.b))/scale)*
+                    (1-smoothstep(-.01,.11,(rgb.g-rgb.b)/max(chroma,.01)))*smoothstep(.24,.45,chroma/scale);
                 float3 target=_TeamColor.rgb;
                 #ifndef UNITY_COLORSPACE_GAMMA
                 target=LinearToGammaSpace(target);

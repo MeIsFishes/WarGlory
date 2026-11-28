@@ -10,6 +10,8 @@
 
 ## 3. 字段列表
 
+- `Weapon`，`CrownAttackProfile?`，当前攻击组已确认可用的武器，可空。默认为空时按当前战局选择，已确认的武器仅供本次攻击组消费。
+
 - `State`，`CrownBattleState`，战局；不可空，默认null。
 - `Attacker`，`CrownUnitState`，攻击者；不可空，默认null。
 - `Target`，`CrownUnitState`，单体目标；条件可空，散射允许null，默认null。
@@ -28,3 +30,4 @@
 - Pose，CrownActionPose，当前有效命中的正式动作组、帧、保持时间、显示朝向与恢复规格；条件可空，默认空规格，回池清空。
 - PoseTime，float，当前有效姿态累计开始时刻；可空，默认0，随成功的姿态保持时间累加，无效项不增加，回池归零。
 - DamageScale，double，护甲前攻击系数；默认1，必须正且有限，最终伤害前保留小数。
+- `FacingBeforeAttack` 保存本组开始前的朝向。方向攻击用该朝向作为动作完成后的状态，`DirectionalAttack` 记录本组执行了方向攻击，`PreserveTargetFacing` 允许对应反击保留目标的朝向。

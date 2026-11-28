@@ -1,4 +1,4 @@
-# 格里兹克·抢冠
+# 格里兹克·铁冠王
 
 ## 1. 基本信息与一句话描述
 
@@ -48,7 +48,7 @@
 
 ## 9. 配置与资源索引
 
-六类召唤升级统一使用被动浅蓝底的手绘组件意象；格里兹克的实际召唤主动技能使用对应融合单位的像素头像主体加深蓝底。普通召唤与融合召唤均取对应单位头像，保留像素画风；召唤槽替换或组合后沿技能绑定显示对应单位，不改单位自身透明头像。升级项仍使用手绘插画，不套用召唤主动技能的像素头像。
+七类召唤升级统一使用被动浅蓝底的手绘组件意象；格里兹克的实际召唤主动技能使用对应融合单位的像素头像主体加深蓝底。普通召唤与融合召唤均取对应单位头像，保留像素画风；召唤槽替换或组合后沿技能绑定显示对应单位，不改单位自身透明头像。升级项仍使用手绘插画，不套用召唤主动技能的像素头像。
 
 
 CrownHeroCsvData、CrownHeroUpgradeCsvData、CrownUnitCsvData、CrownAttackCsvData、CrownUnitModelCsvData、CrownSkillCsvData、CrownSummonCsvData、CrownSummonRecipeCsvData；中英文Loc表。正式资源均由Resources索引加载。
@@ -69,3 +69,5 @@ CrownHeroCsvData、CrownHeroUpgradeCsvData、CrownUnitCsvData、CrownAttackCsvDa
 - `GRIZZIK-S2-BOMBER`：爆破手；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
 - `GRIZZIK-S2-BOAR`：野猪；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
 - `GRIZZIK-S2-OGRE`：食人魔；花费升级点，同组叠加对应类型增量，锁定另一组同类；无额外前置。
+
+- `GRIZZIK-S1-WANDERER` 与 `GRIZZIK-S2-WANDERER` 对应召唤槽Ⅰ与Ⅱ的游荡者。两项互斥。同槽融合时，游荡者增加单位生命、近战与已有远程攻击的伤害，提高该槽施法距离和 SP 消耗。

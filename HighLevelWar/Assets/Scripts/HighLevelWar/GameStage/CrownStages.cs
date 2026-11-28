@@ -53,7 +53,7 @@ namespace HighLevelWar
         }
         public sealed class InitializeFrontEnd : IStageLoad
         {
-            public void Load(GameStage stage){CrownLocalization.Initialize();CrownHeroRules.ValidateCatalog();CrownUnitModelRules.ValidateCatalog();CrownSummonRules.ValidateCatalog();EcsApi.AddSingletonRawComponent<CrownFrontEndComponent>();CrownCursor.Initialize();DataApi.GetData<CrownMapCatalogData>().RefreshCustomMaps();}
+            public void Load(GameStage stage){CrownLocalization.Initialize();CrownTechnologyRules.ValidateCatalog();CrownHeroRules.ValidateCatalog();CrownUnitModelRules.ValidateCatalog();CrownSummonRules.ValidateCatalog();EcsApi.AddSingletonRawComponent<CrownFrontEndComponent>();CrownCursor.Initialize();DataApi.GetData<CrownMapCatalogData>().RefreshCustomMaps();}
             public void Unload(GameStage stage){CrownCursor.Shutdown();EcsApi.RemoveSingletonRawComponent<CrownFrontEndComponent>();}
         }
         public sealed class PrepareShaders : IStageAsyncLoad

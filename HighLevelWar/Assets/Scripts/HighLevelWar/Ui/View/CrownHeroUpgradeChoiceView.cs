@@ -15,7 +15,7 @@ namespace HighLevelWar
         public Material Grayscale;
         public TextMeshProUGUI Name;
         public UiEventListener Hover, SelectHover;
-        public const int Columns=8, MaxRows=2;
+        public const int Columns=8, MaxRows=3;
         public const float Width=100, Height=84, IconSize=60, Spacing=10, RowSpacing=4, Stride=Width+Spacing;
         public override Type GetControllerType()=>typeof(CrownHeroUpgradeChoiceController);
     }

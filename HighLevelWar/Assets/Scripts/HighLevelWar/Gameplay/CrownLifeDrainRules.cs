@@ -59,7 +59,7 @@ namespace HighLevelWar
             if(index<0)return;
             var owned=caster.Skills[index];
             owned.ReadyOwnTurn=CrownBuffRules.OwnTurn(state,caster.Owner);
-            caster.Skills[index]=owned;
+            CrownSkillRules.SetCooldown(caster,index,owned);
             CrownResourceRules.Changed(state);
         }
 
@@ -114,10 +114,13 @@ namespace HighLevelWar
             int index=caster.Buffs.FindIndex(buff=>buff.Kind==CrownBuffKind.LifeDrainProgress);
             var progress=index>=0?caster.Buffs[index]:new CrownUnitBuff{Kind=CrownBuffKind.LifeDrainProgress,
                 SourceId=ProgressKey,ExpiresOnOwnTurn=int.MaxValue};
+            int first=state.Events.Count;
+            int pendingFirst=state.PendingLog?.Entries.Count??-1;
             int loss=CrownCombatRules.ApplyEffectLifeLoss(state,caster,target,
                 checked(amount+Math.Min(cap,progress.Stacks/interval)),channel.SkillId);
             if(loss<=0)return;
-            CrownHealingRules.ApplySingle(state,caster,caster,loss,regeneration:true);
+            if(CrownHealingRules.ApplySingle(state,caster,caster,loss,regeneration:true)>0)
+                CrownBattleLog.CompleteAreaBurst(state,first,pendingFirst);
             if(progress.Stacks<checked(interval*cap))
             {
                 progress.Stacks++;

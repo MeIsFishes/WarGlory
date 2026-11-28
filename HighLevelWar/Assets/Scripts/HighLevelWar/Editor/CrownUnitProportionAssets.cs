@@ -60,7 +60,7 @@ namespace HighLevelWar.Editor
                 for(int i=0;i<ids.Length;i++)
                 {
                     var root=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownCellHint.prefab"),scene);root.transform.SetParent(canvas.transform,false);foreach(var t in root.GetComponentsInChildren<Transform>(true))t.gameObject.layer=30;
-                    var view=root.GetComponent<CrownCellHintView>();var tile=root.AddComponent<CrownCellHintController>();tile.SetView(view);tile.Bind(new Vector2((i-(ids.Length-1)*.5f)*(ids.Length==2?90:180),0),false,false,0,Color.clear);
+                    var view=root.GetComponent<CrownCellHintView>();var tile=root.AddComponent<CrownCellHintController>();tile.SetView(view);tile.Bind(new Vector2((i-(ids.Length-1)*.5f)*(ids.Length==2?90:180),0));
                     tile.Preview(ResourceApi.LoadSprite(art.Find(ids[i]).PreviewSpriteKey),0,0,ids[i],ids[i]);foreach(var g in root.GetComponentsInChildren<Graphic>(true))g.enabled=g==view.Ghost;view.Ghost.color=Color.white;
                 }
                 int width=flyingComparison?1800:1024,height=flyingComparison?900:768;

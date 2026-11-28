@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Empire_Mage_BoltImpact_Heavy
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Empire_Mage_BoltImpact_Heavy
+  Script: "1\u706B\u7130\u63A5\u89E6\u70B9\u71C3\uFF1B2\u767D\u91D1\u706B\u6838\u5411\u5916\u7206\u71C3\uFF1B3\u706B\u820C\u5206\u6563\uFF1B4\u4F59\u70EC\u6D88\u9000\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_ArcaneImpact_Heavy_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.065
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ArcaneImpact_Heavy_02
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.105
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ArcaneImpact_Heavy_03
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.16
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_ArcaneImpact_Heavy_04
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.23
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.14
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactGlass_heavy_000;Audio.Volume,float,0.5
+      RandomStrings:
+      - Key: Audio.Key
+        Values:
+        - impactGlass_heavy_000
+        - impactGlass_heavy_001
+        - impactGlass_heavy_002
+        - impactGlass_heavy_003
+        - impactGlass_heavy_004
+    Dependencies: []
+  GroupId: Empire_Mage_BoltImpact
+  VisualId: '*'
+  ConditionTask: CrownAnimationHeavyAttack
+  Kind: 6
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 59.04
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: CrownShaderMageImpact
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -6,17 +6,17 @@
 
 ## 2. 单位定位
 
-小型空中魔法火力单位。
+占地 2×1 的非大型空中魔法火力单位。招募消耗 240 食物，拥有 35 点生命和 1 点护甲。飞行途中可以越过其他单位，落点的两格都必须空着。
 
 ## 3. 外观与武装
 
 水平悬空的冰蓝双翼龙，双翼即前肢、仅两只后足，长颈与冰晶头冠；深蓝翼膜带独立染色。
 
-地图主体沿统一布局放大，保持原悬空锚点，翼尖允许适度超过逻辑占地；普通、疲劳、移动、攻击及受击共用该布局。当前全姿态双向对照见[统一尺度预览](../../../media/art/unit-registration-2026-11-09/Northern_FrostWyvern-native-poses.png)。
+普通、疲劳、移动、攻击及受击共用 103.68 地图单位的显示尺度。以待机 A 的爪底配准至占地中心下方约 16.07 地图单位，保留飞行悬空，翼尖随姿态展开。
 
 ## 4. 攻击与特殊行为
 
-Northern_FrostWyvern_Breath沿Primary发射冰息，使用独立Crown_NOR_FrostProjectile弹体和单次魔法伤害。Movement字段为Foot，Flying标签提供现有飞行通行能力，非大型1×1。
+`Northern_FrostWyvern_Breath` 发射独立冰息弹体，对 1～2 格内的单个敌军造成 8～14 点魔法伤害，忽略护甲。飞行标签提供飞行通行能力。
 
 ## 5. 天生技能
 
@@ -45,7 +45,7 @@ Northern_FrostWyvern_Breath沿Primary发射冰息，使用独立Crown_NOR_FrostP
 [疲劳双向对照](../../../media/art/fatigue/northern-frost-wyvern-fatigue-native-frames.png)及[全部动作、双向与红蓝染色](../../../media/art/fatigue/northern-frost-wyvern-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。
 
 
-普通待机使用图像生成整张重绘的独立Idle_A/B，双翼A上拍、B下拍，保持头部、躯干与骨盆悬空配准；按其他阵营普通待机的随机停留节奏交替。两帧均为完整人物画稿，不拼接身体与翅膀。移动仍使用原Move_A/B，沿公共移动时钟运行，不配置脚步事件，结束或中断释放旧序列。冰息攻击沿CrownProjectileStyle的正式释放点、弹体和速度抵达后命中，无近战剑风。受击按轻重条件切换，沿CrownAnimationHitPresentation位移和虚影配置，致死复用重受击渐隐。
+普通待机使用图像生成整张重绘的独立Idle_A/B，双翼A上拍、B下拍，保持头部、躯干与骨盆悬空配准；按其他阵营普通待机的随机停留节奏交替。两帧均为完整人物画稿，不拼接身体与翅膀。移动仍使用原Move_A/B，沿公共移动时钟运行，不配置脚步事件，结束或中断释放旧序列。冰息攻击在相邻和隔格距离都沿正式喷口发射弧形 Shader 冰弹，命中时扩散成冰雾并播放冰霜轻受击和音效。单位自身按受击轻重条件切换动作，沿 `CrownAnimationHitPresentation` 配置位移和虚影，致死复用重受击渐隐。
 
 [当前重绘普通双待机与镜像](../../../media/art/northern-flying-idle-redraw-20261110/Northern_FrostWyvern_Idle-native-frames.png)为固定镜头、统一尺度的Edit Mode生产Controller采样；全身预览已按上拍待机重建。[四张重绘提示词与生成记录](../../../../ArtSources/Animations/FrameBakeSources/northern-flying-idle-redraw-20261110/generation.json)。
 

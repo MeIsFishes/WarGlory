@@ -18,6 +18,8 @@ namespace HighLevelWar
             foreach(var frame in Frames)
                 if(frame==null || string.IsNullOrWhiteSpace(frame.SpriteKey) || !CrownUnitPoses.PositiveFinite(frame.Scale) || float.IsNaN(frame.Offset.x) || float.IsInfinity(frame.Offset.x) || float.IsNaN(frame.Offset.y) || float.IsInfinity(frame.Offset.y))throw new InvalidOperationException(unitId+": invalid attack pose registration");
             if(!CrownProjectileStyle.Finite(LaunchOffset.x) || !CrownProjectileStyle.Finite(LaunchOffset.y))throw new InvalidOperationException(unitId+": invalid launch offset");
+            if(OverrideTetherOrigin && (!CrownProjectileStyle.Finite(TetherOriginOffset.x) || !CrownProjectileStyle.Finite(TetherOriginOffset.y)))
+                throw new InvalidOperationException(unitId+": invalid tether origin");
             if(!CrownProjectileStyle.Finite(ContactSeconds) || ContactSeconds<0)throw new InvalidOperationException(unitId+": invalid contact time");
         }
     }
@@ -37,6 +39,14 @@ namespace HighLevelWar
         public bool CanTurn=true;
         public bool ResolveFacing(bool left)=>CanTurn && left;
         public bool MirrorForFacing(bool left)=>ResolveFacing(left);
+        public Vector2 RegisteredCenter(Vector2 frameOffset,bool left)
+            =>RegisteredCenter(MapOffset,frameOffset,MapSize,FacingCenterX,ResolveFacing(left));
+        public static Vector2 RegisteredCenter(Vector2 modelOffset,Vector2 frameOffset,float size,float facingCenter,bool mirror)
+        {
+            var center=modelOffset+frameOffset*(size/46);
+            if(mirror)center.x=2*facingCenter-center.x;
+            return center;
+        }
         [Range(0,1), Tooltip("治疗叠层透明度；保留原特效并避免高亮遮住主体。")]
         public float HealingEffectOpacity=1;
         [Tooltip("信息卡取景：归一化坐标，原点左下；宽高为零时完整显示。")]
@@ -70,6 +80,23 @@ namespace HighLevelWar
             public string EventKind,TaskKey;
         }
         public List<BattleSound> BattleSounds=new();
+        [Serializable] public sealed class ChannelLinkStyle
+        {
+            public string SkillId;
+            public Material Material;
+            public Vector2 CasterOffset,TargetOffset;
+            [Min(1)] public float Width;
+        }
+        [Serializable] public sealed class PropagatingCellStyle
+        {
+            public string SkillId;
+            public Material Material;
+            public Vector2 Size,Offset;
+            [Min(0)] public float SecondsPerLayer;
+            [Min(.01f)] public float FadeSeconds;
+        }
+        public ChannelLinkStyle[] ChannelLinks=Array.Empty<ChannelLinkStyle>();
+        public PropagatingCellStyle[] PropagatingCells=Array.Empty<PropagatingCellStyle>();
         public string Slash="Crown_FX_Slash",Spear="Crown_FX_Spear",Arrow="Crown_FX_Arrow",Spell="Crown_FX_Spell",Smash="Crown_FX_Smash";
         public string Stone="Crown_Projectile_Stone";
         [Range(.30f,.36f)] public float PathWidth=.3333333f;

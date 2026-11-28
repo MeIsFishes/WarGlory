@@ -1,17 +1,18 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!1 &1068893719794614149
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 2770535544851052226}
   - component: {fileID: 705295448708320274}
   - component: {fileID: 8677723523025864952}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: NavyBrush
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -81,12 +82,13 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 1664317818887463521}
   - component: {fileID: 4684448628818761925}
   - component: {fileID: 4091024249180774770}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: Portrait
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -156,12 +158,13 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 914129394532233601}
   - component: {fileID: 2006243321646777878}
   - component: {fileID: 4038309627395722414}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: Banner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -214,7 +217,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b667d7eaceb2df499f70b9d2ca529d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Duration: 1.4
+  Duration: 1
   Curve:
     serializedVersion: 2
     m_Curve:
@@ -228,7 +231,7 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.21428573
+      time: 0.2
       value: 1
       inSlope: 0
       outSlope: 0
@@ -237,7 +240,7 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.7857143
+      time: 0.8
       value: 1
       inSlope: 0
       outSlope: 0
@@ -273,11 +276,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 8404116591157682249}
   - component: {fileID: 2399607246675035645}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: CrownTurnBanner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -337,11 +341,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 7711405658994372903}
   - component: {fileID: 24865629947476058}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: Content
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -388,10 +393,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 6584422119015300778}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: Identity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -425,12 +431,13 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 3737925928572927933}
   - component: {fileID: 5132402303621651432}
   - component: {fileID: 1904881475497593147}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: PlayerColorBrush
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -500,13 +507,14 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 8218431410235316736}
   - component: {fileID: 4320046710300986171}
   - component: {fileID: 3700057124232826664}
   - component: {fileID: 7946279121112799266}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: PortraitBrushMask
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -590,12 +598,13 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
+  serializedVersion: 7
   m_Component:
   - component: {fileID: 6921092549870760451}
   - component: {fileID: 4955617497012396418}
   - component: {fileID: 964778738049390755}
   m_Layer: 0
+  m_HasEditorInfo: 1
   m_Name: PlayerName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -650,6 +659,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: 
+  m_enableAdvanceTextProcess: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 584f788aa5fcf824695dc2c294255c24, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 608fe9bea6c82a74ca225fb37dcbfdcc, type: 2}

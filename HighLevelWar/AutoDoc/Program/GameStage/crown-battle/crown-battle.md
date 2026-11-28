@@ -16,7 +16,7 @@ EnterInitialStageGroup卸载对局、保留Base并加载Menu。预检失败保�
 
 Editor 的 `Assets/Resources/Editor/UnitAnimationTest.asset` 显示为“帝国vs共和国”，与其他战斗入口使用相同 `CrownBattleStageEntryAsset`、StartupData 和正式战斗组合。它仅通过配置选择地图、控制方式、阵营、队伍、颜色、资源、筑筑等级、单位和科技，没有测试标记或专用初始化分支。当前资产配置双方本地玩家，帝国与共和国在地图下侧平地相邻对阵。双方各部署阵营名册中的全部普通单位与英雄，共享兵种在双方各部署一个。英雄的单位 ID、位置、初始经验和已选升级项均由该列表配置。每个英雄可单独设置 `HeroLevel`，此入口中的英雄开局均为满级，并保留可分配的升级点。编成沿用 `CrownStages.InitializeBattle.InitializeConfiguredUnits` 和 `CrownHeroRules.ApplyStartup` 初始化。
 
-Editor 的 `Assets/Resources/Editor/GoblinVsNorthern.asset` 显示为“哥布林vs北境之民”，复用 `CrownBattleStageEntryAsset` 与正式 `EnterBattleStageGroup`。该入口在 forest-ridges 地图配置双方本地玩家、独立队伍与颜色，关闭迷雾、AI 和地图默认单位及守军，开启 Full Technology，沿用动画测试入口的资源和建筑等级预设。显式单位覆盖哥布林当前兵种与北境之民当前兵种，包含北境仪式单位，并重复配置哥布林大祭司；北境一侧还配置哥布林大祭司作为靠近接触线的敌方单位，单位归属由玩家列表决定。其他兵种各保留独立初始项。所有单位在地图下侧分侧部署，使用正式配置的完整占地避开建筑与其他单位。单位列表仅保存启动输入，由通用初始化流程消费。
+Editor 的 `Assets/Resources/Editor/GoblinVsNorthern.asset` 显示为“哥布林vs北境之民”，复用 `CrownBattleStageEntryAsset` 与正式 `EnterBattleStageGroup`。该入口在 forest-ridges 地图配置双方本地玩家、独立队伍与颜色，关闭迷雾、AI 和地图默认单位及守军，开启 Full Technology。双方部署各阵营的全部非召唤单位。哥布林侧保留多名大祭司，格里兹克和格奥里均以满级开局。北境侧包含全部永久仪式单位，当前阵营配置没有英雄。两侧部署均使用正式配置的完整占地避开建筑与其他单位，单位列表由通用初始化流程消费。
 
 战斗入口使用框架 `GameStageWindow` 的 Entries 页编辑。`DrawEntries` 根据窗口高度扣除工具栏与布局间距，为左右面板设置明确的可用高度；入口列表和配置字段分别滚动，右侧标题与 Play/Delete 操作保留在字段滚动区域之外，切换入口时字段滚动位置归零。字段继续复用框架 Inspector 绘制器。
 

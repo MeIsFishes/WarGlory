@@ -48,16 +48,20 @@ namespace HighLevelWar.Editor
                 Check(village.RecruitmentUsedThisTurn && recruitProblem==null,"construction leaves same-turn recruitment available: "+recruitProblem);
                 CrownSettlementConstructionRules.ValidateState(state,village);
                 Check(CrownEconomyRules.Recruit(state,home,"Empire_Spearman")==null,"headquarters recruits before upgrade");
+                food=army0.Economy.Food;gold=army0.Economy.Gold;int ownTurn=army0.Info.OwnTurn;
+                var rules=DataApi.GetData<CrownRulesData>();
                 Check(CrownEconomyRules.Upgrade(state,home)==null,"recruitment does not prevent upgrading");
+                Check(home.Tier==2 && home.Order==CrownOrderKind.None && home.Remaining==0 && army0.Info.OwnTurn==ownTurn,"headquarters tier advances immediately without an order or turn change");
+                Check(army0.Economy.Food==food-rules.UpgradeFood[0] && army0.Economy.Gold==gold-rules.UpgradeGold[0] &&
+                    state.Events.Exists(x=>x.Kind=="主城升级" && x.SubjectId==home.Id && x.HpAfter==2),"headquarters upgrade charges once and records its completion");
                 home.RecruitmentUsedThisTurn=false;
                 state.Units.Find(x=>CrownBoardRules.Footprint(x).Intersects(map.Buildings[0])).Cell=new CrownCell(3,3);
-                int remaining=home.Remaining,submitted=home.SubmittedTurn,paidFood=home.PaidFood,paidGold=home.PaidGold;
                 CrownAttributeRules.SetPermanent(state,0,new CrownAttributeSource{Id="independent-batch",UnitId="Empire_Spearman",Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.ProductionCount,Multiplier=3}}});
                 int unitCount=state.Units.Count;
                 Check(CrownEconomyRules.RecruitProblems(state,home,DataApi.GetData<CrownUnitCsvData>("Empire_Spearman")).Count==0,"upgrade does not lock recruitment preview");
                 Check(CrownEconomyRules.Recruit(state,home,"Empire_Spearman")==null,"recruitment accepted during upgrade");
                 Check(state.Units.Count==unitCount+3 && !state.Units.Exists(x=>state.Units.Exists(y=>x.Id!=y.Id && CrownBoardRules.Footprint(x).Overlaps(CrownBoardRules.Footprint(y)))),"entire batch deploys to distinct footprints during upgrade");
-                Check(home.Order==CrownOrderKind.Upgrade && home.Remaining==remaining && home.SubmittedTurn==submitted && home.PaidFood==paidFood && home.PaidGold==paidGold,"recruitment preserves upgrade progress and payment");
+                Check(home.Tier==2 && home.Order==CrownOrderKind.None && home.Remaining==0,"recruitment preserves the completed upgrade");
                 food=army0.Economy.Food;gold=army0.Economy.Gold;
                 Check(CrownEconomyRules.Recruit(state,home,"Empire_Spearman")!=null && army0.Economy.Food==food && army0.Economy.Gold==gold,"recruitment quota still enforced without duplicate charges");
                 Check(state.Units.TrueForAll(x=>x.Acted),"new recruits remain acted");
@@ -349,7 +353,11 @@ namespace HighLevelWar.Editor
                 state.Units.Find(u=>u.Owner==0).Cell=new CrownCell(3,3);
                 Check(CrownEconomyRules.Recruit(state,home,"Republic_SpearMilitia")==null && army.Progression.Research.TechnologyId==technology.Id,"headquarters recruits while research is active");
                 home.RecruitmentUsedThisTurn=false;
-                Check(CrownEconomyRules.Upgrade(state,home)==null,"headquarters upgrades while research is active");
+                // A saved battle can still contain a paid upgrade order from the old turn-based flow.
+                var rules=DataApi.GetData<CrownRulesData>();
+                home.Order=CrownOrderKind.Upgrade;home.Remaining=1;home.SubmittedTurn=army.Info.OwnTurn;
+                home.PaidFood=rules.UpgradeFood[1];home.PaidGold=rules.UpgradeGold[1];
+                army.Economy.Food-=home.PaidFood;army.Economy.Gold-=home.PaidGold;
                 int remaining=home.Remaining,submitted=home.SubmittedTurn,paidFood=home.PaidFood,paidGold=home.PaidGold;
                 Check(CrownTechnologyRules.Cancel(state,"stale-technology")!=null && army.Progression.Research.TechnologyId==technology.Id,"stale research cancellation cannot remove the active research");
                 Check(CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.CancelOrder,Player=0,Revision=state.Revision,Building=home.Id,TechnologyId=technology.Id})==null,"technology cancellation routes through normal commands");
@@ -371,8 +379,8 @@ namespace HighLevelWar.Editor
                     army.Progression.Research.Remaining--;
                 }
                 finally{frame.CollectToPool();}
-                Check(CrownEconomyRules.Upgrade(state,home)==null,"headquarters can resume upgrade with active research");
-                remaining=home.Remaining;
+                Check(CrownEconomyRules.Upgrade(state,home)==null && home.Tier==3 && home.Order==CrownOrderKind.None,
+                    "headquarters upgrades immediately with active research");
                 state.CurrentPlayer=1;CrownEconomyRules.BeginTurn(state);
                 Check(army.Progression.Research.Remaining==technology.Turns && !CrownTechnologyRules.Completed(army,technology.Id),"opponent turn does not advance research");
                 state.CurrentPlayer=0;
@@ -382,7 +390,7 @@ namespace HighLevelWar.Editor
                 state.Units.Remove(blocker);blocker.CollectToPool();
                 CrownEconomyRules.BeginTurn(state);
                 Check(CrownTechnologyRules.Completed(army,technology.Id) && army.Progression.Research.TechnologyId==null,"own turn completes and clears independent research");
-                Check(remaining==1?home.Tier==3 && home.Order==CrownOrderKind.None:home.Order==CrownOrderKind.Upgrade && home.Remaining==remaining-1,"upgrade progresses independently on the research completion turn");
+                Check(home.Tier==3 && home.Order==CrownOrderKind.None,"research completion leaves the upgraded headquarters intact");
                 food=army.Economy.Food;gold=army.Economy.Gold;
                 Check(CrownTechnologyRules.Start(state,home,technology.Id)!=null && army.Economy.Food==food && army.Economy.Gold==gold,"completed research cannot be paid for again");
                 Check(CrownTechnologyRules.Start(state,home,other.Id)==null,"completed research releases the player research slot");

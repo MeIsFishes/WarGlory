@@ -57,11 +57,13 @@ namespace HighLevelWar
                 {
                     if(string.IsNullOrWhiteSpace(id))continue;
                     var clip=CrownAnimationRules.Presentation(id);clip.Validate();
-                    if(appearance.ConstructionFullFrame)
+                    if(id==appearance.ConstructionAnimationId)
                     {
-                        if(clip.SettlementBody!=null)throw new ArgumentException("Complete construction frames cannot use a body track: "+clip.Id);
+                        if(clip.SettlementBody!=null || !model.Headquarters && !appearance.ConstructionFullFrame)
+                            throw new ArgumentException("Construction must use complete model frames: "+clip.Id);
+                        if(model.Headquarters)continue;
                         foreach(var frame in clip.Frames)
-                            if(frame.SourceUv!=new Rect(0,0,1,1) || frame.Scale!=1 || frame.Offset!=Vector2.zero)
+                            if(frame.Scale!=1 || frame.Offset!=Vector2.zero)
                                 throw new ArgumentException("Complete construction frames require registered full-canvas samples: "+clip.Id);
                     }
                 }

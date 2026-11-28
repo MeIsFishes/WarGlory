@@ -36,7 +36,7 @@ namespace HighLevelWar
             foreach(var built in source.CompletedConstruction)target.Completed.Add(built.Copy());
         }
 
-        private static CrownSettlementPartSnapshot[] Parts(CrownBuildingDefinition definition,CrownBuildingState building)
+        private static CrownSettlementPartSnapshot[] Parts(CrownBuildingDefinition definition,CrownBuildingState building,string plannedStage=null)
         {
             var parts=SimplePool<List<CrownSettlementPartSnapshot>>.Alloc();
             try
@@ -47,9 +47,9 @@ namespace HighLevelWar
                         ??throw CrownSettlementEffectRules.Error("CROWN_CONSTRUCTION_ConstructionState",building.Id);
                     parts.Add(new CrownSettlementPartSnapshot{VisualId=stage.VisualId,SlotIndex=built.SlotIndex});
                 }
-                if(building.Order==CrownOrderKind.Construction)
+                if(plannedStage!=null || building.Order==CrownOrderKind.Construction)
                 {
-                    var stage=Stage(definition,building.ConstructionStageId,out var route)
+                    var stage=Stage(definition,plannedStage??building.ConstructionStageId,out var route)
                         ??throw CrownSettlementEffectRules.Error("CROWN_CONSTRUCTION_ConstructionState",building.Id);
                     int slot=ConstructionSlot(definition,building.CompletedConstruction,route.Id);
                     parts.Add(new CrownSettlementPartSnapshot{VisualId=stage.VisualId,SlotIndex=slot,ConstructionSite=true});
@@ -59,10 +59,11 @@ namespace HighLevelWar
             finally{parts.CollectToPool();}
         }
 
-        private static CrownSettlementEventSnapshot Snapshot(CrownBattleState state,CrownBuildingDefinition definition,CrownBuildingState building,string stageName=null)
+        private static CrownSettlementEventSnapshot Snapshot(CrownBattleState state,CrownBuildingDefinition definition,CrownBuildingState building,
+            string stageName=null,string plannedStage=null)
         {
             var snapshot=new CrownSettlementEventSnapshot{BuildingId=definition.Id,BuildingName=LocApi.GetLocText(definition.Name),StageName=stageName,
-                PreviousOwner=building.Owner,Before=Parts(definition,building)};
+                PreviousOwner=building.Owner,Before=Parts(definition,building,plannedStage)};
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             snapshot.RuleBefore=CrownRuleDiagnostics.Capture(state,building);
 #endif
@@ -70,11 +71,13 @@ namespace HighLevelWar
         }
 
         private static void Record(CrownBattleState state,CrownBuildingDefinition definition,CrownBuildingState building,
-            CrownSettlementEventSnapshot snapshot,string kind)
+            CrownSettlementEventSnapshot snapshot,string kind,List<CrownBattleEvent> afterTurnEvents=null)
         {
             snapshot.After=Parts(definition,building);
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=kind,Player=snapshot.PreviousOwner,SubjectId=definition.Id,
-                Cell=definition.Anchor,Settlement=snapshot},present:kind!="建筑完成");
+            bool afterAction=kind==CrownSettlementPresentation.CompletedKind && state.PendingLog!=null;
+            var entry=CrownBattleLog.Record(state,new CrownBattleEvent{Kind=kind,Player=snapshot.PreviousOwner,SubjectId=definition.Id,
+                Cell=definition.Anchor,Settlement=snapshot},present:afterTurnEvents==null && !afterAction);
+            afterTurnEvents?.Add(entry);
             CrownRuleDiagnostics.Settlement(state,building,snapshot,kind);
         }
 

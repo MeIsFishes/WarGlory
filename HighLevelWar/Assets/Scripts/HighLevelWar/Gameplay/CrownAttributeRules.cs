@@ -54,6 +54,7 @@ namespace HighLevelWar
                 unit.Attributes.SelectAttack(unit.Summon?.AttackId);
                 unit.Attributes.SetModel(CrownUnitModelRules.Select(unit.UnitId,unit.AttributeArmy,unit));
                 unit.AttributesReady = true;
+                CrownUnitChanges.Detail(unit,CrownUnitChangeKind.AttackProfile);
                 CrownBuffRules.ReconcileFatigue(unit);
             }
             unit.Attributes.ReceivedAttackRounds=0;
@@ -85,6 +86,7 @@ namespace HighLevelWar
                 unit.Attributes.CopyFrom(projection);
                 unit.AttributesReady = true;
                 CrownBuffRules.ReconcileFatigue(unit);
+                CrownUnitChanges.Detail(unit,CrownUnitChangeKind.AttackProfile);
                 ClampCurrent(unit); // Binding changes eligibility, never heals or grants actions.
             }
             finally { projection.Clear(); SimplePool<CrownUnitStats>.Collect(projection); }
@@ -272,6 +274,7 @@ namespace HighLevelWar
             ECrownAttribute.Supply=>s.Supply,
             ECrownAttribute.CounterDamageReduction=>s.CounterDamageReduction,
             ECrownAttribute.HealMin=>s.HealMin, ECrownAttribute.HealMax=>s.HealMax, ECrownAttribute.HealRange=>s.HealRange,
+            ECrownAttribute.AntiInfantry=>s is CrownUnitStats infantry?infantry.CombatAttribute(key,ECrownAttackTag.Melee|ECrownAttackTag.Physical):0,
             ECrownAttribute.AntiLarge=>s.AntiLarge, ECrownAttribute.AntiArmor=>s.AntiArmor, ECrownAttribute.AntiFlying=>s.AntiFlying,
             ECrownAttribute.AntiArcher=>s.AntiArcher, ECrownAttribute.AntiArcherOrMage=>s.AntiArcherOrMage, ECrownAttribute.AntiMage=>s.AntiMage, ECrownAttribute.Regeneration=>s.Regeneration, ECrownAttribute.ProductionCount=>s.ProductionCount, 
             ECrownAttribute.SpMax=>s is CrownUnitStats runtime?runtime.SpMax:(s as CrownUnitCsvData)?.SpMax??20,
@@ -291,6 +294,7 @@ namespace HighLevelWar
         {
             if (!Enum.IsDefined(typeof(ECrownAttribute), key) || key == ECrownAttribute.Count)
                 throw new ArgumentOutOfRangeException(nameof(key));
+            if(key==ECrownAttribute.AntiInfantry)return LocApi.GetLocText("CROWN_ATTRIBUTE_ANTI_INFANTRY");
             return LocApi.GetLocText(AttributeNames[(int)key]);
         }
 

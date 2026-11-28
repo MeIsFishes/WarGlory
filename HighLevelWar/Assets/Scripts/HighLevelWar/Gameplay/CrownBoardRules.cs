@@ -4,8 +4,45 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
+    // Rebuilt for one mover and its visibility observer. Never store this in the static terrain cache.
+    internal sealed class CrownMovementOccupancy
+    {
+        private const byte Occupied=1,Enemy=2;
+        private byte[] cells=Array.Empty<byte>();
+        private int width;
+
+        public void Rebuild(CrownBattleState state,CrownUnitState mover)
+        {
+            var map=CrownBoardRules.Map(state);
+            width=map.Width;
+            int length=width*map.Height;
+            if(cells.Length<length)cells=new byte[length];else Array.Clear(cells,0,length);
+            foreach(var other in state.Units)
+            {
+                if(other==mover || other.Hp<=0 || other.Owner!=mover.Owner && !CrownBoardRules.UnitVisible(state,mover.Owner,other))continue;
+                var footprint=CrownBoardRules.Footprint(other);
+                byte flags=CrownTeamRules.SameTeam(state,other.Owner,mover.Owner)?Occupied:(byte)(Occupied|Enemy);
+                int left=Math.Max(0,footprint.Anchor.X),right=Math.Min(width-1,footprint.Right);
+                int bottom=Math.Min(map.Height-1,footprint.Bottom);
+                for(int y=Math.Max(0,footprint.Top);y<=bottom;y++)
+                    for(int x=left;x<=right;x++)cells[y*width+x]|=flags;
+            }
+        }
+
+        // Navigation admits only anchors with room for the whole footprint.
+        public bool Blocks(CrownUnitFootprint footprint,bool enemiesOnly)
+        {
+            byte mask=enemiesOnly?Enemy:Occupied;
+            for(int y=footprint.Top;y<=footprint.Bottom;y++)
+                for(int x=footprint.Anchor.X;x<=footprint.Right;x++)
+                    if((cells[y*width+x]&mask)!=0)return true;
+            return false;
+        }
+    }
+
     public static partial class CrownBoardRules
     {
+        private static readonly Unity.Profiling.ProfilerMarker reachableMarker=new("HighLevelWar.Logic.Reachable");
         private static readonly Unity.Profiling.ProfilerMarker visibilityMarker=new("HighLevelWar.Visibility.Update");
         public static CrownMapDefinition Map(CrownBattleState s)
         {
@@ -25,6 +62,7 @@ namespace HighLevelWar
         public static CrownUnitState UnitAt(CrownBattleState s,CrownCell c)
         {foreach(var unit in s.Units)if(unit.Hp>0 && Footprint(unit).Contains(c))return unit;return null;}
         public static int Distance(CrownUnitState a,CrownCell origin,CrownUnitState b)=>Footprint(a,origin).DistanceTo(Footprint(b));
+        internal static bool CanFlyOverUnits(ICrownUnitStats unit)=>(unit.Tags&ECrownUnitTag.Flying)!=0;
         public static CrownUnitState Occupant(CrownBattleState s,CrownUnitState unit,CrownCell anchor,bool enemiesOnly=false,bool knownOnly=false,int? observer=null)
         {
             var footprint=Footprint(unit,anchor);
@@ -94,12 +132,23 @@ namespace HighLevelWar
         }
         public static int AreaRegeneration(CrownBattleState s,CrownUnitState unit,bool nextOwnTurn=false)
         {
-            // Regeneration is an area benefit. Multiple cells/buildings grant this type only once.
+            int territoryHealing=0;
+            if(unit.Owner>=0 && s.Territory!=null)
+            {
+                int amount=CrownTechnologyRules.Capability(s,unit.Owner,UnitData(unit),"TerritoryRegeneration")?.EffectAmount??0;
+                if(amount>0)
+                {
+                    var footprint=Footprint(unit);
+                    for(int i=0;i<footprint.Width*footprint.Height;i++)
+                        if(s.Territory.OwnerAt(footprint.CellAt(i))==unit.Owner){territoryHealing=amount;break;}
+                }
+            }
+            // Multiple cells/buildings grant the settlement benefit only once.
             foreach(var building in Map(s).Buildings)
                 if(Footprint(unit).Intersects(building) && CrownTeamRules.SameTeam(s,
                     nextOwnTurn?CrownActionRules.NextHolding(s,building,unit.Owner,s.Fog).Owner:Building(s,building.Id)?.Owner??-2,unit.Owner))
-                    return DataApi.GetData<CrownRulesData>().VillageRegeneration;
-            return 0;
+                    return checked(territoryHealing+DataApi.GetData<CrownRulesData>().VillageRegeneration);
+            return territoryHealing;
         }
         public static int Cost(CrownBattleState s,CrownCell c,CrownMovement movement)
             =>CrownNavigationCache.For(s).TerrainCost(movement,c);
@@ -141,8 +190,12 @@ namespace HighLevelWar
             return (int)Math.Clamp(radius,0,int.MaxValue);
         }
         public static bool UnitVisibleAfterMove(CrownBattleState s,CrownUnitState observer,CrownCell origin,CrownUnitState target)
+            =>UnitVisibleAfterMove(s,observer,origin,target,out _);
+
+        internal static bool UnitVisibleAfterMove(CrownBattleState s,CrownUnitState observer,CrownCell origin,CrownUnitState target,out bool visibleNow)
         {
-            if(!UnitVisible(s,observer.Owner,target))return false;
+            visibleNow=UnitVisible(s,observer.Owner,target);
+            if(!visibleNow)return false;
             if(!s.Fog || origin.Equals(observer.Cell))return true;
             for(int p=0;p<s.Armies.Length;p++)
                 if(CrownTeamRules.IsAlive(s,p) && CrownTeamRules.SameTeam(s,p,observer.Owner) && s.Intel[p].RevealedUnits.Contains(target.Id))return true;
@@ -158,6 +211,12 @@ namespace HighLevelWar
             return false;
         }
         public static void UpdateVisibility(CrownBattleState s)
+        {
+            // Point battles initialize full-map intel once. With no fog or settlements it stays valid.
+            if(s.PointScenario!=null && !s.Fog && s.Buildings.Count==0)return;
+            RebuildVisibility(s);
+        }
+        internal static void RebuildVisibility(CrownBattleState s)
         {
             using var profile=visibilityMarker.Auto();
             var map=Map(s);
@@ -248,8 +307,17 @@ namespace HighLevelWar
         /// Committed paths always use ValidatePath and ordinary occupancy rules.</summary>
         public static Dictionary<CrownCell,int> Reachable(CrownBattleState s,CrownUnitState u,out Dictionary<CrownCell,CrownCell> parents,int? visibilityPlayer=null,int? movementBudget=null,bool ignoreUnitOccupancy=false,ISet<CrownCell> reserved=null)
         {
-            var d=UnitData(u);var navigation=CrownNavigationCache.For(s);var map=Map(s); var result=new Dictionary<CrownCell,int>{{u.Cell,0}};
-            parents=new Dictionary<CrownCell,CrownCell>(); var pending=new List<CrownCell>{u.Cell};
+            parents=new Dictionary<CrownCell,CrownCell>();
+            return ReachableCosts(s,u,null,parents,visibilityPlayer,movementBudget,ignoreUnitOccupancy,reserved);
+        }
+
+        internal static Dictionary<CrownCell,int> ReachableCosts(CrownBattleState s,CrownUnitState u,CrownMovementOccupancy occupancy=null,
+            Dictionary<CrownCell,CrownCell> parents=null,int? visibilityPlayer=null,int? movementBudget=null,bool ignoreUnitOccupancy=false,ISet<CrownCell> reserved=null)
+        {
+            using var profile=reachableMarker.Auto();
+            var data=UnitData(u);bool ignoreTransitOccupancy=ignoreUnitOccupancy || CanFlyOverUnits(data);
+            var shape=new CrownNavigationQuery(data);var navigation=CrownNavigationCache.For(s);var map=Map(s); var result=new Dictionary<CrownCell,int>{{u.Cell,0}};
+            var pending=new List<CrownCell>{u.Cell};
             int budget=movementBudget??(MovementRemaining(u));
             while(pending.Count>0)
             {
@@ -258,12 +326,15 @@ namespace HighLevelWar
                 for(int n=0;n<4;n++)
                 {
                     int nextIndex=navigation.Neighbor(c.Y*map.Width+c.X,n);if(nextIndex<0)continue;
-                    var next=new CrownCell(nextIndex%map.Width,nextIndex/map.Width);int cost=navigation.Cost(d,next);
-                    if(cost<0 || (long)result[c]+cost>budget || Footprint(u,next).Intersects(reserved)) continue;
-                    if(!ignoreUnitOccupancy && Occupant(s,u,next,true,true,visibilityPlayer??u.Owner)!=null) continue;
+                    var next=new CrownCell(nextIndex%map.Width,nextIndex/map.Width);int cost=navigation.Cost(shape,next);
+                    if(cost<0 || (long)result[c]+cost>budget)continue;
                     int total=result[c]+cost;
-                    if(result.TryGetValue(next,out int old) && old<=total) continue;
-                    result[next]=total; parents[next]=c;
+                    if(result.TryGetValue(next,out int old) && old<=total)continue;
+                    var footprint=shape.At(next);
+                    if(reserved!=null && footprint.Intersects(reserved))continue;
+                    if(!ignoreTransitOccupancy && (occupancy!=null?occupancy.Blocks(footprint,true):Occupant(s,u,next,true,true,visibilityPlayer)!=null))continue;
+                    result[next]=total;
+                    if(parents!=null)parents[next]=c;
                     if(!pending.Contains(next)) pending.Add(next);
                 }
             }
@@ -306,13 +377,13 @@ namespace HighLevelWar
         {
             if(CrownBuffRules.IsFrozen(u) && (path?.Count>0 || !destination.Equals(u.Cell)))return BbxCommon.LocApi.GetLocText("CROWN_STATUS_FROZEN_DESC");
             if((u.Channel!=null || CrownSummonRules.ActionBlocked(u)) && (path?.Count>0 || !destination.Equals(u.Cell)))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
-            var d=UnitData(u); var c=u.Cell; int budget=MovementRemaining(u);
+            var d=UnitData(u);bool canFlyOver=CanFlyOverUnits(d);var c=u.Cell;int budget=MovementRemaining(u);
             if(path==null) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0158");
             foreach(var next in path)
             {
                 int cost=FootprintCost(s,d,next);
                 if(c.Distance(next)!=1 || cost<0 || (budget-=cost)<0) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0159");
-                if(Occupant(s,u,next,true,true)!=null) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0160");
+                if(!canFlyOver && Occupant(s,u,next,true,true)!=null) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0160");
                 c=next;
             }
             if(!c.Equals(destination)) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0161");
@@ -380,13 +451,14 @@ namespace HighLevelWar
                 navigation.TryNearestAvailable(data,goal,out var land) && navigation.SameRegion(data,source,land))goal=land;
             bool remote=limitToMovementFrontier && nearest && (long)source.Distance(goal)>budget;
             // Project every known unit cell onto all anchors whose footprint would overlap it.
+            bool canFlyOver=CrownBoardRules.CanFlyOverUnits(data);
             foreach(var other in s.Units)
             {
                 if(ignoreUnitOccupancy || other==u || other.Hp<=0 || !CrownBoardRules.UnitVisible(s,u.Owner,other))continue;
-                var footprint=CrownBoardRules.Footprint(other);bool enemy=!CrownTeamRules.SameTeam(s,u.Owner,other.Owner);
+                var footprint=CrownBoardRules.Footprint(other);bool blocksTransit=!canFlyOver && !CrownTeamRules.SameTeam(s,u.Owner,other.Owner);
                 for(int y=Math.Max(0,footprint.Top);y<=Math.Min(height-1,footprint.Bottom+data.FootprintHeight-1);y++)
                 for(int x=Math.Max(0,footprint.Anchor.X-data.FootprintWidth+1);x<=Math.Min(width-1,footprint.Right);x++)
-                {int index=y*width+x;occupied[index]=stamp;if(enemy)blocked[index]=stamp;}
+                {int index=y*width+x;occupied[index]=stamp;if(blocksTransit)blocked[index]=stamp;}
             }
             if(!nearest && arrivalRadius==0 && !footprintRange && (!map.InBounds(target) || Step(target.Y*width+target.X)<0 || !Free(target.Y*width+target.X)))return null;
             if(!Admit(start,0,-1))return null;branches.Enqueue((start,0));

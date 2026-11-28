@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_Morgan_L5_Fatigue_A
-      Offset: {x: 0.6461172, y: -0.009872198}
+      Offset: {x: -0.03606088, y: -3.5592334}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.76735675
+      Scale: 0.75324434
       Seconds: 0.4
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_Morgan_L5_Fatigue_B
-      Offset: {x: -0.6374614, y: 3.519969}
+      Offset: {x: -0.052498225, y: 2.5764868}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.76735675
+      Scale: 0.7514398
       Seconds: 0.4
       SourceUv:
         serializedVersion: 2

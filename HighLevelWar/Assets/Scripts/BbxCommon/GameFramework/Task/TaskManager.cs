@@ -9,6 +9,11 @@ namespace BbxCommon
 {
     internal class TaskManager : Singleton<TaskManager>
     {
+        private static readonly Unity.Profiling.ProfilerMarker taskBuildMarker = new("BbxCommon.Task.Build");
+        private static readonly Unity.Profiling.ProfilerMarker taskLoadMarker = new("BbxCommon.Task.Definition.Miss");
+        private static readonly Unity.Profiling.ProfilerMarker taskReadMarker = new("BbxCommon.Task.Definition.Read");
+        private static readonly Unity.Profiling.ProfilerMarker taskParseMarker = new("BbxCommon.Task.Definition.Parse");
+        private static readonly Unity.Profiling.ProfilerMarker taskBridgeMarker = new("BbxCommon.Task.Definition.Bridge");
         internal enum ERunningTaskState
         {
             NewEnter,
@@ -92,6 +97,7 @@ namespace BbxCommon
                     " requires " + taskGroupInfo.BindingContextType.Name);
                 return null;
             }
+            using var profile = taskBuildMarker.Auto();
             // generate tasks
             context.Init(taskGroupInfo);
             var blackboardBinding = context.GetBlackboardBinding(taskGroupInfo.BlackboardSchema);
@@ -223,16 +229,24 @@ namespace BbxCommon
             }
             if (m_Tasks.TryGetValue(key, out taskGroupInfo))
                 return true;
-            var textAsset = ResourceApi.LoadTextAsset(key);
+            using var load = taskLoadMarker.Auto();
+            UnityEngine.TextAsset textAsset;
+            using (taskReadMarker.Auto())
+                textAsset = ResourceApi.LoadTextAsset(key);
             if (textAsset == null)
             {
                 DebugApi.LogError("No such task: " + key);
                 return false;
             }
-            var jsonData = JsonMapper.ToObject(textAsset.text);
-            var readTaskGroupInfo = JsonApi.Deserialize<TaskGroupInfo>(jsonData);
+            TaskGroupInfo readTaskGroupInfo;
+            using (taskParseMarker.Auto())
+            {
+                var jsonData = JsonMapper.ToObject(textAsset.text);
+                readTaskGroupInfo = JsonApi.Deserialize<TaskGroupInfo>(jsonData);
+            }
             var bridge = new TaskBridgeGroupInfo();
-            bridge.FromTaskGroupInfo(readTaskGroupInfo);
+            using (taskBridgeMarker.Auto())
+                bridge.FromTaskGroupInfo(readTaskGroupInfo);
             RegisterTask(key, bridge);
             m_Definitions[key] = readTaskGroupInfo;
             taskGroupInfo = bridge;

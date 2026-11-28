@@ -52,7 +52,7 @@ namespace HighLevelWar
             bool inlineDetails=formatDetails!=null;
             var details=inlineDetails?new StringBuilder():sources;
             string prefix=inlineDetails?"- ":null;
-            var basis=definition.DamageBasis;
+            var basis=attack.DamageBasis;
             var stats=unit as CrownUnitStats;
             void AddBasic(string text){AttackSourceLine(basic);basic.Append(text);}
             void AddModifiers(ECrownAttribute low,ECrownAttribute high,string label,int baseLow,int baseHigh,
@@ -116,7 +116,7 @@ namespace HighLevelWar
                 FlushDetails();
             }
             if(definition.SkillOnly)AddBasic(LocApi.GetLocText("CROWN_ATTACK_ATTRIBUTE_SKILL"));
-            if(definition.Reload)AddBasic(Row("CROWN_ATTACK_TOOLTIP_RELOAD",definition.ReloadTurns.ToString()));
+            if(definition.Reload)AddBasic(Row("CROWN_ATTACK_TOOLTIP_RELOAD",attack.ReloadTurns.ToString()));
             if(!inlineDetails)AddConditionalBonuses();
             if(!definition.IsHealing)
             {
@@ -144,7 +144,7 @@ namespace HighLevelWar
         }
 
         private static readonly (ECrownUnitTag,ECrownAttribute)[] AttackBonusAttributes={
-            (ECrownUnitTag.Large,ECrownAttribute.AntiLarge),(ECrownUnitTag.Armored,ECrownAttribute.AntiArmor),
+            (ECrownUnitTag.Infantry,ECrownAttribute.AntiInfantry),(ECrownUnitTag.Large,ECrownAttribute.AntiLarge),(ECrownUnitTag.Armored,ECrownAttribute.AntiArmor),
             (ECrownUnitTag.Flying,ECrownAttribute.AntiFlying),(ECrownUnitTag.Archer,ECrownAttribute.AntiArcher),
             (ECrownUnitTag.Mage,ECrownAttribute.AntiMage),(ECrownUnitTag.ArchersOrMages,ECrownAttribute.AntiArcherOrMage)};
         private static string AttackInterval(int minimum,int maximum)=>minimum==maximum?minimum.ToString():minimum+" ~ "+maximum;

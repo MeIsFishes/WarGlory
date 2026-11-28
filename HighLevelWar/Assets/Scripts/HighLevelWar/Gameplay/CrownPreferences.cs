@@ -3,6 +3,7 @@ using UnityEngine;
 namespace HighLevelWar
 {
     public enum CrownHotkey { Cancel,PanUp,PanDown,PanLeft,PanRight,NextUnit,Focus,EndTurn }
+    public enum CrownBattleDisplayMode { Standard=0,HideUnitUi=1,HideUnitUiAndGrid=2 }
     [Serializable] public sealed class CrownPreferenceData
     {
         // Identity settings have no front-end controls yet; battle entry takes a snapshot.
@@ -11,7 +12,8 @@ namespace HighLevelWar
         public int Resolution=1;
         public bool Fullscreen=true,Shake=true;
         public float Flash=1;
-        public KeyCode[] Keys={KeyCode.Escape,KeyCode.W,KeyCode.S,KeyCode.A,KeyCode.D,KeyCode.Tab,KeyCode.F,KeyCode.Space};
+        public CrownBattleDisplayMode BattleDisplayMode;
+        public KeyCode[] Keys={KeyCode.Escape,KeyCode.W,KeyCode.S,KeyCode.A,KeyCode.D,KeyCode.Q,KeyCode.F,KeyCode.Space};
     }
     public static class CrownPreferences
     {
@@ -31,16 +33,39 @@ namespace HighLevelWar
         }
         public static bool Pressed(CrownHotkey action)=>BbxCommon.EcsApi.GetSingletonRawComponent<CrownFrontEndComponent>()?.HotkeyPressedFrame[(int)action]==Time.frameCount;
         public static bool Held(CrownHotkey action)=>BbxCommon.EcsApi.GetSingletonRawComponent<CrownFrontEndComponent>()?.HotkeyHeldFrame[(int)action]==Time.frameCount;
+        internal static bool BattleDetailsHeld=>Application.isFocused && (Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt));
+        internal static void CycleBattleDisplayMode()
+        {
+            Current.BattleDisplayMode=Current.BattleDisplayMode switch
+            {
+                CrownBattleDisplayMode.Standard=>CrownBattleDisplayMode.HideUnitUi,
+                CrownBattleDisplayMode.HideUnitUi=>CrownBattleDisplayMode.HideUnitUiAndGrid,
+                _=>CrownBattleDisplayMode.Standard
+            };
+            Save();
+        }
         public static void Normalize(CrownPreferenceData p)
         {
             p.Master=FiniteRange(p.Master,0,1,1);p.Music=FiniteRange(p.Music,0,1,.65f);p.Effects=FiniteRange(p.Effects,0,1,.85f);
             p.PanSpeed=FiniteRange(p.PanSpeed,350,1100,650);p.ZoomSpeed=FiniteRange(p.ZoomSpeed,.5f,2,1);
             p.Flash=FiniteRange(p.Flash,0,1,1);
             p.Resolution=Mathf.Clamp(p.Resolution,0,2);
+            if(!Enum.IsDefined(typeof(CrownBattleDisplayMode),p.BattleDisplayMode))
+                p.BattleDisplayMode=CrownBattleDisplayMode.Standard;
             var defaults=new CrownPreferenceData().Keys;
             if(p.Keys==null || p.Keys.Length!=defaults.Length){p.Keys=defaults;return;}
             for(int i=0;i<p.Keys.Length;i++)
                 if(p.Keys[i]==KeyCode.None || p.Keys[i]>=KeyCode.Mouse0 || !Enum.IsDefined(typeof(KeyCode),p.Keys[i]) || Array.IndexOf(p.Keys,p.Keys[i])!=i){p.Keys=defaults;return;}
+            // Tab is reserved for the battlefield display. Preserve all other legacy bindings.
+            int tabIndex=Array.IndexOf(p.Keys,KeyCode.Tab);
+            if(tabIndex<0)return;
+            var replacement=defaults[tabIndex];
+            if(Array.IndexOf(p.Keys,replacement)>=0)
+            {
+                replacement=KeyCode.Alpha0;
+                while(Array.IndexOf(p.Keys,replacement)>=0)replacement++;
+            }
+            p.Keys[tabIndex]=replacement;
         }
         private static float FiniteRange(float value,float min,float max,float fallback)=>float.IsNaN(value)||float.IsInfinity(value)?fallback:Mathf.Clamp(value,min,max);
         public static void Save(){Normalize(Current);PlayerPrefs.SetString(Storage,JsonUtility.ToJson(Current));PlayerPrefs.Save();AudioListener.volume=Current.Master;}

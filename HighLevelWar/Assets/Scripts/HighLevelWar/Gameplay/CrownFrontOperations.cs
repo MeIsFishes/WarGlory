@@ -8,7 +8,7 @@ namespace HighLevelWar
     public static partial class CrownFrontOperations
     {
         internal static CrownAiFrontPolicyData Policy(CrownBattleState s,int player)
-            =>DataApi.GetData<CrownAiFrontPolicyData>(CrownSetupRules.Role(s.Armies[player].Info.RoleId).FrontPolicyId)
+            =>s.PointScenario?.FrontParameters ?? DataApi.GetData<CrownAiFrontPolicyData>(CrownSetupRules.Role(s.Armies[player].Info.RoleId).FrontPolicyId)
               ??throw new InvalidOperationException("Missing front policy");
         internal static void Fact(TaskContextCrownAi c,string key,double value)=>c.SetBlackBoardDoubleValue("Front.Fact."+key,value);
         internal static CrownBuildingDefinition Building(CrownBattleState s,string id)=>CrownBoardRules.Map(s).Buildings.Find(b=>b.Id==id);

@@ -25,6 +25,7 @@
             "ConnectPoints": {
                 "Tasks": [
                     "TaskOnceCrownAnimationMotion_2",
+                    "TaskOnceCrownAnimationMotion_8",
                     "TaskNodeSequence_4"
                 ]
             },
@@ -87,6 +88,76 @@
                 "LeftValue": {
                     "Source": "Blackboard",
                     "Value": "Crown.Presentation.IsMeleeAttack"
+                },
+                "CompareType": {
+                    "Source": "Value",
+                    "Value": "Equal"
+                },
+                "RightValue": {
+                    "Source": "Value",
+                    "Value": 1
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskOnceCrownAnimationMotion_8",
+            "Type": "HighLevelWar.TaskOnceCrownAnimationMotion",
+            "Fields": {
+                "Enabled": {
+                    "Source": "Value",
+                    "Value": true
+                },
+                "HoldEnd": {
+                    "Source": "Blackboard",
+                    "Value": "Recoil.HoldEnd"
+                },
+                "Direction": {
+                    "Source": "Value",
+                    "Value": "OppositeFacing"
+                },
+                "Ease": {
+                    "Source": "Value",
+                    "Value": "SmoothStep"
+                },
+                "FromDistance": {
+                    "Source": "Blackboard",
+                    "Value": "Recoil.FromDistance"
+                },
+                "ToDistance": {
+                    "Source": "Blackboard",
+                    "Value": "Recoil.ToDistance"
+                },
+                "Delay": {
+                    "Source": "Blackboard",
+                    "Value": "Recoil.Delay"
+                },
+                "Duration": {
+                    "Source": "Blackboard",
+                    "Value": "Recoil.Duration"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [
+                    "TaskConditionCompare_9"
+                ],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "TaskConditionCompare_9",
+            "Type": "BbxCommon.TaskConditionCompare",
+            "Fields": {
+                "LeftValue": {
+                    "Source": "Blackboard",
+                    "Value": "Recoil.Enabled"
                 },
                 "CompareType": {
                     "Source": "Value",

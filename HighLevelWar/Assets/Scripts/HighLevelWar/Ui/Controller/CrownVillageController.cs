@@ -28,6 +28,7 @@ namespace HighLevelWar
         private float busyTime;
         private Vector2 flagGroundPosition;
         private bool captureDropping;
+        private CrownBattleSpriteViewport overlayViewport;
         public void ShowCaptureDrop(int color,float seconds)
         {
             ShowCapture(color,0,0,true,true);
@@ -40,10 +41,12 @@ namespace HighLevelWar
         {
             if(!captureDropping)return;
             FlagDrawRoot.anchoredPosition=flagGroundPosition;captureDropping=false;
+            overlayViewport?.InvalidateForeground();
         }
         public void ShowCaptureTint(float progress)
         {
-            if(captureMaterial!=null)captureMaterial.SetFloat("_Progress",Mathf.Clamp01(progress));
+            if(captureMaterial==null)return;
+            captureMaterial.SetFloat("_Progress",Mathf.Clamp01(progress));overlayViewport?.InvalidateForeground();
         }
         public int FlagFrame=>windFrame;
         public float WindWait=>windWait;
@@ -65,13 +68,17 @@ namespace HighLevelWar
                     if(windFrame<4)continue;
                     windFrame=0;waving=false;windTime=0;windWait=.8f+(float)windRandom.NextDouble()*.7f;break;
                 }
-            m_View.Flag.sprite=flagFrames[windFrame];
+            var next=flagFrames[windFrame];
+            if(m_View.Flag.sprite==next)return;
+            m_View.Flag.sprite=next;
+            if(m_View.Flag.enabled)overlayViewport?.InvalidateForeground();
         }
         public void ShowOrder(string text,Vector2 position,RectTransform parent)
         {
             var order=m_View.Order;order.text=text;order.enabled=!string.IsNullOrEmpty(text);
             if(order.rectTransform.parent!=parent)order.rectTransform.SetParent(parent,false);
             order.rectTransform.anchoredPosition=position;
+            overlayViewport?.InvalidateForeground();
         }
         public void ShowModel(bool visible){m_View.Ground.enabled=visible;NotifyRenderingChanged();}
         public void WholeModel(Sprite sprite)
@@ -126,8 +133,11 @@ namespace HighLevelWar
         {
             var frame=clip.Frames[clip.PlaybackSequence.FrameAt(seconds)];
             if(!BbxCommon.ResourceApi.TryGetPreparedAnimationSprite(frame.SpriteKey,out var sprite)||sprite==null)throw new System.InvalidOperationException("Whole construction frame is not prepared: "+frame.SpriteKey);
-            if(sprite.texture==target.texture&&frame.SourceUv==new Rect(0,0,1,1)&&frame.Scale==1&&frame.Offset==Vector2.zero)
-            {WholeModel(target);SyncWholeMaterial();return;}
+            if(frame.SourceUv==new Rect(0,0,1,1)&&frame.Scale==1&&frame.Offset==Vector2.zero)
+            {
+                if(sprite.texture==target.texture){WholeModel(target);SyncWholeMaterial();return;}
+                if(fullFrame&&sprite.texture==source.texture){WholeModel(source);SyncWholeMaterial();return;}
+            }
             m_View.Ground.sprite=source;
             groundMaterial.SetInt("_GroundCutCount",0);groundMaterial.SetFloat("_SettlementTransition",1);
             groundMaterial.SetFloat("_SettlementUpgrade",1);groundMaterial.SetFloat("_SettlementRegisteredFrame",1);
@@ -222,9 +232,15 @@ namespace HighLevelWar
         public void ShowBusy(CrownOrderKind order,bool visible,bool headquarters,bool recruitedThisTurn=false)
         {
             bool busy=visible && (order!=CrownOrderKind.None || recruitedThisTurn);
-            BusyDrawRoot.anchoredPosition=FlagDrawRoot.anchoredPosition+(headquarters?Vector2.zero:new Vector2(-26,4));
+            var position=FlagDrawRoot.anchoredPosition+(headquarters?Vector2.zero:new Vector2(-26,4));
+            if(BusyDrawRoot.anchoredPosition!=position)
+            {
+                BusyDrawRoot.anchoredPosition=position;
+                if(busy)overlayViewport?.InvalidateForeground();
+            }
             if(m_View.BusyIcon.gameObject.activeSelf==busy)return;
             busyTime=0;m_View.BusyIcon.gameObject.SetActive(busy);TickBusy(0);
+            overlayViewport?.InvalidateForeground();
         }
         public void TickBusy(float seconds)
         {
@@ -233,8 +249,11 @@ namespace HighLevelWar
             busyTime=Mathf.Repeat(busyTime+Mathf.Max(0,seconds),4f);
             bool flipping=busyTime>=3.4f;
             int frame=Mathf.Min(7,Mathf.FloorToInt(busyTime*7/2.4f));
-            m_View.BusyIcon.sprite=m_View.BusyFrames[frame];
-            BusyDrawRoot.localRotation=Quaternion.Euler(0,0,flipping?-15*(1+Mathf.Min(11,Mathf.FloorToInt((busyTime-3.4f)/.05f))):0);
+            var sprite=m_View.BusyFrames[frame];
+            var rotation=Quaternion.Euler(0,0,flipping?-15*(1+Mathf.Min(11,Mathf.FloorToInt((busyTime-3.4f)/.05f))):0);
+            if(m_View.BusyIcon.sprite==sprite && BusyDrawRoot.localRotation==rotation)return;
+            m_View.BusyIcon.sprite=sprite;BusyDrawRoot.localRotation=rotation;
+            overlayViewport?.InvalidateForeground();
         }
         public RectTransform CaptureDrawRoot=>m_View.CapturePips.rectTransform;
         public RectTransform ProsperityDrawRoot=>m_View.ProsperityPips.rectTransform;
@@ -259,14 +278,17 @@ namespace HighLevelWar
             rect.anchoredPosition=position;rect.sizeDelta=template.ModelSize*48;m_View.Ground.sprite=sprite;
             ShowModel(true);
         }
-        public void PlaceFlag(Vector2 position,RectTransform layer)
+        public void PlaceFlag(Vector2 position,RectTransform layer,CrownBattleSpriteViewport viewport=null)
         {
+            overlayViewport?.InvalidateForeground();
+            overlayViewport=viewport;
             flagGroundPosition=position;captureDropping=false;
             m_View.Flag.rectTransform.SetParent(layer,false);m_View.Flag.rectTransform.anchoredPosition=position;
             BusyDrawRoot.SetParent(layer,false);
             CaptureDrawRoot.SetParent(layer,false);ProsperityDrawRoot.SetParent(layer,false);
             CaptureDrawRoot.anchoredPosition=position+new Vector2(0,-35);
             ProsperityDrawRoot.anchoredPosition=position+new Vector2(22,0);
+            overlayViewport?.InvalidateForeground();
         }
         public void AdaptRoad(CrownBuildingTemplate template,Material terrain,CrownCell anchor,CrownMapDefinition map)
         {
@@ -284,6 +306,7 @@ namespace HighLevelWar
         }
         public void ShowCapture(int color,int capture,int prosperity,bool owned,bool visible,bool headquarters=false)
         {
+            overlayViewport?.InvalidateForeground();
             m_View.Flag.gameObject.SetActive(visible);m_View.Flag.enabled=visible && !headquarters;
             m_View.CapturePips.gameObject.SetActive(visible && (headquarters || !owned));
             m_View.ProsperityPips.gameObject.SetActive(visible && owned && !headquarters);
@@ -302,6 +325,7 @@ namespace HighLevelWar
         }
         protected override void OnUiClose()
         {
+            overlayViewport?.InvalidateForeground();overlayViewport=null;
             ResetCaptureDrop();
             RenderingChanged=null;
             // Normal Close restores the reusable View. During destruction the board

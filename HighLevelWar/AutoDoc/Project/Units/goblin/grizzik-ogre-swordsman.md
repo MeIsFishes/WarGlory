@@ -35,11 +35,11 @@ ID：`Goblin_GrizzikFusion_OgreSwordsman`；所属哥布林军阀召唤部队，
 - `Goblin_GrizzikFusion_OgreSwordsman_Movement`；组 `Goblin_GrizzikFusion_OgreSwordsman_Movement`。
 - `Goblin_GrizzikFusion_OgreSwordsman_PrimaryAttack`；组 `Goblin_GrizzikFusion_OgreSwordsman_PrimaryAttack`。
 
-包含双普通待机、双疲劳待机、真实换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
+包含双普通待机、双疲劳待机、四帧换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
 
 ## 8. 动画剧本
 
-普通/疲劳待机分别按既有双姿态循环；移动按原双步时钟与布局播放。近战接触姿态与实际挥动方向一致；远程伤害表现等待正式弹体抵达。受击、致死渐隐和撤离沿原战斗表现记录。
+普通/疲劳待机分别按既有双姿态循环；移动依次播放接触 A、过步 A、接触 B、过步 B，连续跨格时保持循环相位。近战接触姿态与实际挥动方向一致；远程伤害表现等待正式弹体抵达。受击、致死渐隐和撤离沿原战斗表现记录。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次食人魔叫声，资源键为`Crown_Death_Ogre`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 

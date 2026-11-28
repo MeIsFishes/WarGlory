@@ -8,7 +8,7 @@ namespace HighLevelWar
     public static class CrownSettlementRenderPreparation
     {
         public static int RenderWhole(RectTransform parent,CrownMapCatalogData catalog,
-            IEnumerable<CrownSettlementModelCsvData> models,IEnumerable<CrownSettlementTransitionCsvData> transitions)
+            IEnumerable<CrownSettlementModelCsvData> models)
         {
             CrownVillageController village=null;
             int draws=0;
@@ -24,19 +24,6 @@ namespace HighLevelWar
                         village.PlaceFlag(Vector2.zero,parent);
                         village.WholeModel(ResourceApi.LoadSprite(model.ModelSpriteKey));
                         draws+=batch.Render(village.DrawRoot);
-                    }
-                    foreach(var transition in transitions)
-                    {
-                        var from=DataApi.GetData<CrownSettlementModelCsvData>(transition.FromModelId);
-                        var to=DataApi.GetData<CrownSettlementModelCsvData>(transition.ToModelId);
-                        var template=DataApi.GetData<CrownSettlementTemplateCsvData>(from.TemplateId).Model(catalog);
-                        var source=ResourceApi.LoadSprite(from.ModelSpriteKey);var target=ResourceApi.LoadSprite(to.ModelSpriteKey);
-                        village.Bind(template,source,Vector2.zero,parent);
-                        foreach(float fraction in new[]{.25f,.5f,.75f})
-                        {
-                            village.WholeTransition(source,target,transition.BodyAnimation,transition.BodyAnimation.Duration*fraction);
-                            draws+=batch.Render(village.DrawRoot);
-                        }
                     }
                     return draws;
                 }

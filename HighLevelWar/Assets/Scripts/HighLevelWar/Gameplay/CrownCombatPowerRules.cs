@@ -23,7 +23,7 @@ namespace HighLevelWar
                     double value=(amount+.15*maxBonus)*payload.Strikes;
                     value*=1+.5*Math.Max(0,p.MaxRange-1);
                     value/=1+.1*Math.Max(0,p.MinRange-1);
-                    if(d.Reload)value/=1+.5*d.ReloadTurns;
+                    if(d.Reload)value/=1+.5*p.ReloadTurns;
                     if(d.Indirect)value*=1.08;
                     value*=1+0.3*payload.IgnoreArmorPercent/100;
                     attack=value;

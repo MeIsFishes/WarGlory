@@ -32,6 +32,7 @@ namespace HighLevelWar
         private Func<string> readBody;
         private string displayedBody;
         private Vector2 layoutSize;
+        private Vector2? layoutAnchor;
         private ListenableItemListener changed;
         private float outsideTime, rowSpacing, columnGap;
 
@@ -66,8 +67,17 @@ namespace HighLevelWar
             if (source == anchor) Hide();
         }
 
+        public void CloseForPanel(Transform panel)
+        {
+            if (source != null && source.IsChildOf(panel)) Hide();
+        }
+
+        internal RectTransform VisiblePanelFor(RectTransform owner) =>
+            IsShown() && owner != null && source != null && source.gameObject.activeInHierarchy && source.IsChildOf(owner)
+                ? m_View.Panel : null;
+
         public bool ContainsPointerFor(RectTransform owner) =>
-            IsShown() && source != null && source.IsChildOf(owner) && ContainsPointer(m_View.Panel);
+            VisiblePanelFor(owner) is RectTransform panel && ContainsPointer(panel);
 
         protected override void OnCrownShow()
         {
@@ -92,9 +102,11 @@ namespace HighLevelWar
             }
 
             var area = (RectTransform)m_View.Panel.parent;
-            if (body == displayedBody && layoutSize == area.rect.size) return;
+            var anchor = UiApi.GetUiController<CrownBoardController>()?.BattleTooltipAnchor(source, area);
+            if (body == displayedBody && layoutSize == area.rect.size && layoutAnchor == anchor) return;
             displayedBody = body;
             layoutSize = area.rect.size;
+            layoutAnchor = anchor;
 
             var pages = body.Split(PageSeparators, StringSplitOptions.None);
             var titles = new string[pages.Length];
@@ -118,7 +130,8 @@ namespace HighLevelWar
                 count += sections[page].Count;
             }
 
-            float maxWidth = Mathf.Max(BodyInset * 2 + 1, layoutSize.x - 48);
+            float availableWidth = anchor.HasValue ? area.rect.xMax - anchor.Value.x - CrownBoardController.BattleMessageDropdownGap : layoutSize.x - 48;
+            float maxWidth = Mathf.Max(BodyInset * 2 + 1, availableWidth);
             float pageWidth = Mathf.Min(PageWidth, maxWidth - BodyInset * 2);
             float contentWidth = pages.Length * pageWidth + (pages.Length - 1) * PageGap;
             m_View.Sections.ModifyCount<CrownAttackTooltipColumnController>(count);
@@ -196,7 +209,8 @@ namespace HighLevelWar
             }
             if (headerHeight > 0) headerHeight += TitleTopInset - PaperInset;
             float padding = BodyInset * 2 + headerHeight;
-            float panelHeight = Mathf.Min(contentHeight + padding, Mathf.Max(padding + 1, layoutSize.y - 48));
+            float availableHeight = anchor.HasValue ? anchor.Value.y - area.rect.yMin - CrownBoardController.BattleMessageBottomSpace : layoutSize.y - 48;
+            float panelHeight = Mathf.Min(contentHeight + padding, Mathf.Max(padding + 1, availableHeight));
             var scroll = m_View.Scroll;
             scroll.viewport.anchoredPosition = new Vector2(0, -headerHeight * .5f);
             scroll.viewport.sizeDelta = new Vector2(panelWidth - BodyInset * 2, -padding);
@@ -267,11 +281,17 @@ namespace HighLevelWar
         {
             var panel = m_View.Panel;
             var parent = (RectTransform)panel.parent;
+            float halfWidth = panel.rect.width * .5f;
+            float halfHeight = panel.rect.height * .5f;
+            if (layoutAnchor.HasValue)
+            {
+                var inset = UiApi.GetUiController<CrownBoardController>().PanelTopLeftInset(panel);
+                panel.anchoredPosition = layoutAnchor.Value + new Vector2(halfWidth, -halfHeight) - inset;
+                return;
+            }
             float y = source.rect.center.y;
             var right = parent.InverseTransformPoint(source.TransformPoint(new Vector3(source.rect.xMax, y)));
             var left = parent.InverseTransformPoint(source.TransformPoint(new Vector3(source.rect.xMin, y)));
-            float halfWidth = panel.rect.width * .5f;
-            float halfHeight = panel.rect.height * .5f;
             const float margin = 12;
             float x = right.x + halfWidth + margin;
             if (x + halfWidth > parent.rect.xMax - margin) x = left.x - halfWidth - margin;
@@ -296,7 +316,9 @@ namespace HighLevelWar
                 return;
             }
 
-            if (layoutSize != ((RectTransform)m_View.Panel.parent).rect.size) Refresh();
+            var area = (RectTransform)m_View.Panel.parent;
+            if (layoutSize != area.rect.size ||
+                layoutAnchor != UiApi.GetUiController<CrownBoardController>()?.BattleTooltipAnchor(source, area)) Refresh();
             else Position();
         }
 

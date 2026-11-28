@@ -1,0 +1,38 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownAnimationEvent",
+    "Root": "Root",
+    "Nodes": [
+        {
+            "Name": "Root",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "SubmitShader"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "SubmitShader",
+            "Type": "HighLevelWar.TaskOnceCrownShader",
+            "Fields": {
+                "Config": {
+                    "Source": "Value",
+                    "Value": "{\"material\":\"Crown/Art/Effects/ElementalHit/Crown_ElementalHit\",\"duration\":1.2,\"width\":1.6,\"height\":1.6,\"opacity\":1,\"replaceFrames\":true,\"useHealingOpacity\":true,\"properties\":[{\"name\":\"_FleckShape\",\"values\":[14,1,1,1]},{\"name\":\"_FleckFade\",\"values\":[0.2,0.35,0.98,1]},{\"name\":\"_FleckOuter\",\"values\":[1,0.24,0.025,1]},{\"name\":\"_FleckInner\",\"values\":[1,0.72,0.25,1]},{\"name\":\"_HealingMix\",\"values\":[0.55,0.12,0.55,0.22]}]}"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

@@ -1,0 +1,42 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownBuff",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Effect"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Effect",
+      "Type": "HighLevelWar.TaskOnceCrownKillReward",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "SelfHeal"
+        },
+        "SelfRestoreSp": {
+          "Source": "Blackboard",
+          "Value": "SelfRestoreSp"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

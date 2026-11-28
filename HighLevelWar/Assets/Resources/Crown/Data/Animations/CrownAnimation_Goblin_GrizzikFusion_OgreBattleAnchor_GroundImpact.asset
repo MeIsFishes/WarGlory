@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_Goblin_GrizzikFusion_OgreBattleAnchor_GroundImpact
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_OgreBattleAnchor_GroundImpact
+  Script: "\u547D\u4E2D\u65F6\u5207\u5165\u659C\u63D2\u8D34\u56FE\uFF0C\u7531\u6301\u94FE\u624B\u8FDE\u63A5\u951A\u73AF\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreBattleAnchor_GroundImpact
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Sfx_AnchorImpact;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: Goblin_GrizzikFusion_OgreBattleAnchor_GroundImpact
+  VisualId: Goblin_GrizzikFusion_OgreBattleAnchor
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 5
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+  PresentationTaskKey: CrownGroundImpactPlacement
+  PresentationTaskParameters: 
+  EffectSize: 60
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
+  EffectScaleWithModel: 0
+  EffectFootprintGrowth: 1
+  GroundAnchor: {x: 0.72, y: 0.16}
+  GroundTetherSpriteKey: Crown_GOB_GrizzikFusion_OgreBattleAnchor_GroundChainLink
+  GroundTetherAttachment: {x: 0.2733651, y: 0.7978608}
+  GroundTetherLinkSize: {x: 13, y: 10.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

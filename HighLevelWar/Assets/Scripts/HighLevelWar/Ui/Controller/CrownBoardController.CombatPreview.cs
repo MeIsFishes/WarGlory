@@ -113,9 +113,7 @@ namespace HighLevelWar
             m_View.CombatForecast.gameObject.SetActive(expanded && valid);
             if(expanded && valid)
             {
-                int expected=display.Healing?CrownHealingRules.ReceivedHealing(target,data.ExpectedDamage):CrownCombatRules.ExpectedDamage(data.Minimum,data.Maximum,data.Bonus,data.Armor,0,data.Reduction,data.RollInfo.Mode,data.Strikes);
-                if(display.Healing)expected=Math.Min(Math.Max(0,stats.Hp-target.Hp),expected);
-                m_View.CombatExpected.text=LocApi.GetLocText(display.Healing?"CROWN_COMBAT_EXPECTED_HEAL":"CROWN_COMBAT_EXPECTED",expected);
+                m_View.CombatExpected.text=LocApi.GetLocText(display.Healing?"CROWN_COMBAT_EXPECTED_HEAL":"CROWN_COMBAT_EXPECTED",display.Forecast.Expected);
                 double probability=0;
                 if(!display.Healing)
                 {

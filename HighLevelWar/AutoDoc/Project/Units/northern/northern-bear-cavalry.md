@@ -10,7 +10,7 @@
 
 ## 3. 外观与武装
 
-披甲棕熊、头部和胸前钢甲、蓝色鞍毯与披风；骑手戴钢盔，使用木柄、侧装银色新月形刃的月刃斧，斧刃保留内凹轮廓与两端尖角；木柄从柄尾、握点至金属斧眼保持笔直，并穿过斧眼露出短柄端，斧刃固定在柄轴侧面。双待机及移动持斧时，凸起的刃口朝熊头所在的正面；普通攻击双手握柄。坐姿与马镫连接完整。
+披甲棕熊、头部和胸前钢甲、蓝色鞍毯与披风；骑手戴钢盔，使用木柄、侧装银色新月形刃的月刃斧，斧刃保留内凹轮廓与两端尖角；木柄从柄尾、握点至金属斧眼保持笔直，并穿过斧眼露出短柄端，斧刃固定在柄轴侧面。双待机及移动持斧时，凸起的刃口朝熊头所在的正面；普通攻击双手握柄。坐姿与马镫连接完整。粗深轮廓、分层色块和宽幅钢甲高光与波耶铁骑一致。棕熊用整块明暗表现肩背和腿部，骑手保留短须、几何纹灰蓝披风和皮靴。
 
 ## 4. 攻击与特殊行为
 
@@ -22,28 +22,31 @@ Northern_BearCavalry_Axe沿Primary挥斩/下劈；由骑手月刃斧攻击，步
 
 ## 6. 可获得技能
 
-当前无该单位专属的后续技能授予配置。
+军营科技授予 `northern-crushing-charge`（碾压冲锋）。沿选定方向冲锋，撞上途经单位时短暂停顿并互相攻击，冲锋者存活则继续。
 
 ## 7. 动画清单
 
-正式路径`Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/`；完整人物帧共10张。
+正式路径`Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/`；七段动画共用 14 张完整画稿。待机、疲劳、移动、近战各两张，轻重受击各一张，专属冲锋四张。
 
 | 动画ID（统一前缀`Northern_BearCavalry_`） | 条件、循环与姿态 |
 | --- | --- |
 | Idle | CrownAnimationNotMoving；双待机，2～3秒随机停留 |
 | Fatigue | CrownAnimationNotMoving；疲劳时独立双帧各0.8 秒 |
 | Movement | CrownAnimationMoving；两不同完整帧各0.6秒，连续移动保持相位 |
+| CrushingCharge | CrownAnimationAlways；技能内循环四张完整奔跑帧 |
 | PrimaryAttack_A / PrimaryAttack_B | CrownAnimationNotMoving；同一近战模式两候选姿态 |
 | HitReaction_Light / HitReaction_Heavy | CrownAnimationLightHit / CrownAnimationHeavyHit；死亡复用重受击 |
 
 ## 8. 动画剧本
+
+碾压冲锋时骑手在熊的近侧双手正反握斧，近手在腰旁正握，远手在胸前反握。柄尾斜向前上方抬起，斧头垂在鞍侧下方。四帧的月刃沿用本单位重受击帧的轮廓，双尖跨度约为刃腹深度的 1.7 倍，刃腹中线与柄轴垂直。四个跑姿都按待机 A 的熊毛亮面、中间色与阴影配色，披风、毛领、肤色、木柄和钢盔也以同一待机帧为准。第三帧承接腾空伸展，熊的近侧前爪向前落地，后腿仍向后舒展并准备下一次蹬地。熊从起步逐渐加速，爪后扬起浅褐色粉尘。撞击时原地定格，双方立即结算伤害。骑手存活时沿当前步态续冲，阵亡时中断并播放死亡表现。技能帧前缀为 `Crown_NOR_BRC_CrushingCharge_`。
 
 疲劳时骑手保持乘熊，低头俯身，一手扶腿、另一手握稳原有竖直月刃斧；熊四爪支撑稳定。头肩胸部微动表达呼吸，每帧0.8秒；服装、毛领圆扣、直柄侧装月刃、马镫及熊头甲与普通A逐张对照。正式偏移按普通待机的爪底与支撑中心配准。 所属阵营回合开始清除疲劳并恢复普通待机；行动或受击结束按当前状态恢复，移动及攻击使用各自原动作。
 
 [疲劳双向对照](../../../media/art/fatigue/northern-bear-cavalry-fatigue-native-frames.png)及[全部动作、双向与红蓝染色](../../../media/art/fatigue/northern-bear-cavalry-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。
 
 
-待机在同一角色双姿态间小幅交替。移动为熊前后肢交替的两种完整步态，沿公共移动时钟与脚步事件运行，结束或中断释放旧序列。近战在动作零时刻结算接触，按CrownAnimationActionPresentation的正式Motion/Echo配置表现前探与虚影，不配置远程释放或弹体。受击按轻重条件切换，沿CrownAnimationHitPresentation位移和虚影配置，致死复用重受击渐隐。
+待机在同一角色双姿态间小幅交替。移动 A 的近侧前腿向前迈，远侧前腿在胸下收回，宽厚的腕部和爪掌从腹下露出，和两侧爪掌之间均可见空隙。移动 B 换脚，沿公共移动时钟与脚步事件运行，结束或中断释放旧序列。近战在动作零时刻结算接触，按CrownAnimationActionPresentation的正式Motion/Echo配置表现前探与虚影，不配置远程释放或弹体。受击按轻重条件切换，沿CrownAnimationHitPresentation位移和虚影配置，重受击时骑手俯身，双手握同一斜柄，缰绳垂在熊肩。斜柄的投影长度与待机 A 相当，柄尾露在后手外，前端穿过斧眼。月刃从斧眼侧面垂直伸出。致死复用重受击渐隐。
 
 移动各帧的支撑脚底或蹄底按本外观待机基准配准，换脚保留自然抬脚与屈膝；帧偏移保存在正式动画资产，播放时沿原模型布局及朝向中心应用。
 
@@ -59,4 +62,4 @@ Northern_BearCavalry_Axe沿Primary挥斩/下劈；由骑手月刃斧攻击，步
 
 
 
-疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_Fatigue.asset)。完整源图与运行帧沿Originals/Resources的本外观Fatigue子目录镜像保存。[当前成稿与提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/northern-flyers-cavalry-prompts.json)，实际动画参数以正式资产为准。
+疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_Fatigue.asset)。完整源图与运行帧沿Originals/Resources的本外观Fatigue子目录镜像保存。[十四帧制作提示词](../../../../ArtSources/Animations/FrameBakeSources/bear-cavalry-style-2026-11-28/prompts.json)，实际动画参数以正式资产为准。

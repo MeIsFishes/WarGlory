@@ -30,7 +30,7 @@ Board/Production/Card统一保留四个静态资源槽，北境显示食物、�
 
 ## 二本单位与祷告
 
-北境UnitIds与AI roster包含五种二本普通兵：BorderGuard、WarriorMonk、OrthodoxPriest、FrostWyvern、BearCavalry（均以Northern_为ID前缀）。飞行沿Flying标签与现有通行能力，Movement字段保留Foot；边防矛与僧侣骑枪的Large,Flying按单个或组累计，熊骑斧对Infantry加7。熊骑基准120贡品/40维护，经验覆盖38。
+北境UnitIds包含五种二本普通兵：BorderGuard、WarriorMonk、OrthodoxPriest、FrostWyvern、BearCavalry（均以Northern_为ID前缀）。飞行沿Flying标签与现有通行能力，Movement字段保留Foot；边防矛与僧侣骑枪的Large,Flying按单个或组累计，熊骑斧对Infantry加7。熊骑基准120贡品/40维护，经验覆盖38。
 
 祷告沿同一个CrownChannelState增加Prayer类别，默认Construction保持旧施工语义。CrownChannelRules登记目标、支付额、原拥有者与到期己方回合，位置通知逐步校验，死亡沿CollectDead原校验，运行期转属使用CrownUnitChanges.ChangeOwner并立即校验关系。Cancel只向存活牧师退款，受最终上限约束；到期由原CrownHealingRules.Resolve结算，允许满血目标正常结束而实际恢复0。SkillOnly治疗载荷保留在AttackIds，普通候选过滤；不建立独立治疗结算。
 
@@ -40,7 +40,7 @@ BeginTurn在自然SP恢复前处理到期祷告，SpRecoveryBlockedOwnTurn仅门
 
 ## 三本名册与永久神话
 
-北境普通UnitIds及AI roster增加Streltsy/IceWitch，冰女巫使用既有ally-upkeep被动与维护结算。三种神话由CrownMythicRitualCsvData提供获取候选，不加入普通招募名单；SupportsFaction将仪式候选计入北境归属，地图适配及阵营科技/据点属性沿同一查询。AI tactics与behavior包含全部十四种单位，普通招聘仅十一种。
+北境普通UnitIds包含Streltsy/IceWitch，冰女巫使用既有ally-upkeep被动与维护结算。三种神话由CrownMythicRitualCsvData提供获取候选，不加入普通招募名单；SupportsFaction将仪式候选计入北境归属，地图适配及阵营科技/据点属性沿同一查询。
 
 CrownMythicRitualRules复用首都发展订单、SubmittedTurn/Remaining/PaidFood并记录SubmittedOwner，开始一次扣食物、预留人口及每玩家共用名额。BeginTurn在新单位行动重置之后推进仪式，出生满HP/按配置SP且Acted=true；普通招募与发展订单独立，人口统计包含仪式。LocalDeploymentCell只遍历首都实际占地外扩候选，完整单位占地距任一首都格为0或1，按距离、Y、X稳定排序，再复用SpawnFootprintError。无空间保留订单和预留；封锁不推进不部署；所有权变化/失去有效首都清除订单不退款，主动CancelOrder按已付食物一半向下取整退款。
 

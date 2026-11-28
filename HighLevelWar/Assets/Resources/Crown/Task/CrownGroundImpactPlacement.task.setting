@@ -1,0 +1,24 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAnimationEvent",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": { "Tasks": ["Place"] },
+      "Conditions": { "Enter": [], "During": [], "Exit": [] }
+    },
+    {
+      "Name": "Place",
+      "Type": "HighLevelWar.TaskOnceCrownGroundImpactPlacement",
+      "Fields": {
+        "HorizontalCells": { "Source": "Value", "Value": 0.375 },
+        "DownCells": { "Source": "Value", "Value": 0.33333334 }
+      },
+      "ConnectPoints": {},
+      "Conditions": { "Enter": [], "During": [], "Exit": [] }
+    }
+  ]
+}

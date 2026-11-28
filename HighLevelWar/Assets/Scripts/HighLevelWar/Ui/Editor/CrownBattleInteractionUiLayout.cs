@@ -3,6 +3,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEditor;
 namespace HighLevelWar
 {
     public static class CrownBattleInteractionUiLayout
@@ -27,6 +28,7 @@ namespace HighLevelWar
             }
             finally{UnityEngine.Object.DestroyImmediate(sourceTexture);}
             var info=(RectTransform)v.UnitPanel.transform;var infoSurface=info.GetComponent<Image>();
+            info.anchoredPosition=CrownBoardController.UnitInfoPosition(v);
             float infoInset=v.PanelVisibleBottomPadding/(infoSurface.pixelsPerUnit*infoSurface.pixelsPerUnitMultiplier);
             float trayInset=v.PanelVisibleBottomPadding/(tray.pixelsPerUnit*tray.pixelsPerUnitMultiplier);
             float bottom=info.anchoredPosition.y-info.rect.height*info.pivot.y+infoInset-trayInset;
@@ -122,24 +124,41 @@ namespace HighLevelWar
         }
         private static void BakeCombatPortraitBounds(CrownBoardView view)
         {
-            var paths=UnityEditor.AssetDatabase.FindAssets("t:Texture2D",new[]{"Assets/Resources/Crown/Art/Units/Avatars"})
-                .Select(UnityEditor.AssetDatabase.GUIDToAssetPath).OrderBy(path=>path).ToArray();
-            view.CombatPortraitKeys=new string[paths.Length];view.CombatPortraitBounds=new Rect[paths.Length];
-            for(int i=0;i<paths.Length;i++)
+            var paths=AssetDatabase.FindAssets("t:Texture2D",new[]{"Assets/Resources/Crown/Art/Units/Avatars"})
+                .Select(AssetDatabase.GUIDToAssetPath).OrderBy(path=>path,System.StringComparer.Ordinal).ToArray();
+            view.CombatPortraitKeys=paths.Select(System.IO.Path.GetFileNameWithoutExtension).ToArray();
+            view.CombatPortraitBounds=paths.Select(ReadCombatPortraitBounds).ToArray();
+        }
+        public static void RefreshCombatPortraitBounds(string[] paths)
+        {
+            var refreshed=paths.ToDictionary(System.IO.Path.GetFileNameWithoutExtension,ReadCombatPortraitBounds,System.StringComparer.Ordinal);
+            using var scope=new PrefabUtility.EditPrefabContentsScope("Assets/Resources/Crown/UI/CrownBoard.prefab");
+            var view=scope.prefabContentsRoot.GetComponent<CrownBoardView>();
+            var keys=view.CombatPortraitKeys.ToList();
+            var bounds=view.CombatPortraitBounds.ToList();
+            foreach(var portrait in refreshed)
             {
-                var texture=new Texture2D(2,2);
-                try
-                {
-                    texture.LoadImage(System.IO.File.ReadAllBytes(paths[i]));
-                    int left=texture.width,bottom=texture.height,right=-1,top=-1;
-                    var pixels=texture.GetPixels32();
-                    for(int y=0;y<texture.height;y++)for(int x=0;x<texture.width;x++)if(pixels[y*texture.width+x].a>=26)
-                    {left=Mathf.Min(left,x);right=Mathf.Max(right,x);bottom=Mathf.Min(bottom,y);top=Mathf.Max(top,y);}
-                    view.CombatPortraitKeys[i]=System.IO.Path.GetFileNameWithoutExtension(paths[i]);
-                    view.CombatPortraitBounds[i]=right<left?new Rect(0,0,1,1):new Rect((float)left/texture.width,(float)bottom/texture.height,(float)(right-left+1)/texture.width,(float)(top-bottom+1)/texture.height);
-                }
-                finally{UnityEngine.Object.DestroyImmediate(texture);}
+                int index=keys.IndexOf(portrait.Key);
+                if(index>=0)bounds[index]=portrait.Value;
+                else {keys.Add(portrait.Key);bounds.Add(portrait.Value);}
             }
+            view.CombatPortraitKeys=keys.ToArray();
+            view.CombatPortraitBounds=bounds.ToArray();
+        }
+        private static Rect ReadCombatPortraitBounds(string path)
+        {
+            var texture=new Texture2D(2,2);
+            try
+            {
+                if(!texture.LoadImage(System.IO.File.ReadAllBytes(path)))throw new System.IO.IOException("Invalid combat portrait: "+path);
+                int left=texture.width,bottom=texture.height,right=-1,top=-1;
+                var pixels=texture.GetPixels32();
+                for(int y=0;y<texture.height;y++)for(int x=0;x<texture.width;x++)if(pixels[y*texture.width+x].a>=26)
+                {left=Mathf.Min(left,x);right=Mathf.Max(right,x);bottom=Mathf.Min(bottom,y);top=Mathf.Max(top,y);}
+                return right<left?new Rect(0,0,1,1):new Rect((float)left/texture.width,(float)bottom/texture.height,
+                    (float)(right-left+1)/texture.width,(float)(top-bottom+1)/texture.height);
+            }
+            finally{UnityEngine.Object.DestroyImmediate(texture);}
         }
         private static TextMeshProUGUI Label(string name,Transform parent,string text,float x,float y,float width,float height,int size)
         {

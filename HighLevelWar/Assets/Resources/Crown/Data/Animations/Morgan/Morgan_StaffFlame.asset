@@ -1,0 +1,444 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Morgan_StaffFlame
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Morgan_StaffFlame
+  Script: "\u706B\u82D7\u4ECE\u6469\u6839\u6756\u5C16\u7A84\u6839\u6D8C\u51FA\u5E76\u7184\u706D\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0.8333333
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.16666667
+        y: 0.8333333
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.33333334
+        y: 0.8333333
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.5
+        y: 0.8333333
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.6666667
+        y: 0.8333333
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.8333333
+        y: 0.8333333
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0.6666667
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.16666667
+        y: 0.6666667
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.33333334
+        y: 0.6666667
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.5
+        y: 0.6666667
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.6666667
+        y: 0.6666667
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.8333333
+        y: 0.6666667
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0.5
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.16666667
+        y: 0.5
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.33333334
+        y: 0.5
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.5
+        y: 0.5
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.6666667
+        y: 0.5
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.8333333
+        y: 0.5
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0.33333334
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.16666667
+        y: 0.33333334
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.33333334
+        y: 0.33333334
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.5
+        y: 0.33333334
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.6666667
+        y: 0.33333334
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.8333333
+        y: 0.33333334
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0.16666667
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.16666667
+        y: 0.16666667
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.33333334
+        y: 0.16666667
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.5
+        y: 0.16666667
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.6666667
+        y: 0.16666667
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.8333333
+        y: 0.16666667
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.16666667
+        y: 0
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.33333334
+        y: 0
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.5
+        y: 0
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.6666667
+        y: 0
+        width: 0.16666667
+        height: 0.16666667
+    - SpriteKey: Crown_StaffFlame
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.033333335
+      SourceUv:
+        serializedVersion: 2
+        x: 0.8333333
+        y: 0
+        width: 0.16666667
+        height: 0.16666667
+    DefaultFrameSeconds: 0.033333335
+    Events: []
+    Dependencies: []
+  GroupId: Morgan_StaffFlame
+  VisualId: '*'
+  ConditionTask: CrownAnimationAlways
+  Kind: 5
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 32
+  EffectScaleWithModel: 0
+  EffectFootprintGrowth: 1
+  GroundAnchor: {x: 0.5, y: 0.5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

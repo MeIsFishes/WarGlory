@@ -594,6 +594,8 @@ namespace BbxCommon.Internal
             if(string.IsNullOrWhiteSpace(resourcesFolder))throw new ArgumentException("A material resource folder is required",nameof(resourcesFolder));
             return Resources.LoadAll<Material>(resourcesFolder);
         }
+
+        internal static Shader LoadNativeShader(string resourcePath) => Resources.Load<Shader>(resourcePath);
         #endregion
     }
 }

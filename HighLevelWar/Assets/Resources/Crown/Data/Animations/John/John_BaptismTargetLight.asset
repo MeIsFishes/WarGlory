@@ -15,91 +15,91 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: John_BaptismTargetLight
-  Script: "\u540C\u4E00\u675F\u91D1\u8272\u5723\u5149\u548C\u679D\u72B6\u5149\u7FFC\u4ECE\u5BBD\u5230\u7A84\u6536\u675F\uFF0C\u76EE\u6807\u5360\u5730\u77ED\u8FB9\u51B3\u5B9A\u7ED8\u5236\u5C3A\u5BF8\u3002"
+  Script: "\u6D45\u91D1\u5149\u67F1\u8986\u76D6\u53D7\u7597\u5355\u4F4D\uFF0C\u811A\u5E95\u8584\u5149\u6A2A\u5411\u6563\u5F00\uFF0C\u516B\u5E27\u4F9D\u6B21\u6536\u675F\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_John_BaptismWings_Opening_01
-      Offset: {x: 0, y: 0}
+    - SpriteKey: Crown_John_Baptism_Gold_01
+      Offset: {x: 0.59639245, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.1
+      Seconds: 0.12
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_John_BaptismWings_Arrival_01
-      Offset: {x: 0, y: 0}
+    - SpriteKey: Crown_John_Baptism_Gold_02
+      Offset: {x: -0.1296494, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.1
+      Seconds: 0.15
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_John_BaptismWings_Opening_02
-      Offset: {x: 0, y: 0}
+    - SpriteKey: Crown_John_Baptism_Gold_03
+      Offset: {x: -0.025929332, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.1
+      Seconds: 0.15
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_John_BaptismWings_Arrival_02
-      Offset: {x: 0, y: 0}
+    - SpriteKey: Crown_John_Baptism_Gold_04
+      Offset: {x: -0.1296494, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.1
+      Seconds: 0.16
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_John_BaptismWings_Arrival_03
-      Offset: {x: 0, y: 0}
+    - SpriteKey: Crown_John_Baptism_Gold_05
+      Offset: {x: -0.1296494, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.1
+      Seconds: 0.18
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_John_BaptismWings_Opening_03
-      Offset: {x: 0, y: 0}
+    - SpriteKey: Crown_John_Baptism_Gold_06
+      Offset: {x: -0.025929332, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.1
+      Seconds: 0.16
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_John_BaptismWings_Arrival_04
-      Offset: {x: 0, y: 0}
+    - SpriteKey: Crown_John_Baptism_Gold_07
+      Offset: {x: -0.025929332, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.1
+      Seconds: 0.15
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    - SpriteKey: Crown_John_BaptismWings_Opening_04
-      Offset: {x: 0, y: 0}
+    - SpriteKey: Crown_John_Baptism_Gold_08
+      Offset: {x: -0.1296494, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.1
+      Seconds: 0.13
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -107,7 +107,11 @@ MonoBehaviour:
         width: 1
         height: 1
     DefaultFrameSeconds: 0.1
-    Events: []
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_John_Baptism_Choir;Audio.Volume,float,0.8
+      RandomStrings: []
     Dependencies: []
   GroupId: John_BaptismTargetLight
   VisualId: '*'
@@ -125,9 +129,10 @@ MonoBehaviour:
     ContactSeconds: 0
   PresentationTaskKey: CrownAnimationImpactFootprint
   PresentationTaskParameters: 
-  EffectSize: 86
+  EffectSize: 126
   EffectScaleWithModel: 0
-  GroundAnchor: {x: 0.5, y: 0.16746}
+  EffectFootprintGrowth: 0.6
+  GroundAnchor: {x: 0.5, y: 0.09}
   references:
     version: 2
     RefIds:

@@ -208,13 +208,16 @@ namespace HighLevelWar
         private void Select(string id){unitId=id;Refresh();m_View.DetailScroll.StopMovement();m_View.DetailScroll.verticalNormalizedPosition=1;}
         private void HoverUnit(string id,bool entered)
         {
-            if(entered)hoveredUnit=id;else if(hoveredUnit==id)hoveredUnit=null;
+            if(!entered && hoveredUnit!=id)return;
+            string next=entered?id:null;
+            if(hoveredUnit==next)return;
+            hoveredUnit=next;
+            if(mythicMode)UiApi.GetUiController<CrownBoardController>()?.RefreshRitualFootprint();
             RefreshResourcePreview();
         }
         private void RecruitUnit(string id){Select(id);Send(CrownActionKind.Recruit);}
         private void RefreshResourcePreview()
         {
-            UiApi.GetUiController<CrownBoardController>()?.Refresh();
             var s=component?.State;if(s==null)return;
             var b=CrownBoardRules.Building(s,buildingId);
             if(b==null || b.Order==CrownOrderKind.Recruit || mythicMode && b.Order==CrownOrderKind.Ritual || awaitingRecruit || !CrownObserver.CanControl(s) || s.Phase!=CrownPhase.Ready)
@@ -222,8 +225,14 @@ namespace HighLevelWar
             var id=hoveredUnit??unitId;if(id==null)return;
             var d=CrownAttributeRules.ForPlayer(s,b.Owner,id);
             int count=d.ProductionCount;
+            var cost=CrownEconomyRules.RecruitmentCost(s,b,d);
             component.ViewedResourceChange.SetValue(new CrownResourceChange{Source=this,Player=b.Owner,Revision=s.Revision,
-                Food=d.Food,Gold=d.Gold,Tribute=CrownEconomyRules.RecruitTributeCost(s,b,id),Supply=checked(d.Supply*count)});
+                Food=cost.Food,Gold=cost.Gold,Tribute=CrownEconomyRules.RecruitTributeCost(s,b,id),Supply=checked(d.Supply*count)});
+        }
+        private void RefreshBoardAndResourcePreview()
+        {
+            UiApi.GetUiController<CrownBoardController>()?.Refresh();
+            RefreshResourcePreview();
         }
         private void Send(CrownActionKind kind)
         {
@@ -234,12 +243,12 @@ namespace HighLevelWar
                 if(!CrownObserver.CanControl(s) || CrownMythicRitualRules.Problem(s,home,unitId)!=null)return;
                 var stats=CrownAttributeRules.ForPlayer(s,s.CurrentPlayer,unitId);
                 var command=new CrownAction{Kind=CrownActionKind.BeginRitual,Player=s.CurrentPlayer,Revision=s.Revision,Building=buildingId,RecruitId=unitId};
-                UiApi.GetUiController<CrownConfirmationController>().AskConfirmation(LocApi.GetLocText("CROWN_RITUAL_CONFIRM",stats.DisplayName,stats.Food,stats.Supply,CrownMythicRitualRules.Candidate(unitId).Turns),()=>
+                UiApi.GetUiController<CrownConfirmationController>().AskConfirmation(LocApi.GetLocText("CROWN_RITUAL_CONFIRM",stats.DisplayName,CrownEconomyRules.RecruitmentCost(s,home,stats).Food,stats.Supply,CrownMythicRitualRules.Candidate(unitId).Turns),()=>
                 {
                     if(component?.State!=s || s.Phase!=CrownPhase.Ready || s.Revision!=command.Revision || s.CurrentPlayer!=command.Player ||
                         buildingId!=command.Building || unitId!=command.RecruitId || !mythicMode || component.Commands.Count>0 || !CrownObserver.CanControl(s))return;
                     if(CrownMythicRitualRules.Problem(s,CrownBoardRules.Building(s,buildingId),unitId)!=null){Refresh();return;}
-                    component.Commands.Enqueue(command);awaitingRecruit=true;m_View.Start.interactable=false;RefreshResourcePreview();
+                    component.Commands.Enqueue(command);awaitingRecruit=true;m_View.Start.interactable=false;RefreshBoardAndResourcePreview();
                 });
                 return;
             }
@@ -249,7 +258,7 @@ namespace HighLevelWar
                 return;
             }
             component.Commands.Enqueue(new CrownAction{Kind=kind,Player=s.CurrentPlayer,Revision=s.Revision,Building=buildingId,RecruitId=unitId});
-            awaitingRecruit=true;m_View.Start.interactable=false;RefreshResourcePreview();
+            awaitingRecruit=true;m_View.Start.interactable=false;RefreshBoardAndResourcePreview();
         }
         private void Refresh()
         {
@@ -271,7 +280,7 @@ namespace HighLevelWar
                 foreach(var value in m_View.ResourceAmounts)value.text="0";
                 m_View.Reasons.text=LocApi.GetLocText("CROWN_HERO_EMPTY");m_View.Reasons.gameObject.SetActive(true);
                 m_View.Start.gameObject.SetActive(true);m_View.Start.interactable=false;m_View.CancelOrder.gameObject.SetActive(false);
-                LayoutDetails();RefreshResourcePreview();return;
+                LayoutDetails();RefreshBoardAndResourcePreview();return;
             }
             m_View.Portrait.enabled=true;
             var catalog=DataApi.GetData<CrownMapCatalogData>();
@@ -305,8 +314,9 @@ namespace HighLevelWar
             m_View.AttributeValues[5].text=d.Move.ToString();
             m_View.AttributeValues[6].text=CrownUiText.Range(d);
             m_View.AttributeValues[7].text=CrownAttributeRules.Tags(d);
-            m_View.ResourceAmounts[0].text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0695")+d.Food;
-            m_View.ResourceAmounts[1].text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0696")+d.Gold;
+            var cost=CrownEconomyRules.RecruitmentCost(s,b,d);
+            m_View.ResourceAmounts[0].text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0695")+cost.Food;
+            m_View.ResourceAmounts[1].text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0696")+cost.Gold;
             m_View.ResourceAmounts[2].text=CrownEconomyRules.SupplyText((long)d.Supply*count);
             int tribute=CrownEconomyRules.RecruitTributeCost(s,b,unitId);
             bool showTribute=CrownFactionCsvData.Get(army.Info.Faction).UsesTribute;
@@ -334,18 +344,18 @@ namespace HighLevelWar
                 if(heroMode)card.SetLocked(CrownEconomyRules.RecruitProblems(s,b,CrownAttributeRules.ForPlayer(s,b.Owner,card.UnitId),choosePlacement:true).Count>0);
                 if(mythicMode)card.SetLocked(CrownMythicRitualRules.Problem(s,b,card.UnitId)!=null);
             }
-            var problems=CrownEconomyRules.RecruitProblems(s,b,d,choosePlacement:!mythicMode);
+            var problems=CrownEconomyRules.RecruitProblems(s,b,d,out var playerNoticeKey,choosePlacement:!mythicMode);
             if(mythicMode){problems.Clear();string reason=CrownMythicRitualRules.Problem(s,b,unitId);if(reason!=null)problems.Add(reason);}
-            m_View.Reasons.text=!heroMode && b.RecruitmentUsedThisTurn?LocApi.GetLocText("CROWN_RECRUIT_TURN_LIMIT"):
+            m_View.Reasons.text=!heroMode && CrownEconomyRules.RecruitmentLimitReached(s,b)?LocApi.GetLocText("CROWN_RECRUIT_TURN_LIMIT"):
                 problems.Count==0?string.Empty:string.Join("\n",problems);
             m_View.Reasons.gameObject.SetActive(problems.Count>0);
             if(mythicMode && b.Order==CrownOrderKind.Ritual){m_View.Reasons.text=CrownMythicRitualRules.OrderLabel(b);m_View.Reasons.gameObject.SetActive(true);}
-            m_View.Start.interactable=problems.Count==0 && component.Commands.Count==0;
+            m_View.Start.interactable=(problems.Count==0 || !mythicMode && playerNoticeKey!=null) && component.Commands.Count==0;
             bool ownOrder=b.Order==(mythicMode?CrownOrderKind.Ritual:CrownOrderKind.Recruit);
             m_View.Start.gameObject.SetActive(!ownOrder);
             m_View.CancelOrder.interactable=ownOrder;
             m_View.CancelOrder.gameObject.SetActive(ownOrder);
-            LayoutDetails();RefreshResourcePreview();
+            LayoutDetails();RefreshBoardAndResourcePreview();
         }
         protected override void OnUiHide()
         {

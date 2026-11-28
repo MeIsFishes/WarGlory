@@ -7,8 +7,8 @@ namespace HighLevelWar
 {
     public sealed class CrownCellHintView : UiViewBase
     {
-        public Image Selection,Ghost,TargetOverlay,DestinationFrame;
-        public Image[] Edges,SelectedEdges,DestinationEdges;
+        public Image Ghost,DestinationFrame;
+        public Image[] DestinationEdges;
         public TextMeshProUGUI TargetMark;
         public RectTransform PathRoot;
         public UiPathShape PathShape;

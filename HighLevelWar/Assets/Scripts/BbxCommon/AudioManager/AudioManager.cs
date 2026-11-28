@@ -308,6 +308,14 @@ namespace BbxCommon.Internal
                 Stop(playback.Handle);
                 return;
             }
+            float start = playback.Options.StartSeconds;
+            if (start > 0 && clip.length > 0 && playback.Options.Loop)
+                start = Mathf.Repeat(start, clip.length);
+            else if (start > 0 && start >= clip.length)
+            {
+                Stop(playback.Handle);
+                return;
+            }
 
             var source = m_SourcePool.Alloc();
             playback.Source = source;
@@ -319,6 +327,8 @@ namespace BbxCommon.Internal
             source.panStereo = playback.Options.PanStereo;
             source.loop = playback.Options.Loop;
             source.priority = playback.Options.Priority;
+            if (start > 0)
+                source.timeSamples = Mathf.Min(clip.samples - 1, Mathf.FloorToInt(start * clip.frequency));
             source.Play();
         }
 
@@ -497,6 +507,7 @@ namespace BbxCommon.Internal
             if (options.Pitch <= 0f)
                 options.Pitch = 1f;
             options.Volume = NormalizeVolume(options.Volume);
+            options.StartSeconds = NormalizeDuration(options.StartSeconds);
             options.Pitch = Mathf.Clamp(options.Pitch, -3f, 3f);
             options.PanStereo = Mathf.Clamp(options.PanStereo, -1f, 1f);
             options.Priority = Mathf.Clamp(options.Priority, 0, 256);

@@ -5,6 +5,7 @@
 Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊图保持独立入口。
 | Task图集文档 | 入口Task图 | 调用来源说明 |
 | --- | --- | --- |
+| CrownGeoriSpells.md | CrownSkillFireblast、CrownSkillIgnite、CrownSkillBloodlust | 格奥里主动技能的 EffectTask。 |
 | CrownAiConsulStartCheat.md | AiConsulStartCheat | CrownAiRoleCsvData.csv 的 republic-consul.CheatTask；InitializeConfiguredPlayers 的开局作弊入口。 |
 | CrownMorganSkills.md | CrownSkillLifeDrain、CrownMorganChannelAnimation、CrownSkillForestCells、CrownSkillForestDamage、CrownSkillLineCells、CrownSkillLineTargets | CrownSkillCsvData 的摩根技能行通过正式选格、效果与持续动作流程调用。 |
 | CrownAiBaronStartCheat.md | AiBaronStartCheat | CrownAiRoleCsvData.csv 的 empire-baron.CheatTask；InitializeConfiguredPlayers 的开局作弊入口。 |
@@ -13,7 +14,8 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownPassiveAttributes.md | CrownPassiveAttributes | CrownSkillCsvData的科技优势、蝙蝠突袭、刺客背袭及二连击提示被动行，经科技授予或单位初始SkillIds注册来源；英雄成长、坚韧与具装甲胄通过LevelChangedTask在升级时重算同源属性。 |
 | CrownPassiveBattleExample.md | CrownPassiveBattleExample | CrownSkillCsvData 的 elliott-battle-example 行，单位初始技能授予后持有监听挂载；整体死亡事件同步触发。 |
 | CrownIncomingDamage.md | CrownIncomingDamage | CSV配置：Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv，republic-anti-magic-training 行的 IncomingDamage 响应及 TaskKeys；伤害规则同步派发受击方监听。 |
-| CrownProjectilePresentation.md | CrownProjectileStyle | 动作ProjectileId引用CrownProjectileCsvData；通用图按已结算掷值选择表行，沿原飞行系统消费完整样式。 |
+| CrownProjectilePresentation.md | CrownProjectileStyle | 攻击ProjectileId或动作继承值引用CrownProjectileCsvData；通用图按已结算掷值选择表行，沿原飞行系统消费完整样式。 |
+| CrownShaderPresentation.md | CrownShaderFromConfig / CrownShaderMageImpact / CrownShaderHolyImpact / CrownShaderFireReaction / CrownShaderHolyReaction / CrownShaderPriestHealing / CrownMageFireImpactSound | 投射物表、命中动画资产和攻击表按槽位启动 Shader 或命中音频配置。 |
 | CrownReload.md | CrownBuffEvents | CrownBuffRules.Dispatch通过TaskApi.RunImmediate启动；战斗、创建时、创建后、治疗、所属回合开始/结束及实际移动完成调用；CrownActionRules负责移动结算回调，并发移动提交共用该入口。 |
 | CrownCombat.md | CrownAttackGroup | CrownCombatRules.Resolve 通过 TaskApi.RunImmediate 执行主动及反击组。 |
 | CrownTechnology.md | CrownTechnologyApply | 科技CSV的Attributes响应通过TaskKeys选择图，CrownTechnologyRules完成、出生、恢复及来源描述调用。 |
@@ -34,7 +36,7 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownAnimationSound.md | CrownAnimationSound | 配置引用：CrownAnimationData.Sequence.Events[].TaskKey；普通音效帧事件。 |
 | CrownPresentationAudio.md | CrownChaosOrbCompanion、CrownChaosOrbInject、CrownChaosOrbBurstCompanion、CrownSound 系列 | 动画 CompanionTaskKey/InteractionTaskKey、CrownPresentationData.BattleSounds/CaptureFlagLandSoundTask 及语义提示入口；声音由实例或调用方作用域持有。 |
 | `CrownAttributeSourceSet.md` | `CrownAttributeSourceSet` | 待确认：配置位于 `Assets/Resources/Crown/Task/CrownAttributeSourceSet.task.setting`；开发检查已通过 TaskApi.RunImmediate 调用，尚无正式建筑业务调用入口。 |
-| CrownSkillCatapult.md | CrownSkillCatapult | CSV配置：CrownSkillCsvData.csv / catapult、goblin-mortar、goblin-healing-wave、goblin-chain-lightning / EffectTask；公共攻击与治疗载荷结算。 |
+| CrownSkillCatapult.md | CrownSkillCatapult | CrownSkillCsvData 中攻击与治疗技能的默认 EffectTask；公共攻击与治疗载荷结算。 |
 | CrownSkillFrostBreath.md | CrownSkillFrostBreath | CrownSkillCsvData.csv / northern-frost-breath / EffectTask；实际技能命中后附加冻结。 |
 | CrownSkillReload.md | CrownSkillReload | CSV配置：Assets/Resources/Crown/Data/CrownSkillCsvData.csv / Id=reload / EffectTask；重装填技能的独立结算入口。 |
 | CrownTechRestoreSp.md | CrownTechRestoreSp | CSV配置：Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv / Id=republic-justification / HealCompleted对应TaskKeys；治疗完成恢复目标SP。 |
@@ -52,6 +54,7 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownSkillTargets.md | CrownSkillAreaTargets | CSV配置：CrownSkillCsvData.csv / Id=catapult、goblin-mortar / TargetTask。 |
 | CrownSkillChainTargets.md | CrownSkillChainTargets | CSV配置：CrownSkillCsvData.csv / goblin-healing-wave、goblin-chain-lightning / TargetTask与显式PreviewTargetTask。 |
 | CrownAttackRangedPhysical.md | CrownAttackRangedPhysical | CSV配置：CrownAttackCsvData.csv / BuildTask。 |
+| CrownAttackMammothSweep.md | CrownAttackMammothSweep | CSV配置：CrownAttackCsvData.csv / 半猛犸长矛的 BuildTask。 |
 | CrownAttackMeleePhysical.md | CrownAttackMeleePhysical | CSV配置：CrownAttackCsvData.csv / BuildTask。 |
 | CrownAttackMagical.md | CrownAttackMagical | CSV配置：CrownAttackCsvData.csv / BuildTask。 |
 | CrownAttackGreekFire.md | CrownAttackGreekFire | CSV配置：CrownAttackCsvData.csv / Republic_Will_Watchtower_GreekFireShot 的 BuildTask，正式、预览与观察快照共用。 |
@@ -60,7 +63,8 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownSkillRingTargets.md | CrownSkillRingTargets | karl-windmill的TargetTask |
 | CrownSkillRestore.md | CrownSkillRestore | karl-second-wind / karl-action-surge的EffectTask |
 | CrownSkillCastConditions.md | CrownSkillRequireWounded、CrownSkillRequireSpentAction、CrownSkillFindUnits | CrownSkillCsvData.CastConditionTask，主动技能同步资格检查。 |
-| CrownPassiveDamage.md | CrownPassiveDamage | 卡尔监听被动PassiveTask |
+| CrownPassiveDamage.md | CrownPassiveDamage | 卡尔、哥布林等监听被动的 PassiveTask |
+| [CrownGoblinTechnologyHits](CrownGoblinTechnologyHits.md) | CrownHitStun / CrownHitBleed / CrownKillRestoreSp | 哥布林科技授予的被动监听命中或死亡结算。 |
 | CrownDamageCritical.md | CrownDamageCritical | CrownPassiveDamage的EffectTask参数 |
 | CrownDamageShield.md | CrownDamageShield | CrownPassiveDamage的EffectTask参数 |
 | CrownSkillDelayedAreaCells.md | CrownSkillDelayedAreaCells | CrownSkillRules.QueryCells，延迟区域只读选格。 |
@@ -73,15 +77,17 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownAnimationOverlayPresentation.md | CrownAnimationOverlayPresentation | 配置引用：Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_ActionSurge.asset至Level5同名资产 / PresentationTaskKey；独立白色光束样式。 |
 | CrownAnimationAimedOverlayPresentation.md | CrownAnimationAimedOverlayPresentation | 普通龙息及原定向叠层，七字段契约保持兼容。 |
 | CrownAnimationImpactFootprint.md | CrownAnimationImpactFootprint | 约翰洗礼的目标光翼和招募入场光柱调用，按附着单位占地短边缩放并贴合脚底。 |
+| CrownGroundImpactPlacement.md | CrownGroundImpactPlacement | 食人魔插地箭矢的命中动画调用，按命中格与射击朝向放置特效。 |
 | CrownAnimationAreaOverlayPresentation.md | CrownAnimationAreaOverlayPresentation | 主动龙息，主体持帧、固定喷口至区域的独立喷流及末帧渐隐。 |
 | CrownAnimationWindmillPresentation.md | CrownAnimationWindmillPresentation | Windmill资产的PresentationTaskKey，配置挥击虚影。 |
 | CrownAnimationRecoveryPresentation.md | CrownAnimationRecoveryPresentation | CrownSkillRingTargets恢复声明，配置恢复姿态虚影。 |
 | CrownSkillKnighthood.md | CrownSkillKnighthood | 两条乔治授勋技能的 EffectTask，沿统一执行入口调用。 |
-| CrownSkillTimedAttributes.md | CrownSkillTimedAttributes | CrownSkillCsvData.csv的EffectTask，经统一技能执行入口施加自身限时标准属性来源。 |
+| CrownSkillTimedAttributes.md | CrownSkillTimedAttributes | CrownSkillCsvData.csv 的 EffectTask，经统一技能入口为自身、命中单位或选定友军挂载限时属性。 |
 | CrownSkillPrayer.md | CrownSkillPrayer | CrownSkillCsvData / northern-prayer / EffectTask |
+| [CrownSkillContactCharge](CrownSkillContactCharge.md) | CrownSkillContactChargeCells / CrownSkillContactCharge | northern-crushing-charge 的范围查询与正式结算。 |
 | [CrownSkillHornToss](CrownSkillHornToss.md) | CrownSkillHornCells / CrownSkillHornToss | northern-horn-toss CastCellTask / EffectTask |
 | CrownSkillCharge.md | CrownSkillChargeCells / CrownSkillCharge / CrownAnimationCharge / CrownAnimationChargePush | 冲锋查询与效果共享CrownSkillChargeScan，按图组合扫描、移动、伤害与反伤；正式动画表现入口。 |
-| CrownDamageSplash.md | CrownPassiveDamage | CSV配置：CrownSkillCsvData.csv / Id=mammoth-splash / PassiveTask及PassiveBlackboard.EffectTask；半猛犸天生攻击溅射。 |
+| CrownDamageSplash.md | CrownPassiveDamage | CSV配置：CrownSkillCsvData.csv / 半猛犸横扫和格里兹克融合部队的爆破被动，按 PassiveTask 和 PassiveBlackboard.EffectTask 接入。 |
 | CrownDelayedAreaBurst.md | CrownDelayedAreaBurst | CSV配置：CrownSkillCsvData.csv / Id=goblin-chaos-orb / EffectBlackboard.AreaBurstTask；区域到期时按捕获等级解析炸裂动画。 |
 | CrownAttackDynamic.md | CrownAttackDynamicRanged | CSV配置：CrownAttackCsvData.csv，Empire_RobinHood_PrimaryAttack、Empire_RobinHood_Snipe与Empire_RobinHood_Volley的BuildTask；远程动态伤害构建。 |
 | CrownAttackDynamic.md | CrownAttackDynamicMelee | CSV配置：CrownAttackCsvData.csv，Empire_RobinHood_MeleeAttack.BuildTask；近战与反击动态伤害构建。 |

@@ -6,6 +6,7 @@ namespace HighLevelWar
 {
     public sealed class CrownTechnologyController : CrownDropdownControllerBase<CrownTechnologyView>
     {
+        private static readonly Unity.Profiling.ProfilerMarker technologyRefreshMarker=new("HighLevelWar.UI.TechnologyRefresh");
         private CrownBattleComponent component;
         private ListenableItemListener changed;
         private RectTransform trigger;
@@ -16,7 +17,9 @@ namespace HighLevelWar
         private readonly List<CrownTechnologyCsvData> catalog=new();
         public CrownBattleComponent BattleData=>component;
         public static string[] Buildings(CrownFaction faction)=>faction==CrownFaction.Empire?new[]{BbxCommon.LocApi.GetLocText("CROWN_TEXT_0779"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0780"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0781"),BbxCommon.LocApi.GetLocText("CROWN_TECH_BUILDING_TRAINING_GROUND")}:
-            faction==CrownFaction.Republic?new[]{BbxCommon.LocApi.GetLocText("CROWN_TEXT_0783"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0784"),BbxCommon.LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0786")}:System.Array.Empty<string>();
+            faction==CrownFaction.Republic?new[]{BbxCommon.LocApi.GetLocText("CROWN_TEXT_0783"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0784"),BbxCommon.LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0786")}:
+            faction==CrownFaction.Northern?new[]{LocApi.GetLocText("CROWN_TECH_BUILDING_NORTHERN_COURT"),LocApi.GetLocText("CROWN_TEXT_0780"),LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS")}:
+            faction==CrownFaction.Goblin?new[]{LocApi.GetLocText("CROWN_TECH_GOBLIN_ARMORY"),LocApi.GetLocText("CROWN_TECH_GOBLIN_PIT"),LocApi.GetLocText("CROWN_TECH_GOBLIN_SHAMAN_HUT")}:System.Array.Empty<string>();
         public static string TierName(CrownFaction faction,int tier)=>CrownUiText.BaseName(faction,tier);
         public void Open(RectTransform icon,CrownBattleComponent data=null)
         {
@@ -33,12 +36,12 @@ namespace HighLevelWar
             m_View.Technologies.ClearItems();catalog.Clear();
             var s=component?.State;if(s==null){Hide();return;}
             var buildings=Buildings(s.Armies[s.CurrentPlayer].Info.Faction);catalog.AddRange(CrownTechnologyRules.Catalog(s.Armies[s.CurrentPlayer].Info.Faction));
-            if(buildings.Length!=m_View.BuildingLabels.Length || catalog.Count==0){Hide();return;}
+            if(buildings.Length>m_View.BuildingLabels.Length || catalog.Count==0){Hide();return;}
             CrownTechnologyRules.ValidateCatalog();
             positions.Clear();m_View.Connections.ClearItems();
             // Keep first/last rows clear of the viewport's soft clipping bands.
-            float[] tops=new float[5];tops[0]=118;
-            for(int row=0;row<4;row++)
+            float[] tops=new float[buildings.Length+1];tops[0]=118;
+            for(int row=0;row<buildings.Length;row++)
             {
                 var remaining=catalog.FindAll(d=>d.Building==buildings[row]);
                 float cursor=tops[row]+20;
@@ -77,15 +80,13 @@ namespace HighLevelWar
                 tops[row+1]=Mathf.Max(tops[row]+(row<2?236:180),cursor+looseRows*104+20);
             }
             // Outer frame and inset viewport together reserve 48 units outside Content.
-            float contentHeight=tops[4]+44;panelHeight=Mathf.Min(MaximumPanelHeight,contentHeight+48);
+            float contentHeight=tops[buildings.Length]+44;panelHeight=Mathf.Min(MaximumPanelHeight,contentHeight+48);
             m_View.Panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,panelHeight);
             m_View.SlideClip.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,panelHeight);
             m_View.Content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,contentHeight);
             var cards=(RectTransform)m_View.Technologies.transform;var links=(RectTransform)m_View.Connections.transform;
             cards.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,contentHeight);links.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,contentHeight);
             cards.anchoredPosition=links.anchoredPosition=new Vector2(0,-contentHeight*.5f);
-            m_View.Scroll.vertical=contentHeight>m_View.Scroll.viewport.rect.height;
-            m_View.Scroll.verticalScrollbar.gameObject.SetActive(m_View.Scroll.vertical);
             m_View.Scroll.StopMovement();m_View.Scroll.verticalNormalizedPosition=1;
             for(int i=0;i<3;i++)
             {
@@ -93,10 +94,15 @@ namespace HighLevelWar
                 mask.anchoredPosition=new Vector2(mask.anchoredPosition.x,-contentHeight*.5f);
                 var column=m_View.ColumnLines[i];column.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,contentHeight-106);
                 column.anchoredPosition=new Vector2(column.anchoredPosition.x,-contentHeight*.5f-53);
-                m_View.RowLines[i].anchoredPosition=new Vector2(0,-tops[i+1]);
+                bool showLine=i+1<buildings.Length;
+                m_View.RowLines[i].gameObject.SetActive(showLine);
+                if(showLine)m_View.RowLines[i].anchoredPosition=new Vector2(0,-tops[i+1]);
             }
-            for(int row=0;row<4;row++)
+            for(int row=0;row<m_View.BuildingLabels.Length;row++)
             {
+                bool showLabel=row<buildings.Length;
+                m_View.BuildingLabels[row].gameObject.SetActive(showLabel);
+                if(!showLabel)continue;
                 m_View.BuildingLabels[row].text=buildings[row];var label=m_View.BuildingLabels[row].rectTransform;
                 label.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,tops[row+1]-tops[row]);
                 label.anchoredPosition=new Vector2(label.anchoredPosition.x,-(tops[row]+tops[row+1])*.5f);
@@ -111,7 +117,10 @@ namespace HighLevelWar
         }
         private void HoverTechnology(string id,bool entered)
         {
-            if(entered)hoveredTechnology=id;else if(hoveredTechnology==id)hoveredTechnology=null;
+            if(!entered && hoveredTechnology!=id)return;
+            string next=entered?id:null;
+            if(hoveredTechnology==next)return;
+            hoveredTechnology=next;
             Refresh();
         }
         private void RefreshResourcePreview()
@@ -128,13 +137,18 @@ namespace HighLevelWar
             var s=component?.State;if(s==null || component.Commands.Count>0 || s.Phase!=CrownPhase.Ready)return;
             var home=CrownTechnologyRules.Headquarters(s,s.CurrentPlayer);if(home==null)return;
             bool cancel=s.Armies[s.CurrentPlayer].Progression.Research.TechnologyId==id;
-            if(!cancel && CrownTechnologyRules.Problems(s,s.CurrentPlayer,DataApi.GetData<CrownTechnologyCsvData>(id)).Count>0)return;
+            if(!cancel && CrownTechnologyRules.Problems(s,s.CurrentPlayer,DataApi.GetData<CrownTechnologyCsvData>(id),out bool resourcesMissing).Count>0)
+            {
+                if(resourcesMissing && CrownObserver.CanControl(s))UiApi.GetUiController<CrownBoardController>()?.ShowResourceShortage();
+                return;
+            }
             component.Commands.Enqueue(new CrownAction{Kind=cancel?CrownActionKind.CancelOrder:CrownActionKind.Research,
                 Player=s.CurrentPlayer,Revision=s.Revision,Building=home.Id,TechnologyId=id});
             RefreshResourcePreview();
         }
         private void Refresh()
         {
+            using var profile=technologyRefreshMarker.Auto();
             var s=component?.State;
             if(s==null || !CrownObserver.CanControl(s) || s.Winner!=-2){Hide();return;}
             var faction=s.Armies[s.CurrentPlayer].Info.Faction;var home=CrownTechnologyRules.Headquarters(s,s.CurrentPlayer);
@@ -153,7 +167,12 @@ namespace HighLevelWar
         private void Layout()
         {
             var board=UiApi.GetUiController<CrownBoardController>();
-            LayoutDropdown(Dropdown,m_View.Panel,board?.ResourceBar,m_View.SlideClip);
+            LayoutDropdown(Dropdown,m_View.Panel,board?.ResourceBar,m_View.SlideClip,
+                above:board?.UnitInfoVisibleTop,bottomInset:board?.PanelFrameInset(m_View.Panel)??0,maxHeight:panelHeight);
+            bool scroll=m_View.Content.rect.height>m_View.Scroll.viewport.rect.height;
+            m_View.Scroll.vertical=scroll;
+            if(m_View.Scroll.verticalScrollbar.gameObject.activeSelf!=scroll)
+                m_View.Scroll.verticalScrollbar.gameObject.SetActive(scroll);
         }
         public bool ContainsPointer()
         {

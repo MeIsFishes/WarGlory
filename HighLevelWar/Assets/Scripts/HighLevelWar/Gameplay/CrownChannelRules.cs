@@ -78,48 +78,29 @@ namespace HighLevelWar
             }
             finally{due.Clear();due.CollectToPool();}
         }
-        public static bool HasPlacement(CrownBattleState state,CrownUnitState caster,string summonId)
-        {
-            for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++)
-                if(Math.Abs(x)+Math.Abs(y)==1 && PlacementProblem(state,caster,summonId,new CrownCell(caster.Cell.X+x,caster.Cell.Y+y))==null)return true;
-            return false;
-        }
-        public static string PlacementProblem(CrownBattleState state,CrownUnitState caster,string summonId,CrownCell cell)
-        {
-            var definition=DataApi.GetData<CrownSummonCsvData>(summonId);
-            var map=CrownBoardRules.Map(state);
-            if(definition==null || caster.Channel!=null || caster.Summon!=null || caster.Acted || !map.InBounds(cell) ||
-                caster.Cell.Distance(cell)!=1 || !CrownBoardRules.CellVisible(state,caster.Owner,cell) ||
-                CrownBoardRules.UnitAt(state,cell)!=null || CrownBoardRules.BuildingAt(state,cell)!=null)
-                return LocApi.GetLocText("CROWN_CHANNEL_INVALID_SITE");
-            var terrain=map.BaseTerrain(cell);
-            if(terrain is not (CrownTerrain.Plain or CrownTerrain.Road or CrownTerrain.Forest or CrownTerrain.Hill))
-                return LocApi.GetLocText("CROWN_CHANNEL_INVALID_SITE");
-            return null;
-        }
         internal static bool Begin(CrownBattleState state,CrownUnitState caster,string summonId,CrownCell cell,CrownSkillCsvData skill)
         {
-            if(PlacementProblem(state,caster,summonId,cell)!=null)return false;
             if(skill==null || string.IsNullOrWhiteSpace(skill.ChannelTask) || string.IsNullOrWhiteSpace(skill.ChannelAnimationGroup))
                 throw new InvalidOperationException("A channeling skill requires its own animation Task");
-            var definition=DataApi.GetData<CrownSummonCsvData>(summonId);
-            int ready=checked(state.Armies[caster.Owner].Info.OwnTurn+definition.ConstructionTurns);
-            var tower=CrownEconomyRules.AddUnit(state,definition.UnitId,caster.Owner,cell,true);
-            tower.Summon=new CrownSummonState{DefinitionId=summonId,SummonerId=caster.Id,ReadyOwnTurn=ready,AttackId=definition.AttackId};
-            caster.Channel=new CrownChannelState{DefinitionId=summonId,SkillId=skill.Id,TargetUnitId=tower.Id,OriginCell=caster.Cell,ReadyOwnTurn=ready};
-            CrownSummonRules.Inherit(state,caster,tower);
-            tower.Hp=CrownBoardRules.UnitData(tower).Hp;
+            if(string.IsNullOrEmpty(skill.SummonId) || !string.IsNullOrEmpty(summonId) && summonId!=skill.SummonId)return false;
+            var definition=DataApi.GetData<CrownSummonCsvData>(skill.SummonId);
+            if(definition?.ControlMode!=CrownSummonControlMode.Automatic)return false;
+            var summon=CrownSummonRules.Create(state,caster,skill,definition,cell);
+            if(summon==null)return false;
+            int ready=summon.Summon.ReadyOwnTurn;
+            caster.Channel=new CrownChannelState{Kind=ECrownChannelKind.Construction,DefinitionId=definition.Id,
+                SkillId=skill.Id,TargetUnitId=summon.Id,OriginCell=caster.Cell,ReadyOwnTurn=ready};
             caster.Acted=caster.Moved=true;
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="持续施法",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,
-                ChannelStateCaptured=true,ChannelAfter=caster.Channel.Copy()});
-            CrownSummonRules.RecordSpawn(state,tower);
-            UnityEngine.Debug.Log("[CrownFlow] channel-start caster="+caster.Id+" summon="+tower.Id+" ready="+ready+" cell="+cell);
+            Capture(state,caster);
+            CrownSummonRules.RecordSpawn(state,summon);
+            UnityEngine.Debug.Log("[CrownFlow] channel-start caster="+caster.Id+" summon="+summon.Id+" ready="+ready+" cell="+summon.Cell);
             return true;
         }
         public static void Cancel(CrownBattleState state,CrownUnitState caster,string reason)
         {
             var channel=caster.Channel;if(channel==null)return;
             caster.Channel=null;
+            CrownUnitChanges.Detail(caster);
             CrownBattleLog.Add(state,new CrownBattleEvent{Kind="持续施法",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,
                 ChannelStateCaptured=true});
             if(channel.Kind==ECrownChannelKind.LifeDrain)

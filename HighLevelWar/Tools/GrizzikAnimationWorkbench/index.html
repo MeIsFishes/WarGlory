@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="格里兹克召唤物逐帧预览与动画调参">
+<title>铁冠王 · 召唤动画工作台</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="board.js"></script>
+<script defer src="combat.js"></script>
+<script defer src="effect-shader.js"></script>
+<script defer src="chain-blast.js"></script>
+<script defer src="cannon-effects.js"></script>
+<script defer src="birth-smoke.js"></script>
+<script defer src="preview.js"></script>
+<script defer src="sound.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img id="brand-icon" alt=""><div><div class="eyebrow">格里兹克 · 抢冠</div><h1>召唤动画工作台</h1></div></div>
+  <div class="top-actions"><button id="import">导入预设</button><button id="export" class="primary">导出预设</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+</header>
+<main class="workspace">
+  <aside class="library panel" aria-label="召唤物列表">
+    <div class="panel-label"><h2>召唤物</h2><span id="count"></span></div>
+    <input id="search" type="search" aria-label="搜索召唤物" placeholder="搜索名称、组件或 ID">
+    <div class="filters" id="filters" aria-label="融合筛选"></div>
+    <div class="filters"><button id="ranged-filter" type="button" aria-pressed="false">只看远程单位</button></div>
+    <div id="units" class="unit-list"></div>
+  </aside>
+  <section class="panel studio" aria-label="动画预览">
+    <div class="unit-head"><div><div id="recipe" class="eyebrow"></div><h2 id="unit-name"></h2></div><span id="footprint"></span></div>
+    <nav id="actions" class="actions" aria-label="动作"></nav>
+    <div class="board-tools">
+      <div id="placement" class="placement" aria-label="棋盘落点"></div>
+      <select id="enemy-choice" aria-label="选择棋盘单位"></select>
+      <label class="board-map">地图
+        <select id="board-map"><option value="plain">平地</option><option value="terrain">混合地形</option></select>
+      </label>
+      <button id="reset-board" type="button">重置棋盘</button>
+    </div>
+    <div class="viewport" id="viewport">
+      <canvas id="preview" tabindex="0" aria-label="棋盘，用鼠标选格或用方向键和回车"></canvas>
+      <div class="stage-top"><span id="scene"></span><span id="image-status" role="status"></span></div>
+      <div class="stage-bottom"><span>4 × 4 棋盘 · 每格 48 地图单位</span><span id="zoom-value"></span></div>
+    </div>
+    <div class="view-tools">
+      <label><input id="grid" type="checkbox" checked>参考线</label>
+      <label><input id="ghost" type="checkbox">待机对照</label>
+      <label><input id="mirror" type="checkbox">反转朝向</label>
+      <label><input id="original" type="checkbox">原始参数</label>
+      <label class="zoom">缩放 <input id="zoom" type="range" min="0.6" max="3" value="1" step="0.05"></label>
+    </div>
+    <section class="timeline" aria-label="时间轴">
+      <div class="transport">
+        <button id="play" class="primary">播放</button>
+        <button id="restart" type="button">从头播放</button>
+        <button id="prev" aria-label="上一帧" title="上一帧">‹</button><button id="next" aria-label="下一帧" title="下一帧">›</button>
+        <label><input id="loop" type="checkbox">循环</label>
+        <select id="speed" aria-label="播放速度"><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select><span class="times">×</span>
+        <output id="clock">0.00 s</output>
+      </div>
+      <div class="audio-tools">
+        <label><input id="audio-enabled" type="checkbox" checked>音效</label>
+        <label>音量 <input id="audio-volume" type="range" min="0" max="100" value="85" aria-label="音效音量"></label>
+        <output id="audio-meter">85%</output>
+        <button id="audition" type="button">试听音效</button>
+        <span id="audio-status" role="status"></span>
+      </div>
+      <div class="audio-tools">
+        <label>弓箭脱手音效 <select id="bow-sound"></select></label>
+        <button id="audition-bow" type="button">试听脱手声</button>
+      </div>
+      <div class="audio-tools" id="bomb-release-controls" hidden>
+        <label>炸弹脱手音效 <select id="bomb-sound"></select></label>
+        <button id="audition-bomb" type="button">试听炸弹脱手声</button>
+      </div>
+      <div class="audio-tools" id="anchor-impact-controls" hidden>
+        <label>战锚落地音效 <select id="anchor-sound"></select></label>
+        <button id="audition-anchor" type="button">试听落地声</button>
+      </div>
+      <input id="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="播放时间">
+      <div id="markers" class="markers"></div>
+      <div class="panel-label frame-heading"><h3 id="frame-heading">动作帧</h3><span id="frame-count"></span></div>
+      <div id="frames" class="frames"></div>
+    </section>
+  </section>
+  <aside class="panel inspector" aria-label="动画精调">
+    <div class="panel-label"><h2>检查器</h2><span id="edited"></span></div>
+    <div class="inspector-tabs" id="inspector-tabs"></div>
+    <div id="inspector-body" class="inspector-body"></div>
+    <div class="inspector-footer"><button id="reset">恢复当前项默认值</button></div>
+  </aside>
+</main>
+<footer class="footer"><span id="coverage"></span><span id="notice" role="status">空格播放 / 暂停 · ← → 切换帧</span></footer>
+<div id="audio-bank" hidden></div>
+</body>
+</html>

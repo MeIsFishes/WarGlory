@@ -6,6 +6,8 @@
 
 `CrownSettingsController`在战斗中取得`CrownBattleComponent`，显示/隐藏时配对增加/减少`UiBlockers`；交接阶段立即隐藏。它不修改战斗State。设置由`CrownPreferences.Current`持有，独立存入PlayerPrefs的`Crown.Preferences.v1`。
 
+战场显示模式随同一份偏好保存，旧偏好缺少该字段时使用标准模式。Tab 固定用于战场显示，改键时保留该键。单位切换默认使用 Q。加载已有配置时，将占用 Tab 的操作迁移到该操作的默认键，默认键已占用时选用一个空闲数字键。
+
 ### 1.2 Csv和ScriptableObject配置项
 
 没有直接读取兵种CSV。静态控件来自`Assets/Resources/Crown/UI/CrownSettings.prefab`，由`CrownSettingsUiBuilder`维护；菜单/战斗UiScene分别从对应UI编辑场景导出。四页签、六滑杆、九改键按钮及显示确认层都通过View序列化引用。

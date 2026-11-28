@@ -8,11 +8,19 @@ namespace HighLevelWar
     {
         public const string ConstructionSiteKey = "Crown_Settlement_ConstructionSite";
         public const string SiteDemolitionId = "SettlementSiteDemolish";
+        public const string CollapseSound = "Crown_Settlement_RubbleCollapse";
+        public const float ModelSwapSeconds = 2.4f;
+        public const float TransitionSeconds = 3.5f;
+        internal const string CompletedKind = "建筑完成";
 
         public static bool IsAnimated(CrownBattleEvent entry) =>
-            (entry.Kind == "建筑完成" || entry.Kind == "建筑拆除" || entry.Kind == "取消建造");
+            (entry.Kind == CompletedKind || entry.Kind == "建筑拆除" || entry.Kind == "取消建造");
 
         public static float Duration(CrownBattleEvent entry,CrownBuildingDefinition definition)
-            =>!IsAnimated(entry)?0:CrownSettlementTransitionCsvData.Require(definition,entry).Duration;
+        {
+            if(!IsAnimated(entry))return 0;
+            CrownSettlementTransitionCsvData.Require(definition,entry);
+            return TransitionSeconds;
+        }
     }
 }

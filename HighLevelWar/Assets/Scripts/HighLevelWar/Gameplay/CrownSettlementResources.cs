@@ -14,15 +14,6 @@ namespace HighLevelWar
         {
             if(template==null)return;
             if(template.BuildLimit<=0)return;
-            foreach(string id in template.ConstructionVisualIds)
-            {
-                var visual=DataApi.GetData<CrownSettlementVisualCsvData>(id)
-                    ??throw new InvalidOperationException("Missing settlement visual: "+id);
-                clips.Add(CrownAnimationRules.Presentation(visual.ConstructionAnimationId));
-                clips.Add(CrownAnimationRules.Presentation(visual.DemolitionAnimationId));
-            }
-            clips.Add(CrownAnimationRules.Presentation(CrownSettlementPresentation.SiteDemolitionId));
-            clips.Add(CrownAnimationRules.Presentation("Upgrade-Smoke"));
             clips.Add(CrownAnimationRules.Presentation("Upgrade-Mallet"));
             foreach(var model in DataApi.GetEnumerator<CrownSettlementModelCsvData>())
                 if(model.TemplateId==template.Id)
@@ -38,8 +29,6 @@ namespace HighLevelWar
                     ??throw new ArgumentException("Missing complete settlement source: "+transition.FromModelId);
                 if(from.TemplateId!=template.Id)continue;
                 transition.Validate();transitions.Add(transition);
-                clips.Add(transition.BodyAnimation);
-                foreach(string id in transition.AnimationIds)clips.Add(CrownAnimationRules.Presentation(id));
             }
         }
 

@@ -15,13 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_Outlaw_Idle
-  Script: "\u6CD5\u5916\u72C2\u5F92Idle\u9884\u5907\u59FF\u6001\uFF1B\u6210\u5E74\u6BD4\u4F8B\u3001\u957F\u5F13\u3001\u666E\u901A\u957F\u7EC6\u71C3\u70E7\u7206\u7834\u7BAD\u3002\u5F85\u673A/\u75B2\u52B3\u547C\u5438\uFF0C\u79FB\u52A8\u53CC\u4F4E\u6B65\u54040.6\u79D2\uFF0C\u8FD1\u6218\u4E3A\u6C34\u5E73/\u659C\u4E0A\u523A\u77ED\u767D\u6954\uFF0C\u8F7B\u91CD\u53D7\u51FB\u4FDD\u7559\u6B66\u88C5\uFF1B\u65E0\u8FDC\u7A0B\u914D\u7F6E\u6216\u73A9\u6CD5\u7ED1\u5B9A\u3002"
+  Script: "\u6CD5\u5916\u72C2\u5F92\u4FDD\u7559\u5BBD\u6A90\u5E3D\u3001\u84DD\u9762\u5DFE\u3001\u7EF3\u8170\u5E26\u548C\u7BAD\u888B\uFF0C\u5E73\u65F6\u6301\u68A8\u82B1\u67AA\uFF0C\u53CD\u66F2\u5F13\u6302\u5728\u80A9\u80CC\u3002\u4E24\u5F20\u81EA\u7136\u7AD9\u59FF\u4EA4\u66FF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_Outlaw_Idle_A
-      Offset: {x: 0, y: 0}
+      Offset: {x: 4.8621764, y: -0.115592144}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.0661014
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_GrizzikFusion_Outlaw_Idle_B
-      Offset: {x: 0.073365234, y: -0.036682617}
+      Offset: {x: 6.3829727, y: 0.020060556}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.5948778
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2
@@ -56,11 +56,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0.5, y: 0.5}
   references:
     version: 2

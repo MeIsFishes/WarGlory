@@ -11,6 +11,7 @@ namespace HighLevelWar.Editor
         private PreviewRenderUtility preview;
         private GameObject root;
         private CrownVillageController village;
+        private CrownSettlementPartController effects;
         private RenderTexture target;
         private CrownSettlementModelsWindow.ModelEntry current;
         private CrownSettlementModelsWindow.BuildEntry framingBuild;
@@ -32,7 +33,12 @@ namespace HighLevelWar.Editor
             if (!hasFraming || framingBuild != build)
             {
                 framingBounds = ApplyPose(entry, null, 0);
-                if (build != null)
+                if (build?.Transition != null)
+                {
+                    framingBounds.Encapsulate(ApplyPose(entry, build, 1f));
+                    framingBounds.Encapsulate(ApplyPose(entry, build, build.Duration));
+                }
+                else if (build != null)
                 {
                     // Use one envelope for the whole authored sequence, never refit to the current frame.
                     for (int i = 0; i < build.Clip.Frames.Length; i++)
@@ -53,18 +59,33 @@ namespace HighLevelWar.Editor
 
         private Bounds ApplyPose(CrownSettlementModelsWindow.ModelEntry entry, CrownSettlementModelsWindow.BuildEntry build, float seconds)
         {
-            var appearance = build?.Appearance ?? entry.Appearance;
+            bool beforeSwap = build?.Transition != null && seconds < CrownSettlementPresentation.ModelSwapSeconds;
+            var appearance = beforeSwap ? build.SourceAppearance : build?.Appearance ?? entry.Appearance;
             village.WholeAppearance(entry.Layout, entry.Model, appearance, Vector2.zero);
-            if (build == null || seconds >= build.Clip.Duration) village.WholeModel(build?.Target ?? entry.Sprite);
-            else if (entry.Model.Headquarters) village.WholeFrame(build.Clip, seconds);
-            else if (build.Clip.SettlementBody != null)
-                village.WholeTransition(build.Source, build.Target, build.Clip, seconds, build.Foundation, true);
-            else village.WholeConstruction(build.Source, build.Target, build.Clip, seconds, appearance.ConstructionRegion, appearance.ConstructionFullFrame);
+            effects.Conceal();
+            if (build == null || seconds >= build.Duration) village.WholeModel(build?.Target ?? entry.Sprite);
+            else if (build.Transition == null) village.WholeFrame(build.Clip, seconds);
+            else
+            {
+                village.WholeModel(beforeSwap ? build.Source : build.Target);
+                var effectAppearance = build.Transition.Kind == ECrownSettlementTransitionKind.Build ? build.Appearance : build.SourceAppearance;
+                effects.TransitionEffects(seconds, Vector2.zero, entry.Model, entry.Layout.Document, effectAppearance, build.Transition,
+                    key => BbxCommon.ResourceApi.TryGetPreparedAnimationSprite(key,out var sprite) ? sprite : null);
+            }
             Canvas.ForceUpdateCanvases();
             // Edit Mode does not reliably dispatch RectTransform geometry callbacks before a camera render.
             var graphic = village.DrawRoot.GetComponent<CrownSpriteVisual>();
             graphic.Refresh();
-            return graphic.Renderer.bounds;
+            var bounds = graphic.Renderer.bounds;
+            if (effects.IsDrawn)
+            {
+                var view = effects.GetComponentInChildren<CrownSettlementPartView>(true);
+                view.Smoke.Refresh();
+                view.Mallet.Refresh();
+                if (view.Smoke.enabled) bounds.Encapsulate(view.Smoke.Renderer.bounds);
+                if (view.Mallet.enabled) bounds.Encapsulate(view.Mallet.Renderer.bounds);
+            }
+            return bounds;
         }
 
         private void Initialize()
@@ -78,6 +99,10 @@ namespace HighLevelWar.Editor
                 var canvas = root.GetComponent<Canvas>(); canvas.renderMode = RenderMode.WorldSpace; canvas.worldCamera = preview.camera;
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownVillage.prefab");
                 village = (CrownVillageController)UiApi.OpenUiController(prefab.GetComponent<CrownVillageView>(), UiApi.GetUiControllerTypeId<CrownVillageController>(), root.transform);
+                var partPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownSettlementPart.prefab");
+                effects = (CrownSettlementPartController)UiApi.OpenUiController(partPrefab.GetComponent<CrownSettlementPartView>(), UiApi.GetUiControllerTypeId<CrownSettlementPartController>(), root.transform);
+                effects.Bind((RectTransform)root.transform, Vector2.zero);
+                effects.SetDrawOrder(CrownSpriteOrder.Effects-1);
                 foreach (var child in root.GetComponentsInChildren<Transform>(true)) child.gameObject.layer = 30;
                 target = new RenderTexture(512, 512, 24, RenderTextureFormat.ARGB32) { hideFlags = HideFlags.HideAndDontSave };
                 target.Create();
@@ -91,6 +116,7 @@ namespace HighLevelWar.Editor
 
         public void Dispose()
         {
+            if (effects != null) { effects.Close(); effects.Destroy(); effects = null; }
             if (village != null) { village.Close(); village.Destroy(); village = null; }
             if (preview != null) preview.camera.targetTexture = null;
             preview?.Cleanup(); preview = null; root = null; current = null; framingBuild = null; hasFraming = false;

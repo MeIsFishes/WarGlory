@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_GrizzikFusion_Spearman_Spawn
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_GrizzikFusion_Spearman_Spawn
+  Script: "\u5355\u624B\u9AD8\u4E3E\u6B22\u547C\uFF0C\u540C\u65F6\u64AD\u653E\u5F81\u53EC\u767D\u5149\uFF0C\u6B22\u547C\u7ED3\u675F\u540E\u56DE\u5230\u5F85\u673A\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_GrizzikFusion_Spearman_Spawn
+      Offset: {x: 0.03581, y: 2.3587}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1957
+      Seconds: 0.85
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.85
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_ActionSurge_FlashCast;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies:
+    - Kind: 1
+      Key: Crown_ActionSurge_FlashCast
+  GroupId: GrizzikSummonCheer
+  VisualId: Goblin_GrizzikFusion_Spearman
+  ConditionTask: CrownAnimationAlways
+  Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationOverlayPresentation
+  PresentationTaskParameters: Overlay.AnimationKey,string,Shared_Effects_WhiteColumn;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,0.82
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

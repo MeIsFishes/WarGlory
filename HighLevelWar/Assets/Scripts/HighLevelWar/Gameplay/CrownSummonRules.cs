@@ -30,43 +30,60 @@ namespace HighLevelWar
         public static string PlacementProblem(CrownBattleState state,CrownUnitState caster,string summonId,CrownCell cell)
         {
             var definition=DataApi.GetData<CrownSummonCsvData>(summonId);
-            if(definition?.ControlMode!=CrownSummonControlMode.Controlled)return CrownChannelRules.PlacementProblem(state,caster,summonId,cell);
+            if(state==null || caster==null || definition==null ||
+                definition.ConstructionTurns>0 && (caster.Channel!=null || caster.Summon!=null || caster.Acted))
+                return LocApi.GetLocText("CROWN_CHANNEL_INVALID_SITE");
             var unit=DataApi.GetData<CrownUnitCsvData>(definition.UnitId);
-            if(state==null || caster==null || unit==null)
+            if(unit==null)
                 return LocApi.GetLocText("CROWN_CHANNEL_INVALID_SITE");
             var footprint=CrownSkillAreaRules.FromRecordedCell(cell,unit.FootprintWidth,unit.FootprintHeight);
-            return CanPlaceUnit(state,caster.Owner,unit,footprint)?null:LocApi.GetLocText("CROWN_SUMMON_NO_SPACE");
+            return CanPlaceUnit(state,caster.Owner,unit,footprint,allowedTerrains:definition.AllowedTerrains)
+                ?null:LocApi.GetLocText("CROWN_SUMMON_NO_SPACE");
         }
         internal static bool CanPlaceUnit(CrownBattleState state,int viewer,ICrownUnitStats unit,
-            CrownUnitFootprint footprint,CrownUnitState moving=null)
+            CrownUnitFootprint footprint,CrownUnitState moving=null,CrownTerrain[] allowedTerrains=null)
         {
             var map=CrownBoardRules.Map(state);
             if(!footprint.InBounds(map) || CrownBoardRules.FootprintCost(state,unit,footprint.Anchor)<0)return false;
             for(int i=0;i<footprint.Width*footprint.Height;i++)
-                if(!CrownBoardRules.CellVisible(state,viewer,footprint.CellAt(i)) || CrownBoardRules.BuildingAt(state,footprint.CellAt(i))!=null)
+            {
+                var cell=footprint.CellAt(i);
+                if(!CrownBoardRules.CellVisible(state,viewer,cell) || CrownBoardRules.BuildingAt(state,cell)!=null ||
+                    allowedTerrains is { Length: >0 } && Array.IndexOf(allowedTerrains,map.BaseTerrain(cell))<0)
                     return false;
+            }
             foreach(var other in state.Units)
                 if(other!=moving && other.Hp>0 && footprint.Overlaps(CrownBoardRules.Footprint(other)))return false;
             return true;
         }
         public static bool HasPlacement(CrownBattleState state,CrownUnitState caster,CrownSkillCsvData skill)
         {
-            var definition=DataApi.GetData<CrownSummonCsvData>(skill.SummonId);
-            if(definition?.ControlMode!=CrownSummonControlMode.Controlled)return CrownChannelRules.HasPlacement(state,caster,skill.SummonId);
             var query=CrownSkillRules.QueryCells(state,caster,skill,caster.Cell,false);
             try{return query.Problem==null && query.Cells.Count>0;}finally{query.CollectToPool();}
         }
+        internal static CrownUnitState Create(CrownBattleState state,CrownUnitState caster,CrownSkillCsvData skill,
+            CrownSummonCsvData definition,CrownCell cell)
+        {
+            var query=CrownSkillRules.QueryCells(state,caster,skill,cell);
+            try{if(query.Problem!=null || !query.Cells.Contains(cell))return null;}finally{query.CollectToPool();}
+            if(PlacementProblem(state,caster,definition.Id,cell)!=null)return null;
+            var area=CrownSkillRules.CastArea(skill,cell);
+            int turn=state.Armies[caster.Owner].Info.OwnTurn;
+            int ready=checked(turn+definition.ConstructionTurns);
+            var unit=CrownEconomyRules.AddUnit(state,definition.UnitId,caster.Owner,area.Anchor,true);
+            unit.Summon=new CrownSummonState{DefinitionId=definition.Id,SummonerId=caster.Id,ReadyOwnTurn=ready};
+            ApplySummonerUpgrades(caster,unit,definition);
+            if(definition.ConstructionTurns==0)Complete(unit,definition,turn);
+            return unit;
+        }
+
         public static bool SpawnControlled(CrownBattleState state,CrownUnitState caster,CrownSkillCsvData skill,CrownCell cell)
         {
             var definition=DataApi.GetData<CrownSummonCsvData>(skill.SummonId);
             if(definition?.ControlMode!=CrownSummonControlMode.Controlled)return false;
-            var query=CrownSkillRules.QueryCells(state,caster,skill,cell);
-            try{if(query.Problem!=null || !query.Cells.Contains(cell))return false;}finally{query.CollectToPool();}
-            var area=CrownSkillRules.CastArea(skill,cell);
-            var unit=CrownEconomyRules.AddUnit(state,definition.UnitId,caster.Owner,area.Anchor,true);
-            unit.Summon=new CrownSummonState{DefinitionId=definition.Id,SummonerId=caster.Id,Completed=true,
-                ReadyOwnTurn=state.Armies[caster.Owner].Info.OwnTurn,ExpiresOwnTurn=checked(state.Armies[caster.Owner].Info.OwnTurn+definition.Lifetime)};
-            unit.AttributesReady=false;unit.Moved=true;
+            var unit=Create(state,caster,skill,definition,cell);
+            if(unit==null)return false;
+            unit.Moved=true;
             RecordSpawn(state,unit);
             if(!string.IsNullOrEmpty(skill.AnimationGroup))CrownBattleLog.Add(state,new CrownBattleEvent{Kind="技能动画",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,SubjectId=skill.AnimationGroup});
             CrownBoardRules.UpdateVisibility(state);return true;
@@ -79,6 +96,20 @@ namespace HighLevelWar
             {
                 attack.Validate();
                 _=attack.DamageBasis;
+                if(!attack.InheritsProjectile && !string.IsNullOrEmpty(attack.ProjectileId))
+                    _=CrownProjectileCsvData.Require(attack.ProjectileId);
+                if(!string.IsNullOrEmpty(attack.AttackEffectTask) && attack.AttackEffectTask!="Inherit")
+                {
+                    string effectError=TaskApi.ValidateImmediateDefinition(attack.AttackEffectTask,typeof(TaskContextCrownAnimationEvent));
+                    if(effectError!=null)throw new InvalidOperationException(attack.Id+": "+effectError);
+                }
+                if(attack.ReactionShader is { Duration: <=0 })
+                    throw new InvalidOperationException(attack.Id+": reaction Shader requires a positive duration");
+                if(!string.IsNullOrEmpty(attack.ReactionAudioTask))
+                {
+                    string audioError=TaskApi.ValidateImmediateDefinition(attack.ReactionAudioTask,typeof(TaskContextCrownAnimationEvent));
+                    if(audioError!=null)throw new InvalidOperationException(attack.Id+": "+audioError);
+                }
                 string error=TaskApi.ValidateImmediateDefinition(attack.BuildTask,typeof(TaskContextCrownAttackBuild));
                 if(error!=null)throw new InvalidOperationException(attack.Id+": "+error);
             }
@@ -127,11 +158,10 @@ namespace HighLevelWar
                     throw new InvalidOperationException("Summon channel/control mode mismatch: "+skill.Id);
             }
         }
-        public static void Inherit(CrownBattleState state,CrownUnitState caster,CrownUnitState summon)
+        private static void ApplySummonerUpgrades(CrownUnitState caster,CrownUnitState summon,CrownSummonCsvData definition)
         {
             var runtime=summon.Summon;
-            if(runtime==null || runtime.SummonerId!=caster.Id || Controlled(summon))return;
-            var definition=DataApi.GetData<CrownSummonCsvData>(runtime.DefinitionId);
+            if(runtime.Completed)return;
             foreach(string id in caster.HeroUpgrades)
             {
                 if(runtime.InheritedUpgrades.Contains(id))continue;
@@ -151,18 +181,28 @@ namespace HighLevelWar
                 }
                 runtime.InheritedUpgrades.Add(id);
             }
-            int bonus=CrownHeroRules.ModifierAmount(caster,"SummonLifetime");
-            if(runtime.Completed)runtime.ExpiresOwnTurn=checked(runtime.ExpiresOwnTurn+bonus-runtime.LifetimeBonus);
-            runtime.LifetimeBonus=bonus;
-            runtime.AttackId=definition.AttackId;
+            runtime.LifetimeBonus=CrownHeroRules.ModifierAmount(caster,"SummonLifetime");
+            runtime.AttackId=string.IsNullOrEmpty(definition.AttackId)?null:definition.AttackId;
             for(int i=0;i<definition.AlternateUpgradeIds.Length;i++)
                 if(runtime.InheritedUpgrades.Contains(definition.AlternateUpgradeIds[i]))
                 {runtime.AttackId=definition.AlternateAttackIds[i];break;}
             summon.AttributesReady=false;
         }
-        public static void RefreshOwned(CrownBattleState state,CrownUnitState caster)
+        internal static void RefreshConstruction(CrownBattleState state,CrownUnitState caster)
         {
-            foreach(var unit in state.Units)if(unit.Summon?.SummonerId==caster.Id)Inherit(state,caster,unit);
+            if(caster.Channel is not { Kind: ECrownChannelKind.Construction } channel)return;
+            var unit=state.Units.Find(u=>u.Id==channel.TargetUnitId);
+            if(unit?.Summon is not { Completed: false } runtime || runtime.SummonerId!=caster.Id)return;
+            var definition=DataApi.GetData<CrownSummonCsvData>(runtime.DefinitionId);
+            ApplySummonerUpgrades(caster,unit,definition);
+        }
+
+        private static void Complete(CrownUnitState unit,CrownSummonCsvData definition,int turn)
+        {
+            var runtime=unit.Summon;
+            runtime.ExpiresOwnTurn=checked(turn+definition.Lifetime+runtime.LifetimeBonus);
+            runtime.Completed=true;
+            unit.AttributesReady=false;
         }
         public static void RecordSpawn(CrownBattleState state,CrownUnitState unit)
         {
@@ -201,12 +241,11 @@ namespace HighLevelWar
                     {
                         if(runtime.ReadyOwnTurn>turn)continue;
                         var caster=state.Units.Find(u=>u.Id==runtime.SummonerId && u.Hp>0);
-                        if(caster?.Channel?.TargetUnitId!=unit.Id){Remove(state,unit,"interrupted");continue;}
-                        caster.Channel=null;runtime.Completed=true;
-                        unit.AttributesReady=false;
-                        CrownBattleLog.Add(state,new CrownBattleEvent{Kind="持续施法",Actor=caster.Id,Target=caster.Id,Cell=caster.Cell,
-                            ChannelStateCaptured=true});
-                        runtime.ExpiresOwnTurn=checked(turn+definition.Lifetime+runtime.LifetimeBonus);
+                        if(caster?.Channel is not { Kind: ECrownChannelKind.Construction } channel || channel.TargetUnitId!=unit.Id)
+                        {Remove(state,unit,"interrupted");continue;}
+                        Complete(unit,definition,turn);
+                        caster.Channel=null;
+                        CrownChannelRules.Capture(state,caster);
                         CrownBattleLog.Add(state,new CrownBattleEvent{Kind="召唤完成",Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=player,
                             Spawn=CrownSummonEventSnapshot.Capture(unit)});
                         UnityEngine.Debug.Log("[CrownFlow] summon-complete unit="+unit.Id+" ownTurn="+turn+" expires="+runtime.ExpiresOwnTurn+" hp="+unit.Hp);
@@ -268,14 +307,16 @@ namespace HighLevelWar
     [TaskComment("将召唤行为树选定目标交给正式攻击组；不复制伤害或死亡结算")]
     public sealed class TaskOnceCrownSummonAttack : TaskOnceBase
     {
-        public enum EField { }
-        protected override void RegisterFields() { }
+        private CrownHitType hitType=CrownHitType.Inherit;
+        public enum EField { HitType }
+        protected override void RegisterFields()=>RegisterField(EField.HitType,hitType,(f,c)=>hitType=ReadEnum<CrownHitType>(f,c));
+        protected override void OnTaskCollect()=>hitType=CrownHitType.Inherit;
         protected override EOnceState OnExecute()
         {
             var c=(TaskContextCrownSummon)TaskContext;
             if(c.Target==null)return EOnceState.Succeeded;
             var attack=DataApi.GetData<CrownAttackCsvData>(c.AttackId);
-            CrownCombatRules.Resolve(c.State,c.Unit,c.Target,c.Target.Cell,attack.Scatter,c.AttackId,true);
+            CrownCombatRules.Resolve(c.State,c.Unit,c.Target,c.Target.Cell,attack.Scatter,c.AttackId,true,hitType:hitType);
             return EOnceState.Succeeded;
         }
     }

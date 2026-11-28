@@ -1,4 +1,5 @@
 using BbxCommon;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace HighLevelWar
@@ -18,19 +19,64 @@ namespace HighLevelWar
                 var grab=CrownSkillAreaRules.Side(origin,side,2,1);
                 for(int i=0;i<grab.Width*grab.Height;i++)if(map.InBounds(grab.CellAt(i)) && CrownBoardRules.CellVisible(component.State,observer,grab.CellAt(i)))
                 {
-                    var hint=ExtraHint(map,grab.CellAt(i));hint.Preview(null,1,0,null,null,new Color(1,.72f,.18f,.45f));
+                    PaintTarget(map,grab.CellAt(i),1,new Color(1,.72f,.18f,.45f));
                 }
             }
             if(!aim.HasValue || tossSide<0 || CrownSkillTossRules.Side(unit,aim.Value)!=tossSide)return;
             var cell=aim.Value;
-            string error=CrownSkillTossRules.Problem(component.State,unit,cell,out var target,out var landing);
-            if(target==null || target==unit || !CrownBoardRules.UnitVisible(component.State,observer,target))return;
-            var footprint=CrownBoardRules.Footprint(target);
-            for(int i=0;i<footprint.Width*footprint.Height;i++)if(map.InBounds(footprint.CellAt(i)) && CrownBoardRules.CellVisible(component.State,observer,footprint.CellAt(i)))ExtraHint(map,footprint.CellAt(i)).Preview(null,1,0,null,null,new Color(.85f,.5f,1,.6f));
-            if(CrownSkillTossRules.Side(unit,cell)<0)return;
-            landing=CrownSkillTossRules.Reflect(origin,footprint,tossSide);var destinationFootprint=CrownBoardRules.Footprint(target,landing);
-            for(int i=0;i<destinationFootprint.Width*destinationFootprint.Height;i++)if(map.InBounds(destinationFootprint.CellAt(i)) && CrownBoardRules.CellVisible(component.State,observer,destinationFootprint.CellAt(i)))
-                ExtraHint(map,destinationFootprint.CellAt(i)).Preview(null,error==null?1:6,0,null,null,error==null?new Color(.3f,1,.6f,.6f):new Color(1,.3f,.25f,.6f));
+            var targets=SimplePool<List<CrownSkillTossRules.Toss>>.Alloc();
+            try
+            {
+                string error=CrownSkillTossRules.Plan(component.State,unit,cell,targets);
+                foreach(var toss in targets)
+                {
+                    var from=CrownBoardRules.Footprint(toss.Unit);
+                    var landing=CrownBoardRules.Footprint(toss.Unit,toss.Landing);
+                    for(int i=0;i<from.Width*from.Height;i++)
+                    {
+                        var source=from.CellAt(i);var dest=landing.CellAt(i);
+                        if(map.InBounds(source) && CrownBoardRules.CellVisible(component.State,observer,source))
+                            PaintTarget(map,source,1,new Color(.85f,.5f,1,.6f));
+                        if(map.InBounds(dest) && CrownBoardRules.CellVisible(component.State,observer,dest))
+                            PaintTarget(map,dest,error==null?1:6,error==null?new Color(.3f,1,.6f,.6f):new Color(1,.3f,.25f,.6f));
+                    }
+                }
+            }
+            finally{targets.Clear();targets.CollectToPool();}
+        }
+        private void DrawTossBatch(CrownBattleEvent header,CrownMapDefinition map,int observer)
+        {
+            var actor=component.VisualUnits.Find(u=>u.Id==header.Actor);
+            float seconds=component.PresentationTime;
+            if(actor!=null && component.VisualVisible[observer].Contains(actor.Id) && UnitDrawing(actor.Id) is { } drawing)
+            {
+                var clip=component.Animations.Event(component,header.SubjectId,CrownBoardRules.UnitData(actor).VisualId,header);
+                if(seconds<clip.Duration)
+                {
+                    animatedActor=actor.Id;
+                    int index=CrownPresentation.SkillAnimationFrame(clip,seconds);
+                    var frame=clip.Frames[index];
+                    drawing.Pose(Sprite(frame.SpriteKey),frame,CrownPresentation.FacesLeft(component,actor.Id));
+                    RunAnimationEvents(clip,actionSoundFrame,index,false,actor,null,header);
+                    actionSoundFrame=index;
+                }
+            }
+            int start=component.PresentationIndex+1,end=CrownPresentation.AreaBatchEnd(component,header);
+            if(seconds>=header.AreaFlightSeconds)
+            {
+                DrawSharedDamageBatch(start,end,header.AreaFlightSeconds,observer,map,includeSource:true);
+                return;
+            }
+            var art=DataApi.GetData<CrownPresentationData>();
+            for(int i=start;i<end;i++)
+            {
+                var flight=component.PresentationEvents[i];
+                if(!flight.HasDisplacement || flight.Kind!=CrownSkillTossRules.FlightKind)continue;
+                var victim=component.VisualUnits.Find(u=>u.Id==flight.Target);
+                if(victim==null || !component.VisualVisible[observer].Contains(victim.Id) || !animatedTargets.Add(victim.Id))continue;
+                int cursor=-1;
+                DrawEventTarget(flight,actor,victim,seconds,header.AreaFlightSeconds,0,art,map,ref cursor);
+            }
         }
     }
 }

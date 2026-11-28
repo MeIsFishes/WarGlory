@@ -102,7 +102,9 @@ namespace HighLevelWar.Editor
                 CrownEconomyRules.AddUnit(stale.state,"Goblin_GoblinBoy",0,new CrownCell(9,6),false);
                 int count=stale.state.Units.Count,sp=stale.hero.Sp;uint seed=stale.state.RandomState;
                 Check(Cast(stale.state,stale.hero,valid)!=null && !CrownSummonRules.SpawnControlled(stale.state,stale.hero,skill,valid),"execution and direct effect recheck far-corner blocker");
-                Check(stale.state.Units.Count==count && stale.hero.Sp==sp && !stale.hero.Acted && stale.hero.Skills.Single().ReadyOwnTurn==0 && stale.state.RandomState==seed,"failed summon has no cost, cooldown, action or random side effect");
+                Check(stale.state.Units.Count==count && stale.hero.Sp==sp && !stale.hero.Acted &&
+                    stale.hero.Skills.Single(owned=>owned.Id==skill.Id).ReadyOwnTurn==0 && stale.state.RandomState==seed,
+                    "failed summon has no cost, cooldown, action or random side effect");
                 foreach(var edge in new[]{new CrownCell(-1,7),new CrownCell(17,7),new CrownCell(7,0),new CrownCell(7,18)})
                     Check(CrownSummonRules.PlacementProblem(stale.state,stale.hero,skill.SummonId,edge)!=null,"full footprint rejects map edge "+edge);
                 var building=State();building.state.ActiveMap.Buildings.Add(new CrownBuildingDefinition{Id="blocked",Anchor=new CrownCell(9,6)});

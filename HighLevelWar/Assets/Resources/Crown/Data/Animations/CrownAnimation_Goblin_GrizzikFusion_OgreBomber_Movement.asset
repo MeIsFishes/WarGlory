@@ -15,14 +15,26 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_OgreBomber_Movement
-  Script: "\u519B\u9600\u98DF\u4EBA\u9B54\u63B7\u5F39\u624B\u7F8E\u672F\u9884\u5907\uFF1A\u6A44\u6984\u7EFF\u5BBD\u80F8\u8179\u7C97\u81C2\u77ED\u817F\u3001\u8865\u7F00\u68D5\u76AE\u77ED\u8896/\u6D45\u6BDB\u9886/\u4E24\u5C42\u94C1\u80F8\u7247\u4E0E\u4E24\u6728X\u6263\u3001\u84DD\u56F4\u5DFE\u5C16\u8170\u5E03\u3001\u7EF3\u8170\u5E26\u65B9\u6263\u3001\u68D5\u88E4/\u8155\u8E1D\u5E26/\u5404\u8155\u5355\u94C1\u73AF/\u88F8\u8DB3\u3002\u8FD1\u4FA7\u7EFF\u624B\u5C06\u5927\u7070\u94C1\u7403\u6258\u5728\u80A9\u5934\uFF0C\u53EF\u89C1\u77ED\u9888\u7684\u4E00\u6839\u7C97\u672A\u71C3\u5F15\u4FE1\u7A7F\u6307\u7F1D\u5F2F\u51FA\uFF0C\u8FDC\u4FA7\u7A7A\u624B\u4E3A\u718F\u9ED1\u76AE\u80A4\u4E14\u8155\u90E8\u6E10\u53D8\u56DE\u7EFF\uFF0C\u4E0D\u662F\u624B\u5957\u3002\u6392\u9664\u5706\u5F39/\u5F15\u4FE1/\u7559\u767D\u6309\u540C\u79CD\u98DF\u4EBA\u9B54\u5C40\u90E8\u4E3B\u4F53\u53CA2\xD72\u5B9E\u9645\u8DB3\u5E95\u914D\u51C6\uFF1B\u4EC5\u9884\u5907\u5916\u89C2\uFF0C\u672A\u7ED1\u5B9A\u878D\u5408\u6216\u6295\u5C04\u73A9\u6CD5\u3002\u8FD1\u8FDC\u817F\u627F\u91CD\u548C\u906E\u6321\u771F\u5B9E\u4EA4\u6362\uFF0C\u4E24\u5F20\u5404.6\u79D2\uFF0C\u672A\u53E0\u52A0\u7A0B\u5E8F\u6447\u6643\u3002"
+  Script: "\u519B\u9600\u98DF\u4EBA\u9B54\u63B7\u5F39\u624B\u7F8E\u672F\u9884\u5907\uFF1A\u6A44\u6984\u7EFF\u5BBD\u80F8\u8179\u7C97\u81C2\u77ED\u817F\u3001\u8865\u7F00\u68D5\u76AE\u77ED\u8896/\u6D45\u6BDB\u9886/\u4E24\u5C42\u94C1\u80F8\u7247\u4E0E\u4E24\u6728X\u6263\u3001\u84DD\u56F4\u5DFE\u5C16\u8170\u5E03\u3001\u7EF3\u8170\u5E26\u65B9\u6263\u3001\u68D5\u88E4/\u8155\u8E1D\u5E26/\u5404\u8155\u5355\u94C1\u73AF/\u88F8\u8DB3\u3002\u8FD1\u4FA7\u7EFF\u624B\u5C06\u5927\u7070\u94C1\u7403\u6258\u5728\u80A9\u5934\uFF0C\u53EF\u89C1\u77ED\u9888\u7684\u4E00\u6839\u7C97\u672A\u71C3\u5F15\u4FE1\u7A7F\u6307\u7F1D\u5F2F\u51FA\uFF0C\u8FDC\u4FA7\u7A7A\u624B\u4E3A\u718F\u9ED1\u76AE\u80A4\u4E14\u8155\u90E8\u6E10\u53D8\u56DE\u7EFF\uFF0C\u4E0D\u662F\u624B\u5957\u3002\u6392\u9664\u5706\u5F39/\u5F15\u4FE1/\u7559\u767D\u6309\u540C\u79CD\u98DF\u4EBA\u9B54\u5C40\u90E8\u4E3B\u4F53\u53CA2\xD72\u5B9E\u9645\u8DB3\u5E95\u914D\u51C6\uFF1B\u4EC5\u9884\u5907\u5916\u89C2\uFF0C\u672A\u7ED1\u5B9A\u878D\u5408\u6216\u6295\u5C04\u73A9\u6CD5\u3002\u8FD1\u8FDC\u817F\u627F\u91CD\u548C\u906E\u6321\u771F\u5B9E\u4EA4\u6362\uFF0C\u4E24\u5F20\u5404.6\u79D2\uFF0C\u672A\u53E0\u52A0\u7A0B\u5E8F\u6447\u6643\u3002
+    \u79FB\u52A8\u6309\u63A5\u89E6A\u3001\u8FC7\u6B65A\u3001\u63A5\u89E6B\u3001\u8FC7\u6B65B\u5FAA\u73AF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_OgreBomber_Move_A
-      Offset: {x: -0.7382311, y: -0.26248217}
+      Offset: {x: -0.5662523, y: -0.24722615}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 0.9989848
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreBomber_Move_PassingA
+      Offset: {x: -2.8643894, y: 0.000366956}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.8046042
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -30,17 +42,28 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_GrizzikFusion_OgreBomber_Move_B
-      Offset: {x: -0.5905849, y: 0.09843081}
+      Offset: {x: -0.5839135, y: 0.12888752}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 0.9980079
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_GOB_GrizzikFusion_OgreBomber_Move_PassingB
+      Offset: {x: -0.052720398, y: -0.06411147}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.80648774
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_OgreBomber_Movement
@@ -56,11 +79,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

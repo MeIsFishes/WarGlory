@@ -9,6 +9,7 @@ namespace HighLevelWar
         public const int RecruitmentGold = 50;
         public const int SecondRecruitmentGold = 200;
         public const int RecruitmentLimit = 2;
+        public const int RevivalGold = 300, RevivalDiscountPerTurn = 60;
         public const int Supply = 5;
         public static CrownHeroCsvData Definition(string unitId)
         {
@@ -27,7 +28,8 @@ namespace HighLevelWar
         }
         public static bool OwnedOrPending(CrownBattleState state, int owner, string unitId, CrownBuildingState excludeOrder = null)
         {
-            foreach (var unit in state.Units) if (unit.Owner == owner && unit.UnitId == unitId && unit.Hp > 0) return true;
+            foreach (var unit in state.Units) if (RosterOwner(unit) == owner && unit.UnitId == unitId && unit.Summon == null) return true;
+            foreach (var unit in state.FallenHeroes) if (RosterOwner(unit) == owner && unit.UnitId == unitId) return true;
             foreach (var building in state.Buildings)
                 if (!ReferenceEquals(building, excludeOrder) && building.Owner == owner && building.Order == CrownOrderKind.Recruit &&
                     building.UnitId == unitId && CrownEconomyRules.PendingUnits(building) > 0) return true;
@@ -37,7 +39,8 @@ namespace HighLevelWar
         {
             int count=0;
             foreach(var unit in state.Units)
-                if(unit.Owner==owner && unit.Hp>0 && Definition(unit.UnitId)!=null)count++;
+                if(RosterOwner(unit)==owner && unit.Summon==null && Definition(unit.UnitId)!=null)count++;
+            foreach(var unit in state.FallenHeroes)if(RosterOwner(unit)==owner)count++;
             foreach(var building in state.Buildings)
                 if(!ReferenceEquals(building,excludeOrder) && building.Owner==owner && building.Order==CrownOrderKind.Recruit &&
                     Definition(building.UnitId)!=null)count+=CrownEconomyRules.PendingUnits(building);
@@ -45,13 +48,106 @@ namespace HighLevelWar
         }
         public static int RecruitmentCost(CrownBattleState state,int owner)
             =>OccupiedSlots(state,owner)==0?RecruitmentGold:SecondRecruitmentGold;
-        public static string UnitInSlot(CrownBattleState state,int owner,int index)
+        public static int RosterOwner(CrownUnitState unit)=>unit.HeroRecruiter>0?unit.HeroRecruiter-1:unit.Owner;
+        public static CrownUnitState HeroInSlot(CrownBattleState state,int owner,int index,out string unitId)
         {
-            foreach(var unit in state.Units)
-                if(unit.Owner==owner && unit.Hp>0 && Definition(unit.UnitId)!=null && index--==0)return unit.UnitId;
+            unitId=null;
+            if(index<0)return null;
+            // Creation IDs keep the original recruitment order through deaths, returns and snapshot reads.
+            var owned=SimplePool<List<CrownUnitState>>.Alloc();
+            try
+            {
+                foreach(var unit in state.Units)
+                    if(RosterOwner(unit)==owner && unit.Summon==null && Definition(unit.UnitId)!=null)owned.Add(unit);
+                foreach(var unit in state.FallenHeroes)if(RosterOwner(unit)==owner)owned.Add(unit);
+                if(index<owned.Count)
+                {
+                    owned.Sort((a,b)=>a.Id.CompareTo(b.Id));
+                    var unit=owned[index];unitId=unit.UnitId;return unit;
+                }
+                index-=owned.Count;
+            }
+            finally{owned.Clear();owned.CollectToPool();}
             foreach(var building in state.Buildings)
                 if(building.Owner==owner && building.Order==CrownOrderKind.Recruit && Definition(building.UnitId)!=null)
-                    for(int i=0;i<CrownEconomyRules.PendingUnits(building);i++)if(index--==0)return building.UnitId;
+                    for(int i=0;i<CrownEconomyRules.PendingUnits(building);i++)if(index--==0){unitId=building.UnitId;return null;}
+            return null;
+        }
+        public static string UnitInSlot(CrownBattleState state,int owner,int index)
+        {HeroInSlot(state,owner,index,out var id);return id;}
+        public static int RevivalCost(CrownBattleState state,CrownUnitState hero)
+        {
+            long turns=Math.Max(0L,(long)state.Armies[RosterOwner(hero)].Info.OwnTurn-hero.HeroDeathOwnTurn);
+            return (int)Math.Max(0L,RevivalGold-turns*RevivalDiscountPerTurn);
+        }
+        public static bool CollectRevivalPlacements(CrownBattleState state,CrownUnitState hero,CrownBuildingState building,
+            CrownBuildingDefinition definition,HashSet<CrownCell> anchors=null)
+        {
+            int player=state.CurrentPlayer;
+            if(hero==null || RosterOwner(hero)!=player || !state.FallenHeroes.Contains(hero) ||
+                state.Armies[player].Economy.Gold<RevivalCost(state,hero) || building?.Owner!=player ||
+                CrownEconomyRules.Blocked(state,building,false,true))return false;
+            return CrownEconomyRules.CollectRecruitPlacements(state,building,definition,CrownAttributeRules.ForPlayer(state,player,hero.UnitId),anchors);
+        }
+        public static bool CanChooseRevival(CrownBattleState state,CrownUnitState hero)
+        {
+            if(state.Phase!=CrownPhase.Ready)return false;
+            foreach(var definition in CrownBoardRules.Map(state).Buildings)
+                if(CollectRevivalPlacements(state,hero,CrownBoardRules.Building(state,definition.Id),definition))return true;
+            return false;
+        }
+        internal static void SettleRemovedUnit(CrownBattleState state,CrownUnitState unit)
+        {
+            int owner=RosterOwner(unit);
+            if(owner<0 || unit.Summon!=null || Definition(unit.UnitId)==null || state.Armies[owner].Info.Defeated)
+            {unit.CollectToPool();return;}
+            // A retiring controller can also withdraw a living hero recruited by a surviving player.
+            unit.Hp=0;unit.Owner=owner;
+            unit.HeroDeathOwnTurn=state.Armies[owner].Info.OwnTurn;
+            unit.Channel=null;
+            unit.ArrivalBuilding=unit.CaptureBuilding=null;
+            unit.VillageArrival=unit.CaptureProgress=0;
+            unit.Strategy?.Clear();unit.AiFieldReserve=false;unit.AiCompletedObjective=null;unit.SquadRole=ECrownSquadMemberRole.None;
+            unit.MovementPresentationOperation=unit.MovementSpent=0;
+            unit.TemporaryArmor=unit.TemporaryMove=unit.FormationShieldRemaining=unit.FormationShieldGrantedTurn=0;
+            CrownTemporaryShieldRules.Clear(unit);
+            CrownBuffRules.ClearBattlefieldEffects(unit);
+            foreach(var intel in state.Intel)intel?.RevealedUnits.Remove(unit.Id);
+            unit.AttributesReady=false;
+            state.FallenHeroes.Add(unit);
+        }
+        public static string Revive(CrownBattleState state,CrownBuildingState building,int unitId,CrownCell? destination)
+        {
+            var hero=state.FallenHeroes.Find(u=>u.Id==unitId && RosterOwner(u)==state.CurrentPlayer);
+            if(hero==null || !destination.HasValue)return LocApi.GetLocText("CROWN_TEXT_0006");
+            if(building==null || !state.Buildings.Contains(building))return LocApi.GetLocText("CROWN_TEXT_0197");
+            string error=CrownEconomyRules.BuildingError(state,building,false,true);
+            if(error!=null)return error;
+            var army=state.Armies[state.CurrentPlayer];
+            int cost=RevivalCost(state,hero);
+            if(army.Economy.Gold<cost)return LocApi.GetLocText("CROWN_TEXT_0193");
+            var definition=CrownBoardRules.Map(state).Buildings.Find(b=>b.Id==building.Id);
+            var stats=CrownAttributeRules.ForPlayer(state,hero.Owner,hero.UnitId);
+            error=CrownEconomyRules.SelectedSpawnError(state,building,definition,stats,destination.Value);
+            if(error!=null)return error;
+
+            using var resources=CrownResourceRules.Batch(state);
+            // Rebind the retained sources and skills, including technology learned during the absence.
+            CrownAttributeRules.Bind(state,hero);
+            CrownTechnologyRules.ApplyOwnedToUnit(state,hero);
+            CrownSkillRules.EnsurePassives(hero);
+            var current=CrownBoardRules.UnitData(hero);
+            hero.Hp=current.Hp;
+            hero.Shield=checked(current.Shield+hero.GrantedShieldRemaining);
+            hero.Sp=Math.Clamp(hero.Sp,0,current.SpMax);
+            hero.Cell=destination.Value;hero.Acted=true;hero.Moved=hero.Healed=false;
+            hero.HeroDeathOwnTurn=0;
+            state.FallenHeroes.Remove(hero);state.Units.Add(hero);
+            army.Economy.Gold-=cost;
+            CrownUnitChanges.Notify(state,CrownUnitChangeKind.Spawned,hero);
+            CrownFormationRules.Refresh(state);
+            CrownResourceRules.Changed(state);
+            CrownPresentation.RecordRecruitment(state,hero);
             return null;
         }
         public static string RecruitProblem(CrownBattleState state, CrownBuildingState building, string unitId, bool deployment = false)
@@ -76,6 +172,7 @@ namespace HighLevelWar
             unit.HeroLevel = unit.HeroExperience = unit.HeroUpgradePoints = 0;
             var hero = Definition(unit.UnitId);
             if (hero == null) return;
+            unit.HeroRecruiter=unit.Owner+1;
             var progression = DataApi.GetData<CrownHeroProgressionData>();
             unit.HeroLevel = progression.InitialLevel; unit.HeroUpgradePoints = progression.InitialPoints;
             unit.AttributeSources.Add(new CrownAttributeSource

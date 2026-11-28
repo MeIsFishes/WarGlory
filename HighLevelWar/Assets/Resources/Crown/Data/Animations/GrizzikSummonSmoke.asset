@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: GrizzikSummonSmoke
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: GrizzikSummonSmoke
+  Script: "\u811A\u5E95\u5148\u540E\u51FA\u73B0\u516D\u56E2\u70DF\u96FE\uFF0C\u5355\u4F4D\u4ECE0.40\u79D2\u5F00\u59CB\u73B0\u8EAB\uFF0C\u70DF\u96FE\u51711.28\u79D2\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_WhiteBeam_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 1.28
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 1.28
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Sfx_SummonSmoke;Audio.Volume,float,0.78
+      RandomStrings: []
+    Dependencies:
+    - Kind: 1
+      Key: Crown_Sfx_SummonSmoke
+  GroupId: GrizzikSummonSmoke
+  VisualId: '*'
+  ConditionTask: CrownAnimationAlways
+  Kind: 6
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0.4, y: 0.56}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 46
+  ImpactSurface: {fileID: 2100000, guid: 802a9c48579ad234983b6da04c8d73cd, type: 2}
+  ImpactSurfaceSize: {x: 1.43, y: 1.28}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 1
+  GroundAnchor: {x: 0.5, y: 0.14}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

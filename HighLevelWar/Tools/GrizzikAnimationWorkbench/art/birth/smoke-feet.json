@@ -1,0 +1,112 @@
+{
+  "Wanderer": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_Wanderer_Idle_A",
+    "x": -0.003505,
+    "y": 0.435748
+  },
+  "WandererKiller": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererKiller_Idle_A",
+    "x": -0.082524,
+    "y": 0.43568
+  },
+  "WandererMob": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererMob_Idle_A",
+    "x": -0.065972,
+    "y": 0.436343
+  },
+  "WandererAmbusher": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererAmbusher_Idle_A",
+    "x": -0.075935,
+    "y": 0.435748
+  },
+  "WandererSaboteur": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererSaboteur_Idle_A",
+    "x": -0.032552,
+    "y": 0.436198
+  },
+  "WandererProwler": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererProwler_Idle_A",
+    "x": -0.034598,
+    "y": 0.436384
+  },
+  "WandererOgreAssassin": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererOgreAssassin_Idle_A",
+    "x": 0.0,
+    "y": 0.436644
+  },
+  "WandererBounty": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererBounty_Idle_A",
+    "x": -0.060185,
+    "y": 0.436343
+  },
+  "WandererNinja": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererNinja_Idle_A",
+    "x": -0.009615,
+    "y": 0.436298
+  },
+  "WandererBlastRaider": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererBlastRaider_Idle_A",
+    "x": -0.09838,
+    "y": 0.436343
+  },
+  "WandererHuntRider": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererHuntRider_Idle_A",
+    "x": -0.039062,
+    "y": 0.436384
+  },
+  "WandererOgreAssault": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererOgreAssault_Idle_A",
+    "x": -0.024554,
+    "y": 0.436384
+  },
+  "WandererPursuer": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererPursuer_Idle_A",
+    "x": -0.004545,
+    "y": 0.4375
+  },
+  "WandererArsonist": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererArsonist_Idle_A",
+    "x": -0.082143,
+    "y": 0.436905
+  },
+  "WandererSoulReaper": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererSoulReaper_Idle_A",
+    "x": -0.103795,
+    "y": 0.436384
+  },
+  "WandererOgreSpearman": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererOgreSpearman_Idle_A",
+    "x": -0.039062,
+    "y": 0.436384
+  },
+  "WandererNightFlower": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererNightFlower_Idle_A",
+    "x": -0.065972,
+    "y": 0.436343
+  },
+  "WandererThunderRider": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererThunderRider_Idle_A",
+    "x": -0.026923,
+    "y": 0.435577
+  },
+  "WandererOgreArcher": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererOgreArcher_Idle_A",
+    "x": -0.084821,
+    "y": 0.436384
+  },
+  "WandererOutlaw": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererOutlaw_Idle_A",
+    "x": -0.029018,
+    "y": 0.436384
+  },
+  "WandererOgreBomber": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererOgreBomber_Idle_A",
+    "x": -0.023438,
+    "y": 0.436384
+  },
+  "WandererOgreShapeshifter": {
+    "spriteKey": "Crown_GOB_GrizzikFusion_WandererOgreShapeshifter_Idle_A",
+    "x": -0.041295,
+    "y": 0.436384
+  }
+}

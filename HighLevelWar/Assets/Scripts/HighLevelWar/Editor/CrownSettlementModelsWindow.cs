@@ -28,9 +28,11 @@ namespace HighLevelWar.Editor
         internal sealed class BuildEntry
         {
             public string Name;
-            public CrownAnimationData Clip, Upgrade;
-            public Sprite Source, Target, Foundation;
-            public CrownWholeSettlementAppearance Appearance;
+            public CrownAnimationData Clip;
+            public CrownSettlementTransitionCsvData Transition;
+            public Sprite Source, Target;
+            public CrownWholeSettlementAppearance SourceAppearance, Appearance;
+            public float Duration => Transition == null ? Clip.Duration : CrownSettlementPresentation.TransitionSeconds;
         }
 
         private sealed class Page
@@ -198,14 +200,6 @@ namespace HighLevelWar.Editor
             var templates = DataApi.GetEnumerator<CrownSettlementTemplateCsvData>().Where(t => t.AllowsModel(entry.Model.Id)).ToArray();
             Sprite Artwork(CrownSettlementModelCsvData model) => ResourceApi.LoadSprite(
                 entry.Layout.Document.Find(entry.Appearance.Faction, CrownWholeSettlementRules.State(model.StageVisualIds))?.ModelSpriteKey ?? model.ModelSpriteKey);
-            BuildEntry Make(string name, CrownAnimationData clip, Sprite from, Sprite to, CrownWholeSettlementAppearance appearance)
-            {
-                if (clip == null) return null;
-                var track = clip.SettlementBody;
-                return new BuildEntry { Name = name, Clip = clip, Source = from, Target = to, Appearance = appearance,
-                    Foundation = track == null ? from : Artwork(DataApi.GetData<CrownSettlementModelCsvData>(track.BaseModelId)),
-                    Upgrade = string.IsNullOrEmpty(track?.UpgradeAnimationId) ? null : CrownAnimationRules.Presentation(track.UpgradeAnimationId) };
-            }
             if (entry.Model.Headquarters)
             {
                 foreach (var appearance in entry.Layout.Document.Models.Where(a => a.Faction == entry.Appearance.Faction))
@@ -214,7 +208,8 @@ namespace HighLevelWar.Editor
                     if (!string.IsNullOrEmpty(id))
                     {
                         var sprite = ResourceApi.LoadSprite(appearance.ModelSpriteKey);
-                        result.Add(Make(StateName(appearance.State) + " · 升级", CrownAnimationRules.Presentation(id), sprite, sprite, appearance));
+                        result.Add(new BuildEntry { Name = StateName(appearance.State) + " · 升级",
+                            Clip = CrownAnimationRules.Presentation(id), Target = sprite, Appearance = appearance });
                     }
                 }
             }
@@ -224,11 +219,14 @@ namespace HighLevelWar.Editor
                 if (!templates.Any(t => t.Id == to.TemplateId)) continue;
                 string targetState = CrownWholeSettlementRules.State(to.StageVisualIds);
                 if (!entry.Layout.Placeholder && !entry.Layout.Document.Models.Any(a => a.Faction == entry.Appearance.Faction && a.State == targetState)) continue;
-                var clip = CrownWholeSettlementRules.TransitionClip(entry.Layout, entry.Appearance.Faction, transition);
-                if (clip == null) continue;
                 var from = DataApi.GetData<CrownSettlementModelCsvData>(transition.FromModelId);
-                var appearance = entry.Layout.Document.Find(entry.Appearance.Faction, CrownWholeSettlementRules.State(to.StageVisualIds));
-                result.Add(Make(StateName(CrownWholeSettlementRules.State(from.StageVisualIds)) + " → " + StateName(CrownWholeSettlementRules.State(to.StageVisualIds)), clip, Artwork(from), Artwork(to), appearance));
+                string sourceState = CrownWholeSettlementRules.State(from.StageVisualIds);
+                string action = transition.Kind == ECrownSettlementTransitionKind.Build ? "建造" :
+                    transition.Kind == ECrownSettlementTransitionKind.Cancel ? "取消建造" : "拆除";
+                result.Add(new BuildEntry { Name = action + " · " + StateName(sourceState) + " → " + StateName(targetState),
+                    Transition = transition, Source = Artwork(from), Target = Artwork(to),
+                    SourceAppearance = entry.Layout.Document.Find(entry.Appearance.Faction, sourceState),
+                    Appearance = entry.Layout.Document.Find(entry.Appearance.Faction, targetState) });
             }
             return result.ToArray();
         }
@@ -294,8 +292,9 @@ namespace HighLevelWar.Editor
         private bool Prepare(BuildEntry build)
         {
             resources ??= new FrameAnimationResourceScope();
-            bool ready = resources.Request(build.Clip);
-            ready &= resources.Request(build.Upgrade);
+            var clip = build.Transition?.Kind == ECrownSettlementTransitionKind.Build
+                ? CrownAnimationRules.Presentation("Upgrade-Mallet") : build.Clip;
+            bool ready = resources.Request(clip);
             loading = !ready;
             return ready;
         }
@@ -312,10 +311,10 @@ namespace HighLevelWar.Editor
                     if (Prepare(build) && playing && !wasLoading)
                     {
                         seconds += (float)(now - previous) * speed;
-                        if (seconds >= build.Clip.Duration)
+                        if (seconds >= build.Duration)
                         {
-                            if (loop && build.Clip.Duration > 0) seconds = Mathf.Repeat(seconds, build.Clip.Duration);
-                            else { seconds = build.Clip.Duration; playing = false; }
+                            if (loop && build.Duration > 0) seconds = Mathf.Repeat(seconds, build.Duration);
+                            else { seconds = build.Duration; playing = false; }
                         }
                     }
                     if (playing || wasLoading) Repaint();
@@ -434,12 +433,12 @@ namespace HighLevelWar.Editor
             {
                 using (new EditorGUILayout.HorizontalScope())
                 {
-                    if (GUILayout.Button(playing ? "暂停" : "播放", GUILayout.Width(60))) { playing = !playing; if (playing && seconds >= build.Clip.Duration) seconds = 0; }
+                    if (GUILayout.Button(playing ? "暂停" : "播放", GUILayout.Width(60))) { playing = !playing; if (playing && seconds >= build.Duration) seconds = 0; }
                     if (GUILayout.Button("重播", GUILayout.Width(60))) { seconds = 0; playing = true; }
                     loop = GUILayout.Toggle(loop, "循环", GUILayout.Width(55));
                     speed = EditorGUILayout.Slider("速度", speed, .1f, 3, GUILayout.MaxWidth(300));
                 }
-                float next = EditorGUILayout.Slider("进度（秒）", seconds, 0, build.Clip.Duration);
+                float next = EditorGUILayout.Slider("进度（秒）", seconds, 0, build.Duration);
                 if (!Mathf.Approximately(seconds, next)) { seconds = next; playing = false; }
             }
             Rect area = GUILayoutUtility.GetRect(100, 100, GUILayout.ExpandWidth(true), GUILayout.ExpandHeight(true));
@@ -458,8 +457,8 @@ namespace HighLevelWar.Editor
                 catch (Exception exception) { error = exception.Message; playing = false; }
             }
             EditorGUILayout.LabelField(entry.Model.Id + " · " + entry.Layout.JsonKey, EditorStyles.miniLabel);
-            EditorGUILayout.LabelField(build?.Clip.Id ?? entry.Appearance.ModelSpriteKey, EditorStyles.miniLabel);
-            if (build != null && GUILayout.Button("选中动画配置")) Selection.activeObject = build.Clip;
+            EditorGUILayout.LabelField(build?.Transition?.Id ?? build?.Clip?.Id ?? entry.Appearance.ModelSpriteKey, EditorStyles.miniLabel);
+            if (build?.Clip != null && GUILayout.Button("选中动画配置")) Selection.activeObject = build.Clip;
         }
     }
 }

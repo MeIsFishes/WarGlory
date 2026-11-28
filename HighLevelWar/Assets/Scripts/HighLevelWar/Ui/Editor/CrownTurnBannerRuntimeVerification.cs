@@ -72,9 +72,9 @@ namespace HighLevelWar
                 component.UiBlockers=component.TurnBannerUiBlockers=1;
                 view.Animation.Continue();view.Animation.Play();
                 Check(component.UiBlockers==1 && component.TurnBannerUiBlockers==1 && !component.MapNavigationBlocked,"banner retains command blocking and allows map navigation");
-                Check(Mathf.Approximately(view.Fade.Duration,1.4f),"total authored animation remains 1.4 seconds");
+                Check(Mathf.Approximately(view.Fade.Duration,1f),"total authored animation is 1 second");
                 float previous=float.NegativeInfinity;float portraitCross=-1,nameCross=-1;
-                foreach(float time in new[]{.15f,.3f,.45f,.6f,.75f,.9f,1f})
+                foreach(float time in new[]{.1f,.2f,.3f,.4f,.5f,.6f,.75f})
                 {
                     clockField.SetValue(controller,time);highlight.Invoke(controller,null);
                     float position=view.Portrait.material.GetFloat("_SweepPosition");
@@ -85,20 +85,20 @@ namespace HighLevelWar
                     previous=position;
                 }
                 Check(portraitCross>=0 && nameCross>portraitCross,"light crosses the picture before the name");
-                clockField.SetValue(controller,.15f);highlight.Invoke(controller,null);
+                clockField.SetValue(controller,.1f);highlight.Invoke(controller,null);
                 float startPosition=view.Portrait.material.GetFloat("_SweepPosition");
-                clockField.SetValue(controller,1f);highlight.Invoke(controller,null);
+                clockField.SetValue(controller,.75f);highlight.Invoke(controller,null);
                 float endPosition=view.Portrait.material.GetFloat("_SweepPosition");
-                clockField.SetValue(controller,.575f);highlight.Invoke(controller,null);
-                Check(Mathf.Approximately(view.Portrait.material.GetFloat("_SweepPosition"),(startPosition+endPosition)*.5f),"sweep lasts 0.85 seconds starting halfway through the authored fade-in");
-                view.Fade.ApplyTime(.15f);Check(Mathf.Abs(view.Opacity.alpha-.5f)<.001f,"sweep starts at half-visible fade-in");
+                clockField.SetValue(controller,.425f);highlight.Invoke(controller,null);
+                Check(Mathf.Approximately(view.Portrait.material.GetFloat("_SweepPosition"),(startPosition+endPosition)*.5f),"sweep lasts 0.65 seconds starting halfway through the authored fade-in");
+                view.Fade.ApplyTime(.1f);Check(Mathf.Abs(view.Opacity.alpha-.5f)<.001f,"sweep starts at half-visible fade-in");
                 component.UiBlockers++;
-                ((IUiUpdate)view.Animation).OnUiUpdate(controller,.3f);
+                ((IUiUpdate)view.Animation).OnUiUpdate(controller,.2f);
                 CrownPresentation.Tick(component,20,true);
                 Check(capture.PresentationIndex==0 && upgrade.PresentationIndex==0,"queue remains unchanged throughout banner fade-in");
-                ((IUiUpdate)view.Animation).OnUiUpdate(controller,.8f);
+                ((IUiUpdate)view.Animation).OnUiUpdate(controller,.6f);
                 Check(component.TurnBannerPending && capture.PresentationTime==0,"queue remains frozen through the hold");
-                ((IUiUpdate)view.Animation).OnUiUpdate(controller,.3f);
+                ((IUiUpdate)view.Animation).OnUiUpdate(controller,.2f);
                 Check(!component.TurnBannerPending && component.UiBlockers==1 && component.TurnBannerUiBlockers==0,"completion announces the turn and only releases the banner blocker");
                 CrownPresentation.Tick(component,.4f,false);
                 Check(capture.PresentationTime==0,"another modal continues to pause the queued effects after the banner");
@@ -122,8 +122,10 @@ namespace HighLevelWar
                 }
                 component.UiBlockers=1;Check(!(bool)navigate.Invoke(board,null),"ordinary modal still blocks camera navigation");component.UiBlockers=0;
                 float beforeZoom=boardView.GetComponent<CrownBattleSpriteViewport>().Zoom;
-                typeof(CrownBoardController).GetMethod("StepZoom",flags).Invoke(board,new object[]{true});
-                Check(boardView.GetComponent<CrownBattleSpriteViewport>().Zoom>beforeZoom,"actual zoom command works while event playback is active");
+                var scroll=new PointerEventData(EventSystem.current){
+                    position=new Vector2(Screen.width*.5f,Screen.height*.5f),scrollDelta=Vector2.up};
+                boardView.MapInput.OnScroll(scroll);
+                Check(boardView.GetComponent<CrownBattleSpriteViewport>().Zoom>beforeZoom,"mouse-wheel zoom works while event playback is active");
                 var drag=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Middle,
                     position=new Vector2(Screen.width*.5f,Screen.height*.5f),delta=new Vector2(20,0)};
                 drag.pressPosition=drag.position-drag.delta;
@@ -230,9 +232,9 @@ namespace HighLevelWar
                 int legacyPixels=Visible(RenderPortrait("overlay-legacy-world-matrix",.7f,true));
                 Check(legacyPixels<heldPixels,"old world-space matrix loses overlay portrait pixels: old="+legacyPixels+", current="+heldPixels);
                 Check(heldPixels>500,"actual controller renders a visible portrait on production overlay Canvas: "+heldPixels);
-                Check(Visible(RenderPortrait("overlay-fade-in",.15f))>100,"actual controller keeps portrait visible during fade-in");
-                Check(Visible(RenderPortrait("overlay-fade-out",1.25f))>100,"actual controller keeps portrait visible during fade-out");
-                Check(Visible(RenderPortrait("overlay-start",0))==0 && Visible(RenderPortrait("overlay-end",1.4f))==0,"actual overlay portrait respects both hidden endpoints");
+                Check(Visible(RenderPortrait("overlay-fade-in",.1f))>100,"actual controller keeps portrait visible during fade-in");
+                Check(Visible(RenderPortrait("overlay-fade-out",.9f))>100,"actual controller keeps portrait visible during fade-out");
+                Check(Visible(RenderPortrait("overlay-start",0))==0 && Visible(RenderPortrait("overlay-end",1f))==0,"actual overlay portrait respects both hidden endpoints");
                 view.Fade.ApplyTime(.7f);Canvas.ForceUpdateCanvases();update.Invoke(controller,null);
                 var pointer=new PointerEventData(system){position=RectTransformUtility.WorldToScreenPoint(null,parent.position)};
                 // Editor-only overlay canvases have no native render depth until Game-view

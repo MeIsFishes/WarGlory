@@ -358,14 +358,16 @@ namespace HighLevelWar.Editor
                     army.Economy.Food=rules.UpgradeFood[0];army.Economy.Gold=rules.UpgradeGold[0];CrownResourceRules.Changed(s);
                     var action=CrownAiPlanner.Next(s);
                     Check(army.Info.OwnTurn%5!=0 && action.Kind==CrownActionKind.Upgrade,id+" next ordinary turn upgrades at exact cost");
-                    Check(CrownActionRules.Execute(s,action)==null && home.Order==CrownOrderKind.Upgrade,id+" submits through real upgrade rule");
+                    int upgradeTurn=army.Info.OwnTurn;
+                    Check(CrownActionRules.Execute(s,action)==null && home.Tier==2 && home.Order==CrownOrderKind.None &&
+                        army.Info.OwnTurn==upgradeTurn,id+" upgrades immediately through the real action");
                     Check(!plan.HasGoal && plan.ReserveFood==0 && plan.ReserveGold==0,id+" paid upgrade releases reserve");
                     battle.AnnouncedTurnPlayer=s.CurrentPlayer;battle.AnnouncedOwnTurn=army.Info.OwnTurn;
                     if(s.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
                     CrownEconomyRules.BeginTurn(s);
                     army.Economy.Food=army.Economy.Gold=0;CrownResourceRules.Changed(s);
                     CrownAiPlanner.Next(s);
-                    Check(home.Tier==2,id+" real turn completes upgrade");
+                    Check(home.Tier==2,id+" real turn retains the completed upgrade");
                     if(CrownSetupRules.Role(id).MaxBaseTier==2)
                         Check(!plan.HasGoal && plan.ReserveFood==0,id+" role maximum releases savings");
                     else

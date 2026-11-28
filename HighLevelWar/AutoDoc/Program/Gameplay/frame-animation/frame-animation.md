@@ -8,6 +8,8 @@
 
 CrownBattleComponent 的 Animations 维护当前表现事件候选与准备租约，CrownMoveFlight 持有自身移动动画资源。UI 控件与原生 SpriteRenderer 的 FrameAnimationViewResources 持有实际显示帧，避免暂停、末帧或遮挡副本被空闲缓存淘汰。
 
+`CrownAnimationRules.Select` 按 DataApi 枚举顺序建立动作组索引。解析模型后，在组内依次匹配当前外观和通配外观，执行各候选的条件 Task，并对通过的候选等概率抽取。动画注册或替换、卸载及编辑器修改后，下一次选择读取更新后的目录。
+
 ChannelAnimations按单位身份持有本次持续施法的Task作用域、专用Context及资源准备租约。CrownChannelState保存SkillId与施工关系；表现快照复制这些状态，切换快照时先重绑Context再回收旧快照单位，不复制Task或另起时钟。
 
 ### 1.2 Csv和ScriptableObject配置项
@@ -22,21 +24,29 @@ ChannelAnimations按单位身份持有本次持续施法的Task作用域、专�
 
 单位染色沿CrownPlayerColors.ConfigureSource统一选择来源色板与可选排除区域；CrownPresentationData.DyeExclusions按SpriteKey保存最多4个归一化Rect，未配置时保持原染色。Grizzik_L五级55帧使用红布Profile0并配置82处眼口/耳内保护，帧图、动画参数和布局不变。CrownFrontEndComponent仅对有区域配置的Sprite区分材质缓存，其他单位继续共享原色板材质；复用时清零无用区域，回收沿原对象池销毁缓存材质，EditMode使用DestroyImmediate、PlayMode使用Destroy。地图预览、编辑器虚影、临时建筑材质及正式动画预览共用该入口，白色遮挡与行动灰化通道保持。
 
+动作配置的 ActionSettings.ConcurrentPoseSeconds 可让施法者和杖尖叠加动画使用独立的表现时长。事件切换后，由原表现轨道保留动作和叠加动画的资源租约，结束或跳过时释放。杖尖的 OriginOffsetX、OriginOffsetY 按外观设置，Impact 帧的 SourceUv 选择图集内的子帧。
+
+碾压冲锋的移动事件通过模型 `CrushingCharge` 动作组读取各自四帧 `SkillAction` 资产。移动段按恒加速至上限的累计路程安排时长，棋盘沿同一曲线采样位置；跑步时钟跨格连续，在碰撞期间冻结。移动中的脚底特效使用动作资产的程序化材质。棋盘按当前姿态的脚底、身宽及朝向确定后足发尘点，按地图行进方向和跑步时钟展开尘迹。扬尘透明度由移动阶段控制，独立于受击闪光强度。碰撞批次在起点一次更新双方伤害，存活的冲锋者只显示伤害反馈，保留奔跑姿态和位置。冲锋者阵亡则由致死受击占用剩余表现时间。普通攻击与反击沿现有各自动作时钟播放。
+
 正式动画ActionSettings.ContactSeconds声明从动作开始至接触或投射物发射的表现时间，省略或零保持立即命中；负数与非有限值无效。CrownAnimationData创建动作时复制该字段，CrownPresentation.ImpactAt和ScatterImpactAt沿原接触/飞行时钟使用它，伤害数字与受击共用同一命中边界；不延迟或重复权威伤害结算。帧间隔、主体HoldSeconds与尾段FadeOutSeconds仍分别由正式资产配置，修改特效帧速不自动改变主体保持时间。
 
 哥布林臼炮的PrimaryAttack声音事件读取共享枪炮库`CannonFire`；该单位轻、重受击声音事件从原发射用的`impactWood_heavy_000`至`impactWood_heavy_004`随机选取。配置直接保存在对应CrownAnimationData.Sequence.Events，经既有CrownAnimationSound图和IFrameAnimationAudioOutput提交；不修改通用受击素材、不增加硬编码单位分支，候选声音沿原事件依赖准备和音频作用域管理。
 
-混沌球音频单独归档于`Assets/Resources/Sound/RubberduckWaterSlime/ChaosOrb/`，资源键为`Crown_ChaosOrb_ExistLoop`、`Crown_ChaosOrb_Inject`、`Crown_ChaosOrb_Burst`；完整源文件、许可证、制作参数与逐采样音量核验位于`ArtSources/Audio/ChaosOrb/`。音量调整已经写入WAV，播放时不重复叠乘素材增益。五级 Loop 资产的 CompanionTaskKey 与 InteractionTaskKey 分别选择存在和注入音效图，五级 Burst 资产的 CompanionTaskKey 选择独立爆炸音效图；这些 Task 作为 AdditionalDependencies 随动画准备。
+混沌球音频单独归档于`Assets/Resources/Sound/RubberduckWaterSlime/ChaosOrb/`，待爆与注入资源键为`Crown_ChaosOrb_ExistLoop`和`Crown_ChaosOrb_Inject`，棋盘爆裂和首滴触地分别使用`Crown_ChaosOrb_BurstWet`和`Crown_ChaosOrb_Land`；完整源文件、许可证、制作参数与逐采样音量核验位于`ArtSources/Audio/ChaosOrb/`。音量调整已经写入WAV，播放时不重复叠乘素材增益。五级 Loop 资产的 CompanionTaskKey 与 InteractionTaskKey 分别选择存在和注入音效图，五级 Burst 资产的 CompanionTaskKey 选择独立爆炸音效图；爆裂仍由独立陪伴作用域执行音效 Task，棋盘的音效输出将原爆炸键绑定到新版水花混音。首滴触地由同一作用域去重播放，遵循战场音效音量和并发限制。
 
-分级混沌爆开沿原AreaBurstTask选择独立十二帧Impact资源，CrownAreaEffectController.Burst复用Overlay.VisualTime保持末帧，并以OpacityAt读取FadeOutSeconds尾段透明度。CrownDelayedAreaBurst不再输出逐格水滴释放参数，区域事件跨度包含既有镜头前置时间、动画序列与渐隐，并为中段结果反馈保留足够时间。Burst 接收区域快照时，根据阶段半径与形状计算覆盖尺寸，沿爆炸本地时间扩张并降低透明度；普通独立叠层和注能仍保留原采样。规则仍以原范围与单位足印结算伤害和治疗，表现层在爆炸中段批量应用已提交结果。通用CrownSpriteSheetAssets.Extract支持可选alphaFloor去除拆帧时的低Alpha底色残留，默认不处理；完整生成图集留在ArtSources，拆出的完整帧沿ImportSprite及RecordFullResolutionImports登记，参数仍只由正式动画资产维护。
+混沌之球的区域 Task 提供等级和音效配置，棋盘使用 Crown/ChaosOrb VFX 着色器表现原地压缩、回弹和独立液舌。CrownDelayedAreaRules.Cells 提供按棋盘边界裁剪的有效格，CrownBoardController 以同一爆裂时钟采样贝塞尔飞行，每格生成一个格心晕圈。CrownDelayedAreaPresentation 保留镜头前置和整个结果批次，爆裂本段为 3.5 秒。首滴触地时统一应用已提交的伤害与治疗反馈，范围、足印、实际结算和事件顺序沿用原规则。通用CrownSpriteSheetAssets.Extract支持可选alphaFloor去除拆帧时的低Alpha底色残留，默认不处理；完整生成图集留在ArtSources，拆出的完整帧沿ImportSprite及RecordFullResolutionImports登记，参数仍只由正式动画资产维护。
 
 CrownAnimationCompanion 由棋盘按区域稳定身份与球体/爆炸类型持有，通过项目对象池复用。创建时执行一次伴随音效图，句柄存活到该表现实例销毁；注入用表现代次和事件索引去重。升级及视图列表换位不重启循环声，爆炸先回收原球作用域再创建自己的作用域；不可见、表现结束、战斗切换及棋盘隐藏/关闭/销毁均停止对应句柄。注入只有一条从接收球体上方下降的独立流光，每次注入仅发声一次。
 
-Loop资产的InteractionAnimationKey引用独立注入动画，InteractionTaskKey仍提供同次注入的声音图。CrownDelayedAreaRules.Commit先记录技能动画及其KnowledgeFrame，再创建区域或增加注入等级并记录区域事件；施法快照保留旧等级，创建时尚无球，区域事件捕获改变后的等级。相邻同施法者的技能动画与区域注入通过CrownDelayedAreaPresentation.ConcurrentInjection配对，施法事件的PresentationTime同时驱动祭司、细线和去重音效；其跨度覆盖人物表现及完整注入尾部，后继区域事件保留日志和快照但时长为零，不再等待或重播注入。CrownDelayedAreaPresentation.Injection解析已捕获能量等级的交互动画；CrownPresentation.Duration采用该动画的完整跨度，CrownAnimationChoices.PrepareCurrent同时准备当前及前一等级球体、专用细线序列及其声音依赖。棋盘等待资源就绪后才启动去重音效，细线插入、旧等级球渐隐及新等级球渐显沿同一PresentationTime依序采样；旧、新图层独立持有租约，显示等级覆盖不改写事件快照或规则状态，避免原固定反馈窗口提前结束；注入与存在循环声均按音效Task声明的原始Pitch播放。暂停保持当前视觉采样，结束/跳过隐藏流光并释放显示资源。祭司放大虚影仍由施法正式动画的PresentationTaskParameters声明，沿原CrownAnimationActionPresentation输出，不新增技能专用虚影时钟。
+Loop资产的InteractionAnimationKey引用独立注入动画，InteractionTaskKey仍提供同次注入的声音图。CrownDelayedAreaRules.Commit先记录技能动画及其KnowledgeFrame，再创建区域或增加注入等级并记录区域事件；施法快照保留旧等级，创建时尚无球，区域事件捕获改变后的等级。相邻同施法者的技能动画与区域注入通过CrownDelayedAreaPresentation.ConcurrentInjection配对，施法事件的PresentationTime同时驱动祭司、细线和去重音效；其跨度覆盖人物表现及完整注入尾部，后继区域事件保留日志和快照但时长为零，不再等待或重播注入。CrownDelayedAreaPresentation.Injection解析已捕获能量等级的交互动画；CrownPresentation.Duration采用该动画的完整跨度，CrownAnimationChoices.PrepareCurrent同时准备当前及前一等级球体、专用细线序列及其声音依赖。棋盘等待资源就绪后才启动去重音效，细线插入和球面融合沿同一 PresentationTime 采样。棋盘用一个着色表面持有两级纹理的动画租约，注入进度 25% 接触，85% 完成。局部凹陷、两圈紫色尾迹和尺寸增长均由接触后进度驱动。显示等级不改写事件快照或规则状态。注入与存在循环声均按音效Task声明的原始Pitch播放。暂停保持当前视觉采样，结束/跳过隐藏流光并释放显示资源。祭司放大虚影仍由施法正式动画的PresentationTaskParameters声明，沿原CrownAnimationActionPresentation输出，不新增技能专用虚影时钟。
 
 非背景音乐的通用声音资源与播放参数保存在 CrownAnimationSound 及 CrownSound 系列图中，CrownPresentationData.BattleSounds 配置战斗事件到声音图的映射，CaptureFlagLandSoundTask 配置旗帜落地声。代码保留可见性、动画事件优先与语义触发时机，不再用素材键分支选择声音；普通提示按语义 cue 选择 CrownSound 图。BGM 保持 CrownAudioSystem 原入口。
 
 投射物表通过CsvDataBase加入Crown数据组并在DataApi登记。Id用于动作引用；SpriteKey、AnimationId指向图片和可选投射动画；Speed、Size、ArcHeight、Gravity、FlightTimeScaleMin/Max定义速度或重力弹道；Beam、BeamHoldSeconds、ReturnProjectile、SpinSpeed定义特殊表现；StrongProjectileId可引用另一个不再带Strong的表行，空值沿用自身，拒绝自引用、链与环。目录验证核对资源、动画与动作约束，非法值或缺ID明确失败。
+
+投射物行的 `MaterialPath` 可引用独立材质。火球、单体电束和落雷沿投射物自身的播放时钟更新材质参数。`DescentSeconds` 和 `HoldSeconds` 控制扫掠前的下落与驻留，`GroundOffset` 对齐地面落点，`AfterglowSeconds` 控制接触后的留存。颜色、宽度和闪烁等造型参数保存在相应材质中。
+
+持续连线和树林传播的材质从 `CrownPresentationData` 按技能 ID 选择。`ChannelLinks` 设置两端偏移与连线宽度，`PropagatingCells` 设置地格尺寸、层间间隔和消退时间。传播事件保留每个格子的深度及可见性，覆盖没有单位的树林格。
 
 Stage先加载动画SO，再加载CSV。动画加载只检查自身结构；投射物数值与跨表引用在数据组完成后的既有目录验证中检查。FrameAnimationAsset.AdditionalDependencies默认空，业务资产从投射物表枚举普通/强分支图片和动画帧；资源框架合入本次准备序列并沿原租约管理，CSV改动不要求回写动作依赖。
 
@@ -44,11 +54,17 @@ FrameAnimationAsset 定义通用 Sequence：完整帧图片 Key、时长、配�
 
 单位普通攻击在同一正式资产的Sequence.Frames中配置候选列表，规格见[单位 skill](../../../../.codex/project-files/skills/edit-unit/SKILL.md)。同一动作组的兼容旧候选已合并，保留主资产的稳定ID；旧附加资产移至Assets/Editor/ArchivedAnimationCandidates，保留GUID且不参与Resources加载。候选图片SpriteKey及PNG文件名按列表顺序使用01、02等连续数字后缀，当前109个列表共179张图片；列表资产稳定ID保留历史名称。普通攻击逐击选帧，持帧时间来自攻击间隔及Task末击保持字段，邻击在多候选时排除上次结果；近战接触和投射物释放从零时刻开始，投射物受击从实际抵达时刻开始，声音使用该事件的独立游标。
 
-Hit组分别保存轻、重受击姿态，覆盖已配置受击动画的英雄、兵种与科技外观。受击开始时点沿实际命中计算；同目标连击使用首末实际命中跨度延长固定距离的后退曲线，位移沿首击时钟连续采样，帧、虚影与声音沿本击局部时钟；位移、虚影及反应跨度来自正式表现Task，结束后沿原反应绘制逻辑回到待机。
+Hit组分别保存轻、重受击姿态，覆盖已配置受击动画的英雄、兵种与科技外观。受击开始时点沿实际命中计算。同一目标只绘制已命中事件里实际命中时刻最新的一条，命中时刻相同按日志末条优先；同目标连击使用首末实际命中跨度延长固定距离的后退曲线，位移沿首击时钟连续采样，帧、虚影与声音沿本击局部时钟；位移、虚影及反应跨度来自正式表现Task，结束后沿原反应绘制逻辑回到待机。
 
 Action的帧列表表示可选的完整单姿态，每次命中播放本次选中的一张，多击沿已提交事件逐次切换；连击受击前轻后重，早死使用重受击；Hit仍为单帧，Move由正式Sequence配置不同图片，独立Impact效果分别维护帧数。角色单姿态不限制特效序列长度。模型配置DeathGroup时，致死命中优先选择Kind=Death的专用序列，释放原显示帧并由同一生产Controller按FrameAt播放全部帧，不叠加原本体或通用渐隐；连击致死从致死命中重新保留完整序列时长。未配置DeathGroup时沿Hit重受击渐隐回退。
 
 投射物静态参数唯一来源为CrownProjectileCsvData.csv，动作仅保存ActionSettings.ProjectileId及LaunchOffset；攻击、技能和各等级外观共用表行，位置配准仍归动作。普通/强分支由CrownProjectileStyle图根据已结算掷值选择Normal或StrongProjectileId；实际选中行完整决定图片、动画、弹道、光束、回旋与旋转，原飞行池和表现时钟保持。具体图见[投射物Task图集](../../../Task/TaskGraph/CrownProjectilePresentation.md)。
+
+帝国法师、共享牧师、摩根火球和哥布林萨满治疗波的投射物从投射物表读取 Shader 材质、属性及各阶段参数。法师和牧师的轻重命中动画通过 `ImpactShaderTask` 绘制独立命中层。`ImpactAtTargetCenter` 让弹道终点对齐目标命中时的模型中心。攻击表可为受击 Shader 提交单独配置，法师用 `ReactionAudioTask` 提交火焰轻击音效，圣光弹和治疗波用 `ReactionAudioKey` 在各跳生效时播放独立音效。共享牧师的治疗沿受疗帧轮廓生成绿粒，治疗动画首帧提交 `Crown_Priest_Heal_HarpUp`。
+
+正教牧师使用共享圣光的弧形弹体、中心命中层和圣轻受击 Task。祷告用 `ChannelStartAudioKey` 和 `ChannelStartAudioVolume` 配置衣袖声，在开始持续施法的零时长事件完成时播放。祷告实际治疗时走帝国牧师的治疗 Shader，治疗事件用 `ReactionAudioKey` 和 `ReactionAudioVolume` 播放竖琴。
+
+各层的 Shader Task 通过 `TaskOnceCrownShader.Config` 接收 JSON 字符串，沿原有投射或命中时钟提交材质及属性块参数。调参和引用位置见[战斗 Shader 表现](../../../Task/TaskGraph/CrownShaderPresentation.md)。
 
 单位、攻击和模型标识使用英文阵营名与完整单位名；模型追加Level、Caravan、UpgradeCombination等完整变体名，跨阵营共用单位以Shared开头。单位动画业务Id与资产文件名一致，例如`Empire_Archer_PrimaryAttack_Light`；实际GroupId同样带完整模型前缀。模型的IdleGroup、MoveGroup、可选HitGroup和DeathGroup与ActionGroups右值指向这些实际组，左值保留通用行为请求名，攻击及技能沿原请求映射选择。共享命中特效使用Shared_Effects前缀。图片SpriteKey、本地化Key及Task key属于各自独立资源契约，不从新单位ID推导。
 
@@ -56,7 +72,7 @@ Action的帧列表表示可选的完整单姿态，每次命中播放本次选�
 
 FrameAnimationCacheSettings 提供视觉缓存预算、水位与准备批量。CrownUnitModelCsvData 和 CrownAttackCsvData 继续路由动画组。资源 Key 是不带扩展名的文件名，区别于业务 Id。CrownAnimationData 在公开 Load 生命周期中将业务 Id 与 ResourceKey 同时注册到 DataApi，两者指向同一个对象，枚举不重复；Unload 仅在引用仍指向自身时释放两个索引。大本营 UpgradeAnimationKeys 使用 ResourceKey，原有按业务 Id 查找的调用继续有效。
 
-动画完整帧原图位于 `ArtSources/Animations/Originals/`，历史制作描述保存在 `ArtSources/Animations/FrameBakeSources/`，不参与当前配置和加载；`Assets/Resources/Crown/` 中的动画图片是保持原键与配准的运行派生图。`CrownAnimationResolutionAssets` 由布局的 MapSize、帧 Scale 与 CrownMapZoom.Maximum 计算地图像素需求，manifest的MaximumZoom记录实际地图最高缩放需求。共用图片取最大需求，未独立量测的非单位图集保留原精度。预览生成读取原图，不从运行图累积降采样。完整UV的同一Move序列还统一每显示单位的纹理采样精度：某帧因独立消费者保留较高原图精度时，其余帧提高需求以避免清晰度交替，输出仍以各自原图为上限，不插值扩大。此流程只改变离线图片精度，不改变 Sequence、事件或租约生命周期。
+动画完整帧原图位于 `ArtSources/Animations/Originals/`，历史制作描述保存在 `ArtSources/Animations/FrameBakeSources/`，不参与当前配置和加载；`Assets/Resources/Crown/` 中的动画图片是保持原键与配准的运行派生图。`CrownAnimationResolutionAssets` 由布局的 MapSize、帧 Scale 与 CrownMapZoom.Maximum 计算地图像素需求，manifest的MaximumZoom记录实际地图最高缩放需求。共用图片取最大需求，未独立量测的非单位图集保留原精度。预览生成读取原图，不从运行图累积降采样。完整UV的同一Move序列还统一每显示单位的纹理采样精度：某帧因独立消费者保留较高原图精度时，其余帧提高需求以避免清晰度交替，输出仍以各自原图为上限，不插值扩大。默认导出只调整离线图片精度。个别完整帧可通过 `CrownAnimationResolutionAssets.SetCanvasTransform` 指定画布中心缩放与归一化平移，导出采样把变换写入运行纹理并保留透明画布。设置按 Sprite GUID 保存在动画 manifest，重新规划后继续应用。源 PNG、Sequence 与资源租约沿原入口。
 
 `CrownAnimationResolutionAssets.Plan(visuals)`支持按已登记外观限定重算范围，范围外的原图和输出记录原样保留。范围内无精度保留原因、且未被其他外观动画或显式图片依赖引用的图片，按当前正式帧重算需求，使配准尺度修正后能去掉历史过高需求；跨外观共享或有保留原因的图片继续保留既有最大需求。不传外观集合时沿用全量规划。`Start(background, spriteKeys)`可限定本次生成的已规划图片键，继续沿原Continue、导入验证与Finish流程执行；未指定图片集合时沿用全量生成。原图hash、运行图并发修改检测和GUID检查在两种范围下相同，范围筛选不构成新的参数配置源。运行PNG尺寸变化后先完成Editor重新导入，再核对纹理尺寸和Sprite，不能只验证磁盘PNG。
 
@@ -70,7 +86,7 @@ FrameAnimationCacheSettings 提供视觉缓存预算、水位与准备批量。C
 
 CrownPresentationData 的模型布局统一维护 MapSize、MapOffset 与 FacingCenterX，CrownUnitController.Pose 将其与原帧 Scale、Offset 共同应用；整套动作的尺度校正直接维护布局，原序列与事件保持独立。模型落脚基线按实际逻辑占地底边登记，属性条由 CrownUnitController 统一按占地宽高适配，具体契约见[战场单位操作](../../UI/crown-board/crown-board.md)。CrownUnitPreviewAssets.Build 支持按单个模型或模型集合筛选预览，共用既有原图读取与资源索引更新流程；导出在独立PreviewScene中创建相机、灯光和画布，完成后关闭该预览场景，不要求用户先保存未命名场景。CrownAnimationReviewAssets.Start 可指定统一取景范围，扩大取景时按 pixelsPerUnit 同步增加渲染像素，保持真实模型尺度与原帧配准。
 
-移动姿态与脚步事件共用正式Sequence，帧数、各帧时长及默认时长由资产配置；作者资产和准备后的序列均拒绝单帧、重复图片和非法时长，模型移动组必须引用Move类型。统一按既有移动表现秒数采样，使用同一绝对帧游标驱动循环事件；原程序摇晃、距离模式及布局循环距离参数已删除。
+移动姿态与脚步事件共用正式Sequence，帧数、各帧时长及默认时长由资产配置；作者资产和准备后的序列均拒绝单帧、重复图片和非法时长，模型移动组必须引用Move类型。统一按既有移动表现秒数采样，使用同一绝对帧游标驱动循环事件；原程序摇晃、距离模式及布局循环距离参数已删除。投射物动作可独立配置锁链根部和出手点。战锚手在原出手点放出巨锚，锁链根部以当前面向配准至握链手。
 
 CrownAnimationReviewAssets.Capture 在一次受控调用中完成有界的原生帧采样，适用于跨Editor update的预览被脚本域重载中断的情况。它与Start共用同一个Session、Sequence.FrameAt、CrownUnitController.Pose、固定相机和PNG/事件日志输出；时间步小于当前动作的最短帧时长，逐帧覆盖校验保持不变，不执行声音或事件Task。开始时将回执标为running，失败标为failed，成功释放资源并恢复原场景后才写入complete；读取时核对状态，避免复用目录时误认旧回执。异常和采样预算耗尽也沿同一Dispose释放临时场景、纹理和数据作用域。此入口只生成AutoDoc中的预览证据，不修改单位作者参数或运行时播放时钟。
 
@@ -78,7 +94,7 @@ CrownAnimationReviewAssets.Capture 在一次受控调用中完成有界的原生
 
 CrownBoardController 的自目标技能动画由Actor绘制一次，随后不执行同体空目标反馈，避免CrownUnitController.Animate将已绘制动作重置为待机。普通攻击与自疗沿DrawEventTarget的ApplyActionPose与AnimationEffect；异体目标与召唤使用原分支。独立主体叠层沿DrawActorOverlay采样；治疗只在目标Impact层绘制一次。animatedActor参与原Breathe抑制及结束清理。
 
-无方向叠层可在七字段图中提供OriginOffset，以角色的绘制锚点为基准，由PlaceAnimationEffect按当前朝向镜像，无需捕获目标方向。约翰洗礼以本级举锤帧的锤面位置配置偏移，沿主表现时钟播放缩小后的共用圣光序列。洗礼载荷通过自身ImpactAnimationGroupId选择目标光翼，五级模型映射同一正式Impact动画，目标Controller按治疗事件采样由宽收窄的光翼序列。Impact 可选用 CrownAnimationImpactFootprint。同步图以目标为 Actor，读取占地短边后给出等比倍率，由 Board 的现有表现缓存保留。Controller 用精灵物理轮廓的最低点确定脚下落点并缓存当前精灵的测量值。轮廓缺失时使用占地下缘基线，尺寸变化围绕落点，未选择该图的 Impact 沿原位置和尺寸。
+无方向叠层可在七字段图中提供OriginOffset，以角色的绘制锚点为基准，由PlaceAnimationEffect按当前朝向镜像，无需捕获目标方向。约翰洗礼以本级举锤帧的锤面位置配置偏移，沿主表现时钟播放缩小后的共用圣光序列。洗礼载荷通过 `ImpactAnimationGroupId` 选择 `John_BaptismTargetLight`，五级模型共用八帧、1.2 秒的目标光柱。首帧通过 `CrownAnimationSound` 播放 1.2 秒合唱，脚底的横向薄光绘制在帧资源内。溅射的受击选项由洗礼 Task 写入战斗事件，治疗事件承载本次溅射批次。CrownPresentation 在治疗接触时同时应用已结算的治疗与溅射，CrownBoardController 保留主施法和目标光柱并同步绘制各敌军受击。正式洗礼配置保持原位置与朝向，将受击音频发往静音输出，独立死亡音效沿原通路播放。Impact 可选用 CrownAnimationImpactFootprint。同步图以目标为 Actor，读取占地短边并由 Board 的现有表现缓存保留。贴脚 Impact 可用 `EffectFootprintGrowth` 配置尺寸增量，洗礼设为 0.6，因此 2×2 使用 1×1 的 1.6 倍尺寸。Controller 用精灵物理轮廓的最低点确定脚下落点并缓存当前精灵的测量值。轮廓缺失时使用占地下缘基线，尺寸变化围绕落点，未选择该图的 Impact 沿原位置和尺寸。
 
 CrownUnitPoses.HealingEffectOpacity为治疗叠层透明度，SetPoseLayout读取并校验，与Flash及显式效果透明度共同作用于AnimationEffect。效果按正式Sequence采样图片、Scale与Offset；AnimationEffect在绑定帧并写入本次布局后调用CrownSpriteVisual.Refresh，同步原生SpriteRenderer几何，首次绑定及复用同帧改变模型布局均立即生效，不依赖后续重绑；EffectScaleWithModel决定EffectSize是否随模型画布尺寸缩放，GroundAnchor决定落地基准，结束清除图片租约。当前治疗粒子保持整场Offset固定，流动来自各张图中不同年龄粒子的绘制，不以整图平移替代。
 
@@ -156,7 +172,7 @@ CrownPresentation.PoseAttack提供普通攻击或显式攻击姿态的事实；�
 
 IdleFrameInterval在CrownAnimationData配置每帧停留的最小/最大秒数，Controller在区间内独立抽取，相同端点采用固定停留；飞行与地面共用。行动打断后从第一帧重新计时，闲置停留由Controller的原表现时钟推进。Move按正式Sequence采样；并行移动沿CrownMoveFlight.Time，逐格日志沿已完成移动秒数与当前PresentationTime，由CrownAnimationRules.MovementFrameAt共用连续游标。跨格累计实际秒数，暂停/资源等待不推进；结束、死亡/中断及回收释放资源与相位，活动模型切换沿同一时钟继续，不重播已过的事件。
 
-当前49组移动外观中，45组非飞行外观使用四张独立完整图片，四组飞行外观保持原上下翼图和配准。新增过步分担原帧停留时间，总循环时长与原声音事件时刻保持；声音帧游标相应移到接触姿态。轮式外观以轮面相位表达移动，车架和武器固定；威尔各级与车队仍沿原移动模型作用域选择和恢复。模型目录、四相边界与循环事件由CrownUnitModelAssets.VerifyAnimationPlayback验证，资源等待与释放沿生产Controller及原移动作用域核验。
+格里兹克的四十一种召唤外观使用四张独立移动图，与其他四相外观沿同一动画序列和时钟播放。飞行外观继续使用各自配置的原翼姿。新增过步分担原帧停留时间，总循环时长与原声音事件时刻保持；声音帧游标相应移到接触姿态。轮式外观以轮面相位表达移动，车架和武器固定；威尔各级与车队仍沿原移动模型作用域选择和恢复。模型目录、四相边界与循环事件由CrownUnitModelAssets.VerifyAnimationPlayback验证，资源等待与释放沿生产Controller及原移动作用域核验。
 
 动作与受击虚影由TaskOnceCrownAnimationEcho显式提交；FromScale到ToScale决定向外/向内/固定大小，FromAlpha到ToAlpha决定淡入淡出，Delay、Duration、Ease、AlphaEase分别控制延迟、时间、比例缓动和透明度缓动。Enabled=false或无表现图时不生成虚影，也没有控制器默认补充。副本由Prefab预建PoseEcho承接，与当前主体共享图片、材质、配准和镜像；结束、换事件、隐藏、换绑、回池时清理引用。姿态Task只提交Frame，原Echo开关已移除。
 

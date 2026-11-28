@@ -6,6 +6,7 @@ namespace HighLevelWar
     [DisableAutoCreation]
     public partial class CrownBattleSystem : EcsMixSystemBase
     {
+        private static readonly Unity.Profiling.ProfilerMarker tickCommandsMarker=new("HighLevelWar.Logic.Commands");
         public static bool IgnoresTerrain(ICrownUnitStats unit)
             =>(unit.TagFlags & CrownUnitFlags.IgnoreTerrain)!=0;
 
@@ -26,6 +27,7 @@ namespace HighLevelWar
         }
         public static void TickCommands(CrownBattleComponent c,float seconds)
         {
+            using var profile=tickCommandsMarker.Auto();
             if(c?.State==null)return;
             if(c.TurnBannerPending)return;
             if(!c.PresentationBlocked)CrownMovementRules.Tick(c,seconds);

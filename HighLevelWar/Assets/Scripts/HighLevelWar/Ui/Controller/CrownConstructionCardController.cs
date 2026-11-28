@@ -14,12 +14,26 @@ namespace HighLevelWar
         private Action<CrownConstructionCardController> m_Hover;
         private Color m_TitleColor;
         private CrownMapPreview m_Preview;
+        private CrownBuildingDefinition m_Definition;
+        private CrownSettlementKnowledge m_Known;
+        private CrownSettlementRouteDefinition m_Route;
+        private bool m_Locked;
+        public CrownSettlementRouteDefinition PreviewRoute {get;private set;}
         public string EffectText {get;private set;}
-        public string CostText {get;private set;}
+        public int FoodCost {get;private set;}
+        public int GoldCost {get;private set;}
+        public double FoodIncome {get;private set;}
+        public double GoldIncome {get;private set;}
         public string ReasonText {get;private set;}
         public string DetailTitle {get;private set;}
         public UnityEngine.Sprite ModelSprite=>m_View.Model.sprite;
         public void BindHover(Action<CrownConstructionCardController> hover)=>m_Hover=hover;
+        public void SetLockPreview(CrownSettlementRouteDefinition proposed)
+        {
+            bool locked=m_Locked || proposed!=null && m_Route!=null && m_Known!=null &&
+                CrownSettlementConstructionRules.RouteConflict(m_Definition,m_Known.Completed,m_Route,proposed)!=null;
+            m_View.LockMask.enabled=m_View.LockIcon.enabled=locked;
+        }
         protected override void OnCrownInit()
         {
             m_TitleColor=m_View.Title.color;
@@ -34,34 +48,48 @@ namespace HighLevelWar
             var current=route.Stages.Find(x=>x.Id==built?.StageId);
             var pending=route.Stages.Find(x=>x.Id==known?.ConstructionStageId);
             var next=pending??(current==null?route.Stages[0]:route.Stages.Find(x=>x.Id==current.NextStageId));
+            m_Definition=definition;m_Known=known;m_Route=route;
+            m_Locked=known!=null && CrownSettlementConstructionRules.RouteConflict(definition,known.Completed,route)!=null;
+            FoodIncome=GoldIncome=0;
             m_Stage=next?.Id;m_Kind=pending==null?CrownActionKind.Construction:CrownActionKind.CancelOrder;m_Submit=submit;
             var model=current??next;
-            m_View.Title.text=model?.DisplayName??BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Missing");
-            m_View.Status.text=BbxCommon.LocApi.GetLocText(pending!=null?"CROWN_BUILD_OPTION_Pending":current!=null?"CROWN_BUILD_OPTION_Completed":"CROWN_BUILD_OPTION_Candidate");
             var text=SimplePool<StringBuilder>.Alloc();
             try
             {
-                if(current!=null){text.AppendLine(BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_CurrentEffects"));AppendEffects(text,current);}
-                if(next!=null){text.AppendLine(BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_TargetLevel",next.Level));text.AppendLine(next.DescriptionText);if(current!=null)text.AppendLine(BbxCommon.LocApi.GetLocText(pending!=null?"CROWN_BUILD_OPTION_BuildingTarget":"CROWN_BUILD_OPTION_UpgradeTarget",next.DisplayName));AppendEffects(text,next);}
+                if(current!=null){text.AppendLine(LocApi.GetLocText("CROWN_BUILD_OPTION_CurrentEffects"));AppendEffects(text,current,next==null);}
+                if(next!=null)
+                {
+                    if(route.Stages.Count>1)text.AppendLine(LocApi.GetLocText("CROWN_BUILD_OPTION_TargetLevel",next.Level));
+                    text.AppendLine(next.DescriptionText);
+                    if(current!=null)text.AppendLine(LocApi.GetLocText(pending!=null?"CROWN_BUILD_OPTION_BuildingTarget":"CROWN_BUILD_OPTION_UpgradeTarget",next.DisplayName));
+                    AppendEffects(text,next,true);
+                }
                 EffectText=text.ToString().TrimEnd();
             }
             finally{text.CollectToPool();}
-            CostText=next==null?"":BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_ImmediateCost",next.Food,next.Gold)+"\n"+BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Allowance");
+            var cost=pending==null && next!=null?CrownSettlementConstructionRules.Cost(state,control?state.CurrentPlayer:-1,next):default;
+            BindCosts(cost.Food,cost.Gold);
             string problem=!control?BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_ReadOnly"):queued?BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Queued"):null;
+            bool resourcesMissing=false;
             if(problem==null && next!=null && pending==null)
-                problem=string.Join("\n",CrownSettlementConstructionRules.Problems(state,CrownBoardRules.Building(state,definition.Id),next.Id));
+                problem=string.Join("\n",CrownSettlementConstructionRules.Problems(state,CrownBoardRules.Building(state,definition.Id),next.Id,out resourcesMissing));
             if(next==null)problem=BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_FinalStage");
-            ReasonText=problem??"";
+            ReasonText=m_Locked?"":problem??"";
             DetailTitle=next?.DisplayName??model?.DisplayName;
             m_View.Title.text=next==null?model?.DisplayName:BbxCommon.LocApi.GetLocText(pending!=null?"CROWN_BUILD_OPTION_CancelOption":current!=null?"CROWN_BUILD_OPTION_UpgradeOption":"CROWN_BUILD_OPTION_BuildOption",next.DisplayName);
-            if(next!=null)m_View.Title.text+=" · "+BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Level",next.Level);
-            m_View.Action.interactable=next!=null && string.IsNullOrEmpty(problem);
+            if(next!=null && route.Stages.Count>1)m_View.Title.text+=" · "+LocApi.GetLocText("CROWN_BUILD_OPTION_Level",next.Level);
+            m_View.Action.interactable=!m_Locked && next!=null && (string.IsNullOrEmpty(problem) || resourcesMissing);
+            PreviewRoute=m_View.Action.interactable && current==null && pending==null?route:null;
+            SetLockPreview(null);
             SetModel(state,definition,known,next);
-            m_View.Status.text=BbxCommon.LocApi.GetLocText(pending!=null?"CROWN_BUILD_OPTION_Pending":!control?"CROWN_BUILD_OPTION_ReadOnlyStatus":next==null?"CROWN_BUILD_OPTION_Completed":!string.IsNullOrEmpty(problem)?"CROWN_BUILD_OPTION_Unavailable":current!=null?"CROWN_BUILD_OPTION_UpgradeReady":"CROWN_BUILD_OPTION_Candidate");return Layout(top);
+            m_View.Status.text=LocApi.GetLocText(m_Locked?"CROWN_BUILD_OPTION_Locked":pending!=null?"CROWN_BUILD_OPTION_Pending":!control?"CROWN_BUILD_OPTION_ReadOnlyStatus":next==null?"CROWN_BUILD_OPTION_Completed":!string.IsNullOrEmpty(problem)?"CROWN_BUILD_OPTION_Unavailable":current!=null?"CROWN_BUILD_OPTION_UpgradeReady":"CROWN_BUILD_OPTION_Candidate");return Layout(top);
         }
         public float BindHeadquarters(CrownBattleState state,CrownBuildingDefinition definition,int observer,
             bool control,bool queued,float top,Action<CrownActionKind,string> submit)
         {
+            m_Definition=null;m_Known=null;m_Route=PreviewRoute=null;m_Locked=false;
+            SetLockPreview(null);
+            FoodIncome=GoldIncome=0;
             int index=CrownBoardRules.Map(state).Buildings.FindIndex(x=>x.Id==definition.Id);
             int owner=state.Intel[observer].BuildingOwners[index],tier=Mathf.Clamp(state.Intel[observer].HeadquartersTiers[index],1,3);
             var live=control?CrownBoardRules.Building(state,definition.Id):null;
@@ -75,7 +103,8 @@ namespace HighLevelWar
             {
                 int targetTier=next?tier+1:tier;
                 details.AppendLine(BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_TargetLevel",targetTier));
-                details.AppendLine(BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_HeadquartersIncome",CrownEconomyRules.FoodIncome(definition,tier),CrownEconomyRules.FoodIncome(definition,targetTier),CrownEconomyRules.GoldIncome(definition,tier),CrownEconomyRules.GoldIncome(definition,targetTier)));
+                FoodIncome=CrownEconomyRules.FoodIncome(definition,targetTier)-(next?CrownEconomyRules.FoodIncome(definition,tier):0);
+                GoldIncome=CrownEconomyRules.GoldIncome(definition,targetTier)-(next?CrownEconomyRules.GoldIncome(definition,tier):0);
                 if(owner>=0 && next)
                 {
                     details.AppendLine(BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Unlocks"));
@@ -86,25 +115,52 @@ namespace HighLevelWar
             }
             finally{details.CollectToPool();}
             var rules=DataApi.GetData<CrownRulesData>();
-            CostText=next?BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Cost",rules.UpgradeFood[tier-1],rules.UpgradeGold[tier-1],rules.UpgradeTurns[tier-1]):"";
+            BindCosts(next && !pending?rules.UpgradeFood[tier-1]:0,next && !pending?rules.UpgradeGold[tier-1]:0);
+            bool resourcesMissing=false;
             string problem=!control?BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_ReadOnly"):queued?BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Queued"):!next?BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_FinalStage"):
-                pending?null:CrownEconomyRules.UpgradeProblem(state,live);
-            ReasonText=problem??"";DetailTitle=m_View.Title.text;
+                pending?null:CrownEconomyRules.UpgradeProblem(state,live,out resourcesMissing);
+            ReasonText=problem??"";DetailTitle=owner>=0?CrownUiText.BaseName(state.Armies[owner].Info.Faction,next?tier+1:tier):m_View.Title.text;
             m_View.Title.text=next?BbxCommon.LocApi.GetLocText(pending?"CROWN_BUILD_OPTION_CancelOption":"CROWN_BUILD_OPTION_UpgradeOption",CrownUiText.BaseName(state.Armies[owner].Info.Faction,tier+1)):owner>=0?CrownUiText.BaseName(state.Armies[owner].Info.Faction,tier):BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Missing");
             if(owner>=0)m_View.Title.text+=" · "+BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Level",next?tier+1:tier);
-            m_View.Action.interactable=(next || pending) && string.IsNullOrEmpty(problem);
+            m_View.Action.interactable=(next || pending) && (string.IsNullOrEmpty(problem) || resourcesMissing);
             var template=owner<0?null:DataApi.GetData<CrownMapCatalogData>().HeadquartersTemplate(state.Armies[owner].Info.Faction,next?tier+1:tier);
             m_View.Model.material=null;
             m_View.Model.sprite=template==null?null:(m_Preview??=CrownMapPreview.ForSettlement()).RenderBuilding(CrownBoardRules.Map(state).Id,
                 template,state.Armies[owner].Info.Faction,CrownPlayerColors.ForPlayer(state,owner),true,null,next?tier+1:tier);
             m_View.Model.enabled=m_View.Model.sprite!=null;
-            m_View.Status.text=BbxCommon.LocApi.GetLocText(pending?"CROWN_BUILD_OPTION_Pending":!control?"CROWN_BUILD_OPTION_ReadOnlyStatus":!next?"CROWN_BUILD_OPTION_Completed":!string.IsNullOrEmpty(problem)?"CROWN_BUILD_OPTION_Unavailable":"CROWN_BUILD_OPTION_UpgradeReady");
+            m_View.Status.text=next && !pending && control && string.IsNullOrEmpty(problem)?string.Empty:
+                LocApi.GetLocText(pending?"CROWN_BUILD_OPTION_Pending":!control?"CROWN_BUILD_OPTION_ReadOnlyStatus":!next?"CROWN_BUILD_OPTION_Completed":"CROWN_BUILD_OPTION_Unavailable");
             return Layout(top);
         }
-        private static void AppendEffects(StringBuilder text,CrownSettlementStageDefinition stage)
+        private void AppendEffects(StringBuilder text,CrownSettlementStageDefinition stage,bool showIncomeAsIcons)
         {
-            if(stage.Effects.Count==0)text.AppendLine(BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_NoEffects"));
-            foreach(var effect in stage.Effects)text.AppendLine(CrownSettlementEffectText.Description(effect));
+            if(stage.Effects.Count==0)text.AppendLine(LocApi.GetLocText("CROWN_BUILD_OPTION_NoEffects"));
+            foreach(var effect in stage.Effects)
+            {
+                if(showIncomeAsIcons && effect.Kind==ECrownSettlementEffectKind.Resource)
+                {
+                    if(effect.Resource==ECrownSettlementResource.Food)FoodIncome+=effect.Amount;
+                    else GoldIncome+=effect.Amount;
+                }
+                else text.AppendLine(CrownSettlementEffectText.Description(effect));
+            }
+        }
+        private void BindCosts(int food,int gold)
+        {
+            FoodCost=food;GoldCost=gold;
+            m_View.FoodCost.transform.parent.gameObject.SetActive(food>0);
+            m_View.GoldCost.transform.parent.gameObject.SetActive(gold>0);
+            m_View.FoodCost.text=food.ToString();m_View.GoldCost.text=gold.ToString();
+            var foodRow=(RectTransform)m_View.FoodCost.transform.parent;
+            var goldRow=(RectTransform)m_View.GoldCost.transform.parent;
+            foodRow.anchoredPosition=new Vector2(foodRow.anchoredPosition.x,gold>0?13:0);
+            goldRow.anchoredPosition=new Vector2(goldRow.anchoredPosition.x,food>0?-13:0);
+            float right=food>0 || gold>0?-82:-6;
+            foreach(var label in new[]{m_View.Title,m_View.Status})
+            {
+                var rect=label.rectTransform;
+                rect.offsetMax=new Vector2(right,rect.offsetMax.y);
+            }
         }
         private void SetModel(CrownBattleState battle,CrownBuildingDefinition definition,CrownSettlementKnowledge known,CrownSettlementStageDefinition next)
         {
@@ -165,11 +221,15 @@ namespace HighLevelWar
         {
             m_View.Title.color=m_View.Action.interactable?m_TitleColor:new Color(.43f,.42f,.36f);
             var rect=(RectTransform)transform;
-            rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(.5f,1);rect.anchoredPosition=new Vector2(0,-top);rect.sizeDelta=new Vector2(340,64);
+            rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(.5f,1);rect.anchoredPosition=new Vector2(0,-top);rect.sizeDelta=new Vector2(280,64);
             var viewRect=(RectTransform)m_View.transform;
             viewRect.anchorMin=Vector2.zero;viewRect.anchorMax=Vector2.one;viewRect.sizeDelta=Vector2.zero;viewRect.anchoredPosition=Vector2.zero;
+            var title=m_View.Title.rectTransform;
+            bool hasStatus=!string.IsNullOrEmpty(m_View.Status.text);
+            m_View.Status.enabled=hasStatus;
+            title.anchoredPosition=new Vector2(title.anchoredPosition.x,hasStatus?9:0);
             return 64;
         }
-        protected override void OnUiClose(){m_Stage=null;m_Submit=null;m_Hover=null;m_View.Model.sprite=null;m_Preview?.Dispose();m_Preview=null;EffectText=CostText=ReasonText=DetailTitle=null;}
+        protected override void OnUiClose(){m_Stage=null;m_Submit=null;m_Hover=null;m_Definition=null;m_Known=null;m_Route=PreviewRoute=null;m_Locked=false;m_View.Model.sprite=null;m_Preview?.Dispose();m_Preview=null;EffectText=ReasonText=DetailTitle=null;}
     }
 }

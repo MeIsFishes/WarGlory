@@ -52,12 +52,28 @@ namespace HighLevelWar
             };
             System.Action<string> hover=id=>UiApi.GetUiController<CrownHeroPreviewController>().Open(m_View.HeroMenu,id,m_HeroMenuPlayer);
             for(int index=0;index<CrownHeroRules.RecruitmentLimit;index++)
-                m_View.HeroRoster.GetItem<CrownHeroRosterCardController>(index).BindSlot(state,m_HeroMenuPlayer,CrownHeroRules.UnitInSlot(state,m_HeroMenuPlayer,index),index,hover);
+                m_View.HeroRoster.GetItem<CrownHeroRosterCardController>(index).BindSlot(state,m_HeroMenuPlayer,index,SelectRosterHero,hover);
             foreach(var hero in heroes)
             {
                 m_View.HeroRecruitRoster.GetItem<CrownHeroRosterCardController>(recruitIndex).BindPortrait(state,m_HeroMenuPlayer,hero,recruitIndex,select,hover);
                 recruitIndex++;
             }
+        }
+        private void SelectRosterHero(int id)
+        {
+            var state=component?.State;
+            if(state==null || m_HeroMenuPlayer!=CrownObserver.Player(state) || !CrownObserver.IsLocal(state,m_HeroMenuPlayer))return;
+            var fallen=state.FallenHeroes.Find(unit=>unit.Id==id && CrownHeroRules.RosterOwner(unit)==m_HeroMenuPlayer);
+            if(fallen!=null)
+            {
+                BeginSettlementPlacement(fallen.UnitId,null,fallen.Id);
+                return;
+            }
+            var living=state.Units.Find(unit=>unit.Id==id && unit.Hp>0 && CrownHeroRules.RosterOwner(unit)==m_HeroMenuPlayer);
+            if(living==null || !CrownBoardRules.UnitVisible(state,m_HeroMenuPlayer,living) || !CanNavigate())return;
+            ClearRecruitPlacement();CloseHeroMenu();
+            spriteViewport.Pan=NavigationRect().center-UnitPoint(living,CrownBoardRules.Map(state))*spriteViewport.Zoom;
+            ClampMap();pointerPreviewDirty=true;
         }
         private void OpenHeroRecruitment(string buildingId,string unitId)
         {

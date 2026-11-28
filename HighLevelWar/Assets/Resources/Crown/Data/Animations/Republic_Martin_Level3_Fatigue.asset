@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_REP_MARTIN_L3_FatigueB
-      Offset: {x: 0.84861904, y: -1.3761092}
+      Offset: {x: 1.0020512, y: -0.83131516}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.87438804
+      Scale: 0.9012202
       Seconds: 2.5
       SourceUv:
         serializedVersion: 2

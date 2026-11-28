@@ -67,10 +67,9 @@ namespace HighLevelWar
                 }
                 view.PlayerColor.material=borderMaterial;
                 view.Fade=view.Banner.gameObject.AddComponent<UiTweenAlpha>();
-                var fade=view.Fade;fade.AutoSearch=false;fade.TweenTargets.Add(view.Opacity);fade.Duration=1.4f;
+                var fade=view.Fade;fade.AutoSearch=false;fade.TweenTargets.Add(view.Opacity);
                 fade.SearchType=UiTweenAlpha.ESearchType.CanvasGroup;fade.MinValue=0;fade.MaxValue=1;
-                fade.Curve=new AnimationCurve(new Keyframe(0,0,0,0),new Keyframe(.3f/1.4f,1,0,0),
-                    new Keyframe(1.1f/1.4f,1,0,0),new Keyframe(1,0,0,0));
+                ConfigureTiming(fade);
                 view.Animation.Tweens.Add(fade);
                 // A separate invisible native UI mask keeps stencil writing independent
                 // of animated noise material instances and clips the portrait to the brush.
@@ -96,6 +95,26 @@ namespace HighLevelWar
             }
             finally{SceneManager.SetActiveScene(original);EditorSceneManager.CloseScene(scene,true);}
         }
+        public static void UpdateTiming()
+        {
+            const string path="Assets/Resources/Crown/UI/CrownTurnBanner.prefab";
+            var prefab=PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                ConfigureTiming(prefab.GetComponent<CrownTurnBannerView>().Fade);
+                PrefabUtility.SaveAsPrefabAsset(prefab,path,out bool saved);
+                if(!saved)throw new System.InvalidOperationException("Failed to save turn banner timing.");
+            }
+            finally{PrefabUtility.UnloadPrefabContents(prefab);}
+        }
+
+        private static void ConfigureTiming(UiTweenAlpha fade)
+        {
+            fade.Duration=1f;
+            fade.Curve=new AnimationCurve(new Keyframe(0,0,0,0),new Keyframe(.2f,1,0,0),
+                new Keyframe(.8f,1,0,0),new Keyframe(1,0,0,0));
+        }
+
         private static Material SweepMaterial(string name,string shaderName)
         {
             var shader=Shader.Find(shaderName);

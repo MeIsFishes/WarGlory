@@ -14,19 +14,21 @@ namespace HighLevelWar
         private bool dimmed;
         private bool hasSp,numbersShown,foreground;
         private int cellDrawOrder,foregroundPriority;
-        private SpriteRenderer[] bodyRenderers;
+        private SpriteRenderer[] bodyRenderers,footerRenderers;
         private UnityEngine.UI.Graphic[] overlayGraphics;
-        private RectTransform normalOverlayParent;
+        private RectTransform foregroundStatusParent;
         private int normalGraphicLayer;
         private int normalSpriteLayer,normalEffectLayer;
         private void SetNativeForeground(bool active)
         {
             bodyRenderers??=new[]{m_View.Unit.Renderer,m_View.PoseEcho.Renderer,m_View.HitFlash.Renderer,m_View.TemporaryShieldGlow.Renderer,m_View.HeroHalo.Renderer,m_View.HeroRing.Renderer};
-            overlayGraphics??=m_View.OverlayLayer.GetComponentsInChildren<UnityEngine.UI.Graphic>(true);
+            footerRenderers??=m_View.UnitFooter.GetComponentsInChildren<SpriteRenderer>(true);
+            overlayGraphics??=m_View.StatusTextLayer.GetComponentsInChildren<UnityEngine.UI.Graphic>(true);
             if(active){normalSpriteLayer=m_View.Unit.Renderer.gameObject.layer;normalEffectLayer=m_View.Effect.Renderer.gameObject.layer;normalGraphicLayer=overlayGraphics.Length>0?overlayGraphics[0].gameObject.layer:CrownBattleSpriteViewport.Layer;}
             foreach(var renderer in bodyRenderers)renderer.gameObject.layer=active?CrownBattleSpriteViewport.ForegroundLayer:normalSpriteLayer;
             m_View.Effect.Renderer.gameObject.layer=active?CrownBattleSpriteViewport.ForegroundLayer:normalEffectLayer;
             m_View.Effect.Renderer.sortingOrder=active?CrownSpriteOrder.Projectile+100: CrownSpriteOrder.Effects;
+            foreach(var renderer in footerRenderers)renderer.gameObject.layer=active?CrownBattleSpriteViewport.ForegroundLayer:normalSpriteLayer;
             foreach(var graphic in overlayGraphics)graphic.gameObject.layer=active?CrownBattleSpriteViewport.ForegroundLayer:normalGraphicLayer;
         }
         public void SetDrawOrder(int order)
@@ -51,7 +53,7 @@ namespace HighLevelWar
         private float modelSize=46;
         private float healingEffectOpacity=1;
         private Sprite impactGroundSprite;
-        private float impactGroundLocalY;
+        private Vector2 impactGroundLocal;
         private float facingCenterX,poseScale=1;
         private Vector2 poseOffset;
         private CrownPresentationData m_HaloPresentation;
@@ -91,7 +93,20 @@ namespace HighLevelWar
             UpdateShieldPulse(0);
         }
         protected override void OnCrownUpdate(float deltaTime)
-        {UpdateTemporaryShield(deltaTime);UpdateShieldPulse(deltaTime);UpdateHeroHalo(deltaTime);bool alt=Input.GetKey(KeyCode.LeftAlt)||Input.GetKey(KeyCode.RightAlt);if(alt!=numbersShown){numbersShown=alt;RefreshNumbers();}UpdateStatusPreview(deltaTime);}
+        {
+            UpdateTemporaryShield(deltaTime);UpdateShieldPulse(deltaTime);UpdateHeroHalo(deltaTime);
+            UpdateDisplayVisibility(CrownPreferences.BattleDetailsHeld);
+            UpdateStatusPreview(deltaTime);
+        }
+        private void UpdateDisplayVisibility(bool alt)
+        {
+            if(alt!=numbersShown){numbersShown=alt;RefreshNumbers();}
+            bool showUnitUi=alt || CrownPreferences.Current.BattleDisplayMode==CrownBattleDisplayMode.Standard;
+            var footer=m_View.UnitFooter.gameObject;
+            var textLayer=m_View.StatusTextLayer.gameObject;
+            if(footer.activeSelf!=showUnitUi)footer.SetActive(showUnitUi);
+            if(textLayer.activeSelf!=showUnitUi)textLayer.SetActive(showUnitUi);
+        }
         // Gameplay and visibility remain authoritative in the battle; this is only drawing eligibility.
         public void SetHeroHaloEligibility(bool aliveAndVisible)
         {
@@ -133,7 +148,14 @@ namespace HighLevelWar
             m_View.HeroRing.rectTransform.anchoredPosition=halo.rectTransform.anchoredPosition;
         }
         private void RefreshNumbers()
-        {m_View.AltStats.SetActive(numbersShown && DrawnUnitId>=0);m_View.StatIcons[2].gameObject.SetActive(hasSp);}
+        {
+            bool visible=numbersShown && DrawnUnitId>=0;
+            m_View.StatIcons[2].gameObject.SetActive(hasSp);
+            m_View.StatValues[2].gameObject.SetActive(hasSp);
+            if(m_View.AltStats.activeSelf==visible)return;
+            m_View.AltStats.SetActive(visible);m_View.AltValuesRoot.gameObject.SetActive(visible);
+            RefreshStatusTextLayer();
+        }
         private void ClearShieldPulse(){shieldPulseSeconds=0;m_View.ShieldPulse.enabled=false;}
         private void UpdateShieldPulse(float deltaTime)
         {
@@ -157,25 +179,29 @@ namespace HighLevelWar
             m_View.Status.rectTransform.anchoredPosition=position;m_View.StatusBacking.rectTransform.anchoredPosition=position;
             m_View.Feedback.rectTransform.sizeDelta=new Vector2(64*scale,28*scale);
         }
-        public void Bind()
+        public void Bind()=>Bind(null);
+        internal void Bind(CrownBoardController board)
         {
             ClearStatusBars();
+            statusBarBoard=board;
             m_View.ReloadIcon.sprite=m_ReloadStatusSprite;m_View.ReloadIcon.enabled=false;
             m_FeedbackWorld=null;
-            ReleaseForeground();normalOverlayParent=null;DepthChanged=VisualChanged=null;lastDepthUnit=-1;buildingOcclusion=true;
+            ReleaseForeground();foregroundStatusParent=null;DepthChanged=VisualChanged=null;lastDepthUnit=-1;buildingOcclusion=true;
             ClearPoseEcho();
             ClearAnimationEffect();
             impactGroundSprite=null;
             ClearHeroHalo();ClearTemporaryShield();
-            hasSp=false;numbersShown=Input.GetKey(KeyCode.LeftAlt)||Input.GetKey(KeyCode.RightAlt);m_View.AltStats.SetActive(false);
+            hasSp=false;numbersShown=CrownPreferences.BattleDetailsHeld;
+            m_View.AltStats.SetActive(false);m_View.AltValuesRoot.gameObject.SetActive(false);
             ClearStatusPreview();foreground=false;emptyUnitStatus=false;idlePoseDirty=true;occlusionDirty=true;
             m_View.Feedback.text="";m_View.Feedback.enabled=false;
             breathingActive=false;
-            standing=null;DrawnUnitId=-1;m_View.Unit.enabled=false;m_View.Effect.enabled=false;motion=Vector2.zero;modelOffset=new Vector2(0,3);modelSize=46;
+            ClearElementalHit();stunSurfaceStart=frozenSurfaceStart=thawSurfaceStart=-1;standing=null;DrawnUnitId=-1;m_View.Unit.enabled=false;m_View.Effect.enabled=false;motion=Vector2.zero;modelOffset=new Vector2(0,3);modelSize=46;
             healingEffectOpacity=1;
             facingLeft=false;canTurn=true;facingCenterX=0;poseScale=1;poseOffset=Vector2.zero;ClearShieldPulse();
             m_View.Unit.rectTransform.localScale=Vector3.one;m_View.Unit.color=Color.white;
             SetStatusLayout(new CrownUnitFootprint(default));m_View.HitFlash.enabled=false;
+            UpdateDisplayVisibility(numbersShown);
         }
         public void Paint(Sprite sprite,int color)
         {
@@ -190,9 +216,10 @@ namespace HighLevelWar
         
         public void AttachLayers(RectTransform units,RectTransform overlays,Vector2 offset,RectTransform occludedUnits,RectTransform foregroundStatus=null)
         {
-            normalOverlayParent=overlays;
+            foregroundStatusParent=foregroundStatus;
             Attach(m_View.UnitLayer,units,offset);
-            Attach(m_View.OverlayLayer,foreground && foregroundStatus!=null?foregroundStatus:overlays,offset);
+            Attach(m_View.OverlayLayer,overlays,offset);
+            RefreshStatusTextLayer();
             Attach(m_View.OcclusionLayer,occludedUnits,offset);
             Attach(m_View.GroundLayer,m_View.UnitLayer,Vector2.zero);
             NotifyDepthChanged();
@@ -200,32 +227,30 @@ namespace HighLevelWar
         public void SetForeground(RectTransform units,RectTransform overlays,RectTransform foregroundStatus,bool active,int priority=0)
         {
             if(m_Destroying || m_View==null || m_View.UnitLayer==null)return;
-            normalOverlayParent=overlays;
+            foregroundStatusParent=foregroundStatus;
             if(active && !IsShown())return;
             if(foreground==active){if(active && foregroundPriority!=priority){foregroundPriority=priority;m_View.DrawingGroup.sortingOrder=CrownSpriteOrder.Foreground+priority;}return;}
-            var offset=m_View.UnitLayer.anchoredPosition;
             SetNativeForeground(active);foreground=active;
             if(active)
             {
                 foregroundPriority=priority;m_View.DrawingGroup.sortingOrder=CrownSpriteOrder.Foreground+priority;
-                Attach(m_View.OverlayLayer,foregroundStatus,offset);
             }
-            else
-            {
-                m_View.DrawingGroup.sortingOrder=cellDrawOrder;
-                Attach(m_View.UnitLayer,units,offset);Attach(m_View.OverlayLayer,overlays,offset);
-            }
+            else m_View.DrawingGroup.sortingOrder=cellDrawOrder;
+            RefreshStatusTextLayer();
             occlusionDirty=true;SyncOcclusion();
         }
         private void ReleaseForeground()
         {
-            if(foreground && !m_Destroying)
-            {
-                SetNativeForeground(false);
-                if(!m_Destroying && normalOverlayParent!=null)Attach(m_View.OverlayLayer,normalOverlayParent,m_View.UnitLayer.anchoredPosition);
-            }
+            if(foreground && !m_Destroying)SetNativeForeground(false);
             foreground=false;foregroundPriority=0;
+            if(m_View.StatusTextLayer!=null && m_View.OverlayLayer!=null)RefreshStatusTextLayer();
             if(!m_Destroying && m_View.DrawingGroup!=null)m_View.DrawingGroup.sortingOrder=cellDrawOrder;
+        }
+        private void RefreshStatusTextLayer()
+        {
+            bool raised=foreground && foregroundStatusParent!=null &&
+                (m_View.Feedback.enabled || m_View.AltValuesRoot.gameObject.activeSelf || m_View.TemporaryShieldTextBadge.gameObject.activeSelf);
+            Attach(m_View.StatusTextLayer,raised?foregroundStatusParent:m_View.OverlayLayer,raised?m_View.OverlayLayer.anchoredPosition:Vector2.zero);
         }
         private static void Attach(RectTransform layer,Transform parent,Vector2 offset)
         {if(layer.parent!=parent)layer.SetParent(parent,false);if(layer.anchoredPosition!=offset)layer.anchoredPosition=offset;}
@@ -235,22 +260,33 @@ namespace HighLevelWar
         }
         private bool occlusionDirty=true;
         private Vector2 statusFooterOffset;
+        private void SyncStatusFooterPosition()
+        {
+            var offset=motion+statusFooterOffset;
+            if(m_View.UnitFooter.anchoredPosition!=offset)m_View.UnitFooter.anchoredPosition=offset;
+            if(m_View.StatusTextFooter.anchoredPosition!=offset)m_View.StatusTextFooter.anchoredPosition=offset;
+        }
+        private float statusTrackWidth;
         private void SetStatusLayout(CrownUnitFootprint footprint)
         {
             if(FootprintWidth!=footprint.Width || FootprintHeight!=footprint.Height)lastDepthUnit=-1;
             FootprintWidth=footprint.Width;FootprintHeight=footprint.Height;
             statusFooterOffset=new Vector2(0,-(footprint.Height-1)*24);
-            m_View.UnitFooter.anchoredPosition=motion+statusFooterOffset;
+            SyncStatusFooterPosition();
             float width=footprint.Width==1?32:footprint.Width*48*.75f;
-            m_View.HealthTrack.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,width);
-            m_View.ShieldTrack.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,width);
-            m_View.SpTrack.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,width);
+            if(statusTrackWidth==width)return;
+            statusTrackWidth=width;
+            for(int row=0;row<statusBars.Length;row++)
+            {
+                StatusTrack(row).rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,width);
+                if(statusBars[row].Initialized)DrawStatusBar(row);
+            }
         }
         private void SyncUnitParts()
         {
             RefreshHeroHaloEligibility();NotifyDepthChanged();
             if(!HasDrawnUnit){occlusionDirty=true;SyncOcclusion();return;}
-            m_View.UnitFooter.anchoredPosition=motion+statusFooterOffset;
+            SyncStatusFooterPosition();
             var body=m_View.Unit;var rect=body.rectTransform;
             if(copiedSprite==body.sprite && copiedMaterial==body.material && copiedColor==body.color &&
                 copiedPosition==rect.anchoredPosition && copiedSize==rect.sizeDelta && copiedScale==rect.localScale &&
@@ -315,10 +351,11 @@ namespace HighLevelWar
         }
         protected override void OnUiClose()
         {
+            SetActiveStatusRows(0);statusBarBoard=null;
             m_FeedbackWorld=null;
             ReleaseForeground();DepthChanged=VisualChanged=null;lastDepthUnit=-1;buildingOcclusion=true;
             copiedSprite=null;copiedMaterial=null;impactGroundSprite=null;
-            if(!m_Destroying){ClearPoseEcho();ClearHeroHalo();ClearTemporaryShield();ClearStatusPreview();ClearStatusBars();}
+            if(!m_Destroying){ClearElementalHit();ClearPoseEcho();ClearHeroHalo();ClearTemporaryShield();ClearStatusPreview();ClearStatusBars();}
             foreground=false;emptyUnitStatus=false;idlePoseDirty=true;occlusionDirty=true;
             breathingActive=false;
             breathingPoses=null;ResetBreathingResources();
@@ -330,19 +367,34 @@ namespace HighLevelWar
                 foreach(var graphic in m_View.OcclusionLayer.GetComponentsInChildren<CrownSpriteVisual>()){graphic.enabled=false;graphic.material=null;}
             }
             if(!m_Destroying)foreach(var layer in new[]{m_View.UnitLayer,m_View.OverlayLayer,m_View.OcclusionLayer})Attach(layer,m_View.transform,Vector2.zero);
-            normalOverlayParent=null;
+            foregroundStatusParent=null;
         }
-        protected override void OnCrownShow(){foreach(var layer in new[]{m_View.UnitLayer,m_View.OverlayLayer,m_View.OcclusionLayer,m_View.GroundLayer})layer.gameObject.SetActive(true);occlusionDirty=true;SyncUnitParts();}
-        protected override void OnUiHide(){ReleaseForeground();if(m_Destroying)return;ClearPoseEcho();ClearStatusBars();foreach(var layer in new[]{m_View.UnitLayer,m_View.OverlayLayer,m_View.OcclusionLayer,m_View.GroundLayer})layer.gameObject.SetActive(false);}
+        protected override void OnCrownShow()
+        {
+            statusBarsHidden=false;
+            UpdateDisplayVisibility(CrownPreferences.BattleDetailsHeld);
+            foreach(var layer in new[]{m_View.UnitLayer,m_View.OverlayLayer,m_View.OcclusionLayer,m_View.GroundLayer})layer.gameObject.SetActive(true);
+            occlusionDirty=true;SyncUnitParts();
+        }
+        protected override void OnUiHide()
+        {
+            statusBarsHidden=true;
+            ReleaseForeground();
+            if(m_Destroying){SetActiveStatusRows(0);return;}
+            if(activeStatusRows!=0)UpdateStatusBars(0,true);
+            ClearPoseEcho();
+            foreach(var layer in new[]{m_View.UnitLayer,m_View.OverlayLayer,m_View.OcclusionLayer,m_View.GroundLayer})layer.gameObject.SetActive(false);
+        }
         protected override void OnCrownDestroy()
         {
+            SetActiveStatusRows(0);statusBarBoard=null;
             m_FeedbackWorld=null;
             ReleaseForeground();DepthChanged=VisualChanged=null;lastDepthUnit=-1;buildingOcclusion=true;
             animationImages.Dispose();ResetBreathingResources();standingLease?.Dispose();standingLease=null;standing=null;
             // Return detached drawing roots to their owning View; the framework destroys the hierarchy once.
             foreach(var layer in new[]{m_View.UnitLayer,m_View.OverlayLayer,m_View.OcclusionLayer})
                 if(layer!=null)Attach(layer,m_View.transform,Vector2.zero);
-            normalOverlayParent=null;
+            foregroundStatusParent=null;
         }
         private string m_IdleModelId,m_IdleGroup="Idle";
         public void UnitStatus(CrownUnitState unit,bool reloading,bool unavailableThisTurn=false)
@@ -350,7 +402,7 @@ namespace HighLevelWar
             if(unit==null && emptyUnitStatus)return;
             bool unitChanged=unit?.Id!=DrawnUnitId;
             if(unitChanged || unit==null)ClearPoseEcho();
-            if(unitChanged)ClearStatusPreview();
+            if(unitChanged){ClearStatusPreview();stunSurfaceStart=-1;}
             emptyUnitStatus=unit==null;
             idlePoseDirty=true;
             if(unit==null || unit.Id!=DrawnUnitId)breathingActive=false;
@@ -385,15 +437,13 @@ namespace HighLevelWar
             RefreshTemporaryShield(unit,unitChanged);
             bool visible=unit!=null;dimmed=visible && unavailableThisTurn;
             UpdateHeroHalo(0);
-            m_View.HealthTrack.enabled=m_View.HealthFill.enabled=visible;m_View.StatusBacking.enabled=false;
-            m_View.HealthTrack.gameObject.SetActive(visible);
+            m_View.StatusBacking.enabled=false;
             m_View.ReloadIcon.sprite=m_ReloadStatusSprite;
             m_View.ReloadIcon.enabled=visible && unit.Hp>0 && reloading;
             int maxShield=visible?checked(CrownBoardRules.UnitData(unit).Shield+unit.GrantedShieldCapacity):0;
             m_View.Status.enabled=false;
-            hasSp=visible && CrownSkillRules.HasSpResource(unit);m_View.SpTrack.enabled=m_View.SpFill.enabled=hasSp;RefreshNumbers();
-            m_View.SpTrack.gameObject.SetActive(hasSp);
-            if(!visible){ClearStatusBars();m_View.ShieldTrack.gameObject.SetActive(false);m_View.Status.text="";return;}
+            hasSp=visible && CrownSkillRules.HasSpResource(unit);RefreshNumbers();
+            if(!visible){ClearStatusBars();m_View.Status.text="";return;}
             var data=CrownBoardRules.UnitData(unit);
             RefreshStatusBar(0,unit.Hp,data.Hp,true,unitChanged);
             RefreshStatusBar(1,unit.Shield,maxShield,true,unitChanged);
@@ -407,41 +457,240 @@ namespace HighLevelWar
         }
         
         
-        public void Animate(Vector2 offset,float alpha,string feedback,float progress,bool flash=false,bool empowered=false,bool blueFlash=false)
+        public void Animate(Vector2 offset,float alpha,string feedback,float progress,bool flash=false,bool empowered=false,bool blueFlash=false,bool holdIdle=false,bool elemental=false,bool shake=true)
         {
+            if(!elemental)ClearElementalHit();
             m_View.PoseEcho.enabled=false;
+            ClearPreviousSpellEcho();
             idlePoseDirty=true;
             m_View.Unit.rectTransform.localRotation=Quaternion.identity;
             animationImages.Bind(m_View.Unit,standing);CrownPlayerColors.Apply(m_View.Unit,playerColor,dimmed,CrownDyePass.WorldUnit);m_View.Effect.enabled=false;
             motion=offset;m_GroundMotion=Vector2.zero;ApplyRegistration(facingLeft,1,Vector2.zero);
             // Presentation gaps and feedback use the current authored idle pose.
-            if(breathingRuntime!=null)Pose(breathingRuntime.SpriteAt(0),breathingRuntime.Sequence.Frames[0],facingLeft);
+            if(breathingRuntime!=null)
+            {
+                int idleFrame=holdIdle?Mathf.Clamp(breathingFrame,0,breathingRuntime.FrameCount-1):0;
+                Pose(breathingRuntime.SpriteAt(idleFrame),breathingRuntime.Sequence.Frames[idleFrame],facingLeft);
+            }
             float intensity=flash?CrownPreferences.Current.Flash:0;
             m_View.Unit.color=new Color(1,1,1,alpha);
-            if(intensity>0 && !blueFlash && CrownPreferences.Current.Shake)
+            if(intensity>0 && shake && !blueFlash && CrownPreferences.Current.Shake)
                 m_View.Unit.rectTransform.anchoredPosition+=new Vector2(Mathf.Sin(progress*60)*2,0);
-            animationImages.Bind(m_View.HitFlash,m_View.Unit.sprite);m_View.HitFlash.enabled=intensity>0 && m_View.Unit.sprite!=null;
+            if(!elementalActive)animationImages.Bind(m_View.HitFlash,m_View.Unit.sprite);
+            m_View.HitFlash.enabled=intensity>0 && m_View.Unit.sprite!=null;
             m_View.HitFlash.color=blueFlash?new Color(.25f,.65f,1,alpha*intensity*.8f):new Color(1,1,1,alpha*intensity*.8f);
             m_View.HitFlash.rectTransform.anchoredPosition=m_View.Unit.rectTransform.anchoredPosition;
             m_View.HitFlash.rectTransform.localScale=m_View.Unit.rectTransform.localScale;
+            ShowFeedback(feedback,progress,empowered);
+            SyncUnitParts();
+        }
+
+        internal void ShowFeedback(string feedback,float progress,bool empowered)
+        {
             // Keep feedback between this tile's badges and the health row of the tile above.
             float feedbackScale=empowered?1.5f:1;
             m_View.Feedback.enableAutoSizing=false;m_View.Feedback.fontSize=16*feedbackScale;
             m_View.Feedback.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,42);
             m_View.Feedback.text=feedback;m_View.Feedback.rectTransform.anchoredPosition=new Vector2(0,23+10*feedbackScale*progress);
-            m_View.Feedback.enabled=!string.IsNullOrEmpty(feedback);
+            bool showFeedback=!string.IsNullOrEmpty(feedback);
+            if(m_View.Feedback.enabled!=showFeedback)
+            {
+                m_View.Feedback.enabled=showFeedback;
+                RefreshStatusTextLayer();
+            }
             // Shield overflow plus counter damage must remain readable at the authored font size.
             float textScale=1f;
             m_View.Feedback.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,
                 Mathf.Max(46*textScale,string.IsNullOrEmpty(feedback)?0:m_View.Feedback.preferredWidth+2*textScale));
             if(m_View.Feedback.enabled)ClampFeedbackToScreen();
             m_View.Feedback.color=feedback.StartsWith("+")?new Color(.6f,1,.8f):new Color(1,.9f,.6f);
-            SyncUnitParts();
         }
+        private static Material elementalSurface;
+        internal static Material ElementalSurface=>elementalSurface??=Array.Find(
+            ResourceApi.LoadNativeMaterials("Crown/Art/Effects/ElementalHit"),material=>material.name=="Crown_ElementalHit");
+        private Material flashSurface;
+        private MaterialPropertyBlock elementalProperties;
+        private bool elementalActive;
+        private bool burningSurface;
+        private float stunSurfaceStart=-1;
+        private CrownSpriteVisual previousSpellEcho;
+        private static readonly int ReactionTex=Shader.PropertyToID("_ReactionTex");
+        private static readonly int ReactionRect=Shader.PropertyToID("_ReactionRect");
+        private static readonly int Reaction=Shader.PropertyToID("_Reaction");
+        private static readonly int ReactionFlash=Shader.PropertyToID("_Flash");
+        private static readonly int ReactionSeed=Shader.PropertyToID("_Seed");
+        private static readonly int SlowFrost=Shader.PropertyToID("_SlowFrost");
+        private const float FrozenHoldSeconds=1.4f,FrozenSurfaceSeconds=2f;
+        private float frozenSurfaceStart=-1,thawSurfaceStart=-1,thawSurfaceAge;
+        private bool frozenSurface;
+        private static readonly int CenterFireBurst=Shader.PropertyToID("_CenterFireBurst");
+        private static readonly int FireburstLayout=Shader.PropertyToID("_FireburstLayout");
+
+        public void ShowElementalHit(CrownHitType hitType,float seconds,float duration,float alpha,
+            CrownShaderPresentation shader=null,bool centeredFireBurst=false,bool persistentFire=false,bool persistentFreeze=false)
+        {
+            var body=m_View.Unit;
+            var frame=body.sprite;
+            var flash=m_View.HitFlash;
+            if(frame==null || flash.DefaultSprite==null || alpha<=0)
+            {
+                ClearElementalHit();return;
+            }
+            if(!elementalActive)
+            {
+                flashSurface=flash.material;
+                animationImages.Bind(flash,null);
+                flash.sprite=flash.DefaultSprite;
+                flash.preserveAspect=false;
+                elementalActive=true;
+            }
+            var material=shader?.Material??ElementalSurface;
+            if(material==null){ClearElementalHit();return;}
+            flash.material=material;
+
+            var bodyRect=body.rectTransform;var flashRect=flash.rectTransform;
+            Vector2 size=Vector3.Scale(frame.bounds.size,body.Renderer.transform.localScale);
+            float diameter=Mathf.Max(size.x,size.y);
+            flashRect.sizeDelta=centeredFireBurst?Vector2.one*diameter*1.52f:
+                Vector2.Scale(size,shader?.Size??Vector2.one*1.6f);
+            flashRect.anchoredPosition=centeredFireBurst?ModelGeometryCenter(flash):bodyRect.anchoredPosition;
+            flashRect.localScale=bodyRect.localScale;
+            flashRect.localRotation=bodyRect.localRotation;
+            flash.color=Color.white;
+
+            var texture=frame.texture;
+            var rect=frame.packed?frame.textureRect:frame.rect;
+            elementalProperties??=new MaterialPropertyBlock();
+            elementalProperties.Clear();
+            shader?.Apply(elementalProperties);
+            if(persistentFreeze)elementalProperties.SetFloat(SlowFrost,1);
+            elementalProperties.SetTexture(ReactionTex,texture);
+            elementalProperties.SetVector(ReactionRect,new Vector4(rect.x/texture.width,rect.y/texture.height,
+                rect.width/texture.width,rect.height/texture.height));
+            elementalProperties.SetVector(Reaction,new Vector4((int)hitType,seconds,seconds/duration,
+                alpha*(shader?.Opacity??1)*(shader?.UseHealingOpacity==true?healingEffectOpacity:1)));
+            elementalProperties.SetFloat(ReactionFlash,CrownPreferences.Current.Flash);
+            elementalProperties.SetFloat(ReactionSeed,DrawnUnitId%31);
+            elementalProperties.SetFloat(CenterFireBurst,centeredFireBurst?1:0);
+            burningSurface=persistentFire;
+            frozenSurface=persistentFreeze;
+            if(persistentFire)elementalProperties.SetVector("_Effect",new Vector4(-5,0,0,0));
+            if(centeredFireBurst)
+                elementalProperties.SetVector(FireburstLayout,new Vector4(diameter/Mathf.Max(size.x,.001f),
+                    diameter/Mathf.Max(size.y,.001f),Mathf.Sign(bodyRect.localScale.x),0));
+            flash.Renderer.SetPropertyBlock(elementalProperties);
+            flash.enabled=true;
+        }
+
+        private void ClearElementalHit()
+        {
+            if(!elementalActive)return;
+            elementalActive=false;
+            burningSurface=false;
+            frozenSurface=false;
+            var flash=m_View.HitFlash;
+            flash.enabled=false;
+            flash.material=flashSurface;
+            flash.preserveAspect=true;
+            flash.sprite=null;
+            flash.rectTransform.sizeDelta=Vector2.one*modelSize;
+            flash.rectTransform.localRotation=Quaternion.identity;
+        }
+
         public void ClearPoseEcho()
         {
             m_View.PoseEcho.enabled=false;
             animationImages.Bind(m_View.PoseEcho,null);m_View.PoseEcho.material=null;
+            ClearPreviousSpellEcho();
+        }
+        private void ClearPreviousSpellEcho()
+        {
+            if(previousSpellEcho==null || !previousSpellEcho.enabled)return;
+            previousSpellEcho.enabled=false;
+            animationImages.Bind(previousSpellEcho,null);previousSpellEcho.material=null;
+        }
+
+        internal void ShowPreviousSpellEcho(Sprite sprite,FrameAnimationFrame frame,bool left,CrownAnimationEcho style,float seconds)
+        {
+            if(!style.Sample(seconds,out float scale,out float alpha)){ClearPreviousSpellEcho();return;}
+            var source=m_View.Unit;
+            if(previousSpellEcho==null)
+                previousSpellEcho=Instantiate(m_View.PoseEcho,m_View.PoseEcho.transform.parent,false);
+            var echo=previousSpellEcho;
+            echo.Renderer.gameObject.layer=m_View.PoseEcho.Renderer.gameObject.layer;
+            animationImages.Bind(echo,sprite);echo.material=source.material;echo.preserveAspect=source.preserveAspect;
+            var rect=echo.rectTransform;
+            rect.sizeDelta=source.rectTransform.sizeDelta;
+            rect.anchoredPosition=CrownUnitPoses.RegisteredCenter(modelOffset,frame.Offset,modelSize,facingCenterX,canTurn && left);
+            rect.localRotation=Quaternion.identity;
+            rect.localScale=new Vector3(canTurn && left?-1:1,1,1)*frame.Scale*scale;
+            echo.color=new Color(1,1,1,alpha);echo.enabled=true;
+        }
+
+        internal Vector2 SpellGeometryCenter
+            =>DrawRoot.parent.InverseTransformPoint(m_View.Unit.Renderer.bounds.center);
+
+        internal Vector2 SpellReleasePoint(Sprite sprite,FrameAnimationFrame pose,bool left)
+        {
+            left=canTurn && left;
+            float longest=Mathf.Max(sprite.rect.width,sprite.rect.height);
+            var size=sprite.rect.size*(modelSize*pose.Scale/longest);
+            var center=CrownUnitPoses.RegisteredCenter(modelOffset,pose.Offset,modelSize,facingCenterX,left);
+            var local=center+Vector2.Scale(size,new Vector2(left?-.453f:.453f,.11f));
+            return DrawRoot.parent.InverseTransformPoint(DrawRoot.TransformPoint(local));
+        }
+
+        internal void SetBurningSurface(bool burning,float seconds)
+        {
+            if(!burning){if(burningSurface)ClearElementalHit();return;}
+            if(elementalActive && !burningSurface)return;
+            ShowElementalHit(CrownHitType.FireLight,seconds%.9f,.9f,m_View.Unit.color.a,persistentFire:true);
+        }
+
+        internal void SetFrozenSurface(bool frozen,float seconds)
+        {
+            float age;
+            if(frozen)
+            {
+                if(frozenSurfaceStart<0)frozenSurfaceStart=seconds;
+                thawSurfaceStart=-1;
+                age=Mathf.Min(FrozenHoldSeconds,Mathf.Max(0,seconds-frozenSurfaceStart));
+            }
+            else
+            {
+                if(frozenSurfaceStart>=0)
+                {
+                    thawSurfaceStart=seconds;
+                    thawSurfaceAge=Mathf.Min(FrozenHoldSeconds,Mathf.Max(0,seconds-frozenSurfaceStart));
+                    frozenSurfaceStart=-1;
+                }
+                age=thawSurfaceStart<0?FrozenSurfaceSeconds:thawSurfaceAge+seconds-thawSurfaceStart;
+                if(age>=FrozenSurfaceSeconds)
+                {
+                    thawSurfaceStart=-1;
+                    if(frozenSurface)ClearElementalHit();
+                    return;
+                }
+            }
+            ShowElementalHit(CrownHitType.FrostHeavy,age,FrozenSurfaceSeconds,m_View.Unit.color.a,persistentFreeze:true);
+        }
+
+        internal bool StunSurface(bool stunned,float seconds,out Sprite frame,out Rect rect,out Vector4 parameters)
+        {
+            frame=null;rect=default;parameters=default;
+            if(!stunned){stunSurfaceStart=-1;return false;}
+            if(stunSurfaceStart<0)stunSurfaceStart=seconds;
+            float age=seconds-stunSurfaceStart-CrownPresentation.StunDelay;
+            if(age<0 || ElementalSurface==null)return false;
+            var body=m_View.Unit;
+            frame=body.sprite;
+            if(frame==null)return false;
+            var bounds=body.Renderer.bounds;
+            var parent=DrawRoot.parent;
+            var size=(Vector2)(parent.InverseTransformPoint(bounds.max)-parent.InverseTransformPoint(bounds.min))*1.6f;
+            rect=new Rect((Vector2)parent.InverseTransformPoint(bounds.center)-size*.5f,size);
+            parameters=new Vector4(-4,age+DrawnUnitId%17*.96f,facingLeft?-1:1,CrownPreferences.Current.Flash);
+            return size.x>0 && size.y>0;
         }
         public void Present(CrownAnimationPresentationStyle style,float seconds,CrownUnitState owner,CrownUnitState interaction,float motionSeconds=-1,Vector2 displacement=default,bool echoOnly=false)
         {
@@ -483,7 +732,7 @@ namespace HighLevelWar
             m_GroundMotion=frame.GroundMotion;
             animationImages.Bind(m_View.Unit,sprite);CrownPlayerColors.Apply(m_View.Unit,playerColor,dimmed,CrownDyePass.WorldUnit);
             ApplyRegistration(left,frame.Scale,frame.Offset);
-            animationImages.Bind(m_View.HitFlash,sprite);
+            if(!elementalActive)animationImages.Bind(m_View.HitFlash,sprite);
             m_View.HitFlash.rectTransform.anchoredPosition=m_View.Unit.rectTransform.anchoredPosition;
             m_View.HitFlash.rectTransform.localScale=m_View.Unit.rectTransform.localScale;
             SyncUnitParts();
@@ -564,8 +813,7 @@ namespace HighLevelWar
         {
             facingLeft=canTurn && left;
             poseScale=scale;poseOffset=offset;
-            var registered=modelOffset+offset*(modelSize/46);
-            if(facingLeft)registered.x=2*facingCenterX-registered.x;
+            var registered=CrownUnitPoses.RegisteredCenter(modelOffset,offset,modelSize,facingCenterX,facingLeft);
             var rect=m_View.Unit.rectTransform;var position=motion+registered;var size=new Vector3(facingLeft?-scale:scale,scale,1);
             bool changed=rect.anchoredPosition!=position||rect.localScale!=size;
             if(changed){rect.anchoredPosition=position;rect.localScale=size;}
@@ -573,6 +821,8 @@ namespace HighLevelWar
         }
         public void Impact(Sprite sprite,float progress,float angle,Color tint)
         {
+            RestoreImpactMaterial();
+            m_View.Effect.sprite=sprite;
             m_View.Effect.preserveAspect=true;
             animationImages.Bind(m_View.Effect,sprite);m_View.Effect.enabled=sprite!=null;
             m_View.Effect.rectTransform.sizeDelta=Vector2.one*48;
@@ -583,16 +833,19 @@ namespace HighLevelWar
             m_View.Effect.rectTransform.localRotation=Quaternion.Euler(0,0,angle);
         }
         public void ClearAnimationEffect()
-        {animationImages.Bind(m_View.Effect,null);m_View.Effect.enabled=false;}
-        public void PlaceAnimationEffect(Vector2 origin,float angle,bool reflectOffset=false)
+        {RestoreImpactMaterial();animationImages.Bind(m_View.Effect,null);m_View.Effect.enabled=false;}
+        public void PlaceAnimationEffect(Vector2 origin,float angle,bool reflectOffset=false,bool followMotion=false)
         {
             var image=m_View.Effect;if(!image.enabled)return;
             if(facingLeft)origin.x=2*facingCenterX-origin.x;
+            if(followMotion)origin+=motion;
             var rotation=Quaternion.Euler(0,0,angle);
             var offset=image.rectTransform.anchoredPosition-new Vector2(0,-19);
             if(reflectOffset)offset.x=-offset.x;
             image.rectTransform.anchoredPosition=origin+(Vector2)(rotation*offset);
-            image.rectTransform.localRotation=rotation;image.Refresh();
+            image.rectTransform.localRotation=rotation;
+            // The procedural surface is already bound. Refresh would clear its sampled property block.
+            if(!followMotion)image.Refresh();
         }
         public void PlaceAnimationEffectToArea(Vector2 mouth,Vector2 center,Vector2 areaSize,Vector2 anchor,float scale,bool mirror)
         {
@@ -611,15 +864,15 @@ namespace HighLevelWar
             image.rectTransform.localScale=new Vector3(mirror?-1:1,1,1);
             image.rectTransform.localRotation=Quaternion.Euler(0,0,Mathf.Atan2(forward.y,forward.x)*Mathf.Rad2Deg-(mirror?180:0));image.Refresh();
         }
-        private float ImpactFootY()
+        private Vector2 ImpactFootPosition(bool supportCenter=false)
         {
             var renderer=m_View.Unit.Renderer;
             var sprite=renderer.sprite;
-            if(sprite==null)return motion.y+statusFooterOffset.y-19;
+            if(sprite==null)return new Vector2(motion.x,motion.y+statusFooterOffset.y-19);
             if(impactGroundSprite!=sprite)
             {
                 impactGroundSprite=sprite;
-                impactGroundLocalY=float.PositiveInfinity;
+                impactGroundLocal=new Vector2(0,float.PositiveInfinity);
                 var points=SimplePool<List<Vector2>>.Alloc();
                 try
                 {
@@ -628,30 +881,63 @@ namespace HighLevelWar
                     {
                         points.Clear();
                         sprite.GetPhysicsShape(i,points);
-                        foreach(var point in points)impactGroundLocalY=Mathf.Min(impactGroundLocalY,point.y);
+                        foreach(var point in points)impactGroundLocal.y=Mathf.Min(impactGroundLocal.y,point.y);
                     }
+                    float left=float.PositiveInfinity,right=float.NegativeInfinity;
+                    float supportBand=impactGroundLocal.y+sprite.bounds.size.y*.055f;
+                    for(int i=0,count=sprite.GetPhysicsShapeCount();i<count;i++)
+                    {
+                        points.Clear();
+                        sprite.GetPhysicsShape(i,points);
+                        foreach(var point in points)
+                            if(point.y<=supportBand){left=Mathf.Min(left,point.x);right=Mathf.Max(right,point.x);}
+                    }
+                    if(float.IsFinite(left))impactGroundLocal.x=(left+right)*.5f;
                 }
                 finally{points.Clear();points.CollectToPool();}
             }
-            if(float.IsPositiveInfinity(impactGroundLocalY))return motion.y+statusFooterOffset.y-19;
-            var sole=renderer.transform.TransformPoint(0,impactGroundLocalY,0);
-            return m_View.Effect.rectTransform.parent.InverseTransformPoint(sole).y;
+            if(float.IsPositiveInfinity(impactGroundLocal.y))return new Vector2(motion.x,motion.y+statusFooterOffset.y-19);
+            var sole=renderer.transform.TransformPoint(supportCenter?impactGroundLocal.x:0,impactGroundLocal.y,0);
+            return m_View.Effect.rectTransform.parent.InverseTransformPoint(sole);
         }
-        public void AnimationEffect(Sprite sprite,CrownAnimationData effect,float seconds,float opacity=1,bool healing=false,float fadeSeconds=-1,bool fadeLastFrame=true,float sizeMultiplier=1,bool alignToFeet=false)
+        private float ImpactFootY()=>ImpactFootPosition().y;
+        public void AnimationEffect(Sprite sprite,CrownAnimationData effect,float seconds,float opacity=1,bool healing=false,float fadeSeconds=-1,bool fadeLastFrame=true,float sizeMultiplier=1,bool alignToFeet=false,bool alignToTargetCenter=false,Vector2? groundPoint=null,bool mirror=false,bool actorSurface=false)
         {
             if(sprite==null || opacity<=0){ClearAnimationEffect();return;}
+            bool useFootBaseline=effect.AlignImpactToFootBaseline && !actorSurface;
+            if(useFootBaseline)alignToTargetCenter=false;
+            var shader=alignToTargetCenter || actorSurface?effect.ImpactShader:null;
+            var surface=shader?.Material??effect.ImpactSurface;
+            if((alignToTargetCenter || actorSurface) && surface!=null && surface.shader.isSupported)
+            {
+                DrawImpactSurface(effect,surface,shader,seconds,opacity,sizeMultiplier,actorSurface);
+                return;
+            }
+            RestoreImpactMaterial();
             var image=m_View.Effect;image.preserveAspect=true;animationImages.Bind(image,sprite);image.enabled=sprite!=null;
             int index=effect.FrameAt(seconds);var frame=effect.Frames[index];
+            if(frame.SourceUv!=new Rect(0,0,1,1))
+            {
+                image.SetTextureFrame(sprite);
+                image.uvRect=frame.SourceUv;
+            }
+            else image.sprite=sprite;
             var next=effect.Frames[Mathf.Min(index+1,effect.Frames.Length-1)];
             float hold=frame.Seconds>0?frame.Seconds:effect.FrameSeconds;
             float phase=Mathf.Clamp01((seconds-effect.PlaybackSequence.TimeAt(index))/hold);
-            float layoutScale=sizeMultiplier*(effect.EffectScaleWithModel && !alignToFeet?modelSize/46:1);
+            float layoutScale=alignToFeet?1+(sizeMultiplier-1)*effect.EffectFootprintGrowth:
+                sizeMultiplier*(effect.EffectScaleWithModel?modelSize/46:1);
             float size=effect.EffectSize*layoutScale*Mathf.Lerp(frame.Scale,next.Scale,phase);
             image.rectTransform.sizeDelta=Vector2.one*size;
-            float groundY=alignToFeet?ImpactFootY()-2:-19;
-            image.rectTransform.anchoredPosition=new Vector2(0,groundY)+(Vector2.one*.5f-effect.GroundAnchor)*size+
-                Vector2.Lerp(frame.Offset,next.Offset,phase)*(effect.EffectSize*layoutScale/46);
-            image.rectTransform.localScale=Vector3.one;image.rectTransform.localRotation=Quaternion.identity;
+            Vector2 anchor=groundPoint??(alignToTargetCenter
+                ?ModelGeometryCenter(image)
+                :new Vector2(0,useFootBaseline?ImpactFootY():alignToFeet?ImpactFootY()-2:-19));
+            var spriteAnchor=effect.GroundAnchor;
+            if(mirror)spriteAnchor.x=1-spriteAnchor.x;
+            image.rectTransform.anchoredPosition=alignToTargetCenter?anchor:
+                anchor+(Vector2.one*.5f-spriteAnchor)*size+
+                    Vector2.Lerp(frame.Offset,next.Offset,phase)*(effect.EffectSize*layoutScale/46);
+            image.rectTransform.localScale=new Vector3(mirror?-1:1,1,1);image.rectTransform.localRotation=Quaternion.identity;
             // Native sprite geometry must follow layout changes made after the frame was bound.
             image.Refresh();
             float fadeTime=fadeSeconds<0?seconds:fadeSeconds;
@@ -660,5 +946,78 @@ namespace HighLevelWar
             float fade=fadeLastFrame && fadeIndex==effect.Frames.Length-1?1-Mathf.Clamp01((fadeTime-effect.PlaybackSequence.TimeAt(fadeIndex))/fadeHold):1;
             image.color=new Color(1,1,1,Mathf.Lerp(.3f,1,CrownPreferences.Current.Flash)*(healing?healingEffectOpacity:1)*opacity*fade);
         }
+        private bool impactMaterialActive;
+        private Material previousImpactMaterial;
+        private MaterialPropertyBlock impactSurfaceProperties;
+        private static readonly int ImpactPlayback=Shader.PropertyToID("_Playback"), ImpactPhase=Shader.PropertyToID("_Impact");
+        private void RestoreImpactMaterial()
+        {
+            if(!impactMaterialActive)return;
+            var image=m_View.Effect;
+            image.Renderer.SetPropertyBlock(null);
+            image.material=previousImpactMaterial;
+            previousImpactMaterial=null;
+            impactMaterialActive=false;
+        }
+        internal void ShowTravelSurface(CrownAnimationData clip,Vector2 direction,float seconds,float opacity)
+        {
+            if(opacity>0 && clip.ImpactSurface!=null && clip.ImpactSurface.shader.isSupported)
+                DrawImpactSurface(clip,clip.ImpactSurface,null,seconds,opacity,1,true,direction);
+        }
+
+        private static readonly int travelDirectionProperty=Shader.PropertyToID("_TravelDirection");
+        private void DrawImpactSurface(CrownAnimationData effect,Material surface,CrownShaderPresentation shader,float seconds,float opacity,float scale,bool actorSurface,Vector2 travelDirection=default)
+        {
+            var image=m_View.Effect;
+            if(!impactMaterialActive)
+            {
+                previousImpactMaterial=image.material;
+                impactMaterialActive=true;
+            }
+            if(image.material!=surface)
+            {
+                animationImages.Bind(image,null);
+                image.material=surface;
+                image.texture=Texture2D.whiteTexture;
+            }
+            float size=effect.EffectSize*scale*(effect.EffectScaleWithModel?modelSize/46:1);
+            var rect=image.rectTransform;
+            var surfaceSize=effect.ImpactSurfaceSize;
+            if(surfaceSize==Vector2.zero)surfaceSize=actorSurface?Vector2.one:new Vector2(2.16f,1.35f);
+            rect.sizeDelta=size*(shader?.Size??surfaceSize);
+            rect.localScale=Vector3.one;
+            if(travelDirection!=Vector2.zero)
+            {
+                var ground=effect.AlignImpactToFootBaseline?ImpactFootPosition():motion+new Vector2(0,statusFooterOffset.y-19);
+                // For a broad mount the centre of the sole lies under its belly. Emit at the trailing paw.
+                var body=m_View.Unit.Renderer;
+                var halfWidth=image.rectTransform.parent.InverseTransformVector(Vector3.right*body.bounds.extents.x).magnitude;
+                // North/south movement still uses side-on art: keep the emitter at the visible hindquarters.
+                float hindPawSide=facingLeft?1:-1;
+                ground+=new Vector2(hindPawSide*halfWidth*.70f,-travelDirection.y*4);
+                rect.anchoredPosition=ground+Vector2.Scale(Vector2.up*.13f-travelDirection*.28f,rect.sizeDelta);
+            }
+            else if(actorSurface)
+            {
+                var anchor=effect.GroundAnchor;
+                if(facingLeft)anchor.x=1-anchor.x;
+                var ground=effect.AlignImpactToFootBaseline?ImpactFootPosition(supportCenter:true):new Vector2(0,-19);
+                rect.anchoredPosition=ground+Vector2.Scale(Vector2.one*.5f-anchor,rect.sizeDelta);
+                if(facingLeft)rect.localScale=new Vector3(-1,1,1);
+            }
+            else rect.anchoredPosition=ModelGeometryCenter(image);
+            rect.localRotation=Quaternion.identity;
+            image.preserveAspect=false;image.color=Color.white;image.enabled=true;image.Refresh();
+            impactSurfaceProperties??=new MaterialPropertyBlock();
+            impactSurfaceProperties.Clear();
+            shader?.Apply(impactSurfaceProperties);
+            float visibility=travelDirection!=Vector2.zero?1:Mathf.Lerp(.3f,1,CrownPreferences.Current.Flash);
+            impactSurfaceProperties.SetVector(ImpactPlayback,new Vector4(seconds,0,visibility*opacity*(shader?.Opacity??1),0));
+            impactSurfaceProperties.SetFloat(ImpactPhase,Mathf.Clamp01(seconds/effect.ImpactDuration));
+            if(travelDirection!=Vector2.zero)impactSurfaceProperties.SetVector(travelDirectionProperty,travelDirection);
+            image.Renderer.SetPropertyBlock(impactSurfaceProperties);
+        }
+        private Vector2 ModelGeometryCenter(CrownSpriteVisual layer)
+            =>layer.rectTransform.parent.InverseTransformPoint(m_View.Unit.Renderer.bounds.center);
     }
 }

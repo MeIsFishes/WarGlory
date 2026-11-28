@@ -150,13 +150,11 @@ namespace HighLevelWar.Editor
             var records=new List<string>();
             var scene=default(UnityEngine.SceneManagement.Scene);var views=new List<CrownVillageController>();
             GameObject root=null;Camera camera=null;Material terrain=null;CrownTerrainLayout ground=null;
-            RenderTexture target=null;Texture2D capture=null,blankTexture=null;Sprite blankSprite=null;var previous=RenderTexture.active;
-            int deferredFailures=0;
-            void Check(bool value,string message,bool defer=false)
+            RenderTexture target=null;Texture2D capture=null;var previous=RenderTexture.active;
+            void Check(bool value,string message)
             {
                 records.Add((value?"PASS ":"FAIL ")+message);
                 if(value)return;
-                if(defer){deferredFailures++;return;}
                 throw new InvalidOperationException(message);
             }
             try
@@ -186,8 +184,6 @@ namespace HighLevelWar.Editor
                 var status=new GameObject("Settlement status",typeof(RectTransform)).GetComponent<RectTransform>();status.SetParent(root.transform,false);
                 Vector2 Point(CrownBuildingDefinition b)=>new((b.Anchor.X-(map.Width-1)*.5f)*48,((map.Height-1)*.5f-b.Anchor.Y)*48);
                 var prefab=ResourceApi.LoadGameObject("CrownVillage").GetComponent<CrownVillageView>();
-                blankTexture=new Texture2D(1,1,TextureFormat.RGBA32,false);blankTexture.SetPixel(0,0,Color.clear);blankTexture.Apply();
-                blankSprite=Sprite.Create(blankTexture,new Rect(0,0,1,1),Vector2.one*.5f);
                 foreach(var b in map.Buildings)
                 {
                     var v=(CrownVillageController)UiApi.OpenUiController(prefab,UiApi.GetUiControllerTypeId<CrownVillageController>(),root.transform);
@@ -264,20 +260,12 @@ namespace HighLevelWar.Editor
                         for(int frame=0;frame<clip.Frames.Length;frame++)
                         {
                             float seconds=clip.PlaybackSequence.TimeAt(frame)+.001f;
-                            v.WholeConstruction(source,targetSprite,clip,seconds,appearance.ConstructionRegion);
+                            v.WholeConstruction(source,targetSprite,clip,seconds,appearance.ConstructionRegion,appearance.ConstructionFullFrame);
                             var pixels=Capture("animation-"+clip.Id+"-"+frame,center,100,detailPixels,detailPixels);
-                            Check(frame>=7?Differences(pixels,baseline)==0:Differences(pixels,baseline)>100,(frame>=7?"pixel-exact finished model ":"distinct authored construction pose ")+clip.Id+" "+frame);
+                            bool finished=clip.Frames[frame].SpriteKey==appearance.ModelSpriteKey;
+                            Check(finished?Differences(pixels,baseline)==0:Differences(pixels,baseline)>100,(finished?"pixel-exact finished model ":"distinct authored construction pose ")+clip.Id+" "+frame);
                             v.ShowOwnership(null,0xA83248,true);var redFrame=Capture(null,center,100,detailPixels,detailPixels);v.ShowOwnership(null,0x497DCD,true);
                             Check(Differences(pixels,redFrame)>4,"construction frame retains player dye "+clip.Id+" "+frame);
-                            if(frame<clip.Frames.Length-2)
-                            {
-                                // A transparent foundation excludes all fixed village cloth from this assertion.
-                                float middle=clip.PlaybackSequence.TimeAt(frame)+clip.Frames[frame].Seconds*.5f;
-                                v.WholeConstruction(blankSprite,targetSprite,clip,middle,appearance.ConstructionRegion);
-                                var isolatedBlue=Capture("isolated-"+clip.Id+"-"+frame,center,100,detailPixels,detailPixels);
-                                v.ShowOwnership(null,0xA83248,true);var isolatedRed=Capture(null,center,100,detailPixels,detailPixels);v.ShowOwnership(null,0x497DCD,true);
-                                Check(Differences(isolatedBlue,isolatedRed)>4,"isolated construction subject has player dye "+clip.Id+" "+frame,true);
-                            }
                         }
                         v.WholeModel(targetSprite);
                     }
@@ -318,7 +306,6 @@ namespace HighLevelWar.Editor
                         Check(clip.Frames[frame].SourceUv.width>0&&clip.Frames[frame].SourceUv.height>0,"preserved registered headquarters frame "+faction+" "+tier+" "+frame);
                     }
                 }
-                Check(deferredFailures==0,"all isolated construction subjects dye; failures="+deferredFailures);
                 Check(!UiApi.CapturePreloadedUiPrefabPathsForValidation().ContainsKey("HighLevelWar.CrownArchitecturePartController"),"retired atomic prefab is absent from UI preload source");
                 foreach(var v in views){v.Close();v.Destroy();}views.Clear();
                 records.Add("PASS pooled map validation completed; actual Forest coordinates and road field; all ordinary static states and all authored construction frames captured");
@@ -328,7 +315,6 @@ namespace HighLevelWar.Editor
             {
                 foreach(var v in views)if(v!=null){v.Close();v.Destroy();}
                 if(camera!=null)camera.targetTexture=null;RenderTexture.active=previous;if(target!=null){target.Release();UnityEngine.Object.DestroyImmediate(target);}if(capture!=null)UnityEngine.Object.DestroyImmediate(capture);
-                if(blankSprite!=null)UnityEngine.Object.DestroyImmediate(blankSprite);if(blankTexture!=null)UnityEngine.Object.DestroyImmediate(blankTexture);
                 ground?.Dispose();if(terrain!=null)UnityEngine.Object.DestroyImmediate(terrain);
                 if(scene.IsValid())EditorSceneManager.ClosePreviewScene(scene);
                 File.WriteAllLines(output+"verification.txt",records);

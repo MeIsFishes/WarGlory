@@ -725,7 +725,7 @@ namespace HighLevelWar
                 bool neutralBids = false;
                 foreach (var site in s.Buildings)
                 {
-                    if (site.Owner != p || site.Order == CrownOrderKind.Recruit || site.RecruitmentUsedThisTurn || !CrownEconomyRules.RecruitmentEnabled(s.ActiveMap.Buildings.Find(v => v.Id == site.Id)))
+                    if (site.Owner != p || site.Order == CrownOrderKind.Recruit || CrownEconomyRules.RecruitmentLimitReached(s,site) || !CrownEconomyRules.RecruitmentEnabled(s.ActiveMap.Buildings.Find(v => v.Id == site.Id)))
                         continue;
                     CrownAiStrategicPoint best = null;
                     double bestScore = double.NegativeInfinity;
@@ -1358,7 +1358,7 @@ namespace HighLevelWar
                     score -= 40d * d.Gold / Math.Max(60, economy.Gold + 2 * Math.Max(0, forecast.IncomeGold - forecast.RepairGold-forecast.UpkeepGold) + 60);
                     var recruitDefinition=DataApi.GetData<CrownUnitCsvData>(d.Id);
                     score -= 40d * CrownEconomyRules.RecruitTributeCost(s,site,id) / Math.Max(60,economy.Tribute+2*Math.Max(0,forecast.IncomeTribute)+60);
-                    score -= 40d * recruitDefinition.GoldUpkeep / Math.Max(25,economy.Gold+2*Math.Max(0,forecast.IncomeGold-forecast.UpkeepGold-forecast.RepairGold)+25);
+                    score -= 40d * CrownEconomyRules.GoldUpkeep(s,site.Owner,recruitDefinition) / Math.Max(25,economy.Gold+2*Math.Max(0,forecast.IncomeGold-forecast.UpkeepGold-forecast.RepairGold)+25);
                     if (threats.Count > 0)
                     {
                         double output = 0, incoming = 0;

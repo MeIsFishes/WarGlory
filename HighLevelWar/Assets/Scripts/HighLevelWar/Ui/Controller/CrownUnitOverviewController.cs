@@ -54,7 +54,8 @@ namespace HighLevelWar
         private void Layout()
         {
             var board=UiApi.GetUiController<CrownBoardController>();
-            LayoutDropdown(Dropdown,m_View.Panel,board.ResourceBar);
+            LayoutDropdown(Dropdown,m_View.Panel,board?.ResourceBar,
+                above:board?.UnitInfoVisibleTop,bottomInset:board?.PanelFrameInset(m_View.Panel)??0);
         }
         protected override void OnCrownUpdate(float deltaTime)
         {

@@ -78,7 +78,7 @@ namespace HighLevelWar
                         AdvantageDamage=d is CrownUnitStats bonusStats?bonusStats.CombatAttribute(ECrownAttribute.AdvantageDamage,profile.EffectiveTags):0,
                         MinRange=profile.MinRange,MaxRange=profile.MaxRange,IgnoreArmorPercent=payload.IgnoreArmorPercent,
                         BonusTags=bonusTags,BonusValues=bonuses,Scatter=profile.Definition.Scatter,Reload=profile.Definition.Reload,
-                        ReloadTurns=profile.Definition.ReloadTurns,ReloadRemaining=profile.Definition.Reload?Math.Max(0,unit.NextAttackTurn-CrownBuffRules.OwnTurn(s,unit.Owner)):0,
+                        ReloadTurns=profile.ReloadTurns,ReloadRemaining=profile.Definition.Reload?Math.Max(0,unit.NextAttackTurn-CrownBuffRules.OwnTurn(s,unit.Owner)):0,
                         RollRules=new CrownAttackRollTargetRules(payload.RollSnapshot())});
                     }finally{payload.CollectToPool();}
                 }
@@ -184,12 +184,15 @@ namespace HighLevelWar
                 CrownAttackRollRules.Incoming(attack.Tags,attackerTags,target,targetHp));
 
         public static CrownCombatPreview AttackPreview(CrownBattleState s,CrownUnitState attacker,CrownCell origin,int targetId,int vacatingBlockerId=-1,string attackId=null)
+            =>AttackPreview(s,attacker,origin,targetId,vacatingBlockerId,attackId,null);
+
+        internal static CrownCombatPreview AttackPreview(CrownBattleState s,CrownUnitState attacker,CrownCell origin,int targetId,int vacatingBlockerId,string attackId,List<CrownCell> actionPath)
         {
             // Instance lookup is confined to the rules adapter. No definition key is returned to the planner.
             var target=s.Units.Find(u=>u.Id==targetId && CrownTeamRules.IsEnemy(s,u.Owner,s.CurrentPlayer) && CrownBoardRules.UnitVisible(s,s.CurrentPlayer,u));
             if(CrownCombatRules.AttackError(s,attacker,origin,target,attackId)!=null)return null;
             if(vacatingBlockerId>=0)return CrownCombatRules.PreviewAfterVacating(s,attacker,origin,target,vacatingBlockerId,attackId);
-            return CrownCombatRules.Preview(s,attacker,origin,target,CrownBoardRules.Path(s,attacker,origin),attackId);
+            return CrownCombatRules.Preview(s,attacker,origin,target,actionPath??CrownBoardRules.Path(s,attacker,origin),attackId);
         }
         public static CrownCombatPreview FollowUpPreview(CrownBattleState s,CrownUnitState attacker,int targetId,int hp,int shield)
         {

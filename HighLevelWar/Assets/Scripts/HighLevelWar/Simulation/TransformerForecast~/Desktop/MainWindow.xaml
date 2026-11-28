@@ -1,0 +1,207 @@
+<Window x:Class="Crown.Transformer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Transformer 训练控制台 · 攻击预览版" Width="1040" Height="680" MinWidth="840" MinHeight="545"
+        WindowStartupLocation="CenterScreen" Background="#F3F5F6" Foreground="#213238"
+        FontFamily="Inter, Microsoft YaHei UI, Segoe UI" FontSize="14" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="13,6"/><Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Background" Value="#F3F6F6"/><Setter Property="BorderBrush" Value="#C8D2D4"/>
+            <Setter Property="Foreground" Value="#23383C"/><Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="7,5"/><Setter Property="MinHeight" Value="32"/>
+            <Setter Property="BorderBrush" Value="#B8C7CA"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ComboBox"><Setter Property="MinHeight" Value="32"/><Setter Property="Padding" Value="6,3"/></Style>
+        <Style TargetType="TabItem"><Setter Property="Padding" Value="14,7"/></Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,12,0,5"/><Setter Property="Foreground" Value="#40565C"/>
+        </Style>
+        <Style x:Key="Section" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="17"/><Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#D6DFE0"/>
+            <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="5"/><Setter Property="Padding" Value="18"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="22,15,22,18">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,14" LastChildFill="False">
+            <TextBlock DockPanel.Dock="Left" Text="模型训练与验收" FontSize="25" FontWeight="SemiBold"/>
+            <TextBlock DockPanel.Dock="Right" x:Name="ProjectLabel" VerticalAlignment="Center" Foreground="#586B70"/>
+        </DockPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}" Padding="12">
+                <TabControl x:Name="SettingsTabs" BorderThickness="0" Background="Transparent" SelectionChanged="TabChanged">
+                    <TabItem Header="PPO 训练">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="ExperimentPanel" Margin="5,1,9,9">
+                                <TextBlock Style="{StaticResource Label}" Text="训练模式"/>
+                                <ComboBox x:Name="ModeBox" SelectionChanged="ModeChanged">
+                                    <ComboBoxItem Content="续训已有实验"/><ComboBoxItem Content="从已有模型继续训练"/>
+                                </ComboBox>
+                                <StackPanel x:Name="ResumePanel">
+                                    <TextBlock Style="{StaticResource Label}" Text="实验名称"/>
+                                    <ComboBox x:Name="RunBox" DisplayMemberPath="Name" SelectedValuePath="Path"
+                                              SelectionChanged="ChoiceChanged" DropDownOpened="ChoicesOpened"/>
+                                </StackPanel>
+                                <StackPanel x:Name="NewPanel">
+                                    <TextBlock Style="{StaticResource Label}" Text="模型名称"/>
+                                    <ComboBox x:Name="WeightBox" DisplayMemberPath="Name" SelectedValuePath="Path"
+                                              SelectionChanged="ChoiceChanged" DropDownOpened="ChoicesOpened"/>
+                                </StackPanel>
+                                <TextBlock x:Name="HistoryText" Foreground="#356761" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource Label}" Text="本次追加局数（偶数）"/><TextBox x:Name="GamesBox"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Style="{StaticResource Label}" Text="训练设备"/>
+                                        <ComboBox x:Name="DeviceBox"><ComboBoxItem Content="自动"/><ComboBoxItem Content="CUDA"/><ComboBoxItem Content="CPU"/></ComboBox>
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Style="{StaticResource Label}" Text="新开局种子下限"/><TextBox x:Name="FloorBox"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+                    <TabItem Header="PPO 参数">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="5,10,9,9">
+                                <TextBlock x:Name="PpoHint" TextWrapping="Wrap" Foreground="#356761"/>
+                                <UniformGrid x:Name="PpoGrid" Columns="2">
+                                    <UniformGrid.Resources><Style TargetType="StackPanel"><Setter Property="Margin" Value="0,0,10,0"/></Style></UniformGrid.Resources>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="每代开局数（每个两局）"/><TextBox x:Name="PairsBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="首个开局种子"/><TextBox x:Name="FirstSeedBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="采样与训练随机种子"/><TextBox x:Name="RandomSeedBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="学习率"/><TextBox x:Name="RateBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="每代最多训练遍数"/><TextBox x:Name="EpochsBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="每批决策数"/><TextBox x:Name="BatchBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="PPO 裁剪幅度"/><TextBox x:Name="ClipBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="动作噪声（%）"/>
+                                        <TextBox x:Name="ActionNoiseBox" ToolTip="每个选择步骤从合法候选均匀抽样的概率。填 0 关闭。"/>
+                                    </StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="价值损失权重"/><TextBox x:Name="ValueBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="目标 KL 散度"/><TextBox x:Name="KlBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="优势估计 GAE λ"/><TextBox x:Name="GaeBox"/></StackPanel>
+                                </UniformGrid>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+                    <TabItem x:Name="ImitationTab" Header="模仿训练">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="ImitationPanel" Margin="5,1,9,9">
+                                <TextBlock Style="{StaticResource Label}" Text="示范数据"/>
+                                <ComboBox x:Name="ImitationSourceBox" DisplayMemberPath="Name"
+                                          SelectionChanged="AuxChoiceChanged" DropDownOpened="ChoicesOpened"/>
+                                <TextBlock x:Name="ImitationHint" Foreground="#356761" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <Button x:Name="TeacherArchiveButton" Content="归档教师对局" Click="ArchiveTeacher"/>
+                                    <TextBlock x:Name="TeacherArchiveStatus" Foreground="#356761" VerticalAlignment="Center" Margin="7,0,0,0"/>
+                                </StackPanel>
+                                <UniformGrid Columns="3">
+                                    <UniformGrid.Resources><Style TargetType="StackPanel"><Setter Property="Margin" Value="0,0,8,0"/></Style></UniformGrid.Resources>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="模型维度"/><TextBox x:Name="WidthBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="注意力头数"/><TextBox x:Name="HeadsBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="编码器层数"/><TextBox x:Name="LayersBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="训练遍数"/><TextBox x:Name="ImitationEpochsBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="每批决策数"/><TextBox x:Name="ImitationBatchBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="学习率"/><TextBox x:Name="ImitationRateBox"/></StackPanel>
+                                </UniformGrid>
+                                <TextBlock Style="{StaticResource Label}" Text="训练设备"/>
+                                <ComboBox x:Name="ImitationDeviceBox"><ComboBoxItem Content="自动"/><ComboBoxItem Content="CUDA"/><ComboBoxItem Content="CPU"/></ComboBox>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+                    <TabItem x:Name="EvaluationTab" Header="模拟验收">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="EvaluationPanel" Margin="5,1,9,9">
+                                <TextBlock Style="{StaticResource Label}" Text="验收模型"/>
+                                <ComboBox x:Name="EvaluationModelBox" DisplayMemberPath="Name"
+                                          SelectionChanged="AuxChoiceChanged" DropDownOpened="ChoicesOpened"/>
+                                <TextBlock Style="{StaticResource Label}" Text="对手"/>
+                                <ComboBox x:Name="EvaluationOpponentBox" DisplayMemberPath="Name"
+                                          SelectionChanged="AuxChoiceChanged" DropDownOpened="ChoicesOpened"/>
+                                <UniformGrid Columns="2">
+                                    <UniformGrid.Resources><Style TargetType="StackPanel"><Setter Property="Margin" Value="0,0,8,0"/></Style></UniformGrid.Resources>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="开局数（每个两局）"/><TextBox x:Name="EvaluationPairsBox"/></StackPanel>
+                                    <StackPanel><TextBlock Style="{StaticResource Label}" Text="首个开局种子"/><TextBox x:Name="EvaluationSeedBox"/></StackPanel>
+                                </UniformGrid>
+                                <CheckBox x:Name="MirrorBox" Content="使用镜像开局" Margin="0,12,0,0"/>
+                                <TextBlock Text="同一开局换边各打一局。只统计结果，不更新模型。" Foreground="#356761" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+                    <TabItem Header="运行环境">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="EnvironmentPanel" Margin="5,1,9,9">
+                                <TextBlock Style="{StaticResource Label}" Text="Python 解释器"/>
+                                <DockPanel><Button DockPanel.Dock="Right" Content="选择…" Tag="PythonBox" Click="Browse" Margin="6,0,0,0"/>
+                                    <TextBox x:Name="PythonBox"/></DockPanel>
+                                <TextBlock Style="{StaticResource Label}" Text="Node.js（留空使用 PATH）"/>
+                                <DockPanel><Button DockPanel.Dock="Right" Content="选择…" Tag="NodeBox" Click="Browse" Margin="6,0,0,0"/>
+                                    <TextBox x:Name="NodeBox"/></DockPanel>
+                                <TextBlock Style="{StaticResource Label}" Text="Windows 模拟器"/>
+                                <DockPanel><Button DockPanel.Dock="Right" Content="选择…" Tag="PlayerBox" Click="Browse" Margin="6,0,0,0"/>
+                                    <TextBox x:Name="PlayerBox"/></DockPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+                </TabControl>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Left" Style="{StaticResource Section}" Text="运行进度" Margin="0,0,12,0"/>
+                        <TextBlock x:Name="JobName" TextTrimming="CharacterEllipsis" TextAlignment="Right"
+                                   VerticalAlignment="Center" Foreground="#586B70"/>
+                    </DockPanel>
+                    <TextBlock x:Name="PhaseText" Grid.Row="1" FontSize="20" Foreground="#12695F" TextWrapping="Wrap" Margin="0,14,0,9"/>
+                    <ProgressBar x:Name="Progress" Grid.Row="2" Height="9" Foreground="#147D71" Background="#E3ECEB" BorderThickness="0"/>
+                    <StackPanel Grid.Row="3">
+                        <TextBlock x:Name="CountText" Margin="0,7,0,4" TextWrapping="Wrap"/>
+                        <StackPanel x:Name="StagePanel" Visibility="Collapsed" Margin="0,2,0,8">
+                            <TextBlock x:Name="StageText" Foreground="#40565C" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            <ProgressBar x:Name="StageProgress" Height="5" Foreground="#389487" Background="#E3ECEB"
+                                         BorderThickness="0" AutomationProperties.Name="当前阶段进度"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock x:Name="ScoreText" Grid.Row="4" Foreground="#40565C" TextWrapping="Wrap"/>
+                    <TextBlock Grid.Row="5" Text="任务日志" Style="{StaticResource Label}" Margin="0,19,0,6"/>
+                    <TextBox x:Name="LogText" Grid.Row="6" IsReadOnly="True" Background="#F6F8F8" BorderThickness="0" Padding="9"
+                             VerticalContentAlignment="Top" FontFamily="Consolas, Microsoft YaHei UI" FontSize="12"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="任务日志"/>
+                    <StackPanel Grid.Row="7" Orientation="Horizontal" Margin="0,9,0,0">
+                        <Button x:Name="LogButton" Content="完整日志" Click="OpenLog"/>
+                        <Button x:Name="OutputButton" Content="打开结果目录" Click="OpenOutput" Margin="7,0,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="8">
+                        <TextBlock Style="{StaticResource Label}" Text="归档最新模型的版本号"/>
+                        <DockPanel>
+                            <Button x:Name="ArchiveButton" DockPanel.Dock="Right" Content="归档模型" Click="ArchiveModel" Margin="6,0,0,0"/>
+                            <TextBox x:Name="VersionBox" MaxLength="64" AutomationProperties.Name="模型版本号"
+                                     ToolTip="例如 v1.2.0"/>
+                        </DockPanel>
+                        <TextBlock x:Name="ArchiveStatus" Foreground="#356761" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+        <DockPanel Grid.Row="2" Margin="0,12,0,0">
+            <Button x:Name="StartButton" DockPanel.Dock="Right" Content="开始训练" Click="StartTraining"
+                    Background="#12695F" Foreground="White" BorderBrush="#12695F" MinWidth="118" Height="38" FontWeight="SemiBold"/>
+            <Button x:Name="StopButton" DockPanel.Dock="Right" Content="本代保存后停止" Click="StopTraining" Margin="0,0,8,0"/>
+            <TextBlock x:Name="Notice" VerticalAlignment="Center" Foreground="#A02B23" TextWrapping="Wrap" Margin="0,0,10,0"/>
+        </DockPanel>
+    </Grid>
+</Window>

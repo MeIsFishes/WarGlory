@@ -7,7 +7,8 @@ namespace HighLevelWar
     /// <summary>A stationary world, navigated by orthographic cameras and composited into a UI viewport.</summary>
     public sealed class CrownBattleSpriteViewport : BbxUiItem,IUiOpen,IUiShow,IUiHide,IUiClose,IUiDestroy
     {
-        public const int Layer=31,ForegroundLayer=30;
+        private static readonly Unity.Profiling.ProfilerMarker viewportSyncMarker=new("HighLevelWar.Board.ViewportSync");
+        public const int Layer=31,ForegroundLayer=30,HudIconLayer=29;
         public Camera Camera,ForegroundCamera;
         public RawImage Surface,ForegroundSurface;
         public RectTransform Viewport,Board,ForegroundWorld;
@@ -40,8 +41,14 @@ namespace HighLevelWar
             if(mainCamera!=null)mainCamera.cullingMask&=~removedMainLayers;
             Synchronize(true);Camera.enabled=true;Surface.enabled=true;RefreshForeground();
             Canvas.preWillRenderCanvases+=BeforeCanvasRender;
+            UnityEngine.Camera.onPostRender+=AfterCameraRender;
         }
         private void BeforeCanvasRender()=>Synchronize();
+        private void AfterCameraRender(Camera camera)
+        {
+            // The RawImage keeps compositing the last completed settlement texture.
+            if(camera==ForegroundCamera && !foregroundVisible)camera.enabled=false;
+        }
         public void UseViewport(RectTransform viewport)
         {
             Viewport=viewport;
@@ -66,8 +73,20 @@ namespace HighLevelWar
             bool valid=RectTransformUtility.ScreenPointToLocalPointInRectangle(Viewport,screen,eventCamera,out var local);
             point=ViewportToMap(local);return valid;
         }
-        public void SetForegroundVisible(bool visible){foregroundVisible=visible;RefreshForeground();}
-        public void SetSettlementOverlayVisible(bool visible){settlementOverlayVisible=visible;RefreshForeground();}
+        public void SetForegroundVisible(bool visible)
+        {
+            if(foregroundVisible==visible)return;
+            foregroundVisible=visible;RefreshForeground();
+        }
+        public void SetSettlementOverlayVisible(bool visible)
+        {
+            if(settlementOverlayVisible==visible)return;
+            settlementOverlayVisible=visible;RefreshForeground();
+        }
+        public void InvalidateForeground()
+        {
+            if(shown && settlementOverlayVisible && !ForegroundCamera.enabled)ForegroundCamera.enabled=true;
+        }
         private void RefreshForeground()
         {
             bool active=shown && (foregroundVisible || settlementOverlayVisible);
@@ -76,15 +95,17 @@ namespace HighLevelWar
         }
         public void Synchronize(bool force=false)
         {
+            using var profile=viewportSyncMarker.Auto();
             if(Camera==null || Surface==null || Viewport==null)return;
             var matrix=Viewport.localToWorldMatrix;var size=Viewport.rect.size;
-            if(!force && target!=null && matrix==lastMatrix && size==lastSize && Screen.width==lastWidth && Screen.height==lastHeight)return;
+            bool texturesReady=target!=null && target.IsCreated() && (foregroundTarget==null || foregroundTarget.IsCreated());
+            if(!force && texturesReady && matrix==lastMatrix && size==lastSize && Screen.width==lastWidth && Screen.height==lastHeight)return;
             lastMatrix=matrix;lastSize=size;lastWidth=Screen.width;lastHeight=Screen.height;
             Viewport.GetWorldCorners(corners);var eventCamera=UiCamera;
             var a=RectTransformUtility.WorldToScreenPoint(eventCamera,corners[0]);var b=RectTransformUtility.WorldToScreenPoint(eventCamera,corners[2]);
             int width=Mathf.Clamp(Mathf.CeilToInt(Mathf.Abs(b.x-a.x)),1,SystemInfo.maxTextureSize);
             int height=Mathf.Clamp(Mathf.CeilToInt(Mathf.Abs(b.y-a.y)),1,SystemInfo.maxTextureSize);
-            if(shown && (target==null || target.width!=width || target.height!=height))
+            if(shown && (!texturesReady || target.width!=width || target.height!=height))
             {
                 ReleaseTargets();target=CreateTarget("Crown battlefield",width,height);Camera.targetTexture=target;Surface.texture=target;
             }
@@ -98,6 +119,7 @@ namespace HighLevelWar
             ForegroundCamera.transform.SetPositionAndRotation(Camera.transform.position,Quaternion.identity);
             Camera.orthographicSize=ForegroundCamera.orthographicSize=Mathf.Max(.001f,Viewport.rect.height/(2*zoom));
             Camera.aspect=ForegroundCamera.aspect=Viewport.rect.width/Mathf.Max(.001f,Viewport.rect.height);
+            InvalidateForeground();
         }
         private static RenderTexture CreateTarget(string name,int width,int height)
         {
@@ -110,6 +132,7 @@ namespace HighLevelWar
         public void OnUiHide(UiControllerBase controller)
         {
             shown=false;Canvas.preWillRenderCanvases-=BeforeCanvasRender;
+            UnityEngine.Camera.onPostRender-=AfterCameraRender;
             if(Camera!=null)Camera.enabled=false;
             if(ForegroundCamera!=null)ForegroundCamera.enabled=false;
             if(Surface!=null)Surface.enabled=false;

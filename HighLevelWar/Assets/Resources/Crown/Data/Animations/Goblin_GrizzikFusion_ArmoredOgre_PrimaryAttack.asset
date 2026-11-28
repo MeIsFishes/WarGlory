@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_ArmoredOgre_Attack_01
-      Offset: {x: 7.1629524, y: 0.776237}
+      Offset: {x: 7.778617, y: 0.8449981}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.2658238
+      Scale: 1.2695949
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_GrizzikFusion_ArmoredOgre_Attack_02
-      Offset: {x: 7.310099, y: -1.367895}
+      Offset: {x: 8.75732, y: -1.3468739}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.4038306
+      Scale: 1.4080762
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -64,11 +64,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0.5, y: 0.5}
   references:
     version: 2

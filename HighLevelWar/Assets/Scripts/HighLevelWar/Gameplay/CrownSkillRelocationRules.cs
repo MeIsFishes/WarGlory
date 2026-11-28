@@ -98,11 +98,12 @@ namespace HighLevelWar
 
     internal static class CrownSkillUtility
     {
-        internal static void RequestAnimation(TaskContextCrownSkill c)
+        internal static void RequestAnimation(TaskContextCrownSkill c, CrownUnitState target=null, int spellBeat=0,
+            ECrownSpellEffect spellEffect=default)
         {
             if(!string.IsNullOrEmpty(c.Skill.AnimationGroup))
-                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=c.Unit.Id,
-                    Cell=c.Unit.Cell,SubjectId=c.Skill.AnimationGroup});
+                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=target?.Id??c.Unit.Id,
+                    Cell=target?.Cell??c.Unit.Cell,SubjectId=c.Skill.AnimationGroup,SpellBeat=spellBeat,SpellEffect=spellEffect});
         }
     }
 }

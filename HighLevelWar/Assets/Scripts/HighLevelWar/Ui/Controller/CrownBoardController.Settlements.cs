@@ -11,13 +11,10 @@ namespace HighLevelWar
         private sealed class SettlementDrawing
         {
             public int BuildingIndex;
-            public Vector2 GroundCell;
             public CrownVillageController Village;
             public CrownSettlementPartController Controller;
-            public CrownSettlementPartController Site;
-            public Vector2 SiteGroundCell;
-            public readonly Dictionary<string,ConstructionEventCursor> BodyEvents=new();
-            public readonly ConstructionEventCursor SmokeEvents=new(),MalletEvents=new();
+            public readonly ConstructionEventCursor MalletEvents=new();
+            public bool CollapseStarted;
         }
         private readonly List<SettlementDrawing> settlementDrawings=new();
         private readonly HashSet<CrownAnimationData> settlementClips=new();
@@ -33,9 +30,15 @@ namespace HighLevelWar
             settlementSoundRevision=settlementSoundEvent=-1;
             foreach(var drawing in settlementDrawings)
             {
-                foreach(var cursor in drawing.BodyEvents.Values)cursor.Reset();
-                drawing.SmokeEvents.Reset();drawing.MalletEvents.Reset();
+                drawing.MalletEvents.Reset();
+                drawing.CollapseStarted=false;
             }
+        }
+
+        private void PauseSettlementAudio()
+        {
+            settlementAudio.Prune(true);
+            foreach(var drawing in settlementDrawings)drawing.CollapseStarted=false;
         }
 
         private void UpdateSettlementAudio()
@@ -43,7 +46,7 @@ namespace HighLevelWar
             var state=component?.State;
             if(state==null || state.Phase!=CrownPhase.Presenting || component.PresentationIndex>=component.PresentationEvents.Count)
             {ResetSettlementAudio(state==null || component.PresentationWasSkipped);return;}
-            if(component.PresentationBlocked){settlementAudio.Prune(true);return;}
+            if(component.PresentationBlocked){PauseSettlementAudio();return;}
             AdvanceSettlementAudio(component,component.PresentationEvents[component.PresentationIndex],component.PresentationTime,settlementAudio);
         }
 
@@ -64,25 +67,23 @@ namespace HighLevelWar
                 var definition=map.Buildings[drawing.BuildingIndex];
                 if(definition.Id!=entry.Settlement.BuildingId)continue;
                 var transition=CrownSettlementTransitionCsvData.Require(definition,entry);
-                var faction=entry.Player>=0?source.State.Armies[entry.Player].Info.Faction:CrownFaction.Empire;
-                var whole=CrownWholeSettlementRules.TransitionClip(CrownSettlementLayoutCsvData.Find(map.Id,definition.TemplateId),faction,transition);
-                if(whole==null)return;
-                if(whole.SettlementBody==null)
-                {
-                    if(!drawing.BodyEvents.TryGetValue(whole.ResourceKey,out var cursor))drawing.BodyEvents.Add(whole.ResourceKey,cursor=new ConstructionEventCursor());
-                    RunConstructionEvents(whole,Mathf.Min(seconds,whole.Duration),false,cursor,entry,output);
-                }
-                else foreach(string id in transition.AnimationIds)
-                {
-                    var clip=CrownAnimationRules.Presentation(id);
-                    RunConstructionEvents(clip,Mathf.Min(seconds,clip.Duration),false,drawing.BodyEvents[id],entry,output);
-                }
                 if(transition.Kind==ECrownSettlementTransitionKind.Build)
                 {
-                    float time=Mathf.Min(seconds,Mathf.Max(0,transition.Duration-.00001f));
-                    RunConstructionEvents(CrownAnimationRules.Presentation("Upgrade-Smoke"),time,true,drawing.SmokeEvents,entry,output);
+                    float time=Mathf.Min(seconds,CrownSettlementPresentation.ModelSwapSeconds-.00001f);
                     RunConstructionEvents(CrownAnimationRules.Presentation("Upgrade-Mallet"),time,true,drawing.MalletEvents,entry,output);
                 }
+                else if(!drawing.CollapseStarted)
+                {
+                    drawing.CollapseStarted=true;
+                    if(output is IFrameAnimationAudioOptionsOutput cue)
+                    {
+                        var options=AudioPlayOptions.Default;
+                        options.Volume=.8f;
+                        options.StartSeconds=seconds;
+                        cue.PlayAnimationAudio(CrownSettlementPresentation.CollapseSound,options);
+                    }
+                }
+                return;
             }
         }
 
@@ -104,14 +105,9 @@ namespace HighLevelWar
                 var template=CrownSettlementConstructionRules.Template(definition);
                 if(template==null || template.BuildLimit<=0)continue;
                 var controller=m_View.SettlementParts.AddItem<CrownSettlementPartController>();
-                controller.Bind(m_View.UnitLayer,MapPoint(definition.Anchor,map));
-                var site=m_View.SettlementParts.AddItem<CrownSettlementPartController>();
-                site.Bind(m_View.UnitLayer,MapPoint(definition.Anchor,map));
-                var drawing=new SettlementDrawing{BuildingIndex=village.BuildingIndex,Village=village.Controller,
-                    GroundCell=new Vector2(definition.Anchor.X,definition.Anchor.Y),Controller=controller,Site=site,
-                    SiteGroundCell=new Vector2(definition.Anchor.X,definition.Anchor.Y)};
+                controller.Bind(m_View.OverlayLayer,MapPoint(definition.Anchor,map));
+                var drawing=new SettlementDrawing{BuildingIndex=village.BuildingIndex,Village=village.Controller,Controller=controller};
                 CrownSettlementResources.AddTemplate(template,settlementClips,settlementModels,settlementTransitions);
-                foreach(var clip in settlementClips)drawing.BodyEvents[clip.Id]=new ConstructionEventCursor();
                 settlementDrawings.Add(drawing);
             }
             if(component.State.Phase==CrownPhase.Presenting && component.PresentationTime>0 &&
@@ -122,12 +118,14 @@ namespace HighLevelWar
         public async UniTask PrepareSettlementResourcesForStageLoad()
         {
             foreach(var drawing in unitDrawings.Values)await drawing.PrepareIdleAnimationAsync();
-            CrownWholeSettlementRules.AddClips(settlementClips);
+
             settlementResources?.Dispose();settlementResources=await CrownSettlementResources.PrepareAsync(settlementClips);
+            if(settlementDrawings.Count>0)
+                await ResourceApi.LoadAudio(CrownSettlementPresentation.CollapseSound);
             DrawSettlementParts();
             int draws=CrownSettlementRenderPreparation.Render((RectTransform)m_View.transform,settlementClips);
             draws+=CrownSettlementRenderPreparation.RenderWhole((RectTransform)m_View.transform,
-                DataApi.GetData<CrownMapCatalogData>(),settlementModels,settlementTransitions);
+                DataApi.GetData<CrownMapCatalogData>(),settlementModels);
             Debug.Log("[CrownFlow] settlement-resources-ready clips="+settlementClips.Count+
                 " models="+settlementModels.Count+" transitions="+settlementTransitions.Count+" draws="+draws);
         }
@@ -169,79 +167,64 @@ namespace HighLevelWar
             }
             foreach(var drawing in settlementDrawings)
             {
-                var definition=map.Buildings[drawing.BuildingIndex];drawing.Controller.Conceal();drawing.Site.Conceal();
-                var activeTransition=animate && entry.Settlement.BuildingId==definition.Id?CrownSettlementTransitionCsvData.Require(definition,entry):null;
-                var parent=activeTransition?.Kind==ECrownSettlementTransitionKind.Build?m_View.OverlayLayer:m_View.UnitLayer;
-                if(drawing.Controller.DrawRoot.parent!=parent)
-                {drawing.Controller.DrawRoot.SetParent(parent,false);staticDepthDirty=true;}
+                var definition=map.Buildings[drawing.BuildingIndex];
                 var empty=CrownSettlementModels.Require(definition.SettlementTemplateId,Array.Empty<string>());
                 var layout=CrownSettlementLayoutCsvData.Find(map.Id,definition.TemplateId);
                 var observed=observer>=0&&observer<shown.Intel.Length?shown.Intel[observer]:null;
                 int owner=observed!=null&&drawing.BuildingIndex<observed.BuildingOwners.Count?observed.BuildingOwners[drawing.BuildingIndex]:-2;
                 var faction=owner>=0?shown.Armies[owner].Info.Faction:CrownFaction.Empire;
-                Sprite Artwork(CrownSettlementModelCsvData whole)=>ResourceApi.LoadSprite(layout?.Document.Find(faction,CrownWholeSettlementRules.State(whole.StageVisualIds),owner>=0,definition.TemplateId)?.ModelSpriteKey??whole.ModelSpriteKey);
-                void Appearance(CrownSettlementModelCsvData whole)
+                var spatialTemplate=catalog.Template(definition.TemplateId);
+                var anchor=MapPoint(definition.Anchor,map);
+                CrownWholeSettlementAppearance AppearanceFor(CrownSettlementModelCsvData whole)
+                    =>layout?.Document.Find(faction,CrownWholeSettlementRules.State(whole.StageVisualIds),owner>=0,definition.TemplateId);
+                void DrawModel(CrownSettlementModelCsvData whole)
                 {
-                    if(layout!=null)drawing.Village.WholeAppearance(layout,catalog.Template(definition.TemplateId),layout.Document.Find(faction,CrownWholeSettlementRules.State(whole.StageVisualIds),owner>=0,definition.TemplateId),MapPoint(definition.Anchor,map));
+                    var appearance=AppearanceFor(whole);
+                    if(layout!=null)drawing.Village.WholeAppearance(layout,spatialTemplate,appearance,anchor);
+                    drawing.Village.WholeModel(ResourceApi.LoadSprite(appearance?.ModelSpriteKey??whole.ModelSpriteKey));
                 }
-                if(observer<0 || observer>=shown.Intel.Length)
-                {drawing.Village.WholeModel(Artwork(empty));Appearance(empty);continue;}
                 if(animate && entry.Settlement.BuildingId==definition.Id)
                 {
-                    var transition=activeTransition;
+                    var transition=CrownSettlementTransitionCsvData.Require(definition,entry);
                     var from=DataApi.GetData<CrownSettlementModelCsvData>(transition.FromModelId);
                     var to=DataApi.GetData<CrownSettlementModelCsvData>(transition.ToModelId);
-                    float progress=transition.Duration<=0?1:Mathf.Clamp01(component.PresentationTime/transition.Duration);
-                    var clip=CrownWholeSettlementRules.TransitionClip(layout,faction,transition);
-                    Appearance(to);
-                    if(clip==null||component.PresentationTime>=clip.Duration)drawing.Village.WholeModel(Artwork(to));
-                    else if(clip.SettlementBody==null)
-                        drawing.Village.WholeConstruction(Artwork(from),Artwork(to),clip,component.PresentationTime,
-                            layout.Document.Find(faction,CrownWholeSettlementRules.State(to.StageVisualIds)).ConstructionRegion,
-                            layout.Document.Find(faction,CrownWholeSettlementRules.State(to.StageVisualIds)).ConstructionFullFrame);
-                    else
-                    {
-                        var foundation=DataApi.GetData<CrownSettlementModelCsvData>(clip.SettlementBody.BaseModelId);
-                        drawing.Village.WholeTransition(Artwork(from),Artwork(to),clip,component.PresentationTime,Artwork(foundation),layout!=null);
-                    }
-                    PositionSettlementEffect(drawing,transition,map);
-                    if(transition.Kind==ECrownSettlementTransitionKind.Cancel)
-                    {
-                        var site=CrownAnimationRules.Presentation(CrownSettlementPresentation.SiteDemolitionId);
-                        drawing.Controller.Pose(site.Frames[site.FrameAt(component.PresentationTime)],transition.EffectSize*48,Sprite);
-                    }
-                    else if(progress<1)
-                        drawing.Controller.Effects(component.PresentationTime,transition.EffectSize*48,Sprite,
-                            transition.Kind==ECrownSettlementTransitionKind.Build,transition.Kind==ECrownSettlementTransitionKind.Build?1:1-progress);
-                    if(transition.Kind==ECrownSettlementTransitionKind.Demolish && !string.IsNullOrEmpty(transition.ActionVisualId))
-                    {
-                        var sitePlacement=CrownSettlementTransitionCsvData.Planned(from,transition.ActionVisualId);
-                        drawing.SiteGroundCell=PositionSettlementEffect(drawing.Village,drawing.Site,sitePlacement,map);
-                        var site=CrownAnimationRules.Presentation(CrownSettlementPresentation.SiteDemolitionId);
-                        drawing.Site.Pose(site.Frames[site.FrameAt(component.PresentationTime)],sitePlacement.EffectSize*48,Sprite);
-                    }
+                    float time=component.PresentationTime;
+                    bool pending=time<CrownSettlementPresentation.ModelSwapSeconds;
+                    DrawModel(pending?from:to);
+                    var appearance=AppearanceFor(transition.Kind==ECrownSettlementTransitionKind.Build?to:from);
+                    drawing.Controller.TransitionEffects(time,anchor,spatialTemplate,layout?.Document,appearance,transition,Sprite);
                     continue;
                 }
-                var intel=shown.Intel[observer];
+                drawing.Controller.Conceal();
+                if(observed==null)
+                {
+                    DrawModel(empty);
+                    continue;
+                }
+                var intel=observed;
                 var knowledge=drawing.BuildingIndex<intel.Settlements.Count && drawing.BuildingIndex<intel.BuildingOwners.Count &&
                     intel.BuildingOwners[drawing.BuildingIndex]!=-2?intel.Settlements[drawing.BuildingIndex]:null;
                 var model=knowledge==null?empty:CrownSettlementModels.Known(definition,knowledge.Completed);
-                drawing.Village.WholeModel(Artwork(model));Appearance(model);
+                if(presenting && knowledge!=null)
+                {
+                    // Turn-start rules have already committed construction. Keep its old model
+                    // on screen until the completion at the end of this track takes over.
+                    var events=component.PresentationEvents;
+                    for(int i=events.Count-1;i>=component.PresentationIndex;i--)
+                    {
+                        var pending=events[i];
+                        if(pending.Kind!=CrownSettlementPresentation.CompletedKind)break;
+                        if(pending.Settlement?.BuildingId!=definition.Id || pending.Player!=owner ||
+                            !SettlementEventVisible(pending,observer))continue;
+                        if(model.Id==CrownSettlementModels.Snapshot(definition.SettlementTemplateId,pending.Settlement.After).Id)
+                            model=CrownSettlementModels.Snapshot(definition.SettlementTemplateId,pending.Settlement.Before);
+                        break;
+                    }
+                }
+                DrawModel(model);
                 // A queued choice keeps the existing compound visible. Construction
                 // artwork starts only when the presentation event actually plays.
             }
-        }
-
-        private void PositionSettlementEffect(SettlementDrawing drawing,CrownSettlementTransitionCsvData transition,CrownMapDefinition map)
-            =>drawing.GroundCell=PositionSettlementEffect(drawing.Village,drawing.Controller,transition,map);
-
-        private static Vector2 PositionSettlementEffect(CrownVillageController village,CrownSettlementPartController controller,
-            CrownSettlementTransitionCsvData transition,CrownMapDefinition map)
-        {
-            var size=village.DrawRoot.sizeDelta;
-            var point=village.DrawRoot.anchoredPosition+Vector2.Scale(transition.EffectPoint-new Vector2(.5f,.5f),size);
-            controller.DrawRoot.anchoredPosition=point;
-            return new Vector2(point.x/48+(map.Width-1)*.5f,(map.Height-1)*.5f-point.y/48);
         }
 
     }

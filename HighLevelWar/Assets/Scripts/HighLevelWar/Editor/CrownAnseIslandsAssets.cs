@@ -10,9 +10,7 @@ namespace HighLevelWar.Editor
     /// <summary>Authored nine-island map and its registered whole-compound artwork.</summary>
     public static class CrownAnseIslandsAssets
     {
-        private const string Art="Assets/Resources/Crown/Art/Buildings/AnseIslands/";
         private const string CatalogPath="Assets/Resources/Crown/Data/CrownMapCatalogData.asset";
-        private static readonly string[] Routes={"Farm","Trade","Barracks","Stables","Forge","CavalrySchool"};
         public static string Build()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode only");
@@ -24,9 +22,7 @@ namespace HighLevelWar.Editor
                 draft.name=catalog.name;
                 try
                 {
-                    if(draft.Template("anse-village-l-3")==null)AddTemplate(draft,"anse-village-l-3","小村庄","Crown_Anse_Village",2);
-                    if(draft.Template("anse-military-4")==null)AddTemplate(draft,"anse-military-4","军事据点","Crown_Anse_Military",2);
-                    if(draft.Template("anse-military-ew-4")==null)AddTemplate(draft,"anse-military-ew-4","东西军事据点","Crown_Anse_MilitaryEW",2);
+                    if(draft.Template("anse-village-l-3")==null)AddTemplate(draft,"anse-village-l-3","小村庄","Crown_Anse_Village_South_Empire_Frame_01",2);
                     if(draft.Template("anse-recruitment-4")==null)AddTemplate(draft,"anse-recruitment-4","征募所","Crown_Anse_Recruitment_Frame_01",2);
                     if(draft.Template("anse-blade-4")==null)AddTemplate(draft,"anse-blade-4","铸剑所","Crown_Anse_Blade_Frame_01",2);
                     if(draft.Template("anse-hospital-4")==null)AddTemplate(draft,"anse-hospital-4","医馆","Crown_Anse_Hospital_Frame_01",2);
@@ -64,76 +60,6 @@ namespace HighLevelWar.Editor
             return "安塞列岛：50×50，八座外围岛屿等大，8 个2×2村庄，功能据点贴路并由树林分隔。";
         }
 
-        public static void ImportArtwork()
-        {
-            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode only");
-            foreach(string atlas in new[]{"MilitaryAtlas","VillageAtlas"})
-            {
-                string path=Art+"Crown_Anse_"+atlas+".png";
-                var texture=new Texture2D(2,2,TextureFormat.RGBA32,false);
-                try
-                {
-                    ImageConversion.LoadImage(texture,File.ReadAllBytes(path));
-                    int rows=atlas=="MilitaryAtlas"?8:4;
-                    if(rows==8)RemoveFrameSpill(texture);
-                    File.WriteAllBytes(path,texture.EncodeToPNG());
-                    for(int route=0;route<rows/2;route++)
-                    {
-                        string name=atlas=="MilitaryAtlas"?Routes[route+2]:Routes[route];
-                        Crop(texture,rows,3,route*2+1,"Crown_Anse_"+name);
-                    }
-                    Crop(texture,rows,0,0,"Crown_Anse_"+(atlas=="MilitaryAtlas"?"Military":"Village"));
-                }
-                finally{UnityEngine.Object.DestroyImmediate(texture);}
-            }
-            AssetDatabase.Refresh();
-            foreach(string path in Directory.GetFiles(Art,"*.png"))
-            {
-                CrownAnimationResolutionAssets.ImportSprite(path.Replace('\\','/'));
-                var importer=(TextureImporter)AssetImporter.GetAtPath(path.Replace('\\','/'));
-                importer.textureCompression=TextureImporterCompression.Uncompressed;
-                importer.npotScale=TextureImporterNPOTScale.None;importer.maxTextureSize=2048;
-                importer.wrapMode=TextureWrapMode.Clamp;importer.mipmapEnabled=false;
-                importer.SaveAndReimport();
-            }
-            ResourcesDictionaryBuilder.BuildResourcesDictionary();
-        }
-        private static Rect FrameRect(int width,int height,int rows,int col,int topRow)
-        {
-            int x0=Mathf.RoundToInt(col*width/4f),x1=Mathf.RoundToInt((col+1)*width/4f);
-            int y0=Mathf.RoundToInt(height-(topRow+1)*height/(float)rows),y1=Mathf.RoundToInt(height-topRow*height/(float)rows);
-            return new Rect(x0,y0,x1-x0,y1-y0);
-        }
-        // Each route's second row can share top scanlines with the preceding courtyard.
-        // Preserve the central tower apex, removing only the neighbouring frame strip.
-        private static void RemoveFrameSpill(Texture2D atlas)
-        {
-            for(int row=1;row<8;row+=2)for(int col=0;col<4;col++)
-            {
-                var rect=FrameRect(atlas.width,atlas.height,8,col,row);
-                int w=(int)rect.width,h=(int)rect.height;
-                var pixels=atlas.GetPixels((int)rect.x,(int)rect.y,w,h);
-                int strip=Mathf.CeilToInt(h*.045f),seedY=h-strip-1;
-                int left=w,right=-1;
-                for(int x=0;x<w;x++)if(pixels[seedY*w+x].a>.1f){left=Math.Min(left,x);right=Math.Max(right,x);}
-                for(int y=h-strip;y<h;y++)for(int x=0;x<w;x++)
-                    if(x<left-1 || x>right+1)pixels[y*w+x]=Color.clear;
-                atlas.SetPixels((int)rect.x,(int)rect.y,w,h,pixels);
-            }
-            atlas.Apply();
-        }
-        private static void Crop(Texture2D atlas,int rows,int col,int topRow,string key)
-        {
-            var rect=FrameRect(atlas.width,atlas.height,rows,col,topRow);
-            int w=(int)rect.width,h=(int)rect.height;
-            var cell=new Texture2D(w,h,TextureFormat.RGBA32,false);
-            try
-            {
-                cell.SetPixels(atlas.GetPixels((int)rect.x,(int)rect.y,w,h));cell.Apply();
-                File.WriteAllBytes(Art+key+".png",cell.EncodeToPNG());
-            }
-            finally{UnityEngine.Object.DestroyImmediate(cell);}
-        }
         private static void AddTemplate(CrownMapCatalogData catalog,string id,string name,string sprite,int size)
         {
             var t=new CrownBuildingTemplate{Id=id,Name=name,SpriteKey=sprite,UseMapGround=true,
@@ -160,33 +86,6 @@ namespace HighLevelWar.Editor
                 if(x>=0 && x<=1 || y>=2 && y<=3)t.Footprint.Add(new CrownCell(x,y));
             t.OwnershipTintRegions.Add(new Rect(.30f,.46f,.40f,.44f));
             t.Validate();catalog.BuildingTemplates.RemoveAll(old=>old.Id==t.Id);catalog.BuildingTemplates.Add(t);
-        }
-        public static string ApplyVisualFixes()
-        {
-            if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode only");
-            ResourceApi.Initialize();
-            // Call after ImportArtwork and its synchronous imports have settled.
-            ResourceApi.EditorOperation.RefreshResourcesIndex();
-            var catalog=AssetDatabase.LoadAssetAtPath<CrownMapCatalogData>(CatalogPath);
-            Undo.RecordObject(catalog,"Anse visual fixes");
-            AddTemplate(catalog,"anse-village-l-3","小村庄","Crown_Anse_Village",2);
-            AddTemplate(catalog,"anse-military-ew-4","东西军事据点","Crown_Anse_MilitaryEW",2);
-            AddCampTemplate(catalog);
-            foreach(var map in catalog.Maps)foreach(var b in map.Buildings)
-            {
-                if(b.SettlementTemplateId=="anse-military-ew")b.TemplateId="anse-military-ew-4";
-                if(b.SettlementTemplateId!="anse-mercenary")continue;
-                b.TemplateId="anse-mercenary-cross-20";
-                if(map.Id=="anse-islands")b.Anchor=new CrownCell(map.Width/2-1,map.Height/2-3);
-                b.Members.Clear();foreach(var c in catalog.Template(b.TemplateId).Footprint)
-                    if(c.X!=0 || c.Y!=0)b.Members.Add(new CrownCell(b.Anchor.X+c.X,b.Anchor.Y+c.Y));
-            }
-            EditorUtility.SetDirty(catalog);AssetDatabase.SaveAssets();
-            using(var scope=new CrownVerificationDataScope())
-            {
-                CrownMapAuthoringValidation.Validate(catalog);
-            }
-            return "Updated Anse templates, centered 20-cell cross camp and cleaned construction atlas.";
         }
         public static CrownMapDefinition Map(CrownMapCatalogData catalog)
         {

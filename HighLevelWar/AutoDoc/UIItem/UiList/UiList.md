@@ -12,7 +12,7 @@
 2. 调整该 GameObject 的 `RectTransform`，确定列表排列区域。
 3. 在 Inspector 中配置排列模式；自动排列模式继续配置方向、槽位大小和位移动画，手动模式由 Controller 设置条目位置。
 4. 在 View 中暴露 `UiList` 字段。
-5. 在 Controller 中通过 `m_View.UiList.ItemWrapper` 添加、移除或修正列表项数量。
+5. 在 Controller 中通过 `m_View.UiList.ItemWrapper` 添加、移除或修正列表项数量。固定种类的条目可以一次添加，随后通过 `SetItemVisible` 控制显隐。自动排列会把可见项依次填入槽位。
 
 ## 3. 配置项
 
@@ -81,20 +81,30 @@
 
 ## 4. 常用 API
 
-- `ItemWrapper.Count`：获取当前列表项数量。
+- `ItemWrapper.Count` 返回列表持有的条目总数，包括已隐藏的项。
+- `ItemWrapper.VisibleCount` 返回配置为显示的条目数。列表随父页面隐藏时仍保留这些显隐设置。
+- `ItemWrapper.SetItemVisible(int index, bool visible)` 控制该条目的显隐。隐藏项保留原索引和实例，重新显示时按原顺序加入排列。
 - `ItemWrapper.AddItem<T>()`：在末尾添加一个 `T` 类型列表项。
 - `ItemWrapper.AddItem<T>(int index)`：在指定位置插入一个 `T` 类型列表项。
 - `ItemWrapper.GetItem<T>(int index)`：获取指定位置的列表项 Controller。
 - `ItemWrapper.RemoveItem(int index)`：移除指定位置列表项。
 - `ItemWrapper.ClearItems()`：清空全部列表项。
 - `ItemWrapper.ModifyCount<T>(int count)`：把列表项数量修正为指定数量。
-- `RefreshLayout()`：重新应用当前排列规则；`ConstantSlot` 和 `AreaFit` 会重新计算所有条目，`Manual` 保留调用方设置的位置。
+- `RefreshLayout()` 让 `ConstantSlot` 和 `AreaFit` 重新排列可见项。`Manual` 保留调用方设置的位置。
 
 ## 5. 使用示例
 
 ```csharp
 m_View.SkillList.ItemWrapper.ModifyCount<UiSkillIconController>(5);
 var firstIcon = m_View.SkillList.ItemWrapper.GetItem<UiSkillIconController>(0);
+```
+
+固定的六种属性可以由同一列表持有。护盾隐藏时，后面的属性会依序补上位置。列表关闭时统一回收条目。
+
+```csharp
+var items = m_View.UnitAttributes.ItemWrapper;
+items.ModifyCount<CrownUnitAttributeController>(6);
+items.SetItemVisible(1, hasShield);
 ```
 
 需要使用业务坐标时，将 `ArragementType` 配置为 `Manual`，添加条目后即可直接定位；后续添加其他条目不会覆盖已经设置的位置：

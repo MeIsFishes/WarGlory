@@ -1,0 +1,54 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Directions"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Directions",
+      "Type": "HighLevelWar.TaskOnceCrownScanDirections",
+      "Fields": {
+        "OutputPrefix": {
+          "Source": "Value",
+          "Value": "ContactCharge"
+        },
+        "ScanTaskKey": {
+          "Source": "Value",
+          "Value": "CrownSkillContactChargeScan"
+        },
+        "MinDistance": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "ProblemLocKey": {
+          "Source": "Value",
+          "Value": "CROWN_CHARGE_NO_ROUTE"
+        },
+        "AiRequireEnemy": {
+          "Source": "Value",
+          "Value": false
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

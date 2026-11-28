@@ -22,6 +22,8 @@ namespace HighLevelWar
             m_Anchor=anchor;m_Battle=battle;m_Source=source;m_Unit=unit;Show();
         }
         public void CloseFor(RectTransform anchor){if(m_Anchor==anchor)Hide();}
+        internal RectTransform VisiblePanelFor(RectTransform owner)=>
+            IsShown() && owner!=null && m_Anchor!=null && m_Anchor.gameObject.activeInHierarchy && m_Anchor.IsChildOf(owner)?m_View.Panel:null;
         protected override void OnCrownShow()
         {
             layerLease?.Dispose();layerLease=UiLayerLease.Acquire(transform,priority:110);m_Changed.RebindTarget(m_Battle?.Changed);m_Invalid.RebindTarget(m_Battle?.Changed);Refresh();
@@ -55,16 +57,28 @@ namespace HighLevelWar
             if(m_Anchor==null)return;
             var canvas=transform.GetComponentInParent<Canvas>();var viewport=UiCanvasViewport.GetContentRoot(canvas.gameObject);
             var parent=(RectTransform)m_View.Panel.parent;
-            var point=parent.InverseTransformPoint(m_Anchor.TransformPoint(new Vector3(m_Anchor.rect.xMax,m_Anchor.rect.center.y,0)));
             var lower=parent.InverseTransformPoint(viewport.TransformPoint(viewport.rect.min));
             var upper=parent.InverseTransformPoint(viewport.TransformPoint(viewport.rect.max));
+            var board=UiApi.GetUiController<CrownBoardController>();
+            var anchor=board?.BattleTooltipAnchor(m_Anchor,parent);
             float w=m_View.Panel.rect.width,h=m_View.Panel.rect.height;
+            if(anchor.HasValue)
+            {
+                const float gap=CrownBoardController.BattleMessageDropdownGap;
+                float scale=Mathf.Min(1f,Mathf.Min((upper.x-anchor.Value.x-gap)/w,
+                    (anchor.Value.y-lower.y-CrownBoardController.BattleMessageBottomSpace)/h));
+                m_View.Panel.localScale=Vector3.one*scale;
+                m_View.Panel.anchoredPosition=anchor.Value+(new Vector2(w,-h)*.5f-board.PanelTopLeftInset(m_View.Panel))*scale;
+                return;
+            }
+            m_View.Panel.localScale=Vector3.one;
+            var point=parent.InverseTransformPoint(m_Anchor.TransformPoint(new Vector3(m_Anchor.rect.xMax,m_Anchor.rect.center.y,0)));
             float x=point.x+12+w*.5f;
             if(x+w*.5f>upper.x-16)x=point.x-m_Anchor.rect.width-12-w*.5f;
             // Keep right-side end-turn controls and the top resource bar clear.
             float right=upper.x-196;
             m_View.Panel.anchoredPosition=new Vector2(Mathf.Clamp(x,lower.x+w*.5f+16,right-w*.5f),
-                Mathf.Clamp(point.y,lower.y+h*.5f+20,upper.y-UiApi.GetUiController<CrownBoardController>().ResourceBarHeight-h*.5f-12));
+                Mathf.Clamp(point.y,lower.y+h*.5f+20,upper.y-(board?.ResourceBarHeight??0)-h*.5f-12));
         }
         public bool ContainsPointer()
         {

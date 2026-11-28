@@ -15,13 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_BlastFist_PrimaryAttack
-  Script: "\u6218\uFF0B\u7206\uFF0B\u9B54\u7206\u88C2\u62F3\u624B\uFF1A\u6A44\u6984\u7EFF\u76AE\u7C97\u58EE\u98DF\u4EBA\u9B54\uFF0C\u8865\u7F00\u68D5\u76AE\u8896\u8863/\u4E24\u6728\u6263\u3001\u6BCF\u80A9\u4E24\u94C1\u7247\u3001\u84DD\u56F4\u5DFE/\u5C16\u8170\u5E03\u3001\u68D5\u88E4/\u8E1D\u5E26/\u88F8\u8DB3\uFF1B\u5355\u53EA\u94C1\u88C5\u836F\u62F3\u5957/\u5C01\u95ED\u94DC\u836F\u5BA4/\u53CC\u94C1\u7B8D\uFF0C\u53E6\u4E00\u624B\u88F8\u624B\uFF0C\u65E0\u6295\u5F39\u6216\u8FDC\u7A0B\u6B66\u88C5\u300201\u524D\u76F4\u62F3\u77ED\u539A\u767D\u6954\u671D\u524D\uFF1B02\u4E0A\u52FE\u62F3\u5BBD\u4E2D\u6027\u767D\u98CE\u4F4E\u2192\u9AD8\u6536\u5F53\u524D\u62F3\u7AEF\u3002"
+  Script: "\u7206\u88C2\u62F3\u624B\u7684\u5355\u53E3\u9ED1\u94C1\u70AE\u7BA1\u5957\u5728\u524D\u624B\u624B\u8155\u4E0A\uFF0C\u5C0F\u81C2\u5916\u9732\uFF0C\u624B\u6307\u85CF\u5728\u70AE\u7B52\u5185\u3002\u8FD1\u6218\u5019\u9009\u4E3A\u6C34\u5E73\u524D\u55B7\u548C\u5C48\u8EAB\u671D\u5730\u55B7\u5C04\uFF0C\u52A0\u5BBD\u7684\u77ED\u7130\u6CBF\u70AE\u53E3\u8F74\u7EBF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_BlastFist_Attack_01
-      Offset: {x: 3.9381511, y: -0.23958333}
+      Offset: {x: 6.696193, y: -0.25998533}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.1072303
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_GrizzikFusion_BlastFist_Attack_02
-      Offset: {x: -0.49414062, y: 0}
+      Offset: {x: -2.417418, y: -0.89173585}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
+      Scale: 1.0363226
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -64,11 +64,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0.5, y: 0.5}
   references:
     version: 2

@@ -164,6 +164,24 @@ MonoBehaviour:
         HeroLevel: 5
         HeroExperience: 0
         HeroUpgradeIds: []
+      - UnitId: Empire_John
+        X: 8
+        Y: 13
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 5
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Empire_Morgan
+        X: 9
+        Y: 13
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 5
+        HeroExperience: 0
+        HeroUpgradeIds: []
     - Control: 0
       RoleId: 
       LastLocalFaction: 0
@@ -299,6 +317,15 @@ MonoBehaviour:
         Shield: -1
         BirthSpMode: 0
         HeroLevel: 1
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Republic_Martin
+        X: 15
+        Y: 15
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 5
         HeroExperience: 0
         HeroUpgradeIds: []
     LeftFaction: 0

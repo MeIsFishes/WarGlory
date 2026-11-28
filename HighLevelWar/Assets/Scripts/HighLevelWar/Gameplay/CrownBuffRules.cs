@@ -3,7 +3,7 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    public enum CrownBuffKind { AttackBlocked, ArmorShred, SpawnMovement, ConsumeSpawnMovement, DelayedDamage, Arrears, TimedAttributes, Frozen, Fatigue, MeleeCounterRounds, NextAttackMagical, MeleeGuardSpent, LifeDrainProgress }
+    public enum CrownBuffKind { AttackBlocked, ArmorShred, SpawnMovement, ConsumeSpawnMovement, DelayedDamage, Arrears, TimedAttributes, Frozen, Fatigue, MeleeCounterRounds, NextAttackMagical, MeleeGuardSpent, LifeDrainProgress, Stunned, Burning, Bloodlust, Bleeding }
     public enum CrownCombatEventKind { AttackCompleted, OwnTurnStarted, AttackStarted, HealCompleted, UnitSpawned, OwnTurnEnded, MoveCompleted, SkillStarted, SkillCompleted, DeathsSettled, UnitCreating, DamagePreparing, DamageCompleted }
     public enum CrownBuffOperation { ApplyReload, Expire, ActivateScheduled, ExpireScheduled }
     [Serializable] public struct CrownUnitBuff
@@ -16,15 +16,33 @@ namespace HighLevelWar
         public string DisplayName;
         public int ReceivedAttackRounds;
         public int Stacks;
+        public int SourceActorId,SourcePlayer,EffectAmount;
+        public bool ExpiresAtSourceTurnStart;
     }
 
-    public static class CrownBuffRules
+    public static partial class CrownBuffRules
     {
         public const string EventTaskKey="CrownBuffEvents";
         public const string SkillStatusPrefix="skill-status:";
         public const string FrozenSourceId="status:frozen";
         public const string FatigueSourceId="CROWN_STATUS_FATIGUE";
         public const int FatigueAttackRounds=3;
+        // Only effects tied to the previous life leave here. Skill cooldowns and lifetime counters
+        // (including LifeDrainProgress and consumed first attacks) remain on the retained unit.
+        internal static void ClearBattlefieldEffects(CrownUnitState unit)
+        {
+            for(int i=unit.Buffs.Count-1;i>=0;i--)
+            {
+                var buff=unit.Buffs[i];
+                if(buff.Kind is not (CrownBuffKind.ArmorShred or CrownBuffKind.SpawnMovement or CrownBuffKind.ConsumeSpawnMovement
+                    or CrownBuffKind.DelayedDamage or CrownBuffKind.Arrears or CrownBuffKind.TimedAttributes
+                    or CrownBuffKind.Frozen or CrownBuffKind.Fatigue or CrownBuffKind.Stunned or CrownBuffKind.Burning or CrownBuffKind.Bloodlust or CrownBuffKind.Bleeding))continue;
+                if(!string.IsNullOrEmpty(buff.SourceId))unit.AttributeSources.RemoveAll(source=>source.Id==buff.SourceId);
+                if(buff.Kind==CrownBuffKind.Bloodlust)unit.AttributeSources.RemoveAll(source=>source.Id==BloodlustAttackSource);
+                unit.Buffs.RemoveAt(i);
+            }
+            unit.AttributeSources.RemoveAll(source=>source.Id==CrownFormationRules.SourceId || source.Id==CrownTechnologyEffects.SpawnSource);
+        }
         public static bool IsFatigueImmune(CrownUnitState unit)
             =>unit!=null && !string.IsNullOrEmpty(unit.UnitId) && (CrownBoardRules.UnitData(unit).Tags&ECrownUnitTag.Construct)!=0;
         public static int ReceivedAttackRounds(CrownUnitState unit)
@@ -43,6 +61,7 @@ namespace HighLevelWar
             var buff=index<0?new CrownUnitBuff{Kind=CrownBuffKind.Fatigue,SourceId=FatigueSourceId}:unit.Buffs[index];
             buff.ReceivedAttackRounds=Math.Min(FatigueAttackRounds,buff.ReceivedAttackRounds+rounds);
             if(index<0)unit.Buffs.Add(buff);else unit.Buffs[index]=buff;
+            CrownUnitChanges.Detail(unit);
             if(buff.ReceivedAttackRounds==FatigueAttackRounds)
                 CrownAttributeRules.SetTemporary(unit,new CrownAttributeSource{Id=FatigueSourceId,
                     Description=LocApi.GetLocText(FatigueSourceId),Duration=LocApi.GetLocText("CROWN_STATUS_FATIGUE_DURATION"),
@@ -52,18 +71,21 @@ namespace HighLevelWar
         internal static void ReconcileFatigue(CrownUnitState unit)
         {
             if(!unit.AttributesReady || unit.Attributes==null || (unit.Attributes.Tags&ECrownUnitTag.Construct)==0)return;
-            unit.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.Fatigue);
+            if(unit.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.Fatigue)>0)CrownUnitChanges.Detail(unit);
             if(unit.AttributeSources.Exists(s=>s.Id==FatigueSourceId))CrownAttributeRules.RemoveTemporary(unit,FatigueSourceId);
         }
         internal static void ArmMagicalAttack(CrownUnitState unit)
         {
-            if(!unit.Buffs.Exists(buff=>buff.Kind==CrownBuffKind.NextAttackMagical))
-                unit.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.NextAttackMagical,SourceId="CROWN_GEORGE_HOLY_LANCE",ExpiresOnOwnTurn=int.MaxValue});
+            if(unit.Buffs.Exists(buff=>buff.Kind==CrownBuffKind.NextAttackMagical))return;
+            unit.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.NextAttackMagical,SourceId="CROWN_GEORGE_HOLY_LANCE",ExpiresOnOwnTurn=int.MaxValue});
+            CrownUnitChanges.Detail(unit,CrownUnitChangeKind.AttackProfile);
         }
         internal static void CompleteAttackRound(TaskContextCrownAttack context)
         {
-            context.Attacker.Buffs.RemoveAll(buff=>buff.Kind==CrownBuffKind.NextAttackMagical);
+            if(context.Attacker.Buffs.RemoveAll(buff=>buff.Kind==CrownBuffKind.NextAttackMagical)>0)
+                CrownUnitChanges.Detail(context.Attacker,CrownUnitChangeKind.AttackProfile);
             if(context.ReceivedAttackTargets.Count==0)return;
+            context.State.PointScenario?.CountAttacks(context.ReceivedAttackTargets);
             foreach(var unit in context.State.Units)if(context.ReceivedAttackTargets.Contains(unit.Id))RecordAttackRound(unit);
             context.ReceivedAttackTargets.Clear();
             if(context.Counter && (DataApi.GetData<CrownAttackCsvData>(context.AttackId).Tags&ECrownAttackTag.Melee)!=0)
@@ -91,8 +113,10 @@ namespace HighLevelWar
             {
                 if(unit.Owner!=player)continue;
                 if(IsFatigued(unit))CrownAttributeRules.RemoveTemporary(unit,FatigueSourceId);
-                unit.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.Fatigue || b.Kind==CrownBuffKind.MeleeCounterRounds);
+                if(unit.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.Fatigue || b.Kind==CrownBuffKind.MeleeCounterRounds)>0)CrownUnitChanges.Detail(unit);
             }
+            foreach(var hero in state.FallenHeroes)
+                if(hero.Owner==player)hero.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.MeleeCounterRounds);
         }
         public static bool IsFrozen(CrownUnitState unit)=>unit!=null && unit.Buffs.Exists(x=>x.Kind==CrownBuffKind.Frozen);
         public static void ApplyFrozen(CrownBattleState state,CrownUnitState unit)
@@ -129,19 +153,30 @@ namespace HighLevelWar
 
         public static int Dispatch(CrownBattleState state,CrownCombatEventKind kind,CrownUnitState unit=null,int player=-1,CrownUnitState target=null,System.Collections.Generic.List<CrownAttackDeath> deaths=null,int healingRoll=0,int primaryHealing=0,string attackId=null,string skillId=null,CrownDamageEvent damage=null,ECrownAttackTag? attackTags=null)
         {
-            if(kind==CrownCombatEventKind.OwnTurnStarted)ClearFatigue(state,unit?.Owner??player);
-            if(kind==CrownCombatEventKind.OwnTurnEnded)
+            if(kind is CrownCombatEventKind.OwnTurnStarted or CrownCombatEventKind.OwnTurnEnded)
                 foreach(var subject in state.Units)
                 {
-                    if(subject.Owner!=player)continue;
                     for(int i=subject.Buffs.Count-1;i>=0;i--)
                     {
                         var buff=subject.Buffs[i];
-                        if(buff.Kind!=CrownBuffKind.TimedAttributes && buff.Kind!=CrownBuffKind.Frozen || buff.ExpiresOnOwnTurn>OwnTurn(state,subject.Owner))continue;
-                        CrownAttributeRules.RemoveTemporary(subject,buff.SourceId);subject.Buffs.RemoveAt(i);
+                        bool expires=buff.ExpiresAtSourceTurnStart?
+                            kind==CrownCombatEventKind.OwnTurnStarted && buff.SourcePlayer==player && buff.ExpiresOnOwnTurn<=OwnTurn(state,player):
+                            kind==CrownCombatEventKind.OwnTurnEnded && (buff.Kind==CrownBuffKind.Bloodlust?buff.SourcePlayer==player:
+                            subject.Owner==player && (buff.Kind is CrownBuffKind.TimedAttributes or CrownBuffKind.Frozen or CrownBuffKind.Stunned) &&
+                            buff.ExpiresOnOwnTurn<=OwnTurn(state,subject.Owner));
+                        if(!expires)continue;
+                        CrownAttributeRules.RemoveTemporary(subject,buff.SourceId);
+                        if(buff.Kind==CrownBuffKind.Bloodlust)CrownAttributeRules.RemoveTemporary(subject,BloodlustAttackSource);
+                        subject.Buffs.RemoveAt(i);
                         subject.AttributesReady=false;
                     }
                 }
+            if(kind==CrownCombatEventKind.OwnTurnStarted)
+            {
+                ClearFatigue(state,unit?.Owner??player);
+                TickBurning(state,unit?.Owner??player);
+                TickBleeding(state,unit?.Owner??player);
+            }
             var context=TaskApi.CreateContext<TaskContextCrownBuff>();
             try
             {
@@ -159,6 +194,7 @@ namespace HighLevelWar
 
         public static void Apply(CrownUnitState unit,CrownBuffKind kind,int expiry)
         {
+            CrownUnitChanges.Detail(unit);
             for(int i=0;i<unit.Buffs.Count;i++)
                 if(unit.Buffs[i].Kind==kind)
                 {
@@ -210,10 +246,16 @@ namespace HighLevelWar
         {
             var text=new System.Text.StringBuilder();
             int turn=OwnTurn(state,unit.Owner);
+            int bleedLayers=0;
             foreach(var buff in unit.Buffs)
             {
                 if(buff.Kind==CrownBuffKind.Frozen)
                 {text.Append('\n').Append(LocApi.GetLocText("CROWN_STATUS_FROZEN_DESC"));continue;}
+                if(buff.Kind==CrownBuffKind.Stunned)
+                {text.Append('\n').Append(LocApi.GetLocText("CROWN_STATUS_STUNNED_DESC"));continue;}
+                if(buff.Kind==CrownBuffKind.Burning)
+                {text.Append('\n').Append(LocApi.GetLocText("CROWN_STATUS_BURNING_DESC",buff.EffectAmount,buff.Stacks));continue;}
+                if(buff.Kind==CrownBuffKind.Bleeding){bleedLayers++;continue;}
                 if(buff.Kind==CrownBuffKind.LifeDrainProgress)
                 {text.Append('\n').Append(LocApi.GetLocText(buff.SourceId,buff.Stacks));continue;}
                 if(buff.Kind==CrownBuffKind.Arrears)
@@ -223,6 +265,7 @@ namespace HighLevelWar
                 text.Append('\n').Append(BbxCommon.LocApi.GetLocText(pending?"CROWN_HERO_BUFF_PENDING":"CROWN_HERO_BUFF_ACTIVE",
                     buff.DisplayName,(buff.DamagePercent*100).ToString("0.#",System.Globalization.CultureInfo.InvariantCulture)));
             }
+            if(bleedLayers>0)text.Append('\n').Append(LocApi.GetLocText("CROWN_STATUS_BLEEDING_DESC",bleedLayers));
             return text.ToString();
         }
     }

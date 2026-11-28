@@ -63,6 +63,25 @@ namespace HighLevelWar
             }
             finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
         }
+        public static void ConfigureRangeLayer(CrownBoardView view)
+        {
+            if(view.RangeCellTemplate==null)
+            {
+                var tile=new GameObject("RangeCell",typeof(SpriteRenderer));
+                tile.transform.SetParent(view.OverlayLayer,false);
+                tile.layer=CrownBattleSpriteViewport.Layer;
+                view.RangeCellTemplate=tile.GetComponent<SpriteRenderer>();
+            }
+            view.RangeCellTemplate.enabled=false;
+            view.RangeCellTemplate.sortingOrder=CrownSpriteOrder.Range;
+            view.RangeCellTemplate.sharedMaterial=view.MapGrid.DefaultMaterial;
+            var hints=view.CellHints.GetComponent<Canvas>();
+            if(hints==null)hints=view.CellHints.gameObject.AddComponent<Canvas>();
+            hints.gameObject.layer=CrownBattleSpriteViewport.Layer;
+            // Inherit world-canvas sorting so the path mesh draws above the range sprites.
+            hints.overrideSorting=false;
+            hints.additionalShaderChannels=view.GetComponent<CrownBattleSpriteViewport>().WorldCanvas.additionalShaderChannels;
+        }
         public static void UpdateCombatEffects()
         {
             const string path="Assets/Resources/Crown/UI/CrownBoard.prefab";
@@ -82,6 +101,57 @@ namespace HighLevelWar
                 UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path);
             }
             finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
+        }
+        public static void UpdatePlayerNotices()
+        {
+            const string path=CrownUiEditor.Folder+"CrownBoard.prefab";
+            var root=UnityEditor.PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var view=root.GetComponent<CrownBoardView>();
+                AddPlayerNotices(view);
+                UiApi.EditorOperation.PreInitializeView(view);
+                UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path,out bool saved);
+                if(!saved)throw new System.InvalidOperationException("Failed to save CrownBoard player notices.");
+            }
+            finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
+        }
+        private static void AddPlayerNotices(CrownBoardView view)
+        {
+            const float width=460,height=60,topOffset=124;
+            if(view.PlayerNoticeCanvas!=null)
+            {
+                ((RectTransform)view.PlayerNoticeCanvas.transform).anchoredPosition=new Vector2(0,-topOffset);
+                return;
+            }
+            const string art="Assets/Resources/Crown/Art/UI/";
+            var brush=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(art+"Crown_UI_TurnBannerBrush.png");
+            var paper=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(art+"Crown_Setup_RulesParchment.png");
+            if(brush==null || paper==null)throw new System.InvalidOperationException("Missing player notice artwork.");
+            var root=CrownUiEditor.Rect("PlayerNotices",view.transform,0,-topOffset,width,height);
+            root.anchorMin=root.anchorMax=new Vector2(.5f,1f);
+            view.PlayerNoticeCanvas=root.gameObject.AddComponent<Canvas>();
+            view.PlayerNotices=new CanvasGroup[2];
+            view.PlayerNoticeLabels=new TMPro.TextMeshProUGUI[2];
+            for(int i=0;i<view.PlayerNotices.Length;i++)
+            {
+                var slot=CrownUiEditor.Rect("Notice"+i,root,0,0,width,height);
+                var group=slot.gameObject.AddComponent<CanvasGroup>();
+                group.alpha=0;group.interactable=false;group.blocksRaycasts=false;
+                var mask=CrownUiEditor.Image("TurnBrushMask",slot,0,0,width,height*1.95f,Color.white);
+                mask.sprite=brush;mask.useSpriteMesh=true;
+                mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
+                var background=CrownUiEditor.Rect("Parchment",mask.transform,0,0,width,height).gameObject.AddComponent<RawImage>();
+                float crop=Mathf.Min(1,height*paper.width/(width*paper.height));
+                background.texture=paper;background.uvRect=new Rect(0,(1-crop)*.5f,1,crop);
+                background.color=new Color32(201,169,120,255);background.raycastTarget=false;
+                var label=CrownUiEditor.Text("Message",slot,"",0,0,width-64,height-16,21);
+                label.alignment=TMPro.TextAlignmentOptions.Center;
+                label.color=new Color32(36,23,9,255);label.fontStyle=TMPro.FontStyles.Bold;label.richText=false;
+                label.fontSharedMaterial=label.font.material;
+                view.PlayerNotices[i]=group;view.PlayerNoticeLabels[i]=label;
+                slot.gameObject.SetActive(false);
+            }
         }
         public static void UpdateHeadquartersMenu()
         {
@@ -185,7 +255,8 @@ namespace HighLevelWar
             var rect=(RectTransform)view.BattleMessages.transform;
             var topLeft=new Vector2(0,1);
             rect.anchorMin=rect.anchorMax=rect.pivot=topLeft;
-            rect.anchoredPosition=new Vector2(388,-104);
+            rect.anchoredPosition=new Vector2(12,-104);
+            if(rect.GetComponent<Canvas>()==null)rect.gameObject.AddComponent<Canvas>();
         }
         private static void BuildContents()
         {
@@ -341,8 +412,6 @@ namespace HighLevelWar
             v.Tools.GetComponentInChildren<TMPro.TextMeshProUGUI>().fontSize=38;
             v.Tools.GetComponentInChildren<TMPro.TextMeshProUGUI>().color=new Color(.82f,.74f,.53f);
             v.ThreatLegend.fontSize=20;
-            v.ZoomIn=CrownUiEditor.Button("ZoomIn",root,"+",0,0,56);Pin(v.ZoomIn.transform,new Vector2(1,1),new Vector2(-94,-180));
-            v.ZoomOut=CrownUiEditor.Button("ZoomOut",root,"−",0,0,56);Pin(v.ZoomOut.transform,new Vector2(1,1),new Vector2(-158,-180));
             v.ConfirmPanel=CrownUiEditor.Image("ConfirmShade",root,0,0,1920,1080,Color.clear).gameObject;v.ConfirmPanel.GetComponent<Image>().raycastTarget=true;
             var confirm=CrownUiEditor.Image("ConfirmPanel",v.ConfirmPanel.transform,0,0,860,790,Color.white,true).transform;v.ConfirmationCard=(RectTransform)confirm;
             var previewPaper=CrownUiEditor.Image("PreviewPaper",confirm,0,0,820,662,Color.white,true);
@@ -352,48 +421,7 @@ namespace HighLevelWar
             v.Preview=CrownUiEditor.Text("Preview",confirm,"",0,30,750,610,23);v.Preview.color=CrownUiEditor.Ink;
             v.Confirm=CrownUiEditor.Button("Confirm",confirm,"CROWN_TEXT_0873",170,-330,250);v.Cancel=CrownUiEditor.Button("Cancel",confirm,"CROWN_TEXT_0874",-170,-330,250);v.ConfirmPanel.SetActive(false);
             CrownUiEditor.ConfirmationActions(v.Confirm,v.Cancel);
-            var villageActions=CrownEditorSkin.Surface("VillageActions",root,0,0,360,400,false);
-            villageActions.raycastTarget=true;v.VillageActions=villageActions.rectTransform;
-            var header=CrownEditorSkin.Surface("VillageHeader",v.VillageActions,0,-32,356,62,true);
-            header.rectTransform.anchorMin=header.rectTransform.anchorMax=new Vector2(.5f,1);
-            v.VillageTitle=CrownUiEditor.Text("Title",header.transform,"CROWN_TEXT_0876",0,0,326,48,24);v.VillageTitle.richText=false;v.VillageTitle.alignment=TMPro.TextAlignmentOptions.Center;
-            v.VillageProductionSection=CrownUiEditor.Text("ProductionSection",v.VillageActions,"CROWN_BUILD_OPTION_ProductionSection",0,-81,324,26,16);
-            v.VillageConstructionSection=CrownUiEditor.Text("BuildingSection",v.VillageActions,"CROWN_BUILD_OPTION_BuildingSection",0,-175,324,26,16);
-            foreach(var section in new[]{v.VillageProductionSection,v.VillageConstructionSection})
-            {
-                section.rectTransform.anchorMin=section.rectTransform.anchorMax=new Vector2(.5f,1);section.richText=false;section.color=new Color(.42f,.36f,.25f);section.fontStyle=TMPro.FontStyles.Bold;section.alignment=TMPro.TextAlignmentOptions.MidlineLeft;
-            }
-            v.VillageProduction=CrownUiEditor.Button("Production",v.VillageActions,"CROWN_BUILD_OPTION_RecruitOption",0,-128,340);
-            var productionRect=(RectTransform)v.VillageProduction.transform;productionRect.anchorMin=productionRect.anchorMax=new Vector2(.5f,1);productionRect.sizeDelta=new Vector2(340,64);
-            CrownEditorSkin.StyleMenuRow(v.VillageProduction);
-            var productionLabel=v.VillageProduction.GetComponentInChildren<TMPro.TextMeshProUGUI>();productionLabel.color=CrownUiEditor.Ink;productionLabel.fontSize=20;productionLabel.fontStyle=TMPro.FontStyles.Bold;productionLabel.alignment=TMPro.TextAlignmentOptions.MidlineLeft;
-            productionLabel.rectTransform.anchorMin=Vector2.zero;productionLabel.rectTransform.anchorMax=Vector2.one;
-            productionLabel.rectTransform.offsetMin=new Vector2(18,6);productionLabel.rectTransform.offsetMax=new Vector2(-12,-6);
-            CrownUiEditor.Image("ProductionDivider",v.VillageProduction.transform,0,-31,324,1,new Color(.45f,.36f,.21f,.22f));
-            v.VillageHint=CrownUiEditor.Text("Hint",v.VillageActions,"",0,36,324,54,16);v.VillageHint.color=CrownUiEditor.Ink;v.VillageHint.richText=false;
-            v.VillageHint.rectTransform.anchorMin=v.VillageHint.rectTransform.anchorMax=new Vector2(.5f,0);
-            v.ConstructionScroll=CrownChoiceUiEditor.Scroll("ConstructionScroll",v.VillageActions,0,0,340,194,out var constructionContent);
-            var optionsRect=(RectTransform)v.ConstructionScroll.transform;optionsRect.anchorMin=Vector2.zero;optionsRect.anchorMax=Vector2.one;optionsRect.offsetMin=new Vector2(10,74);optionsRect.offsetMax=new Vector2(-10,-188);
-            v.ConstructionOptions=constructionContent.gameObject.AddComponent<UiList>();v.ConstructionOptions.ArragementType=UiList.EArrangement.Manual;
-            v.ConstructionScroll.viewport.offsetMax=new Vector2(-4,0);
-            var track=CrownUiEditor.Image("ScrollTrack",v.ConstructionScroll.transform,0,0,4,194,new Color(.5f,.4f,.2f,.18f));
-            track.rectTransform.anchorMin=new Vector2(1,0);track.rectTransform.anchorMax=Vector2.one;track.rectTransform.pivot=new Vector2(1,.5f);track.rectTransform.sizeDelta=new Vector2(4,0);track.rectTransform.anchoredPosition=Vector2.zero;
-            var scrollbar=track.gameObject.AddComponent<Scrollbar>();var handle=CrownUiEditor.Image("Handle",track.transform,0,0,0,0,new Color(.42f,.37f,.28f));
-            scrollbar.handleRect=handle.rectTransform;scrollbar.targetGraphic=handle;scrollbar.direction=Scrollbar.Direction.BottomToTop;
-            v.ConstructionScroll.verticalScrollbar=scrollbar;v.ConstructionScroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.AutoHide;
-            v.VillageActions.gameObject.SetActive(false);
-            v.ConstructionInfo=CrownEditorSkin.Surface("ConstructionInfo",root,0,0,420,500,false).rectTransform;
-            v.ConstructionInfoModel=CrownUiEditor.Image("Model",v.ConstructionInfo,-166,-47,64,64,Color.white);v.ConstructionInfoModel.preserveAspect=true;
-            v.ConstructionInfoModel.rectTransform.anchorMin=v.ConstructionInfoModel.rectTransform.anchorMax=new Vector2(.5f,1);
-            v.ConstructionInfoTitle=CrownUiEditor.Text("Title",v.ConstructionInfo,"",38,-47,292,58,24);v.ConstructionInfoTitle.fontStyle=TMPro.FontStyles.Bold;
-            v.ConstructionInfoTitle.rectTransform.anchorMin=v.ConstructionInfoTitle.rectTransform.anchorMax=new Vector2(.5f,1);
-            v.ConstructionInfoScroll=CrownChoiceUiEditor.Scroll("InfoScroll",v.ConstructionInfo,0,0,388,386,out var infoContent);
-            var infoRect=(RectTransform)v.ConstructionInfoScroll.transform;infoRect.anchorMin=Vector2.zero;infoRect.anchorMax=Vector2.one;infoRect.offsetMin=new Vector2(16,16);infoRect.offsetMax=new Vector2(-16,-96);
-            v.ConstructionInfoEffects=CrownUiEditor.Text("Effects",infoContent,"",0,0,380,100,20);
-            v.ConstructionInfoCost=CrownUiEditor.Text("Cost",infoContent,"",0,0,380,64,18);
-            v.ConstructionInfoReason=CrownUiEditor.Text("Reason",infoContent,"",0,0,380,64,18);v.ConstructionInfoReason.color=new Color(.57f,.18f,.10f);
-            foreach(var label in new[]{v.ConstructionInfoTitle,v.ConstructionInfoEffects,v.ConstructionInfoCost,v.ConstructionInfoReason}){label.richText=false;label.color=label==v.ConstructionInfoReason?new Color(.57f,.18f,.10f):CrownUiEditor.Ink;label.alignment=TMPro.TextAlignmentOptions.MidlineLeft;}
-            v.ConstructionInfo.gameObject.SetActive(false);
+            AddVillagePanels(v,root);
             var cellInfo=CrownUiEditor.Image("CellInfo",root,0,0,344,144,Color.white,true);
             cellInfo.pixelsPerUnitMultiplier=12;
             Pin(cellInfo.transform,new Vector2(0,1),new Vector2(196,-180));v.CellInfo=cellInfo.rectTransform;
@@ -407,8 +435,127 @@ namespace HighLevelWar
             AddHeroRecruitment(v,root);
             AddHeadquartersMenu(v,root);
             v.SettlementOverlay.SetAsLastSibling();
-            AddCombatEffects(v);AddBattleMessages(v);CrownSpriteEditor.ConfigureBoard(v);CrownUiEditor.Save(v,"CrownBoard");
+            AddCombatEffects(v);AddBattleMessages(v);AddPlayerNotices(v);CrownSpriteEditor.ConfigureBoard(v);ConfigureRangeLayer(v);CrownUiEditor.Save(v,"CrownBoard");
         }
+        public static void UpdateVillagePanels()
+        {
+            const string path="Assets/Resources/Crown/UI/CrownBoard.prefab";
+            var root=UnityEditor.PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var view=root.GetComponent<CrownBoardView>();
+                int actionsIndex=view.VillageActions.GetSiblingIndex(),infoIndex=view.ConstructionInfo.GetSiblingIndex();
+                Object.DestroyImmediate(view.VillageActions.gameObject);
+                Object.DestroyImmediate(view.ConstructionInfo.gameObject);
+                AddVillagePanels(view,(RectTransform)root.transform);
+                view.VillageActions.SetSiblingIndex(actionsIndex);
+                view.ConstructionInfo.SetSiblingIndex(infoIndex);
+                foreach(var panel in new[]{view.VillageActions,view.ConstructionInfo})
+                {
+                    panel.GetComponent<Image>().color=CrownUiColors.Panel;
+                    foreach(var text in panel.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true))text.font=CrownUiEditor.SerifFont();
+                }
+                CrownUiEditor.LocalizeTexts(view);
+                UiApi.EditorOperation.PreInitializeView(view);
+                UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path,out bool saved);
+                if(!saved)throw new System.InvalidOperationException("Could not save settlement panels");
+            }
+            finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
+        }
+
+        private static void AddVillagePanels(CrownBoardView view,RectTransform root)
+        {
+            view.VillageActions=VillageFrame("VillageActions",root,360,280,56);
+            view.VillageTitle=VillageLabel("Title",view.VillageActions,-24,280,40,26);
+            view.VillageTitle.fontStyle=TMPro.FontStyles.Bold;
+            view.VillageProduction=VillageButton("Production",view.VillageActions,"CROWN_BUILD_OPTION_RecruitOption",75);
+            view.VillageHeroRecruit=VillageButton("HeroRecruit",view.VillageActions,"CROWN_HERO_RECRUIT",139);
+            view.VillageHint=VillageLabel("Empty",view.VillageActions,-75,280,44,18);
+            view.VillageHint.color=CrownUiEditor.Ink;
+            view.ConstructionScroll=CrownChoiceUiEditor.Scroll("ConstructionScroll",view.VillageActions,0,0,280,192,out var options);
+            var scrollRect=(RectTransform)view.ConstructionScroll.transform;
+            scrollRect.anchorMin=Vector2.zero;scrollRect.anchorMax=Vector2.one;
+            scrollRect.offsetMin=new Vector2(40,40);scrollRect.offsetMax=new Vector2(-40,-139);
+            view.ConstructionOptions=options.gameObject.AddComponent<UiList>();
+            view.ConstructionOptions.ArragementType=UiList.EArrangement.Manual;
+
+            view.ConstructionInfo=VillageFrame("ConstructionInfo",root,420,330,76);
+            view.ConstructionInfoModel=CrownUiEditor.Image("Model",view.ConstructionInfo,-144,-54,52,52,Color.white);
+            Pin(view.ConstructionInfoModel.transform,new Vector2(.5f,1),new Vector2(-144,-54));
+            view.ConstructionInfoModel.preserveAspect=true;
+            view.ConstructionInfoTitle=VillageLabel("Title",view.ConstructionInfo,-24,274,60,26);
+            view.ConstructionInfoTitle.rectTransform.anchoredPosition=new Vector2(33,-24);
+            view.ConstructionInfoTitle.fontStyle=TMPro.FontStyles.Bold;
+            view.ConstructionInfoScroll=CrownChoiceUiEditor.Scroll("InfoScroll",view.ConstructionInfo,0,0,340,182,out var content);
+            var infoRect=(RectTransform)view.ConstructionInfoScroll.transform;
+            infoRect.anchorMin=Vector2.zero;infoRect.anchorMax=Vector2.one;
+            infoRect.offsetMin=new Vector2(40,40);infoRect.offsetMax=new Vector2(-40,-108);
+            view.ConstructionInfoEffects=VillageLabel("Effects",content,0,340,100,20);
+            view.ConstructionInfoReason=VillageLabel("Reason",content,0,340,64,18);
+            view.ConstructionInfoEffects.color=CrownUiEditor.Ink;
+            view.ConstructionInfoReason.color=new Color(.57f,.18f,.10f);
+            view.ConstructionInfoFoodIncome=VillageIncome("FoodIncome",content,0);
+            view.ConstructionInfoGoldIncome=VillageIncome("GoldIncome",content,1);
+            view.ConstructionInfoCosts=CrownUiEditor.Rect("Costs",content,0,0,340,36);
+            var divider=CrownUiEditor.Image("Divider",view.ConstructionInfoCosts,0,18,340,1,new Color(.45f,.36f,.21f,.35f));
+            divider.raycastTarget=false;
+            view.ConstructionInfoFoodCost=CrownConstructionCardUiBuilder.AddResourceValue("Food",view.ConstructionInfoCosts,-130,-3,0);
+            view.ConstructionInfoGoldCost=CrownConstructionCardUiBuilder.AddResourceValue("Gold",view.ConstructionInfoCosts,-43,-3,1);
+            view.VillageActions.gameObject.SetActive(false);
+            view.ConstructionInfo.gameObject.SetActive(false);
+        }
+
+        private static RectTransform VillageFrame(string name,Transform root,float width,float height,float paperTop)
+        {
+            var frame=CrownUiEditor.Image(name,root,0,0,width,height,Color.white,true);
+            frame.raycastTarget=true;
+            var paper=CrownUiEditor.Image("Paper",frame.transform,0,0,width-32,height-paperTop-16,CrownUiColors.Parchment,true);
+            paper.sprite=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_Parchment.png");
+            paper.pixelsPerUnitMultiplier=12;paper.raycastTarget=false;
+            paper.rectTransform.anchorMin=Vector2.zero;paper.rectTransform.anchorMax=Vector2.one;
+            paper.rectTransform.offsetMin=new Vector2(16,16);paper.rectTransform.offsetMax=new Vector2(-16,-paperTop);
+            return frame.rectTransform;
+        }
+
+        private static Button VillageButton(string name,RectTransform panel,string key,float top)
+        {
+            var button=CrownUiEditor.Button(name,panel,key,0,0,280);
+            var rect=(RectTransform)button.transform;
+            rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(.5f,1);
+            rect.sizeDelta=new Vector2(280,64);rect.anchoredPosition=new Vector2(0,-top);
+            CrownEditorSkin.StyleMenuRow(button);
+            var text=button.GetComponentInChildren<TMPro.TextMeshProUGUI>();
+            text.rectTransform.offsetMin=new Vector2(9,0);text.rectTransform.offsetMax=Vector2.zero;
+            text.color=CrownUiEditor.Ink;text.fontSize=20;text.fontStyle=TMPro.FontStyles.Bold;
+            text.alignment=TMPro.TextAlignmentOptions.MidlineLeft;
+            var line=CrownUiEditor.Image("Divider",rect,0,-31,280,1,new Color(.45f,.36f,.21f,.22f));
+            line.raycastTarget=false;
+            return button;
+        }
+
+        private static TMPro.TextMeshProUGUI VillageLabel(string name,RectTransform parent,float y,float width,float height,int size,string key="")
+        {
+            var label=CrownUiEditor.Text(name,parent,key,0,0,width,height,size);
+            var rect=label.rectTransform;
+            rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(.5f,1);
+            rect.anchoredPosition=new Vector2(0,y);
+            label.richText=false;label.raycastTarget=false;
+            label.alignment=TMPro.TextAlignmentOptions.MidlineLeft;
+            return label;
+        }
+
+        private static TMPro.TextMeshProUGUI VillageIncome(string name,RectTransform content,int cell)
+        {
+            var line=CrownUiEditor.Rect(name,content,0,0,340,28);
+            var prefix=VillageLabel("Prefix",line,0,80,28,22,"CROWN_BUILD_OPTION_PerTurn");
+            prefix.rectTransform.anchoredPosition=new Vector2(-130,0);
+            prefix.color=CrownUiEditor.Ink;
+            prefix.fontStyle=TMPro.FontStyles.Bold;
+            var amount=CrownConstructionCardUiBuilder.AddResourceValue("Resource",line,-48,0,cell);
+            amount.fontStyle=TMPro.FontStyles.Bold;
+            return amount;
+        }
+
         private static void Pin(Transform target,Vector2 anchor,Vector2 position)
         {
             var rect=(RectTransform)target;rect.anchorMin=rect.anchorMax=anchor;rect.anchoredPosition=position;

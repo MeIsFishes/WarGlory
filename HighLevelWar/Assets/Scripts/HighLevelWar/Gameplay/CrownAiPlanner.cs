@@ -54,6 +54,19 @@ namespace HighLevelWar
             }
             finally {context.CollectToPool();}
         }
+        internal static CrownAction NextPointAction(CrownBattleState state)
+        {
+            var context=TaskApi.CreateContext<TaskContextCrownAi>();
+            try
+            {
+                context.Initialize(state);
+                CrownAiObservation.ReadEnemies(state,context.Enemies);
+                ReadFriendly(state,context);
+                EnsureCandidates(context);
+                return context.Candidate;
+            }
+            finally {context.CollectToPool();}
+        }
         private static void ReadFriendly(CrownBattleState s,TaskContextCrownAi context)
         {
             foreach(var unit in s.Units)
@@ -136,8 +149,9 @@ namespace HighLevelWar
         {
             var key=(building.Id,turns);
             if(context.ConstructionSafety.TryGetValue(key,out var cached))return cached;
-            var s=context.State;var rules=DataApi.GetData<CrownRulesData>();
-            int horizon=Math.Max(3,Math.Max(rules.UpgradeTurns[0],rules.UpgradeTurns[1])),earliest=int.MaxValue;
+            var s=context.State;
+            const int horizon=3;
+            int earliest=int.MaxValue;
             var arriving=SimplePool<List<(CrownAiUnitInfo enemy,int turn)>>.Alloc();
             try
             {

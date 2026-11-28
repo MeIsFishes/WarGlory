@@ -96,16 +96,20 @@ namespace HighLevelWar
         }
         protected override void OnTaskCollect(){Probability=Multiplier=0;}
     }
-    [TaskComment("攻击命中后，将本击税前伤害按倍率作用于主目标周围其他敌军，各自结算护甲且不递归")]
+    [TaskComment("攻击命中后，按本击税前伤害溅射；连环爆炸模式包含友军，各单位独立减伤且不递归")]
     public sealed class TaskOnceCrownDamageSplash : TaskOnceBase
     {
         public int Radius;
         public double Multiplier;
-        public enum EField { Radius,Multiplier }
+        public bool UseAttackArea;
+        private CrownHitType hitType=CrownHitType.Inherit;
+        public enum EField { Radius,Multiplier,HitType,UseAttackArea }
         protected override void RegisterFields()
         {
             RegisterField(EField.Radius,Radius,(f,c)=>Radius=ReadInt(f,c));
             RegisterField(EField.Multiplier,Multiplier,(f,c)=>Multiplier=ReadDouble(f,c));
+            RegisterField(EField.HitType,hitType,(f,c)=>hitType=ReadEnum<CrownHitType>(f,c));
+            RegisterField(EField.UseAttackArea,UseAttackArea,(f,c)=>UseAttackArea=ReadBool(f,c));
         }
         protected override EOnceState OnExecute()
         {
@@ -114,34 +118,57 @@ namespace HighLevelWar
             var c=(TaskContextCrownBuff)TaskContext;var damage=c.Damage;
             if(c.Event!=CrownCombatEventKind.DamageCompleted || damage==null || damage.Actor!=c.Unit ||
                 damage.Target==null || damage.PreMitigationAmount<=0 || string.IsNullOrEmpty(damage.AttackId))return EOnceState.Succeeded;
+            if(!CrownTaskInputs.MatchesAttack(c,damage.AttackId))return EOnceState.Succeeded;
+            var area=damage.DirectionalArea;
+            if(UseAttackArea && area.Width==0)return EOnceState.Succeeded;
+            bool chainBlast=c.GetBlackBoardLongValue("ChainBlast")!=0;
             var primary=CrownBoardRules.Footprint(damage.Target);
             var actor=CrownBoardRules.Footprint(c.Unit);
             var center=primary.CellAt(0);int nearest=actor.DistanceTo(center);
             // Keep CellAt order as the deterministic tie-breaker for equally near cells.
-            for(int i=1;i<primary.Width*primary.Height;i++)
+            for(int i=1;(!UseAttackArea || chainBlast) && i<primary.Width*primary.Height;i++)
             {
                 var cell=primary.CellAt(i);int distance=actor.DistanceTo(cell);
                 if(distance<nearest){center=cell;nearest=distance;}
             }
             decimal amount=damage.PreMitigationAmount*(decimal)Multiplier;
+            int firstSplash=c.State.Events.Count;
             // Iterate units rather than occupied cells so large secondary targets are hit only once.
             foreach(var target in c.State.Units)
             {
-                if(target==damage.Target || target==c.Unit || target.Hp<=0 || !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))continue;
+                if(target==damage.Target || target==c.Unit || target.Hp<=0 ||
+                    !chainBlast && !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))continue;
                 var footprint=CrownBoardRules.Footprint(target);
-                if(footprint.DistanceTo(center)>Radius)continue;
+                if(UseAttackArea ? !footprint.Overlaps(area) : footprint.DistanceTo(center)>Radius)continue;
                 var payload=CrownAttackData.Acquire(c.State,c.Unit,target,damage.AttackId);
                 try
                 {
                     CrownCombatRules.ApplyEffectDamage(c.State,c.Unit.Id,c.Unit.Owner,target,amount,c.SkillId,
-                        payload.Profile.Tags,payload.Armor,prepareDamage:false);
+                        payload.Profile.Tags,payload.Armor,prepareDamage:false,hitType:hitType==CrownHitType.Inherit?damage.HitType:hitType,
+                        presentation:chainBlast?CrownHitPresentationOptions.MuteSound|CrownHitPresentationOptions.ReplaceImpactEffect:
+                            CrownHitPresentationOptions.None,respectMeleeGuard:UseAttackArea);
                     damage.AttackRound?.ReceivedAttackTargets.Add(target.Id);
                 }
                 finally{payload.Release();}
             }
+            if(chainBlast || c.State.Events.Count>firstSplash)
+            {
+                bool IsPrimary(CrownBattleEvent e)=>e.Kind==damage.Loss.Kind && e.Actor==c.Unit.Id &&
+                    e.Target==damage.Target.Id && e.AttackId==damage.AttackId &&
+                    e.StrikeIndex==damage.Loss.StrikeIndex && e.ChainIndex==damage.Loss.ChainIndex;
+                int first=c.State.Events.FindLastIndex(firstSplash-1,IsPrimary);
+                int pendingFirst=c.State.PendingLog?.Entries.FindLastIndex(entry=>IsPrimary(entry.Event))??-1;
+                if(first>=0)
+                {
+                    if(chainBlast)
+                        CrownBattleLog.MarkChainBlast(c.State,first,pendingFirst,center,
+                            CrownChainBlast.BlockedDirections(CrownBoardRules.Map(c.State),actor,center));
+                    CrownBattleLog.CompleteAreaBurst(c.State,first,pendingFirst);
+                }
+            }
             return EOnceState.Succeeded;
         }
-        protected override void OnTaskCollect(){Radius=0;Multiplier=0;}
+        protected override void OnTaskCollect(){Radius=0;Multiplier=0;hitType=CrownHitType.Inherit;UseAttackArea=false;}
     }
     [TaskComment("在配置的伤害或技能完成事件给予临时盾；技能实例持有触发冷却")]
     public sealed class TaskOnceCrownDamageShield : TaskOnceBase
@@ -180,7 +207,7 @@ namespace HighLevelWar
             int amount=checked((int)c.GetBlackBoardLongValue("Amount")),cooldown=checked((int)c.GetBlackBoardLongValue("TriggerCooldown"));
             if(amount<0 || cooldown<0)throw new ArgumentException("Invalid shield reward");
             CrownTemporaryShieldRules.Add(c.State,unit,amount,c.SkillId);
-            owned.ReadyOwnTurn=checked(turn+cooldown);unit.Skills[index]=owned;
+            owned.ReadyOwnTurn=checked(turn+cooldown);CrownSkillRules.SetCooldown(unit,index,owned);
             return EOnceState.Succeeded;
         }
         protected override void OnTaskCollect() { }

@@ -108,9 +108,9 @@ namespace HighLevelWar
         }
         public static bool IsAttackAttribute(ECrownAttribute key)
             =>key is ECrownAttribute.DamageMin or ECrownAttribute.DamageMax or ECrownAttribute.Strikes or
-                ECrownAttribute.MinRange or ECrownAttribute.MaxRange or ECrownAttribute.ScatterCount or
+                ECrownAttribute.MinRange or ECrownAttribute.MaxRange or ECrownAttribute.ScatterCount or ECrownAttribute.ReloadTurns or
                 ECrownAttribute.HealMin or ECrownAttribute.HealMax or ECrownAttribute.HealRange or
-                ECrownAttribute.AntiLarge or ECrownAttribute.AntiArmor or ECrownAttribute.AntiFlying or
+                ECrownAttribute.AntiInfantry or ECrownAttribute.AntiLarge or ECrownAttribute.AntiArmor or ECrownAttribute.AntiFlying or
                 ECrownAttribute.AntiArcher or ECrownAttribute.AntiArcherOrMage or ECrownAttribute.AntiMage or
                 ECrownAttribute.TargetHealthDamagePercent or ECrownAttribute.AdvantageDamage or ECrownAttribute.FirstMeleeCounterDamage;
         public static bool Matches(TaskContextBase c,ICrownUnitStats unit,string prefix="")
@@ -145,7 +145,7 @@ namespace HighLevelWar
     public struct CrownTechnologyModifier
     {
         public string DisplayName;
-        public int EffectAmount,EffectTurns,EffectRange,ProductionCount;
+        public int EffectAmount,SecondaryAmount,EffectTurns,EffectRange,ProductionCount;
         public double EffectMultiplier;
     }
     public sealed class TaskContextCrownModifier : TaskContextBase
@@ -168,7 +168,7 @@ namespace HighLevelWar
             var c=(TaskContextCrownModifier)TaskContext;
             if(c.Requested!=CrownTaskInputs.Text(c,"Kind") || !CrownTaskInputs.Matches(c,c.Unit))return EOnceState.Succeeded;
             c.Result=new CrownTechnologyModifier{DisplayName=c.DisplayName,
-                EffectAmount=(int)c.GetBlackBoardLongValue("Amount"),EffectTurns=(int)c.GetBlackBoardLongValue("EffectTurns"),
+                EffectAmount=(int)c.GetBlackBoardLongValue("Amount"),SecondaryAmount=(int)c.GetBlackBoardLongValue("SecondaryAmount"),EffectTurns=(int)c.GetBlackBoardLongValue("EffectTurns"),
                 EffectRange=(int)c.GetBlackBoardLongValue("Range"),ProductionCount=(int)c.GetBlackBoardLongValue("Count"),
                 EffectMultiplier=c.GetBlackBoardDoubleValue("Multiplier")};
             return EOnceState.Succeeded;

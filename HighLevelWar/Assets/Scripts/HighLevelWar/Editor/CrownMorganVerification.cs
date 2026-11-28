@@ -21,7 +21,7 @@ namespace HighLevelWar.Editor
                 checks++;
             }
             var map=new CrownMapDefinition{Id="morgan-verification",Width=20,Height=20};
-            foreach(var cell in new[]{new CrownCell(5,3),new CrownCell(6,4),new CrownCell(8,4)})
+            foreach(var cell in new[]{new CrownCell(5,3),new CrownCell(6,4),new CrownCell(5,5),new CrownCell(8,4)})
                 map.Terrain.Add(new CrownTerrainPlacement{Cell=cell,Terrain=CrownTerrain.Forest});
             var battle=ObjectPool<CrownBattleComponent>.Alloc();
             try
@@ -41,7 +41,16 @@ namespace HighLevelWar.Editor
                     CrownBattleSystem.IgnoresTerrain(stats),"2x1 flying footprint");
                 Check(caster.Skills.Select(s=>s.Id).OrderBy(id=>id).SequenceEqual(
                     new[]{"hero-tenacity","morgan-life-drain","morgan-proficiency"}),"initial skill identities");
-                Check(CrownHeroRules.Definition(caster.UnitId).UpgradeIds.Length==12,"twelve upgrade options");
+                var upgradeIds=CrownHeroRules.Definition(caster.UnitId).UpgradeIds;
+                Check(upgradeIds.Length==12,"twelve upgrade options");
+                Check(CrownHeroUpgradeLayout.Size(upgradeIds)==new Vector2Int(4,3),"upgrades fit three rows of four");
+                Check(upgradeIds.Select((_,i)=>CrownHeroUpgradeLayout.Cell(upgradeIds,i)).SequenceEqual(
+                    Enumerable.Range(0,12).Select(i=>new Vector2Int(i%4,i/4))),
+                    "zero-based upgrade rows use separate columns in registration order");
+                var firstRow=new[]{upgradeIds[0],"WILL-HAMMER",upgradeIds[1]};
+                Check(firstRow.Select((_,i)=>CrownHeroUpgradeLayout.Cell(firstRow,i)).SequenceEqual(
+                    Enumerable.Range(0,firstRow.Length).Select(i=>new Vector2Int(i,0))),
+                    "blank and explicit zero share the first row and its column sequence");
                 string Cast(string skill,CrownUnitState victim,CrownCell cell)
                     =>CrownSkillRules.Execute(state,new CrownAction{SkillId="morgan-"+skill,Unit=caster.Id,
                         Target=victim?.Id??-1,Destination=cell});
@@ -55,14 +64,58 @@ namespace HighLevelWar.Editor
                 int hp=target.Hp,move=CrownBoardRules.UnitData(target).Move;
                 Check(Cast("life-drain",target,target.Cell)==null && caster.Sp==0 &&
                     caster.Channel?.Kind==ECrownChannelKind.LifeDrain && target.Hp==hp &&
-                    Ready("morgan-life-drain")==6 && caster.TemporaryShield==5,"free cast starts channel, cooldown and shield");
+                    Ready("morgan-life-drain")==5 && caster.TemporaryShield==5,"free cast starts channel, cooldown and shield");
                 Check(CrownBoardRules.UnitData(target).Move==Math.Max(1,move-2) &&
                     target.AttributeSources.Any(s=>s.RollRules.Any(r=>r.Disadvantage==1)),"weakness while linked");
                 CrownAttributeRules.SetTemporary(target,new CrownAttributeSource{Id="test-slow",
                     Changes={new CrownAttributeChange{Attribute=ECrownAttribute.Move,Flat=1-move,Multiplier=1}}});
                 Check(CrownBoardRules.UnitData(target).Move==1,"weakness honors movement floor after another slow");
                 CrownAttributeRules.RemoveTemporary(target,"test-slow");
-                CrownEconomyRules.BeginTurn(state);
+                CrownPresentation.Capture(battle);
+                try
+                {
+                    int first=state.Events.Count;
+                    CrownEconomyRules.BeginTurn(state);
+                    CrownActionScheduling.Seal(battle);
+                    int index=battle.PresentationEvents.FindIndex(first,e=>e.Kind=="区域伤害" && e.Target==target.Id);
+                    Check(index>=first,"drain records a health loss");
+                    var hit=battle.PresentationEvents[index];
+                    Check(hit.SuppressHitReaction && battle.PresentationEvents.Skip(index+1).Take(hit.AreaResultCount)
+                        .Any(e=>e.Kind=="治疗" && e.Target==caster.Id && e.HpLoss==-hit.HpLoss),"same impact owns healing");
+                    var visualCaster=battle.VisualUnits.Single(u=>u.Id==caster.Id);
+                    var visualTarget=battle.VisualUnits.Single(u=>u.Id==target.Id);
+                    battle.PresentationIndex=index;
+                    state.Phase=CrownPhase.Presenting;
+                    battle.AnnouncedTurnPlayer=state.CurrentPlayer;
+                    battle.AnnouncedOwnTurn=state.Armies[state.CurrentPlayer].Info.OwnTurn;
+                    Check(visualCaster.Hp==18 && visualTarget.Hp==hp,"both visual HP values precede the drain impact");
+                    var heal=battle.PresentationEvents.Skip(index+1).Take(hit.AreaResultCount).Single(e=>e.Kind=="治疗" && e.Target==caster.Id);
+                    var scene=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+                    try
+                    {
+                        CrownUnitController Bar(CrownUnitState unit,out CrownUnitView view)
+                        {
+                            var prefab=UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownUnit.prefab");
+                            var root=(GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab,scene);
+                            view=root.GetComponent<CrownUnitView>();
+                            var ui=root.AddComponent<CrownUnitController>();ui.SetView(view);ui.Bind();ui.UnitStatus(unit,false);
+                            return ui;
+                        }
+                        var casterBar=Bar(visualCaster,out var casterView);
+                        var targetBar=Bar(visualTarget,out var targetView);
+                        float beforeGain=casterView.HealthFill.rectTransform.rect.width;
+                        float beforeLoss=targetView.HealthFill.rectTransform.rect.width;
+                        CrownPresentation.Tick(battle,1f/60,false);
+                        Check(battle.ImpactShown && visualCaster.Hp==heal.HpAfter && visualTarget.Hp==hit.HpAfter,
+                            $"one presentation frame exposes both HP changes: caster={visualCaster.Hp}/{heal.HpAfter}, target={visualTarget.Hp}/{hit.HpAfter}");
+                        casterBar.UnitStatus(visualCaster,false);targetBar.UnitStatus(visualTarget,false);
+                        casterBar.ShowImmediateHealth(visualCaster);
+                        Check(casterView.HealthFill.rectTransform.rect.width>beforeGain && targetView.HealthFill.rectTransform.rect.width<beforeLoss,
+                            "both health fills change before the next frame");
+                    }
+                    finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);}
+                }
+                finally{CrownPresentation.ClearAllSnapshots(battle);state.Phase=CrownPhase.Ready;}
                 Check(target.Hp==hp-5 && target.Sp==6 && caster.Hp>=23 && Progress()==1,"first tick steals HP and SP");
                 caster.Channel=JsonUtility.FromJson<CrownChannelState>(JsonUtility.ToJson(caster.Channel));
                 caster.Buffs[caster.Buffs.FindIndex(b=>b.Kind==CrownBuffKind.LifeDrainProgress)]=
@@ -76,11 +129,11 @@ namespace HighLevelWar.Editor
                 Check(target.Hp==hp-15 && target.Sp==0 && Progress()==3 && caster.Channel==null &&
                     CrownBoardRules.UnitData(target).Move==move,"third tick ends channel and removes weakness");
                 Check(Cast("life-drain",target,target.Cell)!=null,"cooldown rejects premature cast");
-                while(state.Armies[0].Info.OwnTurn<6)CrownEconomyRules.BeginTurn(state);
+                while(state.Armies[0].Info.OwnTurn<5)CrownEconomyRules.BeginTurn(state);
                 target.Hp=4;
                 Check(Cast("life-drain",target,target.Cell)==null,"drain can be cast after cooldown");
                 CrownEconomyRules.BeginTurn(state);
-                Check(!state.Units.Contains(target) && caster.Channel==null && Ready("morgan-life-drain")==7 &&
+                Check(!state.Units.Contains(target) && caster.Channel==null && Ready("morgan-life-drain")==state.Armies[0].Info.OwnTurn &&
                     Progress()==4,"death of linked target refreshes cooldown immediately");
                 var survivor=CrownEconomyRules.AddUnit(state,"Empire_WyvernKnight",1,new CrownCell(5,2),false);
                 survivor.Sp=3;
@@ -93,7 +146,7 @@ namespace HighLevelWar.Editor
                 Check(survivor.Hp==survivorHp-6 && Progress()==6,"fifth tick raises subsequent drain power");
                 survivor.Cell=new CrownCell(9,2);
                 CrownUnitChanges.Notify(state,CrownUnitChangeKind.Position,survivor);
-                Check(caster.Channel==null && Ready("morgan-life-drain")==12 &&
+                Check(caster.Channel==null && Ready("morgan-life-drain")==10 &&
                     !survivor.AttributeSources.Any(s=>s.Id.StartsWith("life-drain:",StringComparison.Ordinal)),
                     "out-of-range ends connection without granting death refresh");
 
@@ -108,7 +161,7 @@ namespace HighLevelWar.Editor
                 caster.Acted=false;caster.Sp=50;hp=single.Hp;
                 Check(Cast("lightning",single,single.Cell)==null && caster.Sp==20 && hp>single.Hp,"single lightning resolves");
                 caster.Acted=false;caster.Sp=50;hp=single.Hp;
-                Check(Cast("thunder",null,single.Cell)==null && caster.Sp==0 && hp>single.Hp,"cardinal line targets cells and hits");
+                Check(Cast("thunder",null,new CrownCell(4,2))==null && caster.Sp==0 && hp>single.Hp,"adjacent aim sweeps the chosen lane and hits");
                 var forest=CrownEconomyRules.AddUnit(state,"Empire_WyvernKnight",1,new CrownCell(5,3),false);
                 var diagonal=CrownEconomyRules.AddUnit(state,"Empire_Archer",1,new CrownCell(6,4),false);
                 var isolated=CrownEconomyRules.AddUnit(state,"Empire_WyvernKnight",1,new CrownCell(8,4),false);
@@ -117,6 +170,11 @@ namespace HighLevelWar.Editor
                 int forestHp=forest.Hp,diagonalHp=diagonal.Hp,isolatedHp=isolated.Hp;
                 Check(Cast("burn",null,forest.Cell)==null && forest.Hp<forestHp && diagonal.Hp<diagonalHp &&
                     isolated.Hp==isolatedHp && caster.Sp==0,"fire crosses diagonal woods but not gaps");
+                foreach(var id in new[]{"morgan-fireball","morgan-burn","morgan-lightning","morgan-thunder"})
+                    Check(Ready(id)==state.Armies[0].Info.OwnTurn+3,id+" sets its own three-turn cooldown");
+                var wave=state.Events.Last(e=>e.PropagationSkillId=="morgan-burn").PropagationCells;
+                Check(wave.Length==3 && wave.Any(c=>c.Cell.Equals(new CrownCell(5,5)) && c.Depth==2 && c.VisibilityMask!=0)
+                    && wave.All(c=>!c.Cell.Equals(isolated.Cell)),"burn visuals include reachable empty woods at the resolved depth");
                 Check(Buy("FIRE_MASTERY")==null && Buy("TRICK_MASTERY")==null && Buy("LIGHTNING_MASTERY")==null &&
                     Buy("WITCH_MASTERY")==null,"all four mastery options apply attribute sources");
                 stats=CrownBoardRules.UnitData(caster);

@@ -15,14 +15,26 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_HalberdCavalry_Movement
-  Script: "\u957F\u621F\u9A91\u5175\uFF1A\u5149\u5934\u54E5\u5E03\u6797\u3001\u4E09\u5C42\u7EF3\u6346\u80A9\u80F8\u8170\u7532/\u4E09X\u7CFB\u5E26\u3001\u517D\u76AE\u978D\u5E03\u3001\u666E\u901A\u56DB\u8E44\u91CE\u732A\uFF1B\u53CC\u624B\u6301\u5B8C\u6574\u957F\u76F4\u6746\u957F\u621F\u3002\u53CC\u666E\u901A/\u75B2\u52B3\u5404\u4E24\u59FF\u6001\uFF1B\u79FB\u52A8\u8FD1\u8FDC\u56DB\u817F\u771F\u5B9E\u6362\u76F8\u3001\u54040.6\u79D2\uFF1B\u8FD1\u6218\u524D\u523A\u77ED\u539A\u5C16\u98CE\u5411\u53F3\u3001\u4E0B\u65A9\u9AD8\u5230\u4F4E\u6536\u5411\u524D\u65B9\u4F4E\u4F4D\u621F\u5934\uFF1B\u8F7B\u91CD\u540E\u4EF0\u4ECD\u5750\u978D\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002\u65E0\u8FDC\u7A0B\u3002"
+  Script: "\u957F\u621F\u9A91\u5175\uFF1A\u5149\u5934\u54E5\u5E03\u6797\u3001\u4E09\u5C42\u7EF3\u6346\u80A9\u80F8\u8170\u7532/\u4E09X\u7CFB\u5E26\u3001\u517D\u76AE\u978D\u5E03\u3001\u666E\u901A\u56DB\u8E44\u91CE\u732A\uFF1B\u53CC\u624B\u6301\u5B8C\u6574\u957F\u76F4\u6746\u957F\u621F\u3002\u53CC\u666E\u901A/\u75B2\u52B3\u5404\u4E24\u59FF\u6001\uFF1B\u79FB\u52A8\u8FD1\u8FDC\u56DB\u817F\u771F\u5B9E\u6362\u76F8\u3001\u54040.6\u79D2\uFF1B\u8FD1\u6218\u524D\u523A\u77ED\u539A\u5C16\u98CE\u5411\u53F3\u3001\u4E0B\u65A9\u9AD8\u5230\u4F4E\u6536\u5411\u524D\u65B9\u4F4E\u4F4D\u621F\u5934\uFF1B\u8F7B\u91CD\u540E\u4EF0\u4ECD\u5750\u978D\uFF0C\u6B7B\u4EA1\u590D\u7528\u91CD\u53D7\u51FB\u3002\u65E0\u8FDC\u7A0B\u3002
+    \u79FB\u52A8\u6309\u63A5\u89E6A\u3001\u8FC7\u6B65A\u3001\u63A5\u89E6B\u3001\u8FC7\u6B65B\u5FAA\u73AF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_HalberdCavalry_Move_A
       Offset: {x: -0.4547193, y: -0.058673505}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_HalberdCavalry_Move_PassingA
+      Offset: {x: 1.489876, y: 1.378268}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.833161
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,14 +45,25 @@ MonoBehaviour:
       Offset: {x: -0.5280611, y: -0.058673505}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_GOB_GrizzikFusion_HalberdCavalry_Move_PassingB
+      Offset: {x: 4.994514, y: 0.794704}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.799636
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_HalberdCavalry_Movement
@@ -56,11 +79,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

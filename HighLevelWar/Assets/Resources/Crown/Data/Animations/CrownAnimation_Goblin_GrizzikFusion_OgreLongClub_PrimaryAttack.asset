@@ -15,11 +15,11 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_OgreLongClub_PrimaryAttack
-  Script: "\u53CC\u624B\u957F\u68D2\u8FD1\u6218\uFF1A\u7B2C\u4E00\u659C\u4E0A\u6325\u68D2\uFF0C\u68D2\u5934\u81EA\u4F4E\u5904\u6CBF\u5F27\u5411\u4E0A\u81F3\u5F53\u524D\u9AD8\u4F4D\uFF0C\u5355\u4E00\u767D\u98CE\u4ECE\u4F4E\u5904\u6536\u5411\u5F53\u524D\u9AD8\u4F4D\u68D2\u5934\uFF1B\u7B2C\u4E8C\u5C48\u819D\u524D\u538B\u5411\u4E0B\u7838\u51FB\uFF0C\u68D2\u5934\u671D\u524D\u4E0B\uFF0C\u5355\u4E00\u5E73\u6ED1\u767D\u98CE\u4ECE\u9AD8\u5904\u5411\u4E0B\u6536\u5F53\u524D\u4F4E\u4F4D\u68D2\u5934\u3002\u5B8C\u6574\u957F\u67C4/\u53CC\u63E1\u70B9/\u4E24\u94C1\u7B8D\u94C1\u9489\u3001\u80A9\u8089\u548C\u7B80\u6613\u62A4\u80F8\u4FDD\u6301\uFF0C\u65E0\u8FDC\u7A0B\u3002"
+  Script: "\u957F\u68D2\u8FD1\u6218\uFF1A\u7B2C\u4E00\u5F0F\u53CC\u624B\u6301\u68D2\u76F4\u523A\uFF0C\u524D\u624B\u63E1\u67C4\u7684\u4E2D\u6BB5\uFF0C\u540E\u624B\u63E1\u67C4\u7684\u540E\u6BB5\u3002\u68D2\u5934\u6CBF\u68D2\u8F74\u5E73\u76F4\u524D\u9001\uFF0C\u77ED\u767D\u98CE\u8D34\u68D2\u5934\u76F4\u7EBF\u540E\u63A0\u3002\u7B2C\u4E8C\u5F0F\u53CC\u624B\u6301\u68D2\u5C48\u819D\u524D\u538B\u4E0B\u7838\uFF0C\u767D\u8272\u5F27\u98CE\u81EA\u9AD8\u4F4D\u6536\u5411\u4F4E\u4F4D\u68D2\u5934\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_OgreLongClub_Attack_01
-      Offset: {x: 4.0191674, y: -0.10256181}
+      Offset: {x: 8.904421, y: -1.5999576}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.25
       Seconds: 1.2
@@ -64,12 +64,24 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.5}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

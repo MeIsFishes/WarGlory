@@ -17,6 +17,9 @@ namespace HighLevelWar
         private (Graphic Surface,Material Original)[] m_HudRelationSurfaces;
         private Image m_CombatRelationBorder;
         private Color m_CombatDefaultBorder;
+        // The overlay Canvas displays one clipped surface. The native icon camera runs
+        // only to populate a changed five- or six-row layout, never on an idle frame.
+        private readonly RenderTexture[] m_UnitIconLayouts=new RenderTexture[2];
 
         private void InitSelectionHudColors()
         {
@@ -72,6 +75,13 @@ namespace HighLevelWar
             m_HudRelationMaterial=null;
         }
 
+        private void SetUnitPanelVisible(bool visible)
+        {
+            if(m_View.UnitPanel.activeSelf==visible)return;
+            if(!visible)UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseForPanel(m_View.UnitPanel.transform);
+            m_View.UnitPanel.SetActive(visible);
+        }
+
         private void RefreshUnitAttributes(CrownBattleState state,CrownUnitState unit)
         {
             var stats=CrownBoardRules.UnitData(unit);
@@ -79,12 +89,17 @@ namespace HighLevelWar
             bool shield=shieldMaximum>0 || unit.Shield>0 || unit.TemporaryShield>0;
             int count=UnitAttributeGroups.Length-(shield?0:1);
             float height=Mathf.CeilToInt(count/2f)*36;
-            var list=(RectTransform)m_View.UnitAttributes.transform;
-            list.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height);
-            m_View.UnitAttributes.ModifyCount<CrownUnitAttributeController>(count);
-            int item=0;
-            foreach(int group in UnitAttributeGroups)
+            var attributes=m_View.UnitAttributes;
+            var list=(RectTransform)attributes.transform;
+            if(list.rect.height!=height)
             {
+                list.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height);
+                attributes.RefreshLayout();
+            }
+            attributes.SetItemVisible(1,shield);
+            for(int index=0;index<UnitAttributeGroups.Length;index++)
+            {
+                int group=UnitAttributeGroups[index];
                 if(group==1 && !shield)continue;
                 string value=group switch
                 {
@@ -95,16 +110,63 @@ namespace HighLevelWar
                     5=>CrownBoardRules.MovementTotal(unit).ToString(),
                     _=>CrownUiText.Range(stats)
                 };
-                m_View.UnitAttributes.GetItem<CrownUnitAttributeController>(item++).Bind(
+                attributes.GetItem<CrownUnitAttributeController>(index).Bind(
                     unit.Id,group,value,group==2?stats.Strikes:1,m_UnitAttributeHover);
             }
-            m_View.UnitAttributes.RefreshLayout();
+            RefreshUnitIconSurface();
             float top=list.anchoredPosition.y-height-12;
             var tags=m_View.UnitTagsRoot;
             tags.anchoredPosition=new Vector2(tags.anchoredPosition.x,top);
             tags.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,top+((RectTransform)tags.parent).rect.height*.5f);
             m_View.UnitTags.text=CrownAttributeRules.Tags(stats);
         }
+        private void RefreshUnitIconSurface()
+        {
+            var surface=m_View.UnitAttributeIconSurface;
+            if(!surface.gameObject.activeInHierarchy)return;
+            var rect=surface.rectTransform;
+            Vector2 size=rect.rect.size;
+            if(size.x<=0 || size.y<=0)return;
+            int width=Mathf.CeilToInt(size.x*Mathf.Max(1,Mathf.Abs(rect.lossyScale.x)));
+            int height=Mathf.CeilToInt(size.y*Mathf.Max(1,Mathf.Abs(rect.lossyScale.y)));
+            var items=m_View.UnitAttributes.ItemWrapper;
+            int layout=items.VisibleCount==UnitAttributeGroups.Length?1:0;
+            var target=m_UnitIconLayouts[layout];
+            if(target==null || target.width!=width || target.height!=height || !target.IsCreated())
+            {
+                if(target!=null){target.Release();ReleaseDrawingResource(target);}
+                target=new RenderTexture(width,height,0,RenderTextureFormat.ARGB32)
+                    {name="Unit attribute icons",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};
+                target.Create();m_UnitIconLayouts[layout]=target;
+                var cam=m_View.UnitAttributeIconCamera;
+                cam.targetTexture=target;
+                cam.transform.SetPositionAndRotation(rect.TransformPoint(rect.rect.center)-rect.forward*10,rect.rotation);
+                cam.orthographicSize=rect.TransformVector(Vector3.up*size.y).magnitude*.5f;
+                cam.aspect=rect.TransformVector(Vector3.right*size.x).magnitude/(2*cam.orthographicSize);
+                try
+                {
+                    for(int i=0;i<items.Count;i++)items.GetItem<CrownUnitAttributeController>(i).IconRenderer.forceRenderingOff=false;
+                    cam.Render();
+                }
+                finally
+                {
+                    for(int i=0;i<items.Count;i++)items.GetItem<CrownUnitAttributeController>(i).IconRenderer.forceRenderingOff=true;
+                    cam.targetTexture=null;
+                }
+            }
+            if(surface.texture!=target)surface.texture=target;
+        }
+
+        private void ReleaseUnitIconSurfaces()
+        {
+            if(m_View.UnitAttributeIconSurface!=null)m_View.UnitAttributeIconSurface.texture=null;
+            for(int i=0;i<m_UnitIconLayouts.Length;i++)
+            {
+                var target=m_UnitIconLayouts[i];if(target==null)continue;
+                target.Release();ReleaseDrawingResource(target);m_UnitIconLayouts[i]=null;
+            }
+        }
+
         private void ShowUnitAttribute(int index,RectTransform anchor)
         {
             if(component?.State==null || component.State.Phase!=CrownPhase.Ready)return;

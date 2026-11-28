@@ -70,7 +70,8 @@ namespace HighLevelWar
             var stage=IsPlanningConstruction?CrownSettlementConstructionRules.Stage(CrownSettlementConstructionRules.Definition(state,source),m_ConstructionStageId,out _):CrownUnitBonusRules.CurrentStage(state,source);
             var kind=CrownUnitBonusRules.Kind(CrownSettlementConstructionRules.Definition(state,source));
             m_View.Title.text=BbxCommon.LocApi.GetLocText(IsPlanningConstruction?"CROWN_BONUS_UI_PlanTitle":"CROWN_BONUS_UI_Built",stage.DisplayName);
-            m_View.Progress.text=IsPlanningConstruction?BbxCommon.LocApi.GetLocText("CROWN_BONUS_UI_BuildCost",stage.Food,stage.Gold):BbxCommon.LocApi.GetLocText("CROWN_BONUS_UI_Progress",m_Completed+1,m_Total);
+            var cost=IsPlanningConstruction?CrownSettlementConstructionRules.Cost(state,m_Player,stage):default;
+            m_View.Progress.text=IsPlanningConstruction?BbxCommon.LocApi.GetLocText("CROWN_BONUS_UI_BuildCost",cost.Food,cost.Gold):BbxCommon.LocApi.GetLocText("CROWN_BONUS_UI_Progress",m_Completed+1,m_Total);
             m_View.Cancel.gameObject.SetActive(IsPlanningConstruction);
             m_View.ConfirmLabel.text=BbxCommon.LocApi.GetLocText(IsPlanningConstruction?"CROWN_BONUS_UI_BuildConfirm":"CROWN_BONUS_UI_Confirm");
             m_View.Source.text=BbxCommon.LocApi.GetLocText("CROWN_BONUS_UI_Source",CrownUnitBonusUiText.Source(state,source));

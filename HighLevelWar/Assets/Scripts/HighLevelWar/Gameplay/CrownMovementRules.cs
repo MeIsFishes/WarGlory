@@ -3,6 +3,7 @@ namespace HighLevelWar
 {
     public static class CrownMovementRules
     {
+        private static readonly Unity.Profiling.ProfilerMarker tickMarker=new("HighLevelWar.Logic.Movement");
         public static bool TryStart(CrownBattleComponent c,CrownAction action)
         {
             var s=c.State;
@@ -69,6 +70,7 @@ namespace HighLevelWar
         }
         public static void Tick(CrownBattleComponent c,float seconds)
         {
+            using var profile=tickMarker.Auto();
             if(c.Movements.Count==0)return;
             for(int n=c.Movements.Count-1;n>=0;n--)
             {

@@ -197,6 +197,7 @@
           "height": 1
         }
       ],
+      "ConstructionFullFrame": true,
       "ConstructionRegion": {
         "x": 0,
         "y": 0,
@@ -218,6 +219,7 @@
           "height": 1
         }
       ],
+      "ConstructionFullFrame": true,
       "ConstructionRegion": {
         "x": 0,
         "y": 0,
@@ -260,6 +262,7 @@
           "height": 1
         }
       ],
+      "ConstructionFullFrame": true,
       "ConstructionRegion": {
         "x": 0,
         "y": 0,
@@ -281,6 +284,7 @@
           "height": 1
         }
       ],
+      "ConstructionFullFrame": true,
       "ConstructionRegion": {
         "x": 0,
         "y": 0,
@@ -323,6 +327,7 @@
           "height": 1
         }
       ],
+      "ConstructionFullFrame": true,
       "ConstructionRegion": {
         "x": 0,
         "y": 0,
@@ -344,6 +349,7 @@
           "height": 1
         }
       ],
+      "ConstructionFullFrame": true,
       "ConstructionRegion": {
         "x": 0,
         "y": 0,
@@ -378,7 +384,7 @@
       "ModelSpriteKey": "Crown_Settlement_Whole_FarmMill_Northern",
       "ConstructionAnimationId": "CrownAnimation_WholeBuild_Farm_Mill_Northern",
       "SolidAccents": false,
-      "ConstructionFullFrame": false,
+      "ConstructionFullFrame": true,
       "TintRegions": [
         {
           "x": 0,
@@ -388,10 +394,10 @@
         }
       ],
       "ConstructionRegion": {
-        "x": 0.3,
-        "y": 0.55,
-        "width": 0.46,
-        "height": 0.45
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
       }
     },
     {
@@ -400,7 +406,7 @@
       "ModelSpriteKey": "Crown_Settlement_Whole_FarmPost_Northern",
       "ConstructionAnimationId": "CrownAnimation_WholeBuild_Farm_Post_Northern",
       "SolidAccents": false,
-      "ConstructionFullFrame": false,
+      "ConstructionFullFrame": true,
       "TintRegions": [
         {
           "x": 0,
@@ -410,10 +416,10 @@
         }
       ],
       "ConstructionRegion": {
-        "x": 0.3,
-        "y": 0.55,
-        "width": 0.46,
-        "height": 0.45
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
       }
     }
   ],

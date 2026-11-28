@@ -35,14 +35,17 @@ ID：`Goblin_GrizzikFusion_OgreArcher`；所属哥布林军阀召唤部队，由
 - `Goblin_GrizzikFusion_OgreArcher_MeleeAttack`；组 `Goblin_GrizzikFusion_OgreArcher_MeleeAttack`。
 - `Goblin_GrizzikFusion_OgreArcher_Movement`；组 `Goblin_GrizzikFusion_OgreArcher_Movement`。
 - `Goblin_GrizzikFusion_OgreArcher_PrimaryAttack`；组 `Goblin_GrizzikFusion_OgreArcher_PrimaryAttack`。
+- `Goblin_GrizzikFusion_OgreArcher_GroundImpact`；远程命中时播放的插地弹体。
 
-包含双普通待机、双疲劳待机、真实换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
+包含双普通待机、双疲劳待机、四帧换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
 
 ## 8. 动画剧本
 
-普通/疲劳待机分别按既有双姿态循环；移动按原双步时钟与布局播放。近战接触姿态与实际挥动方向一致；远程伤害表现等待正式弹体抵达。受击、致死渐隐和撤离沿原战斗表现记录。
+普通/疲劳待机分别按既有双姿态循环；移动依次播放接触 A、过步 A、接触 B、过步 B，连续跨格时保持循环相位。近战接触姿态与实际挥动方向一致；远程平伸弓手、拉弦手贴面，画面中的箭尾扣在弓弦上。放箭时即命中，箭矢沿射击方向偏入命中格并斜插入地，尖端被部分遮住。命中帧同步播放 Lydmakeren 短脱手声，跳过目标原击中声。受击、致死渐隐和撤离沿原战斗表现记录。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次食人魔叫声，资源键为`Crown_Death_Ogre`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
+[平射姿态](../../../media/art/grizzik-ogre-nocked-shot-20261123/ogre-archer.png)
 
 ## 9. 配置与资源索引
 

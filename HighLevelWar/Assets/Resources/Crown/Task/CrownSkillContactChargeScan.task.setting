@@ -1,0 +1,50 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownSkill",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Scan"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Scan",
+      "Type": "HighLevelWar.TaskOnceCrownScan",
+      "Fields": {
+        "Range": {
+          "Source": "Blackboard",
+          "Value": "Range"
+        },
+        "RespectPassability": {
+          "Source": "Value",
+          "Value": true
+        },
+        "StopOnUnits": {
+          "Source": "Value",
+          "Value": false
+        },
+        "OutputPrefix": {
+          "Source": "Value",
+          "Value": "ContactCharge"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

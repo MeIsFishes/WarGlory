@@ -15,6 +15,13 @@ namespace HighLevelWar
             var visual=CrownUiEditor.Rect(name,parent,x,y,width,height).gameObject.AddComponent<CrownSpriteVisual>();
             Initialize(visual,false);visual.color=color;return visual;
         }
+        public static CrownSpriteVisual StatusImage(string name,Transform parent,float x,float y,float width,float height,Color color)
+        {
+            var visual=Image(name,parent,x,y,width,height,color);
+            visual.FixedArtwork=true;
+            visual.sprite=visual.DefaultSprite;
+            return visual;
+        }
         public static void Initialize(CrownSpriteVisual visual,bool texture)
         {
             if(visual.Renderer==null)
@@ -57,6 +64,17 @@ namespace HighLevelWar
             foreach(var visual in v.GetComponentsInChildren<CrownSpriteVisual>(true))Initialize(visual,visual==v.HeroHalo || visual==v.HeroRing);
             v.DrawingGroup=Group(v.UnitLayer);v.OcclusionGroup=Group(v.OcclusionLayer);v.OcclusionGroup.sortingOrder=CrownSpriteOrder.Ghost;
             v.HeroRing.Renderer.sortingOrder=0;v.PoseEcho.Renderer.sortingOrder=1;v.Unit.Renderer.sortingOrder=2;v.HeroHalo.Renderer.sortingOrder=3;
+            // Native status art sits above the range and below the world text Canvas.
+            foreach(var track in new[]{v.HealthTrack,v.ShieldTrack,v.SpTrack})track.Renderer.sortingOrder=CrownSpriteOrder.Status;
+            foreach(var trail in new[]{v.HealthTrail,v.ShieldTrail,v.SpTrail})trail.Renderer.sortingOrder=CrownSpriteOrder.Status+1;
+            foreach(var fill in new[]{v.HealthFill,v.ShieldFill,v.SpFill})fill.Renderer.sortingOrder=CrownSpriteOrder.Status+2;
+            foreach(var image in v.PreviewPossible)image.Renderer.sortingOrder=CrownSpriteOrder.Status+3;
+            foreach(var image in v.PreviewGuaranteed)image.Renderer.sortingOrder=CrownSpriteOrder.Status+4;
+            v.StatusBacking.Renderer.sortingOrder=CrownSpriteOrder.Status;
+            v.ReloadIcon.Renderer.sortingOrder=CrownSpriteOrder.Status+5;
+            foreach(var icon in v.StatIcons)icon.Renderer.sortingOrder=CrownSpriteOrder.Status+6;
+            v.ShieldPulse.Renderer.sortingOrder=CrownSpriteOrder.Status+5;
+            v.TemporaryShieldIcon.Renderer.sortingOrder=CrownSpriteOrder.Status+7;
             v.HitFlash.Renderer.sortingOrder=4;v.TemporaryShieldGlow.Renderer.sortingOrder=5;v.Effect.Renderer.sortingOrder=CrownSpriteOrder.Effects;
         }
         public static void ConfigurePart(CrownSettlementPartView v)

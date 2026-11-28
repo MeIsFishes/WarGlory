@@ -9,13 +9,13 @@
 
 CrownBattleComponent.State中的CrownUnitState保存等级、经验、升级点和已学集合。预测、AI与表现快照通过CopyProgression深拷贝；单位回池时清理。英雄成长不维护独立UI状态。
 
-招募名额按所属玩家的存活英雄和待部署英雄订单计算，不另存一份界面计数；死亡释放名额，部署检查排除本订单的预占。首个与后续名额的解锁阶段和黄金费用由 CrownHeroRules 统一提供，满额时拒绝招募，同一身份继续禁止重复。
+招募名额按招募方的在场英雄、阵亡英雄及待部署订单计算，部署时排除本订单的预占。英雄创建时的单位 ID 决定栏位顺序。HeroRecruiter 记录最初招募方，控制权变更仍保留该方名额。旧战局快照缺少招募方字段时，按现存英雄的所属玩家还原栏位。CrownBattleState.Units 持有在场单位，FallenHeroes 持有已离场英雄的完整单位记录，两者互斥。战局快照保存阵亡记录及阵亡时招募方的回合数，读回后用原 ID 恢复名册与报价。
 
 ### 1.2 Csv和ScriptableObject配置项
 
 英雄单位的SpMax与SpRecovery采用统一的一级基础配置，StartWithZeroSp均关闭，默认生成时在所有属性来源结算后填满SP；地图预设的BirthSpMode仍按显式配置覆盖。后续等级成长继续由英雄之路或技巧纯熟的被动参数提供。
 
-格里兹克GRIZZIK关联Goblin_Grizzik。升级CSV的Row为显式行，默认留空保留旧英雄自动换行；同行按UpgradeIds注册顺序。GroupId/GroupCapacity同时约束购买、预设和绑定恢复，ComponentId交给正式召唤组合表。升级Attributes响应在已学集合提交后同步技能，首项解锁、后续替换并保留冷却；详见[受控召唤](../summon-control/summon-control.md)。
+格里兹克GRIZZIK关联Goblin_Grizzik。升级 CSV 的 Row 从 0 开始，留空与 0 均表示第一行。同行按 UpgradeIds 顺序排列。GroupId/GroupCapacity同时约束购买、预设和绑定恢复，ComponentId交给正式召唤组合表。升级Attributes响应在已学集合提交后同步技能，首项解锁、后续替换并保留冷却；详见[受控召唤](../summon-control/summon-control.md)。
 
 
 帝国英雄ROBINHOOD关联Empire_RobinHood，使用独立长弓Primary与佩剑Melee攻击；SkillIds授予robinhood-aim，升级CSV登记耐力、生命比例加伤、净优势加伤、狙击与乱箭授予、对远程优势、受击次数窗口和首次近战反击。五级外观通过等级条件选择，瞄准模型另要求RequiredStatusSkillId；身份胸像独立于等级预览。招募、经验与基础成长复用通用流程，关键入口为CrownHeroRules、CrownAttackProfile与CrownUnitModelRules。
@@ -42,7 +42,7 @@ CrownUnitStartupData配置初始等级、当前级经验及升级集合；拒绝
 
 #### 2.1.1 重要的System顺序依赖
 
-普通攻击全部攻击组、反击、技能Task与已有奖励完成后，CollectDead先结算英雄击杀奖励，再结算死亡经验，最后回收死者；命令及结算finally清理本次死亡记录，避免跨攻击重复结算。
+CollectDead 在攻击与反击完成后结算击杀奖励和死亡经验，再将阵亡英雄移交 FallenHeroes，回收普通单位。阵亡结束持续施法、驻留及战场临时效果。技能槽、冷却、已学升级、永久属性来源、个人累积进度与当前 SP 随英雄保留。
 
 ### 2.2 StageListener
 
@@ -54,12 +54,22 @@ CrownUnitStartupData配置初始等级、当前级经验及升级集合；拒绝
 
 摩根通过 CrownSkillLifeDrain 在权威 Channel 登记单位间连接，CrownLifeDrainRules 在己方回合用实际生命流失结算恢复和永久 Buff 计数。CrownChannelRules 在位置更新与死亡回收前验证连接和撤回目标属性来源。燃烧术通过共享树林搜索完成预览和按深度伤害；魔法屏障监听 SkillCompleted，精通按攻击载荷标签筛选。见[摩根图集](../../../Task/TaskGraph/CrownMorganSkills.md)。
 
+格奥里的主动法术、射程和多重施法概率由英雄升级表授予。`CrownSkillRules` 统一完成首次目标校验、SP 与行动结算。各法术的即时 Task 图以 `TaskContextCrownSkill` 记录本次重数和当前效果目标，逐重选择目标并结算效果和吉运。`CrownBuffRules` 在回合边界处理眩晕、引燃和嗜血状态，治疗入口处理引燃解除。见[格奥里图集](../../../Task/TaskGraph/CrownGeoriSpells.md)。
+
+嗜血术的友方选目标策略在当前技能上下文内记录各目标被选次数。额外重次在合法候选中优先抽取次数最低的友军，原目标计入次数，上下文回池时清空计数。
+
+格奥里每级的三种法术共用对应的单帧施法姿态。技能效果同步结算并在战斗日志上记录各重目标，`CrownPresentation` 在同一条战斗轨道按固定间隔回放，`CrownBoardController` 叠加各重尚未结束的表现。
+
+引燃的表现快照在弹道到达时接收灼伤，扣血与治疗事件同步更新该快照；眩晕与灼伤的持续表现由单位状态驱动。嗜血术从受术单位的占格推算光环位置，三招沿用战斗轨道的观察者可见性及音效游标。
+
+火焰爆轰的 `FireLight` 受击沿用元素材质的轮廓着色和火花，`CenteredFireBurst` 在同一命中时点叠加中心爆发。战场复用区域表面池绘制目标当前可见占格上的热浪，位置来自命中事件的目标锚格。关键入口为 `CrownBoardController.DrawEventTarget` 和 `CrownBoardController.RenderFireblastCells`。
+
 约翰的普通攻击使用既有破甲构建图，初始技能包含洗礼、英雄之路与英雄坚韧。洗礼沿技能范围与效果图执行，主治疗采用正式治疗载荷，魔法溅射读取实际恢复量并复用区域伤害结算。英雄升级通过原属性来源和单位修正控制治疗、邻域、SP、射程及受疗；原罪通过已学技能在正式普攻命中后设置疲劳。异端审判在具备战场位置的攻击载荷构建阶段加入标准劣势因素，结算、预览和目标估算消费同一因素。主要入口为 `TaskOnceCrownSkillBaptism.OnExecute`、`TaskOnceCrownAttackFatigue.OnExecute` 和 `CrownAttackData.BuildForTarget`。[洗礼图集](../../../Task/TaskGraph/CrownSkillBaptism.md) · [约翰配置索引](../../../Project/Units/empire/imp-john.md)。
 
-英雄升级逐级调用CrownSkillRules.LevelChanged，从已拥有被动的CrownSkillCsvData.LevelChangedTask读取同步入口，绑定TaskContextCrownPassive并复用PassiveBlackboard。英雄之路、技巧纯熟、英雄坚韧与具装甲胄均重算并替换同一skill来源；初始等级走相同PassiveTask构建，恢复后按当前等级重挂，描述不写入。CrownHeroProgressionData仅保留经验、等级范围与升级点，不再声明属性成长。
+英雄升级逐级调用CrownSkillRules.LevelChanged，从已拥有被动的CrownSkillCsvData.LevelChangedTask读取同步入口，绑定TaskContextCrownPassive并复用PassiveBlackboard。英雄之路、技巧纯熟、英雄坚韧与具装甲胄均重算并替换同一skill来源；初始等级走相同PassiveTask构建，恢复后按当前等级重挂，描述不写入。摩根的技巧娴熟使用同一入口，将 `Changes.SpMax.Flat` 的固定加成与 `UpgradeChanges.SpMax.Flat` 的逐级加成登记在同一来源中。CrownHeroProgressionData仅保留经验、等级范围与升级点，不再声明属性成长。
 
 
-CrownHeroUpgradeCsvData.Responses读取CSV的ResponseTargets、TaskKeys与TaskBlackboard。Attributes使用TaskContextCrownTechnology生成限定本单位的属性来源；DeathsSettled使用TaskContextCrownBuff执行个人击杀恢复；UnitModifiers使用TaskContextCrownModifier读取半径、恢复量、召唤寿命和施工费用修正；SummonAttributes向所属塔投射配置来源。通过TaskApi执行，Context均按调用方责任回池。
+CrownHeroUpgradeCsvData.Responses读取CSV的ResponseTargets、TaskKeys与TaskBlackboard。Attributes使用TaskContextCrownTechnology生成限定本单位的属性来源；DeathsSettled使用TaskContextCrownBuff执行个人击杀恢复；UnitModifiers使用TaskContextCrownModifier读取半径、恢复量、召唤寿命和施工费用修正；SummonAttributes向所属塔投射配置来源。通过TaskApi执行，Context均按调用方责任回池。约翰的「信心考验」由 Attributes 登记生命上限，由 UnitModifiers 提供受疗修正，治疗结算按受治疗者查询该修正。
 
 单位被动由CrownSkillRules.Grant按技能Id幂等挂载TaskContextCrownPassive，经TaskApi.AttachTask进入监听图。Buff事件沿既有派发链转发，DeathsSettled在移除死者前转发给存活单位；监听节点用独立TaskContextCrownBuff注入PassiveBlackboard并同步执行效果。技能身份参与保存，监听Context不序列化，复制或读取后在首次事件前重建；单位回池时DetachTask退出、退订并归还Task与Context。被动不参与施放、AI技能候选或SP恢复资格。
 
@@ -71,13 +81,15 @@ hero-road、hero-tenacity与hero-proficiency的IconKey分别绑定Crown_Skill_He
 
 ### 2.4 调用链路梳理
 
+ReviveHero 命令按阵亡单位 ID 重新核对归属、据点、占地及黄金。CrownHeroRules.Revive 根据本人回合差计算费用，重新绑定属性及期间完成的科技，恢复原单位的生命和常规护盾，在选定落点按已行动状态通知战场。已有消耗型护盾保留剩余额度。再次阵亡会重新记录计费回合。
+
 英雄招募沿既有经济入口结算，CrownHeroRules.RecruitProblem 校验名额及大本营阶段，CrownAttributeRules.ForPlayer 每次返回玩家投影时刷新 CrownUnitStats 的英雄招募报价；CrownEconomyRules.RecruitProblems 与 Recruit、AI 和界面读取同一投影。CSV 黄金保存首名基础值，ValidateCatalog 校验配置一致性；普通折扣不覆盖英雄阶梯报价。
 
 动态伤害攻击图先构建基础与全部优劣势因素，再调用TaskOnceCrownAttackDynamicDamage；生命比例固定加伤、净优势加伤及首次近战反击加伤进入同一攻击载荷，沿原护甲、伤害事件与反击减伤处理。后续连击及依赖生命的击杀概率重新构建；具体目标预览和AI观察估算消费相同属性与生命事实，预览不修改真实单位计数。
 
 受击组计数复用疲劳Buff，近战反击首组消费保存在独立MeleeCounterRounds Buff；组内多击不重复消费，本人回合开始清空。CrownUnitStats只投射计数，不持有单位引用。瞄准效果用普通来源和Weapon前缀来源配对登记，分别约束移动与远程射程/对盾优势；到期同时撤回，模型缓存重新选择。正式模型CSV只改变待机组，其余动作共享本级资产。
 
-威尔塔相关选项在升级CSV及英雄名册内连续排列。火枪和希腊火由 DisabledUpgradeIds 互斥；召唤表默认及备用武器映射选择基础攻击，升级通过SummonAttributes叠加伤害、射程、次数、视野与防御来源，继承记录避免重复叠加。完成模型沿现有动作映射引用箭矢、火枪或希腊火的投射物CSV行，模板替换不改写攻击数值；各组合不再复制独立攻击行。原投石升级已从英雄与攻击配置移除。
+威尔塔相关选项在升级CSV及英雄名册内连续排列。火枪和希腊火由 DisabledUpgradeIds 互斥；召唤表默认及备用武器映射选择基础攻击，升级通过SummonAttributes叠加伤害、射程、次数、视野与防御来源，继承记录避免重复叠加，塔在施工完毕时锁定继承结果。完成模型沿现有动作映射引用箭矢、火枪或希腊火的投射物CSV行，模板替换不改写攻击数值；各组合不再复制独立攻击行。原投石升级已从英雄与攻击配置移除。
 
 经验结算捕获死者位置与KillExperience。单位CSV可填写非负整数覆盖值，显式0有效；空值才按基础食物/黄金系数与生产人数均摊计算。显式奖励不随生产人数、招募地点、贡品、实际付款或维护变化。各存活且满足距离条件的英雄独立获取。允许连续升级，满级停止累积。全部固定属性先与基础值相加，再应用Growth、Legacy与Settlement百分比乘区；Growth与Settlement各自将百分比增量相加，常规整数属性最终统一取整，人口最终向下取整。升级只补新增生命/护盾上限差，不重置SP、移动及行动。
 

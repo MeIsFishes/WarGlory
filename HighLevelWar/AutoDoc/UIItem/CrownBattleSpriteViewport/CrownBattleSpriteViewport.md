@@ -4,6 +4,8 @@
 
 挂在 CrownBoard View 根，将固定世界中的 Sprite 和附属 UI 合成到地图视口。Pan、Zoom 控制正交相机；普通状态在普通主体之上，前景主体覆盖普通状态，前景状态和据点标记在前景主体之上。
 
+棋盘相机只绘制战场图层。选中单位侧栏的属性徽章使用独立的 `HudIconLayer`，由侧栏在布局变化时取图。
+
 ## 2. 基本使用流程
 
 1. CrownBoardUiBuilder 配置两个世界 Canvas、相机、合成面板及引用，并执行 UI 预初始化。
@@ -22,7 +24,7 @@
 ### ForegroundCamera
 
 - 描述：前景世界相机。
-- 默认行为：有前景单位或据点标记时显示。
+- 默认行为：前景单位和战斗演出逐帧绘制。只显示据点标记时，在标记、视角或目标尺寸变化后重新绘制。
 - 配置值说明：填写剔除层为 CrownBattleForeground 的独立正交相机，必须非空。
 
 ### Surface
@@ -93,8 +95,9 @@
 | `WorldToUi(point)` | 将世界绘制边界投影为 UI 世界位置。 |
 | `MapToScreen(point)` | 逻辑地图位置转屏幕坐标。 |
 | `ScreenToMap(screen, eventCamera, out point)` | 屏幕输入转逻辑地图；按当前 UI 提供事件相机，Overlay 传 null。返回能否与视口平面相交；地图边界由调用方判断。 |
-| `SetForegroundVisible(bool)` | true 请求前景单位显示，false 撤销该请求。 |
-| `SetSettlementOverlayVisible(bool)` | true 请求据点标记显示，false 撤销该请求。任一请求存在才启用前景通道。 |
+| `SetForegroundVisible(bool)` | true 请求逐帧绘制前景单位或演出，false 结束该请求，并在仍有标记时绘制一次移除单位后的画面。 |
+| `SetSettlementOverlayVisible(bool)` | true 请求显示据点标记，false 撤销该请求。只有据点标记时可以持续显示上一次的画面。 |
+| `InvalidateForeground()` | 据点标记的位置、图像、颜色、文字或显隐发生变化后调用，使该视口重新绘制前景。平移、缩放及纹理重建由视口自行处理。 |
 | `UseViewport(viewport)` | 迁移两张合成面板到指定非空视口，地图内容保持固定。 |
 | `Synchronize(force)` | true 强制同步视口投影和目标尺寸；false 仅响应视口几何或屏幕变化。隐藏时不分配纹理。 |
 

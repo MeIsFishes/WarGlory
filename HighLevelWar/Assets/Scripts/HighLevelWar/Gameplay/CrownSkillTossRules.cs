@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BbxCommon;
 using UnityEngine;
 
@@ -7,6 +8,16 @@ namespace HighLevelWar
     /// <summary>Pure axial footprint reflection shared by selection, confirmation and execution.</summary>
     public static class CrownSkillTossRules
     {
+        internal const string NoLandingLocKey="CROWN_TOSS_NO_LANDING";
+        internal const string LandingOccupiedLocKey="CROWN_TOSS_LANDING_OCCUPIED";
+        internal const string FlightKind="抛投";
+        internal const float FlightSeconds=.9f;
+        public readonly struct Toss
+        {
+            public readonly CrownUnitState Unit;
+            public readonly CrownCell Landing;
+            public Toss(CrownUnitState unit,CrownCell landing){Unit=unit;Landing=landing;}
+        }
         public static bool Enabled(CrownSkillCsvData skill)
         {
             if(skill==null)return false;
@@ -25,23 +36,37 @@ namespace HighLevelWar
             return side%2==0?new CrownCell(target.Anchor.X,checked(2*caster.Anchor.Y-caster.Height-target.Anchor.Y+target.Height)):
                 new CrownCell(checked(2*caster.Anchor.X+caster.Width-target.Anchor.X-target.Width),target.Anchor.Y);
         }
-        public static string Problem(CrownBattleState state,CrownUnitState caster,CrownCell selected,
-            out CrownUnitState target,out CrownCell landing)
+        public static string Plan(CrownBattleState state,CrownUnitState caster,CrownCell selected,List<Toss> targets)
         {
-            target=null;landing=default;
+            targets.Clear();
             if(caster==null || caster.Hp<=0)return LocApi.GetLocText("CROWN_SKILL_INVALID");
             int side=Side(caster,selected);
             if(side<0 || !CrownBoardRules.CellVisible(state,caster.Owner,selected))return LocApi.GetLocText("CROWN_SKILL_OUT_OF_RANGE");
-            var candidate=CrownBoardRules.UnitAt(state,selected);
-            if(candidate==null || candidate==caster || candidate.Hp<=0 || (CrownBoardRules.UnitData(candidate).Tags&ECrownUnitTag.Building)!=0 ||
-                !CrownBoardRules.UnitVisible(state,caster.Owner,candidate))return LocApi.GetLocText("CROWN_TOSS_NO_TARGET");
-            target=candidate;
-            landing=Reflect(CrownBoardRules.Footprint(caster),CrownBoardRules.Footprint(target),side);
-            var footprint=CrownBoardRules.Footprint(target,landing);var map=CrownBoardRules.Map(state);
-            if(!footprint.InBounds(map) || CrownBoardRules.FootprintCost(state,CrownBoardRules.UnitData(target),landing)<0 ||
-                CrownBoardRules.Occupant(state,target,landing)!=null)return LocApi.GetLocText("CROWN_TOSS_NO_LANDING");
-            for(int i=0;i<footprint.Width*footprint.Height;i++)
-                if(!CrownBoardRules.CellVisible(state,caster.Owner,footprint.CellAt(i)))return LocApi.GetLocText("CROWN_TOSS_NO_LANDING");
+            var origin=CrownBoardRules.Footprint(caster);
+            var grab=CrownSkillAreaRules.Side(origin,side,2,1);
+            for(int i=0;i<grab.Width*grab.Height;i++)
+            {
+                var cell=grab.CellAt(i);
+                if(!CrownBoardRules.Map(state).InBounds(cell) || !CrownBoardRules.CellVisible(state,caster.Owner,cell))continue;
+                var candidate=CrownBoardRules.UnitAt(state,cell);
+                if(candidate==null || candidate==caster || targets.Exists(t=>t.Unit==candidate) ||
+                    (CrownBoardRules.UnitData(candidate).Tags&ECrownUnitTag.Building)!=0 ||
+                    !CrownBoardRules.UnitVisible(state,caster.Owner,candidate))continue;
+                targets.Add(new Toss(candidate,Reflect(origin,CrownBoardRules.Footprint(candidate),side)));
+            }
+            if(targets.Count==0)return LocApi.GetLocText("CROWN_TOSS_NO_TARGET");
+            var map=CrownBoardRules.Map(state);
+            foreach(var toss in targets)
+            {
+                var footprint=CrownBoardRules.Footprint(toss.Unit,toss.Landing);
+                if(!footprint.InBounds(map) || CrownBoardRules.FootprintCost(state,CrownBoardRules.UnitData(toss.Unit),toss.Landing)<0)
+                    return LocApi.GetLocText(NoLandingLocKey);
+                for(int i=0;i<footprint.Width*footprint.Height;i++)
+                    if(!CrownBoardRules.CellVisible(state,caster.Owner,footprint.CellAt(i)))return LocApi.GetLocText(NoLandingLocKey);
+                var occupant=CrownBoardRules.Occupant(state,toss.Unit,toss.Landing);
+                if(occupant!=null)
+                    return LocApi.GetLocText(CrownBoardRules.UnitVisible(state,caster.Owner,occupant)?LandingOccupiedLocKey:NoLandingLocKey);
+            }
             return null;
         }
         internal static void Query(TaskContextCrownSkill c)
@@ -58,41 +83,64 @@ namespace HighLevelWar
                 }
             }
             if(!c.CheckTargetCell)return;
-            c.Problem=Problem(c.State,c.Unit,c.Cell,out var target,out var landing);
-            if(c.Problem==null)
+            var targets=SimplePool<List<Toss>>.Alloc();
+            try
             {
-                var footprint=CrownBoardRules.Footprint(target,landing);
-                for(int i=0;i<footprint.Width*footprint.Height;i++)c.HintCells.Add(footprint.CellAt(i));
+                c.Problem=Plan(c.State,c.Unit,c.Cell,targets);
+                if(c.Problem!=null)return;
+                foreach(var toss in targets)
+                {
+                    var footprint=CrownBoardRules.Footprint(toss.Unit,toss.Landing);
+                    for(int i=0;i<footprint.Width*footprint.Height;i++)c.HintCells.Add(footprint.CellAt(i));
+                }
             }
+            finally{targets.Clear();targets.CollectToPool();}
         }
     }
-    [TaskComment("只读两格抓取区与完整目标轴对称落点，统一通行和占位校验")]
+    [TaskComment("只读选中侧两格内全部目标与完整轴对称落点，统一通行和占位校验")]
     public sealed class TaskOnceCrownSkillHornCells : TaskOnceBase
     {
         public enum EField { }
         protected override void RegisterFields() { }
         protected override EOnceState OnExecute(){CrownSkillTossRules.Query((TaskContextCrownSkill)TaskContext);return EOnceState.Succeeded;}
     }
-    [TaskComment("重验完整落点后提交位移和一次物理载荷；费用与攻击行动由技能入口结算")]
+    [TaskComment("预检选中侧整批落点，提交与抬角同步的位移和落地载荷")]
     public sealed class TaskOnceCrownSkillHornToss : TaskOnceBase
     {
         public string TossImpactAttackId;
-        public enum EField { TossImpactAttackId }
-        protected override void RegisterFields()=>RegisterField(EField.TossImpactAttackId,TossImpactAttackId,(f,c)=>TossImpactAttackId=ReadString(f,c));
+        private CrownHitType hitType=CrownHitType.Inherit;
+        public enum EField { TossImpactAttackId,HitType }
+        protected override void RegisterFields()
+        {
+            RegisterField(EField.TossImpactAttackId,TossImpactAttackId,(f,c)=>TossImpactAttackId=ReadString(f,c));
+            RegisterField(EField.HitType,hitType,(f,c)=>hitType=ReadEnum<CrownHitType>(f,c));
+        }
         protected override EOnceState OnExecute()
         {
             var c=(TaskContextCrownSkill)TaskContext;
-            if(CrownSkillTossRules.Problem(c.State,c.Unit,c.Cell,out var target,out var landing)!=null || target!=c.Target)return EOnceState.Failed;
             var attack=DataApi.GetData<CrownAttackCsvData>(TossImpactAttackId);
-            if(attack==null || !attack.SkillOnly || attack.IsHealing)throw new InvalidOperationException("Toss requires a skill-only damage payload");
-            var origin=target.Cell;
-            if(!string.IsNullOrEmpty(c.Skill.AnimationGroup))CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=c.Unit.Id,Cell=c.Unit.Cell,SubjectId=c.Skill.AnimationGroup});
-            CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="抛投",Actor=c.Unit.Id,Target=target.Id,Cell=landing,HasDisplacement=true,DisplacementOrigin=origin});
-            target.Cell=landing;CrownUnitChanges.Notify(c.State,CrownUnitChangeKind.Position,target);
-            CrownFormationRules.Refresh(c.State);CrownBoardRules.UpdateVisibility(c.State);
-            CrownCombatRules.SkillImpact(c.State,c.Unit,target,TossImpactAttackId);
-            c.Resolved=true;return EOnceState.Succeeded;
+            if(attack==null || !attack.SkillOnly || attack.IsHealing || string.IsNullOrEmpty(c.Skill.AnimationGroup))
+                throw new InvalidOperationException("Toss requires a skill-only damage payload and an animation group");
+            var targets=SimplePool<List<CrownSkillTossRules.Toss>>.Alloc();
+            try
+            {
+                if(CrownSkillTossRules.Plan(c.State,c.Unit,c.Cell,targets)!=null)return EOnceState.Failed;
+                int first=c.State.Events.Count,pendingFirst=c.State.PendingLog?.Entries.Count??-1;
+                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=c.Unit.Id,
+                    Cell=c.Unit.Cell,SubjectId=c.Skill.AnimationGroup,AreaFlightSeconds=CrownSkillTossRules.FlightSeconds});
+                foreach(var toss in targets)
+                    CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind=CrownSkillTossRules.FlightKind,Actor=c.Unit.Id,
+                        Target=toss.Unit.Id,Cell=toss.Landing,HasDisplacement=true,DisplacementOrigin=toss.Unit.Cell});
+                foreach(var toss in targets)toss.Unit.Cell=toss.Landing;
+                foreach(var toss in targets)CrownUnitChanges.Notify(c.State,CrownUnitChangeKind.Position,toss.Unit);
+                CrownFormationRules.Refresh(c.State);CrownBoardRules.UpdateVisibility(c.State);
+                foreach(var toss in targets)
+                    if(toss.Unit.Hp>0)CrownCombatRules.SkillImpact(c.State,c.Unit,toss.Unit,TossImpactAttackId,hitType:hitType,preserveFacing:true);
+                CrownBattleLog.CompleteAreaBurst(c.State,first,pendingFirst);
+                c.Resolved=true;return EOnceState.Succeeded;
+            }
+            finally{targets.Clear();targets.CollectToPool();}
         }
-        protected override void OnTaskCollect(){TossImpactAttackId=null;}
+        protected override void OnTaskCollect(){TossImpactAttackId=null;hitType=CrownHitType.Inherit;}
     }
 }

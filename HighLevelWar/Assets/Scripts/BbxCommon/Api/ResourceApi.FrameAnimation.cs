@@ -19,6 +19,8 @@ namespace BbxCommon
         public static void RegisterAnimationDefinition(FrameAnimationAsset asset) => ResourceManager.RegisterAnimationDefinition(asset);
         public static bool IsAnimationSprite(string key) => ResourceManager.IsAnimationSprite(key);
         public static bool TryGetPreparedAnimationSprite(string key, out Sprite sprite) => ResourceManager.TryGetPreparedAnimationSprite(key, out sprite);
+        public static UniTask<AnimationSpriteLease> AcquireAnimationSpriteAsync(string key)
+            => ResourceManager.AcquireAnimationSpriteAsync(key);
         public static AnimationSpriteLease RetainAnimationSprite(Sprite sprite) => ResourceManager.RetainAnimationSprite(sprite);
         public static bool TryGetPreparedAnimationSequence(string key, out FrameAnimationSequence sequence)
             => ResourceManager.TryGetAnimationSequence(key, out sequence);

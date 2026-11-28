@@ -12,6 +12,8 @@ namespace HighLevelWar
         public Material DefaultMaterial;
         public Sprite DefaultSprite;
         public bool PremultipliedTexture;
+        [Tooltip("Keep prefab artwork across pool reuse and use the shared quad for fixed texture regions.")]
+        public bool FixedArtwork;
         [SerializeField] private Sprite frame;
         [SerializeField] private Texture sourceTexture;
         [SerializeField] private bool raw,visible=true,aspect;
@@ -36,7 +38,7 @@ namespace HighLevelWar
         private void OnDestroy()=>OnUiClose(null);
         public void OnUiClose(UiControllerBase controller)
         {
-            frame=textureFrame=null;sourceTexture=null;
+            if(!FixedArtwork){frame=textureFrame=null;sourceTexture=null;}
             if(Renderer!=null){Renderer.sprite=null;Renderer.SetPropertyBlock(null);}
             properties?.Clear();
             ReleaseTextureSprite();
@@ -57,7 +59,7 @@ namespace HighLevelWar
         public void Refresh()
         {
             if(Renderer==null)return;
-            if(raw && textureFrame==null && textureSprite==null && (sourceTexture is Texture2D || DefaultSprite==null))
+            if(raw && textureFrame==null && textureSprite==null && !(FixedArtwork && DefaultSprite!=null) && (sourceTexture is Texture2D || DefaultSprite==null))
             {
                 var tex=sourceTexture as Texture2D;
                 if(tex==null)tex=Texture2D.whiteTexture;
@@ -81,12 +83,12 @@ namespace HighLevelWar
             }
             // SpriteRenderer owns _MainTex and rewrites it on later frame updates.
             // Keep raw GPU contents in a separate binding from the carrier sprite.
-            bool renderTexture=raw && textureFrame==null && sourceTexture is RenderTexture;
-            if(!renderTexture && rectangle==new Vector4(0,0,1,1)){Renderer.SetPropertyBlock(null);return;}
+            bool externalTexture=raw && textureFrame==null && (sourceTexture is RenderTexture || (FixedArtwork && sourceTexture!=null));
+            if(!externalTexture && rectangle==new Vector4(0,0,1,1)){Renderer.SetPropertyBlock(null);return;}
             properties??=new MaterialPropertyBlock();
             properties.Clear();
             properties.SetTexture("_MainTex",Renderer.sprite!=null?Renderer.sprite.texture:Texture2D.whiteTexture);
-            if(renderTexture)
+            if(externalTexture)
             {
                 properties.SetTexture("_CrownRawTex",sourceTexture);
                 properties.SetFloat("_CrownUseRawTex",1);

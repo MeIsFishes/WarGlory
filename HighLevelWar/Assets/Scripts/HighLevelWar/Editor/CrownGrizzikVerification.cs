@@ -28,7 +28,7 @@ namespace HighLevelWar.Editor
                 foreach(var child in root.GetComponentsInChildren<Transform>(true))child.gameObject.layer=30;
                 target=new RenderTexture(480,180,24);target.Create();camera.targetTexture=target;pixels=new Texture2D(480,180,TextureFormat.RGBA32,false);
                 string folder="AutoDoc/Temp/Grizzik-FlightFrames";Directory.CreateDirectory(folder);var records=new List<string>();
-                foreach(string name in new[]{"OgreBattleAnchor","Bomber","OgreArcher","RocketOgre"})
+                foreach(string name in new[]{"OgreBattleAnchor","Bomber","OgreArcher"})
                 {
                     var clip=DataApi.GetEnumerator<CrownAnimationData>().Single(a=>a.VisualId=="Goblin_GrizzikFusion_"+name && a.Id.EndsWith("_PrimaryAttack"));
                     var style=CrownProjectileStyles.Resolve(clip.Action,clip,new CrownBattleEvent{AttackId="Goblin_GrizzikFusion_"+name+"_Ranged"},null,null,new Vector2(-2,0),new Vector2(2,0));
@@ -64,6 +64,7 @@ namespace HighLevelWar.Editor
         public static string RunUi()
         {
             ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
+            using var preload=UiApi.EditorOperation.BeginPreloadedViewValidationScope();
             var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
             var scene=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Additive);
             string language=LocApi.GetCurrentLanguage();var loader=LocApi.LoadCsvByNameFunction;var previous=RenderTexture.active;
@@ -76,9 +77,10 @@ namespace HighLevelWar.Editor
                 UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
                 root=new GameObject("Hero upgrade verification",typeof(RectTransform),typeof(Canvas));
                 var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;
+                const int evidenceWidth=880,evidenceHeight=240;
                 camera=new GameObject("Evidence camera",typeof(Camera)).GetComponent<Camera>();camera.orthographic=true;camera.orthographicSize=120;
-                camera.transform.position=new Vector3(325,0,-10);camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.025f,.04f,.07f);camera.cullingMask=1<<30;canvas.worldCamera=camera;
-                target=new RenderTexture(720,240,24);target.Create();camera.targetTexture=target;pixels=new Texture2D(720,240,TextureFormat.RGBA32,false);
+                camera.transform.position=new Vector3(385,0,-10);camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.025f,.04f,.07f);camera.cullingMask=1<<30;canvas.worldCamera=camera;
+                target=new RenderTexture(evidenceWidth,evidenceHeight,24);target.Create();camera.targetTexture=target;pixels=new Texture2D(evidenceWidth,evidenceHeight,TextureFormat.RGBA32,false);
                 var events=new GameObject("EventSystem",typeof(UnityEngine.EventSystems.EventSystem)).GetComponent<UnityEngine.EventSystems.EventSystem>();
                 var tooltipPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Crown/UI/CrownAttributeTooltip.prefab").GetComponent<CrownAttributeTooltipView>();
                 tooltip=(CrownAttributeTooltipController)UiApi.OpenUiController(tooltipPrefab,UiApi.GetUiControllerTypeId<CrownAttributeTooltipController>(),root.transform,false);
@@ -86,8 +88,8 @@ namespace HighLevelWar.Editor
                 var hero=CrownHeroRules.Definition("Goblin_Grizzik");var options=hero.UpgradeIds.Select(id=>DataApi.GetData<CrownHeroUpgradeCsvData>(id)).ToArray();int clicks=0;
                 void Preview(int _,string id){var selected=options.FirstOrDefault(o=>o.Id==id);for(int i=0;i<controllers.Count;i++)controllers[i].SetLockPreview(CrownHeroRules.UpgradesConflict(selected,options[i]));}
                 void Bind(int i,bool learned=false,bool locked=false)
-                {var cell=CrownHeroUpgradeLayout.Cell(hero.UpgradeIds,i);controllers[i].Bind(options[i],1,i,12,!learned&&!locked,learned,locked,(_,__)=>clicks++,Preview,cell.y,cell.x,2);}
-                for(int i=0;i<12;i++)
+                {var cell=CrownHeroUpgradeLayout.Cell(hero.UpgradeIds,i);controllers[i].Bind(options[i],1,i,options.Length,!learned&&!locked,learned,locked,(_,__)=>clicks++,Preview,cell.y,cell.x,2);}
+                for(int i=0;i<options.Length;i++)
                 {
                     var c=(CrownHeroUpgradeChoiceController)UiApi.OpenUiController(prefab,UiApi.GetUiControllerTypeId<CrownHeroUpgradeChoiceController>(),root.transform);
                     controllers.Add(c);views.Add(c.GetComponentInChildren<CrownHeroUpgradeChoiceView>(true));Bind(i);
@@ -96,21 +98,24 @@ namespace HighLevelWar.Editor
                 void Capture(string name)
                 {
                     tooltip.Hide();foreach(var child in root.GetComponentsInChildren<Transform>(true))child.gameObject.layer=30;
-                    Canvas.ForceUpdateCanvases();UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();camera.Render();RenderTexture.active=target;pixels.ReadPixels(new Rect(0,0,720,240),0,0);pixels.Apply();
+                    Canvas.ForceUpdateCanvases();UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();camera.Render();RenderTexture.active=target;pixels.ReadPixels(new Rect(0,0,evidenceWidth,evidenceHeight),0,0);pixels.Apply();
                     File.WriteAllBytes("AutoDoc/Temp/Grizzik-"+name+".png",pixels.EncodeToPNG());
                 }
                 Capture("Upgrades-TwoRows");
+                int first=Array.FindIndex(options,option=>option.Id=="GRIZZIK-S1-WANDERER");
+                int opposite=Array.FindIndex(options,option=>option.Id=="GRIZZIK-S2-WANDERER");
+                if(first<0 || opposite<0 || !views[first].Name.text.Contains("Ⅰ") || !views[opposite].Name.text.Contains("Ⅱ"))throw new InvalidOperationException("Localized Wanderer upgrade slots are missing");
                 var pointer=new UnityEngine.EventSystems.PointerEventData(events);
-                views[0].Hover.OnHover?.Invoke(pointer);
-                if(!views[6].Lock.gameObject.activeSelf || !views[6].LockMask.gameObject.activeSelf || views[1].Lock.gameObject.activeSelf)throw new InvalidOperationException("Icon hover must preview only the opposite same-type lock");
+                views[first].Hover.OnHover?.Invoke(pointer);
+                if(!views[opposite].Lock.gameObject.activeSelf || !views[opposite].LockMask.gameObject.activeSelf || views[1].Lock.gameObject.activeSelf)throw new InvalidOperationException("Icon hover must preview only the opposite same-type lock");
                 Capture("Upgrades-LockPreview");
-                UnityEngine.EventSystems.ExecuteEvents.Execute(views[0].Icon.gameObject,pointer,UnityEngine.EventSystems.ExecuteEvents.pointerExitHandler);
-                if(views[6].Lock.gameObject.activeSelf)throw new InvalidOperationException("Hover exit retained preview");
-                views[0].Select.onClick.Invoke();if(clicks!=1)throw new InvalidOperationException("Upgrade callback did not fire exactly once");
-                Bind(0,true);Bind(6,locked:true);Capture("Upgrades-Locked");
-                controllers[6].Hide();controllers[6].Show();Bind(6,locked:true);
-                if(!views[6].Lock.gameObject.activeSelf || views[6].Select.gameObject.activeSelf)throw new InvalidOperationException("Lock state lost across hide/show");
-                return "12 UI choices: row layout, localization, icon hover/exit, technology-style mask, click callback and hide/show passed";
+                UnityEngine.EventSystems.ExecuteEvents.Execute(views[first].Icon.gameObject,pointer,UnityEngine.EventSystems.ExecuteEvents.pointerExitHandler);
+                if(views[opposite].Lock.gameObject.activeSelf)throw new InvalidOperationException("Hover exit retained preview");
+                views[first].Select.onClick.Invoke();if(clicks!=1)throw new InvalidOperationException("Upgrade callback did not fire exactly once");
+                Bind(first,true);Bind(opposite,locked:true);Capture("Upgrades-Locked");
+                controllers[opposite].Hide();controllers[opposite].Show();Bind(opposite,locked:true);
+                if(!views[opposite].Lock.gameObject.activeSelf || views[opposite].Select.gameObject.activeSelf)throw new InvalidOperationException("Lock state lost across hide/show");
+                return options.Length+" UI choices: row layout, localization, icon hover/exit, technology-style mask, click callback and hide/show passed";
             }
             finally
             {
@@ -136,6 +141,7 @@ namespace HighLevelWar.Editor
                 states.Add(s);CrownEconomyRules.AddUnit(s,"Shared_Priest",1,new CrownCell(17,17),false);return s;
             }
             CrownUnitState Hero(CrownBattleState s)=>CrownEconomyRules.AddUnit(s,"Goblin_Grizzik",0,new CrownCell(5,5),false);
+            static CrownUnitSkillState[] Slots(CrownUnitState unit)=>unit.Skills.Where(skill=>skill.SlotKey is "GRIZZIK-S1" or "GRIZZIK-S2").ToArray();
             void Buy(CrownBattleState s,CrownUnitState hero,string suffix)
             {hero.HeroUpgradePoints=20;string error=CrownActionRules.Execute(s,new CrownAction{Kind=CrownActionKind.BuyHeroUpgrade,Player=0,Revision=s.Revision,Unit=hero.Id,HeroUpgradeId="GRIZZIK-"+suffix});Check(error==null,"buy "+suffix+": "+error);}
             try
@@ -143,13 +149,29 @@ namespace HighLevelWar.Editor
                 if(LocApi.GetLanguageList().Count==0)new LocLanguageCsvData().ReadFromString("LocLanguageList",File.ReadAllText("Assets/Resources/Crown/Localization/LocLanguageList.csv"));
                 LocApi.LoadCsvByNameFunction=ResourceApi.LoadLocKeyTable;LocApi.SetCurrentLanguage("zh_CN");
                 CrownHeroRules.ValidateCatalog();CrownUnitModelRules.ValidateCatalog();CrownSummonRules.ValidateCatalog();Check(true,"all production catalogs validate");
+                var pursuer=DataApi.GetData<CrownAnimationData>("Goblin_GrizzikFusion_WandererPursuer_PrimaryAttack");
+                var pursuerAttack=DataApi.GetData<CrownAttackCsvData>("Goblin_GrizzikFusion_WandererPursuer_Ranged");
+                var javelin=CrownProjectileCsvData.Require("Projectile_GOB_JAV_Projectile");
+                var start=Vector2.zero;
+                var end=new Vector2(3,0);
+                var style=CrownProjectileStyles.Resolve(pursuerAttack.ResolveProjectileId(pursuer.ActionSettings),
+                    pursuer,new CrownBattleEvent{AttackId=pursuerAttack.Id},null,null,start,end);
+                Check(javelin.Speed==7f && javelin.ArcHeight==.16f && style.SpriteKey==javelin.SpriteKey &&
+                    Mathf.Approximately(style.Speed,javelin.Speed*.7f) &&
+                    Mathf.Approximately(style.ArcHeight,javelin.ArcHeight+.06f),"Pursuer uses its own slower and slightly higher javelin");
+                var originalFlight=new CrownProjectileFlight();
+                originalFlight.Configure(start,end,javelin.ArcHeight,javelin.Speed,0);
+                var pursuerFlight=new CrownProjectileFlight();
+                pursuerFlight.Configure(start,end,style,0);
+                Check(pursuerFlight.FlightSeconds>originalFlight.FlightSeconds &&
+                    pursuerFlight.Point(.5f).y>originalFlight.Point(.5f).y,"Pursuer javelin travels longer and higher between the same endpoints");
                 var definition=CrownHeroRules.Definition("Goblin_Grizzik");Check(definition!=null && CrownHeroRules.Roster(CrownFaction.Goblin).Contains(definition),"goblin roster contains Grizzik");
-                var layout=CrownHeroUpgradeLayout.Size(definition.UpgradeIds);Check(layout.x==6 && layout.y==2,"two explicit rows of six");
-                for(int i=0;i<6;i++)Check(CrownHeroUpgradeLayout.Cell(definition.UpgradeIds,i)==new UnityEngine.Vector2Int(i,0) && CrownHeroUpgradeLayout.Cell(definition.UpgradeIds,i+6)==new UnityEngine.Vector2Int(i,1),"symmetric registered column "+i);
-                var s=State();var hero=Hero(s);Check(hero.Skills.Count==0,"empty slots grant no summon");
-                Buy(s,hero,"S1-WARRIOR");Check(hero.Skills.Single().Id=="grizzik-summon-warrior","first upgrade grants summon skill");
+                var layout=CrownHeroUpgradeLayout.Size(definition.UpgradeIds);Check(layout.x==7 && layout.y==2,"two explicit rows of seven");
+                for(int i=0;i<7;i++)Check(CrownHeroUpgradeLayout.Cell(definition.UpgradeIds,i)==new UnityEngine.Vector2Int(i,0) && CrownHeroUpgradeLayout.Cell(definition.UpgradeIds,i+7)==new UnityEngine.Vector2Int(i,1),"symmetric registered column "+i);
+                var s=State();var hero=Hero(s);Check(Slots(hero).Length==0,"empty slots grant no summon");
+                Buy(s,hero,"S1-WARRIOR");Check(Slots(hero).Single().Id=="grizzik-summon-warrior","first upgrade grants summon skill");
                 Check(CrownHeroRules.UpgradeProblem(s,hero,"GRIZZIK-S2-WARRIOR")!=null,"cross-slot matching type locked");
-                hero.Sp=80;int before=s.Units.Count;var summon=DataApi.GetData<CrownSkillCsvData>(hero.Skills[0].Id);
+                hero.Sp=80;int before=s.Units.Count;var summon=DataApi.GetData<CrownSkillCsvData>(Slots(hero)[0].Id);
                 uint rng=s.RandomState;
                 Check(CrownSkillRules.MaximumRange(s,hero,summon)==1 && CrownSkillRules.Error(s,hero,summon,null,new CrownCell(6,5))==null &&
                     CrownSkillRules.Error(s,hero,summon,null,new CrownCell(6,6))!=null && CrownSkillRules.Error(s,hero,summon,null,hero.Cell)!=null,"summon range exactly one cardinal cell");
@@ -157,11 +179,11 @@ namespace HighLevelWar.Editor
                 var cell=new CrownCell(6,5);
                 Check(CrownSkillRules.Execute(s,new CrownAction{Unit=hero.Id,SkillId=summon.Id,Destination=cell})==null,"formal skill summon succeeds");
                 var troop=s.Units.Last();Check(s.Units.Count==before+1 && troop.UnitId=="Goblin_GrizzikFusion_Warrior" && troop.Acted && troop.Moved,"one controlled unit born unable to act");
-                Check(hero.Sp==55 && hero.Acted && hero.Skills[0].ReadyOwnTurn==4,"summon pays SP/action and three-turn cooldown once");
-                int cooldown=hero.Skills[0].ReadyOwnTurn;hero.Acted=false;
-                Buy(s,hero,"S1-ARCHER");Check(hero.Skills.Count==1 && hero.Skills[0].Id=="grizzik-summon-ranger" && hero.Skills[0].ReadyOwnTurn==cooldown,"fusion replaces skill and preserves slot cooldown");
+                Check(hero.Sp==55 && hero.Acted && Slots(hero)[0].ReadyOwnTurn==4,"summon pays SP/action and three-turn cooldown once");
+                int cooldown=Slots(hero)[0].ReadyOwnTurn;hero.Acted=false;
+                Buy(s,hero,"S1-ARCHER");Check(Slots(hero).Length==1 && Slots(hero)[0].Id=="grizzik-summon-ranger" && Slots(hero)[0].ReadyOwnTurn==cooldown,"fusion replaces skill and preserves slot cooldown");
                 Check(troop.UnitId=="Goblin_GrizzikFusion_Warrior","existing summon freezes its recipe");
-                Buy(s,hero,"S2-SPEARMAN");Check(hero.Skills.Count==2 && hero.Skills[1].ReadyOwnTurn==0,"second slot owns independent cooldown");
+                Buy(s,hero,"S2-SPEARMAN");Check(Slots(hero).Length==2 && Slots(hero)[1].ReadyOwnTurn==0,"second slot owns independent cooldown");
                 var presentation=new CrownBattleComponent{State=s};
                 try
                 {
@@ -171,22 +193,60 @@ namespace HighLevelWar.Editor
                 }
                 finally{CrownPresentation.ClearAllSnapshots(presentation);presentation.State=null;presentation.CollectToPool();}
                 var restoredHero=JsonUtility.FromJson<CrownUnitState>(JsonUtility.ToJson(hero));
-                try{CrownHeroSummonRules.Synchronize(restoredHero);Check(restoredHero.Skills.Count==2 && restoredHero.Skills[0].ReadyOwnTurn==cooldown && restoredHero.Skills[1].SlotKey=="GRIZZIK-S2","serialized hero synchronization retains two slots and cooldown");}
+                try{CrownHeroSummonRules.Synchronize(restoredHero);var slots=Slots(restoredHero);Check(slots.Length==2 && slots[0].ReadyOwnTurn==cooldown && slots[1].SlotKey=="GRIZZIK-S2","serialized hero synchronization retains two slots and cooldown");}
                 finally{restoredHero.CollectToPool();}
                 Buy(s,hero,"S1-BOAR");Check(CrownHeroRules.GroupFull(hero,DataApi.GetData<CrownHeroUpgradeCsvData>("GRIZZIK-S1-OGRE")) && CrownHeroRules.UpgradeProblem(s,hero,"GRIZZIK-S1-OGRE")!=null,"fourth component rejected");
                 bool rejected=false;try{CrownHeroRules.ValidateUpgradeSelection(new[]{"GRIZZIK-S1-WARRIOR","GRIZZIK-S2-WARRIOR"});}catch(ArgumentException){rejected=true;}Check(rejected,"startup cross-slot conflict rejected");
-                var recipes=DataApi.GetEnumerator<CrownSummonRecipeCsvData>().ToArray();Check(recipes.Length==41 && recipes.Count(r=>r.Components.Length==1)==6 && recipes.Count(r=>r.Components.Length==2)==15 && recipes.Count(r=>r.Components.Length==3)==20,"exactly 6+15+20 legal recipes");
+                var recipes=DataApi.GetEnumerator<CrownSummonRecipeCsvData>().ToArray();Check(recipes.Length==63 && recipes.Count(r=>r.Components.Length==1)==7 && recipes.Count(r=>r.Components.Length==2)==21 && recipes.Count(r=>r.Components.Length==3)==35,"exactly 7+21+35 legal recipes");
+                var wandererState=State();var wandererHero=Hero(wandererState);
+                Buy(wandererState,wandererHero,"S1-WANDERER");Buy(wandererState,wandererHero,"S2-WARRIOR");
+                var wandererSlot=DataApi.GetData<CrownSkillCsvData>(Slots(wandererHero)[0].Id);
+                var otherSlot=DataApi.GetData<CrownSkillCsvData>(Slots(wandererHero)[1].Id);
+                var farCell=new CrownCell(9,5);wandererHero.Sp=80;
+                Check(CrownSkillRules.MaximumRange(wandererState,wandererHero,wandererSlot)==4 &&
+                    CrownSkillRules.MaximumRange(wandererState,wandererHero,otherSlot)==1 &&
+                    CrownSkillRules.Error(wandererState,wandererHero,wandererSlot,null,farCell)==null &&
+                    CrownSkillRules.Error(wandererState,wandererHero,wandererSlot,null,new CrownCell(10,5))!=null &&
+                    CrownSkillRules.Error(wandererState,wandererHero,otherSlot,null,farCell)!=null,
+                    "Wanderer extends only its slot by three cells");
+                Check(CrownSkillRules.Execute(wandererState,new CrownAction{Unit=wandererHero.Id,SkillId=wandererSlot.Id,Destination=farCell})==null &&
+                    wandererHero.Sp==50,"Wanderer summons at four cells and pays 30 SP");
                 var reversedState=State();var reversedHero=Hero(reversedState);Buy(reversedState,reversedHero,"S2-OGRE");Buy(reversedState,reversedHero,"S1-WARRIOR");
-                Check(reversedHero.Skills[0].SlotKey=="GRIZZIK-S1" && reversedHero.Skills[1].SlotKey=="GRIZZIK-S2","skill slots remain in registered order when second slot purchased first");
-                var typeNames=new Dictionary<string,string>{{"W","WARRIOR"},{"S","SPEARMAN"},{"A","ARCHER"},{"B","BOMBER"},{"P","BOAR"},{"O","OGRE"}};
+                Check(Slots(reversedHero).Select(skill=>skill.SlotKey).SequenceEqual(new[]{"GRIZZIK-S1","GRIZZIK-S2"}),"skill slots remain in registered order when second slot purchased first");
+                var typeNames=new Dictionary<string,string>{{"W","WARRIOR"},{"S","SPEARMAN"},{"A","ARCHER"},{"B","BOMBER"},{"P","BOAR"},{"O","OGRE"},{"R","WANDERER"}};
                 foreach(var recipe in recipes)
                 {
                     var test=State();var a=Hero(test);var b=CrownEconomyRules.AddUnit(test,"Goblin_Grizzik",0,new CrownCell(10,10),false);
                     foreach(var token in recipe.Components)a.HeroUpgrades.Add("GRIZZIK-S1-"+typeNames[token]);
-                    foreach(var token in recipe.Components.Reverse())b.HeroUpgrades.Add("GRIZZIK-S1-"+typeNames[token]);
+                    foreach(var token in recipe.Components.Reverse())b.HeroUpgrades.Add("GRIZZIK-S2-"+typeNames[token]);
                     CrownHeroSummonRules.Synchronize(a);CrownHeroSummonRules.Synchronize(b);
-                    Check(a.Skills.Single().Id==recipe.SkillId && b.Skills.Single().Id==recipe.SkillId,"order-independent recipe "+recipe.Id);
+                    Check(Slots(a).Single().Id==recipe.SkillId && Slots(b).Single().Id==recipe.SkillId,"order-independent recipe in both slots "+recipe.Id);
                     var skill=DataApi.GetData<CrownSkillCsvData>(recipe.SkillId);var summonDef=DataApi.GetData<CrownSummonCsvData>(skill.SummonId);var unit=DataApi.GetData<CrownUnitCsvData>(summonDef.UnitId);
+                    bool wanderer=recipe.Components.Contains("R"),warrior=recipe.Components.Contains("W"),
+                        spear=recipe.Components.Contains("S"),boar=recipe.Components.Contains("P"),hasOgre=recipe.Components.Contains("O");
+                    var attacks=unit.AttackIds.Select(id=>DataApi.GetData<CrownAttackCsvData>(id)).ToArray();
+                    var melee=attacks.Single(attack=>(attack.Tags&ECrownAttackTag.Melee)!=0);
+                    Check(melee.DamageMin==4+(wanderer?1:0)+(warrior?3:0)+(spear?1:0)+(boar?2:0)+(hasOgre?10:0) &&
+                        melee.DamageMax==5+(wanderer?2:0)+(warrior?5:0)+(spear?3:0)+(boar?3:0)+(hasOgre?20:0),
+                        "additive melee from 4–5 base "+recipe.Id);
+                    if(wanderer)
+                    {
+                        bool archer=recipe.Components.Contains("A"),bomber=recipe.Components.Contains("B");
+                        int extra=recipe.Components.Length-1;
+                        int cost=30+Math.Max(0,extra-1)*5+(boar?5:0)+(hasOgre?15:0);
+                        Check(unit.Hp==12+(warrior?5:0)+(spear?5:0)+(archer?2:0)+(bomber?2:0)+(boar?8:0)+(hasOgre?40:0) &&
+                            unit.Armor==(warrior?2:0) && unit.Move==(boar?5:4) &&
+                            skill.SpCost==cost && CrownSkillRules.MaximumRange(test,a,skill)==4,"additive Wanderer profile "+recipe.Id);
+                        var ranged=attacks.SingleOrDefault(attack=>(attack.Tags&ECrownAttackTag.Ranged)!=0);
+                        bool arsonist=recipe.Id=="WandererArsonist";
+                        Check((ranged!=null)==(archer || bomber && !warrior && !spear || arsonist),"Wanderer retains existing ranged routes "+recipe.Id);
+                        if(ranged!=null)
+                        {
+                            int min=(archer || arsonist?4:3)+(archer && bomber?1:0)+(boar?1:0)+(hasOgre?6:0);
+                            int max=(archer || arsonist?7:5)+(archer && bomber?1:0)+(boar?2:0)+(hasOgre?12:0);
+                            Check(ranged.DamageMin==min+1 && ranged.DamageMax==max+2,"additive Wanderer ranged "+recipe.Id);
+                        }
+                    }
                     Check(!skill.Description.Contains("{") && !skill.DisplayName.StartsWith("CROWN_"),"configured description resolves "+recipe.Id);
                     Check(skill.IconKey!=unit.AvatarKey && ResourceApi.LoadSprite(skill.IconKey)!=null && ResourceApi.LoadSprite(unit.AvatarKey)!=null && unit.IsSummon && unit.Supply==0,"independent skill icon and transparent avatar for nonrecruitable summon "+recipe.Id);
                     a.Sp=80;Check(CrownSkillRules.Execute(test,new CrownAction{Unit=a.Id,SkillId=skill.Id,Destination=new CrownCell(6,5)})==null,"spawn recipe "+recipe.Id);
@@ -196,12 +256,12 @@ namespace HighLevelWar.Editor
                     foreach(var subject in test.Units)subject.CollectToPool();test.Units.Clear();states.Remove(test);
                 }
                 var largeState=State();var caster=Hero(largeState);Buy(largeState,caster,"S1-OGRE");caster.Sp=80;
-                var ogreSkill=DataApi.GetData<CrownSkillCsvData>(caster.Skills[0].Id);var occupied=CrownEconomyRules.AddUnit(largeState,"Goblin_GoblinBoy",0,new CrownCell(7,4),false);
+                var ogreSkill=DataApi.GetData<CrownSkillCsvData>(Slots(caster)[0].Id);var occupied=CrownEconomyRules.AddUnit(largeState,"Goblin_GoblinBoy",0,new CrownCell(7,4),false);
                 Check(CrownSummonRules.PlacementProblem(largeState,caster,ogreSkill.SummonId,new CrownCell(3,5))==null &&
                     CrownSummonRules.PlacementProblem(largeState,caster,ogreSkill.SummonId,new CrownCell(5,7))==null,"2x2 can be placed on left and lower sides at footprint distance one");
                 int units=largeState.Units.Count,sp=caster.Sp;uint random=largeState.RandomState;
                 Check(CrownSkillRules.Execute(largeState,new CrownAction{Unit=caster.Id,SkillId=ogreSkill.Id,Destination=new CrownCell(6,5)})!=null,"2x2 far corner blocker rejects cast");
-                Check(largeState.Units.Count==units && caster.Sp==sp && !caster.Acted && caster.Skills[0].ReadyOwnTurn==0 && random==largeState.RandomState,"blocked summon has no side effects");
+                Check(largeState.Units.Count==units && caster.Sp==sp && !caster.Acted && Slots(caster)[0].ReadyOwnTurn==0 && random==largeState.RandomState,"blocked summon has no side effects");
                 Check(CrownSummonRules.PlacementProblem(largeState,caster,ogreSkill.SummonId,new CrownCell(17,0))!=null,"2x2 map edge rejected");
                 largeState.Units.Remove(occupied);occupied.CollectToPool();
                 Check(CrownSkillRules.Execute(largeState,new CrownAction{Unit=caster.Id,SkillId=ogreSkill.Id,Destination=new CrownCell(6,5)})==null,"2x2 succeeds when whole footprint free");

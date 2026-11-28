@@ -112,7 +112,9 @@ namespace HighLevelWar
         }
         internal static CrownUnitActionCandidate PlanUnitTactics(TaskContextCrownAi source,CrownUnitState u)
         {
-            var s=source.State;var data=CrownBoardRules.UnitData(u);var row=CrownSetupRules.Role(s.Armies[u.Owner].Info.RoleId).Tactics.Unit(u.UnitId);
+            var s=source.State;var data=CrownBoardRules.UnitData(u);
+            var tacticsDocument=s.PointScenario?.Tactics ?? CrownSetupRules.Role(s.Armies[u.Owner].Info.RoleId).Tactics;
+            var row=tacticsDocument.Unit(u.UnitId);
             if(row==null)throw new InvalidOperationException("Missing unit tactics row: "+u.UnitId);
             var squad=CrownAiSquads.Find(s,u);var duty=u.Strategy;
             var order=squad?.Order??(duty.Kind==ECrownStrategicTask.Retreat?ECrownSquadOrder.Retreat:duty.Kind==ECrownStrategicTask.Guard?ECrownSquadOrder.Guard:ECrownSquadOrder.Advance);
@@ -124,6 +126,9 @@ namespace HighLevelWar
             var approachDistances=SimplePool<Dictionary<CrownCell,int>>.Alloc();approachDistances.Clear();
             var actionPaths=SimplePool<Dictionary<CrownCell,List<CrownCell>>>.Alloc();actionPaths.Clear();
             var marchPaths=SimplePool<Dictionary<CrownCell,List<CrownCell>>>.Alloc();marchPaths.Clear();
+            var validOptions=SimplePool<Dictionary<(string attack,int target,CrownCell cell),TacticalOption>>.Alloc();
+            var testedTargets=SimplePool<HashSet<(string attack,int target)>>.Alloc();
+            validOptions.Clear();testedTargets.Clear();
             var attackIds=SimplePool<List<string>>.Alloc();attackIds.Clear();var candidates=SimplePool<List<CrownUnitState>>.Alloc();candidates.Clear();
             try
             {
@@ -135,6 +140,14 @@ namespace HighLevelWar
                 if(duty.Kind!=ECrownStrategicTask.None)CrownFrontOperations.MarchPositions(s,u,cells,approachDistances,actionPaths,marchPaths);
                 else foreach(var cell in cells){var path=CrownBoardRules.Path(s,u,cell);if(path!=null && CrownBoardRules.ValidatePath(s,u,path,cell)==null){actionPaths[cell]=path;marchPaths[cell]=path;}}
                 cells.RemoveAll(cell=>!actionPaths.ContainsKey(cell));
+                // The target pass tests every action cell. Store only successes; a missing cell for a tested target is a known failure.
+                bool TryPlannedOption(CrownUnitState target,CrownAttackProfile attack,CrownCell cell,out TacticalOption option)
+                {
+                    var id=attack.Definition.Id;
+                    if(validOptions.TryGetValue((id,target.Id,cell),out option))return true;
+                    if(testedTargets.Contains((id,target.Id)))return false;
+                    return TryTacticalOption(source,u,target,attack,cell,actionPaths[cell],out option);
+                }
                 var map=CrownBoardRules.Map(s);var distances=duty.Kind==ECrownStrategicTask.None?null:CrownAiStrategy.DistanceField(s,u);
                 var objective=map.Buildings.Find(b=>b.Id==duty.TargetBuilding);var originFootprint=CrownBoardRules.Footprint(u);
                 bool captureDuty=duty.Kind==ECrownStrategicTask.Capture && objective!=null &&
@@ -210,7 +223,14 @@ namespace HighLevelWar
                     candidates.Sort((a,b)=>a.Id.CompareTo(b.Id));
                     foreach(var target in candidates)
                     {
-                        options.Clear();foreach(var cell in cells)if(TryTacticalOption(source,u,target,attack,cell,out var option))options.Add(option);
+                        options.Clear();
+                        foreach(var cell in cells)
+                        {
+                            if(!TryTacticalOption(source,u,target,attack,cell,actionPaths[cell],out var option))continue;
+                            validOptions[(attackId,target.Id,cell)]=option;
+                            options.Add(option);
+                        }
+                        testedTargets.Add((attackId,target.Id));
                         if(options.Count==0)continue;
                         TacticalOption best=options[0];foreach(var option in options)
                             if(option.Survives && !best.Survives || option.Survives==best.Survives &&
@@ -255,7 +275,7 @@ namespace HighLevelWar
                     foreach(var cell in cells)
                     {
                         if(chosenTarget!=null)
-                        {if(TryTacticalOption(source,u,chosenTarget,selectedAttack.Value,cell,out var option)){option.InRange=true;options.Add(option);}else options.Add(new TacticalOption{Cell=cell,InRange=false,Survives=true});}
+                        {if(TryPlannedOption(chosenTarget,selectedAttack.Value,cell,out var option)){option.InRange=true;options.Add(option);}else options.Add(new TacticalOption{Cell=cell,InRange=false,Survives=true});}
                         else options.Add(new TacticalOption{Cell=cell,Survives=true,InRange=marchPaths.ContainsKey(cell)});
                     }
                     double bestRange=0;foreach(var option in options)bestRange=Math.Max(bestRange,option.Range);
@@ -316,7 +336,7 @@ namespace HighLevelWar
                             else foreach(var enemy in source.Enemies){var e=s.Units.Find(x=>x.Id==enemy.Id && x.Hp>0);if(e!=null)candidates.Add(e);}
                             foreach(var target in candidates)
                             {
-                                if(!TryTacticalOption(source,u,target,attack,destination,out var option))continue;
+                                if(!TryPlannedOption(target,attack,destination,out var option))continue;
                                 TargetFacts(target,attack,option,formingAssembly && !KeepsAssemblyProgress(option.Cell),holdingCapture && !CrownBoardRules.Footprint(u,option.Cell).Intersects(objective));
                                 double value=CrownAiScoring.Evaluate(c,row.AfterMarchAttackTask,"after-march",u.Id+"/"+attackId+"/"+target.Id,"Tactics.Score");
                                 targets.Add(new TacticalTarget{Unit=target,Attack=attackId,Score=value});scores.Add(value);optionIds.Add(u.Id+"/"+attackId+"/"+target.Id);
@@ -342,11 +362,12 @@ namespace HighLevelWar
             }
             finally
             {
+                validOptions.CollectToPool();testedTargets.CollectToPool();
                 approachDistances.Clear();approachDistances.CollectToPool();actionPaths.Clear();actionPaths.CollectToPool();marchPaths.Clear();marchPaths.CollectToPool();
                 c.CollectToPool();cells.Clear();cells.CollectToPool();options.Clear();options.CollectToPool();targets.Clear();targets.CollectToPool();scores.Clear();scores.CollectToPool();optionIds.Clear();optionIds.CollectToPool();attackIds.Clear();attackIds.CollectToPool();candidates.Clear();candidates.CollectToPool();
             }
         }
-        private static bool TryTacticalOption(TaskContextCrownAi c,CrownUnitState u,CrownUnitState target,CrownAttackProfile attack,CrownCell cell,out TacticalOption option)
+        private static bool TryTacticalOption(TaskContextCrownAi c,CrownUnitState u,CrownUnitState target,CrownAttackProfile attack,CrownCell cell,List<CrownCell> actionPath,out TacticalOption option)
         {
             option=new TacticalOption{Cell=cell,Range=CrownBoardRules.Distance(u,cell,target),Survives=true};var s=c.State;
             if(attack.Definition.IsHealing)
@@ -372,7 +393,7 @@ namespace HighLevelWar
                 }
                 return option.Damage>0;
             }
-            var preview=CrownAiObservation.AttackPreview(s,u,cell,target.Id,attackId:attack.Definition.Id);
+            var preview=CrownAiObservation.AttackPreview(s,u,cell,target.Id,-1,attack.Definition.Id,actionPath);
             if(preview==null || preview.Error!=null)return false;
             option.Damage=Math.Max(0,target.Hp-preview.TargetHp)+Math.Max(0,target.Shield-preview.TargetShield)+Math.Max(0,target.TemporaryShield-preview.TargetTemporaryShield);
             option.TargetDamage=option.Damage;

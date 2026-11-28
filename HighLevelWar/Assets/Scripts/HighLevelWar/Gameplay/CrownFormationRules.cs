@@ -37,6 +37,7 @@ namespace HighLevelWar
                 unit.Shield=Math.Max(0,unit.Shield-unit.FormationShieldRemaining);
                 int added=Math.Min(technology.Value.EffectAmount,Math.Max(0,CrownBoardRules.UnitData(unit).Shield-unit.Shield));
                 unit.Shield+=added;unit.FormationShieldRemaining=added;unit.FormationShieldGrantedTurn=turn;
+                CrownUnitChanges.Detail(unit);
             }
         }
         public static void ShieldDamaged(CrownUnitState unit,int loss)

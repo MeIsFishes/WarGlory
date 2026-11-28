@@ -13,6 +13,8 @@ namespace HighLevelWar
         public string Id,NameKey,DescriptionKey,IconKey,CastCellTask,TargetTask,EffectTask,AttackId,AnimationGroup;
         public string RequiredBuff,SummonId,SpCostModifier;
         public string ChannelTask,ChannelAnimationGroup;
+        public string ChannelStartAudioKey;
+        public float ChannelStartAudioVolume=1;
         public bool ChannelHealing=>SkillType==ECrownSkillType.Heal && !string.IsNullOrWhiteSpace(ChannelTask);
         public string PreviewTargetTask;
         public ECrownSkillCastMode CastMode;
@@ -25,6 +27,7 @@ namespace HighLevelWar
         public bool IsPassive=>Activation==ECrownSkillActivation.Passive;
         public Vector4 IconUv=new Vector4(0,0,1,1);
         public bool CancelChannel,UsesAttackAction;
+        public bool FreeAttackActionOnSelf=>UsesAttackAction && CastCellBlackboard.GetLong("FreeAttackActionOnSelf")!=0;
         public ECrownSkillType SkillType;
         public int SpCost,Cooldown;
         public TaskBlackboardInjection CastCellBlackboard=TaskBlackboardInjection.Empty,TargetBlackboard=TaskBlackboardInjection.Empty,EffectBlackboard=TaskBlackboardInjection.Empty;
@@ -53,8 +56,12 @@ namespace HighLevelWar
             AnimationGroup=GetStringFromKey(nameof(AnimationGroup));RequiredBuff=GetStringFromKey(nameof(RequiredBuff));
             SummonId=GetStringFromKey(nameof(SummonId));SpCostModifier=GetStringFromKey(nameof(SpCostModifier));
             ChannelTask=GetStringFromKey(nameof(ChannelTask));ChannelAnimationGroup=GetStringFromKey(nameof(ChannelAnimationGroup));
+            ChannelStartAudioKey=GetStringFromKey(nameof(ChannelStartAudioKey),"");
+            ChannelStartAudioVolume=ParseFloatFromKey(nameof(ChannelStartAudioVolume),1);
             CancelChannel=ParseIntFromKey(nameof(CancelChannel),0)!=0;
             SkillType=IsPassive?ECrownSkillType.Other:ParseEnumFromKey<ECrownSkillType>(nameof(SkillType));
+            if(!IsPassive && SkillType!=ECrownSkillType.Other && string.IsNullOrEmpty(EffectTask))
+                EffectTask="CrownSkillCatapult";
             SpCost=ParseIntFromKey(nameof(SpCost));Cooldown=ParseIntFromKey(nameof(Cooldown),0);UsesAttackAction=ParseIntFromKey(nameof(UsesAttackAction))!=0;
             CastCellBlackboard=ParseTaskBlackboardInjectionFromKey(nameof(CastCellBlackboard));
             TargetBlackboard=ParseTaskBlackboardInjectionFromKey(nameof(TargetBlackboard));
@@ -65,6 +72,9 @@ namespace HighLevelWar
         {
             if(string.IsNullOrWhiteSpace(ChannelTask)!=string.IsNullOrWhiteSpace(ChannelAnimationGroup) ||
                 IsPassive && !string.IsNullOrEmpty(ChannelTask))throw new ArgumentException("Invalid channel Task definition: "+Id);
+            if(!string.IsNullOrWhiteSpace(ChannelStartAudioKey) && (string.IsNullOrWhiteSpace(ChannelTask) ||
+                !(ChannelStartAudioVolume>=0 && ChannelStartAudioVolume<=1)))
+                throw new ArgumentException("Invalid channel start sound: "+Id);
             if(float.IsNaN(IconUv.x) || float.IsNaN(IconUv.y) || float.IsNaN(IconUv.z) || float.IsNaN(IconUv.w) ||
                 IconUv.x<0 || IconUv.y<0 || IconUv.z<=0 || IconUv.w<=0 || IconUv.x+IconUv.z>1.00001f || IconUv.y+IconUv.w>1.00001f)
                 throw new ArgumentException("Invalid skill icon crop: "+Id);

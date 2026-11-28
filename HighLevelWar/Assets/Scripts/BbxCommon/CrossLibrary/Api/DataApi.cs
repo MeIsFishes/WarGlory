@@ -93,6 +93,9 @@ namespace BbxCommon
             return DataManager<T>.GetEnumerator();
         }
 
+        /// <summary>Changes whenever registrations for this data type are written or released.</summary>
+        public static long GetRegistrationVersion<T>() where T : new() => DataManager<T>.RegistrationVersion;
+
         /// <summary>
         /// Force data to store with the specific strategy.
         /// </summary>
@@ -115,6 +118,7 @@ namespace BbxCommon
         private static List<T> m_DataList = new();
         private static Dictionary<string, T> m_StringDic = new();
         private static Dictionary<int, T> m_IntDic = new();
+        internal static long RegistrationVersion { get; private set; }
 
         internal static void SetDistribution(EDataDistribution distribution)
         {
@@ -129,16 +133,19 @@ namespace BbxCommon
         internal static void SetData(T data)
         {
             m_Data = data;
+            RegistrationVersion++;
         }
 
         internal static void SetAnonymousData(T data)
         {
             m_AnonymousData.Add(data);
+            RegistrationVersion++;
         }
 
         internal static void SetData(string key, T data)
         {
             m_StringDic[key] = data;
+            RegistrationVersion++;
         }
 
         internal static void SetData(int key, T data)
@@ -159,6 +166,7 @@ namespace BbxCommon
                     m_IntDic[key] = data;
                     break;
             }
+            RegistrationVersion++;
         }
 
         internal static T GetData()
@@ -194,11 +202,13 @@ namespace BbxCommon
             if (tryCollectToPool && m_Data is PooledObject pooled)
                 pooled.CollectToPool();
             m_Data = default;
+            RegistrationVersion++;
         }
 
         internal static void ReleaseData(string key, bool tryCollectToPool)
         {
             m_StringDic.Remove(key, out var value);
+            RegistrationVersion++;
             if (tryCollectToPool && value is PooledObject pooled)
                 pooled.CollectToPool();
         }
@@ -216,6 +226,7 @@ namespace BbxCommon
                     m_IntDic.Remove(key, out released);
                     break;
             }
+            RegistrationVersion++;
             if (tryCollectToPool && released is PooledObject pooled)
                 pooled.CollectToPool();
         }
@@ -228,6 +239,7 @@ namespace BbxCommon
                     (m_AnonymousData[i] as PooledObject)?.CollectToPool();
             }
             m_AnonymousData.Clear();
+            RegistrationVersion++;
         }
 
         internal static void ReleaseAllData(bool tryCollectToPool)
@@ -263,6 +275,7 @@ namespace BbxCommon
                     (pair.Value as PooledObject)?.CollectToPool();
             }
             m_StringDic.Clear();
+            RegistrationVersion++;
         }
 
         internal static IEnumerable<T> GetEnumerator()

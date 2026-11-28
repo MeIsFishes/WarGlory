@@ -60,6 +60,12 @@ namespace HighLevelWar.Editor
                     var action=new CrownAction{Kind=CrownActionKind.Construction,Player=0,Revision=state.Revision,Building=building.Id,ConstructionStageId=stage.Id,RecruitId=unit.Id};
                     Check(CrownActionRules.Execute(state,action)==null,kind+": selected target accepted through authoritative command");
                     Check(building.AssignedBonusUnitId==unit.Id && building.CompletedConstruction.Count==1 && building.UsedBuilds==1 && building.Order==CrownOrderKind.None,kind+": target and completed stage committed together");
+                    var completion=state.Events[state.Events.Count-1];
+                    Check(completion.Kind=="建筑完成" && CrownSettlementTransitionCsvData.Require(definition,completion)!=null,
+                        kind+": construction presentation is appended with a valid construction site");
+                    var presentation=new CrownBattleComponent{State=state,AnnouncedTurnPlayer=state.CurrentPlayer,AnnouncedOwnTurn=army.Info.OwnTurn};
+                    CrownPresentation.Tick(presentation,0,true);
+                    Check(state.Phase==CrownPhase.Ready,kind+": skipping completion resumes the turn");
                     Check(army.Economy.Food==food-stage.Food && army.Economy.Gold==gold-stage.Gold && CrownUnitBonusRules.Pending(state,0)==null,kind+": single charge and no post-build modal");
                     Check(army.Progression.AttributeSources.Exists(x=>x.Id.StartsWith("settlement:"+building.Id+":") && x.UnitId==unit.Id) || army.Progression.AttributeSources.Exists(x=>x.UnitId==unit.Id),kind+": effect targets selected unit type");
                     int spentFood=army.Economy.Food,spentGold=army.Economy.Gold;

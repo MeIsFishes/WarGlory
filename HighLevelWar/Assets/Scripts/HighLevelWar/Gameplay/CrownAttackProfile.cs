@@ -28,7 +28,21 @@ namespace HighLevelWar
         }
         private int Value(ECrownAttribute attribute,int value,int minimum=0)
             =>Unit is CrownUnitStats stats?stats.Attribute(attribute).Value(minimum,1,value,EffectiveTags):Math.Max(minimum,value);
-        private CrownAttackProfile DamageSource=>new CrownAttackProfile(Unit,Definition.DamageBasis.Id,m_SkillContext);
+        private CrownAttackProfile DamageSource
+        {
+            get
+            {
+                if(Definition.DamageSourceAttackId!=CrownAttackCsvData.OwnMeleeDamageSource)
+                    return new CrownAttackProfile(Unit,Definition.DamageBasis.Id,m_SkillContext);
+                foreach(var id in Unit.AttackIds)
+                {
+                    var attack=DataApi.GetData<CrownAttackCsvData>(id);
+                    if(attack!=null && !attack.SkillOnly && !attack.IsHealing && (attack.Tags&ECrownAttackTag.Melee)!=0)
+                        return new CrownAttackProfile(Unit,id,m_SkillContext);
+                }
+                throw new ArgumentException("No melee weapon for skill attack: "+Unit.Id);
+            }
+        }
         private int ScaleDamage(int value)
         {
             if(value<=0)return 0;
@@ -42,8 +56,10 @@ namespace HighLevelWar
         public int Strikes=>Value(ECrownAttribute.Strikes,Definition.Strikes,1);
         public int MinRange=>Definition.IsHealing?Definition.MinRange:Value(ECrownAttribute.MinRange,Definition.MinRange,1);
         public int MaxRange=>Math.Max(MinRange,Value(Definition.IsHealing?ECrownAttribute.HealRange:ECrownAttribute.MaxRange,Definition.MaxRange,1));
+        public int ReloadTurns=>Definition.Reload?Value(ECrownAttribute.ReloadTurns,Definition.ReloadTurns):0;
         public int ScatterCount=>Value(ECrownAttribute.ScatterCount,Definition.ScatterCount,1);
-        public ECrownUnitTag[] BonusKinds=>Definition.DamageBasis.BonusKinds;
+        internal CrownAttackCsvData DamageBasis=>string.IsNullOrEmpty(Definition.DamageSourceAttackId)?Definition:DamageSource.Definition;
+        public ECrownUnitTag[] BonusKinds=>DamageBasis.BonusKinds;
         public int BonusForTag(ECrownUnitTag tag)
         {
             if(Definition.IsHealing || tag==ECrownUnitTag.None)return 0;
@@ -52,7 +68,7 @@ namespace HighLevelWar
             // Existing technology modifiers apply to each attack's own base value.
             var attribute=tag switch
             {
-                ECrownUnitTag.Large=>ECrownAttribute.AntiLarge, ECrownUnitTag.Armored=>ECrownAttribute.AntiArmor,
+                ECrownUnitTag.Infantry=>ECrownAttribute.AntiInfantry, ECrownUnitTag.Large=>ECrownAttribute.AntiLarge, ECrownUnitTag.Armored=>ECrownAttribute.AntiArmor,
                 ECrownUnitTag.Flying=>ECrownAttribute.AntiFlying, ECrownUnitTag.Archer=>ECrownAttribute.AntiArcher,
                 ECrownUnitTag.ArchersOrMages=>ECrownAttribute.AntiArcherOrMage, ECrownUnitTag.Mage=>ECrownAttribute.AntiMage,
                 _=>ECrownAttribute.Count
@@ -65,35 +81,60 @@ namespace HighLevelWar
     {
         internal static readonly ECrownUnitTag[] BonusTagKinds=(ECrownUnitTag[])Enum.GetValues(typeof(ECrownUnitTag));
         public static CrownAttackProfile? Available(CrownBattleState state,CrownUnitState unit,int distance,bool healing=false,string requestedId=null,bool counter=false,bool? scatter=null,bool allowSkill=false)
+            =>FindAvailable(state,unit,distance,healing,requestedId,counter,scatter,allowSkill,false,out _);
+
+        internal static CrownAttackProfile? FindAvailable(CrownBattleState state,CrownUnitState unit,int distance,bool healing,string requestedId,
+            bool counter,bool? scatter,bool allowSkill,bool explain,out bool reloading)
         {
-            if(CrownBuffRules.IsFrozen(unit) || unit.Channel!=null || unit.Summon?.Completed==false || CrownSummonRules.ActionBlocked(unit) && (counter || !allowSkill))return null;
+            reloading=false;
+            if(CrownBuffRules.IsFrozen(unit) || counter && CrownBuffRules.IsStunned(unit) || unit.Channel!=null ||
+                unit.Summon?.Completed==false || CrownSummonRules.ActionBlocked(unit) && (counter || !allowSkill))
+            {
+                if(explain)
+                {
+                    var weapon=Select(CrownBoardRules.UnitData(unit),distance,healing,requestedId,counter,scatter);
+                    reloading=weapon.HasValue && weapon.Value.Definition.Reload && CrownBuffRules.CannotAttack(state,unit);
+                }
+                return null;
+            }
             var stats=CrownBoardRules.UnitData(unit);
             foreach(var id in stats.AttackIds)
             {
                 if(!string.IsNullOrEmpty(requestedId) && id!=requestedId)continue;
-                var profile=Select(stats,distance,healing,id,counter,scatter,allowSkill);
-                if(!profile.HasValue || profile.Value.Definition.Reload && CrownBuffRules.CannotAttack(state,unit))continue;
+                var profile=new CrownAttackProfile(stats,id);
+                if(!Matches(profile,distance,healing,counter,scatter,allowSkill))continue;
+                if(profile.Definition.Reload && CrownBuffRules.CannotAttack(state,unit))
+                {
+                    reloading|=!profile.Definition.SkillOnly;
+                    continue;
+                }
                 return profile;
             }
             return null;
         }
         public static void Grid(CrownBattleState state,CrownUnitState unit,IEnumerable<CrownCell> origins,Dictionary<CrownCell,CrownAttackCsvData> output,string requestedId=null)
+            =>FillGrid(state,unit,origins,output,requestedId,true);
+
+        internal static void FillGrid(CrownBattleState state,CrownUnitState unit,IEnumerable<CrownCell> origins,
+            Dictionary<CrownCell,CrownAttackCsvData> output,string requestedId,bool checkOccupancy)
         {
             output.Clear();if(CrownBuffRules.IsFrozen(unit))return;var stats=CrownBoardRules.UnitData(unit);var map=CrownBoardRules.Map(state);
+            var shape=new CrownNavigationQuery(stats);
             foreach(var id in stats.AttackIds)
             {
                 if(!string.IsNullOrEmpty(requestedId) && id!=requestedId)continue;
                 var attack=new CrownAttackProfile(stats,id);
                 if(attack.Definition.SkillOnly || attack.Definition.Reload && CrownBuffRules.CannotAttack(state,unit))continue;
+                int minRange=attack.MinRange,maxRange=attack.MaxRange;
                 foreach(var origin in origins)
                 {
-                    if(CrownBoardRules.Occupant(state,unit,origin,false,true)!=null)continue;
-                    var footprint=CrownBoardRules.Footprint(unit,origin);
-                    for(int y=(int)Math.Max(0,(long)footprint.Top-attack.MaxRange);y<=Math.Min(map.Height-1,(long)footprint.Bottom+attack.MaxRange);y++)
-                    for(int x=(int)Math.Max(0,(long)origin.X-attack.MaxRange);x<=Math.Min(map.Width-1,(long)footprint.Right+attack.MaxRange);x++)
+                    if(checkOccupancy && CrownBoardRules.Occupant(state,unit,origin,false,true)!=null)continue;
+                    var footprint=shape.At(origin);
+                    for(int y=(int)Math.Max(0,(long)footprint.Top-maxRange);y<=Math.Min(map.Height-1,(long)footprint.Bottom+maxRange);y++)
+                    for(int x=(int)Math.Max(0,(long)origin.X-maxRange);x<=Math.Min(map.Width-1,(long)footprint.Right+maxRange);x++)
                     {
                         var cell=new CrownCell(x,y);int distance=footprint.DistanceTo(cell);
-                        if(distance>=attack.MinRange && distance<=attack.MaxRange && !output.ContainsKey(cell))output.Add(cell,attack.Definition);
+                        if(distance>=minRange && distance<=maxRange && !output.ContainsKey(cell))output.Add(cell,attack.Definition);
                     }
                 }
             }
@@ -104,15 +145,16 @@ namespace HighLevelWar
             {
                 if(!string.IsNullOrEmpty(requestedId) && id!=requestedId)continue;
                 var attack=new CrownAttackProfile(unit,id);
-                // Direct ranged weapons are also forbidden as counterattacks, including at melee distance.
-                if(attack.Definition.SkillOnly && !allowSkill || attack.Definition.IsHealing!=healing ||
-                    counter && (attack.Definition.Indirect || (attack.Definition.Tags&ECrownAttackTag.Ranged)!=0) ||
-                    scatter.HasValue && attack.Definition.Scatter!=scatter.Value ||
-                    distance<attack.MinRange || distance>attack.MaxRange)continue;
-                return attack;
+                if(Matches(attack,distance,healing,counter,scatter,allowSkill))return attack;
             }
             return null;
         }
+        private static bool Matches(CrownAttackProfile attack,int distance,bool healing,bool counter,bool? scatter,bool allowSkill)
+            =>(allowSkill || !attack.Definition.SkillOnly) && attack.Definition.IsHealing==healing &&
+                (!counter || !attack.Definition.Indirect && (attack.Definition.Tags&ECrownAttackTag.Ranged)==0) &&
+                (!scatter.HasValue || attack.Definition.Scatter==scatter.Value) &&
+                InRange(distance,attack.MinRange,attack.MaxRange);
+        internal static bool InRange(int distance,int minimum,int maximum)=>distance>=minimum && distance<=maximum;
 
         public static bool MatchesBonusTag(ECrownUnitTag bonusTag,ECrownUnitTag targetTags,bool targetLarge)
         {

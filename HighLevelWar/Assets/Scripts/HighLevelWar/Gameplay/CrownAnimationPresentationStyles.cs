@@ -82,10 +82,53 @@ namespace HighLevelWar
         public CrownAnimationEcho Echo;
         public CrownAnimationOverlay Overlay;
         public CrownAnimationDisplacement Displacement;
+        public CrownGroundImpactPlacement? GroundImpact;
         internal int ImpactFootprintScale;
         public int ImpactSizeMultiplier=>ImpactFootprintScale>0?ImpactFootprintScale:1;
         public bool AlignImpactToFeet=>ImpactFootprintScale>0;
         public float Duration=>Mathf.Max(Mathf.Max(Mathf.Max(Motion.Enabled?Motion.Delay+Motion.Duration:0,Echo.Enabled?Echo.Delay+Echo.Duration:0),Overlay.Duration),Displacement.Enabled?Displacement.Delay+Displacement.Duration:0);
+    }
+
+    public readonly struct CrownGroundImpactPlacement
+    {
+        public readonly CrownCell Cell;
+        public readonly Vector2 OffsetInCells;
+        public readonly bool Mirror;
+
+        public CrownGroundImpactPlacement(CrownCell cell, Vector2 offsetInCells, bool mirror)
+        {
+            Cell=cell;
+            OffsetInCells=offsetInCells;
+            Mirror=mirror;
+        }
+    }
+
+    [TaskComment("将命中特效锚定在已结算目标格，以射击朝向镜像水平偏移和贴图")]
+    public sealed class TaskOnceCrownGroundImpactPlacement : TaskOnceBase
+    {
+        public float HorizontalCells,DownCells;
+        public enum EField { HorizontalCells,DownCells }
+        protected override void RegisterFields()
+        {
+            RegisterField(EField.HorizontalCells,HorizontalCells,(f,c)=>HorizontalCells=ReadFloat(f,c));
+            RegisterField(EField.DownCells,DownCells,(f,c)=>DownCells=ReadFloat(f,c));
+        }
+        protected override EOnceState OnExecute()
+        {
+            var context=(TaskContextCrownAnimationEvent)TaskContext;
+            if(context.Animation is not CrownAnimationData { Kind:CrownAnimationKind.Impact } ||
+                context.CombatEvent is not CrownBattleEvent hit || context.Interaction==null ||
+                context.PresentationStyle.GroundImpact.HasValue)
+                throw new InvalidOperationException("Ground impact placement requires a hit and its source");
+            if(!float.IsFinite(HorizontalCells) || !float.IsFinite(DownCells) ||
+                Mathf.Abs(HorizontalCells)>.5f || Mathf.Abs(DownCells)>.5f)
+                throw new InvalidOperationException("Ground impact offset falls outside the target cell");
+            bool left=hit.KnowledgeCaptured?hit.ActorFacingLeft:context.Interaction.FacingLeft;
+            context.PresentationStyle.GroundImpact=new CrownGroundImpactPlacement(hit.Cell,
+                new Vector2(left?-HorizontalCells:HorizontalCells,-DownCells),left);
+            return EOnceState.Succeeded;
+        }
+        protected override void OnTaskCollect(){HorizontalCells=DownCells=0;}
     }
 
     [TaskComment("按附着目标占地的短边提交命中特效等比倍率")]
@@ -291,7 +334,7 @@ namespace HighLevelWar
             =>Resolve(animation,e,actor,interaction,contactAttack,meleeAttack,animation.PresentationTaskKey,animation.PresentationInjection);
         public static CrownAnimationPresentationStyle Resolve(CrownAnimationData animation,CrownBattleEvent e,
             CrownUnitState actor,CrownUnitState interaction,bool contactAttack,bool meleeAttack,string taskKey,TaskBlackboardInjection parameters,
-            int previousFrame=-1,float attackHoldSeconds=-1,float reactionSpan=0)
+            int previousFrame=-1,float attackHoldSeconds=-1,float reactionSpan=0,bool overlayOnly=false)
         {
             if(string.IsNullOrWhiteSpace(taskKey))return default;
             var context=TaskApi.CreateContext<TaskContextCrownAnimationEvent>();
@@ -318,7 +361,9 @@ namespace HighLevelWar
                 if(TaskApi.RunImmediate(taskKey,context)!=ETaskRunState.Succeeded)
                     throw new InvalidOperationException("Animation presentation Task must complete synchronously: "+taskKey);
                 var style=context.PresentationStyle;style.Motion.Validate();style.Echo.Validate();style.Overlay.Validate();
-                if(animation.Kind==CrownAnimationKind.Action && animation.Frames.Length>1 && !style.HasFrame)
+                if(overlayOnly && !context.HasOverlay)
+                    throw new InvalidOperationException("Attack effect Task must submit an overlay: "+taskKey);
+                if(!overlayOnly && animation.Kind==CrownAnimationKind.Action && animation.Frames.Length>1 && !style.HasFrame)
                     throw new InvalidOperationException("Attack presentation Task must select one candidate frame: "+animation.Id);
                 return style;
             }

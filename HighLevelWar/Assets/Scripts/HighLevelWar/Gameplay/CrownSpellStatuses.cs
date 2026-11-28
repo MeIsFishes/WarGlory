@@ -1,0 +1,139 @@
+using BbxCommon;
+
+namespace HighLevelWar
+{
+    public static partial class CrownBuffRules
+    {
+        private const string StunnedSource = "status:stunned";
+        private const string BloodlustSource = "status:bloodlust";
+        private const string BloodlustAttackSource = BloodlustSource + ":attack";
+
+        public static bool IsStunned(CrownUnitState unit)
+            => unit != null && unit.Buffs.Exists(buff => buff.Kind == CrownBuffKind.Stunned);
+
+        public static bool IsBurning(CrownUnitState unit)
+            => unit != null && unit.Buffs.Exists(buff => buff.Kind == CrownBuffKind.Burning);
+
+        internal static void DispelBurning(CrownUnitState unit)
+            {if(unit.Buffs.RemoveAll(buff => buff.Kind == CrownBuffKind.Burning)>0)CrownUnitChanges.Detail(unit);}
+
+        internal static void Stun(CrownBattleState state, CrownUnitState target, int turns)
+        {
+            CrownAttributeRules.SetTemporary(target, new CrownAttributeSource
+            {
+                Id = StunnedSource,
+                Description = LocApi.GetLocText("CROWN_STATUS_STUNNED"),
+                AttackExcludedTags = ECrownAttackTag.Healing,
+                IncomingRollRules = new[] { new CrownAttackRollModifier { Advantage = 1 } }
+            });
+            StoreStatus(target, new CrownUnitBuff
+            {
+                Kind = CrownBuffKind.Stunned,
+                SourceId = StunnedSource,
+                ExpiresOnOwnTurn = checked(OwnTurn(state, target.Owner) + turns -
+                    (target.Owner == state.CurrentPlayer ? 1 : 0))
+            });
+        }
+
+        internal static void Ignite(CrownUnitState caster, CrownUnitState target, string skillId, int amount, int turns)
+        {
+            StoreStatus(target, new CrownUnitBuff
+            {
+                Kind = CrownBuffKind.Burning, SourceId = skillId, SourcePlayer = caster.Owner,
+                SourceActorId = caster.Id, EffectAmount = amount, Stacks = turns
+            });
+        }
+
+        private static void TickBurning(CrownBattleState state, int player)
+        {
+            bool resolved = false;
+            foreach (var unit in state.Units)
+            {
+                if (unit.Owner != player || unit.Hp <= 0) continue;
+                int index = unit.Buffs.FindIndex(buff => buff.Kind == CrownBuffKind.Burning);
+                if (index < 0) continue;
+                var burn = unit.Buffs[index];
+                if (--burn.Stacks <= 0) unit.Buffs.RemoveAt(index);
+                else unit.Buffs[index] = burn;
+                CrownCombatRules.ApplyAreaDamage(state, burn.SourceActorId, burn.SourcePlayer, unit,
+                    burn.EffectAmount, burn.SourceId, CrownHitType.FireLight,
+                    CrownHitPresentationOptions.KeepFacing | CrownHitPresentationOptions.KeepPosition |
+                    CrownHitPresentationOptions.BurningTick);
+                resolved = true;
+            }
+            if (resolved) CrownCombatRules.CollectDead(state);
+        }
+
+        internal static void Bleed(CrownUnitState source,CrownUnitState target,string skillId,int amount,int turns,int maximumLayers)
+        {
+            int count=0,earliest=-1;
+            for(int i=0;i<target.Buffs.Count;i++)
+            {
+                var layer=target.Buffs[i];
+                if(layer.Kind!=CrownBuffKind.Bleeding)continue;
+                count++;
+                if(earliest<0 || layer.Stacks<target.Buffs[earliest].Stacks)earliest=i;
+            }
+            var newLayer=new CrownUnitBuff{Kind=CrownBuffKind.Bleeding,SourceId=skillId,SourceActorId=source.Id,
+                SourcePlayer=source.Owner,EffectAmount=amount,Stacks=turns};
+            if(count<maximumLayers)target.Buffs.Add(newLayer);
+            else
+            {
+                // Insert a refreshed layer after existing layers so ties continue to favor the oldest application.
+                target.Buffs.RemoveAt(earliest);
+                target.Buffs.Add(newLayer);
+            }
+            CrownUnitChanges.Detail(target);
+        }
+
+        private static void TickBleeding(CrownBattleState state,int player)
+        {
+            bool resolved=false;
+            foreach(var unit in state.Units)
+            {
+                if(unit.Owner!=player || unit.Hp<=0)continue;
+                for(int i=0;i<unit.Buffs.Count && unit.Hp>0;)
+                {
+                    var layer=unit.Buffs[i];
+                    if(layer.Kind!=CrownBuffKind.Bleeding){i++;continue;}
+                    if(--layer.Stacks<=0)unit.Buffs.RemoveAt(i);
+                    else unit.Buffs[i++]=layer;
+                    CrownCombatRules.ApplyEffectLifeLoss(state,layer.SourceActorId,layer.SourcePlayer,unit,layer.EffectAmount,layer.SourceId);
+                    resolved=true;
+                }
+            }
+            if(resolved)CrownCombatRules.CollectDead(state);
+        }
+
+        internal static void Bloodlust(CrownUnitState caster, CrownUnitState target, int move)
+        {
+            string name = LocApi.GetLocText("CROWN_GEORI_BLOODLUST_NAME");
+            string duration = LocApi.GetLocText("CROWN_HERO_BUFF_CURRENT_TURN");
+            var movement = new CrownAttributeSource
+            {
+                Id = BloodlustSource,
+                Description = name,
+                Duration = duration
+            };
+            movement.Changes.Add(new CrownAttributeChange { Attribute = ECrownAttribute.Move, Flat = move, Multiplier = 1 });
+            CrownAttributeRules.SetTemporary(target, movement);
+            CrownAttributeRules.SetTemporary(target, new CrownAttributeSource
+            {
+                Id = BloodlustAttackSource,
+                Description = name,
+                Duration = duration,
+                AttackExcludedTags = ECrownAttackTag.Healing,
+                RollRules = new[] { new CrownAttackRollModifier { Advantage = 1 } }
+            });
+            StoreStatus(target, new CrownUnitBuff { Kind = CrownBuffKind.Bloodlust, SourceId = BloodlustSource, SourcePlayer = caster.Owner });
+        }
+
+        internal static void StoreStatus(CrownUnitState unit, CrownUnitBuff status)
+        {
+            int index = unit.Buffs.FindIndex(buff => buff.Kind == status.Kind);
+            CrownUnitChanges.Detail(unit);
+            if (index < 0) unit.Buffs.Add(status);
+            else unit.Buffs[index] = status;
+        }
+    }
+}

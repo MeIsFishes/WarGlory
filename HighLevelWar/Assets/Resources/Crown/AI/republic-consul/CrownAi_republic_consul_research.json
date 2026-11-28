@@ -16,6 +16,7 @@
     "republic-smith-guild",
     "republic-missionary-zeal",
     "republic-justification",
+    "republic-inquisition",
     "republic-enlistment",
     "republic-quenching-3",
     "republic-chainmail-3",
@@ -24,6 +25,7 @@
     "republic-armor-shred",
     "republic-industrial-guild",
     "republic-in-fathers-name",
+    "republic-scholasticism",
     "republic-professional-army",
     "republic-wartime-law",
     "republic-agriculture-guild"
@@ -44,6 +46,7 @@
     "republic-smith-guild": "AiRepublicTechnologyScore",
     "republic-missionary-zeal": "AiRepublicTechnologyScore",
     "republic-justification": "AiRepublicTechnologyScore",
+    "republic-inquisition": "AiRepublicTechnologyScore",
     "republic-enlistment": "AiRepublicTechnologyScore",
     "republic-quenching-3": "AiRepublicTechnologyScore",
     "republic-chainmail-3": "AiRepublicTechnologyScore",
@@ -52,6 +55,7 @@
     "republic-armor-shred": "AiRepublicTechnologyScore",
     "republic-industrial-guild": "AiRepublicTechnologyScore",
     "republic-in-fathers-name": "AiRepublicTechnologyScore",
+    "republic-scholasticism": "AiRepublicTechnologyScore",
     "republic-professional-army": "AiRepublicTechnologyScore",
     "republic-wartime-law": "AiRepublicTechnologyScore",
     "republic-agriculture-guild": "AiRepublicTechnologyScore"
@@ -72,6 +76,7 @@
     "republic-smith-guild": 110,
     "republic-missionary-zeal": 100,
     "republic-justification": 115,
+    "republic-inquisition": 115,
     "republic-enlistment": 85,
     "republic-quenching-3": 120,
     "republic-chainmail-3": 115,
@@ -80,6 +85,7 @@
     "republic-armor-shred": 125,
     "republic-industrial-guild": 105,
     "republic-in-fathers-name": 120,
+    "republic-scholasticism": 120,
     "republic-professional-army": 85,
     "republic-wartime-law": 110,
     "republic-agriculture-guild": 110

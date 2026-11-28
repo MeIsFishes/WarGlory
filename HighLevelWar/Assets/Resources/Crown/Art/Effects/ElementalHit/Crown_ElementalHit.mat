@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Crown_ElementalHit
+  m_Shader: {fileID: 4800000, guid: f938960bbf0c1c64b88ac0dcda160360, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _FlameAtlas:
+        m_Texture: {fileID: 2800000, guid: c1673c3c30404584d8e0b493f4c6e256, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Icicle:
+        m_Texture: {fileID: 2800000, guid: 483510a5290525149b7bc1f03801231f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ReactionTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Flash: 1
+    - _HealingWave: 1
+    - _Seed: 0
+    m_Colors:
+    - _FleckFade: {r: 0.2, g: 0.35, b: 0.98, a: 1}
+    - _FleckInner: {r: 1, g: 0.72, b: 0.25, a: 1}
+    - _FleckOuter: {r: 1, g: 0.24, b: 0.025, a: 1}
+    - _FleckShape: {r: 14, g: 1, b: 1, a: 1}
+    - _HealingMix: {r: 0.55, g: 0.12, b: 0.55, a: 0.22}
+    - _HolyMix: {r: 0.82, g: 0.69, b: 0, a: 0}
+    - _Reaction: {r: 8, g: 0.15, b: 0.288, a: 1}
+    - _ReactionRect: {r: 0, g: 0, b: 1, a: 1}
+  m_BuildTextureStacks: []

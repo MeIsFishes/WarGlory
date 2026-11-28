@@ -7,6 +7,8 @@ namespace HighLevelWar
     {
         private static readonly Unity.Profiling.ProfilerMarker executeMarker=new("HighLevelWar.Action.Execute");
         public static string Execute(CrownBattleState s,CrownAction action)
+            =>Execute(s,action,false,null,null);
+        internal static string Execute(CrownBattleState s,CrownAction action,bool fromPointCandidates,CrownAttackProfile? weapon,CrownSkillRules.CastTarget? cast)
         {
             using var profile=executeMarker.Auto();
             using var resources=CrownResourceRules.Batch(s);
@@ -16,14 +18,14 @@ namespace HighLevelWar
             s.PendingAttackDeaths.Clear();
             try
             {
-                string error=ExecuteCore(s,action);result=error??"accepted";
+                string error=ExecuteCore(s,action,fromPointCandidates,weapon,cast);result=error??"accepted";
                 if(error==null)CrownResourceRules.Changed(s);
                 return error;
             }
             finally{s.PendingAttackDeaths.Clear();CrownRuleDiagnostics.Action(s,action,revision,"after",result);}
         }
 
-        private static string ExecuteCore(CrownBattleState s,CrownAction action)
+        private static string ExecuteCore(CrownBattleState s,CrownAction action,bool fromPointCandidates,CrownAttackProfile? weapon,CrownSkillRules.CastTarget? cast)
         {
             if(action.Revision!=s.Revision || action.Player!=s.CurrentPlayer) return s.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0003");
             if(s.Phase!=CrownPhase.Ready || s.Winner!=-2)return s.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0005");
@@ -42,6 +44,7 @@ namespace HighLevelWar
             {
                 case CrownActionKind.AssignUnitBonus:error=CrownUnitBonusRules.Assign(s,b,action.RecruitId);break;
                 case CrownActionKind.Recruit:error=CrownEconomyRules.Recruit(s,b,action.RecruitId,action.HasRecruitPlacement?action.Destination:null);break;
+                case CrownActionKind.ReviveHero:error=CrownHeroRules.Revive(s,b,action.Unit,action.HasRecruitPlacement?action.Destination:null);break;
                 case CrownActionKind.BeginRitual:error=CrownMythicRitualRules.Start(s,b,action.RecruitId);break;
                 case CrownActionKind.Research:error=CrownTechnologyRules.Start(s,b,action.TechnologyId);break;
                 case CrownActionKind.Construction:error=CrownSettlementConstructionRules.Start(s,b,action.ConstructionStageId,action.RecruitId);break;
@@ -58,11 +61,11 @@ namespace HighLevelWar
                     }
                     break;
                 case CrownActionKind.Command:error=Command(s);break;
-                case CrownActionKind.Skill:error=CrownSkillRules.Execute(s,action);break;
+                case CrownActionKind.Skill:error=CrownSkillRules.Execute(s,action,cast);break;
                 case CrownActionKind.BuyHeroUpgrade:error=CrownHeroRules.BuyUpgrade(s,actor,action.HeroUpgradeId);break;
                 case CrownActionKind.EndTurn:EndTurn(s);error=null;break;
                 case CrownActionKind.Surrender:Surrender(s);error=null;break;
-                default:error=UnitAction(s,action);break;
+                default:error=UnitAction(s,action,actor,fromPointCandidates,weapon);break;
             }
             if(error!=null){CrownBattleLog.Abort(s);s.LastMessage=error;return error;}
             CrownChannelRules.Validate(s);
@@ -73,6 +76,7 @@ namespace HighLevelWar
             CrownAiSquads.Prune(s);
             CrownBoardRules.UpdateVisibility(s);
             if(trackUnit)CrownAiUnitBehavior.RecordOutcome(s,action,originalCell,originalDistance);
+            CrownBattleLog.PresentConstructionCompletions(s);
             if(s.Events.Count>0)CrownPresentation.RecordKnowledge(s,default);
             if(s.Events.Count>0)
             {
@@ -85,35 +89,37 @@ namespace HighLevelWar
             CrownBattleLog.Commit(s,action);
             return null;
         }
-        private static string UnitAction(CrownBattleState s,CrownAction a)
+        private static string UnitAction(CrownBattleState s,CrownAction a,CrownUnitState u,bool fromPointCandidates,CrownAttackProfile? weapon)
         {
-            var u=s.Units.Find(x=>x.Id==a.Unit);
-            if(u==null || u.Owner!=s.CurrentPlayer || u.Acted || u.Hp<=0)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0007");
-            if(u.Channel!=null || CrownSummonRules.ActionBlocked(u))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
-            string error=CrownBoardRules.ValidatePath(s,u,a.Path,a.Destination);if(error!=null)return error;
-            var d=CrownBoardRules.UnitData(u);var target=s.Units.Find(x=>x.Id==a.Target);
-            switch(a.Kind)
+            var target=s.Units.Find(x=>x.Id==a.Target);
+            var center=a.Kind==CrownActionKind.Scatter?new CrownCell(a.Target%CrownBoardRules.Map(s).Width,a.Target/CrownBoardRules.Map(s).Width):default;
+            if(!fromPointCandidates)
             {
-                case CrownActionKind.Attack:
-                    error=CrownCombatRules.AttackError(s,u,a.Destination,target,a.AttackId);break;
-                case CrownActionKind.Scatter:error=CrownCombatRules.ScatterError(s,u,a.Destination,new CrownCell(a.Target%CrownBoardRules.Map(s).Width,a.Target/CrownBoardRules.Map(s).Width),a.AttackId);break;
-                case CrownActionKind.Heal:
-                    error=HealError(s,u,a.Destination,target,a.AttackId);break;
-                case CrownActionKind.Capture:
-                    return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0008");
-                case CrownActionKind.Wait:error=null;break;
-                default:return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0009");
+                if(u==null || u.Acted)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0007");
+                if(u.Channel!=null || CrownSummonRules.ActionBlocked(u))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
+                string error=CrownBoardRules.ValidatePath(s,u,a.Path,a.Destination);if(error!=null)return error;
+                string problem=a.Kind switch
+                {
+                    CrownActionKind.Attack=>CrownCombatRules.AttackProblem(s,u,a.Destination,target,a.AttackId,out weapon,explain:true),
+                    CrownActionKind.Scatter=>CrownCombatRules.ScatterProblem(s,u,a.Destination,center,a.AttackId,out weapon),
+                    CrownActionKind.Heal=>CrownHealingRules.HealingProblem(s,u,a.Destination,target,a.AttackId,out weapon),
+                    CrownActionKind.Wait=>null,
+                    CrownActionKind.Capture=>"CROWN_TEXT_0008",
+                    _=>"CROWN_TEXT_0009"
+                };
+                if(problem!=null)return BbxCommon.LocApi.GetLocText(problem);
             }
-            if(error!=null)return error;
             bool moving=a.Path.Count>0;
             if(!Move(s,u,a))return null;
+            // Movement can dispatch effects and alter the weapon or its target before impact.
+            if(moving)weapon=null;
             switch(a.Kind)
             {
-                case CrownActionKind.Attack:CrownCombatRules.Resolve(s,u,target,default,false,a.AttackId);return null;
+                case CrownActionKind.Attack:CrownCombatRules.ResolveAttack(s,u,target,default,false,a.AttackId,weapon);return null;
                 case CrownActionKind.Scatter:
-                    CrownCombatRules.Resolve(s,u,null,new CrownCell(a.Target%CrownBoardRules.Map(s).Width,a.Target/CrownBoardRules.Map(s).Width),true,a.AttackId);return null;
+                    CrownCombatRules.ResolveAttack(s,u,null,center,true,a.AttackId,weapon);return null;
                 case CrownActionKind.Heal:
-                    return CrownHealingRules.Resolve(s,u,target,a.AttackId);
+                    return CrownHealingRules.Resolve(s,u,target,a.AttackId,false,false,out _,weapon:weapon);
             }
             u.Acted=a.Kind!=CrownActionKind.Wait || !moving;return null;
         }
@@ -149,10 +155,13 @@ namespace HighLevelWar
         private static bool Move(CrownBattleState s,CrownUnitState u,CrownAction action)
         {
             var original=u.Cell;var lastEmpty=u.Cell;
-            foreach(var cell in action.Path)
+            bool canFlyOver=CrownBoardRules.CanFlyOverUnits(CrownBoardRules.UnitData(u));
+            for(int i=0;i<action.Path.Count;i++)
             {
+                var cell=action.Path[i];
                 u.Moved=true;u.MovementSpent+=CrownBoardRules.FootprintCost(s,CrownBoardRules.UnitData(u),cell);
-                var other=CrownBoardRules.Occupant(s,u,cell,true);
+                // The landing check includes hidden units and every cell of the mover's footprint.
+                var other=canFlyOver && i<action.Path.Count-1?null:CrownBoardRules.Occupant(s,u,cell,!canFlyOver);
                 if(other!=null)
                 {
                     if(!s.Intel[u.Owner].RevealedUnits.Contains(other.Id))s.Intel[u.Owner].RevealedUnits.Add(other.Id);
@@ -177,7 +186,10 @@ namespace HighLevelWar
             b.CapturePoints++;u.CaptureBuilding=b.Id;u.CaptureProgress=b.CapturePoints;
             if(b.CapturePoints>=3)
             {
-                int former=b.Owner;CrownSettlementConstructionRules.Clear(s,b,ECrownSettlementClearReason.Captured);
+                int former=b.Owner;
+                int removed=b.CompletedConstruction.Count,prosperity=b.Prosperity;
+                CrownSettlementConstructionRules.Clear(s,b,ECrownSettlementClearReason.Captured);
+                CrownTechnologyRules.RewardPlunder(s,u.Owner,former,def,prosperity,removed);
                 CrownSettlementChanges.Set(s,b,u.Owner,0);b.CapturePoints=0;b.CaptureOwner=-1;
                 b.CaptureCelebration=!def.Headquarters;CrownEconomyRules.ClearOrder(s,b);
                 foreach(var unit in s.Units)if(unit.CaptureBuilding==b.Id){unit.CaptureProgress=0;unit.CaptureBuilding=null;}
@@ -251,18 +263,33 @@ namespace HighLevelWar
             foreach(var def in CrownBoardRules.Map(s).Buildings)
             {
                 if(def.Headquarters)continue;var b=CrownBoardRules.Building(s,def.Id);if(b.Owner!=player)continue;
-                bool enemy=s.Units.Exists(u=>u.Hp>0 && CrownTeamRules.IsEnemy(s,u.Owner,player) && CrownBoardRules.Footprint(u).Intersects(def));
-                int previousProsperity=b.Prosperity;
+                CrownUnitState occupier=null;
+                bool enemy=false;
+                foreach(var unit in s.Units)
+                {
+                    if(unit.Hp<=0 || !CrownTeamRules.IsEnemy(s,unit.Owner,player) || !CrownBoardRules.Footprint(unit).Intersects(def))continue;
+                    enemy=true;
+                    if(unit.Owner<0)continue;
+                    long arrival=unit.VillageArrival>0?unit.VillageArrival:unit.Id;
+                    long first=occupier==null?long.MaxValue:occupier.VillageArrival>0?occupier.VillageArrival:occupier.Id;
+                    if(occupier==null || arrival<first || arrival==first && unit.Id<occupier.Id)occupier=unit;
+                }
+                int previousProsperity=b.Prosperity,removed=0;
                 CrownSettlementChanges.Set(s,b,b.Owner,SettledProsperity(b.Prosperity,enemy));
                 if(enemy && previousProsperity>0 && b.Prosperity==0)
+                {
+                    removed=b.CompletedConstruction.Count;
                     CrownSettlementConstructionRules.Clear(s,b,ECrownSettlementClearReason.ProsperityLost);
+                }
                 bool friendly=s.Units.Exists(u=>u.Hp>0 && CrownTeamRules.SameTeam(s,u.Owner,player) && CrownBoardRules.Footprint(u).Intersects(def));
                 if(enemy && b.Prosperity==0 && !friendly)
                 {
+                    removed+=b.CompletedConstruction.Count;
                     CrownSettlementConstructionRules.Clear(s,b,ECrownSettlementClearReason.Neutralized);
                     CrownSettlementChanges.Set(s,b,-1,b.Prosperity);b.CapturePoints=0;b.CaptureOwner=-1;b.CaptureCelebration=false;CrownEconomyRules.ClearOrder(s,b);
                     CrownBattleLog.Add(s,new CrownBattleEvent{Kind="村庄中立",Cell=def.Anchor,SubjectId=b.Id});
                 }
+                if(occupier!=null)CrownTechnologyRules.RewardPlunder(s,occupier.Owner,player,def,previousProsperity-b.Prosperity,removed);
             }
             CrownResourceRules.Changed(s);
         }
@@ -284,7 +311,8 @@ namespace HighLevelWar
                 {
                     var unit=s.Units[i];
                     CrownBattleLog.Add(s,new CrownBattleEvent{Kind="撤离",Target=unit.Id,Cell=unit.Cell});
-                    CrownUnitChanges.Notify(s,CrownUnitChangeKind.Removed,unit);s.Units.RemoveAt(i);unit.CollectToPool();
+                    CrownUnitChanges.Notify(s,CrownUnitChangeKind.Removed,unit);s.Units.RemoveAt(i);
+                    CrownHeroRules.SettleRemovedUnit(s,unit);
                 }
             foreach(var building in s.Buildings)
                 if(building.Owner==player)
@@ -325,6 +353,8 @@ namespace HighLevelWar
             CrownBuffRules.Dispatch(s,CrownCombatEventKind.OwnTurnEnded,player:s.CurrentPlayer);
             CrownTerritoryRules.ResolveEndTurnHazards(s);
             RefreshVillagePresence(s);
+            // The defender has had a complete turn, including its hazards, before the next side starts.
+            if(s.PointScenario?.FinishTurn(s)==true)return;
             CheckVictory(s);if(s.Winner!=-2)return;
             AdvanceTurn(s,true);
         }
@@ -337,7 +367,7 @@ namespace HighLevelWar
                 RefreshVillagePresence(s);
                 CheckVictory(s);if(s.Winner!=-2)return;
             }
-            foreach(var u in s.Units)if(u.Owner==s.CurrentPlayer)u.TemporaryMove=0;
+            foreach(var u in s.Units)if(u.Owner==s.CurrentPlayer && u.TemporaryMove!=0){u.TemporaryMove=0;CrownUnitChanges.Detail(u);}
             int next=CrownSetupRules.NextPlayer(s,s.CurrentPlayer);
             int currentOrder=(s.CurrentPlayer-s.FirstPlayer+s.Armies.Length)%s.Armies.Length;
             int nextOrder=(next-s.FirstPlayer+s.Armies.Length)%s.Armies.Length;
@@ -345,7 +375,7 @@ namespace HighLevelWar
             {
                 CrownBuffRules.Dispatch(s,CrownCombatEventKind.OwnTurnEnded,player:-1);
 
-                s.Round++;CrownBuffRules.Dispatch(s,CrownCombatEventKind.OwnTurnStarted,player:-1);foreach(var u in s.Units)if(u.Owner<0){CrownTemporaryShieldRules.Expire(s,u);u.Shield=CrownBoardRules.UnitData(u).Shield;}
+                s.Round++;CrownBuffRules.Dispatch(s,CrownCombatEventKind.OwnTurnStarted,player:-1);foreach(var u in s.Units)if(u.Owner<0){CrownTemporaryShieldRules.Expire(s,u);u.Shield=CrownBoardRules.UnitData(u).Shield;CrownUnitChanges.Detail(u);}
             }
             s.CurrentPlayer=next;CrownEconomyRules.BeginTurn(s);
         }
@@ -369,7 +399,7 @@ namespace HighLevelWar
         }
         public static void CheckVictory(CrownBattleState s)
         {
-            if(s.Winner!=-2)return;
+            if(s.Winner!=-2 || s.PointScenario!=null)return;
             // Complete every personal retirement before considering any team winner.
             for(int p=0;p<s.Armies.Length;p++)
                 if(CrownTeamRules.IsAlive(s,p) && !s.Units.Exists(u=>u.Owner==p && u.Hp>0 && u.Summon==null))Retire(s,p);

@@ -3,6 +3,14 @@ namespace HighLevelWar
 {
     public static class CrownAudio
     {
+        private sealed class MutedOutput : IFrameAnimationAudioOptionsOutput
+        {
+            public void PlayAnimationAudio(string key,float volume) { }
+            public AudioHandle PlayAnimationAudio(string key,AudioPlayOptions options)=>default;
+            public void StopAnimationAudio(AudioHandle handle) { }
+        }
+        internal static readonly IFrameAnimationAudioOptionsOutput MutedAnimationOutput=new MutedOutput();
+
         private sealed class CueOutput : IFrameAnimationAudioOptionsOutput
         {
             public void PlayAnimationAudio(string key,float volume)

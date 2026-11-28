@@ -17,7 +17,7 @@ namespace HighLevelWar
             string ability=d.AttackIds.Length>0 && new CrownAttackProfile(d,d.AttackIds[0]).Definition.IsHealing?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0810")+d.HealRange+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0811")+d.HealMin+"—"+d.HealMax+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0812"):d.Scatter?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0813")+d.ScatterCount+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0814"):d.Reload?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0815"):d.Indirect?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0816"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0818");
             if(d.Regeneration>0)ability+=BbxCommon.LocApi.GetLocText("CROWN_ABILITY_REGENERATION",d.Regeneration);
             if(d.Scatter)ability+=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0826");
-            if(d.Reload)ability+=BbxCommon.LocApi.GetLocText("CROWN_RELOAD_TURNS",new CrownAttackProfile(d,d.AttackIds[0]).Definition.ReloadTurns);
+            if(d.Reload)ability+=BbxCommon.LocApi.GetLocText("CROWN_RELOAD_TURNS",new CrownAttackProfile(d,d.AttackIds[0]).ReloadTurns);
             foreach(var attackId in d.AttackIds)
             {
                 var attack=new CrownAttackProfile(d,attackId);

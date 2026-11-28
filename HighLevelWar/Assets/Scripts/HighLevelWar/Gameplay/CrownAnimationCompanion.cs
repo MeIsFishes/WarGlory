@@ -10,6 +10,7 @@ namespace HighLevelWar
         private string taskKey;
         private long interactionToken=long.MinValue;
         private IFrameAnimationAudioOptionsOutput output;
+        private bool impactPlayed;
         public bool Matches(CrownAnimationData animation)=>taskKey==animation.CompanionTaskKey;
         public void Initialize(CrownAnimationData animation,IFrameAnimationAudioOptionsOutput audio=null)
         {
@@ -21,6 +22,12 @@ namespace HighLevelWar
             if(interactionToken==token)return;
             interactionToken=token;
             CrownAudio.PlayTask(animation.InteractionTaskKey,this,animation);
+        }
+        public void Impact(string key,AudioPlayOptions options)
+        {
+            if(impactPlayed)return;
+            impactPlayed=true;
+            PlayAnimationAudio(key,options);
         }
         public void PlayAnimationAudio(string key,float volume)
         {var options=AudioPlayOptions.Default;options.Volume=volume;PlayAnimationAudio(key,options);}
@@ -36,7 +43,7 @@ namespace HighLevelWar
         protected override void OnCollect()
         {
             foreach(var handle in handles)if(output!=null)output.StopAnimationAudio(handle);else AudioApi.Stop(handle);
-            handles.Clear();output=null;taskKey=null;interactionToken=long.MinValue;
+            handles.Clear();output=null;taskKey=null;interactionToken=long.MinValue;impactPlayed=false;
         }
     }
 }

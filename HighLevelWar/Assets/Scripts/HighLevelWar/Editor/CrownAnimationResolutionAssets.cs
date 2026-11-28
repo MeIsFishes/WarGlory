@@ -34,6 +34,14 @@ namespace HighLevelWar.Editor
             public int ReferenceWidth=1920,ReferenceHeight=1080;
             public float MaximumZoom=CrownMapZoom.Maximum;
             public List<Entry> Entries=new();
+            public List<CanvasTransform> CanvasTransforms=new();
+        }
+        [Serializable] public sealed class CanvasTransform
+        {
+            public string Guid;
+            public float Scale=1;
+            public Vector2 OffsetUv;
+            public bool Pending;
         }
         private static Manifest manifest;
         private static List<Entry> exportEntries;
@@ -119,7 +127,11 @@ namespace HighLevelWar.Editor
                     Complete=true,PreserveReason="Explicit full-resolution shared sprite import"});
             }
             foreach(var entry in pending)
-            {data.Entries.RemoveAll(e=>e.RuntimePath.Replace('\\','/')==entry.RuntimePath);data.Entries.Add(entry);}
+            {
+                data.Entries.RemoveAll(e=>e.RuntimePath.Replace('\\','/')==entry.RuntimePath);data.Entries.Add(entry);
+                var transform=data.CanvasTransforms.Find(t=>t.Guid==entry.Guid);
+                if(transform!=null)transform.Pending=true;
+            }
             data.Entries.Sort((a,b)=>StringComparer.Ordinal.Compare(a.RuntimePath,b.RuntimePath));
             manifest=data;sourceFiles=null;Save();
             return "Recorded "+pending.Count+" full-resolution imports; unrelated entries preserved";
@@ -155,7 +167,9 @@ namespace HighLevelWar.Editor
                     throw new InvalidOperationException("Source and runtime must both be removed first: "+path);
                 removed.Add(path);
             }
+            var removedGuids=data.Entries.Where(e=>removed.Contains(e.RuntimePath.Replace('\\','/'))).Select(e=>e.Guid).ToHashSet();
             int count=data.Entries.RemoveAll(e=>removed.Contains(e.RuntimePath.Replace('\\','/')));
+            data.CanvasTransforms.RemoveAll(t=>removedGuids.Contains(t.Guid));
             manifest=data;sourceFiles=null;Save();return "Forgot "+count+" removed sprite records";
         }
 
@@ -274,9 +288,31 @@ namespace HighLevelWar.Editor
         private static Manifest ReadManifest()
         {
             var data=File.Exists(ManifestPath)?JsonUtility.FromJson<Manifest>(File.ReadAllText(ManifestPath)):new Manifest();
+            data.CanvasTransforms??=new();
             foreach(var e in data.Entries)
                 if(string.IsNullOrEmpty(e.OutputSourceHash) && !string.IsNullOrEmpty(e.OutputHash))e.OutputSourceHash=e.SourceHash;
             return data;
+        }
+
+        /// <summary>Transforms the runtime image within its original canvas; the source PNG is read-only.</summary>
+        public static void SetCanvasTransform(string spriteKey,float scale,Vector2 offsetUv)
+        {
+            if(running || EditorApplication.isPlaying || EditorApplication.isCompiling)
+                throw new InvalidOperationException("Idle Edit Mode required");
+            if(!float.IsFinite(scale) || scale<=0 || !float.IsFinite(offsetUv.x) || !float.IsFinite(offsetUv.y))
+                throw new ArgumentException("A positive finite scale and finite UV offset are required");
+            var data=ReadManifest();
+            var entry=data.Entries.SingleOrDefault(e=>e.Key==spriteKey)
+                ??throw new ArgumentException("Unregistered sprite: "+spriteKey);
+            var transform=data.CanvasTransforms.Find(t=>t.Guid==entry.Guid);
+            if(transform==null)
+            {
+                transform=new CanvasTransform{Guid=entry.Guid};
+                data.CanvasTransforms.Add(transform);
+            }
+            if(transform.Scale==scale && transform.OffsetUv.Equals(offsetUv))return;
+            transform.Scale=scale;transform.OffsetUv=offsetUv;transform.Pending=true;
+            manifest=data;Save();
         }
 
         // Explicitly called by authoring importers before they import a newly generated full-resolution PNG.
@@ -341,18 +377,18 @@ namespace HighLevelWar.Editor
             manifest.Entries.Sort((a,b)=>StringComparer.Ordinal.Compare(a.RuntimePath,b.RuntimePath));exportEntries=null;next=0;Save();Progress("planned",null);
             return "Planned "+entries.Count+" measured shared sprites; unrelated entries preserved";
         }
-        public static string Plan(string[] visuals=null)
+        public static string Plan(string[] visuals=null,string[] spriteKeys=null)
         {
             if(running || EditorApplication.isPlaying || EditorApplication.isCompiling)throw new InvalidOperationException("Idle Edit Mode required");
             using var projectileDataScope=new CrownVerificationDataScope();
             manifest=ReadManifest();exportEntries=null;next=0;Progress("planning",null);
             try
             {
-                string result=BuildPlan(visuals);Progress("planned",null);return result;
+                string result=BuildPlan(visuals,spriteKeys);Progress("planned",null);return result;
             }
             catch(Exception error){Progress("failed",error.ToString());throw;}
         }
-        private static string BuildPlan(string[] visuals)
+        private static string BuildPlan(string[] visuals,string[] spriteKeys)
         {
             manifest.MaximumZoom=CrownMapZoom.Maximum;
             var old=manifest.Entries.ToDictionary(e=>e.RuntimePath,StringComparer.Ordinal);
@@ -452,8 +488,11 @@ namespace HighLevelWar.Editor
                     string projectile=clip.ActionSettings?.ProjectileKey;
                     if(!string.IsNullOrEmpty(projectile) && entries.ContainsKey(projectile))unselectedUses.Add(projectile);
                 }
-            manifest=new Manifest();
-            if(requested!=null)manifest.Entries.AddRange(old.Values.Where(e=>!entries.ContainsKey(e.Key)));
+            var outputKeys=spriteKeys==null?null:new HashSet<string>(spriteKeys,StringComparer.Ordinal);
+            if(outputKeys!=null && (requested==null || outputKeys.Count==0 || outputKeys.Any(k=>!entries.ContainsKey(k))))
+                throw new ArgumentException("Scoped sprites must be used by the requested visuals");
+            manifest=new Manifest{CanvasTransforms=manifest.CanvasTransforms};
+            if(requested!=null)manifest.Entries.AddRange(old.Values.Where(e=>!entries.ContainsKey(e.Key) || outputKeys!=null && !outputKeys.Contains(e.Key)));
             else manifest.Entries.AddRange(old.Values.Where(e=>e.SourcePath.StartsWith(GeneralSourceRoot,StringComparison.Ordinal)&&!entries.ContainsKey(e.Key)));
             foreach(var entry in entries.Values)
                 if(referenced.Contains(entry.RuntimePath))entry.PreserveReason="Referenced by runtime prefab/material";
@@ -471,6 +510,7 @@ namespace HighLevelWar.Editor
             }
             foreach(var e in entries.Values.OrderBy(e=>e.RuntimePath,StringComparer.Ordinal))
             {
+                if(outputKeys!=null && !outputKeys.Contains(e.Key))continue;
                 if(requested!=null && string.IsNullOrEmpty(e.PreserveReason) && !unselectedUses.Contains(e.Key))
                     e.RequiredLongEdge=currentNeeds[e.Key];
                 float factor=!string.IsNullOrEmpty(e.PreserveReason)?1:Mathf.Min(1,e.RequiredLongEdge/Mathf.Max(e.SourceWidth,e.SourceHeight));
@@ -550,11 +590,16 @@ namespace HighLevelWar.Editor
             grassRegions.TryGetValue(e.Key,out var grass);
             string grassHash=string.Empty,annotationPath=null;
             if(grass!=null)annotationPath=ReadGroundAnnotation(e,grass,sourceHash,out grassHash);
+            var transform=manifest.CanvasTransforms.Find(t=>t.Guid==e.Guid);
+            float canvasScale=transform?.Scale??1;
+            var canvasOffset=transform?.OffsetUv??Vector2.zero;
+            bool transformCanvas=canvasScale!=1 || canvasOffset!=Vector2.zero;
             var current=ReadSize(e.RuntimePath);
-            if(sourceHash==e.OutputSourceHash && runtimeHash==e.OutputHash && current.x==e.Width && current.y==e.Height && string.Equals(grassHash,e.OutputGrassHash??string.Empty,StringComparison.Ordinal))
+            if(transform?.Pending!=true && sourceHash==e.OutputSourceHash && runtimeHash==e.OutputHash &&
+                current.x==e.Width && current.y==e.Height && string.Equals(grassHash,e.OutputGrassHash??string.Empty,StringComparison.Ordinal))
             {e.Complete=true;e.OutputBytes=new FileInfo(e.RuntimePath).Length;return;}
             if(runtimeHash!=sourceHash && runtimeHash!=e.OutputHash)throw new IOException("Concurrent runtime edit: "+e.RuntimePath);
-            if(e.Width==e.SourceWidth && e.Height==e.SourceHeight && grass==null)
+            if(e.Width==e.SourceWidth && e.Height==e.SourceHeight && grass==null && !transformCanvas)
             {
                 if(runtimeHash!=sourceHash)File.Copy(e.SourcePath,e.RuntimePath,true);
             }
@@ -572,7 +617,9 @@ namespace HighLevelWar.Editor
                     full.filterMode=FilterMode.Trilinear;full.wrapMode=TextureWrapMode.Clamp;
                     Graphics.Blit(source,full,downsample,0);full.GenerateMips();
                     small=RenderTexture.GetTemporary(e.Width,e.Height,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);
-                    downsample.SetFloat("_SourceLod",Mathf.Max(0,Mathf.Log(Mathf.Max(source.width/(float)e.Width,source.height/(float)e.Height),2)));
+                    float sourceFootprint=Mathf.Max(source.width/(float)e.Width,source.height/(float)e.Height)/canvasScale;
+                    downsample.SetFloat("_SourceLod",Mathf.Max(0,Mathf.Log(sourceFootprint,2)));
+                    downsample.SetVector("_CanvasTransform",new Vector4(canvasOffset.x,canvasOffset.y,canvasScale,0));
                     Graphics.Blit(full,small,downsample,1);RenderTexture.active=small;
                     result=new Texture2D(e.Width,e.Height,TextureFormat.RGBA32,false,true);
                     result.ReadPixels(new Rect(0,0,e.Width,e.Height),0,0);result.Apply(false);
@@ -586,6 +633,7 @@ namespace HighLevelWar.Editor
                 }
             }
             e.OutputHash=Hash(e.RuntimePath);e.OutputSourceHash=sourceHash;e.OutputGrassHash=grassHash;e.OutputBytes=new FileInfo(e.RuntimePath).Length;e.Complete=true;
+            if(transform!=null)transform.Pending=false;
         }
 
         /// <summary>The same scoped export includes static models and every referenced construction atlas.</summary>

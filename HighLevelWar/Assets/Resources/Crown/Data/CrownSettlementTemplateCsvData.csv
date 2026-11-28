@@ -1,15 +1,6 @@
 Id,DisplayName,ModelId,DefaultFood,DefaultGold,BuildLimit,Placeable,ShapeTag,ConstructionVisualIds,BuildSlots,ConstructionRouteLimit,RecruitmentEnabled,VariantModelIds
 // Unique gameplay template id,Localized display name key,Visual model id in map catalog,Default food income per turn,Default gold income per turn,Cumulative construction stage allowance,Allowed in editor catalog,Footprint category for filtering,Allowed visual ids separated by semicolons,Model relative slot coordinates x;y separated by pipes,Maximum concurrent selected fixed routes independent of art slots,Whether the settlement supports unit recruitment,Additional allowed visual model IDs separated by semicolons; default remains ModelId
 // Associated: CrownSettlementModelCsvData, CrownSettlementVisualCsvData
-village-l-3,CROWN_SETTLEMENT_NAME_village-l-3,village-l-3,50,10,0,true,Corner,,,0,true,
-village-corner-nw,CROWN_SETTLEMENT_NAME_village-corner-nw,village-corner-nw,50,10,0,true,Corner,,,0,true,
-village-corner-se,CROWN_SETTLEMENT_NAME_village-corner-se,village-corner-se,50,10,0,true,Corner,,,0,true,
-village-corner-ne,CROWN_SETTLEMENT_NAME_village-corner-ne,village-corner-ne,50,10,0,true,Corner,,,0,true,
-village-cross-5,CROWN_SETTLEMENT_NAME_village-cross-5,village-cross-5,50,10,2,true,Cross,granary;market;stable;smithy;stable-2;smithy-2,-0.8;0.65|0.8;0.65,2,true,
-village-rectangle-north-6,CROWN_SETTLEMENT_NAME_village-rectangle-north-6,village-rectangle-north-6,50,10,0,true,Rectangle,,,0,true,
-village-rectangle-south-6,CROWN_SETTLEMENT_NAME_village-rectangle-south-6,village-rectangle-south-6,50,10,0,true,Rectangle,,,0,true,
-village-cross-farm-5,CROWN_SETTLEMENT_NAME_village-cross-farm-5,village-cross-farm-5,50,10,0,true,Cross,,,0,true,
-village-cross-market-5,CROWN_SETTLEMENT_NAME_village-cross-market-5,village-cross-market-5,50,10,0,true,Cross,,,0,true,
 hq-empire-1,CROWN_SETTLEMENT_NAME_hq-empire-1,hq-empire-1,50,10,0,false,Square,,,0,true,
 hq-empire-2,CROWN_SETTLEMENT_NAME_hq-empire-2,hq-empire-2,50,10,0,false,Square,,,0,true,
 hq-empire-3,CROWN_SETTLEMENT_NAME_hq-empire-3,hq-empire-3,50,10,0,false,Square,,,0,true,
@@ -21,8 +12,6 @@ forest-village-north,CROWN_SETTLEMENT_NAME_forest-village-north,village-rectangl
 forest-village-south,CROWN_SETTLEMENT_NAME_forest-village-south,village-rectangle-south-6,45,10,1,true,Rectangle,granary;market,,1,true,
 forest-farm,CROWN_SETTLEMENT_NAME_forest-farm,village-cross-farm-5,25,25,1,true,Cross,mill;post,,1,true,
 anse-village,CROWN_ANSE_TEMPLATE_anse-village,anse-village-l-3,30,15,1,true,Square,anse-farm;anse-trade,,1,true,anse-village-north-4;anse-village-west-4;anse-village-east-4
-anse-military-ns,CROWN_ANSE_TEMPLATE_anse-military-ns,anse-military-4,25,5,1,true,Square,anse-barracks;anse-stables,,1,true,
-anse-military-ew,CROWN_ANSE_TEMPLATE_anse-military-ew,anse-military-ew-4,25,5,1,true,Square,anse-forge;anse-cavalry-school,,1,true,
 anse-mercenary,CROWN_ANSE_TEMPLATE_anse-mercenary,anse-mercenary-cross-20,40,15,0,true,Cross,,,0,true,
 anse-recruitment,CROWN_ANSE_BONUS_recruitment,anse-recruitment-4,20,10,2,true,Square,anse-recruitment-1;anse-recruitment-2,,1,true,
 anse-blade,CROWN_ANSE_BONUS_blade,anse-blade-4,20,10,2,true,Square,anse-blade-1;anse-blade-2,,1,true,

@@ -18,6 +18,37 @@ namespace HighLevelWar
                 UnityEditor.SceneManagement.EditorSceneManager.CloseScene(temporary,true);
             }
         }
+        // Only visible Canvas text needs to follow its unit across cameras. Keep every sprite under the fixed overlay.
+        public static void ConfigureStatusText(CrownUnitView view)
+        {
+            if(view.StatusTextLayer!=null)return;
+            view.StatusTextLayer=CopyRect("StatusTextLayer",view.OverlayLayer,view.OverlayLayer);
+            view.StatusTextLayer.anchoredPosition3D=Vector3.zero;
+            view.StatusTextFooter=CopyRect("TextFooter",view.StatusTextLayer,view.UnitFooter);
+            view.AltValuesRoot=CopyRect("AltValues",view.StatusTextFooter,(RectTransform)view.AltStats.transform);
+            view.TemporaryShieldTextBadge=CopyRect("TemporaryShieldTextBadge",view.StatusTextFooter,view.TemporaryShieldBadge);
+            view.Status.rectTransform.SetParent(view.StatusTextFooter,false);
+            for(int i=0;i<view.StatValues.Length;i++)
+            {
+                var value=view.StatValues[i].rectTransform;
+                var icon=view.StatIcons[i].rectTransform;
+                value.SetParent(view.AltValuesRoot,false);
+                value.anchoredPosition+=icon.anchoredPosition;
+                value.gameObject.SetActive(icon.gameObject.activeSelf);
+            }
+            view.TemporaryShieldValue.rectTransform.SetParent(view.TemporaryShieldTextBadge,false);
+            view.Feedback.rectTransform.SetParent(view.StatusTextLayer,false);
+        }
+        private static RectTransform CopyRect(string name,RectTransform parent,RectTransform source)
+        {
+            var rect=CrownUiEditor.Rect(name,parent,0,0,0,0);
+            rect.anchorMin=source.anchorMin;rect.anchorMax=source.anchorMax;rect.pivot=source.pivot;
+            rect.sizeDelta=source.sizeDelta;rect.anchoredPosition3D=source.anchoredPosition3D;
+            rect.localRotation=source.localRotation;rect.localScale=source.localScale;
+            rect.gameObject.layer=source.gameObject.layer;
+            rect.gameObject.SetActive(source.gameObject.activeSelf);
+            return rect;
+        }
         private static void BuildContents()
         {
             CrownUiEditor.EnsureFolders();var root=CrownUiEditor.Rect("CrownUnit",null,0,0,48,48);var view=root.gameObject.AddComponent<CrownUnitView>();
@@ -48,16 +79,16 @@ namespace HighLevelWar
             view.GroundLayer.SetParent(view.UnitLayer,false);
             view.HitFlash=CrownSpriteEditor.Image("HitFlash",view.UnitLayer,0,3,46,46,Color.white);view.HitFlash.preserveAspect=true;view.HitFlash.enabled=false;
             view.Effect=CrownSpriteEditor.Image("Effect",view.OverlayLayer,0,3,46,46,Color.white);view.Effect.preserveAspect=true;view.Effect.enabled=false;
-            view.StatusBacking=CrownUiEditor.Image("UnitStatusBacking",root,16,-14,14,11,new Color(.025f,.045f,.06f,.88f));
+            view.StatusBacking=CrownSpriteEditor.StatusImage("UnitStatusBacking",root,16,-14,14,11,new Color(.025f,.045f,.06f,.88f));
             view.Status=CrownUiEditor.Text("UnitStatus",root,"",16,-14,14,16,10);view.Status.alignment=TMPro.TextAlignmentOptions.Center;view.Status.enableWordWrapping=false;
-            view.HealthTrack=CrownUiEditor.Image("HealthTrack",root,0,0,32,2,new Color(.025f,.045f,.06f));
-            view.HealthTrail=CrownUiEditor.Image("HealthTrail",view.HealthTrack.transform,1,0,30,1,new Color(.4f,.82f,.55f,.45f));view.HealthTrail.enabled=false;
-            view.HealthFill=CrownUiEditor.Image("HealthFill",view.HealthTrack.transform,1,0,30,1,new Color(.4f,.82f,.55f));
-            view.ShieldTrack=CrownUiEditor.Image("ShieldTrack",root,0,0,32,2,new Color(.19f,.36f,.48f));
-            view.ShieldTrail=CrownUiEditor.Image("ShieldTrail",view.ShieldTrack.transform,1,0,30,1,new Color(.45f,.8f,1,.45f));view.ShieldTrail.enabled=false;
-            view.ShieldFill=CrownUiEditor.Image("ShieldFill",view.ShieldTrack.transform,1,0,30,1,new Color(.45f,.8f,1));
-            view.ReloadIcon=CrownUiEditor.Image("ReloadIcon",root,-14,14,18,18,Color.white);view.ReloadIcon.preserveAspect=true;
-            view.ShieldPulse=CrownUiEditor.Rect("ShieldPulse",view.UnitFooter,-14,-5,12,12).gameObject.AddComponent<UnityEngine.UI.RawImage>();
+            view.HealthTrack=CrownSpriteEditor.StatusImage("HealthTrack",root,0,0,32,2,new Color(.025f,.045f,.06f));
+            view.HealthTrail=CrownSpriteEditor.StatusImage("HealthTrail",view.HealthTrack.transform,1,0,30,1,new Color(.4f,.82f,.55f,.45f));view.HealthTrail.enabled=false;
+            view.HealthFill=CrownSpriteEditor.StatusImage("HealthFill",view.HealthTrack.transform,1,0,30,1,new Color(.4f,.82f,.55f));
+            view.ShieldTrack=CrownSpriteEditor.StatusImage("ShieldTrack",root,0,0,32,2,new Color(.19f,.36f,.48f));
+            view.ShieldTrail=CrownSpriteEditor.StatusImage("ShieldTrail",view.ShieldTrack.transform,1,0,30,1,new Color(.45f,.8f,1,.45f));view.ShieldTrail.enabled=false;
+            view.ShieldFill=CrownSpriteEditor.StatusImage("ShieldFill",view.ShieldTrack.transform,1,0,30,1,new Color(.45f,.8f,1));
+            view.ReloadIcon=CrownSpriteEditor.StatusImage("ReloadIcon",root,-14,14,18,18,Color.white);view.ReloadIcon.preserveAspect=true;
+            view.ShieldPulse=CrownSpriteEditor.StatusImage("ShieldPulse",view.UnitFooter,-14,-5,12,12,Color.white);
             view.UnitBounds=CrownUiEditor.Rect("UnitDrawBounds",view.UnitLayer,0,3,46,46);
             view.OcclusionLayer=CrownUiEditor.Rect("OcclusionLayer",root,0,0,48,48);
             view.OcclusionGroup=view.OcclusionLayer.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();view.OcclusionGroup.sortingOrder=CrownSpriteOrder.Ghost;
@@ -71,7 +102,7 @@ namespace HighLevelWar
             view.Feedback=CrownUiEditor.Text("Feedback",view.OverlayLayer,"",0,23,64,28,16);view.Feedback.alignment=TMPro.TextAlignmentOptions.Center;view.Feedback.enableWordWrapping=false;
             view.Feedback.fontSharedMaterial=CrownUiEditor.FeedbackTextMaterial();view.Feedback.UpdateMeshPadding();
             foreach(var graphic in root.GetComponentsInChildren<UnityEngine.UI.Graphic>())graphic.raycastTarget=false;
-            CrownUnitStatusUiLayout.Add(view);
+            CrownUnitStatusUiLayout.Add(view);ConfigureStatusText(view);
             view.TemporaryShieldGlow=CrownSpriteEditor.Image("TemporaryShieldGlow",view.UnitLayer,0,3,46,46,new Color(1,.84f,.4f,0));
             view.TemporaryShieldGlow.material=view.HitFlash.material;view.TemporaryShieldGlow.preserveAspect=true;
             view.TemporaryShieldGlow.enabled=false;

@@ -19,12 +19,16 @@ namespace HighLevelWar
         private bool lastRequestWasEditor;
         private bool ownsCursor;
 
-        private void LateUpdate() => CrownCursor.Tick();
+        private void LateUpdate() { if(ownsCursor)CrownCursor.Tick(); }
         private void OnApplicationFocus(bool focused) { if(!focused)CrownCursor.RestoreSystemCursor(); }
         private void OnDisable() { if(ownsCursor)CrownCursor.Shutdown(); }
 
         protected override void OnAwake()
         {
+#if CROWN_POINT_WORKER
+            UnityEngine.Debug.unityLogger.filterLogType=UnityEngine.LogType.Warning;
+            EnterPointSimulationStageGroup();
+#else
             ownsCursor=true;
             BbxCommon.Ui.UiApi.SetCursorConfinement(true);
             SetLoadingUi<CrownLoadingController>();
@@ -38,7 +42,17 @@ namespace HighLevelWar
                 typeof(TaskSystem));
 
             EnterInitialStageGroup();
+#endif
         }
+
+#if CROWN_POINT_WORKER
+        private void EnterPointSimulationStageGroup()
+        {
+            var stage=StageWrapper.CreateStage("CrownPointSimulation");
+            stage.AddDataGroup("Crown");
+            StageWrapper.SetActiveGameStage(stage);
+        }
+#endif
 
         /// <summary>
         /// 首次初始化必须保留的 GameStage Group 入口。真实模式建立后，以同样方式新增具名入口。
@@ -83,15 +97,30 @@ namespace HighLevelWar
         }
         protected override void OnStageLoadingCompleted(System.Collections.Generic.IReadOnlyList<GameStage> activeStages)
         {
+#if CROWN_POINT_WORKER
+            if(!StageGroupReady && !failedInitialStage)
+            {
+                StageGroupReady=true;
+                UnityEngine.Application.Quit(CrownPointWorker.Run());
+            }
+#else
             StageGroupReady=true;
             inMenu=false;foreach(var stage in activeStages)if(stage.StageName=="CrownMenuStage")inMenu=true;
             if(recoverToMenu){recoverToMenu=false;EnterInitialStageGroup();return;}
             if(loadingError!=null)GetLoadingUi<CrownLoadingController>().ShowFailure();
+#endif
         }
         protected override bool OnStageLoadingFailed(GameStage stage,System.Exception exception)
         {
+#if CROWN_POINT_WORKER
+            failedInitialStage=true;
+            UnityEngine.Debug.LogException(exception);
+            UnityEngine.Application.Quit(1);
+            return true;
+#else
             loadingError=exception.Message;failedInitialStage=stage.StageName!="CrownBattleStage" && stage.StageName!="CrownMapEditorStage";recoverToMenu=!failedInitialStage && EcsApi.GetSingletonRawComponent<CrownFrontEndComponent>()!=null;
             UnityEngine.Debug.LogException(exception);return true;
+#endif
         }
         public void RetryLastLoad()
         {

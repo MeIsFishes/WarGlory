@@ -20,7 +20,8 @@ ID：`Goblin_GrizzikFusion_BoarBomber`；所属哥布林军阀召唤部队，由
 
 ## 5. 天生技能
 
-- 溅射 `mammoth-splash`：沿正式伤害流程对邻近敌人结算附带伤害。
+- **爆破（近战）**（`grizzik-chain-blast`）。近战命中后起爆，十字邻格的其他友军和敌军均会受到爆破伤害。
+- **爆破（远程）**（`grizzik-ranged-splash`）。远程命中后起爆，十字邻格的其他友军和敌军均会受到爆破伤害。
 
 ## 6. 可获得技能
 
@@ -36,11 +37,13 @@ ID：`Goblin_GrizzikFusion_BoarBomber`；所属哥布林军阀召唤部队，由
 - `Goblin_GrizzikFusion_BoarBomber_Movement`；组 `Goblin_GrizzikFusion_BoarBomber_Movement`。
 - `Goblin_GrizzikFusion_BoarBomber_PrimaryAttack`；组 `Goblin_GrizzikFusion_BoarBomber_PrimaryAttack`。
 
-包含双普通待机、双疲劳待机、真实换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
+包含双普通待机、双疲劳待机、四帧换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
 
 ## 8. 动画剧本
 
-普通/疲劳待机分别按既有双姿态循环；移动按原双步时钟与布局播放。近战接触姿态与实际挥动方向一致；远程伤害表现等待正式弹体抵达。受击、致死渐隐和撤离沿原战斗表现记录。
+炸弹脱手时播放一声短促挥动。
+
+普通/疲劳待机分别按既有双姿态循环；移动依次播放接触 A、过步 A、接触 B、过步 B，连续跨格时保持循环相位。近战接触姿态与实际挥动方向一致；远程伤害表现等待正式弹体抵达。受击、致死渐隐和撤离沿原战斗表现记录。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次哥布林叫声，资源键为`Crown_Death_Goblin`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 

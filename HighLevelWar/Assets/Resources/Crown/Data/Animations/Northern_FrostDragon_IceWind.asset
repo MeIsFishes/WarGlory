@@ -170,12 +170,25 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 96
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: '{"material":"Crown/Art/Effects/MagicBolt/Crown_MageBolt","duration":1.8,"properties":[{"name":"_FrostMode","values":[2]},{"name":"_FrostShape","values":[0.28,0.72,0.96,1.35]}]}'
   EffectScaleWithModel: 0
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.1, y: 0.5}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

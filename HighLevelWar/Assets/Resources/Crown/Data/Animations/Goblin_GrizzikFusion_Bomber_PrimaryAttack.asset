@@ -15,11 +15,11 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_Bomber_PrimaryAttack
-  Script: "\u65B0\u98CE\u683C\u57FA\u7840\u7206\u7834\u624B\uFF1A\u8865\u7F00\u6709\u8896\u76AE\u5E03/\u5C42\u80A9\u8863\u6446\u3001\u68D5\u88E4\u62A4\u80EB\u3001\u6B6A\u53CC\u5706\u62A4\u76EE\u955C\u3001\u5355\u675F\u53E3\u5C0F\u888B/\u659C\u5E26\u65B9\u6263\u3001\u84DD\u56F4\u5DFE\u53CA\u65E0\u6761\u7EB9\u8170\u5E03\uFF1B\u540C\u4E00\u7070\u5706\u58F3/\u77ED\u9888/\u53F3\u5F2F\u672A\u71C3\u5F15\u4FE1\uFF0C\u638C\u6258\u4E0B\u4FA7\u3002\u6309\u5C40\u90E8\u4EBA\u4F53\u548C\u5B9E\u9645\u8DB3\u5E95\u767B\u8BB0\uFF0C\u6392\u9664\u62A4\u76EE\u955C/\u5F39\u4F53\uFF1B\u4E0A\u624B\u6295\u63B7\u63A5\u89E6\u5E27\uFF0C\u5F39\u4F53\u4ECD\u8D34\u6307\u95F4\uFF1B\u65E0\u70D8\u7119\u5F39\u9053/\u706B\u70DF/\u5251\u98CE\uFF0C\u72EC\u7ACB\u5F39\u4F53\u7F8E\u672F\u5DF2\u9884\u5907\u4F46\u73A9\u6CD5\u672A\u7ED1\u5B9A\u3002"
+  Script: "\u54E5\u5E03\u6797\u7206\u7834\u624B\u8FDC\u7A0B\u59FF\u6001\u3002\u6295\u63B7\u540E\u91CD\u5FC3\u524D\u79FB\uFF0C\u524D\u817F\u5C48\u819D\u627F\u91CD\uFF0C\u6295\u63B7\u624B\u5728\u80A9\u9AD8\u524D\u6325\u3001\u638C\u5FC3\u671D\u4E0B\uFF0C\u540E\u624B\u5411\u540E\u5E73\u8861\u3002\u53CC\u624B\u7A7A\u624B\u3002\u72EC\u7ACB\u5F39\u4F53\u5728\u63A5\u89E6\u65F6\u4ECE\u524D\u624B\u53F3\u4E0A\u65B9\u51FA\u53D1\uFF1B\u4EBA\u7269\u5E27\u4E0D\u542B\u5F39\u4F53\u3001\u8F68\u8FF9\u6216\u706B\u70DF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_Bomber_Ranged_01
-      Offset: {x: 4.2339077, y: 0.55757576}
+      Offset: {x: 6.348503, y: -1.5905583}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.0044019
       Seconds: 1.2
@@ -30,7 +30,11 @@ MonoBehaviour:
         width: 1
         height: 1
     DefaultFrameSeconds: 1.2
-    Events: []
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Sfx_BombRelease;Audio.Volume,float,0.65
+      RandomStrings: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_Bomber_PrimaryAttack
   VisualId: Goblin_GrizzikFusion_Bomber
@@ -44,12 +48,18 @@ MonoBehaviour:
     rid: -2
   ActionSettings:
     ProjectileId: Projectile_Grizzik_Bomb
-    LaunchOffset: {x: 18.910686, y: 23.09497}
+    LaunchOffset: {x: 38.041367, y: 15.943691}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0.5, y: 0.17}
   references:
     version: 2

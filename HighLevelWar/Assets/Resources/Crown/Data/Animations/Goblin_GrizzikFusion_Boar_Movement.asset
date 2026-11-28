@@ -15,14 +15,26 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_Boar_Movement
-  Script: "\u88F8\u91CE\u732A\u56DB\u817F\u5BF9\u4FA7\u76F8\u4F4D\u53CC\u79FB\u52A8\uFF0C\u54040.6\u79D2\uFF1B\u56DB\u8E44\u4F4E\u4F4D\uFF0C\u8FD1\u524D/\u8FDC\u540E\u4E0E\u8FDC\u524D/\u8FD1\u540E\u4EA4\u66FF\u3002"
+  Script: "\u88F8\u91CE\u732A\u56DB\u817F\u5BF9\u4FA7\u76F8\u4F4D\u53CC\u79FB\u52A8\uFF0C\u54040.6\u79D2\uFF1B\u56DB\u8E44\u4F4E\u4F4D\uFF0C\u8FD1\u524D/\u8FDC\u540E\u4E0E\u8FDC\u524D/\u8FD1\u540E\u4EA4\u66FF\u3002
+    \u79FB\u52A8\u6309\u63A5\u89E6A\u3001\u8FC7\u6B65A\u3001\u63A5\u89E6B\u3001\u8FC7\u6B65B\u5FAA\u73AF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_BOAR_GrizzikFusion_Move_A
       Offset: {x: 0, y: -0.36414835}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.103
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_Boar_Move_PassingA
+      Offset: {x: -0.277314, y: -6.149719}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.028094
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,14 +45,25 @@ MonoBehaviour:
       Offset: {x: 0, y: -0.8901404}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.103
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_GOB_GrizzikFusion_Boar_Move_PassingB
+      Offset: {x: 0.89143, y: -6.114859}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.030142
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_Boar_Movement
@@ -56,11 +79,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

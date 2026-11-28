@@ -17,3 +17,6 @@
 - IgnoreArmor，bool，可空，默认false；true完全忽略护甲，false按IgnoreArmorPercent处理。
 - IgnoreArmorPercent，int，可空，默认0；范围0..100，零保留护甲，负数或超过上限失败；IgnoreArmor为true时有效比例为完全忽略。
 - BonusLocKey、ArmorLocKey、ReductionLocKey，string，条件可空，默认null；对应加成、护甲、来源减伤因素的本地化模板键，生成对应因素时不可省略。
+- DirectionalWidth、DirectionalDepth，int，可选，默认0。配置时都须为正数，表示横向格数和从攻击侧向外的深度。
+- DirectionalUp、DirectionalDown、DirectionalSide，string，可选，默认null。方向攻击启用时三者均必填，值为模型动作组映射键。
+- DirectionalMirrorLeft，bool，可选，默认false。开启后左侧使用侧向组并镜像。

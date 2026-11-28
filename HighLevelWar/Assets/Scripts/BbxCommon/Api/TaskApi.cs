@@ -32,6 +32,8 @@ namespace BbxCommon
 
     public static class TaskApi
     {
+        private static readonly Unity.Profiling.ProfilerMarker immediateExecuteMarker = new("BbxCommon.Task.Immediate.Execute");
+        private static readonly Unity.Profiling.ProfilerMarker immediateReleaseMarker = new("BbxCommon.Task.Immediate.Release");
         #region Task Store
         public static void RegisterTask(string key, TaskGroupInfo value)
         {
@@ -106,6 +108,7 @@ namespace BbxCommon
             if (task == null) throw new InvalidOperationException("Cannot load immediate task: " + key);
             try
             {
+                using var profile = immediateExecuteMarker.Auto();
                 task.Enter();
                 var result = task.Update(0);
                 if (result == ETaskRunState.Running)
@@ -114,6 +117,7 @@ namespace BbxCommon
             }
             finally
             {
+                using var profile = immediateReleaseMarker.Auto();
                 try { task.Exit(); }
                 finally { task.CollectToPool(); }
             }

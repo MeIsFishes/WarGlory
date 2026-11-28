@@ -15,13 +15,13 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Republic_Martin_Level5_Movement
-  Script: "\u77ED\u6B65\u4EA4\u66FF\u627F\u91CD\uFF0C\u53CC\u624B\u6276\u4F4F\u5723\u7ECF\u3002"
+  Script: "\u6301\u6253\u5F00\u7684\u5723\u7ECF\u7F13\u6B65\u524D\u8FDB\uFF0C\u524D\u540E\u817F\u5728\u4E24\u5F20\u4F4E\u6B65\u4E2D\u4EA4\u66FF\u627F\u91CD\u3002\u539F\u65F6\u949F\u8FDE\u7EED\u6362\u6B65\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_MARTIN_L5_MoveA
-      Offset: {x: -0.20359324, y: -0.61818725}
+      Offset: {x: 0.103262365, y: -0.66202974}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9427253
+      Scale: 0.9434231
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -30,9 +30,9 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_REP_MARTIN_L5_MoveB
-      Offset: {x: -0.2919271, y: -0.7504736}
+      Offset: {x: 0.081215315, y: -0.41414863}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9462246
+      Scale: 0.93306327
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2

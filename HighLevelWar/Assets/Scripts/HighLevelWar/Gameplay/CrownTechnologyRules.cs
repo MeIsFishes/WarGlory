@@ -7,6 +7,7 @@ namespace HighLevelWar
     public static class CrownTechnologyRules
     {
         public const string SourcePrefix="technology:";
+        internal const string CompletedKind="研发完成";
         public static bool HasCatalog(CrownFaction faction)
         {
             foreach(var data in DataApi.GetEnumerator<CrownTechnologyCsvData>())if(data.Faction==faction)return true;
@@ -37,7 +38,7 @@ namespace HighLevelWar
             foreach(var id in technology.Prerequisites)
             {
                 var parent=DataApi.GetData<CrownTechnologyCsvData>(id);
-                if(parent!=null && parent.Tier<technology.Tier && DependsOn(parent,ancestor))return true;
+                if(parent!=null && DependsOn(parent,ancestor))return true;
             }
             return false;
         }
@@ -48,7 +49,7 @@ namespace HighLevelWar
             foreach(var id in source.Prerequisites)
             {
                 var parent=DataApi.GetData<CrownTechnologyCsvData>(id);
-                if(parent!=null && parent.Tier<source.Tier && Locks(parent,target))return true;
+                if(parent!=null && Locks(parent,target))return true;
             }
             return false;
         }
@@ -67,16 +68,13 @@ namespace HighLevelWar
         }
         public static void ValidateCatalog()
         {
+            var visiting=new HashSet<string>();
+            var complete=new HashSet<string>();
+            foreach(var data in DataApi.GetEnumerator<CrownTechnologyCsvData>())
+                ValidatePrerequisites(data,visiting,complete);
             foreach(var data in DataApi.GetEnumerator<CrownTechnologyCsvData>())
             {
                 var references=new HashSet<string>();
-                foreach(var id in data.Prerequisites)
-                {
-                    var parent=DataApi.GetData<CrownTechnologyCsvData>(id);
-                    if(parent==null || parent.Faction!=data.Faction || parent.BuildingKey!=data.BuildingKey || parent.Tier>=data.Tier || !references.Add(id))
-                        throw new ArgumentException("Invalid technology prerequisite: "+data.Id+" -> "+id);
-                }
-                references.Clear();
                 foreach(var id in data.Excludes)
                 {
                     var other=DataApi.GetData<CrownTechnologyCsvData>(id);
@@ -85,6 +83,22 @@ namespace HighLevelWar
                 }
             }
         }
+        private static void ValidatePrerequisites(CrownTechnologyCsvData data,HashSet<string> visiting,HashSet<string> complete)
+        {
+            if(complete.Contains(data.Id))return;
+            if(!visiting.Add(data.Id))throw new ArgumentException("Technology prerequisite cycle: "+data.Id);
+            var references=new HashSet<string>();
+            foreach(var id in data.Prerequisites)
+            {
+                var parent=DataApi.GetData<CrownTechnologyCsvData>(id);
+                if(parent==null || parent.Faction!=data.Faction || parent.BuildingKey!=data.BuildingKey || parent.Tier>data.Tier || !references.Add(id))
+                    throw new ArgumentException("Invalid technology prerequisite: "+data.Id+" -> "+id);
+                ValidatePrerequisites(parent,visiting,complete);
+            }
+            visiting.Remove(data.Id);
+            complete.Add(data.Id);
+        }
+
         public static string StatusLabel(CrownBattleState state,int player,CrownTechnologyCsvData technology)
         {
             if(technology.Placeholder)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0395");
@@ -101,7 +115,12 @@ namespace HighLevelWar
             return Problems(state,player,technology).Count==0?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0404"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0405");
         }
         public static List<string> Problems(CrownBattleState state,int player,CrownTechnologyCsvData technology,bool revealBlockers=false)
+            =>Problems(state,player,technology,out _,revealBlockers);
+
+        internal static List<string> Problems(CrownBattleState state,int player,CrownTechnologyCsvData technology,
+            out bool resourcesMissing,bool revealBlockers=false)
         {
+            resourcesMissing=false;
             var errors=new List<string>();
             if(state==null || player<0 || player>=state.Armies.Length || technology==null){errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0406"));return errors;}
             var army=state.Armies[player];var home=Headquarters(state,player);
@@ -119,8 +138,10 @@ namespace HighLevelWar
                 if(home.Tier<technology.Tier)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0412")+technology.Tier+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0188"));
                 if(CrownEconomyRules.Blocked(state,home,revealBlockers))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0414"));
             }
+            int otherProblems=errors.Count;
             if(army.Economy.Food<technology.Food)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0192"));
             if(army.Economy.Gold<technology.Gold)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0193"));
+            resourcesMissing=otherProblems==0 && errors.Count>0;
             return errors;
         }
         public static string Start(CrownBattleState state,CrownBuildingState building,string id)
@@ -141,7 +162,7 @@ namespace HighLevelWar
             CrownAiFiveLayers.PaidDevelopment(state,state.CurrentPlayer);
             army.Progression.Research=new CrownResearchState{TechnologyId=id,Remaining=technology.Turns,SubmittedTurn=army.Info.OwnTurn};
             state.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0417")+technology.DisplayName+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0418");
-            Record(state,home,technology,BbxCommon.LocApi.GetLocText("CROWN_TEXT_0116"));
+            Record(state,home,technology,"开始研发");
             CrownResourceRules.Changed(state);
             UnityEngine.Debug.Log("[CrownFlow] research-start player="+state.CurrentPlayer+" technology="+id+" turn="+army.Info.OwnTurn+" paid="+technology.Food+"/"+technology.Gold);
             return null;
@@ -155,7 +176,7 @@ namespace HighLevelWar
             InitializeCompletedTechnology(state,home.Owner,technology);
             army.Progression.Research=default;
             state.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0421")+technology.DisplayName;
-            Record(state,home,technology,BbxCommon.LocApi.GetLocText("CROWN_TEXT_0117"));
+            Record(state,home,technology,CompletedKind);
             UnityEngine.Debug.Log("[CrownFlow] research-complete player="+home.Owner+" technology="+technology.Id+" turn="+army.Info.OwnTurn);
         }
         public static void Advance(CrownBattleState state,int player)
@@ -219,6 +240,21 @@ namespace HighLevelWar
             if(unit.Owner<0)return;
             foreach(var id in state.Armies[unit.Owner].Progression.CompletedTechnologies)
                 Apply(state,unit.Owner,DataApi.GetData<CrownTechnologyCsvData>(id),unit,ECrownTechnologyMode.Spawn);
+        }
+
+        internal static void RewardPlunder(CrownBattleState state,int player,int formerOwner,CrownBuildingDefinition building,int prosperityLost,int buildingsRemoved)
+        {
+            if(player<0 || formerOwner<0 || !CrownTeamRules.IsEnemy(state,formerOwner,player) ||
+                prosperityLost<=0 && buildingsRemoved<=0)return;
+            var modifier=Capability(state,player,null,"SettlementPlunder");
+            if(!modifier.HasValue)return;
+            var economy=state.Armies[player].Economy;
+            int reward=(int)Math.Min((long)int.MaxValue-economy.Gold,
+                (long)modifier.Value.EffectAmount*Math.Max(0,prosperityLost)+(long)modifier.Value.SecondaryAmount*Math.Max(0,buildingsRemoved));
+            if(reward<=0)return;
+            economy.Gold+=reward;
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="掠夺",GoldDelta=reward,Player=player,SubjectId=building.Id,Cell=building.Anchor});
+            CrownResourceRules.Changed(state);
         }
 
         public static bool HasCapability(CrownBattleState state,CrownUnitState unit,string capability)

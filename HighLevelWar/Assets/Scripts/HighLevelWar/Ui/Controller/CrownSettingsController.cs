@@ -66,7 +66,7 @@ namespace HighLevelWar
         // Both keyboard polling and input replay use the same pending UI transaction.
         public bool AcceptBindingKey(KeyCode key)
         {
-            if(!IsShown() || displayPending || binding<0 || conflict>=0 || key==KeyCode.None || key>=KeyCode.Mouse0 || !Enum.IsDefined(typeof(KeyCode),key))return false;
+            if(!IsShown() || displayPending || binding<0 || conflict>=0 || key==KeyCode.None || key==KeyCode.Tab || key>=KeyCode.Mouse0 || !Enum.IsDefined(typeof(KeyCode),key))return false;
             var front=EcsApi.GetSingletonRawComponent<CrownFrontEndComponent>();
             if(front!=null)front.UiInputConsumedFrame=Time.frameCount;
             requested=key;var p=CrownPreferences.Current;conflict=Array.IndexOf(p.Keys,key);

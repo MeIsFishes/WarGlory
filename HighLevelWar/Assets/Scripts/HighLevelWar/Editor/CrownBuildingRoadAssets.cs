@@ -40,45 +40,6 @@ namespace HighLevelWar.Editor
                     
                     FarmGround(p);
                     break;
-                case "Crown_Village_Cross5":
-                    Points(p,.50f,.555f,.46f,.59f,.43f,.82f,.19f,.80f,.79f,.83f,.54f,.90f,.62f,.82f);
-                    Links(p,0,1,1,2,2,3,2,6,6,5,5,4);p.Exits.AddRange(new[]{0,3,4,5});
-                    
-                    break;
-                case "Crown_Village_CrossMarket5":
-                    Points(p,.49f,.415f,.50f,.445f,.48f,.63f,.53f,.70f,.50f,.94f,.315f,.65f,.69f,.65f);
-                    Links(p,0,1,1,2,2,3,3,4,2,5,3,6);p.Exits.AddRange(new[]{0,5,6,4});
-                    
-                    // Separate ground polygons preserve stalls and the central pump.
-                    Cut(p,.39f,.407f,.55f,.407f,.64f,.445f,.64f,.465f,.525f,.465f,.49f,.54f,.47f,.46f,.355f,.46f);
-                    Cut(p,.47f,.46f,.525f,.46f,.525f,.625f,.48f,.625f);
-                    Cut(p,.30f,.64f,.48f,.64f,.48f,.675f,.52f,.68f,.535f,.63f,.68f,.64f,.66f,.685f,.55f,.72f,.53f,.80f,.55f,.94f,.53f,.975f,.47f,.975f,.435f,.94f,.42f,.84f,.435f,.74f,.39f,.707f,.30f,.69f);
-                    break;
-                case "Crown_Village_CornerNW":
-                    Points(p,.345f,.49f,.47f,.53f,.67f,.49f,.49f,.82f,.20f,.815f,.28f,.965f);
-                    Links(p,0,1,1,2,1,3,3,4,4,5);p.Exits.Add(5);
-                    
-
-                    Cut(p,.10f,.49f,.29f,.49f,.34f,.50f,.39f,.49f,.46f,.51f,.62f,.48f,.64f,.49f,.69f,.49f,.71f,.50f,.85f,.51f,.94f,.525f,.90f,.55f,.61f,.555f,.61f,.51f,.49f,.51f,.49f,.557f,.54f,.56f,.525f,.81f,.45f,.875f,.07f,.875f,.10f,.81f,.17f,.808f,.20f,.812f,.28f,.812f,.32f,.826f,.39f,.813f,.44f,.797f,.445f,.64f,.40f,.60f,.36f,.57f,.32f,.52f,.20f,.517f);
-                    break;
-                case "Crown_Village_CornerSE":
-                    Points(p,.84f,.555f,.66f,.635f,.65f,.855f,.21f,.855f,.64f,.955f,.83f,.81f);
-                    Links(p,0,1,1,2,2,3,2,4,2,5);p.Exits.Add(4);
-                    
-                    Cut(p,.54f,.54f,.64f,.54f,.73f,.565f,.78f,.55f,.87f,.55f,.93f,.58f,.97f,.595f,.86f,.61f,.81f,.69f,.82f,.79f,.85f,.805f,.86f,.85f,.80f,.86f,.80f,.94f,.54f,.96f,.55f,.875f,.47f,.87f,.42f,.875f,.33f,.85f,.35f,.835f,.47f,.81f,.49f,.74f,.49f,.68f,.44f,.62f);
-                    break;
-                case "Crown_Village_CornerNE":
-                    Points(p,.425f,.615f,.53f,.645f,.57f,.705f,.59f,.855f,.74f,.91f,.855f,.855f);
-                    Links(p,0,1,1,2,2,3,3,4,4,5);p.Exits.Add(4);
-                    
-                    Cut(p,.24f,.614f,.46f,.612f,.50f,.636f,.53f,.65f,.58f,.65f,.60f,.67f,.63f,.68f,.61f,.73f,.60f,.82f,.64f,.85f,.84f,.855f,.89f,.85f,.87f,.89f,.80f,.90f,.80f,.94f,.67f,.94f,.66f,.90f,.57f,.862f,.55f,.85f,.55f,.79f,.55f,.73f,.58f,.69f,.54f,.667f,.51f,.656f,.48f,.641f,.28f,.64f);
-                    break;
-                case "Crown_Village_L3":
-                    Points(p,.23f,.485f,.50f,.49f,.51f,.80f,.24f,.81f,.72f,.75f,.51f,.94f);
-                    Links(p,0,1,1,2,2,3,2,4,2,5);p.Exits.Add(5);
-                    
-                    break;
-
                 default:
                     if(!model.Headquarters)throw new InvalidOperationException("Missing authored roads for "+model.SpriteKey);
                     float door=model.Tier==3?.977f:model.Tier==2?.905f:.88f;

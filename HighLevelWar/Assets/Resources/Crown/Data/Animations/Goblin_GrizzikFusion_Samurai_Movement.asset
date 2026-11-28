@@ -15,14 +15,26 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_Samurai_Movement
-  Script: "\u519B\u9600\u5408\u6210\u6B66\u58EB\u65B0\u5BBD\u753B\u5E03\uFF1A\u4FDD\u6301\u5F53\u524D\u6D45\u5F27\u957F\u5200\uFF0C\u67C4\u76F8\u5BF9\u9996\u5BBD\u7A3F\u77ED\u7EA615%\uFF1B\u67C4/\u62A4\u624B/\u5200\u6839\u8F74\u8FDE\u7EED\uFF0C\u53CC\u624B\u81EA\u7136\u63E1\u6301\u3002\u4E09\u5C42\u80A9\u8170\u7532/\u4E09\u6BB5\u80F8\u75323X\u7CFB\u5E26\u3001\u84DD\u56F4\u5DFE/\u65E0\u6761\u7EB9\u8170\u5E03\u3001\u8865\u7F00\u8896\u8863/\u68D5\u88E4\u62A4\u80EB\u3002\u4E3B\u4F53\u53CA\u652F\u6491\u8DB3\u72EC\u7ACB\u767B\u8BB0\uFF0C\u4E0D\u6309\u957F\u5200\u6574\u4F53\u5305\u56F4\u6846\u7F29\u653E\uFF1B\u4E24\u5F20\u771F\u5B9E\u6362\u811A\u4F4E\u6B65\u884C\uFF0C\u54040.6\u79D2\u3002"
+  Script: "\u519B\u9600\u5408\u6210\u6B66\u58EB\u65B0\u5BBD\u753B\u5E03\uFF1A\u4FDD\u6301\u5F53\u524D\u6D45\u5F27\u957F\u5200\uFF0C\u67C4\u76F8\u5BF9\u9996\u5BBD\u7A3F\u77ED\u7EA615%\uFF1B\u67C4/\u62A4\u624B/\u5200\u6839\u8F74\u8FDE\u7EED\uFF0C\u53CC\u624B\u81EA\u7136\u63E1\u6301\u3002\u4E09\u5C42\u80A9\u8170\u7532/\u4E09\u6BB5\u80F8\u75323X\u7CFB\u5E26\u3001\u84DD\u56F4\u5DFE/\u65E0\u6761\u7EB9\u8170\u5E03\u3001\u8865\u7F00\u8896\u8863/\u68D5\u88E4\u62A4\u80EB\u3002\u4E3B\u4F53\u53CA\u652F\u6491\u8DB3\u72EC\u7ACB\u767B\u8BB0\uFF0C\u4E0D\u6309\u957F\u5200\u6574\u4F53\u5305\u56F4\u6846\u7F29\u653E\uFF1B\u4E24\u5F20\u771F\u5B9E\u6362\u811A\u4F4E\u6B65\u884C\uFF0C\u54040.6\u79D2\u3002
+    \u79FB\u52A8\u6309\u63A5\u89E6A\u3001\u8FC7\u6B65A\u3001\u63A5\u89E6B\u3001\u8FC7\u6B65B\u5FAA\u73AF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_Samurai_Move_A
-      Offset: {x: -1.989267, y: -0.34848493}
+      Offset: {x: -2.200836, y: 0.193765}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 1.061837
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_Samurai_Move_PassingA
+      Offset: {x: -2.418052, y: -0.165387}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.048256
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -30,17 +42,28 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_GrizzikFusion_Samurai_Move_B
-      Offset: {x: -2.352272, y: -0.1742425}
+      Offset: {x: -1.299753, y: 0.01461}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1
-      Seconds: 0.6
+      Scale: 1.014061
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_GOB_GrizzikFusion_Samurai_Move_PassingB
+      Offset: {x: -2.996612, y: -0.501161}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.98649
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_Samurai_Movement
@@ -56,11 +79,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

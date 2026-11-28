@@ -17,3 +17,4 @@ TaskOnceCrownSkillDamage；HighLevelWar.TaskOnceCrownSkillDamage。
 - Scale，double，载荷倍率；可空，默认1，非负有限，零有效，负数报错；Fixed不使用倍率但仍校验参数。
 - Amount，double，Fixed固定伤害；可空，默认0，非负有限，零有效，负数报错；Validate亦校验，允许在提交前验证后续计算用参数。
 - OutputKey，string，伤害结果输出键；可空，默认null不输出，非空写double。Impact为共享载荷的已结算伤害，Roll为抽样倍率结果，Fixed为提交量；Validate不写输出。
+- `HitType`，`CrownHitType`，命中时的受击表现。可空，默认 `Inherit`，在 Impact 沿用攻击载荷，在 Fixed 使用物理受击。Validate 和 Roll 不播放受击。`Physical` 使用物理受击，`FireLight` 和 `FireHeavy` 为火焰轻重击，`FrostLight` 和 `FrostHeavy` 为冰霜轻重击，`LightningLight` 和 `LightningHeavy` 为闪电轻重击。

@@ -11,7 +11,7 @@ namespace HighLevelWar
     {
         public string Id, FromModelId, ToModelId, ActionVisualId,BodyAnimationId;
         public static string BodyKey(string id)=>"SettlementWhole-"+id.Replace(':','_').Replace('|','_').Replace('+','_');
-        public CrownAnimationData BodyAnimation=>CrownAnimationRules.Presentation(BodyAnimationId);
+        public CrownAnimationData BodyAnimation=>Kind==ECrownSettlementTransitionKind.Build?null:CrownAnimationRules.Presentation(BodyAnimationId);
         public CrownSettlementModelCsvData BodyBaseModel
         {
             get
@@ -44,7 +44,8 @@ namespace HighLevelWar
             Id = GetStringFromKey(nameof(Id)); FromModelId = GetStringFromKey(nameof(FromModelId));
             ToModelId = GetStringFromKey(nameof(ToModelId)); ActionVisualId = GetStringFromKey(nameof(ActionVisualId));
             Kind = ParseEnumFromKey<ECrownSettlementTransitionKind>(nameof(Kind));
-            AnimationIds = GetStringFromKey(nameof(AnimationIds)).Split(';');
+            string animationIds = GetStringFromKey(nameof(AnimationIds));
+            AnimationIds = string.IsNullOrEmpty(animationIds) ? Array.Empty<string>() : animationIds.Split(';');
             BodyAnimationId=GetStringFromKey(nameof(BodyAnimationId));
             EffectPoint = ParseVector2FromKey(nameof(EffectPoint)); EffectSize = ParseVector2FromKey(nameof(EffectSize));
             ValidateFields();
@@ -56,7 +57,10 @@ namespace HighLevelWar
             if (!Enum.IsDefined(typeof(ECrownSettlementTransitionKind), Kind) || Id != Key(FromModelId, ToModelId, Kind, ActionVisualId) ||
                 !float.IsFinite(EffectPoint.x) || !float.IsFinite(EffectPoint.y) || EffectPoint.x < 0 || EffectPoint.x > 1 ||
                 EffectPoint.y < 0 || EffectPoint.y > 1 || !float.IsFinite(EffectSize.x) || !float.IsFinite(EffectSize.y) ||
-                EffectSize.x <= 0 || EffectSize.y <= 0 || string.IsNullOrWhiteSpace(BodyAnimationId) || AnimationIds == null || AnimationIds.Length == 0 || Array.Exists(AnimationIds, string.IsNullOrWhiteSpace))
+                EffectSize.x <= 0 || EffectSize.y <= 0 || AnimationIds == null ||
+                (Kind==ECrownSettlementTransitionKind.Build
+                    ? !string.IsNullOrEmpty(BodyAnimationId) || AnimationIds.Length!=0
+                    : string.IsNullOrWhiteSpace(BodyAnimationId) || AnimationIds.Length==0 || Array.Exists(AnimationIds,string.IsNullOrWhiteSpace)))
                 throw new ArgumentException("Invalid whole settlement transition: " + Id);
         }
 
@@ -66,7 +70,7 @@ namespace HighLevelWar
             {
                 float duration = 0;
                 foreach (string id in AnimationIds) duration = Math.Max(duration, CrownAnimationRules.Presentation(id).Duration);
-                duration=Math.Max(duration,BodyAnimation.Duration);
+                duration=Math.Max(duration,BodyAnimation?.Duration??0);
                 return duration;
             }
         }
@@ -108,6 +112,7 @@ namespace HighLevelWar
                 }
                 finally{ids.CollectToPool();}
             }
+            if(Kind==ECrownSettlementTransitionKind.Build)return;
             var unique=SimplePool<System.Collections.Generic.HashSet<string>>.Alloc();
             try
             {
@@ -121,17 +126,7 @@ namespace HighLevelWar
             var body=BodyAnimation;body.Validate();var track=body.SettlementBody;
             if(track==null||track.FromModelId!=FromModelId||track.ToModelId!=ToModelId||track.Kind!=Kind||track.BaseModelId!=BodyBaseModel.Id)
                 throw new ArgumentException("Missing or mismatched complete settlement body track: "+Id);
-            if(Kind==ECrownSettlementTransitionKind.Build)
-            {
-                // The transition belongs to a template; its painted construction may
-                // differ from another template using the same logical building visual.
-                if(track.UpgradeAnimationId!=AnimationIds[0])
-                    throw new ArgumentException("Upgrade requires its independent construction animation: "+Id);
-                var construction=CrownAnimationRules.Presentation(track.UpgradeAnimationId);
-                if(construction.SettlementBody!=null || construction.Frames.Length<3)
-                    throw new ArgumentException("Upgrade construction must have independent painted frames: "+Id);
-            }
-            else if(!string.IsNullOrEmpty(track.UpgradeAnimationId))
+            if(!string.IsNullOrEmpty(track.UpgradeAnimationId))
                 throw new ArgumentException("Unexpected upgrade construction track: "+Id);
             foreach(var frame in body.Frames)
                 if(frame.SpriteKey!=from.ModelSpriteKey || frame.Scale!=1 || frame.Offset!=Vector2.zero ||

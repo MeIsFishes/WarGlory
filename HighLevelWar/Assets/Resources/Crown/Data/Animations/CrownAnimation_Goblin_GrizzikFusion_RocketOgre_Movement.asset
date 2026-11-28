@@ -15,14 +15,26 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_RocketOgre_Movement
-  Script: "\u706B\u7BAD\u98DF\u4EBA\u9B54\u5927\u53E3\u5F84\u5B8C\u6574\u94C1\u7B52\u76F8\u53CD\u627F\u91CD\u53CC\u4F4E\u6B65\uFF0C\u54040.6\u79D2\u3002A\u8FD1\u817F\u8DE8\u524D\u666F\u5411\u53F3\u524D\u8E29/\u8FDC\u817F\u540E\u4F4E\u63A8\uFF0CB\u8FD1\u817F\u5411\u5DE6\u540E\u63A8/\u8FDC\u817F\u5411\u53F3\u524D\u8E29\uFF0C\u771F\u5B9E\u4EA4\u6362\u9ACB\u819D\u8E1D\u8FDE\u63A5\uFF1B\u53CC\u63E1/\u5927\u53E3\u5F84\u7A7A\u819B/\u5907\u7528\u4E0E\u8EAB\u4F53\u6750\u8D28\u4FDD\u6301\uFF0C\u65E0\u98CE\u65E0\u55B7\u7130\u3002"
+  Script: "\u706B\u7BAD\u98DF\u4EBA\u9B54\u5927\u53E3\u5F84\u5B8C\u6574\u94C1\u7B52\u76F8\u53CD\u627F\u91CD\u53CC\u4F4E\u6B65\uFF0C\u54040.6\u79D2\u3002A\u8FD1\u817F\u8DE8\u524D\u666F\u5411\u53F3\u524D\u8E29/\u8FDC\u817F\u540E\u4F4E\u63A8\uFF0CB\u8FD1\u817F\u5411\u5DE6\u540E\u63A8/\u8FDC\u817F\u5411\u53F3\u524D\u8E29\uFF0C\u771F\u5B9E\u4EA4\u6362\u9ACB\u819D\u8E1D\u8FDE\u63A5\uFF1B\u53CC\u63E1/\u5927\u53E3\u5F84\u7A7A\u819B/\u5907\u7528\u4E0E\u8EAB\u4F53\u6750\u8D28\u4FDD\u6301\uFF0C\u65E0\u98CE\u65E0\u55B7\u7130\u3002
+    \u79FB\u52A8\u6309\u63A5\u89E6A\u3001\u8FC7\u6B65A\u3001\u63A5\u89E6B\u3001\u8FC7\u6B65B\u5FAA\u73AF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_RocketOgre_Move_A
-      Offset: {x: -0.60311973, y: -0.2831706}
+      Offset: {x: -0.6641826, y: -0.2831706}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.2113407
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_RocketOgre_Move_PassingA
+      Offset: {x: 3.2465003, y: -0.7804758}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.1982298
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -30,17 +42,28 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_GOB_GrizzikFusion_RocketOgre_Move_B
-      Offset: {x: -0.5305655, y: -0.5371105}
+      Offset: {x: -0.5717621, y: -0.55562603}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.2113407
-      Seconds: 0.6
+      Scale: 1.2100815
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_GOB_GrizzikFusion_RocketOgre_Move_PassingB
+      Offset: {x: 3.3525898, y: -0.65738404}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.2421646
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_RocketOgre_Movement
@@ -56,11 +79,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

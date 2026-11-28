@@ -10,9 +10,11 @@ ID：`Goblin_GrizzikFusion_OgreHunter`；所属哥布林军阀召唤部队，由
 
 ## 3. 外观与武装
 
-食人魔持粗大猎弓与普通细箭，肩上搭着猎杀后准备食用的厚长条猪肉，肩头承重处自然弯折，前后下垂段较直、有肉厚和脂肪边，不画连续波浪或丝带状肉条，不用绑带固定；近战使用独立普通木棒，猪肉始终搭肩。闲置武器背于人物自身带具，带具不跨压猪肉，神情平常。
+食人魔持粗大猎弓与普通细箭，肩上搭着猎杀后准备食用的厚长条猪肉，肩头承重处自然弯折，前后下垂段较直、有肉厚和脂肪边，不画连续波浪或丝带状肉条，不用绑带固定；近战使用独立普通木棒，下劈带灰白风痕，猪肉始终搭肩。闲置武器背于人物自身带具，带具不跨压猪肉，神情平常。
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
+
+红披肩保留毛边与颜色识别，毛边以大块浅色毛簇分组，皮料和护臂压低反光。 [当前动作图](../../../media/art/grizzik-style-redraw-20261123/OgreHunter.png)
 
 ## 4. 攻击与特殊行为
 
@@ -35,14 +37,17 @@ ID：`Goblin_GrizzikFusion_OgreHunter`；所属哥布林军阀召唤部队，由
 - `Goblin_GrizzikFusion_OgreHunter_MeleeAttack`；组 `Goblin_GrizzikFusion_OgreHunter_MeleeAttack`。
 - `Goblin_GrizzikFusion_OgreHunter_Movement`；组 `Goblin_GrizzikFusion_OgreHunter_Movement`。
 - `Goblin_GrizzikFusion_OgreHunter_PrimaryAttack`；组 `Goblin_GrizzikFusion_OgreHunter_PrimaryAttack`。
+- `Goblin_GrizzikFusion_OgreHunter_GroundImpact`；远程命中时播放的插地弹体。
 
-包含双普通待机、双疲劳待机、真实换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
+包含双普通待机、双疲劳待机、四帧换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
 
 ## 8. 动画剧本
 
-普通/疲劳待机分别按既有双姿态循环；移动按原双步时钟与布局播放。近战接触姿态与实际挥动方向一致；远程伤害表现等待正式弹体抵达。受击、致死渐隐和撤离沿原战斗表现记录。
+普通/疲劳待机分别按既有双姿态循环；移动依次播放接触 A、过步 A、接触 B、过步 B，连续跨格时保持循环相位。近战接触姿态与实际挥动方向一致；远程平伸弓手、拉弦手贴面，画面中的箭尾扣在弓弦上。放箭时即命中，箭矢沿射击方向偏入命中格并斜插入地，尖端被部分遮住。命中帧同步播放 Lydmakeren 短脱手声，跳过目标原击中声。受击、致死渐隐和撤离沿原战斗表现记录。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次食人魔叫声，资源键为`Crown_Death_Ogre`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+
+[平射姿态](../../../media/art/grizzik-ogre-nocked-shot-20261123/ogre-hunter.png)
 
 ## 9. 配置与资源索引
 

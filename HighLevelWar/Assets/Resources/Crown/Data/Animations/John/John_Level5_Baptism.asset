@@ -22,14 +22,14 @@ MonoBehaviour:
       Offset: {x: -1.57336, y: 3.58432}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.15043
-      Seconds: 0.8
+      Seconds: 1.2
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.8
+    DefaultFrameSeconds: 1.2
     Events: []
     Dependencies: []
   GroupId: John_Level5_Baptism
@@ -45,11 +45,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: CrownAnimationAimedOverlayPresentation
-  PresentationTaskParameters: Overlay.AnimationKey,string,John_BaptismHammerLight;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1.25;Overlay.Opacity,float,0.62;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,9.1713;Overlay.OriginOffsetY,float,34.1107
+  PresentationTaskParameters: Overlay.AnimationKey,string,John_BaptismHammerLight;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1.25;Overlay.Opacity,float,0.62;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,10.3836;Overlay.OriginOffsetY,float,42.34285
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

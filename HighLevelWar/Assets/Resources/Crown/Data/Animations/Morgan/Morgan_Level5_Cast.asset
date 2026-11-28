@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_Morgan_L5_Cast
-      Offset: {x: -0.95835614, y: 2.8781798}
+      Offset: {x: -0.27531257, y: 1.870085}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.7813087
+      Scale: 0.75796425
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -46,10 +46,12 @@ MonoBehaviour:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
     ContactSeconds: 0
-  PresentationTaskKey: 
-  PresentationTaskParameters: 
+    ConcurrentPoseSeconds: 1.2
+  PresentationTaskKey: CrownAnimationAimedOverlayPresentation
+  PresentationTaskParameters: Overlay.AnimationKey,string,Morgan_StaffFlame;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,-9.02;Overlay.OriginOffsetY,float,62.62
   EffectSize: 0
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

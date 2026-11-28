@@ -16,7 +16,7 @@ AI 名称、头像读取 `CrownAiRoleData.DisplayName/PortraitKey`（显示信�
 
 ### 2.1 关联界面Controller列表
 
-`CrownTurnBannerController` 与 `CrownTurnBannerView` 唯一配对，静态层级由 `CrownTurnBannerUiBuilder.Build()` 维护，资源为 `Crown/UI/CrownTurnBanner`。横幅和 Identity 保持固定位置，不配置位置 Tween。单个既有 `UiTweenAlpha` 经 `UiTweenGroup` 驱动 Banner 上的 CanvasGroup，曲线依次完成渐显、全显停留和渐隐；时长和阶段边界由 Prefab 中 Fade 的 Duration/Curve 配置。Controller 仅启动、停止与确认完成，不另写淡入淡出计时器。
+`CrownTurnBannerController` 与 `CrownTurnBannerView` 唯一配对，静态层级由 `CrownTurnBannerUiBuilder.Build()` 维护，资源为 `Crown/UI/CrownTurnBanner`。横幅和 Identity 保持固定位置，不配置位置 Tween。单个既有 `UiTweenAlpha` 经 `UiTweenGroup` 驱动 Banner 上的 CanvasGroup，曲线依次完成渐显、全显停留和渐隐；Prefab 的 Fade 配置为 1 秒，依次用 0.2 秒渐显、0.6 秒全显停留和 0.2 秒渐隐。扫光在横幅的 0.10 秒开始，0.75 秒结束。Controller 仅启动、停止与确认完成，不另写淡入淡出计时器。
 
 `Brush` 与 `PlayerColor` 两个 Image 共用透明中性笔刷 Sprite，分别显示深蓝主体和略大一圈的低饱和玩家色边缘。绘制顺序为深蓝主体、带遮罩的 Identity、前景玩家色边缘；边缘覆盖头像的上下笔触，中心透明，不遮住头像主体或文字。隐形原生 UI Mask 使用相同笔刷 Sprite，Identity 位于其下；无框头像的矩形略高于横幅，超出部分由实际干刷轮廓裁切，产生不规则残缺边缘。名称与头像留出间距，按纯文本单行展示，超长自动缩小并省略；不显示“回合开始”。缺省头像保持纯黑。
 

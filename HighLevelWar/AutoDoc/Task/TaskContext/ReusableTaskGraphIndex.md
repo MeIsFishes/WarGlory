@@ -9,6 +9,7 @@
 | CrownPassiveAttributes | BehaviorTree | TaskContextCrownPassive | 从被动黑板注册单位实例属性、按等级重算成长及条件因素，或只读声明来源。 |
 | CrownIncomingDamage | BehaviorTree | TaskContextCrownIncomingDamage | 根据攻击来源标签累计本次减伤，供伤害规则及快照估算复用。 |
 | CrownProjectileStyle | BehaviorTree | TaskContextCrownAnimationEvent | 根据已结算伤害与动画黑板参数返回普通或强击投射样式，并按配置重力和稳定随机时间倍率求解端点弹道；不拥有飞行时钟。 |
+| CrownShaderFromConfig | BehaviorTree | TaskContextCrownAnimationEvent | 从配置黑板提交解析后的战斗 Shader 参数，供投射物和受击复用。 |
 | CrownAfterMove | BehaviorTree | TaskContextCrownBuff | 移动完成基础空图，监听回调随后执行通用MoveCompleted配置响应。 |
 | CrownGlobalIncome | BehaviorTree | TaskContextCrownGlobalIncome | 累计玩家收入增量，可复用于提供相同输入的配置调用处。 |
 | CrownVillageIncome | BehaviorTree | TaskContextCrownVillageIncome | 按门槛累计村庄产出倍率。 |
@@ -55,6 +56,7 @@
 | CrownAnimationOverlayPresentation | BehaviorTree | TaskContextCrownAnimationEvent | 为角色动作声明独立特效叠层、延迟、速度和透明度。 |
 | CrownAnimationAimedOverlayPresentation | BehaviorTree | TaskContextCrownAnimationEvent | 完整七字段参数的定向叠层，复用既有特效节点和时钟。 |
 | CrownAnimationImpactFootprint | BehaviorTree | TaskContextCrownAnimationEvent | 目标 Impact 取占地宽高的较小值作为倍率，并启用脚底对齐。 |
+| CrownGroundImpactPlacement | BehaviorTree | TaskContextCrownAnimationEvent | 目标 Impact 锚定结算格，并随攻击者朝向镜像。 |
 | CrownAnimationAreaOverlayPresentation | BehaviorTree | TaskContextCrownAnimationEvent | 主体持帧与喷口至捕获区域的独立特效，支持末帧渐隐。 |
 | AiRepublicTechnologyScore | BehaviorTree | TaskContextCrownAi | 由角色科技优先级、受益及净收入事实评分，供共和国角色研发共用。 |
 | AiPriestAfterMarchScore | BehaviorTree | TaskContextCrownAi | 牧师赶路后比较有效治疗与严格超过阈值的补刀机会，保留抽样竞争。 |

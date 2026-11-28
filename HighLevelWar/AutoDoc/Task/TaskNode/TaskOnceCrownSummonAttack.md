@@ -8,4 +8,4 @@ TaskOnceCrownSummonAttack；HighLevelWar.TaskOnceCrownSummonAttack。
 
 ## 3. 字段列表
 
-无自定义图字段。
+- `HitType`，`CrownHitType`，召唤物攻击的受击表现。可空，默认 `Inherit`，沿用攻击载荷。`Physical` 使用物理受击，`FireLight` 和 `FireHeavy` 为火焰轻重击，`FrostLight` 和 `FrostHeavy` 为冰霜轻重击，`LightningLight` 和 `LightningHeavy` 为闪电轻重击。

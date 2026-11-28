@@ -9,6 +9,9 @@ namespace HighLevelWar
     {
         public UiList Tiles,Units,CellHints,AreaEffects,CombatEffects;
         public UiList BattleMessages;
+        public Canvas PlayerNoticeCanvas;
+        public CanvasGroup[] PlayerNotices;
+        public TextMeshProUGUI[] PlayerNoticeLabels;
         public CrownSpriteVisual MapTerrain,MapForest,MapFog;
         public CrownSpriteVisual MapImpact;
         public TextMeshProUGUI MapFeedback;
@@ -21,8 +24,11 @@ namespace HighLevelWar
         public ScrollRect ConstructionScroll, ConstructionInfoScroll;
         public RectTransform ConstructionInfo;
         public Image ConstructionInfoModel;
-        public TextMeshProUGUI ConstructionInfoTitle,ConstructionInfoEffects,ConstructionInfoCost,ConstructionInfoReason;
-        public TextMeshProUGUI VillageTitle,VillageHint,VillageProductionSection,VillageConstructionSection;
+        public TextMeshProUGUI ConstructionInfoTitle,ConstructionInfoEffects,ConstructionInfoReason;
+        public RectTransform ConstructionInfoCosts;
+        public TextMeshProUGUI ConstructionInfoFoodCost,ConstructionInfoGoldCost;
+        public TextMeshProUGUI ConstructionInfoFoodIncome,ConstructionInfoGoldIncome;
+        public TextMeshProUGUI VillageTitle,VillageHint;
         public RectTransform CellInfo;
         public TextMeshProUGUI CellInfoText;
         public UiList Villages;
@@ -36,6 +42,7 @@ namespace HighLevelWar
         public float CameraPanDuration;
         public RectTransform MapViewport,ResourcePanel;
         public CrownSpriteVisual MapGrid;
+        public SpriteRenderer RangeCellTemplate;
         public RawImage MapOutside;
         public Image MapBorder;
         public Material TerrainSurfaceMaterial;
@@ -65,7 +72,7 @@ namespace HighLevelWar
         public RectTransform[] ResourceGroups;
         public UiEventListener[] ResourceHover;
         public TextMeshProUGUI[] ResourceValues,ResourceFlows;
-        public Button Cancel,Confirm,EndTurn,Pause,ZoomIn,ZoomOut;
+        public Button Cancel,Confirm,EndTurn,Pause;
         public Image Portrait;
         public Image InfoFactionFlag;
         public RawImage InfoPortraitBackdrop;
@@ -73,6 +80,8 @@ namespace HighLevelWar
         public GameObject UnitSummary;
         public TextMeshProUGUI UnitTitle,UnitPlayerName,UnitStateStatus;
         public UiList UnitAttributes;
+        public RawImage UnitAttributeIconSurface;
+        public Camera UnitAttributeIconCamera;
         public RectTransform UnitTagsRoot;
         public TextMeshProUGUI UnitTags;
         public UiEventListener UnitTagHover;

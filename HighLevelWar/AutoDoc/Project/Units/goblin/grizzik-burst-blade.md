@@ -1,4 +1,4 @@
-# 爆裂刀兵
+# 爆炸锤兵
 
 ## 1. 基本信息与一句话描述
 
@@ -10,17 +10,17 @@ ID：`Goblin_GrizzikFusion_BurstBlade`；所属哥布林军阀召唤部队，由
 
 ## 3. 外观与武装
 
-穿补缀有袖战衣、粗铆分片胸肩甲，戴歪护目镜，单手握厚实短刀，刀背靠近护手处固定短装药筒，整合为一件近战武器；不再手托可投炸弹或配置投弹动作，无远程攻击。
+戴铜护目镜，穿铆钉分片胸肩甲，蓝围巾和腰布随队色改变。武器是长木柄爆炸锤，封闭圆鼓形钢锤头有加深的侧壁和七孔打击面。
 
-普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
+单位头像与召唤图标使用持锤像素全身像。地图和详情使用正常待机预览。
 
 ## 4. 攻击与特殊行为
 
-只有近战攻击；不因爆破装药的外观增加远程攻击。属性来自基础模板与组件增量之和，不从武装名称额外追加效果。
+近战可用上挥或下砸的锤击姿态，近战命中触发融合溅射。
 
 ## 5. 天生技能
 
-- 溅射 `mammoth-splash`：沿正式伤害流程对邻近敌人结算附带伤害。
+- **爆破（近战）**（`grizzik-chain-blast`）。近战命中后起爆，十字邻格的其他友军和敌军均会受到爆破伤害。
 
 ## 6. 可获得技能
 
@@ -35,14 +35,14 @@ ID：`Goblin_GrizzikFusion_BurstBlade`；所属哥布林军阀召唤部队，由
 - `Goblin_GrizzikFusion_BurstBlade_Movement`；组 `Goblin_GrizzikFusion_BurstBlade_Movement`。
 - `Goblin_GrizzikFusion_BurstBlade_PrimaryAttack`；组 `Goblin_GrizzikFusion_BurstBlade_PrimaryAttack`。
 
-包含双普通待机、双疲劳待机、真实换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
+包含双普通待机、双疲劳待机、四帧换步移动、上挥与下砸两个近战候选及轻重受击。死亡复用重受击。
 
 ## 8. 动画剧本
 
-普通/疲劳待机分别按既有双姿态循环；移动按原双步时钟与布局播放。近战接触姿态与实际挥动方向一致；远程伤害表现等待正式弹体抵达。受击、致死渐隐和撤离沿原战斗表现记录。
+普通/疲劳待机分别按既有双姿态循环；移动依次播放接触 A、过步 A、接触 B、过步 B，连续跨格时保持循环相位。上挥时，短焰从锤面孔口沿锤头轴线水平喷向前方，短风痕表现由低向高的挥动。下砸时锤面斜向地面，锤头后盖向后上方喷出短焰。受击、致死渐隐和撤离沿原战斗表现记录。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次哥布林叫声，资源键为`Crown_Death_Goblin`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 
 ## 9. 配置与资源索引
 
-单位/攻击/模型见对应 Crown CSV；组合为 CrownSummonRecipeCsvData 的 `BurstBlade`，技能 `grizzik-summon-burstblade`，召唤定义 `BurstBlade`。头像键 `Crown_Avatar_Goblin_GrizzikFusion_BurstBlade`；模型 `Goblin_GrizzikFusion_BurstBlade`。动画资源位于 Assets/Resources/Crown/Data/Animations/。
+单位/攻击/模型见对应 Crown CSV；组合为 CrownSummonRecipeCsvData 的 `BurstBlade`，技能 `grizzik-summon-burstblade`，召唤定义 `BurstBlade`。头像键 `Crown_Avatar_Goblin_GrizzikFusion_BurstBlade_Transparent`；模型 `Goblin_GrizzikFusion_BurstBlade`。动画资源位于 Assets/Resources/Crown/Data/Animations/。

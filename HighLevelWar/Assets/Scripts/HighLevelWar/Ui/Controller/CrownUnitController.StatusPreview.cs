@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.UI;
 
 namespace HighLevelWar
 {
@@ -14,19 +13,39 @@ namespace HighLevelWar
             public float Fill,Trail,Target,FromFill,FromTrail,Time;
         }
         private readonly StatusBarTransition[] statusBars=new StatusBarTransition[3];
-        private Image StatusTrack(int row)=>row==0?m_View.HealthTrack:row==1?m_View.ShieldTrack:m_View.SpTrack;
-        private Image StatusFill(int row)=>row==0?m_View.HealthFill:row==1?m_View.ShieldFill:m_View.SpFill;
-        private Image StatusTrail(int row)=>row==0?m_View.HealthTrail:row==1?m_View.ShieldTrail:m_View.SpTrail;
+        private static readonly Unity.Profiling.ProfilerMarker statusUpdateMarker=new("HighLevelWar.Board.UpdateStatusBars");
+        private static readonly Unity.Profiling.ProfilerMarker statusDrawMarker=new("HighLevelWar.Board.DrawStatusBar");
+        private CrownBoardController statusBarBoard;
+        private int activeStatusRows;
+        private bool statusBarsHidden;
+        private void SetActiveStatusRows(int rows)
+        {
+            bool wasActive=activeStatusRows!=0;
+            activeStatusRows=rows;
+            if(wasActive!=(rows!=0))statusBarBoard?.SetStatusBarsActive(this,rows!=0);
+        }
+        private CrownSpriteVisual StatusTrack(int row)=>row==0?m_View.HealthTrack:row==1?m_View.ShieldTrack:m_View.SpTrack;
+        private CrownSpriteVisual StatusFill(int row)=>row==0?m_View.HealthFill:row==1?m_View.ShieldFill:m_View.SpFill;
+        private CrownSpriteVisual StatusTrail(int row)=>row==0?m_View.HealthTrail:row==1?m_View.ShieldTrail:m_View.SpTrail;
         private void ClearStatusBars()
         {
+            SetActiveStatusRows(0);
             for(int row=0;row<statusBars.Length;row++)
-            {statusBars[row]=default;StatusTrail(row).enabled=false;}
+            {
+                statusBars[row]=default;
+                StatusTrail(row).enabled=false;
+                StatusTrack(row).gameObject.SetActive(false);
+            }
         }
         private void RefreshStatusBar(int row,int value,int maximum,bool available,bool unitChanged)
         {
             ref var bar=ref statusBars[row];
             available&=maximum>0;
             float target=available?Mathf.Clamp01((float)value/maximum):0;
+            int bit=1<<row;
+            unitChanged|=statusBarsHidden;
+            if(bar.Initialized && available==bar.Available && maximum==bar.Maximum && target==bar.Target &&
+                (!unitChanged || (activeStatusRows&bit)==0))return;
             if(unitChanged || !bar.Initialized || !available)
             {
                 bar=new StatusBarTransition{Initialized=true,Available=available,Maximum=maximum,
@@ -51,22 +70,39 @@ namespace HighLevelWar
                     bar.FromFill=bar.Fill;bar.FromTrail=bar.Trail;bar.Target=target;bar.Time=0;
                 }
             }
+            bool moving=bar.Fill!=bar.Target || bar.Trail!=bar.Target;
+            SetActiveStatusRows(moving?activeStatusRows|bit:activeStatusRows&~bit);
             DrawStatusBar(row);
         }
         // Driven by the board's existing presentation update, including its modal pause and skip.
         public void UpdateStatusBars(float deltaTime,bool snap=false)
         {
+            using var profile=statusUpdateMarker.Auto();
+            if(activeStatusRows==0 || (!snap && deltaTime<=0))return;
+            int remaining=activeStatusRows;
             for(int row=0;row<statusBars.Length;row++)
             {
-                ref var bar=ref statusBars[row];if(!bar.Initialized)continue;
-                bar.Time=snap?StatusBarSeconds:Mathf.Min(StatusBarSeconds,bar.Time+Mathf.Max(0,deltaTime));
-                float t=Mathf.SmoothStep(0,1,bar.Time/StatusBarSeconds);
-                bar.Fill=Mathf.Lerp(bar.FromFill,bar.Target,t);bar.Trail=Mathf.Lerp(bar.FromTrail,bar.Target,t);
+                int bit=1<<row;
+                if((remaining&bit)==0)continue;
+                ref var bar=ref statusBars[row];
+                bar.Time=snap?StatusBarSeconds:Mathf.Min(StatusBarSeconds,bar.Time+deltaTime);
+                if(bar.Time>=StatusBarSeconds)
+                {
+                    bar.Fill=bar.Trail=bar.Target;
+                    remaining&=~bit;
+                }
+                else
+                {
+                    float t=Mathf.SmoothStep(0,1,bar.Time/StatusBarSeconds);
+                    bar.Fill=Mathf.Lerp(bar.FromFill,bar.Target,t);bar.Trail=Mathf.Lerp(bar.FromTrail,bar.Target,t);
+                }
                 DrawStatusBar(row);
             }
+            SetActiveStatusRows(remaining);
         }
         private void DrawStatusBar(int row)
         {
+            using var profile=statusDrawMarker.Auto();
             ref var bar=ref statusBars[row];var track=StatusTrack(row);var fill=StatusFill(row);var trail=StatusTrail(row);
             float width=Mathf.Max(0,track.rectTransform.rect.width-2);
             fill.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,width*bar.Fill);
@@ -76,6 +112,11 @@ namespace HighLevelWar
             // Keep an exhausted shield row until its loss trail reaches zero.
             track.gameObject.SetActive(bar.Available && (row!=1 || Mathf.Max(bar.Target,Mathf.Max(bar.Fill,bar.Trail))>0));
         }
+        // A shared impact can transfer HP between two visible units in one board update.
+        public void ShowImmediateHealth(CrownUnitState unit)
+        {
+            if(unit.Id==DrawnUnitId)RefreshStatusBar(0,unit.Hp,CrownBoardRules.UnitData(unit).Hp,true,true);
+        }
         public void PreviewStatusLoss(int row,int current,int maximum,int minimumLoss,int maximumLoss)
         {
             current=Mathf.Max(0,current);minimumLoss=Mathf.Clamp(minimumLoss,0,current);maximumLoss=Mathf.Clamp(maximumLoss,minimumLoss,current);
@@ -83,7 +124,7 @@ namespace HighLevelWar
             float unitWidth=maximum>0?(track.rectTransform.rect.width-2)/maximum:0;
             Set(m_View.PreviewGuaranteed[row],current-minimumLoss,minimumLoss);
             Set(m_View.PreviewPossible[row],current-maximumLoss,maximumLoss-minimumLoss);
-            void Set(Image image,int left,int amount)
+            void Set(CrownSpriteVisual image,int left,int amount)
             {
                 image.enabled=amount>0 && unitWidth>0;
                 image.rectTransform.anchoredPosition=new Vector2(1+left*unitWidth,0);

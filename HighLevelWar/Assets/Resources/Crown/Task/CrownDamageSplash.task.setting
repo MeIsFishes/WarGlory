@@ -1,58 +1,46 @@
-﻿{
-    "TaskType":  "BehaviorTree",
-    "BindingContext":  "TaskContextCrownBuff",
-    "Root":  "Root",
-    "Nodes":  [
-                  {
-                      "Name":  "Root",
-                      "Type":  "BbxCommon.TaskBtRoot",
-                      "Fields":  {
-
-                                 },
-                      "ConnectPoints":  {
-                                            "Tasks":  [
-                                                          "Effect"
-                                                      ]
-                                        },
-                      "Conditions":  {
-                                         "Enter":  [
-
-                                                   ],
-                                         "During":  [
-
-                                                    ],
-                                         "Exit":  [
-
-                                                  ]
-                                     }
-                  },
-                  {
-                      "Name":  "Effect",
-                      "Type":  "HighLevelWar.TaskOnceCrownDamageSplash",
-                      "Fields":  {
-                                     "Radius":  {
-                                                    "Value":  "Radius",
-                                                    "Source":  "Blackboard"
-                                                },
-                                     "Multiplier":  {
-                                                        "Value":  "Multiplier",
-                                                        "Source":  "Blackboard"
-                                                    }
-                                 },
-                      "ConnectPoints":  {
-
-                                        },
-                      "Conditions":  {
-                                         "Enter":  [
-
-                                                   ],
-                                         "During":  [
-
-                                                    ],
-                                         "Exit":  [
-
-                                                  ]
-                                     }
-                  }
-              ]
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownBuff",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Effect"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Effect",
+      "Type": "HighLevelWar.TaskOnceCrownDamageSplash",
+      "Fields": {
+        "Radius": {
+          "Value": "Radius",
+          "Source": "Blackboard"
+        },
+        "Multiplier": {
+          "Value": "Multiplier",
+          "Source": "Blackboard"
+        },
+        "UseAttackArea": {
+          "Source": "Blackboard",
+          "Value": "UseAttackArea"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
 }

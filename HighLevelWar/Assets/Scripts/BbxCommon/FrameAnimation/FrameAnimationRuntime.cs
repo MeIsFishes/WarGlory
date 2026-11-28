@@ -67,11 +67,14 @@ namespace BbxCommon
     public sealed class FrameAnimationResourceScope : IDisposable
     {
         private readonly Dictionary<string, AnimationLease> leases = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, AnimationSpriteLease> spriteLeases = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, Exception> spriteErrors = new(StringComparer.Ordinal);
+        private readonly HashSet<string> pendingSprites = new(StringComparer.Ordinal);
         private readonly Dictionary<string, Exception> errors = new(StringComparer.Ordinal);
         private readonly HashSet<string> pending = new(StringComparer.Ordinal);
         private readonly CancellationTokenSource cancellation = new();
         private bool disposed;
-        public bool IsLoading => pending.Count > 0;
+        public bool IsLoading => pending.Count > 0 || pendingSprites.Count > 0;
         public int Count => leases.Count;
 
         public bool Request(FrameAnimationAsset asset)
@@ -101,6 +104,26 @@ namespace BbxCommon
             finally { pending.Remove(key); }
         }
 
+        public void RequestSprite(string key)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(FrameAnimationResourceScope));
+            if (string.IsNullOrEmpty(key) || spriteLeases.ContainsKey(key)) return;
+            if (spriteErrors.TryGetValue(key,out var error)) throw new InvalidOperationException("Cannot prepare animation sprite " + key,error);
+            if (pendingSprites.Add(key)) LoadSprite(key).Forget();
+        }
+
+        private async UniTaskVoid LoadSprite(string key)
+        {
+            try
+            {
+                var lease=await ResourceApi.AcquireAnimationSpriteAsync(key);
+                if (disposed) lease.Dispose();
+                else spriteLeases.Add(key,lease);
+            }
+            catch (Exception error) { if (!disposed) spriteErrors[key]=error; }
+            finally { pendingSprites.Remove(key); }
+        }
+
         public async UniTask PrepareAsync(FrameAnimationAsset asset, CancellationToken token = default)
         {
             if (disposed) throw new ObjectDisposedException(nameof(FrameAnimationResourceScope));
@@ -116,6 +139,8 @@ namespace BbxCommon
             if (disposed) return;
             disposed = true; cancellation.Cancel();
             foreach (var lease in leases.Values) lease.Dispose();
+            foreach (var lease in spriteLeases.Values) lease.Dispose();
+            spriteLeases.Clear(); spriteErrors.Clear();
             leases.Clear(); errors.Clear(); cancellation.Dispose();
         }
     }

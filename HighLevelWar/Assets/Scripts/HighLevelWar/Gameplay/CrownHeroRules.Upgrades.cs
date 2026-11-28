@@ -110,7 +110,7 @@ namespace HighLevelWar
                 }
                 finally{modifier.CollectToPool();}
             }
-            CrownSummonRules.RefreshOwned(state,unit);
+            CrownSummonRules.RefreshConstruction(state,unit);
             state.LastMessage = LocApi.GetLocText("CROWN_HERO_UPGRADE_COMPLETED", option.DisplayName);
             state.HeroFeedbackMessage=state.LastMessage;
             Debug.Log("[CrownFlow] hero-upgrade unit=" + unit.Id + " option=" + optionId + " points=" + unit.HeroUpgradePoints);

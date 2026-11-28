@@ -12,7 +12,7 @@
 
 `CrownSettlementTemplateCsvData.RecruitmentEnabled`是据点生产资格的布尔配置，安塞列岛全部据点模板启用；生产资格不读取普通据点等级。`CrownMapCatalogData`提供地图、逻辑占地和原有模型尺寸、偏移；建设路线仍由`CrownSettlementTemplateCsvData`和`CrownSettlementVisualCsvData`定义，规范状态及过渡继续使用`CrownSettlementModelCsvData`、`CrownSettlementTransitionCsvData`。
 
-`CrownSettlementLayoutCsvData`仅保存`Id/MapId/TemplateId/JsonKey`索引，精确地图映射优先于`*`。林岭与安塞当前摆放建筑均映射完整阵营模型；安塞四类加成据点和四向村庄使用四阵营的完整状态和施工图。北境村庄的东向布局通过MirrorX复用西向模型与施工帧。出生土堡统一使用中立与四阵营模型，总部使用对应阵营等级图，中央营地的北境归属复用帝国十字图。JSON由`CrownSettlementLayoutDocument`读取，版本为`Version=2`：
+`CrownSettlementLayoutCsvData`仅保存`Id/MapId/TemplateId/JsonKey`索引，精确地图映射优先于`*`。林岭与安塞当前摆放建筑均映射完整阵营模型；安塞四类加成据点和四向村庄使用四阵营的完整状态图。北境村庄的东向布局通过MirrorX复用西向模型。出生土堡统一使用中立与四阵营模型，总部使用对应阵营等级图，中央营地的北境归属复用帝国十字图。JSON由`CrownSettlementLayoutDocument`读取，版本为`Version=2`：
 
 | 字段 | 语义 |
 | --- | --- |
@@ -20,16 +20,16 @@
 | Models | 按`Faction/State`选择完整图片；普通状态是排序后的完成VisualId集合，空置为`empty`，总部为`tier-等级` |
 | Models.ModelSpriteKey | 完整模型资源键 |
 | UnoccupiedModels | 独立未占领完整外观；按TemplateId精确匹配，未匹配时读取`*`项，复用完整外观的尺寸与偏移字段，不继承功能建设状态 |
-| UseSharedTransitions | 共享组合读取原Model/Transition图中的施工转场，不因缺少专属逐帧动画而取消演出 |
+| UseSharedTransitions | 旧资源的图集预览字段。普通据点战场演出读取状态边与完整模型 |
 | Models.TintRegions / TintPalette / SolidAccents | 玩家色区域与原图红、蓝绿、哥布林绿或局部材质染色；屋顶保持原色 |
 | Models.ConstructionTintPalette | 可选施工染色底色；0沿用静态模型，1红、2蓝绿、3哥布林绿。兼容共和国原总部施工红旗，不改图案或陶瓦 |
-| Models.ConstructionAnimationId | 可选正式建设逐帧动画键；留空直接完成 |
-| Models.DemolitionAnimationId / CancelAnimationId | 可选专属拆除/取消动画；缺省保持旧主体转场规则 |
+| Models.ConstructionAnimationId | 总部升级动画键。普通据点运行时只使用完整状态图 |
+| Models.DemolitionAnimationId / CancelAnimationId | 旧图集引用，普通据点战场和模型窗口统一使用烟雾转场 |
 | Models.MirrorX | 完整模型与施工一起镜像；静态、动画及玩家色共用同一UV翻转 |
-| Models.ConstructionRegion | 建设发生区域，按整图归一化UV注册；实际施工帧只替换该区域，已有画面保持固定 |
+| Models.ConstructionRegion | 普通据点完整施工使用归一化整幅区域 (0, 0, 1, 1) |
 | ContentBounds | 模板单元内有效Alpha轮廓矩形，坐标向右、向下；用于整组脚线、顶部和真实外缘约束 |
 | DrawSize / DrawOffset | 可选完整画布覆盖值；未配置沿用地图模板；占位图可按阵营保存原画布范围 |
-| ConstructionFullFrame | 可选false；true表示全UV配准完整施工画布替换源图，透明处不透出旧建筑。安塞专属施工为true，既有局部施工缺省false保留overlay；ValidateLayout验证Region全幅、clip无Body、帧全UV/Scale1/Offset0 |
+| ConstructionFullFrame | 普通据点的建设片段使用完整模型画布。帧采样可为独立图或一个图集单元，统一 Scale=1、Offset=0 |
 | SharedGrassEdges | 离线导出时读取完整模型及施工帧各自保存的地表标注并烘焙Alpha；不是运行时草地采样、通用铺地或植株生成配置 |
 | RoadWidth / RoadNodes / RoadLinks / RoadPaths | 道路宽度、节点图和矢量线 |
 
@@ -102,7 +102,7 @@ Forest由CrownForestTemplateDocument校验，阵营和中立各有独立模板�
 大橡树组合模板以AllowBoundary=false限定在林地内部；RequiredCells可表达其他邻格地形条件。树的数量、大小、果实、灌木和根部错落已经画入模板，不保留逐树尺寸、间距、脚点禁区、配对规则或生成组件配置。
 ### 北境阵营配置
 
-CrownFaction.Northern稳定序号3，阵营CSV关联独立地表JSON及AI角色；总部CSV有三级专属模板/模型/升级动画，SettlementLayout索引显式提供三条hq-northern通配映射。普通据点布局包含Northern状态；林岭的forest_village_north、forest_village_south及forest_farm分别引用独立北境完成模型和建设动画，其余普通布局仍可复用Empire公共资产。Village调色盘4只针对蓝旗布，保留圆顶本色；完整升级端点按各自模型appearance与SourceUV配置。
+CrownFaction.Northern稳定序号3，阵营CSV关联独立地表JSON；总部CSV有三级专属模板/模型/升级动画，SettlementLayout索引显式提供三条hq-northern通配映射。普通据点布局包含Northern状态；林岭的forest_village_north、forest_village_south及forest_farm分别引用独立北境完成模型和建设动画，其余普通布局仍可复用Empire公共资产。Village调色盘4只针对蓝旗布，保留圆顶本色；完整升级端点按各自模型appearance与SourceUV配置。
 
 CrownFactionTerrainLayout以RGBA分别保存四阵营权重，中立为四通道余量；shader对四通道归一化并保留中立贡献。玩家疆域仍使用玩家数，与阵营影响区分。该状态纹理为派生展示数据，不能据此改写地形、归属或随机数。
 
@@ -128,9 +128,9 @@ CrownFactionTerrainLayout以RGBA分别保存四阵营权重，中立为四通道
 
 本机地图文件与遭遇战缩略图共用 `CrownUserFiles.Root`，Windows路径由 `Environment.SpecialFolder.LocalApplicationData` 取得并追加 `BbxStudio/Crown`；该系统目录为空时使用Unity持久数据目录作为父目录。`CrownCustomMapStorage`默认把草稿与发布版分别保存为 `CustomMaps/Drafts/*.json`、`CustomMaps/Published/*.json`；自定义传入目录仍保持隔离。首次使用新目录时从原 `Application.persistentDataPath/CustomMaps` 按文件复制到新目录，不覆盖已有目标、不删除源文件，成功后写入 `legacy-imported` 标记，后续不再重复导入；失败保留已复制内容并允许重试。缩略图使用 `Cache/SetupPreviews`，可删除后重建，具体规则见[遭遇战配置UI](../../UI/crown-setup/crown-setup.md)。设置和语言继续使用PlayerPrefs；当前没有整场对局的保存与继续入口。
 
-观察者知识及可见事件经`CrownWholeSettlementRules`选择完整模型，归属决定使用阵营完成状态或`UnoccupiedModels`中的中立外观，未知建筑也不借用某个阵营的模型；`CrownBoardController.DrawSettlementParts`交给池化`CrownVillageController`显示。据点建设提交后直接显示完成模型；原施工资源保留供预览与拆除等转场使用；总部完整帧沿原UV、Scale/Offset和目标模型宽度取景。
+观察者知识及可见事件经`CrownWholeSettlementRules`选择完整模型，归属决定使用阵营完成状态或`UnoccupiedModels`中的中立外观，未知建筑也不借用某个阵营的模型；`CrownBoardController.DrawSettlementParts`交给池化`CrownVillageController`显示。普通据点按转场的前后快照选择整张模型。总部完整帧沿原UV、Scale/Offset和目标模型宽度取景。
 
-未占领图沿同一地表标注、母版和导出入口处理。通用Plan同时扫描完整模型JSON依赖，包含仅被布局引用的静态及未占领图片，不新增运行时遮罩或资源加载器。通用十字集落的Model/Transition配置继续提供整体组合与原转场；出生点沿用稳定ID village-spawn-4，基础SpriteKey指向Crown_Settlement_Unoccupied_Fort；唯一通配布局为CrownSettlementLayout_unoccupied_fort。该布局Models配置四阵营土堡，UnoccupiedModels配置无旗布中立图，DrawSize/DrawOffset与正面门洞共同配准，道路节点及连接复用一级总部接点。移除原出生院落两份地图布局与三套图片。
+未占领图沿同一地表标注、母版和导出入口处理。通用Plan同时扫描完整模型JSON依赖，包含仅被布局引用的静态及未占领图片，不新增运行时遮罩或资源加载器。通用十字集落的Model/Transition配置继续提供整体组合、状态边与锤子位置；出生点沿用稳定ID village-spawn-4，基础SpriteKey指向Crown_Settlement_Unoccupied_Fort；唯一通配布局为CrownSettlementLayout_unoccupied_fort。该布局Models配置四阵营土堡，UnoccupiedModels配置无旗布中立图，DrawSize/DrawOffset与正面门洞共同配准，道路节点及连接复用一级总部接点。移除原出生院落两份地图布局与三套图片。
 
 北境二升三沿原`CrownAnimation_HQUpgrade_Northern_2_3`正式资产播放八帧，首尾键为`Crown_HQ_Northern_2/3`，六个中间帧为`Crown_HQ_Northern_2_3_Build_01..06`，保留原升级总时长与事件管线。三本ModelSize/ModelOffset及布局DrawSize/DrawOffset与二本一致，基址共用；所有帧使用完整UV、Scale=1和Offset=0，不通过逐帧缩放/偏移掩盖配准问题。三本只配置门前及塔身两处旗布遮罩，保护新圆顶和宫殿玻璃原色；`WholeFrame`对首帧正式二本仍读取其原三旗布配置，中间帧沿三本外观及施工色板显示。无额外播放分支或第二套作者参数。
 
@@ -142,13 +142,13 @@ CrownFactionTerrainLayout以RGBA分别保存四阵营权重，中立为四通道
 
 标注PNG位于`ArtSources/Animations/GroundAnnotations/`，路径镜像Resources相对路径；它是完整母版同尺寸的不透明灰度图，黑色保留、白色清除、灰色按比例降低Alpha。配套同名JSON的`Version/SpriteKey/SourceHash/Width/Height/RecipeHash`绑定版本、资源身份、原图、完整画布和UV/羽化需求。生成入口默认保留已有有效标注，显式overwrite仅重建指定图片初稿；像素校正直接保存PNG。Start在写输出前拒绝缺失、过期或画布不符的标注，烘焙时拒绝彩色或透明标注；manifest的`OutputGrassHash`同时绑定处理需求指纹和标注PNG的hash，因此修改标注会使缓存失效。原图查找限定`Originals/`，同名标注不会遮蔽母版；关闭SharedGrassEdges后重新导出可从完整母版恢复。当前提供像素标注输入，没有新增矢量绘制界面；标注范围和制作要求统一见[据点美术制作](../../../../.codex/project-files/skills/edit-settlement/art-pipeline.md#逐图地表标注与前处理)。
 
-林岭帝国、共和国与哥布林普通建设图集只保存透明的施工主体及贴身工具，`ConstructionRegion`可覆盖完整画布，固定村落由当前完整底图提供。北境四条建设路线保留完整村落母版，目标外观沿基础外观的`ConstructionRegion`配置`ConstructionFullFrame=false`，由既有区域施工分支固定井、田圃和其他背景，正式Sequence为九帧，首尾引用基础/目标模型，中间引用独立地基、墙身、屋架、铺顶、安装及收尾画面；帧时序和音效事件与其他阵营同路线对齐，完整UV、同比例、零偏移。北境田地及全部施工整图包含土豆、甘蓝、叶缘霜雪与垄间薄雪，作物仍为完整图内绘内容；南北长形村庄共用Sprite与动画，锚点和道路仍分别读取各自布局。整段Scale/Offset在正式Sequence中维护，未增加建筑槽位或围栏摆放生命周期；最终收尾直接显示目标完整模型。
+普通据点的建造、取消与拆除共用多点烟雾。`CrownSettlementPresentation`使用同一时间轴控制完整模型切换和烟雾结束，`CrownSettlementPartController.TransitionEffects`通过池化视图按占地布点，并只在建造中播放锤子。碎石声使用单段交叉淡化混音，经`CrownAudio`应用特效音量，演出暂停恢复后按时间轴位置续播。
 
 共和国总部的正式升级Sequence首尾直接引用对应等级静态SpriteKey，中间使用各自3×2完整建筑施工图集；所有帧Scale=1、Offset/GroundMotion为零，保留原时序及现有资源准备/释放合同。施工画面对应主厅上层/三拱廊或双前阁楼的增建；准备与撤架/收梯画面复用正式主体。完整图和图集各自保存绑定母版的全黑地表标注，总部SharedGrassEdges仍关闭。动画参数直接维护正式资产，未添加生成参数的Editor脚本或运行时施工分支。
 
 `CrownVillageController.WholeAppearance`将`ConstructionTintPalette`绑定到独立的`_ConstructionAccentPalette`。`Crown/VillageForeground`对已配准施工帧按该色板识别布料，使用完整施工单元，不套用静态建筑的TintRegions或SolidAccents；静态底图继续使用自己的染色区域。总部完整升级帧沿相同施工色板，三阵营当前使用青蓝源布料。
 
-`WholeModel`与`WholeTransition`修改材质后同步到控件实际渲染材质，保证遮罩派生材质使用当前状态。完整图转场在起止时直接选择源/目标静态图，结束后不再从旧源图取边缘Alpha；建设、取消与拆除预览的端点因此与对应静态图一致。
+`CrownVillageController.WholeModel`直接使用源或目标完整图和对应地表、染色参数。编辑器的据点模型窗口调用与战场相同的烟团视图，保持前后状态和普通据点转场一致。
 
 资源沿`ResourceApi`及`FrameAnimationResourceScope`准备和释放，视图持有正在显示的动画Sprite租约。完整原图保存在Assets外，运行图经`CrownAnimationResolutionAssets.PlanSharedSprites/Start/Continue`按实际最高地图缩放需求导出，沿原manifest记录hash、GUID及尺寸；不额外叠乘精度。核查入口`CrownWholeSettlementVerification.Run`使用隔离编辑场景、实际林岭坐标、地形和池化视图，覆盖完整状态、染色、顶层标记及全部施工/总部帧。
 
@@ -158,7 +158,7 @@ CrownFactionTerrainLayout以RGBA分别保存四阵营权重，中立为四通道
 
 该验证入口可传入输出目录和`footprintGuides`，按实际模板足迹叠加诊断边线，上格采用不同颜色，并导出普通倍率全景及模型细节以核对草地和道路接触处。`detailPixels`控制固定取景范围的模型及施工帧像素边长；1200对应地图6倍显示，默认600保留原验收精度，未占领完整图也按相同取景输出。验证对象和相机放在独立PreviewScene中，结束时关闭该预览场景，不要求保存未命名场景或切换当前活动场景；切换截图尺寸前先解除活动RenderTexture绑定，再释放旧目标。边线仅用于编辑态原位核对，不参与正式模型、围栏生成或战场渲染；美术轮廓保留俯视透视压缩，不要求逐边贴格线。
 
-`Run`另外以透明底图隔离普通施工主体，逐帧比较红/蓝玩家色，避免固定村落旗布造成假通过；共享院落的建设、取消和拆除使用战场相同的完整图分支核对源/目标像素端点及过程中染色。`MeasureLayoutGeometry`按实际DrawSize/DrawOffset测量Alpha包围与逻辑占地的侧向、前缘及顶部外伸，输出CSV和绿色占地、蓝色矢量道路诊断图；顶部外伸单列，不直接解释为地面越界。
+`Run`逐帧检查完整施工画面、玩家色及完工端点。`MeasureLayoutGeometry`按实际DrawSize/DrawOffset测量Alpha包围与逻辑占地的侧向、前缘及顶部外伸，输出CSV和绿色占地、蓝色矢量道路诊断图；顶部外伸单列，不直接解释为地面越界。
 
 实际疆域由对局 singleton 的 `State.Territory` 按玩家槽位记录，并同步到各玩家 Entity 的疆域组件，同阵营玩家独立。阵营地表是独立外观投影：阵营JSON提供覆盖纹理，`CrownTerritoryListener` 在据点变化时标记最大影响范围，播放列表完成后经 `CrownTerritoryRules.FlushDirty` 局部提交阵营影响，`CrownFactionTerrainLayout.Update/Bind` 消费已提交数据，沿原地形Shader的阵营权重播放外扩渐变；传播统一读取CrownPresentation.TerritorySecondsPerCell，正式配置、默认值和无配置回退保持一致。旧序列化字段TerritoryTransitionSeconds通过FormerlySerializedAs迁移。Update先将实际变化单元格标记到复用缓冲，再确定来源中心并计算各标记格的距离；未标记格保持原样。TickTransition累计实际秒数，以格中心到源据点中心的欧氏距离乘每格耗时作为到达延迟，再在一个格距离的波前宽度内对各格阵营权重做SmoothStep混合；不按本批最远距离归一化，因此范围不同仍保持固定格速。TransitionRemainingSeconds按实际未完成格计算剩余耗时。占领旗帜落地后先让棋盘消费疆域更新，再等待Factions.IsTransitioning结束；等待不向后续事件积累时间，跳过仍直接完成。战场整图的 `MapTerrain` 使用 Controller 持有的运行时地形材质，整图渐变开始时保留旧缓存并生成目标缓存，动画期间只按动态权重推导的进度混合两端，保留原地面纹理，结束后直接使用目标缓存。临时源缓存沿RenderTexture池分配/归还；带作者装饰的逐格地图沿原直接采样路径。占领时旗帜落地即提交传入据点的周边范围并清除对应脏标记，入口及快照规则见[玩家实体与疆域](../player-territory/player-territory.md)。单据点贡献由扩散半径减最近占地距离再加单位贡献组成，普通据点范围随繁荣扩大并含满繁荣奖励；总部不依赖繁荣即使用完整范围。地表先按玩家独立竞争，再将获胜玩家映射到阵营纹理；仅同一玩家的据点贡献叠加，同阵营玩家不合并，总分同分时比较最近贡献据点，仍相同时按玩家槽位稳定顺序。中立村庄以固定基础范围作为中立竞争项参与计算，胜出时显示默认地表；未知据点独立编码并排除，不与中立混同，不消耗战斗随机数。
 
@@ -185,9 +185,9 @@ CrownForestCompositionVerification.Run覆盖各集合模板数量、ResourceApi�
 
 四角主岛的普通村庄位于大本营向外角及向地图中央的两个对角岛缘，布局按四岛镜像配置。`Map`提供相应的两侧初始部署位置；`RelocateContent`按拥有者及该拥有者的单位列表顺序应用布局坐标，保留原单位身份、拥有者、生命与护盾，数量与作者布局不符时拒绝重建，避免遗漏或覆盖额外单位。
 
-四个模板各有empty/一阶/二阶模型、两条Build、两条Cancel、四条Demolish（包括施工中易主）。正式Body动画和独立绘制施工clip分离；布局Models非空，Build走WholeConstruction，取消/拆除沿当前整图BodyPose。每类布局同时配置中立UnoccupiedModels。静态和施工结束共用Frame_01/05/09，不通过重复文件模拟衔接。
+四个模板各有empty/一阶/二阶模型、两条Build、两条Cancel、四条Demolish（包括施工中易主）。Build、Cancel、Demolish均通过同一烟雾转场。各布局配置对应的中立UnoccupiedModels。完整状态使用Frame_01/05/09。
 
-新资源使用现有CrownAnimationResolutionAssets原图、逐图标注和导出管线；通用CrownSpriteAtlasComponents.Register只按显式像素landmark平移图像，不修改动画参数。基础产出沿实例配置读取，升级不增加基础产出，建设与升阶在提交当回合立即完成，升阶不检查总部等级。
+新资源使用现有CrownAnimationResolutionAssets原图、逐图标注和导出管线；通用CrownSpriteAtlasComponents.Register只按显式像素landmark平移图像，不修改动画参数。基础产出沿实例配置读取，升级不增加基础产出，建设与升阶在提交当回合立即完成，升阶不检查总部等级。建设完成演出排在当前播放列表末尾，用结算时的知识掩码和前后模型快照播放，保持当前镜头。
 
 地形由等大的外围岛形、双格桥路、四方岛中段单格道路和Forest组成。四方岛功能据点紧邻道路，据点之间由树林分隔；桥头保留开放落脚区，中央T形支路保留双格。植被以整组镜像及旋转位置写入Terrain；任一对应位置与保护区冲突时跳过整组，从而同时保护现有据点、部署位置与地形对称。单位占地的Y方向与建筑成员不同，验证导航时沿公开FootprintCost读取，不自行假设锚点朝向。
 
@@ -203,4 +203,4 @@ CrownForestCompositionVerification.Run覆盖各集合模板数量、ResourceApi�
 
 `CrownSettlementTemplateCsvData.ModelId`保留默认空间模型，选填`VariantModelIds`以分号收录其他空间模型；`AllowsModel`同时参与目录、实例及编辑校验。安塞小村庄登记南、北、西、东四个模型，玩法ID仍为`anse-village`。`CrownMapEditingRules.SetSettlementVariant`沿原事务更新空间模板，恢复玩法身份，撤销/重做与克隆保存沿原地图链路。四份布局JSON分别维护出口与内部矢量道路，东向读取西向图片/动画并启用MirrorX，节点及曲线坐标同步镜像。
 
-安塞村庄正式54个`CrownAnimationData`资产覆盖三原画朝向、三阵营、两路线的建设/拆除/取消；东向共用西向。建设与拆除均为8个不同全幅资源键，建设每帧0.45秒，与大本营施工节奏一致；拆除每帧0.22秒，取消为5帧回退。商站帧只引用独立`Trade_Build`图，农田帧只引用`Farm_Build`图；两者共用基础端点，各自衔接完成状态。正式Sequence是唯一运行配置。
+安塞村庄的农田、商站各使用自己的完整成品，东向共用西向并镜像。两条路线复用普通据点烟雾转场。

@@ -14,6 +14,8 @@ ID：`Goblin_GrizzikFusion_ArmoredOgre`；所属哥布林军阀召唤部队，�
 
 普通像素头像由当前待机模型绘制，单位头像与对应召唤技能共用；地图和详情仍使用正常模型预览。
 
+围裙和衬衣用大块布褶，挂肉用少量粗白纹，菜刀以宽灰色面表现哑光钢铁。 [当前动作图](../../../media/art/grizzik-style-redraw-20261123/ArmoredOgre.png)
+
 ## 4. 攻击与特殊行为
 
 只有近战攻击；不因爆破装药的外观增加远程攻击。属性来自基础模板与组件增量之和，不从武装名称额外追加效果。
@@ -35,11 +37,11 @@ ID：`Goblin_GrizzikFusion_ArmoredOgre`；所属哥布林军阀召唤部队，�
 - `Goblin_GrizzikFusion_ArmoredOgre_Movement`；组 `Goblin_GrizzikFusion_ArmoredOgre_Movement`。
 - `Goblin_GrizzikFusion_ArmoredOgre_PrimaryAttack`；组 `Goblin_GrizzikFusion_ArmoredOgre_PrimaryAttack`。
 
-包含双普通待机、双疲劳待机、真实换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
+包含双普通待机、双疲劳待机、四帧换步移动、近战候选与轻重受击；有远程攻击时使用独立发射姿态，死亡复用重受击。
 
 ## 8. 动画剧本
 
-普通/疲劳待机分别按既有双姿态循环；移动按原双步时钟与布局播放。近战接触姿态与实际挥动方向一致；远程伤害表现等待正式弹体抵达。受击、致死渐隐和撤离沿原战斗表现记录。
+普通/疲劳待机分别按既有双姿态循环；移动依次播放接触 A、过步 A、接触 B、过步 B，连续跨格时保持循环相位。近战接触姿态与实际挥动方向一致；远程伤害表现等待正式弹体抵达。受击、致死渐隐和撤离沿原战斗表现记录。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次食人魔叫声，资源键为`Crown_Death_Ogre`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 

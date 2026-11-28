@@ -6,7 +6,7 @@
 
 ## 2. 基本使用流程
 
-通过战场对应 Builder 创建图像，填写 Renderer、DefaultMaterial 和 DefaultSprite。Controller 设置 sprite 或 texture，再按作者配置设置尺寸和颜色。动画使用 FrameAnimationViewResources.Bind；关闭或销毁 View 时自动清空图像并释放组件自有的纹理四边形。
+通过战场对应 Builder 创建图像，填写 Renderer、DefaultMaterial 和 DefaultSprite。Controller 设置 sprite 或 texture，再按作者配置设置尺寸和颜色。动画使用 FrameAnimationViewResources.Bind；关闭时解绑渲染器并释放组件自有的纹理四边形。固定状态图标保留预制体图像，重新打开时自动恢复。
 
 ## 3. 配置项
 
@@ -28,6 +28,12 @@
 - 默认行为：Builder 绑定共享 Crown_SpriteQuad。
 - 配置值说明：填写白色完整矩形 Sprite；空值只为临时对象生成自有四边形，正式 Prefab 使用共享资产。
 
+### FixedArtwork
+
+- 描述：表示固定在预制体上的图案，例如血条、装填标记或截取属性图集的徽章。
+- 默认行为：关闭。动画帧与临时纹理随 View 关闭清理。
+- 配置值说明：`true` 在回池时保留图案引用，固定 Texture2D 图集使用共享 DefaultSprite 和 uvRect。`false` 使用当前运行时图像，关闭时清空引用。
+
 ### sprite（Inspector：frame）
 
 - 描述：普通 Sprite 图像。
@@ -38,7 +44,7 @@
 
 - 描述：Raw 图像的完整纹理。
 - 默认行为：空值使用默认白色四边形。
-- 配置值说明：接受 Texture2D 或 RenderTexture，赋值切换至 Raw 模式；RenderTexture 可直接显示地表等 GPU 绘制结果，并支持 uvRect 和 preserveAspect。纹理由调用方持有和释放，关闭组件只清除引用。动画使用 SetTextureFrame 或 Bind 复用已准备 Sprite。
+- 配置值说明：接受 Texture2D 或 RenderTexture，赋值切换至 Raw 模式；RenderTexture 可直接显示地表等 GPU 绘制结果，并支持 uvRect 和 preserveAspect。纹理由调用方持有和释放，动态纹理引用随组件关闭清理，固定图案跨池复用。动画使用 SetTextureFrame 或 Bind 复用已准备 Sprite。
 
 ### raw
 

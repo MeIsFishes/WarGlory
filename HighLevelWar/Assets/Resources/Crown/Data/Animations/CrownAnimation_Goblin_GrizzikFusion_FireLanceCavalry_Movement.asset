@@ -15,14 +15,26 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GrizzikFusion_FireLanceCavalry_Movement
-  Script: "\u68A8\u82B1\u67AA\u9A91\u5175\u53CC\u4F4E\u6B65\uFF1A\u524D\u540E\u8FD1\u8FDC\u817F\u771F\u5B9E\u4EA4\u6362\u652F\u6491\uFF0C\u4F4E\u8E44\u4E0E\u81EA\u7136\u819D\u8E1D\uFF0C\u9A91\u624B\u7A33\u8DE8\u978D\u53CC\u63E1\u957F\u6746/\u978D\u6258\u63A5\u89E6\uFF0C\u836F\u7B52\u53E3\u6CBF\u8F74\u5411\u524D\u3001\u5F15\u7EBF\u4E0E\u706B\u661F\u71C3\u70E7\uFF1B\u6BCF\u6B650.6\u79D2\uFF0C\u4E0D\u6574\u56FE\u6447\u6643\u3002"
+  Script: "\u68A8\u82B1\u67AA\u9A91\u5175\u53CC\u4F4E\u6B65\uFF1A\u524D\u540E\u8FD1\u8FDC\u817F\u771F\u5B9E\u4EA4\u6362\u652F\u6491\uFF0C\u4F4E\u8E44\u4E0E\u81EA\u7136\u819D\u8E1D\uFF0C\u9A91\u624B\u7A33\u8DE8\u978D\u53CC\u63E1\u957F\u6746/\u978D\u6258\u63A5\u89E6\uFF0C\u836F\u7B52\u53E3\u6CBF\u8F74\u5411\u524D\u3001\u5F15\u7EBF\u4E0E\u706B\u661F\u71C3\u70E7\uFF1B\u6BCF\u6B650.6\u79D2\uFF0C\u4E0D\u6574\u56FE\u6447\u6643\u3002
+    \u79FB\u52A8\u6309\u63A5\u89E6A\u3001\u8FC7\u6B65A\u3001\u63A5\u89E6B\u3001\u8FC7\u6B65B\u5FAA\u73AF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_FireLanceCavalry_Move_A
       Offset: {x: -0.4227942, y: -0.2536764}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_GrizzikFusion_FireLanceCavalry_Move_PassingA
+      Offset: {x: -1.344433, y: -0.476035}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.956559
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
@@ -33,14 +45,25 @@ MonoBehaviour:
       Offset: {x: -0.07046576, y: -0.36642152}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 0.6
+      Seconds: 0.3
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 0.6
+    - SpriteKey: Crown_GOB_GrizzikFusion_FireLanceCavalry_Move_PassingB
+      Offset: {x: 0.197774, y: -0.476035}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.90733
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.3
     Events: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_FireLanceCavalry_Movement
@@ -56,11 +79,17 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

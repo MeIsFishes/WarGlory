@@ -15,11 +15,11 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Goblin_GoblinShaman_ChainLightning
-  Script: "\u6B63\u5F0F\u5355\u5E27\u65BD\u6CD5\u59FF\u6001\uFF0C\u72EC\u7ACB\u6295\u5C04\u7269\u53CA\u540E\u7EED\u6548\u679C\u6CBF\u5DF2\u63D0\u4EA4\u65F6\u5E8F\u6267\u884C\uFF1B\u4F4D\u79FB\u4E0E\u865A\u5F71\u4EC5\u7531\u8868\u73B0Task\u914D\u7F6E\u3002"
+  Script: "\u53CC\u624B\u6276\u7740\u7ACB\u5728\u8EAB\u524D\u7684\u6CD5\u6756\uFF0C\u4F4E\u5934\u805A\u6CD5\u3002\u9996\u6BB5\u7279\u6548\u7531\u6756\u5934\u9AA8\u73AF\u53D1\u5C04\u3002"
   Sequence:
     Frames:
-    - SpriteKey: Crown_GOB_SHM_ChainLightning_05
-      Offset: {x: -0.1, y: -2.495535}
+    - SpriteKey: Crown_GOB_SHM_HealingWave_05
+      Offset: {x: -0.1, y: -2.0700166}
       GroundMotion: {x: 0, y: 0}
       Scale: 1.16
       Seconds: 1.2
@@ -30,26 +30,30 @@ MonoBehaviour:
         width: 1
         height: 1
     DefaultFrameSeconds: 1.2
-    Events:
-    - Frame: 0
-      TaskKey: CrownAnimationSound
-      Parameters: Audio.Key,string,zap1;Audio.Volume,float,0.38
-      RandomStrings: []
+    Events: []
     Dependencies: []
   GroupId: Goblin_GoblinShaman_ChainLightning
   VisualId: Goblin_GoblinShaman
   ConditionTask: CrownAnimationNotMoving
   Kind: 7
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: Projectile_GOB_SHM_LightningLink_01
-    LaunchOffset: {x: 24.2, y: 36}
+    LaunchOffset: {x: 15.11567, y: 36.55214}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,false;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
   GroundAnchor: {x: 0, y: 0}
   references:
     version: 2

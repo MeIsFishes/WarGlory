@@ -9,6 +9,7 @@ namespace HighLevelWar
         public string Id,UnitId,BehaviorTask,AttackId;
         public string[] AlternateAttackIds=Array.Empty<string>(),AlternateUpgradeIds=Array.Empty<string>();
         public int ConstructionTurns,Lifetime;
+        public CrownTerrain[] AllowedTerrains=Array.Empty<CrownTerrain>();
         public CrownSummonControlMode ControlMode;
         public override string GetDataGroup()=>"Crown";
         public override string[] GetTableNames()=>new[]{"CrownSummonCsvData"};
@@ -28,6 +29,10 @@ namespace HighLevelWar
             var keys=new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
             foreach(string upgrade in AlternateUpgradeIds)
                 if(string.IsNullOrWhiteSpace(upgrade) || !keys.Add(upgrade))throw new ArgumentException("Duplicate alternate summon upgrade: "+Id);
+            var terrains=GetStringFromKey(nameof(AllowedTerrains),"").Split(new[]{';'},StringSplitOptions.RemoveEmptyEntries);
+            AllowedTerrains=Array.ConvertAll(terrains,terrain=>
+                Enum.TryParse<CrownTerrain>(terrain,out var parsed) && Enum.IsDefined(typeof(CrownTerrain),parsed)
+                    ?parsed:throw new ArgumentException("Invalid summon placement terrain: "+Id+" / "+terrain));
             DataApi.SetData(Id,this);
         }
     }

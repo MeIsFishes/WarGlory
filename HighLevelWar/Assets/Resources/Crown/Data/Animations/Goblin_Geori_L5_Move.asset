@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Goblin_Geori_L5_Move
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Goblin_Geori_L5_Move
+  Script: "\u80A9\u6258\u6728\u68D2\uFF0C\u4F4E\u6B65\u4EA4\u6362\u652F\u6491\u811A\uFF0C\u6301\u7EED\u79FB\u52A8\u65F6\u7B49\u95F4\u9694\u5207\u6362\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_GOB_OGR_Geori_L5_Move_A
+      Offset: {x: -2.1077733, y: 3.2512028}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0735242
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_GOB_OGR_Geori_L5_Move_B
+      Offset: {x: -0.54375803, y: 4.1392055}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9563431
+      Seconds: 0.6
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.6
+    Events: []
+    Dependencies: []
+  GroupId: Goblin_Geori_L5_Move
+  VisualId: Goblin_Geori_L5
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactShaderTask: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  GroundAnchor: {x: 0, y: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

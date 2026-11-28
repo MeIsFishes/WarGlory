@@ -1,0 +1,140 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownAnimationEvent",
+    "Root": "Root",
+    "Nodes": [
+        {
+            "Name": "Root",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": ["PlaySounds"]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "PlaySounds",
+            "Type": "BbxCommon.TaskNodeSequence",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "ElementalSound",
+                    "Foley"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "ElementalSound",
+            "Type": "BbxCommon.TaskOnceFrameAnimationSound",
+            "Fields": {
+                "Key": {
+                    "Source": "Value",
+                    "Value": "Crown_ElementalHit_FireLight"
+                },
+                "Volume": {
+                    "Source": "Value",
+                    "Value": 1
+                },
+                "Loop": {
+                    "Source": "Value",
+                    "Value": false
+                },
+                "Pitch": {
+                    "Source": "Value",
+                    "Value": 1
+                },
+                "PanStereo": {
+                    "Source": "Value",
+                    "Value": 0
+                },
+                "Priority": {
+                    "Source": "Value",
+                    "Value": 128
+                },
+                "GroupKey": {
+                    "Source": "Value",
+                    "Value": "Combat"
+                },
+                "ConcurrencyKey": {
+                    "Source": "Value",
+                    "Value": "ElementalHit"
+                },
+                "MaxConcurrent": {
+                    "Source": "Value",
+                    "Value": 5
+                },
+                "ConcurrencyVolumeFalloff": {
+                    "Source": "Value",
+                    "Value": 0.66
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "Foley",
+            "Type": "BbxCommon.TaskOnceFrameAnimationSound",
+            "Fields": {
+                "Key": {
+                    "Source": "Value",
+                    "Value": "Crown_Hit_Light"
+                },
+                "Volume": {
+                    "Source": "Value",
+                    "Value": 0.208
+                },
+                "Loop": {
+                    "Source": "Value",
+                    "Value": false
+                },
+                "Pitch": {
+                    "Source": "Value",
+                    "Value": 1
+                },
+                "PanStereo": {
+                    "Source": "Value",
+                    "Value": 0
+                },
+                "Priority": {
+                    "Source": "Value",
+                    "Value": 128
+                },
+                "GroupKey": {
+                    "Source": "Value",
+                    "Value": "Combat"
+                },
+                "ConcurrencyKey": {
+                    "Source": "Value",
+                    "Value": "FireHitFoley"
+                },
+                "MaxConcurrent": {
+                    "Source": "Value",
+                    "Value": 5
+                },
+                "ConcurrencyVolumeFalloff": {
+                    "Source": "Value",
+                    "Value": 0.66
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

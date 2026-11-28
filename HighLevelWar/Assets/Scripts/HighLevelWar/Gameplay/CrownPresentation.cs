@@ -7,7 +7,39 @@ namespace HighLevelWar
     /// <summary>Consumes committed events only. Skipping never resolves a second combat.</summary>
     public static partial class CrownPresentation
     {
+        private static readonly Unity.Profiling.ProfilerMarker captureSnapshotMarker=new("HighLevelWar.Presentation.Capture");
+        private static readonly Unity.Profiling.ProfilerMarker revealParticipantsMarker=new("HighLevelWar.Presentation.Reveal");
         internal const string UnitOverlayEventKind="单位叠层";
+        internal const string ChargeRunGroup="CrushingCharge";
+        internal const string ChargeContactKind="冲锋碰撞";
+        internal const float ChargeTopSpeed=.9f/.32f;
+        private const float ChargeAccelerationSeconds=.6f;
+        private const float ChargeStartSpeed=ChargeTopSpeed*.4f;
+        private const float ChargeAcceleration=(ChargeTopSpeed-ChargeStartSpeed)/ChargeAccelerationSeconds;
+        private const float ChargeRampDistance=(ChargeStartSpeed+ChargeTopSpeed)*ChargeAccelerationSeconds*.5f;
+
+        // Integrate only moving time. Contact holds the same clock for both the stride and the speed.
+        internal static float ChargeDistance(float seconds)
+        {
+            if(seconds>=ChargeAccelerationSeconds)return ChargeRampDistance+(seconds-ChargeAccelerationSeconds)*ChargeTopSpeed;
+            return seconds*(ChargeStartSpeed+.5f*ChargeAcceleration*seconds);
+        }
+
+        internal static float ChargeArrivalTime(float distance)
+        {
+            if(distance>=ChargeRampDistance)return ChargeAccelerationSeconds+(distance-ChargeRampDistance)/ChargeTopSpeed;
+            return 2*distance/(ChargeStartSpeed+MathF.Sqrt(ChargeStartSpeed*ChargeStartSpeed+2*ChargeAcceleration*distance));
+        }
+
+        internal static float ChargeProgress(CrownBattleEvent move,float seconds)
+        {
+            if(seconds<=0)return 0;
+            if(seconds>=move.ActionDuration)return 1;
+            float start=(float)move.PresentationValue;
+            float origin=ChargeDistance(start);
+            return Math.Clamp((ChargeDistance(start+seconds)-origin)/(ChargeDistance(start+move.ActionDuration)-origin),0,1);
+        }
+        private const float ChargeContactSeconds=.42f;
         // This presentation already packages Action Surge's light column and frame-zero sound without a character pose.
         private const string RecruitmentOverlayId="Knighthood";
         public const float DeathSoundDelay=.3f;
@@ -24,11 +56,11 @@ namespace HighLevelWar
             public readonly CrownAnimationData Animation;
             public readonly CrownAnimationPresentationStyle Style;
             public readonly float Duration;
-            public readonly bool Fatal, EchoOnly, DedicatedDeath;
+            public readonly bool Fatal, EchoOnly, DedicatedDeath, KeepIdle;
             public readonly CrownUnitModelCsvData Model;
-            public bool Enabled=>Animation!=null;
-            public HitReaction(CrownAnimationData animation,CrownAnimationPresentationStyle style,float duration,bool fatal,CrownUnitModelCsvData model=null,bool echoOnly=false,bool dedicatedDeath=false)
-            {Animation=animation;Style=style;Duration=duration;Fatal=fatal;Model=model;EchoOnly=echoOnly;DedicatedDeath=dedicatedDeath;}
+            public bool Enabled=>Animation!=null || KeepIdle;
+            public HitReaction(CrownAnimationData animation,CrownAnimationPresentationStyle style,float duration,bool fatal,CrownUnitModelCsvData model=null,bool echoOnly=false,bool dedicatedDeath=false,bool keepIdle=false)
+            {Animation=animation;Style=style;Duration=duration;Fatal=fatal;Model=model;EchoOnly=echoOnly;DedicatedDeath=dedicatedDeath;KeepIdle=keepIdle;}
             public float OpacityAt(float seconds)=>Fatal && !DedicatedDeath?1-Math.Clamp(seconds/Duration,0,1):1;
         }
         // The reaction clock owns this cue; render repeats and final-frame catch-up share one cursor.
@@ -92,6 +124,7 @@ namespace HighLevelWar
                     to.Prosperity=from.Prosperity;to.CapturePoints=from.CapturePoints;to.CaptureOwner=from.CaptureOwner;to.Id=from.Id;to.Owner=from.Owner;to.Tier=from.Tier;to.Order=from.Order;to.Remaining=from.Remaining;
                     to.UnitId=from.UnitId;to.ProductionTotal=from.ProductionTotal;to.ProductionRemaining=from.ProductionRemaining;
                     to.RecruitmentUsedThisTurn=from.RecruitmentUsedThisTurn;
+                    to.SecondRecruitmentUsedThisTurn=from.SecondRecruitmentUsedThisTurn;
                     to.UsedBuilds=from.UsedBuilds;to.ConstructionStageId=from.ConstructionStageId;
                     to.SubmittedTurn=from.SubmittedTurn;to.PaidFood=from.PaidFood;to.PaidGold=from.PaidGold;
                     to.SubmittedOwner=from.SubmittedOwner;
@@ -121,6 +154,7 @@ namespace HighLevelWar
         }
         public static void Capture(CrownBattleComponent component)
         {
+            using var profile=captureSnapshotMarker.Auto();
             component.PresentationWasSkipped=false;
             if(component.CurrentPresentation!=null)CrownActionScheduling.Seal(component);
             var track=ObjectPool<CrownPresentationTrack>.Alloc();
@@ -146,6 +180,10 @@ namespace HighLevelWar
             var initial=ObjectPool<KnowledgeFrame>.Alloc();initial.Read(s,0);component.KnowledgeFrames.Add(initial);component.VisualKnowledge=initial;
             s.PresentationFrames=component.KnowledgeFrames;
             component.VisualSnapshot=true;component.ImpactShown=false;
+            component.Playback.AreaFollowupShown=false;
+            component.Playback.BlastEvent=-1;
+            component.Playback.BlastAudioMask=0;
+            component.Playback.BlastPulses.Clear();
         }
         public static void ClearAllSnapshots(CrownBattleComponent component)
         {
@@ -177,6 +215,7 @@ namespace HighLevelWar
         }
         public static void ClearSnapshot(CrownBattleComponent component)
         {
+            component.Playback.ClearContinuingPose();
             var track=component.CurrentPresentation;
             if(track!=null)
             {
@@ -201,6 +240,7 @@ namespace HighLevelWar
         }
         public static void RevealParticipants(CrownBattleComponent component)
         {
+            using var profile=revealParticipantsMarker.Auto();
             if(component.CurrentPresentation!=null)component.CurrentPresentation.Started=true;
             if(component.PresentationIndex>=component.PresentationEvents.Count)return;
             var e=component.PresentationEvents[component.PresentationIndex];
@@ -296,7 +336,8 @@ namespace HighLevelWar
             for(int n=0;n<battle.ScatterEventIndices.Count;n++)
             {
                 var item=battle.PresentationEvents[battle.ScatterEventIndices[n]];
-                if(item.Actor==e.Actor && item.AttackId==e.AttackId && item.StrikeIndex==e.StrikeIndex)return battle.ScatterProjectiles[n];
+                if(item.Actor==e.Actor && item.AttackId==e.AttackId && item.StrikeIndex==e.StrikeIndex && item.ChainIndex==e.ChainIndex)
+                    return battle.ScatterProjectiles[n];
             }
             return battle.Projectile;
         }
@@ -332,18 +373,24 @@ namespace HighLevelWar
             bool contact=PoseAttack(component,e) || displacementContact;
             var attacker=component.VisualUnits.Find(u=>u.Id==e.Actor);
             var attack=string.IsNullOrEmpty(e.AttackId)?null:DataApi.GetData<CrownAttackCsvData>(e.AttackId);
-            // Hitscan ranged attacks have no projectile sprite, but must still stay in place.
+            // Hitscan ranged attacks have no projectile sprite and still skip the melee lunge.
             bool melee=displacementContact || contact && attacker!=null &&
                 (attack==null || (attack.Tags&ECrownAttackTag.Ranged)==0) &&
-                string.IsNullOrEmpty(CrownAnimationRules.Action(component,e,attacker).ActionSettings.ProjectileKey);
+                string.IsNullOrEmpty(attack?.ResolveProjectileId(CrownAnimationRules.Action(component,e,attacker).ActionSettings));
             return component.Animations.Style(component,clip,e,owner,interaction,contact,melee);
         }
         public static float PoseDuration(CrownBattleComponent component,CrownAnimationData clip,CrownBattleEvent e,
             CrownUnitState owner,CrownUnitState interaction)
         {
             var style=Style(component,clip,e,owner,interaction);
+            // The independent overlay shares the actor's visual clock, not the event's delivery clock.
+            if(clip.ActionSettings.ConcurrentPoseSeconds>0)style.Overlay=default;
+            if(e.Kind=="技能动画" && clip.ActionSettings.PlaySkillFrameSequence)
+                return Math.Max(clip.Duration,style.Duration);
             return Math.Max(e.Pose.Enabled && owner?.Id==e.Actor?e.Pose.Seconds:style.HoldSeconds>0?style.HoldSeconds:clip.PoseSeconds(style.HasFrame?style.Frame:0),style.Duration);
         }
+        public static int SkillAnimationFrame(CrownAnimationData clip,float seconds)
+            =>clip.ActionSettings.PlaySkillFrameSequence?clip.FrameAt(seconds):0;
         public static bool PoseAttack(CrownBattleComponent component,CrownBattleEvent e)
         {
             if(e.Pose.Enabled)return true;
@@ -356,6 +403,74 @@ namespace HighLevelWar
         public static bool IsDamage(CrownBattleEvent e)=>e.Kind is "攻击" or "反击" or "散射" or "区域伤害" or "疆域伤害";
         public static bool IsFatalImpact(CrownBattleEvent e)=>IsDamage(e) && e.Target>=0 && e.HpAfter<=0 && e.HpLoss>0;
         // One reaction entry owns selection, timing and the living/fatal outcome for every damage source.
+        internal const float FireblastEffectSeconds=.9f;
+        internal const float SpellBeatInterval=.6f, SpellRelease=.28f, IgniteFlight=.44f,
+            BloodlustEffectSeconds=1.2f, StunDelay=.18f;
+        internal static bool IsCenteredFireblast(CrownBattleEvent e)
+            =>(e.HitPresentation&CrownHitPresentationOptions.CenteredFireBurst)!=0;
+        internal static bool IsBurningTick(CrownBattleEvent e)
+            =>(e.HitPresentation&CrownHitPresentationOptions.BurningTick)!=0;
+        public static float SpellBeatStart(CrownBattleEvent beat)=>(beat.SpellBeat-1)*SpellBeatInterval;
+        public static float SpellImpact(CrownBattleEvent beat)
+            =>SpellBeatStart(beat)+SpellRelease+(beat.SpellEffect==ECrownSpellEffect.Ignite?IgniteFlight:0);
+
+        internal static void SealSpellBeats(List<CrownBattleEvent> events,int start)
+        {
+            for(int i=start;i<events.Count;i++)
+            {
+                var entry=events[i];
+                if(entry.SpellBeat==0)continue;
+                entry.SpellEventCount=events.Count-i;
+                events[i]=entry;
+                return;
+            }
+        }
+        internal static int SpellEnd(CrownBattleComponent battle,CrownBattleEvent first)
+            =>Math.Min(battle.PresentationEvents.Count,battle.PresentationIndex+first.SpellEventCount);
+
+        private static float SpellSpan(CrownBattleComponent battle,CrownBattleEvent first)
+        {
+            float duration=0, impact=0;
+            for(int i=battle.PresentationIndex,end=SpellEnd(battle,first);i<end;i++)
+            {
+                var entry=battle.PresentationEvents[i];
+                if(entry.SpellBeat>0)
+                {
+                    impact=SpellImpact(entry);
+                    float tail=entry.SpellEffect==ECrownSpellEffect.Bloodlust?BloodlustEffectSeconds:.2f;
+                    duration=Math.Max(duration,impact+tail);
+                    var actor=battle.VisualUnits.Find(u=>u.Id==entry.Actor);
+                    if(actor!=null)
+                    {
+                        var pose=battle.Animations.Event(battle,entry.SubjectId,CrownBoardRules.UnitData(actor).VisualId,entry);
+                        duration=Math.Max(duration,SpellBeatStart(entry)+pose.Duration);
+                    }
+                }
+                else if(IsDamage(entry))duration=Math.Max(duration,impact+ReactionSeconds(battle,entry));
+                else if(entry.Kind is "治疗" or "区域治疗" or "SP恢复")duration=Math.Max(duration,impact+FeedbackSeconds);
+            }
+            return duration;
+        }
+
+        public static float ElementalReactionSeconds(CrownHitType hitType)=>hitType switch
+        {
+            CrownHitType.FireHeavy=>1.5f,
+            CrownHitType.FrostHeavy or CrownHitType.LightningHeavy=>2f,
+            CrownHitType.FireLight or CrownHitType.FrostLight or CrownHitType.LightningLight=>1.2f,
+            _=>0
+        };
+        public static float ElementalEffectSeconds(CrownHitType hitType)=>hitType switch
+        {
+            CrownHitType.FireLight or CrownHitType.LightningLight=>.9f,
+            CrownHitType.FrostLight=>1.12f,
+            _=>ElementalReactionSeconds(hitType)
+        };
+        public static CrownShaderPresentation ReactionShader(CrownBattleEvent e,CrownUnitState source)
+        {
+            if(source==null || !(CrownProjectileSystem.IsAttack(e) || e.Kind=="区域伤害" && !string.IsNullOrEmpty(e.AttackId)))return null;
+            var attack=CrownAnimationRules.AttackDefinition(e,CrownBoardRules.UnitData(source));
+            return attack.HitType==e.HitType || e.Kind=="治疗"?attack.ReactionShader:null;
+        }
         public static HitReaction ResolveHitReaction(CrownBattleComponent component,CrownBattleEvent e,CrownUnitState target,CrownUnitState source)
         {
             bool fatal=IsFatalImpact(e);
@@ -363,13 +478,31 @@ namespace HighLevelWar
                 e.HpLoss+e.ShieldLoss+e.TemporaryShieldLoss<=0 && !PoseAttack(component,e)))return default;
             var stats=CrownBoardRules.UnitData(target);
             var model=CrownUnitModelRules.ForVisual(stats.VisualId);
+            if(fatal && e.SuppressHitReaction && (e.HitPresentation&CrownHitPresentationOptions.KeepPosition)!=0)
+                return new HitReaction(null,default,Math.Max(DeathSoundDelay,FeedbackSeconds),true,model,keepIdle:true);
             bool dedicated=fatal && !string.IsNullOrEmpty(model.DeathGroup);
+            var configuredReaction=ReactionShader(e,source);
+            float elemental=configuredReaction is { ReactionSeconds: >0 }?configuredReaction.ReactionSeconds:ElementalReactionSeconds(e.HitType);
+            if(!dedicated && (e.HitType is CrownHitType.FrostHeavy or CrownHitType.LightningHeavy))
+                return new HitReaction(null,default,elemental,fatal,model,keepIdle:true);
             bool echoOnly=!dedicated && string.IsNullOrEmpty(model.HitGroup);
             var animation=component.Animations.Event(component,dedicated?"Death":echoOnly?"Idle":"Hit",stats.VisualId,e,stats.Hp);
             var styleClip=echoOnly?CrownAnimationRules.Presentation("Shared_NoHitReaction"):animation;
             var style=Style(component,styleClip,e,target,source);
             float duration=dedicated?Math.Max(animation.Duration,style.Duration):echoOnly?styleClip.Duration:PoseDuration(component,animation,e,target,source);
-            return new HitReaction(animation,style,fatal?Math.Max(duration,DeathSoundDelay):duration,fatal,model,echoOnly,dedicated);
+            if(!dedicated && elemental>0)
+            {
+                duration=IsCenteredFireblast(e) && !echoOnly?Math.Max(elemental,animation.Duration):elemental;
+                if(!style.Motion.Enabled)
+                    style.Motion=Style(component,CrownAnimationRules.Presentation("Shared_NoHitReaction"),e,target,source).Motion;
+                if(style.Motion.Enabled)
+                {
+                    float scale=duration/Math.Max(.001f,style.Motion.Delay+style.Motion.Duration);
+                    style.Motion.Delay*=scale;style.Motion.Duration*=scale;
+                }
+            }
+            if((e.HitPresentation&CrownHitPresentationOptions.KeepPosition)!=0)style.Motion=default;
+            return new HitReaction(animation,style,fatal?Math.Max(duration,DeathSoundDelay):duration,fatal,model,echoOnly && elemental==0,dedicated);
         }
         private static float ReactionSeconds(CrownBattleComponent component,CrownBattleEvent e)
         {
@@ -379,14 +512,16 @@ namespace HighLevelWar
             {
                 var sourceStats=CrownBoardRules.UnitData(source);
                 string group=CrownAnimationRules.AttackDefinition(e,sourceStats).ImpactAnimationGroupId;
-                if(!string.IsNullOrEmpty(group))duration=Math.Max(duration,component.Animations.Event(component,group,sourceStats.VisualId,e).Duration);
+                if(!string.IsNullOrEmpty(group))duration=Math.Max(duration,component.Animations.Event(component,group,sourceStats.VisualId,e).ImpactDuration);
             }
+            var configuredReaction=ReactionShader(e,source);
+            if(configuredReaction!=null)duration=Math.Max(duration,configuredReaction.Duration);
             var target=component.VisualUnits.Find(u=>u.Id==e.Target)??component.State.Units.Find(u=>u.Id==e.Target);
             var resolved=ResolveHitReaction(component,e,target,source);
             if(!resolved.Enabled)return duration;
             var clip=resolved.Animation;
-            float reaction=resolved.Duration;
-            if(IsMultiStrike(e) && !resolved.DedicatedDeath)
+            float reaction=Math.Max(resolved.Duration,configuredReaction is { Duration: >0 }?configuredReaction.Duration:ElementalEffectSeconds(e.HitType));
+            if(IsMultiStrike(e) && !resolved.DedicatedDeath && ElementalReactionSeconds(e.HitType)==0)
             {
                 ReactionWindow(component,e,out float first,out _);
                 float at=first;
@@ -398,6 +533,25 @@ namespace HighLevelWar
         }
         public static float Duration(CrownBattleComponent component,CrownBattleEvent e)
         {
+            if(e.Kind==ChargeContactKind)
+            {
+                for(int i=component.PresentationIndex+1,end=AreaBatchEnd(component,e);i<end;i++)
+                {
+                    var result=component.PresentationEvents[i];
+                    if(result.Target==e.Actor && IsFatalImpact(result))
+                        return Math.Max(ChargeContactSeconds,ReactionSeconds(component,result));
+                }
+                return ChargeContactSeconds;
+            }
+            if(e.Kind=="移动" && e.SubjectId==ChargeRunGroup)return e.ActionDuration;
+            if(e.AreaFlightSeconds>0)
+            {
+                var actor=component.VisualUnits.Find(u=>u.Id==e.Actor);
+                float pose=actor==null?0:component.Animations.Event(component,e.SubjectId,CrownBoardRules.UnitData(actor).VisualId,e).Duration;
+                return Math.Max(pose,e.AreaFlightSeconds+SharedReactionSeconds(component,e));
+            }
+            if(e.Kind==CrownSkillTossRules.FlightKind && e.HasDisplacement)return CrownSkillTossRules.FlightSeconds;
+            if(e.SpellEventCount>0)return SpellSpan(component,e);
             if(e.Kind=="死亡")return 0; // Bookkeeping only; its damage event owns the complete reaction.
             if(e.Kind==UnitOverlayEventKind)
             {
@@ -427,20 +581,21 @@ namespace HighLevelWar
             {
                 float duration=CrownDelayedAreaPresentation.CameraSeconds(component)+component.Animations.AreaBurst(component,e).Duration;
                 float impact=CrownDelayedAreaPresentation.ImpactAt(component,e);
-                for(int i=component.PresentationIndex+1,end=CrownDelayedAreaPresentation.BurstBatchEnd(component);i<end;i++)
+                for(int i=component.PresentationIndex+1,end=AreaBatchEnd(component,e);i<end;i++)
                 {
                     var result=component.PresentationEvents[i];
                     if(result.Kind!="死亡")duration=Math.Max(duration,impact+ReactionSeconds(component,result));
                 }
                 return duration;
             }
-            if(e.Kind is "区域伤害" or "疆域伤害")return ReactionSeconds(component,e);
+            if(e.Kind is "区域伤害" or "疆域伤害" || e.Kind=="SP恢复" && e.AreaResultCount>0)return SharedReactionSeconds(component,e);
             if(e.Area!=null)return
                 e.Kind=="区域注入"?(CrownDelayedAreaPresentation.ConcurrentInjection(component,e).HasValue?0:Math.Max(.65f,CrownDelayedAreaPresentation.Injection(e.Area).Duration)):.65f;
             if(e.Kind=="区域治疗")return FeedbackSeconds;
             if(e.Pose.Enabled)
             {
-                float span=Math.Max(e.ActionDuration,e.FixedImpactTime+ReactionSeconds(component,e));
+                float feedback=e.ChainBlast?SharedReactionSeconds(component,e):ReactionSeconds(component,e);
+                float span=Math.Max(e.ActionDuration,e.FixedImpactTime+feedback);
                 var owner=component.VisualUnits.Find(u=>u.Id==e.Actor);
                 var other=component.VisualUnits.Find(u=>u.Id==e.Target);
                 if(owner!=null && CrownProjectileSystem.IsAttack(e))
@@ -455,12 +610,7 @@ namespace HighLevelWar
             {
                 var definition=CrownBoardRules.Map(component.State).Buildings.Find(b=>b.Id==e.Settlement?.BuildingId)
                     ??throw new InvalidOperationException("Missing settlement presentation definition");
-                var map=CrownBoardRules.Map(component.State);
-                int owner=e.Player;
-                float duration=CrownSettlementLayoutCsvData.Find(map.Id,definition.TemplateId)!=null?
-                    CrownWholeSettlementRules.Duration(e,definition,owner>=0?component.State.Armies[owner].Info.Faction:CrownFaction.Empire,map.Id):
-                    CrownSettlementPresentation.Duration(e,definition);
-                return CrownSettlementLayoutCsvData.HasTemplate(definition.TemplateId)?duration:Math.Max(.38f,duration);
+                return CrownSettlementPresentation.Duration(e,definition);
             }
             if(e.Kind=="技能动画")
             {
@@ -473,13 +623,15 @@ namespace HighLevelWar
             if(e.Kind is "召唤" or "召唤完成" or "撤离")
             {
                 var actor=component.VisualUnits.Find(u=>u.Id==e.Actor);
+                var entrance=CrownAnimationRules.SummonEntrance(component,e,actor);
+                if(entrance!=null)return PoseDuration(component,entrance,e,actor,actor);
                 var clip=CrownAnimationRules.OptionalEvent(component,e.Kind=="撤离"?"Departure":"Spawn",actor,e);
                 return clip?.Duration??.38f;
             }
             var attack=CrownProjectileSystem.Animation(component,e);
             if(attack!=null)
             {
-                float feedback=ReactionSeconds(component,e);
+                float feedback=SharedReactionSeconds(component,e);
                 float impact=ImpactAt(component,e);
                 float actorDuration=component.Projectile.ReturnsToCaster?Math.Max(attack.Duration,attack.ContactTime+2*component.Projectile.FlightSeconds):attack.Duration;
                 var actor=component.VisualUnits.Find(u=>u.Id==e.Actor);
@@ -504,7 +656,9 @@ namespace HighLevelWar
         // Authored actions retain their complete timeline.
         public static float ImpactAt(CrownBattleComponent component,CrownBattleEvent e)
         {
-            if(e.Kind is "死亡" or "区域伤害" or "疆域伤害" || e.Kind==UnitOverlayEventKind)return 0;
+            if(e.Kind==ChargeContactKind)return 0;
+            if(e.AreaFlightSeconds>0)return e.AreaFlightSeconds;
+            if(e.Kind is "死亡" or "区域伤害" or "疆域伤害" || e.Kind==UnitOverlayEventKind || e.Kind=="SP恢复" && e.AreaResultCount>0)return 0;
             if(e.HasDisplacement)return Duration(component,e);
             if(e.Kind=="占领进度")return Duration(component,e);
             if(e.Kind=="占领完成")return CaptureDropAt(component)+CaptureFlagDropSeconds;
@@ -534,6 +688,7 @@ namespace HighLevelWar
             var stone=component.ScatterProjectiles[stoneIndex];
             var fixedEvent=component.PresentationEvents[component.ScatterEventIndices[stoneIndex]];
             if(fixedEvent.Pose.Enabled)return fixedEvent.FixedImpactTime;
+            if(fixedEvent.ChainIndex>1)return stone.ReleaseTime+stone.FlightSeconds;
             return stone.HasProjectile?stone.ReleaseTime+stone.FlightSeconds:
                 ImpactAt(component,fixedEvent)+(IsMultiStrike(fixedEvent)?StrikeDelay(fixedEvent):0);
         }
@@ -544,6 +699,7 @@ namespace HighLevelWar
             var actor=component.VisualUnits.Find(u=>u.Id==e.Actor);
             float actorDuration=actor==null?0:PoseDuration(component,CrownAnimationRules.Action(component,e,actor),e,actor,component.VisualUnits.Find(u=>u.Id==e.Target));
             var flight=component.ScatterProjectiles[stoneIndex];
+            if(flight.Beam)feedback=Math.Max(feedback,flight.BeamHoldSeconds);
             if(flight.ReturnsToCaster)actorDuration=Math.Max(actorDuration,2*flight.FlightSeconds);
             return Math.Max(Math.Max(e.ActionDuration,actorDuration+(IsMultiStrike(e)?StrikeDelay(e):0)),ScatterImpactAt(component,stoneIndex)+feedback);
         }
@@ -555,8 +711,21 @@ namespace HighLevelWar
         {
             var target=component.VisualUnits.Find(u=>u.Id==e.Target);
             if(target!=null && (e.Kind is "攻击" or "反击" or "散射" or "区域伤害") &&
+                (e.HitPresentation&CrownHitPresentationOptions.KeepFacing)==0 &&
                 e.KnowledgeCaptured && (e.TargetMask&(1<<CrownObserver.Player(component.State)))!=0)
                 target.FacingLeft=e.TargetFacingLeft;
+            if(target!=null && IsBurningTick(e) && complete)
+            {
+                int index=target.Buffs.FindIndex(buff=>buff.Kind==CrownBuffKind.Burning);
+                if(index>=0)
+                {
+                    var burning=target.Buffs[index];
+                    if(--burning.Stacks<=0)target.Buffs.RemoveAt(index);
+                    else target.Buffs[index]=burning;
+                }
+            }
+            if(target!=null && (e.HitPresentation&CrownHitPresentationOptions.DispelBurning)!=0)
+                CrownBuffRules.DispelBurning(target);
             if(e.HasDisplacement && target!=null)target.Cell=e.Cell;
             if(e.Kind=="SP恢复" && target!=null)target.Sp=e.SpAfter;
             if((e.Kind is "临时护盾" or "临时护盾到期") && target!=null)target.TemporaryShield=e.TemporaryShieldAfter;
@@ -569,6 +738,8 @@ namespace HighLevelWar
             if(e.Kind is "区域伤害" or "区域治疗" or "疆域伤害" || e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射" || e.Kind=="治疗")
             {
                 if(target!=null){target.Hp=e.HpAfter;target.Shield=e.ShieldAfter;if(e.Kind!="治疗" && e.Kind!="区域治疗")target.TemporaryShield=e.TemporaryShieldAfter;}
+                if(target!=null && target.Hp>0 && e.FrozenUntilOwnTurn>0 && !CrownBuffRules.IsFrozen(target))
+                    target.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.Frozen,ExpiresOnOwnTurn=e.FrozenUntilOwnTurn});
             }
             if((e.Kind=="撤离" || IsFatalImpact(e)) && complete && target!=null){component.VisualUnits.Remove(target);target.CollectToPool();}
             if(knowledge && (complete || e.Kind!="占领进度" && e.Kind!="移动" && e.Kind!="死亡" && !CrownSettlementPresentation.IsAnimated(e)))
@@ -608,11 +779,12 @@ namespace HighLevelWar
             if(component.VisualKnowledge!=null && component.VisualKnowledge!=frame)
                 CrownTerritoryRules.CopyCommitted(component.VisualKnowledge.State,frame.State);
             component.VisualKnowledge=frame;
+            int index=component.PresentationIndex;
+            int areaEnd=index<component.PresentationEvents.Count?AreaBatchEnd(component,component.PresentationEvents[index]):index;
             for(int p=0;p<component.VisualVisible.Length;p++)
             {
                 component.VisualVisible[p].Clear();component.VisualVisible[p].UnionWith(frame.Visible[p]);
                 // Participants of this exchange remain visible until the whole action ends.
-                int areaEnd=CrownDelayedAreaPresentation.BurstBatchEnd(component);
                 int visibleThrough=component.ScatterEventIndices.Count>1?component.ScatterEndIndex-1:Math.Max(Math.Max(component.PresentationIndex,TerritoryBatchEnd(component)-1),areaEnd-1);
                 for(int i=0;i<=visibleThrough && i<component.PresentationEvents.Count;i++)
                 {
@@ -674,6 +846,40 @@ namespace HighLevelWar
             while(end<component.PresentationEvents.Count && component.PresentationEvents[end].Kind is "疆域伤害" or "死亡")end++;
             return end;
         }
+        public static int AreaBatchEnd(CrownBattleComponent component,CrownBattleEvent e)
+        {
+            if(e.Kind=="区域爆炸" && e.Area!=null)return CrownDelayedAreaPresentation.BurstBatchEnd(component);
+            int index=component.PresentationIndex;
+            if(e.AreaResultCount<=0)return index;
+            return index+1+Math.Min(e.AreaResultCount,component.PresentationEvents.Count-index-1);
+        }
+
+        private static float SharedReactionSeconds(CrownBattleComponent component,CrownBattleEvent e)
+        {
+            float duration=ReactionSeconds(component,e);
+            float delay=e.ChainBlast?CrownChainBlast.HitDelay:0;
+            if(e.ChainBlast)duration=Math.Max(duration,CrownChainBlast.VisualDuration);
+            for(int i=component.PresentationIndex+1,end=AreaBatchEnd(component,e);i<end;i++)
+            {
+                var result=component.PresentationEvents[i];
+                if(IsDamage(result) || result.Kind=="治疗")duration=Math.Max(duration,delay+ReactionSeconds(component,result));
+            }
+            return duration;
+        }
+
+        internal static bool IsLatestImpact(CrownBattleComponent component,int index,float impact,float seconds)
+        {
+            if(seconds<impact)return false;
+            var indices=component.ScatterEventIndices;
+            int target=component.PresentationEvents[indices[index]].Target;
+            for(int other=0;other<indices.Count;other++)
+            {
+                if(other==index || component.PresentationEvents[indices[other]].Target!=target)continue;
+                float at=ScatterImpactAt(component,other);
+                if(at<=seconds && (at>impact || at==impact && other>index))return false;
+            }
+            return true;
+        }
         // A target displacement and its adjacent impact retain their journal entries but share one clock.
         public static CrownBattleEvent? DisplacementImpact(CrownBattleComponent component,CrownBattleEvent e)
         {
@@ -693,7 +899,15 @@ namespace HighLevelWar
             if(!skip && component.PresentationIndex<component.PresentationEvents.Count &&
                 !component.Animations.PrepareCurrent(component,component.PresentationEvents[component.PresentationIndex]))return;
             int previous=component.PresentationIndex;
-            component.PresentationTime+=Math.Max(0,seconds);
+            float delta=Math.Max(0,seconds);
+            component.PresentationTime+=delta;
+            var track=component.Playback;
+            if(track.ContinuingPose.Clip!=null)
+            {
+                track.ContinuingPose.Seconds+=delta;
+                if(skip || track.ContinuingPose.Seconds>=track.ContinuingPose.Clip.ActionSettings.ConcurrentPoseSeconds)
+                    track.ClearContinuingPose();
+            }
             if(skip)
             {
                 component.PresentationWasSkipped=true;
@@ -710,6 +924,13 @@ namespace HighLevelWar
                 while(component.PresentationIndex<component.PresentationEvents.Count)
                 {
                     var current=component.PresentationEvents[component.PresentationIndex];BeginMovement(component,current);
+                    if(current.SpellEventCount>0)
+                    {
+                        if(!AdvanceSpellBeats(component,current))break;
+                        if(component.PresentationIndex<component.PresentationEvents.Count &&
+                            !component.Animations.PrepareCurrent(component,component.PresentationEvents[component.PresentationIndex]))break;
+                        continue;
+                    }
                     var displacementImpact=DisplacementImpact(component,current);
                     if(displacementImpact.HasValue)
                     {
@@ -728,22 +949,35 @@ namespace HighLevelWar
                         if(component.PresentationIndex<component.PresentationEvents.Count && !component.Animations.PrepareCurrent(component,component.PresentationEvents[component.PresentationIndex]))break;
                         continue;
                     }
-                    if(current.Kind=="区域爆炸" && current.Area!=null)
+                    int areaEnd=AreaBatchEnd(component,current);
+                    if(areaEnd>component.PresentationIndex)
                     {
-                        int end=CrownDelayedAreaPresentation.BurstBatchEnd(component);
+                        int end=areaEnd;
                         float burstDuration=Duration(component,current);
-                        if(!component.ImpactShown && component.PresentationTime>=ImpactAt(component,current))
+                        if(CrownProjectileSystem.IsAttack(current))component.Projectile.Advance(component.PresentationTime);
+                        float impactAt=ImpactAt(component,current);
+                        int first=component.PresentationIndex;
+                        if(!component.ImpactShown && component.PresentationTime>=impactAt)
                         {
-                            for(int i=component.PresentationIndex;i<end;i++)
+                            for(int i=first,immediateEnd=current.ChainBlast?first+1:end;i<immediateEnd;i++)
                             {
                                 var result=component.PresentationEvents[i];ApplyParticipantSnapshots(component,result);Apply(component,result,false,i);
                             }
                             component.ImpactShown=true;component.Changed.SetValue(component.Changed.Value+1);
                         }
+                        if(current.ChainBlast && !track.AreaFollowupShown && component.PresentationTime>=impactAt+CrownChainBlast.HitDelay)
+                        {
+                            for(int i=first+1;i<end;i++)
+                            {
+                                var result=component.PresentationEvents[i];ApplyParticipantSnapshots(component,result);Apply(component,result,false,i);
+                            }
+                            track.AreaFollowupShown=true;component.Changed.SetValue(component.Changed.Value+1);
+                        }
                         if(component.PresentationTime<burstDuration)break;
+                        ContinueCastPose(component,current,burstDuration);
                         for(int i=component.PresentationIndex;i<end;i++)
                         {component.NotifyPresentationEventCompleting(component.PresentationEvents[i]);Apply(component,component.PresentationEvents[i],true,i);}
-                        component.PresentationTime-=burstDuration;component.PresentationIndex=end;component.ImpactShown=false;
+                        component.PresentationTime-=burstDuration;component.PresentationIndex=end;component.ImpactShown=false;track.AreaFollowupShown=false;
                         if(end==component.PresentationEvents.Count)ShowResult(component);
                         RevealParticipants(component);
                         if(end<component.PresentationEvents.Count && !component.Animations.PrepareCurrent(component,component.PresentationEvents[end]))break;
@@ -800,6 +1034,7 @@ namespace HighLevelWar
                         }
                         if(changed)component.Changed.SetValue(component.Changed.Value+1);
                         if(component.PresentationTime<duration)break;
+                        ContinueCastPose(component,current,duration);
                         for(int i=component.PresentationIndex;i<component.ScatterEndIndex;i++)
                         {component.NotifyPresentationEventCompleting(component.PresentationEvents[i]);Apply(component,component.PresentationEvents[i],true,i);}
                         component.PresentationTime-=duration;component.PresentationIndex=component.ScatterEndIndex;
@@ -823,13 +1058,14 @@ namespace HighLevelWar
                     if(current.Kind=="占领完成" && component.Terrain?.Factions.IsTransitioning==true)
                     {component.PresentationTime=duration;break;}
                     if(current.Kind=="占领完成")component.NotifyPresentationEventCompleting(current);
+                    ContinueCastPose(component,current,duration);
                     Apply(component,current,true);component.PresentationTime-=duration;component.PresentationIndex++;component.ImpactShown=false;
                     if(component.PresentationIndex==component.PresentationEvents.Count)ShowResult(component);
                     RevealParticipants(component);
                     if(component.PresentationIndex<component.PresentationEvents.Count && !component.Animations.PrepareCurrent(component,component.PresentationEvents[component.PresentationIndex]))break;
                 }
             }
-            if(component.PresentationIndex>=component.PresentationEvents.Count && (skip || component.PresentationTime>=.2f))
+            if(component.PresentationIndex>=component.PresentationEvents.Count && (skip || component.PresentationTime>=.2f && track.ContinuingPose.Clip==null))
             {
                 state.Phase=component.Presentations.Count>1?CrownPhase.Presenting:state.Winner==-2?state.PhaseAfterPresentation:CrownPhase.Finished;
                 if(state.Phase!=CrownPhase.Presenting){state.PresentationPlayer=0;state.PhaseAfterPresentation=CrownPhase.Ready;}
@@ -841,6 +1077,48 @@ namespace HighLevelWar
                 component.Changed.SetValue(component.Changed.Value+1);
             }
             if(previous!=component.PresentationIndex)component.Changed.SetValue(component.Changed.Value+1);
+        }
+
+        private static bool AdvanceSpellBeats(CrownBattleComponent battle,CrownBattleEvent first)
+        {
+            int start=battle.PresentationIndex,end=SpellEnd(battle,first);
+            float duration=SpellSpan(battle,first);
+            int i=start+battle.Playback.SpellAppliedEvents;
+            for(;i<end;)
+            {
+                var beat=battle.PresentationEvents[i];
+                if(battle.PresentationTime<SpellImpact(beat))break;
+                do
+                {
+                    var entry=battle.PresentationEvents[i];
+                    ApplyParticipantSnapshots(battle,entry);
+                    Apply(battle,entry,false,i++);
+                }
+                while(i<end && battle.PresentationEvents[i].SpellBeat==0);
+                var unit=battle.VisualUnits.Find(u=>u.Id==beat.Target);
+                if(unit!=null && unit.Hp>0 && !string.IsNullOrEmpty(beat.SpellStatus.SourceId))
+                    CrownBuffRules.StoreStatus(unit,beat.SpellStatus);
+            }
+            if(i-start!=battle.Playback.SpellAppliedEvents)
+            {
+                battle.Playback.SpellAppliedEvents=i-start;
+                RevealParticipants(battle);
+                battle.Changed.SetValue(battle.Changed.Value+1);
+            }
+            if(battle.PresentationTime<duration)return false;
+            for(i=start;i<end;i++)
+            {
+                var entry=battle.PresentationEvents[i];
+                battle.NotifyPresentationEventCompleting(entry);
+                if(IsFatalImpact(entry))Apply(battle,entry,true,i,false);
+            }
+            battle.PresentationIndex=end;
+            battle.PresentationTime-=duration;
+            battle.Playback.SpellAppliedEvents=0;
+            battle.ImpactShown=false;
+            if(end==battle.PresentationEvents.Count)ShowResult(battle);
+            RevealParticipants(battle);
+            return true;
         }
     }
 }

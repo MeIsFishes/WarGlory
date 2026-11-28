@@ -1,0 +1,38 @@
+{
+    "TaskType": "BehaviorTree",
+    "BindingContext": "TaskContextCrownAnimationEvent",
+    "Root": "Root",
+    "Nodes": [
+        {
+            "Name": "Root",
+            "Type": "BbxCommon.TaskBtRoot",
+            "Fields": {},
+            "ConnectPoints": {
+                "Tasks": [
+                    "SubmitShader"
+                ]
+            },
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        },
+        {
+            "Name": "SubmitShader",
+            "Type": "HighLevelWar.TaskOnceCrownShader",
+            "Fields": {
+                "Config": {
+                    "Source": "Value",
+                    "Value": "{\"material\":\"Crown/Art/Effects/MagicBolt/Crown_HolyBolt\",\"duration\":0,\"width\":2.16,\"height\":1.35,\"opacity\":1,\"properties\":[{\"name\":\"_Holy\",\"values\":[1]},{\"name\":\"_CoreColor\",\"values\":[1,0.985,0.9,1]},{\"name\":\"_GlowColor\",\"values\":[1,0.77,0.34,1]},{\"name\":\"_ImpactShape\",\"values\":[1,1,1,1]},{\"name\":\"_SparkShape\",\"values\":[12,1,1,1]},{\"name\":\"_RayShape\",\"values\":[45,18,0.6,0.045]}]}"
+                }
+            },
+            "ConnectPoints": {},
+            "Conditions": {
+                "Enter": [],
+                "During": [],
+                "Exit": []
+            }
+        }
+    ]
+}

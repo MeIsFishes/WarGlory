@@ -85,22 +85,49 @@ namespace HighLevelWar
             if(existing==null)
             {
                 if(stage.Level!=1)return BbxCommon.LocApi.GetLocText("CROWN_CONSTRUCTION_PreviousRequired");
-                if(building.CompletedConstruction.Count>=definition.SettlementMenu.MaxRoutes)
-                    return BbxCommon.LocApi.GetLocText("CROWN_CONSTRUCTION_RoutesReached");
-                foreach(var built in building.CompletedConstruction)
-                {
-                    Stage(definition,built.StageId,out var chosen);
-                    if(!string.IsNullOrEmpty(route.MutexGroup) && chosen.MutexGroup==route.MutexGroup)
-                        return BbxCommon.LocApi.GetLocText("CROWN_CONSTRUCTION_RouteLocked");
-                }
+                string conflict=RouteConflict(definition,building.CompletedConstruction,route);
+                if(conflict!=null)return LocApi.GetLocText(conflict);
             }
             else if(stage.PreviousStageId!=existing.StageId)
                 return BbxCommon.LocApi.GetLocText("CROWN_CONSTRUCTION_PreviousRequired");
             return null;
         }
 
-        public static List<string> Problems(CrownBattleState state,CrownBuildingState building,string stageId,bool includeResources=true)
+        internal static string RouteConflict(CrownBuildingDefinition definition,IReadOnlyList<CrownSettlementBuiltStage> completed,
+            CrownSettlementRouteDefinition route,CrownSettlementRouteDefinition proposed=null)
         {
+            int count=completed.Count;
+            foreach(var built in completed)
+                if(built.RouteId==route.Id)return null;
+            if(proposed!=null)
+            {
+                if(proposed.Id==route.Id)return null;
+                count++;
+            }
+            if(count>=definition.SettlementMenu.MaxRoutes)return "CROWN_CONSTRUCTION_RoutesReached";
+            if(string.IsNullOrEmpty(route.MutexGroup))return null;
+            if(proposed?.MutexGroup==route.MutexGroup)return "CROWN_CONSTRUCTION_RouteLocked";
+            foreach(var built in completed)
+            {
+                Stage(definition,built.StageId,out var chosen);
+                if(chosen?.MutexGroup==route.MutexGroup)return "CROWN_CONSTRUCTION_RouteLocked";
+            }
+            return null;
+        }
+
+        public static (int Food,int Gold) Cost(CrownBattleState state,int player,CrownSettlementStageDefinition stage)
+        {
+            double multiplier=player<0?1:CrownTechnologyRules.Capability(state,player,null,"SettlementConstructionCost")?.EffectMultiplier??1;
+            return (CrownEconomyRules.ScaleCost(stage.Food,multiplier),CrownEconomyRules.ScaleCost(stage.Gold,multiplier));
+        }
+
+        public static List<string> Problems(CrownBattleState state,CrownBuildingState building,string stageId,bool includeResources=true)
+            =>Problems(state,building,stageId,out _,includeResources);
+
+        internal static List<string> Problems(CrownBattleState state,CrownBuildingState building,string stageId,
+            out bool resourcesMissing,bool includeResources=true)
+        {
+            resourcesMissing=false;
             var errors=new List<string>();
             if(state==null || building==null || building.Owner!=state.CurrentPlayer || building.Owner<0 ||
                 building.Owner>=state.Armies.Length || !state.Buildings.Contains(building))
@@ -123,9 +150,10 @@ namespace HighLevelWar
                 CrownSettlementCombinationRules.Validate(CrownBoardRules.Map(state));
                 if(includeResources)
                 {
-                    var army=state.Armies[building.Owner];
-                    if(army.Economy.Food<stage.Food)errors.Add(LocApi.GetLocText("CROWN_TEXT_0192"));
-                    if(army.Economy.Gold<stage.Gold)errors.Add(LocApi.GetLocText("CROWN_TEXT_0193"));
+                    var army=state.Armies[building.Owner];var cost=Cost(state,building.Owner,stage);
+                    if(army.Economy.Food<cost.Food)errors.Add(LocApi.GetLocText("CROWN_TEXT_0192"));
+                    if(army.Economy.Gold<cost.Gold)errors.Add(LocApi.GetLocText("CROWN_TEXT_0193"));
+                    resourcesMissing=errors.Count>0;
                 }
             }
             catch(ArgumentException error){errors.Add(error.Message);}
@@ -148,7 +176,8 @@ namespace HighLevelWar
             }
             else if(!string.IsNullOrEmpty(bonusUnitId) && bonusUnitId!=building.AssignedBonusUnitId)
                 return LocApi.GetLocText("CROWN_BONUS_AlreadyAssigned");
-            army.Economy.Food-=stage.Food;army.Economy.Gold-=stage.Gold;
+            var cost=Cost(state,building.Owner,stage);
+            army.Economy.Food-=cost.Food;army.Economy.Gold-=cost.Gold;
             Complete(state,definition,building,stage,route);
             return null;
         }
@@ -170,7 +199,7 @@ namespace HighLevelWar
             return null;
         }
 
-        public static void CompleteDue(CrownBattleState state)
+        internal static void CompleteDue(CrownBattleState state,List<CrownBattleEvent> afterTurnEvents)
         {
             using var resources=CrownResourceRules.Batch(state);
             foreach(var definition in CrownBoardRules.Map(state).Buildings)
@@ -180,15 +209,15 @@ namespace HighLevelWar
                     building.SubmittedTurn>=state.Armies[building.Owner].Info.OwnTurn)continue;
                 ValidateState(state,building);
                 var stage=Stage(definition,building.ConstructionStageId,out var route);
-                CrownEconomyRules.ClearOrder(state,building);
-                Complete(state,definition,building,stage,route);
+                Complete(state,definition,building,stage,route,afterTurnEvents);
             }
         }
 
         private static void Complete(CrownBattleState state,CrownBuildingDefinition definition,CrownBuildingState building,
-            CrownSettlementStageDefinition stage,CrownSettlementRouteDefinition route)
+            CrownSettlementStageDefinition stage,CrownSettlementRouteDefinition route,List<CrownBattleEvent> afterTurnEvents=null)
         {
-            var snapshot=Snapshot(state,definition,building,stage.Name);
+            var snapshot=Snapshot(state,definition,building,stage.Name,stage.Id);
+            if(building.Order==CrownOrderKind.Construction)CrownEconomyRules.ClearOrder(state,building);
             var replacement=SimplePool<List<CrownSettlementBuiltStage>>.Alloc();
             try
             {
@@ -200,7 +229,7 @@ namespace HighLevelWar
                 CrownSettlementEffectRules.ReplaceBuildingSources(state,building,definition,replacement);
                 building.CompletedConstruction.Clear();building.CompletedConstruction.AddRange(replacement);
                 building.UsedBuilds++;
-                Record(state,definition,building,snapshot,"建筑完成");
+                Record(state,definition,building,snapshot,CrownSettlementPresentation.CompletedKind,afterTurnEvents);
                 CrownResourceRules.Changed(state);
             }
             finally{replacement.CollectToPool();}

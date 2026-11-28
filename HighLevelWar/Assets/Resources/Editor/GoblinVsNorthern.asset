@@ -164,6 +164,24 @@ MonoBehaviour:
         HeroLevel: 1
         HeroExperience: 0
         HeroUpgradeIds: []
+      - UnitId: Goblin_Grizzik
+        X: 10
+        Y: 13
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 5
+        HeroExperience: 0
+        HeroUpgradeIds: []
+      - UnitId: Goblin_Geori
+        X: 10
+        Y: 10
+        Hp: -1
+        Shield: -1
+        BirthSpMode: 0
+        HeroLevel: 5
+        HeroExperience: 0
+        HeroUpgradeIds: []
     - Control: 0
       RoleId: 
       LastLocalFaction: 0
@@ -239,7 +257,7 @@ MonoBehaviour:
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Northern_FrostWyvern
-        X: 16
+        X: 15
         Y: 11
         Hp: -1
         Shield: -1

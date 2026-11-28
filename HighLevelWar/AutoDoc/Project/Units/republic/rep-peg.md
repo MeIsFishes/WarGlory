@@ -14,7 +14,7 @@
 
 ## 3. 外观与武装
 
-露面棕发的蓝白布衣骑手骑白色飞马，不戴头盔、不持盾；使用独立长枪，双翼随动作扇动。
+女骑手戴带窄护鼻的开面钢盔，棕发束在盔后，身穿深蓝衣袍、象牙白领袖和长裤，配棕色手套与马靴。她半伏在白色飞马背上，右手在胸侧低握长矛，矛尖指向斜前方，左手控缰。飞马配灰鬃、棕色马具和蓝白鞍布。
 
 ### 模型选择
 
@@ -48,8 +48,8 @@
 
 | 用途 | 实际动画ID | 条件Task及播放 |
 | --- | --- | --- |
-| 攻击候选 | `Republic_PegasusKnight_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
-| 攻击候选 | `Republic_PegasusKnight_PrimaryAttack_Light` | `CrownAnimationNotMoving`；单姿态候选 |
+| 平刺 | `Republic_PegasusKnight_PrimaryAttack_Light` | `CrownAnimationNotMoving`；第一帧候选，长矛水平向前刺出，风痕随矛尖向前收束 |
+| 下刺 | `Republic_PegasusKnight_PrimaryAttack_Light` | `CrownAnimationNotMoving`；第二帧候选，飞马低头俯冲，骑手伏身向前下方刺出，风痕沿斜下方向收在矛尖 |
 | 重受击与致死 | `Republic_PegasusKnight_HitReaction_Heavy` | `CrownAnimationHeavyHit`；单姿态；致死复用并渐隐 |
 | 轻受击 | `Republic_PegasusKnight_HitReaction_Light` | `CrownAnimationLightHit`；单姿态 |
 | 双待机 | `Republic_PegasusKnight_Idle` | `CrownAnimationNotMoving`；双姿态按待机停留区间循环 |
@@ -58,11 +58,11 @@
 
 ## 8. 动画剧本
 
-疲劳时骑手低头俯向马颈，飞马以较低翼姿慢拍并保持四腿蜷曲悬空。独立双帧以头肩/胸部及相应翼姿的小幅变化表达喘息，逐张沿普通待机A核对服装、体型、配色和装备；所属阵营回合开始恢复普通待机，行动及受击结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/republic-pegasus-knight-fatigue-native-frames.png)与[全部姿态对照](../../../media/art/fatigue/republic-pegasus-knight-all-poses.png)为固定镜头、同尺度Edit Mode生产Controller采样，含左右镜像及红蓝染色。 疲劳每帧0.4秒，以坐骑胸腹/肩背保持悬空锚点，翼尖、蹄爪与尾部随姿态保留，不吸附地面。
+疲劳时骑手低头伏向马颈，右手仍握矛，左手控缰。白飞马以明显的下拍、上拍交替维持悬空，疲劳待机每帧0.4秒。所属阵营回合开始恢复普通待机，行动和受击结束后按当前疲劳状态恢复。 [疲劳双向对照](../../../media/art/fatigue/republic-pegasus-knight-fatigue-native-frames.png)与[八张独立姿态同尺度对照](../../../media/art/fatigue/republic-pegasus-knight-all-poses.png)按正式布局和帧参数绘制，保留完整翼尖、蹄和武器。
 
 移动复用上下翼两张完整姿态，按移动表现时间每0.6秒交替；身体、羽翼或翼膜及骑乘装备保持同一配准。
 
-闲置在双待机之间停留交替。移动以每0.6秒的两张完整姿态交替；动作与受击结束后沿当前状态恢复姿态。普通攻击使用条件允许的单姿态候选，声音沿正式动画事件触发；技能和命中表现见本单位攻击与技能章节。致死复用重受击并渐隐，主体图片不烘焙程序位移或虚影。
+闲置在双待机之间停留交替。移动以每0.6秒的两张完整姿态交替；动作与受击结束后沿当前状态恢复姿态。普通攻击在平刺和向前下刺两张单姿态候选之间选择，声音沿正式动画事件触发；技能和命中表现见本单位攻击与技能章节。致死复用重受击并渐隐，主体图片不烘焙程序位移或虚影。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次马嘶，资源键为`Crown_HorseWhinny`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 
@@ -78,6 +78,4 @@
 | 表现布局 | [CrownPresentationData.asset](../../../../Assets/Resources/Crown/Data/CrownPresentationData.asset) |
 
 
-疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Republic_PegasusKnight_Fatigue.asset)。完整原图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-PEG-Fatigue/`，运行帧位于对应`Assets/Resources/`目录；[完整生成记录](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/flying-mounts-guard-assassin-prompts.json)保留八帧最终提示词、引用原图及修正来源。
-
-疲劳仍持续扇动双翼：A下拍、B明显上拍，每帧0.4秒循环；头部/骑手保持疲态，躯干保持悬空位置。[上拍修正来源](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/wing-correction-prompts.json)。
+疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Republic_PegasusKnight_Fatigue.asset)。完整原图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-PEG-Fatigue/`，运行帧位于对应`Assets/Resources/`目录。

@@ -7,7 +7,7 @@ namespace HighLevelWar
 {
     public sealed class CrownSettlementVisualCsvData : CsvDataBase<CrownSettlementVisualCsvData>
     {
-        public string Id, DisplayName, ModelSpriteKey, ConstructionAnimationId, DemolitionAnimationId, UpgradeFromVisualId;
+        public string Id, DisplayName, ModelSpriteKey, DemolitionAnimationId, UpgradeFromVisualId;
         public string RouteId, MutexGroup;
         public int Level;
         public Vector2 DrawSize;
@@ -18,7 +18,7 @@ namespace HighLevelWar
         protected override void ReadLine()
         {
             Id = GetStringFromKey(nameof(Id)); DisplayName = GetStringFromKey(nameof(DisplayName));
-            ModelSpriteKey = GetStringFromKey(nameof(ModelSpriteKey)); ConstructionAnimationId = GetStringFromKey(nameof(ConstructionAnimationId));
+            ModelSpriteKey = GetStringFromKey(nameof(ModelSpriteKey));
             DemolitionAnimationId = GetStringFromKey(nameof(DemolitionAnimationId)); UpgradeFromVisualId = GetStringFromKey(nameof(UpgradeFromVisualId));
             RouteId = GetStringFromKey(nameof(RouteId)); MutexGroup = GetStringFromKey(nameof(MutexGroup));
             Level = ParseIntFromKey(nameof(Level));
@@ -46,15 +46,13 @@ namespace HighLevelWar
             if (topology != null) return topology;
             if (string.IsNullOrWhiteSpace(ModelSpriteKey) || string.IsNullOrEmpty(ResourceApi.GetFile(ModelSpriteKey).Path) || ResourceApi.LoadSprite(ModelSpriteKey) == null)
                 return BbxCommon.LocApi.GetLocText("CROWN_SETTLEMENT_MissingSprite", ModelSpriteKey);
-            foreach (string id in new[] { ConstructionAnimationId, DemolitionAnimationId })
-            {
-                var animation = string.IsNullOrEmpty(id) ? null : DataApi.GetData<CrownAnimationData>(id);
-                if (animation == null || animation.Kind != CrownAnimationKind.Presentation) return BbxCommon.LocApi.GetLocText("CROWN_SETTLEMENT_MissingAnimation", id);
-                try { animation.Validate(); } catch (ArgumentException error) { return error.Message; }
-                foreach (var frame in animation.Frames)
-                    if (string.IsNullOrEmpty(ResourceApi.GetFile(frame.SpriteKey).Path) || ResourceApi.LoadSprite(frame.SpriteKey) == null)
-                        return BbxCommon.LocApi.GetLocText("CROWN_SETTLEMENT_MissingAnimation", id);
-            }
+            var animation = DataApi.GetData<CrownAnimationData>(DemolitionAnimationId);
+            if (animation == null || animation.Kind != CrownAnimationKind.Presentation)
+                return LocApi.GetLocText("CROWN_SETTLEMENT_MissingAnimation", DemolitionAnimationId);
+            try { animation.Validate(); } catch (ArgumentException error) { return error.Message; }
+            foreach (var frame in animation.Frames)
+                if (string.IsNullOrEmpty(ResourceApi.GetFile(frame.SpriteKey).Path) || ResourceApi.LoadSprite(frame.SpriteKey) == null)
+                    return LocApi.GetLocText("CROWN_SETTLEMENT_MissingAnimation", DemolitionAnimationId);
             var visited = new HashSet<string> { Id };
             string previous = UpgradeFromVisualId;
             while (!string.IsNullOrEmpty(previous))

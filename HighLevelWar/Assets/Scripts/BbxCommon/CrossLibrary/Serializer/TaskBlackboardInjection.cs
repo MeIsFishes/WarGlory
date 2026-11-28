@@ -46,6 +46,9 @@ namespace BbxCommon
     {
         private static readonly TaskBlackboardInjection s_Empty =
             new TaskBlackboardInjection(Array.Empty<TaskBlackboardInjectionEntry>());
+        private const int ParseCacheCapacity = 2048;
+        private static readonly Dictionary<string,TaskBlackboardInjection> s_ParseCache = new(StringComparer.Ordinal);
+        private static readonly Queue<string> s_ParseOrder = new();
 
         private readonly IReadOnlyList<TaskBlackboardInjectionEntry> m_Entries;
 
@@ -68,6 +71,35 @@ namespace BbxCommon
                 return true;
             }
 
+            lock (s_ParseCache)
+            {
+                if (s_ParseCache.TryGetValue(text, out result))
+                {
+                    error = string.Empty;
+                    return true;
+                }
+            }
+
+            if (!TryParseEntries(text, out result, out error))
+                return false;
+
+            lock (s_ParseCache)
+            {
+                if (s_ParseCache.TryGetValue(text, out var cached))
+                    result = cached;
+                else
+                {
+                    if (s_ParseCache.Count >= ParseCacheCapacity)
+                        s_ParseCache.Remove(s_ParseOrder.Dequeue());
+                    s_ParseCache.Add(text, result);
+                    s_ParseOrder.Enqueue(text);
+                }
+            }
+            return true;
+        }
+
+        private static bool TryParseEntries(string text, out TaskBlackboardInjection result, out string error)
+        {
             if (!TrySplitEscaped(text, ';', int.MaxValue, out var rawEntries, out error))
             {
                 result = Empty;
@@ -125,7 +157,7 @@ namespace BbxCommon
                 entries.Add(entry);
             }
 
-            result = entries.Count == 0 ? Empty : new TaskBlackboardInjection(entries);
+            result = new TaskBlackboardInjection(entries.AsReadOnly());
             error = string.Empty;
             return true;
         }

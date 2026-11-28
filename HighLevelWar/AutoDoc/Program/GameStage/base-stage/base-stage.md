@@ -18,7 +18,7 @@ GameEngineBase在单例登记后检查当前引擎身份；被拒绝的重复对
 
 ## 4. LoadItem项
 
-Crown数据组从ScriptableObjectAssets正式登记表加载。InitializeFrontEnd先验证英雄、模型和召唤配置，再建立前端状态并初始化CrownCursor；模型引用的动画未登记会中止初始化，使自定义光标保持系统默认。新增动画需走BbxScriptableObject.ExportAssetPath登记，不能依靠目录扫描验证替代正式启动加载。
+Crown 数据组从 ScriptableObjectAssets 正式登记表加载，其中包含 Grizzik 融合单位模型引用的动画。InitializeFrontEnd 完成科技、英雄、模型和召唤配置校验后，建立前端状态并初始化 CrownCursor。模型动画组缺失会中止前端初始化，光标和依赖前端状态的背景音乐都无法启动。新增动画通过 BbxScriptableObject.ExportAssetPath 登记。
 
 InitializeFrontEnd作为首个LateLoadItem，在Crown数据组可用后通过EcsApi.AddSingletonRawComponent创建前端状态。组件Allocate初始化快捷键帧标记并通过CrownHotkeyBinding注册InputApi回调；Unload移除组件，Collect注销回调、清空帧标记、销毁染色材质缓存、停止音乐句柄与效果组，并恢复默认前端选择。
 
