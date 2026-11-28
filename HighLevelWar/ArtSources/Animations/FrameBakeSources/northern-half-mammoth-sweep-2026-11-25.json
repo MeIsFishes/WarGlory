@@ -1,0 +1,97 @@
+{
+  "unit": "Northern_HalfMammoth",
+  "authoring": "Built-in imagegen, independently generated full-body frames",
+  "baseline": "Current Half-Mammoth idle A",
+  "commonPrompt": "One single full-body transparent square PNG animation keyframe of the original fantasy strategy unit Northern Half-Mammoth, for a 2.5D tactics board with a stable mildly elevated camera. First reference is exact approved body model/materials, second reference is prior action rendering and relative size only. Preserve actor design exactly: robust fur-covered FOUR-LEGGED centaur-like animal barrel and rump plus TWO humanoid arms, four grey hoof shapes (far ones naturally occluded only when physically necessary); no trunk and exactly one upward-curved ivory horn on brow, grey short mammal muzzle and chest, large warm ivory fur tufts with clean matte taupe shadow groups, navy waist wrap, identical very long brown straight wood spear with aged small bronze socket and single faceted leaf-shaped grey steel head. Both grey hands grip the same straight shaft; no added gear. Show a single instant at the end of a forceful SIDEWAYS HORIZONTAL SWEEP in the board's ground plane, a rotation led by shoulders and torso and braced feet. Never a forward thrust, overhead chop or rising strike. Trace ONLY the spearhead's true continuous arc with one modest tapered pale warm-white/blue wind stroke, following the board-side geometry in the direction described below, no magical aura. Preserve body scale of references, centered common foot baseline around 84% canvas, same camera pitch, same full square canvas and enough clear margin to preserve horn, four feet, entire spear and crescent. Transparent cutout, no ground or cast shadow, no second character, no markings, no text, no colored edge haze.",
+  "directions": [
+    {
+      "direction": "up",
+      "path": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Sweep/Crown_NOR_MAM_Sweep_Up.png",
+      "prompt": "NORTH / SCREEN UP: explicitly see the character's BACK, the broad rear silhouette and top of the back, blue sash from the rear, its chest and eyes point directly AWAY toward the TOP edge of the screen. Rear near-camera hooves are lower spread left/right, fore hooves are higher in perspective on far side. At the strike it has swung the spear left-to-right across its NORTH/front side at about chest height, therefore the far strike arc appears in the UPPER half above/BEHIND the back silhouette, not below; the curved arc is broad left-to-right and runs across the upper side of the unit ending cleanly by the spearhead in the upper-right. Both hands anchored to straight spear seen horizontally/slightly oblique over front side, keep elbows anatomically attached. The slight shoulder twist makes clear this is a back-facing attack and not a side view. Not an overhead swing; this is a sweep away from the camera in the ground plane.",
+      "registration": {
+        "canvas": 1254,
+        "scale": 0.93,
+        "normalizedShift": [
+          0.018,
+          0.03
+        ]
+      },
+      "revision": {
+        "registration": {
+          "normalizedShift": [
+            0.013,
+            -0.028
+          ],
+          "scale": 0.97,
+          "canvas": 1254
+        },
+        "method": "Built-in imagegen",
+        "prompt": "Precise full-body redraw of this one north-facing spear sweep game sprite, same square frame, same scale and position, same camera and strict rear view. Keep the ivory grouped fur, taupe shadows, single ivory horn, stout quadruped anatomy and the long straight spear with exactly the same wood shaft and metal spearhead. Make three important corrections. (1) In the uploaded image screen-left is the character's LEFT hand. Pull his left elbow back toward the camera, flexed close to the hip; left fist is at screen x=36% y=56%, appreciably LOWER in the picture and slightly larger. Send his right hand farther away from camera, arm thrust forward on the FAR side; right fist around x=67% y=32%, clearly HIGHER in the image, and slightly smaller. This is a crossing body twist in a ground-plane horizontal sweep, NOT a symmetrical pole held horizontally across both shoulder blades. Keep both fists convincingly wrapped around the SAME perfectly straight shaft, diagonal from left butt at about x=20% y=66% toward right spearhead at x=89% y=16%, with the shaft continuing behind the torso whenever occluded. Head remains facing completely away, we see only back of head, no facial features. A single narrow white blue wind arc sweeps across the upper side, terminating naturally at the spear tip. (2) Redraw ALL four hooves from BEHIND in the existing braced stance: their toes all point AWAY from the viewer toward the top edge, never toward the bottom edge. The bottommost two feet show only heel bulbs and heel wall facing camera, dark slightly tapered rear planes under fur, no frontal arch or outlined semicircular toenail plates on any hoof. Every hoof visibly follows that direction, still four legs, with two far feet receding higher than the near pair. (3) Only a simple broad deep navy blue horizontal cloth wrap is visible at the waist behind. Absolutely no dangling tongue, skirt, hanging tail of blue cloth, strips or loose ends visible on the rear. Fill where cloth used to hang with matching shaggy rump fur. Keep the full figure and weapon inside the square, clean genuinely transparent background, no shadow or ground, align near heels with input bottom baseline. Original warm ivory / taupe palette, matte painted blocks, no new gear."
+      },
+      "gripRevision": {
+        "registration": {
+          "scale": 1.0,
+          "canvas": 1254,
+          "normalizedShift": [
+            0,
+            -0.003
+          ]
+        },
+        "prompt": "Redraw the entire uploaded square game animation frame from scratch, same original Northern Half-Mammoth character and exact NORTH/rear-facing action, centered same framing and foot anchor. The purpose is fixing the two OPPOSITE grips. The hands must be CLEARLY ANATOMICALLY DIFFERENT in the finished art. Camera views creature from behind and slightly above, so character's LEFT maps to picture LEFT. On picture LEFT LOWER near rear hip: use a true OVERHAND/PRONATED grip. The back of the left hand and four rounded knuckles are clearly visible ABOVE the spear handle. Lay the heel of that palm on the top of shaft. The four fingers visibly curl from above the shaft down over its near face like four hooks, with fingertips near the lower edge. The opposing left thumb comes around from underneath. On picture RIGHT HIGHER forward: use a true UNDERHAND/SUPINATED grip like a chin-up palm-up hold. Rotate the right forearm with palm upward facing up and slightly toward camera, place the fleshy palm heel visibly BELOW the shaft, not above it. The four right fingers start visibly UNDER the shaft and curl up around its front face, with four segmented finger shapes and fingertips visible hooked just OVER its top edge. The right thumb counters from ABOVE near the shaft. Show the palm side and keep right forearm below it. Push the two elbows/wrists a little outward so we can actually read both separate grips, no hairy cuffs over thumbs, big enough hands to clearly show the anatomy. Both hands grip the SAME perfectly straight diagonal shaft which goes from lower-left butt (x22%, y62%) through left near hip x31% y55%, right hand at x66% y29%, to upper-right steel head (x86% y18%), occluded where it crosses behind the body. He is fully facing AWAY. Show only backs of head and shoulder, broad warm ivory tufts and taupe cast shadows, one tall ivory brow horn without trunk, four braced animal legs with all hoof tips pointing north/upstage, dark heel planes facing us, no visible frontal toenail shapes. Navy cloth belt is fitted snugly around waist; absolutely no dangling fabric on back. Single tapered clean icy-white horizontal arc across the far upper side ending at the spearhead. Full-length original straight warm wood shaft bronze socket has identical thickness and matching spearhead. Keep the original colored matte block-rendered style and four-foot grounding. Genuine clean alpha, no shadow, ground or backdrop, no cropped arc or weapon, no border, no labels. Square canvas, foot baseline 86% from top. This is a complete new full-body sprite, not a hand detail sheet.",
+        "method": "Built-in imagegen full-frame redraw"
+      },
+      "fullRedraw": {
+        "method": "Built-in ImageGen new full-frame generation, side-view idle identity reference only",
+        "registration": {
+          "canvas": 1254,
+          "scale": 0.95,
+          "normalizedShift": [
+            -0.009,
+            0.003
+          ]
+        },
+        "prompt": "Generate ONE brand-new full-body animation drawing from a blank square transparent canvas. The input SIDE-FACING IDLE SPRITE is strictly a reference for the original character design, warm ivory coarse-matte grouped fur, gray skin and hooves, navy cloth, simple bronze and steel long spear, and 2.5D game camera. DO NOT copy its position or line art. Rotate the new character a full quarter-turn to NORTH, directly facing away from the camera, with the camera mildly elevated directly at its rear. The NEW silhouette is compact and heavy, hip and hindquarters nearer the camera, crouching forward into a powerful horizontal ground-plane sweep. The visible head is a rear view, shows only back of head and two rear edges of the ears, with the curved single tall ivory horn seen from behind. Its eye, nose, mouth, muzzle, and its chest are ALL fully occluded by nape/back. No over-the-shoulder look, no side profile, no face. Show four distinct animal legs/hooves with anatomically readable placement: rear pair closer to camera lower/wider, front pair farther higher and partly visible inside or a little outside the gaps. All four toes aim away from viewer to the top; show heel backs only with an understated heel crease, no front toenail arcs. The back of the navy waist sash is ONLY a short horizontal belt band with a clean lower edge, no fabric hanging off the back. The long wooden shaft runs truly straight from southwest close to screen to northeast away, hidden through central body silhouette, ending in one intact spearhead upper right. At picture LEFT lower and near hip is the actual left hand using OVERHAND pronated grip: palm on TOP of the shaft, broad back of hand and knuckles visible, exactly four fingers descending and wrapping over near face from above and thumb opposing underneath. Left elbow flexed close to body. Picture RIGHT hand farther away, use UNDERHAND supinated grip: wrist and palm heel clear BELOW the rod, exactly four fingers curl from below and appear over the rod, thumb opposes. Right shoulder drives forward, arm more extended; joints and grips visible. Full-length shaft connecting both grips, no duplicate weapon. One thin clean pale icy slash arc on far upper side finishing at spearhead, concentrated narrow taper, NO smoke or diffuse halos. Keep open transparent negative space everywhere outside the sprite; full body and weapon with safe edge margins, feet around 86% from top, authentic crisp game sprite with simple broad matte fur and strong shapes. No platform, shadows, extra objects, text or overlays. Entire figure is drawn anew. CRITICAL ANATOMY LAYOUT: a tetrapod lower body with EXACTLY four legs and EXACTLY four hooves, all in the BOTTOM quarter of the image: two large rear hooves at x=28% and 66%, y=86%, two smaller far/front hooves at x=35% and 61%, y=77%. No leg or hoof at all beside/under his elbows, belt, or outer hips. Above those four foot locations the entire left and right space beside his rump is obviously blank transparency. The rear legs join the rump and the two front legs rise under the same barrel. The silhouette behind his waist should narrow substantially; don't create another duplicate pair protruding at mid-height. Exactly two human arms and four animal feet. Full new artwork only."
+      },
+      "occlusionRevision": {
+        "method": "Built-in ImageGen full-frame redraw",
+        "prompt": "Create one completely redrawn full-body animation frame using the uploaded NORTH-facing sprite as the reference for pose, costume, coloring and composition. Not a crop or patch, redraw every part on a new transparent square canvas. Rear view from slightly above, entirely away from camera: only backs of horned head, ears, shoulders and hips; no eye, face or chest. Keep the same stout warm ivory matte-furred half-mammoth centaur, EXACTLY FOUR hooves, two near heel backs and two far heel backs, pointing north away from us, exactly two arms, one brow horn, same short tightly wrapped navy band with no hanging material behind.\nMost important change is the LEFT hand in the lower-left, holding the long straight wooden spear near the hip. It remains an overhand PRONATED left grip in 3D. Rotate wrist and wrap the fingers on the opposite, far side of the shaft. From this particular rear camera almost all fingers are occluded by the fleshy broad dorsal hand and by the pole. Draw one broad smooth low-detail gray back-of-fist shape at the LEFT grip, no separated finger bars, no hanging curled fingers, no visible fingertips or nails, only a subtle knuckle silhouette; don't show an open palm. The visible near side of the shaft runs against this smooth glove-like fist with a clear grip and no floating hand. Upper-right farther RIGHT hand stays underhand, facing palm from below, fingers curling up over the shaft as in the reference. Keep an unbroken collinear diagonal shaft from bottom-left to top-right, with proper hidden intervals behind the torso, both forearms connected.\nMost important artistic change is the single pale icy-blue WHITE sweep arc above and behind the character. Extend the fine tapered LEFT tail farther left from x~22% to x~9–11% of the canvas, retaining a broad shallow arch that swoops gently from the left over the head, a slightly thicker layered high pale middle-to-right and finishes at the spear tip on the far right. Same sweep language as prior art: wide smooth single sweep stroke, not multiple strokes, no surges or cloud, no circular ring, no smoke, no haze or particle spray. Keep weapons and windstroke safely inside margins. Same warm ivory/taupe simplified large fur clumps and gray skin; full outline in frame, same scale and centered foot baseline at ~86%, no backdrop, no marker or shadows. Genuine clean transparent alpha outside the figure and stroke.",
+        "registration": {
+          "scale": 0.97,
+          "canvas": 1254,
+          "normalizedShift": [
+            0.012,
+            0.001
+          ]
+        }
+      }
+    },
+    {
+      "direction": "down",
+      "path": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Sweep/Crown_NOR_MAM_Sweep_Down.png",
+      "prompt": "SOUTH / SCREEN DOWN: see the grey muzzle and chest in front, broad direct front (NOT side profile); head, nose, single curved horn and weight all face TOWARD the camera/bottom of the frame. Front hooves are nearer camera, hind hooves visibly behind and slightly staggered. Lower its shoulders and pull the full spear across itself at the moment of the horizontal strike. Two hands clearly hold the straight long shaft in front of the chest at a slight diagonal, spearhead pointing lower-left. The continuous left-to-right image width sweep is on the SOUTH/front side below the shaft, in front of the lower torso, with its tapered leading tip ending by spearhead on lower-left. Keep arm/shaft connection and ensure the broad arc sweeps across bottom, not floating like a magical ring. Whole actor remains visible from horn to hooves.",
+      "registration": {
+        "canvas": 1254,
+        "scale": 0.91,
+        "normalizedShift": [
+          0.004,
+          0.042
+        ]
+      }
+    },
+    {
+      "direction": "right",
+      "path": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Sweep/Crown_NOR_MAM_Sweep_Right.png",
+      "prompt": "EAST / SCREEN RIGHT: remain clearly right-facing three-quarter side-on like the references, lowering and twisting into the horizontal sweeping hit, head looks right, bent knees and separated braced hooves hold the body. Rightward attack side is the attacker's front: both hands swing the long spear across that side in a ground-plane arc seen in perspective as a short crescent bowed toward the RIGHT. Its bright crescent projects mainly on the RIGHT side of the silhouette, spanning the front in depth, not from behind on left. Motion winds from upper-right to lower-right and finishes at the steel spearhead near lower-right, so the shaft crosses body diagonally downward to right rather than stabbing out horizontally. Keep the arc close to the spearhead's path and sufficiently inside the square canvas. This exact sprite will be mirrored for WEST.",
+      "registration": {
+        "canvas": 1254,
+        "scale": 0.92,
+        "normalizedShift": [
+          0.065,
+          0.113
+        ]
+      }
+    }
+  ],
+  "left": "Horizontal mirror of right",
+  "presentationIntent": "Choose direction for the strike pose only, then return to pre-attack facing."
+}

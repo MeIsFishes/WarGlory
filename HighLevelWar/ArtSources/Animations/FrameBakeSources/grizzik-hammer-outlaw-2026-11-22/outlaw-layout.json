@@ -1,0 +1,141 @@
+{
+  "bow": "../grizzik-four-phase-2026-11-22/components/hatamoto/BackBow.png",
+  "grip": [
+    131,
+    740
+  ],
+  "frames": [
+    {
+      "name": "Idle_A",
+      "plate": "outlaw-plates/Idle_A.png",
+      "pad": 38,
+      "mount": [
+        260.01689999999996,
+        555.0203999999999
+      ],
+      "rotation": -25,
+      "scale": 0.5598858698594131
+    },
+    {
+      "name": "Idle_B",
+      "plate": "outlaw-plates/Idle_B.png",
+      "pad": 38,
+      "mount": [
+        445.44,
+        437.76
+      ],
+      "rotation": -25,
+      "scale": 0.4536114612329766
+    },
+    {
+      "name": "Fatigue_A",
+      "plate": "outlaw-plates/Fatigue_A.png",
+      "pad": 38,
+      "mount": [
+        357.39,
+        570.5699999999999
+      ],
+      "rotation": -18,
+      "scale": 0.5527370680421853
+    },
+    {
+      "name": "Fatigue_B",
+      "plate": "outlaw-plates/Fatigue_B.png",
+      "pad": 38,
+      "mount": [
+        288.41999999999996,
+        551.76
+      ],
+      "rotation": -14,
+      "scale": 0.46365960666348616
+    },
+    {
+      "name": "Move_A",
+      "plate": "outlaw-plates/Move_A.png",
+      "pad": 38,
+      "mount": [
+        294.69,
+        551.76
+      ],
+      "rotation": -25,
+      "scale": 0.5598091248050147
+    },
+    {
+      "name": "Move_PassingA",
+      "plate": "outlaw-plates/Move_PassingA.png",
+      "pad": 38,
+      "mount": [
+        288.64,
+        570.7199999999999
+      ],
+      "rotation": -25,
+      "scale": 0.5833477417016806
+    },
+    {
+      "name": "Move_B",
+      "plate": "outlaw-plates/Move_B.png",
+      "pad": 38,
+      "mount": [
+        300.96,
+        545.49
+      ],
+      "rotation": -24,
+      "scale": 0.5480541933105572
+    },
+    {
+      "name": "Move_PassingB",
+      "plate": "outlaw-plates/Move_PassingB.png",
+      "pad": 38,
+      "mount": [
+        282.08,
+        577.28
+      ],
+      "rotation": -25,
+      "scale": 0.5895207336773598
+    },
+    {
+      "name": "Hit_Light",
+      "plate": "outlaw-plates/Hit_Light.png",
+      "pad": 38,
+      "mount": [
+        242.72,
+        544.48
+      ],
+      "rotation": -32,
+      "scale": 0.5452007832605084
+    },
+    {
+      "name": "Hit_Heavy",
+      "plate": "outlaw-plates/Hit_Heavy.png",
+      "pad": 38,
+      "mount": [
+        282.15,
+        601.92
+      ],
+      "rotation": -36,
+      "scale": 0.5690400199480761
+    },
+    {
+      "name": "Attack_01",
+      "plate": "outlaw-plates/Attack_01.png",
+      "pad": 38,
+      "mount": [
+        298.42,
+        471.92
+      ],
+      "rotation": -27,
+      "scale": 0.5751106603520572
+    },
+    {
+      "name": "Attack_02",
+      "plate": "outlaw-plates/Attack_02.png",
+      "pad": 38,
+      "mount": [
+        294.69,
+        558.03
+      ],
+      "rotation": -29,
+      "scale": 0.5272424013631104
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="413" height="36" viewBox="0 0 413 36">
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#715240"/>
+      <stop offset=".25" stop-color="#ca9773"/>
+      <stop offset=".5" stop-color="#b48565"/>
+      <stop offset=".8" stop-color="#664736"/>
+      <stop offset="1" stop-color="#33251a"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 15 0 3C16 2 28 7 39 14H49C71 6 87 4 98 10L91 16 46 18C38 27 18 34 2 35L5 27 14 19Z"
+        fill="#e5d0c2" stroke="#2e2826" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m8 7 13 10m-6-8 15 9m3-6 8 6m16-3 14-6m-3 7 15-8m-54 13L13 30m25-9L23 28"
+        fill="none" stroke="#bda594" stroke-width="1.5"/>
+  <rect x="1" y="15" width="383" height="8" rx="2" fill="url(#wood)" stroke="#1b1410" stroke-width="2"/>
+  <path d="M370 14h12v10h-12z" fill="#987660" stroke="#241912" stroke-width="1.5"/>
+  <path d="M373 14v10m4-10v10" stroke="#513727" stroke-width="1.5"/>
+  <path d="m382 12 5-4 25 11-25 10-5-6Z" fill="#737375" stroke="#191919" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m386 10 25 9h-26Z" fill="#b4b4b4"/>
+  <path d="m385 19 26 0-24 7Z" fill="#4c4c4c"/>
+  <path d="m386 18 24 1-24 2Z" fill="#dbdbdc"/>
+</svg>

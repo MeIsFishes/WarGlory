@@ -1,14 +1,16 @@
 {
- "Version":1,
- "SpriteKey":"Crown_Settlement_WholeBuild_Farm_Mill_Goblin",
- "Width":1774, "Height":887,
- "SourceHash":"269d4b626d273a7068d58ae5e0bf47dc7d033ae5ca4de7aa37f2cc65e5b18f7e",
- "LayoutPath":"Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
- "LayoutHash":"6ae2e614aaca449d70683c98b0ee2f8949da429050012ce1975a938011cad290",
- "GroundAnnotation":"ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_WholeBuild_Farm_Mill_Goblin.png",
- "AtlasColumns":4, "AtlasRows":2,
- "Roads":"Construction subject only; courtyard roads inherited from forest-farm base model",
- "Vegetation":"White labels grass and green leaves; entities mask protects source-aligned bushes and crops; golden wheat and red fruits are protected materials.",
- "Ground":"Opaque grayscale; source-aligned per-cell contact feather only; plants/buildings/props/blank gutters protected.",
- "ManualProtectionBoxesTopLeft1254":""
+ "Version": 1,
+ "SpriteKey": "Crown_Settlement_WholeBuild_Farm_Mill_Goblin",
+ "Width": 5016,
+ "Height": 2508,
+ "SourceHash": "5b912fea1733579f8174557470409e940793934478b7d3618cfcf561e5b0ef9c",
+ "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
+ "LayoutHash": "28af0f6f15f450c00e5d1aec9bb4843ae30ced9e1f948ab843654485943b96be",
+ "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_WholeBuild_Farm_Mill_Goblin.png",
+ "AtlasColumns": 4,
+ "AtlasRows": 2,
+ "Roads": "Full settlement road guide repeated in each active atlas cell.",
+ "Vegetation": "White labels grass and green leaves; entities mask protects source-aligned bushes and crops; golden wheat and red fruits are protected materials.",
+ "Ground": "Opaque grayscale; complete model coverage derived from the original foundation and subject annotations.",
+ "ManualProtectionBoxesTopLeft1254": ""
 }

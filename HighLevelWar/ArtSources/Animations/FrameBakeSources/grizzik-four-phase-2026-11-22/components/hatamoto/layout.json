@@ -1,0 +1,196 @@
+{
+  "bow": {
+    "grip": [
+      131,
+      740
+    ],
+    "nocks": [
+      [
+        358,
+        99
+      ],
+      [
+        109,
+        1415
+      ]
+    ]
+  },
+  "poses": [
+    {
+      "name": "ContactA",
+      "mount": [
+        319,
+        517
+      ],
+      "rotation": 2,
+      "scale": 0.329,
+      "flagMount": [
+        418,
+        552
+      ]
+    },
+    {
+      "name": "PassingA",
+      "mount": [
+        335,
+        512
+      ],
+      "rotation": 2,
+      "scale": 0.329,
+      "flagMount": [
+        420,
+        554
+      ]
+    },
+    {
+      "name": "ContactB",
+      "mount": [
+        336,
+        509
+      ],
+      "rotation": 2,
+      "scale": 0.329,
+      "flagMount": [
+        425,
+        550
+      ]
+    },
+    {
+      "name": "PassingB",
+      "mount": [
+        328,
+        531
+      ],
+      "rotation": 1,
+      "scale": 0.329,
+      "flagMount": [
+        424,
+        551
+      ]
+    },
+    {
+      "name": "Idle_A",
+      "mount": [
+        251,
+        545
+      ],
+      "rotation": 0,
+      "scale": 0.342,
+      "flagMount": [
+        363,
+        554
+      ]
+    },
+    {
+      "name": "Idle_B",
+      "mount": [
+        251,
+        545
+      ],
+      "rotation": 0,
+      "scale": 0.342,
+      "flagMount": [
+        365,
+        552
+      ]
+    },
+    {
+      "name": "Fatigue_A",
+      "mount": [
+        304,
+        522
+      ],
+      "rotation": 17,
+      "scale": 0.342,
+      "flagMount": [
+        412,
+        555
+      ]
+    },
+    {
+      "name": "Fatigue_B",
+      "mount": [
+        294,
+        556
+      ],
+      "rotation": 4,
+      "scale": 0.342,
+      "flagMount": [
+        432,
+        555
+      ]
+    },
+    {
+      "name": "Attack_01",
+      "mount": [
+        258,
+        523
+      ],
+      "rotation": 2,
+      "scale": 0.313,
+      "flagMount": [
+        369,
+        552
+      ]
+    },
+    {
+      "name": "Attack_02",
+      "mount": [
+        258,
+        537
+      ],
+      "rotation": 2,
+      "scale": 0.342,
+      "flagMount": [
+        393,
+        552
+      ]
+    },
+    {
+      "name": "Hit_Light",
+      "mount": [
+        274,
+        542
+      ],
+      "rotation": -3,
+      "scale": 0.342,
+      "flagMount": [
+        363,
+        551
+      ]
+    },
+    {
+      "name": "Hit_Heavy",
+      "mount": [
+        242,
+        569
+      ],
+      "rotation": -11,
+      "scale": 0.342,
+      "flagMount": [
+        382,
+        556
+      ]
+    },
+    {
+      "name": "Ranged_01",
+      "flagMount": [
+        395,
+        660
+      ]
+    }
+  ],
+  "flags": {
+    "anchor": [
+      541,
+      2110
+    ],
+    "scale": 0.247,
+    "rearOffset": [
+      -36,
+      59
+    ],
+    "rearRotation": -1.6,
+    "frontRotation": 1.6
+  }
+}

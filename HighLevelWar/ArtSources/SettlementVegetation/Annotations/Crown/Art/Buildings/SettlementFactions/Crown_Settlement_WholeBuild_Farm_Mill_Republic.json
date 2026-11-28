@@ -1,14 +1,16 @@
 {
- "Version":1,
- "SpriteKey":"Crown_Settlement_WholeBuild_Farm_Mill_Republic",
- "Width":1774, "Height":887,
- "SourceHash":"b982118a7d947d90f9b649fa86a736acdd09813663f25816f5eb709e6ca15d15",
- "LayoutPath":"Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
- "LayoutHash":"6ae2e614aaca449d70683c98b0ee2f8949da429050012ce1975a938011cad290",
- "GroundAnnotation":"ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_WholeBuild_Farm_Mill_Republic.png",
- "AtlasColumns":4, "AtlasRows":2,
- "Roads":"Construction subject only; courtyard roads inherited from forest-farm base model",
- "Vegetation":"White labels grass and green leaves; entities mask protects source-aligned bushes and crops; golden wheat and red fruits are protected materials.",
- "Ground":"Opaque grayscale; source-aligned per-cell contact feather only; plants/buildings/props/blank gutters protected.",
- "ManualProtectionBoxesTopLeft1254":""
+ "Version": 1,
+ "SpriteKey": "Crown_Settlement_WholeBuild_Farm_Mill_Republic",
+ "Width": 5016,
+ "Height": 2508,
+ "SourceHash": "78373b7b3c14ff761f5b2fe5557f66262c39876ce9fea0bf80226c308324a9fe",
+ "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
+ "LayoutHash": "28af0f6f15f450c00e5d1aec9bb4843ae30ced9e1f948ab843654485943b96be",
+ "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_WholeBuild_Farm_Mill_Republic.png",
+ "AtlasColumns": 4,
+ "AtlasRows": 2,
+ "Roads": "Full settlement road guide repeated in each active atlas cell.",
+ "Vegetation": "White labels grass and green leaves; entities mask protects source-aligned bushes and crops; golden wheat and red fruits are protected materials.",
+ "Ground": "Opaque grayscale; complete model coverage derived from the original foundation and subject annotations.",
+ "ManualProtectionBoxesTopLeft1254": ""
 }

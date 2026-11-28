@@ -1,0 +1,2383 @@
+{
+  "purpose": "Preparation only. Compare registration in Unity Edit Mode before adopting.",
+  "units": [
+    {
+      "id": "Goblin_GrizzikFusion_Warrior",
+      "name": "哥布林战士",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_Warrior_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/Warrior/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_Warrior_Move_A",
+          "seconds": 0.3,
+          "sha256": "d6a8c866af2df09c65cdcbf2d8eb09cbd402a28f33004fe25cc22d798d2240b1",
+          "offset": [
+            -0.06419459,
+            -0.03668262
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/Warrior/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_Warrior_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "1076274e4eee36b41eabe545937fac985162cdb599c2e17e9c0fa475b4b01e3e",
+          "scale": 1.003534,
+          "offset": [
+            -0.955009,
+            -0.040924
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/Warrior/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_Warrior_Move_B",
+          "seconds": 0.3,
+          "sha256": "2c1c221493c177c50281703a453aaa7a7e0c16a3376503606f2c1525f1bc7ac9",
+          "offset": [
+            -1.0362839,
+            0.29346097
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/Warrior/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_Warrior_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "2ccbc7f0bdfe604b28356ed09f7fc8ba82cec991d86304a12d648cc0366b1803",
+          "scale": 1.003534,
+          "offset": [
+            4.665685,
+            -0.040924
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_Spearman",
+      "name": "哥布林长矛手",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_Spearman_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/Spearman/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_Spearman_Move_A",
+          "seconds": 0.3,
+          "sha256": "3c12ac23b2ff25e174d82e30667a324d7cc51070b838cc5b3319c000d6e14bc7",
+          "offset": [
+            -0.11004785,
+            -0.36682615
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/Spearman/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_Spearman_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "e7a75a633d32b11640a865b6f7f87db38f1c98c331bfc40b048ed25f3e825f26",
+          "scale": 1.013156,
+          "offset": [
+            -1.134086,
+            -0.482538
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/Spearman/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_Spearman_Move_B",
+          "seconds": 0.3,
+          "sha256": "b5dc7a8aaae7d85b87315965821d731528000fc61b2b57cce572bc34f1c607d3",
+          "offset": [
+            -0.33014354,
+            -0.33014354
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/Spearman/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_Spearman_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "cc70b027d42a4ee20393ad26e356f22594430bc53c9baa4652e124ac1f47d143",
+          "scale": 1.02066,
+          "offset": [
+            4.886695,
+            -0.58665
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_Archer",
+      "name": "哥布林弓箭手",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_Archer_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/Archer/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_Archer_Move_A",
+          "seconds": 0.3,
+          "sha256": "0ba11032d172659d1c7643d333ec92fa19c96bc26b7251bb57f7c30944143a68",
+          "offset": [
+            1.2967306,
+            -1.9111632
+          ],
+          "scale": 1.3167465
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/Archer/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_Archer_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "62d690290f6e78ab6852fda3a282080fee25774d80ae15bdfc7494677413cf84",
+          "scale": 0.903303,
+          "offset": [
+            0.971805,
+            -2.316762
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/Archer/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_Archer_Move_B",
+          "seconds": 0.3,
+          "sha256": "98abc79608260859d878b24e85813db475119f306172467ce36e25b0dbdbc6b8",
+          "offset": [
+            0.74465716,
+            -1.9505973
+          ],
+          "scale": 1.3167465
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/Archer/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_Archer_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "fe7a8aea31624d22123a51ff82f9a2f8b0e7cba3267166bf9506169284e04f21",
+          "scale": 0.907677,
+          "offset": [
+            5.056549,
+            -2.413061
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_Bomber",
+      "name": "哥布林爆破手",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_Bomber_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/Bomber/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_Bomber_Move_A",
+          "seconds": 0.3,
+          "sha256": "861e1a078b36398c87a1f3b09740c37e3845ab30a7cc7ebbbb83fd71945b446a",
+          "offset": [
+            0.52272725,
+            -3.631579
+          ],
+          "scale": 1.2248803
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/Bomber/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_Bomber_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "2a7b74d8d136883d9b6261677e3b8dd2f934b7e2ff1a7a922da351a6c9095b94",
+          "scale": 0.845021,
+          "offset": [
+            0.644307,
+            -3.19895
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/Bomber/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_Bomber_Move_B",
+          "seconds": 0.3,
+          "sha256": "9f76689dcd2b04055027100fd9cc14a3a14bec24d2f55b5ec18e206b1e2f337c",
+          "offset": [
+            1.2655504,
+            -3.521531
+          ],
+          "scale": 1.2248803
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/Bomber/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_Bomber_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "b3a24e15e158c268f1490b91c48171c75c4f760541b0c722298e5e8432828a22",
+          "scale": 0.845021,
+          "offset": [
+            2.221933,
+            -3.19895
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_Boar",
+      "name": "野猪",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_Boar_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/Boar/ContactA.png",
+          "key": "Crown_GOB_BOAR_GrizzikFusion_Move_A",
+          "seconds": 0.3,
+          "sha256": "69d44ac76dc608159363a82768a00ff5f117a92d29d2220fd75513bebf6b42ca",
+          "offset": [
+            0,
+            -0.36414835
+          ],
+          "scale": 1.103
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/Boar/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_Boar_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "943dcd1551c35e11947cd5f256fc39f5317334340a5729e108ad16bb7f9c4e09",
+          "scale": 1.028094,
+          "offset": [
+            -0.277314,
+            -6.149719
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/Boar/ContactB.png",
+          "key": "Crown_GOB_BOAR_GrizzikFusion_Move_B",
+          "seconds": 0.3,
+          "sha256": "945f7b5f8e31a2611d6f8f5f5bfc747e476bb3d251993d32fdb5b64f00494718",
+          "offset": [
+            0,
+            -0.8901404
+          ],
+          "scale": 1.103
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/Boar/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_Boar_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "c1785e671b8f16f2ffdee4ab449936186ea50a88fc21c86a89403c954c87e9a0",
+          "scale": 1.030142,
+          "offset": [
+            0.89143,
+            -6.114859
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_Ogre",
+      "name": "食人魔",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_Ogre_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/Ogre/ContactA.png",
+          "key": "Crown_GOB_OGR_Movement_A",
+          "seconds": 0.3,
+          "sha256": "93d2b688a59ca286a7a11f6595096e6a09373db5498d1c0e983baaae6d1ad854",
+          "offset": [
+            3.9,
+            12.717741
+          ],
+          "scale": 2.25
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/Ogre/PassingA.png",
+          "key": "Crown_GOB_OGR_Movement_PassingA",
+          "seconds": 0.3,
+          "sha256": "00e8d0ffa4c5596d9ac95413da08d0ac3d16bcb43930cedcca237283dc49e107",
+          "offset": [
+            3.8204653,
+            10.171141
+          ],
+          "scale": 2.0834277
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/Ogre/ContactB.png",
+          "key": "Crown_GOB_OGR_Movement_B",
+          "seconds": 0.3,
+          "sha256": "ea853dc45e6444f8c6a01458bbcd4809e61f80a82b0938abb375b08caf3eb273",
+          "offset": [
+            3.9,
+            14.53353
+          ],
+          "scale": 2.25
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/Ogre/PassingB.png",
+          "key": "Crown_GOB_OGR_Movement_PassingB",
+          "seconds": 0.3,
+          "sha256": "8d7a29ef6f95766d26810d34e38441b41d69171c1005c63bddeb6d767cd4d7c4",
+          "offset": [
+            7.60211,
+            10.171141
+          ],
+          "scale": 2.0834277
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_Samurai",
+      "name": "哥布林武士",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_Samurai_Movement.asset",
+      "period": 1.2,
+      "redesigned": true,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/Samurai/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_Samurai_Move_ContactA",
+          "seconds": 0.3,
+          "sha256": "24318de937300b9d68afbc2c50a2b52ebbccfe09409292d533e4266845166b87",
+          "scale": 1.061837,
+          "offset": [
+            -2.200836,
+            0.193765
+          ]
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/Samurai/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_Samurai_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "44681680610dd8f7bcb7bb760d1ce5f8b3cd66b67f1115540c4ef314abafb764",
+          "scale": 1.048256,
+          "offset": [
+            -2.418052,
+            -0.165387
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/Samurai/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_Samurai_Move_ContactB",
+          "seconds": 0.3,
+          "sha256": "5d67365600e8f068b1420bdf07d5c0b93595620bc7c62879ddc2705b1f238a94",
+          "scale": 1.014061,
+          "offset": [
+            -1.299753,
+            0.01461
+          ]
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/Samurai/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_Samurai_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "66b4589761f71f2e7760fe1c320b3597d643a54865927c0767d073c432c658d2",
+          "scale": 0.98649,
+          "offset": [
+            -2.996612,
+            -0.501161
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_Ranger",
+      "name": "游侠",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_Ranger_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/Ranger/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_Ranger_Move_A",
+          "seconds": 0.3,
+          "sha256": "16491fdac93028bf6cf863b0784c5827d1ac3d41df84fa0420a7b77c50a7ba2e",
+          "offset": [
+            -0.08765239,
+            -2.261433
+          ],
+          "scale": 1.0381098
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/Ranger/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_Ranger_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "985f9b91137948eaeefdb704969b717e68a3d1a1c5b0c20aefb9012e7a798b3e",
+          "scale": 0.90427,
+          "offset": [
+            1.024806,
+            -2.258806
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/Ranger/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_Ranger_Move_B",
+          "seconds": 0.3,
+          "sha256": "1e5d5f46a8c221a1c16461fdfb9fdb06c4b428c1a6fda50fc7e71b77253dac65",
+          "offset": [
+            0.5785062,
+            -1.8932925
+          ],
+          "scale": 1.0327744
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/Ranger/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_Ranger_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "83531799f466d5d304c65348c76c9c750ac4040b620956a262fcc4073fade370",
+          "scale": 0.90427,
+          "offset": [
+            1.024806,
+            -2.258806
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_BurstBlade",
+      "name": "爆裂刀兵",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_BurstBlade_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/BurstBlade/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_BurstBlade_Move_A",
+          "seconds": 0.3,
+          "sha256": "cfdc509f9dfdb2e73e6e5a093e00f9b5ba788a88df1d3dc7b33ae8524665f019",
+          "offset": [
+            2.7680643,
+            -2.8455477
+          ],
+          "scale": 1.3112196
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/BurstBlade/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_BurstBlade_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "dceb2a16574e2e3d7517c06e5a3ef503e10dc9e5b154454902bf593f4a42192c",
+          "scale": 0.895612,
+          "offset": [
+            2.632714,
+            -3.54256
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/BurstBlade/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_BurstBlade_Move_B",
+          "seconds": 0.3,
+          "sha256": "e9e4c6443d582d5dbc53e55e2eefd39da9c46b78c53e1687fb906083721c603c",
+          "offset": [
+            1.3936739,
+            -3.0026207
+          ],
+          "scale": 1.3112196
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/BurstBlade/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_BurstBlade_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "66cb6328247a63ce74584078778bd5dfc260d5370a5d28f985ebf4f3d07e9fef",
+          "scale": 0.895612,
+          "offset": [
+            3.608093,
+            -3.54256
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_BoarSwordsman",
+      "name": "刀骑兵",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_BoarSwordsman_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/BoarSwordsman/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarSwordsman_Move_A",
+          "seconds": 0.3,
+          "sha256": "758829a3bc73d20494cf7dd5a7de8eafc6347b571a3e19730740cb31f069f77a",
+          "offset": [
+            1.4150392,
+            -0.5091146
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/BoarSwordsman/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarSwordsman_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "5c94688a3bcb5c3e7acf8d707c031eaf52bc1e75ea35b7b9ab0a160c1dd6fc8e",
+          "scale": 0.698602,
+          "offset": [
+            -0.555177,
+            -0.217029
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/BoarSwordsman/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarSwordsman_Move_B",
+          "seconds": 0.3,
+          "sha256": "7fc118d3e2da619fec5e88649ea71cd802916f580466d76c45506203a0a54d8b",
+          "offset": [
+            0.6813152,
+            -0.05989579
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/BoarSwordsman/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarSwordsman_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "e698db2f85c1ec17c5798f71dbbf13e7d3d91a7885787b735602f4e25ac8d4f9",
+          "scale": 0.678512,
+          "offset": [
+            -0.0239,
+            -0.200678
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_OgreSwordsman",
+      "name": "食人魔战士",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_OgreSwordsman_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/OgreSwordsman/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreSwordsman_Move_A",
+          "seconds": 0.3,
+          "sha256": "c0237b8b4e3fdf2c52e2183a74dca2414af72d3c44253b98f2dfa09e8accc08a",
+          "offset": [
+            0.063536115,
+            -0.6671271
+          ],
+          "scale": 1.0607735
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/OgreSwordsman/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreSwordsman_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "5ba7bb9378b5e1a9effc16fcd5dfa604a85e464cc110431a3d751c12c1a242d2",
+          "scale": 0.737338,
+          "offset": [
+            -0.593583,
+            -0.905387
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/OgreSwordsman/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreSwordsman_Move_B",
+          "seconds": 0.3,
+          "sha256": "dfa8e76d00b47c182010369dc1c45a43f185fba701721383adefa9440aab058f",
+          "offset": [
+            0.39709958,
+            -0.69889504
+          ],
+          "scale": 1.0607735
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/OgreSwordsman/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreSwordsman_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "35631ff307487894301b88a377f6cf2244a3dc6fd7b16b8fbfc70b5f7c89a939",
+          "scale": 0.737338,
+          "offset": [
+            -1.320114,
+            -0.905387
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_ForestRanger",
+      "name": "巡林客",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_ForestRanger_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/ForestRanger/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_ForestRanger_Move_A",
+          "seconds": 0.3,
+          "sha256": "a98f31160d35562cc033bedbe3f39f1e2bb2b2c8335a75067322c31b727292ad",
+          "offset": [
+            -0.956346,
+            -0.48256508
+          ],
+          "scale": 0.98958224
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/ForestRanger/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_ForestRanger_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "7e20c6cf61e891b623dbcb319ce55971d70a40a325bd8b4c1c636229f2ff0e0c",
+          "scale": 0.893006,
+          "offset": [
+            1.167823,
+            -0.252876
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/ForestRanger/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_ForestRanger_Move_B",
+          "seconds": 0.3,
+          "sha256": "25cb0b5ec02df225a089c0c0102db4869e48a94b8c83d9f04cb9e25eb7a67541",
+          "offset": [
+            0.47850233,
+            0.07476508
+          ],
+          "scale": 0.81979114
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/ForestRanger/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_ForestRanger_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "a8518680f836ecc381517f99cff1e8739962d2e347175847fb4aaa57688b48ca",
+          "scale": 0.849216,
+          "offset": [
+            0.592976,
+            -0.987941
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_FireLancer",
+      "name": "梨花枪手",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_FireLancer_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/FireLancer/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_FireLancer_Move_A",
+          "seconds": 0.3,
+          "sha256": "2b2ee1c454720d08805b3ef76f216c9426982fdac12d51fb4696dcc250cf8484",
+          "offset": [
+            -0.26806346,
+            0.059895832
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/FireLancer/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_FireLancer_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "2333b7420c74afdd003e1db23f67c172a28c66ea381b41acf47f63fcb63e7635",
+          "scale": 0.711687,
+          "offset": [
+            -1.429464,
+            0.037249
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/FireLancer/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_FireLancer_Move_B",
+          "seconds": 0.3,
+          "sha256": "42d801a469c91ca68405f1a4a34875f197bfbd8ec5f6ab36922c53dd29d80f05",
+          "offset": [
+            -0.34293324,
+            0.08984375
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/FireLancer/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_FireLancer_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "e4e796b1c8f54ce39e28f92e22ec18fe79fc38f6508dcebfdf9a8c145be6ca27",
+          "scale": 0.711687,
+          "offset": [
+            -1.171107,
+            0.037249
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_BoarLancer",
+      "name": "枪骑兵",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_BoarLancer_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/BoarLancer/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarLancer_Move_A",
+          "seconds": 0.3,
+          "sha256": "3a8e719337db238cd4dc3977526e59e5cca4541f4ab6988e5430d5b0e75a75ba",
+          "offset": [
+            0.119791664,
+            -0.059895832
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/BoarLancer/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarLancer_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "c831d3bdde7336c8c0d62a46641bfa22d05debea3bffab51c936dd766bb3745b",
+          "scale": 0.905477,
+          "offset": [
+            -1.634871,
+            -1.539424
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/BoarLancer/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarLancer_Move_B",
+          "seconds": 0.3,
+          "sha256": "6c19dea763ab05353bda238ce1d8dfd7411f5ea1725c5b4f114a27d1dd6a26d9",
+          "offset": [
+            0.16471355,
+            -0.47916666
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/BoarLancer/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarLancer_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "fd4cd5ddf9797850c765a2481b9c4a2bda4d29250248ec5007949dbfac4a5ccc",
+          "scale": 0.995232,
+          "offset": [
+            -0.078787,
+            -0.319379
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_OgreSpearman",
+      "name": "食人魔矛手",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_OgreSpearman_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/OgreSpearman/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreSpearman_Move_A",
+          "seconds": 0.3,
+          "sha256": "ebdee1f060741567e3e6013763ecb7d62c888bb28d07de6eb990e38b4b0e1e27",
+          "offset": [
+            3.3514652,
+            -8.790305
+          ],
+          "scale": 0.81623447
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/OgreSpearman/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreSpearman_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "72dfa36586e04a6b9520b3fccf4ed6e7809563a744ebf0f74656b122bf896a81",
+          "scale": 0.66297,
+          "offset": [
+            3.330859,
+            -8.612776
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/OgreSpearman/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreSpearman_Move_B",
+          "seconds": 0.3,
+          "sha256": "3c17738a3903067ead2750daf3cd07092bccdc5ded2cc3e32375c9c71bc92dc5",
+          "offset": [
+            4.3043966,
+            -8.401353
+          ],
+          "scale": 0.81623447
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/OgreSpearman/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreSpearman_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "9617cc80b3e4044b3cc21bce4441223c2f2352cbf2c02912da30dccb95a95be3",
+          "scale": 0.674562,
+          "offset": [
+            1.340722,
+            -8.735035
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_ExplosiveArcher",
+      "name": "爆破弓手",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_ExplosiveArcher_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/ExplosiveArcher/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_A",
+          "seconds": 0.3,
+          "sha256": "cab5d4357c12345a76e103c97a62641e27fe24da615904d7283186fa60c3b236",
+          "offset": [
+            -0.17472371,
+            -0.06353567
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/ExplosiveArcher/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "5d57d650e195c7885dfe6fc5b55551774f814d6f1874de568b9d7061b9a2f2a4",
+          "scale": 0.988945,
+          "offset": [
+            1.226626,
+            -0.248492
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/ExplosiveArcher/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_B",
+          "seconds": 0.3,
+          "sha256": "b9b71a7bae5032f7870a111e1056acbfba1843f61c66ed7dd3703b7859eb0623",
+          "offset": [
+            0,
+            0.6988953
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/ExplosiveArcher/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "fc6bfcf7d183e86f945e97d1090bf5d7420616c2e8dc972a14d0d57847c5021c",
+          "scale": 0.990125,
+          "offset": [
+            1.995837,
+            -0.223124
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_BoarArcher",
+      "name": "骑射手",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_BoarArcher_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/BoarArcher/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarArcher_Move_A",
+          "seconds": 0.3,
+          "sha256": "18f205da5e43040b551918c04da82a18e625d117bd4c5486b8bbae59dcb96320",
+          "offset": [
+            -0.20963542,
+            -0.3294271
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/BoarArcher/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarArcher_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "c611aba09632c75a7e3dcad976a46345a42788c3c4c8cd5c97dbcf0ad3070201",
+          "scale": 0.722037,
+          "offset": [
+            -1.104405,
+            0.284758
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/BoarArcher/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarArcher_Move_B",
+          "seconds": 0.3,
+          "sha256": "2d84314a04840548e03dd08e799c3357bd624e0c269b3b4624e236663022a79e",
+          "offset": [
+            -0.20963542,
+            -0.23958322
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/BoarArcher/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarArcher_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "cc7fae1e655a8a46866bcf22700298313337087b4c416292bbc7beea490cc257",
+          "scale": 0.722037,
+          "offset": [
+            -1.06696,
+            0.284758
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_OgreArcher",
+      "name": "巨弓射手",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_OgreArcher_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/OgreArcher/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreArcher_Move_A",
+          "seconds": 0.3,
+          "sha256": "90838e0c0aa33289939836c67e7a98f76eb7da563e85abf6094e65a9d85e6841",
+          "offset": [
+            -0.35937503,
+            -0.17968754
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/OgreArcher/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreArcher_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "6594f2c67d153b9ffe7795883c4bddb59d58c96ecb2b85831c9713eb49cf948c",
+          "scale": 0.663403,
+          "offset": [
+            -2.465435,
+            -0.82268
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/OgreArcher/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreArcher_Move_B",
+          "seconds": 0.3,
+          "sha256": "4b363b87a584655fab95d0e53c86b487bf4bb97af468d26335e35a9d349c5336",
+          "offset": [
+            0.38932288,
+            -0.44921863
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/OgreArcher/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreArcher_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "2a5c4fc92281128267151a9432859a8c4d11fb69861d6d3c4949edc960d8fa38",
+          "scale": 0.665923,
+          "offset": [
+            -0.709709,
+            -0.872261
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_BoarBomber",
+      "name": "掷弹骑兵",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_BoarBomber_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/BoarBomber/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarBomber_Move_A",
+          "seconds": 0.3,
+          "sha256": "59d3e78af25b74bf994cf40147c2e8d43902986c08542658965e5ce2170538e4",
+          "offset": [
+            -1.3326823,
+            0.08984375
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/BoarBomber/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarBomber_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "4fca8bd3381e8c62863de0f062cfcfd3cfc9daeb22675d5ec4caf44d1048f324",
+          "scale": 1.310496,
+          "offset": [
+            -0.247267,
+            -0.485322
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/BoarBomber/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarBomber_Move_B",
+          "seconds": 0.3,
+          "sha256": "bead0bd51793bd963b1a70d219df025e01d9f9ca3a96c55c20946336d5a62689",
+          "offset": [
+            -0.88346356,
+            0
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/BoarBomber/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarBomber_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "3dee82ca8bb721e8cb200cb5cc33b51fef977fb018de66d48a5260550ea9d529",
+          "scale": 1.295389,
+          "offset": [
+            -0.382764,
+            -0.566982
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_OgreBomber",
+      "name": "食人魔掷弹手",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_OgreBomber_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/OgreBomber/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreBomber_Move_A",
+          "seconds": 0.3,
+          "sha256": "3161d7d2074fcc56f73432688da290888c6096221957ed78c586dac897d45968",
+          "offset": [
+            -0.7382311,
+            -0.26248217
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/OgreBomber/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreBomber_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "c64fe6255da7204229478ad45ebd121d10ee79fd6476156ff8bcd472f41f9f38",
+          "scale": 0.817607,
+          "offset": [
+            -3.001529,
+            -0.210618
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/OgreBomber/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreBomber_Move_B",
+          "seconds": 0.3,
+          "sha256": "6413b692e67ec9d0fd83f6babdf96a7fd026105b9e1769f1473864029b406ff6",
+          "offset": [
+            -0.5905849,
+            0.09843081
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/OgreBomber/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreBomber_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "beafae120bd9b89b15d87b5c99bd16972f420cef6fd3adbfe637c51f1d9c3eb0",
+          "scale": 0.817607,
+          "offset": [
+            0.136165,
+            -0.210618
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_HappyOgre",
+      "name": "快乐的食人魔",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_HappyOgre_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/HappyOgre/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_HappyOgre_Move_A",
+          "seconds": 0.3,
+          "sha256": "bff4e295e4c2bf355e776814a970c1bc4a789c44a966e63e2b06a567521f5dba",
+          "offset": [
+            -1.3177084,
+            0.5390625
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/HappyOgre/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_HappyOgre_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "34e0198d7fc8d1c12a0423cc1bd746682219af3c29d9477975f04e219c88c9a6",
+          "scale": 0.68458,
+          "offset": [
+            -1.147314,
+            0.193214
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/HappyOgre/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_HappyOgre_Move_B",
+          "seconds": 0.3,
+          "sha256": "d313d065cf1b62f559e704f3e67fb9a26be9188d6477761fd834f33dd7fa134b",
+          "offset": [
+            -0.64388025,
+            0.74869794
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/HappyOgre/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_HappyOgre_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "12d940daa469bb87ea70dfbfb8950dae47b16b02d737e2bd4e4f73b18e365d67",
+          "scale": 0.685403,
+          "offset": [
+            -1.005838,
+            0.139598
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_SamuraiArcher",
+      "name": "旗本武士",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_SamuraiArcher_Movement.asset",
+      "period": 1.2,
+      "redesigned": true,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/SamuraiArcher/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_SamuraiArcher_Move_ContactA",
+          "seconds": 0.3,
+          "sha256": "91a85636d0d063325d37441e35770fd8cec2b8e83a05e54f1702819384b6df9d",
+          "scale": 1.282326,
+          "offset": [
+            0.485222,
+            2.47142
+          ]
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/SamuraiArcher/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_SamuraiArcher_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "00d0430f056ecb27ccbe0395a92328619acd268e6fd63a6377eb7c6689d11a88",
+          "scale": 1.276798,
+          "offset": [
+            -0.010622,
+            2.39383
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/SamuraiArcher/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_SamuraiArcher_Move_ContactB",
+          "seconds": 0.3,
+          "sha256": "5276237e55e74fda838850c0108c0b8981760434cc7f92507eb2ebdcfd7603d6",
+          "scale": 1.342374,
+          "offset": [
+            0.732815,
+            1.873815
+          ]
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/SamuraiArcher/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_SamuraiArcher_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "66ebe509fbde9e519bbf7df9efa29c21d30187c136f853beb6ea3ddef2993547",
+          "scale": 1.286037,
+          "offset": [
+            -0.002422,
+            2.225122
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_BurstSamurai",
+      "name": "爆裂武士",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_BurstSamurai_Movement.asset",
+      "period": 1.2,
+      "redesigned": true,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/BurstSamurai/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_BurstSamurai_Move_ContactA",
+          "seconds": 0.3,
+          "sha256": "119dc2b4c259b404a2a870d4d1b18e3c89fc9d3b81822d89b3965515983ff174",
+          "scale": 1.037069,
+          "offset": [
+            -1.835753,
+            -0.670758
+          ]
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/BurstSamurai/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_BurstSamurai_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "79c91b08f551a5479989f28445b577628b2cc4b125b6262a475878b19009a5be",
+          "scale": 1.088793,
+          "offset": [
+            -0.982702,
+            -0.091575
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/BurstSamurai/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_BurstSamurai_Move_ContactB",
+          "seconds": 0.3,
+          "sha256": "eb64e29e14fc8aa3f167f1fd656ac4bc6f01ecf690eb3b1167d2579b4abdbdff",
+          "scale": 1.008328,
+          "offset": [
+            -0.908602,
+            -0.002113
+          ]
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/BurstSamurai/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_BurstSamurai_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "a2972f20a698642b5a1bad7dc1bfb9453e563e17d0349570413482e0f9dd2bf2",
+          "scale": 1.034612,
+          "offset": [
+            1.739603,
+            -0.205623
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_HalberdCavalry",
+      "name": "长戟骑兵",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_HalberdCavalry_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/HalberdCavalry/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_HalberdCavalry_Move_A",
+          "seconds": 0.3,
+          "sha256": "e2879b2e20ef1bbbb98fadc1febfc714a281b13300c8aef2a28735f71c2300fc",
+          "offset": [
+            -0.4547193,
+            -0.058673505
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/HalberdCavalry/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_HalberdCavalry_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "723350c154f8ac7aa5478aeab1cecf63f5d7fd38773aa3b7d0a07cba3d894c9a",
+          "scale": 0.833161,
+          "offset": [
+            1.489876,
+            1.378268
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/HalberdCavalry/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_HalberdCavalry_Move_B",
+          "seconds": 0.3,
+          "sha256": "3f30357fe6aca9230518c905652fc58e1af810b1b353e53c0b9e573ef5deee20",
+          "offset": [
+            -0.5280611,
+            -0.058673505
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/HalberdCavalry/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_HalberdCavalry_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "63c665e75adf5a4dcfdba12a04d701bbdd69c06fa929f414a16dfb9d61616669",
+          "scale": 0.799636,
+          "offset": [
+            4.994514,
+            0.794704
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_BoarKingCavalry",
+      "name": "野猪王骑兵",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_BoarKingCavalry_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/BoarKingCavalry/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarKingCavalry_Move_A",
+          "seconds": 0.3,
+          "sha256": "9b33960d8fdf7264f6df9a3abd7576bc468476246b2b0721ba681985d87bac2e",
+          "offset": [
+            -1.0483425,
+            -0.03176825
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/BoarKingCavalry/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarKingCavalry_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "1170eb98face44dbd943e3f6614aff22dcd2328f28227e28787a5e5f797acbd0",
+          "scale": 1.04075,
+          "offset": [
+            0.287403,
+            -0.007942
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/BoarKingCavalry/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarKingCavalry_Move_B",
+          "seconds": 0.3,
+          "sha256": "9e3e2b2f2366f91a55f6849d818c3276a7c84d5a3e0e21dbc22a6c1b37461d18",
+          "offset": [
+            -0.07941998,
+            -0.15883996
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/BoarKingCavalry/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_BoarKingCavalry_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "f255c7a84d54ebcd5521fa946acc7034c8ba9c4e62b8be6fc57946455c1450d3",
+          "scale": 1.039314,
+          "offset": [
+            0.21634,
+            0.015402
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_WarfireRanger",
+      "name": "战火游侠",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_WarfireRanger_Movement.asset",
+      "period": 1.2,
+      "redesigned": true,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/WarfireRanger/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_WarfireRanger_Move_ContactA",
+          "seconds": 0.3,
+          "sha256": "1547573b06c4380de4f841138692c8c5471949138823f75eb646d8fde9d15ba3",
+          "scale": 1.180143,
+          "offset": [
+            0.067452,
+            -1.297485
+          ]
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/WarfireRanger/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_WarfireRanger_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "49ec6b1125d7bec8882b1ea660c6e7729fb4b61e5c33b1fa378603656bd17d62",
+          "scale": 1.173174,
+          "offset": [
+            2.748647,
+            -1.257085
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/WarfireRanger/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_WarfireRanger_Move_ContactB",
+          "seconds": 0.3,
+          "sha256": "a1e75307eb03dad7bb5423c437f57e69d34ace70c269dfad2f12c0d47ff4dcfc",
+          "scale": 1.177811,
+          "offset": [
+            -0.177784,
+            -1.091254
+          ]
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/WarfireRanger/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_WarfireRanger_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "263db70fc5dfe23ad7298d8d77fb7db7ba413c4a921dd55a90864bf5b977e94d",
+          "scale": 1.175488,
+          "offset": [
+            2.833833,
+            -1.133119
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_RovingCavalry",
+      "name": "游骑兵",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_RovingCavalry_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/RovingCavalry/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_RovingCavalry_Move_A",
+          "seconds": 0.3,
+          "sha256": "ea788755b12adf3c0eca5f7f0b2f75b920d0e4a03a00aa73d9dd4de8eb283aab",
+          "offset": [
+            -0.6026201,
+            -0.13391566
+          ],
+          "scale": 0.9737991
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/RovingCavalry/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_RovingCavalry_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "9632c8b410e0f36ff09e8c759e03fc7a7932999c26fe5689922ecc854c4964f1",
+          "scale": 1.224485,
+          "offset": [
+            -7.380538,
+            2.061416
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/RovingCavalry/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_RovingCavalry_Move_B",
+          "seconds": 0.3,
+          "sha256": "d8842ee6ed9df9fc16cbfd05153bf5606540e15dd57ecb0cdf366500dadaf5f8",
+          "offset": [
+            0,
+            -0.7030568
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/RovingCavalry/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_RovingCavalry_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "38d3bbee487317db8710dea816e4b63afcb80d2bee620f69c58d5e0912899165",
+          "scale": 0.940303,
+          "offset": [
+            8.68672,
+            -2.907802
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_OgreBattleAnchor",
+      "name": "食人魔战锚手",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_OgreBattleAnchor_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/OgreBattleAnchor/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreBattleAnchor_Move_ContactA",
+          "seconds": 0.3,
+          "sha256": "0dc7fe495ad059788b116c023d641e54095e14e275c0c154a90b1153c4a0d64c",
+          "scale": 1.19944,
+          "offset": [
+            -1.566334,
+            0.572386
+          ]
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/OgreBattleAnchor/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreBattleAnchor_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "a55bece2d90f52fafe00c1600f235c130f294e9c8fb2b5a707e0820360af2c75",
+          "scale": 1.047094,
+          "offset": [
+            -8.904942,
+            0.304585
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/OgreBattleAnchor/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreBattleAnchor_Move_ContactB",
+          "seconds": 0.3,
+          "sha256": "ca996083b82bbdaf5eee4603ed48d4f27bc78f3562abb5ed5a0b197e0fd61bec",
+          "scale": 1.217614,
+          "offset": [
+            2.922612,
+            1.309491
+          ]
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/OgreBattleAnchor/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreBattleAnchor_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "721a9843f43f6cba6053e11731f16a8807f9b64511e6d2cb687978efbd2cd891",
+          "scale": 1.134388,
+          "offset": [
+            1.05621,
+            1.407725
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_ExplosiveHammerCavalry",
+      "name": "爆炸锤骑兵",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_ExplosiveHammerCavalry_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/ExplosiveHammerCavalry/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Move_A",
+          "seconds": 0.3,
+          "sha256": "54c186b41d47290a5b51960f4071fb90458534d355e7c9a2334c1aaefa14c161",
+          "offset": [
+            -1.8524483,
+            0.2815721
+          ],
+          "scale": 0.9896907
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/ExplosiveHammerCavalry/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "7f8ceb1b74729a2922b74eff6c93a2fb4c526731bd0d8e5a1ca1aace2a66b4be",
+          "scale": 0.863127,
+          "offset": [
+            1.645263,
+            1.813159
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/ExplosiveHammerCavalry/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Move_B",
+          "seconds": 0.3,
+          "sha256": "823ba794788fb41e61f42175c401b768282010f7d97ca3cef5464f9e8f8e1c5d",
+          "offset": [
+            -0.35567,
+            0.029639129
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/ExplosiveHammerCavalry/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "ca1010a344f27b48f700575cd047a21d15c9bed09b133a4be64ee0bfa7893163",
+          "scale": 0.863127,
+          "offset": [
+            1.98425,
+            1.813159
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_BlastFist",
+      "name": "爆裂拳手",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_BlastFist_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/BlastFist/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_BlastFist_Move_A",
+          "seconds": 0.3,
+          "sha256": "e7c3b993f6cae914d6df694169c286e3d2d2f18b2a1a621b23f3d7bcd9aae1cd",
+          "offset": [
+            -1.2578125,
+            0.14973958
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/BlastFist/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_BlastFist_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "e28ef1a10e46879d7afdfc30784ed7b384277445b49df577e2f83f29d3f77103",
+          "scale": 0.69901,
+          "offset": [
+            -2.727501,
+            -0.397976
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/BlastFist/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_BlastFist_Move_B",
+          "seconds": 0.3,
+          "sha256": "f4c23f48663f99c3488a64218bb6802ba076691e7a5c53904e05cc8ae1d2a00d",
+          "offset": [
+            -1.1979166,
+            -0.23958333
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/BlastFist/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_BlastFist_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "a3a9bda03c8bf090555b6edc9c49eb8bc76762eb58b6fc512b17872bfed004fc",
+          "scale": 0.69901,
+          "offset": [
+            -1.277468,
+            -0.397976
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_ArmoredOgre",
+      "name": "屠夫",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_ArmoredOgre_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/ArmoredOgre/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_ArmoredOgre_Move_A",
+          "seconds": 0.3,
+          "sha256": "1dd3ee9e8d2e10259f5ab3a1e97dca83073051e918c91351a10e4ac7c40aaec1",
+          "offset": [
+            -1.1948051,
+            -0.6852558
+          ],
+          "scale": 0.9900688
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/ArmoredOgre/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_ArmoredOgre_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "6a115bef2cef0880abdaeb9ade75775ea878e35874dcef10c07c0048dd03c006",
+          "scale": 1.025724,
+          "offset": [
+            -2.342098,
+            -0.636643
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/ArmoredOgre/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_ArmoredOgre_Move_B",
+          "seconds": 0.3,
+          "sha256": "84ece17df31d8bc5bfed181d74b6f158b81611285fb808a140ecba25d1d1a8df",
+          "offset": [
+            0.07028275,
+            -0.08785324
+          ],
+          "scale": 0.9900688
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/ArmoredOgre/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_ArmoredOgre_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "be2bdf1442ef19937eb41a477fbce83530dbb1570f5a7be394bfcbdd5e7e076f",
+          "scale": 1.024501,
+          "offset": [
+            -2.34026,
+            -0.609539
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_Outlaw",
+      "name": "法外狂徒",
+      "state": "prepared",
+      "animation": "Goblin_GrizzikFusion_Outlaw_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/Outlaw/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_Outlaw_Move_A",
+          "seconds": 0.3,
+          "sha256": "8212778cd30c69ca27f87b281d69ebf9ab850326dbe52ec2974db3726a5e359b",
+          "offset": [
+            0.18341307,
+            -0.5502392
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/Outlaw/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_Outlaw_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "999a9d421e32002c2300b2f947518d5f43a429fea9ef9307349a56602e39507c",
+          "scale": 0.998806,
+          "offset": [
+            0.926389,
+            -0.65991
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/Outlaw/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_Outlaw_Move_B",
+          "seconds": 0.3,
+          "sha256": "d21cf62212ef74ccd2a76fd68e55de2fa817a970a46fb0b50f606e1d773961c2",
+          "offset": [
+            0.5502392,
+            -0.073365234
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/Outlaw/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_Outlaw_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "492d38fdf3931efd6527e901332ce9ea8f9a57d4be7d98293a3ca15e3c0324f6",
+          "scale": 0.998806,
+          "offset": [
+            5.847228,
+            -0.65991
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_ForestCavalry",
+      "name": "巡林骑兵",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_ForestCavalry_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/ForestCavalry/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_ForestCavalry_Move_A",
+          "seconds": 0.3,
+          "sha256": "fd832299502cd44e360d4507a41e3c73da80c7409c8fd6cfaf14193d21d9295e",
+          "offset": [
+            0.14913544,
+            0.03314121
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/ForestCavalry/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_ForestCavalry_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "81996809aa087325c47d723d548ad82dc0b5208f4725e2bc09d9c0836759b2df",
+          "scale": 1.013639,
+          "offset": [
+            -0.718838,
+            0.184699
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/ForestCavalry/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_ForestCavalry_Move_B",
+          "seconds": 0.3,
+          "sha256": "8e5ef1c6fe32c0406a5b0bda2c253c6aeefaff7c4a5d5911f0738d54701f66c0",
+          "offset": [
+            -0.14913544,
+            0.23198847
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/ForestCavalry/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_ForestCavalry_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "db3e114d2a01dad5b02f547b9978b030ace9e722d009e6401c221827cc32665c",
+          "scale": 1.013356,
+          "offset": [
+            0.769741,
+            0.161146
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_OgreCrossbow",
+      "name": "食人魔巨弩兵",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_OgreCrossbow_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/OgreCrossbow/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreCrossbow_Move_A",
+          "seconds": 0.3,
+          "sha256": "860df67d2ed39ed9d7ee2ec2f597b7c103b4a3415fff644dc92186c65bf121d2",
+          "offset": [
+            -1.7369791,
+            0.359375
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/OgreCrossbow/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreCrossbow_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "7ee6c29c3b16afeec179e76434b2733d1d95bcf8c6a1ca00c18ddedaea87ec4e",
+          "scale": 0.687741,
+          "offset": [
+            -5.56447,
+            -0.537808
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/OgreCrossbow/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreCrossbow_Move_B",
+          "seconds": 0.3,
+          "sha256": "b8d8b39c8730616134a862b86a3d502e124e6442d7846ebc643b1c55357eec3c",
+          "offset": [
+            -0.44921875,
+            0.14973958
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/OgreCrossbow/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreCrossbow_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "a1a49936cc4302261ee5f397ba68a58af778b8e7f845b822c2a1b17b007bef1c",
+          "scale": 0.665241,
+          "offset": [
+            -3.942991,
+            -0.537808
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_FireLanceCavalry",
+      "name": "梨花枪骑兵",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_FireLanceCavalry_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/FireLanceCavalry/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_FireLanceCavalry_Move_A",
+          "seconds": 0.3,
+          "sha256": "76c6ee4ac809c6538e71196c971b959404bdca81d8c943721578a7b64f2bbe92",
+          "offset": [
+            -0.4227942,
+            -0.2536764
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/FireLanceCavalry/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_FireLanceCavalry_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "07ec88f6d3f18355f61068ecfd330bf7c980440805fed928df360d15083c2182",
+          "scale": 0.956559,
+          "offset": [
+            -1.344433,
+            -0.476035
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/FireLanceCavalry/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_FireLanceCavalry_Move_B",
+          "seconds": 0.3,
+          "sha256": "55468e2be894752f9ae5cc2e0bb62631fae2cff16e245bc94007ea0df505108f",
+          "offset": [
+            -0.07046576,
+            -0.36642152
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/FireLanceCavalry/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_FireLanceCavalry_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "261d9317c0b9be1e3970e2ab0c6984da0056d579ca8a85e2b1988b6481b7ec19",
+          "scale": 0.90733,
+          "offset": [
+            0.197774,
+            -0.476035
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_GiantFireLancer",
+      "name": "巨型梨花枪手",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_GiantFireLancer_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/GiantFireLancer/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_GiantFireLancer_Move_A",
+          "seconds": 0.3,
+          "sha256": "3a2e67362a12134c759448e5c8f2d062369c70c8d15866fdc50088fb426768af",
+          "offset": [
+            1.3726346,
+            -0.5691412
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/GiantFireLancer/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_GiantFireLancer_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "f78158be19cfe4b7db1696f9cb8805d6e2be2926acdceab3db1d72a82df96fb4",
+          "scale": 0.882019,
+          "offset": [
+            0.845699,
+            -0.070491
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/GiantFireLancer/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_GiantFireLancer_Move_B",
+          "seconds": 0.3,
+          "sha256": "88b9c4d77a4a3bf2286a6a314c1568afd7d5537e1d9ba54457a372fd69611153",
+          "offset": [
+            2.8020592,
+            0.01552976
+          ],
+          "scale": 1.25
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/GiantFireLancer/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_GiantFireLancer_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "2e1a1a9675a1c5ee7059e014ef94baa9a29b3b8123b1a4be111b28ee59ae8131",
+          "scale": 0.882019,
+          "offset": [
+            1.623308,
+            -0.070491
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_OgreLongClub",
+      "name": "食人魔长棒手",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_OgreLongClub_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/OgreLongClub/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreLongClub_Move_A",
+          "seconds": 0.3,
+          "sha256": "7a236e3d733890494799bcf3cd1ac51d5c70786947f30b2f3e20d9672735cb2a",
+          "offset": [
+            -0.20087336,
+            -0.16739416
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/OgreLongClub/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreLongClub_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "7eb90127e03170e8fcd06273007bc9d476ab526e0537b458ea53286db5566b24",
+          "scale": 0.893271,
+          "offset": [
+            -0.350338,
+            -0.453841
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/OgreLongClub/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreLongClub_Move_B",
+          "seconds": 0.3,
+          "sha256": "586e198c84987cb3837963e0b2d2335f5c6ad9d579fade5c8da1ac0872c6df3e",
+          "offset": [
+            -0.20087336,
+            -0.23435226
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/OgreLongClub/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreLongClub_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "9c133794f114bb787f0ed11c6a31844438c4ef6a77aa5d3d994a224d61c94044",
+          "scale": 0.891218,
+          "offset": [
+            -0.392954,
+            -0.431096
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_ExplosiveMountedArcher",
+      "name": "爆破骑射手",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_ExplosiveMountedArcher_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/ExplosiveMountedArcher/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Move_A",
+          "seconds": 0.3,
+          "sha256": "0ab55b4403d2262a8483995ac1456d2811ebfb9152e523e092a74ef4fa13431b",
+          "offset": [
+            -0.036682617,
+            0.2200957
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/ExplosiveMountedArcher/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "df006d5fa50a14bb626050457d3874ade7a28701758dba2141b3e5de89ed0830",
+          "scale": 1.011121,
+          "offset": [
+            0.000581,
+            0.288723
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/ExplosiveMountedArcher/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Move_B",
+          "seconds": 0.3,
+          "sha256": "184346ed00a033c4a247ce99342d491cdf2ae8870fa4e358b765a25f1f250ad2",
+          "offset": [
+            -0.036682617,
+            -0.36682615
+          ],
+          "scale": 1
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/ExplosiveMountedArcher/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "af490952a8f0b2f2a18e575ed7c1b5381dcee4257a787c96c233787a7d661d4a",
+          "scale": 1.014336,
+          "offset": [
+            -0.049105,
+            0.251792
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_RocketOgre",
+      "name": "火箭食人魔",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_RocketOgre_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/RocketOgre/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_RocketOgre_Move_A",
+          "seconds": 0.3,
+          "sha256": "0fe6b0d623df9f77fea71a637a2f2c66045855414ace9b5d8eb6e82b13c5bf9a",
+          "offset": [
+            -0.60311973,
+            -0.2831706
+          ],
+          "scale": 1.2113407
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/RocketOgre/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_RocketOgre_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "ce82ce96701e70bd823c7bbe23aeec3fe415268e56f903bb6cf1f0dcd83abca4",
+          "scale": 1.539678,
+          "offset": [
+            5.7765,
+            -1.451676
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/RocketOgre/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_RocketOgre_Move_B",
+          "seconds": 0.3,
+          "sha256": "bbf657e3c0d5de69dc02e7988da4c05712d33816e378686682d5d4f80614d370",
+          "offset": [
+            -0.5305655,
+            -0.5371105
+          ],
+          "scale": 1.2113407
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/RocketOgre/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_RocketOgre_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "83cba245fa478b95278620a17492c0c9b14c8b20c6069e7efcfcd382a155d36f",
+          "scale": 1.54374,
+          "offset": [
+            5.88259,
+            -1.776515
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_OgreHunter",
+      "name": "食人魔猎手",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_OgreHunter_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/OgreHunter/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreHunter_Move_A",
+          "seconds": 0.3,
+          "sha256": "ffd5f470ee5863f29f86cd4aa61e75683db808401fd18f9ad52b759f7003abe5",
+          "offset": [
+            -1.0453391,
+            -0.29134074
+          ],
+          "scale": 1.220297
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/OgreHunter/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreHunter_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "0e3c92f3ea76d63a24e4b63f831feb8fec562545fd837526bf5a9190e7356dfe",
+          "scale": 1.11053,
+          "offset": [
+            -2.64432,
+            0.892121
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/OgreHunter/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreHunter_Move_B",
+          "seconds": 0.3,
+          "sha256": "b75c507258b2fcacf908f9c26131cc621932ae8254f780e9d3169f62c6846530",
+          "offset": [
+            -0.64382535,
+            -0.06723738
+          ],
+          "scale": 1.1314673
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/OgreHunter/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_OgreHunter_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "306a2ed7077f1fa94c27cb2b005c023c6e355f295b99b9b817f08fd1e30c8666",
+          "scale": 1.02471,
+          "offset": [
+            0.946564,
+            -0.961308
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Goblin_GrizzikFusion_GrenadierHunter",
+      "name": "掷弹猎手",
+      "state": "prepared",
+      "animation": "CrownAnimation_Goblin_GrizzikFusion_GrenadierHunter_Movement.asset",
+      "period": 1.2,
+      "redesigned": false,
+      "frames": [
+        {
+          "phase": "ContactA",
+          "path": "frames/GrenadierHunter/ContactA.png",
+          "key": "Crown_GOB_GrizzikFusion_GrenadierHunter_Move_A",
+          "seconds": 0.3,
+          "sha256": "572c2185e404a67da52d72561ded9e0d1eb3990a45fc3ef2d46a69c7829df610",
+          "offset": [
+            -1.714624,
+            -2.1469548
+          ],
+          "scale": 1.0847368
+        },
+        {
+          "phase": "PassingA",
+          "path": "frames/GrenadierHunter/PassingA.png",
+          "key": "Crown_GOB_GrizzikFusion_GrenadierHunter_Move_PassingA",
+          "seconds": 0.3,
+          "sha256": "581e7bf65bcfd9ddbe9d51e4e66a43bbdb9bc9ec97e226ff738ac61fb0de9764",
+          "scale": 0.941445,
+          "offset": [
+            -2.385623,
+            -2.512334
+          ]
+        },
+        {
+          "phase": "ContactB",
+          "path": "frames/GrenadierHunter/ContactB.png",
+          "key": "Crown_GOB_GrizzikFusion_GrenadierHunter_Move_B",
+          "seconds": 0.3,
+          "sha256": "4415bb1b2e509fa03cbf9deb632532ffd90a7fa07fa9fa1b368d461ea00efd0f",
+          "offset": [
+            -1.4422556,
+            -2.2559023
+          ],
+          "scale": 1.0847368
+        },
+        {
+          "phase": "PassingB",
+          "path": "frames/GrenadierHunter/PassingB.png",
+          "key": "Crown_GOB_GrizzikFusion_GrenadierHunter_Move_PassingB",
+          "seconds": 0.3,
+          "sha256": "b75bff1a3fe062a35405caf0e1c1b2519a13fdb631713e445094c15abd77b4a5",
+          "scale": 0.909493,
+          "offset": [
+            1.257856,
+            -3.128813
+          ]
+        }
+      ]
+    }
+  ]
+}

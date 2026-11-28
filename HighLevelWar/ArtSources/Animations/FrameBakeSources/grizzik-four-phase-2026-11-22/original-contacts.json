@@ -1,0 +1,3938 @@
+[
+  {
+    "id": "Warrior",
+    "name": "哥布林战士",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1254,
+        "height": 1254,
+        "bodyTopPx": 68,
+        "bodyXpx": 732,
+        "provisionalFloorPx": 1201,
+        "bounds": [
+          250,
+          60,
+          1014,
+          1201
+        ],
+        "margin": [
+          250,
+          60,
+          239,
+          52
+        ],
+        "alphaCoverage": 0.2717
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 48,
+        "bodyXpx": 520,
+        "provisionalFloorPx": 848,
+        "bounds": [
+          265,
+          42,
+          689,
+          848
+        ],
+        "margin": [
+          265,
+          42,
+          197,
+          38
+        ],
+        "alphaCoverage": 0.256
+      },
+      {
+        "phase": "ContactB",
+        "width": 1254,
+        "height": 1254,
+        "bodyTopPx": 73,
+        "bodyXpx": 717,
+        "provisionalFloorPx": 1210,
+        "bounds": [
+          232,
+          66,
+          1014,
+          1210
+        ],
+        "margin": [
+          232,
+          66,
+          239,
+          43
+        ],
+        "alphaCoverage": 0.2842
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 48,
+        "bodyXpx": 412,
+        "provisionalFloorPx": 848,
+        "bounds": [
+          159,
+          42,
+          579,
+          848
+        ],
+        "margin": [
+          159,
+          42,
+          307,
+          38
+        ],
+        "alphaCoverage": 0.2506
+      }
+    ]
+  },
+  {
+    "id": "Spearman",
+    "name": "哥布林长矛手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1254,
+        "height": 1254,
+        "bodyTopPx": 248,
+        "bodyXpx": 645,
+        "provisionalFloorPx": 1222,
+        "bounds": [
+          309,
+          16,
+          961,
+          1222
+        ],
+        "margin": [
+          309,
+          16,
+          292,
+          31
+        ],
+        "alphaCoverage": 0.1661
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 176,
+        "bodyXpx": 478,
+        "provisionalFloorPx": 856,
+        "bounds": [
+          328,
+          9,
+          715,
+          856
+        ],
+        "margin": [
+          328,
+          9,
+          171,
+          30
+        ],
+        "alphaCoverage": 0.1699
+      },
+      {
+        "phase": "ContactB",
+        "width": 1254,
+        "height": 1254,
+        "bodyTopPx": 247,
+        "bodyXpx": 658,
+        "provisionalFloorPx": 1221,
+        "bounds": [
+          319,
+          14,
+          1017,
+          1221
+        ],
+        "margin": [
+          319,
+          14,
+          236,
+          32
+        ],
+        "alphaCoverage": 0.1627
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 176,
+        "bodyXpx": 364,
+        "provisionalFloorPx": 851,
+        "bounds": [
+          218,
+          10,
+          595,
+          851
+        ],
+        "margin": [
+          218,
+          10,
+          291,
+          35
+        ],
+        "alphaCoverage": 0.165
+      }
+    ]
+  },
+  {
+    "id": "Archer",
+    "name": "哥布林弓箭手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 18,
+        "bodyXpx": 822,
+        "provisionalFloorPx": 1004,
+        "bounds": [
+          344,
+          10,
+          1124,
+          1004
+        ],
+        "margin": [
+          344,
+          10,
+          411,
+          19
+        ],
+        "alphaCoverage": 0.2394
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 19,
+        "bodyXpx": 490,
+        "provisionalFloorPx": 849,
+        "bounds": [
+          218,
+          13,
+          739,
+          849
+        ],
+        "margin": [
+          218,
+          13,
+          147,
+          37
+        ],
+        "alphaCoverage": 0.3088
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 17,
+        "bodyXpx": 822,
+        "provisionalFloorPx": 1003,
+        "bounds": [
+          429,
+          9,
+          1130,
+          1003
+        ],
+        "margin": [
+          429,
+          9,
+          405,
+          20
+        ],
+        "alphaCoverage": 0.2293
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 19,
+        "bodyXpx": 403,
+        "provisionalFloorPx": 845,
+        "bounds": [
+          135,
+          12,
+          656,
+          845
+        ],
+        "margin": [
+          135,
+          12,
+          230,
+          41
+        ],
+        "alphaCoverage": 0.3046
+      }
+    ]
+  },
+  {
+    "id": "Bomber",
+    "name": "哥布林爆破手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 34,
+        "bodyXpx": 870,
+        "provisionalFloorPx": 993,
+        "bounds": [
+          365,
+          24,
+          1126,
+          993
+        ],
+        "margin": [
+          365,
+          24,
+          409,
+          30
+        ],
+        "alphaCoverage": 0.2321
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 52,
+        "bodyXpx": 535,
+        "provisionalFloorPx": 856,
+        "bounds": [
+          191,
+          41,
+          750,
+          856
+        ],
+        "margin": [
+          191,
+          41,
+          136,
+          30
+        ],
+        "alphaCoverage": 0.3002
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 34,
+        "bodyXpx": 871,
+        "provisionalFloorPx": 996,
+        "bounds": [
+          412,
+          22,
+          1123,
+          996
+        ],
+        "margin": [
+          412,
+          22,
+          412,
+          27
+        ],
+        "alphaCoverage": 0.2165
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 52,
+        "bodyXpx": 499,
+        "provisionalFloorPx": 856,
+        "bounds": [
+          155,
+          41,
+          713,
+          856
+        ],
+        "margin": [
+          155,
+          41,
+          173,
+          30
+        ],
+        "alphaCoverage": 0.2935
+      }
+    ]
+  },
+  {
+    "id": "Boar",
+    "name": "野猪",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1254,
+        "height": 1254,
+        "bodyTopPx": 566,
+        "bodyXpx": 645,
+        "provisionalFloorPx": 1203,
+        "bounds": [
+          112,
+          566,
+          1178,
+          1203
+        ],
+        "margin": [
+          112,
+          566,
+          75,
+          50
+        ],
+        "alphaCoverage": 0.2538
+      },
+      {
+        "phase": "PassingA",
+        "width": 931,
+        "height": 845,
+        "bodyTopPx": 264,
+        "bodyXpx": 484.5,
+        "provisionalFloorPx": 767,
+        "bounds": [
+          62,
+          264,
+          907,
+          767
+        ],
+        "margin": [
+          62,
+          264,
+          23,
+          77
+        ],
+        "alphaCoverage": 0.325
+      },
+      {
+        "phase": "ContactB",
+        "width": 1254,
+        "height": 1254,
+        "bodyTopPx": 563,
+        "bodyXpx": 643,
+        "provisionalFloorPx": 1189,
+        "bounds": [
+          110,
+          563,
+          1176,
+          1189
+        ],
+        "margin": [
+          110,
+          563,
+          77,
+          64
+        ],
+        "alphaCoverage": 0.253
+      },
+      {
+        "phase": "PassingB",
+        "width": 931,
+        "height": 845,
+        "bodyTopPx": 265,
+        "bodyXpx": 461.5,
+        "provisionalFloorPx": 767,
+        "bounds": [
+          42,
+          265,
+          881,
+          767
+        ],
+        "margin": [
+          42,
+          265,
+          49,
+          77
+        ],
+        "alphaCoverage": 0.3247
+      }
+    ]
+  },
+  {
+    "id": "Ogre",
+    "name": "食人魔",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1254,
+        "height": 1254,
+        "bodyTopPx": 117,
+        "bodyXpx": 699,
+        "provisionalFloorPx": 1187,
+        "bounds": [
+          144,
+          109,
+          1206,
+          1187
+        ],
+        "margin": [
+          144,
+          109,
+          47,
+          66
+        ],
+        "alphaCoverage": 0.3615
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 27,
+        "bodyXpx": 489,
+        "provisionalFloorPx": 854,
+        "bounds": [
+          127,
+          21,
+          844,
+          854
+        ],
+        "margin": [
+          127,
+          21,
+          42,
+          32
+        ],
+        "alphaCoverage": 0.3814
+      },
+      {
+        "phase": "ContactB",
+        "width": 1254,
+        "height": 1254,
+        "bodyTopPx": 117,
+        "bodyXpx": 698,
+        "provisionalFloorPx": 1209,
+        "bounds": [
+          200,
+          109,
+          1210,
+          1209
+        ],
+        "margin": [
+          200,
+          109,
+          43,
+          44
+        ],
+        "alphaCoverage": 0.3496
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 27,
+        "bodyXpx": 443,
+        "provisionalFloorPx": 854,
+        "bounds": [
+          113,
+          21,
+          816,
+          854
+        ],
+        "margin": [
+          113,
+          21,
+          70,
+          32
+        ],
+        "alphaCoverage": 0.3803
+      }
+    ]
+  },
+  {
+    "id": "Samurai",
+    "name": "哥布林武士",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1584,
+        "height": 993,
+        "bodyTopPx": 39,
+        "bodyXpx": 560,
+        "provisionalFloorPx": 953,
+        "bounds": [
+          48,
+          31,
+          1552,
+          953
+        ],
+        "margin": [
+          48,
+          31,
+          31,
+          39
+        ],
+        "alphaCoverage": 0.2215
+      },
+      {
+        "phase": "PassingA",
+        "width": 1584,
+        "height": 993,
+        "bodyTopPx": 74,
+        "bodyXpx": 408,
+        "provisionalFloorPx": 957,
+        "bounds": [
+          115,
+          39,
+          1532,
+          957
+        ],
+        "margin": [
+          115,
+          39,
+          51,
+          35
+        ],
+        "alphaCoverage": 0.1987
+      },
+      {
+        "phase": "ContactB",
+        "width": 1584,
+        "height": 993,
+        "bodyTopPx": 70,
+        "bodyXpx": 508,
+        "provisionalFloorPx": 959,
+        "bounds": [
+          162,
+          23,
+          1550,
+          959
+        ],
+        "margin": [
+          162,
+          23,
+          33,
+          33
+        ],
+        "alphaCoverage": 0.2189
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 88,
+        "bodyXpx": 283,
+        "provisionalFloorPx": 845,
+        "bounds": [
+          36,
+          60,
+          877,
+          845
+        ],
+        "margin": [
+          36,
+          60,
+          9,
+          41
+        ],
+        "alphaCoverage": 0.263
+      }
+    ]
+  },
+  {
+    "id": "Ranger",
+    "name": "游侠",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1362,
+        "height": 1155,
+        "bodyTopPx": 28,
+        "bodyXpx": 775,
+        "provisionalFloorPx": 1130,
+        "bounds": [
+          222,
+          21,
+          1214,
+          1130
+        ],
+        "margin": [
+          222,
+          21,
+          147,
+          24
+        ],
+        "alphaCoverage": 0.3173
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 26,
+        "bodyXpx": 488,
+        "provisionalFloorPx": 857,
+        "bounds": [
+          173,
+          20,
+          797,
+          857
+        ],
+        "margin": [
+          173,
+          20,
+          89,
+          29
+        ],
+        "alphaCoverage": 0.3323
+      },
+      {
+        "phase": "ContactB",
+        "width": 1355,
+        "height": 1160,
+        "bodyTopPx": 23,
+        "bodyXpx": 747,
+        "provisionalFloorPx": 1144,
+        "bounds": [
+          202,
+          16,
+          1190,
+          1144
+        ],
+        "margin": [
+          202,
+          16,
+          164,
+          15
+        ],
+        "alphaCoverage": 0.3079
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 26,
+        "bodyXpx": 488,
+        "provisionalFloorPx": 857,
+        "bounds": [
+          173,
+          20,
+          797,
+          857
+        ],
+        "margin": [
+          173,
+          20,
+          89,
+          29
+        ],
+        "alphaCoverage": 0.3296
+      }
+    ]
+  },
+  {
+    "id": "BurstBlade",
+    "name": "爆裂刀兵",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 64,
+        "bodyXpx": 883,
+        "provisionalFloorPx": 994,
+        "bounds": [
+          344,
+          19,
+          1096,
+          994
+        ],
+        "margin": [
+          344,
+          19,
+          439,
+          29
+        ],
+        "alphaCoverage": 0.2208
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 51,
+        "bodyXpx": 528,
+        "provisionalFloorPx": 836,
+        "bounds": [
+          243,
+          15,
+          716,
+          836
+        ],
+        "margin": [
+          243,
+          15,
+          170,
+          50
+        ],
+        "alphaCoverage": 0.2784
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 63,
+        "bodyXpx": 881,
+        "provisionalFloorPx": 990,
+        "bounds": [
+          417,
+          18,
+          1099,
+          990
+        ],
+        "margin": [
+          417,
+          18,
+          436,
+          33
+        ],
+        "alphaCoverage": 0.2088
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 51,
+        "bodyXpx": 507,
+        "provisionalFloorPx": 836,
+        "bounds": [
+          233,
+          14,
+          696,
+          836
+        ],
+        "margin": [
+          233,
+          14,
+          190,
+          50
+        ],
+        "alphaCoverage": 0.2713
+      }
+    ]
+  },
+  {
+    "id": "BoarSwordsman",
+    "name": "刀骑兵",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 121,
+        "bodyXpx": 814,
+        "provisionalFloorPx": 957,
+        "bounds": [
+          248,
+          50,
+          1286,
+          957
+        ],
+        "margin": [
+          248,
+          50,
+          249,
+          66
+        ],
+        "alphaCoverage": 0.3027
+      },
+      {
+        "phase": "PassingA",
+        "width": 888,
+        "height": 887,
+        "bodyTopPx": 108,
+        "bodyXpx": 515,
+        "provisionalFloorPx": 830,
+        "bounds": [
+          42,
+          35,
+          886,
+          830
+        ],
+        "margin": [
+          42,
+          35,
+          1,
+          56
+        ],
+        "alphaCoverage": 0.436
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 109,
+        "bodyXpx": 782,
+        "provisionalFloorPx": 972,
+        "bounds": [
+          221,
+          41,
+          1297,
+          972
+        ],
+        "margin": [
+          221,
+          41,
+          238,
+          51
+        ],
+        "alphaCoverage": 0.3254
+      },
+      {
+        "phase": "PassingB",
+        "width": 886,
+        "height": 887,
+        "bodyTopPx": 108,
+        "bodyXpx": 499,
+        "provisionalFloorPx": 831,
+        "bounds": [
+          28,
+          35,
+          870,
+          831
+        ],
+        "margin": [
+          28,
+          35,
+          15,
+          55
+        ],
+        "alphaCoverage": 0.4357
+      }
+    ]
+  },
+  {
+    "id": "OgreSwordsman",
+    "name": "食人魔战士",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 28,
+        "bodyXpx": 754,
+        "provisionalFloorPx": 1010,
+        "bounds": [
+          236,
+          13,
+          1419,
+          1010
+        ],
+        "margin": [
+          236,
+          13,
+          116,
+          13
+        ],
+        "alphaCoverage": 0.3258
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 36,
+        "bodyXpx": 453,
+        "provisionalFloorPx": 851,
+        "bounds": [
+          167,
+          31,
+          842,
+          851
+        ],
+        "margin": [
+          167,
+          31,
+          44,
+          35
+        ],
+        "alphaCoverage": 0.3654
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 29,
+        "bodyXpx": 753,
+        "provisionalFloorPx": 1009,
+        "bounds": [
+          287,
+          12,
+          1416,
+          1009
+        ],
+        "margin": [
+          287,
+          12,
+          119,
+          14
+        ],
+        "alphaCoverage": 0.3134
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 36,
+        "bodyXpx": 472,
+        "provisionalFloorPx": 851,
+        "bounds": [
+          181,
+          31,
+          853,
+          851
+        ],
+        "margin": [
+          181,
+          31,
+          33,
+          35
+        ],
+        "alphaCoverage": 0.3645
+      }
+    ]
+  },
+  {
+    "id": "ForestRanger",
+    "name": "巡林客",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1375,
+        "height": 1144,
+        "bodyTopPx": 159,
+        "bodyXpx": 693,
+        "provisionalFloorPx": 1104,
+        "bounds": [
+          248,
+          29,
+          1264,
+          1104
+        ],
+        "margin": [
+          248,
+          29,
+          110,
+          39
+        ],
+        "alphaCoverage": 0.2221
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 112,
+        "bodyXpx": 363,
+        "provisionalFloorPx": 837,
+        "bounds": [
+          130,
+          16,
+          823,
+          837
+        ],
+        "margin": [
+          130,
+          16,
+          63,
+          49
+        ],
+        "alphaCoverage": 0.2552
+      },
+      {
+        "phase": "ContactB",
+        "width": 1199,
+        "height": 1312,
+        "bodyTopPx": 140,
+        "bodyXpx": 563,
+        "provisionalFloorPx": 1287,
+        "bounds": [
+          63,
+          27,
+          1157,
+          1287
+        ],
+        "margin": [
+          63,
+          27,
+          41,
+          24
+        ],
+        "alphaCoverage": 0.2906
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 111,
+        "bodyXpx": 390,
+        "provisionalFloorPx": 837,
+        "bounds": [
+          129,
+          17,
+          817,
+          837
+        ],
+        "margin": [
+          129,
+          17,
+          69,
+          49
+        ],
+        "alphaCoverage": 0.2475
+      }
+    ]
+  },
+  {
+    "id": "FireLancer",
+    "name": "梨花枪手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 116,
+        "bodyXpx": 688,
+        "provisionalFloorPx": 1012,
+        "bounds": [
+          167,
+          10,
+          1454,
+          1012
+        ],
+        "margin": [
+          167,
+          10,
+          81,
+          11
+        ],
+        "alphaCoverage": 0.2709
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 124,
+        "bodyXpx": 392,
+        "provisionalFloorPx": 849,
+        "bounds": [
+          58,
+          34,
+          861,
+          849
+        ],
+        "margin": [
+          58,
+          34,
+          25,
+          37
+        ],
+        "alphaCoverage": 0.2933
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 123,
+        "bodyXpx": 646,
+        "provisionalFloorPx": 1014,
+        "bounds": [
+          168,
+          8,
+          1464,
+          1014
+        ],
+        "margin": [
+          168,
+          8,
+          71,
+          9
+        ],
+        "alphaCoverage": 0.2598
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 124,
+        "bodyXpx": 385,
+        "provisionalFloorPx": 849,
+        "bounds": [
+          71,
+          34,
+          874,
+          849
+        ],
+        "margin": [
+          71,
+          34,
+          12,
+          37
+        ],
+        "alphaCoverage": 0.294
+      }
+    ]
+  },
+  {
+    "id": "BoarLancer",
+    "name": "枪骑兵",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 134,
+        "bodyXpx": 778,
+        "provisionalFloorPx": 972,
+        "bounds": [
+          182,
+          107,
+          1494,
+          972
+        ],
+        "margin": [
+          182,
+          107,
+          41,
+          51
+        ],
+        "alphaCoverage": 0.3192
+      },
+      {
+        "phase": "PassingA",
+        "width": 1086,
+        "height": 724,
+        "bodyTopPx": 31,
+        "bodyXpx": 603,
+        "provisionalFloorPx": 683,
+        "bounds": [
+          168,
+          25,
+          1044,
+          683
+        ],
+        "margin": [
+          168,
+          25,
+          41,
+          40
+        ],
+        "alphaCoverage": 0.361
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 127,
+        "bodyXpx": 793,
+        "provisionalFloorPx": 959,
+        "bounds": [
+          214,
+          120,
+          1463,
+          959
+        ],
+        "margin": [
+          214,
+          120,
+          72,
+          64
+        ],
+        "alphaCoverage": 0.2922
+      },
+      {
+        "phase": "PassingB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 127,
+        "bodyXpx": 793,
+        "provisionalFloorPx": 966,
+        "bounds": [
+          262,
+          120,
+          1463,
+          966
+        ],
+        "margin": [
+          262,
+          120,
+          72,
+          57
+        ],
+        "alphaCoverage": 0.2882
+      }
+    ]
+  },
+  {
+    "id": "OgreSpearman",
+    "name": "食人魔矛手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1448,
+        "height": 1086,
+        "bodyTopPx": 53,
+        "bodyXpx": 647,
+        "provisionalFloorPx": 1042,
+        "bounds": [
+          34,
+          47,
+          1433,
+          1042
+        ],
+        "margin": [
+          34,
+          47,
+          14,
+          43
+        ],
+        "alphaCoverage": 0.3234
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 81,
+        "bodyXpx": 398,
+        "provisionalFloorPx": 825,
+        "bounds": [
+          14,
+          63,
+          853,
+          825
+        ],
+        "margin": [
+          14,
+          63,
+          33,
+          61
+        ],
+        "alphaCoverage": 0.3251
+      },
+      {
+        "phase": "ContactB",
+        "width": 1448,
+        "height": 1086,
+        "bodyTopPx": 73,
+        "bodyXpx": 642,
+        "provisionalFloorPx": 1057,
+        "bounds": [
+          34,
+          44,
+          1432,
+          1057
+        ],
+        "margin": [
+          34,
+          44,
+          15,
+          28
+        ],
+        "alphaCoverage": 0.3076
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 74,
+        "bodyXpx": 456,
+        "provisionalFloorPx": 825,
+        "bounds": [
+          43,
+          63,
+          885,
+          825
+        ],
+        "margin": [
+          43,
+          63,
+          1,
+          61
+        ],
+        "alphaCoverage": 0.3268
+      }
+    ]
+  },
+  {
+    "id": "ExplosiveArcher",
+    "name": "爆破弓手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1086,
+        "height": 1448,
+        "bodyTopPx": 59,
+        "bodyXpx": 612,
+        "provisionalFloorPx": 1399,
+        "bounds": [
+          104,
+          51,
+          1041,
+          1399
+        ],
+        "margin": [
+          104,
+          51,
+          44,
+          48
+        ],
+        "alphaCoverage": 0.4097
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 19,
+        "bodyXpx": 460,
+        "provisionalFloorPx": 858,
+        "bounds": [
+          178,
+          13,
+          715,
+          858
+        ],
+        "margin": [
+          178,
+          13,
+          171,
+          28
+        ],
+        "alphaCoverage": 0.3114
+      },
+      {
+        "phase": "ContactB",
+        "width": 1086,
+        "height": 1448,
+        "bodyTopPx": 54,
+        "bodyXpx": 610,
+        "provisionalFloorPx": 1423,
+        "bounds": [
+          70,
+          47,
+          1050,
+          1423
+        ],
+        "margin": [
+          70,
+          47,
+          35,
+          24
+        ],
+        "alphaCoverage": 0.3895
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 20,
+        "bodyXpx": 445,
+        "provisionalFloorPx": 858,
+        "bounds": [
+          159,
+          14,
+          701,
+          858
+        ],
+        "margin": [
+          159,
+          14,
+          185,
+          28
+        ],
+        "alphaCoverage": 0.3103
+      }
+    ]
+  },
+  {
+    "id": "BoarArcher",
+    "name": "骑射手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 63,
+        "bodyXpx": 760,
+        "provisionalFloorPx": 986,
+        "bounds": [
+          217,
+          13,
+          1322,
+          986
+        ],
+        "margin": [
+          217,
+          13,
+          213,
+          37
+        ],
+        "alphaCoverage": 0.3463
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 98,
+        "bodyXpx": 451,
+        "provisionalFloorPx": 839,
+        "bounds": [
+          32,
+          49,
+          877,
+          839
+        ],
+        "margin": [
+          32,
+          49,
+          9,
+          47
+        ],
+        "alphaCoverage": 0.4162
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 59,
+        "bodyXpx": 735,
+        "provisionalFloorPx": 989,
+        "bounds": [
+          178,
+          11,
+          1317,
+          989
+        ],
+        "margin": [
+          178,
+          11,
+          218,
+          34
+        ],
+        "alphaCoverage": 0.3432
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 98,
+        "bodyXpx": 450,
+        "provisionalFloorPx": 839,
+        "bounds": [
+          33,
+          49,
+          877,
+          839
+        ],
+        "margin": [
+          33,
+          49,
+          9,
+          47
+        ],
+        "alphaCoverage": 0.4108
+      }
+    ]
+  },
+  {
+    "id": "OgreArcher",
+    "name": "巨弓射手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 82,
+        "bodyXpx": 715,
+        "provisionalFloorPx": 1009,
+        "bounds": [
+          261,
+          6,
+          1413,
+          1009
+        ],
+        "margin": [
+          261,
+          6,
+          122,
+          14
+        ],
+        "alphaCoverage": 0.3367
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 64,
+        "bodyXpx": 486,
+        "provisionalFloorPx": 857,
+        "bounds": [
+          142,
+          28,
+          807,
+          857
+        ],
+        "margin": [
+          142,
+          28,
+          79,
+          29
+        ],
+        "alphaCoverage": 0.3724
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 104,
+        "bodyXpx": 753,
+        "provisionalFloorPx": 999,
+        "bounds": [
+          233,
+          10,
+          1439,
+          999
+        ],
+        "margin": [
+          233,
+          10,
+          96,
+          24
+        ],
+        "alphaCoverage": 0.3544
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 64,
+        "bodyXpx": 435,
+        "provisionalFloorPx": 854,
+        "bounds": [
+          93,
+          28,
+          773,
+          854
+        ],
+        "margin": [
+          93,
+          28,
+          113,
+          32
+        ],
+        "alphaCoverage": 0.3713
+      }
+    ]
+  },
+  {
+    "id": "BoarBomber",
+    "name": "掷弹骑兵",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 94,
+        "bodyXpx": 662,
+        "provisionalFloorPx": 992,
+        "bounds": [
+          169,
+          15,
+          1378,
+          992
+        ],
+        "margin": [
+          169,
+          15,
+          157,
+          31
+        ],
+        "alphaCoverage": 0.3688
+      },
+      {
+        "phase": "PassingA",
+        "width": 768,
+        "height": 512,
+        "bodyTopPx": 89,
+        "bodyXpx": 320,
+        "provisionalFloorPx": 432,
+        "bounds": [
+          176,
+          57,
+          589,
+          432
+        ],
+        "margin": [
+          176,
+          57,
+          178,
+          79
+        ],
+        "alphaCoverage": 0.1982
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 90,
+        "bodyXpx": 596,
+        "provisionalFloorPx": 990,
+        "bounds": [
+          197,
+          12,
+          1305,
+          990
+        ],
+        "margin": [
+          197,
+          12,
+          230,
+          33
+        ],
+        "alphaCoverage": 0.3332
+      },
+      {
+        "phase": "PassingB",
+        "width": 768,
+        "height": 512,
+        "bodyTopPx": 86,
+        "bodyXpx": 321,
+        "provisionalFloorPx": 433,
+        "bounds": [
+          165,
+          53,
+          594,
+          433
+        ],
+        "margin": [
+          165,
+          53,
+          173,
+          78
+        ],
+        "alphaCoverage": 0.2022
+      }
+    ]
+  },
+  {
+    "id": "OgreBomber",
+    "name": "食人魔掷弹手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1402,
+        "height": 1122,
+        "bodyTopPx": 24,
+        "bodyXpx": 694.5,
+        "provisionalFloorPx": 1093,
+        "bounds": [
+          245,
+          24,
+          1144,
+          1093
+        ],
+        "margin": [
+          245,
+          24,
+          257,
+          28
+        ],
+        "alphaCoverage": 0.3562
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 23,
+        "bodyXpx": 511,
+        "provisionalFloorPx": 856,
+        "bounds": [
+          192,
+          23,
+          830,
+          856
+        ],
+        "margin": [
+          192,
+          23,
+          56,
+          30
+        ],
+        "alphaCoverage": 0.3944
+      },
+      {
+        "phase": "ContactB",
+        "width": 1402,
+        "height": 1122,
+        "bodyTopPx": 19,
+        "bodyXpx": 739.5,
+        "provisionalFloorPx": 1103,
+        "bounds": [
+          281,
+          19,
+          1198,
+          1103
+        ],
+        "margin": [
+          281,
+          19,
+          203,
+          18
+        ],
+        "alphaCoverage": 0.3458
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 23,
+        "bodyXpx": 437,
+        "provisionalFloorPx": 856,
+        "bounds": [
+          118,
+          23,
+          756,
+          856
+        ],
+        "margin": [
+          118,
+          23,
+          130,
+          30
+        ],
+        "alphaCoverage": 0.3773
+      }
+    ]
+  },
+  {
+    "id": "HappyOgre",
+    "name": "快乐的食人魔",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 19,
+        "bodyXpx": 782,
+        "provisionalFloorPx": 1009,
+        "bounds": [
+          254,
+          11,
+          1235,
+          1009
+        ],
+        "margin": [
+          254,
+          11,
+          300,
+          14
+        ],
+        "alphaCoverage": 0.3433
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 20,
+        "bodyXpx": 460,
+        "provisionalFloorPx": 853,
+        "bounds": [
+          159,
+          14,
+          810,
+          853
+        ],
+        "margin": [
+          159,
+          14,
+          76,
+          33
+        ],
+        "alphaCoverage": 0.4008
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 31,
+        "bodyXpx": 782,
+        "provisionalFloorPx": 1016,
+        "bounds": [
+          388,
+          8,
+          1264,
+          1016
+        ],
+        "margin": [
+          388,
+          8,
+          271,
+          7
+        ],
+        "alphaCoverage": 0.3098
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 19,
+        "bodyXpx": 456,
+        "provisionalFloorPx": 851,
+        "bounds": [
+          161,
+          14,
+          809,
+          851
+        ],
+        "margin": [
+          161,
+          14,
+          77,
+          35
+        ],
+        "alphaCoverage": 0.3892
+      }
+    ]
+  },
+  {
+    "id": "SamuraiArcher",
+    "name": "武士弓手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1586,
+        "height": 992,
+        "bodyTopPx": 120,
+        "bodyXpx": 471,
+        "provisionalFloorPx": 973,
+        "bounds": [
+          145,
+          16,
+          1558,
+          973
+        ],
+        "margin": [
+          145,
+          16,
+          27,
+          18
+        ],
+        "alphaCoverage": 0.197
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 137,
+        "bodyXpx": 300,
+        "provisionalFloorPx": 822,
+        "bounds": [
+          70,
+          56,
+          869,
+          822
+        ],
+        "margin": [
+          70,
+          56,
+          17,
+          64
+        ],
+        "alphaCoverage": 0.2321
+      },
+      {
+        "phase": "ContactB",
+        "width": 1585,
+        "height": 992,
+        "bodyTopPx": 152,
+        "bodyXpx": 451,
+        "provisionalFloorPx": 962,
+        "bounds": [
+          145,
+          14,
+          1564,
+          962
+        ],
+        "margin": [
+          145,
+          14,
+          20,
+          29
+        ],
+        "alphaCoverage": 0.1987
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 139,
+        "bodyXpx": 312,
+        "provisionalFloorPx": 818,
+        "bounds": [
+          61,
+          56,
+          862,
+          818
+        ],
+        "margin": [
+          61,
+          56,
+          24,
+          68
+        ],
+        "alphaCoverage": 0.2336
+      }
+    ]
+  },
+  {
+    "id": "BurstSamurai",
+    "name": "爆裂武士",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1584,
+        "height": 993,
+        "bodyTopPx": 39,
+        "bodyXpx": 561,
+        "provisionalFloorPx": 956,
+        "bounds": [
+          46,
+          29,
+          1551,
+          956
+        ],
+        "margin": [
+          46,
+          29,
+          32,
+          36
+        ],
+        "alphaCoverage": 0.2286
+      },
+      {
+        "phase": "PassingA",
+        "width": 768,
+        "height": 512,
+        "bodyTopPx": 62,
+        "bodyXpx": 249,
+        "provisionalFloorPx": 463,
+        "bounds": [
+          82,
+          19,
+          712,
+          463
+        ],
+        "margin": [
+          82,
+          19,
+          55,
+          48
+        ],
+        "alphaCoverage": 0.19
+      },
+      {
+        "phase": "ContactB",
+        "width": 1584,
+        "height": 993,
+        "bodyTopPx": 75,
+        "bodyXpx": 498,
+        "provisionalFloorPx": 959,
+        "bounds": [
+          164,
+          25,
+          1550,
+          959
+        ],
+        "margin": [
+          164,
+          25,
+          33,
+          33
+        ],
+        "alphaCoverage": 0.2206
+      },
+      {
+        "phase": "PassingB",
+        "width": 768,
+        "height": 512,
+        "bodyTopPx": 50,
+        "bodyXpx": 198,
+        "provisionalFloorPx": 472,
+        "bounds": [
+          83,
+          30,
+          713,
+          472
+        ],
+        "margin": [
+          83,
+          30,
+          54,
+          39
+        ],
+        "alphaCoverage": 0.1874
+      }
+    ]
+  },
+  {
+    "id": "HalberdCavalry",
+    "name": "长戟骑兵",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1568,
+        "height": 1003,
+        "bodyTopPx": 34,
+        "bodyXpx": 801,
+        "provisionalFloorPx": 982,
+        "bounds": [
+          58,
+          34,
+          1544,
+          982
+        ],
+        "margin": [
+          58,
+          34,
+          23,
+          20
+        ],
+        "alphaCoverage": 0.3522
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 159,
+        "bodyXpx": 408,
+        "provisionalFloorPx": 803,
+        "bounds": [
+          46,
+          103,
+          882,
+          803
+        ],
+        "margin": [
+          46,
+          103,
+          4,
+          83
+        ],
+        "alphaCoverage": 0.3641
+      },
+      {
+        "phase": "ContactB",
+        "width": 1568,
+        "height": 1003,
+        "bodyTopPx": 33,
+        "bodyXpx": 797.5,
+        "provisionalFloorPx": 982,
+        "bounds": [
+          55,
+          33,
+          1540,
+          982
+        ],
+        "margin": [
+          55,
+          33,
+          27,
+          20
+        ],
+        "alphaCoverage": 0.3506
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 133,
+        "bodyXpx": 322,
+        "provisionalFloorPx": 804,
+        "bounds": [
+          30,
+          103,
+          871,
+          804
+        ],
+        "margin": [
+          30,
+          103,
+          15,
+          82
+        ],
+        "alphaCoverage": 0.3617
+      }
+    ]
+  },
+  {
+    "id": "BoarKingCavalry",
+    "name": "野猪王骑兵",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1448,
+        "height": 1086,
+        "bodyTopPx": 8,
+        "bodyXpx": 731.5,
+        "provisionalFloorPx": 1075,
+        "bounds": [
+          27,
+          8,
+          1436,
+          1075
+        ],
+        "margin": [
+          27,
+          8,
+          11,
+          10
+        ],
+        "alphaCoverage": 0.5567
+      },
+      {
+        "phase": "PassingA",
+        "width": 1024,
+        "height": 768,
+        "bodyTopPx": 22,
+        "bodyXpx": 496,
+        "provisionalFloorPx": 746,
+        "bounds": [
+          37,
+          22,
+          955,
+          746
+        ],
+        "margin": [
+          37,
+          22,
+          68,
+          21
+        ],
+        "alphaCoverage": 0.4665
+      },
+      {
+        "phase": "ContactB",
+        "width": 1448,
+        "height": 1086,
+        "bodyTopPx": 7,
+        "bodyXpx": 723,
+        "provisionalFloorPx": 1071,
+        "bounds": [
+          44,
+          7,
+          1402,
+          1071
+        ],
+        "margin": [
+          44,
+          7,
+          45,
+          14
+        ],
+        "alphaCoverage": 0.5482
+      },
+      {
+        "phase": "PassingB",
+        "width": 1024,
+        "height": 768,
+        "bodyTopPx": 22,
+        "bodyXpx": 497.5,
+        "provisionalFloorPx": 747,
+        "bounds": [
+          40,
+          22,
+          955,
+          747
+        ],
+        "margin": [
+          40,
+          22,
+          68,
+          20
+        ],
+        "alphaCoverage": 0.4691
+      }
+    ]
+  },
+  {
+    "id": "WarfireRanger",
+    "name": "战火游侠",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1086,
+        "height": 1448,
+        "bodyTopPx": 111,
+        "bodyXpx": 592,
+        "provisionalFloorPx": 1409,
+        "bounds": [
+          91,
+          8,
+          974,
+          1409
+        ],
+        "margin": [
+          91,
+          8,
+          111,
+          38
+        ],
+        "alphaCoverage": 0.3749
+      },
+      {
+        "phase": "PassingA",
+        "width": 600,
+        "height": 656,
+        "bodyTopPx": 76,
+        "bodyXpx": 283,
+        "provisionalFloorPx": 584,
+        "bounds": [
+          120,
+          36,
+          434,
+          584
+        ],
+        "margin": [
+          120,
+          36,
+          165,
+          71
+        ],
+        "alphaCoverage": 0.2086
+      },
+      {
+        "phase": "ContactB",
+        "width": 1086,
+        "height": 1448,
+        "bodyTopPx": 74,
+        "bodyXpx": 579,
+        "provisionalFloorPx": 1407,
+        "bounds": [
+          96,
+          22,
+          983,
+          1407
+        ],
+        "margin": [
+          96,
+          22,
+          102,
+          40
+        ],
+        "alphaCoverage": 0.3601
+      },
+      {
+        "phase": "PassingB",
+        "width": 600,
+        "height": 656,
+        "bodyTopPx": 78,
+        "bodyXpx": 282,
+        "provisionalFloorPx": 585,
+        "bounds": [
+          122,
+          39,
+          435,
+          585
+        ],
+        "margin": [
+          122,
+          39,
+          164,
+          70
+        ],
+        "alphaCoverage": 0.2143
+      }
+    ]
+  },
+  {
+    "id": "RovingCavalry",
+    "name": "游骑兵",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1338,
+        "height": 1175,
+        "bodyTopPx": 384,
+        "bodyXpx": 986,
+        "provisionalFloorPx": 1154,
+        "bounds": [
+          39,
+          12,
+          1314,
+          1154
+        ],
+        "margin": [
+          39,
+          12,
+          23,
+          20
+        ],
+        "alphaCoverage": 0.4224
+      },
+      {
+        "phase": "PassingA",
+        "width": 959,
+        "height": 820,
+        "bodyTopPx": 90,
+        "bodyXpx": 499,
+        "provisionalFloorPx": 770,
+        "bounds": [
+          69,
+          10,
+          896,
+          770
+        ],
+        "margin": [
+          69,
+          10,
+          62,
+          49
+        ],
+        "alphaCoverage": 0.3868
+      },
+      {
+        "phase": "ContactB",
+        "width": 1374,
+        "height": 1145,
+        "bodyTopPx": 93,
+        "bodyXpx": 662,
+        "provisionalFloorPx": 1121,
+        "bounds": [
+          51,
+          5,
+          1317,
+          1121
+        ],
+        "margin": [
+          51,
+          5,
+          56,
+          23
+        ],
+        "alphaCoverage": 0.4149
+      },
+      {
+        "phase": "PassingB",
+        "width": 960,
+        "height": 820,
+        "bodyTopPx": 101,
+        "bodyXpx": 389,
+        "provisionalFloorPx": 769,
+        "bounds": [
+          56,
+          10,
+          881,
+          769
+        ],
+        "margin": [
+          56,
+          10,
+          78,
+          50
+        ],
+        "alphaCoverage": 0.3806
+      }
+    ]
+  },
+  {
+    "id": "OgreBattleAnchor",
+    "name": "食人魔战锚手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1374,
+        "height": 1145,
+        "bodyTopPx": 59,
+        "bodyXpx": 706,
+        "provisionalFloorPx": 1114,
+        "bounds": [
+          84,
+          44,
+          1330,
+          1114
+        ],
+        "margin": [
+          84,
+          44,
+          43,
+          30
+        ],
+        "alphaCoverage": 0.4443
+      },
+      {
+        "phase": "PassingA",
+        "width": 884,
+        "height": 887,
+        "bodyTopPx": 335,
+        "bodyXpx": 596,
+        "provisionalFloorPx": 839,
+        "bounds": [
+          93,
+          35,
+          859,
+          839
+        ],
+        "margin": [
+          93,
+          35,
+          24,
+          47
+        ],
+        "alphaCoverage": 0.3739
+      },
+      {
+        "phase": "ContactB",
+        "width": 1374,
+        "height": 1145,
+        "bodyTopPx": 35,
+        "bodyXpx": 636,
+        "provisionalFloorPx": 1123,
+        "bounds": [
+          182,
+          26,
+          1265,
+          1123
+        ],
+        "margin": [
+          182,
+          26,
+          108,
+          21
+        ],
+        "alphaCoverage": 0.4215
+      },
+      {
+        "phase": "PassingB",
+        "width": 890,
+        "height": 887,
+        "bodyTopPx": 87,
+        "bodyXpx": 420,
+        "provisionalFloorPx": 839,
+        "bounds": [
+          128,
+          35,
+          888,
+          839
+        ],
+        "margin": [
+          128,
+          35,
+          1,
+          47
+        ],
+        "alphaCoverage": 0.3778
+      }
+    ]
+  },
+  {
+    "id": "ExplosiveHammerCavalry",
+    "name": "爆炸锤骑兵",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 12,
+        "bodyXpx": 795.5,
+        "provisionalFloorPx": 980,
+        "bounds": [
+          177,
+          12,
+          1414,
+          980
+        ],
+        "margin": [
+          177,
+          12,
+          121,
+          43
+        ],
+        "alphaCoverage": 0.3759
+      },
+      {
+        "phase": "PassingA",
+        "width": 937,
+        "height": 839,
+        "bodyTopPx": 115,
+        "bodyXpx": 426,
+        "provisionalFloorPx": 783,
+        "bounds": [
+          60,
+          43,
+          930,
+          783
+        ],
+        "margin": [
+          60,
+          43,
+          6,
+          55
+        ],
+        "alphaCoverage": 0.4465
+      },
+      {
+        "phase": "ContactB",
+        "width": 1552,
+        "height": 1013,
+        "bodyTopPx": 24,
+        "bodyXpx": 812.5,
+        "provisionalFloorPx": 966,
+        "bounds": [
+          208,
+          24,
+          1417,
+          966
+        ],
+        "margin": [
+          208,
+          24,
+          134,
+          46
+        ],
+        "alphaCoverage": 0.3769
+      },
+      {
+        "phase": "PassingB",
+        "width": 937,
+        "height": 839,
+        "bodyTopPx": 115,
+        "bodyXpx": 418,
+        "provisionalFloorPx": 783,
+        "bounds": [
+          47,
+          43,
+          908,
+          783
+        ],
+        "margin": [
+          47,
+          43,
+          28,
+          55
+        ],
+        "alphaCoverage": 0.4433
+      }
+    ]
+  },
+  {
+    "id": "BlastFist",
+    "name": "爆裂拳手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 16,
+        "bodyXpx": 798,
+        "provisionalFloorPx": 1017,
+        "bounds": [
+          371,
+          9,
+          1184,
+          1017
+        ],
+        "margin": [
+          371,
+          9,
+          351,
+          6
+        ],
+        "alphaCoverage": 0.3101
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 24,
+        "bodyXpx": 508,
+        "provisionalFloorPx": 846,
+        "bounds": [
+          166,
+          18,
+          803,
+          846
+        ],
+        "margin": [
+          166,
+          18,
+          83,
+          40
+        ],
+        "alphaCoverage": 0.3961
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 16,
+        "bodyXpx": 794,
+        "provisionalFloorPx": 1005,
+        "bounds": [
+          336,
+          9,
+          1173,
+          1005
+        ],
+        "margin": [
+          336,
+          9,
+          362,
+          18
+        ],
+        "alphaCoverage": 0.308
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 24,
+        "bodyXpx": 468,
+        "provisionalFloorPx": 846,
+        "bounds": [
+          160,
+          18,
+          774,
+          846
+        ],
+        "margin": [
+          160,
+          18,
+          112,
+          40
+        ],
+        "alphaCoverage": 0.3748
+      }
+    ]
+  },
+  {
+    "id": "ArmoredOgre",
+    "name": "屠夫",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1213,
+        "height": 1296,
+        "bodyTopPx": 8,
+        "bodyXpx": 623,
+        "provisionalFloorPx": 1268,
+        "bounds": [
+          53,
+          8,
+          1193,
+          1268
+        ],
+        "margin": [
+          53,
+          8,
+          19,
+          27
+        ],
+        "alphaCoverage": 0.4725
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 16,
+        "bodyXpx": 472.5,
+        "provisionalFloorPx": 854,
+        "bounds": [
+          111,
+          16,
+          834,
+          854
+        ],
+        "margin": [
+          111,
+          16,
+          52,
+          32
+        ],
+        "alphaCoverage": 0.3892
+      },
+      {
+        "phase": "ContactB",
+        "width": 1213,
+        "height": 1296,
+        "bodyTopPx": 8,
+        "bodyXpx": 576.5,
+        "provisionalFloorPx": 1285,
+        "bounds": [
+          29,
+          8,
+          1124,
+          1285
+        ],
+        "margin": [
+          29,
+          8,
+          88,
+          10
+        ],
+        "alphaCoverage": 0.506
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 16,
+        "bodyXpx": 472.5,
+        "provisionalFloorPx": 855,
+        "bounds": [
+          111,
+          16,
+          834,
+          855
+        ],
+        "margin": [
+          111,
+          16,
+          52,
+          31
+        ],
+        "alphaCoverage": 0.3942
+      }
+    ]
+  },
+  {
+    "id": "Outlaw",
+    "name": "法外狂徒",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1254,
+        "height": 1254,
+        "bodyTopPx": 139,
+        "bodyXpx": 559,
+        "provisionalFloorPx": 1228,
+        "bounds": [
+          167,
+          31,
+          1089,
+          1228
+        ],
+        "margin": [
+          167,
+          31,
+          164,
+          25
+        ],
+        "alphaCoverage": 0.3141
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 88,
+        "bodyXpx": 381,
+        "provisionalFloorPx": 867,
+        "bounds": [
+          153,
+          4,
+          757,
+          867
+        ],
+        "margin": [
+          153,
+          4,
+          129,
+          19
+        ],
+        "alphaCoverage": 0.3172
+      },
+      {
+        "phase": "ContactB",
+        "width": 1254,
+        "height": 1254,
+        "bodyTopPx": 130,
+        "bodyXpx": 549,
+        "provisionalFloorPx": 1241,
+        "bounds": [
+          219,
+          15,
+          1044,
+          1241
+        ],
+        "margin": [
+          219,
+          15,
+          209,
+          12
+        ],
+        "alphaCoverage": 0.295
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 88,
+        "bodyXpx": 286,
+        "provisionalFloorPx": 867,
+        "bounds": [
+          73,
+          4,
+          662,
+          867
+        ],
+        "margin": [
+          73,
+          4,
+          224,
+          19
+        ],
+        "alphaCoverage": 0.3145
+      }
+    ]
+  },
+  {
+    "id": "ForestCavalry",
+    "name": "巡林骑兵",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1388,
+        "height": 1133,
+        "bodyTopPx": 15,
+        "bodyXpx": 701.5,
+        "provisionalFloorPx": 1112,
+        "bounds": [
+          104,
+          15,
+          1299,
+          1112
+        ],
+        "margin": [
+          104,
+          15,
+          88,
+          20
+        ],
+        "alphaCoverage": 0.413
+      },
+      {
+        "phase": "PassingA",
+        "width": 986,
+        "height": 797,
+        "bodyTopPx": 282,
+        "bodyXpx": 331,
+        "provisionalFloorPx": 784,
+        "bounds": [
+          87,
+          11,
+          928,
+          784
+        ],
+        "margin": [
+          87,
+          11,
+          57,
+          12
+        ],
+        "alphaCoverage": 0.4083
+      },
+      {
+        "phase": "ContactB",
+        "width": 1388,
+        "height": 1133,
+        "bodyTopPx": 9,
+        "bodyXpx": 684.5,
+        "provisionalFloorPx": 1118,
+        "bounds": [
+          81,
+          9,
+          1288,
+          1118
+        ],
+        "margin": [
+          81,
+          9,
+          99,
+          14
+        ],
+        "alphaCoverage": 0.4107
+      },
+      {
+        "phase": "PassingB",
+        "width": 987,
+        "height": 797,
+        "bodyTopPx": 10,
+        "bodyXpx": 476.5,
+        "provisionalFloorPx": 784,
+        "bounds": [
+          60,
+          10,
+          893,
+          784
+        ],
+        "margin": [
+          60,
+          10,
+          93,
+          12
+        ],
+        "alphaCoverage": 0.4051
+      }
+    ]
+  },
+  {
+    "id": "OgreCrossbow",
+    "name": "食人魔巨弩兵",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 122,
+        "bodyXpx": 545,
+        "provisionalFloorPx": 1016,
+        "bounds": [
+          67,
+          8,
+          1499,
+          1016
+        ],
+        "margin": [
+          67,
+          8,
+          36,
+          7
+        ],
+        "alphaCoverage": 0.3558
+      },
+      {
+        "phase": "PassingA",
+        "width": 893,
+        "height": 887,
+        "bodyTopPx": 49,
+        "bodyXpx": 386,
+        "provisionalFloorPx": 855,
+        "bounds": [
+          64,
+          45,
+          891,
+          855
+        ],
+        "margin": [
+          64,
+          45,
+          1,
+          31
+        ],
+        "alphaCoverage": 0.3676
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 46,
+        "bodyXpx": 553,
+        "provisionalFloorPx": 1009,
+        "bounds": [
+          83,
+          9,
+          1502,
+          1009
+        ],
+        "margin": [
+          83,
+          9,
+          33,
+          14
+        ],
+        "alphaCoverage": 0.3536
+      },
+      {
+        "phase": "PassingB",
+        "width": 881,
+        "height": 887,
+        "bodyTopPx": 49,
+        "bodyXpx": 333,
+        "provisionalFloorPx": 855,
+        "bounds": [
+          16,
+          45,
+          845,
+          855
+        ],
+        "margin": [
+          16,
+          45,
+          35,
+          31
+        ],
+        "alphaCoverage": 0.3696
+      }
+    ]
+  },
+  {
+    "id": "FireLanceCavalry",
+    "name": "梨花枪骑兵",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1632,
+        "height": 964,
+        "bodyTopPx": 10,
+        "bodyXpx": 834.5,
+        "provisionalFloorPx": 947,
+        "bounds": [
+          59,
+          10,
+          1610,
+          947
+        ],
+        "margin": [
+          59,
+          10,
+          21,
+          16
+        ],
+        "alphaCoverage": 0.3755
+      },
+      {
+        "phase": "PassingA",
+        "width": 1103,
+        "height": 724,
+        "bodyTopPx": 17,
+        "bodyXpx": 595.5,
+        "provisionalFloorPx": 692,
+        "bounds": [
+          89,
+          17,
+          1102,
+          692
+        ],
+        "margin": [
+          89,
+          17,
+          0,
+          31
+        ],
+        "alphaCoverage": 0.3772
+      },
+      {
+        "phase": "ContactB",
+        "width": 1632,
+        "height": 964,
+        "bodyTopPx": 10,
+        "bodyXpx": 841.5,
+        "provisionalFloorPx": 943,
+        "bounds": [
+          81,
+          10,
+          1602,
+          943
+        ],
+        "margin": [
+          81,
+          10,
+          29,
+          20
+        ],
+        "alphaCoverage": 0.3697
+      },
+      {
+        "phase": "PassingB",
+        "width": 1069,
+        "height": 724,
+        "bodyTopPx": 17,
+        "bodyXpx": 539,
+        "provisionalFloorPx": 692,
+        "bounds": [
+          39,
+          17,
+          1039,
+          692
+        ],
+        "margin": [
+          39,
+          17,
+          29,
+          31
+        ],
+        "alphaCoverage": 0.3849
+      }
+    ]
+  },
+  {
+    "id": "GiantFireLancer",
+    "name": "巨型梨花枪手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1374,
+        "height": 1145,
+        "bodyTopPx": 42,
+        "bodyXpx": 570,
+        "provisionalFloorPx": 1113,
+        "bounds": [
+          38,
+          37,
+          1355,
+          1113
+        ],
+        "margin": [
+          38,
+          37,
+          18,
+          31
+        ],
+        "alphaCoverage": 0.3773
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 55,
+        "bodyXpx": 391,
+        "provisionalFloorPx": 850,
+        "bounds": [
+          62,
+          50,
+          883,
+          850
+        ],
+        "margin": [
+          62,
+          50,
+          3,
+          36
+        ],
+        "alphaCoverage": 0.3574
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 26,
+        "bodyXpx": 678,
+        "provisionalFloorPx": 1011,
+        "bounds": [
+          119,
+          16,
+          1501,
+          1011
+        ],
+        "margin": [
+          119,
+          16,
+          34,
+          12
+        ],
+        "alphaCoverage": 0.3674
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 55,
+        "bodyXpx": 374,
+        "provisionalFloorPx": 850,
+        "bounds": [
+          47,
+          50,
+          867,
+          850
+        ],
+        "margin": [
+          47,
+          50,
+          19,
+          36
+        ],
+        "alphaCoverage": 0.3545
+      }
+    ]
+  },
+  {
+    "id": "OgreLongClub",
+    "name": "食人魔长棒手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1374,
+        "height": 1145,
+        "bodyTopPx": 17,
+        "bodyXpx": 758,
+        "provisionalFloorPx": 1133,
+        "bounds": [
+          155,
+          17,
+          1361,
+          1133
+        ],
+        "margin": [
+          155,
+          17,
+          12,
+          11
+        ],
+        "alphaCoverage": 0.429
+      },
+      {
+        "phase": "PassingA",
+        "width": 888,
+        "height": 887,
+        "bodyTopPx": 24,
+        "bodyXpx": 488,
+        "provisionalFloorPx": 854,
+        "bounds": [
+          89,
+          24,
+          887,
+          854
+        ],
+        "margin": [
+          89,
+          24,
+          0,
+          32
+        ],
+        "alphaCoverage": 0.4176
+      },
+      {
+        "phase": "ContactB",
+        "width": 1374,
+        "height": 1145,
+        "bodyTopPx": 14,
+        "bodyXpx": 725.5,
+        "provisionalFloorPx": 1132,
+        "bounds": [
+          91,
+          14,
+          1360,
+          1132
+        ],
+        "margin": [
+          91,
+          14,
+          13,
+          12
+        ],
+        "alphaCoverage": 0.4584
+      },
+      {
+        "phase": "PassingB",
+        "width": 886,
+        "height": 887,
+        "bodyTopPx": 24,
+        "bodyXpx": 488,
+        "provisionalFloorPx": 855,
+        "bounds": [
+          91,
+          24,
+          885,
+          855
+        ],
+        "margin": [
+          91,
+          24,
+          0,
+          31
+        ],
+        "alphaCoverage": 0.4106
+      }
+    ]
+  },
+  {
+    "id": "ExplosiveMountedArcher",
+    "name": "爆破骑射手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1254,
+        "height": 1254,
+        "bodyTopPx": 307,
+        "bodyXpx": 618,
+        "provisionalFloorPx": 1210,
+        "bounds": [
+          151,
+          27,
+          1116,
+          1210
+        ],
+        "margin": [
+          151,
+          27,
+          137,
+          43
+        ],
+        "alphaCoverage": 0.3068
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 222,
+        "bodyXpx": 426,
+        "provisionalFloorPx": 853,
+        "bounds": [
+          102,
+          18,
+          796,
+          853
+        ],
+        "margin": [
+          102,
+          18,
+          90,
+          33
+        ],
+        "alphaCoverage": 0.3178
+      },
+      {
+        "phase": "ContactB",
+        "width": 1254,
+        "height": 1254,
+        "bodyTopPx": 294,
+        "bodyXpx": 588,
+        "provisionalFloorPx": 1195,
+        "bounds": [
+          159,
+          25,
+          1108,
+          1195
+        ],
+        "margin": [
+          159,
+          25,
+          145,
+          58
+        ],
+        "alphaCoverage": 0.3047
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 222,
+        "bodyXpx": 427,
+        "provisionalFloorPx": 851,
+        "bounds": [
+          106,
+          18,
+          796,
+          851
+        ],
+        "margin": [
+          106,
+          18,
+          90,
+          35
+        ],
+        "alphaCoverage": 0.316
+      }
+    ]
+  },
+  {
+    "id": "RocketOgre",
+    "name": "火箭食人魔",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 40,
+        "bodyXpx": 740,
+        "provisionalFloorPx": 1014,
+        "bounds": [
+          184,
+          8,
+          1446,
+          1014
+        ],
+        "margin": [
+          184,
+          8,
+          89,
+          9
+        ],
+        "alphaCoverage": 0.4357
+      },
+      {
+        "phase": "PassingA",
+        "width": 768,
+        "height": 512,
+        "bodyTopPx": 61,
+        "bodyXpx": 328,
+        "provisionalFloorPx": 441,
+        "bounds": [
+          108,
+          46,
+          560,
+          441
+        ],
+        "margin": [
+          108,
+          46,
+          207,
+          70
+        ],
+        "alphaCoverage": 0.2287
+      },
+      {
+        "phase": "ContactB",
+        "width": 1536,
+        "height": 1024,
+        "bodyTopPx": 50,
+        "bodyXpx": 861,
+        "provisionalFloorPx": 1008,
+        "bounds": [
+          181,
+          7,
+          1481,
+          1008
+        ],
+        "margin": [
+          181,
+          7,
+          54,
+          15
+        ],
+        "alphaCoverage": 0.468
+      },
+      {
+        "phase": "PassingB",
+        "width": 768,
+        "height": 512,
+        "bodyTopPx": 58,
+        "bodyXpx": 327,
+        "provisionalFloorPx": 437,
+        "bounds": [
+          110,
+          40,
+          562,
+          437
+        ],
+        "margin": [
+          110,
+          40,
+          205,
+          74
+        ],
+        "alphaCoverage": 0.2383
+      }
+    ]
+  },
+  {
+    "id": "OgreHunter",
+    "name": "食人魔猎手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1334,
+        "height": 1179,
+        "bodyTopPx": 104,
+        "bodyXpx": 747,
+        "provisionalFloorPx": 1115,
+        "bounds": [
+          115,
+          18,
+          1203,
+          1115
+        ],
+        "margin": [
+          115,
+          18,
+          130,
+          63
+        ],
+        "alphaCoverage": 0.4098
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 193,
+        "bodyXpx": 516,
+        "provisionalFloorPx": 848,
+        "bounds": [
+          97,
+          22,
+          812,
+          848
+        ],
+        "margin": [
+          97,
+          22,
+          74,
+          38
+        ],
+        "alphaCoverage": 0.4261
+      },
+      {
+        "phase": "ContactB",
+        "width": 1334,
+        "height": 1179,
+        "bodyTopPx": 5,
+        "bodyXpx": 702.5,
+        "provisionalFloorPx": 1162,
+        "bounds": [
+          120,
+          5,
+          1285,
+          1162
+        ],
+        "margin": [
+          120,
+          5,
+          48,
+          16
+        ],
+        "alphaCoverage": 0.4917
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 22,
+        "bodyXpx": 454.5,
+        "provisionalFloorPx": 847,
+        "bounds": [
+          97,
+          22,
+          812,
+          847
+        ],
+        "margin": [
+          97,
+          22,
+          74,
+          39
+        ],
+        "alphaCoverage": 0.4201
+      }
+    ]
+  },
+  {
+    "id": "GrenadierHunter",
+    "name": "掷弹猎手",
+    "seconds": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "phases": [
+      {
+        "phase": "ContactA",
+        "width": 1374,
+        "height": 1145,
+        "bodyTopPx": 77,
+        "bodyXpx": 674,
+        "provisionalFloorPx": 1121,
+        "bounds": [
+          237,
+          13,
+          1122,
+          1121
+        ],
+        "margin": [
+          237,
+          13,
+          251,
+          23
+        ],
+        "alphaCoverage": 0.3835
+      },
+      {
+        "phase": "PassingA",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 47,
+        "bodyXpx": 479,
+        "provisionalFloorPx": 844,
+        "bounds": [
+          194,
+          16,
+          772,
+          844
+        ],
+        "margin": [
+          194,
+          16,
+          114,
+          42
+        ],
+        "alphaCoverage": 0.3903
+      },
+      {
+        "phase": "ContactB",
+        "width": 1374,
+        "height": 1145,
+        "bodyTopPx": 19,
+        "bodyXpx": 751,
+        "provisionalFloorPx": 1118,
+        "bounds": [
+          171,
+          13,
+          1173,
+          1118
+        ],
+        "margin": [
+          171,
+          13,
+          200,
+          26
+        ],
+        "alphaCoverage": 0.4017
+      },
+      {
+        "phase": "PassingB",
+        "width": 887,
+        "height": 887,
+        "bodyTopPx": 20,
+        "bodyXpx": 403,
+        "provisionalFloorPx": 845,
+        "bounds": [
+          105,
+          16,
+          687,
+          845
+        ],
+        "margin": [
+          105,
+          16,
+          199,
+          41
+        ],
+        "alphaCoverage": 0.3834
+      }
+    ]
+  }
+]

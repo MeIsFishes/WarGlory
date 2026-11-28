@@ -1,0 +1,1136 @@
+{
+  "tool": "built-in imagegen, transparent output",
+  "poseOrder": [
+    "ContactA",
+    "PassingA",
+    "ContactB",
+    "PassingB"
+  ],
+  "units": [
+    {
+      "id": "Warrior",
+      "name": "哥布林战士",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Warrior/Crown_GOB_GrizzikFusion_Warrior_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Warrior/Crown_GOB_GrizzikFusion_Warrior_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/Warrior.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 哥布林战士 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Warrior/Crown_GOB_GrizzikFusion_Warrior_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Warrior/Crown_GOB_GrizzikFusion_Warrior_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "Spearman",
+      "name": "哥布林长矛手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Spearman/Crown_GOB_GrizzikFusion_Spearman_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Spearman/Crown_GOB_GrizzikFusion_Spearman_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/Spearman.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 哥布林长矛手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Spearman/Crown_GOB_GrizzikFusion_Spearman_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Spearman/Crown_GOB_GrizzikFusion_Spearman_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "Archer",
+      "name": "哥布林弓箭手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Archer/Crown_GOB_GrizzikFusion_Archer_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Archer/Crown_GOB_GrizzikFusion_Archer_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/Archer.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 哥布林弓箭手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Archer/Crown_GOB_GrizzikFusion_Archer_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Archer/Crown_GOB_GrizzikFusion_Archer_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "Bomber",
+      "name": "哥布林爆破手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Bomber/Crown_GOB_GrizzikFusion_Bomber_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Bomber/Crown_GOB_GrizzikFusion_Bomber_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/Bomber.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 哥布林爆破手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Bomber/Crown_GOB_GrizzikFusion_Bomber_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Bomber/Crown_GOB_GrizzikFusion_Bomber_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "Boar",
+      "name": "野猪",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Boar/Crown_GOB_BOAR_GrizzikFusion_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Boar/Crown_GOB_BOAR_GrizzikFusion_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/Boar.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 野猪 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. Use 4 distinct anatomically correct boar legs. At mid-trot the supporting diagonal hooves remain on the floor and the opposite diagonal knees fold to pass low below the belly. Swap grounded diagonal pairs in the second image. Match references 3 and 4's leg staging ONLY. Do not copy rider/clothing/weapon from those pose guides.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Boar/Crown_GOB_BOAR_GrizzikFusion_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Boar/Crown_GOB_BOAR_GrizzikFusion_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step2.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step4.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "Ogre",
+      "name": "食人魔",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_B.png"
+      ],
+      "primary": null,
+      "artworkDecision": "Reuse the matching original Ogre A, PassingA, B, PassingB from the current four-frame model.",
+      "redraw": null
+    },
+    {
+      "id": "Samurai",
+      "name": "哥布林武士",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Samurai/Crown_GOB_GrizzikFusion_Samurai_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Samurai/Crown_GOB_GrizzikFusion_Samurai_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/Samurai.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 哥布林武士 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Samurai/Crown_GOB_GrizzikFusion_Samurai_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Samurai/Crown_GOB_GrizzikFusion_Samurai_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": {
+        "sheet": "redesigns/Samurai.png",
+        "prompt": "Draw the entire cohesive FOUR-FRAME movement cycle of the exact original game unit in references in one 2-by-2 transparent sprite sheet. Each cell has an independently drawn full body at exactly the same scale and placement, facing right. Reading order TOP-LEFT Contact A (far leg forward, near leg back), TOP-RIGHT Passing A (plant far foot beneath the hips, near foot comes forward very low); BOTTOM-LEFT Contact B (near foot forward, far back); BOTTOM-RIGHT Passing B (plant near foot under hips, far foot coming forward very low). For a mounted unit apply the appropriate alternating diagonal hoof changes to those four slots and KEEP RIDER'S FEET STILL IN STIRRUPS. His katana must be very long and smoothly curved in EVERY frame, with identical blade-to-body length; hold it steadily in both exact places with blade slant constant. The four cells must be a real gait with deliberate leg swaps and grounded heel/toe, but keep head, armor, hands, equipment and color exceptionally consistent. The original reference images define subject, art style, perspective and body proportions. Match original rendering. Use a generously spaced grid with wide clear transparent gutters both vertically AND horizontally. Frame each figure fully including feet and entire weapon with generous transparent padding. No labels or visual guides in the result, no scenery, no cast shadow, no speed marks."
+      }
+    },
+    {
+      "id": "Ranger",
+      "name": "游侠",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Ranger/Crown_GOB_GrizzikFusion_Ranger_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Ranger/Crown_GOB_GrizzikFusion_Ranger_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/Ranger.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 游侠 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Ranger/Crown_GOB_GrizzikFusion_Ranger_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Ranger/Crown_GOB_GrizzikFusion_Ranger_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "BurstBlade",
+      "name": "爆裂刀兵",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BurstBlade/Crown_GOB_GrizzikFusion_BurstBlade_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BurstBlade/Crown_GOB_GrizzikFusion_BurstBlade_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/BurstBlade.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 爆裂刀兵 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BurstBlade/Crown_GOB_GrizzikFusion_BurstBlade_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BurstBlade/Crown_GOB_GrizzikFusion_BurstBlade_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "BoarSwordsman",
+      "name": "刀骑兵",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarSwordsman/Crown_GOB_GrizzikFusion_BoarSwordsman_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarSwordsman/Crown_GOB_GrizzikFusion_BoarSwordsman_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/BoarSwordsman.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 刀骑兵 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. Use 4 distinct anatomically correct boar legs. At mid-trot the supporting diagonal hooves remain on the floor and the opposite diagonal knees fold to pass low below the belly. Swap grounded diagonal pairs in the second image. Match references 3 and 4's leg staging ONLY. Do not copy rider/clothing/weapon from those pose guides. Keep the ORIGINAL rider firmly seated, feet in correct stirrups and exact hand-to-weapon / reins relation. In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarSwordsman/Crown_GOB_GrizzikFusion_BoarSwordsman_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarSwordsman/Crown_GOB_GrizzikFusion_BoarSwordsman_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step2.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step4.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "OgreSwordsman",
+      "name": "食人魔战士",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreSwordsman/Crown_GOB_GrizzikFusion_OgreSwordsman_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreSwordsman/Crown_GOB_GrizzikFusion_OgreSwordsman_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/OgreSwordsman.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 食人魔战士 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreSwordsman/Crown_GOB_GrizzikFusion_OgreSwordsman_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreSwordsman/Crown_GOB_GrizzikFusion_OgreSwordsman_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "ForestRanger",
+      "name": "巡林客",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestRanger/Crown_GOB_GrizzikFusion_ForestRanger_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestRanger/Crown_GOB_GrizzikFusion_ForestRanger_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/ForestRanger.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 巡林客 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestRanger/Crown_GOB_GrizzikFusion_ForestRanger_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestRanger/Crown_GOB_GrizzikFusion_ForestRanger_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "FireLancer",
+      "name": "梨花枪手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLancer/Crown_GOB_GrizzikFusion_FireLancer_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLancer/Crown_GOB_GrizzikFusion_FireLancer_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/FireLancer.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 梨花枪手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLancer/Crown_GOB_GrizzikFusion_FireLancer_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLancer/Crown_GOB_GrizzikFusion_FireLancer_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "BoarLancer",
+      "name": "枪骑兵",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarLancer/Crown_GOB_GrizzikFusion_BoarLancer_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarLancer/Crown_GOB_GrizzikFusion_BoarLancer_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/BoarLancer.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 枪骑兵 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. Use 4 distinct anatomically correct boar legs. At mid-trot the supporting diagonal hooves remain on the floor and the opposite diagonal knees fold to pass low below the belly. Swap grounded diagonal pairs in the second image. Match references 3 and 4's leg staging ONLY. Do not copy rider/clothing/weapon from those pose guides. Keep the ORIGINAL rider firmly seated, feet in correct stirrups and exact hand-to-weapon / reins relation. In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarLancer/Crown_GOB_GrizzikFusion_BoarLancer_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarLancer/Crown_GOB_GrizzikFusion_BoarLancer_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step2.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step4.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "OgreSpearman",
+      "name": "食人魔矛手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreSpearman/Crown_GOB_GrizzikFusion_OgreSpearman_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreSpearman/Crown_GOB_GrizzikFusion_OgreSpearman_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/OgreSpearman.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 食人魔矛手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreSpearman/Crown_GOB_GrizzikFusion_OgreSpearman_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreSpearman/Crown_GOB_GrizzikFusion_OgreSpearman_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "ExplosiveArcher",
+      "name": "爆破弓手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/ExplosiveArcher.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 爆破弓手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveArcher/Crown_GOB_GrizzikFusion_ExplosiveArcher_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "BoarArcher",
+      "name": "骑射手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarArcher/Crown_GOB_GrizzikFusion_BoarArcher_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarArcher/Crown_GOB_GrizzikFusion_BoarArcher_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/BoarArcher.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 骑射手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. Use 4 distinct anatomically correct boar legs. At mid-trot the supporting diagonal hooves remain on the floor and the opposite diagonal knees fold to pass low below the belly. Swap grounded diagonal pairs in the second image. Match references 3 and 4's leg staging ONLY. Do not copy rider/clothing/weapon from those pose guides. Keep the ORIGINAL rider firmly seated, feet in correct stirrups and exact hand-to-weapon / reins relation. In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarArcher/Crown_GOB_GrizzikFusion_BoarArcher_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarArcher/Crown_GOB_GrizzikFusion_BoarArcher_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step2.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step4.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "OgreArcher",
+      "name": "巨弓射手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/OgreArcher.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 巨弓射手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreArcher/Crown_GOB_GrizzikFusion_OgreArcher_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "BoarBomber",
+      "name": "掷弹骑兵",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarBomber/Crown_GOB_GrizzikFusion_BoarBomber_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarBomber/Crown_GOB_GrizzikFusion_BoarBomber_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/BoarBomber.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 掷弹骑兵 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. Use 4 distinct anatomically correct boar legs. At mid-trot the supporting diagonal hooves remain on the floor and the opposite diagonal knees fold to pass low below the belly. Swap grounded diagonal pairs in the second image. Match references 3 and 4's leg staging ONLY. Do not copy rider/clothing/weapon from those pose guides. Keep the ORIGINAL rider firmly seated, feet in correct stirrups and exact hand-to-weapon / reins relation. In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarBomber/Crown_GOB_GrizzikFusion_BoarBomber_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarBomber/Crown_GOB_GrizzikFusion_BoarBomber_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step2.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step4.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": {
+        "sheet": "redesigns/BoarBomber.png",
+        "prompt": "Draw the entire cohesive FOUR-FRAME movement cycle of the exact original game unit in references in one 2-by-2 transparent sprite sheet. Each cell has an independently drawn full body at exactly the same scale and placement, facing right. Reading order TOP-LEFT Contact A (far leg forward, near leg back), TOP-RIGHT Passing A (plant far foot beneath the hips, near foot comes forward very low); BOTTOM-LEFT Contact B (near foot forward, far back); BOTTOM-RIGHT Passing B (plant near foot under hips, far foot coming forward very low). For a mounted unit apply the appropriate alternating diagonal hoof changes to those four slots and KEEP RIDER'S FEET STILL IN STIRRUPS. Keep the rider seated with helmet and his original bomb and tack. The BOAR does a steady walking trot, exactly four legs and four hooves. A diagonal pair plants together, then transfers with under-belly pose; swap to opposite diagonal in the third cell, transfer to original diagonal in fourth. Never draw an extra leg or hoof. Body remains stable. The four cells must be a real gait with deliberate leg swaps and grounded heel/toe, but keep head, armor, hands, equipment and color exceptionally consistent. The original reference images define subject, art style, perspective and body proportions. Match original rendering. Use a generously spaced grid with wide clear transparent gutters both vertically AND horizontally. Frame each figure fully including feet and entire weapon with generous transparent padding. No labels or visual guides in the result, no scenery, no cast shadow, no speed marks."
+      }
+    },
+    {
+      "id": "OgreBomber",
+      "name": "食人魔掷弹手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreBomber/Crown_GOB_GrizzikFusion_OgreBomber_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreBomber/Crown_GOB_GrizzikFusion_OgreBomber_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/OgreBomber.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 食人魔掷弹手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreBomber/Crown_GOB_GrizzikFusion_OgreBomber_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreBomber/Crown_GOB_GrizzikFusion_OgreBomber_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "HappyOgre",
+      "name": "快乐的食人魔",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_HappyOgre/Crown_GOB_GrizzikFusion_HappyOgre_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_HappyOgre/Crown_GOB_GrizzikFusion_HappyOgre_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/HappyOgre.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 快乐的食人魔 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_HappyOgre/Crown_GOB_GrizzikFusion_HappyOgre_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_HappyOgre/Crown_GOB_GrizzikFusion_HappyOgre_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "SamuraiArcher",
+      "name": "武士弓手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_SamuraiArcher/Crown_GOB_GrizzikFusion_SamuraiArcher_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_SamuraiArcher/Crown_GOB_GrizzikFusion_SamuraiArcher_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/SamuraiArcher.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 武士弓手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_SamuraiArcher/Crown_GOB_GrizzikFusion_SamuraiArcher_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_SamuraiArcher/Crown_GOB_GrizzikFusion_SamuraiArcher_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "BurstSamurai",
+      "name": "爆裂武士",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BurstSamurai/Crown_GOB_GrizzikFusion_BurstSamurai_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BurstSamurai/Crown_GOB_GrizzikFusion_BurstSamurai_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/BurstSamurai.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 爆裂武士 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BurstSamurai/Crown_GOB_GrizzikFusion_BurstSamurai_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BurstSamurai/Crown_GOB_GrizzikFusion_BurstSamurai_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": {
+        "sheet": "redesigns/BurstSamurai.png",
+        "prompt": "Draw the entire cohesive FOUR-FRAME movement cycle of the exact original game unit in references in one 2-by-2 transparent sprite sheet. Each cell has an independently drawn full body at exactly the same scale and placement, facing right. Reading order TOP-LEFT Contact A (far leg forward, near leg back), TOP-RIGHT Passing A (plant far foot beneath the hips, near foot comes forward very low); BOTTOM-LEFT Contact B (near foot forward, far back); BOTTOM-RIGHT Passing B (plant near foot under hips, far foot coming forward very low). For a mounted unit apply the appropriate alternating diagonal hoof changes to those four slots and KEEP RIDER'S FEET STILL IN STIRRUPS. Hold the same extra-long curved katana and explosive bottle attached to its root in every cell. Sword length, angle, and hand placement must be stable. Blue cloth streams minimally. The four cells must be a real gait with deliberate leg swaps and grounded heel/toe, but keep head, armor, hands, equipment and color exceptionally consistent. The original reference images define subject, art style, perspective and body proportions. Match original rendering. Use a generously spaced grid with wide clear transparent gutters both vertically AND horizontally. Frame each figure fully including feet and entire weapon with generous transparent padding. No labels or visual guides in the result, no scenery, no cast shadow, no speed marks."
+      }
+    },
+    {
+      "id": "HalberdCavalry",
+      "name": "长戟骑兵",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_HalberdCavalry/Crown_GOB_GrizzikFusion_HalberdCavalry_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_HalberdCavalry/Crown_GOB_GrizzikFusion_HalberdCavalry_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/HalberdCavalry.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 长戟骑兵 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. Use 4 distinct anatomically correct boar legs. At mid-trot the supporting diagonal hooves remain on the floor and the opposite diagonal knees fold to pass low below the belly. Swap grounded diagonal pairs in the second image. Match references 3 and 4's leg staging ONLY. Do not copy rider/clothing/weapon from those pose guides. Keep the ORIGINAL rider firmly seated, feet in correct stirrups and exact hand-to-weapon / reins relation. In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_HalberdCavalry/Crown_GOB_GrizzikFusion_HalberdCavalry_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_HalberdCavalry/Crown_GOB_GrizzikFusion_HalberdCavalry_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step2.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step4.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "BoarKingCavalry",
+      "name": "野猪王骑兵",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarKingCavalry/Crown_GOB_GrizzikFusion_BoarKingCavalry_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarKingCavalry/Crown_GOB_GrizzikFusion_BoarKingCavalry_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/BoarKingCavalry.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 野猪王骑兵 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. Use 4 distinct anatomically correct boar legs. At mid-trot the supporting diagonal hooves remain on the floor and the opposite diagonal knees fold to pass low below the belly. Swap grounded diagonal pairs in the second image. Match references 3 and 4's leg staging ONLY. Do not copy rider/clothing/weapon from those pose guides. Keep the ORIGINAL rider firmly seated, feet in correct stirrups and exact hand-to-weapon / reins relation. In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarKingCavalry/Crown_GOB_GrizzikFusion_BoarKingCavalry_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BoarKingCavalry/Crown_GOB_GrizzikFusion_BoarKingCavalry_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step2.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step4.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "WarfireRanger",
+      "name": "战火游侠",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_WarfireRanger/Crown_GOB_GrizzikFusion_WarfireRanger_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_WarfireRanger/Crown_GOB_GrizzikFusion_WarfireRanger_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/WarfireRanger.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 战火游侠 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_WarfireRanger/Crown_GOB_GrizzikFusion_WarfireRanger_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_WarfireRanger/Crown_GOB_GrizzikFusion_WarfireRanger_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": {
+        "sheet": "redesigns/WarfireRanger.png",
+        "prompt": "Draw the entire cohesive FOUR-FRAME movement cycle of the exact original game unit in references in one 2-by-2 transparent sprite sheet. Each cell has an independently drawn full body at exactly the same scale and placement, facing right. Reading order TOP-LEFT Contact A (far leg forward, near leg back), TOP-RIGHT Passing A (plant far foot beneath the hips, near foot comes forward very low); BOTTOM-LEFT Contact B (near foot forward, far back); BOTTOM-RIGHT Passing B (plant near foot under hips, far foot coming forward very low). For a mounted unit apply the appropriate alternating diagonal hoof changes to those four slots and KEEP RIDER'S FEET STILL IN STIRRUPS. Preserve full upright sword, matching shoulder kit, and retain bomb hanging from the original two cords and leather holder. Upright weapon must stand completely inside the image with real blank margin ABOVE the tip in all cells. The four cells must be a real gait with deliberate leg swaps and grounded heel/toe, but keep head, armor, hands, equipment and color exceptionally consistent. The original reference images define subject, art style, perspective and body proportions. Match original rendering. Use a generously spaced grid with wide clear transparent gutters both vertically AND horizontally. Frame each figure fully including feet and entire weapon with generous transparent padding. No labels or visual guides in the result, no scenery, no cast shadow, no speed marks."
+      }
+    },
+    {
+      "id": "RovingCavalry",
+      "name": "游骑兵",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_RovingCavalry/Crown_GOB_GrizzikFusion_RovingCavalry_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_RovingCavalry/Crown_GOB_GrizzikFusion_RovingCavalry_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/RovingCavalry.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 游骑兵 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. Use 4 distinct anatomically correct boar legs. At mid-trot the supporting diagonal hooves remain on the floor and the opposite diagonal knees fold to pass low below the belly. Swap grounded diagonal pairs in the second image. Match references 3 and 4's leg staging ONLY. Do not copy rider/clothing/weapon from those pose guides. Keep the ORIGINAL rider firmly seated, feet in correct stirrups and exact hand-to-weapon / reins relation. In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_RovingCavalry/Crown_GOB_GrizzikFusion_RovingCavalry_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_RovingCavalry/Crown_GOB_GrizzikFusion_RovingCavalry_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step2.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step4.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "OgreBattleAnchor",
+      "name": "食人魔战锚手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreBattleAnchor/Crown_GOB_GrizzikFusion_OgreBattleAnchor_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreBattleAnchor/Crown_GOB_GrizzikFusion_OgreBattleAnchor_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/OgreBattleAnchor.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 食人魔战锚手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "Tools/OgreAnchorPreview/redrawn-frames/Move_A.png",
+          "Tools/OgreAnchorPreview/redrawn-frames/Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "ExplosiveHammerCavalry",
+      "name": "爆炸锤骑兵",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveHammerCavalry/Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveHammerCavalry/Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/ExplosiveHammerCavalry.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 爆炸锤骑兵 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. Use 4 distinct anatomically correct boar legs. At mid-trot the supporting diagonal hooves remain on the floor and the opposite diagonal knees fold to pass low below the belly. Swap grounded diagonal pairs in the second image. Match references 3 and 4's leg staging ONLY. Do not copy rider/clothing/weapon from those pose guides. Keep the ORIGINAL rider firmly seated, feet in correct stirrups and exact hand-to-weapon / reins relation. In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveHammerCavalry/Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveHammerCavalry/Crown_GOB_GrizzikFusion_ExplosiveHammerCavalry_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step2.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step4.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "BlastFist",
+      "name": "爆裂拳手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BlastFist/Crown_GOB_GrizzikFusion_BlastFist_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BlastFist/Crown_GOB_GrizzikFusion_BlastFist_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/BlastFist.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 爆裂拳手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BlastFist/Crown_GOB_GrizzikFusion_BlastFist_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_BlastFist/Crown_GOB_GrizzikFusion_BlastFist_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "ArmoredOgre",
+      "name": "屠夫",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ArmoredOgre/Crown_GOB_GrizzikFusion_ArmoredOgre_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ArmoredOgre/Crown_GOB_GrizzikFusion_ArmoredOgre_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/ArmoredOgre.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 屠夫 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ArmoredOgre/Crown_GOB_GrizzikFusion_ArmoredOgre_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ArmoredOgre/Crown_GOB_GrizzikFusion_ArmoredOgre_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "Outlaw",
+      "name": "法外狂徒",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Outlaw/Crown_GOB_GrizzikFusion_Outlaw_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Outlaw/Crown_GOB_GrizzikFusion_Outlaw_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/Outlaw.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 法外狂徒 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Outlaw/Crown_GOB_GrizzikFusion_Outlaw_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_Outlaw/Crown_GOB_GrizzikFusion_Outlaw_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredGoblin/Movement/Crown_GOB_ARM_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "ForestCavalry",
+      "name": "巡林骑兵",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/ForestCavalry.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 巡林骑兵 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. Use 4 distinct anatomically correct boar legs. At mid-trot the supporting diagonal hooves remain on the floor and the opposite diagonal knees fold to pass low below the belly. Swap grounded diagonal pairs in the second image. Match references 3 and 4's leg staging ONLY. Do not copy rider/clothing/weapon from those pose guides. Keep the ORIGINAL rider firmly seated, feet in correct stirrups and exact hand-to-weapon / reins relation. In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ForestCavalry/Crown_GOB_GrizzikFusion_ForestCavalry_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step2.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step4.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "OgreCrossbow",
+      "name": "食人魔巨弩兵",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/OgreCrossbow.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 食人魔巨弩兵 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreCrossbow/Crown_GOB_GrizzikFusion_OgreCrossbow_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "FireLanceCavalry",
+      "name": "梨花枪骑兵",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLanceCavalry/Crown_GOB_GrizzikFusion_FireLanceCavalry_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLanceCavalry/Crown_GOB_GrizzikFusion_FireLanceCavalry_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/FireLanceCavalry.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 梨花枪骑兵 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. Use 4 distinct anatomically correct boar legs. At mid-trot the supporting diagonal hooves remain on the floor and the opposite diagonal knees fold to pass low below the belly. Swap grounded diagonal pairs in the second image. Match references 3 and 4's leg staging ONLY. Do not copy rider/clothing/weapon from those pose guides. Keep the ORIGINAL rider firmly seated, feet in correct stirrups and exact hand-to-weapon / reins relation. In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLanceCavalry/Crown_GOB_GrizzikFusion_FireLanceCavalry_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_FireLanceCavalry/Crown_GOB_GrizzikFusion_FireLanceCavalry_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step2.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step4.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "GiantFireLancer",
+      "name": "巨型梨花枪手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/GiantFireLancer.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 巨型梨花枪手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GiantFireLancer/Crown_GOB_GrizzikFusion_GiantFireLancer_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "OgreLongClub",
+      "name": "食人魔长棒手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/OgreLongClub.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 食人魔长棒手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreLongClub/Crown_GOB_GrizzikFusion_OgreLongClub_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "ExplosiveMountedArcher",
+      "name": "爆破骑射手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveMountedArcher/Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveMountedArcher/Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/ExplosiveMountedArcher.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 爆破骑射手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. Use 4 distinct anatomically correct boar legs. At mid-trot the supporting diagonal hooves remain on the floor and the opposite diagonal knees fold to pass low below the belly. Swap grounded diagonal pairs in the second image. Match references 3 and 4's leg staging ONLY. Do not copy rider/clothing/weapon from those pose guides. Keep the ORIGINAL rider firmly seated, feet in correct stirrups and exact hand-to-weapon / reins relation. In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveMountedArcher/Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_ExplosiveMountedArcher/Crown_GOB_GrizzikFusion_ExplosiveMountedArcher_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step2.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_BoarRider/Movement/Crown_GOB_BOAR_Movement_Step4.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "RocketOgre",
+      "name": "火箭食人魔",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_RocketOgre/Crown_GOB_GrizzikFusion_RocketOgre_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_RocketOgre/Crown_GOB_GrizzikFusion_RocketOgre_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/RocketOgre.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 火箭食人魔 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_RocketOgre/Crown_GOB_GrizzikFusion_RocketOgre_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_RocketOgre/Crown_GOB_GrizzikFusion_RocketOgre_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": {
+        "sheet": "redesigns/RocketOgre.png",
+        "prompt": "Draw a clean game animation sprite sheet of the exact rocket ogre with four fully separate poses in a 2 x 2 grid. Use original two refs for equipment, silhouette, colors and all armor. Last two refs show only the opposite under-hip passing legs. Top left forward contact with visible near leg fully behind and far leg forward. Top right has far foot directly below hips FLAT, and near leg swings forward low in front of the far shin. Bottom left has the near leg reaching forward while far leg fully trails BEHIND. Bottom right near foot flat beneath the torso and visible far leg swings past it. Clearly trade place and depth order. Preserve giant tube, circular barrel, exact leather grips, shoulder rocket and same torso behind edge. Render them with a lot of real transparent blank space between cells; nothing can touch cell boundaries and none of the full rocket apparatus can overlap another cell. Scale each ogre SMALL ENOUGH to fit this constraint completely. Zero background shadows or decoration. All views the same three-quarter facing right."
+      }
+    },
+    {
+      "id": "OgreHunter",
+      "name": "食人魔猎手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/OgreHunter.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 食人魔猎手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_OgreHunter/Crown_GOB_GrizzikFusion_OgreHunter_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    },
+    {
+      "id": "GrenadierHunter",
+      "name": "掷弹猎手",
+      "references": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Move_B.png"
+      ],
+      "primary": {
+        "sheet": "sheets/GrenadierHunter.png",
+        "prompt": "Create one wide side-by-side transparent game animation sprite sheet of exactly two independent full drawings of 掷弹猎手 facing RIGHT. First two refs are the EXACT same unit's existing stride contacts and define its art, armor, features, stable upper-body, skin and original weapon grip, silhouette scale, and orientation. References 3 and 4 are ONLY guides for the in-between footfall/leg geometry. Draw the CHARACTER from refs 1/2 with a noticeably DIFFERENT shorter, under-body passing gait like refs 3/4. In both cells the two feet are horizontally close under the hips, the planted support foot flat and upright shin, the other foot skimming forward close to the body with its knee softly bent. Cell 1 is near leg bearing weight, far leg passing; cell 2 is far leg bearing weight, near leg passing. Match reference 3 and 4's leg overlap and opposite weight transfer. No wide legs apart.  In the LEFT cell use pose guide 3's support phase; in the RIGHT cell use pose guide 4's opposite phase. Relative position and elevation of the torso and held equipment differ minimally, so the animation doesn't jump. No new props. Put bodies at the exact same ground baseline at matching pixel size, with fully transparent center gutter and exterior margins. Do not clip feet, ears, tail, horns or weapons. Real alpha, no backdrop, text, shadows, ruler marks, color shifts, or motion trails. Original illustrated game sprite style exactly.",
+        "references": [
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Move_A.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_GrenadierHunter/Crown_GOB_GrizzikFusion_GrenadierHunter_Move_B.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingA.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Ogre/Movement/Crown_GOB_OGR_Movement_PassingB.png"
+        ]
+      },
+      "artworkDecision": null,
+      "redraw": null
+    }
+  ],
+  "additional": [
+    {
+      "unit": "BoarLancer",
+      "pass": "PassingB",
+      "image": "redesigns/BoarLancer-PassingB.png",
+      "prompt": "Redraw only one full-size transparent game sprite of the exact goblin spear-rider and boar in first image. Match the art, equipment, rider, horizontal pike orientation, grip, body length, hoof shape, nose and tusk. Preserve rig just one hand on spear and other on reins. Replace only the leg placement with the four anatomically correct boar legs exactly like the second image pose guide. Notice each foreleg comes from shoulder; each hind leg from rump. Visible closest foreleg and far hind leg move forward under body low, the others bear the weight, no added limbs. Count four hooves maximum. Plenty of clear margins, full weapon in frame. No ground, shadow or text."
+    },
+    {
+      "unit": "BoarBomber",
+      "image": "redesigns/BoarBomber-revision.png",
+      "prompt": "A wide transparent game sprite sheet with exactly four separately drawable original goblin bomber + boar poses in a neatly spaced 2 by 2 grid. Match references' exact goblin with steel helmet, gray round bomb in one hand, reins in his other, saddlebags and boar coat including original tail and tusks. Keep all body and equipment dimensions the same and no torso zoom. TOP LEFT far fore + near hind reach and plant. TOP RIGHT same diagonal bears weight nearly under the body while near fore and far hind move low beneath the belly. BOTTOM LEFT near fore + far hind reach and plant. BOTTOM RIGHT opposite passing phase. Only four connected animal legs, no extra hooves. Actual four distinct hoof placements; rider fixed to saddle. Each cell must have at least 10 percent completely empty alpha border on all four sides. Generous clean blank vertical and horizontal separators. Render sprite SMALL within each cell to guarantee zero cropping. No marks, borders, text, scenery, effects or drawings besides these four isolated sprites."
+    },
+    {
+      "unit": "Samurai",
+      "pass": "PassingA",
+      "image": "redesigns/Samurai-PassingA.png",
+      "prompt": "Independently redraw frame 2, the full transparent goblin warrior mid-walk with feet close under hips, grounded foot flat and the other moving forward very low. Preserve his feet, anatomy, body angle, head and stance from reference 2. Fix the held weapon to match reference 1 precisely: extra-long, gently curved regular single katana with unbroken blade, identical length proportional to the character, identical handle and hilt and nearly horizontal angle. The blade is almost as long as the figure's height. Keep hands correctly around handle. Make the asset a wide landscape game sprite with ample clear transparent margins, complete unclipped figure and katana tip."
+    },
+    {
+      "unit": "Samurai",
+      "pass": "PassingB",
+      "image": "redesigns/Samurai-PassingB-final.png",
+      "prompt": "Redraw transparent game art for the exact character from the references. Keep the same helmet, clothing, face, perspective, scale and shading. Edit ref 1 only, keeping every pixel of the body and especially the feet / exact overlap except moving weapon and hands only if needed. Keep the same stance: the front screen-right foot is planted flat under the pelvis, raised screen-left foot is just behind its calf with toe down, legs CLOSE together. Match blade alone from ref 2: one plain, long, gently curved katana, held waist-high by both hands. Keep a wide blank canvas to the right for full original-length blade. The full figure, katana tip and all gear fit with transparent margins. No text."
+    },
+    {
+      "unit": "SamuraiArcher",
+      "image": "redesigns/SamuraiArcher.png",
+      "prompt": "Redraw transparent game art for the exact character from the references. Keep the same helmet, clothing, face, perspective, scale and shading. Draw two distinct complete passing poses of the reference unit in a wide alpha two-cell sheet. Exact samurai archer design, curved bow and quiver strapped to his back, his hands on original long katana. Across both frames, katana angle and exact length are identical to ref 1 (blade as long as head-to-foot, pointing diagonally up at a constant incline), match hilt-to-finger contact and no weapon cropping. LEFT plant near foot under hips, far foot passes low; RIGHT plant far foot under hips, near foot passes low. Feet close together under hips in both. Truly transparent empty center gutter and ample margins. No background/effects. The full figure, katana tip and all gear fit with transparent margins. No text."
+    }
+  ],
+  "hatamoto": {
+    "modifier": "Hatamoto",
+    "historicalReferences": [
+      "https://www.archives.go.jp/exhibition/digital/hatamotogokenin2/contents/55.html",
+      "https://www.metmuseum.org/art/collection/search/894756",
+      "https://www.muse.pref.tochigi.lg.jp/exhibition/thema/bushinoyosooi/bushinoyosooi.html"
+    ],
+    "projectReferences": [
+      "ArtSources/General/Originals/Crown/Art/UI/Crown_UI_HeaderFlag_Goblin.png",
+      "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Idle/Crown_NOR_HUN_Idle_A.png"
+    ],
+    "bow": {
+      "rendered": "components/hatamoto/BackBow.png",
+      "layout": "components/hatamoto/layout.json",
+      "source": {
+        "path": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-SharedBow-Source.png",
+        "prompt": "Paint ONE isolated 2D inventory equipment sprite, the exact slim BACK bow from the goblin artwork, using ref 2 to fill in the hidden middle. The whole bow is complete from upper to lower tip, on true transparent PNG background. Keep the orientation of its back carry as seen in both references: grip around center, upper nock modestly to the right of lower nock, both slim curved reversed tips point left, one straight fine dark but legible taut bowstring attached exactly between the two tips, drawn on the right/inside of the wooden bow, shape bulges left, two modest silver end caps, warm matte brown wood, slim black ink outline and small narrow brown leather wrap around the grip only. No arrow, hands, character, quiver, text, ground, ornamental parts, sheen or backdrop. Object occupies most of an upright portrait aspect canvas with good transparent margins. Match project rendering exactly.",
+        "references": [
+          "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-OriginalStyle-ContactA-Tucked.png",
+          "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Idle/Crown_NOR_HUN_Idle_A.png"
+        ]
+      },
+      "string": "One straight line rebuilt behind the generated wood between measured nocks."
+    },
+    "poses": [
+      {
+        "name": "ContactA",
+        "plate": "components/hatamoto/plates/ContactA.png",
+        "renderSource": "redesigns/Hatamoto-BowPlate-ContactA-Clean.png",
+        "generation": {
+          "path": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-ContactA-Clean.png",
+          "prompt": "Small accessory correction in exactly this single sprite. Change only the little brown end cap just behind bottom hand on the brown sword handle to a modest smoothly rounded silver metal pommel, same neutral steel as round guard. Keep sword, hands, original art, pose, and flags identical. The source has no bow by design; keep it so. Transparent PNG, success is one tiny metal pommel edit without altering anything else.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-ContactA.png"
+          ]
+        },
+        "output": "frames/SamuraiArcher/ContactA.png",
+        "flaglessSource": "redesigns/Hatamoto-Flagless-ContactA.png"
+      },
+      {
+        "name": "PassingA",
+        "plate": "components/hatamoto/plates/PassingA.png",
+        "renderSource": "redesigns/Hatamoto-BowPlate-PassingA.png",
+        "generation": {
+          "path": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-PassingA.png",
+          "prompt": "Clean one source sprite for equipment layer compositing. Remove the entire wooden bow on the character's back and its thin bowstring, both silver caps and leather grip; delete any doubled bow and its leftover wood. Fill only the few parts of original flag, quiver, back clothing or armor that were behind the removed bow, with identical clean game sprite brush shading and alpha. Keep exactly the same single goblin, tall two partially overlapping green flag panels with same existing off-white boar emblems, full poses and color treatment, original sword, one quiver, hands and boots. The back region is empty of ALL bows because a separate bow will be drawn on top later. Do not insert a new bow.  All opaque detail confined to the sprite, rest true alpha, no backgrounds, cropping, text, extra props, or layout changes.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-OriginalStyle-PassingA-Tucked.png"
+          ]
+        },
+        "output": "frames/SamuraiArcher/PassingA.png",
+        "flaglessSource": "redesigns/Hatamoto-Flagless-PassingA.png",
+        "poseRevision": {
+          "source": "redesigns/Hatamoto-LeanLegs-PassingA.png",
+          "prompt": "Edit ONLY the legs below the ochre skirt in first supplied transparent game animation frame. Compare limb thickness and shin plate width to second image. Reduce the excessively thick planted near calf and its broad shin plate about 18%, and slim the inflated fabric above the knee about 15%. Make the overlapping thighs anatomically distinct via a small outline/seam. Keep the planted foot directly under the body and the far foot raised behind. Do not shrink leg length, move feet, change weight transfer, or warp armor. Maintain the exact torso silhouette, costume skirt outline, hands, blade, quiver, shoulder, face, drawing style and canvas position of first image. No bow or flags in this bare plate; added separately. True transparent background. Entire feet and sword in frame.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/components/hatamoto/plates/PassingA.png",
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/components/hatamoto/plates/ContactA.png"
+          ]
+        }
+      },
+      {
+        "name": "ContactB",
+        "plate": "components/hatamoto/plates/ContactB.png",
+        "renderSource": "redesigns/Hatamoto-BowPlate-ContactB.png",
+        "generation": {
+          "path": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-ContactB.png",
+          "prompt": "Clean one source sprite for equipment layer compositing. Remove the entire wooden bow on the character's back and its thin bowstring, both silver caps and leather grip; delete any doubled bow and its leftover wood. Fill only the few parts of original flag, quiver, back clothing or armor that were behind the removed bow, with identical clean game sprite brush shading and alpha. Keep exactly the same single goblin, tall two partially overlapping green flag panels with same existing off-white boar emblems, full poses and color treatment, original sword, one quiver, hands and boots. The back region is empty of ALL bows because a separate bow will be drawn on top later. Do not insert a new bow.  All opaque detail confined to the sprite, rest true alpha, no backgrounds, cropping, text, extra props, or layout changes.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-OriginalStyle-ContactB-Tucked.png"
+          ]
+        },
+        "output": "frames/SamuraiArcher/ContactB.png",
+        "flaglessSource": "redesigns/Hatamoto-Flagless-ContactB.png"
+      },
+      {
+        "name": "PassingB",
+        "plate": "components/hatamoto/plates/PassingB.png",
+        "renderSource": "redesigns/Hatamoto-BowPlate-PassingB.png",
+        "generation": {
+          "path": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-PassingB.png",
+          "prompt": "Clean one source sprite for equipment layer compositing. Remove the entire wooden bow on the character's back and its thin bowstring, both silver caps and leather grip; delete any doubled bow and its leftover wood. Fill only the few parts of original flag, quiver, back clothing or armor that were behind the removed bow, with identical clean game sprite brush shading and alpha. Keep exactly the same single goblin, tall two partially overlapping green flag panels with same existing off-white boar emblems, full poses and color treatment, original sword, one quiver, hands and boots. The back region is empty of ALL bows because a separate bow will be drawn on top later. Do not insert a new bow.  All opaque detail confined to the sprite, rest true alpha, no backgrounds, cropping, text, extra props, or layout changes.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-OriginalStyle-PassingBQuiver.png"
+          ]
+        },
+        "output": "frames/SamuraiArcher/PassingB.png",
+        "flaglessSource": "redesigns/Hatamoto-Flagless-PassingB.png",
+        "poseRevision": {
+          "source": "redesigns/Hatamoto-LeanLegs-PassingB-Margin.png",
+          "prompt": "Small local transparent sprite refinement. Slim the puffy trousers on BOTH upper legs by 12% width through knee and bring the armored calves back to a trim same size. Preserve exact leg articulation: grounding rear foot with front bent raised. KEEP the exact the posed character scale and current existing grounded shoe position. Render the entire shoe, heels and all toes, with more than 42 pixels of transparent margin below the lowest sole, if needed use a taller canvas rather than cut off the foot. Do not change anything above the skirt; keep all weapons and body. True transparent PNG.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/components/hatamoto/plates/PassingB.png"
+          ]
+        }
+      },
+      {
+        "name": "Idle_A",
+        "plate": "components/hatamoto/plates/Idle_A.png",
+        "renderSource": "redesigns/Hatamoto-BowPlate-Idle_A.png",
+        "generation": {
+          "path": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-Idle_A.png",
+          "prompt": "Clean one source sprite for equipment layer compositing. Remove the entire wooden bow on the character's back and its thin bowstring, both silver caps and leather grip; delete any doubled bow and its leftover wood. Fill only the few parts of original flag, quiver, back clothing or armor that were behind the removed bow, with identical clean game sprite brush shading and alpha. Keep exactly the same single goblin, tall two partially overlapping green flag panels with same existing off-white boar emblems, full poses and color treatment, original sword, one quiver, hands and boots. The back region is empty of ALL bows because a separate bow will be drawn on top later. Do not insert a new bow.  All opaque detail confined to the sprite, rest true alpha, no backgrounds, cropping, text, extra props, or layout changes.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-OriginalStyle-Idle_A.png"
+          ]
+        },
+        "output": "other-poses/SamuraiArcher/Idle_A.png",
+        "flaglessSource": "redesigns/Hatamoto-Flagless-Idle_A.png"
+      },
+      {
+        "name": "Idle_B",
+        "plate": "components/hatamoto/plates/Idle_B.png",
+        "renderSource": "redesigns/Hatamoto-BowPlate-Idle_B.png",
+        "generation": {
+          "path": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-Idle_B.png",
+          "prompt": "Precise local modification to first shipped idle B, preserve exact stance, face, textures, hand poses, blade aligned with brown hilt and round guard in one line. Add from reference 2 the two extra tall olive green flags and white boar prints, raised right one in front occludes half of lower left, and one narrow arrow quiver. Remove all old back bow wood, bowstring, tips, and grips. Reference 2 bow is not copied. Final body sprite is intentionally without ANY bow because separate rig attaches next. Single figure, true transparent background with full sword, top margin and feet.",
+          "references": [
+            "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_SamuraiArcher/Crown_GOB_GrizzikFusion_SamuraiArcher_Idle_B.png",
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-OriginalStyle-Idle_A.png"
+          ]
+        },
+        "output": "other-poses/SamuraiArcher/Idle_B.png",
+        "flaglessSource": "redesigns/Hatamoto-Flagless-Idle_B.png"
+      },
+      {
+        "name": "Fatigue_A",
+        "plate": "components/hatamoto/plates/Fatigue_A.png",
+        "renderSource": "redesigns/Hatamoto-BowPlate-Fatigue_A-Clean.png",
+        "generation": {
+          "path": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-Fatigue_A-Clean.png",
+          "prompt": "Exact tiny local repair of this exact single game sprite. Remove the second and lower arrow bundle under the arm and the old tube projecting diagonally under it near the hip; keep the upper arrow bundle and just one quiver under the rear flag. Keep blade length as drawn. Do not add a bow. All other pixels and body and colors and accessories and flags remain unchanged, original style. Transparent isolated frame, all components fit.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-Fatigue_A.png"
+          ]
+        },
+        "output": "other-poses/SamuraiArcher/Fatigue_A.png",
+        "flaglessSource": "redesigns/Hatamoto-Flagless-Fatigue_A.png"
+      },
+      {
+        "name": "Fatigue_B",
+        "plate": "components/hatamoto/plates/Fatigue_B.png",
+        "renderSource": "redesigns/Hatamoto-BowPlate-Fatigue_B.png",
+        "generation": {
+          "path": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-Fatigue_B.png",
+          "prompt": "Clean one source sprite for equipment layer compositing. Remove the entire wooden bow on the character's back and its thin bowstring, both silver caps and leather grip; delete any doubled bow and its leftover wood. Fill only the few parts of original flag, quiver, back clothing or armor that were behind the removed bow, with identical clean game sprite brush shading and alpha. Keep exactly the same single goblin, tall two partially overlapping green flag panels with same existing off-white boar emblems, full poses and color treatment, original sword, one quiver, hands and boots. The back region is empty of ALL bows because a separate bow will be drawn on top later. Do not insert a new bow. Shorten the exposed blade about 12%. Preserve low weary posture. Align the handle, guard center and blade root on one straight axis, no kink. All opaque detail confined to the sprite, rest true alpha, no backgrounds, cropping, text, extra props, or layout changes.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-OriginalStyle-Fatigue_B.png"
+          ]
+        },
+        "output": "other-poses/SamuraiArcher/Fatigue_B.png",
+        "flaglessSource": "redesigns/Hatamoto-Flagless-Fatigue_B.png"
+      },
+      {
+        "name": "Attack_01",
+        "plate": "components/hatamoto/plates/Attack_01.png",
+        "renderSource": "redesigns/Hatamoto-BowPlate-Attack_01.png",
+        "generation": {
+          "path": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-Attack_01.png",
+          "prompt": "Clean one source sprite for equipment layer compositing. Remove the entire wooden bow on the character's back and its thin bowstring, both silver caps and leather grip; delete any doubled bow and its leftover wood. Fill only the few parts of original flag, quiver, back clothing or armor that were behind the removed bow, with identical clean game sprite brush shading and alpha. Keep exactly the same single goblin, tall two partially overlapping green flag panels with same existing off-white boar emblems, full poses and color treatment, original sword, one quiver, hands and boots. The back region is empty of ALL bows because a separate bow will be drawn on top later. Do not insert a new bow. Remove lower tiny second quiver and duplicate gear behind hip, leave one quiver at shoulder. Sword and hands already good, preserve. All opaque detail confined to the sprite, rest true alpha, no backgrounds, cropping, text, extra props, or layout changes.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-OriginalStyle-Attack_01.png"
+          ]
+        },
+        "output": "other-poses/SamuraiArcher/Attack_01.png",
+        "flaglessSource": "redesigns/Hatamoto-Flagless-Attack_01.png",
+        "poseRevision": {
+          "source": "redesigns/Hatamoto-SwordWind-Attack_01.png",
+          "prompt": "Add ONLY a clean restrained pale ice-blue/white sword wind arc to the existing transparent first game frame. Match original second image as a visual style reference, but the exact first image body, blade shape, feet, gear, pose, original canvas registration and all actual weapon pixels stay the same. The blade is finishing an upward slash at upper right. Show the cleared arc sweeping from below-right to the raised tip, one smooth crescent tapering to the actual sword tip, bowing toward the outer right side, use safe margin so stroke isn't clipped. Make the arc visibly distinct, taper naturally, no electricity or fog, no extra swords, no flags or back bow (separate existing components), no shadow. Transparent RGBA background.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/components/hatamoto/plates/Attack_01.png",
+            "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_SamuraiArcher/Crown_GOB_GrizzikFusion_SamuraiArcher_Attack_01.png"
+          ]
+        }
+      },
+      {
+        "name": "Attack_02",
+        "plate": "components/hatamoto/plates/Attack_02.png",
+        "renderSource": "redesigns/Hatamoto-BowPlate-Attack_02.png",
+        "generation": {
+          "path": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-Attack_02.png",
+          "prompt": "Clean one source sprite for equipment layer compositing. Remove the entire wooden bow on the character's back and its thin bowstring, both silver caps and leather grip; delete any doubled bow and its leftover wood. Fill only the few parts of original flag, quiver, back clothing or armor that were behind the removed bow, with identical clean game sprite brush shading and alpha. Keep exactly the same single goblin, tall two partially overlapping green flag panels with same existing off-white boar emblems, full poses and color treatment, original sword, one quiver, hands and boots. The back region is empty of ALL bows because a separate bow will be drawn on top later. Do not insert a new bow. Fix the large blade bend at the guard in this specific frame. Keep the horizontal handle and hand positions, make the blade root leave the guard in the exact same horizontal straight axis as handle. Rotate the same long blade as a complete rigid piece downward to meet that axis. Keep length when rotating or expanding canvas. Do not make the saber curved like a banana. All opaque detail confined to the sprite, rest true alpha, no backgrounds, cropping, text, extra props, or layout changes.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-OriginalStyle-Attack_02.png"
+          ]
+        },
+        "output": "other-poses/SamuraiArcher/Attack_02.png",
+        "flaglessSource": "redesigns/Hatamoto-Flagless-Attack_02.png",
+        "poseRevision": {
+          "source": "redesigns/Hatamoto-Attack_02-FullRedraw-JointB.png",
+          "prompt": "Fix the joint on this already fully redrawn complete goblin frame. Keep full art and original colors. The brown grip points gently down-right (axis through pommel and center of guard, roughly (326,687) to (595,744), about +12 degrees). The current metal blade immediately bends DOWN much more sharply after guard, an anatomical bad angle. New blade must exit the guard on EXACTLY THE SAME +12 DEGREE TANGENT as grip, so at about x=755 its center is y=778, NOT y=830. Hold the grip, hands, guard positions and ellipse angle fixed. From that well aligned smooth blade root, let the long one-edged slim steel TACHI arc gently, gradually curving away from the +12-degree line toward a subtly lifted end, full blade about 800 px. The tip should finish around (1380,880) rather than (1350,1030) to make a more shallow down-right slash; the light blue outward slash trail converges to the NEW tip. No angular bends at the guard, no near-straight strip, no reduction of length, no extra parts. 40px+ transparent margin throughout. Preserve art and stance. No flags or back bow, applied separately. Transparent RGBA. Candidate B.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-Attack_02-FullRedraw-B.png"
+          ],
+          "fullRedraw": {
+            "source": "redesigns/Hatamoto-Attack_02-FullRedraw-B.png",
+            "prompt": "Create one entire redrawn original Attack_02 goblin game sprite, not a local edit. Reference 1 is the sole master for the low descending slash finish, torso twist, body/feet registration, authentic rigid curving steel tachi, and direction of its reverse arc; reference 2 is the exact offline goblin palette, stocky but lean limbs and costume. Preserve original olive skin, cloth, ear, grimace, quiver, dark slate blue scarf, cream cuffs, natural limbs, exact shoulder armor and palette. Both differentiated hands wrap around ONE straight brown two-hand grip, rear hand close to silver pommel and near hand behind rounded tsuba. Grip and blade root align; the elongated single-edged blade bends naturally along a smooth arc, oriented forward down, with the tip projecting below and well past character. Keep the air slash at outside/right of lone tachi, swept from high-right to low-right and taper into actual steel tip, similar to original but light restrained pale blue. No VFX behind face, no new props. NO back bow or flag painted in this layer (both added in compositing). Retain full feet and limbs, clear top big transparent region for later flag mounting (around 255 pixels above head), leave more than 30px transparent margin below and right of blade/wind; enlarge canvas to suit if required. One full size HD game sprite, genuinely transparent RGBA no floor or shadow. Version B.",
+            "references": [
+              "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_SamuraiArcher/Crown_GOB_GrizzikFusion_SamuraiArcher_Attack_02.png",
+              "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/components/hatamoto/plates/ContactA.png"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Hit_Light",
+        "plate": "components/hatamoto/plates/Hit_Light.png",
+        "renderSource": "redesigns/Hatamoto-BowPlate-Hit_Light.png",
+        "generation": {
+          "path": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-Hit_Light.png",
+          "prompt": "Clean one source sprite for equipment layer compositing. Remove the entire wooden bow on the character's back and its thin bowstring, both silver caps and leather grip; delete any doubled bow and its leftover wood. Fill only the few parts of original flag, quiver, back clothing or armor that were behind the removed bow, with identical clean game sprite brush shading and alpha. Keep exactly the same single goblin, tall two partially overlapping green flag panels with same existing off-white boar emblems, full poses and color treatment, original sword, one quiver, hands and boots. The back region is empty of ALL bows because a separate bow will be drawn on top later. Do not insert a new bow. Remove both the S wood bow and the older diagonal wooden bar by hip, so no visible bow wood or string remains. Keep one quiver under shoulder and original sword precisely. All opaque detail confined to the sprite, rest true alpha, no backgrounds, cropping, text, extra props, or layout changes.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-OriginalStyle-Hit_Light.png"
+          ]
+        },
+        "output": "other-poses/SamuraiArcher/Hit_Light.png",
+        "flaglessSource": "redesigns/Hatamoto-Flagless-Hit_Light.png"
+      },
+      {
+        "name": "Hit_Heavy",
+        "plate": "components/hatamoto/plates/Hit_Heavy.png",
+        "renderSource": "redesigns/Hatamoto-BowPlate-Hit_Heavy.png",
+        "generation": {
+          "path": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-BowPlate-Hit_Heavy.png",
+          "prompt": "Clean one source sprite for equipment layer compositing. Remove the entire wooden bow on the character's back and its thin bowstring, both silver caps and leather grip; delete any doubled bow and its leftover wood. Fill only the few parts of original flag, quiver, back clothing or armor that were behind the removed bow, with identical clean game sprite brush shading and alpha. Keep exactly the same single goblin, tall two partially overlapping green flag panels with same existing off-white boar emblems, full poses and color treatment, original sword, one quiver, hands and boots. The back region is empty of ALL bows because a separate bow will be drawn on top later. Do not insert a new bow. Remove the whole old longbow to the right of the head and diagonal behind the waist AND the extra bow to its left, and their cords. Keep one quiver only. Root of the silver blade must be coaxial with handle and guard. Shorten excessive exposed blade by about 6%. All opaque detail confined to the sprite, rest true alpha, no backgrounds, cropping, text, extra props, or layout changes.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/redesigns/Hatamoto-OriginalStyle-Hit_Heavy.png"
+          ]
+        },
+        "output": "other-poses/SamuraiArcher/Hit_Heavy.png",
+        "flaglessSource": "redesigns/Hatamoto-Flagless-Hit_Heavy.png"
+      },
+      {
+        "name": "Ranged_01",
+        "plate": "components/hatamoto/plates/Ranged_01.png",
+        "renderSource": "redesigns/Hatamoto-BowPlate-Ranged_01-KatanaLeft.png",
+        "generation": {
+          "prompt": "One locally edited PNG game sprite. Image 1 is the exact image to edit. Change ONLY its curved planted KATANA on far image-LEFT. Keep the tip at the exact same x~264, y~1137 at the floor aligned with the soles. The blade is far too short in image 1: approximately 480 pixels exposed. REPLACE this weapon with the original full length katana from images 2 and 3. Exposed curved steel blade from tip to guard must be about 850–890 pixels in this ~1207 pixel high canvas, longer than the archer measured from scalp to sole. So the circular guard should sit at y~270–295, well ABOVE the archer's bald scalp at y~380, and just SHORT of twice current blade length. Pommel upward near y~35–65, with brown wrapped handle about 215–230 pixels long from pommel to guard. Actual detached sword nearly as high as the entire character AND flags combined. Slim single-edged steel shallow curve, long smooth spine, original brown grip, circular riveted tsuba and steel pommel as in original 2/3, no sharp break in blade tangent at guard. Natural tip planted forward at left of rear foot. All original image 1 pixels outside sword area stay exactly as they are: archer posture and palette, both banners, bow, arrow, both feet. No swing trails, no right-side weapon, no backdrop. True transparent RGBA, never crop blade, sword pommel, bow, flags or toes.",
+          "references": [
+            "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/components/hatamoto/plates/Ranged_01.png",
+            "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_SamuraiArcher/Crown_GOB_GrizzikFusion_SamuraiArcher_Attack_01.png",
+            "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_SamuraiArcher/Crown_GOB_GrizzikFusion_SamuraiArcher_Attack_02.png"
+          ],
+          "notes": "The original melee frames define the curved katana. The discarded shorter draft provided the local pose edit. The lengthened version plants the tip on the image-left."
+        },
+        "output": "other-poses/SamuraiArcher/Ranged_01.png",
+        "flaglessSource": "redesigns/Hatamoto-Flagless-Ranged_01.png",
+        "poseRevision": {
+          "source": "redesigns/Hatamoto-Ranged-FullRedraw-LongBlade.png",
+          "prompt": "Redraw the whole single original 2D archer sprite as one coherent textured game artwork in EXACT original palette and project outline. Original Ref 1 gives complete right-facing archer pose and costume, second gives the original katana and its relative dimensions and material. Keep natural ear, lit olive skin, muted tan fabric, rich slate-cobalt scarf, grey laminated plates; full drawn bow and arrow, quiver and both feet. Leave head rear clear (separate flags). The original long single edge katana is planted vertically on the LEFT beside rear foot, straight brown blade-handle tangent, oval riveted guard, shallow continuous curve of the STEEL blade, fine tip touching foot baseline. IMPORTANT the visible STEEL blade is almost four times the handle. In ~1250 pixel tall uncropped sprite with foot baseline around y=1195, the steel blade from its square root below the round guard at y=315 to the tip at y=1195 is about 880 pixels. The brown perfectly RULER STRAIGHT wrapped handle is around 230 pixels from y=63 to guard y=295. Leave 30+ px transparent above the pommel if necessary extend canvas at top. Sword from original melee reference with one narrow edge polish, not a broad upright European sword. Original subdued paint faithfully. Complete isolated RGBA whole illustration with no lighting effect or flags, no extra bow or blade. Do not shorten the blade or draw a tall stub in its place.",
+          "references": [
+            "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_SamuraiArcher/Crown_GOB_GrizzikFusion_SamuraiArcher_Ranged_01.png",
+            "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_SamuraiArcher/Crown_GOB_GrizzikFusion_SamuraiArcher_Attack_01.png"
+          ]
+        }
+      }
+    ],
+    "flags": {
+      "asset": "components/hatamoto/BackFlags.png",
+      "registration": "components/hatamoto/layout.json",
+      "sourcePrompt": "Draw ONE isolated upright rectangular olive sashimono banner taken from the tall right-hand panel in image 1. Remove the entire left banner and any middle support rods. ONE flag cloth, ONE single narrow vertical wooden pole on its right edge, ONE horizontal crossbar at the top. Rectangular exactly straight vertical parallel edges and horizontal lower hem. Keep illustrated project grain cloth deep greens, nonstretched white wild boar crest from image 2 centered horizontally around 30 percent down, no borders. Cloth height around 5.4 times width; pole continues down about 0.9 cloth widths below the hem, no other props. Fully transparent PNG.",
+      "reference": "ArtSources/General/Originals/Crown/Art/UI/Crown_UI_HeaderFlag_Goblin.png",
+      "note": "Draw the same illustration twice with a single uniform scale; each action translates the pair as a unit.",
+      "rotation": {
+        "front": 1.6,
+        "rear": -1.6
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+Key,zh_CN
+CROWN_GRIZZIK_SAMURAIARCHER_NAME,旗本武士
+CROWN_GRIZZIK_SAMURAIARCHER_DESC,格里兹克召唤的旗本武士，存在3回合。
+CROWN_GRIZZIK_SAMURAIARCHER_SUMMON,召唤：旗本武士
+CROWN_GRIZZIK_SAMURAIARCHER_SUMMON_DESC,在距离{Cast.Range}的空地召唤1个旗本武士，存在{Summon.Lifetime}回合。需要完整{Summon.FootprintWidth}×{Summon.FootprintHeight}空间；消耗{SpCost} SP，冷却{Cooldown}回合，占用攻击行动。

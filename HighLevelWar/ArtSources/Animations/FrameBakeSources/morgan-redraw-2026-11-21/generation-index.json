@@ -1,0 +1,324 @@
+[
+  {
+    "sprite": "Crown_Morgan_L1_Move_B",
+    "version": "L1_Move_B",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L1_Move_B.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L1_Move_B.png",
+    "sha256": "248841B70C2DA3D280A0AC3EF2745A6ED49463FC929F939CDC6E763B82F921E0",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      54,
+      115,
+      34,
+      46
+    ],
+    "registration": [
+      0.8629087012934363,
+      0.994107557887774,
+      -3.26911293157803
+    ],
+    "reference": "Move_A"
+  },
+  {
+    "sprite": "Crown_Morgan_L1_Drain_B",
+    "version": "L1_Drain_B",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L1_Drain_B.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L1_Drain_B.png",
+    "sha256": "32B55AA7DAF0FBB4A1E9D9CC14B91F97A5C3BC1EC8F64AD8F4D66D0D17782B49",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      53,
+      65,
+      42,
+      77
+    ],
+    "registration": [
+      0.71749248326138,
+      0.8342436336775114,
+      -1.2944628825348683
+    ],
+    "reference": "Drain_A"
+  },
+  {
+    "sprite": "Crown_Morgan_L2_Move_B",
+    "version": "L2_Move_B",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L2_Move_B.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L2_Move_B.png",
+    "sha256": "DB84CF6C2D5AE442331EE4176163B9B37ADD6CB1146E498DC9078E0935E69E57",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      40,
+      172,
+      17,
+      61
+    ],
+    "registration": [
+      0.7913663800722525,
+      0.6358990744229671,
+      -2.6487408080778647
+    ],
+    "reference": "Move_A"
+  },
+  {
+    "sprite": "Crown_Morgan_L2_Hit_Heavy",
+    "version": "L2_Hit_Heavy_alt",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L2_Hit_Heavy.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L2_Hit_Heavy.png",
+    "sha256": "077D8D7F34E91313FD4980EBA794891AA04A6A014924A15CCDF7DDF2EBC56BF3",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      33,
+      266,
+      30,
+      241
+    ],
+    "registration": [
+      0.9165344904043865,
+      1.8327623714139294,
+      3.0573937581767074
+    ],
+    "reference": "Hit_Light"
+  },
+  {
+    "sprite": "Crown_Morgan_L2_Drain_B",
+    "version": "L2_Drain_B",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L2_Drain_B.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L2_Drain_B.png",
+    "sha256": "D47471F8A743CEA858B82AD379BCB35F3C0FC814A1500318D2C3971680833F9C",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      66,
+      158,
+      65,
+      123
+    ],
+    "registration": [
+      0.8548178348044101,
+      -1.4825200670339598,
+      -0.4412214122192643
+    ],
+    "reference": "Drain_A"
+  },
+  {
+    "sprite": "Crown_Morgan_L3_Move_B",
+    "version": "L3_Move_B",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L3_Move_B.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L3_Move_B.png",
+    "sha256": "406E3EB80A07C9528AED33D119C9CA4137D0879A1FA1541F22AF7F0BB96D19A6",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      42,
+      195,
+      42,
+      57
+    ],
+    "registration": [
+      0.912219853719628,
+      1.3459072688416682,
+      -2.093381111219779
+    ],
+    "reference": "Move_A"
+  },
+  {
+    "sprite": "Crown_Morgan_L3_Hit_Heavy",
+    "version": "L3_Hit_Heavy",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L3_Hit_Heavy.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L3_Hit_Heavy.png",
+    "sha256": "2B35DAF9F9C65CD5E2F70BA4CC4A789A27659E37B644DAEBD1D8888E9884C393",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      63,
+      131,
+      58,
+      82
+    ],
+    "registration": [
+      0.841908008700298,
+      0.6901789974758986,
+      0.38070426377653627
+    ],
+    "reference": "Hit_Light"
+  },
+  {
+    "sprite": "Crown_Morgan_L4_Move_B",
+    "version": "L4_Move_B",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L4_Move_B.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L4_Move_B.png",
+    "sha256": "84FF106BAE36F693B9CC190AF2763493F1CECF32FB9B0497B4AB7EA2C457E6D0",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      30,
+      189,
+      14,
+      65
+    ],
+    "registration": [
+      0.8083010121597095,
+      1.4587476032783904,
+      -2.9519289237181874
+    ],
+    "reference": "Move_A"
+  },
+  {
+    "sprite": "Crown_Morgan_L4_Hit_Heavy",
+    "version": "L4_Hit_Heavy_alt",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L4_Hit_Heavy.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L4_Hit_Heavy.png",
+    "sha256": "C331F56DADEAB3BC0CB861CFAA511597C49AAF35949DB05DC9F7DA5E0FBF81F0",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      38,
+      223,
+      27,
+      266
+    ],
+    "registration": [
+      0.916284844549399,
+      1.0961265277619396,
+      1.015172147740153
+    ],
+    "reference": "Hit_Light"
+  },
+  {
+    "sprite": "Crown_Morgan_L5_Move_B",
+    "version": "L5_Move_B",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L5_Move_B.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L5_Move_B.png",
+    "sha256": "28FB4F60C1F4A214082BBC3B9FCEAD9B514262B91D679D4CFC23C73D046777FC",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      46,
+      134,
+      29,
+      72
+    ],
+    "registration": [
+      0.8675186233127512,
+      -0.02967621800464244,
+      -1.553207518200894
+    ],
+    "reference": "Move_A"
+  },
+  {
+    "sprite": "Crown_Morgan_L5_Hit_Heavy",
+    "version": "L5_Hit_Heavy_alt",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L5_Hit_Heavy.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L5_Hit_Heavy.png",
+    "sha256": "FC749B83E1538BE8136AE6B030E8B4ECFBBB181773F95B240EE929CD211069EE",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      29,
+      179,
+      23,
+      243
+    ],
+    "registration": [
+      0.7810319019248936,
+      0.5793686128304456,
+      2.097450929596105
+    ],
+    "reference": "Hit_Light"
+  },
+  {
+    "sprite": "Crown_Morgan_L5_Drain_B",
+    "version": "L5_Drain_B",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L5_Drain_B.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L5_Drain_B.png",
+    "sha256": "F909959452AF1E8FAFA8E36A3A6D701FA8DF76C4063D9D746E7410E286DA0781",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      76,
+      133,
+      92,
+      107
+    ],
+    "registration": [
+      0.8533484327337285,
+      -0.4048597596088849,
+      -0.20318922798202324
+    ],
+    "reference": "Drain_A"
+  },
+  {
+    "sprite": "Crown_Morgan_L5_Idle_B",
+    "version": "L5_Idle_B",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L5_Idle_B.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L5_Idle_B.png",
+    "sha256": "648FDEA43775C661E7AE30B0FD8CDFCA98AF6A962A0642C14546FDFEBD231826",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      58,
+      127,
+      57,
+      112
+    ],
+    "registration": [
+      0.7569266582524272,
+      0.0592755715753416,
+      0.24193421820565678
+    ],
+    "reference": "Idle_A"
+  },
+  {
+    "sprite": "Crown_Morgan_L5_Fatigue_A",
+    "version": "L5_Fatigue_A",
+    "original": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Previous/Crown_Morgan_L5_Fatigue_A.png",
+    "draft": "ArtSources/Animations/FrameBakeSources/morgan-redraw-2026-11-21/Approved/Crown_Morgan_L5_Fatigue_A.png",
+    "sha256": "F8D3DF1B6C93770CBB494F8C1C8BF8B6A933E56A46652BBBD3A02236F850F9C1",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_margins": [
+      60,
+      106,
+      51,
+      28
+    ],
+    "registration": [
+      0.7420664223299762,
+      0.39987495524302413,
+      -0.25873634946058593
+    ],
+    "reference": "Idle_A"
+  }
+]

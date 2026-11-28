@@ -1,0 +1,13 @@
+# 食人魔战锚手脱手战锚和锁链原画
+
+两张原画由内置 imagegen 独立生成。参照为待机 A、待机 B 和攻击帧持链手的局部。战锚完整横姿保存在 GroundImpact_Generated，GroundImpact 为斜置并裁切后的导入源。GroundChainLink 为完整链节原画。运行图位于同名 Resources 目录。
+
+`Crown_GOB_GrizzikFusion_OgreBattleAnchor_GroundChainLink_Calibrated.png` 是导入用校色稿。校色以当前整帧重绘的远程攻击源图中持链手外侧链环的像素为准，将链节的明暗分位映射到对应的描边、铁灰过渡和高光。原画和运行图共用链节轮廓，校色保持透明度。
+
+## 战锚提示词
+
+Use case: stylized-concept. Create an entirely new isolated transparent PNG game sprite of the ogre's held battle anchor shown in both reference character poses. Reference both idle poses for the WEAPON ONLY. Draw the same weapon in side elevation, rotated in the plane until horizontal, with the steel eye-ring on the left, straight shaft and one brown leather-wrapped handheld section around the middle, and the large broad double hooked crown at the right. A small flat rectangular crossbar sits near the ring. The large, crescent-shaped two-pronged crown is the important silhouette: across the hooks its width is about half the full ring-to-crown length, with substantial broad aged metal cheeks, sharp hooked tips, a central spear peak and the same bevels as the idle weapon. Follow the idle sprite proportions, particularly the short thick shaft and the bulky wide head. Match the idle sprites' warm gray worn metallic highlights, darker warm steel bevels, black outlines, and painterly in-game illustration. Asset occupies most of a landscape canvas horizontally. Orthographic single object with transparent open spaces between hooks and inside the eye-ring. No character, hand, chain, floor, shadow, motion, lettering, inventory trim or effects.
+
+## 链节提示词
+
+Use case: stylized-concept. Independently redraw an isolated tileable game sprite module of exactly two small intertwined iron links for the ogre's battle-anchor chain. The first reference is the authoritative close-up of the chain around the hand, the second shows it on the character. Draw ONLY two interlocking oval forged links, going left to right on a level line, one face-on and the next partly edge-on; their ends reach left and right so repeated copies look connected. Use the reference's visibly warm taupe iron with brown charcoal dark outlines, medium dusty warm gray-brown iron and small beige-gray highlights. Light example #CBB3A9, mid example #9A8177, deep example #51423D, outline #171211. Match the hand-chain contour thickness, low saturation, and matte beveled painterly strokes. Compact two-link length-to-height ratio near 3:1, presented horizontally at large scale on real transparent background. Open holes inside the links. No blue/cyan cast, silver-white chrome, gold, orange rust, sparkle, background, hand, other links or objects.

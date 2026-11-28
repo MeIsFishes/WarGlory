@@ -1,0 +1,144 @@
+{
+  "visual": "Northern_HalfMammoth",
+  "method": "built-in imagegen; independent single-frame raster edits/generations",
+  "approvedAttachmentSha256": "1ee620d3a5c6ff75ddd8bcbe566e82eea0fb0616ce89017d104b8f7aad3de5cd",
+  "referenceOrder": [
+    "approved idle A",
+    "matching historical full PNG action pose"
+  ],
+  "sharedGenerationPrompt": "Draw a SINGLE standalone full-body frame for a production 2D fantasy strategy game. INPUT IMAGE 1 is the USER-APPROVED Northern Half-Mammoth idle A, the exact model sheet and master art for anatomy, materials, color, art style, and weapon. INPUT IMAGE 2 is the existing animation pose for this exact frame, use as a strict joint/hoof/spear angle pose guide and CAMERA / CAMERA SCALE guide, discard its old rendering style. Repaint pose guide as the SAME approved character. Match color and style of IMAGE 1 literally: warm ivory long swept hair grouped into big matte tufts with taupe shadow shapes, gray broad-plane exposed gray face and abdomen, single large forward curved ivory horn, dark navy sash with existing cloth cut, four thick original hooved animal legs plus two humanoid arms, original short animal muzzle NO elephant trunk. Exact approved very long straight brown spear, pointed grey steel spearhead, small wood-brown socket, preserve consistent true-length and use natural foreshortening only. Match contrast, no dark black outline, no extra equipment or accessories; right-facing 3/4 same as guides. Scale and place by body and feet of pose reference, retain same exact ground contact and hoof action as pose reference, wide enough safe margins around complete spear and horn, never crop. Transparent alpha. No colored pixels, noise, glow or debris outside character, no background, no text, no effects. No cast shadow. Many-segment small fur rendering is forbidden, use the large clean shapes of image 1.",
+  "frames": [
+    {
+      "key": "Crown_NOR_MAM_Pose_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Crown_NOR_MAM_Pose_01.png",
+      "prompt": "用户批准附件作为待机 A。仅清理低 Alpha 边缘并按原生预览尺度配准。",
+      "registration": {
+        "scale": 0.95,
+        "canvasShiftFraction": [
+          0.018,
+          0.014
+        ]
+      }
+    },
+    {
+      "key": "Crown_NOR_MAM_Pose_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Crown_NOR_MAM_Pose_02.png",
+      "prompt": "Idle B breathing: only a few pixels of raised upper chest/head, proud and alert; keep feet, ground plane and pose guide framing. Hands hold same long spear at the same diagonal and length. Read like the next idle pose of the exact same sprite.",
+      "registration": {
+        "scale": 0.97,
+        "canvasShiftFraction": [
+          0.021,
+          0.014
+        ]
+      }
+    },
+    {
+      "key": "Crown_NOR_MAM_Move_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Crown_NOR_MAM_Move_01.png",
+      "prompt": "Walk A support phase: carefully follow the precise leg phase on pose image 2, preserve WHICH near/far fore and hind hoof are bearing weight versus lifted/moving on that image; keep the hoof lift low. The alternate walk B has the reciprocal leg phase. Lean subtly in movement while maintaining core proportions. Do not reuse a stationary stance.",
+      "registration": {
+        "scale": 0.99,
+        "canvasShiftFraction": [
+          0.005,
+          0.003
+        ]
+      }
+    },
+    {
+      "key": "Crown_NOR_MAM_Move_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Crown_NOR_MAM_Move_02.png",
+      "prompt": "Walk B support phase: carefully follow the precise leg phase on pose image 2, preserve WHICH near/far fore and hind hoof are bearing weight versus lifted/moving on that image; keep the hoof lift low. The alternate walk A has the reciprocal leg phase. Lean subtly in movement while maintaining core proportions. Do not reuse a stationary stance.",
+      "registration": {
+        "scale": 0.98,
+        "canvasShiftFraction": [
+          0.004,
+          0.006
+        ]
+      }
+    },
+    {
+      "key": "Crown_Northern_HalfMammoth_PrimaryAttack_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Crown_Northern_HalfMammoth_PrimaryAttack_01.png",
+      "prompt": "全身方形透明帧。按原动作图的低姿水平前刺重画，保留批准稿的长矛、灰皮、象牙白大毛束、单角、蓝腰布、两手和四蹄。远离边界、无光晕、无背景、无特效。",
+      "registration": {
+        "scale": 0.95,
+        "canvasShiftFraction": [
+          0.042,
+          0.062
+        ]
+      }
+    },
+    {
+      "key": "Crown_Northern_HalfMammoth_PrimaryAttack_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Crown_Northern_HalfMammoth_PrimaryAttack_02.png",
+      "prompt": "Normal spear strike B: transfer genuinely different diagonal UPWARD shove pose from image 2: head and chest lifted, front arm straightens upward-right, back hand drives spear diagonally up, both grips wrap correctly, all four legs brace. Retain long straight spear; no effects.",
+      "registration": {
+        "scale": 0.9,
+        "canvasShiftFraction": [
+          0.04,
+          0.014
+        ]
+      }
+    },
+    {
+      "key": "Crown_NOR_MAM_Pose_09",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Crown_NOR_MAM_Pose_09.png",
+      "prompt": "Horn Toss: snap head and huge curved horn UP to the right, chin lifted, chest raised, knees braced, both hands keep the full spear lowered diagonally across body, never hide it. No target or effects.",
+      "registration": {
+        "scale": 0.9,
+        "canvasShiftFraction": [
+          0.045,
+          0.012
+        ]
+      }
+    },
+    {
+      "key": "Crown_NOR_MAM_Pose_07",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Crown_NOR_MAM_Pose_07.png",
+      "prompt": "Light hit: small backward recoil, shoulders dip, flinch in face, full spear retained in both hands, all feet and exact existing ordinary light recoil placement as image 2. No hit effects.",
+      "registration": {
+        "scale": 0.94,
+        "canvasShiftFraction": [
+          0.04,
+          0.016
+        ]
+      }
+    },
+    {
+      "key": "Crown_NOR_MAM_Pose_08",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Crown_NOR_MAM_Pose_08.png",
+      "prompt": "Heavy hit/death source: the torso noticeably jerks and twists backward away from a blow from the right, forelegs brace, both hands retain the complete spear roughly across the waist as seen in pose guide. Distinct large recoil, facial grimace, no hit sparks or motion trail.",
+      "registration": {
+        "scale": 0.88,
+        "canvasShiftFraction": [
+          0.055,
+          0.022
+        ]
+      }
+    },
+    {
+      "key": "Crown_NOR_MAM_Fatigue_01",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Fatigue/Crown_NOR_MAM_Fatigue_01.png",
+      "prompt": "重新设计整帧疲劳闭口吸气。四蹄从左到右分出近侧后、远侧后、近侧前、远侧前，每个蹄的落点和腿身连接都清楚可见。垂头、耸肩，一手握支地长矛、一手扶近侧前腿。沿批准稿的象牙白大毛束、灰胸脸、单弯角和深蓝腰布。",
+      "registration": {
+        "scale": 0.795,
+        "canvasShiftFraction": [
+          0.075,
+          0.121
+        ]
+      }
+    },
+    {
+      "key": "Crown_NOR_MAM_Fatigue_02",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_HalfMammoth/Fatigue/Crown_NOR_MAM_Fatigue_02.png",
+      "prompt": "沿新疲劳 A 的四蹄、两手和矛尾位置整帧重绘呼气相位，略降低胸肩、放松眼部并微张口。保持四条腿各自有可辨的蹄、主体和装备尺寸一致、完整透明画布。",
+      "registration": {
+        "scale": 0.795,
+        "canvasShiftFraction": [
+          0.075,
+          0.121
+        ]
+      }
+    }
+  ]
+}

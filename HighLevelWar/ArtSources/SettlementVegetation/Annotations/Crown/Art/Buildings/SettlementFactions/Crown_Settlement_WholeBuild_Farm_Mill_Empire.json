@@ -1,14 +1,16 @@
 {
- "Version":1,
- "SpriteKey":"Crown_Settlement_WholeBuild_Farm_Mill_Empire",
- "Width":1774, "Height":887,
- "SourceHash":"bfa8de75db7ee91c6335edf392d6ca77741ff731ea14f15513c23250c64719e6",
- "LayoutPath":"Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
- "LayoutHash":"6ae2e614aaca449d70683c98b0ee2f8949da429050012ce1975a938011cad290",
- "GroundAnnotation":"ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_WholeBuild_Farm_Mill_Empire.png",
- "AtlasColumns":4, "AtlasRows":2,
- "Roads":"Construction subject only; courtyard roads inherited from forest-farm base model",
- "Vegetation":"White labels grass and green leaves; entities mask protects source-aligned bushes and crops; golden wheat and red fruits are protected materials.",
- "Ground":"Opaque grayscale; source-aligned per-cell contact feather only; plants/buildings/props/blank gutters protected.",
- "ManualProtectionBoxesTopLeft1254":""
+ "Version": 1,
+ "SpriteKey": "Crown_Settlement_WholeBuild_Farm_Mill_Empire",
+ "Width": 5016,
+ "Height": 2508,
+ "SourceHash": "63b5970608b7eff55dd450a65c44ffe3755ecf72132e943d9d0c9a056ba2f460",
+ "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
+ "LayoutHash": "28af0f6f15f450c00e5d1aec9bb4843ae30ced9e1f948ab843654485943b96be",
+ "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_WholeBuild_Farm_Mill_Empire.png",
+ "AtlasColumns": 4,
+ "AtlasRows": 2,
+ "Roads": "Full settlement road guide repeated in each active atlas cell.",
+ "Vegetation": "White labels grass and green leaves; entities mask protects source-aligned bushes and crops; golden wheat and red fruits are protected materials.",
+ "Ground": "Opaque grayscale; complete model coverage derived from the original foundation and subject annotations.",
+ "ManualProtectionBoxesTopLeft1254": ""
 }
