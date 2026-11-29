@@ -38,6 +38,8 @@ namespace HighLevelWar
         public int UsedFirstAttackModes;
         public int SpRecoveryBlockedOwnTurn;
         public int TemporaryShield,TemporaryShieldExpiresOnOwnTurn;
+        // Typed portions of TemporaryShield; its remainder absorbs all damage.
+        public int PhysicalBarrier,MagicalBarrier;
         public bool FacingLeft;
         public int GrantedShieldRemaining,GrantedShieldCapacity;
         [UnityEngine.SerializeReference] public CrownChannelState Channel;
@@ -78,7 +80,7 @@ namespace HighLevelWar
             Buffs.Clear();Skills.Clear();Sp=SpRecoveryBlockedOwnTurn=UsedFirstAttackModes=0;
             Channel=null;Summon=null;
             GrantedShieldRemaining=GrantedShieldCapacity=0;
-            TemporaryShield=TemporaryShieldExpiresOnOwnTurn=0;
+            TemporaryShield=TemporaryShieldExpiresOnOwnTurn=PhysicalBarrier=MagicalBarrier=0;
             FacingLeft=false;
             AttributeSources?.Clear(); Attributes?.Clear(); AttributeArmy=null; AttributesReady=false;
             Strategy?.Clear();
@@ -216,7 +218,7 @@ namespace HighLevelWar
     }
     [Serializable] public sealed class CrownPlayerLog { public List<string> Lines=new(); }
     [Flags]
-    public enum CrownHitPresentationOptions { None=0, KeepPosition=1, KeepFacing=2, Simultaneous=4, MuteSound=8, ReplaceImpactEffect=16, CenteredFireBurst=32, BurningTick=64, DispelBurning=128 }
+    public enum CrownHitPresentationOptions { None=0, KeepPosition=1, KeepFacing=2, Simultaneous=4, MuteSound=8, ReplaceImpactEffect=16, CenteredFireBurst=32, BurningTick=64, DispelBurning=128, MuteDefaultSound=256 }
 
     [Serializable] public struct CrownPropagationCell
     {
@@ -228,17 +230,20 @@ namespace HighLevelWar
         public CrownDelayedAreaState Area;
         public CrownPropagationCell[] PropagationCells;
         public string PropagationSkillId;
+        public float PropagationArrival;
         // The following committed journal entries belong to this event's shared impact.
         public int AreaResultCount;
         public float AreaFlightSeconds;
         public int SpellBeat, SpellEventCount;
+        public float WardContact;
+        public int FrostWidth, FrostHeight, FrostAngle, FrostVariation;
         public ECrownSpellEffect SpellEffect;
         public CrownUnitBuff SpellStatus;
         public bool ChainBlast;
         public CrownCell ChainBlastCenter;
         public int ChainBlastBlockedDirections;
         public string Kind; public int Actor,Target,ShieldLoss,HpLoss,HpAfter,ShieldAfter;
-        public int TemporaryShieldLoss,TemporaryShieldAfter;
+        public int TemporaryShieldLoss,TemporaryShieldAfter,PhysicalBarrierAfter,MagicalBarrierAfter;
         public bool EmpoweredDamage;
         // Inverse transport of CrownDamageEvent.PlayHitReaction; default false preserves older journals.
         public bool SuppressHitReaction;
@@ -252,6 +257,7 @@ namespace HighLevelWar
         public string SubjectId,AttackId;
         public int ChainIndex;
         public bool HasEffectOrigin;
+        public bool IsBuildingAttack => Actor < 0 && Kind == "攻击" && HasEffectOrigin && !string.IsNullOrEmpty(SubjectId);
         public UnityEngine.Vector2 EffectOrigin;
         public bool HasAimCell;
         public CrownCell AimCell;

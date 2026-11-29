@@ -8,7 +8,7 @@ TaskContextFrameAnimationEvent；BbxCommon.TaskContextFrameAnimationEvent。非�
 
 承载一次通用动画帧事件的动画、帧位置与音效输出。适用于通用音效图，也作为业务动画事件 Context 的共享输入。输出作用域独立持有声音，事件结束不会自动终止已提交音效。
 
-同样用于实例创建、交互及普通提示的音效图；非逐帧请求可不提供 Animation。需要循环、音高或并发等选项时，AudioOutput 必须实现可选扩展 IFrameAnimationAudioOptionsOutput；循环句柄由实例持有并在实例销毁时停止。
+同样用于实例创建、交互及普通提示的音效图；非逐帧请求可不提供 Animation。需要循环、音高或声像等选项时，AudioOutput 必须实现可选扩展 IFrameAnimationAudioOptionsOutput；循环句柄由实例持有并在实例销毁时停止。
 
 ## 3. 字段列表
 

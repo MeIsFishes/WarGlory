@@ -143,8 +143,8 @@ namespace HighLevelWar
             try
             {
                 if(strikes>1 && (data.DependsOnTargetHealth || data.Factors.Exists(f=>f.TargetHpBelowPercent>0)))
-                    return TargetHealthKillProbability(data,strikes,target.Hp,checked(target.Shield+target.TemporaryShield));
-                return KillProbability(data.Minimum,data.Maximum,strikes,target.Hp,checked(target.Shield+target.TemporaryShield),data.Bonus,data.Armor,0,data.Reduction,data.RollInfo.Mode);
+                    return TargetHealthKillProbability(data,strikes,target.Hp,checked(target.Shield+CrownTemporaryShieldRules.Available(target,data.Profile.EffectiveTags)));
+                return KillProbability(data.Minimum,data.Maximum,strikes,target.Hp,checked(target.Shield+CrownTemporaryShieldRules.Available(target,data.Profile.EffectiveTags)),data.Bonus,data.Armor,0,data.Reduction,data.RollInfo.Mode);
             }
             finally{data.CollectToPool();}
         }
@@ -373,10 +373,10 @@ namespace HighLevelWar
                 snapshot.Read(s);var state=snapshot.State;
                 var actor=state.Units.Find(x=>x.Id==attacker.Id);var defender=state.Units.Find(x=>x.Id==target.Id);
                 if(actor==null || defender==null){result.Error=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0171");return result;}
-                actor.Hp=attacker.Hp;actor.Shield=attacker.Shield;actor.TemporaryShield=attacker.TemporaryShield;
+                actor.Hp=attacker.Hp;actor.Shield=attacker.Shield;actor.TemporaryShield=attacker.TemporaryShield;actor.PhysicalBarrier=attacker.PhysicalBarrier;actor.MagicalBarrier=attacker.MagicalBarrier;
                 // Follow-up AI forecasts may supply a target proxy with projected damage.
                 CrownFormationRules.ShieldDamaged(defender,Math.Max(0,defender.Shield-target.Shield));
-                defender.Hp=target.Hp;defender.Shield=target.Shield;defender.TemporaryShield=target.TemporaryShield;
+                defender.Hp=target.Hp;defender.Shield=target.Shield;defender.TemporaryShield=target.TemporaryShield;defender.PhysicalBarrier=target.PhysicalBarrier;defender.MagicalBarrier=target.MagicalBarrier;
                 foreach(var cell in path)
                 {
                     CrownBoardRules.FaceHorizontally(actor,cell.X-actor.Cell.X);
@@ -591,7 +591,7 @@ namespace HighLevelWar
                     int damage=ExpectedDamage(payload.Minimum,payload.Maximum,payload.Bonus,payload.Armor,
                         counter?attack.Unit.CounterDamageReduction:0,payload.Reduction,rollInfo.Mode);
                     if(CrownBuffRules.TrySpendMeleeGuard(state,target,attack.EffectiveTags,damage))damage=0;
-                    var hit=CrownTemporaryShieldRules.Absorb(target,damage);
+                    var hit=CrownTemporaryShieldRules.Absorb(target,damage,tags:attack.EffectiveTags);
                     CrownBoardRules.FaceToward(target,attacker);
                     hit.Actor=attacker.Id;hit.Target=target.Id;hit.Cell=target.Cell;hit.Kind=counter?"反击":"攻击";
                     hit.AttackId=attack.Definition.Id;
@@ -867,7 +867,7 @@ namespace HighLevelWar
             try{data.Process(context,target,cell,kind,index,count,chainIndex,chainStep);}finally{data.Release();}
         }
         /// <summary>One already-validated skill impact, including allies; no ordinary attack or counter selection.</summary>
-        internal static int SkillImpact(CrownBattleState state,CrownUnitState actor,CrownUnitState target,string attackId,double damageScale=1,CrownHitType hitType=CrownHitType.Inherit,bool preserveFacing=false)
+        internal static int SkillImpact(CrownBattleState state,CrownUnitState actor,CrownUnitState target,string attackId,double damageScale=1,CrownHitType hitType=CrownHitType.Inherit,bool preserveFacing=false,int flatBonus=0)
         {
             var context=TaskApi.CreateContext<TaskContextCrownAttack>();
             try
@@ -878,6 +878,8 @@ namespace HighLevelWar
                 var data=CrownAttackData.Acquire(state,actor,target,attackId);
                 try
                 {
+                    data.Minimum=checked(data.Minimum+flatBonus);
+                    data.Maximum=checked(data.Maximum+flatBonus);
                     data.Process(context,target,target.Cell,"区域伤害",1,1);
                     CrownBuffRules.CompleteAttackRound(context);
                     CrownResourceRules.Changed(state);

@@ -68,7 +68,7 @@ namespace HighLevelWar
             if(reversed){var swap=arrows.Decrease;arrows.Decrease=arrows.Increase;arrows.Increase=swap;}
         }
 
-        private static Button Arrow(RectTransform parent,string name,bool vertical,bool increase)
+        internal static Button Arrow(RectTransform parent,string name,bool vertical,bool increase)
         {
             var existing=parent.Find(name);
             var image=existing!=null?existing.GetComponent<Image>():CrownUiEditor.Image(name,parent,0,0,20,20,Color.white);

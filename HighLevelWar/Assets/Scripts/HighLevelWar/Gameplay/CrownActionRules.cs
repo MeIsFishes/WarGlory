@@ -69,6 +69,7 @@ namespace HighLevelWar
             }
             if(error!=null){CrownBattleLog.Abort(s);s.LastMessage=error;return error;}
             CrownChannelRules.Validate(s);
+            CrownMythicRitualRules.InterruptOccupied(s);
             RefreshVillagePresence(s);
             CrownEconomyRules.DeployCompleted(s);
             s.Revision++;CheckVictory(s);
@@ -96,7 +97,7 @@ namespace HighLevelWar
             if(!fromPointCandidates)
             {
                 if(u==null || u.Acted)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0007");
-                if(u.Channel!=null || CrownSummonRules.ActionBlocked(u))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
+                if(CrownChannelRules.BlocksActions(u) || CrownSummonRules.ActionBlocked(u))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
                 string error=CrownBoardRules.ValidatePath(s,u,a.Path,a.Destination);if(error!=null)return error;
                 string problem=a.Kind switch
                 {
@@ -109,8 +110,10 @@ namespace HighLevelWar
                 };
                 if(problem!=null)return BbxCommon.LocApi.GetLocText(problem);
             }
+            if(u.Channel?.Kind==ECrownChannelKind.LifeDrain)CrownChannelRules.Cancel(s,u,"action");
             bool moving=a.Path.Count>0;
             if(!Move(s,u,a))return null;
+            if(moving)CrownMythicRitualRules.InterruptOccupied(s);
             // Movement can dispatch effects and alter the weapon or its target before impact.
             if(moving)weapon=null;
             switch(a.Kind)
@@ -352,6 +355,7 @@ namespace HighLevelWar
         {
             CrownBuffRules.Dispatch(s,CrownCombatEventKind.OwnTurnEnded,player:s.CurrentPlayer);
             CrownTerritoryRules.ResolveEndTurnHazards(s);
+            CrownLifeDrainRules.OwnTurnEnded(s);
             RefreshVillagePresence(s);
             // The defender has had a complete turn, including its hazards, before the next side starts.
             if(s.PointScenario?.FinishTurn(s)==true)return;
@@ -364,6 +368,7 @@ namespace HighLevelWar
             {
                 CrownBuffRules.Dispatch(s,CrownCombatEventKind.OwnTurnEnded,player:s.CurrentPlayer);
                 CrownTerritoryRules.ResolveEndTurnHazards(s);
+                CrownLifeDrainRules.OwnTurnEnded(s);
                 RefreshVillagePresence(s);
                 CheckVictory(s);if(s.Winner!=-2)return;
             }

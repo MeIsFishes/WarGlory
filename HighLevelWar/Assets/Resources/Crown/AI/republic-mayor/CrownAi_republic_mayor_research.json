@@ -15,7 +15,12 @@
     "republic-citizen-stadium",
     "republic-pike-formation",
     "republic-horse-guild",
-    "republic-horse-armor-2"
+    "republic-horse-armor-2",
+    "republic-agriculture-guild",
+    "republic-wartime-law",
+    "republic-bodkin-arrow-3",
+    "republic-horse-armor-3",
+    "republic-bloodline"
   ],
   "ScoreOverrides": {
     "republic-merchant-guild": "AiRepublicTechnologyScore",
@@ -32,7 +37,12 @@
     "republic-citizen-stadium": "AiRepublicTechnologyScore",
     "republic-pike-formation": "AiRepublicTechnologyScore",
     "republic-horse-guild": "AiRepublicTechnologyScore",
-    "republic-horse-armor-2": "AiRepublicTechnologyScore"
+    "republic-horse-armor-2": "AiRepublicTechnologyScore",
+    "republic-agriculture-guild": "AiRepublicTechnologyScore",
+    "republic-wartime-law": "AiRepublicTechnologyScore",
+    "republic-bodkin-arrow-3": "AiRepublicTechnologyScore",
+    "republic-horse-armor-3": "AiRepublicTechnologyScore",
+    "republic-bloodline": "AiRepublicTechnologyScore"
   },
   "Priorities": {
     "republic-merchant-guild": 125,
@@ -49,6 +59,11 @@
     "republic-citizen-stadium": 115,
     "republic-pike-formation": 110,
     "republic-horse-guild": 110,
-    "republic-horse-armor-2": 110
+    "republic-horse-armor-2": 110,
+    "republic-agriculture-guild": 130,
+    "republic-wartime-law": 125,
+    "republic-bodkin-arrow-3": 120,
+    "republic-horse-armor-3": 115,
+    "republic-bloodline": 110
   }
 }

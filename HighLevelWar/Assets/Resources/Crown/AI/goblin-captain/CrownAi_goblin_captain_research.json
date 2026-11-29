@@ -1,0 +1,42 @@
+{
+  "SharedKey": "CrownAi_shared_research",
+  "Technologies": [
+    "goblin-patchwork-armor",
+    "goblin-forest-passage",
+    "goblin-fang-arms",
+    "goblin-rations",
+    "goblin-blackjack",
+    "goblin-fang-arms-2",
+    "goblin-patchwork-armor-2",
+    "goblin-rations-2",
+    "goblin-heavy-powder",
+    "goblin-lightning-chain",
+    "goblin-healing-chain"
+  ],
+  "ScoreOverrides": {
+    "goblin-patchwork-armor": "AiRepublicTechnologyScore",
+    "goblin-fang-arms": "AiRepublicTechnologyScore",
+    "goblin-rations": "AiRepublicTechnologyScore",
+    "goblin-blackjack": "AiRepublicTechnologyScore",
+    "goblin-fang-arms-2": "AiRepublicTechnologyScore",
+    "goblin-patchwork-armor-2": "AiRepublicTechnologyScore",
+    "goblin-heavy-powder": "AiRepublicTechnologyScore",
+    "goblin-healing-chain": "AiRepublicTechnologyScore",
+    "goblin-forest-passage": "AiRepublicTechnologyScore",
+    "goblin-lightning-chain": "AiRepublicTechnologyScore",
+    "goblin-rations-2": "AiRepublicTechnologyScore"
+  },
+  "Priorities": {
+    "goblin-patchwork-armor": 120,
+    "goblin-fang-arms": 115,
+    "goblin-rations": 105,
+    "goblin-blackjack": 125,
+    "goblin-fang-arms-2": 120,
+    "goblin-patchwork-armor-2": 105,
+    "goblin-heavy-powder": 130,
+    "goblin-healing-chain": 90,
+    "goblin-forest-passage": 118,
+    "goblin-lightning-chain": 100,
+    "goblin-rations-2": 105
+  }
+}

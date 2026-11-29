@@ -11,3 +11,5 @@
 动作如潮的「闪光施法」Crown_ActionSurge_FlashCast.wav 来自 SpritePilot 的 [Spell cast](https://spritepilot.com/free-game-assets/sound-effects/magic#spell-cast)，CC0。沿用选定试听版本的起音与包络，转换为 48 kHz 单声道 PCM，时长 1.220 秒。
 
 英雄升阶的「短施法音」Crown_HeroLevelUp_ShortCast.wav 来自 Bastianhallo 的 [Magic spell](https://freesound.org/people/Bastianhallo/sounds/682635/)，CC0。沿用选定试听版本的起音与包络，转换为 48 kHz 双声道 PCM，时长 0.857 秒。
+
+寒冰护体的「霜盾展开」使用 spookymodem 的 Magic Shield。游戏音频 Crown_Sophia_Ward.wav 截取原录音约 1.145 至 1.410 秒，调整音量并淡入淡出。[原作](https://opengameart.org/content/magic-shield) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)

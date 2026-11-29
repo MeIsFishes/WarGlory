@@ -36,6 +36,8 @@
 
 审判类科技可用圣剑和法典表达宣判。以[异端审判](../../../../Assets/Resources/Crown/Art/Technology/Crown_Tech_republic_inquisition.png)为例，竖直圣剑与展开的红封法典构成对称轮廓，金白光集中在剑尖和书脊之间。
 
+构装体科技以器械部件表现研究效果。学徒制以铆锤和带黄铜铆钉的护板表现加固，轮轴技术用斜侧视角露出木轮中心的轴头。两者使用相同的浅海军蓝底色。
+
 学术类科技可用观测仪器与文献表达研究。[经院哲学](../../../../Assets/Resources/Crown/Art/Technology/Crown_Tech_republic_scholasticism.png)用黄铜浑仪和卷轴形成紧凑轮廓，环间留出可识别的负形。
 
 冲刺类能力图标以完整长矛和沿矛杆向矛尖延伸的风痕表达方向，科技版本保持浅蓝满底与简洁金属、木质块面；图标中不叠加盾牌。当前参考为[冲锋图标](../../../../Assets/Resources/Crown/Art/Technology/Crown_Tech_empire_charge.png)，完整源图保存在`ArtSources/General/Originals/Crown/Art/Technology/`。
@@ -44,7 +46,7 @@
 
 碾压冲锋的主体是一匹向前奔跃的棕色战马前半身，用钢护额、深色鬃毛和前蹄形成小尺寸轮廓。技能栏和科技树各使用同一主体与各自的标准底色。
 
-哥布林通用攻防沿用既有装备图标。专属科技以木铁器具、粗皮革和巫术意象配浅蓝底。科技授予的可见被动沿用同一张浅蓝图标。
+哥布林通用攻防沿用既有装备图标。专属科技以木铁器具、粗皮革和巫术意象配浅蓝底。科技授予的可见被动沿用同一张浅蓝图标。吸血蝙蝠用展开皮翼、短獠牙和一枚红色液滴表现回血，科技与被动共用 `Crown_Tech_goblin_vampiric_bats`。
 
 ## 5. 人物规格
 

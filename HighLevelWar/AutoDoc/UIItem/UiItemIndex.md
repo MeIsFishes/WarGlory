@@ -34,7 +34,7 @@
 | `UiTweenRaycastTarget` | 在 Tween 曲线两端切换射线检测开关。 |
 | `UiTweenScale` | 对 UI 对象的 localScale 做 Tween。 |
 | `UiChoiceButton` | 显示带旗帜、头像或纯色块的当前选项，文字可选，并向页面请求选择。 |
-| `UiChoicePopup` | 提供普通滚动下拉、适配按钮宽度的纯色块列表、键盘选择与可延时悬停阅读的右侧资料窗。 |
+| `UiChoicePopup` | 提供普通滚动下拉、适配按钮宽度的纯色块列表、键盘选择与使用局内共用悬浮窗的选项资料预览。 |
 | `UiScrollbarArrows` | 为横纵滚动条提供两端步进按钮，并根据端点和内容范围更新可用状态。 |
 | [CrownSpriteVisual](CrownSpriteVisual/CrownSpriteVisual.md) | 在战场作者矩形上绘制 Sprite、纹理及 RenderTexture 地表，复用动画帧及 UV 配准。 |
 | [CrownBattleSpriteViewport](CrownBattleSpriteViewport/CrownBattleSpriteViewport.md) | 以相机导航固定战场及状态 UI，并管理视口、显隐与纹理生命周期。 |

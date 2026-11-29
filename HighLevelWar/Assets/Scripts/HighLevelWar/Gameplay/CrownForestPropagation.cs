@@ -89,14 +89,25 @@ namespace HighLevelWar
                 cells[i]=new CrownPropagationCell{Cell=entry.Cell,Depth=entry.Depth,VisibilityMask=mask};
             }
             CrownBattleLog.Add(context.State,new CrownBattleEvent{Kind="技能动画",Actor=context.Unit.Id,
-                PropagationCells=cells,PropagationSkillId=context.Skill.Id,
                 Target=context.Target?.Id??context.Unit.Id,Cell=context.Cell,SubjectId=context.Skill.AnimationGroup});
             var struck=SimplePool<HashSet<int>>.Alloc();
             struck.Clear();
             try
             {
+                var style=DataApi.GetData<CrownPresentationData>().PropagationStyle(context.Skill.Id);
+                int depth=-1;
                 foreach(var entry in reached)
                 {
+                    if(entry.Depth!=depth)
+                    {
+                        depth=entry.Depth;
+                        // One beat owns every hit at this BFS depth, including layers with only empty cells.
+                        CrownBattleLog.Present(context.State,new CrownBattleEvent{Kind="树林传播",Actor=context.Unit.Id,
+                            Target=context.Unit.Id,Cell=entry.Cell,SpellEffect=ECrownSpellEffect.ForestFire,SpellBeat=depth+1,
+                            PropagationArrival=depth*style.SecondsPerLayer,PropagationCells=depth==0?cells:null,
+                            PropagationSkillId=depth==0?context.Skill.Id:null,
+                            ActionDuration=depth==0?cells[cells.Length-1].Depth*style.SecondsPerLayer+style.FadeSeconds:0});
+                    }
                     var target=CrownBoardRules.UnitAt(context.State,entry.Cell);
                     if(target==null || target.Hp<=0 || !struck.Add(target.Id))continue;
                     CrownCombatRules.SkillImpact(context.State,context.Unit,target,attackId,Math.Pow(retention,entry.Depth),hitType);

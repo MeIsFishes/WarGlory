@@ -26,10 +26,10 @@ namespace HighLevelWar.Editor
             var skill=DataApi.GetData<CrownSkillCsvData>("goblin-mortar");
             var attack=DataApi.GetData<CrownAttackCsvData>(skill.AttackId);
             Check(definition.Tier==1 && definition.Gold==80 && definition.Food==0 && definition.Hp==20 && definition.Supply==4,"recruitment and unit values");
-            Check(attack.SkillOnly && attack.DamageMin==8 && attack.DamageMax==18 && attack.MinRange==3 && attack.MaxRange==5 && !attack.Reload,"skill-only payload values and no reload buff");
+            Check(attack.SkillOnly && attack.DamageMin==10 && attack.DamageMax==14 && attack.MinRange==3 && attack.MaxRange==5 && !attack.Reload && attack.ReloadTurns==0,"skill-only payload values and no reload buff");
             Check(skill.Cooldown==0 && skill.SpCost==0 && skill.UsesAttackAction,"no cooldown and attack action");
             Check(definition.SupportsFaction(CrownFaction.Goblin),"Goblin recruitment roster");
-            Check(definition.FootprintWidth==2 && definition.FootprintHeight==1,"horizontal two-cell footprint");
+            Check(definition.FootprintWidth==1 && definition.FootprintHeight==1,"single-cell footprint");
             foreach(string key in new[]{skill.CastCellTask,skill.TargetTask,skill.EffectTask})
                 Check(TaskApi.ValidateImmediateDefinition(key,typeof(TaskContextCrownSkill))==null,key+" immediate validation");
             Check(true,"all three Task stages are immediate definitions");
@@ -40,42 +40,43 @@ namespace HighLevelWar.Editor
             {
                 var usedSkill=DataApi.GetData<CrownSkillCsvData>(unitId==definition.Id?skill.Id:"catapult");
                 var ownerHits=new HashSet<int>();
+                var landings=new HashSet<CrownCell>();
                 for(uint seed=1;seed<=32;seed++)
                 {
                     var fixture=ObjectPool<CrownBattleComponent>.Alloc();
                     try
                     {
                         var map=new CrownMapDefinition{Id="mortar-verification",Width=16,Height=16};
-                        var state=fixture.State=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false,Phase=CrownPhase.Ready,RandomState=seed,
+                        var state=fixture.State=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false,Phase=CrownPhase.Ready,RandomState=unchecked(seed*2654435761u),
                             Armies=new[]{new CrownArmyState{Info={Team=0,OwnTurn=1}},new CrownArmyState{Info={Team=1,OwnTurn=1}},new CrownArmyState{Info={Team=0,OwnTurn=1}}},
                             Intel=new[]{new CrownIntel(),new CrownIntel(),new CrownIntel()}};
                         var actor=CrownEconomyRules.AddUnit(state,unitId,0,new CrownCell(2,6),false);
                         if(unitId==definition.Id && seed==1)
                         {
                             var footprint=CrownBoardRules.Footprint(actor);
-                            Check(footprint.Width==2 && footprint.Height==1 && footprint.Center==new Vector2(2.5f,6),"2x1 center and rectangular geometry");
-                            Check(CrownBoardRules.UnitAt(state,new CrownCell(2,6))==actor && CrownBoardRules.UnitAt(state,new CrownCell(3,6))==actor,"both occupied cells select the same mortar");
-                            Check(CrownBoardRules.FootprintCost(state,CrownBoardRules.UnitData(actor),new CrownCell(15,6))<0,"right edge rejects a partial footprint");
+                            Check(footprint.Width==1 && footprint.Height==1 && footprint.Center==new Vector2(2,6),"single-cell center");
+                            Check(CrownBoardRules.UnitAt(state,new CrownCell(2,6))==actor && CrownBoardRules.UnitAt(state,new CrownCell(3,6))!=actor,"selection matches the occupied cell");
+                            Check(CrownBoardRules.FootprintCost(state,CrownBoardRules.UnitData(actor),new CrownCell(15,6))>=0,"single-cell footprint fits at the map edge");
                             var step=new List<CrownCell>{new CrownCell(3,6)};
-                            Check(CrownBoardRules.ValidatePath(state,actor,step,step[0])==null,"two-cell overlap with its own old position allows movement");
+                            Check(CrownBoardRules.ValidatePath(state,actor,step,step[0])==null,"movement to the adjacent cell");
                             var settlement=new CrownBuildingDefinition{Id="mortar-deployment",Anchor=new CrownCell(10,10),Members=new List<CrownCell>{new CrownCell(11,10)},Owner=0};
                             map.Buildings.Add(settlement);
                             var order=new CrownBuildingState{Id=settlement.Id,Owner=0,UnitId=definition.Id};
-                            Check(CrownEconomyRules.DeploymentCell(state,order,out var deployed,unitData:definition) && new CrownUnitFootprint(deployed,definition).Fits(settlement),"recruitment deployment fits the complete 2x1 footprint");
+                            Check(CrownEconomyRules.DeploymentCell(state,order,out var deployed,unitData:definition) && new CrownUnitFootprint(deployed,definition).Fits(settlement),"recruitment deployment fits the footprint");
                             map.Buildings.Remove(settlement);
                         }
                         var center=new CrownCell(6,6);
                         for(int y=5;y<=7;y++)for(int x=5;x<=7;x++)
                             CrownEconomyRules.AddUnit(state,"Empire_Knight",(x+y)%3,new CrownCell(x,y),false,shield:0);
                         uint before=state.RandomState;
-                        var query=(TaskContextCrownSkill)queryMethod.Invoke(null,new object[]{state,actor,usedSkill,center,true});
+                        var query=(TaskContextCrownSkill)queryMethod.Invoke(null,new object[]{state,actor,usedSkill,center,true,null,false});
                         try
                         {
                             var hints=(List<CrownCell>)hintsField.GetValue(query);
                             var cells=(List<CrownCell>)cellsField.GetValue(query);
                             if(unitId==definition.Id)
                             {
-                                if(hints.Count!=5 || hints.Any(c=>Math.Abs(c.X-center.X)+Math.Abs(c.Y-center.Y)>1))throw new InvalidOperationException("Cross geometry");
+                                if(hints.Distinct().Count()!=9 || hints.Any(c=>Math.Max(Math.Abs(c.X-center.X),Math.Abs(c.Y-center.Y))>1))throw new InvalidOperationException("Mortar square geometry");
                                 if(cells.Any(c=>{int d=CrownBoardRules.Footprint(actor).DistanceTo(c);return d<3 || d>5;}))throw new InvalidOperationException("Range ring");
                             }
                             else if(hints.Count!=9)throw new InvalidOperationException("Legacy square area changed");
@@ -90,7 +91,7 @@ namespace HighLevelWar.Editor
                         {
                             var victim=state.Units.Find(u=>u.Id==hit.Target);
                             if(victim==null || victim.Hp>=50)throw new InvalidOperationException("Landing did not damage its occupant");
-                            ownerHits.Add(victim.Owner);
+                            ownerHits.Add(victim.Owner);landings.Add(victim.Cell);
                         }
                         if(unitId==definition.Id)
                         {
@@ -107,9 +108,10 @@ namespace HighLevelWar.Editor
                     }
                     finally{fixture.CollectToPool();}
                 }
+                if(unitId==definition.Id)Check(landings.Count==9,"all nine mortar cells sampled across seeds");
                 Check(ownerHits.SetEquals(new[]{0,1,2}),unitId+" hits own, enemy and allied owners across deterministic seeds");
             }
-            Check(true,"cross geometry, range, read-only RNG, legacy square, empty misses and cooldown regression");
+            Check(true,"square geometry, range, read-only RNG, legacy square, empty misses and cooldown regression");
             var movement=CrownAnimationRules.Movement(new CrownUnitState{UnitId=definition.Id});
             Check(movement.Frames.Length==2 && movement.Frames.Select(f=>f.SpriteKey).Distinct().Count()==2 && movement.Frames.All(f=>Mathf.Approximately(f.Seconds,.6f)),"two distinct movement frames at 0.6 seconds");
             var layout=DataApi.GetData<CrownPresentationData>().Find(definition.Id);

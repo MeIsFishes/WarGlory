@@ -34,6 +34,7 @@ namespace HighLevelWar
     {
         public CrownPlayerControl Control;
         public string RoleId;
+        [UnityEngine.Range(0,CrownSetupRules.MaxAiResourceLevel)] public int AiResourceLevel;
 #if UNITY_EDITOR && ODIN_INSPECTOR
         [Sirenix.OdinInspector.DrawWithUnity]
 #endif
@@ -49,6 +50,7 @@ namespace HighLevelWar
         [UnityEngine.Tooltip("-1 keeps map building tiers; otherwise sets all owned buildings to this tier.")]
         public int BuildingTier=-1;
         public List<CrownUnitStartupData> Units=new();
+        public int EffectiveAiResourceLevel=>Control==CrownPlayerControl.RoleAi?UnityEngine.Mathf.Clamp(AiResourceLevel,0,CrownSetupRules.MaxAiResourceLevel):0;
         public bool Enabled=>Control!=CrownPlayerControl.Closed;
         public CrownPlayerSetup CreateSnapshot()
         {

@@ -115,7 +115,7 @@ namespace HighLevelWar
         public string DescriptionKey;
         public string Description;
         public bool IsCustom;
-        public string Id,Name; public int Width=24,Height=18,InitialFood=100,InitialGold=50;
+        public string Id,Name; public int Width=24,Height=18,InitialFood=200,InitialGold=50;
         public int BattleLayoutRevision;
         public string Objective;
         public List<CrownTerrainPlacement> Terrain=new();

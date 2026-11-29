@@ -1,0 +1,52 @@
+{
+  "RoleId": "goblin-captain",
+  "Positions": {
+    "前排": "Tank",
+    "后排": "Ranged",
+    "治疗": "Healer"
+  },
+  "Units": [
+    {
+      "UnitId": "Goblin_GoblinBoy",
+      "RecruitScoreTask": "AiMayorRecruitScore",
+      "Positions": [
+        "前排"
+      ],
+      "RecruitBaseMultiplier": 1.25,
+      "RecruitBias": 25
+    },
+    {
+      "UnitId": "Goblin_GoblinMortar",
+      "RecruitScoreTask": "AiMayorRecruitScore",
+      "Positions": [
+        "后排"
+      ],
+      "RecruitBaseMultiplier": 1.15,
+      "RecruitBias": 22
+    },
+    {
+      "UnitId": "Goblin_GoblinShaman",
+      "RecruitScoreTask": "AiMayorRecruitScore",
+      "Positions": [
+        "治疗"
+      ],
+      "RecruitBaseMultiplier": 0.35,
+      "RecruitBias": 4
+    },
+    {
+      "UnitId": "Goblin_BoarRider",
+      "RecruitScoreTask": "AiMayorRecruitScore",
+      "Positions": ["前排"],
+      "AffordableFoodBonus": 15
+    },
+    {
+      "UnitId": "Goblin_ArmoredGoblin",
+      "RecruitScoreTask": "AiMayorRecruitScore",
+      "Positions": ["前排"],
+      "AffordableFoodBonus": 15
+    }
+  ],
+  "ContinueProbability": 0.7,
+  "PopulationWarningRatio": 0.9,
+  "Temperature": 18
+}

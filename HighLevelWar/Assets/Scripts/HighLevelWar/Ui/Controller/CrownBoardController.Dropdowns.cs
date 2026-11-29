@@ -64,21 +64,22 @@ namespace HighLevelWar
             if(!villageFromToolbar || !m_View.HeadquartersUpgradeAction.interactable)return;
             var state=component?.State;
             var home=state==null?null:CrownTechnologyRules.Headquarters(state,state.CurrentPlayer);
-            if(home==null || home.Id!=villageActionId)return;
+            if(home==null || !CrownObserver.CanOrderFromPanel(state) || home.Id!=villageActionId)return;
             SubmitVillageConstruction(home.Order==CrownOrderKind.Upgrade?CrownActionKind.CancelOrder:CrownActionKind.Upgrade,null);
         }
         private string MythicRitualDescription()
         {
             var state=component?.State;
             if(state==null)return "";
-            if(state.Armies[state.CurrentPlayer].Info.Faction!=CrownFaction.Northern)return BbxCommon.LocApi.GetLocText("CROWN_RITUAL_NORTHERN_ONLY");
-            if(CrownTechnologyRules.Headquarters(state,state.CurrentPlayer)==null)return BbxCommon.LocApi.GetLocText("CROWN_RITUAL_CAPITAL_ONLY");
+            int player=CrownObserver.PanelPlayer(state);
+            if(state.Armies[player].Info.Faction!=CrownFaction.Northern)return BbxCommon.LocApi.GetLocText("CROWN_RITUAL_NORTHERN_ONLY");
+            if(CrownTechnologyRules.Headquarters(state,player)==null)return BbxCommon.LocApi.GetLocText("CROWN_RITUAL_CAPITAL_ONLY");
             return BbxCommon.LocApi.GetLocText("CROWN_RITUAL_RULES");
         }
         private void OpenMythicRitual()
         {
             var state=component?.State;
-            if(state==null || !CanNavigate() || !CrownObserver.CanControl(state) || state.Phase!=CrownPhase.Ready ||
+            if(state==null || !CanNavigate() || !CrownObserver.CanOrderFromPanel(state) || state.Phase!=CrownPhase.Ready ||
                 state.Armies[state.CurrentPlayer].Info.Faction!=CrownFaction.Northern)return;
             var home=CrownTechnologyRules.Headquarters(state,state.CurrentPlayer);if(home==null)return;
             CloseToolDropdown();

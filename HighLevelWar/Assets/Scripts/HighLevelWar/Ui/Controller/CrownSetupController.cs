@@ -52,7 +52,7 @@ namespace HighLevelWar
             m_View.Popup.ClearButtons();
             m_View.Players.ModifyCount<CrownSetupPlayerRowController>(setup.Players.Length);
             m_View.PlayerScroll.content.sizeDelta=new Vector2(0,setup.Players.Length*56-8);
-            for(int i=0;i<setup.Players.Length;i++)m_View.Players.GetItem<CrownSetupPlayerRowController>(i).Bind(i,setup.Players[i],m_View.PlayerScroll.viewport,m_View.Popup,OpenPlayer);
+            for(int i=0;i<setup.Players.Length;i++)m_View.Players.GetItem<CrownSetupPlayerRowController>(i).Bind(i,setup.Players[i],m_View.PlayerScroll.viewport,m_View.Popup,OpenPlayer,ChangeResourceLevel);
             m_View.Popup.Register(m_View.First);m_View.Popup.Register(m_View.Fog);
             m_View.First.Set(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0024")+(setup.FirstPlayer+1),null,Color.clear);m_View.Fog.Set(setup.Fog?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0749"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0750"),null,Color.clear);
             m_View.Maps.ModifyCount<CrownSetupMapRowController>(m_Maps.Count);m_View.MapScroll.content.sizeDelta=new Vector2(0,Mathf.Max(0,m_Maps.Count*50-6));
@@ -69,8 +69,11 @@ namespace HighLevelWar
                 string prefix=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0024")+(i+1)+"：";m_View.Players.GetItem<CrownSetupPlayerRowController>(i).SetError(problems.Exists(p=>p.StartsWith(prefix,StringComparison.Ordinal)));
             }
             m_View.Start.interactable=problems.Count==0 && !m_Front.Loading;
-            bool spectating=Array.TrueForAll(setup.Players,p=>p.Control!=CrownPlayerControl.Local);
-            m_View.Error.text=(m_Notice==null?"":m_Notice+"\n")+(m_Front.LoadError==null?"":m_Front.LoadError+"\n")+(problems.Count==0?(spectating?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0752"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0753")):string.Join("\n",problems));
+            if(problems.Count==0 && string.IsNullOrEmpty(m_Front.LoadError))
+                problems.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0753"));
+            if(!string.IsNullOrEmpty(m_Front.LoadError))problems.Insert(0,m_Front.LoadError);
+            if(!string.IsNullOrEmpty(m_Notice))problems.Insert(0,m_Notice);
+            m_View.Error.text=string.Join("\n",problems);
             float errorHeight=Mathf.Max(m_View.ErrorScroll.viewport.rect.height,m_View.Error.GetPreferredValues(m_View.Error.text,1100,0).y+8);
             m_View.ErrorScroll.content.sizeDelta=new Vector2(0,errorHeight);m_View.Error.rectTransform.sizeDelta=new Vector2(1100,errorHeight);m_View.Error.rectTransform.anchoredPosition=new Vector2(0,-errorHeight*.5f);
             m_View.Details.text=MapDetails(map);
@@ -130,6 +133,16 @@ namespace HighLevelWar
                 Changed(CrownSetupRules.ChangeMap(original,map));
             });
         }
+        private static string Stars(int rating) => new string('★',rating)+new string('☆',5-rating);
+
+        private void ChangeResourceLevel(int slot,int delta)
+        {
+            var row=CrownSetupRules.Row(m_Front.Setup,slot);
+            if(row.Control!=CrownPlayerControl.RoleAi)return;
+            row.AiResourceLevel=Mathf.Clamp(row.AiResourceLevel+delta,0,CrownSetupRules.MaxAiResourceLevel);
+            Changed();
+        }
+
         private void OpenPlayer(int slot,int column,UiChoiceButton button)
         {
             var setup=m_Front.Setup;var row=CrownSetupRules.Row(setup,slot);m_Choices.Clear();int selected=0;
@@ -147,7 +160,7 @@ namespace HighLevelWar
                         Icon=portrait,Color=portrait==null?Color.black:Color.white,IconSize=new Vector2(36,36),
                         Enabled=problem==null,Reason=problem==null?null:BbxCommon.LocApi.GetLocText("CROWN_TEXT_0766"),
                         PreviewTitle=role.DisplayName,
-                        Description=problem??(CrownFactionCsvData.Get(role.Faction).DisplayName+"    "+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0768")+BbxCommon.LocApi.GetLocText(role.DifficultyKey)+"\n"+role.Biography)
+                        Description=problem??(CrownFactionCsvData.Get(role.Faction).DisplayName+"    "+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0768")+Stars(role.DifficultyStars)+"\n"+role.Biography+"\n"+BbxCommon.LocApi.GetLocText("CROWN_SETUP_ROLE_ROSTER",role.RosterText))
                     });
                 }
                 m_Choices.Add(new UiChoiceOption(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0750")));
@@ -160,7 +173,14 @@ namespace HighLevelWar
                 foreach(var faction in factions)
                 {
                     var data=CrownFactionCsvData.Get(faction);
-                    m_Choices.Add(new UiChoiceOption(data.DisplayName){Icon=ResourceApi.LoadSprite(data.EmblemKey),Color=Color.white});
+                    var description=string.IsNullOrEmpty(data.DescriptionKey)?null:BbxCommon.LocApi.GetLocText(data.DescriptionKey);
+                    if(description!=null && data.DifficultyStars>0)
+                        description=BbxCommon.LocApi.GetLocText("CROWN_FACTION_DIFFICULTY",Stars(data.DifficultyStars))+"\n"+description;
+                    m_Choices.Add(new UiChoiceOption(data.DisplayName)
+                    {
+                        Icon=ResourceApi.LoadSprite(data.EmblemKey),Color=Color.white,
+                        PreviewTitle="<b>"+data.DisplayName+"</b>",Description=description
+                    });
                 }
                 selected=Array.IndexOf(factions,row.Faction);
             }

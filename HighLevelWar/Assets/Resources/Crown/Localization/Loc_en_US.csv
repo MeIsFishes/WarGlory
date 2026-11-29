@@ -425,7 +425,6 @@ CROWN_TEXT_0748,Settings are saved separately and are not overwritten by loading
 CROWN_TEXT_0749,Enabled
 CROWN_TEXT_0750,Disabled
 CROWN_TEXT_0751,No maps available
-CROWN_TEXT_0752,"AI-only spectator mode follows the acting player. With fog enabled, only that team's vision is shown."
 CROWN_TEXT_0753,Configuration valid. Ready to start.
 CROWN_TEXT_0754,Enabled 
 CROWN_TEXT_0755, / Maximum 
@@ -574,13 +573,14 @@ CROWN_TEXT_0975,Cancel upgrade
 CROWN_HEADQUARTERS,Headquarters
 CROWN_LANGUAGE,Language: English
 CROWN_AIROLE_REPUBLIC_MAYOR_DISPLAYNAME,Mayor
-CROWN_AIROLE_REPUBLIC_MAYOR_ROSTERTEXT,"Spear Militia, Crossbow Militia, Citizen Cavalry"
+CROWN_SETUP_ROLE_ROSTER,Preferred units: {0}
+CROWN_AIROLE_REPUBLIC_MAYOR_ROSTERTEXT,Militia of all kinds
 CROWN_AIROLE_REPUBLIC_MAYOR_SUMMARY,"Build on the villages, secure the line, then gain land and income."
-CROWN_AIROLE_REPUBLIC_MAYOR_BIOGRAPHY,"As war approaches his home, the mayor sets aside his tax rolls and calls the towns' militia to the front. He relies on villagers to form an infantry line and bear the brunt of the fighting; others form cavalry regiments to cover the flanks and support the advance. The mayor is no capable commander. He never wanted a part in this war, but circumstances have left him little choice…"
+CROWN_AIROLE_REPUBLIC_MAYOR_BIOGRAPHY,"The mayor is no commander. He never wanted any part in this war, but circumstances have left him little choice…"
 CROWN_AIROLE_REPUBLIC_CONSUL_DISPLAYNAME,Consul
-CROWN_AIROLE_REPUBLIC_CONSUL_ROSTERTEXT,"Early: Spear Militia, Sword Militia and Crossbow Militia.|Mid: Halberdiers, Crossbow Militia, Priests and Falcons; Falcons retain their rear-line position.|Late: Warhammer Infantry and Ballistae join the army, retaining frontline, ranged and capture roles."
+CROWN_AIROLE_REPUBLIC_CONSUL_ROSTERTEXT,"Militia and halberdiers, with siege engines joining them later"
 CROWN_AIROLE_REPUBLIC_CONSUL_SUMMARY,"Seize the initiative through coordinated attacks, while sustaining reinforcements and military development."
-CROWN_AIROLE_REPUBLIC_CONSUL_BIOGRAPHY,"While the council is still arguing, the consul takes up the commander's seal and leads the cities' armies to the front. She has infantry regiments drawn from townspeople and professional soldiers cover one another as they steadily advance, and calls upon the Church's priests to support them from the rear; trained falcons sweep across the line to strike the enemy's ranged troops. The consul believes she can bring victory, yet cannot promise her soldiers when they will return home. The council awaits news of her triumph, while she can only keep leading the new faces joining her ranks onward!"
+CROWN_AIROLE_REPUBLIC_CONSUL_BIOGRAPHY,"With the Republic in crisis, the consul was called upon to take command of its army. Though she has no military background, she will rally every force she can."
 CROWN_ATTACK_IMP_MIL_PRIMARY_DISPLAYNAME,Primary attack
 CROWN_ATTACK_IMP_SPR_PRIMARY_DISPLAYNAME,Primary attack
 CROWN_ATTACK_IMP_BOW_PRIMARY_DISPLAYNAME,Primary attack
@@ -603,6 +603,11 @@ CROWN_ATTACK_HOLY_BOLT_DISPLAYNAME,Holy bolt
 CROWN_ATTACK_FALCON_CLAW_DISPLAYNAME,Talons
 CROWN_ATTACK_PEGASUS_LANCE_DISPLAYNAME,Pegasus lance
 CROWN_ATTACK_WYVERN_SWORD_DISPLAYNAME,Wyvern greatsword
+CROWN_FACTION_DIFFICULTY,<b>Difficulty</b>: {0}
+CROWN_FACTION_EMPIRE_DESCRIPTION,"The Empire is the oldest nation on the continent. Its standing armies are well equipped, and its countless fiefs bear witness to its glory.\n\n<b>The Mortal Empire</b>: Spearmen, archers, and swordsmen form the backbone of its armies.\n\n<b>Theocracy</b>: The Church's firm standing has given the Empire a capable corps of mages.\n\n<b>Feudalism</b>: Knights have always formed the Empire's elite vanguard."
+CROWN_FACTION_REPUBLIC_DESCRIPTION,"The Republic is nearly as old as the Empire. It is made up of small, independent city-states.\n\n<b>City-State Tradition</b>: The cities have long maintained their own militias, which can handle small-scale conflicts.\n\n<b>Professional Soldiers</b>: The Republic also fields a strong professional army, with several ways to improve its troops.\n\n<b>Guilds</b>: The guilds have advanced the Republic's technology, particularly the building of war machines."
+CROWN_FACTION_GOBLIN_DESCRIPTION,"These invaders live in tribes and raid the lands around them.\n\n<b>A Motley Horde</b>: They look imposing in numbers, but break at the first clash.\n\n<b>Ogre Allies</b>: The goblins have won over the ogres. These giants are simple-minded and immensely strong.\n\n<b>Shamanic Magic</b>: Goblin shamans and priests are skilled spellcasters."
+CROWN_FACTION_NORTHERN_DESCRIPTION,"In the bitter cold of the far north, beyond the Empire's reach, a vast kingdom rose.\n\n<b>Serfdom</b>: Northern prosperity points grant no production bonus. Each point of prosperity converts 10% of food output and 20% of gold output into tribute.\n\n<b>Winter's Ordeal</b>: Enemy units in Northern territory suffer 2 damage each turn.\n\n<b>Noble Retinues</b>: The high nobility and the king's allies field elite troops whose upkeep is correspondingly high.\n\n<b>Mythical Creatures</b>: The Northern People can summon mythical creatures through special rituals. These rites are costly and immensely powerful."
 CROWN_FACTION_EMPIRE_DISPLAYNAME,Empire
 CROWN_FACTION_REPUBLIC_DISPLAYNAME,Republic
 CROWN_HEADQUARTERS_EMPIRE_1_DISPLAYNAME,Encampment
@@ -679,6 +684,10 @@ CROWN_TECH_REPUBLIC_TOWN_GARRISON_DESC,Militia in friendly settlements gain <b>+
 CROWN_TECH_REPUBLIC_FREE_CITY_NAME,Free City
 CROWN_TECH_REPUBLIC_FREE_CITY_DESC,Own villages at prosperity ≥<b>{MinimumProsperity}</b>: food income <b>×{FoodMultiplier:0.00}</b>; gold income <b>×{GoldMultiplier:0.00}</b>.
 CROWN_TECH_REPUBLIC_CITIZEN_STADIUM_NAME,Civic Stadium
+CROWN_TECH_REPUBLIC_APPRENTICESHIP_NAME,Apprenticeship
+CROWN_TECH_REPUBLIC_APPRENTICESHIP_DESC,Constructs gain <b>+{Changes.Hp.Flat}</b> maximum health.
+CROWN_TECH_REPUBLIC_WHEEL_AND_AXLE_NAME,Wheel and Axle
+CROWN_TECH_REPUBLIC_WHEEL_AND_AXLE_DESC,Constructs with positive base movement gain <b>+{Changes.Move.Flat}</b> movement.
 CROWN_TECH_REPUBLIC_CITIZEN_STADIUM_DESC,Militia maximum health <b>+{Changes.Hp.Flat}</b>.
 CROWN_TECH_REPUBLIC_ENLISTMENT_NAME,Enlistment
 CROWN_TECH_REPUBLIC_ENLISTMENT_DESC,"Your units other than militia, constructs, heroes, and summons: maximum HP <b>×{Changes.Hp.Multiplier:0.00}</b>; all attack damage <b>×{Changes.DamageMin.Multiplier:0.00} ~ ×{Changes.DamageMax.Multiplier:0.00}</b>; supply cost is <b>{Changes.Supply.Multiplier:0%}</b> of the original, rounded down."
@@ -1520,7 +1529,7 @@ CROWN_CHANNEL_INVALID_SITE,Construction requires a visible adjacent empty cell o
 CROWN_CHANNEL_BUSY,This action is unavailable while channeling or for summoned units.
 CROWN_STATUS_FROZEN,Frozen
 status:frozen,Frozen
-CROWN_STATUS_FROZEN_DESC,Frozen until the end of your next turn: cannot move or use normal attacks or counters or active skills. Attackers gain one advantage against you. Taking damage does not remove Frozen.
+CROWN_STATUS_FROZEN_DESC,Frozen until the end of your next turn: cannot move or use normal attacks or counters or active skills. Reapplying Frozen refreshes its duration. Taking damage does not remove Frozen.
 CROWN_CHANNEL_NOT_ACTIVE,There is no active construction to cancel.
 CROWN_CHANNEL_PROGRESS,Building: {0} own turns remaining
 CROWN_SUMMON_LIFETIME,{0} own turns remaining
@@ -1691,9 +1700,9 @@ CROWN_AI_FACTOR_UPGRADE_EMERGENCY,Pause headquarters investment during an emerge
 CROWN_AI_FACTOR_PRIEST_HEAL_OPPORTUNITY,Effective healing opportunity: prefer healing
 CROWN_AI_FACTOR_PRIEST_FINISH,Finishing probability {0} strictly exceeds the healing tradeoff threshold
 CROWN_AIROLE_EMPIRE_BARON_DISPLAYNAME,Baron
-CROWN_AIROLE_EMPIRE_BARON_ROSTERTEXT,"Peasant Levy, Archers, Scout Cavalry, Knights"
+CROWN_AIROLE_EMPIRE_BARON_ROSTERTEXT,Peasant levies and knights
 CROWN_AIROLE_EMPIRE_BARON_SUMMARY,An imperial lord who holds the line with peasant levies and archer support. He trains scout cavalry early and stops once knights are unlocked. Spare gold favors knights; strong net gold income and passing turns favor headquarters advancement.
-CROWN_AIROLE_EMPIRE_BARON_BIOGRAPHY,"The Baron cowers behind his castle walls, clutching his purse while pointing his followers toward the battlefield. Empty promises send peasant levies to fill the line with archers behind them and scout cavalry in the early game. Once knights are unlocked, he stops training scout cavalry and spends spare gold on knights to charge in his place. Healthy net gold income hastens headquarters advancement, and every passing turn makes him more eager to advance. His research supports these troops and the food and gold economy. He promises glory to those who march and keeps safety for himself."
+CROWN_AIROLE_EMPIRE_BARON_BIOGRAPHY,"From behind his towering walls, the baron orders his knights to charge. Sometimes farmhands are pressed into service and sent to the front."
 CROWN_AI_FACTOR_BARON_RECRUIT_BASE,Roster recruitment preference
 CROWN_AI_FACTOR_BARON_RECRUIT_GOLD,Spendable gold supports knights
 CROWN_AI_FACTOR_BARON_GOLD_COMFORT,Healthy net gold income ({0}) favors advancement
@@ -1858,6 +1867,9 @@ CROWN_NOR_ATTACK_ICE_SPEAR,"Ice Spear"
 CROWN_NOR_ATTACK_BEAR_CLAWS,"Bite and Claws"
 CROWN_FROST_BREATH_NAME,"Frost Breath"
 CROWN_FROST_BREATH_DESC,"Spend {SpCost} SP to deal {Attack.DamageMin}–{Attack.DamageMax} magical damage to units in the adjacent 2×2 area on the chosen side. Surviving enemies are frozen until the end of their next turn. Uses the attack action."
+CROWN_MESSAGE_RITUAL_STARTED,"{0} has begun a mythic summoning ritual."
+CROWN_MESSAGE_RITUAL_SUCCEEDED,"The mythic summoning ritual of {0} is complete. {1} has arrived."
+CROWN_MESSAGE_RITUAL_INTERRUPTED,"The mythic summoning ritual of {0} was interrupted. Half of the resources spent have been refunded."
 CROWN_RITUAL_TITLE,"Mythic Summoning"
 CROWN_RITUAL_START,"Begin Ritual"
 CROWN_RITUAL_NORTHERN_ONLY,"Only the Northern People can perform mythic rituals."
@@ -1865,11 +1877,13 @@ CROWN_RITUAL_CAPITAL_ONLY,"The ritual requires your current effective capital."
 CROWN_RITUAL_UNIQUE,"You may have one living mythic unit or one ritual in progress."
 CROWN_RITUAL_ONLY,"This unit can only be acquired through a capital mythic ritual."
 CROWN_RITUAL_BLOCKED,"Enemy blockade: ritual progress and deployment paused."
-CROWN_RITUAL_WAITING,"Waiting for deployment: no complete legal footprint near the capital."
+CROWN_RITUAL_WAITING,"Waiting for deployment: clear all four headquarters cells."
 CROWN_RITUAL_PROGRESS,"Ritual progress {0}/{1}"
 CROWN_RITUAL_CANCEL_CONFIRM,"Cancel this ritual? Refund 50% of food paid and release reserved population and the mythic slot."
 CROWN_RITUAL_CONFIRM,"Summon {0}: pay {1} food and reserve {2} population. Complete after {3} subsequent own-turn starts. Begin the ritual?"
-CROWN_RITUAL_RULES,"All three mythic types share one living-unit or ritual slot. Rituals occupy the capital development order while normal recruitment stays independent. Blockades pause progress. Deployment waits for nearby space. Cancellation refunds half the food paid; losing the capital ends the ritual without a refund."
+CROWN_RITUAL_CLEAR_HEADQUARTERS,"Clear all four headquarters cells before starting the ritual."
+CROWN_RITUAL_NO_ENTRY,"Friendly units cannot enter headquarters during a summoning ritual."
+CROWN_RITUAL_RULES,"Clear all four headquarters cells to begin. Friendly units cannot enter during the ritual. An enemy stopping on any of the four cells interrupts the ritual, refunds half the food paid (rounded down) and releases reserved population. The three mythic units share one slot. Voluntary cancellation refunds half the food paid."
 "CROWN_HORN_TOSS_DESC","Spend 20 SP and the attack action. The half-mammoth stays put and tosses every eligible unit in the two grab cells on the chosen side at once, reflecting their footprints to the opposite side. Each takes 12–20 physical damage on landing. Allies, flying units and large units are eligible. Every landing must be legal."
 "CROWN_HORN_TOSS_NAME","Horn Toss"
 "CROWN_TOSS_NO_LANDING","At least one target has no complete legal visible landing."
@@ -1887,7 +1901,7 @@ CROWN_SKILL_DOUBLE_STRIKE_DESC,Ordinary attacks strike twice.
 CROWN_UNIT_GOB_MORTAR_DISPLAYNAME,Goblin Mortar
 CROWN_UNIT_GOB_MORTAR_DESCRIPTION,A goblin pushes a battered wooden mortar cart into battle. Its erratic shells can strike friend and foe alike.
 CROWN_SKILL_GOBLIN_MORTAR_NAME,Mortar Bombardment
-CROWN_SKILL_GOBLIN_MORTAR_DESC,Range {Cast.MinRange}–{Cast.Range} tiles; bombard {Target.Count} random cell among the target and its four orthogonal neighbors for {Attack.DamageMin}–{Attack.DamageMax} damage to friend or foe. Uses the attack action. No cooldown.
+CROWN_SKILL_GOBLIN_MORTAR_DESC,Range {Cast.MinRange}–{Cast.Range} tiles; bombard {Target.Count} random cell in the 3×3 area centered on the target for {Attack.DamageMin}–{Attack.DamageMax} damage to friend or foe. Uses the attack action. No cooldown.
 "CROWN_SKILL_FINE_PROTECTION_DESC","All physical attacks against this unit have disadvantage."
 "CROWN_SKILL_TENACITY_NAME","Tenacity"
 "CROWN_SKILL_FINE_PROTECTION_NAME","Excellent Protection"
@@ -2259,11 +2273,11 @@ CROWN_MORGAN_DRAIN_PROGRESS,Life Drain has {0} ticks remaining and breaks beyond
 CROWN_MORGAN_DRAIN_GROWTH,Life Drain has resolved {0} effective ticks.
 CROWN_ATTACK_MORGAN_PRIMARY,Dark Bolt
 CROWN_MORGAN_DRAIN_NAME,Life Drain
-CROWN_MORGAN_DRAIN_DESC,"Link an enemy within range {Cast.Range}. Starting next own turn, steal {Effect.DrainAmount} health each turn and heal for the health lost. Breaks beyond range {Effect.BreakDistance}. Up to {Effect.Duration} ticks. Cooldown: {Cooldown} own turns. Every {Effect.GrowthInterval} effective ticks raises the drain by 1, up to {Effect.GrowthCap} times."
+CROWN_MORGAN_DRAIN_DESC,"Link an enemy within range {Cast.Range}. At the end of each of your turns, spend your action to steal {Effect.DrainAmount} health each turn and heal for the health lost. Moving, attacking, casting another skill, or exceeding range {Effect.BreakDistance} breaks the link. Up to {Effect.Duration} ticks. Cooldown: {Cooldown} own turns. Every {Effect.GrowthInterval} effective ticks raises the drain by 1, up to {Effect.GrowthCap} times."
 CROWN_MORGAN_PROFICIENCY_NAME,Seasoned Proficiency
 CROWN_MORGAN_PROFICIENCY_DESC,"Maximum SP +{Changes.SpMax.Flat}. Each level gained grants {GrowthChanges.Hp.Percent:0%} health, {GrowthChanges.DamageMin.Percent:0%} attack damage, {GrowthChanges.Shield.Percent:0%} shield growth, +{UpgradeChanges.SpMax.Flat} additional maximum SP, and +{UpgradeChanges.SpRecovery.Flat} SP recovery."
 CROWN_MORGAN_BARRIER_NAME,Magic Barrier
-CROWN_MORGAN_BARRIER_DESC,"After successfully casting a spell, gain {Amount} temporary shield plus your hero level."
+CROWN_MORGAN_BARRIER_DESC,"After successfully casting a spell, gain {Amount} temporary magical barrier plus your hero level."
 CROWN_MORGAN_FIREBALL_NAME,Fireball
 CROWN_MORGAN_FIREBALL_DESC,Spend {SpCost} SP to deal {Attack.DamageMin}–{Attack.DamageMax} magical damage to an enemy within range {Cast.Range}. Cooldown: {Cooldown} own turns.
 CROWN_MORGAN_BURN_NAME,Burning Woods
@@ -2278,7 +2292,7 @@ CROWN_MORGAN_FRAIL_NAME,Enfeeblement
 CROWN_MORGAN_FRAIL_DESC,The linked target loses {Amount} movement (minimum 1) and attacks with disadvantage.
 CROWN_MORGAN_MANA_NAME,Mana Drain
 CROWN_MORGAN_MANA_DESC,Each Life Drain tick also transfers up to {Amount} SP from the target.
-CROWN_MORGAN_BARRIER_UPGRADE_DESC,"After successfully casting a spell, gain {Skill.morgan-barrier.Amount} temporary shield plus your hero level."
+CROWN_MORGAN_BARRIER_UPGRADE_DESC,"After successfully casting a spell, gain {Skill.morgan-barrier.Amount} temporary magical barrier plus your hero level."
 CROWN_MORGAN_FIREBALL_UPGRADE_DESC,Spend {Skill.morgan-fireball.SpCost} SP to deal {Skill.morgan-fireball.Attack.DamageMin}–{Skill.morgan-fireball.Attack.DamageMax} magical damage to an enemy within range {Skill.morgan-fireball.Cast.Range}.
 CROWN_MORGAN_BURN_UPGRADE_DESC,"Spend {Skill.morgan-burn.SpCost} SP to ignite a forest tile within range {Skill.morgan-burn.Cast.Range}, dealing {Skill.morgan-burn.Attack.DamageMin}–{Skill.morgan-burn.Attack.DamageMax} damage. Fire spreads up to {Skill.morgan-burn.Effect.Spread} steps through adjacent or diagonal forest, retaining {Skill.morgan-burn.Effect.SpreadRetention:P0} damage per step. Units are hit once at their nearest reached tile."
 CROWN_MORGAN_LIGHTNING_UPGRADE_DESC,Spend {Skill.morgan-lightning.SpCost} SP to deal {Skill.morgan-lightning.Attack.DamageMin}–{Skill.morgan-lightning.Attack.DamageMax} magical damage to an enemy within range {Skill.morgan-lightning.Cast.Range}.
@@ -2468,6 +2482,9 @@ CROWN_TECH_NORTHERN_LOCAL_PRODUCTION_TARGETS,Local Production
 CROWN_TECH_NORTHERN_EMANCIPATION_NAME,Emancipation
 CROWN_TECH_NORTHERN_EMANCIPATION_DESC,"Hunters, Border Guards and Streltsy gain {Changes.Hp.Flat} maximum HP."
 CROWN_TECH_NORTHERN_EMANCIPATION_TARGETS,Emancipation
+CROWN_TECH_NORTHERN_FRONTIER_FORT_NAME,Frontier Forts
+CROWN_TECH_NORTHERN_FRONTIER_FORT_DESC,At the start of your turn each settlement fires at a random enemy within {Attack.MaxRange} tiles for {Attack.DamageMin}–{Attack.DamageMax} base attack power.
+CROWN_TECH_NORTHERN_FRONTIER_FORT_TARGETS,Your non-headquarters settlements
 CROWN_TECH_NORTHERN_MOTHERLAND_NAME,Motherland
 CROWN_TECH_NORTHERN_MOTHERLAND_DESC,Northern units in their own territory recover {Amount} HP at the start of their turn.
 CROWN_TECH_NORTHERN_MOTHERLAND_TARGETS,Motherland
@@ -2524,17 +2541,17 @@ CROWN_TECH_GOBLIN_PATCHWORK_ARMOR_2_DESC,Goblin troops gain +{Changes.Armor.Flat
 CROWN_TECH_GOBLIN_PATCHWORK_ARMOR_3_NAME,Patchwork Armor III
 CROWN_TECH_GOBLIN_PATCHWORK_ARMOR_3_DESC,Goblin troops gain +{Changes.Armor.Flat} armor.
 CROWN_TECH_GOBLIN_BRUTE_ARMS_NAME,Brute Weaponry I
-CROWN_TECH_GOBLIN_BRUTE_ARMS_DESC,"Bats, ogres, ogre warriors and goblin mortars gain +{Changes.DamageMin.Flat} minimum and +{Changes.DamageMax.Flat} maximum physical damage."
+CROWN_TECH_GOBLIN_BRUTE_ARMS_DESC,"Bats, ogres and ogre warriors gain +{Changes.DamageMin.Flat} minimum and +{Changes.DamageMax.Flat} maximum physical damage."
 CROWN_TECH_GOBLIN_BRUTE_ARMS_2_NAME,Brute Weaponry II
-CROWN_TECH_GOBLIN_BRUTE_ARMS_2_DESC,"Bats, ogres, ogre warriors and goblin mortars gain +{Changes.DamageMin.Flat} minimum and +{Changes.DamageMax.Flat} maximum physical damage."
+CROWN_TECH_GOBLIN_BRUTE_ARMS_2_DESC,"Bats, ogres and ogre warriors gain +{Changes.DamageMin.Flat} minimum and +{Changes.DamageMax.Flat} maximum physical damage."
 CROWN_TECH_GOBLIN_BRUTE_ARMS_3_NAME,Brute Weaponry III
-CROWN_TECH_GOBLIN_BRUTE_ARMS_3_DESC,"Bats, ogres, ogre warriors and goblin mortars gain +{Changes.DamageMin.Flat} minimum and +{Changes.DamageMax.Flat} maximum physical damage."
+CROWN_TECH_GOBLIN_BRUTE_ARMS_3_DESC,"Bats, ogres and ogre warriors gain +{Changes.DamageMin.Flat} minimum and +{Changes.DamageMax.Flat} maximum physical damage."
 CROWN_TECH_GOBLIN_HIDE_AND_IRON_NAME,Hide and Iron I
-CROWN_TECH_GOBLIN_HIDE_AND_IRON_DESC,"Bats, ogres, ogre warriors and goblin mortars gain +{Changes.Armor.Flat} armor."
+CROWN_TECH_GOBLIN_HIDE_AND_IRON_DESC,"Bats, ogres and ogre warriors gain +{Changes.Armor.Flat} armor."
 CROWN_TECH_GOBLIN_HIDE_AND_IRON_2_NAME,Hide and Iron II
-CROWN_TECH_GOBLIN_HIDE_AND_IRON_2_DESC,"Bats, ogres, ogre warriors and goblin mortars gain +{Changes.Armor.Flat} armor."
+CROWN_TECH_GOBLIN_HIDE_AND_IRON_2_DESC,"Bats, ogres and ogre warriors gain +{Changes.Armor.Flat} armor."
 CROWN_TECH_GOBLIN_HIDE_AND_IRON_3_NAME,Hide and Iron III
-CROWN_TECH_GOBLIN_HIDE_AND_IRON_3_DESC,"Bats, ogres, ogre warriors and goblin mortars gain +{Changes.Armor.Flat} armor."
+CROWN_TECH_GOBLIN_HIDE_AND_IRON_3_DESC,"Bats, ogres and ogre warriors gain +{Changes.Armor.Flat} armor."
 CROWN_TECH_GOBLIN_RATIONS_NAME,Goblin Rations I
 CROWN_TECH_GOBLIN_RATIONS_DESC,Goblin troops gain +{Changes.Hp.Flat} maximum HP.
 CROWN_TECH_GOBLIN_RATIONS_2_NAME,Goblin Rations II
@@ -2551,6 +2568,9 @@ CROWN_TECH_GOBLIN_BLACKJACK_PASSIVE_DESC,"On a normal active hit, Goblin Boys ha
 CROWN_TECH_GOBLIN_BARBED_JAVELIN_NAME,Barbed Javelins
 CROWN_TECH_GOBLIN_BARBED_JAVELIN_DESC,"Javelin hits cause bleeding, dealing {Skill.technology-goblin-barbed-javelin.Amount} damage per turn for {Skill.technology-goblin-barbed-javelin.Turns} turns per stack, up to {Skill.technology-goblin-barbed-javelin.MaxLayers} stacks."
 CROWN_TECH_GOBLIN_BARBED_JAVELIN_PASSIVE_DESC,"Javelin hits cause bleeding, dealing {Amount} damage per turn for {Turns} turns per stack, up to {MaxLayers} stacks."
+CROWN_TECH_GOBLIN_VAMPIRIC_BATS_NAME,Vampiric Bats
+CROWN_TECH_GOBLIN_VAMPIRIC_BATS_DESC,Bats restore health equal to {Skill.technology-goblin-vampiric-bats.RecoveryPercent}% of the damage their bite deals to enemies.
+CROWN_TECH_GOBLIN_VAMPIRIC_BATS_PASSIVE_DESC,Restore health equal to {RecoveryPercent}% of the damage this unit's bite deals to enemies.
 CROWN_TECH_GOBLIN_OGRE_MEAL_NAME,Ogre Feast
 CROWN_TECH_GOBLIN_OGRE_MEAL_DESC,Ogres and Ogre Warriors gain +{Changes.Hp.Flat} maximum HP.
 CROWN_TECH_GOBLIN_SOUL_SIPHON_NAME,Soul Siphon
@@ -2567,3 +2587,36 @@ CROWN_TECH_GOBLIN_LIGHTNING_CHAIN_DESC,Each bounce of Chain Lightning gains +{Ch
 CROWN_TECH_GOBLIN_CHAOS_INFUSION_NAME,Chaos Infusion
 CROWN_TECH_GOBLIN_CHAOS_INFUSION_DESC,Each infusion into a newly created Chaos Orb adds an extra {Amount} blast damage and {SecondaryAmount} healing.
 CROWN_ATTRIBUTE_ANTI_INFANTRY,Damage against infantry
+CROWN_ANNA_NAME,Sophia
+CROWN_ANNA_TITLE,Daughter of Frost
+CROWN_ANNA_DESC,Sophia binds her enemies in frost and shelters her northern allies behind barriers of ice.
+CROWN_ANNA_NOVA,Frost Nova
+CROWN_ANNA_SHATTER,Shattering Ice
+CROWN_ANNA_ZERO,Absolute Zero
+CROWN_ANNA_SPREAD,Spreading Frost
+CROWN_ANNA_PRISON,Frozen Prison
+CROWN_ANNA_HERO,Condensed Frost
+CROWN_ANNA_GIANT,Frost Overload
+CROWN_ANNA_COLD,Piercing Cold
+CROWN_ANNA_WARD,Ice Ward
+CROWN_ANNA_SLEEP,Hibernation
+CROWN_ANNA_AEGIS,Inviolable
+CROWN_ANNA_NOVA_DESC,Range {Skill.anna-nova.Cast.Range}. Deal {Skill.anna-nova.Attack.DamageMin}～{Skill.anna-nova.Attack.DamageMax} magical damage in a cross and reduce enemy movement by 2 through the end of their next turn. Costs {Skill.anna-nova.SpCost} SP. Cooldown {Skill.anna-nova.Cooldown} turn.
+CROWN_ANNA_SHATTER_DESC,Frost Nova gains {Changes.DamageMin.Flat} minimum and {Changes.DamageMax.Flat} maximum damage. Costs {Amount} additional SP.
+CROWN_ANNA_ZERO_DESC,Frost Nova reduces movement by 1 more.
+CROWN_ANNA_SPREAD_DESC,Frost Nova covers a 3×3 square and costs 10 additional SP.
+CROWN_ANNA_PRISON_DESC,Drop {Skill.anna-prison.Effect.CountMin}–{Skill.anna-prison.Effect.CountMax} shards. Each deals {Skill.anna-prison.Attack.DamageMin} magic damage with a {Skill.anna-prison.Effect.FreezeChance}% chance to deal {Skill.anna-prison.Effect.FreezeBonus} extra damage and freeze through the end of the next target turn. Heroes and giants take base damage only by default. Range {Skill.anna-prison.Cast.Range}. Costs {Skill.anna-prison.SpCost} SP. Cooldown {Skill.anna-prison.Cooldown} turn.
+CROWN_ANNA_HERO_DESC,Frozen Prison can trigger freezing and bonus damage on heroes.
+CROWN_ANNA_GIANT_DESC,Frozen Prison can trigger freezing and bonus damage on giants.
+CROWN_ANNA_COLD_DESC,Frozen Prison drops {Skill.anna-prison.Effect.ExtraMin}–{Skill.anna-prison.Effect.ExtraMax} additional shards. Costs {Amount} additional SP.
+CROWN_ANNA_WARD_DESC,Give yourself and allies within two cells a 15-point temporary magical barrier. Costs {Skill.anna-ward.SpCost} SP. Cooldown {Skill.anna-ward.Cooldown} turn.
+CROWN_ANNA_SLEEP_DESC,Ice Ward also heals recipients in your territory for 8 HP.
+CROWN_ANNA_AEGIS_DESC,Ice Ward absorbs all damage types and grants 5 more barrier points. Costs 5 additional SP.
+CROWN_AIROLE_GOBLIN_CAPTAIN_DISPLAYNAME,Goblin Captain
+CROWN_AIROLE_GOBLIN_CAPTAIN_ROSTERTEXT,"Goblin Boys, Goblin Mortars, Goblin Shamans, Boar Riders and Armored Goblins."
+CROWN_AIROLE_GOBLIN_CAPTAIN_SUMMARY,Goblin Boys hold the line while mortars fire from behind and a few shamans support them.
+CROWN_AIROLE_GOBLIN_CAPTAIN_BIOGRAPHY,The captain has one rule for carrying the standard: every ten paces he looks back and counts heads for deserters. He seems to have little talent for command. That flag does all his swaggering for him.
+CROWN_TECH_GOBLIN_FOREST_PASSAGE_NAME,Woodland Passage
+CROWN_TECH_GOBLIN_FOREST_PASSAGE_DESC,Goblin units enter forest tiles at the same movement cost as plains.
+CROWN_MORGAN_WYVERN_BITE,Wyvern Bite
+CROWN_AI_RESOURCE_LEVEL_HINT,Each point of AI difficulty bonus increases the AI player’s resource production by 10%.

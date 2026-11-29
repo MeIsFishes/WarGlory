@@ -1076,8 +1076,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_OgreWarrior
     PreviewSpriteKey: Crown_IdlePreview_Goblin_OgreWarrior
-    PreviewScale: 0.98097825
-    PreviewOffset: {x: 1.828125, y: 0.4327507}
+    PreviewScale: 0.9463315
+    PreviewOffset: {x: 1.921875, y: -0.3641243}
     MapSize: 122.058075
     MapOffset: {x: 0, y: 12.061678}
     FacingCenterX: 0
@@ -1137,7 +1137,7 @@ MonoBehaviour:
   - UnitId: Goblin_Ogre
     PreviewSpriteKey: Crown_IdlePreview_Goblin_Ogre
     PreviewScale: 2.0323539
-    PreviewOffset: {x: 9.463478, y: 11.978912}
+    PreviewOffset: {x: 9.875587, y: 11.978912}
     MapSize: 51.55659
     MapOffset: {x: 0, y: -6.007226}
     FacingCenterX: 0
@@ -1602,7 +1602,7 @@ MonoBehaviour:
   - UnitId: Goblin_GrizzikFusion_Ogre
     PreviewSpriteKey: Crown_GOB_OGR_Idle_01_Preview
     PreviewScale: 2.0323539
-    PreviewOffset: {x: 9.463478, y: 11.978912}
+    PreviewOffset: {x: 9.875587, y: 11.978912}
     MapSize: 51.55659
     MapOffset: {x: 0, y: -6.007226}
     FacingCenterX: 0
@@ -2441,8 +2441,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Republic_Martin_Level1
     PreviewSpriteKey: Crown_Martin_Level1_Teal_Preview
-    PreviewScale: 0.9001316
-    PreviewOffset: {x: -0.35206112, y: -0.36461425}
+    PreviewScale: 0.9692785
+    PreviewOffset: {x: -0.35901913, y: 1.1827822}
     MapSize: 62
     MapOffset: {x: 0, y: 9}
     FacingCenterX: 0
@@ -2456,9 +2456,9 @@ MonoBehaviour:
       height: 0
   - UnitId: Republic_Martin_Level2
     PreviewSpriteKey: Crown_Martin_Level2_Teal_Preview
-    PreviewScale: 0.9007854
-    PreviewOffset: {x: -0.11656317, y: -0.36083102}
-    MapSize: 62
+    PreviewScale: 0.9538929
+    PreviewOffset: {x: -0.14520308, y: 1.1982551}
+    MapSize: 63
     MapOffset: {x: 0, y: 9}
     FacingCenterX: 0
     CanTurn: 1
@@ -2471,9 +2471,9 @@ MonoBehaviour:
       height: 0
   - UnitId: Republic_Martin_Level3
     PreviewSpriteKey: Crown_Martin_Level3_Teal_Preview
-    PreviewScale: 0.89982694
-    PreviewOffset: {x: 0.93814534, y: -0.36631012}
-    MapSize: 62
+    PreviewScale: 0.9258898
+    PreviewOffset: {x: 0.9543559, y: 1.1301422}
+    MapSize: 65
     MapOffset: {x: 0, y: 9}
     FacingCenterX: 0
     CanTurn: 1
@@ -2486,9 +2486,9 @@ MonoBehaviour:
       height: 0
   - UnitId: Republic_Martin_Level4
     PreviewSpriteKey: Crown_Martin_Level4_Teal_Preview
-    PreviewScale: 0.9005191
-    PreviewOffset: {x: 0.16765442, y: -0.37308335}
-    MapSize: 62
+    PreviewScale: 0.95514363
+    PreviewOffset: {x: 0.15974331, y: 1.220357}
+    MapSize: 63
     MapOffset: {x: 0, y: 9}
     FacingCenterX: 0
     CanTurn: 1
@@ -2501,9 +2501,9 @@ MonoBehaviour:
       height: 0
   - UnitId: Republic_Martin_Level5
     PreviewSpriteKey: Crown_Martin_Level5_Teal_Preview
-    PreviewScale: 0.8998173
-    PreviewOffset: {x: 0.17001708, y: -0.38941097}
-    MapSize: 62
+    PreviewScale: 0.94131386
+    PreviewOffset: {x: 0.17988761, y: 1.1433344}
+    MapSize: 64
     MapOffset: {x: 0, y: 9}
     FacingCenterX: 0
     CanTurn: 1
@@ -2516,7 +2516,7 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_Geori_L1
     PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L1
-    PreviewScale: 0.93905663
+    PreviewScale: 0.9435458
     PreviewOffset: {x: 1.04849, y: 3.2969437}
     MapSize: 118
     MapOffset: {x: 0, y: 0}
@@ -2532,7 +2532,7 @@ MonoBehaviour:
   - UnitId: Goblin_Geori_L2
     PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L2
     PreviewScale: 0.96753454
-    PreviewOffset: {x: 1.0748308, y: 3.851223}
+    PreviewOffset: {x: 1.0228667, y: 3.851223}
     MapSize: 118
     MapOffset: {x: 0, y: 0}
     FacingCenterX: 0
@@ -2547,7 +2547,7 @@ MonoBehaviour:
   - UnitId: Goblin_Geori_L3
     PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L3
     PreviewScale: 0.9601124
-    PreviewOffset: {x: 1.0681098, y: 3.781681}
+    PreviewOffset: {x: 1.0164368, y: 3.781681}
     MapSize: 118
     MapOffset: {x: 0, y: 0}
     FacingCenterX: 0
@@ -2562,7 +2562,7 @@ MonoBehaviour:
   - UnitId: Goblin_Geori_L4
     PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L4
     PreviewScale: 0.9666678
-    PreviewOffset: {x: -1.3143969, y: 3.8309221}
+    PreviewOffset: {x: -1.2624817, y: 3.8309221}
     MapSize: 118
     MapOffset: {x: 0, y: 0}
     FacingCenterX: 0
@@ -2576,8 +2576,8 @@ MonoBehaviour:
       height: 0
   - UnitId: Goblin_Geori_L5
     PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L5
-    PreviewScale: 0.96580267
-    PreviewOffset: {x: -1.487483, y: 3.8478603}
+    PreviewScale: 0.9680577
+    PreviewOffset: {x: -1.53935, y: 3.7959938}
     MapSize: 118
     MapOffset: {x: 0, y: 0}
     FacingCenterX: 0

@@ -64,7 +64,7 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownSkillRestore.md | CrownSkillRestore | karl-second-wind / karl-action-surge的EffectTask |
 | CrownSkillCastConditions.md | CrownSkillRequireWounded、CrownSkillRequireSpentAction、CrownSkillFindUnits | CrownSkillCsvData.CastConditionTask，主动技能同步资格检查。 |
 | CrownPassiveDamage.md | CrownPassiveDamage | 卡尔、哥布林等监听被动的 PassiveTask |
-| [CrownGoblinTechnologyHits](CrownGoblinTechnologyHits.md) | CrownHitStun / CrownHitBleed / CrownKillRestoreSp | 哥布林科技授予的被动监听命中或死亡结算。 |
+| [CrownGoblinTechnologyHits](CrownGoblinTechnologyHits.md) | CrownHitStun / CrownHitBleed / CrownKillRestoreSp / CrownAttackLifesteal | 哥布林科技授予的被动监听命中或死亡结算。 |
 | CrownDamageCritical.md | CrownDamageCritical | CrownPassiveDamage的EffectTask参数 |
 | CrownDamageShield.md | CrownDamageShield | CrownPassiveDamage的EffectTask参数 |
 | CrownSkillDelayedAreaCells.md | CrownSkillDelayedAreaCells | CrownSkillRules.QueryCells，延迟区域只读选格。 |
@@ -105,3 +105,5 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownSkillRelocate.md | CrownSkillRelocate | CrownSkillCsvData.csv 中 martin-teleport 的 EffectTask。 |
 | CrownSkillDrainSp.md | CrownSkillDrainSp | CrownSkillCsvData.csv 中 martin-debate 的 EffectTask。 |
 | CrownSkillAttackTimedAttributes.md | CrownSkillAttackTimedAttributes | CrownSkillCsvData.csv 中 martin-tracer 的 EffectTask。 |
+
+| CrownSkillAreaBarrier.md | CrownSkillAreaBarrier | anna-ward 的 EffectTask。 |

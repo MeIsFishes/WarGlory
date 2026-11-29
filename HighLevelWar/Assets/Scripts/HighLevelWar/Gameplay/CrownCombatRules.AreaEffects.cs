@@ -11,7 +11,7 @@ namespace HighLevelWar
         public static CrownBattleEvent ApplyDamage(CrownDamageEvent damage,bool bypassShields=false)
         {
             int amount=(int)Math.Min(int.MaxValue,Math.Max(0,decimal.Floor(damage.Amount)));
-            var hit=CrownTemporaryShieldRules.Absorb(damage.Target,amount,bypassShields);
+            var hit=CrownTemporaryShieldRules.Absorb(damage.Target,amount,bypassShields,damage.DamageTags);
             hit.DamageRoll=amount;hit.EmpoweredDamage=damage.Empowered;
             hit.SuppressHitReaction=!damage.PlayHitReaction;
             hit.HitType=damage.HitType;
@@ -51,7 +51,7 @@ namespace HighLevelWar
             if(amount<=0 || target==null || target.Hp<=0)return;
             // Existing fixed effects retain their integer rounding before preparation callbacks.
             int resolved=DamageFromStats(amount,0,false,0,sourceReduction:CrownIncomingDamageListeners.Reduction(tags,CrownBoardRules.UnitData(target)));
-            ApplyMitigatedEffectDamage(state,creatorId,owner,target,resolved,skillId,true,hitType:hitType,presentation:presentation);
+            ApplyMitigatedEffectDamage(state,creatorId,owner,target,resolved,skillId,true,hitType:hitType,presentation:presentation,tags:tags);
         }
 
         internal static void ApplyEffectDamage(CrownBattleState state,int creatorId,int owner,CrownUnitState target,decimal amount,string skillId,ECrownAttackTag tags,int armor,bool prepareDamage=true,CrownHitType hitType=CrownHitType.Physical,
@@ -61,7 +61,7 @@ namespace HighLevelWar
             decimal resolved=MitigatedAmount(amount,armor,CrownIncomingDamageListeners.Reduction(tags,CrownBoardRules.UnitData(target)));
             bool guarded=respectMeleeGuard && CrownBuffRules.TrySpendMeleeGuard(state,target,tags,resolved);
             ApplyMitigatedEffectDamage(state,creatorId,owner,target,guarded?0:resolved,skillId,prepareDamage,hitType:hitType,
-                presentation:presentation,guarded:guarded);
+                presentation:presentation,guarded:guarded,tags:tags);
         }
 
         internal static int ApplyEffectLifeLoss(CrownBattleState state,CrownUnitState source,CrownUnitState target,int amount,string skillId)
@@ -71,8 +71,28 @@ namespace HighLevelWar
             =>ApplyMitigatedEffectDamage(state,sourceId,sourceOwner,target,amount,skillId,false,true,
                 presentation:CrownHitPresentationOptions.KeepPosition|CrownHitPresentationOptions.KeepFacing);
 
+        internal static void ApplyBuildingAttack(CrownBattleState state, CrownBuildingDefinition site, int owner,
+            CrownUnitState target, CrownAttackProfile attack)
+        {
+            var data = CrownAttackData.Create(attack, CrownBoardRules.UnitData(target), Armor(state, target),
+                CrownAttackData.TerrainMask(state, target), target.Hp);
+            try
+            {
+                for (int i = 1; i <= data.Strikes && target.Hp > 0; i++)
+                {
+                    var rollInfo = data.RollAgainst(data.TargetTags, data.TargetTerrainMask, target.Hp, data.TargetMaxHp);
+                    int roll = RollDamage(state, data.Minimum, data.Maximum, rollInfo.Mode);
+                    var amount = MitigatedAmount((decimal)roll + data.Bonus, data.Armor, data.Reduction);
+                    ApplyMitigatedEffectDamage(state, -1, owner, target, amount, null, true,
+                        hitType: attack.Definition.HitType, tags: attack.EffectiveTags, building: site, attack: data, strike: i);
+                }
+            }
+            finally { data.CollectToPool(); }
+        }
+
         private static int ApplyMitigatedEffectDamage(CrownBattleState state,int creatorId,int owner,CrownUnitState target,decimal amount,string skillId,
-            bool prepareDamage,bool lifeLoss=false,CrownHitType hitType=CrownHitType.Physical,CrownHitPresentationOptions presentation=CrownHitPresentationOptions.None,bool guarded=false)
+            bool prepareDamage,bool lifeLoss=false,CrownHitType hitType=CrownHitType.Physical,CrownHitPresentationOptions presentation=CrownHitPresentationOptions.None,bool guarded=false,ECrownAttackTag tags=ECrownAttackTag.None,
+            CrownBuildingDefinition building=null,CrownAttackData attack=null,int strike=1)
         {
             using var resources=CrownResourceRules.Batch(state);
             if(amount<=0 && !guarded || target==null || target.Hp<=0)return 0;
@@ -80,15 +100,24 @@ namespace HighLevelWar
             var damage=ObjectPool<CrownDamageEvent>.Alloc();
             try
             {
-                damage.Actor=actor;damage.Target=target;
+                damage.AttackId=attack?.Profile.Definition.Id;damage.DamageTags=tags;damage.Actor=actor;damage.Target=target;
                 damage.Amount=amount;damage.HitType=hitType;
                 if(lifeLoss || guarded)damage.PlayHitReaction=false;
-                if(prepareDamage)CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamagePreparing,actor,player:owner,target:target,skillId:skillId,damage:damage);
+                if(prepareDamage)CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamagePreparing,actor,player:owner,target:target,skillId:skillId,attackId:damage.AttackId,damage:damage);
                 if((presentation&CrownHitPresentationOptions.BurningTick)!=0)damage.PlayHitReaction=false;
                 var hit=ApplyDamage(damage,bypassShields:lifeLoss);int final=hit.DamageRoll;
                 hit.Kind="区域伤害";hit.Actor=creatorId;hit.Target=target.Id;hit.Cell=target.Cell;
                 hit.HitPresentation=presentation;
                 hit.Player=owner;hit.StrikeIndex=hit.StrikeCount=1;hit.DamageRoll=final;hit.DamageMinimum=hit.DamageMaximum=final;
+                if (building != null)
+                {
+                    hit.Kind = "攻击"; hit.SubjectId = building.Id; hit.AttackId = damage.AttackId;
+                    hit.HasEffectOrigin = hit.HasDamageRoll = true;
+                    var center = building.Centroid;
+                    hit.EffectOrigin = new UnityEngine.Vector2(center.x, -center.y);
+                    hit.StrikeIndex = strike; hit.StrikeCount = attack.Strikes;
+                    hit.DamageMinimum = attack.DamageMinimum; hit.DamageMaximum = attack.DamageMaximum;
+                }
                 damage.Loss=hit;CrownBattleLog.Add(state,hit);
                 if(target.Hp<=0)
                 {
@@ -97,7 +126,7 @@ namespace HighLevelWar
                     CrownBattleLog.Add(state,new CrownBattleEvent{Kind="死亡",Actor=creatorId,Target=target.Id,Cell=target.Cell});
                     CrownFormationRules.Refresh(state);
                 }
-                CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamageCompleted,actor,player:owner,target:target,skillId:skillId,damage:damage);
+                CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamageCompleted,actor,player:owner,target:target,skillId:skillId,attackId:damage.AttackId,damage:damage);
                 return hit.HpLoss;
             }
             finally{damage.CollectToPool();CrownResourceRules.Changed(state);}

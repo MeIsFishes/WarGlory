@@ -37,8 +37,9 @@ Material:
     - _StencilReadMask: 255
     - _StencilWriteMask: 255
     - _UseUIAlphaClip: 0
+    - _WhiteLightGain: 1.1
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _CrownUvRect: {r: 0, g: 0, b: 1, a: 1}
-    - _FootEllipse: {r: 0.5, g: 0.1346154, b: 0.3692308, a: 0.1233173}
+    - _FootEllipse: {r: 0.5, g: 0.17, b: 0.3692308, a: 0.1418149}
   m_BuildTextureStacks: []

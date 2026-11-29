@@ -6,7 +6,7 @@ namespace HighLevelWar
 {
     [Flags] public enum ECrownUnitTag { None=0, Infantry=16, Polearm=32, ShieldBearer=64, Armored=128, Large=256, LandCavalry=512, Archer=1024, Crossbow=2048, Militia=4096, Siege=8192, Hero=16384, Flying=32768, FlyingCavalry=65536, Beast=131072, Cavalry=262144, Mage=524288, Firearm=1048576, HeroKillRecovery=2097152, HeroBattleExample=4194304, HeroInspire=8388608, HeroBanner=16777216, HeroUnyielding=33554432, HeroHammerKillSp=67108864, Summon=134217728, Building=268435456, Construct=536870912, Giant=1073741824, ArchersOrMages=Archer|Crossbow|Mage, Ranged=Archer|Crossbow|Mage|Firearm|Siege }
     [Flags] public enum ECrownAttackTag { None=0, Melee=1, Ranged=2, Physical=4, Magical=8, Healing=16, Skill=32, Fire=64, Lightning=128, SingleTargetSpell=256, AreaSpell=512 }
-    public enum ECrownAttribute { Hp, Shield, DamageMin, DamageMax, Strikes, Armor, Move, MinRange, MaxRange, Vision, Food, Gold, HealMin=14, HealMax, HealRange, AntiLarge, AntiArmor, ScatterCount, AntiFlying, AntiArcher, AntiMage, Regeneration=24, ProductionCount, AntiArcherOrMage, SpMax, SpRecovery, Supply, CounterDamageReduction, TargetHealthDamagePercent, AdvantageDamage, DodgeAttackRounds, FirstMeleeCounterDamage, FirstMeleeAdvantage, FirstRangedAdvantage, MagicalDamageReduction, ReloadTurns, AntiInfantry, Count }
+    public enum ECrownAttribute { Hp, Shield, DamageMin, DamageMax, Strikes, Armor, Move, MinRange, MaxRange, Vision, Food, Gold, HealMin=14, HealMax, HealRange, AntiLarge, AntiArmor, ScatterCount, AntiFlying, AntiArcher, AntiMage, Regeneration=24, ProductionCount, AntiArcherOrMage, SpMax, SpRecovery, Supply, CounterDamageReduction, TargetHealthDamagePercent, AdvantageDamage, DodgeAttackRounds, FirstMeleeCounterDamage, FirstMeleeAdvantage, FirstRangedAdvantage, MagicalDamageReduction, ReloadTurns, AntiInfantry, ForestPassage, Count }
     public interface ICrownUnitStats
     {
         string Id { get; }
@@ -209,6 +209,7 @@ namespace HighLevelWar
     [Serializable] public sealed class CrownAttributeSource
     {
         public string Id, Description, UnitId, ExcludedUnitId, Duration;
+        public int MinimumBaseMove;
         public string[] AnyUnitIds=Array.Empty<string>();
         public string[] IncludedUnitIds=Array.Empty<string>(), ExcludedUnitIds=Array.Empty<string>();
         public ECrownAttributeLayer Layer;
@@ -218,16 +219,27 @@ namespace HighLevelWar
         public CrownAttackRollModifier[] RollRules=Array.Empty<CrownAttackRollModifier>();
         public CrownAttackRollModifier[] IncomingRollRules=Array.Empty<CrownAttackRollModifier>();
         public bool Applies(ICrownUnitStats unit,bool incoming=false)
-            => (string.IsNullOrEmpty(UnitId) || UnitId == unit.Id) &&
-               (string.IsNullOrEmpty(ExcludedUnitId) || ExcludedUnitId != unit.Id) &&
-               (unit.Tags & AllTags) == AllTags && ((AnyTags==0 && (AnyUnitIds==null || AnyUnitIds.Length==0)) || (unit.Tags & AnyTags)!=0 || AnyUnitIds!=null && Array.IndexOf(AnyUnitIds,unit.Id)>=0) &&
-               (unit.Tags & ExcludedTags) == 0 &&
-               (IncludedUnitIds == null || IncludedUnitIds.Length == 0 || Array.IndexOf(IncludedUnitIds, unit.Id) >= 0) &&
-               (ExcludedUnitIds == null || Array.IndexOf(ExcludedUnitIds, unit.Id) < 0) &&
+            => MatchesIdentity(unit.Id, unit.Tags, MinimumBaseMove == 0 ? 0 :
+                   unit is CrownUnitStats stats ? stats.Attribute(ECrownAttribute.Move).BaseValue : unit.Move) &&
                (incoming || CrownTaskInputs.HasMatchingAttack(unit,AttackAllTags,AttackAnyTags,AttackExcludedTags));
+
+        internal CrownAttributeModifier Modifier(CrownAttributeChange change) => new CrownAttributeModifier
+                { Source = string.IsNullOrEmpty(this.Description) ? this.Id : this.Description,
+                  SourceId = this.Id, Layer = this.Layer,
+                  AttackAllTags=this.AttackAllTags,AttackAnyTags=this.AttackAnyTags,AttackExcludedTags=this.AttackExcludedTags,
+                  Flat = change.Flat, Minimum = change.Minimum, Multiplier = change.Multiplier, Duration = this.Duration };
+
+        internal bool MatchesIdentity(string id, ECrownUnitTag tags, int baseMove)
+            => (string.IsNullOrEmpty(UnitId) || UnitId == id) &&
+               (string.IsNullOrEmpty(ExcludedUnitId) || ExcludedUnitId != id) &&
+               (tags & AllTags) == AllTags && ((AnyTags==0 && (AnyUnitIds==null || AnyUnitIds.Length==0)) || (tags & AnyTags)!=0 || AnyUnitIds!=null && Array.IndexOf(AnyUnitIds,id)>=0) &&
+               (tags & ExcludedTags) == 0 &&
+               (MinimumBaseMove == 0 || baseMove >= MinimumBaseMove) &&
+               (IncludedUnitIds == null || IncludedUnitIds.Length == 0 || Array.IndexOf(IncludedUnitIds, id) >= 0) &&
+               (ExcludedUnitIds == null || Array.IndexOf(ExcludedUnitIds, id) < 0);
         public void Validate()
         {
-            if (string.IsNullOrWhiteSpace(Id) || Changes == null) throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0436"));
+            if (string.IsNullOrWhiteSpace(Id) || Changes == null || MinimumBaseMove < 0) throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0436"));
             if (!Enum.IsDefined(typeof(ECrownAttributeLayer), Layer)) throw new ArgumentException("Invalid attribute layer: " + Id);
             CrownTaskInputs.ValidateAttackTags(AttackAllTags|AttackAnyTags|AttackExcludedTags);
             CrownTaskInputs.ValidateUnitTags(AllTags|AnyTags|ExcludedTags|AddedTags);
@@ -270,7 +282,7 @@ namespace HighLevelWar
         }
         public CrownAttributeSource Copy()
             => new CrownAttributeSource { Id=Id, Description=Description, UnitId=UnitId, ExcludedUnitId=ExcludedUnitId,
-                Duration=Duration, Layer=Layer,
+                Duration=Duration, Layer=Layer, MinimumBaseMove=MinimumBaseMove,
                 IncludedUnitIds=IncludedUnitIds==null?Array.Empty<string>():(string[])IncludedUnitIds.Clone(),
                 ExcludedUnitIds=ExcludedUnitIds==null?Array.Empty<string>():(string[])ExcludedUnitIds.Clone(),
                 AllTags=AllTags, AnyTags=AnyTags, ExcludedTags=ExcludedTags, AddedTags=AddedTags,
@@ -365,11 +377,7 @@ namespace HighLevelWar
             if (!source.Applies(this)) return;
             if(source.RollRules!=null)foreach(var rule in source.RollRules)RollEntries.Add(new CrownAttackRollEntry(source.Id,rule,source.AttackAllTags,source.AttackAnyTags,source.AttackExcludedTags));
             foreach (var change in source.Changes)
-                Attribute(change.Attribute).AddModifier(new CrownAttributeModifier
-                { Source = string.IsNullOrEmpty(source.Description) ? source.Id : source.Description,
-                  SourceId = source.Id, Layer = source.Layer,
-                  AttackAllTags=source.AttackAllTags,AttackAnyTags=source.AttackAnyTags,AttackExcludedTags=source.AttackExcludedTags,
-                  Flat = change.Flat, Minimum = change.Minimum, Multiplier = change.Multiplier, Duration = source.Duration });
+                Attribute(change.Attribute).AddModifier(source.Modifier(change));
         }
         internal void CopyFrom(CrownUnitStats source)
         {

@@ -1701,6 +1701,57 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Goblin_GrizzikFusion_Wanderer_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_CrushingCharge.asset
         - Assets/Resources/Crown/Data/Animations/Northern_BoyarCavalry/Northern_BoyarCavalry_CrushingCharge.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level1_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level2_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level4_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level5_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level3_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level1_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level1_PrimaryAttack_Release.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level1_MeleeAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level1_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level1_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level1_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level1_WardCast.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level2_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level2_PrimaryAttack_Release.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level2_MeleeAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level2_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level2_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level2_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level2_WardCast.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level3_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level3_PrimaryAttack_Release.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level3_MeleeAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level3_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level3_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level3_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level3_WardCast.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level4_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level4_PrimaryAttack_Release.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level4_MeleeAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level4_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level4_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level4_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level4_WardCast.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level5_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level5_PrimaryAttack_Release.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level5_MeleeAttack_A.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level5_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level5_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level5_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Anna_Level5_WardCast.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_FrostDragon/Northern_FrostDragon_RitualEntrance.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_RitualEntrance.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_PolarBear/Northern_PolarBear_RitualEntrance.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GoblinHighPriest_MeleeAttack_Contact.asset
+        - Assets/Resources/Crown/Data/Animations/Goblin_GoblinShaman_MeleeAttack_Contact.asset
+        - Assets/Resources/Crown/Data/Animations/Morgan/Morgan_Level1_MeleeAttack_Contact.asset
+        - Assets/Resources/Crown/Data/Animations/Morgan/Morgan_Level2_MeleeAttack_Contact.asset
+        - Assets/Resources/Crown/Data/Animations/Morgan/Morgan_Level3_MeleeAttack_Contact.asset
+        - Assets/Resources/Crown/Data/Animations/Morgan/Morgan_Level4_MeleeAttack_Contact.asset
+        - Assets/Resources/Crown/Data/Animations/Morgan/Morgan_Level5_MeleeAttack_Contact.asset
+        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Sophia_StaffSweep.asset
     - Key: GameEngineDefault
       Value:
         m_Items:

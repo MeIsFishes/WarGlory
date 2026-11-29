@@ -29,13 +29,15 @@ namespace HighLevelWar
             villageOptionsRevision=state.Revision;villageOptionsLanguage=LocApi.GetCurrentLanguage();villageOptionsQueued=queued;
             if(villageFromToolbar)
             {
-                var home=CrownTechnologyRules.Headquarters(state,state.CurrentPlayer);
+                var home=CrownTechnologyRules.Headquarters(state,CrownObserver.PanelPlayer(state));
                 if(home==null || home.Id!=definition.Id){CloseVillageActions();return;}
-                RefreshHeadquartersOptions(state,home,manageable,queued);
+                RefreshHeadquartersOptions(state,home,CrownObserver.CanOrderFromPanel(state),queued);
                 return;
             }
             bool control=manageable && owner==state.CurrentPlayer && CanAct() && state.Phase==CrownPhase.Ready;
-            m_View.VillageTitle.text=definition.Headquarters && owner>=0?CrownUiText.BaseName(shown.Armies[owner].Info.Faction,intel.HeadquartersTiers[index]):definition.Name;
+            m_View.VillageTitle.text=definition.Headquarters && owner>=0
+                ? CrownUiText.BaseName(shown.Armies[owner].Info.Faction,intel.HeadquartersTiers[index])
+                : LocApi.GetLocText(definition.Name);
             m_View.VillageProduction.interactable=control && !queued;
             bool recruitment=CrownEconomyRules.RecruitmentEnabled(definition);
             m_View.VillageProduction.gameObject.SetActive(recruitment);

@@ -12,7 +12,7 @@ ID：`Goblin_ArmoredBoarRider`；阵营：哥布林；三本普通兵种。高�
 
 草绿哥布林赤脚坐简鞍，无镫；残破红褐衣服、粗铁盔和零散甲片。身侧直背宽前端斜切刀尖砍刀，另一手握破木条圆盾背把。棕黑野猪额头一片铁片，四足步态与骑手随鞍动作组成完整单体。 成年矮小哥布林的头部相对躯干略大，尖耳向上；全套采用明显深色描边与简洁绘画明暗块，保留职业衣甲和装备识别。 野猪鬃毛以整簇色块表现，保留鞍具、额甲、獠牙和四蹄。
 
-骑手与野猪按哥布林骑乘主体尺度共同登记，保留骑乘姿态与坐骑体量；蹄底对齐占地底边属性条上方的共同基线。整套动作统一使用该模型布局，运行帧按最高三倍地图缩放导入。
+骑手与野猪按哥布林骑乘主体尺度共同登记，保留骑乘姿态与坐骑体量；蹄底对齐占地底边属性条上方的共同基线。骑手、坐骑与武器在原帧中整体缩小，透明留白保留落脚位置；各动作共用现有模型布局。
 
 ## 4. 攻击与特殊行为
 
@@ -42,6 +42,8 @@ ID：`Goblin_ArmoredBoarRider`；阵营：哥布林；三本普通兵种。高�
 
 ## 8. 动画剧本
 
+移动时，蹄声随坐骑的落脚节奏交替响起。
+
 疲劳时骑手保持坐姿，俯身低头喘息，持刀前臂靠腿、砍刀低垂，另一手仍持木盾，每帧0.8秒交替呼吸；保留赤脚、原简鞍与无镫结构、衣甲补片、围巾及野猪额甲。两帧蹄底沿普通待机配准，刀柄、握点、护手和刀根保持连续同轴。行动或受击结束后按疲劳状态恢复；所属阵营回合开始清除后恢复普通双待机。
 
 移动使用独立绘制的四张低步幅姿态；野猪前后两组近远侧腿分别交换前后与遮挡关系，四蹄贴近地面，骑手保持坐姿、持械与鞍具连续。
@@ -60,7 +62,7 @@ ID：`Goblin_ArmoredBoarRider`；阵营：哥布林；三本普通兵种。高�
 
 单位：`Assets/Resources/Crown/Data/CrownUnitCsvData.csv`中的`Goblin_ArmoredBoarRider`；攻击：同目录`CrownAttackCsvData.csv`中的`Goblin_ArmoredBoarRider_PrimaryAttack`；默认模型：`CrownUnitModelCsvData.csv`中的`Goblin_ArmoredBoarRider`，Priority=0，VisualId=`Goblin_ArmoredBoarRider`。阵营名册为`CrownFactionCsvData.csv`的Goblin行。名称与说明在`Assets/Resources/Crown/Localization/Loc_zh_CN.csv`和`Loc_en_US.csv`。
 
-正式动画：`Assets/Resources/Crown/Data/Animations/Goblin_ArmoredBoarRider_*.asset`；布局为`CrownPresentationData.asset`中的`Goblin_ArmoredBoarRider`，预览键`Crown_GOB_ABR_Preview`。完整源图：`ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-ABR/`、`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/`；运行图：`Assets/Resources/Crown/Art/Units/Additional/GOB-ABR/`、`Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/`。精度映射：`ArtSources/Animations/manifest.json`。
+正式动画：`Assets/Resources/Crown/Data/Animations/Goblin_ArmoredBoarRider_*.asset`；布局为`CrownPresentationData.asset`中的`Goblin_ArmoredBoarRider`，地图预览键`Crown_IdlePreview_Goblin_ArmoredBoarRider`，模型表预览键`Crown_GOB_ABR_Preview`。完整源图：`ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-ABR/`、`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/`；运行图：`Assets/Resources/Crown/Art/Units/Additional/GOB-ABR/`、`Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/`。精度映射：`ArtSources/Animations/manifest.json`。
 
 移动原图与运行图分别位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/Movement/`及`Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_ArmoredBoarRider/Movement/`，与同外观其他动作共用模型布局和运行精度流程。
 

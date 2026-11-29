@@ -96,6 +96,9 @@ namespace HighLevelWar
             [Min(.01f)] public float FadeSeconds;
         }
         public ChannelLinkStyle[] ChannelLinks=Array.Empty<ChannelLinkStyle>();
+        public PropagatingCellStyle PropagationStyle(string skillId)
+            =>Array.Find(PropagatingCells,style=>style.SkillId==skillId) ??
+                throw new InvalidOperationException("Missing propagation style for "+skillId);
         public PropagatingCellStyle[] PropagatingCells=Array.Empty<PropagatingCellStyle>();
         public string Slash="Crown_FX_Slash",Spear="Crown_FX_Spear",Arrow="Crown_FX_Arrow",Spell="Crown_FX_Spell",Smash="Crown_FX_Smash";
         public string Stone="Crown_Projectile_Stone";

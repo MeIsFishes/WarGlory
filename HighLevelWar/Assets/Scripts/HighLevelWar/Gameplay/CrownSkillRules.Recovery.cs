@@ -6,6 +6,37 @@ namespace HighLevelWar
     {
         public static bool ActionSpent(CrownUnitState unit)=>unit.Acted || unit.Moved || unit.MovementSpent>0;
     }
+    [TaskComment("将指定攻击实际造成的生命与护盾损失按比例转为攻击者自疗")]
+    public sealed class TaskOnceCrownAttackLifesteal : TaskOnceBase
+    {
+        protected override void RegisterFields() { }
+
+        protected override EOnceState OnExecute()
+        {
+            var context = (TaskContextCrownBuff)TaskContext;
+            var damage = context.Damage;
+            var attacker = context.Unit;
+            if (context.Event != CrownCombatEventKind.DamageCompleted || damage?.AttackRound == null ||
+                attacker == null || attacker.Hp <= 0 || damage.Actor != attacker || damage.Target == null ||
+                !CrownTeamRules.IsEnemy(context.State, attacker.Owner, damage.Target.Owner))
+                return EOnceState.Succeeded;
+
+            string attackId = CrownTaskInputs.Text(context, "AttackIdFilter");
+            long percent = context.GetBlackBoardLongValue("RecoveryPercent");
+            if (string.IsNullOrEmpty(attackId) || percent < 1 || percent > 100) return EOnceState.Failed;
+            if (damage.AttackId != attackId) return EOnceState.Succeeded;
+
+            var hit = damage.Loss;
+            long loss = (long)hit.HpLoss + hit.ShieldLoss + hit.TemporaryShieldLoss;
+            int recovery = (int)Math.Min(int.MaxValue, loss * percent / 100);
+            if (recovery > 0)
+                CrownHealingRules.ApplySingle(context.State, attacker, attacker, recovery, regeneration: true);
+            return EOnceState.Succeeded;
+        }
+
+        protected override void OnTaskCollect() { }
+    }
+
     [TaskComment("扣减选中敌军的现有技能点，可按实际扣减量返还施法者")]
     public sealed class TaskOnceCrownSkillDrainSp : TaskOnceBase
     {
@@ -186,7 +217,9 @@ namespace HighLevelWar
                 {
                     int spellAmount=checked((int)c.GetBlackBoardLongValue("Amount")+
                         Math.Max(1,unit.HeroLevel)*(int)c.GetBlackBoardLongValue("AmountPerHeroLevel"));
-                    CrownTemporaryShieldRules.Add(c.State,unit,spellAmount,c.SkillId);
+                    var type=CrownTaskInputs.Text(c,"BarrierType");
+                    CrownTemporaryShieldRules.Add(c.State,unit,spellAmount,c.SkillId,
+                        string.IsNullOrEmpty(type)?CrownDamageType.Other:Enum.Parse<CrownDamageType>(type));
                 }
                 return EOnceState.Succeeded;
             }

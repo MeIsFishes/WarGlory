@@ -55,6 +55,15 @@ namespace HighLevelWar
         private bool initialized;
         public int Revision {get;private set;}
         public int FactionAt(CrownCell cell)=>ownership[cell.Y*map.Width+cell.X];
+        // Bit zero represents neutral, followed by the four uploaded faction channels.
+        internal float DrawingWeight(CrownCell cell,int mask)
+        {
+            Color weights=pixels[(map.Height-1-cell.Y)*map.Width+cell.X];
+            float weight=(mask&1)!=0?Mathf.Max(0,1-weights.r-weights.g-weights.b-weights.a):0;
+            for(int i=0;i<4;i++)
+                if((mask&(2<<i))!=0)weight+=weights[i];
+            return Mathf.Clamp01(weight);
+        }
         public CrownFaction PreviewFaction(int owner)
         {
             var headquarters=map.Buildings.Find(b=>b.Headquarters&&b.Owner==owner);
@@ -291,9 +300,9 @@ namespace HighLevelWar
                         }
                         borderLayers[faction]=borderLayer;
                     }
-                    foreach(CrownTerrain type in Enum.GetValues(typeof(CrownTerrain)))
+                    foreach(var replacement in style.Textures)
                     {
-                        var replacement=ResolveTexture(type,(CrownFaction)faction);
+                        var type=replacement.Type;
                         // Whole forest templates have a separate UV-aware composition layer.
                         if(type==CrownTerrain.Forest)continue;
                         int layer=keys.IndexOf(replacement.SpriteKey);

@@ -331,7 +331,7 @@ namespace HighLevelWar
                     int total=result[c]+cost;
                     if(result.TryGetValue(next,out int old) && old<=total)continue;
                     var footprint=shape.At(next);
-                    if(reserved!=null && footprint.Intersects(reserved))continue;
+                    if(footprint.Intersects(reserved) || CrownMythicRitualRules.BlocksEntry(s,u.Owner,footprint))continue;
                     if(!ignoreTransitOccupancy && (occupancy!=null?occupancy.Blocks(footprint,true):Occupant(s,u,next,true,true,visibilityPlayer)!=null))continue;
                     result[next]=total;
                     if(parents!=null)parents[next]=c;
@@ -342,7 +342,7 @@ namespace HighLevelWar
         }
         public static int MovementRemaining(CrownUnitState unit)
         {
-            return unit.Acted || unit.Channel!=null || CrownSummonRules.ActionBlocked(unit) || CrownBuffRules.IsFrozen(unit)?0:(int)Math.Clamp((long)UnitData(unit).Move+unit.TemporaryMove-unit.MovementSpent,0,int.MaxValue);
+            return unit.Acted || CrownChannelRules.BlocksActions(unit) || CrownSummonRules.ActionBlocked(unit) || CrownBuffRules.IsFrozen(unit)?0:(int)Math.Clamp((long)UnitData(unit).Move+unit.TemporaryMove-unit.MovementSpent,0,int.MaxValue);
         }
         public static int MovementTotal(CrownUnitState unit,int bonus=0)
             =>(int)Math.Clamp((long)UnitData(unit).Move+unit.TemporaryMove+bonus,0,int.MaxValue);
@@ -376,11 +376,12 @@ namespace HighLevelWar
         public static string ValidatePath(CrownBattleState s,CrownUnitState u,List<CrownCell> path,CrownCell destination)
         {
             if(CrownBuffRules.IsFrozen(u) && (path?.Count>0 || !destination.Equals(u.Cell)))return BbxCommon.LocApi.GetLocText("CROWN_STATUS_FROZEN_DESC");
-            if((u.Channel!=null || CrownSummonRules.ActionBlocked(u)) && (path?.Count>0 || !destination.Equals(u.Cell)))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
+            if((CrownChannelRules.BlocksActions(u) || CrownSummonRules.ActionBlocked(u)) && (path?.Count>0 || !destination.Equals(u.Cell)))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
             var d=UnitData(u);bool canFlyOver=CanFlyOverUnits(d);var c=u.Cell;int budget=MovementRemaining(u);
             if(path==null) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0158");
             foreach(var next in path)
             {
+                if(CrownMythicRitualRules.BlocksEntry(s,u.Owner,new CrownUnitFootprint(next,d)))return BbxCommon.LocApi.GetLocText(CrownMythicRitualRules.NoEntryKey);
                 int cost=FootprintCost(s,d,next);
                 if(c.Distance(next)!=1 || cost<0 || (budget-=cost)<0) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0159");
                 if(!canFlyOver && Occupant(s,u,next,true,true)!=null) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0160");
@@ -451,6 +452,19 @@ namespace HighLevelWar
                 navigation.TryNearestAvailable(data,goal,out var land) && navigation.SameRegion(data,source,land))goal=land;
             bool remote=limitToMovementFrontier && nearest && (long)source.Distance(goal)>budget;
             // Project every known unit cell onto all anchors whose footprint would overlap it.
+            for(int i=0;i<s.Buildings.Count;i++)
+            {
+                var order=s.Buildings[i];
+                if(order.Order!=CrownOrderKind.Ritual || !CrownTeamRules.SameTeam(s,u.Owner,order.Owner))continue;
+                var home=map.Buildings[i];
+                for(int n=-1;n<home.Members.Count;n++)
+                {
+                    var cell=n<0?home.Anchor:home.Members[n];
+                    for(int y=cell.Y;y<=Math.Min(height-1,cell.Y+data.FootprintHeight-1);y++)
+                    for(int x=Math.Max(0,cell.X-data.FootprintWidth+1);x<=cell.X;x++)
+                        occupied[y*width+x]=blocked[y*width+x]=stamp;
+                }
+            }
             bool canFlyOver=CrownBoardRules.CanFlyOverUnits(data);
             foreach(var other in s.Units)
             {

@@ -6,6 +6,7 @@ namespace HighLevelWar
     {
         public CrownUnitState Actor,Target;
         public string AttackId;
+        public ECrownAttackTag DamageTags;
         // Borrowed only during synchronous callbacks; secondary hits join this original round.
         internal TaskContextCrownAttack AttackRound;
         internal CrownUnitFootprint DirectionalArea;
@@ -17,6 +18,6 @@ namespace HighLevelWar
         public bool PlayHitReaction=true;
         public CrownHitType HitType;
         public CrownBattleEvent Loss;
-        protected override void OnCollect(){Actor=Target=null;AttackId=null;AttackRound=null;DirectionalArea=default;Amount=PreMitigationAmount=0;Empowered=false;PlayHitReaction=true;HitType=default;Loss=default;}
+        protected override void OnCollect(){DamageTags=default;Actor=Target=null;AttackId=null;AttackRound=null;DirectionalArea=default;Amount=PreMitigationAmount=0;Empowered=false;PlayHitReaction=true;HitType=default;Loss=default;}
     }
 }

@@ -19,7 +19,7 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_MARTIN_L4_IdleA
-      Offset: {x: 0.3409472, y: -0.24311346}
+      Offset: {x: 0.37635925, y: 1.3070037}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.92092806
       Seconds: 2.5
@@ -30,7 +30,7 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_REP_MARTIN_L4_IdleB
-      Offset: {x: 1.0093648, y: -0.17193876}
+      Offset: {x: 1.0868018, y: 1.3546598}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.92159396
       Seconds: 2.5
@@ -56,12 +56,27 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

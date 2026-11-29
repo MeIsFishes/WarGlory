@@ -19,7 +19,7 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_MARTIN_L1_FatigueA
-      Offset: {x: 1.0037618, y: -0.3670088}
+      Offset: {x: 1.0840627, y: 0.9093238}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9164782
       Seconds: 2.5
@@ -30,7 +30,7 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_REP_MARTIN_L1_FatigueB
-      Offset: {x: 0.9951444, y: -0.77897704}
+      Offset: {x: 1.0747559, y: 0.44339207}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.89599055
       Seconds: 2.5
@@ -56,12 +56,27 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

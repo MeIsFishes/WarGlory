@@ -123,6 +123,7 @@ namespace HighLevelWar
                     foreach(var group in exporter.UiGroups){var rect=(RectTransform)group.transform;rect.localScale=Vector3.one;rect.sizeDelta=new Vector2(1920,1080);}
                 }
                 AddPage(exporter,"CrownMenu",1);AddPage(exporter,"CrownSetup",1);
+                AddPage(exporter,"CrownAttributeTooltip",2);
                 AddPage(exporter,"CrownSettings",2);
                 AddPage(exporter,"CrownConfirmation",2);
                 EditorSceneManager.SaveScene(scene,path);exporter.ExportUiScene();

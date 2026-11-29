@@ -104,7 +104,7 @@ namespace HighLevelWar
                 if(AllowedTerrains!=null && AllowedTerrains.Count>0 && !AllowedTerrains.Contains(terrain))
                 {reason=ECrownScanStop.BlockedTerrain;break;}
                 if(RespectPassability && (!CrownBoardRules.Footprint(subject,cell).InBounds(map) ||
-                    CrownBoardRules.FootprintCost(c.State,CrownBoardRules.UnitData(subject),cell)<0))
+                    CrownMythicRitualRules.BlocksEntry(c.State,subject.Owner,CrownBoardRules.Footprint(subject,cell)) || CrownBoardRules.FootprintCost(c.State,CrownBoardRules.UnitData(subject),cell)<0))
                 {reason=ECrownScanStop.Impassable;break;}
                 var other=RespectPassability?CrownBoardRules.Occupant(c.State,subject,cell):CrownBoardRules.UnitAt(c.State,cell);
                 // Unseen units cannot alter preview outputs or disclose an identity.
@@ -207,7 +207,7 @@ namespace HighLevelWar
             var unit=CrownScanRules.Unit(c,UnitId);if(unit==null || unit.Hp<=0)return EOnceState.Failed;
             var cell=new CrownCell(CrownScanRules.Integer(X,nameof(X)),CrownScanRules.Integer(Y,nameof(Y)));
             if(!CrownBoardRules.Footprint(unit,cell).InBounds(CrownBoardRules.Map(c.State)) ||
-                CrownBoardRules.FootprintCost(c.State,CrownBoardRules.UnitData(unit),cell)<0 || CrownBoardRules.Occupant(c.State,unit,cell)!=null)return EOnceState.Failed;
+                CrownMythicRitualRules.BlocksEntry(c.State,unit.Owner,CrownBoardRules.Footprint(unit,cell)) || CrownBoardRules.FootprintCost(c.State,CrownBoardRules.UnitData(unit),cell)<0 || CrownBoardRules.Occupant(c.State,unit,cell)!=null)return EOnceState.Failed;
             if(!string.IsNullOrEmpty(AnimationGroup))CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=unit.Id,SubjectId=AnimationGroup,
                 HasDisplacement=true,DisplacementOrigin=unit.Cell,Cell=cell,HasAimCell=true,AimCell=c.Cell,
                 HasPresentationValue=hasValue,PresentationValue=value});
@@ -240,7 +240,7 @@ namespace HighLevelWar
                 {
                     var cell=new CrownCell(origin.X+dx*step,origin.Y+dy*step);
                     var footprint=CrownBoardRules.Footprint(unit,cell);
-                    if(!footprint.InBounds(map) || CrownBoardRules.FootprintCost(state,CrownBoardRules.UnitData(unit),cell)<0)break;
+                    if(!footprint.InBounds(map) || CrownMythicRitualRules.BlocksEntry(state,unit.Owner,CrownBoardRules.Footprint(unit,cell)) || CrownBoardRules.FootprintCost(state,CrownBoardRules.UnitData(unit),cell)<0)break;
                     c.Resolved=true;
                     for(int i=0;i<footprint.Width*footprint.Height && unit.Hp>0;i++)
                     {

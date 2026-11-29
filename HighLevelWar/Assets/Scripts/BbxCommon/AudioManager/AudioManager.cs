@@ -128,7 +128,6 @@ namespace BbxCommon.Internal
             public long Sequence;
             public AudioSource Source;
             public AudioGainFilter GainFilter;
-            public float ConcurrencyVolumeMultiplier = 1f;
             public float EnvelopeVolumeMultiplier = 1f;
             public float FadeInDuration;
             public float FadeInElapsed;
@@ -144,7 +143,6 @@ namespace BbxCommon.Internal
         private readonly Stack<int> m_FreeHandleIds = new();
         private readonly List<AudioHandle> m_StopBuffer = new(64);
         private readonly List<AudioSource> m_PrewarmBuffer = new(32);
-        private readonly List<Playback> m_ConcurrencyBuffer = new(8);
 
         private GameObjectPool<AudioSource> m_SourcePool;
         private AudioSource m_SourcePrototype;
@@ -181,9 +179,6 @@ namespace BbxCommon.Internal
 
             options = NormalizeOptions(options);
             fadeInDurationSeconds = NormalizeDuration(fadeInDurationSeconds);
-            if (options.MaxConcurrent > 0 && !string.IsNullOrEmpty(options.ConcurrencyKey) &&
-                CountConcurrentPlaybacks(options.GroupKey, options.ConcurrencyKey) >= options.MaxConcurrent)
-                return default;
             if (m_Playbacks.Count >= HardVoiceLimit && !TryStealVoice(options.Priority))
                 return default;
 
@@ -199,7 +194,6 @@ namespace BbxCommon.Internal
                 IsFadingIn = fadeInDurationSeconds > 0f,
             };
             m_Playbacks.Add(handle.Id, playback);
-            RebalanceConcurrency(options.GroupKey, options.ConcurrencyKey);
             LoadAndPlay(playback).Forget();
             return handle;
         }
@@ -209,14 +203,11 @@ namespace BbxCommon.Internal
             if (!TryGetPlayback(handle, out var playback))
                 return;
 
-            var groupKey = playback.Options.GroupKey;
-            var concurrencyKey = playback.Options.ConcurrencyKey;
             m_Playbacks.Remove(handle.Id);
             CollectSource(playback.Source);
             playback.Source = null;
             playback.GainFilter = null;
             m_FreeHandleIds.Push(handle.Id);
-            RebalanceConcurrency(groupKey, concurrencyKey);
         }
 
         internal void StopGroup(string groupKey)
@@ -378,7 +369,6 @@ namespace BbxCommon.Internal
             for (int i = 0; i < m_StopBuffer.Count; i++)
                 Stop(m_StopBuffer[i]);
             m_StopBuffer.Clear();
-            m_ConcurrencyBuffer.Clear();
 
             m_SourcePool?.Dispose();
             m_SourcePool = null;
@@ -402,65 +392,6 @@ namespace BbxCommon.Internal
             return true;
         }
 
-        private int CountConcurrentPlaybacks(string groupKey, string concurrencyKey)
-        {
-            var count = 0;
-            foreach (var playback in m_Playbacks.Values)
-            {
-                if (playback.Options.GroupKey == groupKey &&
-                    playback.Options.ConcurrencyKey == concurrencyKey)
-                    count++;
-            }
-            return count;
-        }
-
-        private void RebalanceConcurrency(string groupKey, string concurrencyKey)
-        {
-            if (string.IsNullOrEmpty(concurrencyKey))
-                return;
-
-            m_ConcurrencyBuffer.Clear();
-            foreach (var playback in m_Playbacks.Values)
-            {
-                if (playback.Options.GroupKey == groupKey &&
-                    playback.Options.ConcurrencyKey == concurrencyKey)
-                    m_ConcurrencyBuffer.Add(playback);
-            }
-            if (m_ConcurrencyBuffer.Count == 0)
-                return;
-
-            m_ConcurrencyBuffer.Sort((left, right) => left.Sequence.CompareTo(right.Sequence));
-            var falloff = m_ConcurrencyBuffer[0].Options.ConcurrencyVolumeFalloff;
-            if (falloff <= 0f)
-            {
-                for (var i = 0; i < m_ConcurrencyBuffer.Count; i++)
-                {
-                    m_ConcurrencyBuffer[i].ConcurrencyVolumeMultiplier = 1f;
-                    ApplyPlaybackVolume(m_ConcurrencyBuffer[i]);
-                }
-                m_ConcurrencyBuffer.Clear();
-                return;
-            }
-
-            var totalWeight = 0f;
-            var weight = 1f;
-            for (var i = 0; i < m_ConcurrencyBuffer.Count; i++)
-            {
-                totalWeight += weight;
-                weight *= falloff;
-            }
-
-            weight = 1f;
-            for (var i = 0; i < m_ConcurrencyBuffer.Count; i++)
-            {
-                var playback = m_ConcurrencyBuffer[i];
-                playback.ConcurrencyVolumeMultiplier = weight / totalWeight;
-                ApplyPlaybackVolume(playback);
-                weight *= falloff;
-            }
-            m_ConcurrencyBuffer.Clear();
-        }
-
         private static void ApplyPlaybackVolume(Playback playback)
         {
             if (playback.Source == null)
@@ -469,8 +400,7 @@ namespace BbxCommon.Internal
             playback.Source.volume = 1f;
             if (playback.GainFilter != null)
                 playback.GainFilter.Gain =
-                    playback.Options.Volume * playback.ConcurrencyVolumeMultiplier *
-                    playback.EnvelopeVolumeMultiplier;
+                    playback.Options.Volume * playback.EnvelopeVolumeMultiplier;
         }
 
         private AudioHandle AllocateHandle()
@@ -512,9 +442,6 @@ namespace BbxCommon.Internal
             options.PanStereo = Mathf.Clamp(options.PanStereo, -1f, 1f);
             options.Priority = Mathf.Clamp(options.Priority, 0, 256);
             options.GroupKey ??= string.Empty;
-            options.ConcurrencyKey ??= string.Empty;
-            options.MaxConcurrent = Mathf.Max(0, options.MaxConcurrent);
-            options.ConcurrencyVolumeFalloff = Mathf.Clamp01(options.ConcurrencyVolumeFalloff);
             return options;
         }
 

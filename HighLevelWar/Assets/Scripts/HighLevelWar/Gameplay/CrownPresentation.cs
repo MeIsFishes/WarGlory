@@ -410,9 +410,16 @@ namespace HighLevelWar
             =>(e.HitPresentation&CrownHitPresentationOptions.CenteredFireBurst)!=0;
         internal static bool IsBurningTick(CrownBattleEvent e)
             =>(e.HitPresentation&CrownHitPresentationOptions.BurningTick)!=0;
-        public static float SpellBeatStart(CrownBattleEvent beat)=>(beat.SpellBeat-1)*SpellBeatInterval;
+        public static float SpellBeatStart(CrownBattleEvent beat)=>beat.SpellEffect==ECrownSpellEffect.ForestFire?beat.PropagationArrival:beat.SpellEffect==ECrownSpellEffect.FrostWard?0:(beat.SpellBeat-1)*(beat.SpellEffect==ECrownSpellEffect.Frostfall?.25f:SpellBeatInterval);
         public static float SpellImpact(CrownBattleEvent beat)
-            =>SpellBeatStart(beat)+SpellRelease+(beat.SpellEffect==ECrownSpellEffect.Ignite?IgniteFlight:0);
+            =>SpellBeatStart(beat)+(beat.SpellEffect switch
+            {
+                ECrownSpellEffect.FrostNova or ECrownSpellEffect.ForestFire=>0,
+                ECrownSpellEffect.FrostWard=>beat.WardContact,
+                ECrownSpellEffect.Frostfall=>.18f+1f/3,
+                ECrownSpellEffect.Ignite=>SpellRelease+IgniteFlight,
+                _=>SpellRelease
+            });
 
         internal static void SealSpellBeats(List<CrownBattleEvent> events,int start)
         {
@@ -437,13 +444,19 @@ namespace HighLevelWar
                 if(entry.SpellBeat>0)
                 {
                     impact=SpellImpact(entry);
-                    float tail=entry.SpellEffect==ECrownSpellEffect.Bloodlust?BloodlustEffectSeconds:.2f;
+                    if(entry.SpellEffect==ECrownSpellEffect.ForestFire)
+                    {
+                        duration=Math.Max(duration,entry.ActionDuration);
+                        continue;
+                    }
+                    float tail=entry.SpellEffect==ECrownSpellEffect.Bloodlust?BloodlustEffectSeconds:
+                        entry.SpellEffect==ECrownSpellEffect.FrostWard?.58f:entry.SpellEffect==ECrownSpellEffect.Frostfall?2f:entry.SpellEffect==ECrownSpellEffect.FrostNova?1f:.2f;
                     duration=Math.Max(duration,impact+tail);
                     var actor=battle.VisualUnits.Find(u=>u.Id==entry.Actor);
                     if(actor!=null)
                     {
                         var pose=battle.Animations.Event(battle,entry.SubjectId,CrownBoardRules.UnitData(actor).VisualId,entry);
-                        duration=Math.Max(duration,SpellBeatStart(entry)+pose.Duration);
+                        duration=Math.Max(duration,entry.SpellEffect==ECrownSpellEffect.FrostWard?1f:entry.SpellEffect==ECrownSpellEffect.Frostfall?pose.Frames[0].Seconds:SpellBeatStart(entry)+pose.Duration);
                     }
                 }
                 else if(IsDamage(entry))duration=Math.Max(duration,impact+ReactionSeconds(battle,entry));
@@ -533,6 +546,8 @@ namespace HighLevelWar
         }
         public static float Duration(CrownBattleComponent component,CrownBattleEvent e)
         {
+            if(e.Kind==CrownMythicRitualRules.StartedKind)return 0;
+            if(e.Kind==CrownMythicRitualRules.InterruptedKind)return CrownMythicRitualRules.InterruptSeconds;
             if(e.Kind==ChargeContactKind)
             {
                 for(int i=component.PresentationIndex+1,end=AreaBatchEnd(component,e);i<end;i++)
@@ -624,10 +639,12 @@ namespace HighLevelWar
             {
                 var actor=component.VisualUnits.Find(u=>u.Id==e.Actor);
                 var entrance=CrownAnimationRules.SummonEntrance(component,e,actor);
+                if(entrance!=null && !string.IsNullOrEmpty(e.SubjectId) && DataApi.GetData<CrownMythicRitualCsvData>(e.SubjectId)!=null)return entrance.Duration;
                 if(entrance!=null)return PoseDuration(component,entrance,e,actor,actor);
                 var clip=CrownAnimationRules.OptionalEvent(component,e.Kind=="撤离"?"Departure":"Spawn",actor,e);
                 return clip?.Duration??.38f;
             }
+            if(e.IsBuildingAttack)return ImpactAt(component,e)+SharedReactionSeconds(component,e);
             var attack=CrownProjectileSystem.Animation(component,e);
             if(attack!=null)
             {
@@ -656,6 +673,11 @@ namespace HighLevelWar
         // Authored actions retain their complete timeline.
         public static float ImpactAt(CrownBattleComponent component,CrownBattleEvent e)
         {
+            if(e.IsBuildingAttack)
+            {
+                CrownProjectileSystem.Prepare(component,e,null);
+                return component.Projectile.FlightSeconds;
+            }
             if(e.Kind==ChargeContactKind)return 0;
             if(e.AreaFlightSeconds>0)return e.AreaFlightSeconds;
             if(e.Kind is "死亡" or "区域伤害" or "疆域伤害" || e.Kind==UnitOverlayEventKind || e.Kind=="SP恢复" && e.AreaResultCount>0)return 0;
@@ -728,7 +750,7 @@ namespace HighLevelWar
                 CrownBuffRules.DispelBurning(target);
             if(e.HasDisplacement && target!=null)target.Cell=e.Cell;
             if(e.Kind=="SP恢复" && target!=null)target.Sp=e.SpAfter;
-            if((e.Kind is "临时护盾" or "临时护盾到期") && target!=null)target.TemporaryShield=e.TemporaryShieldAfter;
+            if((e.Kind is "临时护盾" or "临时护盾到期") && target!=null){target.TemporaryShield=e.TemporaryShieldAfter;target.PhysicalBarrier=e.PhysicalBarrierAfter;target.MagicalBarrier=e.MagicalBarrierAfter;}
             if(e.Kind=="移动" && complete)
             {
                 component.CompletedMoveSeconds+=Duration(component,e);
@@ -737,9 +759,9 @@ namespace HighLevelWar
             }
             if(e.Kind is "区域伤害" or "区域治疗" or "疆域伤害" || e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射" || e.Kind=="治疗")
             {
-                if(target!=null){target.Hp=e.HpAfter;target.Shield=e.ShieldAfter;if(e.Kind!="治疗" && e.Kind!="区域治疗")target.TemporaryShield=e.TemporaryShieldAfter;}
-                if(target!=null && target.Hp>0 && e.FrozenUntilOwnTurn>0 && !CrownBuffRules.IsFrozen(target))
-                    target.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.Frozen,ExpiresOnOwnTurn=e.FrozenUntilOwnTurn});
+                if(target!=null){target.Hp=e.HpAfter;target.Shield=e.ShieldAfter;if(e.Kind!="治疗" && e.Kind!="区域治疗"){target.TemporaryShield=e.TemporaryShieldAfter;target.PhysicalBarrier=e.PhysicalBarrierAfter;target.MagicalBarrier=e.MagicalBarrierAfter;}}
+                if(target!=null && target.Hp>0 && e.FrozenUntilOwnTurn>0)
+                    CrownBuffRules.SetFrozenExpiry(target,e.FrozenUntilOwnTurn);
             }
             if((e.Kind=="撤离" || IsFatalImpact(e)) && complete && target!=null){component.VisualUnits.Remove(target);target.CollectToPool();}
             if(knowledge && (complete || e.Kind!="占领进度" && e.Kind!="移动" && e.Kind!="死亡" && !CrownSettlementPresentation.IsAnimated(e)))
@@ -818,7 +840,7 @@ namespace HighLevelWar
                 if(!component.PresentationEvents.Exists(e=>e.Actor==unit.Id || e.Target==unit.Id))continue;
                 var final=component.State.Units.Find(u=>u.Id==unit.Id);if(final==null)continue;
                 unit.Acted=final.Acted;unit.Moved=final.Moved;unit.MovementSpent=final.MovementSpent;unit.Healed=final.Healed;unit.Buffs.Clear();unit.Buffs.AddRange(final.Buffs);
-                unit.Sp=final.Sp;unit.TemporaryShield=final.TemporaryShield;unit.TemporaryShieldExpiresOnOwnTurn=final.TemporaryShieldExpiresOnOwnTurn;
+                unit.Sp=final.Sp;unit.TemporaryShield=final.TemporaryShield;unit.PhysicalBarrier=final.PhysicalBarrier;unit.MagicalBarrier=final.MagicalBarrier;unit.TemporaryShieldExpiresOnOwnTurn=final.TemporaryShieldExpiresOnOwnTurn;
                 unit.FormationShieldRemaining=final.FormationShieldRemaining;unit.FormationShieldGrantedTurn=final.FormationShieldGrantedTurn;
                 unit.CaptureProgress=final.CaptureProgress;unit.CaptureBuilding=final.CaptureBuilding;
                 unit.TemporaryArmor=final.TemporaryArmor;unit.TemporaryMove=final.TemporaryMove;

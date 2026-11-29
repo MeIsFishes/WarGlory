@@ -9,6 +9,7 @@ namespace HighLevelWar
         public CrownPlayerIdentity Identity;
         public CrownPlayerControl Control;
         public string RoleId;
+        public int AiResourceLevel;
         public CrownFaction LastLocalFaction,Faction;
         public bool HasLocalFaction,Defeated,AbilityUsed;
         public int Team,ColorRgb,OwnTurn,Recruited,Lost,Captured;

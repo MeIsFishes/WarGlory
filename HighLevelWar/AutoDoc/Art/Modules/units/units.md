@@ -291,7 +291,7 @@
 
 格里兹克41种合法组合已接入正式单位、攻击、模型和召唤目录。当前头像与投射核验见[当前透明头像总览](../../../media/art/transparent-unit-avatars/all-avatars-native.png)、[升级锁定预览](../../../media/art/grizzik-integration-20261116/upgrades-preview.png)及[正式飞行采样](../../../media/art/grizzik-integration-20261116/flight-sequence.png)，均为EditMode证据；未进入Play。[本次生成记录](../../../../ArtSources/General/GenerationRecords/grizzik-2026-11-16.json)与完整源图一同归档。
 
-格里兹克当前合法召唤部队的普通头像以各自正常待机模型为身份参考，使用透明背景、粗像素、无五官、三头身全身像；骑乘主体保留完整骑手与坐骑，裸野猪仅画动物。单位AvatarKey引用独立透明版，按征募列表最大显示尺寸导出68方形；透明版以主体轮廓填充圆形安全区。主动召唤IconKey使用独立深蓝底像素图，游荡者系召唤图标等比填入方形安全区，保留装备和坐骑的完整边缘。运行图使用 Point、无压缩、无 Mip、Clamp、Single/FullRect。英雄原独立胸像保持。完整源在ArtSources/General/Originals/Crown/Art/Units/Avatars，运行图在同相对Resources目录。透明头像的逐张正式待机参照、完整源图与提示词见[独立生成记录](../../../../ArtSources/General/GenerationRecords/transparent-unit-avatars-2026-11-16.json)。
+格里兹克当前合法召唤部队的普通头像以各自正常待机模型为身份参考，使用透明背景、粗像素、无五官、三头身全身像；骑乘主体保留完整骑手与坐骑，裸野猪仅画动物。单位AvatarKey引用独立透明版，按征募列表最大显示尺寸导出68方形；透明版以主体轮廓填充圆形安全区。游荡者及其融合单位用整块面巾、短衣与武器轮廓区分身份。野猪王骑兵、爆炸锤骑兵、梨花枪骑兵和爆破骑射手采用同样的简化比例。阵营色集中在围巾、腰布或罩袍，绿皮、叶盾、野猪与武器保留自身颜色。见[26 张头像的重绘与阵营色对照](../../../media/art/iron-crown-avatars/portrait-comparison.png)。主动召唤IconKey使用独立深蓝底像素图，游荡者系召唤图标等比填入方形安全区，保留装备和坐骑的完整边缘。运行图使用 Point、无压缩、无 Mip、Clamp、Single/FullRect。英雄原独立胸像保持。完整源在ArtSources/General/Originals/Crown/Art/Units/Avatars，运行图在同相对Resources目录。首版透明头像的逐张正式待机参照、完整源图与提示词见[独立生成记录](../../../../ArtSources/General/GenerationRecords/transparent-unit-avatars-2026-11-16.json)。
 
 
 
@@ -330,7 +330,7 @@
 
 ### 主体类型与配准
 
-铁冠王召唤的非游荡者外观各有独立欢呼帧，保留待机的衣甲、配色和体型，并共用征召白光。野猪用抬前蹄表现欢呼。含游荡者的外观沿用待机 A，六团烟雾的 Shader 锚点取主体实际支撑脚或蹄底。烟团错时冒出、向上和两侧扩散，单位在烟团中淡入。
+铁冠王召唤的非游荡者外观各有独立欢呼帧，保留待机的衣甲、配色和体型，并共用征召白光。持矛、持旗、爆炸武装与猎手的欢呼姿态按人物主体和支撑脚与双待机对齐。野猪用抬前蹄表现欢呼。含游荡者的外观沿用待机 A，六团烟雾的 Shader 锚点取主体实际支撑脚或蹄底。烟团错时冒出、向上和两侧扩散，单位在烟团中淡入。
 
 双待机以身体及支撑位置对照配准，画布相同也需检查主体是否在另一张图中缩小；作者帧倍率与偏移补偿源图的构图差异，保留自然呼吸姿态。地面器械整体放大后保持轮底基线，飞行主体保持悬空锚点；主体可适度超过逻辑占地框，完整原图仍保留透明画布。严寒疆域伤害复用受击 shader 的透明轮廓叠层短暂闪蓝光，结束恢复原衣装与玩家色。
 
@@ -351,6 +351,8 @@
 半猛犸的十二个正式姿态使用统一的主体布局。横向以躯干至支撑蹄的重心线配准到占地中央，纵向分别保留各姿态的承重基线。完整原图用于生成放大后的运行贴图和全身预览，武器及挥击风痕随姿态完整显示。
 
 巨角抛物使用同一张原地抬角姿态与独立飞行层。该侧目标从姿态首帧一起抛起，落地尘土的地面锚点分别对齐各目标受击姿态的脚底基线。
+
+地面持杖者贴身时以双手握杖发力。哥布林大祭司和萨满保留各自的羽冠与杖头轮廓，索菲亚使用各等级原有的两张持杖击打姿态。摩根的近战发力点在坐骑的颈部和下颚，骑手持书、持杖随鞍前倾。
 
 ### 画布、颜色与单帧一致性
 
@@ -421,7 +423,7 @@
 
 ## 8. 参考图片
 
-格奥里的[一级裸上身](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Geori_L1/Crown_GOB_OGR_Geori_L1_V4_Idle_A.png)、[三级单肩斜披](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Geori_L3/Crown_GOB_OGR_Geori_L3_V5_Idle_A.png)与[五级长披风](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Geori_L5/Crown_GOB_OGR_Geori_L5_V3_Idle_A.png)展示衣装由腰间往肩背扩展的过程。一级以酒红腰布承载染色，二级挂窄斜带，三级展开成宽幅斜披，四级加[单侧酒红半披风](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Geori_L4/Crown_GOB_OGR_Geori_L4_V4_Idle_A.png)，以铜环扣固定，五级加浅色毛肩并延伸成火纹分片长披风。各级共用单头蓝肤、肩托木棒和波耶铁骑式的圆润明暗与适中描边。三、四级的木棒使用同款裸木棒头及双铜箍。酒红布料沿用食人魔染色源色。[招募胸像](../../../../ArtSources/General/Originals/Crown/Art/Heroes/Geori/Crown_Geori_Portrait_V3.png)与[简版像素全身头像](../../../../ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_Geori_V3_Transparent.png)采用五级外观。以上为美术源图。
+格奥里的[一级裸上身](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Geori_L1/Crown_GOB_OGR_Geori_L1_V4_Idle_A.png)、[三级单肩斜披](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Geori_L3/Crown_GOB_OGR_Geori_L3_V5_Idle_A.png)与[五级长披风](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Geori_L5/Crown_GOB_OGR_Geori_L5_V3_Idle_A.png)展示衣装由腰间往肩背扩展的过程。一级以酒红腰布承载染色，二级挂窄斜带，三级展开成宽幅斜披，四级加[单侧酒红半披风](../../../../ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Goblin_Geori_L4/Crown_GOB_OGR_Geori_L4_V4_Idle_A.png)，以铜环扣固定，五级加浅色毛肩并延伸成火纹分片长披风。五级外观均以深色外轮廓和宽幅阴影表现灰蓝皮肤，木料与皮革呈哑光。一级、二级使用带木结的素木棒，三、四级的木棒使用同款双铜箍，五级将棒头的宽箍与柄部窄箍换成火纹金属件。下砸时淡蓝白风痕自高处落向棒头，横扫时沿低平弧线拖过身前。酒红布料沿用食人魔染色源色。[招募胸像](../../../../ArtSources/General/Originals/Crown/Art/Heroes/Geori/Crown_Geori_Portrait_V3.png)与[简版像素全身头像](../../../../ArtSources/General/Originals/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_Geori_V3_Transparent.png)采用五级外观。以上为美术源图。
 
 格奥里的法术与升级图标采用既有蓝底和手绘暖色轮廓。火焰爆轰以放射焰团表示，引燃以裹火的卷布表示，嗜血术以带红色动势的皮靴表示。远程施法使用斜向飞焰，多重施法以两个至四个分开的焰芯表示，傻人傻福用骰子与治疗十字。三枚主动技能和八枚升级分别绘制，沿用项目对应的深蓝和海军蓝底色。[图标主体源图](../../../../ArtSources/General/Originals/Crown/Art/Skills/Geori/Subjects/)
 
@@ -429,7 +431,7 @@
 
 [上方能量注入逐帧对照](../../../media/art/chaos-orb-unity/injection.png)与[施法放大虚影逐帧对照](../../../media/art/chaos-injection-2026-11-09/chaos-cast-echo.png)来自Edit Mode生产Controller；按从左到右、从上到下查看同一固定镜头的连续采样，重点为细线接触后的球顶下凹、紫色尾迹绕行与尺寸增长，以及施法放大虚影的淡出。
 
-[双待机配准对照](../../../media/art/unit-registration-2026-11-09/idle-registration.png)依次展示矮小施法者与两种巨型人形，每行普通双帧及镜像共用固定尺度；[严寒蓝光对照](../../../media/art/unit-registration-2026-11-09/blue-flash.png)展示同一生产Controller的原色、shader蓝光叠层与清除后的原色，均为Edit Mode采样。
+[双待机配准对照](../../../media/art/unit-registration-2026-11-09/idle-registration.png)第一行展示矮小施法者的普通双帧及镜像。[食人魔与食人魔战士双向待机对照](../../../media/art/ogre-idle/idle-pair.png)展示木棒与钉头棒从棒尾穿过双手到棒头的连续轴线；[严寒蓝光对照](../../../media/art/unit-registration-2026-11-09/blue-flash.png)展示同一生产Controller的原色、shader蓝光叠层与清除后的原色，均为Edit Mode采样。
 
 [持弓人形疲劳双向对照](../../../media/art/fatigue/empire-archer-fatigue-native-frames.png)与[骑乘人形疲劳双向对照](../../../media/art/fatigue/empire-scout-cavalry-fatigue-native-frames.png)：生产Controller固定镜头、同尺度Edit Mode采样，每图依次A右、A左、B右、B左。持弓人形前倾扶腿，另一手持低垂长弓，完整保留弓弦、箭筒和衣甲；骑乘人形伏向马颈，持缰支撑与垂剑保持，坐骑静立低头。独立双帧以头肩和胸部变化表达喘息，不整体缩放；正式帧偏移匹配普通待机支撑基线，骑乘保留各蹄透视高度差。[持弓全部姿态](../../../media/art/fatigue/empire-archer-all-poses.png)及[骑乘全部姿态](../../../media/art/fatigue/empire-scout-cavalry-all-poses.png)覆盖原有动作、疲劳、左右镜像及红蓝染色。完整透明源图均1254方形，运行图分别528与540方形，按正式布局和地图最大缩放导出并启用Mip。原图沿Originals镜像目录，提示词见[内置image_gen记录](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/archer-scout-prompts.json)。
 

@@ -1,0 +1,71 @@
+{
+  "RoleId": "goblin-captain",
+  "Templates": [
+    {
+      "Id": "goblin-captain-infantry",
+      "Mission": "Capture",
+      "UnlockTier": 1,
+      "Priority": 50,
+      "RallyRadius": 2,
+      "CohesionRadius": 2,
+      "AvoidCombat": false,
+      "DecisionTask": "AiRepublicMayorSpearFormationScore",
+      "BehaviorTask": "AiRepublicMayorPersistentSquad",
+      "CommandTask": "AiRepublicMayorPersistentMember",
+      "AssemblyPolicy": "ImmediateWhenFull",
+      "NeutralOnly": false,
+      "Base": {
+        "前排": 2
+      },
+      "Optional": {
+        "前排": 2,
+        "后排": 2
+      },
+      "Enabled": true
+    },
+    {
+      "Id": "goblin-captain-mortar",
+      "Mission": "Capture",
+      "UnlockTier": 1,
+      "Priority": 50,
+      "RallyRadius": 2,
+      "CohesionRadius": 2,
+      "AvoidCombat": false,
+      "DecisionTask": "AiRepublicMayorCrossbowFormationScore",
+      "BehaviorTask": "AiRepublicMayorPersistentSquad",
+      "CommandTask": "AiRepublicMayorPersistentMember",
+      "AssemblyPolicy": "ImmediateWhenFull",
+      "NeutralOnly": false,
+      "Base": {
+        "前排": 2,
+        "后排": 1
+      },
+      "Optional": {
+        "前排": 2,
+        "后排": 2,
+        "治疗": 1
+      },
+      "Enabled": true
+    },
+    {
+      "Id": "goblin-captain-outpost",
+      "ScoreBias": 17,
+      "Mission": "Capture",
+      "UnlockTier": 1,
+      "Priority": 50,
+      "RallyRadius": 2,
+      "CohesionRadius": 2,
+      "AvoidCombat": false,
+      "DecisionTask": "AiRepublicConsulNeutralVillageFormationScore",
+      "BehaviorTask": "AiRepublicMayorPersistentSquad",
+      "CommandTask": "AiRepublicMayorPersistentMember",
+      "AssemblyPolicy": "ImmediateWhenFull",
+      "NeutralOnly": true,
+      "Base": {
+        "前排": 1
+      },
+      "Optional": {},
+      "Enabled": true
+    }
+  ]
+}

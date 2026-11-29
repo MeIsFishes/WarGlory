@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_BurstBlade_Spawn
-      Offset: {x: 5.92926, y: 1.5481}
+      Offset: {x: 5.734718, y: -0.85017}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.14022
+      Scale: 1.022266
       Seconds: 0.85
       SourceUv:
         serializedVersion: 2

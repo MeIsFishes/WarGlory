@@ -59,6 +59,7 @@ namespace HighLevelWar
             foreach(var toss in targets)
             {
                 var footprint=CrownBoardRules.Footprint(toss.Unit,toss.Landing);
+                if(CrownMythicRitualRules.BlocksEntry(state,toss.Unit.Owner,footprint))return LocApi.GetLocText(CrownMythicRitualRules.NoEntryKey);
                 if(!footprint.InBounds(map) || CrownBoardRules.FootprintCost(state,CrownBoardRules.UnitData(toss.Unit),toss.Landing)<0)
                     return LocApi.GetLocText(NoLandingLocKey);
                 for(int i=0;i<footprint.Width*footprint.Height;i++)

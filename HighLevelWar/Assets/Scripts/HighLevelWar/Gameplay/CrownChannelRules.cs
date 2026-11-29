@@ -29,6 +29,9 @@ namespace HighLevelWar
     }
     public static class CrownChannelRules
     {
+        internal static bool BlocksActions(CrownUnitState unit)
+            =>unit.Channel!=null && unit.Channel.Kind!=ECrownChannelKind.LifeDrain;
+
         public static int PrayerRange(CrownUnitState caster,string attackId)
             =>new CrownAttackProfile(CrownBoardRules.UnitData(caster),attackId).MaxRange;
         internal static bool BeginPrayer(CrownBattleState state,CrownUnitState caster,CrownUnitState target,CrownSkillCsvData skill)

@@ -6,7 +6,8 @@ Shader "Crown/HeroHalo"
         [PerRendererData] _MainTex ("Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
         [Enum(Aura,0,Ring,1)] _Layer ("Effect layer", Float) = 0
-        _FootEllipse ("Foot ellipse: center and radii in UV", Vector) = (.5,.1346154,.3692308,.1233173)
+        _FootEllipse ("Foot ellipse: center and radii in UV", Vector) = (.5,.17,.3692308,.1418149)
+        _WhiteLightGain ("White light intensity", Range(0,2)) = 1.1
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0
         _StencilOp ("Stencil Operation", Float) = 0
@@ -38,7 +39,7 @@ Shader "Crown/HeroHalo"
             fixed4 _Color;
             float4 _ClipRect;
             float4 _FootEllipse;
-            float _Layer;
+            float _Layer, _WhiteLightGain;
             v2f vert(appdata v)
             {
                 v2f o;
@@ -72,6 +73,7 @@ Shader "Crown/HeroHalo"
                     float glow=exp(-.8*horizontal*horizontal)*exp(-3.5*height)*(1-height);
                     color.a*=glow*contact*.85;
                 }
+                color.a=saturate(color.a*_WhiteLightGain);
                 #ifdef UNITY_UI_CLIP_RECT
                 color.a*=UnityGet2DClipping(i.local,_ClipRect);
                 #endif

@@ -16,6 +16,41 @@ namespace HighLevelWar
             foreach(var building in state.Buildings)if(building.Owner==player && building.Order==CrownOrderKind.Ritual)return true;
             return false;
         }
+        public const string StartedKind="仪式开始",InterruptedKind="仪式中断";
+        public const float InterruptSeconds=.40f;
+        public const string ClearHeadquartersKey="CROWN_RITUAL_CLEAR_HEADQUARTERS";
+        public const string NoEntryKey="CROWN_RITUAL_NO_ENTRY";
+
+        public static bool BlocksEntry(CrownBattleState state,int owner,CrownUnitFootprint footprint)
+        {
+            for(int i=0;i<state.Buildings.Count;i++)
+            {
+                var order=state.Buildings[i];
+                if(order.Order==CrownOrderKind.Ritual && CrownTeamRules.SameTeam(state,owner,order.Owner) &&
+                    footprint.Intersects(CrownBoardRules.Map(state).Buildings[i]))return true;
+            }
+            return false;
+        }
+
+        public static void InterruptOccupied(CrownBattleState state)
+        {
+            for(int i=0;i<state.Buildings.Count;i++)
+            {
+                var order=state.Buildings[i];
+                if(order.Order!=CrownOrderKind.Ritual || order.SubmittedOwner!=order.Owner || order.Owner<0)continue;
+                var home=CrownBoardRules.Map(state).Buildings[i];
+                foreach(var unit in state.Units)
+                {
+                    if(unit.Hp<=0 || !CrownTeamRules.IsEnemy(state,order.Owner,unit.Owner) ||
+                        !CrownBoardRules.Footprint(unit).Intersects(home))continue;
+                    using var resources=CrownResourceRules.Batch(state);
+                    RefundHalfAndClear(state,order);
+                    CrownBattleLog.Add(state,new CrownBattleEvent{Kind=InterruptedKind,Actor=unit.Id,Target=-1,Player=order.Owner,Cell=home.Anchor});
+                    break;
+                }
+            }
+        }
+
         public static string Problem(CrownBattleState state,CrownBuildingState building,string unitId,bool reveal=false)
         {
             if(state==null || building==null || !state.Buildings.Contains(building) || building.Owner!=state.CurrentPlayer ||
@@ -25,6 +60,9 @@ namespace HighLevelWar
             var ritual=Candidate(unitId);var definition=DataApi.GetData<CrownUnitCsvData>(unitId);
             if(ritual==null || definition==null)return LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET");
             if(HasMythic(state,building.Owner))return LocApi.GetLocText("CROWN_RITUAL_UNIQUE");
+            var home=CrownBoardRules.Map(state).Buildings[state.Buildings.IndexOf(building)];
+            foreach(var unit in state.Units)
+                if(unit.Hp>0 && CrownBoardRules.Footprint(unit).Intersects(home))return LocApi.GetLocText(ClearHeadquartersKey);
             string error=CrownEconomyRules.BuildingError(state,building,true,reveal,!reveal);if(error!=null)return error;
             if(building.Tier<definition.Tier)return LocApi.GetLocText("CROWN_TEXT_0198");
             var stats=CrownAttributeRules.ForPlayer(state,building.Owner,unitId);
@@ -43,16 +81,22 @@ namespace HighLevelWar
             building.Order=CrownOrderKind.Ritual;building.UnitId=unitId;building.Remaining=row.Turns;
             building.SubmittedOwner=building.Owner;building.SubmittedTurn=state.Armies[building.Owner].Info.OwnTurn;
             building.PaidFood=cost;building.PaidGold=building.PaidTribute=0;building.PauseReason=null;
-            CrownAiFiveLayers.PaidDevelopment(state,building.Owner);CrownResourceRules.Changed(state);
+            CrownResourceRules.Changed(state);
+            var home=CrownBoardRules.Map(state).Buildings[state.Buildings.IndexOf(building)];
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind=StartedKind,Actor=-1,Target=-1,Player=building.Owner,Cell=home.Anchor});
             return null;
         }
         public static string Cancel(CrownBattleState state,CrownBuildingState building)
         {
             if(building==null || building.Owner!=state.CurrentPlayer || building.Order!=CrownOrderKind.Ritual)return LocApi.GetLocText("CROWN_TEXT_0006");
             using var resources=CrownResourceRules.Batch(state);
+            RefundHalfAndClear(state,building);return null;
+        }
+        private static void RefundHalfAndClear(CrownBattleState state,CrownBuildingState building)
+        {
             int refund=building.PaidFood/2;
             state.Armies[building.Owner].Economy.Food=(int)Math.Min(int.MaxValue,(long)state.Armies[building.Owner].Economy.Food+refund);
-            CrownEconomyRules.ClearOrder(state,building);return null;
+            CrownEconomyRules.ClearOrder(state,building);
         }
         public static void Validate(CrownBattleState state)
         {
@@ -63,22 +107,22 @@ namespace HighLevelWar
         public static void Advance(CrownBattleState state)
         {
             Validate(state);
+            InterruptOccupied(state);
             foreach(var building in state.Buildings)
             {
                 if(building.Owner!=state.CurrentPlayer || building.Order!=CrownOrderKind.Ritual)continue;
-                building.PauseReason=CrownEconomyRules.Blocked(state,building,true)?LocApi.GetLocText("CROWN_RITUAL_BLOCKED"):null;
-                if(building.PauseReason!=null || building.SubmittedTurn>=state.Armies[building.Owner].Info.OwnTurn)continue;
+                building.PauseReason=null;
+                if(building.SubmittedTurn>=state.Armies[building.Owner].Info.OwnTurn)continue;
                 if(building.Remaining>0)building.Remaining--;
             }
         }
         public static void DeployCompleted(CrownBattleState state)
         {
             Validate(state);
+            InterruptOccupied(state);
             foreach(var building in state.Buildings)
             {
                 if(building.Owner!=state.CurrentPlayer || building.Order!=CrownOrderKind.Ritual || building.Remaining!=0)continue;
-                if(CrownEconomyRules.Blocked(state,building,true))
-                {building.PauseReason=LocApi.GetLocText("CROWN_RITUAL_BLOCKED");continue;}
                 var stats=CrownAttributeRules.ForPlayer(state,building.Owner,building.UnitId);
                 if(!CrownEconomyRules.LocalDeploymentCell(state,building,stats,out var cell))
                 {building.PauseReason=LocApi.GetLocText("CROWN_RITUAL_WAITING");continue;}
@@ -87,6 +131,7 @@ namespace HighLevelWar
                 // Replace the reservation atomically, before publishing resource changes.
                 CrownEconomyRules.ClearOrder(state,building);
                 var produced=CrownEconomyRules.AddUnit(state,id,owner,cell,true);
+                CrownSummonRules.RecordSpawn(state,produced,Candidate(id).Id);
                 CrownAiFiveLayers.AttachProduced(state,building,produced);state.Armies[owner].Info.Recruited++;
                 CrownResourceRules.Changed(state);
             }

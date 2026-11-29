@@ -157,21 +157,23 @@
                 // At the broad-road shoulder the union density crosses this
                 // threshold about 40% into the outer cell, with authored noise.
                 float threshold,feather;roadEdgeSettings(q,wide,1,threshold,feather);
-                float cover=smoothstep(threshold-feather,threshold+feather,density);
                 float2 cell=floor(q);
                 float w=visibleRoad(cell+float2(-1,0)),e=visibleRoad(cell+float2(1,0));
                 float n=visibleRoad(cell+float2(0,1)),s=visibleRoad(cell+float2(0,-1));
-                if(wide<.01 && visibleRoad(cell)>.5 && abs(w+e-1)<.01 && abs(n+s-1)<.01)
+                if(wide<.15 && visibleRoad(cell)>.5 && abs(w+e-1)<.01 && abs(n+s-1)<.01)
                 {
-                    // A single-lane elbow follows a quarter circle. Evaluate the
-                    // same cross-section kernel as a straight lane, keeping its
-                    // width, feather and noisy shoulders at the joining faces.
+                    // Use the shared density on tile faces and fade in the
+                    // quarter circle inside the elbow. Broad lanes also blend
+                    // out the correction as their influence reaches the turn.
+                    float2 local=q-cell;
+                    float2 faceDistance=min(local,1-local);
+                    float turnBlend=smoothstep(0,.30,min(faceDistance.x,faceDistance.y))*(1-smoothstep(.01,.15,wide));
                     float2 center=cell+.5+float2(e-w,n-s)*.5;
                     float distance=abs(length(q-center)-.5);
                     float arcDensity=smoothstep(-.65,.65,distance+.5)-smoothstep(-.65,.65,distance-.5);
-                    cover=smoothstep(threshold-feather,threshold+feather,arcDensity);
+                    density=lerp(density,arcDensity,turnBlend);
                 }
-                return cover*roadEndTaper(q);
+                return smoothstep(threshold-feather,threshold+feather,density)*roadEndTaper(q);
             }
             float3 roadSurface(float2 q,float2 mapPosition,float3 roadMaterials)
             {

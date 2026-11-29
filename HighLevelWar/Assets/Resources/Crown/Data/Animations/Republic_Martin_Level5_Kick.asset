@@ -19,7 +19,7 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_MARTIN_L5_KickA
-      Offset: {x: 8.834343, y: -0.287362}
+      Offset: {x: 9.242931, y: 1.2383479}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9033058
       Seconds: 1.2
@@ -30,7 +30,7 @@ MonoBehaviour:
         width: 1
         height: 1
     - SpriteKey: Crown_REP_MARTIN_L5_KickB
-      Offset: {x: 9.161991, y: -0.24292752}
+      Offset: {x: 9.585733, y: 1.2845541}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9222609
       Seconds: 1.2
@@ -64,12 +64,27 @@ MonoBehaviour:
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.ToDistance,float,.32;Motion.Duration,float,1.2
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

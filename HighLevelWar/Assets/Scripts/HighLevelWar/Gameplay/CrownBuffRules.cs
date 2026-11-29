@@ -121,15 +121,21 @@ namespace HighLevelWar
         public static bool IsFrozen(CrownUnitState unit)=>unit!=null && unit.Buffs.Exists(x=>x.Kind==CrownBuffKind.Frozen);
         public static void ApplyFrozen(CrownBattleState state,CrownUnitState unit)
         {
-            if(unit==null || unit.Hp<=0 || IsFrozen(unit))return;
+            if(unit==null || unit.Hp<=0)return;
             if(unit.Channel!=null)CrownChannelRules.Cancel(state,unit,"frozen");
             int expiry=checked(OwnTurn(state,unit.Owner)+1);
-            unit.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.Frozen,SourceId=FrozenSourceId,ExpiresOnOwnTurn=expiry});
+            SetFrozenExpiry(unit,expiry);
             CrownAttributeRules.SetTemporary(unit,FrozenSource(expiry));
         }
+        internal static void SetFrozenExpiry(CrownUnitState unit,int expiry)
+        {
+            int index=unit.Buffs.FindIndex(buff=>buff.Kind==CrownBuffKind.Frozen);
+            var frozen=new CrownUnitBuff{Kind=CrownBuffKind.Frozen,SourceId=FrozenSourceId,ExpiresOnOwnTurn=expiry};
+            if(index<0)unit.Buffs.Add(frozen);
+            else unit.Buffs[index]=frozen;
+        }
         private static CrownAttributeSource FrozenSource(int expiry)=>new CrownAttributeSource{Id=FrozenSourceId,
-                Description=LocApi.GetLocText("CROWN_STATUS_FROZEN"),Duration=LocApi.GetLocText("CROWN_SKILL_UNTIL_OWN_END",expiry),
-                IncomingRollRules=new[]{new CrownAttackRollModifier{Advantage=1}}};
+                Description=LocApi.GetLocText("CROWN_STATUS_FROZEN"),Duration=LocApi.GetLocText("CROWN_SKILL_UNTIL_OWN_END",expiry)};
         internal static void RebaseFrozen(CrownBattleState state,CrownUnitState unit)
         {
             for(int i=0;i<unit.Buffs.Count;i++)

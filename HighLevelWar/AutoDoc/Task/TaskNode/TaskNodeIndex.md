@@ -13,7 +13,7 @@
 | BbxCommon/TaskNodeWaitForTime.md | BbxCommon.TaskNodeWaitForTime | TaskBase | 流程控制 | 等待指定时长后成功，顺序声明可读取固定等待间隔。 |
 | TaskOnceCrownLifeDrain.md | HighLevelWar.TaskOnceCrownLifeDrain | TaskOnceBase | 主动技能 | 同步登记单位间生命汲取。 |
 | TaskOnceCrownSkillForestPropagation.md | HighLevelWar.TaskOnceCrownSkillForestPropagation | TaskOnceBase | 主动技能 | 查询连续树林及按最短传播深度提交伤害。 |
-| BbxCommon/TaskOnceFrameAnimationSound.md | BbxCommon.TaskOnceFrameAnimationSound | TaskOnceBase | 通用动画音效 | 提交可配置循环、音高及并发的音效请求，由输出作用域持有并停止。 |
+| BbxCommon/TaskOnceFrameAnimationSound.md | BbxCommon.TaskOnceFrameAnimationSound | TaskOnceBase | 通用动画音效 | 提交可配置循环、音高及声像的音效请求，由输出作用域持有并停止。 |
 | TaskOnceCrownUnitTags.md | HighLevelWar.TaskOnceCrownUnitTags | TaskOnceBase | 单位身份 | 为单位实例登记动态身份标签，可限定召唤定义。 |
 | BbxCommon/TaskBtRoot.md | BbxCommon.TaskBtRoot | TaskBase | 流程控制 | 驱动首个子节点。 |
 | BbxCommon/TaskNodeSelector.md | BbxCommon.TaskNodeSelector | TaskBase | 流程控制 | 顺序尝试分支并选择首个成功项。 |
@@ -76,6 +76,7 @@
 
 | TaskOnceCrownGlobalIncome.md | HighLevelWar.TaskOnceCrownGlobalIncome | TaskOnceBase | 玩家经济 | 累计本次全局粮金收入。 |
 | [TaskOnceCrownHitStatus](TaskOnceCrownHitStatus.md) | HighLevelWar.TaskOnceCrownHitStatus | TaskOnceBase | 命中状态 | 向实际命中目标施加附伤眩晕或流血。 |
+| [TaskOnceCrownAttackLifesteal](TaskOnceCrownAttackLifesteal.md) | HighLevelWar.TaskOnceCrownAttackLifesteal | TaskOnceBase | 攻击恢复 | 将指定攻击实际造成的伤害按比例转为自疗。 |
 | TaskOnceCrownModifier.md | HighLevelWar.TaskOnceCrownModifier | TaskOnceBase | 修正查询 | 筛选目标并返回只读参数。 |
 
 | TaskConditionCrownUnitTags.md | HighLevelWar.TaskConditionCrownUnitTags | TaskConditionBase | 单位标签 | 只读指定参与方的任意/全部标签匹配。 |
@@ -152,3 +153,5 @@
 | TaskOnceCrownAttackFatigue.md | HighLevelWar.TaskOnceCrownAttackFatigue | TaskOnceBase | 疲劳 | 指定普通攻击命中时立即触发既有疲劳。 |
 | TaskOnceCrownSkillRelocate.md | HighLevelWar.TaskOnceCrownSkillRelocate | TaskOnce | 单位技能 | 提交选中友军的合法位移与可选治疗。 |
 | TaskOnceCrownSkillDrainSp.md | HighLevelWar.TaskOnceCrownSkillDrainSp | TaskOnce | 单位技能 | 扣减目标 SP 并返还施法者。 |
+
+| TaskOnceCrownSkillAreaBarrier.md | HighLevelWar.TaskOnceCrownSkillAreaBarrier | TaskOnce | 单位技能 | 为范围友军施加护盾及疆域治疗。 |

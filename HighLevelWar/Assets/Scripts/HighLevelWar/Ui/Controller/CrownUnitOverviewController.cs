@@ -20,7 +20,7 @@ namespace HighLevelWar
         public void Open(CrownBattleComponent battle,RectTransform trigger)
         {
             if(IsShown()){Dropdown.Open();return;}
-            m_Battle=battle;m_Trigger=trigger;m_Player=CrownObserver.Player(battle.State);Show();
+            m_Battle=battle;m_Trigger=trigger;m_Player=CrownObserver.PanelPlayer(battle.State);Show();
         }
         protected override void OnDropdownShow()
         {
@@ -33,7 +33,7 @@ namespace HighLevelWar
         private void Refresh()
         {
             var state=m_Battle?.State;
-            if(state==null || CrownObserver.Player(state)!=m_Player || !CrownObserver.IsLocal(state,m_Player)){Hide();return;}
+            if(state==null || CrownObserver.PanelPlayer(state)!=m_Player || !CrownObserver.IsLocal(state,m_Player)){Hide();return;}
             float scroll=m_View.Scroll.verticalNormalizedPosition;
             var faction=state.Armies[m_Player].Info.Faction;
             CrownUnitBonusRules.FillRoster(faction,m_Roster);CrownUiText.SortRoster(m_Roster,faction);
@@ -59,7 +59,7 @@ namespace HighLevelWar
         }
         protected override void OnCrownUpdate(float deltaTime)
         {
-            if(m_Battle?.State==null || m_Battle.UiBlockers>m_Battle.NonPausingUiBlockers || CrownObserver.Player(m_Battle.State)!=m_Player){Hide();return;}
+            if(m_Battle?.State==null || m_Battle.UiBlockers>m_Battle.NonPausingUiBlockers || CrownObserver.PanelPlayer(m_Battle.State)!=m_Player){Hide();return;}
             Layout();
             var canvas=transform.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
             var tooltip=UiApi.GetUiController<CrownUnitBonusTooltipController>();

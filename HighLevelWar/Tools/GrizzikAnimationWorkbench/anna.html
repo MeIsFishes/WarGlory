@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>索菲亚 · 技能工作台</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="anna.css">
+<script defer src="anna-catalog.js"></script><script defer src="anna-frost.js"></script><script defer src="anna.js"></script></head>
+<body><header class="topbar"><div class="brand"><img id="portrait" alt=""><div><div class="eyebrow">北境之民 · 寒冰之女</div><h1>索菲亚技能工作台</h1></div></div>
+<div class="top-actions"><a href="index.html">铁冠王工作台</a><button id="load">导入预设</button><button id="save" class="primary">导出预设</button><input type="file" id="file" accept=".json" hidden></div></header>
+<main class="anna-grid"><aside class="panel"><h2>技能</h2><nav id="spells"></nav><h2>英雄等级</h2><div id="levels"></div><h2>升级组合</h2><div id="upgrades"></div></aside>
+<section class="panel main-stage"><div class="stage-head"><div><div class="eyebrow">技能预览</div><h2 id="title"></h2></div><output id="stats"></output></div>
+<canvas id="stage" width="720" height="720" tabindex="0" aria-label="五列五行棋盘，点击或使用方向键选择目标格"></canvas>
+<div id="target-tools"><label>靶位类型 <select id="kind"><option value="unit">普通敌军</option><option value="hero">英雄</option><option value="giant">巨型单位</option></select></label><label><input type="checkbox" id="territory" checked>友军位于我方疆域</label></div>
+<p id="result" aria-live="polite"></p><div class="transport"><button id="restart">从头播放</button><button id="play">播放</button><button id="step">步进</button><label><input type="checkbox" id="loop">循环</label><output id="clock"></output></div>
+<input id="time" aria-label="时间轴" type="range" min="0" step="0.01" value="0"><div id="beats"></div></section>
+<aside class="panel inspector"><h2>精调参数</h2><div class="tabs"><button id="rules">技能数值</button><button id="visual">演出</button></div><form id="fields"></form>
+<button id="reset">恢复本页默认值</button><a href="audio-sources.txt" target="_blank" rel="noopener">音效来源与许可</a><p id="status" role="status"></p></aside></main></body></html>

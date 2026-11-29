@@ -32,7 +32,7 @@ ChannelAnimations按单位身份持有本次持续施法的Task作用域、专�
 
 哥布林臼炮的PrimaryAttack声音事件读取共享枪炮库`CannonFire`；该单位轻、重受击声音事件从原发射用的`impactWood_heavy_000`至`impactWood_heavy_004`随机选取。配置直接保存在对应CrownAnimationData.Sequence.Events，经既有CrownAnimationSound图和IFrameAnimationAudioOutput提交；不修改通用受击素材、不增加硬编码单位分支，候选声音沿原事件依赖准备和音频作用域管理。
 
-混沌球音频单独归档于`Assets/Resources/Sound/RubberduckWaterSlime/ChaosOrb/`，待爆与注入资源键为`Crown_ChaosOrb_ExistLoop`和`Crown_ChaosOrb_Inject`，棋盘爆裂和首滴触地分别使用`Crown_ChaosOrb_BurstWet`和`Crown_ChaosOrb_Land`；完整源文件、许可证、制作参数与逐采样音量核验位于`ArtSources/Audio/ChaosOrb/`。音量调整已经写入WAV，播放时不重复叠乘素材增益。五级 Loop 资产的 CompanionTaskKey 与 InteractionTaskKey 分别选择存在和注入音效图，五级 Burst 资产的 CompanionTaskKey 选择独立爆炸音效图；爆裂仍由独立陪伴作用域执行音效 Task，棋盘的音效输出将原爆炸键绑定到新版水花混音。首滴触地由同一作用域去重播放，遵循战场音效音量和并发限制。
+混沌球音频单独归档于`Assets/Resources/Sound/RubberduckWaterSlime/ChaosOrb/`，待爆与注入资源键为`Crown_ChaosOrb_ExistLoop`和`Crown_ChaosOrb_Inject`，棋盘爆裂和首滴触地分别使用`Crown_ChaosOrb_BurstWet`和`Crown_ChaosOrb_Land`；完整源文件、许可证、制作参数与逐采样音量核验位于`ArtSources/Audio/ChaosOrb/`。音量调整已经写入WAV，播放时不重复叠乘素材增益。五级 Loop 资产的 CompanionTaskKey 与 InteractionTaskKey 分别选择存在和注入音效图，五级 Burst 资产的 CompanionTaskKey 选择独立爆炸音效图；爆裂仍由独立陪伴作用域执行音效 Task，棋盘的音效输出将原爆炸键绑定到新版水花混音。首滴触地由同一作用域去重播放，使用战场音效音量设置。
 
 混沌之球的区域 Task 提供等级和音效配置，棋盘使用 Crown/ChaosOrb VFX 着色器表现原地压缩、回弹和独立液舌。CrownDelayedAreaRules.Cells 提供按棋盘边界裁剪的有效格，CrownBoardController 以同一爆裂时钟采样贝塞尔飞行，每格生成一个格心晕圈。CrownDelayedAreaPresentation 保留镜头前置和整个结果批次，爆裂本段为 3.5 秒。首滴触地时统一应用已提交的伤害与治疗反馈，范围、足印、实际结算和事件顺序沿用原规则。通用CrownSpriteSheetAssets.Extract支持可选alphaFloor去除拆帧时的低Alpha底色残留，默认不处理；完整生成图集留在ArtSources，拆出的完整帧沿ImportSprite及RecordFullResolutionImports登记，参数仍只由正式动画资产维护。
 
@@ -46,7 +46,7 @@ Loop资产的InteractionAnimationKey引用独立注入动画，InteractionTaskKe
 
 投射物行的 `MaterialPath` 可引用独立材质。火球、单体电束和落雷沿投射物自身的播放时钟更新材质参数。`DescentSeconds` 和 `HoldSeconds` 控制扫掠前的下落与驻留，`GroundOffset` 对齐地面落点，`AfterglowSeconds` 控制接触后的留存。颜色、宽度和闪烁等造型参数保存在相应材质中。
 
-持续连线和树林传播的材质从 `CrownPresentationData` 按技能 ID 选择。`ChannelLinks` 设置两端偏移与连线宽度，`PropagatingCells` 设置地格尺寸、层间间隔和消退时间。传播事件保留每个格子的深度及可见性，覆盖没有单位的树林格。
+持续连线和树林传播的材质从 `CrownPresentationData` 按技能 ID 选择。`ChannelLinks` 设置两端偏移与连线宽度，`PropagatingCells` 设置地格尺寸、层间间隔和消退时间。传播事件保留每个格子的深度及可见性，覆盖没有单位的树林格。燃烧术把同一传播深度的伤害放在同一法术节拍，地格火焰、生命变化和受击表现按同一播放时钟触发。
 
 Stage先加载动画SO，再加载CSV。动画加载只检查自身结构；投射物数值与跨表引用在数据组完成后的既有目录验证中检查。FrameAnimationAsset.AdditionalDependencies默认空，业务资产从投射物表枚举普通/强分支图片和动画帧；资源框架合入本次准备序列并沿原租约管理，CSV改动不要求回写动作依赖。
 
@@ -172,7 +172,7 @@ CrownPresentation.PoseAttack提供普通攻击或显式攻击姿态的事实；�
 
 IdleFrameInterval在CrownAnimationData配置每帧停留的最小/最大秒数，Controller在区间内独立抽取，相同端点采用固定停留；飞行与地面共用。行动打断后从第一帧重新计时，闲置停留由Controller的原表现时钟推进。Move按正式Sequence采样；并行移动沿CrownMoveFlight.Time，逐格日志沿已完成移动秒数与当前PresentationTime，由CrownAnimationRules.MovementFrameAt共用连续游标。跨格累计实际秒数，暂停/资源等待不推进；结束、死亡/中断及回收释放资源与相位，活动模型切换沿同一时钟继续，不重播已过的事件。
 
-格里兹克的四十一种召唤外观使用四张独立移动图，与其他四相外观沿同一动画序列和时钟播放。飞行外观继续使用各自配置的原翼姿。新增过步分担原帧停留时间，总循环时长与原声音事件时刻保持；声音帧游标相应移到接触姿态。轮式外观以轮面相位表达移动，车架和武器固定；威尔各级与车队仍沿原移动模型作用域选择和恢复。模型目录、四相边界与循环事件由CrownUnitModelAssets.VerifyAnimationPlayback验证，资源等待与释放沿生产Controller及原移动作用域核验。
+格里兹克的四十一种召唤外观使用四张独立移动图，与其他四相外观沿同一动画序列和时钟播放。飞行外观继续使用各自配置的原翼姿。新增过步分担原帧停留时间，总循环时长与原声音事件时刻保持；声音帧游标相应移到接触姿态。哥布林与北境移动组通过 CrownAnimationSound 分发移动音效。哥布林步行、骑乘、轮式和飞行外观分别引用脚步、蹄声、木车和翼拍素材。轮式外观以轮面相位表达移动，车架和武器固定；威尔各级与车队仍沿原移动模型作用域选择和恢复。模型目录、四相边界与循环事件由CrownUnitModelAssets.VerifyAnimationPlayback验证，资源等待与释放沿生产Controller及原移动作用域核验。
 
 动作与受击虚影由TaskOnceCrownAnimationEcho显式提交；FromScale到ToScale决定向外/向内/固定大小，FromAlpha到ToAlpha决定淡入淡出，Delay、Duration、Ease、AlphaEase分别控制延迟、时间、比例缓动和透明度缓动。Enabled=false或无表现图时不生成虚影，也没有控制器默认补充。副本由Prefab预建PoseEcho承接，与当前主体共享图片、材质、配准和镜像；结束、换事件、隐藏、换绑、回池时清理引用。姿态Task只提交Frame，原Echo开关已移除。
 

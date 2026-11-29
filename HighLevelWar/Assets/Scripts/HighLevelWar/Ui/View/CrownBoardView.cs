@@ -119,6 +119,7 @@ namespace HighLevelWar
         public Image CombatActorPortrait,CombatTargetPortrait,CombatRollArrow;
         public string[] CombatPortraitKeys;
         public Rect[] CombatPortraitBounds;
+        public Image PhysicalBarrierFill,MagicalBarrierFill;
         public Image[] CombatTracks,CombatFills,CombatGuaranteed,CombatPossible;
         public override Type GetControllerType()=>typeof(CrownBoardController);
     }

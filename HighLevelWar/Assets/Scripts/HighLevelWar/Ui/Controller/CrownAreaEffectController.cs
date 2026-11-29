@@ -83,13 +83,13 @@ namespace HighLevelWar
             m_View.Sprite.color=new Color(1,1,1,energy.Opacity);
         }
         public void Surface(Material material,Vector2 position,Vector2 size,float angle,Vector4 playback,bool ground=false,
-            Vector4 spellLayout=default,Vector2 spellScale=default,Sprite spellFrame=null)
+            Vector4 spellLayout=default,Vector2 spellScale=default,Sprite spellFrame=null,int? sortOrder=null)
         {
             if(animationKey!=null)ReleaseAnimation();
             m_Key=null;
             usingSurface=true;
             var visual=m_View.Sprite;
-            visual.Renderer.sortingOrder=ground?CrownSpriteOrder.Ground:CrownSpriteOrder.Effects;
+            visual.Renderer.sortingOrder=sortOrder??(ground?CrownSpriteOrder.Ground:CrownSpriteOrder.Effects);
             ((RectTransform)transform).anchoredPosition=position;
             visual.texture=Texture2D.whiteTexture;
             visual.material=material;

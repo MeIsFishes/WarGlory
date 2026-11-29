@@ -9,12 +9,14 @@ namespace HighLevelWar
         private readonly Dictionary<(int id,bool burst),CrownAnimationCompanion> areaCompanions=new();
         private readonly HashSet<(int id,bool burst)> seenAreaCompanions=new();
         private readonly List<(CrownPropagationCell[] cells,CrownPresentationData.PropagatingCellStyle style,float start)> activeCellWaves=new();
+        private readonly HashSet<CrownCell> revealingRituals=new();
+        private readonly Dictionary<CrownCell,float> lastRitualEmission=new();
         private float surfaceClock;
         private readonly ScopedAudioOutput blastAudio=new();
         private void ClearAreaCompanions()
         {
             foreach(var companion in areaCompanions.Values)companion.CollectToPool();
-            areaCompanions.Clear();seenAreaCompanions.Clear();activeCellWaves.Clear();surfaceClock=0;
+            areaCompanions.Clear();seenAreaCompanions.Clear();activeCellWaves.Clear();lastRitualEmission.Clear();surfaceClock=0;
             blastAudio.Prune(true);
         }
         private void StopAreaCompanion((int id,bool burst) key)
@@ -104,7 +106,6 @@ namespace HighLevelWar
                                 companion?.Impact("Crown_ChaosOrb_Land",new AudioPlayOptions
                                 {
                                     Volume=.58f,Pitch=1,Priority=128,GroupKey="CrownEffects",
-                                    ConcurrencyKey="ChaosOrbLand",MaxConcurrent=4,ConcurrencyVolumeFalloff=.65f
                                 });
                         }
                         RenderChaosBurst(area,map,burstTime,ref count);
@@ -141,12 +142,65 @@ namespace HighLevelWar
                 }
             }
             if(!component.PresentationBlocked)surfaceClock+=Mathf.Clamp(Time.unscaledDeltaTime,0,.1f);
+            revealingRituals.Clear();
             RenderCombatSurfaces(state,map,observer,ref count);
+            for(int i=0;i<state.Buildings.Count;i++)
+            {
+                var order=state.Buildings[i];
+                if(order.Order!=CrownOrderKind.Ritual)continue;
+                var home=map.Buildings[i];
+                if(revealingRituals.Contains(home.Anchor) || !CrownBoardRules.CellVisible(state,observer,home.Anchor))continue;
+                DrawRitualRing(map,home.Anchor,surfaceClock,1,ref count);
+            }
+
             RenderSpellStatuses(ref count);
             RenderCellWaves(map,observer,ref count);
             RenderChannelLinks(state,map,observer,ref count);
             for(int i=count;i<m_View.AreaEffects.ItemWrapper.Count;i++)m_View.AreaEffects.GetItem<CrownAreaEffectController>(i).Hide();
             EndAreaCompanions();
+        }
+
+        private Material ritualRing,roarRefraction;
+        private Material RitualMaterial(ref Material cached,string name)
+        {
+            if(cached==null)cached=Array.Find(ResourceApi.LoadNativeMaterials("Crown/Art/Effects/NorthernRitual"),m=>m.name==name)
+                ??throw new InvalidOperationException("Missing northern ritual material: "+name);
+            return cached;
+        }
+        private void DrawRitualRing(CrownMapDefinition map,CrownCell anchor,float seconds,float opacity,ref int count,float interruption=-1)
+        {
+            if(interruption<0)lastRitualEmission[anchor]=seconds;
+            // Keep the seal at the same ground point with extra room above the roof.
+            var center=MapPoint(anchor,map)+new Vector2(24,-24+19.2f);
+            int order=CrownSpriteOrder.Cell(anchor.X,anchor.Y,map.Width);
+            var material=RitualMaterial(ref ritualRing,"Crown_RitualRing");
+            for(int face=0;face<2;face++)
+                AreaItem(count++).Surface(material,center,new Vector2(96,134.4f),0,new Vector4(seconds,face,opacity,interruption),
+                    sortOrder:face==0?CrownSpriteOrder.Ground:order+1);
+        }
+        private void RenderMythicEntrance(CrownMapDefinition map,int observer,CrownBattleEvent entry,ref int count)
+        {
+            if((entry.ObserverMask&(1<<observer))==0)return;
+            var row=DataApi.GetData<CrownMythicRitualCsvData>(entry.SubjectId);
+            if(row==null)return;
+            var actor=component.VisualUnits.Find(u=>u.Id==entry.Actor);
+            if(actor==null || !component.VisualVisible[observer].Contains(actor.Id))return;
+            var clip=CrownAnimationRules.SummonEntrance(component,entry,actor);
+            if(clip==null || clip.Frames.Length<2)return;
+            float seconds=component.PresentationTime;
+            var home=new CrownCell(entry.Cell.X,entry.Cell.Y-1);
+            revealingRituals.Add(home);
+            DrawRitualRing(map,home,surfaceClock,1-Mathf.SmoothStep(0,1,seconds/clip.Duration),ref count);
+            if(clip.FrameAt(seconds)!=1)return;
+            var pose=clip.Frames[1];
+            var model=DataApi.GetData<CrownPresentationData>().Find(CrownBoardRules.UnitData(actor).VisualId);
+            bool left=model.ResolveFacing(CrownPresentation.FacesLeft(component,actor.Id));
+            var uv=row.RoarMouthUv-Vector2.one*.5f;
+            if(left)uv.x=-uv.x;
+            var mouth=UnitPoint(actor,map)+model.RegisteredCenter(pose.Offset,left)+uv*(model.MapSize*pose.Scale);
+            float age=seconds-clip.PlaybackSequence.TimeAt(1);
+            AreaItem(count++).Surface(RitualMaterial(ref roarRefraction,"Crown_RoarRefraction"),mouth,
+                Vector2.one*204.8f,0,new Vector4(age,left?-1:1,0,0));
         }
 
         private void RenderCombatSurfaces(CrownBattleState state,CrownMapDefinition map,int observer,ref int count)
@@ -158,7 +212,7 @@ namespace HighLevelWar
                 if(component.Presentations.Count==0)
                 {
                     RenderChainBlast(state,map,observer,ref count);
-                    RenderFireblastCells(state,map,observer,ref count);
+                    RenderEventSurfaces(state,map,observer,ref count);
                     return;
                 }
                 foreach(var track in component.Presentations)
@@ -166,17 +220,36 @@ namespace HighLevelWar
                     {
                         component.CurrentPresentation=track;
                         RenderChainBlast(state,map,observer,ref count);
-                        RenderFireblastCells(state,map,observer,ref count);
+                        RenderEventSurfaces(state,map,observer,ref count);
                     }
             }
             finally{component.CurrentPresentation=selected;}
         }
 
-        private void RenderFireblastCells(CrownBattleState state,CrownMapDefinition map,int observer,ref int count)
+        private void RenderEventSurfaces(CrownBattleState state,CrownMapDefinition map,int observer,ref int count)
         {
             int index=component.PresentationIndex;
             if(index>=component.PresentationEvents.Count)return;
             var hit=component.PresentationEvents[index];
+            if(hit.Kind==CrownMythicRitualRules.InterruptedKind)
+            {
+                revealingRituals.Add(hit.Cell);
+                if((hit.ObserverMask&(1<<observer))!=0)
+                {
+                    if(!lastRitualEmission.TryGetValue(hit.Cell,out float frozen))
+                        lastRitualEmission[hit.Cell]=frozen=surfaceClock;
+                    DrawRitualRing(map,hit.Cell,frozen,1,ref count,component.PresentationTime);
+                }
+                return;
+            }
+            if(hit.Kind=="召唤" && hit.Spawn!=null && !string.IsNullOrEmpty(hit.SubjectId))
+                RenderMythicEntrance(map,observer,hit,ref count);
+            if(hit.SpellEventCount>0 && hit.SpellEffect==ECrownSpellEffect.ForestFire)
+            {
+                var style=DataApi.GetData<CrownPresentationData>().PropagationStyle(hit.PropagationSkillId);
+                DrawCellWave(hit.PropagationCells,style,component.PresentationTime,hit.ActionDuration,map,observer,ref count);
+                return;
+            }
             if(hit.SpellEventCount>0){RenderSpellSurfaces(hit,state,map,observer,ref count);return;}
             RenderFireblastCells(hit,component.PresentationTime-CrownPresentation.ImpactAt(component,hit),state,map,observer,ref count);
         }
@@ -207,6 +280,7 @@ namespace HighLevelWar
         {
             var target=SpellTargetVisible(beat,observer)?component.VisualUnits.Find(unit=>unit.Id==beat.Target):null;
             if(target==null || target==actor)return beat.ActorFacingLeft;
+            if(beat.SpellEffect==ECrownSpellEffect.FrostWard)return beat.ActorFacingLeft;
             float delta=UnitPoint(target,map,beat.Cell).x-UnitPoint(actor,map).x;
             return Mathf.Approximately(delta,0)?beat.ActorFacingLeft:delta<0;
         }
@@ -232,16 +306,21 @@ namespace HighLevelWar
                 float hitAge=seconds-CrownPresentation.SpellImpact(beat);
                 bool seesActor=SpellActorVisible(beat,observer),seesTarget=SpellTargetVisible(beat,observer);
                 uint cue=1u<<(beat.SpellBeat-1);
-                if(age>=0 && casting!=null && seesActor)
+                bool frost=beat.SpellEffect is ECrownSpellEffect.FrostNova or ECrownSpellEffect.Frostfall;
+                bool ward=beat.SpellEffect==ECrownSpellEffect.FrostWard;
+                if(ward && beat.SpellBeat==1 && age>=TaskOnceCrownSkillAreaBarrier.WardRelease && !component.PresentationBlocked && (seesActor || seesTarget) && (CombatCursor.SpellReleaseCues&1)==0)
+                {CombatCursor.SpellReleaseCues|=1;PlayAnimationAudio("Crown_Sophia_Ward",1);}
+                if(beat.SpellEffect!=ECrownSpellEffect.ForestFire && age>=0 && casting!=null && seesActor && (!(ward || frost) || beat.SpellBeat==1))
                 {
                     if(latest.SpellBeat==0)latest=beat;
                     else if(previous.SpellBeat==0)previous=beat;
                 }
-                if(age>=CrownPresentation.SpellRelease && !component.PresentationBlocked &&
-                    (seesActor || seesTarget && beat.SpellEffect!=ECrownSpellEffect.Ignite) &&
+                if(beat.SpellEffect!=ECrownSpellEffect.ForestFire && !ward && (frost?hitAge>=0:age>=CrownPresentation.SpellRelease) && !component.PresentationBlocked &&
+                    (seesActor || seesTarget && beat.SpellEffect!=ECrownSpellEffect.Ignite || frost && (beat.CellMask&(1<<observer))!=0) &&
                     (CombatCursor.SpellReleaseCues&cue)==0)
                 {
                     CombatCursor.SpellReleaseCues|=cue;
+                    if(frost)PlayAnimationAudio(DataApi.GetData<CrownAttackCsvData>(beat.AttackId).ReactionAudioKey,1);
                     if(beat.SpellEffect==ECrownSpellEffect.Ignite)PlayAnimationAudio("Crown_Sfx_BombReleaseHeavy",.72f);
                     if(beat.SpellEffect==ECrownSpellEffect.Bloodlust)PlayAnimationAudio("Crown_Priest_HolyBurst",.60f);
                 }
@@ -254,8 +333,7 @@ namespace HighLevelWar
                             !component.PresentationBlocked && CombatCursor.ElementalSoundHits.Add((result.Target,beat.SpellBeat)))
                         {
                             var options=AudioPlayOptions.Default;
-                            options.GroupKey="Combat";options.ConcurrencyKey="ElementalHit";
-                            options.MaxConcurrent=5;options.ConcurrencyVolumeFalloff=.66f;
+                            options.GroupKey="Combat";
                             PlayElementalImpact(CrownHitType.FireLight,options);
                         }
                         if(result.Target==first.Actor && (result.Kind is "治疗" or "区域治疗") && feedback.Kind==null && hitAge<CrownPresentation.FeedbackSeconds)
@@ -264,6 +342,7 @@ namespace HighLevelWar
                         var target=component.VisualUnits.Find(unit=>unit.Id==result.Target);
                         if(target==null || UnitDrawing(target.Id)==null || !animatedTargets.Add(target.Id))continue;
                         result.StrikeIndex=beat.SpellBeat;
+                        if(frost)result.HitPresentation|=CrownHitPresentationOptions.MuteSound;
                         int frame=-1;
                         DrawEventTarget(result,actor,target,hitAge,0,
                             Mathf.Clamp01(hitAge/CrownPresentation.FeedbackSeconds),art,map,ref frame);
@@ -279,16 +358,16 @@ namespace HighLevelWar
             var sprite=Sprite(pose.SpriteKey);
             if(sprite==null)return;
             var style=CrownPresentation.Style(component,clip,latest,actor,null);
-            if(style.Echo.Enabled)
+            if(style.Echo.Enabled && latest.SpellEffect is not (ECrownSpellEffect.FrostNova or ECrownSpellEffect.Frostfall))
             {
                 style.Echo.Duration=clip.Duration;
                 style.Echo.FromAlpha*=.48f;
             }
             float poseAge=seconds-CrownPresentation.SpellBeatStart(latest);
-            if(poseAge<clip.Duration)
+            if(poseAge<(latest.SpellEffect==ECrownSpellEffect.Frostfall?pose.Seconds:clip.Duration))
             {
                 casting.Pose(sprite,pose,SpellFacingLeft(latest,actor,map,observer));
-                casting.Present(style,poseAge,actor,null);
+                if(latest.SpellEffect!=ECrownSpellEffect.Frostfall)casting.Present(style,poseAge,actor,null);
             }
             else casting.ClearPoseEcho();
             if(previous.SpellBeat>0)
@@ -309,6 +388,19 @@ namespace HighLevelWar
                     continue;
                 }
                 hitAge=component.PresentationTime-CrownPresentation.SpellImpact(beat);
+                if(beat.SpellEffect==ECrownSpellEffect.FrostWard)
+                {
+                    RenderFrostWard(beat,state,map,observer,material,hitAge,ref count);
+                    continue;
+                }
+                if(beat.SpellEffect is ECrownSpellEffect.FrostNova or ECrownSpellEffect.Frostfall)
+                {
+                    if(!beat.KnowledgeCaptured || (beat.CellMask&(1<<observer))!=0)
+                        RenderFrostSpell(beat,map,material,hitAge,ref count);
+                    if(beat.SpellEffect==ECrownSpellEffect.Frostfall && beat.SpellBeat==1 && SpellActorVisible(beat,observer))
+                        RenderFrostStaff(beat,map,observer,material,ref count);
+                    continue;
+                }
                 if(!SpellTargetVisible(beat,observer))continue;
                 var target=component.VisualUnits.Find(unit=>unit.Id==beat.Target);
                 var drawing=UnitDrawing(beat.Target);
@@ -351,6 +443,96 @@ namespace HighLevelWar
                 AreaItem(count++).Surface(material,(min+max)*.5f,span,0,new Vector4(-3,progress,48/span.y,flash),
                     spellLayout:new Vector4(from.x,from.y,to.x,to.y),spellScale:span);
             }
+        }
+
+        private void RenderFrostSpell(CrownBattleEvent beat,CrownMapDefinition map,Material material,float hitAge,ref int count)
+        {
+            var center=MapPoint(beat.Cell,map);
+            if(beat.SpellEffect==ECrownSpellEffect.FrostNova)
+            {
+                if(hitAge>=0 && hitAge<1)
+                    AreaItem(count++).Surface(material,center,Vector2.one*(96*(beat.FrostWidth==3?1.9f:1.45f)),0,new Vector4(-6,hitAge,0,0));
+                return;
+            }
+            const float flight=1f/3;
+            if(hitAge < -flight)return;
+            float width=beat.FrostWidth,height=beat.FrostHeight,scale=Mathf.Sqrt(width*height);
+            var cursor=FindCombatEffects(component.CurrentPresentation)?.Playback??CombatCursor;
+            if(!cursor.FrostGround.HasValue)
+            {
+                var drawing=UnitDrawing(beat.Target);
+                cursor.FrostGround=drawing!=null && drawing.HasDrawnUnit
+                    ?drawing.SpellFootPoint():center+new Vector2((width-1)*24,-20);
+            }
+            var feet=cursor.FrostGround.Value;
+            feet.x-=beat.FrostAngle/48f*5.52f*width;
+            float shape=(beat.FrostVariation&255)/255f,facet=(beat.FrostVariation>>8)/255f;
+            float length=38*scale*Mathf.Lerp(.82f,1.18f,shape);
+            float angle=beat.FrostAngle*Mathf.Deg2Rad;
+            var axis=new Vector2(Mathf.Sin(angle),Mathf.Cos(angle));
+            float progress=Mathf.Clamp01(1+hitAge/flight);
+            float penetration=.065f*Mathf.Clamp01(hitAge/.05f);
+            var tip=feet+axis*(96*(1-progress*progress)-length*penetration);
+            AreaItem(count++).Surface(material,tip+axis*(length*.5f),new Vector2(length*.21f,length),-beat.FrostAngle,new Vector4(-7,penetration,shape,facet));
+            if(hitAge>=0)
+                AreaItem(count++).Surface(material,feet+Vector2.up*(5*scale),new Vector2(43,30)*scale,0,new Vector4(-8,hitAge,shape,facet));
+        }
+
+        private void RenderFrostWard(CrownBattleEvent beat,CrownBattleState state,CrownMapDefinition map,int observer,
+            Material material,float hitAge,ref int count)
+        {
+            var recipient=UnitDrawing(beat.Target);
+            if(hitAge>=0 && hitAge<.58f && SpellTargetVisible(beat,observer) && recipient!=null &&
+                recipient.SpellBodySurface(out var frame,out var rect,out bool mirrored))
+                AreaItem(count++).Surface(material,rect.center,rect.size,0,new Vector4(-11,hitAge/.58f,mirrored?-1:1,0),spellFrame:frame);
+            if(beat.SpellBeat!=1)return;
+            var actor=component.VisualUnits.Find(unit=>unit.Id==beat.Actor);
+            if(actor==null)return;
+            float time=component.PresentationTime;
+            if(time<TaskOnceCrownSkillAreaBarrier.WardRelease || time>=1)return;
+            if(time<TaskOnceCrownSkillAreaBarrier.WardSettle)
+            {
+                var caster=UnitDrawing(beat.Actor);
+                if(caster==null || !SpellActorVisible(beat,observer))return;
+                var clip=component.Animations.Event(component,beat.SubjectId,CrownBoardRules.UnitData(actor).VisualId,beat);
+                var pose=clip.Frames[0];
+                var sprite=Sprite(pose.SpriteKey);
+                if(sprite==null)return;
+                var tip=clip.SpellFocusPoint;
+                var center=caster.SpellFramePoint(sprite,pose,beat.ActorFacingLeft,tip);
+                AreaItem(count++).Surface(material,center,Vector2.one*30.72f,0,new Vector4(-12,
+                    Mathf.InverseLerp(TaskOnceCrownSkillAreaBarrier.WardRelease,TaskOnceCrownSkillAreaBarrier.WardSettle,time),0,0));
+                return;
+            }
+            float phase=(time-TaskOnceCrownSkillAreaBarrier.WardSettle)/TaskOnceCrownSkillAreaBarrier.WardExpand;
+            int radius=beat.FrostWidth;
+            var axes=TaskOnceCrownSkillAreaBarrier.WardAxes(map,actor.Cell,radius,phase);
+            for(int dy=-radius;dy<=radius;dy++)
+                for(int dx=-radius+Mathf.Abs(dy);dx<=radius-Mathf.Abs(dy);dx++)
+                {
+                    var cell=new CrownCell(actor.Cell.X+dx,actor.Cell.Y+dy);
+                    if(cell.X<0 || cell.Y<0 || cell.X>=map.Width || cell.Y>=map.Height || !CrownBoardRules.CellVisible(state,observer,cell))continue;
+                    AreaItem(count++).Surface(material,MapPoint(cell,map),Vector2.one*48,0,new Vector4(-10,phase,0,0),ground:true,
+                        spellLayout:new Vector4(dx/axes.x,-dy/axes.y,.5f/axes.x,.5f/axes.y),spellScale:Vector2.one);
+                }
+        }
+
+        private void RenderFrostStaff(CrownBattleEvent beat,CrownMapDefinition map,int observer,Material material,ref int count)
+        {
+            var actor=component.VisualUnits.Find(unit=>unit.Id==beat.Actor);
+            var caster=UnitDrawing(beat.Actor);
+            if(actor==null || caster==null)return;
+            var clip=component.Animations.Event(component,beat.SubjectId,CrownBoardRules.UnitData(actor).VisualId,beat);
+            float phase=component.PresentationTime/clip.Frames[0].Seconds;
+            if(phase>=1)return;
+            var pose=clip.Frames[0];
+            var sprite=Sprite(pose.SpriteKey);
+            if(sprite==null)return;
+            var tip=clip.SpellFocusPoint;
+            bool left=SpellFacingLeft(beat,actor,map,observer);
+            var origin=caster.SpellFramePoint(sprite,pose,left,tip);
+            var axis=caster.SpellFramePoint(sprite,pose,left,tip+Vector2.right)-origin;
+            AreaItem(count++).Surface(material,origin,Vector2.one*axis.magnitude,0,new Vector4(-9,phase,left?-1:1,0));
         }
 
         private void RenderSpellStatuses(ref int count)
@@ -402,8 +584,7 @@ namespace HighLevelWar
                 track.BlastAudioMask|=bit;
                 if(!visible || age>=pulse.Duration)continue;
                 var sound=AudioPlayOptions.Default;
-                sound.GroupKey="Combat";sound.ConcurrencyKey="ChainBlast";
-                sound.ConcurrencyVolumeFalloff=.82f;
+                sound.GroupKey="Combat";
                 sound.Volume=.52f*(.65f+.35f*pulse.Size);
                 sound.Pitch=Mathf.Lerp(.95f,1.05f,pulse.Variation);
                 blastAudio.PlayAnimationAudio("Crown_Sfx_ChainBlast",sound);
@@ -411,7 +592,7 @@ namespace HighLevelWar
         }
         private void BeginCellWave(CrownBattleEvent e)
         {
-            if(e.PropagationCells==null || e.PropagationCells.Length==0)return;
+            if(e.SpellEventCount>0 || e.PropagationCells==null || e.PropagationCells.Length==0)return;
             foreach(var style in DataApi.GetData<CrownPresentationData>().PropagatingCells)
                 if(style.SkillId==e.PropagationSkillId && style.Material!=null)
                 {
@@ -427,15 +608,21 @@ namespace HighLevelWar
                 float elapsed=surfaceClock-wave.start;
                 float end=wave.cells[wave.cells.Length-1].Depth*wave.style.SecondsPerLayer+wave.style.FadeSeconds;
                 if(elapsed>=end){activeCellWaves.RemoveAt(i);continue;}
-                foreach(var cell in wave.cells)
-                {
-                    if((cell.VisibilityMask&(1<<observer))==0)continue;
-                    float ignition=cell.Depth*wave.style.SecondsPerLayer;
-                    if(elapsed<ignition)continue;
-                    float phase=Mathf.InverseLerp(ignition,end,elapsed);
-                    AreaItem(count++).Surface(wave.style.Material,MapPoint(cell.Cell,map)+wave.style.Offset,wave.style.Size,0,
-                        new Vector4(phase,cell.Cell.X,cell.Cell.Y,CrownPreferences.Current.Flash));
-                }
+                DrawCellWave(wave.cells,wave.style,elapsed,end,map,observer,ref count);
+            }
+        }
+        private void DrawCellWave(CrownPropagationCell[] cells,CrownPresentationData.PropagatingCellStyle style,
+            float elapsed,float end,CrownMapDefinition map,int observer,ref int count)
+        {
+            if(elapsed>=end || style.Material==null)return;
+            foreach(var cell in cells)
+            {
+                if((cell.VisibilityMask&(1<<observer))==0)continue;
+                float ignition=cell.Depth*style.SecondsPerLayer;
+                if(elapsed<ignition)continue;
+                float phase=Mathf.InverseLerp(ignition,end,elapsed);
+                AreaItem(count++).Surface(style.Material,MapPoint(cell.Cell,map)+style.Offset,style.Size,0,
+                    new Vector4(phase,cell.Cell.X,cell.Cell.Y,CrownPreferences.Current.Flash));
             }
         }
         private void RenderChannelLinks(CrownBattleState state,CrownMapDefinition map,int observer,ref int count)

@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: Northern_IceWitch_Anna_Level4_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: Northern_IceWitch_Anna_Level4_Fatigue
+  Script: "\u75B2\u52B3\u53CC\u5E27\uFF1A\u4FDD\u7559\u666E\u901A\u5F85\u673A\u8863\u88C5\u3001\u4F53\u578B\u3001\u989C\u8272\u4E0E\u6B66\u88C5\uFF0C\u4FEF\u8EAB\u4F4E\u5934\u4F11\u6574\uFF0C\u80F8\u80A9\u5C0F\u5E45\u8D77\u4F0F\u5598\u606F\uFF1B\u652F\u6491\u811A/\u8E44\u4FDD\u6301\u7A33\u5B9A\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_Anna_L4_TiredA
+      Offset: {x: 5.056169e-10, y: 0.017366292}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - SpriteKey: Crown_Anna_L4_TiredB
+      Offset: {x: 5.056169e-10, y: 0.22410786}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    DefaultFrameSeconds: 0.8
+    Events: []
+    Dependencies: []
+  GroupId: Northern_IceWitch_Anna_Level4_Fatigue
+  VisualId: Northern_IceWitch
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 0.8, y: 0.8}
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

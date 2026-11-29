@@ -10,6 +10,7 @@ namespace HighLevelWar
         public readonly ICrownUnitStats Unit;
         public readonly CrownAttackCsvData Definition;
         private readonly bool m_SkillContext;
+        private readonly CrownArmyState buildingOwner;
         internal readonly bool ConvertedToMagic;
         public ECrownAttackTag Tags=>ConvertedToMagic?(Definition.Tags&~ECrownAttackTag.Physical)|ECrownAttackTag.Magical:Definition.Tags;
         public ECrownAttackTag EffectiveTags=>Tags|(m_SkillContext?ECrownAttackTag.Skill:0);
@@ -19,6 +20,7 @@ namespace HighLevelWar
         {
             if(unit==null || Array.IndexOf(unit.AttackIds,attackId)<0)
                 throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0062")+attackId);
+            buildingOwner=null;
             Unit=unit;
             Definition=DataApi.GetData<CrownAttackCsvData>(attackId)
                 ??throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0063")+attackId);
@@ -26,8 +28,41 @@ namespace HighLevelWar
             ConvertedToMagic=!Definition.IsHealing && unit is CrownUnitStats stats && stats.NextAttackMagical &&
                 (Definition.Tags&ECrownAttackTag.Magical)==0;
         }
+        internal CrownAttackProfile(CrownArmyState buildingOwner, string attackId)
+        {
+            this.buildingOwner = buildingOwner;
+            Unit = null;
+            Definition = DataApi.GetData<CrownAttackCsvData>(attackId)
+                ?? throw new ArgumentException("Unknown building attack: " + attackId);
+            m_SkillContext = ConvertedToMagic = false;
+        }
         private int Value(ECrownAttribute attribute,int value,int minimum=0)
-            =>Unit is CrownUnitStats stats?stats.Attribute(attribute).Value(minimum,1,value,EffectiveTags):Math.Max(minimum,value);
+        {
+            if (Unit is CrownUnitStats stats) return stats.Attribute(attribute).Value(minimum,1,value,EffectiveTags);
+            if (buildingOwner == null) return Math.Max(minimum,value);
+            CrownAttribute projected = null;
+            try
+            {
+                foreach (var source in buildingOwner.Progression.AttributeSources)
+                {
+                    if (!source.Id.StartsWith(CrownTechnologyRules.SourcePrefix, StringComparison.Ordinal) ||
+                        !source.MatchesIdentity(null, ECrownUnitTag.Building, 0)) continue;
+                    foreach (var change in source.Changes)
+                    {
+                        if (change.Attribute != attribute) continue;
+                        var modifier = source.Modifier(change);
+                        if (!modifier.AppliesTo(EffectiveTags)) continue;
+                        projected ??= SimplePool<CrownAttribute>.Alloc();
+                        projected.AddModifier(modifier);
+                    }
+                }
+                return projected?.Value(minimum, 1, value, EffectiveTags) ?? Math.Max(minimum,value);
+            }
+            finally
+            {
+                if (projected != null) { projected.ClearModifiers(); SimplePool<CrownAttribute>.Collect(projected); }
+            }
+        }
         private CrownAttackProfile DamageSource
         {
             get
@@ -54,7 +89,7 @@ namespace HighLevelWar
         public int Maximum=>Math.Max(Minimum,ScaleDamage(string.IsNullOrEmpty(Definition.DamageSourceAttackId)?
             Value(Definition.IsHealing?ECrownAttribute.HealMax:ECrownAttribute.DamageMax,Definition.DamageMax):DamageSource.Maximum));
         public int Strikes=>Value(ECrownAttribute.Strikes,Definition.Strikes,1);
-        public int MinRange=>Definition.IsHealing?Definition.MinRange:Value(ECrownAttribute.MinRange,Definition.MinRange,1);
+        public int MinRange=>Definition.IsHealing?Definition.MinRange:Value(ECrownAttribute.MinRange,Definition.MinRange,Math.Min(1,Definition.MinRange));
         public int MaxRange=>Math.Max(MinRange,Value(Definition.IsHealing?ECrownAttribute.HealRange:ECrownAttribute.MaxRange,Definition.MaxRange,1));
         public int ReloadTurns=>Definition.Reload?Value(ECrownAttribute.ReloadTurns,Definition.ReloadTurns):0;
         public int ScatterCount=>Value(ECrownAttribute.ScatterCount,Definition.ScatterCount,1);
@@ -87,7 +122,7 @@ namespace HighLevelWar
             bool counter,bool? scatter,bool allowSkill,bool explain,out bool reloading)
         {
             reloading=false;
-            if(CrownBuffRules.IsFrozen(unit) || counter && CrownBuffRules.IsStunned(unit) || unit.Channel!=null ||
+            if(CrownBuffRules.IsFrozen(unit) || counter && CrownBuffRules.IsStunned(unit) || (counter ? unit.Channel!=null : CrownChannelRules.BlocksActions(unit)) ||
                 unit.Summon?.Completed==false || CrownSummonRules.ActionBlocked(unit) && (counter || !allowSkill))
             {
                 if(explain)

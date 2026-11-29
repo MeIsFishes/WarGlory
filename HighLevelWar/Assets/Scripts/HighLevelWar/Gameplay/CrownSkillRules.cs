@@ -232,7 +232,7 @@ namespace HighLevelWar
             if(unit==null || unit.Hp<=0 || skill==null || unit.Owner!=state.CurrentPlayer)return LocApi.GetLocText("CROWN_SKILL_INVALID");
             if(skill.IsPassive)return LocApi.GetLocText("CROWN_SKILL_PASSIVE_STATUS");
             if(CrownBuffRules.IsFrozen(unit))return LocApi.GetLocText("CROWN_STATUS_FROZEN_DESC");
-            if(CrownSummonRules.ActionBlocked(unit) || unit.Channel!=null && !skill.CancelChannel)return LocApi.GetLocText("CROWN_CHANNEL_BUSY");
+            if(CrownSummonRules.ActionBlocked(unit) || CrownChannelRules.BlocksActions(unit) && !skill.CancelChannel)return LocApi.GetLocText("CROWN_CHANNEL_BUSY");
             if(skill.CancelChannel && unit.Channel==null)return LocApi.GetLocText("CROWN_CHANNEL_NOT_ACTIVE");
             int ownedIndex=unit.Skills.FindIndex(x=>x.Id==skill.Id);
             if(ownedIndex<0)return LocApi.GetLocText("CROWN_SKILL_UNOWNED");
@@ -433,10 +433,25 @@ namespace HighLevelWar
                         context.CombatEvents.State=state;context.CombatEvents.Unit=unit;context.CombatEvents.Player=unit.Owner;
                         context.CombatEvents.AttackId=skill.AttackId;context.CombatEvents.SkillId=skill.Id;
                         context.CombatEvents.SourceId="skill:"+skill.Id;context.CombatEvents.SourceName=skill.DisplayName;
+                        var previousChannel=unit.Channel;
+                        bool interrupts=previousChannel?.Kind==ECrownChannelKind.LifeDrain && !skill.CancelChannel;
+                        int interruptionEvent=state.Events.Count;
+                        int interruptionLog=state.PendingLog?.Entries.Count??-1;
+                        if(interrupts)CrownChannelRules.Cancel(state,unit,"skill");
                         CrownBuffRules.Dispatch(state,CrownCombatEventKind.SkillStarted,unit,target:selected.Target,skillId:skill.Id);
                         context.EffectEventStart=state.Events.Count;
-                        if(TaskApi.RunImmediate(skill.EffectTask,context)!=ETaskRunState.Succeeded || !context.Resolved)return LocApi.GetLocText("CROWN_SKILL_NO_EFFECT");
-                        for(int i=context.EffectEventStart;i<state.Events.Count;i++)
+                        if(TaskApi.RunImmediate(skill.EffectTask,context)!=ETaskRunState.Succeeded || !context.Resolved)
+                        {
+                            if(interrupts)
+                            {
+                                CrownLifeDrainRules.RestoreInterruptedCast(state,unit,previousChannel);
+                                state.Events.RemoveAt(interruptionEvent);
+                                if(interruptionLog>=0)state.PendingLog.Entries.RemoveAt(interruptionLog);
+                            }
+                            return LocApi.GetLocText("CROWN_SKILL_NO_EFFECT");
+                        }
+                        bool individualFreeze=context.EffectEventStart<state.Events.Count && state.Events[context.EffectEventStart].SpellEffect==ECrownSpellEffect.Frostfall;
+                        for(int i=context.EffectEventStart;!individualFreeze && i<state.Events.Count;i++)
                         {
                             var hit=state.Events[i];
                             if(hit.Actor!=unit.Id || hit.AttackId!=skill.AttackId || hit.HitType!=CrownHitType.FrostHeavy ||
@@ -460,7 +475,8 @@ namespace HighLevelWar
                         }
                         unit.Sp-=Cost(unit,skill);int index=unit.Skills.FindIndex(x=>x.Id==skill.Id);var owned=unit.Skills[index];
                         owned.ReadyOwnTurn=checked(state.Armies[unit.Owner].Info.OwnTurn+skill.Cooldown);SetCooldown(unit,index,owned);
-                        if(skill.UsesAttackAction && !(skill.FreeAttackActionOnSelf && selected.Target==unit))unit.Acted=true;
+                        bool deferred=unit.Channel?.Kind==ECrownChannelKind.LifeDrain && unit.Channel.SkillId==skill.Id;
+                        if(skill.UsesAttackAction && !deferred && !(skill.FreeAttackActionOnSelf && selected.Target==unit))unit.Acted=true;
                         CrownBuffRules.Dispatch(state,CrownCombatEventKind.SkillCompleted,unit,target:selected.Target,skillId:skill.Id);
                         committed=true;
                         return null;
@@ -477,8 +493,20 @@ namespace HighLevelWar
         }
         internal static CrownAction? AiAction(CrownBattleState state,CrownUnitState unit)
         {
+            var tactics=(state.PointScenario?.Tactics ?? CrownSetupRules.Role(state.Armies[unit.Owner].Info.RoleId)?.Tactics)?.Unit(unit.UnitId);
+            if(tactics?.StandoffSkill!=null)
+            {
+                var shot=PlanBombardment(state,unit,DataApi.GetData<CrownSkillCsvData>(tactics.StandoffSkill));
+                if(shot.HasValue)return shot;
+            }
+            if(tactics?.ChainSkillWeights!=null)
+            {
+                var chain=PlanChainSpell(state,unit,tactics.ChainSkillWeights);
+                if(chain.HasValue)return chain;
+            }
             foreach(var owned in unit.Skills)
             {
+                if(owned.Id==tactics?.StandoffSkill || tactics?.ChainSkillWeights?.ContainsKey(owned.Id)==true)continue;
                 var skill=DataApi.GetData<CrownSkillCsvData>(owned.Id);
                 if(skill.IsPassive || AvailableCells(state,unit,skill,out var candidates)!=null)continue;
                 try

@@ -100,7 +100,7 @@ namespace HighLevelWar.Editor
             // A placed village is one authored model. Its footprint and render bounds are not
             // independent map fields, including in the advanced inspector.
             var map=serializedObject.FindProperty("Maps").GetArrayElementAtIndex(mapIndex);
-            EditorGUILayout.LabelField("初始资源（固定）","100食物 / 50黄金");
+            EditorGUILayout.LabelField("初始资源（固定）","200食物 / 50黄金");
             foreach(var field in new[]{"Id","Name","DescriptionKey","Width","Height","Objective","Units"})
                 EditorGUILayout.PropertyField(map.FindPropertyRelative(field),true);
             var buildings=map.FindPropertyRelative("Buildings");

@@ -30,6 +30,15 @@ namespace HighLevelWar
             for(int i=0;i<s.Armies.Length;i++)if(IsLocal(s,i))return i;
             throw new System.InvalidOperationException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0234"));
         }
+        // The first local seat owns the toolbar throughout the match.
+        public static int PanelPlayer(CrownBattleState state)
+        {
+            for(int player=0;player<state.Armies.Length;player++)
+                if(IsLocal(state,player))return player;
+            return state.CurrentPlayer;
+        }
+        public static bool CanOrderFromPanel(CrownBattleState state)=>
+            CanControl(state) && PanelPlayer(state)==state.CurrentPlayer;
         public static bool IsSpectating(CrownBattleState s)=>LocalCount(s)==0;
         public static bool CanControl(CrownBattleState s)=>IsLocal(s,s.CurrentPlayer) && !s.Armies[s.CurrentPlayer].Info.Defeated;
     }

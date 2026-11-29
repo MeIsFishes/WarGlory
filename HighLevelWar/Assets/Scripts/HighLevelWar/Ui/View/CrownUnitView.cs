@@ -11,6 +11,7 @@ namespace HighLevelWar
         public CrownSpriteVisual Unit,HitFlash,Effect,PoseEcho;
         public CrownSpriteVisual ReloadIcon;
         public UnityEngine.Rendering.SortingGroup DrawingGroup,OcclusionGroup;
+        public CrownSpriteVisual PhysicalBarrierFill,MagicalBarrierFill;
         public CrownSpriteVisual HealthTrack,HealthFill,HealthTrail,ShieldTrack,ShieldFill,ShieldTrail,StatusBacking;
         public CrownSpriteVisual OcclusionBody;
         public CrownSpriteVisual ShieldPulse;

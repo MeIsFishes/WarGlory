@@ -40,6 +40,8 @@
 
 ## 8. 动画剧本
 
+移动时，每轮翼姿循环播放一次短促的拍翼声。
+
 疲劳时保持水平悬空，低头张口喘息；双翼A下拍、B上拍，每帧0.4秒，后足保持悬空。保留冰蓝鳞甲、冰晶冠与深蓝浅蓝分区翼膜；正式帧按躯干及骨盆位置匹配普通待机，不把翼尖或悬空爪尖落地。 所属阵营回合开始清除疲劳并恢复普通待机；行动或受击结束按当前状态恢复，移动及攻击使用各自原动作。
 
 [疲劳双向对照](../../../media/art/fatigue/northern-frost-wyvern-fatigue-native-frames.png)及[全部动作、双向与红蓝染色](../../../media/art/fatigue/northern-frost-wyvern-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。

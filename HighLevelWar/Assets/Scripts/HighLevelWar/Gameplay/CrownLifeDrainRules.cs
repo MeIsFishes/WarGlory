@@ -4,7 +4,7 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    internal static class CrownLifeDrainRules
+    public static class CrownLifeDrainRules
     {
         private const string ProgressKey = "CROWN_MORGAN_DRAIN_GROWTH";
 
@@ -20,7 +20,7 @@ namespace HighLevelWar
             {
                 Kind=ECrownChannelKind.LifeDrain,SkillId=context.Skill.Id,OriginCell=caster.Cell,
                 CasterOwner=caster.Owner,TargetOwner=target.Owner,TargetUnitId=target.Id,
-                ReadyOwnTurn=checked(turn+1),LastTickOwnTurn=turn,RemainingTicks=duration,BreakDistance=breakDistance
+                ReadyOwnTurn=turn,LastTickOwnTurn=turn-1,RemainingTicks=duration,BreakDistance=breakDistance
             };
             ApplyWeakness(caster,target);
             CrownChannelRules.Capture(state,caster);
@@ -28,7 +28,7 @@ namespace HighLevelWar
         }
 
         internal static bool Valid(CrownBattleState state,CrownUnitState caster,CrownChannelState channel,CrownUnitState target)
-            =>caster.Hp>0 && caster.Owner==channel.CasterOwner && target!=null && target.Hp>0 &&
+            =>caster.Hp>0 && caster.Owner==channel.CasterOwner && caster.Cell.Equals(channel.OriginCell) && target!=null && target.Hp>0 &&
               CrownTeamRules.IsEnemy(state,caster.Owner,target.Owner) &&
               CrownBoardRules.Distance(caster,caster.Cell,target)<=channel.BreakDistance;
 
@@ -47,6 +47,15 @@ namespace HighLevelWar
             CrownAttributeRules.SetTemporary(target,source);
         }
 
+        internal static void RestoreInterruptedCast(CrownBattleState state,CrownUnitState caster,CrownChannelState channel)
+        {
+            var target=state.Units.Find(unit=>unit.Id==channel.TargetUnitId);
+            if(!Valid(state,caster,channel,target))return;
+            caster.Channel=channel;
+            ApplyWeakness(caster,target);
+            CrownUnitChanges.Detail(caster);
+        }
+
         internal static void End(CrownBattleState state,CrownUnitState caster,CrownChannelState channel)
         {
             var target=state.Units.Find(unit=>unit.Id==channel.TargetUnitId);
@@ -63,7 +72,7 @@ namespace HighLevelWar
             CrownResourceRules.Changed(state);
         }
 
-        internal static void OwnTurnStarted(CrownBattleState state)
+        public static void OwnTurnEnded(CrownBattleState state)
         {
             CrownChannelRules.Validate(state);
             int player=state.CurrentPlayer;
@@ -85,6 +94,8 @@ namespace HighLevelWar
                         CrownChannelRules.Cancel(state,caster,"interrupted");
                         continue;
                     }
+                    caster.Acted=true;
+                    CrownUnitChanges.Detail(caster);
                     channel.LastTickOwnTurn=turn;
                     channel.RemainingTicks--;
                     ApplyWeakness(caster,target);

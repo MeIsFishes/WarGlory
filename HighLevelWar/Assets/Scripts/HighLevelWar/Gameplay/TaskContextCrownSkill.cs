@@ -94,8 +94,9 @@ namespace HighLevelWar
         internal bool CheckTargetCell;
         internal bool OwnerOnly,WoundedOnly;
         internal string TargetUnitId,ExcludedTargetSourceId;
+        internal ECrownUnitTag BlockedTargetTags;
         internal bool MatchesTargetUnit(CrownUnitState target)
-            => target!=null && target.Hp>0 && (string.IsNullOrEmpty(TargetUnitId) || target.UnitId==TargetUnitId) &&
+            => target!=null && target.Hp>0 && (BlockedTargetTags==0 || (CrownBoardRules.UnitData(target).Tags&BlockedTargetTags)==0) && (string.IsNullOrEmpty(TargetUnitId) || target.UnitId==TargetUnitId) &&
                 (string.IsNullOrEmpty(ExcludedTargetSourceId) || !target.AttributeSources.Exists(source=>source.Id==ExcludedTargetSourceId));
         internal CrownSkillChainSpec ChainSpec;
         internal readonly List<CrownSkillChainStep> ChainSteps=new();
@@ -119,7 +120,7 @@ namespace HighLevelWar
         public enum EField { }
         public override Type GetFieldEnumType()=>typeof(EField);
         protected override void RegisterFields() { }
-        protected override void OnContextCollect(){GridSource=null;GridKey=null;GridCells.Clear();ScanPreview=FilterAiCells=false;AiCells.Clear();State=null;Unit=Target=SpellTarget=null;FriendlySpellTargetCounts.Clear();Skill=null;Cell=default;RelocationCell=null;AimArea=null;Resolved=OwnerOnly=WoundedOnly=CheckTargetCell=FacingLeft=DeclaringPoses=false;PoseSteps.Clear();Recovery=default;ChainSpec=default;ChainSteps.Clear();ChainVisited.Clear();Problem=TargetUnitId=ExcludedTargetSourceId=null;TargetType=default;MinimumRange=MaximumRange=EffectEventStart=SpellCastCount=0;GridColor=default;Cells.Clear();HintCells.Clear();TargetCells.Clear();CombatEvents?.CollectToPool();CombatEvents=null;}
+        protected override void OnContextCollect(){BlockedTargetTags=0;GridSource=null;GridKey=null;GridCells.Clear();ScanPreview=FilterAiCells=false;AiCells.Clear();State=null;Unit=Target=SpellTarget=null;FriendlySpellTargetCounts.Clear();Skill=null;Cell=default;RelocationCell=null;AimArea=null;Resolved=OwnerOnly=WoundedOnly=CheckTargetCell=FacingLeft=DeclaringPoses=false;PoseSteps.Clear();Recovery=default;ChainSpec=default;ChainSteps.Clear();ChainVisited.Clear();Problem=TargetUnitId=ExcludedTargetSourceId=null;TargetType=default;MinimumRange=MaximumRange=EffectEventStart=SpellCastCount=0;GridColor=default;Cells.Clear();HintCells.Clear();TargetCells.Clear();CombatEvents?.CollectToPool();CombatEvents=null;}
     }
     [TaskComment("仅为本次技能真实命中的存活敌人附加冻结；状态生命周期由Buff规则管理")]
     public sealed class TaskOnceCrownSkillFreezeHits : TaskOnceBase
@@ -317,9 +318,19 @@ namespace HighLevelWar
             bool hitTarget=c.GetBlackBoardLongValue(InputPrefix+"ApplyToHitTarget")!=0;
             bool selectedFriendly=c.GetBlackBoardLongValue(InputPrefix+"ApplyToSelectedFriendly")!=0;
             if(hitTarget && !c.Resolved)return EOnceState.Failed;
+            if(hitTarget && c.GetBlackBoardLongValue(InputPrefix+"AllHitTargets")!=0)
+            {
+                foreach(var victim in c.State.Units)
+                    if(victim.Hp>0 && WasHit(c,victim))Apply(c,victim,true,false);
+                return EOnceState.Succeeded;
+            }
             var target=hitTarget || selectedFriendly?c.Target:c.Unit;
             if(selectedFriendly && (target==null || target==c.Unit || !CrownTeamRules.SameTeam(c.State,c.Unit.Owner,target.Owner)))return EOnceState.Failed;
             if(hitTarget && (target==null || target.Hp<=0 || !WasHit(c,target)))return EOnceState.Succeeded;
+            return Apply(c,target,hitTarget,selectedFriendly);
+        }
+        private EOnceState Apply(TaskContextCrownSkill c,CrownUnitState target,bool hitTarget,bool selectedFriendly)
+        {
             string sourceId=CrownBuffRules.SkillStatusPrefix+c.Skill.Id+(InputPrefix.Length>0?":"+InputPrefix:"");
             int existing=target.Buffs.FindIndex(b=>b.Kind==CrownBuffKind.TimedAttributes && b.SourceId==sourceId);
             if(target.Hp<=0 || !hitTarget && !selectedFriendly && existing>=0)return EOnceState.Failed;
@@ -329,7 +340,7 @@ namespace HighLevelWar
             var source=CrownTaskInputs.Source(c,c.Skill.Id,c.Skill.DisplayName,InputPrefix);
             if(hitTarget)
             {
-                int reduction=CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,InputPrefix+"MovePenaltyModifier"));
+                int reduction=checked((int)c.GetBlackBoardLongValue(InputPrefix+"BaseMovePenalty"))+CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,InputPrefix+"MovePenaltyModifier"));
                 if(existing>=0)CrownAttributeRules.RemoveTemporary(target,sourceId);
                 reduction=Math.Clamp(reduction,0,Math.Max(0,CrownBoardRules.UnitData(target).Move-1));
                 if(reduction>0)source.Changes.Add(new CrownAttributeChange{Attribute=ECrownAttribute.Move,Flat=-reduction,Multiplier=1});
@@ -350,11 +361,70 @@ namespace HighLevelWar
             {
                 var hit=c.State.Events[i];
                 if(hit.Actor==c.Unit.Id && hit.Target==target.Id && hit.AttackId==c.Skill.AttackId &&
-                    hit.HasDamageRoll && hit.Kind=="攻击")return true;
+                    hit.HasDamageRoll && (hit.Kind=="攻击" || hit.Kind=="散射"))return true;
             }
             return false;
         }
         protected override void OnTaskCollect(){DurationOwnTurns=2;InputPrefix="";}
+    }
+    [TaskComment("向施法者周围友军授予临时护盾，根据目标所在地结算疆域治疗")]
+    public sealed class TaskOnceCrownSkillAreaBarrier : TaskOnceBase
+    {
+        internal const float WardRelease=.18f,WardSettle=.18f+.82f*.18f,WardExpand=.82f*.82f;
+        internal static UnityEngine.Vector2 WardAxes(CrownMapDefinition map,CrownCell origin,int radius,float phase)
+        {
+            float x=(Math.Min(radius,Math.Max(origin.X,map.Width-1-origin.X))+.5f)/.858f;
+            float depth=(Math.Min(radius,Math.Max(origin.Y,map.Height-1-origin.Y))+.5f)/(.018f+.84f*.88f);
+            float start=Math.Min(depth,x*.384082f), spread=Math.Min(1,phase/.88f);
+            float y=start+(depth-start)*spread*(2-spread);
+            return new UnityEngine.Vector2(Math.Max(x,1.15f*y),y);
+        }
+        internal static float WardContact(CrownMapDefinition map,CrownCell origin,CrownCell cell,int radius)
+        {
+            float lo=0,hi=origin.X==cell.X && origin.Y==cell.Y?0:1;
+            for(int i=0;i<16 && hi>0;i++)
+            {
+                float mid=(lo+hi)*.5f;
+                var axes=WardAxes(map,origin,radius,mid);
+                float dx=(cell.X-origin.X)/axes.x,dy=(cell.Y-origin.Y)/axes.y,front=.018f+.84f*mid;
+                if(dx*dx+dy*dy<=front*front)hi=mid;else lo=mid;
+            }
+            return WardSettle+hi*WardExpand;
+        }
+        public enum EField { }
+        protected override void RegisterFields() { }
+        protected override EOnceState OnExecute()
+        {
+            var c=(TaskContextCrownSkill)TaskContext;
+            int radius=(int)c.GetBlackBoardLongValue("Radius");
+            int bonus=CrownHeroRules.ModifierRange(c.Unit,CrownTaskInputs.Text(c,"BarrierModifier"));
+            int heal=CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"TerritoryHealModifier"));
+            int amount=checked((int)c.GetBlackBoardLongValue("Amount")+bonus);
+            var map=CrownBoardRules.Map(c.State);
+            using var lease=UnityEngine.Pool.ListPool<(float contact,CrownUnitState ally)>.Get(out var recipients);
+            foreach(var ally in c.State.Units)
+            {
+                if(ally.Hp<=0 || !CrownTeamRules.SameTeam(c.State,c.Unit.Owner,ally.Owner) ||
+                    CrownBoardRules.Distance(c.Unit,c.Unit.Cell,ally)>radius)continue;
+                var footprint=CrownBoardRules.Footprint(ally);
+                float contact=1;
+                for(int i=0;i<footprint.Width*footprint.Height;i++)
+                    contact=System.Math.Min(contact,WardContact(map,c.Unit.Cell,footprint.CellAt(i),radius));
+                recipients.Add((contact,ally));
+            }
+            recipients.Sort((a,b)=>a.contact!=b.contact?a.contact.CompareTo(b.contact):a.ally.Id.CompareTo(b.ally.Id));
+            int index=0;
+            foreach(var (contact,ally) in recipients)
+            {
+                CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=ally.Id,Cell=ally.Cell,
+                    SubjectId=c.Skill.AnimationGroup,SpellEffect=ECrownSpellEffect.FrostWard,SpellBeat=++index,FrostWidth=radius,WardContact=contact});
+                CrownTemporaryShieldRules.Add(c.State,ally,amount,c.Skill.Id,bonus>0?CrownDamageType.Other:CrownDamageType.Magical);
+                if(heal>0 && c.State.Territory?.OwnerAt(ally.Cell)==c.Unit.Owner)
+                    CrownHealingRules.ApplyArea(c.State,c.Unit.Id,ally,heal);
+            }
+            c.Resolved=true;
+            return EOnceState.Succeeded;
+        }
     }
     public enum ECrownSkillAreaShape { HoverDistance, SideRectangle, ManhattanDistance }
     [TaskComment("只读技能范围与鼠标区域；不改变战局或消耗随机数")]
@@ -389,6 +459,8 @@ namespace HighLevelWar
             c.OwnerOnly=OwnerOnly;c.WoundedOnly=WoundedOnly;
             c.TargetUnitId=CrownTaskInputs.Text(c,"TargetUnitId");
             c.ExcludedTargetSourceId=CrownTaskInputs.Text(c,"ExcludedTargetSourceId");
+            if(c.GetBlackBoardLongValue("RestrictHero")!=0 && CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"HeroPermissionModifier"))==0)c.BlockedTargetTags|=ECrownUnitTag.Hero;
+            if(c.GetBlackBoardLongValue("RestrictGiant")!=0 && CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,"GiantPermissionModifier"))==0)c.BlockedTargetTags|=ECrownUnitTag.Giant;
             bool filterUnits=c.TargetUnitId.Length>0 || c.ExcludedTargetSourceId.Length>0;
             if(!string.IsNullOrEmpty(c.Skill.AttackId))
             {
@@ -458,6 +530,8 @@ namespace HighLevelWar
                         if(distance<c.MinimumRange || distance>c.MaximumRange || !CrownBoardRules.CellVisible(c.State,c.Unit.Owner,cell))continue;
                     }
                     if(!string.IsNullOrEmpty(c.Skill.SummonId) && CrownSummonRules.PlacementProblem(c.State,c.Unit,c.Skill.SummonId,cell)!=null)continue;
+                    if(c.BlockedTargetTags!=0 && CrownBoardRules.UnitAt(c.State,cell) is CrownUnitState occupant &&
+                        !c.MatchesTargetUnit(occupant))continue;
                     if(filterUnits)
                     {
                         var target=CrownBoardRules.UnitAt(c.State,cell);
@@ -474,10 +548,11 @@ namespace HighLevelWar
                 CrownSkillAreaRules.QueryNeighbors(c,map,center,CrownHeroRules.ModifierRange(c.Unit,cornerModifier)>0);
                 return;
             }
+            bool square=CrownHeroRules.ModifierRange(c.Unit,CrownTaskInputs.Text(c,"SquareAreaModifier"))>0;
             for(int y=(int)Math.Max(0,(long)center.Y-AreaRadius);y<=Math.Min(map.Height-1,(long)center.Y+AreaRadius);y++)
                 for(int x=(int)Math.Max(0,(long)center.X-AreaRadius);x<=Math.Min(map.Width-1,(long)center.X+AreaRadius);x++)
                 {
-                    if(Shape==ECrownSkillAreaShape.ManhattanDistance && Math.Abs((long)x-center.X)+Math.Abs((long)y-center.Y)>AreaRadius)continue;
+                    if(!square && Shape==ECrownSkillAreaShape.ManhattanDistance && Math.Abs((long)x-center.X)+Math.Abs((long)y-center.Y)>AreaRadius)continue;
                     c.HintCells.Add(new CrownCell(x,y));
                 }
         }
@@ -578,7 +653,13 @@ namespace HighLevelWar
             {
                 if(AppendPose || c.DeclaringPoses || !string.IsNullOrEmpty(SequenceTask))throw new InvalidOperationException("AllCells cannot declare poses");
                 c.TargetCells.Clear();
-                foreach(var cell in c.HintCells)if(!c.TargetCells.Contains(cell))c.TargetCells.Add(cell);
+                bool enemiesOnly=c.GetBlackBoardLongValue("EnemiesOnly")!=0;
+                foreach(var cell in c.HintCells)
+                {
+                    var occupant=enemiesOnly?CrownBoardRules.UnitAt(c.State,cell):null;
+                    if(occupant!=null && !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,occupant.Owner))continue;
+                    if(!c.TargetCells.Contains(cell))c.TargetCells.Add(cell);
+                }
                 return c.TargetCells.Count>0?EOnceState.Succeeded:EOnceState.Failed;
             }
             if(!string.IsNullOrEmpty(SequenceTask))

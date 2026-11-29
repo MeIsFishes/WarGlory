@@ -90,7 +90,7 @@ namespace HighLevelWar.Editor
         public static CrownMapDefinition Map(CrownMapCatalogData catalog)
         {
             var map=new CrownMapDefinition{Id="anse-islands",Name="安塞列岛",Width=50,Height=50,MaxPlayers=4,
-                DescriptionKey="CROWN_ANSE_BONUS_MapDescription",InitialFood=100,InitialGold=50};
+                DescriptionKey="CROWN_ANSE_BONUS_MapDescription",InitialFood=200,InitialGold=50};
             var terrain=new CrownTerrain[map.Width,map.Height];
             for(int y=0;y<map.Height;y++)for(int x=0;x<map.Width;x++)terrain[x,y]=CrownTerrain.Water;
             foreach(float x in new[]{8.5f,40.5f})foreach(float y in new[]{8.5f,40.5f})Island(terrain,x,y,5f);

@@ -45,6 +45,8 @@ ID：`Goblin_GoblinJavelinThrower`；阵营：哥布林；一本普通兵种。�
 
 ## 8. 动画剧本
 
+移动落脚时，从草地脚步声中随机取样。
+
 低头俯身喘息，右手扶接地直立标枪，左臂垂持原破圆盾；双脚稳定，双帧头肩胸部微动，每帧0.8秒。 每张均以本外观普通待机A核对衣装、体型、皮色、武装及深色轮廓；正式帧保留普通A倍率，以原脚底和支撑中心配准，俯身屈膝保留自然高度变化。所属阵营回合开始清除疲劳并恢复普通待机；行动、受击或施法结束按当前状态恢复。
 
 [疲劳双向对照](../../../media/art/fatigue/goblin-javelin-thrower-fatigue-native-frames.png)及[普通、疲劳与全动作红蓝镜像](../../../media/art/fatigue/goblin-javelin-thrower-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。

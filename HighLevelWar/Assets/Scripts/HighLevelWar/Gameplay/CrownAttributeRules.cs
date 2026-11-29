@@ -19,21 +19,39 @@ namespace HighLevelWar
                 stats = new CrownUnitStats();
                 army.Progression.AttributeCache.Add(unitId, stats);
                 Rebuild(stats, data, army, null);
-                // Project technology-granted instance passives through the same spawn path, on a pooled subject.
-                var subject=ObjectPool<CrownUnitState>.Alloc();
-                try
-                {
-                    subject.UnitId=unitId;subject.Owner=player;subject.Hp=1;
-                    subject.AttributeArmy=army;subject.Attributes??=new CrownUnitStats();
-                    subject.Attributes.CopyFrom(stats);subject.AttributesReady=true;
-                    CrownTechnologyRules.ApplyOwnedToUnit(state,subject);
-                    stats.CopyFrom(ForUnit(subject));
-                }
+                try { ProjectSpawnSkills(data, stats, state, player, army); }
                 catch { army.Progression.AttributeCache.Remove(unitId);throw; }
-                finally { subject.CollectToPool(); }
             }
             if(stats.HasFixedHeroCosts)stats.HeroRecruitmentGold=CrownHeroRules.RecruitmentCost(state,player);
             return stats;
+        }
+
+        internal static CrownUnitStats InnateStats(CrownUnitCsvData data)
+        {
+            if (data == null || data.InnateStats != null) return data?.InnateStats;
+            var stats = new CrownUnitStats();
+            Rebuild(stats, data, null, null);
+            ProjectSpawnSkills(data, stats, null, -1, null);
+            return data.InnateStats = stats;
+        }
+
+        private static void ProjectSpawnSkills(CrownUnitCsvData data, CrownUnitStats stats, CrownBattleState state, int player, CrownArmyState army)
+        {
+            var subject = ObjectPool<CrownUnitState>.Alloc();
+            try
+            {
+                subject.UnitId = data.Id;
+                subject.Owner = player;
+                subject.Hp = 1;
+                subject.AttributeArmy = army;
+                subject.Attributes ??= new CrownUnitStats();
+                subject.Attributes.CopyFrom(stats);
+                subject.AttributesReady = true;
+                foreach (string skillId in data.SkillIds) CrownSkillRules.Grant(subject, skillId);
+                if (state != null) CrownTechnologyRules.ApplyOwnedToUnit(state, subject);
+                stats.CopyFrom(ForUnit(subject));
+            }
+            finally { subject.CollectToPool(); }
         }
 
         private static CrownUnitStats BaseStats(CrownUnitCsvData data)
@@ -70,6 +88,10 @@ namespace HighLevelWar
             if (state == null || unit == null || unit.Owner < -1 || unit.Owner >= state.Armies.Length)
                 throw new ArgumentException("Invalid unit attribute binding");
             if (unit.AttributeSources == null) throw new ArgumentException("Missing unit attribute sources");
+            // Older battle states serialized the former incoming advantage on the frozen source.
+            foreach(var source in unit.AttributeSources)
+                if(source.Id==CrownBuffRules.FrozenSourceId && source.IncomingRollRules?.Length>0)
+                    source.IncomingRollRules=Array.Empty<CrownAttackRollModifier>();
             if(unit.HeroUpgrades.Count>0)CrownHeroRules.ValidateUpgradeSelection(unit.HeroUpgrades);
             var data = DataApi.GetData<CrownUnitCsvData>(unit.UnitId)
                 ?? throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0064") + unit.UnitId);
@@ -274,6 +296,7 @@ namespace HighLevelWar
             ECrownAttribute.Supply=>s.Supply,
             ECrownAttribute.CounterDamageReduction=>s.CounterDamageReduction,
             ECrownAttribute.HealMin=>s.HealMin, ECrownAttribute.HealMax=>s.HealMax, ECrownAttribute.HealRange=>s.HealRange,
+            ECrownAttribute.ForestPassage=>s is CrownUnitStats walker?walker.Attribute(key).Value(0):0,
             ECrownAttribute.AntiInfantry=>s is CrownUnitStats infantry?infantry.CombatAttribute(key,ECrownAttackTag.Melee|ECrownAttackTag.Physical):0,
             ECrownAttribute.AntiLarge=>s.AntiLarge, ECrownAttribute.AntiArmor=>s.AntiArmor, ECrownAttribute.AntiFlying=>s.AntiFlying,
             ECrownAttribute.AntiArcher=>s.AntiArcher, ECrownAttribute.AntiArcherOrMage=>s.AntiArcherOrMage, ECrownAttribute.AntiMage=>s.AntiMage, ECrownAttribute.Regeneration=>s.Regeneration, ECrownAttribute.ProductionCount=>s.ProductionCount, 
@@ -294,6 +317,7 @@ namespace HighLevelWar
         {
             if (!Enum.IsDefined(typeof(ECrownAttribute), key) || key == ECrownAttribute.Count)
                 throw new ArgumentOutOfRangeException(nameof(key));
+            if(key==ECrownAttribute.ForestPassage)return LocApi.GetLocText("CROWN_TECH_GOBLIN_FOREST_PASSAGE_NAME");
             if(key==ECrownAttribute.AntiInfantry)return LocApi.GetLocText("CROWN_ATTRIBUTE_ANTI_INFANTRY");
             return LocApi.GetLocText(AttributeNames[(int)key]);
         }

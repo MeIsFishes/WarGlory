@@ -55,7 +55,7 @@ namespace HighLevelWar
     public sealed class CrownAiPointPlan
     {
         public bool Initialized, Attack;
-        public int Turn = -1, AttackSince = -1, DevelopedTurn = -1;
+        public int Turn = -1, AttackSince = -1, DevelopedTurn = -1, ResearchDecisionTurn = -1;
         public string Objective;
         public uint Random;
         public List<CrownAiStrategicPoint> Points = new();
@@ -214,7 +214,7 @@ namespace HighLevelWar
             return shortage;
         }
 
-        static bool ChooseUpgrade(TaskContextCrownAi c, CrownAiPointPlan br, CrownBuildingState home, CrownAiRoleData role)
+        static double UpgradeScore(TaskContextCrownAi c, CrownBuildingState home, CrownAiRoleData role)
         {
             var s = c.State;
             var army = s.Armies[s.CurrentPlayer];
@@ -238,25 +238,7 @@ namespace HighLevelWar
             var site = s.ActiveMap.Buildings.Find(x => x.Id == home.Id);
             c.SetBlackBoardDoubleValue("Ai.Fact.Emergency", s.Units.Any(u => u.Owner >= 0 && Enemy(s, s.CurrentPlayer, u) && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), site) <= Settings(s).LocalRadius) ? 1 : 0);
             c.SetBlackBoardDoubleValue("Ai.Fact.NeutralCaptureShortage", NeutralCaptureShortage(s));
-            var scores = SimplePool<List<double>>.Alloc();
-            var ids = SimplePool<List<string>>.Alloc();
-            scores.Clear();
-            ids.Clear();
-            try
-            {
-                ids.Add("tier:" + (home.Tier + 1));
-                ids.Add("skip");
-                scores.Add(CrownAiScoring.Evaluate(c, role.UpgradeScoreTask, "development", ids[0]));
-                scores.Add(CrownAiScoring.Evaluate(c, "AiSkipDevelopmentScore", "development", ids[1]));
-                return CrownAiScoring.Choose(c, scores, ids, "development", role.DevelopmentTemperature, ref br.Random) == 0;
-            }
-            finally
-            {
-                scores.Clear();
-                scores.CollectToPool();
-                ids.Clear();
-                ids.CollectToPool();
-            }
+            return CrownAiScoring.Evaluate(c, role.UpgradeScoreTask, "development", "tier:" + (home.Tier + 1));
         }
 
         static bool NeutralNeedsReinforcement(CrownBattleState s, CrownAiStrategicPoint pt)
@@ -453,7 +435,7 @@ namespace HighLevelWar
                     b.AiObjectiveKind = ECrownStrategicTask.None;
                 }
 
-            ai.AiPlan.ReserveFood = ai.AiPlan.ReserveGold = ai.AiPlan.SavedFood = ai.AiPlan.SavedGold = 0;
+            ai.AiPlan.ReserveFood = ai.AiPlan.ReserveGold = 0;
             ai.AiPlan.PendingUnit = ai.AiPlan.PendingObjective = null;
             ai.AiPlan.HasGoal = false;
             ai.AiPlan.GoalTier = 0;
@@ -671,26 +653,12 @@ namespace HighLevelWar
             ReserveDevelopment(s);
             if (br.DevelopedTurn != br.Turn)
             {
-                br.DevelopedTurn = br.Turn;
                 var home = CrownTechnologyRules.Headquarters(s, p);
-                var plan = s.Armies[p].Ai.AiPlan;
-                plan.DecisionTurn = br.Turn;
-                // Score only uncommitted goals; an accepted upgrade keeps saving across turns.
-                if (!plan.HasGoal && home != null && home.Order != CrownOrderKind.Upgrade && home.Tier < Math.Min(3, role.MaxBaseTier) && ChooseUpgrade(c, br, home, role))
-                {
-                    plan.HasGoal = true;
-                    plan.GoalTier = home.Tier + 1;
-                }
-                ReserveDevelopment(s);
-                if (plan.HasGoal && CrownEconomyRules.UpgradeProblem(s, home) == null)
-                {
-                    var a = Action(s, CrownActionKind.Upgrade);
-                    a.Building = home.Id;
-                    return a;
-                }
+                var development = ChooseDevelopment(c, br, home, role);
+                if (development.HasValue) return development;
 
                 CrownMythicRitualCsvData mythic=null;
-                if(home!=null && s.Armies[p].Info.Faction==CrownFaction.Northern)
+                if(!s.Armies[p].Ai.AiPlan.HasGoal && home!=null && s.Armies[p].Info.Faction==CrownFaction.Northern)
                     foreach(var candidate in DataApi.GetEnumerator<CrownMythicRitualCsvData>())
                     {
                         if(CrownMythicRitualRules.Problem(s,home,candidate.UnitId)!=null)continue;
@@ -702,18 +670,6 @@ namespace HighLevelWar
                 {
                     var ritual=Action(s,CrownActionKind.BeginRitual);ritual.Building=home.Id;ritual.RecruitId=mythic.UnitId;return ritual;
                 }
-                RecruitResources(s, p, out long availableFood, out long availableGold);
-                if (home != null && availableFood > 250 && availableGold > 100 && br.Turn % 4 == 0)
-                    foreach (var id in role.ResearchOrder)
-                    {
-                        var tech = DataApi.GetData<CrownTechnologyCsvData>(id);
-                        if (tech == null || tech.Food > availableFood || tech.Gold > availableGold || CrownTechnologyRules.Problems(s, p, tech).Count != 0)
-                            continue;
-                        var a = Action(s, CrownActionKind.Research);
-                        a.Building = home.Id;
-                        a.TechnologyId = id;
-                        return a;
-                    }
             }
 
             var bids = SimplePool<List<(CrownBuildingState site, CrownAiStrategicPoint point, string unit, double score)>>.Alloc();
@@ -802,12 +758,223 @@ namespace HighLevelWar
             }
         }
 
+        const double ConstructionScore = 100;
+
+        static CrownAction? ChooseDevelopment(TaskContextCrownAi c, CrownAiPointPlan br, CrownBuildingState home,
+            CrownAiRoleData role)
+        {
+            var s = c.State;
+            int player = s.CurrentPlayer;
+            var army = s.Armies[player];
+            var plan = army.Ai.AiPlan;
+            // The planner submits one action at a time. Resume with the next decision after payment.
+            if (plan.DecisionTurn != br.Turn)
+            {
+                plan.DecisionTurn = br.Turn;
+                if (home != null && home.Order != CrownOrderKind.Upgrade && home.Tier < role.MaxBaseTier)
+                {
+                    if (!plan.HasGoal && ChooseNow("tier:" + (home.Tier + 1), UpgradeScore(c, home, role)))
+                    {
+                        plan.HasGoal = true;
+                        plan.GoalTier = home.Tier + 1;
+                        ReserveDevelopment(s);
+                    }
+                    if (plan.HasGoal && CrownEconomyRules.UpgradeProblem(s, home) == null)
+                    {
+                        var action = Action(s, CrownActionKind.Upgrade);
+                        action.Building = home.Id;
+                        return action;
+                    }
+                }
+            }
+
+            long food = Math.Max(0, army.Economy.Food - plan.ReserveFood);
+            long gold = Math.Max(0, army.Economy.Gold - plan.ReserveGold);
+            if (br.ResearchDecisionTurn != br.Turn)
+            {
+                br.ResearchDecisionTurn = br.Turn;
+                bool surplus = food > 250 && gold > 100;
+                if (home != null)
+                    foreach (var id in role.ResearchOrder)
+                    {
+                        var tech = DataApi.GetData<CrownTechnologyCsvData>(id);
+                        if (tech == null || tech.Food > food || tech.Gold > gold ||
+                            (!surplus && (tech.Food > plan.SavedFood || tech.Gold > plan.SavedGold)) ||
+                            CrownTechnologyRules.Problems(s, player, tech).Count != 0) continue;
+                        if (ChooseNow(id, role.ResearchPriorities.TryGetValue(id, out double priority) ? priority : 100))
+                        {
+                            var action = Action(s, CrownActionKind.Research);
+                            action.Building = home.Id;
+                            action.TechnologyId = id;
+                            return action;
+                        }
+                        break;
+                    }
+            }
+
+            br.DevelopedTurn = br.Turn;
+            return NextConstruction(s, player, Math.Min(food, plan.SavedFood), Math.Min(gold, plan.SavedGold));
+
+            bool ChooseNow(string id, double score)
+            {
+                var scores = SimplePool<List<double>>.Alloc();
+                var ids = SimplePool<List<string>>.Alloc();
+                scores.Clear(); ids.Clear();
+                try
+                {
+                    scores.Add(score); ids.Add(id);
+                    string skip = "skip:" + id;
+                    scores.Add(CrownAiScoring.Evaluate(c, "AiSkipDevelopmentScore", "development", skip));
+                    ids.Add(skip);
+                    return CrownAiScoring.Choose(c, scores, ids, "development", role.DevelopmentTemperature,
+                        ref br.Random, retention:1) == 0;
+                }
+                finally
+                {
+                    scores.Clear(); scores.CollectToPool();
+                    ids.Clear(); ids.CollectToPool();
+                }
+            }
+        }
+
+        static double SkipConstructionScore(CrownBattleState state, int player, CrownBuildingDefinition site)
+        {
+            double friendly = 0, enemy = 0;
+            foreach (var unit in state.Units)
+            {
+                if (unit.Hp <= 0 || unit.Owner < 0 || CrownFrontTopology.Gap(CrownBoardRules.Footprint(unit), site) > 5) continue;
+                if (unit.Owner == player) friendly += Power(state, unit);
+                else if (Enemy(state, player, unit)) enemy += Power(state, unit);
+            }
+            if (enemy == 0) return 0;
+            return friendly == 0 ? 200 : Math.Min(200, 50 * enemy / friendly);
+        }
+
+        static double ResourceConstructionScore(CrownAiRoleData role, CrownEconomyRules.SettlementPreview forecast, int extraFood, int extraGold)
+        {
+            double total = (double)forecast.IncomeFood + forecast.IncomeGold;
+            double foodShare = total > 0 ? forecast.IncomeFood / total : .5;
+            double targetShare = role.TargetFoodParts / ((double)role.TargetFoodParts + role.TargetGoldParts);
+            double gap = targetShare - foodShare;
+            return extraFood * (1 + 20 * Math.Max(0, gap)) + extraGold * (1 + 20 * Math.Max(0, -gap));
+        }
+
+        static CrownAction? NextConstruction(CrownBattleState s, int player, long food, long gold)
+            => FindConstruction(s, player, food, gold, false);
+
+        static CrownAction? FindConstruction(CrownBattleState s, int player, long food, long gold, bool availabilityOnly)
+        {
+            var role = CrownSetupRules.Role(s.Armies[player].Info.RoleId);
+            var forecast = availabilityOnly ? default : CrownEconomyRules.PreviewNextTurn(s, player);
+            var candidates = SimplePool<List<(CrownAction action, CrownSettlementStageDefinition stage)>>.Alloc();
+            var scores = SimplePool<List<double>>.Alloc();
+            var projected = SimplePool<List<CrownSettlementBuiltStage>>.Alloc();
+            var siteScores = SimplePool<List<double>>.Alloc();
+            siteScores.Clear();
+            var replacement = SimplePool<CrownSettlementBuiltStage>.Alloc();
+            candidates.Clear(); scores.Clear(); projected.Clear();
+            try
+            {
+                CrownAction? fallback = null;
+                foreach (var definition in s.ActiveMap.Buildings)
+                {
+                    if (definition.Headquarters || definition.SettlementMenu?.Routes == null) continue;
+                    var site = CrownBoardRules.Building(s, definition.Id);
+                    if (site == null || site.Owner != player || site.Order == CrownOrderKind.Construction) continue;
+                    bool? buildHere = null;
+                    foreach (var route in definition.SettlementMenu.Routes)
+                    foreach (var stage in route.Stages)
+                    {
+                        if (CrownSettlementConstructionRules.Eligibility(definition, site, stage, route) != null ||
+                            CrownUnitBonusRules.ConstructionProblem(s, site, stage) != null) continue;
+                        var action = Action(s, CrownActionKind.Construction);
+                        action.Building = site.Id;
+                        action.ConstructionStageId = stage.Id;
+                        if (CrownUnitBonusRules.RequiresConstructionSelection(s, site, stage.Id))
+                        {
+                            foreach (var id in CrownFactionCsvData.Get(s.Armies[player].Info.Faction).UnitIds)
+                                if (CrownUnitBonusRules.CandidateProblem(s, site, id, stage.Id) == null)
+                                { action.RecruitId = id; break; }
+                            if (action.RecruitId == null) continue;
+                        }
+                        if (availabilityOnly) return action;
+                        if (!buildHere.HasValue)
+                        {
+                            siteScores.Add(ConstructionScore);
+                            siteScores.Add(SkipConstructionScore(s, player, definition));
+                            buildHere = Pick(s.Armies[player].Ai.AiPlan.Points, siteScores, role.DevelopmentTemperature) == 0;
+                            siteScores.Clear();
+                        }
+                        if (!buildHere.Value) continue;
+                        if (!stage.Effects.Exists(e => e.Kind == ECrownSettlementEffectKind.Resource))
+                        {
+                            if (!fallback.HasValue && Affordable(stage)) fallback = action;
+                            continue;
+                        }
+
+                        var holding = CrownActionRules.NextHolding(s, definition, player, s.Fog);
+                        if (holding.Owner != player || holding.ClearConstruction) continue;
+                        var before = CrownEconomyRules.BuildingIncomeWithStages(s, player, definition, site.Tier, holding.Prosperity, site.CompletedConstruction);
+                        projected.Clear();
+                        foreach (var built in site.CompletedConstruction)
+                            if (built.RouteId != route.Id) projected.Add(built);
+                        replacement.RouteId = route.Id;
+                        replacement.StageId = stage.Id;
+                        projected.Add(replacement);
+                        var after = CrownEconomyRules.BuildingIncomeWithStages(s, player, definition, site.Tier, holding.Prosperity, projected);
+                        double score = ResourceConstructionScore(role, forecast, after.Food - before.Food, after.Gold - before.Gold);
+                        candidates.Add((action, stage));
+                        scores.Add(score);
+                    }
+                }
+                if (candidates.Count == 0) return fallback;
+                int pick = Pick(s.Armies[player].Ai.AiPlan.Points, scores, role.DevelopmentTemperature);
+                var selected = candidates[pick];
+                return Affordable(selected.stage) ? selected.action : (CrownAction?)null;
+            }
+            finally
+            {
+                siteScores.Clear(); siteScores.CollectToPool();
+                projected.Clear(); projected.CollectToPool();
+                replacement.StageId = replacement.RouteId = null;
+                SimplePool<CrownSettlementBuiltStage>.Collect(replacement);
+                candidates.Clear(); candidates.CollectToPool();
+                scores.Clear(); scores.CollectToPool();
+            }
+
+            bool Affordable(CrownSettlementStageDefinition stage)
+            {
+                var cost = CrownSettlementConstructionRules.Cost(s, player, stage);
+                return cost.Food <= food && cost.Gold <= gold;
+            }
+        }
+
+        static bool HasDevelopment(CrownBattleState s, int player, CrownAiRoleData role, CrownBuildingState home)
+        {
+            var army = s.Armies[player];
+            if (home != null)
+            {
+                if (home.Tier < role.MaxBaseTier || !string.IsNullOrEmpty(army.Progression.Research.TechnologyId)) return true;
+                foreach (var id in role.ResearchOrder)
+                {
+                    if (CrownTechnologyRules.Completed(army, id)) continue;
+                    var technology = DataApi.GetData<CrownTechnologyCsvData>(id);
+                    if (technology != null && !technology.Placeholder && technology.Tier <= home.Tier &&
+                        CrownTechnologyRules.PrerequisitesMet(army, technology) && !CrownTechnologyRules.Locked(army, technology)) return true;
+                }
+            }
+            foreach (var site in s.Buildings)
+                if (site.Owner == player && site.Order == CrownOrderKind.Construction) return true;
+            return FindConstruction(s, player, 0, 0, true).HasValue;
+        }
+
         internal static void RecruitResources(CrownBattleState s, int player, out long food, out long gold)
         {
             var army = s.Armies[player];
-            bool reserve = army.Info.Control == CrownPlayerControl.RoleAi && army.Ai.AiPlan.HasGoal;
-            food = Math.Max(0, (long)army.Economy.Food - (reserve ? army.Ai.AiPlan.ReserveFood : 0));
-            gold = Math.Max(0, (long)army.Economy.Gold - (reserve ? army.Ai.AiPlan.ReserveGold : 0));
+            bool reserve = army.Info.Control == CrownPlayerControl.RoleAi;
+            var plan = army.Ai.AiPlan;
+            food = Math.Max(0, (long)army.Economy.Food - (reserve ? Math.Max(plan.SavedFood, plan.ReserveFood) : 0));
+            gold = Math.Max(0, (long)army.Economy.Gold - (reserve ? Math.Max(plan.SavedGold, plan.ReserveGold) : 0));
         }
 
         internal static void ReserveDevelopment(CrownBattleState s) => RefreshUpgradeReserve(s, s.CurrentPlayer);
@@ -816,10 +983,22 @@ namespace HighLevelWar
         {
             var army = s.Armies[player];
             var p = army.Ai.AiPlan;
-            p.ReserveFood = p.ReserveGold = p.SavedFood = p.SavedGold = 0;
+            p.ReserveFood = p.ReserveGold = 0;
             var home = CrownTechnologyRules.Headquarters(s, player);
             var role = army.Info.Control == CrownPlayerControl.RoleAi ? CrownSetupRules.Role(army.Info.RoleId) : null;
-            if (!p.HasGoal || role == null || home == null || home.Order == CrownOrderKind.Upgrade ||
+            if (role == null || !HasDevelopment(s, player, role, home))
+            {
+                p.SavedFood = p.SavedGold = 0;
+                p.HasGoal = false;
+                p.GoalTier = 0;
+                p.BudgetTurn = army.Info.OwnTurn;
+                return;
+            }
+            bool newTurn = army.Info.OwnTurn > 0 && p.BudgetTurn != army.Info.OwnTurn;
+            p.SavedFood = Math.Clamp(p.SavedFood + (newTurn ? role.DevelopmentFundFoodPerTurn : 0), 0, Math.Max(0, army.Economy.Food));
+            p.SavedGold = Math.Clamp(p.SavedGold + (newTurn ? role.DevelopmentFundGoldPerTurn : 0), 0, Math.Max(0, army.Economy.Gold));
+            p.BudgetTurn = army.Info.OwnTurn;
+            if (!p.HasGoal || home == null || home.Order == CrownOrderKind.Upgrade ||
                 p.GoalTier != home.Tier + 1 || p.GoalTier > Math.Min(3, role.MaxBaseTier))
             {
                 p.HasGoal = false;
@@ -831,7 +1010,13 @@ namespace HighLevelWar
             p.ReserveGold = rules.UpgradeGold[home.Tier - 1];
         }
 
-        internal static void PaidDevelopment(CrownBattleState s, int player) => RefreshUpgradeReserve(s, player);
+        internal static void PaidDevelopment(CrownBattleState s, int player, int food, int gold)
+        {
+            var plan = s.Armies[player].Ai.AiPlan;
+            plan.SavedFood = Math.Max(0, plan.SavedFood - food);
+            plan.SavedGold = Math.Max(0, plan.SavedGold - gold);
+            RefreshUpgradeReserve(s, player);
+        }
 
         internal static void Paid(CrownBattleState s, CrownBuildingState b, ICrownUnitStats d)
         {
@@ -1343,8 +1528,10 @@ namespace HighLevelWar
                 var anchor = s.ActiveMap.Buildings.Find(b => b.Id == site.Id).Anchor;
                 var economy = s.Armies[s.CurrentPlayer].Economy;
                 var forecast = CrownEconomyRules.PreviewNextTurn(s, s.CurrentPlayer);
-                foreach (string id in role.AllowedUnits)
+                int headquartersTier = CrownEconomyRules.HeadquartersTier(s, s.CurrentPlayer);
+                foreach (var entry in role.Roster)
                 {
+                    string id = entry.UnitId;
                     var data = DataApi.GetData<CrownUnitCsvData>(id);
                     if (data == null || CrownEconomyRules.RecruitProblems(s, site, data).Count != 0)
                         continue;
@@ -1353,7 +1540,14 @@ namespace HighLevelWar
                     if (travel == int.MaxValue)
                         continue;
                     double power = CrownCombatPowerRules.Evaluate(d, d.Hp, d.Shield, d.Armor), reload = d.Reload ? 1.5 : 1;
-                    double score = power / Math.Max(1, d.Supply) * (threats.Count > 0 ? .35 : 1) + d.Move * 1.5 - travel / (double)Math.Max(1, d.Move) * 2;
+                    double baseScore = power / Math.Max(1, d.Supply) * (threats.Count > 0 ? .35 : 1) + d.Move * 1.5;
+                    double score = baseScore * entry.RecruitBaseMultiplier - travel / (double)Math.Max(1, d.Move) * 2;
+                    score -= role.StrategicPoints.MilitiaRecruitPenalty(headquartersTier, d.Tags);
+                    // RecruitProblems already checked the price against resources left after reserves.
+                    if (d.Food > 0)
+                        score += entry.AffordableFoodBonus;
+                    if (d.Gold > 0)
+                        score += role.StrategicPoints.AffordableGoldUnitBonus;
                     score -= 40d * d.Food / Math.Max(100, economy.Food + 2 * Math.Max(0, forecast.IncomeFood - forecast.RepairFood) + 100);
                     score -= 40d * d.Gold / Math.Max(60, economy.Gold + 2 * Math.Max(0, forecast.IncomeGold - forecast.RepairGold-forecast.UpkeepGold) + 60);
                     var recruitDefinition=DataApi.GetData<CrownUnitCsvData>(d.Id);

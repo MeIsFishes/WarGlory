@@ -179,6 +179,7 @@ namespace HighLevelWar
             var cost=Cost(state,building.Owner,stage);
             army.Economy.Food-=cost.Food;army.Economy.Gold-=cost.Gold;
             Complete(state,definition,building,stage,route);
+            CrownAiFiveLayers.PaidDevelopment(state,building.Owner,cost.Food,cost.Gold);
             return null;
         }
 

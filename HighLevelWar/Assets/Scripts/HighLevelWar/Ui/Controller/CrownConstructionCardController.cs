@@ -153,14 +153,8 @@ namespace HighLevelWar
             m_View.FoodCost.text=food.ToString();m_View.GoldCost.text=gold.ToString();
             var foodRow=(RectTransform)m_View.FoodCost.transform.parent;
             var goldRow=(RectTransform)m_View.GoldCost.transform.parent;
-            foodRow.anchoredPosition=new Vector2(foodRow.anchoredPosition.x,gold>0?13:0);
-            goldRow.anchoredPosition=new Vector2(goldRow.anchoredPosition.x,food>0?-13:0);
-            float right=food>0 || gold>0?-82:-6;
-            foreach(var label in new[]{m_View.Title,m_View.Status})
-            {
-                var rect=label.rectTransform;
-                rect.offsetMax=new Vector2(right,rect.offsetMax.y);
-            }
+            foodRow.anchoredPosition=new Vector2(foodRow.anchoredPosition.x,gold>0?16:0);
+            goldRow.anchoredPosition=new Vector2(goldRow.anchoredPosition.x,food>0?-16:0);
         }
         private void SetModel(CrownBattleState battle,CrownBuildingDefinition definition,CrownSettlementKnowledge known,CrownSettlementStageDefinition next)
         {
@@ -220,15 +214,37 @@ namespace HighLevelWar
         private float Layout(float top)
         {
             m_View.Title.color=m_View.Action.interactable?m_TitleColor:new Color(.43f,.42f,.36f);
-            var rect=(RectTransform)transform;
-            rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(.5f,1);rect.anchoredPosition=new Vector2(0,-top);rect.sizeDelta=new Vector2(280,64);
-            var viewRect=(RectTransform)m_View.transform;
-            viewRect.anchorMin=Vector2.zero;viewRect.anchorMax=Vector2.one;viewRect.sizeDelta=Vector2.zero;viewRect.anchoredPosition=Vector2.zero;
-            var title=m_View.Title.rectTransform;
+            const float width=280, leftInset=60, textGap=4, verticalPadding=8;
             bool hasStatus=!string.IsNullOrEmpty(m_View.Status.text);
             m_View.Status.enabled=hasStatus;
-            title.anchoredPosition=new Vector2(title.anchoredPosition.x,hasStatus?9:0);
-            return 64;
+
+            float rightInset=FoodCost>0 || GoldCost>0?90:8;
+            float textWidth=width-leftInset-rightInset;
+            float titleHeight=Mathf.Ceil(m_View.Title.GetPreferredValues(m_View.Title.text,textWidth,0).y);
+            float statusHeight=hasStatus?Mathf.Ceil(m_View.Status.GetPreferredValues(m_View.Status.text,textWidth,0).y):0;
+            float textHeight=titleHeight+(hasStatus?textGap+statusHeight:0);
+            float minimumHeight=FoodCost>0 && GoldCost>0?72:64;
+            float height=Mathf.Max(minimumHeight,textHeight+2*verticalPadding);
+
+            var rect=(RectTransform)transform;
+            rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(.5f,1);
+            rect.anchoredPosition=new Vector2(0,-top);
+            rect.sizeDelta=new Vector2(width,height);
+            var viewRect=(RectTransform)m_View.transform;
+            viewRect.anchorMin=Vector2.zero;
+            viewRect.anchorMax=Vector2.one;
+            viewRect.sizeDelta=Vector2.zero;
+            viewRect.anchoredPosition=Vector2.zero;
+
+            float textTop=textHeight*.5f;
+            var title=m_View.Title.rectTransform;
+            title.offsetMin=new Vector2(leftInset,textTop-titleHeight);
+            title.offsetMax=new Vector2(-rightInset,textTop);
+            var status=m_View.Status.rectTransform;
+            float statusTop=textTop-titleHeight-textGap;
+            status.offsetMin=new Vector2(leftInset,statusTop-statusHeight);
+            status.offsetMax=new Vector2(-rightInset,statusTop);
+            return height;
         }
         protected override void OnUiClose(){m_Stage=null;m_Submit=null;m_Hover=null;m_Definition=null;m_Known=null;m_Route=PreviewRoute=null;m_Locked=false;m_View.Model.sprite=null;m_Preview?.Dispose();m_Preview=null;EffectText=ReasonText=DetailTitle=null;}
     }

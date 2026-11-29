@@ -7,7 +7,7 @@ namespace HighLevelWar
     /// <summary>One headquarters family per CSV row; parallel arrays are ordered by level.</summary>
     public sealed class CrownHeadquartersCsvData : CsvDataBase<CrownHeadquartersCsvData>
     {
-        public string Id;
+        public string Id, AttackId;
         public CrownFaction Faction;
         public string[] LevelIds,DisplayNames,TemplateIds,ModelKeys,UpgradeAnimationKeys;
         private Level[] levels=Array.Empty<Level>();
@@ -62,6 +62,7 @@ namespace HighLevelWar
         protected override void ReadLine()
         {
             Id=GetStringFromKey(nameof(Id)).Trim();Faction=ParseEnumFromKey<CrownFaction>(nameof(Faction));
+            AttackId=GetStringFromKey(nameof(AttackId), "").Trim();
             LevelIds=ReadKeys(nameof(LevelIds));DisplayNames=ReadKeys(nameof(DisplayNames));
             TemplateIds=ReadKeys(nameof(TemplateIds));ModelKeys=ReadKeys(nameof(ModelKeys));
             UpgradeAnimationKeys=ReadKeys(nameof(UpgradeAnimationKeys));

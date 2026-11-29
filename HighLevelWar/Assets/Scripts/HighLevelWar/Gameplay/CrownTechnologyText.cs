@@ -35,6 +35,13 @@ namespace HighLevelWar
                     ??throw new FormatException("Missing description skill: "+reference[1]);
                 return Read(target.IsPassive?target.PassiveBlackboard:target.EffectBlackboard,reference[2],target);
             }
+            if (skill == null && key.StartsWith("Attack.", StringComparison.Ordinal))
+            {
+                var attack = DataApi.GetData<CrownAttackCsvData>(data.GetString("AttackId"))
+                    ?? throw new FormatException("Missing technology attack for " + key);
+                return key switch { "Attack.MaxRange" => attack.MaxRange, "Attack.DamageMin" => attack.DamageMin,
+                    "Attack.DamageMax" => attack.DamageMax, _ => throw new FormatException("Unknown attack field: " + key) };
+            }
             if(skill!=null)
             {
                 if(key.StartsWith("Attack.Build.",StringComparison.Ordinal))

@@ -5,7 +5,7 @@
     "ResourceTask": "AiRepublicMayorDevelopmentPayment",
     "StrategyTask": "AiRepublicMayorMilitaryStrategy",
     "UnitTask": "AiSharedCommonUnitBehavior",
-    "MaxBaseTier": 2,
+    "MaxBaseTier": 3,
     "MaxWaitTurns": 2,
     "StalledTurns": 2,
     "MaxFlanks": 1,
@@ -85,8 +85,11 @@
     "DefenseVictoryRatio": 1.25,
     "GarrisonCapacityTask": "AiGarrisonCapacity",
     "UnitBehaviors": {},
-    "TechnologyFundFoodPerTurn": 20,
-    "TechnologyFundGoldPerTurn": 20,
+    "TargetFoodParts": 5,
+    "TargetGoldParts": 1,
+    "DevelopmentIncomePercent": 0,
+    "DevelopmentFundFoodPerTurn": 20,
+    "DevelopmentFundGoldPerTurn": 20,
     "UpgradeTechnologyTargets": [
       3,
       4

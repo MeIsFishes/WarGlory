@@ -58,7 +58,7 @@ namespace HighLevelWar.Editor
                 else CrownAudio.PlayTask(key,output);
                 Check(output.Requests.Count==1,"exactly one request: "+key);
                 var request=output.Requests[0];audioKeys.Add(request.key);
-                Check(request.options.GroupKey=="CrownEffects" && request.options.MaxConcurrent>0 && request.options.ConcurrencyVolumeFalloff>0,"configured voice policy: "+key);
+                Check(request.options.GroupKey=="CrownEffects" && request.options.MaxConcurrent==0 && request.options.ConcurrencyVolumeFalloff==0,"independent voices: "+key);
                 Check(request.options.Loop==(key=="CrownChaosOrbCompanion"),"configured loop mode: "+key);
                 if(key.StartsWith("CrownChaos"))Check(request.options.Volume==1,"baked gain is not multiplied twice: "+key);
             }
@@ -111,7 +111,8 @@ namespace HighLevelWar.Editor
             var loopOptions=AudioPlayOptions.Default;loopOptions.Loop=true;
             Reject(()=>FrameAnimationAudioOptions.Play(legacy,"CannonFire",loopOptions),"legacy output rejects unsupported options");
             Reject(()=>FrameAnimationAudioOptions.Create(1,float.NaN,0,false,128,"","",0,0),"invalid pitch rejected");
-            Reject(()=>FrameAnimationAudioOptions.Create(1,1,0,false,128,"","",-1,0),"negative concurrency rejected");
+            var legacyGroup=FrameAnimationAudioOptions.Create(.7f,1,0,false,128,"","UnitReaction",1,.65f);
+            Check(legacyGroup.MaxConcurrent==0 && legacyGroup.ConcurrencyVolumeFalloff==0 && legacyGroup.Volume==.7f,"legacy group settings preserve independent volume");
 
             using var preload=UiApi.EditorOperation.BeginPreloadedViewValidationScope();
             var original=SceneManager.GetActiveScene();var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);

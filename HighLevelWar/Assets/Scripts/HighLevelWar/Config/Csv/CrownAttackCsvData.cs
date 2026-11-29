@@ -40,7 +40,7 @@ namespace HighLevelWar
         private CrownShaderPresentation reactionShader;
         public CrownShaderPresentation ReactionShader=>reactionShader??=CrownShaderPresentation.Resolve(ReactionShaderTask,ReactionShaderConfig);
         public string ResolveProjectileId(CrownAnimationActionSettings action)
-            =>InheritsProjectile?action.ProjectileId:ProjectileId;
+            =>InheritsProjectile?action?.ProjectileId:ProjectileId;
         public bool InheritsProjectile=>ProjectileId==null || ProjectileId=="Inherit";
         public Color GridColor;
         public bool IsHealing => DamageType == CrownDamageType.Healing;
@@ -159,7 +159,7 @@ namespace HighLevelWar
             if(string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(BuildTask) || string.IsNullOrWhiteSpace(DisplayName) ||
                 string.IsNullOrWhiteSpace(AnimationGroupId) || !Enum.IsDefined(typeof(CrownAttackTarget),Target) ||
                 !Enum.IsDefined(typeof(CrownDamageType),DamageType) || DamageMin<0 || DamageMax<DamageMin ||
-                Strikes<1 || MinRange<(IsHealing?0:1) || MaxRange<MinRange || ScatterCount<1 ||
+                Strikes<1 || MinRange<0 || MaxRange<MinRange || ScatterCount<1 ||
                 ReloadTurns<0 || Reload!=(ReloadTurns>0) ||
                 IsHealing && (Target!=CrownAttackTarget.Friendly || Scatter || Reload) ||
                 !IsHealing && Target!=CrownAttackTarget.Enemy)

@@ -128,6 +128,7 @@ namespace HighLevelWar
                 UnitId=Text(c,prefix+"UnitId"),ExcludedUnitId=Text(c,prefix+"ExcludedUnitId"),AllTags=Tags(Text(c,prefix+"AllTags")),
                 AnyTags=Tags(Text(c,prefix+"AnyTags")),ExcludedTags=Tags(Text(c,prefix+"ExcludedTags")),AddedTags=Tags(Text(c,prefix+"AddedTags")),
                 AttackAllTags=AttackTags(Text(c,prefix+"AttackAllTags")),AttackAnyTags=AttackTags(Text(c,prefix+"AttackAnyTags")),AttackExcludedTags=AttackTags(Text(c,prefix+"AttackExcludedTags")),
+                MinimumBaseMove=checked((int)c.GetBlackBoardLongValue(prefix+"MinimumBaseMove")),
                 AnyUnitIds=Text(c,prefix+"AnyUnitIds").Split(new[]{'|'},StringSplitOptions.RemoveEmptyEntries),
                 Changes=new List<CrownAttributeChange>(),
                 RollRules=CrownAttackRollRules.Parse(Text(c,prefix+"RollRules")),
@@ -144,7 +145,7 @@ namespace HighLevelWar
 
     public struct CrownTechnologyModifier
     {
-        public string DisplayName;
+        public string DisplayName,AttackId;
         public int EffectAmount,SecondaryAmount,EffectTurns,EffectRange,ProductionCount;
         public double EffectMultiplier;
     }
@@ -167,7 +168,7 @@ namespace HighLevelWar
         {
             var c=(TaskContextCrownModifier)TaskContext;
             if(c.Requested!=CrownTaskInputs.Text(c,"Kind") || !CrownTaskInputs.Matches(c,c.Unit))return EOnceState.Succeeded;
-            c.Result=new CrownTechnologyModifier{DisplayName=c.DisplayName,
+            c.Result=new CrownTechnologyModifier{DisplayName=c.DisplayName,AttackId=CrownTaskInputs.Text(c,"AttackId"),
                 EffectAmount=(int)c.GetBlackBoardLongValue("Amount"),SecondaryAmount=(int)c.GetBlackBoardLongValue("SecondaryAmount"),EffectTurns=(int)c.GetBlackBoardLongValue("EffectTurns"),
                 EffectRange=(int)c.GetBlackBoardLongValue("Range"),ProductionCount=(int)c.GetBlackBoardLongValue("Count"),
                 EffectMultiplier=c.GetBlackBoardDoubleValue("Multiplier")};

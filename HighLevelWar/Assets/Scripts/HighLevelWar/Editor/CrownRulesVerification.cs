@@ -739,24 +739,35 @@ namespace HighLevelWar.Editor
                 for(int i=0;i<withHalo.Length;i++)
                     if(Math.Abs(withHalo[i].r-withoutHalo[i].r)+Math.Abs(withHalo[i].g-withoutHalo[i].g)+Math.Abs(withHalo[i].b-withoutHalo[i].b)>6)
                     changed++;
-                view.HeroHalo.enabled=true;view.HeroRing.enabled=false;view.Unit.enabled=false;Canvas.ForceUpdateCanvases();UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();camera.Render();
+                view.HeroHalo.enabled=true;view.HeroRing.enabled=false;view.Unit.enabled=false;
+                foreach(var renderer in root.GetComponentsInChildren<SpriteRenderer>(true))
+                    if(renderer!=view.HeroHalo.Renderer)renderer.enabled=false;
+                Canvas.ForceUpdateCanvases();UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();camera.Render();
                 pixels.ReadPixels(new Rect(0,0,384,384),0,0);pixels.Apply();
-                var feet=pixels.GetPixel(192,Mathf.RoundToInt(192-18*pixelsPerUnit));
-                var center=pixels.GetPixel(192,192);var upper=pixels.GetPixel(192,Mathf.RoundToInt(192+12*pixelsPerUnit));var background=pixels.GetPixel(0,0);
+                var origin=camera.WorldToScreenPoint(view.HeroHalo.rectTransform.position);
+                var feet=pixels.GetPixel(Mathf.RoundToInt(origin.x),Mathf.RoundToInt(origin.y-18*pixelsPerUnit));
+                var center=pixels.GetPixel(Mathf.RoundToInt(origin.x),Mathf.RoundToInt(origin.y));var upper=pixels.GetPixel(Mathf.RoundToInt(origin.x),Mathf.RoundToInt(origin.y+12*pixelsPerUnit));var background=pixels.GetPixel(0,0);
                 if(feet.r+feet.g+feet.b<=center.r+center.g+center.b || center.r+center.g+center.b<=upper.r+upper.g+upper.b || upper.r+upper.g+upper.b<=background.r+background.g+background.b+.02f)
                     throw new InvalidOperationException("Hero aura must originate at the feet and fade upward");
                 float middleLight=center.r+center.g+center.b-background.r-background.g-background.b;
                 float upperLight=upper.r+upper.g+upper.b-background.r-background.g-background.b;
                 if(upperLight>=middleLight*.4f)throw new InvalidOperationException("Upper aura must fade rapidly");
                 // Sample beyond the one-screen-pixel antialias overlap at every preview scale.
-                var belowArc=pixels.GetPixel(Mathf.RoundToInt(192+12*pixelsPerUnit),Mathf.RoundToInt(192-25*pixelsPerUnit-1));
-                var aboveArc=pixels.GetPixel(Mathf.RoundToInt(192+12*pixelsPerUnit),Mathf.RoundToInt(192-22*pixelsPerUnit));
+                var ellipse=view.HeroHalo.material.GetVector("_FootEllipse");
+                var extent=view.HeroHalo.rectTransform.rect.size*pixelsPerUnit;
+                var foot=(Vector2)origin+Vector2.Scale(new Vector2(ellipse.x-.5f,ellipse.y-.5f),extent);
+                var radii=Vector2.Scale(new Vector2(ellipse.z,ellipse.w),extent);
+                // At x = 0.6 radii, the lower arc lies 0.8 radii below the centre.
+                int arcX=Mathf.RoundToInt(foot.x+.6f*radii.x);
+                float arcY=foot.y-.8f*radii.y;
+                var belowArc=pixels.GetPixel(arcX,Mathf.FloorToInt(arcY)-2);
+                var aboveArc=pixels.GetPixel(arcX,Mathf.CeilToInt(arcY)+2);
                 if(Math.Abs(belowArc.r-background.r)+Math.Abs(belowArc.g-background.g)+Math.Abs(belowArc.b-background.b)>.02f || aboveArc.r+aboveArc.g+aboveArc.b<=background.r+background.g+background.b+.02f)
-                    throw new InvalidOperationException("Aura bottom must meet the ellipse instead of a flat base");
+                    throw new InvalidOperationException($"Aura boundary mismatch at {arcX},{arcY}, foot={foot}, radii={radii}, below={belowArc}, above={aboveArc}, background={background}");
                 foreach(int side in new[]{-1,1})
                 {
-                    var inside=pixels.GetPixel(Mathf.RoundToInt(192+side*17*pixelsPerUnit),Mathf.RoundToInt(192-19*pixelsPerUnit));
-                    var outside=pixels.GetPixel(Mathf.RoundToInt(192+side*21*pixelsPerUnit),Mathf.RoundToInt(192-19*pixelsPerUnit));
+                    var inside=pixels.GetPixel(Mathf.RoundToInt(foot.x+side*.88f*radii.x),Mathf.RoundToInt(foot.y));
+                    var outside=pixels.GetPixel(Mathf.RoundToInt(foot.x+side*1.1f*radii.x),Mathf.RoundToInt(foot.y));
                     if(inside.r+inside.g+inside.b<=background.r+background.g+background.b+.02f ||
                         Math.Abs(outside.r-background.r)+Math.Abs(outside.g-background.g)+Math.Abs(outside.b-background.b)>.02f)
                         throw new InvalidOperationException("Aura base must meet the ellipse endpoints");
@@ -1595,7 +1606,7 @@ namespace HighLevelWar.Editor
                 {
                     var row=input.Players[player];
                     state.Armies[player]=new CrownArmyState
-                    {Info={Control=row.Control,RoleId=row.RoleId,LastLocalFaction=row.LastLocalFaction,HasLocalFaction=row.HasLocalFaction,Team=row.Team,Faction=row.Faction,ColorRgb=row.ColorRgb},Economy={Food=row.Enabled?rules.InitialFood:0,Gold=row.Enabled?rules.InitialGold:0
+                    {Info={Control=row.Control,RoleId=row.RoleId,AiResourceLevel=row.EffectiveAiResourceLevel,LastLocalFaction=row.LastLocalFaction,HasLocalFaction=row.HasLocalFaction,Team=row.Team,Faction=row.Faction,ColorRgb=row.ColorRgb},Economy={Food=row.Enabled?rules.InitialFood:0,Gold=row.Enabled?rules.InitialGold:0
 }};
                     state.Intel[player]=new CrownIntel();
                 }

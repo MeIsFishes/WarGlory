@@ -9,17 +9,18 @@ namespace HighLevelWar
         private CrownBattleComponent m_Battle;
         private RectTransform m_Anchor;
         private string m_Source,m_Unit;
+        private int m_Player;
         private ListenableItemListener m_Changed,m_Invalid;
         protected override void InitListeners()
         {
             m_Changed=ModelWrapper.CreateVariableDirtyListener<int>(EControllerLifeCycle.Show,_=>Refresh());
             m_Invalid=ModelWrapper.CreateVariableInvalidListener(EControllerLifeCycle.Show,Hide);
         }
-        public void Open(RectTransform anchor,CrownBattleComponent battle,string source,string unit)
+        public void Open(RectTransform anchor,CrownBattleComponent battle,string source,string unit,int player)
         {
-            if(IsShown() && m_Anchor==anchor && m_Source==source && m_Unit==unit)return;
+            if(IsShown() && m_Anchor==anchor && m_Source==source && m_Unit==unit && m_Player==player)return;
             if(IsShown())Hide();
-            m_Anchor=anchor;m_Battle=battle;m_Source=source;m_Unit=unit;Show();
+            m_Anchor=anchor;m_Battle=battle;m_Source=source;m_Unit=unit;m_Player=player;Show();
         }
         public void CloseFor(RectTransform anchor){if(m_Anchor==anchor)Hide();}
         internal RectTransform VisiblePanelFor(RectTransform owner)=>
@@ -32,7 +33,7 @@ namespace HighLevelWar
         {
             var state=m_Battle?.State;var source=state==null?null:CrownBoardRules.Building(state,m_Source);
             var stage=CrownUnitBonusRules.CurrentStage(state,source);
-            if(source==null || stage==null || source.Owner!=CrownObserver.Player(state) || !string.IsNullOrEmpty(source.AssignedBonusUnitId) && source.AssignedBonusUnitId!=m_Unit){Hide();return;}
+            if(source==null || stage==null || source.Owner!=m_Player || !CrownObserver.IsLocal(state,m_Player) || !string.IsNullOrEmpty(source.AssignedBonusUnitId) && source.AssignedBonusUnitId!=m_Unit){Hide();return;}
             var kind=CrownUnitBonusRules.Kind(CrownSettlementConstructionRules.Definition(state,source));
             m_View.Icon.sprite=ResourceApi.LoadSprite(CrownUnitBonusRules.Icon(kind));
             m_View.Title.text=CrownUnitBonusRules.Name(kind)+" "+BbxCommon.LocApi.GetLocText("CROWN_BONUS_UI_Level",stage.Level);

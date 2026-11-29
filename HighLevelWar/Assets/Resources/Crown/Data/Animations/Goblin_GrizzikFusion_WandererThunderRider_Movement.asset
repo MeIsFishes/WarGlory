@@ -41,7 +41,15 @@ MonoBehaviour:
         width: 1
         height: 1
     DefaultFrameSeconds: 0.6
-    Events: []
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_HorseHoof;Audio.Volume,float,0.65
+      RandomStrings: []
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_HorseHoof;Audio.Volume,float,0.65
+      RandomStrings: []
     Dependencies: []
   GroupId: Goblin_GrizzikFusion_WandererThunderRider_Movement
   VisualId: Goblin_GrizzikFusion_WandererThunderRider
@@ -61,16 +69,19 @@ MonoBehaviour:
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
   ImpactSurface: {fileID: 0}
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
+  ImpactShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
   GroundTetherSpriteKey: 
   GroundTetherAttachment: {x: 0, y: 0}
   GroundTetherLinkSize: {x: 8, y: 5}

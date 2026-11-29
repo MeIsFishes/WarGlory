@@ -20,3 +20,5 @@
 - DirectionalWidth、DirectionalDepth，int，可选，默认0。配置时都须为正数，表示横向格数和从攻击侧向外的深度。
 - DirectionalUp、DirectionalDown、DirectionalSide，string，可选，默认null。方向攻击启用时三者均必填，值为模型动作组映射键。
 - DirectionalMirrorLeft，bool，可选，默认false。开启后左侧使用侧向组并镜像。
+
+攻击构建黑板可注入 `MuteDefaultHitSound,bool,true`，默认关闭。启用时逐击事件屏蔽默认受击声音，保留攻击行指定的命中音效与死亡声。

@@ -1,0 +1,118 @@
+{
+  "SharedKey": "CrownAi_shared_tactics",
+  "Orders": [],
+  "Units": [
+    {
+      "UnitId": "Goblin_GoblinBoy",
+      "PrimaryAttackId": "Goblin_GoblinBoy_PrimaryAttack",
+      "TargetTask": "AiRepublicSmilTargetScore",
+      "PositionTask": "AiRepublicSmilPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 20,
+          "Tactics.Unit.PositionTemperature": 20,
+          "Tactics.Unit.TargetBase": 8,
+          "Tactics.Unit.DamageWeight": 4,
+          "Tactics.Unit.HealingWeight": 6,
+          "Tactics.Unit.KillWeight": 90,
+          "Tactics.Unit.WoundedWeight": 18,
+          "Tactics.Unit.BonusWeight": 6,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3,
+          "Tactics.Unit.DeviationWeight": -1,
+          "Tactics.Unit.EngageBonus": 15,
+          "Tactics.Unit.AvoidBonus": 5,
+          "Tactics.Unit.AssaultBonus": 10,
+          "Tactics.Unit.CaptureBonus": 0,
+          "Tactics.Unit.ProgressWeight": 15,
+          "Tactics.Unit.AlliesWeight": 2,
+          "Tactics.Unit.ArmorWeight": 1,
+          "Tactics.Unit.RangeWeight": 0,
+          "Tactics.Unit.PassiveProgressWeight": 30,
+          "Tactics.Unit.PreferredTagBonus": 12,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60,
+          "Tactics.Unit.FatalCounterPenalty": -35,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5,
+          "Tactics.Unit.DamageFractionWeight": 120,
+          "Tactics.Unit.TargetGoalProgressWeight": 16
+        }
+      }
+    },
+    {
+      "UnitId": "Goblin_BoarRider",
+      "PrimaryAttackId": "Goblin_BoarRider_PrimaryAttack",
+      "TargetTask": "AiRepublicCavTargetScore",
+      "PositionTask": "AiRepublicCavPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 20,
+          "Tactics.Unit.PositionTemperature": 20,
+          "Tactics.Unit.TargetBase": 8,
+          "Tactics.Unit.DamageWeight": 4,
+          "Tactics.Unit.HealingWeight": 6,
+          "Tactics.Unit.KillWeight": 90,
+          "Tactics.Unit.WoundedWeight": 18,
+          "Tactics.Unit.BonusWeight": 6,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3,
+          "Tactics.Unit.DeviationWeight": -1,
+          "Tactics.Unit.EngageBonus": 15,
+          "Tactics.Unit.AvoidBonus": 5,
+          "Tactics.Unit.AssaultBonus": 10,
+          "Tactics.Unit.CaptureBonus": 0,
+          "Tactics.Unit.ProgressWeight": 15,
+          "Tactics.Unit.AlliesWeight": 2,
+          "Tactics.Unit.ArmorWeight": 1,
+          "Tactics.Unit.RangeWeight": 0,
+          "Tactics.Unit.PassiveProgressWeight": 30,
+          "Tactics.Unit.PreferredTagBonus": 12,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60,
+          "Tactics.Unit.FatalCounterPenalty": -35,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5,
+          "Tactics.Unit.DamageFractionWeight": 120,
+          "Tactics.Unit.TargetGoalProgressWeight": 16
+        }
+      }
+    },
+    {
+      "UnitId": "Goblin_ArmoredGoblin",
+      "PrimaryAttackId": "Goblin_ArmoredGoblin_PrimaryAttack",
+      "TargetTask": "AiRepublicSmilTargetScore",
+      "PositionTask": "AiRepublicSmilPositionScore",
+      "Parameters": {
+        "Double": {
+          "Tactics.Unit.TargetTemperature": 20,
+          "Tactics.Unit.PositionTemperature": 20,
+          "Tactics.Unit.TargetBase": 8,
+          "Tactics.Unit.DamageWeight": 4,
+          "Tactics.Unit.HealingWeight": 6,
+          "Tactics.Unit.KillWeight": 90,
+          "Tactics.Unit.WoundedWeight": 18,
+          "Tactics.Unit.BonusWeight": 6,
+          "Tactics.Unit.PowerWeight": 0.25,
+          "Tactics.Unit.CounterWeight": -3,
+          "Tactics.Unit.DeviationWeight": -1,
+          "Tactics.Unit.EngageBonus": 15,
+          "Tactics.Unit.AvoidBonus": 5,
+          "Tactics.Unit.AssaultBonus": 10,
+          "Tactics.Unit.CaptureBonus": 0,
+          "Tactics.Unit.ProgressWeight": 15,
+          "Tactics.Unit.AlliesWeight": 2,
+          "Tactics.Unit.ArmorWeight": 1,
+          "Tactics.Unit.RangeWeight": 0,
+          "Tactics.Unit.PassiveProgressWeight": 30,
+          "Tactics.Unit.PreferredTagBonus": 12,
+          "Tactics.Unit.MeleeFinishThreshold": 0.8,
+          "Tactics.Unit.AdjacentEnemyWeight": -60,
+          "Tactics.Unit.FatalCounterPenalty": -35,
+          "Tactics.Unit.SettlementFatalCounterPenalty": -5,
+          "Tactics.Unit.DamageFractionWeight": 120,
+          "Tactics.Unit.TargetGoalProgressWeight": 16
+        }
+      }
+    }
+  ],
+  "Behaviors": []
+}

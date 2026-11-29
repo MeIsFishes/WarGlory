@@ -9,10 +9,11 @@ namespace HighLevelWar
     {
         public static readonly CrownNavigationQuery Foot=new((int)CrownMovement.Foot,1,1);
         public readonly int Layer,Width,Height;
+        public readonly bool ForestPassage;
         public bool IsSingleCell=>Width==1 && Height==1;
-        private CrownNavigationQuery(int layer,int width,int height){Layer=layer;Width=width;Height=height;}
+        private CrownNavigationQuery(int layer,int width,int height,bool forestPassage=false){Layer=layer;Width=width;Height=height;ForestPassage=forestPassage;}
         public CrownNavigationQuery(ICrownUnitStats unit):this(CrownBattleSystem.IgnoresTerrain(unit)?(int)CrownMovement.Mounted+1:(int)unit.Movement,
-            Math.Max(1,unit.FootprintWidth),Math.Max(1,unit.FootprintHeight)){}
+            Math.Max(1,unit.FootprintWidth),Math.Max(1,unit.FootprintHeight),CrownAttributeRules.FinalValue(unit,ECrownAttribute.ForestPassage)>0){}
         public CrownUnitFootprint At(CrownCell cell)=>new(cell,Width,Height);
     }
 
@@ -179,9 +180,12 @@ namespace HighLevelWar
         public int Cost(CrownNavigationQuery query,CrownCell cell)
         {
             if(!map.InBounds(cell) || query.Width>width-cell.X || query.Height>cell.Y+1)return -1;
-            var source=layers[query.Layer].Costs;if(query.IsSingleCell)return source[cell.Y*width+cell.X];int maximum=0;
+            var source=layers[query.Layer].Costs;
+            int EntryCost(int index)=>query.ForestPassage && MapInfo.Cells[index].Terrain==CrownTerrain.Forest ? 1 : source[index];
+            if(query.IsSingleCell)return EntryCost(cell.Y*width+cell.X);
+            int maximum=0;
             for(int dy=0;dy<query.Height;dy++)for(int dx=0;dx<query.Width;dx++)
-            {int next=source[(cell.Y-dy)*width+cell.X+dx];if(next<0)return -1;maximum=Math.Max(maximum,next);}
+            {int next=EntryCost((cell.Y-dy)*width+cell.X+dx);if(next<0)return -1;maximum=Math.Max(maximum,next);}
             return maximum;
         }
         public int TerrainCost(CrownMovement movement,CrownCell cell)=>map.InBounds(cell)?layers[(int)movement].Costs[cell.Y*width+cell.X]:-1;
@@ -218,7 +222,7 @@ namespace HighLevelWar
             =>Distances(CrownNavigationQuery.Foot,goals,firing,minimum,maximum);
         private int[] Distances(CrownNavigationQuery query,List<CrownCell> goals,bool firing,int minimum,int maximum)
         {
-            if(!firing && query.IsSingleCell && query.Layer==(int)CrownMovement.Foot)
+            if(!firing && !query.ForestPassage && query.IsSingleCell && query.Layer==(int)CrownMovement.Foot)
                 for(int i=0;i<buildings.Count;i++)
                 {
                     var cells=buildings[i].Cells;if(cells.Length!=goals.Count)continue;
@@ -271,7 +275,7 @@ namespace HighLevelWar
         public int[] CachedLowerBounds(ICrownUnitStats unit,CrownCell target)
         {
             var query=new CrownNavigationQuery(unit);
-            if(!query.IsSingleCell || query.Layer!=(int)CrownMovement.Foot)return null;
+            if(query.ForestPassage || !query.IsSingleCell || query.Layer!=(int)CrownMovement.Foot)return null;
             for(int i=0;i<buildings.Count;i++)
                 if(Array.IndexOf(buildings[i].Cells,target)>=0)return buildings[i].GField;
             return null;

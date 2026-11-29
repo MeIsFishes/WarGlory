@@ -29,7 +29,7 @@ namespace HighLevelWar
         public static string Hash(string value)=>Hash(Encoding.UTF8.GetBytes(value));
         internal static string Hash(byte[] value)
         {using var sha=SHA256.Create();return BitConverter.ToString(sha.ComputeHash(value)).Replace("-","").ToLowerInvariant();}
-        internal static bool Recoverable(Exception error)=>error is IOException || error is UnauthorizedAccessException || error is ArgumentException || error is OverflowException;
+        internal static bool Recoverable(Exception error)=>error is InvalidDataException || error is IOException || error is UnauthorizedAccessException || error is ArgumentException || error is OverflowException;
         internal static byte[] Read(string directory,string kind,string key)
         {
             try

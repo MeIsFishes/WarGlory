@@ -9,6 +9,7 @@ namespace HighLevelWar
     public static class CrownSetupRules
     {
         public const int MaximumPlayers=8;
+        public const int MaxAiResourceLevel=5;
 
         public static IEnumerable<CrownAiRoleData> SelectableRoles()
             =>DataApi.GetEnumerator<CrownAiRoleData>().Where(role=>role.Enabled).OrderBy(role=>role.DisplayOrder);
@@ -297,7 +298,7 @@ namespace HighLevelWar
             var result=new CrownPlayerSetup[state.Armies.Length];
             for(int i=0;i<result.Length;i++)
             {
-                var army=state.Armies[i];result[i]=new CrownPlayerSetup{Control=army.Info.Control,RoleId=army.Info.RoleId,LastLocalFaction=army.Info.LastLocalFaction,HasLocalFaction=army.Info.HasLocalFaction,Faction=army.Info.Faction,ColorRgb=army.Info.ColorRgb,Team=army.Info.Team};
+                var army=state.Armies[i];result[i]=new CrownPlayerSetup{Control=army.Info.Control,RoleId=army.Info.RoleId,AiResourceLevel=army.Info.AiResourceLevel,LastLocalFaction=army.Info.LastLocalFaction,HasLocalFaction=army.Info.HasLocalFaction,Faction=army.Info.Faction,ColorRgb=army.Info.ColorRgb,Team=army.Info.Team};
                 if(state.InitialPlayers!=null)
                 {
                     var initial=state.InitialPlayers[i];

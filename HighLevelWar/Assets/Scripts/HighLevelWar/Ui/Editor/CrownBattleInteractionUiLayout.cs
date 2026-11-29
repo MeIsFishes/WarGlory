@@ -102,6 +102,7 @@ namespace HighLevelWar
                 foreach(var image in new[]{possible,guaranteed}){image.rectTransform.anchorMin=image.rectTransform.anchorMax=new Vector2(0,.5f);image.rectTransform.pivot=new Vector2(0,.5f);image.enabled=false;}
                 v.CombatPossible[row]=possible;v.CombatGuaranteed[row]=guaranteed;
             }
+            CrownBoardUiBuilder.ConfigureBarriers(v);
             v.CombatJudgment=CrownUiEditor.Rect("Judgment",content,0,0,279,80);Top(v.CombatJudgment,0);
             AtTop(CrownUiEditor.Image("Divider",v.CombatJudgment,0,-1,279,1,new Color(.5f,.4f,.28f,.35f)).rectTransform);
             v.CombatRollGroup=CrownUiEditor.Rect("RollSummary",v.CombatJudgment,0,-26,140,40);AtTop(v.CombatRollGroup);

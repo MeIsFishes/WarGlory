@@ -46,6 +46,8 @@ namespace HighLevelWar
         public int Frame;
         public float Seconds;
         public bool Recovery;
+        internal float GroupMotionOffset;
+        public float MotionTime=>Seconds+GroupMotionOffset;
         public CrownAnimationPresentationStyle Style;
     }
 
@@ -92,13 +94,22 @@ namespace HighLevelWar
                 return new CrownActionPoseSample{Event=entry,Clip=clip,Frame=entry.Pose.Frame,Seconds=seconds-entry.FixedImpactTime,
                     Style=Style(battle,clip,entry,actor,other)};
             }
+            float firstAt=0,lastAt=0;
+            var firstStrike=entry;
             if(IsMultiStrike(entry))
             {
+                firstAt=lastAt=StrikeDelay(entry);
+                float selectedAt=firstAt<=seconds?firstAt:float.NegativeInfinity;
                 foreach(int index in battle.ScatterEventIndices)
                 {
                     var candidate=battle.PresentationEvents[index];
-                    if(candidate.Actor==actor.Id && candidate.AttackId==entry.AttackId && candidate.Kind==entry.Kind && seconds>=StrikeDelay(candidate))entry=candidate;
+                    if(candidate.Actor!=actor.Id || candidate.AttackId!=entry.AttackId || candidate.Kind!=entry.Kind)continue;
+                    float start=StrikeDelay(candidate);
+                    if(start<firstAt){firstAt=start;firstStrike=candidate;}
+                    lastAt=Math.Max(lastAt,start);
+                    if(start<=seconds && start>selectedAt){entry=candidate;selectedAt=start;}
                 }
+                if(selectedAt<firstAt)entry=firstStrike;
                 seconds-=StrikeDelay(entry);
             }
             var action=CrownAnimationRules.Action(battle,entry,actor);
@@ -110,7 +121,25 @@ namespace HighLevelWar
             var flight=FlightForStrike(battle,entry);
             if(flight.ReturnsToCaster)hold=Math.Max(hold,2*flight.FlightSeconds);
             var selected=seconds>=hold?battle.Animations.Event(battle,"Idle",CrownBoardRules.UnitData(actor).VisualId,entry):action;
-            return new CrownActionPoseSample{Event=entry,Clip=selected,Frame=ReferenceEquals(selected,action)?frame:0,Seconds=seconds,Style=style};
+            var sample=new CrownActionPoseSample{Event=entry,Clip=selected,Frame=ReferenceEquals(selected,action)?frame:0,Seconds=seconds,Style=style};
+            if(lastAt>firstAt)
+            {
+                // Pose, audio and overlays still use strike time. One continuous
+                // body motion follows the first strike's direction for the group.
+                if(entry.StrikeIndex!=firstStrike.StrikeIndex)
+                {
+                    var firstAction=CrownAnimationRules.Action(battle,firstStrike,actor);
+                    var firstTarget=battle.VisualUnits.Find(u=>u.Id==firstStrike.Target);
+                    sample.Style.Motion=Style(battle,firstAction,firstStrike,actor,firstTarget).Motion;
+                }
+                if(sample.Style.Motion.Enabled)
+                {
+                    sample.Style.Motion.Duration+=lastAt-firstAt;
+                    sample.Style.Motion.HoldEnd=true;
+                    sample.GroupMotionOffset=StrikeDelay(entry)-firstAt;
+                }
+            }
+            return sample;
         }
     }
 }

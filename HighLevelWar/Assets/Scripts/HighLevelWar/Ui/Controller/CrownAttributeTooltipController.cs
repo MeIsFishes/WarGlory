@@ -28,6 +28,7 @@ namespace HighLevelWar
         private const float TitlePadding = 8;
         private const float PageTitleDividerInset = 2;
 
+        private bool closeOnExit;
         private RectTransform source;
         private Func<string> readBody;
         private string displayedBody;
@@ -40,8 +41,9 @@ namespace HighLevelWar
             changed = ModelWrapper.CreateVariableDirtyListener<int>(EControllerLifeCycle.Show, _ => Refresh());
 
         public void Open(RectTransform anchor, string title, Func<string> body, Sprite icon = null,
-            float rowSpacing = 8, float columnGap = 20)
+            float rowSpacing = 8, float columnGap = 20, bool closeOnPointerExit = true)
         {
+            closeOnExit = closeOnPointerExit;
             source = anchor;
             readBody = body;
             displayedBody = null;
@@ -310,7 +312,7 @@ namespace HighLevelWar
 
             bool inside = ContainsPointer(source) || ContainsPointer(m_View.Panel);
             outsideTime = inside ? 0 : outsideTime + deltaTime;
-            if (outsideTime > .25f)
+            if (closeOnExit && outsideTime > .25f)
             {
                 Hide();
                 return;

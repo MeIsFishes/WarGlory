@@ -85,8 +85,11 @@
     "DefenseVictoryRatio": 1.25,
     "GarrisonCapacityTask": "AiGarrisonCapacity",
     "UnitBehaviors": {},
-    "TechnologyFundFoodPerTurn": 20,
-    "TechnologyFundGoldPerTurn": 20,
+    "TargetFoodParts": 1,
+    "TargetGoldParts": 1,
+    "DevelopmentIncomePercent": 20,
+    "DevelopmentFundFoodPerTurn": 20,
+    "DevelopmentFundGoldPerTurn": 20,
     "UpgradeTechnologyTargets": [
       3,
       4
@@ -106,7 +109,9 @@
       "NeedReward": 12,
       "ExcessPenalty": 12,
       "RouteNeedBonus": 20,
-      "StageRatio": 0.22
+      "StageRatio": 0.22,
+      "NonCrossbowMilitiaPenaltyFromTierTwo": 10,
+      "CrossbowMilitiaPenaltyFromTierThree": 10
     }
   },
   "FrontPolicyKey": "CrownAi_republic_consul_front",

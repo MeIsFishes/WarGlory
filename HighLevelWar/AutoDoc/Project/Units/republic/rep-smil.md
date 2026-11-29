@@ -56,11 +56,11 @@
 
 ## 8. 动画剧本
 
-疲劳时低头屈膝，以接地单手剑支撑，另一臂保留圆盾。两张独立完整姿态以头肩和胸部小幅变化表达喘息；普通待机A为衣甲、体型、颜色及装备参照。所属阵营回合开始恢复普通待机，行动及受击结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/republic-sword-militia-fatigue-native-frames.png)与[全部姿态对照](../../../media/art/fatigue/republic-sword-militia-all-poses.png)均为固定镜头、同尺度Edit Mode生产Controller采样；后者含左右镜像和红蓝染色。
+疲劳时低头屈膝，以接地单手剑支撑，另一臂保留圆盾。两张独立完整姿态以头肩和胸部小幅变化表达喘息；普通待机A为衣甲、体型、颜色及装备参照。所属阵营回合开始恢复普通待机，行动及受击结束后按当前疲劳状态恢复。[疲劳双向对照](../../../media/art/fatigue/republic-sword-militia-fatigue-native-frames.png)使用固定镜头、同尺度的 Edit Mode 生产 Controller 采样。
 
 待机双姿态保持相近站姿，按停留间隔交替。移动使用开步与交叉步，交换整条腿的前后与承重，低迈步且不抬膝；钢盔、灰胡茬、闭指皮手套、单手剑和圆盾保持一致。脚步声音沿原事件内容随移动帧触发。移动按每帧0.3秒的四帧循环，总长仍为1.2秒，声音保留原触发时刻。
 
-近战接触时按正式条件从攻击候选选择一个完整姿态，位移与虚影沿已有表现配置；声音沿帧事件触发，结束恢复当前站立状态。轻重受击使用各自姿态、声音和位移/虚影，致死复用重受击并渐隐。
+近战接触时按正式条件选择上挑或下劈。上挑使用中性灰白剑风。下劈时肩臂自然收在圆盾后，蓝白剑风从头顶上方沿原挥砍弧线收窄至剑尖。位移与虚影沿已有表现配置，声音沿帧事件触发，结束恢复当前站立状态。轻重受击使用各自姿态、声音和位移/虚影，致死复用重受击并渐隐。
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 
@@ -78,7 +78,7 @@
 
 移动完整原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Republic_SwordMilitia/Movement/`；运行图为对应`Assets/Resources/`目录，作者资产为`Republic_SwordMilitia_Movement.asset`。整帧参考原外观重新绘制，按完整头盔与靴底配准，模型布局保持原值，新增帧单独按身体地标配准。
 
-双待机与受击原图位于 `ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-SMIL/`，攻击原图位于相邻 `Republic_SwordMilitia/`；运行帧保持各自原资源键。当前[全姿态](../../../media/art/sword-militia-style/all-poses.png)与[镜像对照](../../../media/art/sword-militia-style/mirrored-poses.png)来自生产Controller的统一镜头 Edit Mode 预览，非游戏截图。
+双待机与受击原图位于 `ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/REP-SMIL/`，攻击原图位于相邻 `Republic_SwordMilitia/`。攻击运行帧为[上挑](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/Republic_SwordMilitia/Crown_REP_SMIL_Pose_PrimaryAttack_01.png)和[下劈](../../../../Assets/Resources/Crown/Art/Units/FlatFrames/Republic_SwordMilitia/Crown_REP_SMIL_Pose_PrimaryAttack_02.png)。
 
 
 四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Republic_SwordMilitia](../../../media/art/unit-four-frame-movement/republic-swordmilitia.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。

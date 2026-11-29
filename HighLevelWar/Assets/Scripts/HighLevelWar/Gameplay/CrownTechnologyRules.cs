@@ -159,7 +159,7 @@ namespace HighLevelWar
             if(problem!=null)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0416")+problem;
             var army=state.Armies[state.CurrentPlayer];
             army.Economy.Food-=technology.Food;army.Economy.Gold-=technology.Gold;
-            CrownAiFiveLayers.PaidDevelopment(state,state.CurrentPlayer);
+            CrownAiFiveLayers.PaidDevelopment(state,state.CurrentPlayer,technology.Food,technology.Gold);
             army.Progression.Research=new CrownResearchState{TechnologyId=id,Remaining=technology.Turns,SubmittedTurn=army.Info.OwnTurn};
             state.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0417")+technology.DisplayName+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0418");
             Record(state,home,technology,"开始研发");

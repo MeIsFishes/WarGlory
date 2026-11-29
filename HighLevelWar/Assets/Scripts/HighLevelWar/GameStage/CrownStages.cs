@@ -158,7 +158,7 @@ namespace HighLevelWar
                 for(int p=0;p<input.Players.Length;p++)
                 {
                     var row=input.Players[p];
-                    s.Armies[p]=new CrownArmyState{Info={Control=row.Control,RoleId=row.RoleId,LastLocalFaction=row.LastLocalFaction,HasLocalFaction=row.HasLocalFaction,Team=row.Team,Faction=row.Faction,ColorRgb=row.ColorRgb},Economy={Food=row.Enabled?rules.InitialFood:0,Gold=row.Enabled?rules.InitialGold:0}};
+                    s.Armies[p]=new CrownArmyState{Info={Control=row.Control,RoleId=row.RoleId,AiResourceLevel=row.EffectiveAiResourceLevel,LastLocalFaction=row.LastLocalFaction,HasLocalFaction=row.HasLocalFaction,Team=row.Team,Faction=row.Faction,ColorRgb=row.ColorRgb},Economy={Food=row.Enabled?rules.InitialFood:0,Gold=row.Enabled?rules.InitialGold:0}};
                     s.Intel[p]=new CrownIntel();
                 }
                 s.ActiveMap=CrownSetupRules.ActiveMap(map,s.Armies);map=s.ActiveMap;

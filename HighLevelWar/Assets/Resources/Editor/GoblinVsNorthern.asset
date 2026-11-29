@@ -20,6 +20,7 @@ MonoBehaviour:
     Players:
     - Control: 0
       RoleId: 
+      AiResourceLevel: 0
       LastLocalFaction: 0
       HasLocalFaction: 0
       Faction: 2
@@ -184,6 +185,7 @@ MonoBehaviour:
         HeroUpgradeIds: []
     - Control: 0
       RoleId: 
+      AiResourceLevel: 0
       LastLocalFaction: 0
       HasLocalFaction: 0
       Faction: 3
@@ -280,7 +282,7 @@ MonoBehaviour:
         Hp: -1
         Shield: -1
         BirthSpMode: 0
-        HeroLevel: 1
+        HeroLevel: 5
         HeroExperience: 0
         HeroUpgradeIds: []
       - UnitId: Northern_OrthodoxPriest

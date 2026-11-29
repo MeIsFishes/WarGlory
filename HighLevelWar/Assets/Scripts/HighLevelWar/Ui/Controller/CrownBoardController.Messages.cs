@@ -42,7 +42,7 @@ namespace HighLevelWar
             CrownAudio.Play("Invalid");
         }
 
-        private void ShowPlayerNotice(string localizationKey)
+        internal void ShowPlayerNotice(string localizationKey)
         {
             if(!IsShown() || m_View.PlayerNotices?.Length!=2)return;
             if(activePlayerNotice>=0)ExitPlayerNotice();
@@ -223,7 +223,23 @@ namespace HighLevelWar
 
         private void PostTurnCompletionMessage(CrownBattleState state,CrownBattleEvent entry)
         {
-            if(entry.Player<0 || entry.Player!=CrownObserver.Player(state))return;
+            string RitualOwnerName()
+            {
+                string name=state.Armies[entry.Player].Info.Identity?.Name;
+                return string.IsNullOrWhiteSpace(name)?LocApi.GetLocText("CROWN_TURN_PLAYER",entry.Player+1):name;
+            }
+            int observer=CrownObserver.Player(state);
+            if(!entry.KnowledgeCaptured || (entry.ObserverMask&(1<<observer))!=0)
+            {
+                if(entry.Kind==CrownMythicRitualRules.StartedKind)
+                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_STARTED",RitualOwnerName()));
+                else if(entry.Kind==CrownMythicRitualRules.InterruptedKind)
+                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_INTERRUPTED",RitualOwnerName()));
+                else if(entry.Kind=="召唤" && entry.Spawn!=null && !string.IsNullOrEmpty(entry.SubjectId) &&
+                    DataApi.GetData<CrownMythicRitualCsvData>(entry.SubjectId)!=null)
+                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_SUCCEEDED",RitualOwnerName(),DataApi.GetData<CrownUnitCsvData>(entry.Spawn.UnitId).DisplayName));
+            }
+            if(entry.Player<0 || entry.Player!=observer)return;
             if(entry.Kind==CrownTechnologyRules.CompletedKind)
             {
                 var technology=DataApi.GetData<CrownTechnologyCsvData>(entry.SubjectId);

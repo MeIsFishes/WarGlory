@@ -44,7 +44,7 @@ namespace HighLevelWar.Editor
                 var stats=CrownBoardRules.UnitData(actor);
                 var kick=new CrownAttackProfile(stats,"Republic_Martin_Kick");
                 var bolt=new CrownAttackProfile(stats,"Republic_Martin_PrimaryAttack");
-                Check(stats.Hp==40 && stats.Armor==0 && kick.Minimum==6 && kick.Maximum==12 && bolt.MaxRange==2,
+                Check(stats.Hp==40 && stats.Armor==0 && kick.Minimum==6 && kick.Maximum==12 && bolt.Minimum==6 && bolt.Maximum==12 && bolt.MaxRange==2,
                     "base stats and both attack modes");
                 Check(CrownAttackRules.Select(stats,1)?.Definition.Id==kick.Definition.Id &&
                     CrownAttackRules.Select(stats,2)?.Definition.Id==bolt.Definition.Id &&

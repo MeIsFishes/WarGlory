@@ -9,6 +9,8 @@ Shader "Crown/UnitDye"
         [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
         _TeamColor ("Player color", Color) = (0.66,0.2,0.28,1)
+        _AvatarMask ("Portrait dye masks", 2D) = "black" {}
+        _AvatarMaskRect ("Portrait mask UV rectangle", Vector) = (0,0,0,0)
         _SourceProfile ("Source palette: red / teal / blue / flash / HQ cyan / goblin flags / saturated red / muted blue", Float) = 0
         _DyeProtectCount ("Dye exclusion region count", Float) = 0
         _DyeProtectRect0 ("Dye exclusion region 0", Vector) = (0,0,0,0)
@@ -46,6 +48,8 @@ Shader "Crown/UnitDye"
             struct appdata { float4 vertex:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct v2f { float4 vertex:SV_POSITION; fixed4 color:COLOR; float2 uv:TEXCOORD0; float4 local:TEXCOORD1; UNITY_VERTEX_OUTPUT_STEREO };
             sampler2D _MainTex;
+            sampler2D _AvatarMask;
+            float4 _AvatarMaskRect;
             #include "Crown_BuildingGround.cginc"
             float4 _ArchitectureUvRect,_ArchitecturePose;
             fixed4 _Color, _TextureSampleAdd, _TeamColor;
@@ -111,6 +115,8 @@ Shader "Crown/UnitDye"
                 if(_DyeProtectCount>2.5)excluded=max(excluded,protectedArea(poseUv,_DyeProtectRect2));
                 if(_DyeProtectCount>3.5)excluded=max(excluded,protectedArea(poseUv,_DyeProtectRect3));
                 mask*=1-excluded;
+                if (_AvatarMaskRect.z > 0)
+                    mask = tex2D(_AvatarMask, _AvatarMaskRect.xy + poseUv * _AvatarMaskRect.zw).a;
                 rgb=lerp(rgb,dyed,mask);
                 // Priest linen stays ivory; colored vestments retain the full faction dye.
                 // Whitening must not wash out the red-source shoulder cloth and trim.

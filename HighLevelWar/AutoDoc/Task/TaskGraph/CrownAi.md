@@ -429,11 +429,11 @@
 
 - json路径：Assets/Resources/Crown/Task/ 下各同名 json；驱动类型：行为树；绑定 TaskContextCrownAi。
 - 进入条件：默认经济规划每己方回合一次，主城可继续升级且尚无已承诺目标；入口 key 读取角色 Core.UpgradeScoreTask。
-- 图内职责：执行角色原有升本因素，在紧急排除前按附近中立占领的派遣战力缺口扣分并记录；紧急排除仍覆盖最终分数。
+- 图内职责：执政官的基础升本加分高于镇长。三张图分别执行角色升本因素，在紧急排除前按附近中立占领的派遣战力缺口扣分并记录；紧急排除仍覆盖最终分数。
 - 节点摘要：沿用 TaskBtRoot、TaskNodeParallel、TaskNodeSequence、TaskConditionCompare、TaskOnceBlackboardNumber、TaskOnceCrownAiScoreLog。新增因素只复用既有类型。
 - 字段来源摘要：缺口值取 Blackboard 的 Ai.Fact.NeutralCaptureShortage；分数键、数值操作、扣分倍率、因素标识和本地化键取 Value；既有角色参数来源保留。
-- Blackboard来源摘要：ChooseUpgrade 每候选覆盖 Ai.Fact.CompletedTechnologies、CompletedCurrentTierTechnologies、RequiredCurrentTierTechnologies、Affordable、IncomeGold、OwnTurn、Emergency 和 NeutralCaptureShortage。角色参数由 Initialize 注入。
-- 后续图：无；输出 Ai.Score，与跳过候选经现有评分选择入口比较。只有选中升本才保存目标与全额费用储备；后续攒钱阶段不再抽选。
+- Blackboard来源摘要：UpgradeScore 每候选覆盖 Ai.Fact.CompletedTechnologies、CompletedCurrentTierTechnologies、RequiredCurrentTierTechnologies、Affordable、IncomeGold、OwnTurn、Emergency 和 NeutralCaptureShortage。角色参数由 Initialize 注入。
+- 后续图：无；输出 Ai.Score，与研究、建设及跳过候选共同参与发展抽选。只有选中升本才保存目标与全额费用储备；后续攒钱阶段不再抽选。
 
 ### 关联图：AiSkipDevelopmentScore
 

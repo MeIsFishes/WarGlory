@@ -16,7 +16,7 @@ ID：`Goblin_GoblinShaman`；哥布林二本普通兵种，大王寨保留招募
 
 ## 4. 攻击与特殊行为
 
-Magical远程单目标，射程1～2；前伸法杖，从杖头释放一道蓝白闪电并用Shared_Effects_ArcaneImpact反馈。入场/上限20SP，己方回合开始恢复5，普攻不耗SP。
+相邻时以法杖敲击造成物理伤害。距离两格时前伸法杖，从杖头释放一道蓝白闪电并用Shared_Effects_ArcaneImpact反馈。入场/上限20SP，己方回合开始恢复5，普攻不耗SP。
 
 ## 5. 天生技能
 
@@ -47,6 +47,10 @@ Magical远程单目标，射程1～2；前伸法杖，从杖头释放一道蓝�
 | 技能姿态 | `Goblin_GoblinShaman_HealingWave` | `CrownAnimationNotMoving`；由对应技能表现入口选取姿态 |
 
 ## 8. 动画剧本
+
+移动落脚时，从草地脚步声中随机取样。
+
+贴身普攻使用 `Goblin_GoblinShaman_MeleeAttack`，从两张完整的持杖击打姿态中选取一张。
 
 治疗波与闪电链共用 `Crown_GOB_SHM_HealingWave_05`。萨满双手扶着拄在身前的法杖，低头聚法，杖底与双脚共用地面基线。两个技能都从杖头骨环静音起手，在上一跳命中时立即续跳。闪电链沿原逐帧弹道播放。治疗波沿着连续的金白光带传递，每跳在目标身上闪亮、散出金色光粒，并播放带完整尾音的「水纹回响」。[施法原帧](../../../../ArtSources/Animations/Originals/Crown/Art/Units/Additional/GOB-SHM/Crown_GOB_SHM_HealingWave_05.png)
 

@@ -19,7 +19,7 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_MARTIN_L4_Cast
-      Offset: {x: -2.9080553, y: -0.21492554}
+      Offset: {x: -3.0768864, y: 1.3090619}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.91959924
       Seconds: 1.2
@@ -47,14 +47,29 @@ MonoBehaviour:
   SettlementBody:
     rid: -2
   ActionSettings:
-    ProjectileId: Projectile_Arcane_Projectile
-    LaunchOffset: {x: 9.2, y: 23.5}
+    ProjectileId: Projectile_SharedPriestHolyBolt_Arc
+    LaunchOffset: {x: 9.936, y: 26.823063}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.09;Echo.FromAlpha,float,.6;Echo.ToAlpha,float,0;Echo.Duration,float,.45
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

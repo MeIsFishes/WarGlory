@@ -56,7 +56,7 @@ namespace HighLevelWar
                     restored.Cells[i]=new CrownCellRuntimeInfo{Position=new CrownCell(x,y),Terrain=terrainType,SettlementIndex=settlement,
                         Right=x+1<w?i+1:-1,Left=x>0?i-1:-1,Down=y+1<h?i+w:-1,Up=y>0?i-w:-1};
                     int order=reader.ReadInt32(),nearbyCount=CrownMapCacheStorage.ReadCount(reader,15);
-                    if(order!=i+i/w+1)throw new InvalidDataException("Cell drawing order");
+                    if(order!=CrownSpriteOrder.UnitCell(x,y,w))throw new InvalidDataException("Cell drawing order");
                     var nearby=nearbyCount==0?Array.Empty<int>():new int[nearbyCount];
                     for(int n=0;n<nearbyCount;n++)
                     {nearby[n]=reader.ReadInt32();if(nearby[n]<0 || nearby[n]>=source.Buildings.Count)throw new InvalidDataException("Cell occluder");}

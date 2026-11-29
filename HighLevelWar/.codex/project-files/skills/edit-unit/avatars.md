@@ -14,7 +14,7 @@
 - 单位表每行（含英雄）的简版头像配置源是 `CrownUnitCsvData.AvatarKey`，通过稳定单位Id读取，不随等级或条件模型覆盖。英雄简版只参考5级正常待机首帧，排除瞄准、大篷车等条件外观；同样执行透明背景、三头身、无五官风格。`CrownUnitCsvData.PortraitKey`、模型图与待机预览保持独立职责。
 - 简版头像源图保存在 `ArtSources/General/Originals/Crown/Art/Units/Avatars/`，运行图在同相对路径的 `Assets/Resources/` 下，透明版命名 `Crown_Avatar_<UnitId>_Transparent.png`。英雄另在 `CrownHeroCsvData.PortraitKey` 配置招募身份头像，保留其原路径、资源键与手绘风格，不能用简版覆盖。
 - 按[美术导入](../import-art-assets/SKILL.md)处理；现有征募头像显示68×68，运行图按该实际尺寸导出，Point、无压缩、关闭mipmap、Clamp、Single Sprite、FullRect。完整源图保留，不用放大后的运行图继续制作。现有 `CrownRecruitmentArtAssets.Import` 可重复导入，按透明轮廓缩入圆形安全区；生成工具若返回裁边的非方形PNG，导入时等比补透明留白，不拉伸主体。
-- 左侧列表使用独立黄铜圆框、圆形Image+Mask和固定深蓝底图；透明人物图叠在底图上，锁定态同步暗化人物与底图。普通单位读单位AvatarKey，英雄招募读英雄PortraitKey；英雄名册与悬浮预览同样读英雄PortraitKey。头像按原色显示，不应用模型玩家换色材质。
+- 左侧列表使用独立黄铜圆框、圆形Image+Mask和固定深蓝底图；透明人物图叠在底图上，锁定态同步暗化人物与底图。普通单位读单位AvatarKey，英雄招募读英雄PortraitKey；英雄名册与悬浮预览同样读英雄PortraitKey。手绘身份胸像按原色显示。攻击预览与普通招募卡的像素头像使用所属玩家颜色。新增或重绘后对照待机帧，在 UI 源图 Crown_AvatarDyeMasks.png 的对应 68×68 格维护 Alpha 遮罩，格号由单位表 AvatarDyeTile 指定，从左下逐行计数。通过 CrownRecruitmentArtAssets.ImportAvatarDyeMasks 导入，核对两种玩家色及遮罩外像素。
 - 单位透明头像与技能图标的底色职责分开：若旧AvatarKey被技能IconKey引用，保留该技能蓝底资源并让单位AvatarKey引用独立透明版；不能把技能图标一起替换成透明底。
 - 招募右侧与战场左下详情显示当前模型普通待机首帧预览，前景与阵营背景分层，不能替换成卡通头像。预览沿 `CrownUnitPreviewAssets.Build` 导出，保持模型布局的 `PreviewSpriteKey` 与当前Idle一致。
 - 阵营背景由 `CrownFactionCsvData.UnitBackdropKey` 配置，取所属军队阵营；共享单位不反查兵种阵营，中立单位使用公共背景。源图与运行图分别位于 `ArtSources/General/Originals/Crown/Art/UI/FactionBackdrops/` 和对应Resources路径。画风参考现有帝国公共风景的手绘块面，保持人物前景留白。

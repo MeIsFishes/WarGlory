@@ -50,17 +50,22 @@ namespace HighLevelWar
             var actor=s.Units.Find(u=>u.Id==e.Actor);var target=s.Units.Find(u=>u.Id==e.Target);
             var entry=new Entry{Event=e,Actor=Name(actor),Target=Name(target)};
             var settlement=e.Settlement==null?null:CrownBoardRules.Map(s).Buildings.Find(b=>b.Id==e.Settlement.BuildingId);
+            var firingSite=e.IsBuildingAttack?CrownBoardRules.Map(s).Buildings.Find(b=>b.Id==e.SubjectId):null;
+            if(firingSite!=null)entry.Actor=firingSite.Name?.StartsWith("CROWN_",StringComparison.Ordinal)==true
+                ?CrownLocalization.Token(firingSite.Name):firingSite.Name;
             bool clash=e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射" || e.Kind=="遭遇阻挡";
             for(int p=0;p<s.Armies.Length;p++)
             {
                 bool involved=clash && (actor!=null && CrownTeamRules.SameTeam(s,actor.Owner,p) || target!=null && CrownTeamRules.SameTeam(s,target.Owner,p));
-                bool actorKnown=actor!=null && CrownBoardRules.UnitVisible(s,p,actor);
+                bool actorKnown=firingSite!=null ? CrownTeamRules.SameTeam(s,p,e.Player) || CrownBoardRules.CellVisible(s,p,firingSite.Anchor) :
+                    actor!=null && CrownBoardRules.UnitVisible(s,p,actor);
                 bool targetKnown=target!=null && CrownBoardRules.UnitVisible(s,p,target);
                 bool placeVisible=CrownBoardRules.CellVisible(s,p,e.Cell) || settlement!=null && settlement.Members.Exists(c=>CrownBoardRules.CellVisible(s,p,c));
                 bool visible=involved || (clash?actorKnown && targetKnown:e.Kind=="散射落空"?actor?.Owner==p || CrownBoardRules.CellVisible(s,p,e.Cell):
                     e.Kind=="开始研发" || e.Kind==CrownTechnologyRules.CompletedKind || e.Kind=="炼金术" || e.Kind=="掠夺"?e.Player==p:
                     e.Kind=="村庄庆典"?e.Player==p || CrownBoardRules.CellVisible(s,p,e.Cell):
                     e.Kind=="主城升级"?(!string.IsNullOrEmpty(e.SubjectId) && e.Player==p) || CrownBoardRules.CellVisible(s,p,e.Cell):e.Kind=="死亡" || e.Kind=="撤离" || e.Kind=="治疗"?targetKnown:actorKnown);
+                if(e.Kind is CrownMythicRitualRules.StartedKind or CrownMythicRitualRules.InterruptedKind)visible=e.Player==p || placeVisible || actorKnown;
                 if(e.Area!=null)visible=e.Player==p || placeVisible;
                 if(e.Kind is "区域伤害" or "区域治疗" or "疆域伤害")visible=targetKnown || target?.Owner==p;
                 if(e.Settlement!=null)

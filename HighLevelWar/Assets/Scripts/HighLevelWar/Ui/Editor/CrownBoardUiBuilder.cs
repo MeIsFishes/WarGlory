@@ -40,6 +40,19 @@ namespace HighLevelWar
                 UnityEditor.SceneManagement.EditorSceneManager.CloseScene(temporary,true);
             }
         }
+        public static void ConfigureBarriers(CrownBoardView view)
+        {
+            var fill=view.CombatFills[1];fill.color=CrownShieldBar.Universal;
+            if(view.PhysicalBarrierFill==null)view.PhysicalBarrierFill=Clone("PhysicalShield",CrownShieldBar.Physical);
+            if(view.MagicalBarrierFill==null)view.MagicalBarrierFill=Clone("MagicalShield",CrownShieldBar.Magical);
+            Image Clone(string name,Color color)
+            {
+                var part=Object.Instantiate(fill,fill.transform.parent);
+                part.transform.SetSiblingIndex(fill.transform.GetSiblingIndex()+1);
+                part.name=name;part.color=color;part.enabled=false;
+                return part;
+            }
+        }
         private static void AddCombatEffects(CrownBoardView view)
         {
             if(view.CombatEffects!=null)return;
@@ -525,12 +538,23 @@ namespace HighLevelWar
             rect.sizeDelta=new Vector2(280,64);rect.anchoredPosition=new Vector2(0,-top);
             CrownEditorSkin.StyleMenuRow(button);
             var text=button.GetComponentInChildren<TMPro.TextMeshProUGUI>();
-            text.rectTransform.offsetMin=new Vector2(9,0);text.rectTransform.offsetMax=Vector2.zero;
+            ConfigureVillageButtonLabel(text);
             text.color=CrownUiEditor.Ink;text.fontSize=20;text.fontStyle=TMPro.FontStyles.Bold;
             text.alignment=TMPro.TextAlignmentOptions.MidlineLeft;
             var line=CrownUiEditor.Image("Divider",rect,0,-31,280,1,new Color(.45f,.36f,.21f,.22f));
             line.raycastTarget=false;
             return button;
+        }
+
+        private static void ConfigureVillageButtonLabel(TMPro.TextMeshProUGUI text)
+        {
+            var labelRect=text.rectTransform;
+            labelRect.anchorMin=Vector2.zero;
+            labelRect.anchorMax=Vector2.one;
+            labelRect.offsetMin=new Vector2(12,0);
+            labelRect.offsetMax=new Vector2(-12,0);
+            text.enableWordWrapping=false;
+            text.overflowMode=TMPro.TextOverflowModes.Ellipsis;
         }
 
         private static TMPro.TextMeshProUGUI VillageLabel(string name,RectTransform parent,float y,float width,float height,int size,string key="")

@@ -9,6 +9,10 @@ namespace HighLevelWar
         public TextMeshProUGUI Number,Spawn,Error;
         public UiChoiceButton Control,Faction,Color,Team;
         public CanvasGroup Identity;
+        public RectTransform ResourceLevelGroup;
+        public TextMeshProUGUI ResourceLevel;
+        public UnityEngine.UI.Button IncreaseLevel,DecreaseLevel;
+        public UiEventListener IncreaseLevelHover,DecreaseLevelHover;
         public override Type GetControllerType()=>typeof(CrownSetupPlayerRowController);
     }
 }

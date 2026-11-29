@@ -189,6 +189,7 @@ namespace HighLevelWar
             requestedHero=null;
             // Reopening an active order should show the troop being built or deployed.
             var order=CrownBoardRules.Building(s,buildingId);
+            int playerColor=CrownPlayerColors.ForPlayer(s,order?.Owner??s.CurrentPlayer);
             if((order?.Order==CrownOrderKind.Recruit || mythicMode && order?.Order==CrownOrderKind.Ritual) && roster.Exists(d=>d.Id==order.UnitId))unitId=order.UnitId;
             int index=0;foreach(var d in roster)
             {
@@ -197,7 +198,7 @@ namespace HighLevelWar
                 bool locked=heroMode?CrownEconomyRules.RecruitProblems(s,home,CrownAttributeRules.ForPlayer(s,s.CurrentPlayer,d.Id),choosePlacement:true).Count>0:
                     d.Tier>CrownEconomyRules.HeadquartersTier(s,s.CurrentPlayer);
                 if(mythicMode)locked=CrownMythicRitualRules.Problem(s,home,d.Id)!=null;
-                var card=m_View.Units.AddItem<CrownUnitCardController>();card.Bind(d,index,locked,Select,CrownPlayerColors.ForPlayer(s,s.CurrentPlayer),HoverUnit,heroMode?null:RecruitUnit);
+                var card=m_View.Units.AddItem<CrownUnitCardController>();card.Bind(d,index,locked,Select,playerColor,HoverUnit,heroMode?null:RecruitUnit);
                 card.SetPosition(new Vector2(0,-68-index*80-(d.Tier-1)*32));index++;
             }
             m_View.DetailScroll.verticalNormalizedPosition=1;
@@ -234,20 +235,28 @@ namespace HighLevelWar
             UiApi.GetUiController<CrownBoardController>()?.Refresh();
             RefreshResourcePreview();
         }
+        private bool CanBeginRitual(CrownBattleState state,CrownBuildingState home)
+        {
+            string reason=CrownMythicRitualRules.Problem(state,home,unitId);
+            if(reason==LocApi.GetLocText(CrownMythicRitualRules.ClearHeadquartersKey))
+                UiApi.GetUiController<CrownBoardController>()?.ShowPlayerNotice(CrownMythicRitualRules.ClearHeadquartersKey);
+            return reason==null;
+        }
+
         private void Send(CrownActionKind kind)
         {
             var s=component?.State;if(s==null || s.Phase!=CrownPhase.Ready || component.Commands.Count>0)return;
             if(mythicMode && kind==CrownActionKind.Recruit)
             {
                 var home=CrownBoardRules.Building(s,buildingId);
-                if(!CrownObserver.CanControl(s) || CrownMythicRitualRules.Problem(s,home,unitId)!=null)return;
+                if(!CrownObserver.CanControl(s) || !CanBeginRitual(s,home))return;
                 var stats=CrownAttributeRules.ForPlayer(s,s.CurrentPlayer,unitId);
                 var command=new CrownAction{Kind=CrownActionKind.BeginRitual,Player=s.CurrentPlayer,Revision=s.Revision,Building=buildingId,RecruitId=unitId};
                 UiApi.GetUiController<CrownConfirmationController>().AskConfirmation(LocApi.GetLocText("CROWN_RITUAL_CONFIRM",stats.DisplayName,CrownEconomyRules.RecruitmentCost(s,home,stats).Food,stats.Supply,CrownMythicRitualRules.Candidate(unitId).Turns),()=>
                 {
                     if(component?.State!=s || s.Phase!=CrownPhase.Ready || s.Revision!=command.Revision || s.CurrentPlayer!=command.Player ||
                         buildingId!=command.Building || unitId!=command.RecruitId || !mythicMode || component.Commands.Count>0 || !CrownObserver.CanControl(s))return;
-                    if(CrownMythicRitualRules.Problem(s,CrownBoardRules.Building(s,buildingId),unitId)!=null){Refresh();return;}
+                    if(!CanBeginRitual(s,CrownBoardRules.Building(s,buildingId))){Refresh();return;}
                     component.Commands.Enqueue(command);awaitingRecruit=true;m_View.Start.interactable=false;RefreshBoardAndResourcePreview();
                 });
                 return;
@@ -350,7 +359,7 @@ namespace HighLevelWar
                 problems.Count==0?string.Empty:string.Join("\n",problems);
             m_View.Reasons.gameObject.SetActive(problems.Count>0);
             if(mythicMode && b.Order==CrownOrderKind.Ritual){m_View.Reasons.text=CrownMythicRitualRules.OrderLabel(b);m_View.Reasons.gameObject.SetActive(true);}
-            m_View.Start.interactable=(problems.Count==0 || !mythicMode && playerNoticeKey!=null) && component.Commands.Count==0;
+            m_View.Start.interactable=(problems.Count==0 || (mythicMode?problems.Contains(LocApi.GetLocText(CrownMythicRitualRules.ClearHeadquartersKey)):playerNoticeKey!=null)) && component.Commands.Count==0;
             bool ownOrder=b.Order==(mythicMode?CrownOrderKind.Ritual:CrownOrderKind.Recruit);
             m_View.Start.gameObject.SetActive(!ownOrder);
             m_View.CancelOrder.interactable=ownOrder;

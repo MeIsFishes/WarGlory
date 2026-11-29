@@ -15,7 +15,7 @@ CrownBattleComponent.State中的CrownUnitState保存等级、经验、升级点�
 
 英雄单位的SpMax与SpRecovery采用统一的一级基础配置，StartWithZeroSp均关闭，默认生成时在所有属性来源结算后填满SP；地图预设的BirthSpMode仍按显式配置覆盖。后续等级成长继续由英雄之路或技巧纯熟的被动参数提供。
 
-格里兹克GRIZZIK关联Goblin_Grizzik。升级 CSV 的 Row 从 0 开始，留空与 0 均表示第一行。同行按 UpgradeIds 顺序排列。GroupId/GroupCapacity同时约束购买、预设和绑定恢复，ComponentId交给正式召唤组合表。升级Attributes响应在已学集合提交后同步技能，首项解锁、后续替换并保留冷却；详见[受控召唤](../summon-control/summon-control.md)。
+格里兹克GRIZZIK关联Goblin_Grizzik。升级 CSV 的 Row 从 0 开始。铁冠王使用配置的两行，同行按 UpgradeIds 顺序排列。其他英雄的 Row 留空，界面按 UpgradeIds 自动排布。GroupId/GroupCapacity同时约束购买、预设和绑定恢复，ComponentId交给正式召唤组合表。升级Attributes响应在已学集合提交后同步技能，首项解锁、后续替换并保留冷却；详见[受控召唤](../summon-control/summon-control.md)。
 
 
 帝国英雄ROBINHOOD关联Empire_RobinHood，使用独立长弓Primary与佩剑Melee攻击；SkillIds授予robinhood-aim，升级CSV登记耐力、生命比例加伤、净优势加伤、狙击与乱箭授予、对远程优势、受击次数窗口和首次近战反击。五级外观通过等级条件选择，瞄准模型另要求RequiredStatusSkillId；身份胸像独立于等级预览。招募、经验与基础成长复用通用流程，关键入口为CrownHeroRules、CrownAttackProfile与CrownUnitModelRules。
@@ -52,7 +52,7 @@ CollectDead 在攻击与反击完成后结算击杀奖励和死亡经验，再�
 
 马丁的治疗波通过链式目标规格登记弹射次数、射程、衰减与优先规则。最低当前生命策略只在后续跳选择施法者所属玩家的单位，命中预览与结算共用选取规则和倍率。传送在技能命令的 Target 保存单位 ID，在 Destination 保存独立落点，依照召唤占地规则检查完整足迹。曳光弹的状态节点在攻击后读取已结算命中记录，目标状态在其后续本人回合结束时移除。辩经按实际扣除的 SP 计算返还。近战护佑按战局轮次记录消耗，伤害预览读取同一记录。指引之光、信仰的苦修和信心拷问使用既有 PrerequisiteIds。见[马丁配置索引](../../../Project/Units/republic/rep-martin.md)。
 
-摩根通过 CrownSkillLifeDrain 在权威 Channel 登记单位间连接，CrownLifeDrainRules 在己方回合用实际生命流失结算恢复和永久 Buff 计数。CrownChannelRules 在位置更新与死亡回收前验证连接和撤回目标属性来源。燃烧术通过共享树林搜索完成预览和按深度伤害；魔法屏障监听 SkillCompleted，精通按攻击载荷标签筛选。见[摩根图集](../../../Task/TaskGraph/CrownMorganSkills.md)。
+摩根通过 CrownSkillLifeDrain 在权威 Channel 登记单位间连接，CrownLifeDrainRules 在己方回合结束且连接仍然有效时消耗行动，用实际生命流失结算恢复和永久 Buff 计数；移动、攻击或成功改施其他技能会中断连接。CrownChannelRules 在位置更新与死亡回收前验证连接和撤回目标属性来源。燃烧术通过共享树林搜索完成预览和按深度伤害；魔法屏障监听 SkillCompleted，精通按攻击载荷标签筛选。见[摩根图集](../../../Task/TaskGraph/CrownMorganSkills.md)。
 
 格奥里的主动法术、射程和多重施法概率由英雄升级表授予。`CrownSkillRules` 统一完成首次目标校验、SP 与行动结算。各法术的即时 Task 图以 `TaskContextCrownSkill` 记录本次重数和当前效果目标，逐重选择目标并结算效果和吉运。`CrownBuffRules` 在回合边界处理眩晕、引燃和嗜血状态，治疗入口处理引燃解除。见[格奥里图集](../../../Task/TaskGraph/CrownGeoriSpells.md)。
 

@@ -21,7 +21,7 @@ namespace HighLevelWar.Editor
                 checks++;
             }
             var map=new CrownMapDefinition{Id="morgan-verification",Width=20,Height=20};
-            foreach(var cell in new[]{new CrownCell(5,3),new CrownCell(6,4),new CrownCell(5,5),new CrownCell(8,4)})
+            foreach(var cell in new[]{new CrownCell(5,3),new CrownCell(6,4),new CrownCell(4,4),new CrownCell(5,5),new CrownCell(8,4)})
                 map.Terrain.Add(new CrownTerrainPlacement{Cell=cell,Terrain=CrownTerrain.Forest});
             var battle=ObjectPool<CrownBattleComponent>.Alloc();
             try
@@ -43,26 +43,32 @@ namespace HighLevelWar.Editor
                     new[]{"hero-tenacity","morgan-life-drain","morgan-proficiency"}),"initial skill identities");
                 var upgradeIds=CrownHeroRules.Definition(caster.UnitId).UpgradeIds;
                 Check(upgradeIds.Length==12,"twelve upgrade options");
-                Check(CrownHeroUpgradeLayout.Size(upgradeIds)==new Vector2Int(4,3),"upgrades fit three rows of four");
+                int columns=CrownHeroUpgradeChoiceView.Columns;
+                Check(CrownHeroUpgradeLayout.Size(upgradeIds)==new Vector2Int(columns,2),"default layout wraps after the first full row");
                 Check(upgradeIds.Select((_,i)=>CrownHeroUpgradeLayout.Cell(upgradeIds,i)).SequenceEqual(
-                    Enumerable.Range(0,12).Select(i=>new Vector2Int(i%4,i/4))),
-                    "zero-based upgrade rows use separate columns in registration order");
-                var firstRow=new[]{upgradeIds[0],"WILL-HAMMER",upgradeIds[1]};
-                Check(firstRow.Select((_,i)=>CrownHeroUpgradeLayout.Cell(firstRow,i)).SequenceEqual(
-                    Enumerable.Range(0,firstRow.Length).Select(i=>new Vector2Int(i,0))),
-                    "blank and explicit zero share the first row and its column sequence");
+                    Enumerable.Range(0,12).Select(i=>new Vector2Int(i%columns,i/columns))),
+                    "default layout uses registration order");
+                var mixedRows=new[]{upgradeIds[0],"GRIZZIK-S1-WARRIOR","GRIZZIK-S2-WARRIOR",upgradeIds[1]};
+                Check(mixedRows.Select((_,i)=>CrownHeroUpgradeLayout.Cell(mixedRows,i)).SequenceEqual(
+                    new[]{new Vector2Int(0,0),new Vector2Int(1,0),new Vector2Int(0,1),new Vector2Int(2,0)}),
+                    "blank and explicit zero share the first row in a configured layout");
                 string Cast(string skill,CrownUnitState victim,CrownCell cell)
                     =>CrownSkillRules.Execute(state,new CrownAction{SkillId="morgan-"+skill,Unit=caster.Id,
                         Target=victim?.Id??-1,Destination=cell});
                 string Buy(string suffix)=>CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.BuyHeroUpgrade,
                     Unit=caster.Id,Player=caster.Owner,Revision=state.Revision,HeroUpgradeId="MORGAN-"+suffix});
+                void NextOwnTurn()
+                {
+                    CrownLifeDrainRules.OwnTurnEnded(state);
+                    CrownEconomyRules.BeginTurn(state);
+                }
                 int Ready(string skill)=>caster.Skills.Single(s=>s.Id==skill).ReadyOwnTurn;
                 int Progress()=>caster.Buffs.Find(b=>b.Kind==CrownBuffKind.LifeDrainProgress).Stacks;
                 caster.HeroUpgradePoints=12;
                 Check(Buy("ESSENCE")==null && Buy("FRAIL")==null && Buy("MANA")==null && Buy("BARRIER")==null,"four drain and casting upgrades purchased");
                 caster.Hp=18;caster.Sp=0;target.Sp=9;
                 int hp=target.Hp,move=CrownBoardRules.UnitData(target).Move;
-                Check(Cast("life-drain",target,target.Cell)==null && caster.Sp==0 &&
+                Check(Cast("life-drain",target,target.Cell)==null && caster.Sp==0 && !caster.Acted && CrownBoardRules.MovementRemaining(caster)>0 &&
                     caster.Channel?.Kind==ECrownChannelKind.LifeDrain && target.Hp==hp &&
                     Ready("morgan-life-drain")==5 && caster.TemporaryShield==5,"free cast starts channel, cooldown and shield");
                 Check(CrownBoardRules.UnitData(target).Move==Math.Max(1,move-2) &&
@@ -75,7 +81,8 @@ namespace HighLevelWar.Editor
                 try
                 {
                     int first=state.Events.Count;
-                    CrownEconomyRules.BeginTurn(state);
+                    CrownLifeDrainRules.OwnTurnEnded(state);
+                    Check(caster.Acted,"end of own turn consumes the action");
                     CrownActionScheduling.Seal(battle);
                     int index=battle.PresentationEvents.FindIndex(first,e=>e.Kind=="区域伤害" && e.Target==target.Id);
                     Check(index>=first,"drain records a health loss");
@@ -110,8 +117,9 @@ namespace HighLevelWar.Editor
                             $"one presentation frame exposes both HP changes: caster={visualCaster.Hp}/{heal.HpAfter}, target={visualTarget.Hp}/{hit.HpAfter}");
                         casterBar.UnitStatus(visualCaster,false);targetBar.UnitStatus(visualTarget,false);
                         casterBar.ShowImmediateHealth(visualCaster);
+                        casterBar.UpdateStatusBars(1f/60);targetBar.UpdateStatusBars(1f/60);
                         Check(casterView.HealthFill.rectTransform.rect.width>beforeGain && targetView.HealthFill.rectTransform.rect.width<beforeLoss,
-                            "both health fills change before the next frame");
+                             $"both health fills start together: caster={beforeGain}/{casterView.HealthFill.rectTransform.rect.width}, target={beforeLoss}/{targetView.HealthFill.rectTransform.rect.width}");
                     }
                     finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);}
                 }
@@ -120,29 +128,29 @@ namespace HighLevelWar.Editor
                 caster.Channel=JsonUtility.FromJson<CrownChannelState>(JsonUtility.ToJson(caster.Channel));
                 caster.Buffs[caster.Buffs.FindIndex(b=>b.Kind==CrownBuffKind.LifeDrainProgress)]=
                     JsonUtility.FromJson<CrownUnitBuff>(JsonUtility.ToJson(caster.Buffs.Find(b=>b.Kind==CrownBuffKind.LifeDrainProgress)));
-                state.Armies[0].Info.OwnTurn--;
+                CrownLifeDrainRules.OwnTurnEnded(state);
                 CrownEconomyRules.BeginTurn(state);
                 Check(target.Hp==hp-5 && Progress()==1 && caster.Channel.RemainingTicks==2,
                     "serialized channel and growth resume without repeating the current tick");
-                CrownEconomyRules.BeginTurn(state);
-                CrownEconomyRules.BeginTurn(state);
+                NextOwnTurn();
+                NextOwnTurn();
                 Check(target.Hp==hp-15 && target.Sp==0 && Progress()==3 && caster.Channel==null &&
                     CrownBoardRules.UnitData(target).Move==move,"third tick ends channel and removes weakness");
                 Check(Cast("life-drain",target,target.Cell)!=null,"cooldown rejects premature cast");
-                while(state.Armies[0].Info.OwnTurn<5)CrownEconomyRules.BeginTurn(state);
+                while(state.Armies[0].Info.OwnTurn<5)NextOwnTurn();
                 target.Hp=4;
                 Check(Cast("life-drain",target,target.Cell)==null,"drain can be cast after cooldown");
-                CrownEconomyRules.BeginTurn(state);
-                Check(!state.Units.Contains(target) && caster.Channel==null && Ready("morgan-life-drain")==state.Armies[0].Info.OwnTurn &&
+                NextOwnTurn();
+                Check(!state.Units.Contains(target) && caster.Channel==null && Ready("morgan-life-drain")==state.Armies[0].Info.OwnTurn-1 &&
                     Progress()==4,"death of linked target refreshes cooldown immediately");
                 var survivor=CrownEconomyRules.AddUnit(state,"Empire_WyvernKnight",1,new CrownCell(5,2),false);
                 survivor.Sp=3;
                 Check(!CrownSkillRules.HasSpResource(survivor),"test target has no SP resource");
                 Check(Cast("life-drain",survivor,survivor.Cell)==null,"new target immediately available");
-                CrownEconomyRules.BeginTurn(state);
+                NextOwnTurn();
                 int survivorHp=survivor.Hp;
                 Check(Progress()==5 && survivor.Sp==3,"permanent progress accumulates without affecting a target without SP");
-                CrownEconomyRules.BeginTurn(state);
+                NextOwnTurn();
                 Check(survivor.Hp==survivorHp-6 && Progress()==6,"fifth tick raises subsequent drain power");
                 survivor.Cell=new CrownCell(9,2);
                 CrownUnitChanges.Notify(state,CrownUnitChangeKind.Position,survivor);
@@ -153,11 +161,13 @@ namespace HighLevelWar.Editor
                 Check(Buy("FIREBALL")==null && Buy("BURN")==null && Buy("LIGHTNING")==null && Buy("THUNDER")==null,
                     "four spell upgrades grant abilities");
                 var single=CrownEconomyRules.AddUnit(state,"Empire_WyvernKnight",1,new CrownCell(5,2),false);
-                caster.Acted=false;caster.Sp=29;
-                Check(Cast("fireball",single,single.Cell)!=null && caster.Sp==29,"insufficient SP is rejected");
+                while(state.Armies[0].Info.OwnTurn<10)NextOwnTurn();
+                Check(Cast("life-drain",single,single.Cell)==null,"start a link before a different spell");
+                caster.Sp=29;
+                Check(Cast("fireball",single,single.Cell)!=null && caster.Sp==29 && caster.Channel!=null,"rejected spell preserves the link");
                 caster.Sp=50;
                 hp=single.Hp;
-                Check(Cast("fireball",single,single.Cell)==null && caster.Sp==20 && hp>single.Hp,"fireball and single deduction");
+                Check(Cast("fireball",single,single.Cell)==null && caster.Sp==20 && hp>single.Hp && caster.Channel==null,"fireball interrupts the link and pays once");
                 caster.Acted=false;caster.Sp=50;hp=single.Hp;
                 Check(Cast("lightning",single,single.Cell)==null && caster.Sp==20 && hp>single.Hp,"single lightning resolves");
                 caster.Acted=false;caster.Sp=50;hp=single.Hp;
@@ -167,14 +177,39 @@ namespace HighLevelWar.Editor
                 var isolated=CrownEconomyRules.AddUnit(state,"Empire_WyvernKnight",1,new CrownCell(8,4),false);
                 caster.Acted=false;caster.Sp=50;
                 Check(Cast("burn",null,new CrownCell(5,4))!=null && caster.Sp==50,"burn requires forest");
+                var second=CrownEconomyRules.AddUnit(state,"Empire_Archer",1,new CrownCell(4,4),false);
+                int secondId=second.Id;second.Hp=1;
+                state.Events.Clear();
+                CrownPresentation.Capture(battle);
                 int forestHp=forest.Hp,diagonalHp=diagonal.Hp,isolatedHp=isolated.Hp;
                 Check(Cast("burn",null,forest.Cell)==null && forest.Hp<forestHp && diagonal.Hp<diagonalHp &&
                     isolated.Hp==isolatedHp && caster.Sp==0,"fire crosses diagonal woods but not gaps");
                 foreach(var id in new[]{"morgan-fireball","morgan-burn","morgan-lightning","morgan-thunder"})
                     Check(Ready(id)==state.Armies[0].Info.OwnTurn+3,id+" sets its own three-turn cooldown");
                 var wave=state.Events.Last(e=>e.PropagationSkillId=="morgan-burn").PropagationCells;
-                Check(wave.Length==3 && wave.Any(c=>c.Cell.Equals(new CrownCell(5,5)) && c.Depth==2 && c.VisibilityMask!=0)
+                Check(wave.Length==4 && wave.Any(c=>c.Cell.Equals(new CrownCell(5,5)) && c.Depth==2 && c.VisibilityMask!=0)
                     && wave.All(c=>!c.Cell.Equals(isolated.Cell)),"burn visuals include reachable empty woods at the resolved depth");
+                try
+                {
+                    CrownActionScheduling.Seal(battle);
+                    battle.PresentationIndex=battle.PresentationEvents.FindIndex(e=>e.PropagationCells!=null);
+                    state.Phase=CrownPhase.Presenting;
+                    battle.AnnouncedTurnPlayer=state.CurrentPlayer;
+                    battle.AnnouncedOwnTurn=state.Armies[0].Info.OwnTurn;
+                    var originVisual=battle.VisualUnits.Single(u=>u.Id==forest.Id);
+                    var adjacentVisual=battle.VisualUnits.Single(u=>u.Id==diagonal.Id);
+                    var secondVisual=battle.VisualUnits.Single(u=>u.Id==secondId);
+                    float step=DataApi.GetData<CrownPresentationData>().PropagationStyle("morgan-burn").SecondsPerLayer;
+                    CrownPresentation.Tick(battle,step-.001f,false);
+                    Check(originVisual.Hp==forest.Hp && adjacentVisual.Hp==diagonalHp && secondVisual.Hp==1,
+                        "origin burns first and both neighboring targets wait for their cells");
+                    CrownPresentation.Tick(battle,.002f,false);
+                    Check(adjacentVisual.Hp==diagonal.Hp && secondVisual.Hp==0 && battle.PresentationTime<2*step,
+                        "both neighboring targets take damage on arrival, including a fatal hit");
+                    CrownPresentation.Tick(battle,0,true);
+                    Check(!battle.VisualUnits.Any(u=>u.Id==secondId),"skipping finishes the fatal burn");
+                }
+                finally{CrownPresentation.ClearAllSnapshots(battle);state.Phase=CrownPhase.Ready;}
                 Check(Buy("FIRE_MASTERY")==null && Buy("TRICK_MASTERY")==null && Buy("LIGHTNING_MASTERY")==null &&
                     Buy("WITCH_MASTERY")==null,"all four mastery options apply attribute sources");
                 stats=CrownBoardRules.UnitData(caster);
@@ -191,20 +226,30 @@ namespace HighLevelWar.Editor
                 }
                 caster.Acted=false;
                 var reserve=CrownEconomyRules.AddUnit(state,"Empire_WyvernKnight",1,new CrownCell(4,1),false);
-                while(state.Armies[0].Info.OwnTurn<12)CrownEconomyRules.BeginTurn(state);
+                while(state.Armies[0].Info.OwnTurn<14)NextOwnTurn();
                 int growthIndex=caster.Buffs.FindIndex(b=>b.Kind==CrownBuffKind.LifeDrainProgress);
                 var growth=caster.Buffs[growthIndex];growth.Stacks=24;caster.Buffs[growthIndex]=growth;
                 Check(Cast("life-drain",reserve,reserve.Cell)==null && caster.TemporaryShield==9,"level-five barrier grants nine shield");
                 hp=reserve.Hp;
-                CrownEconomyRules.BeginTurn(state);
+                NextOwnTurn();
                 Check(Progress()==25 && reserve.Hp==hp-9,"last growth thresholds use the preceding strength");
-                CrownEconomyRules.BeginTurn(state);
+                NextOwnTurn();
                 Check(Progress()==25 && reserve.Hp==hp-19,"permanent growth caps at five points");
                 reserve.Hp=0;
                 CrownChannelRules.Validate(state);
-                Check(caster.Channel==null && Ready("morgan-life-drain")==14,"death from outside the effect refreshes the skill");
+                Check(caster.Channel==null && Ready("morgan-life-drain")==16,"death from outside the effect refreshes the skill");
                 var finalTarget=CrownEconomyRules.AddUnit(state,"Empire_Morgan",1,new CrownCell(3,3),false);
                 Check(Cast("life-drain",finalTarget,finalTarget.Cell)==null,"new link for caster-death test");
+                var destination=new CrownCell(1,2);
+                int beforeMove=finalTarget.Hp;
+                Check(CrownActionRules.Execute(state,new CrownAction{Kind=CrownActionKind.Wait,Player=0,Revision=state.Revision,
+                    Unit=caster.Id,Destination=destination,Path=new List<CrownCell>{destination}})==null &&
+                    caster.Channel==null && caster.Cell.Equals(destination) && !caster.Acted,"moving voluntarily breaks the link");
+                CrownLifeDrainRules.OwnTurnEnded(state);
+                Check(finalTarget.Hp==beforeMove && !caster.Acted,"interrupted drain spends no action and deals no damage");
+                state.Phase=CrownPhase.Ready;
+                while(state.Armies[0].Info.OwnTurn<20)NextOwnTurn();
+                Check(Cast("life-drain",finalTarget,finalTarget.Cell)==null,"resume link after moving");
                 caster.Hp=0;
                 CrownChannelRules.Validate(state);
                 Check(!finalTarget.AttributeSources.Any(s=>s.Id.StartsWith("life-drain:",StringComparison.Ordinal)),

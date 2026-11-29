@@ -88,8 +88,9 @@ namespace HighLevelWar
             }
             HealMinimum=HealMaximum=0;
             Minimum=(long)data.DamageMinimum*strikes;Maximum=(long)data.DamageMaximum*strikes;
-            TemporaryMinimum=(int)Math.Min(target.TemporaryShield,Minimum);
-            TemporaryMaximum=(int)Math.Min(target.TemporaryShield,Maximum);
+            int eligible=CrownTemporaryShieldRules.Available(target,data.Profile.EffectiveTags);
+            TemporaryMinimum=(int)Math.Min(eligible,Minimum);
+            TemporaryMaximum=(int)Math.Min(eligible,Maximum);
             long lower=Minimum-TemporaryMinimum,upper=Maximum-TemporaryMaximum;
             ShieldMinimum=(int)Math.Min(target.Shield,lower);ShieldMaximum=(int)Math.Min(target.Shield,upper);
             HpMinimum=(int)Math.Min(target.Hp,lower-ShieldMinimum);HpMaximum=(int)Math.Min(target.Hp,upper-ShieldMaximum);
@@ -110,6 +111,7 @@ namespace HighLevelWar
         public int TargetCurrentHp {get;private set;}=-1;
         public int Minimum,Maximum,Strikes,Bonus,Armor,Reduction,LastRoll;
         public bool Healing,Initialized;
+        internal bool MuteDefaultHitSound;
         public CrownDirectionalAttack Directional;
         public bool Counter;
         public bool DependsOnTargetHealth;
@@ -153,7 +155,7 @@ namespace HighLevelWar
             TargetCurrentHp=targetHp;TargetFromBehindFact=targetFromBehind;
             TargetTerrainMask=targetTerrainMask;
             Profile=profile;TargetStats=target;TargetTags=target?.Tags??0;TargetMaxHp=target?.Hp??0;InputArmor=Math.Max(0,armor);Factors.Clear();Explanations.Clear();
-            Minimum=Maximum=Strikes=Bonus=Armor=Reduction=LastRoll=0;IgnoreArmorPercent=0;Healing=Initialized=false;
+            Minimum=Maximum=Strikes=Bonus=Armor=Reduction=LastRoll=0;IgnoreArmorPercent=0;MuteDefaultHitSound=Healing=Initialized=false;
             var context=TaskApi.CreateContext<TaskContextCrownAttackBuild>();
             try
             {
@@ -250,7 +252,7 @@ namespace HighLevelWar
             var damage=ObjectPool<CrownDamageEvent>.Alloc();
             try
             {
-                damage.Actor=attacker;damage.Target=target;damage.AttackId=Profile.Definition.Id;damage.AttackRound=context;
+                damage.DamageTags=Profile.EffectiveTags;damage.Actor=attacker;damage.Target=target;damage.AttackId=Profile.Definition.Id;damage.AttackRound=context;
                 damage.DirectionalArea=area;
                 damage.HitType=context.HitType==CrownHitType.Inherit?Profile.Definition.HitType:context.HitType;
                 if(damage.HitType==CrownHitType.FrostHeavy && context.Skill &&
@@ -272,7 +274,8 @@ namespace HighLevelWar
                 if(!context.PreserveTargetFacing)CrownBoardRules.FaceToward(target,attacker);
                 LastRoll=loss.DamageRoll;
                 var hit=new CrownBattleEvent{Kind=kind,Actor=attacker.Id,Target=target.Id,Cell=cell,HpLoss=loss.HpLoss,ShieldLoss=loss.ShieldLoss,HpAfter=loss.HpAfter,ShieldAfter=loss.ShieldAfter,
-                    TemporaryShieldLoss=loss.TemporaryShieldLoss,TemporaryShieldAfter=loss.TemporaryShieldAfter,EmpoweredDamage=damage.Empowered,SuppressHitReaction=loss.SuppressHitReaction,
+                    PhysicalBarrierAfter=loss.PhysicalBarrierAfter,MagicalBarrierAfter=loss.MagicalBarrierAfter,TemporaryShieldLoss=loss.TemporaryShieldLoss,TemporaryShieldAfter=loss.TemporaryShieldAfter,EmpoweredDamage=damage.Empowered,SuppressHitReaction=loss.SuppressHitReaction,
+                    HitPresentation=MuteDefaultHitSound?CrownHitPresentationOptions.MuteDefaultSound:CrownHitPresentationOptions.None,
                     AttackId=Profile.Definition.Id,HitType=loss.HitType,RollMode=rollInfo.Mode,AdvantageLayers=rollInfo.Advantage,DisadvantageLayers=rollInfo.Disadvantage,
                     HasDamageRoll=true,DamageRoll=LastRoll,DamageMinimum=(int)Math.Min(int.MaxValue,decimal.Floor(CrownCombatRules.CounterAmount(PostMitigation(Minimum,context.DamageScale)*preparationScale,Profile.Unit,context.Counter))),
                     DamageMaximum=(int)Math.Min(int.MaxValue,decimal.Floor(CrownCombatRules.CounterAmount(PostMitigation(Maximum,context.DamageScale)*preparationScale,Profile.Unit,context.Counter))),
@@ -307,7 +310,7 @@ namespace HighLevelWar
         protected override void OnCollect()
         {
             Profile=default;TargetStats=null;TargetTags=0;TargetTerrainMask=0;TargetMaxHp=0;TargetCurrentHp=-1;TargetFromBehindFact=false;InputArmor=0;Minimum=Maximum=Strikes=Bonus=Armor=Reduction=LastRoll=0;
-            IgnoreArmorPercent=0;Healing=Initialized=Cached=TargetFatigued=false;Factors.Clear();Explanations.Clear();Revision=ActorId=TargetId=TargetHp=TargetShield=0;ActorCell=TargetCell=default;
+            IgnoreArmorPercent=0;MuteDefaultHitSound=Healing=Initialized=Cached=TargetFatigued=false;Factors.Clear();Explanations.Clear();Revision=ActorId=TargetId=TargetHp=TargetShield=0;ActorCell=TargetCell=default;
             Counter=false;Directional=default;
             DependsOnTargetHealth=false;
         }

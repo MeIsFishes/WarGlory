@@ -1,0 +1,13 @@
+:root{--accent:#a6dcf3;--accent-bg:#253d49}
+.anna-grid{display:grid;grid-template-columns:minmax(195px,235px) minmax(330px,1fr) minmax(225px,275px);gap:12px;padding:12px;max-width:1840px;margin:auto}
+.anna-grid .panel{padding:16px;min-width:0;height:fit-content}
+.anna-grid h2{font-size:1.05rem;margin:4px 0 13px}.anna-grid aside h2:not(:first-child){margin-top:22px}
+a{color:var(--accent)}.top-actions{align-items:center}.brand img{object-fit:contain}
+#spells{display:grid;gap:5px}#spells button{display:flex;align-items:center;gap:10px;text-align:left}#spells img{width:34px;height:34px;border-radius:4px}
+#levels,.tabs,.transport,#target-tools,#beats,.stage-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#levels{gap:4px}#levels button{padding:4px 8px;min-width:27px}
+#upgrades label{display:flex;align-items:center;gap:7px;margin:8px 0}#upgrades img{width:24px;height:24px}
+.stage-head{justify-content:space-between}.stage-head output,#beats,#status{color:var(--muted);font-size:.82rem}#stage{display:block;width:100%;max-height:55vh;aspect-ratio:1;object-fit:contain;background:#13191e;cursor:crosshair;touch-action:manipulation}
+#target-tools,.transport,#fields,#status{margin:13px 0}#result{min-height:3em;color:#d9e4ef;line-height:1.5}#time{width:100%;accent-color:var(--accent)}
+#fields label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0;font-size:.86rem}#fields input{width:78px;min-height:30px;border:1px solid var(--border);border-radius:4px;background:var(--stage);color:var(--text);padding:4px}#beats button{font-size:.75rem;min-height:26px}
+@media(max-width:1000px){.anna-grid{grid-template-columns:185px 1fr}.inspector{grid-column:1/-1}#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:0 20px}}
+@media(max-width:630px){.anna-grid{grid-template-columns:1fr}.topbar{height:auto;flex-wrap:wrap}.top-actions{flex-wrap:wrap}.anna-grid .panel{padding:12px}#spells{grid-template-columns:1fr 1fr}#upgrades{display:flex;flex-wrap:wrap;gap:0 10px}}

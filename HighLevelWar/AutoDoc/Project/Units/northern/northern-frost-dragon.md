@@ -18,7 +18,7 @@
 
 ## 5. 天生技能
 
-`northern-frost-breath` 消耗 SP 和一次攻击行动，对指定侧相邻 2×2 区域内的单位各造成一次魔法伤害。命中后存活的敌军冻结至下个己方回合结束。冻结限制移动、攻击、反击和主动技能，并中断持续施法。攻击者对冰冻目标获得一层优势。
+`northern-frost-breath` 消耗 SP 和一次攻击行动，对指定侧相邻 2×2 区域内的单位各造成一次魔法伤害。命中后存活的敌军冻结至下个己方回合结束。冻结限制移动、攻击、反击和主动技能，并中断持续施法。再次命中已冻结的敌军会刷新冰冻持续时间。
 
 防守不周（`goblin-poor-defense`）：天生负面被动，降低自身发起反击时的伤害，沿用食人魔的同名能力；不改变主动攻击或反击资格。
 
@@ -39,7 +39,11 @@
 | 冰霜吐息 | Northern_FrostDragon_FrostBreath | 独立SkillAction单姿态 |
 | 受击 | Northern_FrostDragon_HitReaction_Light、Heavy | LightHit/HeavyHit，死亡复用Heavy |
 
+召唤亮相使用 `Northern_FrostDragon_RitualEntrance`。
+
 ## 8. 动画剧本
+
+大本营四格内显形后抬头嘶吼。第 0.52 秒切入嘶吼帧，同时播放 `Crown_Death_Dragon`，口前出现向外传播的折射波，随后回到待机。
 
 普通待机使用图像生成整张重绘的独立Pose_01/02，双翼A上拍、B下拍，保持头部、躯干与骨盆悬空配准；按其他阵营普通待机的随机停留节奏交替。两帧均为完整人物画稿，不拼接身体与翅膀。移动仍使用原Pose_03/04。[当前重绘普通双待机与镜像](../../../media/art/northern-flying-idle-redraw-20261110/Northern_FrostDragon_Idle-native-frames.png)为固定镜头、统一尺度的Edit Mode生产Controller采样；全身预览已按上拍待机重建。[四张重绘提示词与生成记录](../../../../ArtSources/Animations/FrameBakeSources/northern-flying-idle-redraw-20261110/generation.json)。
 

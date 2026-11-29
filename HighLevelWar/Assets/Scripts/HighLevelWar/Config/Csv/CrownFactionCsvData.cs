@@ -9,7 +9,8 @@ namespace HighLevelWar
     {
         public CrownFaction Id;
         public string EmblemKey,HeaderFlagKey,StartingUnitId,HeadquartersId,UnitBackdropKey;
-        public string DisplayNameKey;
+        public string DisplayNameKey,DescriptionKey;
+        public int DifficultyStars;
         public string TerrainJsonKey;
         public bool UsesTribute;
         public int TributeFoodPercent,TributeGoldPercent,OutsideTributePercent=150;
@@ -49,6 +50,10 @@ namespace HighLevelWar
         protected override void ReadLine()
         {
             Id=ParseEnumFromKey<CrownFaction>(nameof(Id));DisplayName=GetStringFromKey(nameof(DisplayName));
+            DescriptionKey=GetStringFromKey(nameof(DescriptionKey),string.Empty);
+            string stars=GetStringFromKey(nameof(DifficultyStars),null);
+            if(stars!=null && (!int.TryParse(stars,out DifficultyStars) || DifficultyStars<1 || DifficultyStars>5))
+                throw new ArgumentException("Faction DifficultyStars must be 1 to 5: "+Id);
             EmblemKey=GetStringFromKey(nameof(EmblemKey));HeaderFlagKey=GetStringFromKey(nameof(HeaderFlagKey));
             UnitBackdropKey=GetStringFromKey(nameof(UnitBackdropKey));
             if(string.IsNullOrWhiteSpace(UnitBackdropKey))throw new ArgumentException("Faction unit backdrop required: "+Id);

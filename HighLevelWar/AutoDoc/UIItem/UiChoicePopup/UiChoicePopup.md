@@ -85,77 +85,11 @@
 - 默认行为：true。
 - 配置值说明：true 可以聚焦并提交；false 禁用，键盘导航跳过。
 
-### PreviewPanel
-
-- 描述：可选资料窗根RectTransform。
-- 默认行为：null，不显示资料窗。
-- 配置值说明：填写Overlay内独立静态纸面；需要同时填写下面的文字、头像和滚动引用。
-
-### PreviewBounds
-
-- 描述：资料窗允许显示的范围。
-- 默认行为：null使用Bounds。
-- 配置值说明：填写页面空余区域RectTransform；其宽度须容纳选项面板、间距和至少380宽资料窗。
-
-### PreviewIcon
-
-- 描述：资料窗头像。
-- 默认行为：null，启用资料窗时必填。
-- 配置值说明：填写静态Image；内容来自选项Icon，保持原色与原比例。
-
-### PreviewPortraitFrame
-
-- 描述：可选的资料窗头像外框。
-- 默认行为：null，保持既有固定头像布局。
-- 配置值说明：填写头像的父RectTransform并配置RectMask2D；非空时按资料窗可用高度调整头像和外框大小，上限148，头像保持原比例。
-
-### PreviewTitle
-
-- 描述：资料窗标题。
-- 默认行为：null，启用资料窗时必填。
-- 配置值说明：填写TextMeshProUGUI，内容来自选项PreviewTitle或Label。
-
-### PreviewBody
-
-- 描述：资料窗正文。
-- 默认行为：null，启用资料窗时必填。
-- 配置值说明：填写PreviewScroll.content内顶部锚定TextMeshProUGUI，内容来自Description。
-
-### PreviewScroll
-
-- 描述：资料窗正文滚动。
-- 默认行为：null，启用资料窗时必填。
-- 配置值说明：填写有viewport及content的纵向ScrollRect，长文由内容高度驱动。
-
-### PreviewDelay
-
-- 描述：鼠标停留展示延时，只读属性。
-- 默认行为：读取通用悬停时长，与其他提示及地图预览一致。
-- 配置值说明：运行时读取 `PreviewDelay`；不在 Inspector 或单个弹窗上设置，停留判断复用 `UiHoverDelay<int>`。
-
 ### PreviewGrace
 
 - 描述：离开后关闭宽限。
 - 默认行为：0.15秒。
 - 配置值说明：非负秒数；允许跨越面板间隙进入资料窗。
-
-### PreviewWidth
-
-- 描述：资料窗参考宽度。
-- 默认行为：620。
-- 配置值说明：380至620布局单位，受PreviewBounds剩余宽度限制。
-
-### PreviewHeight
-
-- 描述：资料窗参考高度。
-- 默认行为：380。
-- 配置值说明：正数布局单位，受PreviewBounds高度限制。
-
-### PreviewGap
-
-- 描述：选项面板至资料窗间距。
-- 默认行为：12。
-- 配置值说明：非负布局单位。
 
 ### UiChoiceOption.PreviewTitle / Description
 
@@ -177,7 +111,7 @@
 
 ## 4. 常用 API
 
-可选资料窗由Builder预先配置，选项提供PreviewTitle、Description与Icon；Description为空不显示。鼠标在同一选项上达到通用悬停时长后显示，按住鼠标期间重新等待；移入资料窗可滚动，跨出选项和资料窗达到PreviewGrace后关闭。键盘切焦点即时显示当前资料，移动鼠标后恢复鼠标预览模式。预览不触发submit。
+显示资料的 UI 场景注册 CrownAttributeTooltipController，选项提供PreviewTitle、Description与Icon；Description为空不显示。鼠标在同一选项上达到通用悬停时长后显示，按住鼠标期间重新等待；移入资料窗可滚动，跨出选项和资料窗达到PreviewGrace后关闭。键盘切焦点即时显示当前资料，移动鼠标后恢复鼠标预览模式。预览不触发submit。
 
 - `Register(button)`：注册点击遮罩时允许直接切换的选择器；null 忽略，重复注册无副作用。
 - `ClearButtons()`：取消弹窗并清空注册列表。

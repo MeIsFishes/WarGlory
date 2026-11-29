@@ -8,7 +8,7 @@ CrownBattleComponent.State 持有单局军队、情报、据点、单位及导�
 
 CrownAiStrategicPoint 保存位置、前线/临时标记、目标、桥路身份、局部兵力、需求、评分及邻接。Field、岛区标签、桥路几何、NeutralClaims/NeutralActualOwners/NeutralProjectedOwners 和复用池是非序列化派生缓存；恢复时先规范化可空字符串，再重建缓存，不消费规划随机数。支点对象在本对局内复用，临时评分/候选集合和TaskContext使用现有对象池。
 
-单位Strategy继续保存职责、目的地、目标建筑、半径和进展状态。首次迁移清除旧小队/批次和旧资金保护，保留资源、活军、占领进度及已支付订单。AiPlan.HasGoal/GoalTier 保存当前升本目标，ReserveFood/ReserveGold 按正式升级费用派生，DecisionTurn 记录本次判断回合；Points.DevelopedTurn 限制每己方回合仅判断一次。SavedFood/SavedGold 不积累独立资金，真实库存仍是资源权威。其他旧AiPlan字段和批次类型保留读入兼容。新局创建新规划记忆，长期状态不存放在临时Context或静态全局。
+单位Strategy继续保存职责、目的地、目标建筑、半径和进展状态。首次迁移清除旧小队、批次和旧升本目标，保留资源、活军、占领进度及已支付订单。AiPlan.HasGoal/GoalTier 保存当前升本目标，ReserveFood/ReserveGold 按正式升级费用派生，DecisionTurn 记录本次判断回合；DecisionTurn、Points.ResearchDecisionTurn 和 Points.DevelopedTurn 分别记录升本、研究判断及当回合发展流程结束。SavedFood/SavedGold 记录库存中已划给研究和升本的粮金，BudgetTurn 记录最近划拨的己方回合，随军队规划状态保存。其他旧AiPlan字段和批次类型保留读入兼容。新局创建新规划记忆，长期状态不存放在临时Context或静态全局。
 
 ### 1.2 Csv和ScriptableObject配置项
 
@@ -20,7 +20,7 @@ CrownAiStrategicPoint 保存位置、前线/临时标记、目标、桥路身份
 | 共享及角色tactics | 目标、位置、行为、行军与赶路后评分图；目标/位置温度及TargetGoalProgressWeight由兵种Parameters.Double注入 |
 | 单位/攻击/科技/地图配置 | 正式战力、训练、维护、克制、地形、桥路与研究资格 |
 
-支点参数需有限且满足范围约束，方向权重允许非负有限值，关闭权重不改变原有因素。角色 UpgradeScoreTask、UpgradeTechnologyTargets 和 DevelopmentTemperature 参与默认升本目标判定；AiSkipDevelopmentScore 提供跳过候选。原战线/编制及其他发展资产仍是兼容配置库，默认GrandStrategyTask不再调用旧批次规划和科技资金积累。
+支点参数需有限且满足范围约束，方向权重允许非负有限值，关闭权重不改变原有因素。执政官研究清单以募兵制衔接职业军人。主城进入第二时代起，支点选兵和编制征召按角色配置对带 Militia 标签且无 Crossbow 标签的候选扣分。兼有 Militia 和 Crossbow 标签的候选从第三时代起使用独立扣分值。名册 RecruitBaseMultiplier 缩放支点选兵的基础战力与机动分，也缩放征召图的基础分，未配置的条目按原值评分。角色 UpgradeScoreTask、UpgradeTechnologyTargets 和 DevelopmentTemperature 参与默认升本目标判定；AiSkipDevelopmentScore 提供跳过候选。原战线/编制及其他发展资产仍是兼容配置库，默认 GrandStrategyTask 使用支点规划。每回合发展资金来自角色的 DevelopmentFundFoodPerTurn 和 DevelopmentFundGoldPerTurn。DevelopmentIncomePercent 按回合实际粮金产出分别计算额外收入，向下取整。预测与结算共用计算，只有结算将额外入库额计入预留。
 
 ## 2. 逻辑驱动
 
@@ -50,13 +50,15 @@ StageGroup就绪、身份横幅和UI阻挡允许后才规划。队列或移动�
 
 CrownAiPlanner.Next → AiFiveLayerDecision → CrownAiFiveLayers.Plan：每己方回合用已知据点的步行距离分水岭生成支点，目标沿正式路径拉伸；群岛按去桥后的陆地区域与桥连通分量生成岛间需求。局部敌我战力按占地距离衰减，承诺按同点或同路线汇总。守军、专门中立占领及独立指派共用原职责和原生导航。附近已知中立据点和已承诺的中立目标生成 N: 标识的复用支点对象，仅在 NeutralNeedsReinforcement 存在真实缺口时优先分配自由单位和生产订单；EnsureNeutralPoint/RefreshNeutralPoint 通过 FrontNeutral 设置中立点 Front 标记：先汇总所有 RoleAi 的存活占领部队及有效中立任务记忆，把各自目标加入对应玩家的预测归属；实际据点归属作为已占领源。未派兵中立点仅按当前实际据点的步行距离预估归属，同距保留多方声明，不以新预估中立点递归向外扩张。然后复用 CrownFrontTopology 已合并的据点路线，在同队预测区域相接的节点保持后方，不同队区域的边界以及敌方预测区内的目标判为前线；第三方 AI 同样参与，不局限当前对手。该全局战略预测按用户要求使用所有 AI 派遣，个体战术观察、目标可见性及候选合法性仍沿原规则。不可步行到达的目标不参与己方扩张；中立守军不作为一个预测领地队伍。前线需求取固定最低占领战力与可见守军优势需求较大者，后方不设战力下限，NeutralNeedsReinforcement 仅检查是否尚无派遣单位；RearNeutralCovered 同时约束普通支点候选、现有路线、生产候选和出生指派，后方已有占领单位时不再新增。已承诺的远处目标也复用该入口；已分配存活单位持续承担 Capture 职责直到目标失效。最低值仅用于 AI 兵力承诺，不改变正式占领资格或单位数量要求。普通支点候选跳过此类专用对象，已足额的中立目标也退出生产候选。中立占领职责优先级高于普通支点；PlanPoints 在选择守备前从仍有效的 Capture 职责恢复 Neutral 记忆，守备候选排除这些单位。Assign 为新兵及路线上的中立目标同步 Neutral，普通支点重选不再接管占领军。前后方改变时只更新新需求，已有占领军保持目标；观察到目标不再中立或单位死亡后释放。全局预测声明和实际归属改变时重算派生数组，数组在本对局复用，声明临时列表走 SimplePool；不消耗战斗或规划随机数。
 
-部署优先，随后每己方回合判断一次升本：主城低于角色上限、没有升级订单且没有已承诺目标时，ChooseUpgrade 发布科技完成数、当前时代完成数与角色目标数、费用可支付性、黄金收入、己方回合、可见主城威胁和中立兵力缺口；通过 CrownAiScoring.Evaluate 执行角色 UpgradeScoreTask 与 AiSkipDevelopmentScore，再经 Choose 和角色发展温度选择。只有选中升本才保存目标，并按 CrownRulesData 的正式费用全额保留资源；库存不足不阻止目标判定。已有目标不重跑评分，不重复抽选。粮金不足、主城订单或敌军阻挡不清除有效目标，下一己方回合继续通过 UpgradeProblem 尝试；同回合后续指令不重复判断。升级在提交时完成并释放储备，后续回合可决定下一等级；主城丢失、目标完成或超过角色上限时清理。CrownAiFiveLayers.ReserveDevelopment 在回合结算与经济规划时刷新目标储备，RecruitResources 对 AI 返回真实库存扣除储备后的非负余额，对本地玩家返回全部库存。研究候选也按该余额检查，支付研究不释放有效升本目标；PaidDevelopment 在等级提升后清理已付款目标。储备不产生或转移资源，不免除正常维修结算。
+部署后，ChooseDevelopment 依次判断升本、研究和建设。每次只返回一个动作，下一次调用按最新库存和预留继续处理尚未判断的类别。升本评分和研究优先级各自与暂缓分比较；已承诺升本且具备支付条件时直接提交。建设独立使用据点压力和阶段收益来选择订单。CrownAiFiveLayers.ReserveDevelopment 在回合结算与经济规划时刷新目标储备，每个己方回合只划拨一次，粮金各自以库存为限。RecruitResources 按各资源分别扣除累计专项余额与升本目标费用中的较大值，本地玩家可用全部库存。研究保留已承诺的升本费用，每个己方回合按角色顺序检查候选；专项余额足以支付该项研究或可用库存满足富余条件时可选。NextConstruction 对每个有合法阶段的据点独立抽选建设或暂缓。建设分固定，不建分按范围内可见敌方参战者与己方存活单位的实际战力比线性增长并封顶。敌军为空时不建分为零，仅有敌军时封顶；对局发展完成检查绕开此抽选。通过据点的合法资源建设阶段按下一回合粮金预计毛产出计算占比缺口。角色 TargetFoodParts 与 TargetGoldParts 定义目标；两项产出均为零时按均分处理。用候选阶段替换同路线当前阶段，通过 BuildingIncomeWithStages 计算据点净增产，再按短缺资源的线性权重评分。候选用角色 DevelopmentTemperature 和规划随机状态做 Softmax 抽选，抽中后才检查发展预算；付不起时本次不建造。没有资源候选时沿用普通建筑选择与兵种绑定。PaidDevelopment 在研究、建设或升本成功付款后按实际费用冲减发展余额。主城与角色名单内可研究科技全部完成，且己方据点没有剩余合法建设或在途订单时，清零预留；比例加成继续入库。
 
 NeutralCaptureShortage 以己方已知中立目标到最近己方据点的真实步行距离和 StrategicPoints.LocalRadius 判断附近范围，仅汇总目标及贴邻可见中立守军，并仅将该目标存活己方 Capture 职责计为派遣兵力。战力共用 CrownCombatPowerRules。缺口是派遣战力相对守军优势需求的不足比例，裁剪后取所有附近目标最大值；无守军、隐藏守军、未知或不可达目标不产生扣分。三张旧升本图在紧急排除前按缺口扣分并记录因素，具体倍率和分值由图配置维护。
 
+哥布林队长通过角色研究顺序和兵种名册共用五层决策。名册的 RecruitBaseMultiplier 调整基础征召评分，使萨满的基础倾向低于小子和臼炮；野猪骑士和重装哥布林均使用前排位置。支点选兵先由 RecruitProblems 按发展预留后的预算筛选，再给需要黄金的合法候选加上角色 StrategicPoints.AffordableGoldUnitBonus。需要粮食的合法候选按名册条目的 AffordableFoodBonus 加分，队长仅为重装哥布林和野猪骑士配置此项。
+
 科技保留原研究节奏，再按支点缺口与距离选择生产点；兵种比较战力/人口、行程、资源压力、克制、远程比例与治疗需求。训练支付/出生继续经过原经济入口；出生时按生产目标接入独立职责，目标失效则在后续回合重分配。关键入口为 CrownAiFiveLayers.Economy、RecruitResources、ReserveDevelopment；角色主城上限与名册资格继续生效。
 
-单位行动继续复用CrownAiSystem.BuildUnitActions及原射程、移动、站位和技能规则。相邻支点迁移、远目标接近集结与战斗机会均为软决策，不能保证每次行动净前进或所有桥路持续交战。
+共享兵种战术中的 StandoffSkill 指定需要比较射击位置和散射区域的技能，ChainSkillWeights 为弹射技能的预览收益配置权重。CrownSkillRules.AiAction 使用当前视野、可达格和技能预览选择目标，移动后重新判断。单位行动继续复用CrownAiSystem.BuildUnitActions及原射程、移动、站位和技能规则。相邻支点迁移、远目标接近集结与战斗机会均为软决策，不能保证每次行动净前进或所有桥路持续交战。
 
 ## 3. 所属GameStage
 

@@ -41,7 +41,11 @@
 | 巨角抛物 | Northern_HalfMammoth_HornToss | 原地抬角，首帧播放「厚重挥动」，与该侧全部目标的飞行同刻开始 |
 | 受击 | Northern_HalfMammoth_HitReaction_Light、Heavy | LightHit/HeavyHit，死亡复用Heavy |
 
+召唤亮相使用 `Northern_HalfMammoth_RitualEntrance`。
+
 ## 8. 动画剧本
+
+大本营四格内显形后抬头嘶吼。第 0.52 秒切入嘶吼帧，同时播放 `Crown_Death_Mammoth`，口前出现向外传播的折射波，随后回到待机。
 
 疲劳时低头耸肩，一手扶接地长矛，另一手扶前腿。四蹄前后错开，远侧后蹄从腹下露出，两帧共用支撑姿势和矛尾落点。吸气时闭口，呼气时微张口并下沉胸肩。行动/受击结束后按当前疲劳状态恢复，所属阵营回合开始恢复普通待机。
 

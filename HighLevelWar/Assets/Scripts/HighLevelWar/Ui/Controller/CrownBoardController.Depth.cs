@@ -8,16 +8,65 @@ namespace HighLevelWar
     {
         private CrownMapRuntimeInfo drawingMap;
         private int terrainTileCount,forestBake=-1;
+        private readonly List<(CrownForestTemplatePlacement Placement,int Mask)> forestLayers=new();
+        private readonly Dictionary<(CrownCell Cell,string Atlas,Rect Uv,Rect Bounds,float Outline),int> forestGroups=new();
+        private readonly List<(CrownTileController Tile,CrownCell Cell,int Mask)> fadingForests=new();
         private void RefreshForestDrawings(CrownMapDefinition map)
         {
             var forests=component.Terrain.Forests;
-            if(forestBake==forests.BakeCount)return;
-            int count=terrainTileCount;
+            var factions=component.Terrain.Factions;
+            if(forestBake==forests.BakeCount && (factions.IsTransitioning || fadingForests.Count==0))
+            {
+                foreach(var layer in fadingForests)
+                    layer.Tile.SetForestOpacity(factions.DrawingWeight(layer.Cell,layer.Mask));
+                return;
+            }
+
+            forestGroups.Clear();
+            fadingForests.Clear();
+            int retained=0;
+            if(forestBake>=0 && factions.IsTransitioning)
+            {
+                // A second capture can start while more than one previous palette is visible.
+                for(int i=0;i<forestLayers.Count;i++)
+                {
+                    var layer=forestLayers[i];
+                    var cell=layer.Placement.Cell;
+                    int mask=layer.Mask & ~(1<<(1+factions.FactionAt(cell)));
+                    if(mask!=0 && factions.DrawingWeight(cell,mask)>0)
+                        forestLayers[retained++]=(layer.Placement,mask);
+                }
+            }
+            forestLayers.RemoveRange(retained,forestLayers.Count-retained);
+            for(int i=0;i<retained;i++)forestGroups.Add(Key(forestLayers[i].Placement),i);
             foreach(var placement in forests.Placements)
             {
-                if(count>=m_View.Tiles.ItemWrapper.Count)m_View.Tiles.AddItem<CrownTileController>();
-                m_View.Tiles.GetItem<CrownTileController>(count++).BindForest(placement,map,forests.DrawingMaterial(placement));
+                var key=Key(placement);
+                int mask=1<<(1+factions.FactionAt(placement.Cell));
+                if(forestGroups.TryGetValue(key,out int index))
+                    forestLayers[index]=(placement,forestLayers[index].Mask|mask);
+                else
+                {
+                    forestGroups.Add(key,forestLayers.Count);
+                    forestLayers.Add((placement,mask));
+                }
             }
+
+            int count=terrainTileCount;
+            foreach(var layer in forestLayers)
+            {
+                var placement=layer.Placement;
+                if(count>=m_View.Tiles.ItemWrapper.Count)m_View.Tiles.AddItem<CrownTileController>();
+                var tile=m_View.Tiles.GetItem<CrownTileController>(count++);
+                tile.BindForest(placement,map,forests.DrawingMaterial(placement));
+                float opacity=factions.DrawingWeight(placement.Cell,layer.Mask);
+                tile.SetForestOpacity(opacity);
+                int target=1<<(1+factions.FactionAt(placement.Cell));
+                if(factions.IsTransitioning && opacity!=((target&layer.Mask)!=0?1f:0f))
+                    fadingForests.Add((tile,placement.Cell,layer.Mask));
+            }
+            static (CrownCell,string,Rect,Rect,float) Key(CrownForestTemplatePlacement p)=>
+                (p.Cell,p.AtlasSpriteKey,p.Template.SourceUv,p.DrawRect,p.OutlinePixels);
             while(m_View.Tiles.ItemWrapper.Count>count)m_View.Tiles.RemoveItem(m_View.Tiles.ItemWrapper.Count-1);
             forestBake=forests.BakeCount;
         }
@@ -48,7 +97,7 @@ namespace HighLevelWar
         {
             if(drawingMap==null)return;
             foreach(var village in villageDrawings)
-                village.Controller.SetDrawOrder(CrownSpriteOrder.Cell(village.SortCell.X,village.SortCell.Y,drawingMap.Width));
+                village.Controller.SetDrawOrder(village.DrawOrder);
             foreach(var part in settlementDrawings)
                 part.Controller.SetDrawOrder(CrownSpriteOrder.Effects-1);
             staticDepthDirty=false;
@@ -87,21 +136,21 @@ namespace HighLevelWar
         {if(unitCells.TryGetValue(id,out var previous)){RegisterUnitCells(id,previous,false);unitCells.Remove(id);}}
         private void ForgetUnitDrawing(CrownUnitController drawing)
         {ForgetUnitCell(drawing.DrawnUnitId);}
-        private bool CandidateOccludes(int index,Rect bounds)
+        private bool CandidateOccludes(int index,int unitOrder,Rect bounds)
         {
 #if UNITY_EDITOR
             OccluderChecks++;
 #endif
-            var model=villageByBuilding[index];return model!=null && model.IsModelVisible && model.DrawingRect.Overlaps(bounds);
+            var model=villageByBuilding[index];return model!=null && model.DrawOrder>unitOrder && model.IsModelVisible && model.DrawingRect.Overlaps(bounds);
         }
         private void RefreshLocalOcclusion(CrownUnitController drawing)
         {
             if(drawingMap==null || !unitCells.TryGetValue(drawing.DrawnUnitId,out var location))return;
-            bool covered=false;var bounds=drawing.DrawingRect;
+            bool covered=false;var bounds=drawing.DrawingRect;int unitOrder=drawingMap.Cells[location.Index].DrawOrder;
             if(location.Width==1 && location.Height==1)
             {
                 foreach(int index in drawingMap.Cells[location.Index].OcclusionSettlements)
-                    if(CandidateOccludes(index,bounds)){covered=true;break;}
+                    if(CandidateOccludes(index,unitOrder,bounds)){covered=true;break;}
             }
             else
             {
@@ -109,7 +158,7 @@ namespace HighLevelWar
                 for(int dy=0;dy<location.Height && y-dy>=0;dy++)
                 for(int dx=0;dx<location.Width && x+dx<drawingMap.Width;dx++)
                     foreach(int index in drawingMap.Cells[(y-dy)*drawingMap.Width+x+dx].OcclusionSettlements)localOccluders.Add(index);
-                foreach(int index in localOccluders)if(CandidateOccludes(index,bounds)){covered=true;break;}
+                foreach(int index in localOccluders)if(CandidateOccludes(index,unitOrder,bounds)){covered=true;break;}
             }
             drawing.SetBuildingOcclusion(covered);
         }

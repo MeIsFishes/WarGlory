@@ -37,9 +37,15 @@ namespace HighLevelWar.Editor
             }
             foreach(var faction in DataApi.GetEnumerator<CrownFactionCsvData>())
                 ImportImage("Crown/Art/UI/FactionBackdrops/"+faction.UnitBackdropKey+".png",264,330,false);
+            ImportAvatarDyeMasks();
             ResourcesDictionaryBuilder.BuildResourcesDictionary();
             ResourceApi.EditorOperation.RefreshResourcesIndex();
             return count+" simplified unit avatars and 4 faction backdrops imported; hero recruitment portraits unchanged";
+        }
+
+        public static void ImportAvatarDyeMasks()
+        {
+            ImportImage("Crown/Art/UI/Crown_AvatarDyeMasks.png", 1088, 544, true);
         }
 
         private static int AvatarDisplaySize(CrownUnitCsvData unit)

@@ -1,0 +1,21 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownBuff",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": { "Tasks": ["Heal"] },
+      "Conditions": { "Enter": [], "During": [], "Exit": [] }
+    },
+    {
+      "Name": "Heal",
+      "Type": "HighLevelWar.TaskOnceCrownAttackLifesteal",
+      "Fields": {},
+      "ConnectPoints": {},
+      "Conditions": { "Enter": [], "During": [], "Exit": [] }
+    }
+  ]
+}

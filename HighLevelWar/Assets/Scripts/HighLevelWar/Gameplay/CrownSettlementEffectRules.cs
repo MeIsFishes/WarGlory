@@ -7,6 +7,33 @@ namespace HighLevelWar
     /// <summary>Authoring validation and Task-backed effects of the current completed building stages.</summary>
     public static class CrownSettlementEffectRules
     {
+        internal static void FireBuildingShots(CrownBattleState state)
+        {
+            int owner = state.CurrentPlayer;
+            var army = state.Armies[owner];
+            string settlementAttack = CrownTechnologyRules.Capability(state, owner, null, "SettlementAttack")?.AttackId;
+            foreach (var site in CrownBoardRules.Map(state).Buildings)
+            {
+                if (CrownBoardRules.Building(state, site.Id)?.Owner != owner) continue;
+                string attackId = site.Headquarters ? CrownHeadquartersCsvData.Get(army.Info.Faction).AttackId : settlementAttack;
+                if (string.IsNullOrEmpty(attackId)) continue;
+                var attack = new CrownAttackProfile(army, attackId);
+                int minRange = attack.MinRange, maxRange = attack.MaxRange;
+                CrownUnitState target = null;
+                uint count = 0;
+                foreach (var unit in state.Units)
+                {
+                    if (unit.Hp <= 0 || !CrownTeamRules.IsEnemy(state, owner, unit.Owner)) continue;
+                    var footprint = CrownBoardRules.Footprint(unit);
+                    if (!CrownAttackRules.InRange(footprint.DistanceTo(site), minRange, maxRange)) continue;
+                    // Reservoir sampling gives each unit one chance regardless of its footprint size.
+                    if (++count == 1 || CrownCombatRules.NextRandom(state, count) == 0) target = unit;
+                }
+                if (target == null) continue;
+                CrownCombatRules.ApplyBuildingAttack(state, site, owner, target, attack);
+            }
+        }
+
         private static readonly ECrownUnitTag m_KnownTags = BuildKnownTags();
         private static ECrownUnitTag BuildKnownTags()
         {
@@ -210,7 +237,7 @@ namespace HighLevelWar
         }
         private static bool SameSource(CrownAttributeSource a,CrownAttributeSource b)
         {
-            if(a.Layer!=b.Layer || a.AllTags!=b.AllTags || a.AnyTags!=b.AnyTags || a.ExcludedTags!=b.ExcludedTags ||
+            if(a.MinimumBaseMove!=b.MinimumBaseMove || a.Layer!=b.Layer || a.AllTags!=b.AllTags || a.AnyTags!=b.AnyTags || a.ExcludedTags!=b.ExcludedTags ||
                 a.AttackAllTags!=b.AttackAllTags || a.AttackAnyTags!=b.AttackAnyTags || a.AttackExcludedTags!=b.AttackExcludedTags ||
                 (a.UnitId??"")!=(b.UnitId??"") || (a.ExcludedUnitId??"")!=(b.ExcludedUnitId??"") ||
                 (a.Duration??"")!=(b.Duration??"") ||

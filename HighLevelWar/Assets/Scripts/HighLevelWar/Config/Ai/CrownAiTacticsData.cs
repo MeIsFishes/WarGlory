@@ -13,6 +13,8 @@ namespace HighLevelWar
     }
     public sealed class CrownAiUnitTacticsData
     {
+        public string StandoffSkill;
+        public Dictionary<string,double> ChainSkillWeights;
         public string UnitId,PrimaryAttackId,TargetTask,PositionTask,BehaviorTask,MarchScoreTask,AfterMarchAttackTask;
         public CrownAiBlackboard Parameters;
         public TaskBlackboardInjection Blackboard;

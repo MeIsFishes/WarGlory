@@ -9,7 +9,7 @@
 | Id / NameKey / DescriptionKey / IconKey | 独立升级及双语/资源键，加入对应英雄UpgradeIds后才成为选项 |
 | PrerequisiteIds | 分号分隔，全部已学；不得自身、重复、跨英雄选项集合或成环 |
 | DisabledUpgradeIds | 分号分隔；任一方向声明即双向互斥，不得自身/重复/跨集合或冲突直接前置 |
-| Row | 从 0 开始的展示行号，空白与 0 均表示第一行。列按 UpgradeIds 顺序分配，每行最多八项，共三行 |
+| Row | 从 0 开始的自定义展示行号。存在大于 0 的行号时，空白与 0 表示第一行，同行按 UpgradeIds 顺序排列。全为空白或 0 时，按 UpgradeIds 顺序每八项自动换行。界面最多支持三行 |
 | PointCost / MaxPurchases | 当前PointCost至少1、MaxPurchases必须1 |
 | ResponseTargets / TaskKeys / TaskBlackboard | 配对语义见[响应配置](../edit-technology/configuration-and-tasks.md#csv与研究)；英雄额外要求含Attributes |
 | IconUv | 归一化x;y;width;height，空值全图；裁剪语义见[技能字段](../edit-unit-ability/tasks-and-csv.md#配置源与字段) |

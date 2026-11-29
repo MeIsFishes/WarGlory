@@ -1,54 +1,58 @@
-# 冰女巫
+# 索菲亚 · 寒冰之女
 
 ## 1. 基本信息与一句话描述
 
-`Northern_IceWitch`，北境之民三本盟友：投射寒冰长矛，近身以法杖自卫。
+北境之民英雄，英雄 ID 为 `ANNA`，单位 ID 为 `Northern_IceWitch`。
 
-## 2. 单位定位
+## 2. 英雄定位
 
-护盾保护的远程魔法单位，使用贡品招募并支付盟友维护费。
+生命 45，护甲 0，移动 4，远程冰矛攻击 13～17，射程 2。索菲亚可以按升级选择范围减速、单体控制和友军防护。
 
 ## 3. 外观与武装
 
-露出的金白长发、深蓝冬袍与毛领、木质冰晶法杖；无帽、兜帽或头冠。自然肤色、木杆及冰晶保持原材质，衣物参与阵营染色。
+索菲亚戴灰蓝宽檐尖帽，帽带与皮腰带呼应。灰蓝外袍叠穿米白内裙，二级加肩巾，三级起采用原冰女巫式白毛领与雪纹前襟，五级在外层加长斗篷。一级、二级持分叉木杖，三级起杖头嵌入冰晶，五级以木环托住蓝晶。普通待机时另一只手自然抬起，指尖周围留空，口鼻前无吐息效果。每级各有 A、B 两帧。[五级待机对照](../../../media/art/anna/anna-idle.png)
 
 ## 4. 攻击与特殊行为
 
-`Northern_IceWitch_IceSpear`投射独立冰矛并播放冰霜命中，`Northern_IceWitch_Staff`为贴身物理攻击；两种模式分别路由。SP按单位规则出生满值并自然恢复。
+`Northern_IceWitch_IceSpear` 从掌心投射带冰雾拖尾的冰弹，命中触发冰轻受击。`Northern_IceWitch_Staff` 为法杖敲击，贴身造成与帝国弓箭手匕首相同的基础物理伤害；两种模式分别路由。SP按单位规则出生满值并自然恢复。
 
 ## 5. 天生技能
 
-`ally-upkeep`（盟友维护费）为现有被动，回合开始按单位维护费统一结算；欠费沿既有生命损失与欠费标记处理。
+技巧娴熟（`morgan-proficiency`）、英雄坚韧（`hero-tenacity`）。
 
 ## 6. 可获得技能
 
-无单位专属后续主动技能配置。
+冰霜新星、冰封禁制和寒冰护体分别由对应的同名升级授予。被动魔法护盾由与摩根共享的升级授予。选项顺序和前置关系见第 10 节。
 
 ## 7. 动画清单
 
-正式动画位于`Assets/Resources/Crown/Data/Animations/Northern_IceWitch/`。
-
-| 用途 | 实际动画ID | 条件与循环 |
-| --- | --- | --- |
-| 待机 | Northern_IceWitch_Idle | NotMoving，双帧2～3秒交替 |
-| 疲劳 | Northern_IceWitch_Fatigue | NotMoving，独立双帧各0.8秒 |
-| 移动 | Northern_IceWitch_Movement | Moving，双帧各0.6秒 |
-| 冰矛 | Northern_IceWitch_PrimaryAttack_Release | NotMoving，单施放姿态 |
-| 法杖 | Northern_IceWitch_MeleeAttack_A、B | NotMoving，两个单帧候选 |
-| 受击 | Northern_IceWitch_HitReaction_Light、Heavy | LightHit/HeavyHit，死亡复用Heavy |
+每级普通待机两帧、移动两帧、施法一帧、近战两帧、轻重受击各一帧、疲劳两帧，共十一张。寒冰护体另有独立的同级举杖帧。冰矛从伸出的掌心发射，冰封禁制和寒冰护体的光效分别贴合各自动作的杖尖。轻击和重击按受击强度选择，死亡复用重受击。所有等级的动画组位于 `Assets/Resources/Crown/Data/Animations/Northern_IceWitch/`，以 `Northern_IceWitch_Anna_Level` 和等级起名。[五级基础动作](../../../media/art/anna/anna-all-frames.png)
 
 ## 8. 动画剧本
 
-低头俯身，一手扶接地冰晶法杖，另一只戴手套的手扶腿喘息；保留金白长发、毛领、雪花纹裙与腰袋。两张完整姿态以胸肩的小幅变化构成呼吸，不缩放或平移整图；正式帧配准保持相对普通待机A的支撑基线和体型。行动/受击结束后按当前疲劳状态恢复，所属阵营回合开始恢复普通待机。
-
-双待机保持法杖与身体尺度，移动完整换脚。冰矛从正式LaunchOffset发出，独立`Crown_NOR_IceSpear`沿原投射物时钟飞行，抵达后进入`Northern_FrostBreath_Impact`六帧命中；本体保持单施放姿态。法杖为独立挥击候选，受击按实际强度选择，死亡重受击渐隐。
-
-死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
+移动 A 迈步，B 收步并抬起后脚跟；同一只手持杖。两张近战候选姿态均以靠杖头的左手反握、靠杖尾的右手正握。疲劳时一手扶杖，一手支撑大腿。受击时重心后移或下沉。施法时自由手抬起，冰矛投射物和冰霜命中使用独立表现资源。致死重受击沿用人类死亡音效。各级动作使用该级固定长度的法杖，按握点旋转。[移动实图](../../../media/art/anna/anna-movement.png) · [近战实图](../../../media/art/anna/anna-melee.png)
 
 ## 9. 配置与资源索引
 
-征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Northern_IceWitch_Transparent`，采用当前待机参照的蓝底三头身无五官像素像；原PortraitKey继续承担模型图用途，详情使用当前普通Idle首帧预览。
+`CrownHeroCsvData.ANNA` 指向北境单位 `Northern_IceWitch`。招募身份胸像为 `Crown_Anna_Portrait`，单位简版头像为 `Crown_Avatar_Anna_Transparent`。五级模型依次为 `Anna_Level1` 至 `Anna_Level5`，均通过 `Northern_IceWitch` 单位布局渲染。各级预览为对应的 `Crown_Anna_L1_Idle_A` 至 `Crown_Anna_L5_Idle_A`。
 
-单位/攻击/模型及技能见各同名CSV；北境阵营及AI普通招募包含本单位。主体`Crown/Art/Units/FlatFrames/Northern_IceWitch/`，头像`Crown_NOR_WIT_Portrait`，预览`Crown_NOR_WIT_Preview`，双语`CROWN_NOR_WIT_NAME/DESC`。冰矛与命中特效为独立资源。
+## 10. 升级项
 
-疲劳正式资产：Northern_IceWitch_Fatigue，位于同外观Animations目录；完整原图与运行图沿各自Fatigue子目录镜像保存。[疲劳双向采样](../../../media/art/fatigue/northern-ice-witch-fatigue-native-frames.png)与[全部姿态镜像/染色](../../../media/art/fatigue/northern-ice-witch-all-poses.png)均为固定镜头同尺度Edit Mode生产Controller证据，非游戏截图。[本轮完整源图与提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/northern-casters-beasts-prompts.json)仅作制作追溯，实际参数以正式动画资产为准。
+每项升级消耗 1 点。三种主动技能基础消耗均为 30 SP，冷却 1 回合。[升级项实图](../../../media/art/anna/anna-upgrades.png)
+
+| 升级项 | ID | 前置 | 效果 |
+| --- | --- | --- | --- |
+| 冰霜新星 | `ANNA-NOVA` | — | 射程 4，目标点十字范围内敌人受到 5～8 点魔法伤害，下个己方回合内移动力降低 2。 |
+| 碎冰击 | `ANNA-SHATTER` | 冰霜新星 | 新星伤害下限提高 3、上限提高 5，消耗增加 5 SP。 |
+| 绝对零度 | `ANNA-ZERO` | 冰霜新星 | 新星移动力惩罚提高 1，移动力最低为 1。 |
+| 寒冰扩散 | `ANNA-SPREAD` | 冰霜新星 | 新星覆盖中心及周围共九格，消耗增加 10 SP。 |
+| 冰封禁制 | `ANNA-PRISON` | — | 射程 2，敌人受到 5～8 点魔法伤害并冰冻一回合，基础目标排除英雄和巨型单位。 |
+| 冰息凝结 | `ANNA-HERO` | 冰封禁制 | 允许选择英雄。 |
+| 冰息超载 | `ANNA-GIANT` | 冰封禁制 | 允许选择巨型单位。 |
+| 刺骨严寒 | `ANNA-COLD` | 冰封禁制 | 禁制伤害下限提高 8、上限提高 12，消耗增加 5 SP。 |
+| 寒冰护体 | `ANNA-WARD` | — | 自身及两格内友军获得 15 点魔法护盾。 |
+| 冬眠 | `ANNA-SLEEP` | 寒冰护体 | 受护者位于施法者疆域时恢复 8 点生命。 |
+| 不可侵犯 | `ANNA-AEGIS` | 寒冰护体 | 改为给予 20 点全伤害护盾，消耗增加 5 SP。 |
+| 魔法护盾 | `MORGAN-BARRIER` | — | 与摩根相同，成功施法后自身获得 4 加英雄等级点魔法护盾。 |
+
+十二项按身份表中的顺序读取，采用默认换行。每项可购买一次，前置之外没有互斥。魔法护盾直接授予摩根同一个被动 `morgan-barrier`。

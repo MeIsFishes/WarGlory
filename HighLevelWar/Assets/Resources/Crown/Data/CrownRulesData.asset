@@ -25,11 +25,11 @@ MonoBehaviour:
   RepairPercent: 20
   UpkeepHpLossPercent: 20
   ScatterCells: 5
-  InitialFood: 100
+  InitialFood: 200
   InitialGold: 50
   HeadquartersFood: 100
   HeadquartersGold: 40
   HeadquartersFoodPerTier: 25
   HeadquartersGoldPerTier: 10
   UpgradeFood: 2c01000058020000
-  UpgradeGold: 64000000fa000000
+  UpgradeGold: 6400000090010000

@@ -16,7 +16,5 @@ TaskOnceFrameAnimationSound；BbxCommon.TaskOnceFrameAnimationSound。
 - Pitch，float，播放速度与音高；可空，默认 1；允许大于 0 且不超过 3 的有限值，0、负值、NaN 和无穷值无效。
 - PanStereo，float，立体声偏移；可空，默认 0 居中，范围 -1 至 1，负值偏左、正值偏右，非有限值无效。
 - Priority，int，声部优先级；可空，默认 128，范围 0 至 256，0 最高，负值无效。
-- GroupKey，string，声音生命周期及并发隔离分组；可空，默认空字符串，空表示无命名分组。
-- ConcurrencyKey，string，同组同类声音并发键；可空，默认空字符串，空表示不参与此类并发管理。
-- MaxConcurrent，int，同组同类声音并发上限；可空，默认 0 表示不限制，正值限制请求数并拒绝超过上限的新请求，负值无效。
-- ConcurrencyVolumeFalloff，float，同类叠音衰减；可空，默认 0 表示不重新平衡，范围 0 至 1，正值由 AudioApi 按播放先后进行权重归一化，负值及非有限值无效。
+- GroupKey，string，声音生命周期分组，可用于整组停止。
+- ConcurrencyKey、MaxConcurrent、ConcurrencyVolumeFalloff 为旧图兼容字段，播放时忽略。

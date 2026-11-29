@@ -23,7 +23,7 @@ MonoBehaviour:
     Name: CROWN_MAP_TEXT_009
     Width: 24
     Height: 18
-    InitialFood: 100
+    InitialFood: 200
     InitialGold: 50
     BattleLayoutRevision: 1
     Objective: CROWN_MAP_TEXT_001
@@ -1534,7 +1534,7 @@ MonoBehaviour:
     Name: "\u5B89\u585E\u5217\u5C9B"
     Width: 50
     Height: 50
-    InitialFood: 100
+    InitialFood: 200
     InitialGold: 50
     BattleLayoutRevision: 0
     Objective: 

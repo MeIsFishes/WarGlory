@@ -9,6 +9,19 @@ namespace HighLevelWar
         public int LocalRadius = 5, NeutralSlots = 2;
         public double Temperature = 20, RecruitTemperature = 20, DistancePenalty = .5, PointBase = 40, TargetBonus = 22, BoundaryPenalty = 20;
         public double AdjacentDirectionWeight = 12, StayBonus = 4, NeedReward = 12, ExcessPenalty = 12, RouteNeedBonus = 20, StageRatio = .22;
+        public double AffordableGoldUnitBonus;
+        public double NonCrossbowMilitiaPenaltyFromTierTwo;
+        public double CrossbowMilitiaPenaltyFromTierThree;
+
+        public double MilitiaRecruitPenalty(int headquartersTier, ECrownUnitTag tags)
+        {
+            if (headquartersTier < 2 || (tags & ECrownUnitTag.Militia) == 0)
+                return 0;
+            if ((tags & ECrownUnitTag.Crossbow) == 0)
+                return NonCrossbowMilitiaPenaltyFromTierTwo;
+            return headquartersTier >= 3 ? CrossbowMilitiaPenaltyFromTierThree : 0;
+        }
+
         public string Problem()
         {
             if (LocalRadius < 1 || LocalRadius > 16 || NeutralSlots < 0 || NeutralSlots > 16)
@@ -26,6 +39,9 @@ namespace HighLevelWar
                 NeedReward,
                 ExcessPenalty,
                 RouteNeedBonus,
+                AffordableGoldUnitBonus,
+                NonCrossbowMilitiaPenaltyFromTierTwo,
+                CrossbowMilitiaPenaltyFromTierThree,
                 StageRatio
             }
 
@@ -182,10 +198,15 @@ namespace HighLevelWar
         }
 
         public CrownFaction Faction;
-        /// <summary>Localized menu hint only; never used for AI decisions.</summary>
-        public string DifficultyKey;
+        /// <summary>Menu rating only; never used for AI decisions.</summary>
+        public int DifficultyStars;
         public int DisplayOrder, MaxBaseTier;
-        public int TechnologyFundFoodPerTurn = 20, TechnologyFundGoldPerTurn = 20;
+        public int DevelopmentIncomePercent;
+        public int TargetFoodParts=3, TargetGoldParts=2;
+        public int DevelopmentFundFoodPerTurn = 20, DevelopmentFundGoldPerTurn = 20;
+        // Accept existing external role JSON when it is loaded by LitJson.
+        public int TechnologyFundFoodPerTurn { set => DevelopmentFundFoodPerTurn = value; }
+        public int TechnologyFundGoldPerTurn { set => DevelopmentFundGoldPerTurn = value; }
         public int MaxWaitTurns, StalledTurns, MaxFlanks;
         public int CautiousRiskPercent, AggressiveRiskPercent;
         public bool Enabled;

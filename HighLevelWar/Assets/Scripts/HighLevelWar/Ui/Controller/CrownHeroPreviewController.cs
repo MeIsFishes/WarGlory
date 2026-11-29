@@ -9,14 +9,14 @@ namespace HighLevelWar
         private ListenableItemListener m_Changed;
         private RectTransform m_Menu;
         private string m_UnitId;
-        private int m_Player,m_Turn;
+        private int m_Player;
         protected override void InitListeners()=>m_Changed=ModelWrapper.CreateVariableDirtyListener<int>(EControllerLifeCycle.Show,_=>Refresh());
         public void Open(RectTransform menu,string unitId,int player)
         {
             var battle=EcsApi.GetSingletonRawComponent<CrownBattleComponent>();
-            if(battle?.State==null || player!=CrownObserver.Player(battle.State) || !CrownObserver.IsLocal(battle.State,player))return;
+            if(battle?.State==null || player!=CrownObserver.PanelPlayer(battle.State) || !CrownObserver.IsLocal(battle.State,player))return;
             m_Menu=menu;m_UnitId=unitId;
-            m_Player=player;m_Turn=battle.State.CurrentPlayer;
+            m_Player=player;
             if(IsShown())Refresh();else Show();
             m_View.AbilityTooltip.gameObject.SetActive(false);
             m_View.OptionScroll.horizontalNormalizedPosition=0;
@@ -31,7 +31,7 @@ namespace HighLevelWar
         private void Refresh()
         {
             var state=m_Battle?.State;var hero=CrownHeroRules.Definition(m_UnitId);
-            if(state==null || hero==null || state.CurrentPlayer!=m_Turn || CrownObserver.Player(state)!=m_Player){Hide();return;}
+            if(state==null || hero==null || CrownObserver.PanelPlayer(state)!=m_Player){Hide();return;}
             var stats=CrownAttributeRules.ForPlayer(state,m_Player,m_UnitId);
             m_View.Title.text=hero.DisplayName;
             m_View.Metadata.text=LocApi.GetLocText("CROWN_HERO_PREVIEW_FACTION",CrownFactionCsvData.Get(hero.Faction).DisplayName);
@@ -52,7 +52,7 @@ namespace HighLevelWar
             m_View.AttributeIcons[7].gameObject.SetActive(stats.Strikes!=1);
             var home=CrownTechnologyRules.Headquarters(state,m_Player);
             var problems=CrownEconomyRules.RecruitProblems(state,home,stats,choosePlacement:true);
-            bool readOnly=!CrownObserver.CanControl(state) || state.Phase!=CrownPhase.Ready;
+            bool readOnly=!CrownObserver.CanOrderFromPanel(state) || state.Phase!=CrownPhase.Ready;
             m_View.Status.text=readOnly?LocApi.GetLocText("CROWN_HERO_READ_ONLY"):problems.Count==0?string.Empty:string.Join("\n",problems);
             m_View.CurrentAbility.text=LocApi.GetLocText("CROWN_HERO_CURRENT_ABILITIES")+"\n"+CrownUiText.UnitAbility(stats);
             float abilityWidth=m_View.CurrentAbilityScroll.viewport.rect.width;
@@ -128,7 +128,7 @@ namespace HighLevelWar
                 anchor.HasValue?top-th-board.PanelTopLeftInset(tooltip).y*scale:
                     Mathf.Clamp(m_View.Panel.anchoredPosition.y-halfHeight+th,bounds.yMin+bottomSpace+th,bounds.yMax-gap-th));
         }
-        protected override void OnCrownUpdate(float deltaTime){if(m_Menu==null || !m_Menu.gameObject.activeInHierarchy || m_Battle?.State==null || m_Battle.State.CurrentPlayer!=m_Turn || CrownObserver.Player(m_Battle.State)!=m_Player){Hide();return;}Position();}
+        protected override void OnCrownUpdate(float deltaTime){if(m_Menu==null || !m_Menu.gameObject.activeInHierarchy || m_Battle?.State==null || CrownObserver.PanelPlayer(m_Battle.State)!=m_Player){Hide();return;}Position();}
         protected override void OnUiHide(){m_View.Options.ClearItems();m_View.AbilityTooltip.gameObject.SetActive(false);m_Battle=null;m_Menu=null;m_UnitId=null;}
     }
 }

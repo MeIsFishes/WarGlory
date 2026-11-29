@@ -315,6 +315,9 @@ namespace HighLevelWar
             if(!CanAct() || component.State.Phase!=CrownPhase.Ready || component.Commands.Count>0)return;
             RefreshRecruitTargets();
             var anchor=RecruitAnchor(point,map);
+            if(CrownMythicRitualRules.BlocksEntry(component.State,component.State.CurrentPlayer,
+                new CrownUnitFootprint(anchor,recruitFootprint.Width,recruitFootprint.Height)))
+            {ShowPlayerNotice(CrownMythicRitualRules.NoEntryKey);return;}
             if(!recruitTargets.TryGetValue(anchor,out var building))return;
             var state=component.State;
             component.Commands.Enqueue(new CrownAction{Kind=revivalUnitId==0?CrownActionKind.Recruit:CrownActionKind.ReviveHero,
@@ -353,7 +356,7 @@ namespace HighLevelWar
             component?.State?.AttackPreviewCache?.Select(-1);
             ClearSkillBarPreview();ResetCombatPulse();selectedUnits.Clear();selectedSkill=null;relocationTarget=-1;tossSide=-1;CrownGroupOrderRules.Clear(orderPlans);
             groupReachable.Clear();groupMoveCells.Clear();groupAttackScratch.Clear();ClearUnitForeground();
-            leftHeld=rightHeld=boxing=rightPanned=false;combatWanted=false;combatTarget=combatRevision=combatSelection=-1;combatSkill=null;combatExpanded=false;combatLanguage=null;combatViewportHeight=-1;combatHp=combatShield=combatTemporaryShield=-1;
+            leftHeld=rightHeld=boxing=rightPanned=false;combatWanted=false;combatTarget=combatRevision=combatSelection=-1;combatSkill=null;combatExpanded=false;combatLanguage=null;combatViewportHeight=-1;combatHp=combatShield=combatTemporaryShield=combatPhysicalBarrier=combatMagicalBarrier=-1;
             m_View.SelectionBox.gameObject.SetActive(false);m_View.CombatFade.alpha=0;m_View.SkillPanel.gameObject.SetActive(false);
             RefreshHeroProgression(null);
             ClearHeroFeedback();
@@ -478,6 +481,8 @@ namespace HighLevelWar
                     {relocationTarget=-1;ShowSkillProblem(LocApi.GetLocText("CROWN_SKILL_INVALID_TARGET"));Refresh();return;}
                     string problem=CrownSkillRules.Error(component.State,unit,skill,moving,moving.Cell);
                     if(problem!=null){ShowSkillProblem(problem);return;}
+                    if(CrownMythicRitualRules.BlocksEntry(component.State,moving.Owner,CrownSkillRelocationRules.Destination(moving,cell)))
+                    {ShowPlayerNotice(CrownMythicRitualRules.NoEntryKey);return;}
                     if(!CrownSkillRelocationRules.IsDestination(component.State,unit,moving,cell,relocationRange))
                     {ShowSkillProblem(LocApi.GetLocText("CROWN_SKILL_RELOCATION_INVALID"));return;}
                     QueueSkill(skill,moving.Id,cell);return;
@@ -497,6 +502,18 @@ namespace HighLevelWar
                     PostBattleMessage(LocApi.GetLocText("CROWN_SKILL_RELOCATION_CHOOSE"));Refresh();return;
                 }
                 QueueSkill(skill,target?.Id??-1,cell);return;
+            }
+            if(CrownBoardRules.UnitAt(component.State,cell)==null)
+            {
+                foreach(int id in selectedUnits)
+                {
+                    var unit=component.State.Units.Find(x=>x.Id==id);
+                    if(unit==null || unit.Owner!=component.State.CurrentPlayer)continue;
+                    var shape=CrownBoardRules.Footprint(unit);
+                    var goal=CrownSkillAreaRules.SnapCell(goalCenter??new Vector2(cell.X,cell.Y),shape.Width,shape.Height);
+                    if(!CrownMythicRitualRules.BlocksEntry(component.State,unit.Owner,CrownSkillAreaRules.FromRecordedCell(goal,shape.Width,shape.Height)))continue;
+                    ShowPlayerNotice(CrownMythicRitualRules.NoEntryKey);return;
+                }
             }
             CrownGroupOrderRules.Build(component,selectedUnits,cell,orderPlans,null,goalCenter??new Vector2(cell.X,cell.Y));
             foreach(var plan in orderPlans)
@@ -535,7 +552,8 @@ namespace HighLevelWar
         private void ShowSkillProblem(string reason)
         {
             component.State.LastMessage=reason;
-            PostSkillFailure(reason);
+            if(reason==LocApi.GetLocText(CrownMythicRitualRules.NoEntryKey))ShowPlayerNotice(CrownMythicRitualRules.NoEntryKey);
+            else PostSkillFailure(reason);
             CrownAudio.Play("Invalid");
         }
         private string SkillStatus(CrownUnitState unit,CrownSkillCsvData skill)
@@ -609,9 +627,9 @@ namespace HighLevelWar
             if(!combatWanted){combatTarget=-1;combatExpanded=false;m_View.CombatFade.blocksRaycasts=false;ResetCombatPulse();return;}
             bool expanded=CrownPreferences.BattleDetailsHeld;
             string language=LocApi.GetCurrentLanguage();float viewportHeight=((RectTransform)transform).rect.height;
-            if(combatTarget==target.Id && combatRevision==s.Revision && combatSelection==selected && combatSkill==selectedSkill && combatExpanded==expanded && combatLanguage==language && combatHp==target.Hp && combatShield==target.Shield && combatTemporaryShield==target.TemporaryShield && combatViewportHeight==viewportHeight)return;
+            if(combatTarget==target.Id && combatRevision==s.Revision && combatSelection==selected && combatSkill==selectedSkill && combatExpanded==expanded && combatLanguage==language && combatHp==target.Hp && combatShield==target.Shield && combatTemporaryShield==target.TemporaryShield && combatPhysicalBarrier==target.PhysicalBarrier && combatMagicalBarrier==target.MagicalBarrier && combatViewportHeight==viewportHeight)return;
             combatTarget=target.Id;combatRevision=s.Revision;combatSelection=selected;combatSkill=selectedSkill;combatExpanded=expanded;combatLanguage=language;
-            combatHp=target.Hp;combatShield=target.Shield;combatTemporaryShield=target.TemporaryShield;combatViewportHeight=viewportHeight;
+            combatHp=target.Hp;combatShield=target.Shield;combatTemporaryShield=target.TemporaryShield;combatPhysicalBarrier=target.PhysicalBarrier;combatMagicalBarrier=target.MagicalBarrier;combatViewportHeight=viewportHeight;
             CrownAttackProfile? profile=null;
             CrownCell origin=unit.Cell;
             if(skillPreview)

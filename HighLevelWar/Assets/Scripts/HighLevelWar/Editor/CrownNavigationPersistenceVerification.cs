@@ -88,6 +88,13 @@ namespace HighLevelWar.Editor
                 var stale=Keep(Fixture("cache-fixture"));var staleNav=CrownNavigationCache.Prepare(stale,root);
                 Check(!staleNav.LoadedFromDisk && staleNav.BuildCount==1,"old logic version is regenerated");
                 using(var file=File.OpenRead(navigationFile))using(var reader=new BinaryReader(file)){reader.ReadUInt32();Check(reader.ReadInt32()==CrownMapCacheStorage.LogicVersion,"old version is atomically replaced");}
+                // An obsolete cell order can have a valid checksum and version.
+                staleNav.MapInfo.Cells[0].DrawOrder=1;
+                staleNav.BuildingField(0);
+                staleNav.Save();
+                var corrected=CrownNavigationCache.Prepare(Keep(Fixture("cache-fixture")),root);
+                Check(!corrected.LoadedFromDisk && corrected.MapInfo.Cells[0].DrawOrder==CrownSpriteOrder.UnitCell(0,0,18),"stale cell drawing order is regenerated");
+                Check(CrownNavigationCache.Prepare(Keep(Fixture("cache-fixture")),root).LoadedFromDisk,"corrected cell drawing order roundtrips");
                 var bytes=File.ReadAllBytes(navigationFile);bytes[bytes.Length-1]^=0x5a;File.WriteAllBytes(navigationFile,bytes);
                 var corrupt=Keep(Fixture("cache-fixture"));var repaired=CrownNavigationCache.Prepare(corrupt,root);
                 Check(!repaired.LoadedFromDisk && repaired.BuildCount==1,"checksum corruption rebuilds navigation");

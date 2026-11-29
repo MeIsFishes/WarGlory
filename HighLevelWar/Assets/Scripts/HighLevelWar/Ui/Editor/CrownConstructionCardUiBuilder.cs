@@ -36,7 +36,10 @@ namespace HighLevelWar
                     row.anchoredPosition=new Vector2(-42,0);
                     row.gameObject.SetActive(false);
                 }
-                var line=CrownUiEditor.Image("Divider",root,0,-31,280,1,new Color(.45f,.36f,.21f,.22f));line.raycastTarget=false;
+                var line=CrownUiEditor.Image("Divider",root,0,0,280,1,new Color(.45f,.36f,.21f,.22f));
+                line.rectTransform.anchorMin=line.rectTransform.anchorMax=new Vector2(.5f,0);
+                line.rectTransform.anchoredPosition=new Vector2(0,1);
+                line.raycastTarget=false;
                 CrownUiEditor.Save(v,"CrownConstructionCard",true);
             }
             finally{SceneManager.SetActiveScene(original);EditorSceneManager.CloseScene(temp,true);}
@@ -49,6 +52,7 @@ namespace HighLevelWar
             rect.anchorMin=new Vector2(0,.5f);rect.anchorMax=new Vector2(1,.5f);
             rect.offsetMin=new Vector2(60,y-height/2);rect.offsetMax=new Vector2(-6,y+height/2);
             label.color=color;label.richText=false;label.raycastTarget=false;
+            label.enableAutoSizing=false;
             label.alignment=TextAlignmentOptions.MidlineLeft;
             return label;
         }

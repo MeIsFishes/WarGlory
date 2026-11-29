@@ -15,42 +15,61 @@ namespace HighLevelWar
             try{UnityEngine.SceneManagement.SceneManager.SetActiveScene(temporary);BuildContents();}
             finally{UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);UnityEditor.SceneManagement.EditorSceneManager.CloseScene(temporary,true);}
         }
-        private static void Header(string name,Transform parent,string title,float x,float y,float width)
+        private static void Header(string name,Transform parent,string title,float y,float width)
         {
-            var image=CrownUiEditor.Image(name,parent,x,y,width,58,Color.white,true);
-            image.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_PrimaryButton.png");image.pixelsPerUnitMultiplier=24;
-            var text=CrownUiEditor.Text("Title",image.transform,title,0,0,width-40,40,28);text.alignment=TextAlignmentOptions.MidlineLeft;
+            var text=CrownUiEditor.Text(name,parent,title,0,y,width,42,28);
+            text.alignment=TextAlignmentOptions.Center;
         }
         private static void BuildContents()
         {
             const string rulesPath="Assets/Resources/Crown/Art/UI/Crown_Setup_RulesParchment.png";
-            var rulesImporter=(TextureImporter)AssetImporter.GetAtPath(rulesPath);
-            CrownUiEditor.ConfigureSetupRulesSampling(rulesImporter);
-            rulesImporter.SaveAndReimport();
             CrownUiEditor.EnsureFolders();var root=CrownUiEditor.Rect("CrownSetup",null,0,0,1920,1080);var v=root.gameObject.AddComponent<CrownSetupView>();v.DefaultShow=false;
             var backdrop=CrownUiEditor.Image("RoleBackground",root,0,0,1920,1920f*941/1672,Color.white);backdrop.raycastTarget=true;
             backdrop.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_Skirmish_Background.png");
             var title=CrownUiEditor.Text("Title",root,"CROWN_TEXT_0894",0,485,1760,70,42);title.alignment=TextAlignmentOptions.Center;
             title.fontSharedMaterial=CrownUiEditor.FeedbackTextMaterial();
             var paper=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_Parchment.png");
-            var left=CrownUiEditor.Image("PlayerPaper",root,-340,0,1184,856,Color.white,true);left.sprite=paper;left.pixelsPerUnitMultiplier=8;
-            var right=CrownUiEditor.Image("MapPaper",root,596,0,660,856,Color.white,true);right.sprite=paper;right.pixelsPerUnitMultiplier=8;
-            Header("PlayersHeader",left.transform,"CROWN_TEXT_0941",0,386,1136);
-            var labels=new[]{"CROWN_TEXT_0024","CROWN_TEXT_0943","CROWN_TEXT_0944","CROWN_TEXT_0945","CROWN_TEXT_0774","CROWN_TEXT_0946"};var columns=new[]{-504f,-338,-100,138,345,490};
+            var left=CrownUiEditor.Rect("PlayerPanel",root,-340,0,1184,856);
+            var leftFrame=CrownUiEditor.Image("Frame",left,0,0,0,0,Color.white,true);
+            leftFrame.pixelsPerUnitMultiplier=4;
+            leftFrame.rectTransform.anchorMin=Vector2.zero;
+            leftFrame.rectTransform.anchorMax=Vector2.one;
+            leftFrame.rectTransform.offsetMin=new Vector2(-1,-28);
+            leftFrame.rectTransform.offsetMax=Vector2.zero;
+            var right=CrownUiEditor.Image("MapPanel",root,596,0,660,856,Color.white,true);
+            var playerPaper=CrownUiEditor.Rect("PlayerPaper",left,0,-32,1160,784);
+            var paperClip=CrownUiEditor.Rect("PaperClip",playerPaper,0,0,0,0);
+            paperClip.anchorMin=Vector2.zero;paperClip.anchorMax=Vector2.one;
+            // Clip only the rolled ends behind the rules; retain the full-size paper texture above.
+            paperClip.gameObject.AddComponent<RectMask2D>().padding=new Vector4(0,48,0,0);
+            var paperSurface=CrownUiEditor.Image("Surface",paperClip,0,0,0,0,Color.white,true);
+            paperSurface.rectTransform.anchorMin=Vector2.zero;paperSurface.rectTransform.anchorMax=Vector2.one;
+            paperSurface.sprite=paper;paperSurface.pixelsPerUnitMultiplier=12;
+            var mapPaper=CrownUiEditor.Image("MapPaper",right.transform,0,-28,636,776,Color.white,true);
+            mapPaper.sprite=paper;mapPaper.pixelsPerUnitMultiplier=12;
+            Header("PlayersHeader",left.transform,"CROWN_TEXT_0941",386,1136);
+            var labels=new[]{"CROWN_TEXT_0024","CROWN_TEXT_0943","CROWN_TEXT_0944","CROWN_TEXT_0945","CROWN_TEXT_0774","CROWN_TEXT_0946"};var columns=new[]{-504f,-338,-70,138,345,490};
             for(int i=0;i<labels.Length;i++){var text=CrownUiEditor.Text("Column"+i,left.transform,labels[i],columns[i],324,i==0?100:150,38,24);text.color=CrownUiEditor.Ink;text.alignment=i==0?TextAlignmentOptions.MidlineLeft:TextAlignmentOptions.Center;}
             RectTransform players;v.PlayerScroll=CrownChoiceUiEditor.Scroll("Players",left.transform,0,62,1120,464,out players);v.Players=players.gameObject.AddComponent<UiList>();v.Players.ArragementType=UiList.EArrangement.Manual;
-            var rules=CrownUiEditor.Image("RulesPaper",left.transform,0,-300,1144,224,new Color(.80f,.78f,.72f));
+            // Align the visible nine-slice edges, accounting for the transparent sprite margins.
+            var rulesPanel=CrownUiEditor.Image("RulesPanel",playerPaper.transform,0,-282,-10,224,Color.white,true);
+            rulesPanel.rectTransform.anchorMin=new Vector2(0,.5f);
+            rulesPanel.rectTransform.anchorMax=new Vector2(1,.5f);
+            rulesPanel.pixelsPerUnitMultiplier=12;
+            Header("RulesHeader",rulesPanel.transform,"CROWN_TEXT_0947",80,1080);
+            var rules=CrownUiEditor.Image("RulesPaper",rulesPanel.transform,0,-28,-8,168,new Color(.80f,.78f,.72f));
+            rules.rectTransform.anchorMin=new Vector2(0,.5f);
+            rules.rectTransform.anchorMax=new Vector2(1,.5f);
             rules.sprite=AssetDatabase.LoadAssetAtPath<Sprite>(rulesPath);
             rules.type=Image.Type.Sliced;rules.pixelsPerUnitMultiplier=4;
-            Header("RulesHeader",left.transform,"CROWN_TEXT_0947",0,-224,1116);
-            var fogLabel=CrownUiEditor.Text("FogLabel",left.transform,"CROWN_TEXT_0948",-410,-280,130,38,22);fogLabel.color=CrownUiEditor.Ink;
-            v.Fog=CrownChoiceUiEditor.Choice("Fog",left.transform,-188,-280,260);
-            var firstLabel=CrownUiEditor.Text("FirstLabel",left.transform,"CROWN_TEXT_0949",142,-280,90,38,22);firstLabel.color=CrownUiEditor.Ink;
-            v.First=CrownChoiceUiEditor.Choice("First",left.transform,360,-280,260);
-            RectTransform errors;v.ErrorScroll=CrownChoiceUiEditor.Scroll("Validation",left.transform,0,-365,1100,84,out errors);
+            var fogLabel=CrownUiEditor.Text("FogLabel",rules.transform,"CROWN_TEXT_0948",-410,40,130,38,22);fogLabel.color=CrownUiEditor.Ink;
+            v.Fog=CrownChoiceUiEditor.Choice("Fog",rules.transform,-188,40,260);
+            var firstLabel=CrownUiEditor.Text("FirstLabel",rules.transform,"CROWN_TEXT_0949",142,40,90,38,22);firstLabel.color=CrownUiEditor.Ink;
+            v.First=CrownChoiceUiEditor.Choice("First",rules.transform,360,40,260);
+            RectTransform errors;v.ErrorScroll=CrownChoiceUiEditor.Scroll("Validation",rules.transform,0,-40,1100,84,out errors);
             v.Error=CrownUiEditor.Text("Error",errors,"",0,-42,1100,84,22);v.Error.color=CrownUiEditor.Ink;
             v.Error.rectTransform.anchorMin=v.Error.rectTransform.anchorMax=new Vector2(.5f,1);
-            Header("PreviewHeader",right.transform,"CROWN_TEXT_0951",0,386,612);
+            Header("PreviewHeader",right.transform,"CROWN_TEXT_0951",386,612);
             var previewFrame=CrownUiEditor.Image("PreviewFrame",right.transform,0,144,600,360,new Color(.72f,.73f,.72f));
             var previewPaper=CrownUiEditor.Rect("PreviewPaper",previewFrame.transform,0,0,596,356).gameObject.AddComponent<RawImage>();
             previewPaper.texture=AssetDatabase.LoadAssetAtPath<Texture2D>(rulesPath);
@@ -100,24 +119,6 @@ namespace HighLevelWar
             RectTransform options;v.Popup.Scroll=CrownChoiceUiEditor.Scroll("Scroll",dropdown.transform,0,0,306,314,out options);
             var scrollRect=(RectTransform)v.Popup.Scroll.transform;scrollRect.anchorMin=Vector2.zero;scrollRect.anchorMax=Vector2.one;scrollRect.offsetMin=new Vector2(12,8);scrollRect.offsetMax=new Vector2(-12,-8);
             v.Popup.Options=options.gameObject.AddComponent<UiList>();v.Popup.Options.ArragementType=UiList.EArrangement.Manual;
-            v.Popup.PreviewBounds=v.PlayerScroll.viewport;
-            var preview=CrownUiEditor.Image("RolePreview",overlay,0,0,620,380,Color.white,true);preview.sprite=paper;preview.pixelsPerUnitMultiplier=8;preview.raycastTarget=true;
-            v.Popup.PreviewPanel=preview.rectTransform;
-            var previewHeader=CrownUiEditor.Image("Header",preview.transform,0,0,572,48,Color.white,true);
-            previewHeader.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_UI_PrimaryButton.png");previewHeader.pixelsPerUnitMultiplier=24;
-            previewHeader.rectTransform.anchorMin=new Vector2(0,1);previewHeader.rectTransform.anchorMax=new Vector2(1,1);previewHeader.rectTransform.offsetMin=new Vector2(20,-68);previewHeader.rectTransform.offsetMax=new Vector2(-20,-20);
-            v.Popup.PreviewTitle=CrownUiEditor.Text("Title",previewHeader.transform,"",0,0,550,40,28);v.Popup.PreviewTitle.alignment=TextAlignmentOptions.Center;
-            v.Popup.PreviewTitle.rectTransform.anchorMin=Vector2.zero;v.Popup.PreviewTitle.rectTransform.anchorMax=Vector2.one;v.Popup.PreviewTitle.rectTransform.offsetMin=new Vector2(12,4);v.Popup.PreviewTitle.rectTransform.offsetMax=new Vector2(-12,-4);
-            var portraitFrame=CrownUiEditor.Image("PortraitFrame",preview.transform,0,0,158,158,Color.white,true);
-            v.Popup.PreviewPortraitFrame=portraitFrame.rectTransform;
-            portraitFrame.gameObject.AddComponent<RectMask2D>();
-            portraitFrame.rectTransform.anchorMin=portraitFrame.rectTransform.anchorMax=new Vector2(0,1);portraitFrame.rectTransform.anchoredPosition=new Vector2(101,-163);
-            v.Popup.PreviewIcon=CrownUiEditor.Image("Portrait",portraitFrame.transform,0,0,150,150,Color.white);v.Popup.PreviewIcon.preserveAspect=true;
-            RectTransform description;v.Popup.PreviewScroll=CrownChoiceUiEditor.Scroll("Description",preview.transform,0,0,414,290,out description);
-            var descriptionRect=(RectTransform)v.Popup.PreviewScroll.transform;descriptionRect.anchorMin=Vector2.zero;descriptionRect.anchorMax=Vector2.one;descriptionRect.offsetMin=new Vector2(186,22);descriptionRect.offsetMax=new Vector2(-20,-82);
-            v.Popup.PreviewBody=CrownUiEditor.Text("Body",description,"",0,-145,414,290,22);v.Popup.PreviewBody.color=CrownUiEditor.Ink;v.Popup.PreviewBody.alignment=TextAlignmentOptions.TopLeft;
-            v.Popup.PreviewBody.rectTransform.anchorMin=v.Popup.PreviewBody.rectTransform.anchorMax=new Vector2(.5f,1);
-            preview.gameObject.SetActive(false);
             overlay.gameObject.SetActive(false);CrownUiEditor.Save(v,"CrownSetup");
         }
     }

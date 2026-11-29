@@ -244,6 +244,24 @@ namespace HighLevelWar.Editor
                         {
                             var u=ObjectPool<CrownUnitState>.Alloc();u.Id=s.NextUnitId++;u.Owner=owner;u.Hp=hp;u.UnitId="Empire_Spearman";u.Cell=cell;s.Units.Add(u);return u;
                         }
+                        var neutralSite=map.Buildings[1];
+                        double SkipBuilding()=>(double)Call("SkipConstructionScore",s,0,neutralSite);
+                        var defenders=Unit(0,10,new CrownCell(6,5));
+                        var attackers=new List<CrownUnitState>();
+                        Check(SkipBuilding()==0,id+" no enemies gives zero skip score");
+                        for(int i=0;i<5;i++)
+                        {
+                            attackers.Add(Unit(1,10,new CrownCell(7+i,4)));
+                            Check(Math.Abs(SkipBuilding()-Math.Min(200,(i+1)*50))<1e-8,id+" linear site pressure "+(i+1));
+                        }
+                        defenders.Hp=0;
+                        Check(SkipBuilding()==200,id+" undefended threatened site reaches cap");
+                        Check((double)Call("SkipConstructionScore",s,0,map.Buildings[2])==0,id+" distant site decides independently");
+                        s.Fog=true;s.Intel[0].VisibleCells.Clear();
+                        Check(SkipBuilding()==0,id+" hidden army does not affect site pressure");
+                        s.Fog=false;
+                        foreach(var u in attackers){s.Units.Remove(u);u.CollectToPool();}
+                        s.Units.Remove(defenders);defenders.CollectToPool();
                         var guard=Unit(-1,4,new CrownCell(7,4));
                         var sent=Unit(0,8,new CrownCell(5,4));
                         sent.Strategy.Kind=ECrownStrategicTask.Capture;sent.Strategy.TargetBuilding="neutral";
@@ -309,6 +327,157 @@ namespace HighLevelWar.Editor
             finally{File.WriteAllLines("AutoDoc/Temp/2026-11-05-AiNeutralPriority-Verification.txt",records);}
         }
 
+        public static string RunResourceConstruction()
+        {
+            ResourceApi.Initialize();
+            using var scope = new CrownVerificationDataScope();
+            var ai = typeof(CrownAiPlanner).Assembly.GetType("HighLevelWar.CrownAiFiveLayers");
+            var flags = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic;
+            var score = ai.GetMethod("ResourceConstructionScore", flags);
+            var next = ai.GetMethod("NextConstruction", flags);
+            foreach (var id in new[]{"republic-mayor","republic-consul","empire-baron"})
+            {
+                var role = CrownSetupRules.Role(id);
+                double Score(int food,int gold,int extraFood,int extraGold) => (double)score.Invoke(null,new object[]{
+                    role,new CrownEconomyRules.SettlementPreview{IncomeFood=food,IncomeGold=gold},extraFood,extraGold});
+                bool mayor = id=="republic-mayor";
+                if (Math.Abs(Score(75,25,30,0)-(mayor?80:30))>1e-8 ||
+                    Math.Abs(Score(75,25,0,15)-(mayor?15:id=="republic-consul"?90:60))>1e-8 ||
+                    Math.Abs(Score(role.TargetFoodParts,role.TargetGoldParts,4,6)-10)>1e-8 ||
+                    Math.Abs(Score(0,0,4,6)-Score(50,50,4,6))>1e-8)
+                    throw new InvalidOperationException(id+" resource construction weights");
+            }
+
+            var battle = ObjectPool<CrownBattleComponent>.Alloc();
+            try
+            {
+                battle.State=CrownRulesVerification.CreateBattle(StandardInput(left:"republic-consul"));
+                var s=battle.State;
+                var site=s.ActiveMap.Buildings.First(d=>d.SettlementMenu?.Routes?.Any(r=>r.Stages.Any(t=>t.Id=="granary-1"))==true &&
+                    d.SettlementMenu.Routes.Any(r=>r.Stages.Any(t=>t.Id=="market-1")));
+                foreach(var b in s.Buildings)
+                    if(b.Owner==0 && !s.ActiveMap.Buildings.Find(d=>d.Id==b.Id).Headquarters) b.Owner=-1;
+                CrownBoardRules.Building(s,site.Id).Owner=0;
+                s.Fog=false;
+                CrownResourceRules.Changed(s);
+                var points=s.Armies[0].Ai.AiPlan.Points;
+                CrownAction? Draw(uint seed,long food,long gold)
+                {
+                    points.Random=seed;
+                    return (CrownAction?)next.Invoke(null,new object[]{s,0,food,gold});
+                }
+                var outcomes=new HashSet<string>();
+                for(uint i=1;i<=128 && outcomes.Count<2;i++)
+                {
+                    uint seed=unchecked(i*2654435761u);
+                    var chosen=Draw(seed,100000,100000);
+                    if(!chosen.HasValue)throw new InvalidOperationException("Missing resource construction draw");
+                    string stage=chosen.Value.ConstructionStageId;
+                    outcomes.Add(stage);
+                    // With the same seed, leave enough of the opposite currency for the other candidate.
+                    if(Draw(seed,stage=="granary-1"?100000:0,stage=="market-1"?100000:0).HasValue)
+                        throw new InvalidOperationException("Unaffordable draw substituted a cheaper project");
+                }
+                if(!outcomes.SetEquals(new[]{"granary-1","market-1"}))throw new InvalidOperationException("Expected both softmax outcomes");
+                var army=s.Armies[0];var memory=army.Ai.AiPlan;
+                army.Economy.Food=army.Economy.Gold=10000;
+                memory.SavedFood=memory.SavedGold=1000;
+                army.Info.OwnTurn=points.Turn=3;
+                points.DevelopedTurn=-1;points.Random=1;
+                var context=TaskApi.CreateContext<TaskContextCrownAi>();
+                try
+                {
+                    context.Initialize(s);
+                    var economy=ai.GetMethod("Economy",flags);
+                    memory.HasGoal=true;
+                    memory.GoalTier=CrownTechnologyRules.Headquarters(s,0).Tier+1;
+                    battle.AnnouncedTurnPlayer=s.CurrentPlayer; battle.AnnouncedOwnTurn=army.Info.OwnTurn;
+                    foreach(var expected in new[]{CrownActionKind.Upgrade,CrownActionKind.Research,CrownActionKind.Construction})
+                    {
+                        var nextAction=(CrownAction?)economy.Invoke(null,new object[]{context,points});
+                        if(nextAction?.Kind!=expected)throw new InvalidOperationException("Expected same-turn "+expected+", got "+nextAction?.Kind+" phase="+s.Phase+" trace="+string.Join(",",memory.Trace.Where(r=>r.FactorId=="selected").Select(r=>r.Candidate)));
+                        string error=CrownActionRules.Execute(s,nextAction.Value);
+                        if(error!=null)throw new InvalidOperationException(error);
+                        if(s.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
+                    }
+                    int evaluations=memory.NextEvaluation;
+                    var repeat=(CrownAction?)economy.Invoke(null,new object[]{context,points});
+                    if(repeat?.Kind is CrownActionKind.Upgrade or CrownActionKind.Research or CrownActionKind.Construction ||
+                        memory.NextEvaluation!=evaluations)throw new InvalidOperationException("Repeated development decision");
+                }
+                finally{context.CollectToPool();}
+                return "PASS resource weights, site draw, payment gate and independent upgrade, research and construction orders on turn three";
+            }
+            finally { battle.CollectToPool(); }
+        }
+
+        public static string RunDevelopmentIncome()
+        {
+            if (EditorApplication.isPlaying) throw new InvalidOperationException("Edit Mode required");
+            ResourceApi.Initialize();
+            using var scope = new CrownVerificationDataScope();
+            int checks = 0;
+            void Check(bool ok, string label) { if (!ok) throw new InvalidOperationException(label); checks++; }
+            foreach (var id in new[] { "republic-mayor", "republic-consul", "empire-baron" })
+            {
+                var battle = ObjectPool<CrownBattleComponent>.Alloc();
+                try
+                {
+                    battle.State = CrownRulesVerification.CreateBattle(StandardInput(left:id));
+                    var s = battle.State;
+                    var army = s.Armies[0];
+                    var role = CrownSetupRules.Role(id);
+                    var plan = army.Ai.AiPlan;
+                    int percent = id == "republic-consul" ? 20 : id == "empire-baron" ? 10 : 0;
+                    Check(role.DevelopmentIncomePercent == percent && role.MaxBaseTier == 3, id+" configuration");
+                    s.Fog = false;
+                    army.Economy.Food = army.Economy.Gold = 1000;
+                    long savedFood = plan.SavedFood, savedGold = plan.SavedGold;
+                    CrownResourceRules.Changed(s);
+                    var forecast = CrownEconomyRules.PreviewNextTurn(s,0);
+                    Check(forecast.DevelopmentFood == (forecast.IncomeFood-forecast.DevelopmentFood)*percent/100 &&
+                          forecast.DevelopmentGold == (forecast.IncomeGold-forecast.DevelopmentGold)*percent/100, id+" income percentage");
+                    Check(plan.SavedFood == savedFood && plan.SavedGold == savedGold, id+" forecast leaves fund unchanged");
+                    CrownEconomyRules.BeginTurn(s);
+                    Check(army.Economy.Food == forecast.Food && army.Economy.Gold == forecast.Gold, id+" forecast matches stock");
+                    Check(plan.SavedFood == savedFood + role.DevelopmentFundFoodPerTurn + forecast.DevelopmentFood &&
+                          plan.SavedGold == savedGold + role.DevelopmentFundGoldPerTurn + forecast.DevelopmentGold, id+" credits both reserves");
+                    var home = CrownTechnologyRules.Headquarters(s,0);
+                    home.Tier = role.MaxBaseTier;
+                    foreach (var tech in role.ResearchOrder)
+                        if (!CrownTechnologyRules.Completed(army,tech)) army.Progression.CompletedTechnologies.Add(tech);
+                    foreach (var site in s.Buildings)
+                        if (site.Owner == 0 && site != home) site.Owner = -1;
+                    CrownEconomyRules.BeginTurn(s);
+                    Check(plan.SavedFood == 0 && plan.SavedGold == 0 && !plan.HasGoal, id+" all development complete releases fund");
+                    var definition = s.ActiveMap.Buildings.Find(b=>!b.Headquarters && b.SettlementMenu?.Routes?.Count>0);
+                    Check(definition != null,id+" map contains buildable settlement");
+                    CrownBoardRules.Building(s,definition.Id).Owner = 0;
+                    CrownEconomyRules.BeginTurn(s);
+                    Check(plan.SavedFood > 0 && plan.SavedGold > 0, id+" newly owned construction restores reserve");
+                    var next = typeof(CrownAiPlanner).Assembly.GetType("HighLevelWar.CrownAiFiveLayers")
+                        .GetMethod("NextConstruction",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+                    army.Economy.Food = army.Economy.Gold = 100000;
+                    plan.SavedFood = plan.SavedGold = 100000;
+                    int built = 0;
+                    while (next.Invoke(null,new object[]{s,0,plan.SavedFood,plan.SavedGold}) is CrownAction action)
+                    {
+                        var site = CrownBoardRules.Building(s,action.Building);
+                        var stage = CrownSettlementConstructionRules.Stage(definition,action.ConstructionStageId,out _);
+                        var cost = CrownSettlementConstructionRules.Cost(s,0,stage);
+                        long beforeFood = plan.SavedFood, beforeGold = plan.SavedGold;
+                        Check(CrownSettlementConstructionRules.Start(s,site,stage.Id,action.RecruitId)==null,id+" AI construction accepted");
+                        built++;
+                        if (plan.SavedFood==0 && plan.SavedGold==0) break;
+                        Check(plan.SavedFood==beforeFood-cost.Food && plan.SavedGold==beforeGold-cost.Gold,id+" construction uses development balance");
+                    }
+                    Check(built>0 && plan.SavedFood==0 && plan.SavedGold==0,id+" final legal construction releases balance immediately");
+                }
+                finally { battle.CollectToPool(); }
+            }
+            return checks+" development income checks passed";
+        }
+
         public static string RunUpgradeSaving()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
@@ -331,6 +500,19 @@ namespace HighLevelWar.Editor
                     var home=CrownTechnologyRules.Headquarters(s,0);var rules=DataApi.GetData<CrownRulesData>();
                     army.Economy.Food=army.Economy.Gold=0;CrownResourceRules.Changed(s);
                     CrownAiPlanner.Next(s);
+                    var role=CrownSetupRules.Role(id);
+                    int turn=army.Info.OwnTurn;
+                    army.Economy.Food=army.Economy.Gold=100;
+                    army.Info.OwnTurn++;
+                    reserve.Invoke(null,new object[]{s});
+                    reserve.Invoke(null,new object[]{s});
+                    Check(plan.SavedFood==role.DevelopmentFundFoodPerTurn && plan.SavedGold==role.DevelopmentFundGoldPerTurn,id+" credits role fund once per turn");
+                    army.Info.OwnTurn++;
+                    reserve.Invoke(null,new object[]{s});
+                    Available(s,out long freeFood,out long freeGold);
+                    Check(freeFood==100-2*role.DevelopmentFundFoodPerTurn && freeGold==100-2*role.DevelopmentFundGoldPerTurn,id+" recruitment excludes accumulated fund");
+                    army.Info.OwnTurn=turn;
+                    army.Economy.Food=army.Economy.Gold=0;
                     // This fixture verifies savings after commitment; graph selection has its own checks.
                     plan.HasGoal=true;plan.GoalTier=home.Tier+1;reserve.Invoke(null,new object[]{s});
                     Check(plan.HasGoal && plan.GoalTier==home.Tier+1,id+" accepted goal survives without funds");
@@ -345,7 +527,9 @@ namespace HighLevelWar.Editor
                         .FirstOrDefault(t=>t!=null && t.Tier<=home.Tier && !t.Placeholder && !CrownTechnologyRules.Completed(army,t.Id));
                     Check(technology!=null,id+" has authored research fixture");
                     army.Economy.Food=(int)plan.ReserveFood+technology.Food;army.Economy.Gold=(int)plan.ReserveGold+technology.Gold;CrownResourceRules.Changed(s);
+                    plan.SavedFood=technology.Food+1;plan.SavedGold=technology.Gold+1;
                     Check(CrownTechnologyRules.Start(s,home,technology.Id)==null && plan.HasGoal && plan.ReserveFood==rules.UpgradeFood[0],id+" research payment preserves upgrade goal");
+                    Check(plan.SavedFood==1 && plan.SavedGold==1,id+" research consumes the fund first");
 
                     CrownEconomyRules.BeginTurn(s);
                     army.Economy.Food=rules.UpgradeFood[0];army.Economy.Gold=rules.UpgradeGold[0];CrownResourceRules.Changed(s);
@@ -362,6 +546,7 @@ namespace HighLevelWar.Editor
                     Check(CrownActionRules.Execute(s,action)==null && home.Tier==2 && home.Order==CrownOrderKind.None &&
                         army.Info.OwnTurn==upgradeTurn,id+" upgrades immediately through the real action");
                     Check(!plan.HasGoal && plan.ReserveFood==0 && plan.ReserveGold==0,id+" paid upgrade releases reserve");
+                    Check(plan.SavedFood==0 && plan.SavedGold==0,id+" upgrade consumes the accumulated fund");
                     battle.AnnouncedTurnPlayer=s.CurrentPlayer;battle.AnnouncedOwnTurn=army.Info.OwnTurn;
                     if(s.Phase==CrownPhase.Presenting)CrownPresentation.Tick(battle,0,true);
                     CrownEconomyRules.BeginTurn(s);

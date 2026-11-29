@@ -25,7 +25,7 @@ namespace HighLevelWar
             m_View.Name.gameObject.SetActive(occupied);m_View.Title.gameObject.SetActive(occupied);m_View.Status.gameObject.SetActive(occupied && owned==null);
             m_View.DeathOverlay.gameObject.SetActive(fallen);m_View.RevivalCost.gameObject.SetActive(fallen);
             m_View.Portrait.gameObject.SetActive(occupied);m_View.RecruitmentPrompt.SetActive(!occupied&&!locked);m_View.SlotLock.gameObject.SetActive(locked);
-            m_View.Select.interactable=owned!=null && (fallen?CrownObserver.CanControl(state) && CrownHeroRules.CanChooseRevival(state,owned):
+            m_View.Select.interactable=owned!=null && (fallen?CrownObserver.CanOrderFromPanel(state) && CrownHeroRules.CanChooseRevival(state,owned):
                 owned.Hp>0 && CrownBoardRules.UnitVisible(state,player,owned));
             if(occupied)
             {
@@ -60,14 +60,14 @@ namespace HighLevelWar
         }
         public void BindPortrait(CrownBattleState state,int player,CrownHeroCsvData hero,int index,Action<string> select,Action<string> hover)
         {
-            if(player!=CrownObserver.Player(state) || !CrownObserver.IsLocal(state,player))return;
+            if(player!=CrownObserver.PanelPlayer(state) || !CrownObserver.IsLocal(state,player))return;
             m_UnitId=hero.UnitId;m_OwnedId=0;m_SelectSlot=null;m_Select=select;m_Hover=hover;Configure(true);
             bool recruited=CrownHeroRules.OwnedOrPending(state,player,hero.UnitId);
             m_View.RecruitedCheck.SetActive(recruited);m_View.Portrait.gameObject.SetActive(true);
             m_View.RecruitmentPrompt.SetActive(false);m_View.SlotLock.gameObject.SetActive(false);
             var home=CrownTechnologyRules.Headquarters(state,player);
             var stats=CrownAttributeRules.ForPlayer(state,player,hero.UnitId);
-            bool readOnly=!CrownObserver.CanControl(state) || state.Phase!=CrownPhase.Ready;
+            bool readOnly=!CrownObserver.CanOrderFromPanel(state) || state.Phase!=CrownPhase.Ready;
             m_View.Select.interactable=!recruited && !readOnly && CrownEconomyRules.RecruitProblems(state,home,stats,choosePlacement:true).Count==0;
             m_View.Portrait.sprite=ResourceApi.LoadSprite(hero.PortraitKey);
             var content=(RectTransform)transform.parent;

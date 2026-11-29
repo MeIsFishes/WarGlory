@@ -94,6 +94,8 @@ namespace HighLevelWar
         [Tooltip("将地面特效锚点对齐当前目标的脚底基线。")]
         public bool AlignImpactToFootBaseline;
         public Vector2 GroundAnchor;
+        [Tooltip("施法姿态中掌心或杖尖相对完整帧中心的位置，按帧宽高归一化，Y 向上。")]
+        public Vector2 SpellFocusPoint;
         [Tooltip("可选的插地特效锁链贴图。")]
         public string GroundTetherSpriteKey;
         [Tooltip("锁链在插地贴图上的归一化连接点。")]

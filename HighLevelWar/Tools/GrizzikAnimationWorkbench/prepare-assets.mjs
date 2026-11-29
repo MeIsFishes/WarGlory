@@ -1,3 +1,4 @@
+import { convertElementalShader } from '../Shared/elemental-shader.mjs';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -88,13 +89,15 @@ function params(value) {
   }));
 }
 
-for (const file of readdirSync(join(crown, 'Data/Animations'))) {
-  if (!file.endsWith('.asset') || !/(GrizzikFusion|Empire_Spearman|Grizzik_L)/.test(file)) continue;
-  const path = 'Data/Animations/' + file;
+function registerClip(path) {
   const body = read(path);
   const key = scalar(body, 'GroupId') + '/' + scalar(body, 'VisualId');
   if (!groups.has(key)) groups.set(key, []);
   groups.get(key).push({ path, body, id: scalar(body, 'Id'), condition: scalar(body, 'ConditionTask') });
+}
+
+for (const file of readdirSync(join(crown, 'Data/Animations'))) {
+  if (file.endsWith('.asset') && /(GrizzikFusion|Empire_Spearman|Grizzik_L)/.test(file)) registerClip('Data/Animations/' + file);
 }
 
 function readClip(entry) {
@@ -125,6 +128,7 @@ function readClip(entry) {
     id, path: 'Assets/Resources/Crown/' + path, frames, condition, events, group: scalar(body, 'GroupId'),
     kind: +scalar(body, 'Kind'), interval: point(scalar(body, 'IdleFrameInterval')),
     task: scalar(body, 'PresentationTaskKey'), settings: params(scalar(body, 'PresentationTaskParameters')),
+    spellFocus: scalar(body, 'SpellFocusPoint') ? point(scalar(body, 'SpellFocusPoint')) : null,
     contact: +scalar(body, 'ContactSeconds'), launch: point(scalar(body, 'LaunchOffset')),
     tetherOrigin: scalar(body, 'OverrideTetherOrigin') === '1' ? point(scalar(body, 'TetherOriginOffset')) : null,
     concurrentPose: +scalar(body, 'ConcurrentPoseSeconds'), projectileId: scalar(body, 'ProjectileId'),
@@ -333,3 +337,73 @@ for (const file of ['index.html', 'style.css', 'app.js', 'board.js', 'combat.js'
 writeFileSync(join(dist, 'catalog.js'), 'globalThis.summonCatalog = ' + JSON.stringify(manifest) + ';\n');
 console.log(JSON.stringify({ ...manifest.totals, assets: media.size }));
 
+
+for (const file of readdirSync(join(crown, 'Data/Animations/Northern_IceWitch'))) {
+  if (file.includes('_Anna_Level') && file.endsWith('.asset')) registerClip('Data/Animations/Northern_IceWitch/' + file);
+}
+registerClip('Data/Animations/Northern_FrostBreath_Impact.asset');
+const resolveClip = (group, visual) => clips[clip(group, visual)];
+const anna = requireEntry(table('Hero'), 'ANNA');
+const screenFocus = clip => [clip.spellFocus.x, -clip.spellFocus.y];
+const annaLevels = Array.from({ length: 5 }, (_, index) => {
+  const model = requireEntry(models, 'Anna_Level' + (index + 1));
+  const actions = Object.fromEntries(parts(model.ActionGroups).map(item => item.split('=')));
+  const cast = resolveClip(actions.Primary, model.VisualId);
+  const ward = resolveClip(actions.WardCast, model.VisualId);
+  const melee = resolveClip(actions.Melee, model.VisualId);
+  return { idle: resolveClip(model.IdleGroup, model.VisualId), cast, palm: screenFocus(cast),
+    prison: {...melee, frames: [melee.frames[0]], settings: {}, tip: screenFocus(melee)},
+    ward: {...ward, tip: screenFocus(ward), contact: .18} };
+});
+const upgradeTable = table('HeroUpgrade');
+const upgrades = parts(anna.UpgradeIds).map(id => {
+  const row = requireEntry(upgradeTable, id);
+  return { id, name: translate(row.NameKey), icon: image(row.IconKey), requires: parts(row.PrerequisiteIds), values: params(row.TaskBlackboard) };
+});
+const spells = [...new Set(upgrades.map(item => item.values.SkillId).filter(Boolean))].map(id => {
+  const row = requireEntry(skills, id);
+  return { id, name: translate(row.NameKey), icon: image(row.IconKey), sp: +row.SpCost, cooldown: +row.Cooldown,
+    cast: params(row.CastCellBlackboard), effect: params(row.EffectBlackboard), passive: params(row.PassiveBlackboard),
+    attack: row.AttackId ? requireEntry(attacks, row.AttackId) : null };
+});
+const ice = requireEntry(projectiles, annaLevels[0].cast.projectileId);
+const basicAttack=requireEntry(attacks,'Northern_IceWitch_IceSpear');
+spells.push({id:basicAttack.Id,name:'普通攻击 · '+translate(basicAttack.DisplayName),icon:image(ice.SpriteKey),
+  basic:true,attack:basicAttack,cast:{MinRange:+basicAttack.MinRange,Range:+basicAttack.MaxRange}});
+const frost = resolveClip('Northern_FrostBreath_Impact', '*');
+const annaLayout = requireEntry(layouts, requireEntry(models, 'Anna_Level1').VisualId);
+const annaPose = { size: +scalar(annaLayout, 'MapSize'), offset: point(scalar(annaLayout, 'MapOffset')),
+  facingCenter: +scalar(annaLayout, 'FacingCenterX'), canTurn: scalar(annaLayout, 'CanTurn') === '1' };
+const giant = requireEntry(new Map(catalog.map(u=>[u.id,u])), 'Goblin_GrizzikFusion_Ogre');
+function previewTarget(unit, soles) {
+  return {size:unit.size,offset:unit.offset,facingCenter:unit.facingCenter,canTurn:unit.canTurn,footprint:unit.footprint,
+    idle:clips[unit.idle],light:clips[unit.light],soles};
+}
+const targets = {normal:previewTarget(target,[(166-178)/356,(279-158)/356]),
+  giant:previewTarget(giant,[(329-350)/700,(678-350)/700])};
+// A file:// workbench cannot upload sibling file textures to WebGL; keep shader inputs origin-clean.
+function textureData(url) { return 'data:image/png;base64,' + readFileSync(join(dist, decodeURIComponent(url))).toString('base64'); }
+const reactionTextures = Object.fromEntries(Object.values(targets).flatMap(u=>[...u.idle.frames,...u.light.frames])
+  .map(f => [f.key, textureData(f.url)]));
+const frostShader = read('Art/Effects/ElementalHit/Crown_ElementalHitSurface.shader');
+const soundKeys = new Set(['Crown_Sfx_IceWind','Crown_ElementalHit_FrostLight','impactGlass_medium_002','impactGlass_light_001']);
+for(const key of ['Crown_Sfx_ChainBlast','explosionCrunch_002','lowFrequency_explosion_000','Crown_Sfx_AnchorImpact'])soundKeys.add(key);
+for(const skill of spells)if(skill.attack?.ReactionAudioKey)soundKeys.add(skill.attack.ReactionAudioKey);
+const hitSounds = Object.fromEntries([...soundKeys].map(key=>[key,sound(key)]));
+for(const file of ['sophia-magic-shield.wav','anna-shard-soft-soil.wav','anchor-brick-soil.wav','anna-coldsnap-burst.wav','anna-crystal-pierce.wav','anna-flare-freeze.ogg','anna-flare-icebolt.ogg']){
+  copyFileSync(join(folder,'audio',file),join(output,file));
+  hitSounds[file.slice(0,-extname(file).length)]='media/'+file;
+}
+copyFileSync(join(folder,'audio','SOURCES.md'),join(dist,'audio-sources.txt'));
+const haloSize=point(scalar(read('Data/CrownPresentationData.asset'),'HeroHaloSize'));
+const ellipse=read('Art/UI/Crown_HeroHalo.mat').match(/_FootEllipse: \{[^}]*?b: ([\d.]+), a: ([\d.]+)/);
+const wardAspect=Number(ellipse?.[2])*haloSize.y/(Number(ellipse?.[1])*haloSize.x);
+if(!(wardAspect>0 && wardAspect<=1))throw new Error('英雄脚底光环比例无效');
+const annaCatalog = { hitSounds, wardAspect, levels: annaLevels, upgrades, spells, portrait: image(anna.PortraitKey),
+  actor: annaPose, target: targets.normal, giantTarget: targets.giant,
+  reaction: { shader: convertElementalShader(frostShader), frozenShader: convertElementalShader(frostShader, { slowFrost: true }),
+    textures: reactionTextures, icicle: textureData(image('Crown_ElementalHit_Icicle')) }, terrain: manifest.terrain['.'], impact: frost,
+  impactSize: +scalar(read(frost.path.replace('Assets/Resources/Crown/', '')), 'EffectSize'),
+  projectile: { url: image(ice.SpriteKey), speed: +ice.Speed, size: +ice.Size } };
+for (const file of ['anna.html', 'anna.css', 'anna.js', 'anna-frost.js']) copyFileSync(join(folder, file), join(dist, file));
+writeFileSync(join(dist, 'anna-catalog.js'), 'globalThis.annaCatalog = ' + JSON.stringify(annaCatalog) + ';\n');

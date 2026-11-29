@@ -109,7 +109,7 @@ namespace HighLevelWar
             CrownChannelRules.Copy(source,target);
             target.GrantedShieldRemaining=source.GrantedShieldRemaining;
             target.GrantedShieldCapacity=source.GrantedShieldCapacity;
-            target.TemporaryShield=source.TemporaryShield;target.TemporaryShieldExpiresOnOwnTurn=source.TemporaryShieldExpiresOnOwnTurn;
+            target.TemporaryShield=source.TemporaryShield;target.PhysicalBarrier=source.PhysicalBarrier;target.MagicalBarrier=source.MagicalBarrier;target.TemporaryShieldExpiresOnOwnTurn=source.TemporaryShieldExpiresOnOwnTurn;
             target.HeroLevel = source.HeroLevel;target.FacingLeft=source.FacingLeft;
             target.HeroExperience = source.HeroExperience;
             target.HeroUpgradePoints = source.HeroUpgradePoints;

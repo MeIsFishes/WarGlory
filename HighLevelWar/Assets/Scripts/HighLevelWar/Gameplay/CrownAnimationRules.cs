@@ -202,6 +202,8 @@ namespace HighLevelWar
             }
             if(e.Kind==CrownPresentation.UnitOverlayEventKind)
             {
+                if(e.Spawn!=null && actor!=null)
+                    _=Event(battle,CrownAnimationRules.IdleGroup(actor),CrownBoardRules.UnitData(actor).VisualId,e);
                 var overlay=CrownAnimationRules.Presentation(e.SubjectId);
                 Prepare(overlay);
                 Prepare(CrownPresentation.Style(battle,overlay,e,actor,actor).Overlay.Animation);

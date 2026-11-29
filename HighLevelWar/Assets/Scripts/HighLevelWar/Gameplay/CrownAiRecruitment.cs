@@ -15,7 +15,11 @@ namespace HighLevelWar
     {
         internal static double ScoreCandidate(TaskContextCrownAi c,CrownAiRosterEntry entry,ICrownUnitStats unit,long availableGold,string stage,string candidate)
         {
-            c.SetBlackBoardDoubleValue("Recruit.Fact.BaseScore",entry.RecruitBias);
+            var state = c.State;
+            var role = CrownSetupRules.Role(state.Armies[state.CurrentPlayer].Info.RoleId);
+            int tier = CrownEconomyRules.HeadquartersTier(state, state.CurrentPlayer);
+            double penalty = role.StrategicPoints.MilitiaRecruitPenalty(tier, unit.Tags);
+            c.SetBlackBoardDoubleValue("Recruit.Fact.BaseScore",entry.RecruitBias * entry.RecruitBaseMultiplier - penalty);
             c.SetBlackBoardDoubleValue("Recruit.Fact.GoldBonus",entry.GoldBonus);
             c.SetBlackBoardDoubleValue("Recruit.Fact.GoldAffordable",unit.Gold>0 && availableGold>=unit.Gold?1:0);
             double enemyPower=0,infantryPower=0;
@@ -309,7 +313,11 @@ namespace HighLevelWar
                     if(!seen.Add(id) || t==null || t.Placeholder || t.Faction!=role.Faction || t.Tier>role.MaxBaseTier)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0037")+id;
                     if(string.IsNullOrWhiteSpace(role.ResearchScores[id]) || ResourceApi.LoadTextAsset(role.ResearchScores[id])==null)return "Missing technology score tree: "+id;
                     bool relevant=t.Responses.Has(ECrownTaskResponse.GlobalIncome);
-                    foreach(string unitId in role.AllowedUnits)if(t.Applies(DataApi.GetData<CrownUnitCsvData>(unitId)))relevant=true;
+                    foreach(string unitId in role.AllowedUnits)
+                    {
+                        if(relevant)break;
+                        relevant=t.Applies(CrownAttributeRules.InnateStats(DataApi.GetData<CrownUnitCsvData>(unitId)));
+                    }
                     if(!relevant)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0038")+id;
                 }
                 return null;

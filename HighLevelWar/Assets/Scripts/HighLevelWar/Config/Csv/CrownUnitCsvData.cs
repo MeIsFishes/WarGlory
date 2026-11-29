@@ -10,6 +10,7 @@ namespace HighLevelWar
     public sealed class CrownUnitCsvData : CsvDataBase<CrownUnitCsvData>, ICrownUnitStats
     {
         public string Id,PortraitKey,AvatarKey;
+        public int AvatarDyeTile = -1;
         public int FootprintWidth {get;set;}=1;
         public int FootprintHeight {get;set;}=1;
         public string DisplayNameKey;
@@ -58,7 +59,7 @@ namespace HighLevelWar
         public bool SupportsFaction(CrownFaction faction)=>Array.IndexOf(CrownFactionCsvData.Get(faction).UnitIds,Id)>=0 ||
             faction==CrownFaction.Northern && CrownMythicRitualRules.Candidate(Id)!=null;
         public ECrownUnitTag Tags;
-        [NonSerialized] internal CrownUnitStats BaseStats;
+        [NonSerialized] internal CrownUnitStats BaseStats, InnateStats;
         public int Attack => (DamageMin+DamageMax)/2;
         public override string GetDataGroup() => "Crown";
         public override string[] GetTableNames() => new[] { "CrownUnitCsvData" };
@@ -68,6 +69,9 @@ namespace HighLevelWar
             Id = GetStringFromKey(nameof(Id)); DisplayName = GetStringFromKey(nameof(DisplayName));
             PortraitKey = GetStringFromKey(nameof(PortraitKey));
             AvatarKey = GetStringFromKey(nameof(AvatarKey));
+            string dyeTile = GetStringFromKey(nameof(AvatarDyeTile), null);
+            AvatarDyeTile = string.IsNullOrWhiteSpace(dyeTile) ? -1 :
+                int.Parse(dyeTile, System.Globalization.CultureInfo.InvariantCulture);
             DescriptionKey = GetStringFromKey(nameof(DescriptionKey));
             Movement = ParseEnumFromKey<CrownMovement>(nameof(Movement));
             Tier=ParseIntFromKey(nameof(Tier)); Hp=ParseIntFromKey(nameof(Hp)); Shield=ParseIntFromKey(nameof(Shield));

@@ -513,11 +513,146 @@ Shader "Crown/ElementalHit"
                 return layer;
             }
 
+            float FrostFacetSide(float2 a,float2 b,float2 p)
+            {
+                return (b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x);
+            }
+            float4 WardRing(float2 pos,float phase)
+            {
+                float radius=length(pos), angle=atan2(pos.y,pos.x);
+                float front=.018+.84*phase;
+                float ridge=sin(11.*angle+phase*3.)*.55+sin(23.*angle-phase*4.)*.28+sin(37.*angle)*.17;
+                float delta=radius-front-.007*ridge*phase;
+                if(delta<-.15 || delta>.28){return 0;}
+                float width=lerp(.009,.042,smoothstep(0.,.24,phase));
+                float across=delta/width;
+                float band=exp(-across*across);
+                float lip=exp(-abs(delta-.28*width)*115.);
+                float fog=0.;
+                // Successive wisps detach from the moving crest and outrun it before evaporating.
+                for(int j=0;j<32;j++){
+                  float k=float(j), age=frac(phase*2.8+k*.618);
+                  float a=k*2.39996+.07*sin(k*3.13+age*2.);
+                  float spread=front+age*(.095+.035*sin(k*7.1));
+                  float2 dir=float2(cos(a),sin(a)), offset=pos-dir*spread;
+                  float2 local=float2(dot(offset,dir),dot(offset,float2(-dir.y,dir.x)));
+                  local/=float2(.016+.034*age,.016+front*.095);
+                  float curl=.22*sin(local.y*3.+k+age*5.);
+                  local.x+=curl;
+                  fog+=exp(-dot(local,local))*sin(age*3.14159)*(1.-age);
+                }
+                fog*=smoothstep(.03,.20,phase);
+                float a=clamp(.63*band+.40*lip+.85*fog,0.,1.);
+                float3 rgb=lerp(float3(.30,.68,.90),float3(.89,.98,1.),clamp(.72*lip+.25*band+.32*fog,0.,1.));
+                return float4(rgb*a,a)*(1-smoothstep(.38,1,phase));
+            }
+
+            float4 FrostSpellSurface(float2 uv)
+            {
+                float2 p=uv*2-1;
+                float t=_Effect.y,shape=_Effect.z,facet=_Effect.w;
+                float alpha=0;
+                float3 tint=float3(.68,.88,1);
+                if(_Effect.x==-10)return WardRing(_SpellLayout.xy+p*_SpellLayout.zw,t);
+                if(_Effect.x==-11)
+                {
+                    float2 bodyUV=(uv-.5)*1.6+.5;
+                    if(shape<0)bodyUV.x=1-bodyUV.x;
+                    float4 body=Frame(bodyUV);
+                    float halo=0;
+                    [unroll] for(int j=0;j<8;j++)
+                    {
+                        float2 offset=.055*float2(cos(j*.785398),sin(j*.785398));
+                        halo+=Frame(bodyUV+offset).a*.08;
+                    }
+                    tint=lerp(float3(.13,.5,1),float3(.88,1,1),saturate(bodyUV.y));
+                    alpha=(.79*body.a+.45*halo)*saturate(t/.11)*(1-t*t*t);
+                }
+                else if(_Effect.x==-12)
+                {
+                    float r=length(p);alpha=.72*sin(3.14159*t)*(1-smoothstep(0,1,r));
+                    tint=lerp(float3(.45,.80,1),float3(.91,.99,1),1-smoothstep(0,.3,r));
+                }
+                else if(_Effect.x==-6)
+                {
+                    float mass=0;
+                    [loop] for(int j=0;j<26;j++)
+                    {
+                        float k=j, age=max(0,t-(j%7)*.032+.035);
+                        float distance=(1.60+.25*sin(k*13.7))*age/(1+.22*age);
+                        float angle=k*2.39996+.25*sin(k*3.8)+.38*sin(k*7.13)*sin(age*4.8);
+                        float width=(.23+.05*sin(k*11.3))*(.72+.28*saturate(age*4));
+                        float2 local=(p-distance*float2(cos(angle),sin(angle)))/width;
+                        float r=length(local);
+                        if(r>1.2)continue;
+                        float spin=(.6+t*2.3)*(1-smoothstep(0,1.2,r))*sin(k*3.73+.9);
+                        local=mul(float2x2(cos(spin),-sin(spin),sin(spin),cos(spin)),local);
+                        float2 drift=float2(k*3.73+.53*t,k*1.53-.87*t);
+                        float billow=Noise(local*2.3+drift);
+                        mass+=saturate(age*18)*saturate((1.1-distance)/.4)*
+                            (1-smoothstep(.16,1.05,r+(.5-billow)*.48))*(.25+.92*billow+.34*Noise(local*5.7+drift+billow));
+                    }
+                    alpha=(1-exp(-1.45*mass))*(1-smoothstep(.74,.99,length(p)+.075*(Noise(p*9+t)-.5)))*(1-smoothstep(.9,1,t));
+                    tint=lerp(float3(.48,.73,.84),float3(.91,.98,1),1-exp(-1.7*mass));
+                }
+                else if(_Effect.x==-7)
+                {
+                    float2 samplePos=float2(p.x*.105,uv.y);
+                    float2 top=float2(0,1), tip=float2(0,0);
+                    float2 left=float2(-.049-.049*facet,.37+.23*shape);
+                    float2 right=float2(.048+.049*shape,.49+.25*facet);
+                    float2 ridge=float2(-.031+.055*shape,.47+.18*facet);
+                    float edge=min(min(FrostFacetSide(top,left,samplePos),FrostFacetSide(left,tip,samplePos)),
+                        min(FrostFacetSide(tip,right,samplePos),FrostFacetSide(right,top,samplePos)));
+                    alpha=smoothstep(0,.001,edge)*step(t,uv.y);
+                    bool upper=samplePos.x<ridge.x ? FrostFacetSide(left,ridge,samplePos)>0 : FrostFacetSide(ridge,right,samplePos)>0;
+                    if(upper)tint=FrostFacetSide(ridge,top,samplePos)>0?float3(.91,.98,1):float3(.65,.86,.94);
+                    else tint=FrostFacetSide(tip,ridge,samplePos)>0?float3(.64,.81,.89):float3(.39,.62,.74);
+                }
+                else if(_Effect.x==-8)
+                {
+                    float2 q=p-float2(0,-.33);
+                    float mist=Noise(q*float2(5,3)+float2(-t*1.3,facet*12));
+                    alpha=saturate(.28+.56*mist)*exp(-dot(q*float2(1.9,4),q*float2(1.9,4)))*(1-smoothstep(.74,1,length(q)));
+                    if(t<.42)
+                    {
+                        float pulse=t/.42;
+                        alpha+=exp(-9*length(q))*(1-pulse);
+                        [unroll] for(int k=0;k<11;k++)
+                        {
+                            float a=.12+2.90*frac(k*.618+facet);
+                            float2 chip=float2(cos(a),sin(a)*1.55)*(.25+.63*frac(k*.417+shape))*pulse;
+                            chip.y-=.47*pulse*pulse;
+                            float2 delta=abs(q-chip);
+                            alpha+=(1-smoothstep(.02,.075,delta.x+delta.y*.6))*(1-pulse);
+                        }
+                    }
+                }
+                else
+                {
+                    float r=length(p)/.59;
+                    alpha=(1.25*exp(-3.5*r)+.85*exp(-16*r))*(.82+.18*sin(t*18))*(1-smoothstep(.68,1,r))*(1-smoothstep(.82,1,t));
+                    [unroll] for(int i=0;i<18;i++)
+                    {
+                        float age=(t-i*.037)/.36;
+                        if(age<=0 || age>=1)continue;
+                        float2 mote=2*age*float2(shape*(.21*sin(i*2.4)+.08+.035*sin(age*5+i)),.23+.12*(i%4)/3.);
+                        float h=(.020+.006*(i%3))*sin(3.14159*age);
+                        float2 delta=abs(p-mote);
+                        alpha+=1-smoothstep(h*.6,h*2,delta.x+delta.y*.65);
+                    }
+                    tint=lerp(float3(.10,.47,1),float3(.85,.98,1),exp(-7*r));
+                }
+                alpha=saturate(alpha);
+                return float4(tint*alpha,alpha);
+            }
+
             float4 frag(Varyings i) : SV_Target
             {
                 float kind=_Reaction.x, progress=_Reaction.z;
                 // Begin Unity spell surfaces
                 float2 plane=(i.uv+.3)/1.6;
+                if(_Effect.x<=-6)return FrostSpellSurface(plane);
                 if(_Effect.x==-1)return Bloodlust(plane);
                 if(_Effect.x==-2 || _Effect.x==-3)return IgniteTrail(plane);
                 if(_Effect.x==-4)return Stunned(i);

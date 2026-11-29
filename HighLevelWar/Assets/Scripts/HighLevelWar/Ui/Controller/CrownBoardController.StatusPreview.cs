@@ -10,11 +10,11 @@
             var drawing=UnitDrawing(combatBarTarget);
             drawing?.ClearStatusPreview(0);drawing?.ClearStatusPreview(1);combatBarTarget=-1;
         }
-        private void PreviewAttackBars(CrownUnitState target,CrownCombatPreviewDisplay display)
+        private void PreviewAttackBars(CrownUnitState target,CrownCombatPreviewDisplay display,ECrownAttackTag tags)
         {
             combatBarTarget=target.Id;var drawing=UnitDrawing(target.Id);var stats=CrownBoardRules.UnitData(target);
             drawing?.PreviewStatusLoss(0,target.Hp,stats.Hp,display.HpMinimum,display.HpMaximum);
-            drawing?.PreviewStatusLoss(1,target.Shield,stats.Shield,display.ShieldMinimum,display.ShieldMaximum);
+            drawing?.PreviewStatusLoss(1,target.Shield+target.TemporaryShield,stats.Shield+target.GrantedShieldCapacity+target.TemporaryShield,display.ShieldMinimum+display.TemporaryMinimum,display.ShieldMaximum+display.TemporaryMaximum,tags);
         }
         private void ClearSkillBarPreview()
         {

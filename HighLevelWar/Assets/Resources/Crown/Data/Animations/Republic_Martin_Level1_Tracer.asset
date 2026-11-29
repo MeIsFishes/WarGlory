@@ -19,7 +19,7 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_MARTIN_L1_Cast
-      Offset: {x: -1.9083018, y: 0.13502207}
+      Offset: {x: -2.060966, y: 1.3869836}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9371798
       Seconds: 1.2
@@ -48,13 +48,28 @@ MonoBehaviour:
     rid: -2
   ActionSettings:
     ProjectileId: Projectile_Holy_Projectile
-    LaunchOffset: {x: 11.3, y: 25.6}
+    LaunchOffset: {x: 12.204, y: 29.088}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.09;Echo.FromAlpha,float,.6;Echo.ToAlpha,float,0;Echo.Duration,float,.45
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

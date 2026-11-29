@@ -260,17 +260,18 @@ namespace HighLevelWar
         private static void PrepareFlight(CrownBattleComponent component,CrownBattleEvent e,CrownAttackAnimation animation,CrownProjectileFlight flight,int eventIndex,Vector2? chainStart=null)
         {
             flight.Reset();flight.Revision=component.PresentationRevision;flight.EventIndex=eventIndex;
-            if(animation==null)return;
+            if(animation==null && !e.IsBuildingAttack)return;
             var actor=component.VisualUnits.Find(u=>u.Id==e.Actor);
-            if(actor==null)return;
-            var attack=CrownAnimationRules.AttackDefinition(e,CrownBoardRules.UnitData(actor));
+            var attack=e.IsBuildingAttack ? DataApi.GetData<CrownAttackCsvData>(e.AttackId) :
+                actor==null ? null : CrownAnimationRules.AttackDefinition(e,CrownBoardRules.UnitData(actor));
+            if(attack==null)return;
             string projectileId=attack.ResolveProjectileId(animation);
             if(string.IsNullOrEmpty(projectileId))return;
-            var art=DataApi.GetData<CrownPresentationData>();var poses=art.Find(CrownBoardRules.UnitData(actor).VisualId);
-            var offset=animation.LaunchOffset;
-            bool mirror=poses.MirrorForFacing(CrownPresentation.FacesLeft(component,actor.Id));
+            var art=DataApi.GetData<CrownPresentationData>();var poses=actor==null?null:art.Find(CrownBoardRules.UnitData(actor).VisualId);
+            var offset=animation?.LaunchOffset??Vector2.zero;
+            bool mirror=actor!=null && poses.MirrorForFacing(CrownPresentation.FacesLeft(component,actor.Id));
             if(mirror)offset.x=2*poses.FacingCenterX-offset.x;
-            var actorCenter=CrownBoardRules.Footprint(actor).Center;
+            var actorCenter=actor==null?Vector2.zero:CrownBoardRules.Footprint(actor).Center;
             var start=new Vector2(actorCenter.x,-actorCenter.y)+offset/48;
             if(chainStart.HasValue)start=chainStart.Value;
             else if(e.HasEffectOrigin)start=e.EffectOrigin;
@@ -295,9 +296,15 @@ namespace HighLevelWar
                 }
                 end=new Vector2(targetCenter.x,-targetCenter.y)+centerOffset/48;
             }
+            if(projectileId=="Projectile_NOR_IceSpear")
+            {
+                var travel=end-start;
+                float clearance=DataApi.GetData<CrownProjectileCsvData>(projectileId).Size*.105f/48;
+                start+=travel.normalized*Mathf.Min(clearance,travel.magnitude*.25f);
+            }
             try
             {
-                var source=CrownAnimationRules.Action(component,e,actor);
+                var source=actor==null?null:CrownAnimationRules.Action(component,e,actor);
                 var style=CrownProjectileStyles.Resolve(projectileId,source,e,actor,target,start,end);
                 if(e.Kind=="治疗" && attack.InheritsProjectile && !style.Beam)return;
                 if(!attack.InheritsProjectile && style.ReturnProjectile && animation.Frames.Length!=1)
@@ -332,14 +339,14 @@ namespace HighLevelWar
                 }
                 flight.HasProjectile=true;flight.SpriteKey=string.IsNullOrEmpty(style.SpriteKey)?clip?.Frames[0].SpriteKey:style.SpriteKey;
                 flight.Size=style.Size;flight.TetherKey=style.TetherKey;
-                if(animation.OverrideTetherOrigin && !string.IsNullOrEmpty(style.TetherKey))
+                if(animation?.OverrideTetherOrigin==true && !string.IsNullOrEmpty(style.TetherKey))
                 {
                     var tether=animation.TetherOriginOffset;
                     if(mirror)tether.x=2*poses.FacingCenterX-tether.x;
                     flight.TetherOrigin=new Vector2(actorCenter.x,-actorCenter.y)+tether/48;
                 }
                 flight.Animation=clip;
-                flight.Configure(start,end,style,e.ChainIndex>1?0:animation.ContactTime);
+                flight.Configure(start,end,style,e.ChainIndex>1?0:animation?.ContactTime??0);
                 flight.ReturnsToCaster=style.ReturnProjectile;
                 flight.MirrorSprite=style.ReturnProjectile && mirror;
                 flight.SpinSpeed=style.SpinSpeed;

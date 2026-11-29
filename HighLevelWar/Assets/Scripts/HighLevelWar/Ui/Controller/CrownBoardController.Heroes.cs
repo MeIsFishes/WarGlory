@@ -6,7 +6,6 @@ namespace HighLevelWar
     public sealed partial class CrownBoardController
     {
         private int m_HeroMenuPlayer=-1;
-        private int m_HeroMenuTurn=-1;
         private void InitHeroRecruitment()
         {
             m_View.Hero.onClick.AddListener(OpenHeroMenu);
@@ -17,19 +16,19 @@ namespace HighLevelWar
         {
             var state=component?.State;
             if(state==null || state.Phase==CrownPhase.Finished || CrownUnitBonusRules.Pending(state,state.CurrentPlayer)!=null || component.UiBlockers>component.NonPausingUiBlockers)return;
-            int player=CrownObserver.Player(state);
+            int player=CrownObserver.PanelPlayer(state);
             if(!CrownObserver.IsLocal(state,player))return;
             UiApi.GetUiController<CrownUnitOverviewController>().Hide();
             UiApi.GetUiController<CrownUpgradeController>().Dismiss();UiApi.GetUiController<CrownTechnologyController>().Dismiss();CloseVillageActions();
-            bool opening=!m_View.HeroMenu.gameObject.activeSelf;Dropdown.Open(opening);m_HeroMenuPlayer=player;m_HeroMenuTurn=state.CurrentPlayer;m_View.HeroMenu.gameObject.SetActive(true);
+            bool opening=!m_View.HeroMenu.gameObject.activeSelf;Dropdown.Open(opening);m_HeroMenuPlayer=player;m_View.HeroMenu.gameObject.SetActive(true);
             m_View.HeroMenu.SetAsLastSibling();RefreshHeroRecruitment();PositionHeroMenu();
         }
         private void RefreshHeroRecruitment()
         {
             var state=component?.State;if(state==null)return;
-            m_View.Hero.interactable=state.Phase!=CrownPhase.Finished && CrownObserver.IsLocal(state,CrownObserver.Player(state));
+            m_View.Hero.interactable=state.Phase!=CrownPhase.Finished && CrownObserver.IsLocal(state,CrownObserver.PanelPlayer(state));
             if(!m_View.HeroMenu.gameObject.activeSelf)return;
-            if(m_HeroMenuPlayer!=CrownObserver.Player(state) || m_HeroMenuTurn!=state.CurrentPlayer){CloseHeroMenu();return;}
+            if(m_HeroMenuPlayer!=CrownObserver.PanelPlayer(state)){CloseHeroMenu();return;}
             var heroes=CrownHeroRules.Roster(state.Armies[m_HeroMenuPlayer].Info.Faction);
             int recruitCount=heroes.Count;
             m_View.HeroRosterScroll.gameObject.SetActive(true);
@@ -48,7 +47,7 @@ namespace HighLevelWar
             System.Action<string> select=id=>
             {
                 var headquarters=CrownTechnologyRules.Headquarters(state,m_HeroMenuPlayer);
-                if(headquarters!=null)BeginRecruitPlacement(id,headquarters.Id);
+                if(headquarters!=null && CrownObserver.CanOrderFromPanel(state))BeginRecruitPlacement(id,headquarters.Id);
             };
             System.Action<string> hover=id=>UiApi.GetUiController<CrownHeroPreviewController>().Open(m_View.HeroMenu,id,m_HeroMenuPlayer);
             for(int index=0;index<CrownHeroRules.RecruitmentLimit;index++)
@@ -62,10 +61,11 @@ namespace HighLevelWar
         private void SelectRosterHero(int id)
         {
             var state=component?.State;
-            if(state==null || m_HeroMenuPlayer!=CrownObserver.Player(state) || !CrownObserver.IsLocal(state,m_HeroMenuPlayer))return;
+            if(state==null || m_HeroMenuPlayer!=CrownObserver.PanelPlayer(state) || !CrownObserver.IsLocal(state,m_HeroMenuPlayer))return;
             var fallen=state.FallenHeroes.Find(unit=>unit.Id==id && CrownHeroRules.RosterOwner(unit)==m_HeroMenuPlayer);
             if(fallen!=null)
             {
+                if(!CrownObserver.CanOrderFromPanel(state))return;
                 BeginSettlementPlacement(fallen.UnitId,null,fallen.Id);
                 return;
             }
@@ -90,7 +90,7 @@ namespace HighLevelWar
         private void UpdateHeroMenu(float deltaTime)
         {
             if(!m_View.HeroMenu.gameObject.activeSelf)return;
-            if(component?.State==null || component.State.CurrentPlayer!=m_HeroMenuTurn || CrownObserver.Player(component.State)!=m_HeroMenuPlayer || component.UiBlockers>component.NonPausingUiBlockers)
+            if(component?.State==null || CrownObserver.PanelPlayer(component.State)!=m_HeroMenuPlayer || component.UiBlockers>component.NonPausingUiBlockers)
             {CloseHeroMenu();return;}
             PositionHeroMenu();var canvas=m_View.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
             var preview=UiApi.GetUiController<CrownHeroPreviewController>();
@@ -113,7 +113,7 @@ namespace HighLevelWar
         }
         private void CloseHeroMenu()
         {
-            m_View.HeroMenu.gameObject.SetActive(false);m_View.HeroRoster.ClearItems();m_View.HeroRecruitRoster.ClearItems();m_HeroMenuPlayer=m_HeroMenuTurn=-1;Dropdown.Reset();CrownDropdownController.Restore(m_View.HeroMenu);
+            m_View.HeroMenu.gameObject.SetActive(false);m_View.HeroRoster.ClearItems();m_View.HeroRecruitRoster.ClearItems();m_HeroMenuPlayer=-1;Dropdown.Reset();CrownDropdownController.Restore(m_View.HeroMenu);
             UiApi.GetUiController<CrownHeroPreviewController>()?.Hide();
         }
         public bool CancelHeroMenu()

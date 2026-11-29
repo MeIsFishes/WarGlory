@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_Spearman_Spawn
-      Offset: {x: 0.03581, y: 2.3587}
+      Offset: {x: -0.073201, y: -1.258224}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.1957
+      Scale: 1.017827
       Seconds: 0.85
       SourceUv:
         serializedVersion: 2

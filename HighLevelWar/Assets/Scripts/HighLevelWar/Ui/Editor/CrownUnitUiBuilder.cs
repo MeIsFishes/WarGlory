@@ -39,6 +39,18 @@ namespace HighLevelWar
             view.TemporaryShieldValue.rectTransform.SetParent(view.TemporaryShieldTextBadge,false);
             view.Feedback.rectTransform.SetParent(view.StatusTextLayer,false);
         }
+        public static void ConfigureBarriers(CrownUnitView view)
+        {
+            view.ShieldFill.color=CrownShieldBar.Universal;
+            if(view.PhysicalBarrierFill==null)view.PhysicalBarrierFill=Clone("PhysicalShield",CrownShieldBar.Physical);
+            if(view.MagicalBarrierFill==null)view.MagicalBarrierFill=Clone("MagicalShield",CrownShieldBar.Magical);
+            CrownSpriteVisual Clone(string name,Color color)
+            {
+                var part=Object.Instantiate(view.ShieldFill,view.ShieldFill.transform.parent);
+                part.name=name;part.color=color;part.enabled=false;
+                return part;
+            }
+        }
         private static RectTransform CopyRect(string name,RectTransform parent,RectTransform source)
         {
             var rect=CrownUiEditor.Rect(name,parent,0,0,0,0);
@@ -106,7 +118,7 @@ namespace HighLevelWar
             view.TemporaryShieldGlow=CrownSpriteEditor.Image("TemporaryShieldGlow",view.UnitLayer,0,3,46,46,new Color(1,.84f,.4f,0));
             view.TemporaryShieldGlow.material=view.HitFlash.material;view.TemporaryShieldGlow.preserveAspect=true;
             view.TemporaryShieldGlow.enabled=false;
-            CrownSpriteEditor.ConfigureUnit(view);CrownUiEditor.Save(view,"CrownUnit",true);
+            CrownSpriteEditor.ConfigureUnit(view);ConfigureBarriers(view);CrownUiEditor.Save(view,"CrownUnit",true);
         }
     }
 }

@@ -40,7 +40,7 @@ namespace HighLevelWar
             {
                 var state=panel.BattleData?.State;
                 if(id!=technology.Id || state==null || !panel.IsShown())return null;
-                var economy=state.Armies[state.CurrentPlayer].Economy;
+                var economy=state.Armies[CrownObserver.PanelPlayer(state)].Economy;
                 string food=Cost("CROWN_TEXT_0702",technology.Food,economy.Food);
                 string gold=Cost("CROWN_TEXT_0703",technology.Gold,economy.Gold);
                 return "<b>"+LocApi.GetLocText("CROWN_TEXT_0955")+"</b>\n"+technology.Description+
@@ -60,7 +60,8 @@ namespace HighLevelWar
         public void Refresh(CrownBattleState state,string previewId)
         {
             var data=DataApi.GetData<CrownTechnologyCsvData>(id);
-            var currentArmy=state.Armies[state.CurrentPlayer];
+            int player=CrownObserver.PanelPlayer(state);
+            var currentArmy=state.Armies[player];
             bool locked=data.Placeholder || CrownTechnologyRules.Locked(currentArmy,data) || !CrownTechnologyRules.PrerequisitesMet(currentArmy,data);
             var preview=string.IsNullOrEmpty(previewId)?null:DataApi.GetData<CrownTechnologyCsvData>(previewId);
             bool previewing=!locked && preview!=null && !CrownTechnologyRules.Completed(currentArmy,preview.Id) &&
@@ -70,14 +71,13 @@ namespace HighLevelWar
             m_View.Lock.color=Color.white;
             m_View.LockMask.gameObject.SetActive(locked || previewing);
             m_View.LockMask.color=new Color(.18f,.18f,.18f,.72f);
-            m_View.Hourglass.gameObject.SetActive(state.Armies[state.CurrentPlayer].Progression.Research.TechnologyId==id);
-            m_View.CompletedMark.gameObject.SetActive(CrownTechnologyRules.Completed(state.Armies[state.CurrentPlayer],id));
-            var army=state.Armies[state.CurrentPlayer];
-            bool completed=CrownTechnologyRules.Completed(army,id);
+            m_View.Hourglass.gameObject.SetActive(currentArmy.Progression.Research.TechnologyId==id);
+            bool completed=CrownTechnologyRules.Completed(currentArmy,id);
+            m_View.CompletedMark.gameObject.SetActive(completed);
             m_View.Name.color=CrownUiColors.Ink;
             m_View.Icon.material=completed?null:m_View.Grayscale;
             m_View.Icon.color=Color.white;
-            m_View.Selection.enabled=completed || !locked && !previewing && CrownTechnologyRules.Problems(state,state.CurrentPlayer,data).Count==0;
+            m_View.Selection.enabled=completed || !locked && !previewing && CrownTechnologyRules.Problems(state,player,data).Count==0;
         }
         public void SetPosition(Vector2 position)
         {

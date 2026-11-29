@@ -14,6 +14,7 @@ namespace HighLevelWar
         private const float FrameSize=64;
         private CrownBattleComponent m_Battle;
         private string m_Source,m_Unit;
+        private int m_Player;
         private bool m_Hovered,m_Focused;
         protected override void OnCrownInit()
         {
@@ -23,9 +24,9 @@ namespace HighLevelWar
         }
         private void Bind(CrownBattleComponent battle,CrownBuildingState source,string unitId,int index,CrownSettlementStageDefinition previewStage,bool overview)
         {
-            bool changed=!ReferenceEquals(m_Battle,battle) || m_Source!=source?.Id || m_Unit!=unitId;
+            bool changed=!ReferenceEquals(m_Battle,battle) || m_Source!=source?.Id || m_Unit!=unitId || m_Player!=(source?.Owner??-1);
             if(changed){CloseTooltip();m_Hovered=m_Focused=false;}
-            m_Battle=battle;m_Source=previewStage==null?source?.Id:null;m_Unit=unitId;
+            m_Player=source?.Owner??-1;m_Battle=battle;m_Source=previewStage==null?source?.Id:null;m_Unit=unitId;
             var rect=(RectTransform)m_View.transform;var content=(RectTransform)transform.parent;
             float pitch=overview?OverviewPitch:Pitch;
             float artSize=FrameSize*(overview?OverviewScale:1);
@@ -52,7 +53,7 @@ namespace HighLevelWar
         private void OpenTooltip()
         {
             if(m_Source!=null && m_Battle?.State!=null)
-                UiApi.GetUiController<CrownUnitBonusTooltipController>().Open(m_View.Background.rectTransform,m_Battle,m_Source,m_Unit);
+                UiApi.GetUiController<CrownUnitBonusTooltipController>().Open(m_View.Background.rectTransform,m_Battle,m_Source,m_Unit,m_Player);
         }
         private void CloseTooltip()=>UiApi.GetUiController<CrownUnitBonusTooltipController>()?.CloseFor(m_View.Background.rectTransform);
         protected override void OnCrownUpdate(float deltaTime)

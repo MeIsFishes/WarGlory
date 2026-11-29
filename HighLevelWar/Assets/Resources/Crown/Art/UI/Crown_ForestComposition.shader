@@ -26,13 +26,14 @@ Shader "Crown/ForestComposition"
             float _OutlinePixels;
             float _SpriteUv;
             float4 _CrownUvRect;
-            struct appdata {float4 vertex:POSITION;float2 uv:TEXCOORD0;float4 bounds:TEXCOORD1;};
-            struct v2f {float4 vertex:SV_POSITION;float2 uv:TEXCOORD0;float4 bounds:TEXCOORD1;};
+            struct appdata {float4 vertex:POSITION;float2 uv:TEXCOORD0;float4 bounds:TEXCOORD1;float4 color:COLOR;};
+            struct v2f {float4 vertex:SV_POSITION;float2 uv:TEXCOORD0;float4 bounds:TEXCOORD1;float opacity:TEXCOORD2;};
             v2f vert(appdata i)
             {
                 v2f o;o.vertex=UnityObjectToClipPos(i.vertex);
                 o.uv=_SpriteUv>0.5?_CrownUvRect.xy+i.uv*_CrownUvRect.zw:i.uv;
                 o.bounds=_SpriteUv>0.5?float4(_CrownUvRect.xy,_CrownUvRect.xy+_CrownUvRect.zw):i.bounds;
+                o.opacity=_SpriteUv>0.5?i.color.a:1;
                 return o;
             }
             float alphaAt(float2 uv,float4 bounds,float2 dx,float2 dy)
@@ -53,7 +54,7 @@ Shader "Crown/ForestComposition"
                     // Premultiplied black sits behind the original painted silhouette.
                     grove.a=max(grove.a,outline);
                 }
-                return grove;
+                return grove*i.opacity;
             }
             ENDCG
         }

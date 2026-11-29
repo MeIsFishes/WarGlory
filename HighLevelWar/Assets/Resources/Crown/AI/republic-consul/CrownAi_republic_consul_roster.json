@@ -9,6 +9,7 @@
   "Units": [
     {
       "UnitId": "Republic_Assassin",
+      "RecruitBaseMultiplier": 0.5,
       "RecruitScoreTask": "AiConsulRecruitScore",
       "RecruitBias": 20,
       "Positions": ["机动"],

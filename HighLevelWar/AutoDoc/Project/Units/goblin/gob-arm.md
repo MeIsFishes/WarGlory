@@ -42,6 +42,8 @@ ID：`Goblin_ArmoredGoblin`；哥布林二本普通兵种，大王寨保留招�
 
 ## 8. 动画剧本
 
+移动落脚时，从草地脚步声中随机取样。
+
 俯身低头喘息，持斧前臂扶腿、斧头放低，另一手扶垂落鸢盾；保留全部衣甲及原脚底支撑，双帧各0.8秒。 每张均以本外观普通待机A核对衣装、体型、皮色、武装及深色轮廓；正式帧保留普通A倍率，以原脚底和支撑中心配准，俯身屈膝保留自然高度变化。所属阵营回合开始清除疲劳并恢复普通待机；行动、受击或施法结束按当前状态恢复。
 
 [疲劳双向对照](../../../media/art/fatigue/goblin-armored-goblin-fatigue-native-frames.png)及[普通、疲劳与全动作红蓝镜像](../../../media/art/fatigue/goblin-armored-goblin-all-poses.png)为固定镜头Edit Mode生产Controller采样，非游戏截图。

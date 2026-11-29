@@ -202,7 +202,7 @@ namespace HighLevelWar
             try
             {
                 proxy.Id=target.Id;proxy.UnitId=target.UnitId;proxy.Owner=target.Owner;proxy.Cell=target.Cell;
-                proxy.Hp=hp;proxy.Shield=shield;proxy.TemporaryShield=target.TemporaryShield;proxy.TemporaryArmor=target.TemporaryArmor;
+                proxy.Hp=hp;proxy.Shield=shield;proxy.TemporaryShield=target.TemporaryShield;proxy.PhysicalBarrier=target.PhysicalBarrier;proxy.MagicalBarrier=target.MagicalBarrier;proxy.TemporaryArmor=target.TemporaryArmor;
                 proxy.Buffs.AddRange(target.Buffs);
                 CrownAttributeRules.CopySnapshot(target,proxy);
                 // Only the observed target's projected HP/shield differ. The normal preview

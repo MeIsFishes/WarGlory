@@ -102,7 +102,71 @@ namespace HighLevelWar
         }
     }
 
-    public enum ECrownSpellEffect { Fireblast, Ignite, Bloodlust }
+    public enum ECrownSpellEffect { Fireblast, Ignite, Bloodlust, FrostNova, Frostfall, FrostWard, ForestFire }
+
+    [TaskComment("记录新星起爆点，后续范围伤害在同一拍结算")]
+    public sealed class TaskOnceCrownFrostNova : TaskOnceBase
+    {
+        public enum EField { }
+        protected override void RegisterFields() { }
+        protected override EOnceState OnExecute()
+        {
+            var c = (TaskContextCrownSkill)TaskContext;
+            var beat = new CrownBattleEvent { Kind="技能动画", Actor=c.Unit.Id, Target=c.Target?.Id??-1,
+                Cell=c.Cell, SubjectId="Primary", AttackId=c.Skill.AttackId, SpellBeat=1, SpellEffect=ECrownSpellEffect.FrostNova,
+                FrostWidth=CrownHeroRules.ModifierRange(c.Unit,CrownTaskInputs.Text(c,"SquareAreaModifier"))>0 ? 3 : 1 };
+            CrownBattleLog.Add(c.State,beat);
+            return EOnceState.Succeeded;
+        }
+    }
+
+    [TaskComment("按冰棱逐次判定魔法伤害和冰冻，保存落点角度供回放使用")]
+    public sealed class TaskOnceCrownFrostfall : TaskOnceBase
+    {
+        public enum EField { }
+        protected override void RegisterFields() { }
+        protected override EOnceState OnExecute()
+        {
+            var c=(TaskContextCrownSkill)TaskContext;
+            var target=c.Target;
+            if(target==null || target.Hp<=0)return EOnceState.Failed;
+            int Value(string field)=>checked((int)c.GetBlackBoardLongValue(field));
+            bool Upgraded(string field)=>CrownHeroRules.ModifierAmount(c.Unit,CrownTaskInputs.Text(c,field))>0;
+            int Count(string low,string high)=>CrownCombatRules.RollDamage(c.State,Value(low),Value(high));
+            var tags=CrownBoardRules.UnitData(target).Tags;
+            bool eligible=((tags&ECrownUnitTag.Hero)==0 || Upgraded("HeroPermissionModifier")) &&
+                ((tags&ECrownUnitTag.Giant)==0 || Upgraded("GiantPermissionModifier"));
+            int count=Count("CountMin","CountMax");
+            if(Upgraded("CountModifier"))count+=Count("ExtraMin","ExtraMax");
+            var footprint=CrownBoardRules.Footprint(target);
+            int previous=0;
+            for(int i=0;i<count;i++)
+            {
+                int left=i==0?97:Math.Max(0,previous-18+49);
+                int right=i==0?0:Math.Max(0,49-(previous+18));
+                int pick=(int)CrownCombatRules.NextRandom(c.State,(uint)(left+right));
+                int angle=pick<left ? -48+pick : previous+18+pick-left;
+                previous=angle;
+                CrownBattleLog.Add(c.State,new CrownBattleEvent { Kind="技能动画", Actor=c.Unit.Id,Target=target.Id,
+                    Cell=footprint.Anchor,SubjectId="Melee",AttackId=c.Skill.AttackId,SpellBeat=i+1,SpellEffect=ECrownSpellEffect.Frostfall,
+                    FrostWidth=footprint.Width,FrostHeight=footprint.Height,FrostAngle=angle,
+                    FrostVariation=(int)CrownCombatRules.NextRandom(c.State,65536) });
+                if(target.Hp<=0 || c.Unit.Hp<=0)continue;
+                bool proc=eligible && CrownCombatRules.NextRandom(c.State,100)<Value("FreezeChance");
+                int start=c.State.Events.Count;
+                CrownCombatRules.SkillImpact(c.State,c.Unit,target,c.Skill.AttackId,hitType:CrownHitType.FrostHeavy,flatBonus:proc?Value("FreezeBonus"):0);
+                if(target.Hp<=0)continue;
+                if(proc)CrownBuffRules.ApplyFrozen(c.State,target);
+                int expiry=target.Buffs.Find(buff=>buff.Kind==CrownBuffKind.Frozen).ExpiresOnOwnTurn;
+                if(expiry>0)
+                    for(int j=start;j<c.State.Events.Count;j++)
+                        if(c.State.Events[j].Target==target.Id && c.State.Events[j].AttackId==c.Skill.AttackId && CrownPresentation.IsDamage(c.State.Events[j]))
+                            CrownBattleLog.CaptureFrozenHit(c.State,j,expiry);
+            }
+            c.Resolved=true;
+            return EOnceState.Succeeded;
+        }
+    }
 
     [TaskComment("只结算图中已选中的一重施法，使用共享伤害、状态和动画结算")]
     public sealed class TaskOnceCrownSpellEffect : TaskOnceBase

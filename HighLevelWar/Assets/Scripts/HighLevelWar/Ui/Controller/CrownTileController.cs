@@ -8,6 +8,7 @@ namespace HighLevelWar
         public void Bind(Vector2 offset,Sprite sprite,int turns,Material material)
         {
             ((RectTransform)m_View.transform).anchoredPosition=offset;
+            m_View.Terrain.color=Color.white;
             m_View.Terrain.sprite=sprite;m_View.Terrain.material=material;
             m_View.Terrain.rectTransform.localRotation=Quaternion.Euler(0,0,turns*90);
             m_View.Terrain.rectTransform.sizeDelta=Vector2.one*48;
@@ -22,15 +23,16 @@ namespace HighLevelWar
             m_View.Terrain.material=material;m_View.Terrain.uvRect=placement.Template.SourceUv;
             m_View.Terrain.rectTransform.localRotation=Quaternion.identity;
             m_View.Terrain.rectTransform.sizeDelta=rect.size*48;
-            m_View.Terrain.Renderer.sortingOrder=CrownSpriteOrder.Cell(placement.Cell.X,placement.Cell.Y,map.Width);
+            m_View.Terrain.Renderer.sortingOrder=CrownSpriteOrder.ForestCell(placement.Cell.X,placement.Cell.Y,map.Width);
             m_View.Terrain.Refresh();
         }
+        internal void SetForestOpacity(float opacity)=>m_View.Terrain.color=new Color(1,1,1,opacity);
         public void BindRock(CrownCell cell,CrownMapDefinition map,Material material)
         {
             Bind(new Vector2((cell.X+.5f-map.Width*.5f)*48,(map.Height*.5f-cell.Y-.5f)*48),
                 BbxCommon.ResourceApi.LoadSprite("Crown_Terrain_Plain_Quiet"),0,material);
             m_View.Terrain.rectTransform.sizeDelta=Vector2.one*(48*1.3f);
-            m_View.Terrain.Renderer.sortingOrder=CrownSpriteOrder.Cell(cell.X,cell.Y,map.Width);
+            m_View.Terrain.Renderer.sortingOrder=CrownSpriteOrder.Ground+1+cell.Y;
             m_View.Terrain.Refresh();
         }
     }

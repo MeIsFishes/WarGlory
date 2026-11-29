@@ -39,8 +39,13 @@ namespace HighLevelWar
             m_View.transform.localScale=Vector3.one;
             SetSelected(null);
             var hero=CrownHeroRules.Definition(data.Id);
-            m_View.Portrait.sprite=ResourceApi.LoadSprite(hero?.PortraitKey??CrownUnitPortrait.AvatarKey(data.Id));
-            m_View.Portrait.material=null;
+            if (hero?.PortraitKey == null)
+                CrownUnitPortrait.BindAvatar(m_View.Portrait, data.Id, playerColor);
+            else
+            {
+                m_View.Portrait.sprite = ResourceApi.LoadSprite(hero.PortraitKey);
+                m_View.Portrait.material = null;
+            }
             m_View.Name.text=data.DisplayName;
             SetLocked(locked);
             m_View.Cost.gameObject.SetActive(false);m_View.ResourceRow.SetActive(true);

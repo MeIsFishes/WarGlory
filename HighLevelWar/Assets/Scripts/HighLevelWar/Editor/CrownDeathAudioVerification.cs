@@ -89,7 +89,7 @@ namespace HighLevelWar.Editor
                     for(int i=0;i<30;i++)CrownPresentation.PlayDeathAudio(reaction,target.Id,1,played,output);
                     Check(output.Requests.Count==1 && output.Requests[0].key=="Crown_Death_Human",kind+" repeated redraws emit once");
                     var options=output.Requests[0].options;
-                    Check(options.GroupKey=="CrownEffects" && !options.Loop && options.Pitch==1 && options.MaxConcurrent>0,
+                    Check(options.GroupKey=="CrownEffects" && !options.Loop && options.Pitch==1 && options.MaxConcurrent==0 && options.ConcurrencyVolumeFalloff==0,
                         kind+" retains framework audio policy without loop or pitch changes");
                     played.Clear();output.Requests.Clear();
                     Check(CrownPresentation.PlayDeathAudio(reaction,target.Id,reaction.Duration,played,output),kind+" long-frame final sample catches cue");

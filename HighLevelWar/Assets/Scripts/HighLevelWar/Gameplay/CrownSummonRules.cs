@@ -37,6 +37,7 @@ namespace HighLevelWar
             if(unit==null)
                 return LocApi.GetLocText("CROWN_CHANNEL_INVALID_SITE");
             var footprint=CrownSkillAreaRules.FromRecordedCell(cell,unit.FootprintWidth,unit.FootprintHeight);
+            if(CrownMythicRitualRules.BlocksEntry(state,caster.Owner,footprint))return LocApi.GetLocText(CrownMythicRitualRules.NoEntryKey);
             return CanPlaceUnit(state,caster.Owner,unit,footprint,allowedTerrains:definition.AllowedTerrains)
                 ?null:LocApi.GetLocText("CROWN_SUMMON_NO_SPACE");
         }
@@ -204,11 +205,11 @@ namespace HighLevelWar
             runtime.Completed=true;
             unit.AttributesReady=false;
         }
-        public static void RecordSpawn(CrownBattleState state,CrownUnitState unit)
+        public static void RecordSpawn(CrownBattleState state,CrownUnitState unit,string sourceId=null)
         {
             CrownBattleLog.Add(state,new CrownBattleEvent
             {
-                Kind="召唤",Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=unit.Owner,
+                Kind="召唤",SubjectId=sourceId,Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=unit.Owner,
                 Spawn=CrownSummonEventSnapshot.Capture(unit)
             });
         }

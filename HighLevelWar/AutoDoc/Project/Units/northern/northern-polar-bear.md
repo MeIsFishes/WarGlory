@@ -38,7 +38,11 @@
 | 咬/爪 | Northern_PolarBear_PrimaryAttack_A | NotMoving，同一正式资产中三个单帧候选 |
 | 受击 | Northern_PolarBear_HitReaction_Light、Heavy | LightHit/HeavyHit，死亡复用Heavy |
 
+召唤亮相使用 `Northern_PolarBear_RitualEntrance`。
+
 ## 8. 动画剧本
+
+大本营四格内显形后抬头嘶吼。第 0.52 秒切入嘶吼帧，同时播放 `Crown_Death_Bear`，口前出现向外传播的折射波，随后回到待机。
 
 四足静立，降低头颈、肩背微伏，略张嘴喘息；胸腹和肩背小幅起伏，保留自然白毛、爪掌、四足结构与深蓝围巾。两张完整姿态以胸肩的小幅变化构成呼吸，不缩放或平移整图；正式帧配准保持相对普通待机A的支撑基线和体型。行动/受击结束后按当前疲劳状态恢复，所属阵营回合开始恢复普通待机。
 

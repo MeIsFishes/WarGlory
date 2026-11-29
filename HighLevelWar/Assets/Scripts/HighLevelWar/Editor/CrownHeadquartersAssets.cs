@@ -137,7 +137,7 @@ namespace HighLevelWar.Editor
         }
         public static void NormalizeHeadquarters(CrownMapCatalogData catalog,CrownMapDefinition map)
         {
-            map.InitialFood=100;map.InitialGold=50;
+            map.InitialFood=200;map.InitialGold=50;
             foreach(var b in map.Buildings)
             {
                 if(!b.Headquarters && !b.SpawnPoint)continue;
@@ -193,7 +193,7 @@ namespace HighLevelWar.Editor
                 Undo.RecordObject(catalog,"Install headquarters");
                 EditorUtility.CopySerialized(draft,catalog);
                 var rules=AssetDatabase.LoadAssetAtPath<CrownRulesData>(Data+"CrownRulesData.asset");
-                Undo.RecordObject(rules,"Headquarters economy");rules.InitialFood=100;rules.InitialGold=50;rules.HeadquartersFood=100;rules.HeadquartersGold=40;rules.HeadquartersFoodPerTier=25;rules.HeadquartersGoldPerTier=10;
+                Undo.RecordObject(rules,"Headquarters economy");rules.InitialFood=200;rules.InitialGold=50;rules.HeadquartersFood=100;rules.HeadquartersGold=40;rules.HeadquartersFoodPerTier=25;rules.HeadquartersGoldPerTier=10;
                 EditorUtility.SetDirty(catalog);EditorUtility.SetDirty(rules);AssetDatabase.SaveAssets();ResourcesDictionaryBuilder.BuildResourcesDictionary();
                 return log+"Installed 6 headquarters models / "+catalog.Maps.Count+" maps";
             }

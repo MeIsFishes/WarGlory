@@ -22,7 +22,17 @@ namespace HighLevelWar
         public int DistanceTo(CrownCell cell) => Math.Max(0,Math.Max(Anchor.X-cell.X,cell.X-Right))+Math.Max(0,Math.Max(Top-cell.Y,cell.Y-Bottom));
         public int DistanceTo(CrownUnitFootprint other) => Math.Max(0,Math.Max(Anchor.X-other.Right,other.Anchor.X-Right))+Math.Max(0,Math.Max(Top-other.Bottom,other.Top-Bottom));
         public bool Intersects(CrownBuildingDefinition building)
-        {if(Contains(building.Anchor))return true;foreach(var cell in building.Members)if(Contains(cell))return true;return false;}
+            => DistanceTo(building) == 0;
+        public int DistanceTo(CrownBuildingDefinition building)
+        {
+            int distance = DistanceTo(building.Anchor);
+            foreach (var cell in building.Members)
+            {
+                if (distance == 0) break;
+                distance = Math.Min(distance, DistanceTo(cell));
+            }
+            return distance;
+        }
         public bool Fits(CrownBuildingDefinition building)
         {for(int i=0;i<Width*Height;i++)if(!building.Contains(CellAt(i)))return false;return true;}
         public bool Intersects(System.Collections.Generic.ISet<CrownCell> cells)

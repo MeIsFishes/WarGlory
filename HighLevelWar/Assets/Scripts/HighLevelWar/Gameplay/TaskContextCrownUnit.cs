@@ -41,7 +41,7 @@ namespace HighLevelWar
             {
                 var skill=CrownSkillRules.AiAction(c.Planner.State,c.Unit);
                 if(skill.HasValue)
-                {c.Candidates.Clear();c.Candidates.Add(new CrownUnitActionCandidate{Action=skill.Value,Priority=c.Unit.Strategy.Priority,Score=1,UsefulAttack=!string.IsNullOrEmpty(DataApi.GetData<CrownSkillCsvData>(skill.Value.SkillId).AttackId)});c.SelectedIndex=0;return EOnceState.Succeeded;}
+                {c.Candidates.Clear();c.Candidates.Add(new CrownUnitActionCandidate{Action=skill.Value,Priority=c.Unit.Strategy.Priority,Score=1,UsefulAttack=skill.Value.Kind==CrownActionKind.Skill && !string.IsNullOrEmpty(DataApi.GetData<CrownSkillCsvData>(skill.Value.SkillId).AttackId)});c.SelectedIndex=0;return EOnceState.Succeeded;}
                 c.Candidates.Clear();c.Candidates.Add(CrownAiSystem.PlanUnitTactics(c.Planner,c.Unit));c.SelectedIndex=0;
                 return EOnceState.Succeeded;
             }

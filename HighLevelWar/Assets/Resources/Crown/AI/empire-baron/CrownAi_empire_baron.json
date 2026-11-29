@@ -97,8 +97,11 @@
     "DefenseVictoryRatio": 1.25,
     "GarrisonCapacityTask": "AiGarrisonCapacity",
     "UnitBehaviors": {},
-    "TechnologyFundFoodPerTurn": 25,
-    "TechnologyFundGoldPerTurn": 25,
+    "TargetFoodParts": 3,
+    "TargetGoldParts": 2,
+    "DevelopmentIncomePercent": 10,
+    "DevelopmentFundFoodPerTurn": 25,
+    "DevelopmentFundGoldPerTurn": 25,
     "UpgradeTechnologyTargets": [
       2,
       1

@@ -9,6 +9,7 @@ namespace BbxCommon
         public bool Loop;
         public int Priority;
         public string GroupKey;
+        // Legacy fields retained for source compatibility. Playback ignores them.
         public string ConcurrencyKey;
         public int MaxConcurrent;
         public float ConcurrencyVolumeFalloff;

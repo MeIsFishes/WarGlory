@@ -65,6 +65,7 @@ namespace HighLevelWar
                     string.IsNullOrWhiteSpace(DirectionalSide))return EOnceState.Failed;
                 Data.Directional=new CrownDirectionalAttack(DirectionalWidth,DirectionalDepth,DirectionalUp,DirectionalDown,DirectionalSide,DirectionalMirrorLeft);
             }
+            Data.MuteDefaultHitSound=TaskContext.GetBlackBoardLongValue("MuteDefaultHitSound")!=0;
             Data.Initialized=true;return EOnceState.Succeeded;
         }
         protected override void OnTaskCollect()
@@ -147,7 +148,7 @@ namespace HighLevelWar
             if(Data.Profile.Unit is CrownUnitStats actor)foreach(var entry in actor.RollEntries)
                 if(entry.MatchesAttack(Data.Profile))Append(entry,false);
             if(Data.TargetStats is CrownUnitStats target)foreach(var entry in target.IncomingRollEntries)
-                if(entry.MatchesIncoming(Data.Profile.Tags,Data.Profile.Unit.Tags))Append(entry,true);
+                if(entry.MatchesIncoming(Data.Profile.Tags,Data.Profile.Unit?.Tags ?? ECrownUnitTag.Building))Append(entry,true);
             if(!Data.Healing && Data.TargetStats is CrownUnitStats defender && defender.HasDodge)
                 Data.AddFactor(new CrownAttackFactor{Kind=ECrownAttackFactorKind.Disadvantage,Amount=1,
                     LocKey=LocKey,SourceLocKey="CROWN_ATTRIBUTE_DODGE_ATTACK_ROUNDS"});

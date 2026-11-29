@@ -19,9 +19,9 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_GOB_GrizzikFusion_GrenadierHunter_Spawn
-      Offset: {x: -0.23529, y: -0.44748}
+      Offset: {x: 6.155831, y: 0.375198}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.06366
+      Scale: 1.297431
       Seconds: 0.85
       SourceUv:
         serializedVersion: 2

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using BbxCommon.Ui;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 namespace HighLevelWar
 {
@@ -28,13 +27,7 @@ namespace HighLevelWar
         public ScrollRect Scroll;
         public UiList Options;
         public float MinimumWidth=310,MaximumHeight=330;
-        public RectTransform PreviewPanel,PreviewBounds;
-        public Image PreviewIcon;
-        public RectTransform PreviewPortraitFrame;
-        public TextMeshProUGUI PreviewTitle,PreviewBody;
-        public ScrollRect PreviewScroll;
-        public float PreviewDelay=>(float)UiHoverDelay<int>.DelaySeconds;
-        public float PreviewGrace=.15f,PreviewWidth=620,PreviewHeight=380,PreviewGap=12;
+        public float PreviewGrace=.15f;
         private readonly List<UiChoiceButton> m_Buttons=new();
         private IReadOnlyList<UiChoiceOption> m_Options;
         private Action<int> m_Submit;
@@ -67,7 +60,6 @@ namespace HighLevelWar
             Overlay.SetActive(true);Overlay.transform.SetAsLastSibling();
             m_Preview=-1;m_HoverDelay.Reset();m_ExitTime=0;m_KeyboardPreview=false;m_LastPointer=Input.mousePosition;
             m_HasPreview=false;foreach(var option in options)if(!string.IsNullOrEmpty(option.Description))m_HasPreview=true;
-            if(PreviewPanel!=null)PreviewPanel.gameObject.SetActive(false);
             var origin=(RectTransform)owner.Button.transform;origin.GetWorldCorners(m_Corners);
             Vector2 lower=Bounds.InverseTransformPoint(m_Corners[0]),upper=Bounds.InverseTransformPoint(m_Corners[2]);
             float inset=Mathf.Clamp(owner.PopupHorizontalInset,0,Mathf.Max(0,origin.rect.width*.5f-1));
@@ -82,12 +74,6 @@ namespace HighLevelWar
             Panel.anchorMin=Panel.anchorMax=new Vector2(.5f,.5f);Panel.pivot=new Vector2(0,upwards?0:1);
             Panel.sizeDelta=new Vector2(width,height);
             Panel.anchoredPosition=new Vector2(Mathf.Clamp(lower.x,area.xMin+12,area.xMax-width-12),upwards?upper.y+2:lower.y-2);
-            if(m_HasPreview && PreviewPanel!=null)
-            {
-                Rect previewArea=PreviewArea();float previewWidth=Mathf.Clamp(PreviewWidth,380,620);
-                float right=previewArea.xMax-width-previewWidth-PreviewGap;
-                Panel.anchoredPosition=new Vector2(Mathf.Clamp(Panel.anchoredPosition.x,previewArea.xMin,Mathf.Max(previewArea.xMin,right)),Panel.anchoredPosition.y);
-            }
             Scroll.content.sizeDelta=new Vector2(0,options.Count*m_RowStep);
             Options.ModifyCount<CrownChoiceOptionController>(options.Count);
             for(int i=0;i<options.Count;i++)Options.GetItem<CrownChoiceOptionController>(i).Bind(options[i],i,i==selected,width-padding*2,Submit,colorsOnly,m_RowStep);
@@ -99,7 +85,7 @@ namespace HighLevelWar
         {
             if(!IsOpen)return false;
             var owner=m_Owner;m_Owner=null;m_Options=null;m_Submit=null;Overlay.SetActive(false);
-            if(PreviewPanel!=null)PreviewPanel.gameObject.SetActive(false);
+            ClosePreview();
             m_Preview=-1;m_HoverDelay.Reset();m_KeyboardPreview=m_HasPreview=false;
             if(restoreFocus && owner!=null && owner.Available && UnityEngine.EventSystems.EventSystem.current!=null)
                 UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(owner.Button.gameObject);
@@ -127,47 +113,25 @@ namespace HighLevelWar
             Scroll.content.anchoredPosition=new Vector2(0,offset);
             if(preview){m_KeyboardPreview=true;ShowPreview(m_Focus);}
         }
-        private Rect PreviewArea()
+        private void ClosePreview()
         {
-            if(PreviewBounds==null)return Bounds.rect;
-            PreviewBounds.GetWorldCorners(m_Corners);
-            Vector2 lower=Bounds.InverseTransformPoint(m_Corners[0]),upper=Bounds.InverseTransformPoint(m_Corners[2]);
-            return Rect.MinMaxRect(lower.x,lower.y,upper.x,upper.y);
+            if(m_Preview<0)return;
+            UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseForPanel(Panel);
+            m_Preview=-1;
         }
         private void ShowPreview(int index)
         {
-            if(PreviewPanel==null || m_Options==null)return;
-            if(index<0 || index>=m_Options.Count || string.IsNullOrEmpty(m_Options[index].Description))
-            {PreviewPanel.gameObject.SetActive(false);m_Preview=-1;return;}
-            var option=m_Options[index];bool changed=m_Preview!=index;m_Preview=index;
-            PreviewPanel.gameObject.SetActive(true);
-            Rect area=PreviewArea();float width=Mathf.Min(Mathf.Clamp(PreviewWidth,380,620),area.width-Panel.rect.width-PreviewGap);
-            float height=Mathf.Min(PreviewHeight,area.height);
-            Options.GetItem<CrownChoiceOptionController>(index).ChoiceRect.GetWorldCorners(m_Corners);
-            float top=Bounds.InverseTransformPoint(m_Corners[1]).y;
-            float x=Panel.anchoredPosition.x+Panel.rect.width+PreviewGap;
-            PreviewPanel.anchorMin=PreviewPanel.anchorMax=new Vector2(.5f,.5f);PreviewPanel.pivot=new Vector2(0,1);
-            PreviewPanel.sizeDelta=new Vector2(width,height);
-            PreviewPanel.anchoredPosition=new Vector2(Mathf.Clamp(x,area.xMin,area.xMax-width),Mathf.Clamp(top,area.yMin+height,area.yMax));
-            PreviewTitle.text=option.PreviewTitle??option.Label;PreviewIcon.sprite=option.Icon;PreviewIcon.enabled=option.Icon!=null;
-            PreviewIcon.color=Color.white;
-            if(PreviewPortraitFrame!=null)
-            {
-                float portrait=Mathf.Clamp(height-112,48,148);
-                PreviewPortraitFrame.sizeDelta=Vector2.one*(portrait+8);
-                PreviewPortraitFrame.anchoredPosition=new Vector2(24+(portrait+8)*.5f,-84-(portrait+8)*.5f);
-                PreviewIcon.rectTransform.sizeDelta=Vector2.one*portrait;
-            }
-            PreviewBody.text=option.Description;
-            float bodyWidth=width-206,bodyHeight=Mathf.Max(height-90,PreviewBody.GetPreferredValues(option.Description,bodyWidth,0).y+12);
-            PreviewScroll.content.sizeDelta=new Vector2(0,bodyHeight);
-            PreviewBody.rectTransform.sizeDelta=new Vector2(bodyWidth,bodyHeight);
-            PreviewBody.rectTransform.anchoredPosition=new Vector2(0,-bodyHeight*.5f);
-            if(changed)PreviewScroll.verticalNormalizedPosition=1;
+            var option=m_Options[index];
+            if(string.IsNullOrEmpty(option.Description)){ClosePreview();return;}
+            if(m_Preview==index)return;
+            var anchor=Options.GetItem<CrownChoiceOptionController>(index).ChoiceRect;
+            UiApi.GetUiController<CrownAttributeTooltipController>().Open(anchor,option.PreviewTitle??option.Label,
+                ()=>option.Description,option.Icon,closeOnPointerExit:false);
+            m_Preview=index;
         }
         private void UpdatePreview(float deltaTime)
         {
-            if(!m_HasPreview || PreviewPanel==null)return;
+            if(!m_HasPreview)return;
             Vector2 pointer=Input.mousePosition;
             if((pointer-m_LastPointer).sqrMagnitude>1){m_KeyboardPreview=false;m_LastPointer=pointer;}
             if(m_KeyboardPreview)return;
@@ -181,11 +145,11 @@ namespace HighLevelWar
                 if(Input.GetMouseButton(0) || Input.GetMouseButton(1) || Input.GetMouseButton(2))m_HoverDelay.Reset();
                 else if(m_HoverDelay.IsReady(hovered,Time.unscaledTimeAsDouble))ShowPreview(hovered);
             }
-            else if(PreviewPanel.gameObject.activeSelf && RectTransformUtility.RectangleContainsScreenPoint(PreviewPanel,pointer,camera)){m_HoverDelay.Reset();m_ExitTime=0;}
+            else if(m_Preview>=0 && UiApi.GetUiController<CrownAttributeTooltipController>().ContainsPointerFor(Panel)){m_HoverDelay.Reset();m_ExitTime=0;}
             else
             {
                 m_HoverDelay.Reset();m_ExitTime+=deltaTime;
-                if(m_ExitTime>=PreviewGrace){PreviewPanel.gameObject.SetActive(false);m_Preview=-1;}
+                if(m_ExitTime>=PreviewGrace)ClosePreview();
             }
         }
         void IUiUpdate.OnUiUpdate(UiControllerBase controller,float deltaTime)

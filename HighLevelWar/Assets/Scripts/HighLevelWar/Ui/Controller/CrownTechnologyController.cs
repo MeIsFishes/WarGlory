@@ -24,7 +24,7 @@ namespace HighLevelWar
         public void Open(RectTransform icon,CrownBattleComponent data=null)
         {
             var battle=data??EcsApi.GetSingletonRawComponent<CrownBattleComponent>();var state=battle?.State;
-            if(state==null || !CrownTechnologyRules.HasCatalog(state.Armies[state.CurrentPlayer].Info.Faction))
+            if(state==null || !CrownTechnologyRules.HasCatalog(state.Armies[CrownObserver.PanelPlayer(state)].Info.Faction))
             {if(IsShown())Hide();return;}
             trigger=icon;Dropdown.Open();if(!IsShown()){component=battle;Show();}
         }
@@ -35,7 +35,8 @@ namespace HighLevelWar
             changed.RebindTarget(component?.Changed);if(component!=null){component.UiBlockers++;component.NonPausingUiBlockers++;}
             m_View.Technologies.ClearItems();catalog.Clear();
             var s=component?.State;if(s==null){Hide();return;}
-            var buildings=Buildings(s.Armies[s.CurrentPlayer].Info.Faction);catalog.AddRange(CrownTechnologyRules.Catalog(s.Armies[s.CurrentPlayer].Info.Faction));
+            var faction=s.Armies[CrownObserver.PanelPlayer(s)].Info.Faction;
+            var buildings=Buildings(faction);catalog.AddRange(CrownTechnologyRules.Catalog(faction));
             if(buildings.Length>m_View.BuildingLabels.Length || catalog.Count==0){Hide();return;}
             CrownTechnologyRules.ValidateCatalog();
             positions.Clear();m_View.Connections.ClearItems();
@@ -127,14 +128,14 @@ namespace HighLevelWar
         {
             var s=component?.State;if(s==null)return;
             var d=hoveredTechnology==null?null:DataApi.GetData<CrownTechnologyCsvData>(hoveredTechnology);
-            if(d==null || d.Placeholder || component.Commands.Count>0 || component.PresentationBlocked || !CrownObserver.CanControl(s) || s.Phase!=CrownPhase.Ready ||
+            if(d==null || d.Placeholder || component.Commands.Count>0 || component.PresentationBlocked || !CrownObserver.CanOrderFromPanel(s) || s.Phase!=CrownPhase.Ready ||
                 CrownTechnologyRules.Locked(s.Armies[s.CurrentPlayer],d) || !CrownTechnologyRules.PrerequisitesMet(s.Armies[s.CurrentPlayer],d) || CrownTechnologyRules.Completed(s.Armies[s.CurrentPlayer],d.Id) || s.Armies[s.CurrentPlayer].Progression.Research.TechnologyId==d.Id)
             {if(ReferenceEquals(component.ViewedResourceChange.Value.Source,this))component.ViewedResourceChange.SetValue(default);return;}
             component.ViewedResourceChange.SetValue(new CrownResourceChange{Source=this,Player=s.CurrentPlayer,Revision=s.Revision,Food=d.Food,Gold=d.Gold});
         }
         private void Select(string id)
         {
-            var s=component?.State;if(s==null || component.Commands.Count>0 || s.Phase!=CrownPhase.Ready)return;
+            var s=component?.State;if(s==null || !CrownObserver.CanOrderFromPanel(s) || component.Commands.Count>0 || s.Phase!=CrownPhase.Ready)return;
             var home=CrownTechnologyRules.Headquarters(s,s.CurrentPlayer);if(home==null)return;
             bool cancel=s.Armies[s.CurrentPlayer].Progression.Research.TechnologyId==id;
             if(!cancel && CrownTechnologyRules.Problems(s,s.CurrentPlayer,DataApi.GetData<CrownTechnologyCsvData>(id),out bool resourcesMissing).Count>0)
@@ -150,8 +151,9 @@ namespace HighLevelWar
         {
             using var profile=technologyRefreshMarker.Auto();
             var s=component?.State;
-            if(s==null || !CrownObserver.CanControl(s) || s.Winner!=-2){Hide();return;}
-            var faction=s.Armies[s.CurrentPlayer].Info.Faction;var home=CrownTechnologyRules.Headquarters(s,s.CurrentPlayer);
+            if(s==null || CrownObserver.IsSpectating(s) || s.Winner!=-2){Hide();return;}
+            int player=CrownObserver.PanelPlayer(s);
+            var faction=s.Armies[player].Info.Faction;var home=CrownTechnologyRules.Headquarters(s,player);
             if(!CrownTechnologyRules.HasCatalog(faction)){Hide();return;}
             for(int i=0;i<3;i++)
             {

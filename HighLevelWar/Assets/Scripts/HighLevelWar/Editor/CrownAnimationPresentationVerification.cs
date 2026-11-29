@@ -91,7 +91,8 @@ namespace HighLevelWar.Editor
                     Check(maxima[row]>=4,name+" test has valid capacity");
                     for(int i=0;i<3;i++)Set(i,maxima[i]);ui.Bind();Refresh();
                     float full=Fill(row);var color=fills[row].color;var translucent=trails[row].color;
-                    Check(Mathf.Approximately(color.r,translucent.r) && Mathf.Approximately(color.g,translucent.g) && Mathf.Approximately(color.b,translucent.b) && translucent.a>0 && translucent.a<1,name+" trail matches fill with lower alpha");
+                    var trailColor=row==1?new Color(.45f,.8f,1):color;
+                    Check(Mathf.Approximately(trailColor.r,translucent.r) && Mathf.Approximately(trailColor.g,translucent.g) && Mathf.Approximately(trailColor.b,translucent.b) && translucent.a>0 && translucent.a<1,name+" trail uses its configured color with lower alpha");
                     Check(trails[row].Renderer.sortingOrder<fills[row].Renderer.sortingOrder && trails[row].GetComponentInChildren<UnityEngine.UI.Graphic>(true)==null && trails[row].GetComponentInChildren<Collider2D>(true)==null && trails[row].Renderer.sharedMaterial==fills[row].Renderer.sharedMaterial,name+" serialized trail order material and input");
                     Check(!trails[row].enabled && tracks[row].gameObject.activeSelf,name+" initial display is settled");
                     Set(row,maxima[row]/2);Refresh();float half=Fill(row);
@@ -135,6 +136,27 @@ namespace HighLevelWar.Editor
                 Check(!trails[1].enabled && !tracks[1].gameObject.activeSelf,"pooled bind settles current snapshot");
                 ui.UnitStatus(null,false);ui.UpdateStatusBars(1);
                 Check(trails.All(t=>!t.enabled) && tracks.All(t=>!t.gameObject.activeSelf),"empty status clears all three bars");
+                var preferences=CrownPreferences.Current;
+                var previousMode=preferences.BattleDisplayMode;
+                try
+                {
+                    foreach(var mode in new[]{CrownBattleDisplayMode.HideUnitUi,CrownBattleDisplayMode.HideUnitUiAndGrid})
+                    {
+                        preferences.BattleDisplayMode=mode;
+                        ui.Bind();unit.Hp=maxima[0]/2;Refresh();
+                        Check(!tracks[0].gameObject.activeInHierarchy,"hidden mode starts with health concealed");
+                        unit.Hp--;Refresh();ui.Animate(Vector2.zero,1,"-1",.2f);
+                        Check(tracks[0].gameObject.activeInHierarchy && trails[0].enabled && view.Feedback.isActiveAndEnabled,"hidden mode reveals damage bar and caption");
+                        ui.UpdateStatusBars(1);float before=Fill(0);
+                        unit.Hp++;Refresh();ui.ShowImmediateHealth(unit);ui.Animate(Vector2.zero,1,"+1",.2f);
+                        Check(tracks[0].gameObject.activeInHierarchy && Mathf.Approximately(before,Fill(0)) && view.Feedback.isActiveAndEnabled,"hidden mode starts healing animation and caption");
+                        ui.UpdateStatusBars(.3f);
+                        Check(Fill(0)>before,"healing fill grows while temporarily visible");
+                        ui.UpdateStatusBars(.71f);
+                        Check(!tracks[0].gameObject.activeInHierarchy,"health hides after the last change");
+                    }
+                }
+                finally{preferences.BattleDisplayMode=previousMode;}
                 File.WriteAllLines("AutoDoc/Temp/2026-11-15-StatusBarTransitions-Verification.txt",checks);
                 return checks.Count+" status bar checks passed";
             }

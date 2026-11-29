@@ -87,7 +87,7 @@ namespace HighLevelWar
         private readonly int revision;
         private readonly Dictionary<int,Dictionary<CrownCell,CrownCell>> paths;
         internal static int Cell(CrownCell c)=>c.Y*CrownPointScenario.Size+c.X;
-        internal static bool CanAct(CrownUnitState unit)=>!unit.Acted && unit.Channel==null && !CrownSummonRules.ActionBlocked(unit);
+        internal static bool CanAct(CrownUnitState unit)=>!unit.Acted && !CrownChannelRules.BlocksActions(unit) && !CrownSummonRules.ActionBlocked(unit);
 
         internal CrownPointActions(CrownBattleState state,Dictionary<int,Dictionary<CrownCell,CrownCell>> paths)
         {

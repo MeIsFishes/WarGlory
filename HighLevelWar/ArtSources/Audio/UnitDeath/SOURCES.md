@@ -1,6 +1,6 @@
 # 单位死亡音效来源
 
-按用户选择接入：首批人类、龙、双足飞龙、哥布林、食人魔素材保留原始字节，马嘶复用现有运行资源；新增建筑器械与兽类按后续分节记录保留完整损毁或裁成单声。全部选择为CC0；龙和双足飞龙来自SFXMint现成AI生成素材，其余为作者已有音频。
+按用户选择接入：首批人类、龙、双足飞龙、哥布林、食人魔的源归档保留原始字节，马嘶复用现有运行资源；新增建筑器械与兽类按后续分节记录保留完整损毁或裁成单声。全部选择为CC0；龙和双足飞龙来自SFXMint现成AI生成素材，其余为作者已有音频。
 
 - **H04 → Crown_Death_Human**：HaelDB；[来源](https://opengameart.org/content/male-gruntyelling-sounds)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
   - 运行文件：Assets/Resources/Sound/UnitDeath/Crown_Death_Human.ogg
@@ -21,7 +21,8 @@
 - **G04 → Crown_Death_Goblin**：artisticdude；[来源](https://opengameart.org/content/goblins-sound-pack)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
   - 运行文件：Assets/Resources/Sound/UnitDeath/Crown_Death_Goblin.wav
   - 源归档：ArtSources/Audio/UnitDeath/Originals/Sound/UnitDeath/Crown_Death_Goblin.wav
-  - SHA256：8175fdfe2d1fbfdb29d712fd92461483f1417a9ba377ce9feefa10082811d006
+  - 运行版将源录音的 PCM 采样乘以 0.90，保留声道、采样率与时长。运行版 SHA256：f2d7778d6628864682f998c164c2dc6efb5a3270cd6018ac0ba9c8b570e319b1。
+  - 源归档 SHA256：8175fdfe2d1fbfdb29d712fd92461483f1417a9ba377ce9feefa10082811d006
 - **O06 → Crown_Death_Ogre**：artisticdude；[来源](https://opengameart.org/content/rpg-sound-pack)；[CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
   - 运行文件：Assets/Resources/Sound/UnitDeath/Crown_Death_Ogre.wav
   - 源归档：ArtSources/Audio/UnitDeath/Originals/Sound/UnitDeath/Crown_Death_Ogre.wav

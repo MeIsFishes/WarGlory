@@ -4,6 +4,7 @@ namespace HighLevelWar
 {
     public sealed class CrownVillageController : CrownUiControllerBase<CrownVillageView>
     {
+        internal int DrawOrder=>m_View.Ground.Renderer.sortingOrder;
         public void SetDrawOrder(int order)=>m_View.Ground.Renderer.sortingOrder=order;
         public System.Action<CrownVillageController> RenderingChanged {get;set;}
         public bool IsModelVisible=>m_View.Ground.enabled && m_View.Ground.gameObject.activeSelf && m_View.Ground.sprite!=null;

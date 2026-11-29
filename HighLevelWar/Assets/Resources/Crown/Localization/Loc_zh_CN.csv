@@ -425,7 +425,6 @@ CROWN_TEXT_0748,设置独立保存，读取战役不会覆盖设置。Shift + �
 CROWN_TEXT_0749,开启
 CROWN_TEXT_0750,关闭
 CROWN_TEXT_0751,没有可用地图
-CROWN_TEXT_0752,全 AI 观战：自动跟随行动方；开启迷雾时仅显示该队视野。
 CROWN_TEXT_0753,配置有效，可以开始对局。
 CROWN_TEXT_0754,已启用 
 CROWN_TEXT_0755, / 上限 
@@ -574,13 +573,14 @@ CROWN_TEXT_0975,取消升级
 CROWN_HEADQUARTERS,大本营
 CROWN_LANGUAGE,语言：简体中文
 CROWN_AIROLE_REPUBLIC_MAYOR_DISPLAYNAME,镇长
-CROWN_AIROLE_REPUBLIC_MAYOR_ROSTERTEXT,持矛民兵、持弩民兵、公民骑兵
+CROWN_SETUP_ROLE_ROSTER,惯用兵种：{0}
+CROWN_AIROLE_REPUBLIC_MAYOR_ROSTERTEXT,各种民兵
 CROWN_AIROLE_REPUBLIC_MAYOR_SUMMARY,以村镇为根基，稳住防线，再争取土地与收入。
-CROWN_AIROLE_REPUBLIC_MAYOR_BIOGRAPHY,战火逼近家园，镇长放下税册，号召各村镇的民兵投入一线战场。他依靠乡民组成步兵阵线，承担正面的交锋；部分乡民组成骑兵团，掩护侧翼，照应步兵的推进。镇长不是一个合格的指挥家，他本不想参与这场战争，奈何局势如此……
+CROWN_AIROLE_REPUBLIC_MAYOR_BIOGRAPHY,镇长不是一个合格的指挥家，他本不想参与这场战争，奈何局势如此……
 CROWN_AIROLE_REPUBLIC_CONSUL_DISPLAYNAME,执政官
-CROWN_AIROLE_REPUBLIC_CONSUL_ROSTERTEXT,早期：持矛民兵、持剑民兵、持弩民兵。|中期：长戟兵、持弩民兵、牧师与猎鹰；猎鹰保留后排定位。|后期：加入战锤兵、弩车，保留前排、远程和占领职责。
+CROWN_AIROLE_REPUBLIC_CONSUL_ROSTERTEXT,民兵和戟兵的组合，后期会出动攻城器械
 CROWN_AIROLE_REPUBLIC_CONSUL_SUMMARY,以协同进攻争夺主动，兼顾前线补充与军备发展。
-CROWN_AIROLE_REPUBLIC_CONSUL_BIOGRAPHY,议会的争论尚未平息，执政官已接过统帅印，率领各城军队奔赴前线。她让城镇公民和职业军人组成的步兵团相互掩护，逐步推进，并动员教会的牧师从后方支援；驯养的猎鹰掠过战线，扑向敌军的远程部队。执政官相信自己能够带来胜利，却无法向士兵许诺归期。议会等待她的捷报，而她只能带着不断补入的新面孔，继续向前！
+CROWN_AIROLE_REPUBLIC_CONSUL_BIOGRAPHY,为了应对共和国的危机，执政官临危受命，接过军队的指挥权。尽管不是军旅出身，但她会动员一切可以动员的力量。
 CROWN_ATTACK_IMP_MIL_PRIMARY_DISPLAYNAME,主攻击
 CROWN_ATTACK_IMP_SPR_PRIMARY_DISPLAYNAME,主攻击
 CROWN_ATTACK_IMP_BOW_PRIMARY_DISPLAYNAME,主攻击
@@ -603,6 +603,11 @@ CROWN_ATTACK_HOLY_BOLT_DISPLAYNAME,圣光弹
 CROWN_ATTACK_FALCON_CLAW_DISPLAYNAME,鹰爪
 CROWN_ATTACK_PEGASUS_LANCE_DISPLAYNAME,飞马长枪
 CROWN_ATTACK_WYVERN_SWORD_DISPLAYNAME,飞龙阔剑
+CROWN_FACTION_DIFFICULTY,<b>难度</b>：{0}
+CROWN_FACTION_EMPIRE_DESCRIPTION,"帝国是这片大陆上最古老的国家，他们有着器械精良的列装部队，数不尽的封地更是彰显着帝国的荣耀。\n\n<b>凡世帝国</b>：长矛手、弓箭手、剑士构成他们的中坚力量。\n\n<b>神权政治</b>：得益于教会的稳固地位，帝国也有着不错的法师部队。\n\n<b>封建制度</b>：骑士永远是帝国最精锐的先锋。"
+CROWN_FACTION_REPUBLIC_DESCRIPTION,"共和国的历史几乎与帝国一样悠久，他们由一群独立的小城邦组成。\n\n<b>城邦传统</b>：悠久的城邦传统使共和国保有民兵制度，足以应付小规模冲突。\n\n<b>职业军人</b>：共和国也建立自己的职业军队，他们战力强大，并有多种方式可以强化他们。\n\n<b>行会制度</b>：行会的存在使得共和国的技术得到发展，尤其精于器械制造。"
+CROWN_FACTION_GOBLIN_DESCRIPTION,"这群停留在部落制度的入侵者们正在袭扰这片土地。\n\n<b>乌合之众</b>：这帮家伙看起来人数众多，实则一触即溃。\n\n<b>食人魔盟友</b>：他们拉来了强大的食人魔作为盟友，这种巨型生物头脑简单，但力大无穷。\n\n<b>萨满法术</b>：哥布林的萨满和祭司们精通魔法。"
+CROWN_FACTION_NORTHERN_DESCRIPTION,"在遥远的北方苦寒之地，帝国未曾涉足的地方，一个硕大无比的国家由此发迹。\n\n<b>农奴制度</b>：北境之民的繁荣点不会提供生产力加成，每点繁荣会将粮食产出的10%和黄金产出的20%折算为贡品。\n\n<b>严冬拷问</b>：敌方单位涉足北境领土时，每回合受到2点伤害。\n\n<b>贵族部队</b>：上层贵族和国王的盟友们组成了极为精锐的部队，然而这也意味着高昂的给养需求。\n\n<b>神话生物</b>：北境之民可以通过特殊的仪式召唤神话生物。这种仪式的开销十分高昂，也极为强大。"
 CROWN_FACTION_EMPIRE_DISPLAYNAME,帝国
 CROWN_FACTION_REPUBLIC_DISPLAYNAME,共和国
 CROWN_HEADQUARTERS_EMPIRE_1_DISPLAYNAME,营垒
@@ -679,6 +684,10 @@ CROWN_TECH_REPUBLIC_TOWN_GARRISON_DESC,驻守己方据点的民兵护甲<b>+{Amo
 CROWN_TECH_REPUBLIC_FREE_CITY_NAME,自由市
 CROWN_TECH_REPUBLIC_FREE_CITY_DESC,己方村庄繁荣度≥<b>{MinimumProsperity}</b>：食物产出<b>×{FoodMultiplier:0.00}</b>、黄金产出<b>×{GoldMultiplier:0.00}</b>。
 CROWN_TECH_REPUBLIC_CITIZEN_STADIUM_NAME,公民体育场
+CROWN_TECH_REPUBLIC_APPRENTICESHIP_NAME,学徒制
+CROWN_TECH_REPUBLIC_APPRENTICESHIP_DESC,构装体生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_REPUBLIC_WHEEL_AND_AXLE_NAME,轮轴技术
+CROWN_TECH_REPUBLIC_WHEEL_AND_AXLE_DESC,基础移动力大于零的构装体移动力<b>+{Changes.Move.Flat}</b>。
 CROWN_TECH_REPUBLIC_CITIZEN_STADIUM_DESC,民兵生命上限<b>+{Changes.Hp.Flat}</b>。
 CROWN_TECH_REPUBLIC_ENLISTMENT_NAME,募兵制
 CROWN_TECH_REPUBLIC_ENLISTMENT_DESC,除民兵、构装体、英雄和召唤物外，己方单位的生命上限<b>×{Changes.Hp.Multiplier:0.00}</b>；所有攻击的攻击力<b>×{Changes.DamageMin.Multiplier:0.00} ~ ×{Changes.DamageMax.Multiplier:0.00}</b>；补给消耗为原来的<b>{Changes.Supply.Multiplier:0%}</b>，向下取整。
@@ -1520,7 +1529,7 @@ CROWN_CHANNEL_INVALID_SITE,此处不能施工：需要可见的相邻空地，�
 CROWN_CHANNEL_BUSY,持续施工或召唤物不能执行此行动。
 CROWN_STATUS_FROZEN,冰冻
 status:frozen,冰冻
-CROWN_STATUS_FROZEN_DESC,冰冻：至下个己方回合结束不能移动、普通攻击、反击或主动施法；受攻击时攻击者获得1层优势。受击不解除冰冻。
+CROWN_STATUS_FROZEN_DESC,冰冻：至下个己方回合结束不能移动、普通攻击、反击或主动施法。再次施加会刷新持续时间，受击不解除冰冻。
 CROWN_CHANNEL_NOT_ACTIVE,当前没有可取消的施工。
 CROWN_CHANNEL_PROGRESS,施工中：还需{0}个己方回合
 CROWN_SUMMON_LIFETIME,剩余{0}个己方回合
@@ -1691,9 +1700,9 @@ CROWN_AI_FACTOR_UPGRADE_EMERGENCY,危机期间暂停升本投资
 CROWN_AI_FACTOR_PRIEST_HEAL_OPPORTUNITY,存在有效治疗机会：优先救治
 CROWN_AI_FACTOR_PRIEST_FINISH,补刀概率 {0} 严格超过治疗让步阈值
 CROWN_AIROLE_EMPIRE_BARON_DISPLAYNAME,男爵
-CROWN_AIROLE_EMPIRE_BARON_ROSTERTEXT,征召农兵、弓箭手、斥候骑兵、骑士
+CROWN_AIROLE_EMPIRE_BARON_ROSTERTEXT,征召农兵和骑士
 CROWN_AIROLE_EMPIRE_BARON_SUMMARY,帝国领主，以征召农兵稳住战线，弓箭手支援；早期训练斥候骑兵，解锁骑士后停止训练斥候骑兵。黄金富余时偏好骑士，净黄金产出充裕及战局推进都会提高升本意愿。
-CROWN_AIROLE_EMPIRE_BARON_BIOGRAPHY,男爵蜷在城堡的厚墙后，一手护住钱袋，一手把手下指向战场。他用空洞的许诺哄骗征召农兵填上战线，让弓箭手在后方支援，早期还会派出斥候骑兵；解锁骑士后不再训练斥候骑兵，黄金宽裕时便招来骑士替他冲锋。净黄金产出充裕时，他会加快主城升级以解锁骑士，拖延的战局也会让他愈发急于升本；科技围绕这些兵种与粮金经济展开。他总把荣耀许给出征的人，把安全留给自己。
+CROWN_AIROLE_EMPIRE_BARON_BIOGRAPHY,男爵住在高耸的城墙里，指挥他的骑士冲锋陷阵。有时田地间的民夫也会被强制征召上战场。
 CROWN_AI_FACTOR_BARON_RECRUIT_BASE,兵种编制偏好
 CROWN_AI_FACTOR_BARON_RECRUIT_GOLD,可支配黄金支持骑士
 CROWN_AI_FACTOR_BARON_GOLD_COMFORT,净黄金产出充裕（{0}），提高升本偏好
@@ -1858,6 +1867,9 @@ CROWN_NOR_ATTACK_ICE_SPEAR,"寒冰长矛"
 CROWN_NOR_ATTACK_BEAR_CLAWS,"撕咬与利爪"
 CROWN_FROST_BREATH_NAME,"冰霜吐息"
 CROWN_FROST_BREATH_DESC,"消耗{SpCost}SP，对指定侧边紧邻2×2区域内的单位造成{Attack.DamageMin}～{Attack.DamageMax}魔法伤害。命中后存活的敌军冰冻至下个己方回合结束。占用攻击行动。"
+CROWN_MESSAGE_RITUAL_STARTED,"【{0}】开启了神话召唤仪式"
+CROWN_MESSAGE_RITUAL_SUCCEEDED,"【{0}】的神话召唤已完成，【{1}】已降临"
+CROWN_MESSAGE_RITUAL_INTERRUPTED,"【{0}】的神话召唤仪式被打断，资源已半数返还"
 CROWN_RITUAL_TITLE,"神话单位召唤"
 CROWN_RITUAL_START,"开始仪式"
 CROWN_RITUAL_NORTHERN_ONLY,"仅北境之民可以举行神话召唤仪式。"
@@ -1865,11 +1877,13 @@ CROWN_RITUAL_CAPITAL_ONLY,"只能由当前有效首都承载仪式。"
 CROWN_RITUAL_UNIQUE,"每名玩家的存活神话单位与进行中仪式合计最多1个。"
 CROWN_RITUAL_ONLY,"此单位只能通过首都神话召唤仪式取得。"
 CROWN_RITUAL_BLOCKED,"敌军封锁：仪式进度与部署暂停。"
-CROWN_RITUAL_WAITING,"等待部署：首都附近没有完整合法占地。"
+CROWN_RITUAL_WAITING,"等待部署：请腾出大本营的四格占地。"
 CROWN_RITUAL_PROGRESS,"仪式进度 {0}/{1}"
 CROWN_RITUAL_CANCEL_CONFIRM,"取消首都召唤仪式？返还已付食物的50%，释放人口与唯一名额。"
 CROWN_RITUAL_CONFIRM,"召唤{0}：一次支付{1}食物，预留{2}人口，经过{3}个己方回合开始后完成。是否开始仪式？"
-CROWN_RITUAL_RULES,"三种神话合计仅有1个存活或仪式名额。仪式占用首都发展任务，普通招募独立执行。封锁暂停；无空间等待本地部署；主动取消退还50%已付食物，首都失守终止且不退款。"
+CROWN_RITUAL_CLEAR_HEADQUARTERS,"请先腾空大本营的全部四格，再开始召唤仪式。"
+CROWN_RITUAL_NO_ENTRY,"召唤仪式进行中，友方单位不能进入大本营。"
+CROWN_RITUAL_RULES,"开始仪式前，大本营四格必须全部腾空。仪式期间友方单位不能进入，敌军在任一格停留会打断仪式，返还已付食物的一半（向下取整）并释放预留人口。三种神话共用一个名额。主动取消退还一半已付食物。"
 "CROWN_HORN_TOSS_DESC","消耗20SP并占用攻击行动。半猛犸原地抬角，将选定侧两格抓取区内的所有可抛单位同时抛至对侧的镜像落点。每个目标落地时受到12～20物理伤害。允许友军、飞行和多格目标；任一完整落点不合法时无法施放。"
 "CROWN_HORN_TOSS_NAME","巨角抛物"
 "CROWN_TOSS_NO_LANDING","至少有一个目标没有完整合法且可见的落点。"
@@ -1887,7 +1901,7 @@ CROWN_SKILL_DOUBLE_STRIKE_DESC,普通攻击连续打击两次。
 CROWN_UNIT_GOB_MORTAR_DISPLAYNAME,哥布林臼炮
 CROWN_UNIT_GOB_MORTAR_DESCRIPTION,推着破木轮车的哥布林炮手，用不稳定的臼炮轰击远处阵地，落弹可能误伤友军。
 CROWN_SKILL_GOBLIN_MORTAR_NAME,臼炮轰击
-CROWN_SKILL_GOBLIN_MORTAR_DESC,射程{Cast.MinRange}～{Cast.Range}格，随机轰击目标格及其上下左右邻格中的{Target.Count}格，造成{Attack.DamageMin}～{Attack.DamageMax}点伤害，无视敌我。占用攻击动作，无冷却。
+CROWN_SKILL_GOBLIN_MORTAR_DESC,射程{Cast.MinRange}～{Cast.Range}格，随机轰击以目标格为中心的 3×3 范围中的{Target.Count}格，造成{Attack.DamageMin}～{Attack.DamageMax}点伤害，无视敌我。占用攻击动作，无冷却。
 "CROWN_SKILL_FINE_PROTECTION_DESC","所有对此单位的物理攻击具有劣势。"
 "CROWN_SKILL_TENACITY_NAME","坚韧"
 "CROWN_SKILL_FINE_PROTECTION_NAME","精良防护"
@@ -2259,11 +2273,11 @@ CROWN_MORGAN_DRAIN_PROGRESS,生命汲取剩余 {0} 次结算，距离超过 {1} 
 CROWN_MORGAN_DRAIN_GROWTH,生命汲取累计有效结算 {0} 次。
 CROWN_ATTACK_MORGAN_PRIMARY,黑魔法弹
 CROWN_MORGAN_DRAIN_NAME,生命汲取
-CROWN_MORGAN_DRAIN_DESC,连接射程 {Cast.Range} 内的一个敌方单位。自下个己方回合起每回合吸取 {Effect.DrainAmount} 点生命，按实际扣除的生命治疗自身。距离超过 {Effect.BreakDistance} 时断开，最多结算 {Effect.Duration} 次，冷却 {Cooldown} 回合。每累计 {Effect.GrowthInterval} 次有效结算，生命汲取永久提高 1 点，最多提高 {Effect.GrowthCap} 次。
+CROWN_MORGAN_DRAIN_DESC,连接射程 {Cast.Range} 内的一个敌方单位。持续施法至己方回合结束时消耗行动并吸取 {Effect.DrainAmount} 点生命，按实际扣除的生命治疗自身。移动、攻击、改施其他技能或距离超过 {Effect.BreakDistance} 时断开，最多结算 {Effect.Duration} 次，冷却 {Cooldown} 回合。每累计 {Effect.GrowthInterval} 次有效结算，生命汲取永久提高 1 点，最多提高 {Effect.GrowthCap} 次。
 CROWN_MORGAN_PROFICIENCY_NAME,技巧娴熟
 CROWN_MORGAN_PROFICIENCY_DESC,SP上限+{Changes.SpMax.Flat}。每次升级获得{GrowthChanges.Hp.Percent:0%}生命、{GrowthChanges.DamageMin.Percent:0%}攻击力和{GrowthChanges.Shield.Percent:0%}护盾成长，SP上限额外+{UpgradeChanges.SpMax.Flat}，SP恢复+{UpgradeChanges.SpRecovery.Flat}。
 CROWN_MORGAN_BARRIER_NAME,魔法屏障
-CROWN_MORGAN_BARRIER_DESC,每次成功施放法术后，获得 {Amount} 加英雄等级点临时护盾。
+CROWN_MORGAN_BARRIER_DESC,每次成功施放法术后，获得 {Amount} 加英雄等级点临时魔法护盾。
 CROWN_MORGAN_FIREBALL_NAME,火球术
 CROWN_MORGAN_FIREBALL_DESC,消耗 {SpCost} SP，在射程 {Cast.Range} 内对一个敌方单位造成 {Attack.DamageMin}～{Attack.DamageMax} 点魔法伤害。冷却 {Cooldown} 回合。
 CROWN_MORGAN_BURN_NAME,燃烧术
@@ -2278,7 +2292,7 @@ CROWN_MORGAN_FRAIL_NAME,虚弱不堪
 CROWN_MORGAN_FRAIL_DESC,生命汲取目标的移动力降低 {Amount}（最低为 1），攻击具有劣势。
 CROWN_MORGAN_MANA_NAME,法力汲取
 CROWN_MORGAN_MANA_DESC,生命汲取每次结算额外转移目标最多 {Amount} 点 SP。
-CROWN_MORGAN_BARRIER_UPGRADE_DESC,每次成功施放法术后，获得 {Skill.morgan-barrier.Amount} 加英雄等级点临时护盾。
+CROWN_MORGAN_BARRIER_UPGRADE_DESC,每次成功施放法术后，获得 {Skill.morgan-barrier.Amount} 加英雄等级点临时魔法护盾。
 CROWN_MORGAN_FIREBALL_UPGRADE_DESC,消耗 {Skill.morgan-fireball.SpCost} SP，在射程 {Skill.morgan-fireball.Cast.Range} 内对一个敌方单位造成 {Skill.morgan-fireball.Attack.DamageMin}～{Skill.morgan-fireball.Attack.DamageMax} 点魔法伤害。
 CROWN_MORGAN_BURN_UPGRADE_DESC,消耗 {Skill.morgan-burn.SpCost} SP，点燃射程 {Skill.morgan-burn.Cast.Range} 内的一格树林，对其中单位造成 {Skill.morgan-burn.Attack.DamageMin}～{Skill.morgan-burn.Attack.DamageMax} 点伤害。火焰沿相邻或斜邻树林传播最多 {Skill.morgan-burn.Effect.Spread} 格，每步保留 {Skill.morgan-burn.Effect.SpreadRetention:P0} 伤害。同一单位只承受最近一格的伤害。
 CROWN_MORGAN_LIGHTNING_UPGRADE_DESC,消耗 {Skill.morgan-lightning.SpCost} SP，在射程 {Skill.morgan-lightning.Cast.Range} 内对一个敌方单位造成 {Skill.morgan-lightning.Attack.DamageMin}～{Skill.morgan-lightning.Attack.DamageMax} 点魔法伤害。
@@ -2468,6 +2482,9 @@ CROWN_TECH_NORTHERN_LOCAL_PRODUCTION_TARGETS,地方生产
 CROWN_TECH_NORTHERN_EMANCIPATION_NAME,解放农奴
 CROWN_TECH_NORTHERN_EMANCIPATION_DESC,猎人、边防军和射击军生命上限+{Changes.Hp.Flat}。
 CROWN_TECH_NORTHERN_EMANCIPATION_TARGETS,解放农奴
+CROWN_TECH_NORTHERN_FRONTIER_FORT_NAME,边境要塞
+CROWN_TECH_NORTHERN_FRONTIER_FORT_DESC,己方回合开始时，每座普通据点向 {Attack.MaxRange} 格内的一个随机敌军射击，基础攻击力 {Attack.DamageMin}～{Attack.DamageMax}。
+CROWN_TECH_NORTHERN_FRONTIER_FORT_TARGETS,己方普通据点
 CROWN_TECH_NORTHERN_MOTHERLAND_NAME,祖国母亲
 CROWN_TECH_NORTHERN_MOTHERLAND_DESC,北境之民的单位在己方疆域内，每个己方回合开始恢复{Amount}生命。
 CROWN_TECH_NORTHERN_MOTHERLAND_TARGETS,祖国母亲
@@ -2524,17 +2541,17 @@ CROWN_TECH_GOBLIN_PATCHWORK_ARMOR_2_DESC,哥布林组护甲 +{Changes.Armor.Flat
 CROWN_TECH_GOBLIN_PATCHWORK_ARMOR_3_NAME,拼片护甲 III
 CROWN_TECH_GOBLIN_PATCHWORK_ARMOR_3_DESC,哥布林组护甲 +{Changes.Armor.Flat}。
 CROWN_TECH_GOBLIN_BRUTE_ARMS_NAME,蛮力重械 I
-CROWN_TECH_GOBLIN_BRUTE_ARMS_DESC,蝙蝠、食人魔、食人魔战士和哥布林臼炮的物理攻击伤害下限 +{Changes.DamageMin.Flat}、上限 +{Changes.DamageMax.Flat}。
+CROWN_TECH_GOBLIN_BRUTE_ARMS_DESC,蝙蝠、食人魔和食人魔战士的物理攻击伤害下限 +{Changes.DamageMin.Flat}、上限 +{Changes.DamageMax.Flat}。
 CROWN_TECH_GOBLIN_BRUTE_ARMS_2_NAME,蛮力重械 II
-CROWN_TECH_GOBLIN_BRUTE_ARMS_2_DESC,蝙蝠、食人魔、食人魔战士和哥布林臼炮的物理攻击伤害下限 +{Changes.DamageMin.Flat}、上限 +{Changes.DamageMax.Flat}。
+CROWN_TECH_GOBLIN_BRUTE_ARMS_2_DESC,蝙蝠、食人魔和食人魔战士的物理攻击伤害下限 +{Changes.DamageMin.Flat}、上限 +{Changes.DamageMax.Flat}。
 CROWN_TECH_GOBLIN_BRUTE_ARMS_3_NAME,蛮力重械 III
-CROWN_TECH_GOBLIN_BRUTE_ARMS_3_DESC,蝙蝠、食人魔、食人魔战士和哥布林臼炮的物理攻击伤害下限 +{Changes.DamageMin.Flat}、上限 +{Changes.DamageMax.Flat}。
+CROWN_TECH_GOBLIN_BRUTE_ARMS_3_DESC,蝙蝠、食人魔和食人魔战士的物理攻击伤害下限 +{Changes.DamageMin.Flat}、上限 +{Changes.DamageMax.Flat}。
 CROWN_TECH_GOBLIN_HIDE_AND_IRON_NAME,硬皮铁甲 I
-CROWN_TECH_GOBLIN_HIDE_AND_IRON_DESC,蝙蝠、食人魔、食人魔战士和哥布林臼炮护甲 +{Changes.Armor.Flat}。
+CROWN_TECH_GOBLIN_HIDE_AND_IRON_DESC,蝙蝠、食人魔和食人魔战士护甲 +{Changes.Armor.Flat}。
 CROWN_TECH_GOBLIN_HIDE_AND_IRON_2_NAME,硬皮铁甲 II
-CROWN_TECH_GOBLIN_HIDE_AND_IRON_2_DESC,蝙蝠、食人魔、食人魔战士和哥布林臼炮护甲 +{Changes.Armor.Flat}。
+CROWN_TECH_GOBLIN_HIDE_AND_IRON_2_DESC,蝙蝠、食人魔和食人魔战士护甲 +{Changes.Armor.Flat}。
 CROWN_TECH_GOBLIN_HIDE_AND_IRON_3_NAME,硬皮铁甲 III
-CROWN_TECH_GOBLIN_HIDE_AND_IRON_3_DESC,蝙蝠、食人魔、食人魔战士和哥布林臼炮护甲 +{Changes.Armor.Flat}。
+CROWN_TECH_GOBLIN_HIDE_AND_IRON_3_DESC,蝙蝠、食人魔和食人魔战士护甲 +{Changes.Armor.Flat}。
 CROWN_TECH_GOBLIN_RATIONS_NAME,哥布林伙食 I
 CROWN_TECH_GOBLIN_RATIONS_DESC,哥布林组生命上限 +{Changes.Hp.Flat}。
 CROWN_TECH_GOBLIN_RATIONS_2_NAME,哥布林伙食 II
@@ -2551,6 +2568,9 @@ CROWN_TECH_GOBLIN_BLACKJACK_PASSIVE_DESC,哥布林小子主动普攻击中时有
 CROWN_TECH_GOBLIN_BARBED_JAVELIN_NAME,倒钩投矛
 CROWN_TECH_GOBLIN_BARBED_JAVELIN_DESC,哥布林掷矛兵投矛命中施加流血。每层每回合造成 {Skill.technology-goblin-barbed-javelin.Amount} 点伤害，持续 {Skill.technology-goblin-barbed-javelin.Turns} 回合，最多 {Skill.technology-goblin-barbed-javelin.MaxLayers} 层。
 CROWN_TECH_GOBLIN_BARBED_JAVELIN_PASSIVE_DESC,哥布林掷矛兵投矛命中施加流血。每层每回合造成 {Amount} 点伤害，持续 {Turns} 回合，最多 {MaxLayers} 层。
+CROWN_TECH_GOBLIN_VAMPIRIC_BATS_NAME,吸血蝙蝠
+CROWN_TECH_GOBLIN_VAMPIRIC_BATS_DESC,蝙蝠扑咬敌人时，回复相当于实际造成伤害{Skill.technology-goblin-vampiric-bats.RecoveryPercent}%的生命。
+CROWN_TECH_GOBLIN_VAMPIRIC_BATS_PASSIVE_DESC,扑咬敌人时，回复相当于实际造成伤害{RecoveryPercent}%的生命。
 CROWN_TECH_GOBLIN_OGRE_MEAL_NAME,食人魔伙食
 CROWN_TECH_GOBLIN_OGRE_MEAL_DESC,食人魔和食人魔战士生命上限 +{Changes.Hp.Flat}。
 CROWN_TECH_GOBLIN_SOUL_SIPHON_NAME,夺魂
@@ -2567,3 +2587,36 @@ CROWN_TECH_GOBLIN_LIGHTNING_CHAIN_DESC,闪电链每一跳的伤害下限 +{Chang
 CROWN_TECH_GOBLIN_CHAOS_INFUSION_NAME,混沌灌注
 CROWN_TECH_GOBLIN_CHAOS_INFUSION_DESC,新生成的混沌之球每次注入能量，额外增加 {Amount} 点爆炸伤害和 {SecondaryAmount} 点治疗。
 CROWN_ATTRIBUTE_ANTI_INFANTRY,对步兵伤害
+CROWN_ANNA_NAME,索菲亚
+CROWN_ANNA_TITLE,寒冰之女
+CROWN_ANNA_DESC,索菲亚以冰霜封锁敌军的脚步，用寒冰护盾掩护北境的同伴。
+CROWN_ANNA_NOVA,冰霜新星
+CROWN_ANNA_SHATTER,碎冰击
+CROWN_ANNA_ZERO,绝对零度
+CROWN_ANNA_SPREAD,寒冰扩散
+CROWN_ANNA_PRISON,冰封禁制
+CROWN_ANNA_HERO,冰息凝结
+CROWN_ANNA_GIANT,冰息超载
+CROWN_ANNA_COLD,刺骨严寒
+CROWN_ANNA_WARD,寒冰护体
+CROWN_ANNA_SLEEP,冬眠
+CROWN_ANNA_AEGIS,不可侵犯
+CROWN_ANNA_NOVA_DESC,射程 {Skill.anna-nova.Cast.Range}。对目标格及四个正交邻格内的敌人造成 {Skill.anna-nova.Attack.DamageMin}～{Skill.anna-nova.Attack.DamageMax} 点魔法伤害，移动力降低 2，持续至目标下个己方回合结束。消耗 {Skill.anna-nova.SpCost} SP，冷却 {Skill.anna-nova.Cooldown} 回合。
+CROWN_ANNA_SHATTER_DESC,冰霜新星的伤害下限增加 {Changes.DamageMin.Flat}，上限增加 {Changes.DamageMax.Flat}，消耗增加 {Amount} SP。
+CROWN_ANNA_ZERO_DESC,冰霜新星额外降低 1 点移动力。
+CROWN_ANNA_SPREAD_DESC,冰霜新星扩展至目标格周围的九宫格，消耗增加 10 SP。
+CROWN_ANNA_PRISON_DESC,降下 {Skill.anna-prison.Effect.CountMin}～{Skill.anna-prison.Effect.CountMax} 根冰棱，每根造成 {Skill.anna-prison.Attack.DamageMin} 点魔法伤害，独立有 {Skill.anna-prison.Effect.FreezeChance}% 概率追加 {Skill.anna-prison.Effect.FreezeBonus} 点伤害并冰冻至目标下个己方回合结束。英雄和巨型单位默认仅受基础伤害。射程 {Skill.anna-prison.Cast.Range}，消耗 {Skill.anna-prison.SpCost} SP，冷却 {Skill.anna-prison.Cooldown} 回合。
+CROWN_ANNA_HERO_DESC,冰封禁制对英雄也可触发冰冻和额外伤害。
+CROWN_ANNA_GIANT_DESC,冰封禁制对巨型单位也可触发冰冻和额外伤害。
+CROWN_ANNA_COLD_DESC,冰封禁制额外降下 {Skill.anna-prison.Effect.ExtraMin}～{Skill.anna-prison.Effect.ExtraMax} 根冰棱，消耗增加 {Amount} SP。
+CROWN_ANNA_WARD_DESC,为自身及两格内友军施加 15 点临时魔法护盾。消耗 {Skill.anna-ward.SpCost} SP，冷却 {Skill.anna-ward.Cooldown} 回合。
+CROWN_ANNA_SLEEP_DESC,寒冰护体同时为位于己方疆域的受益者恢复 8 点生命。
+CROWN_ANNA_AEGIS_DESC,寒冰护体改为全伤害护盾，护盾增加 5 点，消耗增加 5 SP。
+CROWN_AIROLE_GOBLIN_CAPTAIN_DISPLAYNAME,哥布林队长
+CROWN_AIROLE_GOBLIN_CAPTAIN_ROSTERTEXT,哥布林小子、哥布林臼炮、哥布林萨满、野猪骑士和重装哥布林。
+CROWN_AIROLE_GOBLIN_CAPTAIN_SUMMARY,哥布林小子在前，臼炮在后，少量萨满随队支援。
+CROWN_AIROLE_GOBLIN_CAPTAIN_BIOGRAPHY,队长举旗有个规矩：走十步，回头数一遍，清点有无逃兵。哥布林队长似乎并无指挥才能，只是靠着那面旗帜逞威风。
+CROWN_TECH_GOBLIN_FOREST_PASSAGE_NAME,林间穿行
+CROWN_TECH_GOBLIN_FOREST_PASSAGE_DESC,哥布林单位进入树林时按平地消耗移动力。
+CROWN_MORGAN_WYVERN_BITE,飞龙啃咬
+CROWN_AI_RESOURCE_LEVEL_HINT,AI的难度加成，每一点加成提高AI角色10%的资源产出

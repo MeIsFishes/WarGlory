@@ -52,3 +52,11 @@
 | --- | --- | --- | --- |
 | [右向喷流](../../media/art/ice-wind/frost-dragon-ice-wind.png)、[左向喷流](../../media/art/ice-wind/frost-dragon-ice-wind-left.png) | 固定镜头Edit Mode生产Controller采样，非游戏截图 | 龙口配准、前沿推进、目标2×2覆盖与末帧渐隐 | 主动吐息独立冰风 |
 | [最终绘制提示词](../../../ArtSources/Animations/ProductionSheets/NorthernIceWind/BreathSweep/source.json) | 内置imagegen逐帧生成 | 固定喷口、完整透明画布和独立内部形变 | 冰风喷流制作来源 |
+
+索菲亚五级待机均独立绘制，宽檐尖帽沿用外袍的灰蓝色，服装采用米白内裙、皮腰带与白毛领。法杖从分叉木杖演进至木环冰晶，普通待机时指尖留空。参见[五级双待机](../../media/art/anna/anna-idle.png)和[升级项与其他英雄图标对照](../../media/art/anna/anna-upgrades.png)。
+
+索菲亚各级的移动、施法、挥杖、受击、疲劳均使用本级服装和法杖。各级按同一脚底基线配准。寒冰护体的举杖姿态略向前倾，杖尖完整入画。[五级施法点对照](../../media/art/anna/sophia-cast-points.png)依次展示冰矛掌心、冰封禁制杖尖和寒冰护体杖尖。每级九张基础非待机动作共享一根固定长度的独立木杖素材，按手部握点合成。[各级移动循环](../../media/art/anna/anna-walk.gif)与[全部正式帧](../../media/art/anna/anna-all-frames.png)可逐级对照。
+
+## 北境神话召唤亮相
+
+北极熊、半猛犸与冰霜巨龙共用大本营底部的透视椭圆和上升微粒。各自的抬头嘶吼画帧沿用地图模型的显示尺度，口部折射随朝向翻转。声音与嘶吼帧同时开始。敌军打断仪式时，宫殿前后的既有粒子从当时的位置收向屋顶上方的同一点。0.4 秒内光点和拖尾一起淡出，地面的霜印在最初 0.09 秒熄灭。

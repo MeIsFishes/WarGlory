@@ -15,13 +15,12 @@ namespace HighLevelWar
             material.SetFloat("_AdaptRoad",0);
             return material;
         }
-        public static CrownCell SortAnchor(CrownBuildingDefinition village)
+        public static int SortOrder(CrownBuildingDefinition village,int mapWidth)
         {
-            var front=village.Anchor;
-            foreach(var cell in village.Members)
-                // Match the lower-left footprint anchor used by units.
-                if(cell.Y>front.Y || cell.Y==front.Y && cell.X<front.X)front=cell;
-            return front;
+            int topRow=village.Anchor.Y;
+            foreach(var cell in village.Members)topRow=Math.Min(topRow,cell.Y);
+            // Use the row's reserved slot, before all units on the same row.
+            return CrownSpriteOrder.Cell(-1,topRow,mapWidth);
         }
 
     }

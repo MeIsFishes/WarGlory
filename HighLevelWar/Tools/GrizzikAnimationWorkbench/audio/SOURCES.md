@@ -52,3 +52,15 @@ Unity 的正式战锚落地声为 `Crown_Sfx_AnchorImpact`。「重铁砸泥地�
 ## 火箭食人魔炮声
 
 工作台导出项目内的 CC0 音源 CannonFire.ogg，来源为 Thimras 的 Battle at sea。沿用项目已有的音源登记与许可记录。 [项目音源许可](../../../Assets/Resources/BbxCommon/Audio/Library/Gunshots%20Audio/License_CC0_Gunshots.txt)
+
+
+## 索菲亚技能试听
+
+冰棱的「扎进软土 · 实录」取自 worthahep88 的 [Stick into soft dirt.wav](https://freesound.org/people/worthahep88/sounds/319216/)（CC0）。从公开试听音轨约 15.36 秒处截取一次触地，归一化后留 0.24 秒，首尾淡化。其余两种土壤撞击沿用上方战锚试听的录音。
+冰霜新星的短促爆破、碎裂爆炸、低频轰爆分别复用项目的 Crown_Sfx_ChainBlast、explosionCrunch_002 和 lowFrequency_explosion_000。
+
+### 寒冰法术试听
+
+- 《Flare: Empyrean Campaign》© Clint Bellanger 与原贡献者。[项目署名](https://github.com/flareteam/flare-game/blob/c641d2ac2801617f6be3e327454de39250d489b9/CREDITS.txt) · [素材许可 CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [项目许可说明](https://github.com/flareteam/flare-game/blob/c641d2ac2801617f6be3e327454de39250d489b9/README)。工作台仅重命名两个 OGG 文件，保留原始音频与许可。[Freeze](https://github.com/flareteam/flare-game/blob/c641d2ac2801617f6be3e327454de39250d489b9/mods/empyrean_campaign/powers/base/magician/freeze.txt) 使用 `soundfx/powers/freeze.ogg`；[Ice Bolt](https://github.com/flareteam/flare-game/blob/c641d2ac2801617f6be3e327454de39250d489b9/mods/empyrean_campaign/powers/base/magician/ice_bolt.txt) 使用 `soundfx/powers/shock.ogg`。
+- bart 的 [Ice spells](https://opengameart.org/content/ice-spells)（[CC0](https://creativecommons.org/publicdomain/zero/1.0/)）。「寒潮爆裂」混合包中的 coldsnap.wav 和上述 hammer-blast.wav，时长 0.71 秒。「冰晶扎地」混合 ice.wav 的冰裂起音与上述软土实录，时长 0.23 秒。
+- 寒冰护体「霜盾展开」取自 spookymodem 的 [Magic Shield](https://opengameart.org/content/magic-shield)，按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 使用。网页版本截取原录音 约 1.145～1.410 秒的一次起音，调整音量并淡入淡出。

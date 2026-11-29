@@ -16,6 +16,7 @@ namespace HighLevelWar
             public int FocusedRevision=-1,FocusedEvent=-1;
             public float FocusStartTime;
             public uint SpellReleaseCues;
+            public Vector2? FrostGround;
             public readonly int[] ScatterReactionFrames=new int[CrownSettlementAttributeInfo.MaximumAttackCount];
             public readonly bool[] ScatterImpactPlayed=new bool[CrownSettlementAttributeInfo.MaximumAttackCount];
             public readonly List<AudioHandle> ReactionSounds=new(6);
@@ -28,7 +29,7 @@ namespace HighLevelWar
                 AreaReactionFrames.Clear();
                 DeathSoundUnits.Clear();ElementalSoundHits.Clear();
                 SoundedRevision=SoundedEvent=ReactionRevision=ReactionEvent=ReactionFrame=ActionSoundFrame=ImpactSoundFrame=OverlaySoundFrame=ActionPoseStrike=FocusedRevision=FocusedEvent=-1;
-                FocusStartTime=0;SpellReleaseCues=0;System.Array.Clear(ScatterImpactPlayed,0,ScatterImpactPlayed.Length);
+                FocusStartTime=0;SpellReleaseCues=0;FrostGround=null;System.Array.Clear(ScatterImpactPlayed,0,ScatterImpactPlayed.Length);
                 for(int i=0;i<ScatterReactionFrames.Length;i++)ScatterReactionFrames[i]=-1;
             }
         }

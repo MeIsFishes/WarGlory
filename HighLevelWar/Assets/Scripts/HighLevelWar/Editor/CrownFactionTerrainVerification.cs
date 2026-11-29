@@ -504,7 +504,12 @@ namespace HighLevelWar.Editor
                     foreach(CrownTerrain type in Enum.GetValues(typeof(CrownTerrain)))
                         if(type!=CrownTerrain.Forest)
                             foreach(CrownFaction faction in Enum.GetValues(typeof(CrownFaction)))
-                                Check(layers[(int)type][(int)faction]>=0 && layers[(int)type][(int)faction]<palette.depth,"GPU table has valid layer "+type+"/"+faction);
+                            {
+                                var entries=CrownFactionCsvData.Get(faction).TerrainDocument.Textures;
+                                bool configured=Array.Exists(entries,entry=>entry.Type==type);
+                                float layer=layers[(int)type][(int)faction];
+                                Check(configured ? layer>=0 && layer<palette.depth : layer==-1,"GPU override matches configured terrain "+type+"/"+faction);
+                            }
                 }
                 foreach(CrownTerrain type in new[]{CrownTerrain.Hill,CrownTerrain.Mountain})
                 {

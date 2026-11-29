@@ -5,14 +5,14 @@ namespace HighLevelWar
     {
         public CrownBattleStageStartupData Setup=CrownSetupRules.CreateDefault();
         public readonly ListenableVariable<int> SetupChanged=new(0);
-        private readonly System.Collections.Generic.Dictionary<(long Palette,string Exclusion),UnityEngine.Material> dyes=new();
-        public UnityEngine.Material DyeMaterial(string spriteName,int rgb,bool acted=false,CrownDyePass pass=CrownDyePass.Default)
+        private readonly System.Collections.Generic.Dictionary<(long Palette,string Exclusion,int AvatarTile),UnityEngine.Material> dyes=new();
+        public UnityEngine.Material DyeMaterial(string spriteName,int rgb,bool acted=false,CrownDyePass pass=CrownDyePass.Default,int avatarDyeTile=-1)
         {
             int profile=CrownPlayerColors.SourceProfile(spriteName);
             bool priest=spriteName.Contains("IMP_PRI") || spriteName.Contains("REP_PRI");
             long key=((long)profile<<24)|(uint)rgb|(acted?1L<<28:0)|(priest?1L<<37:0)|((long)pass<<38);
             var exclusion=CrownPlayerColors.DyeExclusion(spriteName);
-            var cacheKey=(key,exclusion==null?string.Empty:spriteName);
+            var cacheKey=(key,exclusion==null?string.Empty:spriteName,avatarDyeTile);
             if(dyes.TryGetValue(cacheKey,out var result))return result;
             // Edit Mode previews use the authored bootstrap; Instance would create an unconfigured engine.
             var engine=UnityEngine.Application.isPlaying?HighLevelWarGameEngine.Instance:
@@ -23,6 +23,16 @@ namespace HighLevelWar
             result.SetColor("_TeamColor",CrownPlayerColors.Color(rgb));CrownPlayerColors.ConfigureSource(result,spriteName,exclusion);
             result.SetFloat("_Desaturation",acted?.75f:0);
             result.SetFloat("_PriestWhite",priest?1:0);
+            if (avatarDyeTile >= 0)
+            {
+                var atlas = ResourceApi.LoadSprite("Crown_AvatarDyeMasks").texture;
+                const int tileSize = 68;
+                int columns = atlas.width / tileSize;
+                float width = (float)tileSize / atlas.width, height = (float)tileSize / atlas.height;
+                result.SetTexture("_AvatarMask", atlas);
+                result.SetVector("_AvatarMaskRect", new UnityEngine.Vector4(
+                    avatarDyeTile % columns * width, avatarDyeTile / columns * height, width, height));
+            }
             // Reserve the high stencil bit for the last opaque world surface.
             // A front unit clears it; a village sets it. Ghosts only read it.
             if(pass!=CrownDyePass.Default)
