@@ -39,11 +39,13 @@ namespace HighLevelWar
             if((tags&ECrownAttackTag.Magical)!=0)target.MagicalBarrier-=Math.Min(temporary,target.MagicalBarrier);
             else if((tags&ECrownAttackTag.Physical)!=0)target.PhysicalBarrier-=Math.Min(temporary,target.PhysicalBarrier);
             int shield=bypassShields?0:Math.Min(target.Shield,damage-temporary);
-            int hp=Math.Min(target.Hp,damage-temporary-shield);
-            target.TemporaryShield-=temporary;target.Shield-=shield;target.Hp-=hp;
+            // Record the whole hit for feedback and lifesteal. Only the target's HP is bounded.
+            int hp=damage-temporary-shield;
+            bool wasAlive=target.Hp>0;
+            target.TemporaryShield-=temporary;target.Shield-=shield;target.Hp=Math.Max(0,target.Hp-hp);
             target.GrantedShieldRemaining=Math.Max(0,target.GrantedShieldRemaining-shield);
             CrownFormationRules.ShieldDamaged(target,shield);
-            if(target.Hp<=0){if(!bypassShields)Clear(target);if(hp>0)CrownUnitChanges.Notify(target.ResourceState,CrownUnitChangeKind.Died,target);}
+            if(target.Hp<=0){if(!bypassShields)Clear(target);if(wasAlive)CrownUnitChanges.Notify(target.ResourceState,CrownUnitChangeKind.Died,target);}
             return new CrownBattleEvent{TemporaryShieldLoss=temporary,ShieldLoss=shield,HpLoss=hp,
                 PhysicalBarrierAfter=target.PhysicalBarrier,MagicalBarrierAfter=target.MagicalBarrier,TemporaryShieldAfter=target.TemporaryShield,ShieldAfter=target.Shield,HpAfter=target.Hp};
         }

@@ -85,7 +85,7 @@ namespace HighLevelWar
         }
         public void InvalidateForeground()
         {
-            if(shown && settlementOverlayVisible && !ForegroundCamera.enabled)ForegroundCamera.enabled=true;
+            if(shown && settlementOverlayVisible && ForegroundCamera!=null && !ForegroundCamera.enabled)ForegroundCamera.enabled=true;
         }
         private void RefreshForeground()
         {

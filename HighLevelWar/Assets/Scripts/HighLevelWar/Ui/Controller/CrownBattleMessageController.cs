@@ -40,7 +40,7 @@ namespace HighLevelWar
             exitAt=now+SlideOffset/SlideSpeed+HoldSeconds;
         }
 
-        internal bool UpdatePosition(float top,float seconds,float now,bool first)
+        internal void UpdatePosition(float top,float seconds,float now,bool first)
         {
             var position=transform.localPosition;
             if(first && now>=exitAt)
@@ -49,12 +49,11 @@ namespace HighLevelWar
                 position.x=((RectTransform)transform).rect.width*.5f-ExitOffset*progress;
                 transform.localPosition=position;
                 m_View.Fade.alpha=1-progress;
-                return false;
+                return;
             }
             float target=top-Height*.5f;
             position.y=Mathf.MoveTowards(position.y,target,SlideSpeed*seconds);
             transform.localPosition=position;
-            return position.y==target;
         }
 
         protected override void OnUiClose()

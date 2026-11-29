@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using BbxCommon;
 using BbxCommon.Ui;
 using UnityEngine;
@@ -12,7 +11,6 @@ namespace HighLevelWar
         internal const float BattleMessageDropdownGap=12f;
         internal const float BattleMessageBottomSpace=VisibleBattleMessages*CrownBattleMessageView.SingleLineHeight+
             (VisibleBattleMessages-1)*BattleMessageSpacing+2*BattleMessageDropdownGap;
-        private readonly Queue<(string text,bool richText)> pendingBattleMessages=new();
         private ListenableItemListener skillFailure;
         private float battleMessageClock;
         private Vector2 battleMessageHome;
@@ -217,47 +215,65 @@ namespace HighLevelWar
         private void PostBattleMessage(string message,bool richText=false)
         {
             if(string.IsNullOrEmpty(message))return;
-            pendingBattleMessages.Enqueue((message,richText));
-            UpdateBattleMessages(0);
+            var messages=m_View.BattleMessages.ItemWrapper;
+            if(messages.Count>=VisibleBattleMessages)messages.RemoveItem(0);
+            float top=0;
+            for(int i=0;i<messages.Count;i++)
+                top-=messages.GetItem<CrownBattleMessageController>(i).Height+BattleMessageSpacing;
+            messages.AddItem<CrownBattleMessageController>().Bind(message,top,battleMessageClock,richText);
         }
 
-        private static string MessageName(string name)=>name?.Replace("<","<noparse><</noparse>");
+        private static string OwnerName(CrownBattleState state,int player)
+        {
+            string name=state.Armies[player].Info.Identity?.Name;
+            return string.IsNullOrWhiteSpace(name)?LocApi.GetLocText("CROWN_TURN_PLAYER",player+1):name;
+        }
+
+        private static string MessageName(string name,int color)
+        {
+            string literal=name?.Replace("<","<noparse><</noparse>");
+            return $"<b><color=#{color:X6}>{literal}</color></b>";
+        }
+
+        private void PostRecruitmentMessage(CrownBattleEvent entry)
+        {
+            var state=projectileEventSource?.State;
+            if(state==null || entry.Spawn==null || string.IsNullOrEmpty(entry.RecruitmentSiteName))return;
+            if(entry.KnowledgeCaptured && (entry.ObserverMask&(1<<CrownObserver.Player(state)))==0)return;
+            var unit=DataApi.GetData<CrownUnitCsvData>(entry.Spawn.UnitId);
+            if(unit==null)return;
+            int color=CrownPlayerColors.ForPlayer(state,entry.Player);
+            PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RECRUITED",MessageName(OwnerName(state,entry.Player),color),
+                MessageName(LocApi.GetLocText(entry.RecruitmentSiteName),color),MessageName(unit.DisplayName,color)),true);
+        }
 
         private void PostTurnCompletionMessage(CrownBattleState state,CrownBattleEvent entry)
         {
-            string OwnerName()
-            {
-                string name=state.Armies[entry.Player].Info.Identity?.Name;
-                return string.IsNullOrWhiteSpace(name)?LocApi.GetLocText("CROWN_TURN_PLAYER",entry.Player+1):name;
-            }
-            string ColoredOwnerName() =>
-                $"<color=#{CrownPlayerColors.ForPlayer(state,entry.Player):X6}>{MessageName(OwnerName())}</color>";
             int observer=CrownObserver.Player(state);
             if(!entry.KnowledgeCaptured || (entry.ObserverMask&(1<<observer))!=0)
             {
-                if(entry.Kind==CrownPresentation.UnitOverlayEventKind && entry.Spawn!=null && !string.IsNullOrEmpty(entry.RecruitmentSiteName))
-                {
-                    var unit=DataApi.GetData<CrownUnitCsvData>(entry.Spawn.UnitId);
-                    if(unit!=null)PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RECRUITED",ColoredOwnerName(),
-                        MessageName(LocApi.GetLocText(entry.RecruitmentSiteName)),MessageName(unit.DisplayName)),true);
-                }
-                else if(entry.Kind==CrownMythicRitualRules.StartedKind)
-                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_STARTED",OwnerName()));
+                if(entry.Kind==CrownMythicRitualRules.StartedKind)
+                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_STARTED",OwnerName(state,entry.Player)));
                 else if(entry.Kind==CrownMythicRitualRules.InterruptedKind)
-                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_INTERRUPTED",OwnerName()));
+                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_INTERRUPTED",OwnerName(state,entry.Player)));
                 else if(entry.Kind=="召唤" && entry.Spawn!=null && !string.IsNullOrEmpty(entry.SubjectId) &&
                     DataApi.GetData<CrownMythicRitualCsvData>(entry.SubjectId)!=null)
-                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_SUCCEEDED",OwnerName(),DataApi.GetData<CrownUnitCsvData>(entry.Spawn.UnitId).DisplayName));
+                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_SUCCEEDED",OwnerName(state,entry.Player),DataApi.GetData<CrownUnitCsvData>(entry.Spawn.UnitId).DisplayName));
             }
             if(entry.Player<0 || entry.Player!=observer)return;
             if(entry.Kind==CrownTechnologyRules.CompletedKind)
             {
                 var technology=DataApi.GetData<CrownTechnologyCsvData>(entry.SubjectId);
-                if(technology!=null)PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RESEARCH_COMPLETE",ColoredOwnerName(),MessageName(technology.DisplayName)),true);
+                int color=CrownPlayerColors.ForPlayer(state,entry.Player);
+                if(technology!=null)PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RESEARCH_COMPLETE",
+                    MessageName(OwnerName(state,entry.Player),color),MessageName(technology.DisplayName,color)),true);
             }
             else if(entry.Kind==CrownSettlementPresentation.CompletedKind && entry.Settlement!=null)
-                PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_CONSTRUCTION_COMPLETE",entry.Settlement.BuildingName,
-                    LocApi.GetLocText(entry.Settlement.StageName)));
+            {
+                int color=CrownPlayerColors.ForPlayer(state,entry.Player);
+                PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_CONSTRUCTION_COMPLETE",MessageName(entry.Settlement.BuildingName,color),
+                    MessageName(LocApi.GetLocText(entry.Settlement.StageName),color)),true);
+            }
         }
 
         private void PostVitalMessage(CrownBattleComponent source,CrownBattleEvent entry)
@@ -273,33 +289,30 @@ namespace HighLevelWar
                 : !source.VisualVisible[observer].Contains(entry.Target))return;
             var target=source.VisualUnits.Find(unit=>unit.Id==entry.Target);
             if(target==null)return;
+            string name=CrownBoardRules.UnitData(target).DisplayName;
+            if(!healing)name=MessageName(name,CrownPlayerColors.ForPlayer(source.State,target.Owner));
             PostBattleMessage(LocApi.GetLocText(healing?"CROWN_MESSAGE_HEALING":"CROWN_MESSAGE_DAMAGE",
-                CrownBoardRules.UnitData(target).DisplayName,amount));
+                name,amount),!healing);
         }
 
         private void UpdateBattleMessages(float seconds)
         {
             var messages=m_View.BattleMessages.ItemWrapper;
-            if(messages.Count==0 && pendingBattleMessages.Count==0)return;
+            if(messages.Count==0)return;
             battleMessageClock+=seconds;
             while(messages.Count>0 && messages.GetItem<CrownBattleMessageController>(0).ExpiresAt<=battleMessageClock)
                 messages.RemoveItem(0);
             float top=0;
-            bool settled=true;
             for(int i=0;i<messages.Count;i++)
             {
                 var item=messages.GetItem<CrownBattleMessageController>(i);
-                settled&=item.UpdatePosition(top,seconds,battleMessageClock,i==0);
+                item.UpdatePosition(top,seconds,battleMessageClock,i==0);
                 top-=item.Height+BattleMessageSpacing;
             }
-            if(pendingBattleMessages.Count==0 || messages.Count>=VisibleBattleMessages || !settled)return;
-            var message=pendingBattleMessages.Dequeue();
-            messages.AddItem<CrownBattleMessageController>().Bind(message.text,top,battleMessageClock,message.richText);
         }
 
         private void ClearBattleMessages()
         {
-            pendingBattleMessages.Clear();
             battleMessageClock=0;
             m_View.BattleMessages?.ClearItems();
             activePlayerNotice=exitingPlayerNotice=-1;

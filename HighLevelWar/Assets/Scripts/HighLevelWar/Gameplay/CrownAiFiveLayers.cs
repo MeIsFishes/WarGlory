@@ -234,12 +234,20 @@ namespace HighLevelWar
             c.SetBlackBoardDoubleValue("Ai.Fact.RequiredCurrentTierTechnologies", role.UpgradeTechnologyTargets[home.Tier - 1]);
             c.SetBlackBoardDoubleValue("Ai.Fact.Affordable", army.Economy.Food >= rules.UpgradeFood[home.Tier - 1] && army.Economy.Gold >= rules.UpgradeGold[home.Tier - 1] ? 1 : 0);
             c.SetBlackBoardDoubleValue("Ai.Fact.IncomeGold", army.Economy.IncomeGold-CrownEconomyRules.PreviewNextTurn(c.State,c.State.CurrentPlayer).UpkeepGold);
-            c.SetBlackBoardDoubleValue("Ai.Fact.OwnTurn", army.Info.OwnTurn);
+            int upgradeTurns = army.Info.OwnTurn;
+            if (home.Tier == 2)
+            {
+                // Older battles may have reached tier two before the start turn was recorded.
+                if (home.TierTwoStartOwnTurn <= 0)
+                    home.TierTwoStartOwnTurn = Math.Max(1, army.Info.OwnTurn);
+                upgradeTurns = Math.Max(0, army.Info.OwnTurn - home.TierTwoStartOwnTurn + 1);
+            }
+            c.SetBlackBoardDoubleValue("Ai.Fact.OwnTurn", upgradeTurns);
             var site = s.ActiveMap.Buildings.Find(x => x.Id == home.Id);
             c.SetBlackBoardDoubleValue("Ai.Fact.Emergency", s.Units.Any(u => u.Owner >= 0 && Enemy(s, s.CurrentPlayer, u) && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), site) <= Settings(s).LocalRadius) ? 1 : 0);
             c.SetBlackBoardDoubleValue("Ai.Fact.NeutralCaptureShortage", NeutralCaptureShortage(s));
             return CrownAiScoring.EvaluateFromBase(c, role.UpgradeScoreTask, "development", "tier:" + (home.Tier + 1),
-                "Ai.Score", home.Tier == 2 ? role.TierThreeUpgradeBaseBonus : 0);
+                "Ai.Score", home.Tier == 2 ? role.TierThreeUpgradeBaseBonus + (double)upgradeTurns * role.TierThreeUpgradeBonusPerTurn : 0);
         }
 
         static bool NeutralNeedsReinforcement(CrownBattleState s, CrownAiStrategicPoint pt)
@@ -759,8 +767,6 @@ namespace HighLevelWar
             }
         }
 
-        const double ConstructionScore = 100;
-
         static CrownAction? ChooseDevelopment(TaskContextCrownAi c, CrownAiPointPlan br, CrownBuildingState home,
             CrownAiRoleData role)
         {
@@ -838,19 +844,6 @@ namespace HighLevelWar
             }
         }
 
-        static double SkipConstructionScore(CrownBattleState state, int player, CrownBuildingDefinition site)
-        {
-            double friendly = 0, enemy = 0;
-            foreach (var unit in state.Units)
-            {
-                if (unit.Hp <= 0 || unit.Owner < 0 || CrownFrontTopology.Gap(CrownBoardRules.Footprint(unit), site) > 5) continue;
-                if (unit.Owner == player) friendly += Power(state, unit);
-                else if (Enemy(state, player, unit)) enemy += Power(state, unit);
-            }
-            if (enemy == 0) return 0;
-            return friendly == 0 ? 200 : Math.Min(200, 50 * enemy / friendly);
-        }
-
         static double ResourceConstructionScore(CrownAiRoleData role, CrownEconomyRules.SettlementPreview forecast, int extraFood, int extraGold)
         {
             double total = (double)forecast.IncomeFood + forecast.IncomeGold;
@@ -870,8 +863,6 @@ namespace HighLevelWar
             var candidates = SimplePool<List<(CrownAction action, CrownSettlementStageDefinition stage)>>.Alloc();
             var scores = SimplePool<List<double>>.Alloc();
             var projected = SimplePool<List<CrownSettlementBuiltStage>>.Alloc();
-            var siteScores = SimplePool<List<double>>.Alloc();
-            siteScores.Clear();
             var replacement = SimplePool<CrownSettlementBuiltStage>.Alloc();
             candidates.Clear(); scores.Clear(); projected.Clear();
             try
@@ -881,8 +872,8 @@ namespace HighLevelWar
                 {
                     if (definition.Headquarters || definition.SettlementMenu?.Routes == null) continue;
                     var site = CrownBoardRules.Building(s, definition.Id);
-                    if (site == null || site.Owner != player || site.Order == CrownOrderKind.Construction) continue;
-                    bool? buildHere = null;
+                    if (site == null || site.Owner != player || site.Order == CrownOrderKind.Construction ||
+                        !CrownSettlementConstructionRules.HasConstructionProsperity(site)) continue;
                     foreach (var route in definition.SettlementMenu.Routes)
                     foreach (var stage in route.Stages)
                     {
@@ -899,14 +890,6 @@ namespace HighLevelWar
                             if (action.RecruitId == null) continue;
                         }
                         if (availabilityOnly) return action;
-                        if (!buildHere.HasValue)
-                        {
-                            siteScores.Add(ConstructionScore);
-                            siteScores.Add(SkipConstructionScore(s, player, definition));
-                            buildHere = Pick(s.Armies[player].Ai.AiPlan.Points, siteScores, role.DevelopmentTemperature) == 0;
-                            siteScores.Clear();
-                        }
-                        if (!buildHere.Value) continue;
                         if (!stage.Effects.Exists(e => e.Kind == ECrownSettlementEffectKind.Resource))
                         {
                             if (!fallback.HasValue && Affordable(stage)) fallback = action;
@@ -935,7 +918,6 @@ namespace HighLevelWar
             }
             finally
             {
-                siteScores.Clear(); siteScores.CollectToPool();
                 projected.Clear(); projected.CollectToPool();
                 replacement.StageId = replacement.RouteId = null;
                 SimplePool<CrownSettlementBuiltStage>.Collect(replacement);

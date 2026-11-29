@@ -168,7 +168,7 @@ namespace HighLevelWar
                 for(int p=0;p<s.Armies.Length;p++)if(s.Armies[p].Info.Control==CrownPlayerControl.Local){s.HumanPlayer=p;break;}
                 foreach(var b in map.Buildings)
                 {
-                    s.Buildings.Add(new CrownBuildingState{Id=b.Id,Owner=b.Owner,Tier=b.Tier});
+                    s.Buildings.Add(new CrownBuildingState{Id=b.Id,Owner=b.Owner,Tier=b.Tier,TierTwoStartOwnTurn=b.Headquarters && b.Tier==2 ? 1 : 0});
                 }
                 InitializeConfiguredPlayers(s,input);
                 InitializeMapUnits(s,input);

@@ -202,7 +202,7 @@ namespace HighLevelWar
         public int DifficultyStars;
         public int DisplayOrder, MaxBaseTier;
         public int DevelopmentIncomePercent;
-        public int TierThreeUpgradeBaseBonus;
+        public int TierThreeUpgradeBaseBonus, TierThreeUpgradeBonusPerTurn;
         public int TargetFoodParts=3, TargetGoldParts=2;
         public int DevelopmentFundFoodPerTurn = 20, DevelopmentFundGoldPerTurn = 20;
         // Accept existing external role JSON when it is loaded by LitJson.

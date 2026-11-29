@@ -275,7 +275,7 @@ CrownMovementRules.TryStart 在合法性检查后立即通过 CrownActionRules.E
 
 CrownMovement 仅保留 Foot 与 Mounted，飞行通行沿 IgnoreTerrain 规则。MovementSpent 保存本回合消耗，MovementRemaining 统一供 Reachable、Path 和 ValidatePath 使用；路径发起时逐格按 FootprintCost 扣除，不随动画推进或完成重复结算。已提交终点阻止其他单位停靠，不再在动画抵达时做终点竞争回退。攻击、治疗和原地待机设置 Acted；BeginTurn 重置 Moved、MovementSpent 与 Acted。移动余额仅根据 MovementSpent 计算，不根据 Moved 补造消耗。结束回合清除选中和预览。
 
-`CrownEconomyRules.BeginTurn` 顺序执行效果到期、回盾、位位再生与村庄回血、收入、行优先修复、旧升级订单、玩家研究及生产进度、既有位位Acted/Moved重置、新兵部署和可见性。所有兵种（含英雄）的征募订单、界面与 AI 完成时间预测统一调用 `CrownEconomyRules.RecruitTurns`，统一无生产等待；`Recruit` 先沿 `DeploymentCell` 为整批预留不重叠的合法位置，全部可部署才扣费并经 `AddUnit` 创建；不写入建筑订单、剩余回合或已支付升级费用。旧征兵订单仍由 `DeployCompleted` 重试。RecruitmentUsedThisTurn记录每建筑本回合是否已安排队列，所属回合开始重置，取消与完成不重置；同批数量仍取科技修正。主城升本通过 CrownEconomyRules.Upgrade 统一校验，扣费后立即提升等级并记录原有完成事件，征召额度独立；征兵只拒绝既有征兵订单。科技研究使用 CrownArmyState.Progression.Research 独立状态，不占主城订单，也不受征召额度限制。CrownTechnologyRules.Start / Advance / Complete 沿原扣费与回合结算应用科技；每位玩家同时研究一项，取消只清研究状态且不退款，取消建筑订单不会清研究。研究进度仍受主城敌军占用影响，玩家败退时清理，表现快照按值复制。CrownVillageController.ShowBusy同时读取订位与RecruitmentUsedThisTurn，立即出兵后仍播放沙漏；不可见建筑保持隐藏。Deploy以Acted=true创建新兵，因既有位位重置早于部署，回合开始出生的新兵也保持不可行动。指令的Player和Revision拒绝旧输入；回合开始直接进入Ready；存在事件时使用通用Presenting演出，结束后恢复Ready。Presenting延后正式执行其他指令，保留本地其他位位的预读输入。
+`CrownEconomyRules.BeginTurn` 顺序执行效果到期、回盾、位位再生与村庄回血、收入、行优先修复、旧升级订单、玩家研究及生产进度、既有位位Acted/Moved重置、新兵部署和可见性。所有兵种（含英雄）的征募订单、界面与 AI 完成时间预测统一调用 `CrownEconomyRules.RecruitTurns`，统一无生产等待；`Recruit` 先沿 `DeploymentCell` 为整批预留不重叠的合法位置，全部可部署才扣费并经 `AddUnit` 创建；不写入建筑订单、剩余回合或已支付升级费用。征召资格及部署只按候选落点检查单位占格，敌军占据建筑的其他格时仍可征召。旧征兵订单仍由 `DeployCompleted` 重试。RecruitmentUsedThisTurn记录每建筑本回合是否已安排队列，所属回合开始重置，取消与完成不重置；同批数量仍取科技修正。主城升本通过 CrownEconomyRules.Upgrade 统一校验，扣费后立即提升等级并记录原有完成事件，征召额度独立；征兵只拒绝既有征兵订单。科技研究使用 CrownArmyState.Progression.Research 独立状态，不占主城订单，也不受征召额度限制。CrownTechnologyRules.Start / Advance / Complete 沿原扣费与回合结算应用科技；每位玩家同时研究一项，取消只清研究状态且不退款，取消建筑订单不会清研究。研究进度仍受主城敌军占用影响，玩家败退时清理，表现快照按值复制。CrownVillageController.ShowBusy同时读取订位与RecruitmentUsedThisTurn，立即出兵后仍播放沙漏；不可见建筑保持隐藏。Deploy以Acted=true创建新兵，因既有位位重置早于部署，回合开始出生的新兵也保持不可行动。指令的Player和Revision拒绝旧输入；回合开始直接进入Ready；存在事件时使用通用Presenting演出，结束后恢复Ready。Presenting延后正式执行其他指令，保留本地其他位位的预读输入。
 资源预测通过 `CrownResourceRules` 提交到每玩家的 Resources，顶部资源栏读取净收支，AI 通过 `CrownEconomyRules.PreviewNextTurn` 读取 `SettlementPreview`。预估与 BeginTurn 共用 SettleResources，计算两种收入、修复与余额；正式结算提交修复生命与经济结果，预估不修改单位、队列、视野或随机数。修复按行列排序且受资金约束，临时单位列表由 SimplePool 分配并在 finally 归还。迷雾预估收入仅使用观察方 BuildingOwners，不从未知真实易主取得额外情报；按当前局面估计，不预测未来行动。
 
 QueuedIntent/QueuedOwnTurn 仅属于瞬时 CrownAction：Board 允许本地本人回合演出期间提交其他单位意图并去重；CrownBattleSystem 按共用可用性规则执行独立动作，移动发起时立即提交逻辑位置。排队意图执行前复核玩家、OwnTurn、当前 Revision 与路径。普通演出结束保留队列，结束回合、终局和组件回收清空；规则 API 仍拒绝直接在 Presenting 执行，由共用调度管理提交阶段。
@@ -283,6 +283,8 @@ QueuedIntent/QueuedOwnTurn 仅属于瞬时 CrownAction：Board 允许本地本�
 升级时播放建筑图集，Upgrade-Mallet与Upgrade-Smoke循环，完成后播放Upgrade-Fireworks；村庄庆典复用同一礼花资产。静态Rawnmage读取通用帧的图集区域和配准；木槌柄端配准保存在各帧Offset中。图集保持原尺寸，以归一化SourceUv保留非整数像素边界。独立的帧间隔常量、硬编码握点和直接播放锤击/烟花的分支已移除。
 
 ### 3.3 伤害与治疗结算
+
+单位事件的 HpLoss 记录护盾吸收后分配给生命的完整伤害，治疗时记录带负号的完整治疗量。HpAfter 记录限制在生命范围内的最终值。飘字使用事件量，吸血蝙蝠将生命伤害与两类护盾吸收量相加后按技能比例向下取整。
 
 异端审判通过科技表的 UnitModifiers 响应为所属玩家的牧师提供 MagicAttackBounce。普通魔法攻击在同一攻击组内按 Amount 与 Range 决定后继，沿 CrownSkillChainRules 选择可见敌军。每跳调用既有攻击载荷并写入上一目标足迹对应的表现起点。CrownCombatRules.Preview 在隔离副本上沿同一选敌规则计算弹射。
 

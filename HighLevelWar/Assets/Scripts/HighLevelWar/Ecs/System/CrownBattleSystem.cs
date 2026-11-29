@@ -80,6 +80,9 @@ namespace HighLevelWar
             var priorPhase=s.Phase;s.Phase=CrownPhase.Ready;
             var previousLog=s.History.Count>0?s.History[s.History.Count-1]:null;
             string error=CrownActionRules.Execute(s,action);
+            if(error==null)
+                foreach(var entry in s.Events)
+                    if(entry.RecruitmentSiteName!=null)c.RecruitmentCommitted.SetValue(entry);
             CrownActionScheduling.Seal(c);
             if(priorPhase==CrownPhase.Presenting && (error!=null || s.Phase!=CrownPhase.Presenting))s.Phase=CrownPhase.Presenting;
             c.ViewedResourceChange.SetValue(default);

@@ -121,7 +121,7 @@ namespace HighLevelWar
                 for(int i=0;i<source.Buildings.Count;i++)
                 {
                     var from=source.Buildings[i];var to=State.Buildings[i];
-                    to.Prosperity=from.Prosperity;to.CapturePoints=from.CapturePoints;to.CaptureOwner=from.CaptureOwner;to.Id=from.Id;to.Owner=from.Owner;to.Tier=from.Tier;to.Order=from.Order;to.Remaining=from.Remaining;
+                    to.Prosperity=from.Prosperity;to.CapturePoints=from.CapturePoints;to.CaptureOwner=from.CaptureOwner;to.Id=from.Id;to.Owner=from.Owner;to.Tier=from.Tier;to.TierTwoStartOwnTurn=from.TierTwoStartOwnTurn;to.Order=from.Order;to.Remaining=from.Remaining;
                     to.UnitId=from.UnitId;to.ProductionTotal=from.ProductionTotal;to.ProductionRemaining=from.ProductionRemaining;
                     to.RecruitmentUsedThisTurn=from.RecruitmentUsedThisTurn;
                     to.SecondRecruitmentUsedThisTurn=from.SecondRecruitmentUsedThisTurn;

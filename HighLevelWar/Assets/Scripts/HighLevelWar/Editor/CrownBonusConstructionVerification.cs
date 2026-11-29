@@ -30,7 +30,7 @@ namespace HighLevelWar.Editor
                 var army=state.Armies[p];army.Info.Control=CrownPlayerControl.Local;army.Info.Team=p;
                 army.Info.Faction=CrownFaction.Empire;army.Info.OwnTurn=1;army.Economy.Food=army.Economy.Gold=1000000;
             }
-            foreach(var definition in map.Buildings)state.Buildings.Add(new CrownBuildingState{Id=definition.Id,Owner=definition.Headquarters?definition.Owner:0,Tier=definition.Headquarters?3:1});
+            foreach(var definition in map.Buildings)state.Buildings.Add(new CrownBuildingState{Id=definition.Id,Owner=definition.Headquarters?definition.Owner:0,Tier=definition.Headquarters?3:1,Prosperity=1});
             for(int player=0;player<2;player++)state.Units.Add(new CrownUnitState{Id=player+1,Owner=player,UnitId="Empire_Spearman",Hp=20,Cell=new CrownCell(player==0?3:20,3)});
             CrownUnitBonusRules.Initialize(state);CrownBoardRules.UpdateVisibility(state);return state;
         }

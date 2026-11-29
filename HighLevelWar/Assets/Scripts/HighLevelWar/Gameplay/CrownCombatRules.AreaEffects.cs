@@ -139,13 +139,15 @@ namespace HighLevelWar
             if(amount<=0 || target==null || target.Hp<=0)return 0;
             bool burning=CrownBuffRules.IsBurning(target);
             CrownBuffRules.DispelBurning(target);
-            int healed=Math.Min(ReceivedHealing(target,amount),Math.Max(0,CrownBoardRules.UnitData(target).Hp-target.Hp));
-            if(healed<=0)return 0;
-            target.Hp+=healed;target.Healed=true;
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="区域治疗",Player=target.Owner,Actor=creatorId,Target=target.Id,Cell=target.Cell,HpLoss=-healed,HpAfter=target.Hp,ShieldAfter=target.Shield,
+            amount=ReceivedHealing(target,amount);
+            if(amount<=0)return 0;
+            int missing=Math.Max(0,CrownBoardRules.UnitData(target).Hp-target.Hp);
+            target.Hp+=Math.Min(amount,missing);
+            if(missing>0)target.Healed=true;
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="区域治疗",Player=target.Owner,Actor=creatorId,Target=target.Id,Cell=target.Cell,HpLoss=-amount,HpAfter=target.Hp,ShieldAfter=target.Shield,
                 HitPresentation=burning?CrownHitPresentationOptions.DispelBurning:CrownHitPresentationOptions.None});
             CrownResourceRules.Changed(state);
-            return healed;
+            return amount;
         }
     }
 }

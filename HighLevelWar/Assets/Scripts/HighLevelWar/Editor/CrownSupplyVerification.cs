@@ -38,6 +38,9 @@ namespace HighLevelWar.Editor
                 CrownBoardRules.UpdateVisibility(state);
                 int food=army0.Economy.Food,gold=army0.Economy.Gold;
                 var action=new CrownAction{Kind=CrownActionKind.Construction,Player=0,Building=village.Id,ConstructionStageId=stage.Id};
+                Check(CrownSettlementConstructionRules.Start(state,village,stage.Id)==LocApi.GetLocText("CROWN_CONSTRUCTION_NoProsperity") &&
+                    village.UsedBuilds==0 && village.CompletedConstruction.Count==0 && army0.Economy.Food==food && army0.Economy.Gold==gold,"zero prosperity blocks construction before payment");
+                village.Prosperity=1;
                 CrownBattleLog.Begin(state,action);
                 Check(CrownSettlementConstructionRules.Start(state,village,stage.Id)==null,"construction accepted");
                 CrownBattleLog.Commit(state,action);

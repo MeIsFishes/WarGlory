@@ -114,7 +114,7 @@ CrownFactionTerrainLayout以RGBA分别保存四阵营权重，中立为四通道
 
 #### 2.1.1 重要的System顺序依赖
 
-`CrownSettlementConstructionRules.Start` 在提交时完成扣费、阶段替换、建设额度和效果来源结算，不创建施工订单；完成记录经 `CrownBattleLog.Add(present:false)` 写入观察者日志，不进入聚焦播放队列。显示只读取观察者已知状态及可见事件；失去据点继续清除功能建筑、订单、额度与原拥有者效果，演出不另行结算玩法。
+建设卡、提交校验和 AI 候选筛选共用据点繁荣度门槛，繁荣度耗尽时无法发起新建或升阶。`CrownSettlementConstructionRules.Start` 在提交时完成扣费、阶段替换、建设额度和效果来源结算，不创建施工订单；完成记录经 `CrownBattleLog.Add(present:false)` 写入观察者日志，不进入聚焦播放队列。显示只读取观察者已知状态及可见事件；失去据点继续清除功能建筑、订单、额度与原拥有者效果，演出不另行结算玩法。
 
 ### 2.2 StageListener
 

@@ -68,7 +68,7 @@ namespace HighLevelWar
             return new Vector2(VisibleDropdownLeft(view,panel)+(panel.rect.width*.5f-inset*PanelLeftInsetRatio)*scale,
                 UnitInfoBottomMargin+(panel.rect.height*.5f-inset)*scale);
         }
-        private ListenableItemListener unitChanged,changed,resourcePreviewChanged,resourceChanged,resourceObserverChanged,presentationCompleting,captureFlagLanded;
+        private ListenableItemListener unitChanged,changed,resourcePreviewChanged,resourceChanged,resourceObserverChanged,recruitmentCommitted,presentationCompleting,captureFlagLanded;
         private CrownArmyState resourceArmy;
         private readonly Dictionary<int,CrownUnitController> unitDrawings=new();
         private readonly List<CrownUnitController> activeStatusBars=new();
@@ -199,6 +199,7 @@ namespace HighLevelWar
             resourcePreviewChanged=ModelWrapper.CreateVariableDirtyListener<CrownResourceChange>(EControllerLifeCycle.Show,_=>RefreshResources());
             resourceChanged=ModelWrapper.CreateVariableDirtyListener<CrownResourceTotals>(EControllerLifeCycle.Show,_=>RefreshResources());
             resourceObserverChanged=ModelWrapper.CreateVariableDirtyListener<int>(EControllerLifeCycle.Show,BindResourcePlayer);
+            recruitmentCommitted=ModelWrapper.CreateVariableDirtyListener<CrownBattleEvent>(EControllerLifeCycle.Show,PostRecruitmentMessage);
             presentationCompleting=ModelWrapper.CreateVariableDirtyListener<CrownBattleEvent>(EControllerLifeCycle.Show,
                 e=>CompleteProjectileEvent(projectileEventSource,e));
             captureFlagLanded=ModelWrapper.CreateVariableDirtyListener<CrownBattleEvent>(EControllerLifeCycle.Show,OnCaptureFlagLanded);
@@ -1792,6 +1793,7 @@ namespace HighLevelWar
         public void RestoreFinalMap()
         {
             if(!finalMapBorrowed)return;finalMapBorrowed=false;
+            if(m_Destroying)return;
             spriteViewport.UseViewport(m_View.MapViewport);spriteViewport.Pan=finalMapPosition;spriteViewport.Zoom=finalMapZoom;
         }
         protected override void OnUiHide(){displayedWorld=default;SetSkillHotkeys(false);ClearAreaCompanions();foreach(var group in m_View.ResourceGroups)UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(group);CloseToolDropdown();ResetTerritoryPresentation();unitChanged.RebindTarget(null);CloseUnitBonusPages();resourceChanged.RebindTarget(null);resourceObserverChanged.RebindTarget(null);resourceArmy=null;CloseHeroMenu();ResetInteraction();BindProjectileEvents(null);focusedRevision=focusedEvent=-1;ResetAllReactions();StopConstructionAudio();CloseVillageActions();RestoreFinalMap();}
@@ -2576,6 +2578,7 @@ namespace HighLevelWar
             if(source!=null)source.EventCameraPanSeconds=Mathf.Max(0,m_View.CameraPanDuration);
             if(projectileEventSource==source)return;
             projectileEventSource=source;
+            recruitmentCommitted.RebindTarget(source?.RecruitmentCommitted);
             presentationCompleting.RebindTarget(source?.PresentationEventCompleting);
             captureFlagLanded.RebindTarget(source?.CaptureFlagLanded);
             skillFailure.RebindTarget(source?.SkillFailure);

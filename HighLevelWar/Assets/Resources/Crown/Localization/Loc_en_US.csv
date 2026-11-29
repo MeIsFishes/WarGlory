@@ -1020,6 +1020,7 @@ CROWN_CONSTRUCTION_AllowanceReached,The settlement has reached its cumulative bu
 CROWN_CONSTRUCTION_PreviousRequired,Only the next stage after the current level can be built.
 CROWN_CONSTRUCTION_RoutesReached,The building variety or construction slot limit has been reached.
 CROWN_CONSTRUCTION_RouteLocked,Another mutually exclusive building route has been selected.
+CROWN_CONSTRUCTION_NoProsperity,A settlement needs positive prosperity to build.
 CROWN_CONSTRUCTION_NotOwner,Construction requires a settlement owned by the current player.
 CROWN_CONSTRUCTION_EffectExecution,The building effects could not be applied.
 CROWN_CONSTRUCTION_Order,Settlement construction

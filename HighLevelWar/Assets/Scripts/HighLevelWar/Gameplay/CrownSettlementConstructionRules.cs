@@ -30,6 +30,8 @@ namespace HighLevelWar
             return null;
         }
 
+        internal static bool HasConstructionProsperity(CrownBuildingState building)=>building.Prosperity>0;
+
         public static int ReservedBuilds(CrownBuildingState building)=>building?.Order==CrownOrderKind.Construction?1:0;
 
         public static void ValidateState(CrownBattleState state,CrownBuildingState building)
@@ -134,6 +136,8 @@ namespace HighLevelWar
             {errors.Add(BbxCommon.LocApi.GetLocText("CROWN_CONSTRUCTION_NotOwner"));return errors;}
             if(state.Phase!=CrownPhase.Ready || state.Winner!=-2 || state.Armies[building.Owner].Info.Defeated)
             {errors.Add(LocApi.GetLocText("CROWN_TEXT_0005"));return errors;}
+            if(!HasConstructionProsperity(building))
+            {errors.Add(LocApi.GetLocText("CROWN_CONSTRUCTION_NoProsperity"));return errors;}
             if(building.Order==CrownOrderKind.Construction)
             {errors.Add(LocApi.GetLocText("CROWN_TEXT_0185"));return errors;}
             try

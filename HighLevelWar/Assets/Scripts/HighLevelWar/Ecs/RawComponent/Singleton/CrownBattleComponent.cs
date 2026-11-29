@@ -123,6 +123,7 @@ namespace HighLevelWar
     [Serializable] public sealed class CrownBuildingState
     {
         public string Id; public int Owner,Tier;
+        public int TierTwoStartOwnTurn;
         public string AssignedBonusUnitId;
         public int Prosperity,CapturePoints,CaptureOwner=-1;
         public bool CaptureCelebration;
@@ -368,6 +369,7 @@ namespace HighLevelWar
         public CrownProjectileFlight[] ScatterProjectiles=>Playback.ScatterProjectiles;
         public List<int> ScatterEventIndices=>Playback.ScatterEventIndices;
         public int ScatterEndIndex {get=>Playback.ScatterEndIndex;set=>Playback.ScatterEndIndex=value;}
+        public readonly ListenableVariable<CrownBattleEvent> RecruitmentCommitted=new(default);
         // Presentation observers finish the outgoing event while its visual participants still exist.
         public readonly ListenableVariable<CrownBattleEvent> PresentationEventCompleting=new(default);
         public readonly ListenableVariable<int> PresentationCompleted=new(0);
@@ -417,6 +419,7 @@ namespace HighLevelWar
             State?.Territory?.Changed.MakeInvalid();
             Changed.MakeInvalid(); Changed.SetValue(0); Commands.Clear();
             SkillFailure.MakeInvalid();SkillFailure.SetValue(null);
+            RecruitmentCommitted.MakeInvalid();RecruitmentCommitted.SetValue(default);
             PresentationEventCompleting.MakeInvalid();PresentationEventCompleting.SetValue(default);
             PresentationCompleted.MakeInvalid();PresentationCompleted.SetValue(0);
             CaptureFlagLanded.MakeInvalid();CaptureFlagLanded.SetValue(default);

@@ -110,18 +110,20 @@ namespace HighLevelWar
                 !CrownBoardRules.UnitVisible(state,healer.Owner,target))return 0;
             bool dispelsFire=!regeneration && amount>0 && CrownBuffRules.IsBurning(target);
             if(dispelsFire)CrownBuffRules.DispelBurning(target);
-            int missing=Math.Max(0,CrownBoardRules.UnitData(target).Hp-target.Hp);if(missing==0)return 0;
             if(!regeneration)amount=ReceivedHealing(target,amount);
-            int healed=Math.Min(amount,missing);target.Hp+=healed;target.Healed=true;
+            if(amount<=0)return 0;
+            int missing=Math.Max(0,CrownBoardRules.UnitData(target).Hp-target.Hp);
+            target.Hp+=Math.Min(amount,missing);
+            if(missing>0)target.Healed=true;
             var stats=CrownBoardRules.UnitData(healer);
             var attack=regeneration?(CrownAttackProfile?)null:CrownAttackRules.Select(stats,Distance(healer,healer.Cell,target),true,attackId);
             if(!regeneration && !attack.HasValue && attackId!=null)attack=new CrownAttackProfile(stats,attackId);
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="治疗",AttackId=attack?.Definition.Id,Actor=healer.Id,Target=target.Id,Cell=target.Cell,HpLoss=-healed,HpAfter=target.Hp,ShieldAfter=target.Shield,
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="治疗",AttackId=attack?.Definition.Id,Actor=healer.Id,Target=target.Id,Cell=target.Cell,HpLoss=-amount,HpAfter=target.Hp,ShieldAfter=target.Shield,
                 HitPresentation=(splash?CrownHitPresentationOptions.Simultaneous|CrownHitPresentationOptions.MuteSound:CrownHitPresentationOptions.None)|
                     (dispelsFire?CrownHitPresentationOptions.DispelBurning:CrownHitPresentationOptions.None),
                 HasDamageRoll=!regeneration,DamageRoll=amount,DamageMinimum=regeneration?amount:ReceivedHealing(target,payload?.DamageMinimum??(int)Math.Round((attack?.Minimum??stats.HealMin)*multiplier,MidpointRounding.AwayFromZero)),DamageMaximum=regeneration?amount:ReceivedHealing(target,payload?.DamageMaximum??(int)Math.Round((attack?.Maximum??stats.HealMax)*multiplier,MidpointRounding.AwayFromZero))});
             CrownResourceRules.Changed(state);
-            return healed;
+            return amount;
         }
     }
 }

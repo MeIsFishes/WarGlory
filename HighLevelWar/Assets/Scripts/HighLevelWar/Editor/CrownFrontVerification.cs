@@ -244,24 +244,6 @@ namespace HighLevelWar.Editor
                         {
                             var u=ObjectPool<CrownUnitState>.Alloc();u.Id=s.NextUnitId++;u.Owner=owner;u.Hp=hp;u.UnitId="Empire_Spearman";u.Cell=cell;s.Units.Add(u);return u;
                         }
-                        var neutralSite=map.Buildings[1];
-                        double SkipBuilding()=>(double)Call("SkipConstructionScore",s,0,neutralSite);
-                        var defenders=Unit(0,10,new CrownCell(6,5));
-                        var attackers=new List<CrownUnitState>();
-                        Check(SkipBuilding()==0,id+" no enemies gives zero skip score");
-                        for(int i=0;i<5;i++)
-                        {
-                            attackers.Add(Unit(1,10,new CrownCell(7+i,4)));
-                            Check(Math.Abs(SkipBuilding()-Math.Min(200,(i+1)*50))<1e-8,id+" linear site pressure "+(i+1));
-                        }
-                        defenders.Hp=0;
-                        Check(SkipBuilding()==200,id+" undefended threatened site reaches cap");
-                        Check((double)Call("SkipConstructionScore",s,0,map.Buildings[2])==0,id+" distant site decides independently");
-                        s.Fog=true;s.Intel[0].VisibleCells.Clear();
-                        Check(SkipBuilding()==0,id+" hidden army does not affect site pressure");
-                        s.Fog=false;
-                        foreach(var u in attackers){s.Units.Remove(u);u.CollectToPool();}
-                        s.Units.Remove(defenders);defenders.CollectToPool();
                         var guard=Unit(-1,4,new CrownCell(7,4));
                         var sent=Unit(0,8,new CrownCell(5,4));
                         sent.Strategy.Kind=ECrownStrategicTask.Capture;sent.Strategy.TargetBuilding="neutral";
@@ -358,6 +340,7 @@ namespace HighLevelWar.Editor
                 foreach(var b in s.Buildings)
                     if(b.Owner==0 && !s.ActiveMap.Buildings.Find(d=>d.Id==b.Id).Headquarters) b.Owner=-1;
                 CrownBoardRules.Building(s,site.Id).Owner=0;
+                CrownBoardRules.Building(s,site.Id).Prosperity=1;
                 s.Fog=false;
                 CrownResourceRules.Changed(s);
                 var points=s.Armies[0].Ai.AiPlan.Points;
@@ -406,7 +389,7 @@ namespace HighLevelWar.Editor
                         memory.NextEvaluation!=evaluations)throw new InvalidOperationException("Repeated development decision");
                 }
                 finally{context.CollectToPool();}
-                return "PASS resource weights, site draw, payment gate and independent upgrade, research and construction orders on turn three";
+                return "PASS resource weights, resource stage draw, payment gate and independent upgrade, research and construction orders on turn three";
             }
             finally { battle.CollectToPool(); }
         }
@@ -428,7 +411,7 @@ namespace HighLevelWar.Editor
                     var army = s.Armies[0];
                     var role = CrownSetupRules.Role(id);
                     var plan = army.Ai.AiPlan;
-                    int percent = id == "republic-consul" ? 20 : id == "empire-baron" ? 10 : 0;
+                    int percent = id == "republic-consul" ? 25 : id == "empire-baron" ? 10 : 0;
                     Check(role.DevelopmentIncomePercent == percent && role.MaxBaseTier == 3, id+" configuration");
                     s.Fog = false;
                     army.Economy.Food = army.Economy.Gold = 1000;
@@ -453,6 +436,7 @@ namespace HighLevelWar.Editor
                     var definition = s.ActiveMap.Buildings.Find(b=>!b.Headquarters && b.SettlementMenu?.Routes?.Count>0);
                     Check(definition != null,id+" map contains buildable settlement");
                     CrownBoardRules.Building(s,definition.Id).Owner = 0;
+                    CrownBoardRules.Building(s,definition.Id).Prosperity = 1;
                     CrownEconomyRules.BeginTurn(s);
                     Check(plan.SavedFood > 0 && plan.SavedGold > 0, id+" newly owned construction restores reserve");
                     var next = typeof(CrownAiPlanner).Assembly.GetType("HighLevelWar.CrownAiFiveLayers")
@@ -855,7 +839,7 @@ namespace HighLevelWar.Editor
                 try
                 {
                     context.Initialize(last);double previous=0;int previousTurn=0;
-                    foreach(string fact in new[]{"CompletedTechnologies","CompletedCurrentTierTechnologies","RequiredCurrentTierTechnologies","Affordable","IncomeGold","Emergency"})
+                    foreach(string fact in new[]{"CompletedTechnologies","CompletedCurrentTierTechnologies","RequiredCurrentTierTechnologies","Affordable","IncomeGold","Emergency","NeutralCaptureShortage"})
                         context.SetBlackBoardDoubleValue("Ai.Fact."+fact,0);
                     var evaluate=typeof(CrownAiScoring).GetMethod("Evaluate",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
                     double Score()=>(double)evaluate.Invoke(null,new object[]{context,role.UpgradeScoreTask,"upgrade","tier:3","Ai.Score"});

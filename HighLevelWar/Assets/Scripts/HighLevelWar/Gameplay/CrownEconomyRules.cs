@@ -113,7 +113,6 @@ namespace HighLevelWar
                 playerNoticeKey="CROWN_PLAYER_NOTICE_RECRUIT_USED";
             }
             var def=CrownBoardRules.Map(s).Buildings.Find(x=>x.Id==b.Id);
-            if(s.Units.Exists(u=>CrownTeamRules.IsEnemy(s,u.Owner,b.Owner) && CrownBoardRules.Footprint(u).Intersects(def) && CrownBoardRules.UnitVisible(s,b.Owner,u)))errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0186"));
             if(HeadquartersTier(s,b.Owner)<d.Tier)errors.Add(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0187")+d.Tier+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0188"));
             if(!RecruitmentEnabled(def))errors.Add(LocApi.GetLocText("CROWN_RECRUIT_DISABLED"));
             bool supplyMissing=!SupplyAllowed(s,b.Owner,d);
@@ -164,7 +163,7 @@ namespace HighLevelWar
         public static string Recruit(CrownBattleState s,CrownBuildingState b,string id,CrownCell? destination=null)
         {
             using var resources=CrownResourceRules.Batch(s);
-            string error=BuildingError(s,b,false,true); if(error!=null) return error;
+            if(b==null || b.Owner!=s.CurrentPlayer) return LocApi.GetLocText("CROWN_TEXT_0197");
             if(b.Order==CrownOrderKind.Recruit)return LocApi.GetLocText("CROWN_TEXT_0185");
             if(RecruitmentLimitReached(s,b))return LocApi.GetLocText("CROWN_RECRUIT_TURN_LIMIT");
             var d=CrownAttributeRules.ForPlayer(s,b.Owner,id); var a=s.Armies[b.Owner];
@@ -249,6 +248,7 @@ namespace HighLevelWar
         private static void CompleteUpgrade(CrownBattleState state,CrownBuildingState building)
         {
             building.Tier++;
+            if(building.Tier==2) building.TierTwoStartOwnTurn=Math.Max(1,state.Armies[building.Owner].Info.OwnTurn);
             if(building.Order==CrownOrderKind.Upgrade)ClearOrder(state,building);
             var definition=CrownBoardRules.Map(state).Buildings.Find(d=>d.Id==building.Id);
             CrownBattleLog.Add(state,new CrownBattleEvent{Kind="主城升级",Player=building.Owner,SubjectId=building.Id,
@@ -268,7 +268,6 @@ namespace HighLevelWar
             using var resources=CrownResourceRules.Batch(s);
             // Accepted production retains its reserved deployment when capacity subsequently falls.
             if(b==null || b.Owner!=s.CurrentPlayer) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0197");
-            if(Blocked(s,b,true)) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0186");
             if(b.Order!=CrownOrderKind.Recruit || b.Remaining!=0) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0204");
             var heroProblem=CrownHeroRules.RecruitProblem(s,b,b.UnitId,true);if(heroProblem!=null)return heroProblem;
             if(!DeploymentCell(s,b,out cell))
@@ -564,7 +563,7 @@ namespace HighLevelWar
                 {
                     var kind=phase==0?CrownOrderKind.Upgrade:CrownOrderKind.Recruit;
                     if(b.Owner!=p || b.Order!=kind)continue;
-                    b.PauseReason=Blocked(s,b,true)?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0211"):null;
+                    b.PauseReason=kind==CrownOrderKind.Upgrade && Blocked(s,b,true)?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0211"):null;
                     if(b.PauseReason!=null || b.Remaining==0 || b.SubmittedTurn>=a.Info.OwnTurn)continue;
                     b.Remaining--;
                     if(b.Remaining==0 && b.Order==CrownOrderKind.Upgrade)CompleteUpgrade(s,b);
