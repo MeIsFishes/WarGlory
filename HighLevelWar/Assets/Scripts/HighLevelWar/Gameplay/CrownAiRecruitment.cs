@@ -19,7 +19,7 @@ namespace HighLevelWar
             var role = CrownSetupRules.Role(state.Armies[state.CurrentPlayer].Info.RoleId);
             int tier = CrownEconomyRules.HeadquartersTier(state, state.CurrentPlayer);
             double penalty = role.StrategicPoints.MilitiaRecruitPenalty(tier, unit.Tags);
-            c.SetBlackBoardDoubleValue("Recruit.Fact.BaseScore",entry.RecruitBias * entry.RecruitBaseMultiplier - penalty);
+            c.SetBlackBoardDoubleValue("Recruit.Fact.BaseScore",entry.RecruitBias * entry.RecruitBaseMultiplier + entry.AffordableRecruitAdjustment(tier) - penalty);
             c.SetBlackBoardDoubleValue("Recruit.Fact.GoldBonus",entry.GoldBonus);
             c.SetBlackBoardDoubleValue("Recruit.Fact.GoldAffordable",unit.Gold>0 && availableGold>=unit.Gold?1:0);
             double enemyPower=0,infantryPower=0;

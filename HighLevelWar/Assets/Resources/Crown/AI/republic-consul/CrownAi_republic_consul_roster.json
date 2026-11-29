@@ -9,6 +9,7 @@
   "Units": [
     {
       "UnitId": "Republic_Assassin",
+      "TierTwoRecruitPenalty": 20,
       "RecruitBaseMultiplier": 0.5,
       "RecruitScoreTask": "AiConsulRecruitScore",
       "RecruitBias": 20,
@@ -26,6 +27,7 @@
     },
     {
       "UnitId": "Republic_SwordMilitia",
+      "TierTwoRecruitPenalty": 10,
       "RecruitScoreTask": "AiConsulRecruitScore",
       "RecruitBias": 20,
       "Positions": [
@@ -46,6 +48,7 @@
     },
     {
       "UnitId": "Republic_Halberdier",
+      "AffordableRecruitBonus": 10,
       "RecruitScoreTask": "AiConsulRecruitScore",
       "RecruitBias": 20,
       "Positions": [
@@ -64,6 +67,7 @@
     },
     {
       "UnitId": "Republic_WarhammerInfantry",
+      "AffordableRecruitBonus": 10,
       "RecruitScoreTask": "AiConsulRecruitScore",
       "RecruitBias": 20,
       "Positions": [
@@ -73,6 +77,7 @@
     },
     {
       "UnitId": "Republic_Ballista",
+      "AffordableRecruitBonus": 10,
       "RecruitScoreTask": "AiConsulRecruitScore",
       "RecruitBias": 20,
       "Positions": [

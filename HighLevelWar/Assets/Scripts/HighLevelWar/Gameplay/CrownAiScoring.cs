@@ -33,13 +33,16 @@ namespace HighLevelWar
             records.Add(record);
         }
         internal static double Evaluate(TaskContextCrownAi c,string task,string stage,string candidate,string scoreKey="Ai.Score")
+            => EvaluateFromBase(c,task,stage,candidate,scoreKey,0);
+
+        internal static double EvaluateFromBase(TaskContextCrownAi c,string task,string stage,string candidate,string scoreKey,double baseScore)
         {
             if(string.IsNullOrWhiteSpace(task))throw new InvalidOperationException("Missing AI score tree: "+stage+"/"+candidate);
             string oldStage=c.ScoreStage,oldCandidate=c.ScoreCandidate,oldTask=c.ScoreTask;double oldLast=c.ScoreLast;
             int oldEvaluation=c.ScoreEvaluation;c.ScoreEvaluation=++c.State.Armies[c.State.CurrentPlayer].Ai.AiPlan.NextEvaluation;
             c.SetBlackBoardLongValue("Ai.Evaluation."+stage+"."+candidate,c.ScoreEvaluation);
             c.ScoreStage=stage;c.ScoreCandidate=candidate;c.ScoreTask=task;c.ScoreLast=0;
-            c.SetBlackBoardDoubleValue(scoreKey,0);
+            c.SetBlackBoardDoubleValue(scoreKey,baseScore);
             try
             {
                 if(TaskApi.RunImmediate(task,c)!=ETaskRunState.Succeeded)throw new InvalidOperationException("AI score tree failed: "+task);

@@ -1370,7 +1370,8 @@ CROWN_PLAYER_NOTICE_RECRUIT_USED,This settlement has already recruited this turn
 CROWN_SKILL_COMMAND_PENDING,This unit already has a command in progress or queued
 CROWN_MESSAGE_DAMAGE,{0} took {1} damage
 CROWN_MESSAGE_HEALING,{0} recovered {1} HP
-CROWN_MESSAGE_RESEARCH_COMPLETE,Research complete: {0}
+CROWN_MESSAGE_RESEARCH_COMPLETE,{0} researched {1}.
+CROWN_MESSAGE_RECRUITED,{0} recruited {2} at {1}.
 CROWN_MESSAGE_CONSTRUCTION_COMPLETE,Construction complete: {0} · {1}
 CROWN_SKILL_NO_EFFECT,No valid skill effect
 CROWN_SKILL_INVALID_TARGET,Target is invalid or not visible

@@ -12,7 +12,7 @@ namespace HighLevelWar
         internal const float BattleMessageDropdownGap=12f;
         internal const float BattleMessageBottomSpace=VisibleBattleMessages*CrownBattleMessageView.SingleLineHeight+
             (VisibleBattleMessages-1)*BattleMessageSpacing+2*BattleMessageDropdownGap;
-        private readonly Queue<string> pendingBattleMessages=new();
+        private readonly Queue<(string text,bool richText)> pendingBattleMessages=new();
         private ListenableItemListener skillFailure;
         private float battleMessageClock;
         private Vector2 battleMessageHome;
@@ -214,36 +214,46 @@ namespace HighLevelWar
             panel.anchoredPosition=new Vector2(centerX,top-panel.rect.height*.5f);
         }
 
-        private void PostBattleMessage(string message)
+        private void PostBattleMessage(string message,bool richText=false)
         {
             if(string.IsNullOrEmpty(message))return;
-            pendingBattleMessages.Enqueue(message);
+            pendingBattleMessages.Enqueue((message,richText));
             UpdateBattleMessages(0);
         }
 
+        private static string MessageName(string name)=>name?.Replace("<","<noparse><</noparse>");
+
         private void PostTurnCompletionMessage(CrownBattleState state,CrownBattleEvent entry)
         {
-            string RitualOwnerName()
+            string OwnerName()
             {
                 string name=state.Armies[entry.Player].Info.Identity?.Name;
                 return string.IsNullOrWhiteSpace(name)?LocApi.GetLocText("CROWN_TURN_PLAYER",entry.Player+1):name;
             }
+            string ColoredOwnerName() =>
+                $"<color=#{CrownPlayerColors.ForPlayer(state,entry.Player):X6}>{MessageName(OwnerName())}</color>";
             int observer=CrownObserver.Player(state);
             if(!entry.KnowledgeCaptured || (entry.ObserverMask&(1<<observer))!=0)
             {
-                if(entry.Kind==CrownMythicRitualRules.StartedKind)
-                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_STARTED",RitualOwnerName()));
+                if(entry.Kind==CrownPresentation.UnitOverlayEventKind && entry.Spawn!=null && !string.IsNullOrEmpty(entry.RecruitmentSiteName))
+                {
+                    var unit=DataApi.GetData<CrownUnitCsvData>(entry.Spawn.UnitId);
+                    if(unit!=null)PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RECRUITED",ColoredOwnerName(),
+                        MessageName(LocApi.GetLocText(entry.RecruitmentSiteName)),MessageName(unit.DisplayName)),true);
+                }
+                else if(entry.Kind==CrownMythicRitualRules.StartedKind)
+                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_STARTED",OwnerName()));
                 else if(entry.Kind==CrownMythicRitualRules.InterruptedKind)
-                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_INTERRUPTED",RitualOwnerName()));
+                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_INTERRUPTED",OwnerName()));
                 else if(entry.Kind=="召唤" && entry.Spawn!=null && !string.IsNullOrEmpty(entry.SubjectId) &&
                     DataApi.GetData<CrownMythicRitualCsvData>(entry.SubjectId)!=null)
-                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_SUCCEEDED",RitualOwnerName(),DataApi.GetData<CrownUnitCsvData>(entry.Spawn.UnitId).DisplayName));
+                    PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RITUAL_SUCCEEDED",OwnerName(),DataApi.GetData<CrownUnitCsvData>(entry.Spawn.UnitId).DisplayName));
             }
             if(entry.Player<0 || entry.Player!=observer)return;
             if(entry.Kind==CrownTechnologyRules.CompletedKind)
             {
                 var technology=DataApi.GetData<CrownTechnologyCsvData>(entry.SubjectId);
-                if(technology!=null)PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RESEARCH_COMPLETE",technology.DisplayName));
+                if(technology!=null)PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_RESEARCH_COMPLETE",ColoredOwnerName(),MessageName(technology.DisplayName)),true);
             }
             else if(entry.Kind==CrownSettlementPresentation.CompletedKind && entry.Settlement!=null)
                 PostBattleMessage(LocApi.GetLocText("CROWN_MESSAGE_CONSTRUCTION_COMPLETE",entry.Settlement.BuildingName,
@@ -283,7 +293,8 @@ namespace HighLevelWar
                 top-=item.Height+BattleMessageSpacing;
             }
             if(pendingBattleMessages.Count==0 || messages.Count>=VisibleBattleMessages || !settled)return;
-            messages.AddItem<CrownBattleMessageController>().Bind(pendingBattleMessages.Dequeue(),top,battleMessageClock);
+            var message=pendingBattleMessages.Dequeue();
+            messages.AddItem<CrownBattleMessageController>().Bind(message.text,top,battleMessageClock,message.richText);
         }
 
         private void ClearBattleMessages()

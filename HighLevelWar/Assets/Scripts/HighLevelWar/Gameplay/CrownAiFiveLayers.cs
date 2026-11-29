@@ -238,7 +238,8 @@ namespace HighLevelWar
             var site = s.ActiveMap.Buildings.Find(x => x.Id == home.Id);
             c.SetBlackBoardDoubleValue("Ai.Fact.Emergency", s.Units.Any(u => u.Owner >= 0 && Enemy(s, s.CurrentPlayer, u) && CrownFrontTopology.Gap(CrownBoardRules.Footprint(u), site) <= Settings(s).LocalRadius) ? 1 : 0);
             c.SetBlackBoardDoubleValue("Ai.Fact.NeutralCaptureShortage", NeutralCaptureShortage(s));
-            return CrownAiScoring.Evaluate(c, role.UpgradeScoreTask, "development", "tier:" + (home.Tier + 1));
+            return CrownAiScoring.EvaluateFromBase(c, role.UpgradeScoreTask, "development", "tier:" + (home.Tier + 1),
+                "Ai.Score", home.Tier == 2 ? role.TierThreeUpgradeBaseBonus : 0);
         }
 
         static bool NeutralNeedsReinforcement(CrownBattleState s, CrownAiStrategicPoint pt)
@@ -1542,6 +1543,7 @@ namespace HighLevelWar
                     double power = CrownCombatPowerRules.Evaluate(d, d.Hp, d.Shield, d.Armor), reload = d.Reload ? 1.5 : 1;
                     double baseScore = power / Math.Max(1, d.Supply) * (threats.Count > 0 ? .35 : 1) + d.Move * 1.5;
                     double score = baseScore * entry.RecruitBaseMultiplier - travel / (double)Math.Max(1, d.Move) * 2;
+                    score += entry.AffordableRecruitAdjustment(headquartersTier);
                     score -= role.StrategicPoints.MilitiaRecruitPenalty(headquartersTier, d.Tags);
                     // RecruitProblems already checked the price against resources left after reserves.
                     if (d.Food > 0)

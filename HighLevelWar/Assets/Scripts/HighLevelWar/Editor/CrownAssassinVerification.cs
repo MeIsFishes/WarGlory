@@ -29,7 +29,7 @@ namespace HighLevelWar.Editor
                 var definition=DataApi.GetData<CrownUnitCsvData>("Republic_Assassin");
                 var weapon=DataApi.GetData<CrownAttackCsvData>("Republic_Assassin_Daggers");
                 Check(definition.Hp==20 && definition.Armor==0 && definition.Move==5 && definition.Food==20 && definition.Gold==50 && definition.Supply==3,"assassin cost, population and base attributes");
-                Check(weapon.DamageMin==4 && weapon.DamageMax==10 && weapon.Strikes==2,"dagger damage and two strikes");
+                Check(weapon.DamageMin==4 && weapon.DamageMax==12 && weapon.Strikes==2,"dagger damage and two strikes");
                 Check(CrownFactionCsvData.Get(CrownFaction.Republic).UnitIds.Contains(definition.Id),"Republic recruitment contains assassin");
                 foreach(var unit in DataApi.GetEnumerator<CrownUnitCsvData>())
                     if(unit.AttackIds.Any(id=>DataApi.GetData<CrownAttackCsvData>(id).Strikes==2))

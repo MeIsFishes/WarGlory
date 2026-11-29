@@ -20,6 +20,10 @@ namespace HighLevelWar
         public double RecruitBias,GoldBonus,AffordableFoodBonus,EnemyInfantryBonus;
         public double EnemyInfantryThreshold=.5;
         public int MaxRecruitTier=3;
+        public double AffordableRecruitBonus, TierTwoRecruitPenalty;
+
+        public double AffordableRecruitAdjustment(int headquartersTier)
+            => AffordableRecruitBonus - (headquartersTier >= 2 ? TierTwoRecruitPenalty : 0);
     }
     public sealed class CrownAiFormationsDocument { public string RoleId;public CrownAiSquadData[] Templates; }
     public sealed class CrownAiResearchDefaults { public Dictionary<string,string> Scores; }
@@ -146,7 +150,7 @@ namespace HighLevelWar
             if(!Enum.IsDefined(typeof(CrownFaction),role.Faction) || role.MaxBaseTier<1 || role.MaxBaseTier>3 || role.ResearchOrder==null ||
                 role.CautiousRiskPercent<1 || role.AggressiveRiskPercent>100 || role.CautiousRiskPercent>role.AggressiveRiskPercent ||
                 role.MaxWaitTurns<0 || role.StalledTurns<0 || role.MaxFlanks<0 ||
-                role.TargetFoodParts<=0 || role.TargetGoldParts<=0 || role.DevelopmentIncomePercent<0 || role.DevelopmentIncomePercent>100 || role.DevelopmentFundFoodPerTurn<0 || role.DevelopmentFundGoldPerTurn<0)throw new ArgumentException("Invalid AI core: "+key);
+                role.TierThreeUpgradeBaseBonus<0 || role.TargetFoodParts<=0 || role.TargetGoldParts<=0 || role.DevelopmentIncomePercent<0 || role.DevelopmentIncomePercent>100 || role.DevelopmentFundFoodPerTurn<0 || role.DevelopmentFundGoldPerTurn<0)throw new ArgumentException("Invalid AI core: "+key);
             foreach(double number in new[]{role.DevelopmentTemperature,role.PointTemperature,role.RecruitTemperature,role.HeadquartersWeight,role.DefenseVictoryRatio-1})
                 if(!double.IsFinite(number) || number<=0)throw new ArgumentException("Invalid AI sampling or reserve value: "+key);
             foreach(string task in new[]{role.ResourceTask,role.StrategyTask,role.UnitTask,role.DevelopmentTask,role.GrandStrategyTask,role.UpgradeScoreTask,role.PointScoreTask,role.GarrisonCapacityTask})RequireTask(task);

@@ -76,6 +76,7 @@
         "Personality.PikeBaseBonus": 0
       }
     },
+    "TierThreeUpgradeBaseBonus": 20,
     "UpgradeScoreTask": "AiConsulUpgradeScore",
     "PointScoreTask": "AiStrategicPointScore",
     "DevelopmentTemperature": 25,

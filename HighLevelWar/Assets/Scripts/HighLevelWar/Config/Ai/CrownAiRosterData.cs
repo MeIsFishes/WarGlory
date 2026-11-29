@@ -22,6 +22,8 @@ namespace HighLevelWar
             foreach(var u in Units)
             {
                 if(u==null || u.Positions==null || u.Positions.Length==0 || u.MaxRecruitTier<1 || u.MaxRecruitTier>3 || !double.IsFinite(u.RecruitBaseMultiplier) || u.RecruitBaseMultiplier<0 || !double.IsFinite(u.RecruitBias) || !double.IsFinite(u.GoldBonus) || u.GoldBonus<0 ||
+                    !double.IsFinite(u.AffordableRecruitBonus) || u.AffordableRecruitBonus<0 ||
+                    !double.IsFinite(u.TierTwoRecruitPenalty) || u.TierTwoRecruitPenalty<0 ||
                     !double.IsFinite(u.AffordableFoodBonus) || u.AffordableFoodBonus<0 ||
                     !double.IsFinite(u.EnemyInfantryBonus) || u.EnemyInfantryBonus<0 || !double.IsFinite(u.EnemyInfantryThreshold) || u.EnemyInfantryThreshold<0 || u.EnemyInfantryThreshold>1)
                     throw new ArgumentException("Invalid AI roster positions or score: "+role);

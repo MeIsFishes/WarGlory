@@ -20,7 +20,7 @@ CrownAiStrategicPoint 保存位置、前线/临时标记、目标、桥路身份
 | 共享及角色tactics | 目标、位置、行为、行军与赶路后评分图；目标/位置温度及TargetGoalProgressWeight由兵种Parameters.Double注入 |
 | 单位/攻击/科技/地图配置 | 正式战力、训练、维护、克制、地形、桥路与研究资格 |
 
-支点参数需有限且满足范围约束，方向权重允许非负有限值，关闭权重不改变原有因素。执政官研究清单以募兵制衔接职业军人。主城进入第二时代起，支点选兵和编制征召按角色配置对带 Militia 标签且无 Crossbow 标签的候选扣分。兼有 Militia 和 Crossbow 标签的候选从第三时代起使用独立扣分值。名册 RecruitBaseMultiplier 缩放支点选兵的基础战力与机动分，也缩放征召图的基础分，未配置的条目按原值评分。角色 UpgradeScoreTask、UpgradeTechnologyTargets 和 DevelopmentTemperature 参与默认升本目标判定；AiSkipDevelopmentScore 提供跳过候选。原战线/编制及其他发展资产仍是兼容配置库，默认 GrandStrategyTask 使用支点规划。每回合发展资金来自角色的 DevelopmentFundFoodPerTurn 和 DevelopmentFundGoldPerTurn。DevelopmentIncomePercent 按回合实际粮金产出分别计算额外收入，向下取整。预测与结算共用计算，只有结算将额外入库额计入预留。
+支点参数需有限且满足范围约束，方向权重允许非负有限值，关闭权重不改变原有因素。执政官研究清单以募兵制衔接职业军人。主城进入第二时代起，支点选兵和编制征召按角色配置对带 Militia 标签且无 Crossbow 标签的候选扣分。兼有 Militia 和 Crossbow 标签的候选从第三时代起使用独立扣分值。通过征召预算检查的候选按角色名册加上 AffordableRecruitBonus，并从二本起扣除该条目的 TierTwoRecruitPenalty，可与标签扣分叠加。执政官从二本升三本时，TierThreeUpgradeBaseBonus 计入升本评分图的初始分。名册 RecruitBaseMultiplier 缩放支点选兵的基础战力与机动分，也缩放征召图的基础分，未配置的条目按原值评分。角色 UpgradeScoreTask、UpgradeTechnologyTargets 和 DevelopmentTemperature 参与默认升本目标判定；AiSkipDevelopmentScore 提供跳过候选。原战线/编制及其他发展资产仍是兼容配置库，默认 GrandStrategyTask 使用支点规划。每回合发展资金来自角色的 DevelopmentFundFoodPerTurn 和 DevelopmentFundGoldPerTurn。DevelopmentIncomePercent 按回合实际粮金产出分别计算额外收入，向下取整。预测与结算共用计算，只有结算将额外入库额计入预留。
 
 ## 2. 逻辑驱动
 

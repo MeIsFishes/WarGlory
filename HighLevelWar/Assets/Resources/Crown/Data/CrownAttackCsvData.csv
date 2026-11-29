@@ -74,7 +74,7 @@ Northern_IceWitch_IceSpear,CROWN_NOR_ATTACK_ICE_SPEAR,Enemy,Magical,13,17,1,2,2,
 "Northern_PolarBear_Claws","CROWN_NOR_ATTACK_BEAR_CLAWS","Enemy","Physical","16","25","2","1","1","0","0","0","4","#E34C4288","Primary","","","","0","Melee;Physical","0","0","CrownAttackMeleePhysical","","","",,,,,Inherit,Inherit,,,,,
 "Northern_HalfMammoth_HornImpact","CROWN_HORN_TOSS_NAME","Enemy","Physical","12","20","1","1","99","1","0","0","1","#E34C4288","HornToss","Northern_HornToss_Impact","","","0","Physical","1","0","CrownAttackMeleePhysical","","","",,,,,Inherit,Inherit,,,,,
 
-Republic_Assassin_Daggers,CROWN_ATTACK_REP_ASN_DAGGERS,Enemy,Physical,4,10,2,1,1,0,0,0,1,#E34C4288,Primary,,,,0,Melee;Physical,0,0,CrownAttackMeleePhysical,,,,,,,,Inherit,Inherit,,,,,
+Republic_Assassin_Daggers,CROWN_ATTACK_REP_ASN_DAGGERS,Enemy,Physical,4,12,2,1,1,0,0,0,1,#E34C4288,Primary,,,,0,Melee;Physical,0,0,CrownAttackMeleePhysical,,,,,,,,Inherit,Inherit,,,,,
 Goblin_GoblinMortar_PrimaryAttack,CROWN_SKILL_GOBLIN_MORTAR_NAME,Enemy,Physical,11,15,1,3,5,1,1,0,1,#E34C4288,Primary,,,,0,Ranged;Physical,1,0,CrownAttackRangedPhysical,,,,,,,,Inherit,Inherit,,,,,
 "Northern_BoyarCavalry_Axe","CROWN_NOR_ATTACK_LONG_AXE","Enemy","Physical","18","26","1","1","1","0","0","0","1","#E34C4288","Melee","","","","0","Melee;Physical","0","0","CrownAttackMeleePhysical","","","",,,,,Inherit,Inherit,,,,,
 "Northern_BoyarCavalry_Bow","CROWN_NOR_ATTACK_BOW","Enemy","Physical","11","17","1","2","2","1","0","0","1","#E34C4288","Ranged","","","","0","Ranged;Physical","0","0","CrownAttackRangedPhysical","","","",,,,,Inherit,Inherit,,,,,

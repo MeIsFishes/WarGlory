@@ -212,7 +212,7 @@ namespace HighLevelWar
                 {
                     var produced=AddUnit(s,id,b.Owner,cell,true);
                     CrownAiFiveLayers.AttachProduced(s,b,produced);a.Info.Recruited++;
-                    CrownPresentation.RecordRecruitment(s,produced);
+                    CrownPresentation.RecordRecruitment(s,produced,definition.Name);
                 }
             }
             finally{cells.Clear();cells.CollectToPool();}
@@ -285,7 +285,8 @@ namespace HighLevelWar
                 return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0206");
             }
             var produced=AddUnit(s,b.UnitId,b.Owner,cell,true);CrownAiFiveLayers.AttachProduced(s,b,produced);s.Armies[b.Owner].Info.Recruited++;
-            CrownPresentation.RecordRecruitment(s,produced);
+            var definition=CrownBoardRules.Map(s).Buildings.Find(site=>site.Id==b.Id);
+            CrownPresentation.RecordRecruitment(s,produced,definition.Name);
             b.ProductionRemaining--;b.PauseReason=null;
             if(b.ProductionRemaining==0)ClearOrder(s,b);
             CrownResourceRules.Changed(s);

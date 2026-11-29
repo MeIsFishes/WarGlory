@@ -255,6 +255,7 @@ namespace HighLevelWar
         public string AttackPoseGroup;
         public bool AttackPoseMirror;
         public string SubjectId,AttackId;
+        public string RecruitmentSiteName;
         public int ChainIndex;
         public bool HasEffectOrigin;
         public bool IsBuildingAttack => Actor < 0 && Kind == "攻击" && HasEffectOrigin && !string.IsNullOrEmpty(SubjectId);

@@ -43,12 +43,12 @@ namespace HighLevelWar
         // This presentation already packages Action Surge's light column and frame-zero sound without a character pose.
         private const string RecruitmentOverlayId="Knighthood";
         public const float DeathSoundDelay=.3f;
-        internal static void RecordRecruitment(CrownBattleState state,CrownUnitState unit)
+        internal static void RecordRecruitment(CrownBattleState state,CrownUnitState unit,string recruitmentSiteName=null)
         {
             CrownBattleLog.Add(state,new CrownBattleEvent
             {
                 Kind=UnitOverlayEventKind,Actor=unit.Id,Target=unit.Id,Cell=unit.Cell,Player=unit.Owner,
-                SubjectId=RecruitmentOverlayId,Spawn=CrownSummonEventSnapshot.Capture(unit)
+                RecruitmentSiteName=recruitmentSiteName,SubjectId=RecruitmentOverlayId,Spawn=CrownSummonEventSnapshot.Capture(unit)
             });
         }
         public readonly struct HitReaction

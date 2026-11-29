@@ -13,12 +13,13 @@ namespace HighLevelWar
         internal float ExpiresAt=>exitAt+ExitSeconds;
         internal float Height=>((RectTransform)transform).rect.height;
 
-        internal void Bind(string message,float top,float now)
+        internal void Bind(string message,float top,float now,bool richText)
         {
             var frame=(RectTransform)transform;
             var view=(RectTransform)m_View.transform;
             var label=m_View.Message;
             var textRect=label.rectTransform;
+            label.richText=richText;
             label.text=message;
             float textWidth=textRect.rect.width;
             var preferred=label.GetPreferredValues(message,textWidth,0);
