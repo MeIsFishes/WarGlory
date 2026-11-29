@@ -12,7 +12,7 @@
 
 - 路径为 `Assets/Resources/Crown/Task/CrownHitStun.json`，行为树。
 - Root → Effect（TaskOnceCrownHitStatus）。Operation 为 StunWithDamage。
-- CrownSkillCsvData 的被动黑板提供 AttackIdFilter、Probability、Amount、Turns。读取 DamageCompleted 的已提交攻击记录。
+- CrownSkillCsvData 的被动黑板提供 AttackIdFilter、Probability、Amount、Turns。监听 DamagePreparing，抽中时将加值和击晕期限交给当前一击。
 
 ### 入口图：CrownHitBleed
 

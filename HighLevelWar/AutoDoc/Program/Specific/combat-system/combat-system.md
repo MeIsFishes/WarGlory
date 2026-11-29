@@ -365,6 +365,8 @@ CrownPresentation.FeedbackSeconds控制反馈时长，治疗与攻击/反击/散
 
 巨角抛物的选格和执行共同读取 `CrownSkillTossRules.Plan`。技能结算先验证并提交整批镜像位移，再为每名目标运行落地伤害载荷。抬角事件通过 `AreaResultCount` 持有位移和伤害事件，通过 `AreaFlightSeconds` 指定同批落点和伤害的显示时刻。棋盘从该姿态首帧开始采样所有飞行，施法者使用自身占位绘制。
 
+闷棍在 DamagePreparing 为本击载荷写入攻击加值和眩晕期限。CrownAttackData.Process 将加值并入原伤害及其上下限，共用一次护甲、护盾与生命结算，对存活目标施加眩晕。
+
 攻击溅射沿原DamageCompleted事件挂载：[攻击溅射Task图集](../../../Task/TaskGraph/CrownDamageSplash.md)。CrownAttackData.Process保留本击Roll+Bonus和DamageScale，应用DamagePreparing确定的倍率及反击修正后写入CrownDamageEvent.PreMitigationAmount；该值不包含主目标护甲、来源减伤、护盾或剩余生命截断。溅射技能通过既有CrownPassiveDamage监听，CrownDamageSplash同步图在主目标占地中选择距攻击者完整占地最近的单格为中心；距离相同按CellAt顺序取首格（左下向右、逐行向上），副目标占地到中心格的曼哈顿距离不超过Radius才命中，逐单位遍历去重。副目标按各自正式攻击载荷的Armor和来源减伤计算，沿ApplyEffectDamage共享入口处理盾血、归属、日志与延迟死亡；不再次运行伤害准备中的攻击抽样倍率，PreMitigationAmount保持零以阻止递归。单体战斗预览保持原只读主目标估算，不额外预测周围单位损失。
 
 半猛犸普攻的 `CrownAttackMammothSweep` 使用同一攻击构建上下文，输出可选方向矩形和上、下、侧动画组及左镜像标记。预览以计划终点和主目标占地计算覆盖格，正式命中以实际占地调用相同的矩形解析。横扫被动通过 `UseAttackArea` 改用该矩形，`Multiplier` 配为1，各敌军独立处理减伤和近战格挡。主事件携带 `AttackPoseGroup` 与 `AttackPoseMirror`，动作按普通攻击时钟回到攻击前的朝向。

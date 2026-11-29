@@ -11,6 +11,7 @@ namespace HighLevelWar
         internal TaskContextCrownAttack AttackRound;
         internal CrownUnitFootprint DirectionalArea;
         public decimal Amount;
+        internal int FlatAttackBonus,StunTurns;
         // This strike's roll and outgoing modifiers, before the primary target's mitigation.
         // Secondary/environmental effects leave this at zero and cannot recursively splash.
         public decimal PreMitigationAmount;
@@ -18,6 +19,6 @@ namespace HighLevelWar
         public bool PlayHitReaction=true;
         public CrownHitType HitType;
         public CrownBattleEvent Loss;
-        protected override void OnCollect(){DamageTags=default;Actor=Target=null;AttackId=null;AttackRound=null;DirectionalArea=default;Amount=PreMitigationAmount=0;Empowered=false;PlayHitReaction=true;HitType=default;Loss=default;}
+        protected override void OnCollect(){DamageTags=default;Actor=Target=null;AttackId=null;AttackRound=null;DirectionalArea=default;Amount=PreMitigationAmount=0;FlatAttackBonus=StunTurns=0;Empowered=false;PlayHitReaction=true;HitType=default;Loss=default;}
     }
 }

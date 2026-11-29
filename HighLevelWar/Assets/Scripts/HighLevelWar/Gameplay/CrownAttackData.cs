@@ -262,8 +262,10 @@ namespace HighLevelWar
                 damage.Amount=baseAmount;
                 CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamagePreparing,attacker,target:target,attackId:damage.AttackId,damage:damage);
                 decimal preparationScale=baseAmount>0?damage.Amount/baseAmount:1;
+                if(damage.FlatAttackBonus!=0)
+                    damage.Amount=PostMitigation(roll,context.DamageScale,damage.FlatAttackBonus)*preparationScale;
                 damage.PreMitigationAmount=CrownCombatRules.CounterAmount(
-                    Math.Max(0m,(roll+(decimal)Bonus)*(decimal)context.DamageScale)*preparationScale,Profile.Unit,context.Counter);
+                    Math.Max(0m,(roll+(decimal)Bonus+damage.FlatAttackBonus)*(decimal)context.DamageScale)*preparationScale,Profile.Unit,context.Counter);
                 damage.Amount=CrownCombatRules.CounterAmount(damage.Amount,Profile.Unit,context.Counter);
                 if(CrownBuffRules.TrySpendMeleeGuard(state,target,Profile.EffectiveTags,damage.Amount))
                 {
@@ -277,8 +279,8 @@ namespace HighLevelWar
                     PhysicalBarrierAfter=loss.PhysicalBarrierAfter,MagicalBarrierAfter=loss.MagicalBarrierAfter,TemporaryShieldLoss=loss.TemporaryShieldLoss,TemporaryShieldAfter=loss.TemporaryShieldAfter,EmpoweredDamage=damage.Empowered,SuppressHitReaction=loss.SuppressHitReaction,
                     HitPresentation=MuteDefaultHitSound?CrownHitPresentationOptions.MuteDefaultSound:CrownHitPresentationOptions.None,
                     AttackId=Profile.Definition.Id,HitType=loss.HitType,RollMode=rollInfo.Mode,AdvantageLayers=rollInfo.Advantage,DisadvantageLayers=rollInfo.Disadvantage,
-                    HasDamageRoll=true,DamageRoll=LastRoll,DamageMinimum=(int)Math.Min(int.MaxValue,decimal.Floor(CrownCombatRules.CounterAmount(PostMitigation(Minimum,context.DamageScale)*preparationScale,Profile.Unit,context.Counter))),
-                    DamageMaximum=(int)Math.Min(int.MaxValue,decimal.Floor(CrownCombatRules.CounterAmount(PostMitigation(Maximum,context.DamageScale)*preparationScale,Profile.Unit,context.Counter))),
+                    HasDamageRoll=true,DamageRoll=LastRoll,DamageMinimum=(int)Math.Min(int.MaxValue,decimal.Floor(CrownCombatRules.CounterAmount(PostMitigation(Minimum,context.DamageScale,damage.FlatAttackBonus)*preparationScale,Profile.Unit,context.Counter))),
+                    DamageMaximum=(int)Math.Min(int.MaxValue,decimal.Floor(CrownCombatRules.CounterAmount(PostMitigation(Maximum,context.DamageScale,damage.FlatAttackBonus)*preparationScale,Profile.Unit,context.Counter))),
                     StrikeIndex=index,StrikeCount=count,VolleyInterval=Profile.Definition.VolleyInterval,
                     ChainIndex=chainIndex,HasEffectOrigin=chainIndex>1,EffectOrigin=chainStep.Origin,
                     AttackPoseGroup=group,AttackPoseMirror=mirror,
@@ -292,14 +294,15 @@ namespace HighLevelWar
                     context.Deaths.Add(death);state.PendingAttackDeaths.Add(death);
                     CrownBattleLog.Add(state,new CrownBattleEvent{Kind="死亡",Actor=attacker.Id,Target=target.Id,Cell=target.Cell});CrownFormationRules.Refresh(state);
                 }
+                if(damage.StunTurns>0 && loss.DamageRoll>0 && target.Hp>0)CrownBuffRules.Stun(state,target,damage.StunTurns);
                 CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamageCompleted,attacker,target:target,attackId:damage.AttackId,damage:damage);
             }
             finally{damage.CollectToPool();}
         }
-        private decimal PostMitigation(int roll,double scale)
+        private decimal PostMitigation(int roll,double scale,int flatBonus=0)
         {
             if(scale<=0 || double.IsNaN(scale) || double.IsInfinity(scale))throw new ArgumentException("Invalid damage scale");
-            return CrownCombatRules.MitigatedAmount((roll+(decimal)Bonus)*(decimal)scale,Armor,Reduction);
+            return CrownCombatRules.MitigatedAmount((roll+(decimal)Bonus+flatBonus)*(decimal)scale,Armor,Reduction);
         }
         public int Process(CrownBattleState state,CrownUnitState actor,CrownUnitState target)
         {

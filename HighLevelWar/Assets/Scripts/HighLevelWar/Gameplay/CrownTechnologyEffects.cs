@@ -142,7 +142,7 @@ namespace HighLevelWar
     }
     public enum CrownHitStatusOperation { StunWithDamage, Bleed }
 
-    [TaskComment("在正式攻击命中后，根据攻击和来源筛选施加击晕或流血")]
+    [TaskComment("主动普攻准备时登记本击附伤和眩晕，流血在命中结算后施加")]
     public sealed class TaskOnceCrownHitStatus : TaskOnceBase
     {
         private CrownHitStatusOperation operation;
@@ -155,25 +155,26 @@ namespace HighLevelWar
         {
             var c=(TaskContextCrownBuff)TaskContext;
             var damage=c.Damage;var round=damage?.AttackRound;var target=damage?.Target;
-            if(c.Event!=CrownCombatEventKind.DamageCompleted || round==null || c.Unit!=damage.Actor || target==null ||
-                damage.Loss.DamageRoll<=0 || !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner) ||
+            if(round==null || c.Unit!=damage.Actor || target==null || !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner) ||
                 damage.AttackId!=CrownTaskInputs.Text(c,"AttackIdFilter"))return EOnceState.Succeeded;
             int amount=checked((int)c.GetBlackBoardLongValue("Amount")),turns=checked((int)c.GetBlackBoardLongValue("Turns"));
             if(amount<=0 || turns<=0)return EOnceState.Failed;
             switch(operation)
             {
                 case CrownHitStatusOperation.StunWithDamage:
-                    if(round.Counter || round.Skill || round.ForcedContact || round.HitStatusRolled)return EOnceState.Succeeded;
+                    if(c.Event!=CrownCombatEventKind.DamagePreparing || round.Counter || round.Skill || round.ForcedContact ||
+                        round.HitStatusRolled || damage.Amount<1 || CrownBuffRules.HasMeleeGuard(c.State,target,damage.DamageTags))return EOnceState.Succeeded;
                     double chance=c.GetBlackBoardDoubleValue("Probability");
                     if(!double.IsFinite(chance) || chance<0 || chance>1)return EOnceState.Failed;
                     round.HitStatusRolled=true;
                     if(CrownCombatRules.NextRandom(c.State,10000)<Math.Round(chance*10000) && target.Hp>0)
                     {
-                        CrownCombatRules.ApplyEffectDamage(c.State,c.Unit.Id,c.Unit.Owner,target,amount,c.SkillId,ECrownAttackTag.None);
-                        if(target.Hp>0)CrownBuffRules.Stun(c.State,target,turns);
+                        damage.FlatAttackBonus+=amount;
+                        damage.StunTurns=turns;
                     }
                     return EOnceState.Succeeded;
                 case CrownHitStatusOperation.Bleed:
+                    if(c.Event!=CrownCombatEventKind.DamageCompleted || damage.Loss.DamageRoll<=0)return EOnceState.Succeeded;
                     int maximum=checked((int)c.GetBlackBoardLongValue("MaxLayers"));
                     if(maximum<=0)return EOnceState.Failed;
                     if(target.Hp>0)CrownBuffRules.Bleed(c.Unit,target,c.SkillId,amount,turns,maximum);

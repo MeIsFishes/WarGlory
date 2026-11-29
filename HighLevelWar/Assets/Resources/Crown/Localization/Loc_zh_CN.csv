@@ -2565,8 +2565,8 @@ CROWN_TECH_GOBLIN_PLUNDER_DESC,使敌方据点每损失一点繁荣度，获得 
 CROWN_TECH_GOBLIN_BOAR_CHARGE_NAME,野猪冲阵
 CROWN_TECH_GOBLIN_BOAR_CHARGE_DESC,野猪骑士和重装野猪骑士的近战攻击对步兵伤害 +{Changes.AntiInfantry.Flat}。
 CROWN_TECH_GOBLIN_BLACKJACK_NAME,闷棍
-CROWN_TECH_GOBLIN_BLACKJACK_DESC,哥布林小子主动普攻击中时有 {Skill.technology-goblin-blackjack.Probability:0%} 概率额外造成 {Skill.technology-goblin-blackjack.Amount} 点伤害，并使目标击晕至目标下一己方回合结束。
-CROWN_TECH_GOBLIN_BLACKJACK_PASSIVE_DESC,哥布林小子主动普攻击中时有 {Probability:0%} 概率额外造成 {Amount} 点伤害，并使目标击晕至目标下一己方回合结束。
+CROWN_TECH_GOBLIN_BLACKJACK_DESC,哥布林小子主动普攻击中时有 {Skill.technology-goblin-blackjack.Probability:0%} 概率使本次攻击的伤害增加 {Skill.technology-goblin-blackjack.Amount} 点，并击晕目标，持续至其下个己方回合结束。
+CROWN_TECH_GOBLIN_BLACKJACK_PASSIVE_DESC,哥布林小子主动普攻击中时有 {Probability:0%} 概率使本次攻击的伤害增加 {Amount} 点，并击晕目标，持续至其下个己方回合结束。
 CROWN_TECH_GOBLIN_BARBED_JAVELIN_NAME,倒钩投矛
 CROWN_TECH_GOBLIN_BARBED_JAVELIN_DESC,哥布林掷矛兵投矛命中施加流血。每层每回合造成 {Skill.technology-goblin-barbed-javelin.Amount} 点伤害，持续 {Skill.technology-goblin-barbed-javelin.Turns} 回合，最多 {Skill.technology-goblin-barbed-javelin.MaxLayers} 层。
 CROWN_TECH_GOBLIN_BARBED_JAVELIN_PASSIVE_DESC,哥布林掷矛兵投矛命中施加流血。每层每回合造成 {Amount} 点伤害，持续 {Turns} 回合，最多 {MaxLayers} 层。

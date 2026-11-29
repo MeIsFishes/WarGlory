@@ -2565,8 +2565,8 @@ CROWN_TECH_GOBLIN_PLUNDER_DESC,"Gain {Amount} gold per prosperity point taken fr
 CROWN_TECH_GOBLIN_BOAR_CHARGE_NAME,Boar Charge
 CROWN_TECH_GOBLIN_BOAR_CHARGE_DESC,Boar Riders and Armored Boar Riders gain +{Changes.AntiInfantry.Flat} melee damage against infantry.
 CROWN_TECH_GOBLIN_BLACKJACK_NAME,Blackjack
-CROWN_TECH_GOBLIN_BLACKJACK_DESC,"On a normal active hit, Goblin Boys have a {Skill.technology-goblin-blackjack.Probability:0%} chance to deal {Skill.technology-goblin-blackjack.Amount} bonus damage and stun the target through its next turn."
-CROWN_TECH_GOBLIN_BLACKJACK_PASSIVE_DESC,"On a normal active hit, Goblin Boys have a {Probability:0%} chance to deal {Amount} bonus damage and stun the target through its next turn."
+CROWN_TECH_GOBLIN_BLACKJACK_DESC,"On a normal active hit, Goblin Boys have a {Skill.technology-goblin-blackjack.Probability:0%} chance to add {Skill.technology-goblin-blackjack.Amount} damage to that hit and stun the target through its next turn."
+CROWN_TECH_GOBLIN_BLACKJACK_PASSIVE_DESC,"On a normal active hit, Goblin Boys have a {Probability:0%} chance to add {Amount} damage to that hit and stun the target through its next turn."
 CROWN_TECH_GOBLIN_BARBED_JAVELIN_NAME,Barbed Javelins
 CROWN_TECH_GOBLIN_BARBED_JAVELIN_DESC,"Javelin hits cause bleeding, dealing {Skill.technology-goblin-barbed-javelin.Amount} damage per turn for {Skill.technology-goblin-barbed-javelin.Turns} turns per stack, up to {Skill.technology-goblin-barbed-javelin.MaxLayers} stacks."
 CROWN_TECH_GOBLIN_BARBED_JAVELIN_PASSIVE_DESC,"Javelin hits cause bleeding, dealing {Amount} damage per turn for {Turns} turns per stack, up to {MaxLayers} stacks."
