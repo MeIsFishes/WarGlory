@@ -11,10 +11,7 @@ namespace HighLevelWar
         public TextMeshProUGUI Name,Reason;
         public TextMeshProUGUI[] Prices;
         public RectTransform PriceRow,Divider;
-        public Button Select,Recruit;
-        public Outline Selection;
-        public UiList Slots;
-        public ScrollRect SlotScroll;
+        public Button Recruit;
         public override Type GetControllerType()=>typeof(CrownUnitBonusRowController);
     }
 }

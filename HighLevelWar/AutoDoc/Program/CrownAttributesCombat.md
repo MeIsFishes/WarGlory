@@ -1,6 +1,6 @@
 # 单位属性与攻击组
 
-`CrownUnitCsvData` 实现只读接口 `ICrownUnitStats`；玩法通过 `CrownUnitStats` 读取有效值。兵种身份标签由 CSV 配置。占地任一边超过一格时额外挂载 Giant 标签，原有 Large 标签仍由原 CSV 字段或显式标签提供。基础反标签伤害由CrownAttackCsvData的BonusTags/BonusValues对应数组提供，不再存于兵种表；每种攻击单独配置。
+`CrownUnitCsvData` 实现只读接口 `ICrownUnitStats`；玩法通过 `CrownUnitStats` 读取有效值。兵种身份标签由 CSV 配置。占地任一边超过一格时额外挂载 Giant 标签。基础反标签伤害由CrownAttackCsvData的BonusTags/BonusValues对应数组提供，不再存于兵种表；每种攻击单独配置。
 
 玩家永久来源在 `CrownArmyState.Progression.AttributeSources`，单位实例来源在 `CrownUnitState.AttributeSources`，包括限时状态、英雄升级和持续授勋。`CrownAttributeRules` 按来源ID替换并重建非序列化缓存。基础加固定项后倍率连乘，最终四舍五入；正固定值的微小净倍率变化遵守最小变化规则，零值保持零，最后遵守合法下限。属性不授予攻击或治疗权限。
 

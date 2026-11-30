@@ -30,7 +30,7 @@ Board/Production/Card统一保留四个静态资源槽，北境显示食物、�
 
 ## 二本单位与祷告
 
-北境UnitIds包含五种二本普通兵：BorderGuard、WarriorMonk、OrthodoxPriest、FrostWyvern、BearCavalry（均以Northern_为ID前缀）。飞行沿Flying标签与现有通行能力，Movement字段保留Foot；边防矛与僧侣骑枪的Large,Flying按单个或组累计，熊骑斧对Infantry加7。熊骑基准120贡品/40维护，经验覆盖38。
+北境UnitIds包含五种二本普通兵：BorderGuard、WarriorMonk、OrthodoxPriest、FrostWyvern、BearCavalry（均以Northern_为ID前缀）。飞行沿Flying标签与现有通行能力，Movement字段保留Foot；边防矛对 Cavalry 或 Flying 加 5，僧侣骑枪使用基础伤害，熊骑斧对Infantry加7。熊骑基准120贡品/40维护，经验覆盖38。
 
 祷告沿同一个CrownChannelState增加Prayer类别，默认Construction保持旧施工语义。CrownChannelRules登记目标、支付额、原拥有者与到期己方回合，位置通知逐步校验，死亡沿CollectDead原校验，运行期转属使用CrownUnitChanges.ChangeOwner并立即校验关系。Cancel只向存活牧师退款，受最终上限约束；到期由原CrownHealingRules.Resolve结算，允许满血目标正常结束而实际恢复0。SkillOnly治疗载荷保留在AttackIds，普通候选过滤；不建立独立治疗结算。
 

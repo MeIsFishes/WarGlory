@@ -101,9 +101,6 @@ MonoBehaviour:
     - Key: HighLevelWar.CrownCombatEffectsController
       Value:
         UiViewPrefabPath: Crown/UI/CrownCombatEffects
-    - Key: HighLevelWar.CrownUnitBonusSlotController
-      Value:
-        UiViewPrefabPath: Crown/UI/CrownUnitBonusSlot
     - Key: HighLevelWar.CrownUnitBonusRowController
       Value:
         UiViewPrefabPath: Crown/UI/CrownUnitBonusRow
@@ -122,3 +119,6 @@ MonoBehaviour:
     - Key: HighLevelWar.CrownBattleMessageController
       Value:
         UiViewPrefabPath: Crown/UI/CrownBattleMessage
+    - Key: HighLevelWar.CrownGlobalBonusIconController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownGlobalBonusIcon

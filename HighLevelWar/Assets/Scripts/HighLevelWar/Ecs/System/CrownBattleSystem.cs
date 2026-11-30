@@ -41,9 +41,6 @@ namespace HighLevelWar
             while(queued-->0)
             {
                 var command=c.Commands.Dequeue();
-                // Pending mandatory assignments invalidate ordinary queued intents, including sequential chains.
-                // Do not let a stale front command prevent the confirmation behind it from executing.
-                if(CrownUnitBonusRules.Pending(c.State,c.State.CurrentPlayer)!=null && command.Kind!=CrownActionKind.AssignUnitBonus)continue;
                 if(command.Player==c.State.CurrentPlayer && (!command.QueuedIntent || command.QueuedOwnTurn==c.State.Armies[command.Player].Info.OwnTurn))c.Commands.Enqueue(command);
             }
             if(c.Commands.Count==0)return;

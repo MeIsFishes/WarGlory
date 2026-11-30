@@ -207,7 +207,7 @@ namespace HighLevelWar
             finally {SceneManager.SetActiveScene(original);if(!loaded)EditorSceneManager.CloseScene(scene,true);}
             return "Battle turn banner exported";
         }
-        public static string BuildUnitBonusScene()
+        public static string BuildUnitOverviewScene()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode only");
             const string path="Assets/Scenes/UI/CrownBattleUI.unity";
@@ -222,12 +222,10 @@ namespace HighLevelWar
                 {if(exporter!=null)throw new InvalidOperationException("Multiple UI exporters");exporter=found;}
                 if(exporter==null)throw new InvalidOperationException("Battle UI exporter missing");
                 AddPage(exporter,"CrownUnitOverview",(int)CrownUiGroup.Pages);
-                AddPage(exporter,"CrownUnitBonusAssignment",(int)CrownUiGroup.Modal);
-                AddPage(exporter,"CrownUnitBonusTooltip",(int)CrownUiGroup.Modal);
                 EditorSceneManager.SaveScene(scene,path);exporter.ExportUiScene();
             }
             finally{SceneManager.SetActiveScene(original);if(!loaded)EditorSceneManager.CloseScene(scene,true);}
-            return "Unit bonus pages exported from battle UI scene";
+            return "Unit overview exported from battle UI scene";
         }
         private static void AddPage(UiSceneExporter exporter,string name,int group)
         {

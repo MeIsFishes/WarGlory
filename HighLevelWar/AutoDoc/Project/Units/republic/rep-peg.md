@@ -4,13 +4,13 @@
 
 配置ID：`Republic_PegasusKnight`。阵营：共和国。
 
-一句话描述：飞马骑士在高空操练长枪，将共和国的军旗带过山岭。他们擅长快速迂回，对大型生物、陆地骑兵和飞行目标尤其有威胁。
+一句话描述：飞马骑士在高空操练长枪，将共和国的军旗带过山岭。他们擅长快速迂回，对骑兵或飞行目标尤其有威胁。
 
 名称键：`CROWN_UNIT_REP_PEG_DISPLAYNAME`；描述键：`CROWN_UNIT_REP_PEG_DESCRIPTION`。
 
 ## 2. 单位定位
 
-高速空中持枪骑兵，用于跨地形迂回，针对大型、陆骑和飞行目标；占两格，需考虑落点空间。
+高速空中持枪骑兵，用于跨地形迂回，针对骑兵或飞行目标；占两格，需考虑落点空间。
 
 ## 3. 外观与武装
 
@@ -28,7 +28,7 @@
 
 | 攻击 | 用途 | 请求动作组 | 限制与差异 |
 | --- | --- | --- | --- |
-| 飞马长枪 `Republic_PegasusKnight_LanceAttack` | 近战 / 物理 | `Primary` | 对Large, LandCavalry, Flying有攻击加成； |
+| 飞马长枪 `Republic_PegasusKnight_LanceAttack` | 近战 / 物理 | `Primary` | 对骑兵或飞行目标伤害 +6，同时满足也只计一次。 |
 
 ## 5. 天生技能
 

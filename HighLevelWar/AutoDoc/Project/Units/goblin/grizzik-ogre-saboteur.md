@@ -18,6 +18,9 @@
 
 ## 5. 天生技能
 
+- 食人魔体魄 `grizzik-ogre-vitality`：按比例提高生命上限。
+- 食人魔蛮力 `grizzik-ogre-melee`：按比例提高近战伤害。
+- 食人魔远攻 `grizzik-ogre-ranged`：按比例提高远程伤害。
 - **爆破（近战）**（`grizzik-chain-blast`）。近战命中后起爆，十字邻格的其他友军和敌军均会受到爆破伤害。
 - `goblin-poor-defense` 防御薄弱，沿哥布林大型单位通用被动生效。
 

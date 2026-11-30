@@ -26,7 +26,7 @@
 
 | 攻击 | 用途 | 请求动作组 | 限制与差异 |
 | --- | --- | --- | --- |
-| 主攻击 `Empire_Mage_PrimaryAttack` | 远程 / 魔法 | `Primary` | 蓄火后射向目标模型中心，命中时触发火焰轻击和奥术旋涡 |
+| 奥术火弹 `Empire_Mage_PrimaryAttack` | 远程 / 魔法 | `Primary` | 蓄火后射向目标模型中心，命中时触发火焰轻击和奥术旋涡 |
 | 法杖敲击 `Shared_Staff_MeleeAttack` | 近战 / 物理 | `Melee` | 按当前攻击目标与合法性条件使用 |
 
 ## 5. 天生技能

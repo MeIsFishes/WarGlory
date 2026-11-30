@@ -8,7 +8,7 @@ namespace HighLevelWar.Editor
         public int Round,Player,OwnTurn,HeadquartersTier,ProductionWait;
         public string Action,Unit,Building,Technology;
         public int FoodBefore,GoldBefore,FoodAfter,GoldAfter;
-        public int AntiLargeGain,ScatterExpectedNumerator,ScatterWeightSquaredSum,ScatterCandidates,ScatterDraws,ScatterActual;
+        public int BonusDamageGain,ScatterExpectedNumerator,ScatterWeightSquaredSum,ScatterCandidates,ScatterDraws,ScatterActual;
         public bool ReloadBlocked;
         public int NextAttackTurn;
         public List<CrownBalanceArmy> Armies=new();
@@ -35,7 +35,7 @@ namespace HighLevelWar.Editor
                 if(action.Kind==CrownActionKind.Attack && target!=null)
                 {
                     var data=CrownBoardRules.UnitData(unit);
-                    sample.AntiLargeGain=CrownCombatRules.Damage(s,unit,target)-CrownCombatRules.DamageFromStats(data.Attack,0,false,CrownCombatRules.Armor(s,target),0);
+                    sample.BonusDamageGain=CrownCombatRules.Damage(s,unit,target)-CrownCombatRules.DamageFromStats(data.Attack,CrownCombatRules.Armor(s,target),0);
                 }
                 if(action.Kind==CrownActionKind.Scatter)
                 {

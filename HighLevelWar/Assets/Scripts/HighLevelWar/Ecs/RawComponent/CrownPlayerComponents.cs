@@ -23,7 +23,6 @@ namespace HighLevelWar
     [Serializable] public sealed class CrownPlayerProgression
     {
         public List<CrownAttributeSource> AttributeSources=new();
-        public List<CrownUnitBonusCapacity> BonusCapacities=new();
         public List<string> CompletedTechnologies=new();
         public CrownResearchState Research;
         [NonSerialized] public Dictionary<string,CrownUnitStats> AttributeCache;

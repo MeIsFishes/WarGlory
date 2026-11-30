@@ -92,7 +92,6 @@ namespace HighLevelWar
             if(!hasConstruction)return false;
             var snapshot=Snapshot(state,definition,building);snapshot.ClearReason=reason;
             CrownSettlementEffectRules.RemoveBuildingSources(state,building.Owner,building.Id);
-            building.AssignedBonusUnitId=null;
             building.CompletedConstruction.Clear();building.UsedBuilds=0;CrownEconomyRules.ClearOrder(state,building);
             Record(state,definition,building,snapshot,"建筑拆除");
             CrownResourceRules.Changed(state);

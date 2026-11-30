@@ -163,7 +163,6 @@ namespace HighLevelWar
                 }
                 s.ActiveMap=CrownSetupRules.ActiveMap(map,s.Armies);map=s.ActiveMap;
                 CrownNavigationCache.Prepare(s);
-                CrownUnitBonusRules.Initialize(s);
                 component.Terrain=CrownTerrainAdapter.Build(map,catalog);
                 for(int p=0;p<s.Armies.Length;p++)if(s.Armies[p].Info.Control==CrownPlayerControl.Local){s.HumanPlayer=p;break;}
                 foreach(var b in map.Buildings)

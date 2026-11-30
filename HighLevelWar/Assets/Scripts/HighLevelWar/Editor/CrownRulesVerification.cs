@@ -1097,15 +1097,8 @@ namespace HighLevelWar.Editor
                     foreach(var stage in route.Stages)
                     {
                         if(CrownSettlementConstructionRules.Problems(state,building,stage.Id).Count>0)continue;
-                        string bonusUnitId=null;
-                        if(CrownUnitBonusRules.RequiresConstructionSelection(state,building,stage.Id))
-                        {
-                            var roster=new List<CrownUnitCsvData>();CrownUnitBonusRules.FillRoster(state.Armies[state.CurrentPlayer].Info.Faction,roster);
-                            bonusUnitId=roster.FirstOrDefault(unit=>CrownUnitBonusRules.CandidateProblem(state,building,unit.Id,stage.Id)==null)?.Id;
-                            if(bonusUnitId==null)continue;
-                        }
                         Execute(battle,new CrownAction{Kind=CrownActionKind.Construction,Building=building.Id,
-                            ConstructionStageId=stage.Id,RecruitId=bonusUnitId},"configured construction accepted");
+                            ConstructionStageId=stage.Id},"configured construction accepted");
                         Check(building.Order==CrownOrderKind.None && building.CompletedConstruction.Exists(x=>x.StageId==stage.Id),
                             "construction completes the selected stage immediately");
                         return;

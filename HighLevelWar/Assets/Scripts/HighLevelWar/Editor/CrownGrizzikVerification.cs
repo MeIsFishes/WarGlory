@@ -179,7 +179,7 @@ namespace HighLevelWar.Editor
                 var cell=new CrownCell(6,5);
                 Check(CrownSkillRules.Execute(s,new CrownAction{Unit=hero.Id,SkillId=summon.Id,Destination=cell})==null,"formal skill summon succeeds");
                 var troop=s.Units.Last();Check(s.Units.Count==before+1 && troop.UnitId=="Goblin_GrizzikFusion_Warrior" && troop.Acted && troop.Moved,"one controlled unit born unable to act");
-                Check(hero.Sp==55 && hero.Acted && Slots(hero)[0].ReadyOwnTurn==4,"summon pays SP/action and three-turn cooldown once");
+                Check(hero.Sp==60 && hero.Acted && Slots(hero)[0].ReadyOwnTurn==4,"summon pays SP/action and three-turn cooldown once");
                 int cooldown=Slots(hero)[0].ReadyOwnTurn;hero.Acted=false;
                 Buy(s,hero,"S1-ARCHER");Check(Slots(hero).Length==1 && Slots(hero)[0].Id=="grizzik-summon-ranger" && Slots(hero)[0].ReadyOwnTurn==cooldown,"fusion replaces skill and preserves slot cooldown");
                 Check(troop.UnitId=="Goblin_GrizzikFusion_Warrior","existing summon freezes its recipe");
@@ -210,7 +210,7 @@ namespace HighLevelWar.Editor
                     CrownSkillRules.Error(wandererState,wandererHero,otherSlot,null,farCell)!=null,
                     "Wanderer extends only its slot by three cells");
                 Check(CrownSkillRules.Execute(wandererState,new CrownAction{Unit=wandererHero.Id,SkillId=wandererSlot.Id,Destination=farCell})==null &&
-                    wandererHero.Sp==50,"Wanderer summons at four cells and pays 30 SP");
+                    wandererHero.Sp==55,"Wanderer summons at four cells and pays 25 SP");
                 var reversedState=State();var reversedHero=Hero(reversedState);Buy(reversedState,reversedHero,"S2-OGRE");Buy(reversedState,reversedHero,"S1-WARRIOR");
                 Check(Slots(reversedHero).Select(skill=>skill.SlotKey).SequenceEqual(new[]{"GRIZZIK-S1","GRIZZIK-S2"}),"skill slots remain in registered order when second slot purchased first");
                 var typeNames=new Dictionary<string,string>{{"W","WARRIOR"},{"S","SPEARMAN"},{"A","ARCHER"},{"B","BOMBER"},{"P","BOAR"},{"O","OGRE"},{"R","WANDERER"}};
@@ -226,31 +226,44 @@ namespace HighLevelWar.Editor
                         spear=recipe.Components.Contains("S"),boar=recipe.Components.Contains("P"),hasOgre=recipe.Components.Contains("O");
                     var attacks=unit.AttackIds.Select(id=>DataApi.GetData<CrownAttackCsvData>(id)).ToArray();
                     var melee=attacks.Single(attack=>(attack.Tags&ECrownAttackTag.Melee)!=0);
-                    Check(melee.DamageMin==4+(wanderer?1:0)+(warrior?3:0)+(spear?1:0)+(boar?2:0)+(hasOgre?10:0) &&
-                        melee.DamageMax==5+(wanderer?2:0)+(warrior?5:0)+(spear?3:0)+(boar?3:0)+(hasOgre?20:0),
-                        "additive melee from 4–5 base "+recipe.Id);
-                    if(wanderer)
+                    bool archer=recipe.Components.Contains("A"),bomber=recipe.Components.Contains("B");
+                    int expectedHp=12+(wanderer?2:0)+(warrior?5:0)+(spear?5:0)+(archer?2:0)+(bomber?2:0)+(boar?8:0);
+                    Check(unit.Hp==expectedHp,"fusion health "+recipe.Id);
+                    int meleeMin=4+(wanderer?1:0)+(warrior?3:0)+(spear?2:0)+(boar?2:0)+(bomber?2:0);
+                    int meleeMax=6+(wanderer?2:0)+(warrior?5:0)+(spear?3:0)+(boar?3:0)+(bomber?3:0);
+                    int meleeMultiplier=hasOgre?3:1;
+                    Check(melee.DamageMin==meleeMin && melee.DamageMax==meleeMax,"fusion melee "+recipe.Id);
+                    var ranged=attacks.SingleOrDefault(attack=>(attack.Tags&ECrownAttackTag.Ranged)!=0);
+                    Check((ranged!=null)==(archer || bomber && !warrior && !spear),"fusion ranged routes "+recipe.Id);
+                    int rangedMin=0,rangedMax=0;
+                    if(ranged!=null)
                     {
-                        bool archer=recipe.Components.Contains("A"),bomber=recipe.Components.Contains("B");
-                        int extra=recipe.Components.Length-1;
-                        int cost=30+Math.Max(0,extra-1)*5+(boar?5:0)+(hasOgre?15:0);
-                        Check(unit.Hp==12+(warrior?5:0)+(spear?5:0)+(archer?2:0)+(bomber?2:0)+(boar?8:0)+(hasOgre?40:0) &&
-                            unit.Armor==(warrior?2:0) && unit.Move==(boar?5:4) &&
-                            skill.SpCost==cost && CrownSkillRules.MaximumRange(test,a,skill)==4,"additive Wanderer profile "+recipe.Id);
-                        var ranged=attacks.SingleOrDefault(attack=>(attack.Tags&ECrownAttackTag.Ranged)!=0);
-                        bool arsonist=recipe.Id=="WandererArsonist";
-                        Check((ranged!=null)==(archer || bomber && !warrior && !spear || arsonist),"Wanderer retains existing ranged routes "+recipe.Id);
-                        if(ranged!=null)
-                        {
-                            int min=(archer || arsonist?4:3)+(archer && bomber?1:0)+(boar?1:0)+(hasOgre?6:0);
-                            int max=(archer || arsonist?7:5)+(archer && bomber?1:0)+(boar?2:0)+(hasOgre?12:0);
-                            Check(ranged.DamageMin==min+1 && ranged.DamageMax==max+2,"additive Wanderer ranged "+recipe.Id);
-                        }
+                        rangedMin=4+(archer?2:0)+(bomber?1:0)+(boar?1:0)+(wanderer?1:0);
+                        rangedMax=7+(archer?3:0)+(boar?2:0)+(wanderer?2:0)+(bomber?2:0);
+                        Check(ranged.MinRange==2 && ranged.MaxRange==(archer && recipe.Id!="WandererThunderRider"?3:2),"fusion ranged reach "+recipe.Id);
+                        Check(ranged.DamageMin==rangedMin && ranged.DamageMax==rangedMax,"fusion base ranged damage "+recipe.Id);
                     }
+                    int cost=15+recipe.Components.Length*5+(boar?5:0)+(hasOgre?15:0)+(bomber?5:0)+(wanderer && recipe.Components.Length==1?5:0);
+                    Check(skill.SpCost==cost && CrownSkillRules.MaximumRange(test,a,skill)==(wanderer?4:1) &&
+                        unit.Armor==(warrior?2:0) && unit.Move==(boar?5:4),"fusion summon cost and movement "+recipe.Id);
                     Check(!skill.Description.Contains("{") && !skill.DisplayName.StartsWith("CROWN_"),"configured description resolves "+recipe.Id);
                     Check(skill.IconKey!=unit.AvatarKey && ResourceApi.LoadSprite(skill.IconKey)!=null && ResourceApi.LoadSprite(unit.AvatarKey)!=null && unit.IsSummon && unit.Supply==0,"independent skill icon and transparent avatar for nonrecruitable summon "+recipe.Id);
                     a.Sp=80;Check(CrownSkillRules.Execute(test,new CrownAction{Unit=a.Id,SkillId=skill.Id,Destination=new CrownCell(6,5)})==null,"spawn recipe "+recipe.Id);
                     var spawned=test.Units.Last();Check(CrownSummonRules.Controlled(spawned) && CrownBoardRules.Footprint(spawned).Width==(recipe.Components.Contains("O")?2:1),"controlled footprint "+recipe.Id);
+                    var stats=CrownBoardRules.UnitData(spawned);
+                    int finalHp=(int)Math.Round(expectedHp*(hasOgre?2.5:1),MidpointRounding.AwayFromZero);
+                    Check(stats.Hp==finalHp && spawned.Hp==finalHp,"fusion starting and maximum health "+recipe.Id);
+                    var meleeProfile=new CrownAttackProfile(stats,melee.Id);
+                    Check(CrownAttackRules.Bonus(meleeProfile,ECrownUnitTag.Flying)==(archer?3:0)+(spear?6:0),"melee flying bonus "+recipe.Id);
+                    Check(meleeProfile.Minimum==meleeMin*meleeMultiplier && meleeProfile.Maximum==meleeMax*meleeMultiplier,"effective fusion melee "+recipe.Id);
+                    if(ranged!=null)
+                    {
+                        var rangedProfile=new CrownAttackProfile(stats,ranged.Id);
+                        Check(CrownAttackRules.Bonus(rangedProfile,ECrownUnitTag.Flying)==(archer?3:0),"ranged flying bonus "+recipe.Id);
+                        double multiplier=hasOgre?2:1;
+                        Check(rangedProfile.Minimum==Math.Round(rangedMin*multiplier,MidpointRounding.AwayFromZero) &&
+                            rangedProfile.Maximum==Math.Round(rangedMax*multiplier,MidpointRounding.AwayFromZero),"effective fusion ranged "+recipe.Id);
+                    }
                     spawned.Acted=spawned.Moved=false;Check(CrownBoardRules.MovementRemaining(spawned)>0,"controlled movement "+recipe.Id);
                     Check(CrownAttackRules.Available(test,spawned,1,counter:true).HasValue,"controlled counterattack "+recipe.Id);
                     foreach(var subject in test.Units)subject.CollectToPool();test.Units.Clear();states.Remove(test);

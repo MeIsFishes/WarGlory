@@ -139,8 +139,8 @@ namespace HighLevelWar
             }
             return new CrownAttackRollInfo(advantage,disadvantage);
         }
-        public int DamageMinimum=>Healing?Minimum:CrownCombatRules.DamageFromStats((long)Minimum+Bonus,0,false,Armor,0,Reduction);
-        public int DamageMaximum=>Healing?Maximum:CrownCombatRules.DamageFromStats((long)Maximum+Bonus,0,false,Armor,0,Reduction);
+        public int DamageMinimum=>Healing?Minimum:CrownCombatRules.DamageFromStats((long)Minimum+Bonus,Armor,0,Reduction);
+        public int DamageMaximum=>Healing?Maximum:CrownCombatRules.DamageFromStats((long)Maximum+Bonus,Armor,0,Reduction);
         public int ExpectedDamage=>Healing?(int)(((long)Minimum+Maximum)/2):CrownCombatRules.ExpectedDamage(Minimum,Maximum,Bonus,Armor,0,Reduction,RollInfo.Mode);
         public static CrownAttackData Create(CrownAttackProfile profile,ICrownUnitStats target=null,int armor=0,uint targetTerrainMask=0,int targetHp=-1,bool targetFromBehind=false,bool counter=false)
         {

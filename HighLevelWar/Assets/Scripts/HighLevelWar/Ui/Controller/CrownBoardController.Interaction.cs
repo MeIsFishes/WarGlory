@@ -216,8 +216,7 @@ namespace HighLevelWar
         {
             var state=component?.State;
             if(string.IsNullOrEmpty(unitId) || state==null || state.Phase!=CrownPhase.Ready || state.Winner!=-2 ||
-                component.TurnBannerPending || component.Commands.Count>0 || !CrownObserver.CanControl(state) ||
-                CrownUnitBonusRules.Pending(state,state.CurrentPlayer)!=null)return;
+                component.TurnBannerPending || component.Commands.Count>0 || !CrownObserver.CanControl(state))return;
             var unit=CrownAttributeRules.ForPlayer(state,state.CurrentPlayer,unitId);
             if(unit==null)return;
             ClearRecruitPlacement();

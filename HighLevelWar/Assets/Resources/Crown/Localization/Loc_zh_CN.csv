@@ -75,7 +75,6 @@ CROWN_TEXT_0086,征募黄金
 CROWN_TEXT_0089,治疗下限
 CROWN_TEXT_0090,治疗上限
 CROWN_TEXT_0091,治疗距离
-CROWN_TEXT_0092,反大型生物
 CROWN_TEXT_0093,反装甲
 CROWN_TEXT_0094,散射破片
 CROWN_TEXT_0095,近战
@@ -86,10 +85,7 @@ CROWN_TEXT_0099,步兵
 CROWN_TEXT_0100,长柄单位
 CROWN_TEXT_0101,持盾单位
 CROWN_TEXT_0102,装甲单位
-CROWN_TEXT_0103,大型生物
-CROWN_TEXT_0104,陆地骑兵
 CROWN_TEXT_0105,飞行单位
-CROWN_TEXT_0106,飞行骑兵
 CROWN_TEXT_0107,弓弩手
 CROWN_TEXT_0108,弩手
 CROWN_TEXT_0109,民兵
@@ -581,22 +577,22 @@ CROWN_AIROLE_REPUBLIC_CONSUL_DISPLAYNAME,执政官
 CROWN_AIROLE_REPUBLIC_CONSUL_ROSTERTEXT,民兵和戟兵的组合，后期会出动攻城器械
 CROWN_AIROLE_REPUBLIC_CONSUL_SUMMARY,以协同进攻争夺主动，兼顾前线补充与军备发展。
 CROWN_AIROLE_REPUBLIC_CONSUL_BIOGRAPHY,为了应对共和国的危机，执政官临危受命，接过军队的指挥权。尽管不是军旅出身，但她会动员一切可以动员的力量。
-CROWN_ATTACK_IMP_MIL_PRIMARY_DISPLAYNAME,主攻击
-CROWN_ATTACK_IMP_SPR_PRIMARY_DISPLAYNAME,主攻击
-CROWN_ATTACK_IMP_BOW_PRIMARY_DISPLAYNAME,主攻击
-CROWN_ATTACK_IMP_SCT_PRIMARY_DISPLAYNAME,主攻击
-CROWN_ATTACK_IMP_SWD_PRIMARY_DISPLAYNAME,主攻击
-CROWN_ATTACK_IMP_MAG_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_IMP_MIL_PRIMARY_DISPLAYNAME,长柄突刺
+CROWN_ATTACK_IMP_SPR_PRIMARY_DISPLAYNAME,长矛突刺
+CROWN_ATTACK_IMP_BOW_PRIMARY_DISPLAYNAME,弓箭射击
+CROWN_ATTACK_IMP_SCT_PRIMARY_DISPLAYNAME,马上劈砍
+CROWN_ATTACK_IMP_SWD_PRIMARY_DISPLAYNAME,长剑斩击
+CROWN_ATTACK_IMP_MAG_PRIMARY_DISPLAYNAME,奥术火弹
 CROWN_ATTACK_IMP_PRI_HEAL_DISPLAYNAME,治疗
-CROWN_ATTACK_IMP_KNT_PRIMARY_DISPLAYNAME,主攻击
-CROWN_ATTACK_IMP_CAT_PRIMARY_DISPLAYNAME,主攻击
-CROWN_ATTACK_REP_PMIL_PRIMARY_DISPLAYNAME,主攻击
-CROWN_ATTACK_REP_SMIL_PRIMARY_DISPLAYNAME,主攻击
-CROWN_ATTACK_REP_XMIL_PRIMARY_DISPLAYNAME,主攻击
-CROWN_ATTACK_REP_CAV_PRIMARY_DISPLAYNAME,主攻击
-CROWN_ATTACK_REP_HAL_PRIMARY_DISPLAYNAME,主攻击
-CROWN_ATTACK_REP_HAM_PRIMARY_DISPLAYNAME,主攻击
-CROWN_ATTACK_REP_BAL_PRIMARY_DISPLAYNAME,主攻击
+CROWN_ATTACK_IMP_KNT_PRIMARY_DISPLAYNAME,骑枪突刺
+CROWN_ATTACK_IMP_CAT_PRIMARY_DISPLAYNAME,巨石抛射
+CROWN_ATTACK_REP_PMIL_PRIMARY_DISPLAYNAME,挺矛直刺
+CROWN_ATTACK_REP_SMIL_PRIMARY_DISPLAYNAME,挥剑劈砍
+CROWN_ATTACK_REP_XMIL_PRIMARY_DISPLAYNAME,弩箭射击
+CROWN_ATTACK_REP_CAV_PRIMARY_DISPLAYNAME,骑矛突刺
+CROWN_ATTACK_REP_HAL_PRIMARY_DISPLAYNAME,长戟刺击
+CROWN_ATTACK_REP_HAM_PRIMARY_DISPLAYNAME,战锤重击
+CROWN_ATTACK_REP_BAL_PRIMARY_DISPLAYNAME,重弩发射
 CROWN_ATTACK_STAFF_MELEE_DISPLAYNAME,法杖敲击
 CROWN_ATTACK_DAGGER_MELEE_DISPLAYNAME,小刀攻击
 CROWN_ATTACK_HOLY_BOLT_DISPLAYNAME,圣光弹
@@ -658,7 +654,7 @@ CROWN_TECH_EMPIRE_STATE_CHURCH_DESC,牧师治疗量增加<b>{Changes.HealMin.Fla
 CROWN_TECH_EMPIRE_COMMUNION_NAME,圣餐礼
 CROWN_TECH_EMPIRE_COMMUNION_DESC,牧师生命上限<b>+{Changes.Hp.Flat}</b>。
 CROWN_TECH_EMPIRE_BARBS_NAME,倒刺
-CROWN_TECH_EMPIRE_BARBS_DESC,长柄单位的近战物理攻击对大型生物伤害<b>+{Skill.technology-empire-barbs.Changes.AntiLarge.Flat}</b>、对飞行单位伤害<b>+{Skill.technology-empire-barbs.Changes.AntiFlying.Flat}</b>。
+CROWN_TECH_EMPIRE_BARBS_DESC,长柄单位的近战物理攻击对骑兵或飞行单位伤害<b>+{Skill.technology-empire-barbs.Changes.AntiCavalryOrFlying.Flat}</b>。
 CROWN_TECH_EMPIRE_CONSCRIPTION_NAME,强征兵役
 CROWN_TECH_EMPIRE_CONSCRIPTION_DESC,征召农兵每单食物费用<b>+{Changes.Food.Flat}</b>，生产人数<b>+{Changes.ProductionCount.Flat}</b>。
 CROWN_TECH_EMPIRE_FORCED_MARCH_NAME,强行军
@@ -668,7 +664,7 @@ CROWN_TECH_EMPIRE_TRINITY_DESC,牧师治疗距离<b>+{Changes.HealRange.Flat}</b
 CROWN_TECH_EMPIRE_TITHE_NAME,什一税
 CROWN_TECH_EMPIRE_TITHE_DESC,每回合黄金收入<b>+{Gold}</b>。
 CROWN_TECH_EMPIRE_BLOODLINE_NAME,血统
-CROWN_TECH_EMPIRE_BLOODLINE_DESC,陆地骑兵、飞行骑兵生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_EMPIRE_BLOODLINE_DESC,骑兵生命上限<b>+{Changes.Hp.Flat}</b>。
 CROWN_TECH_EMPIRE_LONGBOW_NAME,长弓
 CROWN_TECH_EMPIRE_LONGBOW_DESC,弓弩手的远程物理攻击最大射程<b>+{Changes.MaxRange.Flat}</b>。
 CROWN_TECH_EMPIRE_SUPPLIES_NAME,供给
@@ -700,7 +696,7 @@ CROWN_TECH_REPUBLIC_MISSIONARY_ZEAL_DESC,牧师移动力<b>+{Changes.Move.Flat}<
 CROWN_TECH_REPUBLIC_INQUISITION_NAME,异端审判
 CROWN_TECH_REPUBLIC_INQUISITION_DESC,牧师的魔法攻击弹射次数<b>+{Amount}</b>，每跳在上一目标周围<b>{Range}</b>格内优先命中最近的敌军。
 CROWN_TECH_REPUBLIC_HORSE_GUILD_NAME,驯马行会
-CROWN_TECH_REPUBLIC_HORSE_GUILD_DESC,陆地骑兵征募食物费用<b>{Changes.Food.Flat}</b>、黄金费用<b>{Changes.Gold.Flat}</b>。
+CROWN_TECH_REPUBLIC_HORSE_GUILD_DESC,骑兵征募食物费用<b>{Changes.Food.Flat}</b>、黄金费用<b>{Changes.Gold.Flat}</b>。
 CROWN_TECH_REPUBLIC_CIVIC_DUTY_NAME,公民义务
 CROWN_TECH_REPUBLIC_CIVIC_DUTY_DESC,民兵补给消耗<b>{Changes.Supply.Flat:0}</b>。
 CROWN_TECH_REPUBLIC_ACADEMY_NAME,学院制
@@ -710,7 +706,7 @@ CROWN_TECH_REPUBLIC_PIKE_FORMATION_DESC,与己方长柄单位上下左右相邻�
 CROWN_TECH_REPUBLIC_ARMOR_SHRED_NAME,破甲锤
 CROWN_TECH_REPUBLIC_ARMOR_SHRED_DESC,战锤兵攻击装甲单位或持盾单位时具有优势。
 CROWN_TECH_REPUBLIC_BLOODLINE_NAME,血统
-CROWN_TECH_REPUBLIC_BLOODLINE_DESC,陆地骑兵、飞行骑兵生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_REPUBLIC_BLOODLINE_DESC,骑兵生命上限<b>+{Changes.Hp.Flat}</b>。
 CROWN_TECH_REPUBLIC_PROFESSIONAL_ARMY_NAME,职业军人
 CROWN_TECH_REPUBLIC_PROFESSIONAL_ARMY_DESC,除民兵、构装体、英雄和召唤物外，己方单位的征募食物<b>×{Changes.Food.Multiplier:0.00}</b>、黄金<b>×{Changes.Gold.Multiplier:0.00}</b>；生命上限<b>×{Changes.Hp.Multiplier:0.00}</b>；所有攻击的攻击力<b>×{Changes.DamageMin.Multiplier:0.00} ~ ×{Changes.DamageMax.Multiplier:0.00}</b>。
 CROWN_TECH_REPUBLIC_WARTIME_LAW_NAME,战时条例
@@ -750,7 +746,7 @@ CROWN_TEXT_0119,村庄庆典
 CROWN_TECH_EMPIRE_CROP_ROTATION_NAME,轮耕
 CROWN_TECH_EMPIRE_CROP_ROTATION_DESC,每回合食物收入<b>+{Food}</b>。
 CROWN_TECH_EMPIRE_AERIAL_COMBAT_NAME,空战
-CROWN_TECH_EMPIRE_AERIAL_COMBAT_DESC,空中野兽的近战物理攻击对飞行单位伤害<b>+{Skill.technology-empire-aerial-combat.Changes.AntiFlying.Flat}</b>。
+CROWN_TECH_EMPIRE_AERIAL_COMBAT_DESC,空中野兽的近战物理攻击对骑兵或飞行单位伤害<b>+{Skill.technology-empire-aerial-combat.Changes.AntiCavalryOrFlying.Flat}</b>。
 CROWN_TECH_EMPIRE_DIVE_NAME,俯冲
 CROWN_TECH_EMPIRE_DIVE_DESC,空中野兽的近战物理攻击对弓弩手或魔法师伤害<b>+{Skill.technology-empire-dive.Changes.AntiArcherOrMage.Flat}</b>。
 CROWN_TECH_EMPIRE_LIGHT_LEATHER_ARMOR_NAME,轻便皮革甲
@@ -761,7 +757,7 @@ CROWN_TECH_REPUBLIC_VETERINARIAN_NAME,兽医
 CROWN_TECH_REPUBLIC_VETERINARIAN_DESC,野兽每回合生命恢复<b>+{Changes.Regeneration.Flat}</b>。
 CROWN_TECH_REPUBLIC_ANTI_MAGIC_TRAINING_NAME,反魔法训练
 CROWN_TECH_REPUBLIC_ANTI_MAGIC_TRAINING_DESC,飞行单位受到魔法攻击的伤害<b>-{Reduction}%</b>，对魔法师伤害<b>+{Skill.technology-republic-anti-magic-training.Changes.AntiMage.Flat}</b>。
-CROWN_ATTRIBUTE_ANTI_FLYING,对空中单位伤害加成
+CROWN_ATTRIBUTE_ANTI_CAVALRY_OR_FLYING,对骑兵或飞行伤害
 CROWN_ATTRIBUTE_ANTI_ARCHER,对弓弩手伤害加成
 CROWN_ATTRIBUTE_ANTI_MAGE,对魔法师伤害加成
 CROWN_ATTRIBUTE_REGENERATION,每回合生命恢复
@@ -785,7 +781,7 @@ CROWN_UNIT_REP_HAL_DESCRIPTION,守卫城门的长戟兵受过严整训练，盾�
 CROWN_UNIT_REP_HAM_DESCRIPTION,共和国为精锐步兵配备重甲与战锤，攻击无视目标一半护甲。破甲锤科技使其对装甲单位及持盾单位具有优势。
 CROWN_UNIT_REP_BAL_DESCRIPTION,军械库的工匠将巨弩架上车轮，由专门的弩手操纵。弩车提供远程重火力并威胁空中目标，但移动缓慢且需要装填。
 CROWN_UNIT_FALCON_DESCRIPTION,驯鹰人从幼雏养起猎鹰，让它们熟悉军旗与号令。它们视野开阔、飞行迅捷，适合侦察与袭扰落单的敌人。
-CROWN_UNIT_REP_PEG_DESCRIPTION,飞马骑士在高空操练长枪，将共和国的军旗带过山岭。他们擅长快速迂回，对大型生物、陆地骑兵和飞行目标尤其有威胁。
+CROWN_UNIT_REP_PEG_DESCRIPTION,飞马骑士在高空操练长枪，将共和国的军旗带过山岭。他们擅长快速迂回，对骑兵或飞行目标尤其有威胁。
 CROWN_UNIT_IMP_WYV_DESCRIPTION,帝国飞龙骑手在严苛训练中驾驭凶悍坐骑，披甲巡守天空。他们是防护坚实的空中近战力量，适合越过地形投入交锋。
 CROWN_RECRUIT_INSTANT,立即生产
 CROWN_RESEARCH_BUSY,已有科技正在研究
@@ -1267,7 +1263,7 @@ CROWN_ATTACK_REP_PCV_SABRE_DISPLAYNAME,马刀挥砍
 CROWN_TECH_REPUBLIC_CLOSE_SHOT_NAME,抵近射击
 CROWN_TECH_REPUBLIC_TRAMPLING_NAME,践踏
 CROWN_TECH_REPUBLIC_PCV_TARGETS,本玩家的手枪骑兵
-CROWN_TECH_REPUBLIC_CLOSE_SHOT_DESC,手枪攻击陆地骑兵或飞行骑兵时获得 <b>{Skill.technology-republic-close-shot.RollRules.Republic_PistolCavalry_PrimaryAttack.Advantage}</b> 层优势。
+CROWN_TECH_REPUBLIC_CLOSE_SHOT_DESC,手枪攻击骑兵时获得 <b>{Skill.technology-republic-close-shot.RollRules.Republic_PistolCavalry_PrimaryAttack.Advantage}</b> 层优势。
 CROWN_TECH_REPUBLIC_TRAMPLING_DESC,马刀攻击步兵时获得 <b>{Skill.technology-republic-trampling.RollRules.Republic_PistolCavalry_Sabre.Advantage}</b> 层优势。
 CROWN_RELOAD_TURNS,每组射击后装填：接下来 {0} 个完整己方回合禁射，随后恢复；装填期间仍可移动和使用合法近战。
 CROWN_TAG_MAGE,魔法师
@@ -1353,9 +1349,9 @@ CROWN_EFFECT_AutoPercentDecrease,己方符合条件的单位：{0} -{1}%。\n{2}
 CROWN_ANSE_DESC_anse-farm,每回合额外产出食物。
 CROWN_ANSE_DESC_anse-trade,每回合额外产出金。
 CROWN_ANSE_DESC_anse-barracks,降低己方步兵、弓弩手和火器单位的征召费用。
-CROWN_ANSE_DESC_anse-stables,提高己方野兽、陆地骑兵和空中骑兵每回合的生命恢复。
+CROWN_ANSE_DESC_anse-stables,提高己方野兽、骑兵每回合的生命恢复。
 CROWN_ANSE_DESC_anse-forge,提高己方步兵、弓弩手和火器单位的护甲。
-CROWN_ANSE_DESC_anse-cavalry-school,提高己方野兽、陆地骑兵和空中骑兵的攻击力。
+CROWN_ANSE_DESC_anse-cavalry-school,提高己方野兽、骑兵的攻击力。
 CROWN_SKILL_CATAPULT_NAME,散射投石
 CROWN_SKILL_CATAPULT_DESC,攻击范围{Cast.MinRange}～{Cast.Range}格，随机攻击目标区域内{Target.Count}个落格。无视敌我。占用攻击动作，攻击后需要装填。
 CROWN_SKILL_RELOAD_NAME,重装填
@@ -1631,7 +1627,7 @@ CROWN_HEADQUARTERS_GOBLIN_3_DISPLAYNAME,大王寨
 CROWN_UNIT_GOB_BOY_DISPLAYNAME,哥布林小子
 CROWN_UNIT_GOB_JAV_DISPLAYNAME,哥布林掷矛兵
 CROWN_UNIT_GOB_BAT_DISPLAYNAME,蝙蝠
-CROWN_UNIT_GOB_BOY_DESCRIPTION,手持木棒与破木条拼成的方盾的赤脚哥布林，擅长对抗步兵。
+CROWN_UNIT_GOB_BOY_DESCRIPTION,手持木棒与破木条拼成的方盾的赤脚哥布林，挥棒近战。
 CROWN_UNIT_GOB_JAV_DESCRIPTION,以破木条圆盾掩护投矛，近身持矛刺击或挥击，擅长抵御骑兵与飞行单位。
 CROWN_UNIT_GOB_BAT_DESCRIPTION,无骑手的飞行野兽，凭灵活翼拍追击受伤的目标。
 CROWN_ATTACK_GOB_BOY_PRIMARY_DISPLAYNAME,木棒敲击
@@ -1642,14 +1638,20 @@ CROWN_TAG_RANGED,远程单位
 CROWN_UNIT_GOB_ABR_DISPLAYNAME,重装野猪骑士
 CROWN_UNIT_GOB_ABR_DESCRIPTION,披挂零散铁甲的野猪骑士，以刀盾承担高阶机动近战。
 CROWN_UNIT_GOB_OGW_DISPLAYNAME,食人魔战士
-CROWN_UNIT_GOB_OGW_DESCRIPTION,挥舞巨型狼牙棒的巨型战士，擅长对抗大型单位，反击较弱。
+CROWN_UNIT_GOB_OGW_DESCRIPTION,挥舞巨型狼牙棒的巨型战士，擅长对抗骑兵或飞行单位，反击较弱。
 CROWN_UNIT_GOB_HPR_DISPLAYNAME,哥布林大祭司
 CROWN_UNIT_GOB_HPR_DESCRIPTION,双手执杖的高阶祭司，以单目标闪电进行远程魔法攻击。
 CROWN_ATTACK_GOB_ABR_PRIMARY_DISPLAYNAME,砍刀
 CROWN_ATTACK_GOB_OGW_PRIMARY_DISPLAYNAME,巨型狼牙棒
 CROWN_ATTACK_GOB_HPR_PRIMARY_DISPLAYNAME,落雷
 CROWN_SKILL_GOBLIN_WRESTLER_NAME,摔跤手
-CROWN_SKILL_GOBLIN_WRESTLER_DESC,攻击大型单位时具有优势。
+CROWN_SKILL_GOBLIN_WRESTLER_DESC,攻击骑兵或飞行单位时具有优势。
+CROWN_SKILL_GRIZZIK_OGRE_VITALITY_NAME,食人魔体魄
+CROWN_SKILL_GRIZZIK_OGRE_VITALITY_DESC,生命上限提高 {Changes.Hp.Percent:0%}。
+CROWN_SKILL_GRIZZIK_OGRE_MELEE_NAME,食人魔蛮力
+CROWN_SKILL_GRIZZIK_OGRE_MELEE_DESC,近战伤害提高 {Changes.DamageMin.Percent:0%}。
+CROWN_SKILL_GRIZZIK_OGRE_RANGED_NAME,食人魔远攻
+CROWN_SKILL_GRIZZIK_OGRE_RANGED_DESC,远程伤害提高 {Changes.DamageMin.Percent:0%}。
 CROWN_SKILL_GOBLIN_POOR_DEFENSE_NAME,防守不周
 CROWN_SKILL_GOBLIN_POOR_DEFENSE_DESC,反击时伤害降低{Changes.CounterDamageReduction.Flat}%。
 CROWN_ATTRIBUTE_COUNTER_DAMAGE_REDUCTION,反击伤害降低（%）
@@ -1711,21 +1713,7 @@ CROWN_AI_FACTOR_BARON_GOLD_COMFORT,净黄金产出充裕（{0}），提高升本
 CROWN_AI_FACTOR_BARON_GOLD_ABUNDANT,净黄金产出丰裕（{0}），进一步加快升本
 CROWN_AI_FACTOR_BARON_GOLD_POOR,净黄金产出不足（{0}），降低升本偏好
 CROWN_AI_FACTOR_BARON_SAVE_KNIGHTS,净黄金产出充裕（{0}），研究让步以升本解锁骑士
-CROWN_BONUS_Recruitment,征募优惠
-CROWN_BONUS_Attack,利刃加成
-CROWN_BONUS_Health,生命加成
-CROWN_BONUS_Armor,护甲加成
-CROWN_BONUS_NoCandidate,暂无可获得此加成的兵种
-CROWN_BONUS_InvalidSource,请先处理当前已完工建筑的兵种选择
-CROWN_BONUS_AlreadyAssigned,此来源已完成装配
-CROWN_BONUS_InvalidUnit,仅可选择本阵营普通兵种
 CROWN_BONUS_Locked,需要 {0} 级大本营
-CROWN_BONUS_DuplicateKind,此兵种已获得同类别加成
-CROWN_BONUS_Full,加成容量已满
-CROWN_BONUS_Reserve,需为其他在建建筑保留可选兵种
-CROWN_BONUS_Required,选择一个兵种后继续
-CROWN_BONUS_Assigned,已为{0}装配：{1}
-CROWN_BONUS_AssignAction,确认装配
 CROWN_ANSE_BONUS_recruitment,征募所
 CROWN_ANSE_BONUS_blade,铸剑所
 CROWN_ANSE_BONUS_hospital,医馆
@@ -1738,14 +1726,14 @@ CROWN_ANSE_BONUS_hospital_1,医馆 I
 CROWN_ANSE_BONUS_hospital_2,医馆 II
 CROWN_ANSE_BONUS_armorer_1,铸甲匠 I
 CROWN_ANSE_BONUS_armorer_2,铸甲匠 II
-CROWN_ANSE_BONUS_recruitment_Description_1,征召食物、黄金费用各降低8%。建成后选择一个已解锁的普通兵种。
-CROWN_ANSE_BONUS_recruitment_Description_2,征召食物、黄金费用各降低12%。增强原兵种加成，不新增槽位或产出，无总部等级要求。
-CROWN_ANSE_BONUS_blade_Description_1,普通攻击伤害下限+1、上限+2。建成后选择一个已解锁的普通兵种。
-CROWN_ANSE_BONUS_blade_Description_2,普通攻击伤害下限+1、上限+4。增强原兵种加成，不新增槽位或产出，无总部等级要求。
-CROWN_ANSE_BONUS_hospital_Description_1,生命上限+3，不即时治疗。建成后选择一个已解锁的普通兵种。
-CROWN_ANSE_BONUS_hospital_Description_2,生命上限+5，不即时治疗。增强原兵种加成，不新增槽位或产出，无总部等级要求。
-CROWN_ANSE_BONUS_armorer_Description_1,护甲+1。建成后选择一个已解锁的普通兵种。
-CROWN_ANSE_BONUS_armorer_Description_2,护甲+2。增强原兵种加成，不新增槽位或产出，无总部等级要求。
+CROWN_ANSE_BONUS_recruitment_Description_1,己方全军：征召食物、黄金费用各降低8%。
+CROWN_ANSE_BONUS_recruitment_Description_2,己方全军：征召食物、黄金费用各降低12%。
+CROWN_ANSE_BONUS_blade_Description_1,己方全军：普通攻击伤害下限+1、上限+2。
+CROWN_ANSE_BONUS_blade_Description_2,己方全军：普通攻击伤害下限+1、上限+4。
+CROWN_ANSE_BONUS_hospital_Description_1,己方全军：生命上限+3，不即时治疗。
+CROWN_ANSE_BONUS_hospital_Description_2,己方全军：生命上限+5，不即时治疗。
+CROWN_ANSE_BONUS_armorer_Description_1,己方全军：护甲+1。
+CROWN_ANSE_BONUS_armorer_Description_2,己方全军：护甲+2。
 CROWN_ANSE_BONUS_NorthWest,征募所·上岛西侧
 CROWN_ANSE_BONUS_NorthEast,征募所·上岛东侧
 CROWN_ANSE_BONUS_WestNorth,铸剑所·左岛北侧
@@ -1756,28 +1744,9 @@ CROWN_ANSE_BONUS_SouthWest,铸甲匠·下岛西侧
 CROWN_ANSE_BONUS_SouthEast,铸甲匠·下岛东侧
 CROWN_ANSE_BONUS_MapDescription,九座岛屿以双格桥相连；四方岛各有两处兵种加成据点，中央营地及四角村庄保留。
 
-CROWN_BONUS_UI_Built,"建筑已建成 · {0}"
-CROWN_BONUS_UI_Progress,"第 {0} 项 / 共 {1} 项"
-CROWN_BONUS_UI_Source,"来源：{0}"
-CROWN_BONUS_UI_Target,"已装配：{0}"
-CROWN_BONUS_UI_Level,"阶 {0}"
-CROWN_BONUS_UI_Choose,"请选择一个兵种"
-CROWN_BONUS_UI_Instruction,"请选择一个兵种装配后继续。"
-CROWN_BONUS_UI_Confirm,"确认装配"
-CROWN_BONUS_UI_Before,"装配前"
-CROWN_BONUS_UI_After,"装配后"
-CROWN_BONUS_UI_Applies,"本兵种：{0}"
-CROWN_BONUS_UI_Ready,"选择后将装配至所选兵种。"
-CROWN_BONUS_UI_Persistent,"影响已在场与之后征召的同类单位。"
-CROWN_BONUS_UI_HealthNote,"提高生命上限，不会立即恢复生命。"
+CROWN_ROSTER_GLOBAL_BONUSES,全局加成
 CROWN_BONUS_UI_Overview,单位一览
 CROWN_BONUS_UI_Recruit,招募
-CROWN_BONUS_UI_SingleSource,"每座建筑仅供一个兵种使用。"
-CROWN_BONUS_UI_FromBuilding,"来自 {0} 的建筑效果"
-CROWN_BONUS_UI_ShortRecruitment,"征召费用 {0}%"
-CROWN_BONUS_UI_ShortAttack,"普通伤害 {0}～{1}"
-CROWN_BONUS_UI_ShortHealth,"生命上限 {0}"
-CROWN_BONUS_UI_ShortArmor,"护甲 {0}"
 CROWN_RECRUIT_ENABLED,可以生产单位
 CROWN_RECRUIT_DISABLED,不能生产单位
 CROWN_RECRUIT_NO_PLACEMENT,没有可供该单位招募落地的据点
@@ -1791,11 +1760,6 @@ CROWN_ANSE_VARIANT_EAST,村庄·东门
 CROWN_EDITOR_Terrain4,山地
 CROWN_AI_FACTOR_UPGRADE_NEUTRAL_SHORTAGE,附近中立据点派遣兵力不足
 CROWN_AI_FACTOR_CAPTURE_LEAVE_SITE,攻击需离开正在占领的中立据点
-CROWN_BONUS_UI_PlanTitle,"建造前选择加成兵种"
-CROWN_BONUS_UI_BuildCost,"建造费用：{0} 食物 · {1} 黄金"
-CROWN_BONUS_UI_PlanInstruction,"选择受益兵种，查看加成与槽位后确认。"
-CROWN_BONUS_UI_BuildConfirm,"确认并建造"
-CROWN_BONUS_UI_PlanReady,"确认后才会扣费并建造。"
 
 CROWN_TRIBUTE_INSUFFICIENT,"贡品不足"
 CROWN_TRIBUTE_STOCK,"贡品 {0}"
@@ -1835,9 +1799,9 @@ CROWN_NOR_ATTACK_STAFF,"木棍"
 CROWN_NOR_ATTACK_SWORD,"单手剑"
 CROWN_NOR_ATTACK_GREATAXE,"巨斧"
 "CROWN_UNIT_NOR_BDG_NAME","边防军"
-"CROWN_UNIT_NOR_BDG_DESC","棉甲边防军背弓持矛，兼顾远射与反制大型敌军。"
+"CROWN_UNIT_NOR_BDG_DESC","棉甲边防军背弓持矛，兼顾远射与反制骑兵或飞行敌军。"
 "CROWN_UNIT_NOR_WMK_NAME","僧侣战士"
-"CROWN_UNIT_NOR_WMK_DESC","披甲僧侣骑马持枪，以机动骑枪拦截巨兽与飞行敌军。"
+"CROWN_UNIT_NOR_WMK_DESC","披甲僧侣骑马持枪，以机动骑枪支援前线。"
 "CROWN_UNIT_NOR_OPR_NAME","正教牧师"
 "CROWN_UNIT_NOR_OPR_DESC","正教牧师以圣光作战，通过持续祷告救治一名友军。"
 "CROWN_UNIT_NOR_FWY_NAME","冰霜双足飞龙"
@@ -2142,17 +2106,17 @@ CROWN_GRIZZIK_ROCKETOGRE_SUMMON_DESC,在距离{Cast.Range}的空地召唤1个火
 CROWN_GRIZZIK_OGREHUNTER_SUMMON_DESC,在距离{Cast.Range}的空地召唤1个食人魔猎手，存在{Summon.Lifetime}回合。需要完整{Summon.FootprintWidth}×{Summon.FootprintHeight}空间；消耗{SpCost} SP，冷却{Cooldown}回合，占用攻击行动。
 CROWN_GRIZZIK_GRENADIERHUNTER_SUMMON_DESC,在距离{Cast.Range}的空地召唤1个掷弹猎手，存在{Summon.Lifetime}回合。需要完整{Summon.FootprintWidth}×{Summon.FootprintHeight}空间；消耗{SpCost} SP，冷却{Cooldown}回合，占用攻击行动。
 CROWN_GRIZZIK_S1_WARRIOR_DESC,强化生命、护甲和近战攻击。单独选择时召唤单位生命{Skill.grizzik-summon-warrior.Summon.Hp}、护甲{Skill.grizzik-summon-warrior.Summon.Armor}、移动力{Skill.grizzik-summon-warrior.Summon.Move}，召唤消耗{Skill.grizzik-summon-warrior.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
-CROWN_GRIZZIK_S1_SPEARMAN_DESC,强化生命和近战攻击，近战克制大型与飞行单位。单独选择时召唤单位生命{Skill.grizzik-summon-spearman.Summon.Hp}、护甲{Skill.grizzik-summon-spearman.Summon.Armor}、移动力{Skill.grizzik-summon-spearman.Summon.Move}，召唤消耗{Skill.grizzik-summon-spearman.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
-CROWN_GRIZZIK_S1_ARCHER_DESC,强化生命并解锁远程攻击，配合战士或长矛手获得散兵。单独选择时召唤单位生命{Skill.grizzik-summon-archer.Summon.Hp}、护甲{Skill.grizzik-summon-archer.Summon.Armor}、移动力{Skill.grizzik-summon-archer.Summon.Move}，召唤消耗{Skill.grizzik-summon-archer.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
-CROWN_GRIZZIK_S1_BOMBER_DESC,强化生命并获得溅射；不含弓且含战士或长矛手时取消远程。单独选择时召唤单位生命{Skill.grizzik-summon-bomber.Summon.Hp}、护甲{Skill.grizzik-summon-bomber.Summon.Armor}、移动力{Skill.grizzik-summon-bomber.Summon.Move}，召唤消耗{Skill.grizzik-summon-bomber.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
+CROWN_GRIZZIK_S1_SPEARMAN_DESC,提高生命，近战伤害下限 +2、上限 +3，近战克制骑兵或飞行单位。单独选择时召唤单位生命{Skill.grizzik-summon-spearman.Summon.Hp}、护甲{Skill.grizzik-summon-spearman.Summon.Armor}、移动力{Skill.grizzik-summon-spearman.Summon.Move}，召唤消耗{Skill.grizzik-summon-spearman.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
+CROWN_GRIZZIK_S1_ARCHER_DESC,强化生命，解锁远程攻击并使远程伤害 +2～3，对飞行单位伤害 +3。配合战士或长矛手获得散兵。单独选择时召唤单位生命{Skill.grizzik-summon-archer.Summon.Hp}、护甲{Skill.grizzik-summon-archer.Summon.Armor}、移动力{Skill.grizzik-summon-archer.Summon.Move}，召唤消耗{Skill.grizzik-summon-archer.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
+CROWN_GRIZZIK_S1_BOMBER_DESC,提高生命，近战伤害 +2～3、远程伤害 +1～2。获得射程 2 格的投弹与溅射，有弓时沿用弓射程；不含弓且含战士或长矛手时取消远程。单独选择时召唤单位生命{Skill.grizzik-summon-bomber.Summon.Hp}、护甲{Skill.grizzik-summon-bomber.Summon.Armor}、移动力{Skill.grizzik-summon-bomber.Summon.Move}，召唤消耗{Skill.grizzik-summon-bomber.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
 CROWN_GRIZZIK_S1_BOAR_DESC,强化生命、移动和攻击，加入骑乘属性。单独选择时召唤单位生命{Skill.grizzik-summon-boar.Summon.Hp}、护甲{Skill.grizzik-summon-boar.Summon.Armor}、移动力{Skill.grizzik-summon-boar.Summon.Move}，召唤消耗{Skill.grizzik-summon-boar.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
-CROWN_GRIZZIK_S1_OGRE_DESC,强化生命和攻击，变为大型多格单位并获得防守不周。单独选择时召唤单位生命{Skill.grizzik-summon-ogre.Summon.Hp}、护甲{Skill.grizzik-summon-ogre.Summon.Armor}、移动力{Skill.grizzik-summon-ogre.Summon.Move}，召唤消耗{Skill.grizzik-summon-ogre.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
+CROWN_GRIZZIK_S1_OGRE_DESC,生命提高 {Skill.grizzik-ogre-vitality.Changes.Hp.Percent:0%}，近战伤害提高 {Skill.grizzik-ogre-melee.Changes.DamageMin.Percent:0%}、已有远程伤害提高 {Skill.grizzik-ogre-ranged.Changes.DamageMin.Percent:0%}，变为大型多格单位并获得防守不周。单独选择时召唤单位生命{Skill.grizzik-summon-ogre.Summon.Hp}、护甲{Skill.grizzik-summon-ogre.Summon.Armor}、移动力{Skill.grizzik-summon-ogre.Summon.Move}，召唤消耗{Skill.grizzik-summon-ogre.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
 CROWN_GRIZZIK_S2_WARRIOR_DESC,强化生命、护甲和近战攻击。单独选择时召唤单位生命{Skill.grizzik-summon-warrior.Summon.Hp}、护甲{Skill.grizzik-summon-warrior.Summon.Armor}、移动力{Skill.grizzik-summon-warrior.Summon.Move}，召唤消耗{Skill.grizzik-summon-warrior.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
-CROWN_GRIZZIK_S2_SPEARMAN_DESC,强化生命和近战攻击，近战克制大型与飞行单位。单独选择时召唤单位生命{Skill.grizzik-summon-spearman.Summon.Hp}、护甲{Skill.grizzik-summon-spearman.Summon.Armor}、移动力{Skill.grizzik-summon-spearman.Summon.Move}，召唤消耗{Skill.grizzik-summon-spearman.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
-CROWN_GRIZZIK_S2_ARCHER_DESC,强化生命并解锁远程攻击，配合战士或长矛手获得散兵。单独选择时召唤单位生命{Skill.grizzik-summon-archer.Summon.Hp}、护甲{Skill.grizzik-summon-archer.Summon.Armor}、移动力{Skill.grizzik-summon-archer.Summon.Move}，召唤消耗{Skill.grizzik-summon-archer.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
-CROWN_GRIZZIK_S2_BOMBER_DESC,强化生命并获得溅射；不含弓且含战士或长矛手时取消远程。单独选择时召唤单位生命{Skill.grizzik-summon-bomber.Summon.Hp}、护甲{Skill.grizzik-summon-bomber.Summon.Armor}、移动力{Skill.grizzik-summon-bomber.Summon.Move}，召唤消耗{Skill.grizzik-summon-bomber.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
+CROWN_GRIZZIK_S2_SPEARMAN_DESC,提高生命，近战伤害下限 +2、上限 +3，近战克制骑兵或飞行单位。单独选择时召唤单位生命{Skill.grizzik-summon-spearman.Summon.Hp}、护甲{Skill.grizzik-summon-spearman.Summon.Armor}、移动力{Skill.grizzik-summon-spearman.Summon.Move}，召唤消耗{Skill.grizzik-summon-spearman.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
+CROWN_GRIZZIK_S2_ARCHER_DESC,强化生命，解锁远程攻击并使远程伤害 +2～3，对飞行单位伤害 +3。配合战士或长矛手获得散兵。单独选择时召唤单位生命{Skill.grizzik-summon-archer.Summon.Hp}、护甲{Skill.grizzik-summon-archer.Summon.Armor}、移动力{Skill.grizzik-summon-archer.Summon.Move}，召唤消耗{Skill.grizzik-summon-archer.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
+CROWN_GRIZZIK_S2_BOMBER_DESC,提高生命，近战伤害 +2～3、远程伤害 +1～2。获得射程 2 格的投弹与溅射，有弓时沿用弓射程；不含弓且含战士或长矛手时取消远程。单独选择时召唤单位生命{Skill.grizzik-summon-bomber.Summon.Hp}、护甲{Skill.grizzik-summon-bomber.Summon.Armor}、移动力{Skill.grizzik-summon-bomber.Summon.Move}，召唤消耗{Skill.grizzik-summon-bomber.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
 CROWN_GRIZZIK_S2_BOAR_DESC,强化生命、移动和攻击，加入骑乘属性。单独选择时召唤单位生命{Skill.grizzik-summon-boar.Summon.Hp}、护甲{Skill.grizzik-summon-boar.Summon.Armor}、移动力{Skill.grizzik-summon-boar.Summon.Move}，召唤消耗{Skill.grizzik-summon-boar.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
-CROWN_GRIZZIK_S2_OGRE_DESC,强化生命和攻击，变为大型多格单位并获得防守不周。单独选择时召唤单位生命{Skill.grizzik-summon-ogre.Summon.Hp}、护甲{Skill.grizzik-summon-ogre.Summon.Armor}、移动力{Skill.grizzik-summon-ogre.Summon.Move}，召唤消耗{Skill.grizzik-summon-ogre.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
+CROWN_GRIZZIK_S2_OGRE_DESC,生命提高 {Skill.grizzik-ogre-vitality.Changes.Hp.Percent:0%}，近战伤害提高 {Skill.grizzik-ogre-melee.Changes.DamageMin.Percent:0%}、已有远程伤害提高 {Skill.grizzik-ogre-ranged.Changes.DamageMin.Percent:0%}，变为大型多格单位并获得防守不周。单独选择时召唤单位生命{Skill.grizzik-summon-ogre.Summon.Hp}、护甲{Skill.grizzik-summon-ogre.Summon.Armor}、移动力{Skill.grizzik-summon-ogre.Summon.Move}，召唤消耗{Skill.grizzik-summon-ogre.SpCost} SP。与本槽其他类型融合，锁定另一槽同类选项。
 CROWN_COMBAT_DAMAGE_LABEL,伤害
 CROWN_COMBAT_HEAL_LABEL,治疗
 CROWN_COMBAT_HP_LABEL,生命
@@ -2464,8 +2428,8 @@ CROWN_TECH_NORTHERN_HORSE_ARMOR_3_NAME,骑兵护甲 III
 CROWN_TECH_NORTHERN_HORSE_ARMOR_3_DESC,骑兵与野兽护甲<b>+{Changes.Armor.Flat}</b>。
 CROWN_TECH_NORTHERN_HORSE_ARMOR_3_TARGETS,骑兵与野兽护甲<b>+{Changes.Armor.Flat}</b>。
 CROWN_TECH_NORTHERN_BLOODLINE_NAME,血统
-CROWN_TECH_NORTHERN_BLOODLINE_DESC,陆地骑兵、飞行骑兵生命上限<b>+{Changes.Hp.Flat}</b>。
-CROWN_TECH_NORTHERN_BLOODLINE_TARGETS,陆地骑兵、飞行骑兵生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_NORTHERN_BLOODLINE_DESC,骑兵生命上限<b>+{Changes.Hp.Flat}</b>。
+CROWN_TECH_NORTHERN_BLOODLINE_TARGETS,骑兵生命上限<b>+{Changes.Hp.Flat}</b>。
 CROWN_TECH_NORTHERN_CENTRALIZATION_NAME,中央集权
 CROWN_TECH_NORTHERN_CENTRALIZATION_DESC,据点贡品产出×{Multiplier:0.##}。
 CROWN_TECH_NORTHERN_CENTRALIZATION_TARGETS,中央集权
@@ -2581,7 +2545,7 @@ CROWN_TECH_GOBLIN_SOUL_SIPHON_PASSIVE_DESC,哥布林萨满每击杀一名敌军�
 CROWN_TECH_GOBLIN_HEAVY_POWDER_NAME,重装药包
 CROWN_TECH_GOBLIN_HEAVY_POWDER_DESC,臼炮轰击伤害下限 +{Changes.DamageMin.Flat}、上限 +{Changes.DamageMax.Flat}。
 CROWN_TECH_GOBLIN_GIANT_WRESTLING_NAME,巨物摔跤
-CROWN_TECH_GOBLIN_GIANT_WRESTLING_DESC,食人魔战士攻击大型单位时伤害 +{Changes.AntiLarge.Flat}。
+CROWN_TECH_GOBLIN_GIANT_WRESTLING_DESC,食人魔战士攻击骑兵或飞行单位时伤害 +{Changes.AntiCavalryOrFlying.Flat}。
 CROWN_TECH_GOBLIN_HEALING_CHAIN_NAME,回春咒
 CROWN_TECH_GOBLIN_HEALING_CHAIN_DESC,治疗波每一跳的治疗下限 +{Changes.HealMin.Flat}、上限 +{Changes.HealMax.Flat}。
 CROWN_TECH_GOBLIN_LIGHTNING_CHAIN_NAME,引雷咒

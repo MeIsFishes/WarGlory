@@ -18,6 +18,8 @@
 
 ## 5. 天生技能
 
+- 食人魔体魄 `grizzik-ogre-vitality`：按比例提高生命上限。
+- 食人魔蛮力 `grizzik-ogre-melee`：按比例提高近战伤害。
 - `goblin-poor-defense` 防御薄弱，沿哥布林大型单位通用被动生效。
 
 ## 6. 可获得技能

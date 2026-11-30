@@ -9,7 +9,8 @@ namespace HighLevelWar
     {
         public RectTransform Panel,Paper;
         public TextMeshProUGUI Title;
-        public UiList Groups;
+        public UiList Groups,BonusIcons;
+        public RectTransform BonusBar;
         public ScrollRect Scroll;
         public override Type GetControllerType()=>typeof(CrownUnitOverviewController);
     }

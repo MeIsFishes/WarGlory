@@ -6,13 +6,7 @@ namespace HighLevelWar
 {
     public enum CrownPhase { Ready=1, Presenting=2, Finished=3 }
     public enum CrownOrderKind { None, Recruit, Upgrade, Construction=4, Ritual=5 }
-    public enum CrownActionKind { Wait, Attack, Capture, Heal, Scatter, Recruit, Upgrade, Deploy, CancelOrder, Command, EndTurn, Surrender, Research=13, Construction, Skill, BuyHeroUpgrade, AssignUnitBonus, BeginRitual, ReviveHero, Defer }
-
-    [Serializable] public sealed class CrownUnitBonusCapacity
-    {
-        public string UnitId;
-        public int Capacity;
-    }
+    public enum CrownActionKind { Wait, Attack, Capture, Heal, Scatter, Recruit, Upgrade, Deploy, CancelOrder, Command, EndTurn, Surrender, Research=13, Construction, Skill, BuyHeroUpgrade, BeginRitual=18, ReviveHero, Defer }
 
     [Serializable] public struct CrownResearchState
     {
@@ -124,7 +118,6 @@ namespace HighLevelWar
     {
         public string Id; public int Owner,Tier;
         public int TierTwoStartOwnTurn;
-        public string AssignedBonusUnitId;
         public int Prosperity,CapturePoints,CaptureOwner=-1;
         public bool CaptureCelebration;
         public CrownOrderKind Order;

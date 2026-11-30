@@ -25,12 +25,12 @@ namespace HighLevelWar.Editor
                 CrownSummonRules.ValidateCatalog();
                 var cases=new[]{
                     ("empire-sniping","Empire_LongbowGuard","Empire_LongbowGuard_PrimaryAttack",ECrownUnitTag.ShieldBearer,0),
-                    ("empire-barbs","Empire_Spearman","Empire_Spearman_PrimaryAttack",ECrownUnitTag.Large,3),
-                    ("empire-aerial-combat","Shared_Falcon","Shared_Falcon_Claw",ECrownUnitTag.Flying,3),
+                    ("empire-barbs","Empire_Spearman","Empire_Spearman_PrimaryAttack",ECrownUnitTag.CavalryOrFlying,3),
+                    ("empire-aerial-combat","Shared_Falcon","Shared_Falcon_Claw",ECrownUnitTag.CavalryOrFlying,3),
                     ("empire-dive","Shared_Falcon","Shared_Falcon_Claw",ECrownUnitTag.ArchersOrMages,3),
                     ("republic-armor-shred","Republic_WarhammerInfantry","Republic_WarhammerInfantry_PrimaryAttack",ECrownUnitTag.Armored,0),
                     ("republic-anti-magic-training","Empire_WyvernKnight","Empire_WyvernKnight_SwordAttack",ECrownUnitTag.Mage,3),
-                    ("republic-close-shot","Republic_PistolCavalry","Republic_PistolCavalry_PrimaryAttack",ECrownUnitTag.LandCavalry,0),
+                    ("republic-close-shot","Republic_PistolCavalry","Republic_PistolCavalry_PrimaryAttack",ECrownUnitTag.Cavalry,0),
                     ("republic-trampling","Republic_PistolCavalry","Republic_PistolCavalry_Sabre",ECrownUnitTag.Infantry,0)};
                 foreach(var spec in cases)
                 {

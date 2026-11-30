@@ -26,7 +26,7 @@
 
 | 攻击 | 用途 | 请求动作组 | 限制与差异 |
 | --- | --- | --- | --- |
-| 主攻击 `Republic_SwordMilitia_PrimaryAttack` | 近战 / 物理 | `Primary` | 对Infantry有攻击加成； |
+| 挥剑劈砍 `Republic_SwordMilitia_PrimaryAttack` | 近战 / 物理 | `Primary` | 对Infantry有攻击加成； |
 
 ## 5. 天生技能
 

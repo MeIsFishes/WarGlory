@@ -16,7 +16,7 @@ ID：`Northern_Hunter`，北境之民一本步兵。披着厚实冬衣的猎人�
 
 ## 4. 攻击与特殊行为
 
-`Northern_Hunter_Bow`请求Primary：有最小射程的单次物理间接射击，对飞行目标有额外伤害。`Northern_Hunter_Axe`请求Melee：贴身单次物理近战，两种独立挥斧候选；候选不按伤害轻重区分。
+`Northern_Hunter_Bow`请求Primary：有最小射程的单次物理间接射击，对飞行目标额外造成 4 点伤害。`Northern_Hunter_Axe`请求Melee：贴身单次物理近战，两种独立挥斧候选；候选不按伤害轻重区分。
 
 ## 5. 天生技能
 

@@ -29,8 +29,6 @@ namespace HighLevelWar
         {
             if(action.Revision!=s.Revision || action.Player!=s.CurrentPlayer) return s.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0003");
             if(s.Phase!=CrownPhase.Ready || s.Winner!=-2)return s.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0005");
-            if(CrownUnitBonusRules.Pending(s,s.CurrentPlayer)!=null && action.Kind!=CrownActionKind.AssignUnitBonus)
-                return s.LastMessage=BbxCommon.LocApi.GetLocText("CROWN_BONUS_Required");
             // Start a fresh feedback cycle; the action may supply income or encounter information.
             s.LastMessage=null;
             s.HeroFeedbackMessage=null;
@@ -42,12 +40,11 @@ namespace HighLevelWar
             var b=CrownBoardRules.Building(s,action.Building);
             switch(action.Kind)
             {
-                case CrownActionKind.AssignUnitBonus:error=CrownUnitBonusRules.Assign(s,b,action.RecruitId);break;
                 case CrownActionKind.Recruit:error=CrownEconomyRules.Recruit(s,b,action.RecruitId,action.HasRecruitPlacement?action.Destination:null);break;
                 case CrownActionKind.ReviveHero:error=CrownHeroRules.Revive(s,b,action.Unit,action.HasRecruitPlacement?action.Destination:null);break;
                 case CrownActionKind.BeginRitual:error=CrownMythicRitualRules.Start(s,b,action.RecruitId);break;
                 case CrownActionKind.Research:error=CrownTechnologyRules.Start(s,b,action.TechnologyId);break;
-                case CrownActionKind.Construction:error=CrownSettlementConstructionRules.Start(s,b,action.ConstructionStageId,action.RecruitId);break;
+                case CrownActionKind.Construction:error=CrownSettlementConstructionRules.Start(s,b,action.ConstructionStageId);break;
                 case CrownActionKind.Upgrade:error=CrownEconomyRules.Upgrade(s,b);break;
                 case CrownActionKind.Deploy:error=CrownEconomyRules.Deploy(s,b,action.Destination);break;
                 case CrownActionKind.CancelOrder:

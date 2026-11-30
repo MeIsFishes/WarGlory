@@ -104,9 +104,14 @@ namespace HighLevelWar
                     owned.Id=meleeBlast;unit.Skills[legacy]=owned;
                 }
             }
-            // Older saves may omit a currently innate ranged route, even on ranged-only summons.
-            if(definition!=null && (definition.IsSummon || restoresMelee) &&
-                Array.IndexOf(definition.SkillIds,rangedBlast)>=0 && !unit.Skills.Exists(owned=>owned.Id==rangedBlast))
+            // Restored summons can predate passive abilities now innate to their recipe.
+            if(definition?.IsSummon==true)
+            {
+                foreach(string id in definition.SkillIds)
+                    if(!unit.Skills.Exists(owned=>owned.Id==id) && DataApi.GetData<CrownSkillCsvData>(id)?.IsPassive==true)
+                        Grant(unit,id);
+            }
+            else if(restoresMelee && Array.IndexOf(definition.SkillIds,rangedBlast)>=0 && !unit.Skills.Exists(owned=>owned.Id==rangedBlast))
                 Grant(unit,rangedBlast);
             foreach(var owned in unit.Skills)
             {

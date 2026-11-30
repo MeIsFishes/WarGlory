@@ -877,18 +877,10 @@ namespace HighLevelWar
                     foreach (var route in definition.SettlementMenu.Routes)
                     foreach (var stage in route.Stages)
                     {
-                        if (CrownSettlementConstructionRules.Eligibility(definition, site, stage, route) != null ||
-                            CrownUnitBonusRules.ConstructionProblem(s, site, stage) != null) continue;
+                        if (CrownSettlementConstructionRules.Eligibility(definition, site, stage, route) != null) continue;
                         var action = Action(s, CrownActionKind.Construction);
                         action.Building = site.Id;
                         action.ConstructionStageId = stage.Id;
-                        if (CrownUnitBonusRules.RequiresConstructionSelection(s, site, stage.Id))
-                        {
-                            foreach (var id in CrownFactionCsvData.Get(s.Armies[player].Info.Faction).UnitIds)
-                                if (CrownUnitBonusRules.CandidateProblem(s, site, id, stage.Id) == null)
-                                { action.RecruitId = id; break; }
-                            if (action.RecruitId == null) continue;
-                        }
                         if (availabilityOnly) return action;
                         if (!stage.Effects.Exists(e => e.Kind == ECrownSettlementEffectKind.Resource))
                         {

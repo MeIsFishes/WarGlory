@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Text;
 using BbxCommon;
 using BbxCommon.Ui;
 using UnityEngine;
@@ -12,6 +11,7 @@ namespace HighLevelWar
         private RectTransform m_Trigger;
         private int m_Player;
         private readonly List<CrownUnitCsvData> m_Roster=new();
+        private readonly List<ECrownUnitBonusKind> m_Bonuses=new();
         protected override void InitListeners()
         {
             m_Changed=ModelWrapper.CreateVariableDirtyListener<int>(EControllerLifeCycle.Show,_=>Refresh());
@@ -28,7 +28,6 @@ namespace HighLevelWar
             m_Battle.UiBlockers++;m_Battle.NonPausingUiBlockers++;
             m_Changed.RebindTarget(m_Battle.Changed);m_Invalid.RebindTarget(m_Battle.Changed);
             Refresh();m_View.Scroll.verticalNormalizedPosition=1;Layout();
-            Debug.Log("[CrownFlow] bonus-ui overview opened player="+m_Player);
         }
         private void Refresh()
         {
@@ -36,20 +35,38 @@ namespace HighLevelWar
             if(state==null || CrownObserver.PanelPlayer(state)!=m_Player || !CrownObserver.IsLocal(state,m_Player)){Hide();return;}
             float scroll=m_View.Scroll.verticalNormalizedPosition;
             var faction=state.Armies[m_Player].Info.Faction;
-            CrownUnitBonusRules.FillRoster(faction,m_Roster);CrownUiText.SortRoster(m_Roster,faction);
+            CrownUiText.FillRoster(faction,m_Roster);CrownUiText.SortRoster(m_Roster,faction);
             m_View.Groups.ModifyCount<CrownUnitBonusGroupController>(3);
-            float height=0;for(int tier=1;tier<=3;tier++)height+=CrownUnitBonusGroupController.Height(m_Roster,tier);
+            float bonusHeight=RefreshBonuses(state);
+            float height=bonusHeight;for(int tier=1;tier<=3;tier++)height+=CrownUnitBonusGroupController.Height(m_Roster,tier);
             m_View.Scroll.content.sizeDelta=new Vector2(940,height);
             // UiList's wrappers use the content's final top edge for placement.
-            float top=0;for(int tier=1;tier<=3;tier++)top+=m_View.Groups.GetItem<CrownUnitBonusGroupController>(tier-1).Bind(m_Battle,m_Player,tier,m_Roster,top);
+            float top=bonusHeight;for(int tier=1;tier<=3;tier++)top+=m_View.Groups.GetItem<CrownUnitBonusGroupController>(tier-1).Bind(m_Battle,m_Player,tier,m_Roster,top);
             m_View.Scroll.verticalNormalizedPosition=scroll;
-            var log=SimplePool<StringBuilder>.Alloc();
-            try
+        }
+        private float RefreshBonuses(CrownBattleState state)
+        {
+            m_Bonuses.Clear();
+            foreach(var site in state.Buildings)
             {
-                foreach(var unit in m_Roster)log.Append(unit.Id).Append(":T").Append(unit.Tier).Append(':').Append(CrownUnitBonusRules.Used(state,m_Player,unit.Id)).Append('/').Append(CrownUnitBonusRules.Capacity(state,m_Player,unit.Id)).Append(unit.Tier>CrownEconomyRules.HeadquartersTier(state,m_Player)?":locked;":";");
-                Debug.Log("[CrownFlow] bonus-ui overview roster player="+m_Player+" faction="+faction+" height="+height+" units="+log);
+                if(site.Owner!=m_Player || site.CompletedConstruction.Count==0)continue;
+                var definition=CrownBoardRules.Map(state).Buildings.Find(item=>item.Id==site.Id);
+                var kind=definition?.SettlementMenu?.BonusKind??ECrownUnitBonusKind.None;
+                if(kind!=ECrownUnitBonusKind.None)m_Bonuses.Add(kind);
             }
-            finally{log.CollectToPool();}
+            m_Bonuses.Sort();
+            var list=m_View.BonusIcons;
+            var rect=(RectTransform)list.transform;
+            var slot=list.ConstantSlotSize;
+            int columns=Mathf.Max(1,Mathf.FloorToInt(rect.rect.width/slot.x));
+            float height=Mathf.CeilToInt((float)m_Bonuses.Count/columns)*slot.y;
+            rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height);
+            m_View.BonusBar.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height+8);
+            m_View.BonusBar.gameObject.SetActive(m_Bonuses.Count>0);
+            list.ModifyCount<CrownGlobalBonusIconController>(m_Bonuses.Count);
+            for(int i=0;i<m_Bonuses.Count;i++)
+                list.GetItem<CrownGlobalBonusIconController>(i).Bind(m_Bonuses[i]);
+            return m_Bonuses.Count>0?height+12:0;
         }
         private void Layout()
         {
@@ -62,9 +79,8 @@ namespace HighLevelWar
             if(m_Battle?.State==null || m_Battle.UiBlockers>m_Battle.NonPausingUiBlockers || CrownObserver.PanelPlayer(m_Battle.State)!=m_Player){Hide();return;}
             Layout();
             var canvas=transform.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
-            var tooltip=UiApi.GetUiController<CrownUnitBonusTooltipController>();
             bool inside=RectTransformUtility.RectangleContainsScreenPoint(m_View.Panel,Input.mousePosition,camera) ||
-                m_Trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(m_Trigger,Input.mousePosition,camera) || (tooltip?.ContainsPointer()??false);
+                m_Trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(m_Trigger,Input.mousePosition,camera);
             if(CrownPreferences.Pressed(CrownHotkey.Cancel) || !inside && !Dropdown.OpenedThisFrame && Input.GetMouseButtonDown(0))Dismiss();
             Dropdown.TrackHover(deltaTime,inside);
             if(Dropdown.Update(deltaTime))Hide();
@@ -72,9 +88,9 @@ namespace HighLevelWar
         }
         protected override void OnDropdownHide()
         {
-            CrownDropdownController.Restore(m_View.Panel);UiApi.GetUiController<CrownUnitBonusTooltipController>()?.Hide();m_View.Groups.ClearItems();m_Roster.Clear();
+            CrownDropdownController.Restore(m_View.Panel);m_View.Groups.ClearItems();m_View.BonusIcons.ClearItems();m_Roster.Clear();m_Bonuses.Clear();
             if(m_Battle!=null){m_Battle.UiBlockers=Mathf.Max(0,m_Battle.UiBlockers-1);m_Battle.NonPausingUiBlockers=Mathf.Max(0,m_Battle.NonPausingUiBlockers-1);}
-            m_Battle=null;m_Trigger=null;Debug.Log("[CrownFlow] bonus-ui overview closed");
+            m_Battle=null;m_Trigger=null;
         }
     }
 }

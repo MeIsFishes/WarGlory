@@ -416,7 +416,6 @@ namespace HighLevelWar
                 component.Terrain.PrepareSurface(terrainSurface);
                 component.Terrain.BindRocks(rockSurface,terrainSurface);
             }
-            SyncMandatoryUnitBonus();
             AnimateBreathing(deltaTime);
             AnimateConcurrentMovement();
             UpdateShieldReady();
@@ -514,7 +513,7 @@ namespace HighLevelWar
             CloseHeroMenu();
             UiApi.GetUiController<CrownUnitOverviewController>().Hide();
             var state=component?.State;
-            if(state==null || CrownObserver.IsSpectating(state) || CrownUnitBonusRules.Pending(state,state.CurrentPlayer)!=null || state.Phase!=CrownPhase.Ready || component.UiBlockers>component.NonPausingUiBlockers)return;
+            if(state==null || CrownObserver.IsSpectating(state) || state.Phase!=CrownPhase.Ready || component.UiBlockers>component.NonPausingUiBlockers)return;
             int player=CrownObserver.PanelPlayer(state);
             if(!upgrade && !CrownTechnologyRules.HasCatalog(state.Armies[player].Info.Faction))return;
             var home=CrownTechnologyRules.Headquarters(state,player);
@@ -1796,7 +1795,7 @@ namespace HighLevelWar
             if(m_Destroying)return;
             spriteViewport.UseViewport(m_View.MapViewport);spriteViewport.Pan=finalMapPosition;spriteViewport.Zoom=finalMapZoom;
         }
-        protected override void OnUiHide(){displayedWorld=default;SetSkillHotkeys(false);ClearAreaCompanions();foreach(var group in m_View.ResourceGroups)UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(group);CloseToolDropdown();ResetTerritoryPresentation();unitChanged.RebindTarget(null);CloseUnitBonusPages();resourceChanged.RebindTarget(null);resourceObserverChanged.RebindTarget(null);resourceArmy=null;CloseHeroMenu();ResetInteraction();BindProjectileEvents(null);focusedRevision=focusedEvent=-1;ResetAllReactions();StopConstructionAudio();CloseVillageActions();RestoreFinalMap();}
+        protected override void OnUiHide(){displayedWorld=default;SetSkillHotkeys(false);ClearAreaCompanions();foreach(var group in m_View.ResourceGroups)UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(group);CloseToolDropdown();ResetTerritoryPresentation();unitChanged.RebindTarget(null);UiApi.GetUiController<CrownUnitOverviewController>()?.Hide();resourceChanged.RebindTarget(null);resourceObserverChanged.RebindTarget(null);resourceArmy=null;CloseHeroMenu();ResetInteraction();BindProjectileEvents(null);focusedRevision=focusedEvent=-1;ResetAllReactions();StopConstructionAudio();CloseVillageActions();RestoreFinalMap();}
         private void BuildBoard()
         {
             ClearUnitForeground();actualUnits.Clear();heroDrawings.Clear();
@@ -2058,7 +2057,7 @@ namespace HighLevelWar
             m_View.CellInfo.sizeDelta=new Vector2(344,height);m_View.CellInfoText.rectTransform.sizeDelta=new Vector2(280,height-64);
             PositionCellInfo();
         }
-        private bool CanAct()=>component?.State!=null && CrownObserver.CanControl(component.State) && CrownUnitBonusRules.Pending(component.State,component.State.CurrentPlayer)==null && component.UiBlockers==0 && !component.TurnBannerPending && (component.State.Phase==CrownPhase.Ready || component.State.Phase==CrownPhase.Presenting && component.State.PresentationPlayer==component.State.CurrentPlayer && component.State.PhaseAfterPresentation==CrownPhase.Ready) && component.State.Winner==-2;
+        private bool CanAct()=>component?.State!=null && CrownObserver.CanControl(component.State) && component.UiBlockers==0 && !component.TurnBannerPending && (component.State.Phase==CrownPhase.Ready || component.State.Phase==CrownPhase.Presenting && component.State.PresentationPlayer==component.State.CurrentPlayer && component.State.PhaseAfterPresentation==CrownPhase.Ready) && component.State.Winner==-2;
         private void Prepare(CrownActionKind kind,int target=-1,CrownCell area=default)
         {
             if(!CanAct())return;var s=component.State;var u=s.Units.Find(x=>x.Id==selected);

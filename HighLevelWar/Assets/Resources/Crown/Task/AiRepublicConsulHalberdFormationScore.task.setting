@@ -25,7 +25,7 @@
       "ConnectPoints": {
         "Tasks": [
           "Budget",
-          "LargeTargets",
+          "CavalryOrFlyingTargets",
           "CavalryTargets"
         ]
       },
@@ -52,14 +52,14 @@
       }
     },
     {
-      "Name": "LargeTargets",
+      "Name": "CavalryOrFlyingTargets",
       "Type": "BbxCommon.TaskNodeSequence",
       "Fields": {},
       "ConnectPoints": {
         "Tasks": [
-          "LargeTargetsRead",
-          "LargeTargetsMultiply",
-          "LargeTargetsAdd"
+          "CavalryOrFlyingTargetsRead",
+          "CavalryOrFlyingTargetsMultiply",
+          "CavalryOrFlyingTargetsAdd"
         ]
       },
       "Conditions": {
@@ -69,7 +69,7 @@
       }
     },
     {
-      "Name": "LargeTargetsRead",
+      "Name": "CavalryOrFlyingTargetsRead",
       "Type": "BbxCommon.TaskOnceBlackboardNumber",
       "Fields": {
         "Key": {
@@ -82,7 +82,7 @@
         },
         "Value": {
           "Source": "Blackboard",
-          "Value": "Mobilization.Fact.EnemyTag.Large"
+          "Value": "Mobilization.Fact.EnemyTag.CavalryOrFlying"
         }
       },
       "ConnectPoints": {},
@@ -93,7 +93,7 @@
       }
     },
     {
-      "Name": "LargeTargetsMultiply",
+      "Name": "CavalryOrFlyingTargetsMultiply",
       "Type": "BbxCommon.TaskOnceBlackboardNumber",
       "Fields": {
         "Key": {
@@ -117,7 +117,7 @@
       }
     },
     {
-      "Name": "LargeTargetsAdd",
+      "Name": "CavalryOrFlyingTargetsAdd",
       "Type": "BbxCommon.TaskOnceBlackboardNumber",
       "Fields": {
         "Key": {

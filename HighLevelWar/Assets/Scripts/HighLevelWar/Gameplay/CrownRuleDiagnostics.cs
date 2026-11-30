@@ -55,11 +55,11 @@ namespace HighLevelWar
         [Serializable] private sealed class Result {public string value;}
         [Serializable] private sealed class Building : PooledObject
         {
-            public string id,order,constructionStageId,assignedBonusUnitId;
+            public string id,order,constructionStageId;
             public bool stagesMissing;
             public int owner,prosperity,used,reserved,submittedTurn,remaining,paidFood,paidGold;
             public List<CrownSettlementBuiltStage> stages=new();
-            protected override void OnCollect(){id=order=constructionStageId=assignedBonusUnitId=null;stages.Clear();}
+            protected override void OnCollect(){id=order=constructionStageId=null;stages.Clear();}
         }
         [Serializable] private sealed class Army : PooledObject
         {
@@ -100,7 +100,6 @@ namespace HighLevelWar
                     if(only!=null && !ReferenceEquals(b,only))continue;
                     var row=ObjectPool<Building>.Alloc();frame.buildings.Add(row);
                     row.id=b.Id;row.owner=b.Owner;row.prosperity=b.Prosperity;row.order=b.Order.ToString();
-                    row.assignedBonusUnitId=b.AssignedBonusUnitId;
                     row.used=b.UsedBuilds;row.reserved=CrownSettlementConstructionRules.ReservedBuilds(b);
                     row.constructionStageId=b.ConstructionStageId;row.submittedTurn=b.SubmittedTurn;row.remaining=b.Remaining;
                     row.paidFood=b.PaidFood;row.paidGold=b.PaidGold;row.stagesMissing=b.CompletedConstruction==null;

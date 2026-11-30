@@ -115,11 +115,11 @@ CrownBoardRenderPreparation.Batch复用加载离屏目标，多次Render提交�
 
 棋盘、科技、单位总览与独立升级页 Controller 共用 `CrownDropdownControllerBase<TView>`。科技、单位总览和升级页沿既有 Show/Hide 生命周期管理下拉；棋盘在同一基类上管理英雄名单和顶栏大本营弹窗。统一布局使用资源栏左下方的同一个锚点，开合期间左沿和上沿固定。科技及单位一览按单位详情可见上沿约束展开底边，保留 12 逻辑像素间隔，内容在各自视口中滚动。单位详情与左侧下拉共用可见左边缘，按面板纹理留边和缩放换算定位。单位详情可见底边距界面底部 12 逻辑像素。各入口判定何时调用 `Dismiss`，共用进度及缓动；战局失效与页面隐藏沿原生命周期立即清理。地图与建筑详情入口按指针位置显示据点操作，预留侧边详情宽度。据点标题随语言刷新解析地图名称，已知归属的大本营按阵营和等级显示名称。建筑卡通过 UiList 复用，按扣除费用列后的可用宽度测量标题和状态的换行高度，再用实际行高排布滚动内容。非零费用来自订单目标，锁定及悬停预览共用建设路线限制。详情可移入滚动，离开条目与详情后收起。右上工具菜单沿用既有定位和共享开合进度。关键入口为 `CrownDropdownControllerBase.LayoutDropdown`、`CrownDropdownControllerBase.Dismiss` 和 `CrownBoardController.ShowVillageActions`。
 
-单位一览在战局变更时刷新名单、解锁状态、价格和加成来源。名单头像读取兵种的像素头像键，食物和黄金取当前阵营修正后的价格，贡品制阵营显示大本营的基准贡品费用。紧凑槽位的数据、溢出滚动和提示由共享条目处理。招募页与单位一览都进入 `CrownBoardController.BeginRecruitPlacement`，前者限制在当前据点，后者在成功提交后继续跨据点点选。地图按单位几何中心换算占地锚点，通过既有地图提示显示白色据点格和落点外框。外框按当前候选落点表决定颜色，无效落点显示红色且不会提交命令。落点命令由 `CrownActionRules.Execute` 统一执行，`CrownEconomyRules.Recruit` 在扣费前重新校验选中的占地和据点。
+单位一览在战局变更时刷新名单、解锁状态、招募价格及全军加成栏。CrownUnitOverviewController 按当前面板所属玩家筛选已完成建设的加成据点，每座据点向 UiList 提供一个按类别排序的图标。空栏折叠，图标超过行宽时换行，兵种分组随栏高度下移。征召行的名称与费用位置由条目预制体配置，锁定提示在名称下方。名单头像读取兵种的像素头像键，食物和黄金取当前阵营修正后的价格，贡品制阵营显示大本营的基准贡品费用。招募页与单位一览都进入 `CrownBoardController.BeginRecruitPlacement`，前者限制在当前据点，后者在成功提交后继续跨据点点选。地图按单位几何中心换算占地锚点，通过既有地图提示显示白色据点格和落点外框。外框按当前候选落点表决定颜色，无效落点显示红色且不会提交命令。落点命令由 `CrownActionRules.Execute` 统一执行，`CrownEconomyRules.Recruit` 在扣费前重新校验选中的占地和据点。
 
-单位一览入口与并排的顶栏入口共用 UiEventListener 的悬停判定。点击或悬停请求打开，重复打开可恢复收起中的面板。入口、菜单和加成提示都计入悬停区域，移出后由共享下拉控制器延迟收起。
+单位一览入口与并排的顶栏入口共用 UiEventListener 的悬停判定。点击或悬停请求打开，重复打开可恢复收起中的面板。入口和菜单计入悬停区域，移出后由共享下拉控制器延迟收起。
 
-据点首阶加成建设由 CrownBoardController.SubmitVillageConstruction 打开 CrownUnitBonusAssignmentController.OpenConstruction；View 保存来源、费用、名单、肖像、前后槽位与独立底部操作引用。候选切换仅刷新预览，确认把 ConstructionStageId 与 RecruitId 放在同一 Construction 命令中，重复提交由队列与修订保护；取消不产生命令，升级沿原目标。Controller 的 Changed/Invalid 监听仅在 Show 生效，隐藏释放列表、提示和 blocker；SyncMandatoryUnitBonus 不干扰已经打开的建造前选择页，仅为已完成未分配来源保留补选。候选不合法时预览后槽位保持当前计数，未选时隐藏槽位滚动条。新建来源的预览槽显示阶段图标但不打开尚未生效来源的悬浮说明。
+据点加成建筑通过 CrownBoardController.SubmitVillageConstruction 提交据点与阶段，完工后由建设规则更新拥有者的全军属性。
 
 Unity Profiler 的 `HighLevelWar.Board.Update`、`Board.Refresh`、`Board.UnitDrawings`、`Board.BattleAnimation` 和 `Board.ViewportSync` 覆盖棋盘更新、整板刷新、单位绘制数据同步、战斗动画采样和地图视口同步。`HighLevelWar.UI.HudLayout`、`UI.CellInfo` 和 `UI.TechnologyRefresh` 记录 HUD 布局、格子信息和科技页面刷新。部分采样互相嵌套，时间线上的 Canvas 重建与相机绘制由 Unity 自带采样显示。
 

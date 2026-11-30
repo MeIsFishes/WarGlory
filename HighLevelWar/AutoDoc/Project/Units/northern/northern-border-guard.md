@@ -2,11 +2,11 @@
 
 ## 1. 基本信息与一句话描述
 
-配置ID：`Northern_BorderGuard`，北境之民二本普通单位。兼顾远射与反制大型目标的本族步兵。
+配置ID：`Northern_BorderGuard`，北境之民二本普通单位。兼顾远射与反制骑兵或飞行目标的本族步兵。
 
 ## 2. 单位定位
 
-兼顾远射与反制大型目标的本族步兵。
+兼顾远射与反制骑兵或飞行目标的本族步兵。
 
 ## 3. 外观与武装
 
@@ -16,7 +16,7 @@
 
 ## 4. 攻击与特殊行为
 
-Northern_Hunter_Bow沿Primary向斜上抛射，箭矢沿高弧轨迹抵达目标；Northern_BorderGuard_Spear沿Melee近战，单个Large,Flying或组只计一次克制。
+Northern_Hunter_Bow沿Primary向斜上抛射，箭矢沿高弧轨迹抵达目标，对飞行目标额外造成 4 点伤害；Northern_BorderGuard_Spear沿Melee近战，单个 Cavalry,Flying 或组只计一次克制。
 
 ## 5. 天生技能
 

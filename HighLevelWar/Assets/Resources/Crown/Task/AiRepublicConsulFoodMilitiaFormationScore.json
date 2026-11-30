@@ -304,7 +304,7 @@
                         },
                         "Value": "Blackboard"
                     },
-                    "Value": "Mobilization.Fact.EnemyTag.Large"
+                    "Value": "Mobilization.Fact.EnemyTag.CavalryOrFlying"
                 }
             },
             "EnterConditionReferences": {

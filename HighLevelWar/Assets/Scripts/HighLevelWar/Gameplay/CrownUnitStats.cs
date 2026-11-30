@@ -4,9 +4,9 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    [Flags] public enum ECrownUnitTag { None=0, Infantry=16, Polearm=32, ShieldBearer=64, Armored=128, Large=256, LandCavalry=512, Archer=1024, Crossbow=2048, Militia=4096, Siege=8192, Hero=16384, Flying=32768, FlyingCavalry=65536, Beast=131072, Cavalry=262144, Mage=524288, Firearm=1048576, HeroKillRecovery=2097152, HeroBattleExample=4194304, HeroInspire=8388608, HeroBanner=16777216, HeroUnyielding=33554432, HeroHammerKillSp=67108864, Summon=134217728, Building=268435456, Construct=536870912, Giant=1073741824, ArchersOrMages=Archer|Crossbow|Mage, Ranged=Archer|Crossbow|Mage|Firearm|Siege }
+    [Flags] public enum ECrownUnitTag { None=0, Infantry=16, Polearm=32, ShieldBearer=64, Armored=128, Archer=1024, Crossbow=2048, Militia=4096, Siege=8192, Hero=16384, Flying=32768, Beast=131072, Cavalry=262144, Mage=524288, Firearm=1048576, HeroKillRecovery=2097152, HeroBattleExample=4194304, HeroInspire=8388608, HeroBanner=16777216, HeroUnyielding=33554432, HeroHammerKillSp=67108864, Summon=134217728, Building=268435456, Construct=536870912, Giant=1073741824, CavalryOrFlying=Cavalry|Flying, ArchersOrMages=Archer|Crossbow|Mage, Ranged=Archer|Crossbow|Mage|Firearm|Siege }
     [Flags] public enum ECrownAttackTag { None=0, Melee=1, Ranged=2, Physical=4, Magical=8, Healing=16, Skill=32, Fire=64, Lightning=128, SingleTargetSpell=256, AreaSpell=512 }
-    public enum ECrownAttribute { Hp, Shield, DamageMin, DamageMax, Strikes, Armor, Move, MinRange, MaxRange, Vision, Food, Gold, HealMin=14, HealMax, HealRange, AntiLarge, AntiArmor, ScatterCount, AntiFlying, AntiArcher, AntiMage, Regeneration=24, ProductionCount, AntiArcherOrMage, SpMax, SpRecovery, Supply, CounterDamageReduction, TargetHealthDamagePercent, AdvantageDamage, DodgeAttackRounds, FirstMeleeCounterDamage, FirstMeleeAdvantage, FirstRangedAdvantage, MagicalDamageReduction, ReloadTurns, AntiInfantry, ForestPassage, Count }
+    public enum ECrownAttribute { Hp, Shield, DamageMin, DamageMax, Strikes, Armor, Move, MinRange, MaxRange, Vision, Food, Gold, HealMin=14, HealMax, HealRange, AntiArmor=18, ScatterCount, AntiCavalryOrFlying, AntiArcher, AntiMage, Regeneration=24, ProductionCount, AntiArcherOrMage, SpMax, SpRecovery, Supply, CounterDamageReduction, TargetHealthDamagePercent, AdvantageDamage, DodgeAttackRounds, FirstMeleeCounterDamage, FirstMeleeAdvantage, FirstRangedAdvantage, MagicalDamageReduction, ReloadTurns, AntiInfantry, ForestPassage, Count }
     public interface ICrownUnitStats
     {
         string Id { get; }
@@ -17,7 +17,6 @@ namespace HighLevelWar
         string VisualId { get; }
         CrownMovement Movement { get; }
         int Tier { get; }
-        bool Large { get; }
         bool Indirect { get; }
         bool Healer { get; }
         bool Scatter { get; }
@@ -25,7 +24,7 @@ namespace HighLevelWar
         ECrownUnitTag Tags { get; }
         CrownUnitFlags TagFlags { get; }
         string[] AttackIds { get; }
-        int AntiFlying { get; }
+        int AntiCavalryOrFlying { get; }
         int AntiArcher { get; }
         int AntiArcherOrMage { get; }
         int AntiMage { get; }
@@ -49,7 +48,6 @@ namespace HighLevelWar
         int HealMin { get; }
         int HealMax { get; }
         int HealRange { get; }
-        int AntiLarge { get; }
         int AntiArmor { get; }
         int ScatterCount { get; }
         int Attack { get; }
@@ -340,10 +338,9 @@ namespace HighLevelWar
             m_Attributes[(int)ECrownAttribute.HealMin].BaseValue = data.HealMin;
             m_Attributes[(int)ECrownAttribute.HealMax].BaseValue = data.HealMax;
             m_Attributes[(int)ECrownAttribute.HealRange].BaseValue = data.HealRange;
-            m_Attributes[(int)ECrownAttribute.AntiLarge].BaseValue = data.AntiLarge;
             m_Attributes[(int)ECrownAttribute.AntiArmor].BaseValue = data.AntiArmor;
             m_Attributes[(int)ECrownAttribute.ScatterCount].BaseValue = data.ScatterCount;
-            m_Attributes[(int)ECrownAttribute.AntiFlying].BaseValue = data.AntiFlying;
+            m_Attributes[(int)ECrownAttribute.AntiCavalryOrFlying].BaseValue = data.AntiCavalryOrFlying;
             m_Attributes[(int)ECrownAttribute.AntiArcher].BaseValue=data.AntiArcher;
             m_Attributes[(int)ECrownAttribute.AntiArcherOrMage].BaseValue=data.AntiArcherOrMage;
             m_Attributes[(int)ECrownAttribute.AntiMage].BaseValue=data.AntiMage;
@@ -417,7 +414,6 @@ namespace HighLevelWar
         public string VisualId => m_VisualId;
         public CrownMovement Movement => string.IsNullOrEmpty(Model?.MovementOverride)?m_Base.Movement:Enum.Parse<CrownMovement>(Model.MovementOverride);
         public int Tier => m_Base.Tier;
-        public bool Large => m_Base.Large;
         public bool Indirect => m_Base.Indirect;
         public bool Healer => m_Base.Healer;
         public bool Scatter => m_Base.Scatter;
@@ -452,7 +448,7 @@ namespace HighLevelWar
             }
             return null;
         }
-        public int AntiFlying=>Attribute(ECrownAttribute.AntiFlying).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.AntiFlying));
+        public int AntiCavalryOrFlying=>Attribute(ECrownAttribute.AntiCavalryOrFlying).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.AntiCavalryOrFlying));
         public int AntiArcher=>Attribute(ECrownAttribute.AntiArcher).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.AntiArcher));
         public int AntiArcherOrMage=>Attribute(ECrownAttribute.AntiArcherOrMage).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.AntiArcherOrMage));
         public int AntiMage=>Attribute(ECrownAttribute.AntiMage).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.AntiMage));
@@ -479,7 +475,6 @@ namespace HighLevelWar
         public int HealMin => !m_Base.Healer ? 0 : (Attribute(ECrownAttribute.HealMin).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.HealMin)));
         public int HealMax => !m_Base.Healer ? 0 : (Math.Max(HealMin, Attribute(ECrownAttribute.HealMax).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.HealMax))));
         public int HealRange => !m_Base.Healer ? 0 : (Attribute(ECrownAttribute.HealRange).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.HealRange)));
-        public int AntiLarge => Attribute(ECrownAttribute.AntiLarge).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.AntiLarge));
         public int AntiArmor => Attribute(ECrownAttribute.AntiArmor).Value(0,attackTags:DefaultAttackTags(ECrownAttribute.AntiArmor));
         public int ScatterCount => Attribute(ECrownAttribute.ScatterCount).Value(1,attackTags:DefaultAttackTags(ECrownAttribute.ScatterCount));
         public int Attack => (int)(((long)DamageMin + DamageMax) / 2);

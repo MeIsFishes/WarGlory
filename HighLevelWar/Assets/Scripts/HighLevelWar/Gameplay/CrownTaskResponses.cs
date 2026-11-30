@@ -110,7 +110,7 @@ namespace HighLevelWar
             =>key is ECrownAttribute.DamageMin or ECrownAttribute.DamageMax or ECrownAttribute.Strikes or
                 ECrownAttribute.MinRange or ECrownAttribute.MaxRange or ECrownAttribute.ScatterCount or ECrownAttribute.ReloadTurns or
                 ECrownAttribute.HealMin or ECrownAttribute.HealMax or ECrownAttribute.HealRange or
-                ECrownAttribute.AntiInfantry or ECrownAttribute.AntiLarge or ECrownAttribute.AntiArmor or ECrownAttribute.AntiFlying or
+                ECrownAttribute.AntiInfantry or ECrownAttribute.AntiArmor or ECrownAttribute.AntiCavalryOrFlying or
                 ECrownAttribute.AntiArcher or ECrownAttribute.AntiArcherOrMage or ECrownAttribute.AntiMage or
                 ECrownAttribute.TargetHealthDamagePercent or ECrownAttribute.AdvantageDamage or ECrownAttribute.FirstMeleeCounterDamage;
         public static bool Matches(TaskContextBase c,ICrownUnitStats unit,string prefix="")

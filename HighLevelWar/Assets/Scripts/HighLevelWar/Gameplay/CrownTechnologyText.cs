@@ -69,7 +69,7 @@ namespace HighLevelWar
                     if(key=="Summon.Lifetime")return summon.Lifetime;
                     var summoned=DataApi.GetData<CrownUnitCsvData>(summon.UnitId)
                         ??throw new FormatException("Missing description summon unit: "+summon.UnitId);
-                    if(key=="Summon.Hp")return summoned.Hp;
+                    if(key=="Summon.Hp")return CrownAttributeRules.InnateStats(summoned).Hp;
                     if(key=="Summon.Armor")return summoned.Armor;
                     if(key=="Summon.Move")return summoned.Move;
                     if(key=="Summon.FootprintWidth")return summoned.FootprintWidth;

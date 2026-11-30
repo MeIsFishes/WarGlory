@@ -38,7 +38,7 @@
 
 | 技能 | 类型 | 当前效果 | 来源与触发 |
 | --- | --- | --- | --- |
-| 空战 `technology-empire-aerial-combat` | 被动 | 飞行野兽的近战物理攻击增加对飞行目标的伤害。 | 科技「空战」`empire-aerial-combat`研究完成，单位满足筛选条件；获得后自动挂载，不可点击选中 |
+| 空战 `technology-empire-aerial-combat` | 被动 | 飞行野兽的近战物理攻击增加对骑兵或飞行目标的伤害。 | 科技「空战」`empire-aerial-combat`研究完成，单位满足筛选条件；获得后自动挂载，不可点击选中 |
 | 俯冲 `technology-empire-dive` | 被动 | 飞行野兽的近战物理攻击增加对弓弩手或法师的伤害。 | 科技「俯冲」`empire-dive`研究完成，单位满足筛选条件；获得后自动挂载，不可点击选中 |
 | 反魔法训练 `technology-republic-anti-magic-training` | 被动 | 增加对法师的伤害；科技的魔法减伤属于另一个IncomingDamage响应，并非此被动本身。 | 科技「反魔法训练」`republic-anti-magic-training`研究完成，单位满足筛选条件；获得后自动挂载，不可点击选中 |
 

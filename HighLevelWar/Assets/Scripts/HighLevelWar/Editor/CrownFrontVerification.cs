@@ -450,7 +450,7 @@ namespace HighLevelWar.Editor
                         var stage = CrownSettlementConstructionRules.Stage(definition,action.ConstructionStageId,out _);
                         var cost = CrownSettlementConstructionRules.Cost(s,0,stage);
                         long beforeFood = plan.SavedFood, beforeGold = plan.SavedGold;
-                        Check(CrownSettlementConstructionRules.Start(s,site,stage.Id,action.RecruitId)==null,id+" AI construction accepted");
+                        Check(CrownSettlementConstructionRules.Start(s,site,stage.Id)==null,id+" AI construction accepted");
                         built++;
                         if (plan.SavedFood==0 && plan.SavedGold==0) break;
                         Check(plan.SavedFood==beforeFood-cost.Food && plan.SavedGold==beforeGold-cost.Gold,id+" construction uses development balance");
@@ -966,7 +966,15 @@ namespace HighLevelWar.Editor
             try
             {
                 var state=JsonUtility.FromJson<CrownBattleState>(File.ReadAllText(statePath));battle.State=state;
-                state.ActiveMap=JsonUtility.FromJson<CrownMapDefinition>(File.ReadAllText(mapPath));CrownFrontTopology.Initialize(state);
+                state.ActiveMap=JsonUtility.FromJson<CrownMapDefinition>(File.ReadAllText(mapPath));
+                foreach(var site in state.Buildings)
+                {
+                    var definition=state.ActiveMap.Buildings.Find(item=>item.Id==site.Id);
+                    if(site.Owner>=0 && site.CompletedConstruction.Count>0 &&
+                        definition?.SettlementMenu is { BonusKind: not ECrownUnitBonusKind.None })
+                        CrownSettlementEffectRules.ReplaceBuildingSources(state,site,definition,site.CompletedConstruction);
+                }
+                CrownFrontTopology.Initialize(state);
                 int player=state.CurrentPlayer,turn=state.Armies[player].Info.OwnTurn;
                 while(state.Winner==-2 && state.CurrentPlayer==player && state.Armies[player].Info.OwnTurn==turn)
                 {

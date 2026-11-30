@@ -6,7 +6,7 @@
 
 ## 2. 单位定位
 
-可远程攻击，也能在近距离交战。
+以梨花枪近战，命中后引发爆破。
 
 ## 3. 外观与武装
 
@@ -14,7 +14,7 @@
 
 ## 4. 攻击与特殊行为
 
-近战使用独立动作候选。远程模式使用独立出手帧，弹体或即时表现沿攻击配置。召唤物受玩家指挥，到期撤离。
+近战使用独立动作候选。召唤物受玩家指挥，到期撤离。
 
 ## 5. 天生技能
 
@@ -38,8 +38,8 @@
 
 移动落脚时，从草地脚步声中随机取样。
 
-普通待机和疲劳各交替两幅姿态。移动使用交替支撑的两帧。近战选择单帧命中姿势。远程模式从独立出手帧发射。轻重受击按反应条件分流，致死复用重受击。
+普通待机和疲劳各交替两幅姿态。移动使用交替支撑的两帧。近战选择单帧命中姿势。轻重受击按反应条件分流，致死复用重受击。
 
 ## 9. 配置与资源索引
 
-召唤配方 `WandererArsonist`。攻击 `Goblin_GrizzikFusion_WandererArsonist_Ranged`、`Goblin_GrizzikFusion_WandererArsonist_Melee`。透明头像 `Crown_Avatar_Goblin_GrizzikFusion_WandererArsonist_Transparent`。动画位于 `Assets/Resources/Crown/Data/Animations/`，正式帧位于 `Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_WandererArsonist`。
+召唤配方 `WandererArsonist`。攻击 `Goblin_GrizzikFusion_WandererArsonist_Melee`。透明头像 `Crown_Avatar_Goblin_GrizzikFusion_WandererArsonist_Transparent`。动画位于 `Assets/Resources/Crown/Data/Animations/`，正式帧位于 `Assets/Resources/Crown/Art/Units/FlatFrames/Goblin_GrizzikFusion_WandererArsonist`。

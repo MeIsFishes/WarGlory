@@ -26,7 +26,7 @@
 
 | 攻击 | 用途 | 请求动作组 | 限制与差异 |
 | --- | --- | --- | --- |
-| 主攻击 `Republic_Ballista_PrimaryAttack` | 远程 / 物理 | `Primary` | 射后有装填限制；间接射击；对Flying有攻击加成； |
+| 重弩发射 `Republic_Ballista_PrimaryAttack` | 远程 / 物理 | `Primary` | 射后有装填限制；间接射击；对骑兵或飞行单位有攻击加成； |
 
 Primary轻重候选共用同套发射姿态，按轻重条件分别选择时长；装填限制不自动授予主动装填技能。
 

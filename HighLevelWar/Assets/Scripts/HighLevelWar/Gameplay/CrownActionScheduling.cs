@@ -149,7 +149,6 @@ namespace HighLevelWar
         public static bool CanStart(CrownBattleComponent c,CrownAction action)
         {
             if(!CanSchedule(c) || action.Player!=c.State.CurrentPlayer)return false;
-            if(CrownUnitBonusRules.Pending(c.State,c.State.CurrentPlayer)!=null && action.Kind!=CrownActionKind.AssignUnitBonus)return false;
             bool active=c.Movements.Count>0 || c.State.Phase==CrownPhase.Presenting;
             if(!IsUnitAction(action))return !active;
             foreach(var track in c.Presentations)if(track.Exclusive)return false;

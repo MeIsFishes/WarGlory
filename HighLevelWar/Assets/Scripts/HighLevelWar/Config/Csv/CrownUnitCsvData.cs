@@ -19,7 +19,6 @@ namespace HighLevelWar
         public string DisplayName { get => LocApi.GetLocText(DisplayNameKey); set => DisplayNameKey=value; }
         public CrownMovement Movement;
         public int Tier, Hp, Shield, Armor, Move, Vision;
-        public int BonusCapacity = -1;
         public int Food, Gold, Supply;
         public int Tribute,GoldUpkeep;
         public int ProductionCount=1;
@@ -28,7 +27,6 @@ namespace HighLevelWar
         public int? KillExperience;
         public bool IsSummon;
         public string[] SkillIds=Array.Empty<string>();
-        public bool Large;
         public string[] AttackIds=Array.Empty<string>();
         public CrownAttackCsvData AttackDefinition(string attackId)
         {
@@ -75,14 +73,12 @@ namespace HighLevelWar
             DescriptionKey = GetStringFromKey(nameof(DescriptionKey));
             Movement = ParseEnumFromKey<CrownMovement>(nameof(Movement));
             Tier=ParseIntFromKey(nameof(Tier)); Hp=ParseIntFromKey(nameof(Hp)); Shield=ParseIntFromKey(nameof(Shield));
-            BonusCapacity=ParseIntFromKey(nameof(BonusCapacity),-1);
             Armor=ParseIntFromKey(nameof(Armor)); Move=ParseIntFromKey(nameof(Move));
             Vision=ParseIntFromKey(nameof(Vision)); Food=ParseIntFromKey(nameof(Food)); Gold=ParseIntFromKey(nameof(Gold));
             Tribute=ParseIntFromKey(nameof(Tribute),0);
             GoldUpkeep=ParseIntFromKey(nameof(GoldUpkeep),0);
             ProductionCount=ParseIntFromKey(nameof(ProductionCount),1);
             Supply=int.Parse(GetStringFromKey(nameof(Supply)),System.Globalization.NumberStyles.Integer,System.Globalization.CultureInfo.InvariantCulture);
-            Large=ParseIntFromKey(nameof(Large))==1;
             FootprintWidth=ParseIntFromKey(nameof(FootprintWidth),1);FootprintHeight=ParseIntFromKey(nameof(FootprintHeight),1);
             SpMax=ParseIntFromKey(nameof(SpMax),20);SpRecovery=ParseIntFromKey(nameof(SpRecovery),5);
             StartWithZeroSp=ParseIntFromKey(nameof(StartWithZeroSp),0)!=0;IsSummon=ParseIntFromKey(nameof(IsSummon),0)!=0;
@@ -102,7 +98,6 @@ namespace HighLevelWar
         public string VisualId => CrownUnitModelRules.Select(Id).Id;
         CrownMovement ICrownUnitStats.Movement => Movement;
         int ICrownUnitStats.Tier => Tier;
-        bool ICrownUnitStats.Large => Large;
         bool ICrownUnitStats.Indirect => Indirect;
         bool ICrownUnitStats.Healer => Healer;
         bool ICrownUnitStats.Scatter => Scatter;
@@ -110,7 +105,7 @@ namespace HighLevelWar
         ECrownUnitTag ICrownUnitStats.Tags => Tags;
         CrownUnitFlags ICrownUnitStats.TagFlags => CrownTagEffectRules.Resolve(Tags);
         string[] ICrownUnitStats.AttackIds=>AttackIds;
-        int ICrownUnitStats.AntiFlying=>0;
+        int ICrownUnitStats.AntiCavalryOrFlying=>0;
         int ICrownUnitStats.AntiArcher=>0;
         int ICrownUnitStats.AntiArcherOrMage=>0;
         int ICrownUnitStats.AntiMage=>0;
@@ -134,7 +129,6 @@ namespace HighLevelWar
         int ICrownUnitStats.HealMin => HealMin;
         int ICrownUnitStats.HealMax => HealMax;
         int ICrownUnitStats.HealRange => HealRange;
-        int ICrownUnitStats.AntiLarge =>0;
         int ICrownUnitStats.AntiArmor =>0;
         int ICrownUnitStats.ScatterCount => ScatterCount;
         int ICrownUnitStats.Attack => Attack;
@@ -142,7 +136,7 @@ namespace HighLevelWar
         {
             CrownTaskInputs.ValidateUnitTags(Tags);
             // Balance values belong to the table; validate only usable data and supported structure.
-            if (string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(AvatarKey) || BonusCapacity < -1 || FootprintWidth<1 || FootprintHeight<1 || Tier<1 || Tier>3 || Hp<1 ||
+            if (string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(AvatarKey) || FootprintWidth<1 || FootprintHeight<1 || Tier<1 || Tier>3 || Hp<1 ||
                 Armor<0 || Shield<0 || Move<0 || Vision<0 || SpMax<0 || SpRecovery<0 ||
                 GoldUpkeep<0 || Tribute<0 || KillExperience<0 || ProductionCount<1 || Food<0 || Gold<0 || Supply<0 || !IsSummon && Supply==0 || AttackIds==null || AttackIds.Length==0)
                 throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0481") + Id);

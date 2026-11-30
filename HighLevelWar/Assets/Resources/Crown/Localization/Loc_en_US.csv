@@ -75,7 +75,6 @@ CROWN_TEXT_0086,Recruitment gold
 CROWN_TEXT_0089,Minimum healing
 CROWN_TEXT_0090,Maximum healing
 CROWN_TEXT_0091,Healing range
-CROWN_TEXT_0092,Anti-large creature
 CROWN_TEXT_0093,Anti-armor
 CROWN_TEXT_0094,Scatter fragments
 CROWN_TEXT_0095,Melee
@@ -86,10 +85,7 @@ CROWN_TEXT_0099,Infantry
 CROWN_TEXT_0100,Polearm
 CROWN_TEXT_0101,Shield bearer
 CROWN_TEXT_0102,Armored
-CROWN_TEXT_0103,Large creature
-CROWN_TEXT_0104,Land cavalry
 CROWN_TEXT_0105,Flying
-CROWN_TEXT_0106,Flying cavalry
 CROWN_TEXT_0107,Archer / crossbow
 CROWN_TEXT_0108,Crossbow
 CROWN_TEXT_0109,Militia
@@ -581,22 +577,22 @@ CROWN_AIROLE_REPUBLIC_CONSUL_DISPLAYNAME,Consul
 CROWN_AIROLE_REPUBLIC_CONSUL_ROSTERTEXT,"Militia and halberdiers, with siege engines joining them later"
 CROWN_AIROLE_REPUBLIC_CONSUL_SUMMARY,"Seize the initiative through coordinated attacks, while sustaining reinforcements and military development."
 CROWN_AIROLE_REPUBLIC_CONSUL_BIOGRAPHY,"With the Republic in crisis, the consul was called upon to take command of its army. Though she has no military background, she will rally every force she can."
-CROWN_ATTACK_IMP_MIL_PRIMARY_DISPLAYNAME,Primary attack
-CROWN_ATTACK_IMP_SPR_PRIMARY_DISPLAYNAME,Primary attack
-CROWN_ATTACK_IMP_BOW_PRIMARY_DISPLAYNAME,Primary attack
-CROWN_ATTACK_IMP_SCT_PRIMARY_DISPLAYNAME,Primary attack
-CROWN_ATTACK_IMP_SWD_PRIMARY_DISPLAYNAME,Primary attack
-CROWN_ATTACK_IMP_MAG_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_IMP_MIL_PRIMARY_DISPLAYNAME,Polearm Thrust
+CROWN_ATTACK_IMP_SPR_PRIMARY_DISPLAYNAME,Spear Thrust
+CROWN_ATTACK_IMP_BOW_PRIMARY_DISPLAYNAME,Bow Shot
+CROWN_ATTACK_IMP_SCT_PRIMARY_DISPLAYNAME,Mounted Slash
+CROWN_ATTACK_IMP_SWD_PRIMARY_DISPLAYNAME,Longsword Slash
+CROWN_ATTACK_IMP_MAG_PRIMARY_DISPLAYNAME,Arcane Firebolt
 CROWN_ATTACK_IMP_PRI_HEAL_DISPLAYNAME,Heal
-CROWN_ATTACK_IMP_KNT_PRIMARY_DISPLAYNAME,Primary attack
-CROWN_ATTACK_IMP_CAT_PRIMARY_DISPLAYNAME,Primary attack
-CROWN_ATTACK_REP_PMIL_PRIMARY_DISPLAYNAME,Primary attack
-CROWN_ATTACK_REP_SMIL_PRIMARY_DISPLAYNAME,Primary attack
-CROWN_ATTACK_REP_XMIL_PRIMARY_DISPLAYNAME,Primary attack
-CROWN_ATTACK_REP_CAV_PRIMARY_DISPLAYNAME,Primary attack
-CROWN_ATTACK_REP_HAL_PRIMARY_DISPLAYNAME,Primary attack
-CROWN_ATTACK_REP_HAM_PRIMARY_DISPLAYNAME,Primary attack
-CROWN_ATTACK_REP_BAL_PRIMARY_DISPLAYNAME,Primary attack
+CROWN_ATTACK_IMP_KNT_PRIMARY_DISPLAYNAME,Lance Thrust
+CROWN_ATTACK_IMP_CAT_PRIMARY_DISPLAYNAME,Boulder Shot
+CROWN_ATTACK_REP_PMIL_PRIMARY_DISPLAYNAME,Militia Spear Thrust
+CROWN_ATTACK_REP_SMIL_PRIMARY_DISPLAYNAME,Sword Slash
+CROWN_ATTACK_REP_XMIL_PRIMARY_DISPLAYNAME,Crossbow Shot
+CROWN_ATTACK_REP_CAV_PRIMARY_DISPLAYNAME,Mounted Spear Thrust
+CROWN_ATTACK_REP_HAL_PRIMARY_DISPLAYNAME,Halberd Thrust
+CROWN_ATTACK_REP_HAM_PRIMARY_DISPLAYNAME,Warhammer Blow
+CROWN_ATTACK_REP_BAL_PRIMARY_DISPLAYNAME,Ballista Shot
 CROWN_ATTACK_STAFF_MELEE_DISPLAYNAME,Staff strike
 CROWN_ATTACK_DAGGER_MELEE_DISPLAYNAME,Knife attack
 CROWN_ATTACK_HOLY_BOLT_DISPLAYNAME,Holy bolt
@@ -658,7 +654,7 @@ CROWN_TECH_EMPIRE_STATE_CHURCH_DESC,Priest healing <b>+{Changes.HealMin.Flat}~{C
 CROWN_TECH_EMPIRE_COMMUNION_NAME,Holy Communion
 CROWN_TECH_EMPIRE_COMMUNION_DESC,Priests gain <b>+{Changes.Hp.Flat}</b> maximum health.
 CROWN_TECH_EMPIRE_BARBS_NAME,Barbs
-CROWN_TECH_EMPIRE_BARBS_DESC,Polearm units gain <b>+{Skill.technology-empire-barbs.Changes.AntiLarge.Flat}</b> damage against large creatures and <b>+{Skill.technology-empire-barbs.Changes.AntiFlying.Flat}</b> against flying units on melee physical attacks.
+CROWN_TECH_EMPIRE_BARBS_DESC,Polearm melee physical attacks gain <b>+{Skill.technology-empire-barbs.Changes.AntiCavalryOrFlying.Flat}</b> damage against cavalry or flying units.
 CROWN_TECH_EMPIRE_CONSCRIPTION_NAME,Conscription
 CROWN_TECH_EMPIRE_CONSCRIPTION_DESC,Peasant Levy food cost per order <b>+{Changes.Food.Flat}</b>; production count <b>+{Changes.ProductionCount.Flat}</b>.
 CROWN_TECH_EMPIRE_FORCED_MARCH_NAME,Forced March
@@ -668,7 +664,7 @@ CROWN_TECH_EMPIRE_TRINITY_DESC,Priest healing range <b>+{Changes.HealRange.Flat}
 CROWN_TECH_EMPIRE_TITHE_NAME,Tithe
 CROWN_TECH_EMPIRE_TITHE_DESC,Gold income per turn <b>+{Gold}</b>.
 CROWN_TECH_EMPIRE_BLOODLINE_NAME,Bloodline
-CROWN_TECH_EMPIRE_BLOODLINE_DESC,Land cavalry and flying cavalry maximum health <b>+{Changes.Hp.Flat}</b>.
+CROWN_TECH_EMPIRE_BLOODLINE_DESC,Cavalry maximum health <b>+{Changes.Hp.Flat}</b>.
 CROWN_TECH_EMPIRE_LONGBOW_NAME,Longbow
 CROWN_TECH_EMPIRE_LONGBOW_DESC,Archers and crossbowmen gain <b>+{Changes.MaxRange.Flat}</b> maximum range on ranged physical attacks.
 CROWN_TECH_EMPIRE_SUPPLIES_NAME,Supplies
@@ -700,7 +696,7 @@ CROWN_TECH_REPUBLIC_MISSIONARY_ZEAL_DESC,Priest movement <b>+{Changes.Move.Flat}
 CROWN_TECH_REPUBLIC_INQUISITION_NAME,Inquisition
 CROWN_TECH_REPUBLIC_INQUISITION_DESC,"Priests' magic attacks gain <b>{Amount}</b> additional jump. Each jump prefers the nearest enemy within <b>{Range}</b> cells of the previous target."
 CROWN_TECH_REPUBLIC_HORSE_GUILD_NAME,Horse Trainers' Guild
-CROWN_TECH_REPUBLIC_HORSE_GUILD_DESC,Land cavalry recruitment: food <b>{Changes.Food.Flat}</b>; gold <b>{Changes.Gold.Flat}</b>.
+CROWN_TECH_REPUBLIC_HORSE_GUILD_DESC,Cavalry recruitment: food <b>{Changes.Food.Flat}</b>; gold <b>{Changes.Gold.Flat}</b>.
 CROWN_TECH_REPUBLIC_CIVIC_DUTY_NAME,Civic Duty
 CROWN_TECH_REPUBLIC_CIVIC_DUTY_DESC,Militia supply cost <b>{Changes.Supply.Flat:0}</b>.
 CROWN_TECH_REPUBLIC_ACADEMY_NAME,Academy
@@ -710,7 +706,7 @@ CROWN_TECH_REPUBLIC_PIKE_FORMATION_DESC,Polearm maximum shield <b>+{Amount}</b> 
 CROWN_TECH_REPUBLIC_ARMOR_SHRED_NAME,Armor-Shredding Hammers
 CROWN_TECH_REPUBLIC_ARMOR_SHRED_DESC,Warhammers have advantage against armored units or shield bearers.
 CROWN_TECH_REPUBLIC_BLOODLINE_NAME,Bloodline
-CROWN_TECH_REPUBLIC_BLOODLINE_DESC,Land cavalry and flying cavalry maximum health <b>+{Changes.Hp.Flat}</b>.
+CROWN_TECH_REPUBLIC_BLOODLINE_DESC,Cavalry maximum health <b>+{Changes.Hp.Flat}</b>.
 CROWN_TECH_REPUBLIC_PROFESSIONAL_ARMY_NAME,Professional Army
 CROWN_TECH_REPUBLIC_PROFESSIONAL_ARMY_DESC,"Your units other than militia, constructs, heroes, and summons: recruitment food/gold <b>×{Changes.Food.Multiplier:0.00}</b>/<b>×{Changes.Gold.Multiplier:0.00}</b>; max health <b>×{Changes.Hp.Multiplier:0.00}</b>; attack power <b>×{Changes.DamageMin.Multiplier:0.00} ~ ×{Changes.DamageMax.Multiplier:0.00}</b>."
 CROWN_TECH_REPUBLIC_WARTIME_LAW_NAME,Wartime Ordinance
@@ -750,7 +746,7 @@ CROWN_TEXT_0119,Village celebration
 CROWN_TECH_EMPIRE_CROP_ROTATION_NAME,Crop Rotation
 CROWN_TECH_EMPIRE_CROP_ROTATION_DESC,Food income per turn <b>+{Food}</b>.
 CROWN_TECH_EMPIRE_AERIAL_COMBAT_NAME,Aerial Combat
-CROWN_TECH_EMPIRE_AERIAL_COMBAT_DESC,Flying beasts gain <b>+{Skill.technology-empire-aerial-combat.Changes.AntiFlying.Flat}</b> melee physical damage against flying units.
+CROWN_TECH_EMPIRE_AERIAL_COMBAT_DESC,Flying beasts gain <b>+{Skill.technology-empire-aerial-combat.Changes.AntiCavalryOrFlying.Flat}</b> melee physical damage against cavalry or flying units.
 CROWN_TECH_EMPIRE_DIVE_NAME,Dive
 CROWN_TECH_EMPIRE_DIVE_DESC,"Flying beasts gain <b>+{Skill.technology-empire-dive.Changes.AntiArcherOrMage.Flat}</b> melee physical damage against archers, crossbowmen or mages."
 CROWN_TECH_EMPIRE_LIGHT_LEATHER_ARMOR_NAME,Light Leather Armor
@@ -761,7 +757,7 @@ CROWN_TECH_REPUBLIC_VETERINARIAN_NAME,Veterinarian
 CROWN_TECH_REPUBLIC_VETERINARIAN_DESC,Beast health recovery per turn <b>+{Changes.Regeneration.Flat}</b>.
 CROWN_TECH_REPUBLIC_ANTI_MAGIC_TRAINING_NAME,Anti-magic Training
 CROWN_TECH_REPUBLIC_ANTI_MAGIC_TRAINING_DESC,Flying units take <b>{Reduction}%</b> less damage from magical attacks and deal <b>+{Skill.technology-republic-anti-magic-training.Changes.AntiMage.Flat}</b> damage against mages.
-CROWN_ATTRIBUTE_ANTI_FLYING,Damage bonus vs. flying
+CROWN_ATTRIBUTE_ANTI_CAVALRY_OR_FLYING,Damage bonus vs. cavalry or flying units
 CROWN_ATTRIBUTE_ANTI_ARCHER,Damage bonus vs. archers and crossbows
 CROWN_ATTRIBUTE_ANTI_MAGE,Bonus damage against mages
 CROWN_ATTRIBUTE_REGENERATION,Health recovery per turn
@@ -785,7 +781,7 @@ CROWN_UNIT_REP_HAL_DESCRIPTION,Halberdiers trained at the city gates trust in di
 CROWN_UNIT_REP_HAM_DESCRIPTION,The Republic equips elite infantry with heavy armor and war hammers. Their attacks ignore half of target armor; Armor-Shredding Hammers grants advantage against armored units and shield bearers.
 CROWN_UNIT_REP_BAL_DESCRIPTION,"Arsenal craftsmen mount great crossbows on wheels for trained crews. Ballistae deliver heavy ranged fire and threaten aerial targets, but move slowly and require reloading."
 CROWN_UNIT_FALCON_DESCRIPTION,Falconers raise their birds from hatchlings to recognize banners and commands. Keen sight and swift flight make them effective scouts and harriers of isolated foes.
-CROWN_UNIT_REP_PEG_DESCRIPTION,"Pegasus riders practice the lance aloft, carrying the Republic's banners over the ridges. They flank swiftly and threaten large creatures, land cavalry and flying targets."
+CROWN_UNIT_REP_PEG_DESCRIPTION,"Pegasus riders practice the lance aloft, carrying the Republic's banners over the ridges. They flank swiftly and threaten cavalry or flying targets."
 CROWN_UNIT_IMP_WYV_DESCRIPTION,Imperial wyvern riders master fierce mounts through harsh training and patrol the skies in armor. They provide durable aerial melee power and cross terrain to join the fighting.
 CROWN_RECRUIT_INSTANT,Produce immediately
 CROWN_RESEARCH_BUSY,Another technology is being researched
@@ -1267,7 +1263,7 @@ CROWN_ATTACK_REP_PCV_SABRE_DISPLAYNAME,Sabre slash
 CROWN_TECH_REPUBLIC_CLOSE_SHOT_NAME,Close Shot
 CROWN_TECH_REPUBLIC_TRAMPLING_NAME,Trampling
 CROWN_TECH_REPUBLIC_PCV_TARGETS,Your Pistol Cavalry
-CROWN_TECH_REPUBLIC_CLOSE_SHOT_DESC,Pistol attacks against land or flying cavalry gain <b>{Skill.technology-republic-close-shot.RollRules.Republic_PistolCavalry_PrimaryAttack.Advantage}</b> advantage.
+CROWN_TECH_REPUBLIC_CLOSE_SHOT_DESC,Pistol attacks against cavalry gain <b>{Skill.technology-republic-close-shot.RollRules.Republic_PistolCavalry_PrimaryAttack.Advantage}</b> advantage.
 CROWN_TECH_REPUBLIC_TRAMPLING_DESC,Sabre attacks against infantry gain <b>{Skill.technology-republic-trampling.RollRules.Republic_PistolCavalry_Sabre.Advantage}</b> advantage.
 CROWN_RELOAD_TURNS,"After each shooting group, reloading blocks shots for the next {0} complete own turns. Movement and legal melee remain available."
 CROWN_TAG_MAGE,Mage
@@ -1353,9 +1349,9 @@ CROWN_EFFECT_AutoPercentDecrease,Owned units meeting these conditions: {0} -{1}%
 CROWN_ANSE_DESC_anse-farm,Additional food each turn.
 CROWN_ANSE_DESC_anse-trade,Additional gold each turn.
 CROWN_ANSE_DESC_anse-barracks,"Reduces recruitment costs for owned infantry, archers, crossbowmen and firearm units."
-CROWN_ANSE_DESC_anse-stables,"Increases turn regeneration for owned beasts, land cavalry and flying cavalry."
+CROWN_ANSE_DESC_anse-stables,"Increases turn regeneration for owned beasts, cavalry."
 CROWN_ANSE_DESC_anse-forge,"Increases armor for owned infantry, archers, crossbowmen and firearm units."
-CROWN_ANSE_DESC_anse-cavalry-school,"Increases attack damage for owned beasts, land cavalry and flying cavalry."
+CROWN_ANSE_DESC_anse-cavalry-school,"Increases attack damage for owned beasts, cavalry."
 CROWN_SKILL_CATAPULT_NAME,Stone volley
 CROWN_SKILL_CATAPULT_DESC,Range {Cast.MinRange} to {Cast.Range} tiles; strike {Target.Count} random cells in the target area. Hits friend or foe. Uses the attack action and requires reloading.
 CROWN_SKILL_RELOAD_NAME,Reload
@@ -1631,7 +1627,7 @@ CROWN_HEADQUARTERS_GOBLIN_3_DISPLAYNAME,Chieftain's Fort
 CROWN_UNIT_GOB_BOY_DISPLAYNAME,Goblin Boy
 CROWN_UNIT_GOB_JAV_DISPLAYNAME,Goblin Javelin Thrower
 CROWN_UNIT_GOB_BAT_DISPLAYNAME,Bat
-CROWN_UNIT_GOB_BOY_DESCRIPTION,"A barefoot goblin armed with a club and a shabby square shield of broken wooden slats, suited to fighting infantry."
+CROWN_UNIT_GOB_BOY_DESCRIPTION,"A barefoot goblin armed with a club and a shabby square shield of broken wooden slats."
 CROWN_UNIT_GOB_JAV_DESCRIPTION,"A javelin thrower sheltered by a broken-plank shield who thrusts or sweeps his spear in close combat against cavalry and flying foes."
 CROWN_UNIT_GOB_BAT_DESCRIPTION,A riderless flying beast that uses agile wingbeats to pursue wounded targets.
 CROWN_ATTACK_GOB_BOY_PRIMARY_DISPLAYNAME,Club Strike
@@ -1642,14 +1638,20 @@ CROWN_TAG_RANGED,Ranged Troops
 CROWN_UNIT_GOB_ABR_DISPLAYNAME,Armored Boar Rider
 CROWN_UNIT_GOB_ABR_DESCRIPTION,"A boar rider with scrap iron armor, a chopper and a rough shield for mobile close combat."
 CROWN_UNIT_GOB_OGW_DISPLAYNAME,Ogre Warrior
-CROWN_UNIT_GOB_OGW_DESCRIPTION,"A giant warrior with a spiked club, strong against large foes but weaker when counterattacking."
+CROWN_UNIT_GOB_OGW_DESCRIPTION,"A giant warrior with a spiked club, strong against cavalry or flying foes but weaker when counterattacking."
 CROWN_UNIT_GOB_HPR_DISPLAYNAME,Goblin High Priest
 CROWN_UNIT_GOB_HPR_DESCRIPTION,"A high priest wielding a long staff, attacking a single target with magical lightning."
 CROWN_ATTACK_GOB_ABR_PRIMARY_DISPLAYNAME,Chopper
 CROWN_ATTACK_GOB_OGW_PRIMARY_DISPLAYNAME,Spiked Greatclub
 CROWN_ATTACK_GOB_HPR_PRIMARY_DISPLAYNAME,Thunder Strike
 CROWN_SKILL_GOBLIN_WRESTLER_NAME,Wrestler
-CROWN_SKILL_GOBLIN_WRESTLER_DESC,Has advantage when attacking large units.
+CROWN_SKILL_GOBLIN_WRESTLER_DESC,Has advantage when attacking cavalry or flying units.
+CROWN_SKILL_GRIZZIK_OGRE_VITALITY_NAME,Ogre Vitality
+CROWN_SKILL_GRIZZIK_OGRE_VITALITY_DESC,Maximum health increases by {Changes.Hp.Percent:0%}.
+CROWN_SKILL_GRIZZIK_OGRE_MELEE_NAME,Ogre Melee Strength
+CROWN_SKILL_GRIZZIK_OGRE_MELEE_DESC,Melee damage increases by {Changes.DamageMin.Percent:0%}.
+CROWN_SKILL_GRIZZIK_OGRE_RANGED_NAME,Ogre Throwing Strength
+CROWN_SKILL_GRIZZIK_OGRE_RANGED_DESC,Ranged damage increases by {Changes.DamageMin.Percent:0%}.
 CROWN_SKILL_GOBLIN_POOR_DEFENSE_NAME,Poor Defense
 CROWN_SKILL_GOBLIN_POOR_DEFENSE_DESC,Counterattack damage is reduced by {Changes.CounterDamageReduction.Flat}%.
 CROWN_ATTRIBUTE_COUNTER_DAMAGE_REDUCTION,Counterattack damage reduction (%)
@@ -1711,21 +1713,7 @@ CROWN_AI_FACTOR_BARON_GOLD_COMFORT,Healthy net gold income ({0}) favors advancem
 CROWN_AI_FACTOR_BARON_GOLD_ABUNDANT,Abundant net gold income ({0}) further favors advancement
 CROWN_AI_FACTOR_BARON_GOLD_POOR,Insufficient net gold income ({0}) lowers advancement preference
 CROWN_AI_FACTOR_BARON_SAVE_KNIGHTS,Healthy net gold income ({0}) defers research to unlock knights
-CROWN_BONUS_Recruitment,Recruitment discount
-CROWN_BONUS_Attack,Blade bonus
-CROWN_BONUS_Health,Health bonus
-CROWN_BONUS_Armor,Armor bonus
-CROWN_BONUS_NoCandidate,No unit type can receive this bonus
-CROWN_BONUS_InvalidSource,Assign the current completed building first
-CROWN_BONUS_AlreadyAssigned,This source is already assigned
-CROWN_BONUS_InvalidUnit,Choose an ordinary unit type from your faction
 CROWN_BONUS_Locked,Requires headquarters tier {0}
-CROWN_BONUS_DuplicateKind,This unit type already has this bonus category
-CROWN_BONUS_Full,All bonus slots are occupied
-CROWN_BONUS_Reserve,Reserve eligible unit types for other buildings under construction
-CROWN_BONUS_Required,Select a unit type to continue
-CROWN_BONUS_Assigned,Assigned {1} to {0}
-CROWN_BONUS_AssignAction,Confirm assignment
 CROWN_ANSE_BONUS_recruitment,Recruitment Yard
 CROWN_ANSE_BONUS_blade,Sword Forge
 CROWN_ANSE_BONUS_hospital,Herbal Clinic
@@ -1738,14 +1726,14 @@ CROWN_ANSE_BONUS_hospital_1,Herbal Clinic I
 CROWN_ANSE_BONUS_hospital_2,Herbal Clinic II
 CROWN_ANSE_BONUS_armorer_1,Armorer I
 CROWN_ANSE_BONUS_armorer_2,Armorer II
-CROWN_ANSE_BONUS_recruitment_Description_1,Food and gold recruitment costs -8%. Assign one unlocked ordinary unit type after completion.
-CROWN_ANSE_BONUS_recruitment_Description_2,Food and gold recruitment costs -12%. Upgrades the existing assignment; no additional slot or income; no headquarters tier requirement.
-CROWN_ANSE_BONUS_blade_Description_1,Ordinary attack minimum +1 and maximum +2. Assign one unlocked ordinary unit type after completion.
-CROWN_ANSE_BONUS_blade_Description_2,Ordinary attack minimum +1 and maximum +4. Upgrades the existing assignment; no additional slot or income; no headquarters tier requirement.
-CROWN_ANSE_BONUS_hospital_Description_1,Maximum health +3 without healing. Assign one unlocked ordinary unit type after completion.
-CROWN_ANSE_BONUS_hospital_Description_2,Maximum health +5 without healing. Upgrades the existing assignment; no additional slot or income; no headquarters tier requirement.
-CROWN_ANSE_BONUS_armorer_Description_1,Armor +1. Assign one unlocked ordinary unit type after completion.
-CROWN_ANSE_BONUS_armorer_Description_2,Armor +2. Upgrades the existing assignment; no additional slot or income; no headquarters tier requirement.
+CROWN_ANSE_BONUS_recruitment_Description_1,Army-wide: Food and gold recruitment costs -8%.
+CROWN_ANSE_BONUS_recruitment_Description_2,Army-wide: Food and gold recruitment costs -12%.
+CROWN_ANSE_BONUS_blade_Description_1,Army-wide: Ordinary attack minimum +1 and maximum +2.
+CROWN_ANSE_BONUS_blade_Description_2,Army-wide: Ordinary attack minimum +1 and maximum +4.
+CROWN_ANSE_BONUS_hospital_Description_1,Army-wide: Maximum health +3 without healing.
+CROWN_ANSE_BONUS_hospital_Description_2,Army-wide: Maximum health +5 without healing.
+CROWN_ANSE_BONUS_armorer_Description_1,Army-wide: Armor +1.
+CROWN_ANSE_BONUS_armorer_Description_2,Army-wide: Armor +2.
 CROWN_ANSE_BONUS_NorthWest,Recruitment Yard - North Island West
 CROWN_ANSE_BONUS_NorthEast,Recruitment Yard - North Island East
 CROWN_ANSE_BONUS_WestNorth,Sword Forge - West Island North
@@ -1756,28 +1744,9 @@ CROWN_ANSE_BONUS_SouthWest,Armorer - South Island West
 CROWN_ANSE_BONUS_SouthEast,Armorer - South Island East
 CROWN_ANSE_BONUS_MapDescription,Nine islands linked by double-width bridges. Each outer island has two unit-bonus sites; central camp and corner villages remain.
 
-CROWN_BONUS_UI_Built,"Building complete · {0}"
-CROWN_BONUS_UI_Progress,"Assignment {0} / {1}"
-CROWN_BONUS_UI_Source,"Source: {0}"
-CROWN_BONUS_UI_Target,"Assigned to: {0}"
-CROWN_BONUS_UI_Level,"Tier {0}"
-CROWN_BONUS_UI_Choose,"Choose a unit type"
-CROWN_BONUS_UI_Instruction,"Choose one unit type to continue."
-CROWN_BONUS_UI_Confirm,"Confirm assignment"
-CROWN_BONUS_UI_Before,"Before"
-CROWN_BONUS_UI_After,"After"
-CROWN_BONUS_UI_Applies,"For this unit type: {0}"
-CROWN_BONUS_UI_Ready,"Confirm to apply to this unit type."
-CROWN_BONUS_UI_Persistent,"Applies to existing units and future recruits of this type."
-CROWN_BONUS_UI_HealthNote,"Raises maximum health without healing current health."
+CROWN_ROSTER_GLOBAL_BONUSES,Global bonuses
 CROWN_BONUS_UI_Overview,Unit overview
 CROWN_BONUS_UI_Recruit,Recruit
-CROWN_BONUS_UI_SingleSource,"One building supports one unit type."
-CROWN_BONUS_UI_FromBuilding,"Effect from {0}"
-CROWN_BONUS_UI_ShortRecruitment,"Recruitment cost {0}%"
-CROWN_BONUS_UI_ShortAttack,"Normal damage {0} to {1}"
-CROWN_BONUS_UI_ShortHealth,"Maximum HP {0}"
-CROWN_BONUS_UI_ShortArmor,"Armor {0}"
 CROWN_RECRUIT_ENABLED,Unit production enabled
 CROWN_RECRUIT_DISABLED,Unit production disabled
 CROWN_RECRUIT_NO_PLACEMENT,No eligible settlement can deploy this unit
@@ -1791,11 +1760,6 @@ CROWN_ANSE_VARIANT_EAST,Village - East gate
 CROWN_EDITOR_Terrain4,Mountain
 CROWN_AI_FACTOR_UPGRADE_NEUTRAL_SHORTAGE,Insufficient forces assigned to nearby neutral settlements
 CROWN_AI_FACTOR_CAPTURE_LEAVE_SITE,Attack requires leaving the neutral settlement being captured
-CROWN_BONUS_UI_PlanTitle,"Choose a unit type before building"
-CROWN_BONUS_UI_BuildCost,"Construction cost: {0} food · {1} gold"
-CROWN_BONUS_UI_PlanInstruction,"Choose a unit type, review its bonus and slots, then confirm."
-CROWN_BONUS_UI_BuildConfirm,"Confirm and build"
-CROWN_BONUS_UI_PlanReady,"Resources are spent only after confirmation."
 
 CROWN_TRIBUTE_INSUFFICIENT,"Insufficient tribute"
 CROWN_TRIBUTE_STOCK,"Tribute {0}"
@@ -1835,9 +1799,9 @@ CROWN_NOR_ATTACK_STAFF,"Wooden Staff"
 CROWN_NOR_ATTACK_SWORD,"Sword"
 CROWN_NOR_ATTACK_GREATAXE,"Great Axe"
 "CROWN_UNIT_NOR_BDG_NAME","Border Guard"
-"CROWN_UNIT_NOR_BDG_DESC","A quilted border guard combines a back-slung bow with an anti-beast spear."
+"CROWN_UNIT_NOR_BDG_DESC","A quilted border guard combines a back-slung bow with a spear effective against cavalry or flying units."
 "CROWN_UNIT_NOR_WMK_NAME","Warrior Monk"
-"CROWN_UNIT_NOR_WMK_DESC","An armored mounted monk counters beasts and fliers with a mobile lance."
+"CROWN_UNIT_NOR_WMK_DESC","An armored mounted monk supports the front line with a lance."
 "CROWN_UNIT_NOR_OPR_NAME","Orthodox Priest"
 "CROWN_UNIT_NOR_OPR_DESC","An Orthodox priest fights with holy light and channels prayer to heal one ally."
 "CROWN_UNIT_NOR_FWY_NAME","Frost Wyvern"
@@ -2142,17 +2106,17 @@ CROWN_GRIZZIK_ROCKETOGRE_SUMMON_DESC,Summon one rocket ogre within {Cast.Range} 
 CROWN_GRIZZIK_OGREHUNTER_SUMMON_DESC,Summon one ogre hunter within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
 CROWN_GRIZZIK_GRENADIERHUNTER_SUMMON_DESC,Summon one grenadier hunter within {Cast.Range} cell for {Summon.Lifetime} own turns. Requires a clear {Summon.FootprintWidth}×{Summon.FootprintHeight} footprint. Costs {SpCost} SP; {Cooldown}-turn cooldown; uses the attack action.
 CROWN_GRIZZIK_S1_WARRIOR_DESC,"Improves health, armor and melee attacks. Alone: {Skill.grizzik-summon-warrior.Summon.Hp} HP, {Skill.grizzik-summon-warrior.Summon.Armor} armor, {Skill.grizzik-summon-warrior.Summon.Move} movement and {Skill.grizzik-summon-warrior.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
-CROWN_GRIZZIK_S1_SPEARMAN_DESC,"Improves health and melee attacks, with a bonus against large or flying targets. Alone: {Skill.grizzik-summon-spearman.Summon.Hp} HP, {Skill.grizzik-summon-spearman.Summon.Armor} armor, {Skill.grizzik-summon-spearman.Summon.Move} movement and {Skill.grizzik-summon-spearman.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
-CROWN_GRIZZIK_S1_ARCHER_DESC,"Improves health and unlocks ranged attacks; combines with Warrior or Spearman to gain Skirmisher. Alone: {Skill.grizzik-summon-archer.Summon.Hp} HP, {Skill.grizzik-summon-archer.Summon.Armor} armor, {Skill.grizzik-summon-archer.Summon.Move} movement and {Skill.grizzik-summon-archer.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
-CROWN_GRIZZIK_S1_BOMBER_DESC,"Improves health and grants Splash; ranged attacks are disabled when combined with Warrior or Spearman without Archer. Alone: {Skill.grizzik-summon-bomber.Summon.Hp} HP, {Skill.grizzik-summon-bomber.Summon.Armor} armor, {Skill.grizzik-summon-bomber.Summon.Move} movement and {Skill.grizzik-summon-bomber.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S1_SPEARMAN_DESC,"Improves health and adds 2 to minimum and 3 to maximum melee damage, with a bonus against cavalry or flying targets. Alone: {Skill.grizzik-summon-spearman.Summon.Hp} HP, {Skill.grizzik-summon-spearman.Summon.Armor} armor, {Skill.grizzik-summon-spearman.Summon.Move} movement and {Skill.grizzik-summon-spearman.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S1_ARCHER_DESC,"Improves health, unlocks ranged attacks with +2 to minimum and +3 to maximum ranged damage, and adds 3 damage against flying targets. Combines with Warrior or Spearman to gain Skirmisher. Alone: {Skill.grizzik-summon-archer.Summon.Hp} HP, {Skill.grizzik-summon-archer.Summon.Armor} armor, {Skill.grizzik-summon-archer.Summon.Move} movement and {Skill.grizzik-summon-archer.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S1_BOMBER_DESC,"Improves health and adds 2–3 melee damage and 1–2 ranged damage. Grants a range-2 thrown attack and Splash; bows retain their range; ranged attacks are disabled when combined with Warrior or Spearman without Archer. Alone: {Skill.grizzik-summon-bomber.Summon.Hp} HP, {Skill.grizzik-summon-bomber.Summon.Armor} armor, {Skill.grizzik-summon-bomber.Summon.Move} movement and {Skill.grizzik-summon-bomber.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
 CROWN_GRIZZIK_S1_BOAR_DESC,"Improves health, movement and attacks, adding mounted movement. Alone: {Skill.grizzik-summon-boar.Summon.Hp} HP, {Skill.grizzik-summon-boar.Summon.Armor} armor, {Skill.grizzik-summon-boar.Summon.Move} movement and {Skill.grizzik-summon-boar.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
-CROWN_GRIZZIK_S1_OGRE_DESC,"Improves health and attacks, using a large footprint and Poor Defense. Alone: {Skill.grizzik-summon-ogre.Summon.Hp} HP, {Skill.grizzik-summon-ogre.Summon.Armor} armor, {Skill.grizzik-summon-ogre.Summon.Move} movement and {Skill.grizzik-summon-ogre.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S1_OGRE_DESC,"Increases health by {Skill.grizzik-ogre-vitality.Changes.Hp.Percent:0%}, melee damage by {Skill.grizzik-ogre-melee.Changes.DamageMin.Percent:0%} and available ranged damage by {Skill.grizzik-ogre-ranged.Changes.DamageMin.Percent:0%}, using a large footprint and Poor Defense. Alone: {Skill.grizzik-summon-ogre.Summon.Hp} HP, {Skill.grizzik-summon-ogre.Summon.Armor} armor, {Skill.grizzik-summon-ogre.Summon.Move} movement and {Skill.grizzik-summon-ogre.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
 CROWN_GRIZZIK_S2_WARRIOR_DESC,"Improves health, armor and melee attacks. Alone: {Skill.grizzik-summon-warrior.Summon.Hp} HP, {Skill.grizzik-summon-warrior.Summon.Armor} armor, {Skill.grizzik-summon-warrior.Summon.Move} movement and {Skill.grizzik-summon-warrior.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
-CROWN_GRIZZIK_S2_SPEARMAN_DESC,"Improves health and melee attacks, with a bonus against large or flying targets. Alone: {Skill.grizzik-summon-spearman.Summon.Hp} HP, {Skill.grizzik-summon-spearman.Summon.Armor} armor, {Skill.grizzik-summon-spearman.Summon.Move} movement and {Skill.grizzik-summon-spearman.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
-CROWN_GRIZZIK_S2_ARCHER_DESC,"Improves health and unlocks ranged attacks; combines with Warrior or Spearman to gain Skirmisher. Alone: {Skill.grizzik-summon-archer.Summon.Hp} HP, {Skill.grizzik-summon-archer.Summon.Armor} armor, {Skill.grizzik-summon-archer.Summon.Move} movement and {Skill.grizzik-summon-archer.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
-CROWN_GRIZZIK_S2_BOMBER_DESC,"Improves health and grants Splash; ranged attacks are disabled when combined with Warrior or Spearman without Archer. Alone: {Skill.grizzik-summon-bomber.Summon.Hp} HP, {Skill.grizzik-summon-bomber.Summon.Armor} armor, {Skill.grizzik-summon-bomber.Summon.Move} movement and {Skill.grizzik-summon-bomber.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S2_SPEARMAN_DESC,"Improves health and adds 2 to minimum and 3 to maximum melee damage, with a bonus against cavalry or flying targets. Alone: {Skill.grizzik-summon-spearman.Summon.Hp} HP, {Skill.grizzik-summon-spearman.Summon.Armor} armor, {Skill.grizzik-summon-spearman.Summon.Move} movement and {Skill.grizzik-summon-spearman.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S2_ARCHER_DESC,"Improves health, unlocks ranged attacks with +2 to minimum and +3 to maximum ranged damage, and adds 3 damage against flying targets. Combines with Warrior or Spearman to gain Skirmisher. Alone: {Skill.grizzik-summon-archer.Summon.Hp} HP, {Skill.grizzik-summon-archer.Summon.Armor} armor, {Skill.grizzik-summon-archer.Summon.Move} movement and {Skill.grizzik-summon-archer.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S2_BOMBER_DESC,"Improves health and adds 2–3 melee damage and 1–2 ranged damage. Grants a range-2 thrown attack and Splash; bows retain their range; ranged attacks are disabled when combined with Warrior or Spearman without Archer. Alone: {Skill.grizzik-summon-bomber.Summon.Hp} HP, {Skill.grizzik-summon-bomber.Summon.Armor} armor, {Skill.grizzik-summon-bomber.Summon.Move} movement and {Skill.grizzik-summon-bomber.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
 CROWN_GRIZZIK_S2_BOAR_DESC,"Improves health, movement and attacks, adding mounted movement. Alone: {Skill.grizzik-summon-boar.Summon.Hp} HP, {Skill.grizzik-summon-boar.Summon.Armor} armor, {Skill.grizzik-summon-boar.Summon.Move} movement and {Skill.grizzik-summon-boar.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
-CROWN_GRIZZIK_S2_OGRE_DESC,"Improves health and attacks, using a large footprint and Poor Defense. Alone: {Skill.grizzik-summon-ogre.Summon.Hp} HP, {Skill.grizzik-summon-ogre.Summon.Armor} armor, {Skill.grizzik-summon-ogre.Summon.Move} movement and {Skill.grizzik-summon-ogre.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
+CROWN_GRIZZIK_S2_OGRE_DESC,"Increases health by {Skill.grizzik-ogre-vitality.Changes.Hp.Percent:0%}, melee damage by {Skill.grizzik-ogre-melee.Changes.DamageMin.Percent:0%} and available ranged damage by {Skill.grizzik-ogre-ranged.Changes.DamageMin.Percent:0%}, using a large footprint and Poor Defense. Alone: {Skill.grizzik-summon-ogre.Summon.Hp} HP, {Skill.grizzik-summon-ogre.Summon.Armor} armor, {Skill.grizzik-summon-ogre.Summon.Move} movement and {Skill.grizzik-summon-ogre.SpCost} SP summon cost. Combines with other types in this slot and locks the same type in the other slot."
 CROWN_COMBAT_DAMAGE_LABEL,Damage
 CROWN_COMBAT_HEAL_LABEL,Healing
 CROWN_COMBAT_HP_LABEL,Health
@@ -2464,8 +2428,8 @@ CROWN_TECH_NORTHERN_HORSE_ARMOR_3_NAME,Cavalry Armor III
 CROWN_TECH_NORTHERN_HORSE_ARMOR_3_DESC,Cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
 CROWN_TECH_NORTHERN_HORSE_ARMOR_3_TARGETS,Cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
 CROWN_TECH_NORTHERN_BLOODLINE_NAME,Bloodline
-CROWN_TECH_NORTHERN_BLOODLINE_DESC,Land cavalry and flying cavalry maximum health <b>+{Changes.Hp.Flat}</b>.
-CROWN_TECH_NORTHERN_BLOODLINE_TARGETS,Land cavalry and flying cavalry maximum health <b>+{Changes.Hp.Flat}</b>.
+CROWN_TECH_NORTHERN_BLOODLINE_DESC,Cavalry maximum health <b>+{Changes.Hp.Flat}</b>.
+CROWN_TECH_NORTHERN_BLOODLINE_TARGETS,Cavalry maximum health <b>+{Changes.Hp.Flat}</b>.
 CROWN_TECH_NORTHERN_CENTRALIZATION_NAME,Centralization
 CROWN_TECH_NORTHERN_CENTRALIZATION_DESC,Settlement tribute income ×{Multiplier:0.##}.
 CROWN_TECH_NORTHERN_CENTRALIZATION_TARGETS,Centralization
@@ -2581,7 +2545,7 @@ CROWN_TECH_GOBLIN_SOUL_SIPHON_PASSIVE_DESC,Goblin Shamans restore {SelfRestoreSp
 CROWN_TECH_GOBLIN_HEAVY_POWDER_NAME,Heavy Powder Charge
 CROWN_TECH_GOBLIN_HEAVY_POWDER_DESC,Goblin Mortar bombardment gains +{Changes.DamageMin.Flat} minimum and +{Changes.DamageMax.Flat} maximum damage.
 CROWN_TECH_GOBLIN_GIANT_WRESTLING_NAME,Giant Wrestling
-CROWN_TECH_GOBLIN_GIANT_WRESTLING_DESC,Ogre Warriors gain +{Changes.AntiLarge.Flat} damage against large units.
+CROWN_TECH_GOBLIN_GIANT_WRESTLING_DESC,Ogre Warriors gain +{Changes.AntiCavalryOrFlying.Flat} damage against cavalry or flying units.
 CROWN_TECH_GOBLIN_HEALING_CHAIN_NAME,Renewal Chant
 CROWN_TECH_GOBLIN_HEALING_CHAIN_DESC,Each bounce of Healing Wave gains +{Changes.HealMin.Flat} minimum and +{Changes.HealMax.Flat} maximum healing.
 CROWN_TECH_GOBLIN_LIGHTNING_CHAIN_NAME,Lightning Chant

@@ -75,4 +75,4 @@
 
 战场临时护盾复用 `Assets/Resources/Crown/Art/UI/Crown_AttributeIcons.png` 的盾形，以浅金乘色和独立“+数值”徽章显示，位于单位底部既有状态区。获取、减少和到期沿同一短暂缩放及当前单位轮廓的淡金反馈，零值淡出隐藏；HP/SP条保持独立。普通与强化伤害复用 `CrownUnit.prefab` 的同一TMP字体及深色描边材质，强化字号24、普通16，位移15/10，时长相同；每单位独立实例，避开HUD遮挡范围。
 
-单位加成的四类单主体图标及槽位复用说明见[单位加成图标](unit-bonus/unit-bonus.md)，沿用 UI-STYLE-001。
+单位一览的兵种肖像、总部缩略图和资源图标沿用 UI-STYLE-001，见[单位一览](unit-bonus/unit-bonus.md)。

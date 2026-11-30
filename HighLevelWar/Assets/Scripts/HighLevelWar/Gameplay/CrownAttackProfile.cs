@@ -103,8 +103,8 @@ namespace HighLevelWar
             // Existing technology modifiers apply to each attack's own base value.
             var attribute=tag switch
             {
-                ECrownUnitTag.Infantry=>ECrownAttribute.AntiInfantry, ECrownUnitTag.Large=>ECrownAttribute.AntiLarge, ECrownUnitTag.Armored=>ECrownAttribute.AntiArmor,
-                ECrownUnitTag.Flying=>ECrownAttribute.AntiFlying, ECrownUnitTag.Archer=>ECrownAttribute.AntiArcher,
+                ECrownUnitTag.Infantry=>ECrownAttribute.AntiInfantry, ECrownUnitTag.Armored=>ECrownAttribute.AntiArmor,
+                ECrownUnitTag.CavalryOrFlying=>ECrownAttribute.AntiCavalryOrFlying, ECrownUnitTag.Archer=>ECrownAttribute.AntiArcher,
                 ECrownUnitTag.ArchersOrMages=>ECrownAttribute.AntiArcherOrMage, ECrownUnitTag.Mage=>ECrownAttribute.AntiMage,
                 _=>ECrownAttribute.Count
             };
@@ -191,18 +191,17 @@ namespace HighLevelWar
                 InRange(distance,attack.MinRange,attack.MaxRange);
         internal static bool InRange(int distance,int minimum,int maximum)=>distance>=minimum && distance<=maximum;
 
-        public static bool MatchesBonusTag(ECrownUnitTag bonusTag,ECrownUnitTag targetTags,bool targetLarge)
+        public static bool MatchesBonusTag(ECrownUnitTag bonusTag,ECrownUnitTag targetTags)
         {
             if(bonusTag==ECrownUnitTag.None)return false;
-            if((bonusTag&ECrownUnitTag.Large)!=0 && targetLarge)return true;
             if((bonusTag&ECrownUnitTag.Archer)!=0)bonusTag|=ECrownUnitTag.Crossbow;
             return (targetTags & bonusTag)!=0;
         }
-        public static int Bonus(CrownAttackProfile attack,ICrownUnitStats target)=>Bonus(attack,target.Tags,target.Large);
-        public static int Bonus(CrownAttackProfile attack,ECrownUnitTag targetTags,bool targetLarge)
+        public static int Bonus(CrownAttackProfile attack,ICrownUnitStats target)=>Bonus(attack,target.Tags);
+        public static int Bonus(CrownAttackProfile attack,ECrownUnitTag targetTags)
         {
             long result=0;
-            foreach(var tag in attack.BonusKinds)if(MatchesBonusTag(tag,targetTags,targetLarge))result+=attack.BonusForTag(tag);
+            foreach(var tag in attack.BonusKinds)if(MatchesBonusTag(tag,targetTags))result+=attack.BonusForTag(tag);
             return (int)Math.Min(int.MaxValue,result);
         }
     }

@@ -76,7 +76,7 @@
                 },
                 "FromTask": "Entry",
                 "FromPort": 3,
-                "ToTask": "LargeTargets",
+                "ToTask": "CavalryOrFlyingTargets",
                 "FieldName": "Tasks",
                 "Index": 1,
                 "TaskType": "null",
@@ -109,7 +109,7 @@
                 }
             }
         },
-        "2, Key": "LargeTargets.Tasks",
+        "2, Key": "CavalryOrFlyingTargets.Tasks",
         "2, Value": {
             "Default.TypeInfo": {
                 "SpecialType": "List",
@@ -121,9 +121,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "LargeTargets",
+                "FromTask": "CavalryOrFlyingTargets",
                 "FromPort": 3,
-                "ToTask": "LargeTargetsRead",
+                "ToTask": "CavalryOrFlyingTargetsRead",
                 "FieldName": "Tasks",
                 "Index": 0,
                 "TaskType": "null",
@@ -140,9 +140,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "LargeTargets",
+                "FromTask": "CavalryOrFlyingTargets",
                 "FromPort": 3,
-                "ToTask": "LargeTargetsMultiply",
+                "ToTask": "CavalryOrFlyingTargetsMultiply",
                 "FieldName": "Tasks",
                 "Index": 1,
                 "TaskType": "null",
@@ -159,9 +159,9 @@
                 "Default.TypeInfo": {
                     "FullType": "BbxCommon.GraphNodeLineEditData"
                 },
-                "FromTask": "LargeTargets",
+                "FromTask": "CavalryOrFlyingTargets",
                 "FromPort": 3,
-                "ToTask": "LargeTargetsAdd",
+                "ToTask": "CavalryOrFlyingTargetsAdd",
                 "FieldName": "Tasks",
                 "Index": 2,
                 "TaskType": "null",
@@ -439,12 +439,12 @@
                 }
             }
         },
-        "3, Key": "LargeTargets",
+        "3, Key": "CavalryOrFlyingTargets",
         "3, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "LargeTargets",
+            "Name": "CavalryOrFlyingTargets",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -502,12 +502,12 @@
                 }
             }
         },
-        "4, Key": "LargeTargetsRead",
+        "4, Key": "CavalryOrFlyingTargetsRead",
         "4, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "LargeTargetsRead",
+            "Name": "CavalryOrFlyingTargetsRead",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -601,16 +601,16 @@
                         },
                         "Value": "Blackboard"
                     },
-                    "Value": "Mobilization.Fact.EnemyTag.Large"
+                    "Value": "Mobilization.Fact.EnemyTag.CavalryOrFlying"
                 }
             }
         },
-        "5, Key": "LargeTargetsMultiply",
+        "5, Key": "CavalryOrFlyingTargetsMultiply",
         "5, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "LargeTargetsMultiply",
+            "Name": "CavalryOrFlyingTargetsMultiply",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -708,12 +708,12 @@
                 }
             }
         },
-        "6, Key": "LargeTargetsAdd",
+        "6, Key": "CavalryOrFlyingTargetsAdd",
         "6, Value": {
             "Default.TypeInfo": {
                 "FullType": "BbxCommon.GraphNodeEditData"
             },
-            "Name": "LargeTargetsAdd",
+            "Name": "CavalryOrFlyingTargetsAdd",
             "Pos": {
                 "Default.TypeInfo": {
                     "FullType": "Godot.Vector2"
@@ -1184,6 +1184,6 @@
             }
         }
     },
-    "m_FilePath": "D:\\Git\\HighLevelWar\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiRepublicConsulFoodMilitiaFormationScore",
+    "m_FilePath": "D:\\Git\\WarGlory\\HighLevelWar\\Assets\\Resources\\Crown\\Task\\AiRepublicConsulFoodMilitiaFormationScore",
     "m_BindingContextType": "TaskContextCrownAi"
 }

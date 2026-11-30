@@ -162,8 +162,6 @@ namespace HighLevelWar
                     tooltip=heroPreview.ActiveAbilityTooltip ?? preview;
                 }
             }
-            if(unitOverview!=null && unitOverview.gameObject.activeInHierarchy)
-                tooltip=UiApi.GetUiController<CrownUnitBonusTooltipController>()?.VisiblePanelFor(unitOverview) ?? tooltip;
 
             if(tooltip!=null && tooltip.gameObject.activeInHierarchy)
             {

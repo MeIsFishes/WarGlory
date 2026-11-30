@@ -344,7 +344,7 @@ namespace HighLevelWar.Editor
                 Check(CrownDelayedAreaRules.Problem(state,second,orb,cell)!=null,"maximum orb rejects another injection");
                 second.Acted=false;second.Sp=0;Check(Cast(second)!=null && area.Injections==4,"insufficient SP cannot alter orb");
                 var mortar=DataApi.GetData<CrownUnitCsvData>("Goblin_GoblinMortar");
-                Check(mortar.FootprintWidth==1 && mortar.FootprintHeight==1 && !mortar.Large,"mortar is a small 1x1 unit");
+                Check(mortar.FootprintWidth==1 && mortar.FootprintHeight==1,"mortar is a small 1x1 unit");
                 var mortarUnit=CrownEconomyRules.AddUnit(state,mortar.Id,0,new CrownCell(9,8),false,shield:0);
                 Check(CrownBoardRules.UnitAt(state,new CrownCell(9,8))==mortarUnit && CrownBoardRules.UnitAt(state,new CrownCell(10,8))!=mortarUnit,"mortar occupies only its own cell");
                 state.Events.Clear();state.Events.Add(new CrownBattleEvent{Kind="区域注入",Area=area.Copy(),HasEffectOrigin=true,EffectOrigin=CrownBoardRules.Footprint(second).Center});

@@ -50,7 +50,7 @@ namespace HighLevelWar
         {
             if(amount<=0 || target==null || target.Hp<=0)return;
             // Existing fixed effects retain their integer rounding before preparation callbacks.
-            int resolved=DamageFromStats(amount,0,false,0,sourceReduction:CrownIncomingDamageListeners.Reduction(tags,CrownBoardRules.UnitData(target)));
+            int resolved=DamageFromStats(amount,0,sourceReduction:CrownIncomingDamageListeners.Reduction(tags,CrownBoardRules.UnitData(target)));
             ApplyMitigatedEffectDamage(state,creatorId,owner,target,resolved,skillId,true,hitType:hitType,presentation:presentation,tags:tags);
         }
 

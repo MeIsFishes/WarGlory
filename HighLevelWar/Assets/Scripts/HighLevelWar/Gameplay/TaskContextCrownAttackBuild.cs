@@ -47,11 +47,10 @@ namespace HighLevelWar
                 Data.Bonus=CrownAttackRules.Bonus(attack,target);Data.Reduction=CrownCombatRules.SourceReduction(attack,target);
                 foreach(var tag in attack.BonusKinds)
                 {
-                    if(!CrownAttackRules.MatchesBonusTag(tag,target.Tags,target.Large))continue;
+                    if(!CrownAttackRules.MatchesBonusTag(tag,target.Tags))continue;
                     int value=attack.BonusForTag(tag);if(value==0)continue;
                     var label=tag&target.Tags;
                     if((tag&ECrownUnitTag.Archer)!=0 && (target.Tags&ECrownUnitTag.Crossbow)!=0)label|=ECrownUnitTag.Archer;
-                    if((tag&ECrownUnitTag.Large)!=0 && target.Large)label|=ECrownUnitTag.Large;
                     if((label&ECrownUnitTag.Archer)!=0)label&=~ECrownUnitTag.Crossbow;
                     Data.AddFactor(new CrownAttackFactor{Kind=ECrownAttackFactorKind.DamageBonus,Amount=value,LocKey=BonusLocKey,LabelTags=label});
                 }

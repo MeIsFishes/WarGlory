@@ -16,7 +16,7 @@ ID：`Goblin_BoarRider`；哥布林二本普通兵种，大王寨保留招募。
 
 ## 4. 攻击与特殊行为
 
-单目标近战物理；身份LandCavalry、Cavalry。
+单目标近战物理；身份Cavalry。
 
 ## 5. 天生技能
 

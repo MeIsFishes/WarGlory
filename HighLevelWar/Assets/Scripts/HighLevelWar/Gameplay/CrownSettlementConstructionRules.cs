@@ -148,8 +148,6 @@ namespace HighLevelWar
                 var stage=Stage(definition,stageId,out var route);
                 string problem=Eligibility(definition,building,stage,route);
                 if(problem!=null){errors.Add(problem);return errors;}
-                problem=CrownUnitBonusRules.ConstructionProblem(state,building,stage);
-                if(problem!=null){errors.Add(problem);return errors;}
                 // Authoritative ActiveMap is a frozen configuration. Recheck before paying, including cross-site effects.
                 CrownSettlementCombinationRules.Validate(CrownBoardRules.Map(state));
                 if(includeResources)
@@ -165,21 +163,12 @@ namespace HighLevelWar
             return errors;
         }
 
-        public static string Start(CrownBattleState state,CrownBuildingState building,string stageId,string bonusUnitId=null)
+        public static string Start(CrownBattleState state,CrownBuildingState building,string stageId)
         {
             using var resources=CrownResourceRules.Batch(state);
             var problems=Problems(state,building,stageId);
             if(problems.Count>0)return string.Join("\n",problems);
             var definition=Definition(state,building);var stage=Stage(definition,stageId,out var route);var army=state.Armies[building.Owner];
-            if(CrownUnitBonusRules.RequiresConstructionSelection(state,building,stageId))
-            {
-                string problem=string.IsNullOrEmpty(bonusUnitId)?LocApi.GetLocText("CROWN_BONUS_UI_Choose"):
-                    CrownUnitBonusRules.CandidateProblem(state,building,bonusUnitId,stageId);
-                if(problem!=null)return problem;
-                building.AssignedBonusUnitId=bonusUnitId;
-            }
-            else if(!string.IsNullOrEmpty(bonusUnitId) && bonusUnitId!=building.AssignedBonusUnitId)
-                return LocApi.GetLocText("CROWN_BONUS_AlreadyAssigned");
             var cost=Cost(state,building.Owner,stage);
             army.Economy.Food-=cost.Food;army.Economy.Gold-=cost.Gold;
             Complete(state,definition,building,stage,route);

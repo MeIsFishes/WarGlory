@@ -12,7 +12,7 @@
 | --- | --- |
 | CrownPlayerInfoComponent | 玩家槽位、身份、角色配置 ID、控制方式、阵营、队伍、颜色、己方回合与统计 |
 | CrownPlayerEconomyComponent | 库存、收入、据点收益来源及已提交资源通知 |
-| CrownPlayerProgressionComponent | 永久属性来源、单位加成容量、已完成科技、研究与属性缓存 |
+| CrownPlayerProgressionComponent | 永久属性来源、已完成科技、研究与属性缓存 |
 | CrownPlayerAiComponent | 开局作弊标记、发展计划、军事行动、编制和独立规划随机状态 |
 | CrownPlayerIntelComponent | 该玩家已有的观察者情报 |
 | CrownPlayerUnitsComponent | 该玩家存活单位的只读索引，引用正式池化单位 |

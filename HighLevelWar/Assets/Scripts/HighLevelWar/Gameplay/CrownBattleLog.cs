@@ -220,7 +220,6 @@ namespace HighLevelWar
                 case CrownActionKind.ReviveHero:return CrownLocalization.Token("CROWN_HERO_REVIVE_ACTION");
                 case CrownActionKind.Research:return CrownLocalization.Token("CROWN_TEXT_0147");
                 case CrownActionKind.Construction:return CrownLocalization.Token("CROWN_CONSTRUCTION_Order");
-                case CrownActionKind.AssignUnitBonus:return CrownLocalization.Token("CROWN_BONUS_AssignAction");
                 case CrownActionKind.Deploy:return CrownLocalization.Token("CROWN_TEXT_0148");case CrownActionKind.CancelOrder:return CrownLocalization.Token("CROWN_TEXT_0149");
                 case CrownActionKind.EndTurn:return CrownLocalization.Token("CROWN_TEXT_0150");case CrownActionKind.Surrender:return CrownLocalization.Token("CROWN_TEXT_0151");
                 default:return CrownLocalization.Token("CROWN_TEXT_0152");

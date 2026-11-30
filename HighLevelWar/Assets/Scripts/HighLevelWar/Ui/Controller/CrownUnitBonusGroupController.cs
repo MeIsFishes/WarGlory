@@ -24,7 +24,7 @@ namespace HighLevelWar
                 if(unit.Tier==tier)
                 {
                     var row=m_View.Rows.GetItem<CrownUnitBonusRowController>(index);
-                    row.Bind(battle,player,unit,null,null,null,showDivider:index<count-1);
+                    row.Bind(battle,player,unit,showDivider:index<count-1);
                     row.SetPosition(new Vector2(0,-12-index*104-52));index++;
                 }
             m_View.Divider.anchoredPosition=new Vector2(0,-height*.5f+1);

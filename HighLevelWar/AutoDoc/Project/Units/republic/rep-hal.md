@@ -26,7 +26,7 @@
 
 | 攻击 | 用途 | 请求动作组 | 限制与差异 |
 | --- | --- | --- | --- |
-| 主攻击 `Republic_Halberdier_PrimaryAttack` | 近战 / 物理 | `Primary` | 对骑兵或飞行单位有攻击加成；目标同时属于两类时，同组加成只计算一次。 |
+| 长戟刺击 `Republic_Halberdier_PrimaryAttack` | 近战 / 物理 | `Primary` | 对骑兵或飞行单位有攻击加成；目标同时属于两类时，同组加成只计算一次。 |
 
 ## 5. 天生技能
 

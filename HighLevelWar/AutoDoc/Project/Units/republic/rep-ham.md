@@ -26,7 +26,7 @@
 
 | 攻击 | 用途 | 请求动作组 | 限制与差异 |
 | --- | --- | --- | --- |
-| 主攻击 `Republic_WarhammerInfantry_PrimaryAttack` | 近战 / 物理 | `Primary` | 穿甲攻击，由现有构建入口计算目标护甲折减； |
+| 战锤重击 `Republic_WarhammerInfantry_PrimaryAttack` | 近战 / 物理 | `Primary` | 穿甲攻击，由现有构建入口计算目标护甲折减； |
 
 ## 5. 天生技能
 

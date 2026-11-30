@@ -119,8 +119,8 @@ namespace HighLevelWar
                 ECrownAttribute.HealMin or ECrownAttribute.HealMax or ECrownAttribute.HealRange => healing,
                 ECrownAttribute.ScatterCount => scatter,
                 ECrownAttribute.DamageMin or ECrownAttribute.DamageMax or ECrownAttribute.Strikes or
-                ECrownAttribute.MinRange or ECrownAttribute.MaxRange or ECrownAttribute.AntiLarge or
-                ECrownAttribute.AntiArmor or ECrownAttribute.AntiFlying or ECrownAttribute.AntiArcher or
+                ECrownAttribute.MinRange or ECrownAttribute.MaxRange or
+                ECrownAttribute.AntiArmor or ECrownAttribute.AntiCavalryOrFlying or ECrownAttribute.AntiArcher or
                 ECrownAttribute.AntiArcherOrMage or ECrownAttribute.AntiMage => attack,
                 _ => true
             };
@@ -182,15 +182,13 @@ namespace HighLevelWar
             try
             {
                 string prefix=SourcePrefix(building.Id);
-                CollectBuildingSources(definition,completed,sources,building.AssignedBonusUnitId);
+                CollectBuildingSources(definition,completed,sources);
                 ApplySources(state,building.Owner,prefix,sources);
             }
             finally{sources.CollectToPool();}
         }
-        private static void CollectBuildingSources(CrownBuildingDefinition definition,IReadOnlyList<CrownSettlementBuiltStage> completed,List<CrownAttributeSource> sources,string targetUnitId)
+        private static void CollectBuildingSources(CrownBuildingDefinition definition,IReadOnlyList<CrownSettlementBuiltStage> completed,List<CrownAttributeSource> sources)
         {
-            bool assignedBonus=CrownUnitBonusRules.Kind(definition)!=ECrownUnitBonusKind.None;
-            if(assignedBonus && string.IsNullOrEmpty(targetUnitId))return;
             string prefix=SourcePrefix(definition.Id);
             foreach(var built in completed)
             {
@@ -200,12 +198,8 @@ namespace HighLevelWar
                     if(effect.Kind==ECrownSettlementEffectKind.Attribute)
                     {
                         var source=BuildSource(effect,prefix+route.Id+":"+effect.Id,LocApi.GetLocText(definition.Name)+" / "+stage.DisplayName);
-                        if(assignedBonus)
-                        {
-                            source.UnitId=targetUnitId;
-                            if(CrownUnitBonusRules.Kind(definition)==ECrownUnitBonusKind.Attack)
-                                source.AttackExcludedTags|=ECrownAttackTag.Healing|ECrownAttackTag.Skill;
-                        }
+                        if(definition.SettlementMenu?.BonusKind==ECrownUnitBonusKind.Attack)
+                            source.AttackExcludedTags|=ECrownAttackTag.Healing|ECrownAttackTag.Skill;
                         sources.Add(source);
                     }
             }
@@ -217,7 +211,7 @@ namespace HighLevelWar
             var found=SimplePool<HashSet<string>>.Alloc();
             try
             {
-                CollectBuildingSources(definition,building.CompletedConstruction,expected,building.AssignedBonusUnitId);
+                CollectBuildingSources(definition,building.CompletedConstruction,expected);
                 string prefix=SourcePrefix(building.Id);
                 for(int player=0;player<state.Armies.Length;player++)
                 {

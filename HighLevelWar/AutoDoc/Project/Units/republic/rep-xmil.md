@@ -27,7 +27,7 @@
 
 | 攻击 | 用途 | 请求动作组 | 限制与差异 |
 | --- | --- | --- | --- |
-| 主攻击 `Republic_CrossbowMilitia_PrimaryAttack` | 远程 / 物理 | `Primary` | 射后有装填限制；间接射击；对Flying有攻击加成； |
+| 弩箭射击 `Republic_CrossbowMilitia_PrimaryAttack` | 远程 / 物理 | `Primary` | 射后有装填限制；间接射击；对Flying有攻击加成； |
 | 小刀攻击 `Shared_Dagger_MeleeAttack` | 近战 / 物理 | `Melee` | 按当前攻击目标与合法性条件使用 |
 
 ## 5. 天生技能

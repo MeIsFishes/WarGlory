@@ -192,12 +192,6 @@ namespace HighLevelWar
                 if(resourcesMissing)ShowResourceShortage();
                 return;
             }
-            if(kind==CrownActionKind.Construction && CrownUnitBonusRules.RequiresConstructionSelection(component.State,CrownBoardRules.Building(component.State,target),stageId))
-            {
-                CloseVillageActions();
-                UiApi.GetUiController<CrownUnitBonusAssignmentController>().OpenConstruction(component,target,stageId);
-                return;
-            }
             if(kind==CrownActionKind.CancelOrder)
             {
                 CloseVillageActions();

@@ -38,7 +38,7 @@
 | 技能 | 类型 | 当前效果 | 来源与触发 |
 | --- | --- | --- | --- |
 | 重装填 `reload` | 主动 | 消耗SP，立即清除装填状态；不消耗攻击动作，须先有装填状态。 | 科技「工业行会」`republic-industrial-guild`研究完成，单位满足筛选条件；主动点击施放；需要AttackBlocked装填状态 |
-| 抵近射击 `technology-republic-close-shot` | 被动 | 手枪攻击陆地骑兵或飞行骑兵时获得优势。 | 科技「抵近射击」`republic-close-shot`研究完成，单位满足筛选条件；获得后自动挂载，不可点击选中 |
+| 抵近射击 `technology-republic-close-shot` | 被动 | 手枪攻击骑兵时获得优势。 | 科技「抵近射击」`republic-close-shot`研究完成，单位满足筛选条件；获得后自动挂载，不可点击选中 |
 | 践踏 `technology-republic-trampling` | 被动 | 马刀攻击步兵时获得优势。 | 科技「践踏」`republic-trampling`研究完成，单位满足筛选条件；获得后自动挂载，不可点击选中 |
 
 此处列出授予独立技能ID的已实现途径；直接属性科技、英雄升级附加参数和武器自带的装填限制不另虚构为技能。科技来源还受拥有者阵营与研究合法性约束。

@@ -20,7 +20,7 @@ namespace HighLevelWar
     {
         public int Id, Owner, Hp, MaxHp, Shield, Attack, Strikes, Armor, ScatterCount, Move, MinRange, MaxRange;
         public int EffectiveArmor, Reduction;
-        public bool Armored, Large, Healer, Indirect, Reload, Scatter;
+        public bool Armored, Healer, Indirect, Reload, Scatter;
         public CrownUnitFootprint Footprint;
         public uint TerrainMask;
         // Optional presentation metadata. The decision code never reads this field.
@@ -87,7 +87,7 @@ namespace HighLevelWar
                     Id=unit.Id,Owner=unit.Owner,Hp=unit.Hp,MaxHp=d.Hp,Shield=checked(unit.Shield+unit.TemporaryShield),Attack=d.Attack,Strikes=d.Strikes,
                     Armor=d.Armor,ScatterCount=d.ScatterCount,Armored=(d.Tags & ECrownUnitTag.Armored)!=0,Move=d.Move,MinRange=d.MinRange,MaxRange=d.MaxRange,
                     EffectiveArmor=CrownCombatRules.Armor(s,unit),Reduction=0,
-                    Large=d.Large,Healer=d.Healer,Indirect=d.Indirect,Reload=d.Reload,Scatter=d.Scatter,
+                    Healer=d.Healer,Indirect=d.Indirect,Reload=d.Reload,Scatter=d.Scatter,
                     TerrainMask=CrownAttackData.TerrainMask(s,unit),Footprint=CrownBoardRules.Footprint(unit),Label=labelReader==null?null:labelReader(unit.Id)
                 });
             }
@@ -100,7 +100,7 @@ namespace HighLevelWar
             {
                 long bonus=0;
                 if(attack.BonusValues!=null)for(int i=0;i<attack.BonusValues.Length;i++)
-                    if(CrownAttackRules.MatchesBonusTag(attack.BonusTags[i],target.Tags,target.Large))bonus+=attack.BonusValues[i];
+                    if(CrownAttackRules.MatchesBonusTag(attack.BonusTags[i],target.Tags))bonus+=attack.BonusValues[i];
                 var mode=ObservedRoll(attack,attacker.Tags,target,targetHp).Mode;
                 bonus+=CrownAttackDynamicRules.HealthBonus(targetHp,attack.TargetHealthDamagePercent)+(mode==CrownAttackRollMode.Advantage?attack.AdvantageDamage:0);
                 best=Math.Max(best,(long)CrownCombatRules.ExpectedDamage(attack.Minimum,attack.Maximum,(int)Math.Min(int.MaxValue,bonus),CrownAttackData.EffectiveArmor(armor,attack.IgnoreArmorPercent),reduction,
@@ -123,7 +123,7 @@ namespace HighLevelWar
                     remaining=Math.Max(remaining,attack.ReloadRemaining);
                     long bonus=0;
                     if(attack.BonusValues!=null)for(int i=0;i<attack.BonusValues.Length;i++)
-                        if(CrownAttackRules.MatchesBonusTag(attack.BonusTags[i],target.Tags,target.Large))bonus+=attack.BonusValues[i];
+                        if(CrownAttackRules.MatchesBonusTag(attack.BonusTags[i],target.Tags))bonus+=attack.BonusValues[i];
                     var mode=ObservedRoll(attack,attacker.Tags,target,targetHp).Mode;
                     bonus+=CrownAttackDynamicRules.HealthBonus(targetHp,attack.TargetHealthDamagePercent)+(mode==CrownAttackRollMode.Advantage?attack.AdvantageDamage:0);
                     double damage=(double)CrownCombatRules.ExpectedDamage(attack.Minimum,attack.Maximum,(int)Math.Min(int.MaxValue,bonus),CrownAttackData.EffectiveArmor(armor,attack.IgnoreArmorPercent),0,
@@ -165,7 +165,7 @@ namespace HighLevelWar
                 try
                 {
                     var mode=CrownAttackRollRules.Combine(payload.RollAgainst(target.Tags,target.TerrainMask,target.Hp,target.MaxHp),target.IncomingRollRules?.Resolve(attack.Tags,attacker.Tags,target.Hp,target.MaxHp)??default).Mode;
-                    long dynamicBonus=CrownAttackRules.Bonus(attack,target.Tags,target.Large);
+                    long dynamicBonus=CrownAttackRules.Bonus(attack,target.Tags);
                     if(attacker is CrownUnitStats stats)dynamicBonus+=CrownAttackDynamicRules.HealthBonus(target.Hp,stats.CombatAttribute(ECrownAttribute.TargetHealthDamagePercent,attack.EffectiveTags))+
                         (mode==CrownAttackRollMode.Advantage?stats.CombatAttribute(ECrownAttribute.AdvantageDamage,attack.EffectiveTags):0);
                     int bonus=(int)Math.Min(int.MaxValue,dynamicBonus);

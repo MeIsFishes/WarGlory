@@ -363,7 +363,7 @@ namespace HighLevelWar.Editor
         private static void Military(CrownBuildingDefinition b,bool northSouth)
         {
             var foot=ECrownUnitTag.Infantry|ECrownUnitTag.Archer|ECrownUnitTag.Crossbow|ECrownUnitTag.Firearm;
-            var cavalry=ECrownUnitTag.Beast|ECrownUnitTag.LandCavalry|ECrownUnitTag.FlyingCavalry;
+            var cavalry=ECrownUnitTag.Beast|ECrownUnitTag.Cavalry;
             var a=Route(b,northSouth?"anse-barracks":"anse-forge",100,40);
             var c=Route(b,northSouth?"anse-stables":"anse-cavalry-school",100,40);
             if(northSouth){Effect(a,ECrownAttribute.Food,-15,foot,true);Effect(a,ECrownAttribute.Gold,-15,foot,true);Effect(c,ECrownAttribute.Regeneration,2,cavalry);}

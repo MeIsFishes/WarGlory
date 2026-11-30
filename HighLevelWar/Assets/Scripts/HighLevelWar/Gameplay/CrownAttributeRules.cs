@@ -298,7 +298,7 @@ namespace HighLevelWar
             ECrownAttribute.HealMin=>s.HealMin, ECrownAttribute.HealMax=>s.HealMax, ECrownAttribute.HealRange=>s.HealRange,
             ECrownAttribute.ForestPassage=>s is CrownUnitStats walker?walker.Attribute(key).Value(0):0,
             ECrownAttribute.AntiInfantry=>s is CrownUnitStats infantry?infantry.CombatAttribute(key,ECrownAttackTag.Melee|ECrownAttackTag.Physical):0,
-            ECrownAttribute.AntiLarge=>s.AntiLarge, ECrownAttribute.AntiArmor=>s.AntiArmor, ECrownAttribute.AntiFlying=>s.AntiFlying,
+            ECrownAttribute.AntiArmor=>s.AntiArmor, ECrownAttribute.AntiCavalryOrFlying=>s.AntiCavalryOrFlying,
             ECrownAttribute.AntiArcher=>s.AntiArcher, ECrownAttribute.AntiArcherOrMage=>s.AntiArcherOrMage, ECrownAttribute.AntiMage=>s.AntiMage, ECrownAttribute.Regeneration=>s.Regeneration, ECrownAttribute.ProductionCount=>s.ProductionCount, 
             ECrownAttribute.SpMax=>s is CrownUnitStats runtime?runtime.SpMax:(s as CrownUnitCsvData)?.SpMax??20,
             ECrownAttribute.SpRecovery=>s is CrownUnitStats current?current.SpRecovery:(s as CrownUnitCsvData)?.SpRecovery??5,
@@ -312,7 +312,7 @@ namespace HighLevelWar
             6=>FinalNumber(s.MinRange==s.MaxRange?s.MinRange.ToString():s.MinRange+"~"+s.MaxRange)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0074")+Describe(s,ECrownAttribute.MinRange,showFinal:false)+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0075")+Describe(s,ECrownAttribute.MaxRange,showFinal:false),
             _=>Tags(s)
         };
-        private static readonly string[] AttributeNames={"CROWN_TEXT_0076","CROWN_TEXT_0077","CROWN_TEXT_0078","CROWN_TEXT_0079","CROWN_TEXT_0080","CROWN_TEXT_0081","CROWN_TEXT_0018","CROWN_TEXT_0082","CROWN_TEXT_0083","CROWN_TEXT_0084","CROWN_TEXT_0085","CROWN_TEXT_0086",null,null,"CROWN_TEXT_0089","CROWN_TEXT_0090","CROWN_TEXT_0091","CROWN_TEXT_0092","CROWN_TEXT_0093","CROWN_TEXT_0094","CROWN_ATTRIBUTE_ANTI_FLYING","CROWN_ATTRIBUTE_ANTI_ARCHER","CROWN_ATTRIBUTE_ANTI_MAGE",null,"CROWN_ATTRIBUTE_REGENERATION","CROWN_ATTRIBUTE_PRODUCTION_COUNT","CROWN_ATTRIBUTE_ANTI_ARCHER_OR_MAGE","CROWN_ATTRIBUTE_SP_MAX","CROWN_ATTRIBUTE_SP_RECOVERY","CROWN_SUPPLY","CROWN_ATTRIBUTE_COUNTER_DAMAGE_REDUCTION","CROWN_ATTRIBUTE_TARGET_HEALTH_DAMAGE_PERCENT","CROWN_ATTRIBUTE_ADVANTAGE_DAMAGE","CROWN_ATTRIBUTE_DODGE_ATTACK_ROUNDS","CROWN_ATTRIBUTE_FIRST_MELEE_COUNTER_DAMAGE","CROWN_ATTRIBUTE_FIRST_MELEE_ADVANTAGE","CROWN_ATTRIBUTE_FIRST_RANGED_ADVANTAGE"};
+        private static readonly string[] AttributeNames={"CROWN_TEXT_0076","CROWN_TEXT_0077","CROWN_TEXT_0078","CROWN_TEXT_0079","CROWN_TEXT_0080","CROWN_TEXT_0081","CROWN_TEXT_0018","CROWN_TEXT_0082","CROWN_TEXT_0083","CROWN_TEXT_0084","CROWN_TEXT_0085","CROWN_TEXT_0086",null,null,"CROWN_TEXT_0089","CROWN_TEXT_0090","CROWN_TEXT_0091",null,"CROWN_TEXT_0093","CROWN_TEXT_0094","CROWN_ATTRIBUTE_ANTI_CAVALRY_OR_FLYING","CROWN_ATTRIBUTE_ANTI_ARCHER","CROWN_ATTRIBUTE_ANTI_MAGE",null,"CROWN_ATTRIBUTE_REGENERATION","CROWN_ATTRIBUTE_PRODUCTION_COUNT","CROWN_ATTRIBUTE_ANTI_ARCHER_OR_MAGE","CROWN_ATTRIBUTE_SP_MAX","CROWN_ATTRIBUTE_SP_RECOVERY","CROWN_SUPPLY","CROWN_ATTRIBUTE_COUNTER_DAMAGE_REDUCTION","CROWN_ATTRIBUTE_TARGET_HEALTH_DAMAGE_PERCENT","CROWN_ATTRIBUTE_ADVANTAGE_DAMAGE","CROWN_ATTRIBUTE_DODGE_ATTACK_ROUNDS","CROWN_ATTRIBUTE_FIRST_MELEE_COUNTER_DAMAGE","CROWN_ATTRIBUTE_FIRST_MELEE_ADVANTAGE","CROWN_ATTRIBUTE_FIRST_RANGED_ADVANTAGE"};
         public static string AttributeName(ECrownAttribute key)
         {
             if (!Enum.IsDefined(typeof(ECrownAttribute), key) || key == ECrownAttribute.Count)
@@ -345,8 +345,8 @@ namespace HighLevelWar
             Add(ECrownUnitTag.Infantry, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0099")); Add(ECrownUnitTag.Polearm, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0100"));
             Add(ECrownUnitTag.ShieldBearer, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0101")); Add(ECrownUnitTag.Armored, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0102"));
             Add(ECrownUnitTag.Giant, BbxCommon.LocApi.GetLocText("CROWN_TAG_GIANT"));
-            Add(ECrownUnitTag.Large, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0103")); Add(ECrownUnitTag.LandCavalry, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0104")); Add(ECrownUnitTag.Cavalry, BbxCommon.LocApi.GetLocText("CROWN_TAG_CAVALRY"));
-            Add(ECrownUnitTag.Flying,BbxCommon.LocApi.GetLocText("CROWN_TEXT_0105"));Add(ECrownUnitTag.FlyingCavalry,BbxCommon.LocApi.GetLocText("CROWN_TEXT_0106"));
+            Add(ECrownUnitTag.Cavalry, BbxCommon.LocApi.GetLocText("CROWN_TAG_CAVALRY"));
+            Add(ECrownUnitTag.Flying,BbxCommon.LocApi.GetLocText("CROWN_TEXT_0105"));
             Add(ECrownUnitTag.Beast,BbxCommon.LocApi.GetLocText("CROWN_UNIT_TAG_BEAST"));
             Add(ECrownUnitTag.Archer, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0107")); Add(ECrownUnitTag.Crossbow, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0108"));
             Add(ECrownUnitTag.Militia, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0109")); Add(ECrownUnitTag.Siege, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0110")); Add(ECrownUnitTag.Hero, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0111")); Add(ECrownUnitTag.Summon,LocApi.GetLocText("CROWN_TAG_SUMMON")); Add(ECrownUnitTag.Building,LocApi.GetLocText("CROWN_TAG_BUILDING"));

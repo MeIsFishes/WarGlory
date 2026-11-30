@@ -12,7 +12,7 @@ namespace HighLevelWar
         public bool SupplyAllowed,ReserveAllowed,Scored,HealerOverride;
         public bool SafetyChecked,CompletionSupported;
         public int CompletionTurns,ThreatArrivalTurns;
-        public float Combat,Defense,BaseScore,CaptureBonus,AntiLargeBonus,Total;
+        public float Combat,Defense,BaseScore,CaptureBonus,Total;
     }
     /// <summary>Chooses ordinary commands using visible enemies and last-known ownership. Never samples combat RNG.</summary>
     public static class CrownAiPlanner
@@ -28,8 +28,6 @@ namespace HighLevelWar
         {
             using var profile=decisionMarker.Auto();
             if(s==null)throw new ArgumentNullException(nameof(s));
-            var assignment=CrownUnitBonusRules.AiAssignment(s);
-            if(assignment.HasValue){selectedBranch=CrownAiBranch.Construction;return assignment.Value;}
             if(scheduling!=null)
             {
                 int ownTurn=s.Armies[s.CurrentPlayer].Info.OwnTurn;

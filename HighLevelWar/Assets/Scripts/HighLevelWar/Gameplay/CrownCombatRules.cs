@@ -62,8 +62,8 @@ namespace HighLevelWar
         /// <summary>Shared damage arithmetic for authoritative units and generic observed statistics.</summary>
         public static int SourceReduction(CrownAttackProfile attack,ICrownUnitStats target)
             =>CrownIncomingDamageListeners.Reduction(attack.Tags,target);
-        public static int DamageFromStats(long attack,int antiLarge,bool targetLarge,int armor,int reduction=0,int sourceReduction=0)
-            =>(int)Math.Min(int.MaxValue,Math.Max(1,Math.Max(0,attack+(targetLarge?antiLarge:0)-Math.Max(0,armor))*(100-Math.Max(0,Math.Min(100,reduction)))*(100-Math.Max(0,Math.Min(100,sourceReduction)))/10000));
+        public static int DamageFromStats(long attack,int armor,int reduction=0,int sourceReduction=0)
+            =>(int)Math.Min(int.MaxValue,Math.Max(1,Math.Max(0,attack-Math.Max(0,armor))*(100-Math.Max(0,Math.Min(100,reduction)))*(100-Math.Max(0,Math.Min(100,sourceReduction)))/10000));
         public static int DamageBound(CrownBattleState s,CrownUnitState attacker,CrownUnitState target,bool upper,string attackId=null)
         {
             var a=CrownBoardRules.UnitData(attacker);
@@ -193,8 +193,8 @@ namespace HighLevelWar
         /// <summary>Uses the same raw roll transform as every authoritative strike.</summary>
         public static double KillProbability(int rawMinimum,int rawMaximum,int strikes,int hp,int shield,int bonus,int armor,int reduction,int sourceReduction,CrownAttackRollMode mode)
         {
-            int minimum=DamageFromStats((long)rawMinimum+bonus,0,false,armor,reduction,sourceReduction);
-            int maximum=DamageFromStats((long)rawMaximum+bonus,0,false,armor,reduction,sourceReduction);
+            int minimum=DamageFromStats((long)rawMinimum+bonus,armor,reduction,sourceReduction);
+            int maximum=DamageFromStats((long)rawMaximum+bonus,armor,reduction,sourceReduction);
             long required=(long)hp+shield;
             if(required<=(long)minimum*strikes)return 1;
             if(strikes<=0 || required>(long)maximum*strikes)return 0;
@@ -204,7 +204,7 @@ namespace HighLevelWar
                 while(low<high)
                 {
                     long middle=low+(high-low)/2;
-                    if(DamageFromStats(middle+bonus,0,false,armor,reduction,sourceReduction)>=damage)high=middle;
+                    if(DamageFromStats(middle+bonus,armor,reduction,sourceReduction)>=damage)high=middle;
                     else low=middle+1;
                 }
                 return low;
@@ -237,7 +237,7 @@ namespace HighLevelWar
                     for(long first=start;first<=end && first-start<period;first++)
                     {
                         double n=(end-first)/period+1;
-                        int damage=DamageFromStats(first+bonus,0,false,armor,reduction,sourceReduction);
+                        int damage=DamageFromStats(first+bonus,armor,reduction,sourceReduction);
                         long threshold=FirstRoll(required-damage);
                         double tail=(double)((long)rawMaximum-threshold+1)/count;
                         double q0,q1,q2;

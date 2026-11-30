@@ -82,7 +82,6 @@ namespace HighLevelWar.Editor
                 CheckFusionSplash("FireLancer",false,true);
                 CheckFusionSplash("WandererBlastRaider",false,true);
                 CheckFusionSplash("WandererArsonist",false,true);
-                CheckFusionSplash("WandererArsonist",true,false);
                 CheckFusionSplash("WandererOutlaw",false,true);
                 CheckFusionSplash("WandererOutlaw",true,true);
                 CheckFusionSplash("WandererThunderRider",false,false);
@@ -150,7 +149,7 @@ namespace HighLevelWar.Editor
                         }
                         finally{states.RemoveAt(states.Count-1);ReleaseState(arena);}
                     }
-                Check(covered==93 && explosions==30,"all 93 fusion attacks route exactly 30 chain blasts");
+                Check(covered==92 && explosions==30,"all 92 fusion attacks route exactly 30 chain blasts");
                 foreach(string recipe in new[]{"WandererSaboteur","WandererNightFlower","WandererOutlaw"})
                 {
                     var savedBattle=State();

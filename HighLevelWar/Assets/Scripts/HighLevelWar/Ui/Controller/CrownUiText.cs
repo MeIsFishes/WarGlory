@@ -1,7 +1,21 @@
+using System.Collections.Generic;
+using BbxCommon;
+
 namespace HighLevelWar
 {
     public static class CrownUiText
     {
+        public static void FillRoster(CrownFaction faction, List<CrownUnitCsvData> roster)
+        {
+            roster.Clear();
+            foreach (string id in CrownFactionCsvData.Get(faction).UnitIds)
+            {
+                var unit = DataApi.GetData<CrownUnitCsvData>(id);
+                if (unit != null && !unit.IsSummon && (unit.Tags & (ECrownUnitTag.Hero | ECrownUnitTag.Summon)) == 0)
+                    roster.Add(unit);
+            }
+        }
+
         public static string BaseName(CrownFaction faction,int tier)=>tier<1 || tier>3?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0634"):CrownHeadquartersCsvData.Get(faction,tier).DisplayName;
         public static void SortRoster(System.Collections.Generic.List<CrownUnitCsvData> roster,CrownFaction faction)
         {

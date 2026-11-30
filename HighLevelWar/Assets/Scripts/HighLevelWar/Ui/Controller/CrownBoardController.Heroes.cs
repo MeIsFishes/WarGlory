@@ -15,7 +15,7 @@ namespace HighLevelWar
         private void OpenHeroMenu()
         {
             var state=component?.State;
-            if(state==null || state.Phase==CrownPhase.Finished || CrownUnitBonusRules.Pending(state,state.CurrentPlayer)!=null || component.UiBlockers>component.NonPausingUiBlockers)return;
+            if(state==null || state.Phase==CrownPhase.Finished || component.UiBlockers>component.NonPausingUiBlockers)return;
             int player=CrownObserver.PanelPlayer(state);
             if(!CrownObserver.IsLocal(state,player))return;
             UiApi.GetUiController<CrownUnitOverviewController>().Hide();
