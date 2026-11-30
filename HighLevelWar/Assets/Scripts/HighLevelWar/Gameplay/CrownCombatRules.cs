@@ -332,6 +332,7 @@ namespace HighLevelWar
                     CrownHeroRules.CopyProgression(original,copy);
                     copy.TemporaryArmor=original.TemporaryArmor;copy.TemporaryMove=original.TemporaryMove;
                     copy.FormationShieldRemaining=original.FormationShieldRemaining;copy.FormationShieldGrantedTurn=original.FormationShieldGrantedTurn;
+                    copy.Skills.AddRange(original.Skills);
                     copy.Buffs.AddRange(original.Buffs);copy.AttributeSources.AddRange(original.AttributeSources);
                     CrownAttributeRules.Bind(State,copy);
                 }

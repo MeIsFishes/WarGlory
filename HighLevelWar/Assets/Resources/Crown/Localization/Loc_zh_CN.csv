@@ -2586,3 +2586,8 @@ CROWN_TECH_GOBLIN_FOREST_PASSAGE_NAME,林间穿行
 CROWN_TECH_GOBLIN_FOREST_PASSAGE_DESC,哥布林单位进入树林时按平地消耗移动力。
 CROWN_MORGAN_WYVERN_BITE,飞龙啃咬
 CROWN_AI_RESOURCE_LEVEL_HINT,AI的难度加成，每一点加成提高AI角色10%的资源产出
+CROWN_TECH_NORTHERN_HOLY_FOOL_NAME,圣愚
+CROWN_TECH_NORTHERN_HOLY_FOOL_DESC,正教会单位受到致死伤害时保留{Skill.technology-northern-holy-fool.MinimumHp}点生命值。每个单位独立冷却{Skill.technology-northern-holy-fool.RecoveryTurns}回合。
+CROWN_TECH_NORTHERN_HOLY_FOOL_PASSIVE,受到致死伤害时保留{MinimumHp}点生命值。冷却{RecoveryTurns}回合。
+CROWN_SKILL_PASSIVE_COOLING,被动技能（冷却剩余{0}回合）
+CROWN_TAG_ORTHODOX,正教

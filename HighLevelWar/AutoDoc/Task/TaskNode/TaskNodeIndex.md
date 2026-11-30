@@ -119,6 +119,8 @@
 | TaskOnceCrownRequireSpentAction.md | HighLevelWar.TaskOnceCrownRequireSpentAction | TaskOnceBase | 战斗技能 | 检查施法者本回合是否已经移动、消耗移动点或使用攻击行动，满足任一条件即成功。 |
 | TaskOnceCrownFindUnits.md | HighLevelWar.TaskOnceCrownFindUnits | TaskOnceBase | 战斗技能 | 检索欧氏半径内的存活单位，按候选占地离中心最近的单元格计算距离。 |
 | TaskOnceCrownDamageCritical.md | HighLevelWar.TaskOnceCrownDamageCritical | TaskOnceBase | 战斗技能 | 在本次护甲及减伤后的准备阶段独立判定暴击，修改同一事件伤害和强化显示，不产生第二次命中。 |
+| TaskOnceCrownRetainHealth.md | HighLevelWar.TaskOnceCrownRetainHealth | TaskOnceBase | 战斗技能 | 目标即将受到致死净损失时，按监听技能的就绪回合限制损失并消费实例冷却。 |
+| TaskOnceCrownQueueImpact.md | HighLevelWar.TaskOnceCrownQueueImpact | TaskOnceBase | 战斗技能 | 命中效果实际触发时，把表现图登记到本次命中记录。 |
 | TaskOnceCrownDamageShield.md | HighLevelWar.TaskOnceCrownDamageShield | TaskOnceBase | 战斗技能 | 合法攻击命中或存活受损且低于生命比例时获得临时盾，触发冷却保存在拥有者技能实例。 |
 
 | TaskOnceCrownDelayedArea.md | HighLevelWar.TaskOnceCrownDelayedArea | TaskOnceBase | 技能效果 | 同步预览或提交可注入的延迟区域。 |

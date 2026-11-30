@@ -284,6 +284,8 @@ QueuedIntent/QueuedOwnTurn 仅属于瞬时 CrownAction：Board 允许本地本�
 
 ### 3.3 伤害与治疗结算
 
+正教会、普世牧首和圣愚共用单位表的 `Orthodox` 标签，通过科技黑板的 `AllTags` 筛选受益单位。圣愚由北境王廷科技授予。CrownPassiveDamage 将受击监听挂载到受益单位。护盾结算后，若净生命损失足以致死，命中提交入口向目标派发 LethalDamagePending。CrownSurviveLethalHit 更新本次净损失和监听技能实例的 ReadyOwnTurn，同时为命中事件登记表现图。命中播放时 CrownHolyFoolImpact 的 Shader 与声音节点提交金光和音频；数值预览使用技能实例副本并跳过表现请求。
+
 单位事件的 HpLoss 记录护盾吸收后分配给生命的完整伤害，治疗时记录带负号的完整治疗量。HpAfter 记录限制在生命范围内的最终值。飘字使用事件量，吸血蝙蝠将生命伤害与两类护盾吸收量相加后按技能比例向下取整。
 
 异端审判通过科技表的 UnitModifiers 响应为所属玩家的牧师提供 MagicAttackBounce。普通魔法攻击在同一攻击组内按 Amount 与 Range 决定后继，沿 CrownSkillChainRules 选择可见敌军。每跳调用既有攻击载荷并写入上一目标足迹对应的表现起点。CrownCombatRules.Preview 在隔离副本上沿同一选敌规则计算弹射。

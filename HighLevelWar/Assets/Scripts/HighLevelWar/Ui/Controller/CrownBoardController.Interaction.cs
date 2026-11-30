@@ -557,8 +557,8 @@ namespace HighLevelWar
         }
         private string SkillStatus(CrownUnitState unit,CrownSkillCsvData skill)
         {
-            if(skill.IsPassive)return LocApi.GetLocText("CROWN_SKILL_PASSIVE_STATUS");
-            int index=unit.Skills.FindIndex(x=>x.Id==skill.Id);int turns=Math.Max(0,(index<0?0:unit.Skills[index].ReadyOwnTurn)-component.State.Armies[unit.Owner].Info.OwnTurn);
+            int index=unit.Skills.FindIndex(x=>x.Id==skill.Id);int turns=Math.Max(0,(index<0?0:unit.Skills[index].ReadyOwnTurn)-CrownBuffRules.OwnTurn(component.State,unit.Owner));
+            if(skill.IsPassive)return turns>0?LocApi.GetLocText("CROWN_SKILL_PASSIVE_COOLING",turns):LocApi.GetLocText("CROWN_SKILL_PASSIVE_STATUS");
             string action=LocApi.GetLocText(skill.FreeAttackActionOnSelf?"CROWN_SKILL_SELF_FREE_ATTACK":
                 skill.UsesAttackAction?"CROWN_SKILL_USES_ATTACK":"CROWN_SKILL_FREE_ATTACK");
             string status=CrownSkillRules.IsInstant(component.State,unit,skill)?

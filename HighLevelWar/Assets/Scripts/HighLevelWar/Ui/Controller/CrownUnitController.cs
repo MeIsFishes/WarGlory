@@ -94,6 +94,7 @@ namespace HighLevelWar
         }
         protected override void OnCrownUpdate(float deltaTime)
         {
+            UpdateImpactOverlay(deltaTime);
             UpdateTemporaryShield(deltaTime);UpdateShieldPulse(deltaTime);UpdateHeroHalo(deltaTime);
             UpdateDisplayVisibility(CrownPreferences.BattleDetailsHeld);
             UpdateStatusPreview(deltaTime);
@@ -207,7 +208,7 @@ namespace HighLevelWar
             ClearStatusPreview();foreground=false;emptyUnitStatus=false;idlePoseDirty=true;occlusionDirty=true;
             m_View.Feedback.text="";m_View.Feedback.enabled=false;
             breathingActive=false;
-            ClearElementalHit();stunSurfaceStart=frozenSurfaceStart=thawSurfaceStart=-1;standing=null;DrawnUnitId=-1;m_View.Unit.enabled=false;m_View.Effect.enabled=false;motion=Vector2.zero;modelOffset=new Vector2(0,3);modelSize=46;
+            StopImpactOverlay();ClearElementalHit();stunSurfaceStart=frozenSurfaceStart=thawSurfaceStart=-1;standing=null;DrawnUnitId=-1;m_View.Unit.enabled=false;m_View.Effect.enabled=false;motion=Vector2.zero;modelOffset=new Vector2(0,3);modelSize=46;
             healingEffectOpacity=1;
             facingLeft=false;canTurn=true;facingCenterX=0;poseScale=1;poseOffset=Vector2.zero;ClearShieldPulse();
             m_View.Unit.rectTransform.localScale=Vector3.one;m_View.Unit.color=Color.white;
@@ -366,7 +367,7 @@ namespace HighLevelWar
             m_FeedbackWorld=null;
             ReleaseForeground();DepthChanged=VisualChanged=null;lastDepthUnit=-1;buildingOcclusion=true;
             copiedSprite=null;copiedMaterial=null;impactGroundSprite=null;
-            if(!m_Destroying){ClearElementalHit();ClearPoseEcho();ClearHeroHalo();ClearTemporaryShield();ClearStatusPreview();ClearStatusBars();}
+            if(!m_Destroying){StopImpactOverlay();ClearElementalHit();ClearPoseEcho();ClearHeroHalo();ClearTemporaryShield();ClearStatusPreview();ClearStatusBars();}
             foreground=false;emptyUnitStatus=false;idlePoseDirty=true;occlusionDirty=true;
             breathingActive=false;
             breathingPoses=null;ResetBreathingResources();
@@ -413,7 +414,7 @@ namespace HighLevelWar
             if(unit==null && emptyUnitStatus)return;
             bool unitChanged=unit?.Id!=DrawnUnitId;
             if(unitChanged || unit==null)ClearPoseEcho();
-            if(unitChanged){ClearStatusPreview();stunSurfaceStart=-1;}
+            if(unitChanged){StopImpactOverlay();ClearStatusPreview();stunSurfaceStart=-1;}
             emptyUnitStatus=unit==null;
             idlePoseDirty=true;
             if(unit==null || unit.Id!=DrawnUnitId)breathingActive=false;
@@ -517,6 +518,54 @@ namespace HighLevelWar
             if(m_View.Feedback.enabled)ClampFeedbackToScreen();
             m_View.Feedback.color=feedback.StartsWith("+")?new Color(.6f,1,.8f):new Color(1,.9f,.6f);
         }
+        private CrownShaderPresentation impactOverlayStyle;
+        private CrownSpriteVisual impactOverlayLight;
+        private CrownBattleComponent impactOverlayBattle;
+        private MaterialPropertyBlock impactOverlayProperties;
+        private float impactOverlayAge;
+
+        internal void StartImpactOverlay(CrownBattleComponent battle,CrownShaderPresentation style)
+        {
+            if(!HasDrawnUnit || style.Duration<=0)return;
+            impactOverlayStyle=style;
+            if(impactOverlayLight==null)
+            {
+                impactOverlayLight=Instantiate(m_View.HitFlash,m_View.HitFlash.transform.parent,false);
+                impactOverlayProperties=new MaterialPropertyBlock();
+            }
+            impactOverlayLight.sprite=m_View.HitFlash.DefaultSprite;
+            impactOverlayLight.preserveAspect=false;
+            impactOverlayLight.material=style.Material;
+            impactOverlayProperties.Clear();style.Apply(impactOverlayProperties);
+            impactOverlayLight.color=Color.white;
+            impactOverlayLight.rectTransform.localScale=Vector3.one;
+            impactOverlayLight.rectTransform.localRotation=Quaternion.identity;
+            impactOverlayLight.Renderer.sortingOrder=m_View.HitFlash.Renderer.sortingOrder+1;
+            impactOverlayLight.enabled=true;
+            impactOverlayBattle=battle;impactOverlayAge=0;
+            UpdateImpactOverlay(0);
+        }
+
+        private void UpdateImpactOverlay(float deltaTime)
+        {
+            if(impactOverlayBattle==null)return;
+            if(!impactOverlayBattle.PresentationBlocked)impactOverlayAge+=deltaTime;
+            if(impactOverlayAge>=impactOverlayStyle.Duration){StopImpactOverlay();return;}
+            var rect=impactOverlayLight.rectTransform;
+            rect.sizeDelta=impactOverlayStyle.Size*modelSize;
+            rect.anchoredPosition=ModelGeometryCenter(impactOverlayLight)+Vector2.up*(rect.sizeDelta.y*impactOverlayStyle.VerticalOffset);
+            impactOverlayLight.Renderer.gameObject.layer=m_View.HitFlash.Renderer.gameObject.layer;
+            impactOverlayProperties.SetFloat("_Progress",impactOverlayAge/impactOverlayStyle.Duration);
+            impactOverlayProperties.SetFloat("_Flash",CrownPreferences.Current.Flash);
+            impactOverlayLight.Renderer.SetPropertyBlock(impactOverlayProperties);
+        }
+
+        private void StopImpactOverlay()
+        {
+            impactOverlayBattle=null;impactOverlayStyle=null;
+            if(impactOverlayLight!=null)impactOverlayLight.enabled=false;
+        }
+
         private static Material elementalSurface;
         internal static Material ElementalSurface=>elementalSurface??=Array.Find(
             ResourceApi.LoadNativeMaterials("Crown/Art/Effects/ElementalHit"),material=>material.name=="Crown_ElementalHit");

@@ -344,6 +344,7 @@ namespace HighLevelWar
             Add(ECrownUnitTag.Mage,LocApi.GetLocText("CROWN_TAG_MAGE")); Add(ECrownUnitTag.Firearm,LocApi.GetLocText("CROWN_TAG_FIREARM"));
             Add(ECrownUnitTag.Infantry, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0099")); Add(ECrownUnitTag.Polearm, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0100"));
             Add(ECrownUnitTag.ShieldBearer, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0101")); Add(ECrownUnitTag.Armored, BbxCommon.LocApi.GetLocText("CROWN_TEXT_0102"));
+            Add(ECrownUnitTag.Orthodox, LocApi.GetLocText("CROWN_TAG_ORTHODOX"));
             Add(ECrownUnitTag.Giant, BbxCommon.LocApi.GetLocText("CROWN_TAG_GIANT"));
             Add(ECrownUnitTag.Cavalry, BbxCommon.LocApi.GetLocText("CROWN_TAG_CAVALRY"));
             Add(ECrownUnitTag.Flying,BbxCommon.LocApi.GetLocText("CROWN_TEXT_0105"));

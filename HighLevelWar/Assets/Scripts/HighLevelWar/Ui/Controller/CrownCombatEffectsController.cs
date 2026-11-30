@@ -21,13 +21,14 @@ namespace HighLevelWar
             public readonly bool[] ScatterImpactPlayed=new bool[CrownSettlementAttributeInfo.MaximumAttackCount];
             public readonly List<AudioHandle> ReactionSounds=new(6);
             public readonly Dictionary<int,int> AreaReactionFrames=new();
+            public readonly HashSet<(int Target,int Strike,string Task)> ImpactTaskTargets=new();
             public readonly HashSet<int> DeathSoundUnits=new();
             public readonly HashSet<(int Target,int Strike)> ElementalSoundHits=new();
             public void Clear()
             {
                 foreach(var sound in ReactionSounds)AudioApi.Stop(sound);ReactionSounds.Clear();
                 AreaReactionFrames.Clear();
-                DeathSoundUnits.Clear();ElementalSoundHits.Clear();
+                DeathSoundUnits.Clear();ElementalSoundHits.Clear();ImpactTaskTargets.Clear();
                 SoundedRevision=SoundedEvent=ReactionRevision=ReactionEvent=ReactionFrame=ActionSoundFrame=ImpactSoundFrame=OverlaySoundFrame=ActionPoseStrike=FocusedRevision=FocusedEvent=-1;
                 FocusStartTime=0;SpellReleaseCues=0;FrostGround=null;System.Array.Clear(ScatterImpactPlayed,0,ScatterImpactPlayed.Length);
                 for(int i=0;i<ScatterReactionFrames.Length;i++)ScatterReactionFrames[i]=-1;

@@ -63,7 +63,7 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownSkillRingTargets.md | CrownSkillRingTargets | karl-windmill的TargetTask |
 | CrownSkillRestore.md | CrownSkillRestore | karl-second-wind / karl-action-surge的EffectTask |
 | CrownSkillCastConditions.md | CrownSkillRequireWounded、CrownSkillRequireSpentAction、CrownSkillFindUnits | CrownSkillCsvData.CastConditionTask，主动技能同步资格检查。 |
-| CrownPassiveDamage.md | CrownPassiveDamage | 卡尔、哥布林等监听被动的 PassiveTask |
+| CrownPassiveDamage.md | CrownPassiveDamage | 卡尔、哥布林和北境圣愚等监听被动的 PassiveTask；圣愚关联保命图与命中表现图 |
 | [CrownGoblinTechnologyHits](CrownGoblinTechnologyHits.md) | CrownHitStun / CrownHitBleed / CrownKillRestoreSp / CrownAttackLifesteal | 哥布林科技授予的被动监听命中或死亡结算。 |
 | CrownDamageCritical.md | CrownDamageCritical | CrownPassiveDamage的EffectTask参数 |
 | CrownDamageShield.md | CrownDamageShield | CrownPassiveDamage的EffectTask参数 |

@@ -4,7 +4,7 @@ using BbxCommon;
 namespace HighLevelWar
 {
     public enum CrownBuffKind { AttackBlocked, ArmorShred, SpawnMovement, ConsumeSpawnMovement, DelayedDamage, Arrears, TimedAttributes, Frozen, Fatigue, MeleeCounterRounds, NextAttackMagical, MeleeGuardSpent, LifeDrainProgress, Stunned, Burning, Bloodlust, Bleeding }
-    public enum CrownCombatEventKind { AttackCompleted, OwnTurnStarted, AttackStarted, HealCompleted, UnitSpawned, OwnTurnEnded, MoveCompleted, SkillStarted, SkillCompleted, DeathsSettled, UnitCreating, DamagePreparing, DamageCompleted }
+    public enum CrownCombatEventKind { AttackCompleted, OwnTurnStarted, AttackStarted, HealCompleted, UnitSpawned, OwnTurnEnded, MoveCompleted, SkillStarted, SkillCompleted, DeathsSettled, UnitCreating, DamagePreparing, DamageCompleted, LethalDamagePending }
     public enum CrownBuffOperation { ApplyReload, Expire, ActivateScheduled, ExpireScheduled }
     [Serializable] public struct CrownUnitBuff
     {

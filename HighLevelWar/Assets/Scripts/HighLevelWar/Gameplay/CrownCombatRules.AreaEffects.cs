@@ -107,7 +107,7 @@ namespace HighLevelWar
                 if((presentation&CrownHitPresentationOptions.BurningTick)!=0)damage.PlayHitReaction=false;
                 var hit=ApplyDamage(damage,bypassShields:lifeLoss);int final=hit.DamageRoll;
                 hit.Kind="区域伤害";hit.Actor=creatorId;hit.Target=target.Id;hit.Cell=target.Cell;
-                hit.HitPresentation=presentation;
+                hit.HitPresentation|=presentation;
                 hit.Player=owner;hit.StrikeIndex=hit.StrikeCount=1;hit.DamageRoll=final;hit.DamageMinimum=hit.DamageMaximum=final;
                 if (building != null)
                 {

@@ -160,7 +160,7 @@ namespace HighLevelWar
                     {if(stop)AudioApi.Stop(handles[i]);handles.RemoveAt(i);}
             }
         }
-        private readonly ScopedAudioOutput constructionAudio=new(),deathAudio=new();
+        private readonly ScopedAudioOutput constructionAudio=new(),impactAudio=new();
         private sealed class ConstructionEventCursor
         {
             public CrownAnimationData Animation;
@@ -363,7 +363,7 @@ namespace HighLevelWar
             UpdateGridVisibility();
             UpdateBattleMessages(Time.unscaledDeltaTime);
             UpdatePlayerNotices(Time.unscaledDeltaTime);
-            deathAudio.Prune(false);
+            impactAudio.Prune(false);
             UpdateHeroMenu(deltaTime);UpdateToolDropdown(deltaTime);
             UpdateBattleMessagePosition(Time.unscaledDeltaTime);
             if(component?.Terrain==null)return;
@@ -1100,6 +1100,20 @@ namespace HighLevelWar
         {
 
                 int animatedTarget=target.Id;if(UnitDrawing(animatedTarget)==null)return;
+                if(!string.IsNullOrEmpty(e.ImpactTask) && seconds>=impact &&
+                    !component.PresentationBlocked && CombatCursor.ImpactTaskTargets.Add((animatedTarget,e.StrikeIndex,e.ImpactTask)))
+                {
+                    var context=TaskApi.CreateContext<TaskContextCrownAnimationEvent>();
+                    try
+                    {
+                        context.Actor=actor;context.Interaction=target;context.CombatEvent=e;context.AudioOutput=impactAudio;
+                        if(TaskApi.RunImmediate(e.ImpactTask,context)!=ETaskRunState.Succeeded)
+                            throw new System.InvalidOperationException("Impact presentation failed: "+e.ImpactTask);
+                        if(context.ShaderPresentation!=null)
+                            UnitDrawing(animatedTarget).StartImpactOverlay(component,context.ShaderPresentation);
+                    }
+                    finally { context.CollectToPool(); }
+                }
                 var impactAttack=actor!=null && (CrownProjectileSystem.IsAttack(e) || e.Kind=="区域伤害" && !string.IsNullOrEmpty(e.AttackId))?CrownAnimationRules.AttackDefinition(e,CrownBoardRules.UnitData(actor)):null;
                 UnitDrawing(animatedTarget).SetFeedbackRegion(spriteViewport,NavigationRect());
                 string feedback="";
@@ -1175,7 +1189,7 @@ namespace HighLevelWar
                 {
                     var stats=CrownBoardRules.UnitData(target);var poses=art.Find(stats.VisualId);
                     if(reacting && reactionTime>=0 && reaction.KeepIdle && !component.PresentationBlocked)
-                        CrownPresentation.PlayDeathAudio(reaction,target.Id,reactionTime,CombatCursor.DeathSoundUnits,deathAudio);
+                        CrownPresentation.PlayDeathAudio(reaction,target.Id,reactionTime,CombatCursor.DeathSoundUnits,impactAudio);
                     if(reacting && reactionTime>=0 && !reaction.KeepIdle && (!elemental || reaction.Fatal || reactionTime<reaction.Duration))
                     {
                         var reactionClip=reaction.Animation;
@@ -1190,7 +1204,7 @@ namespace HighLevelWar
                         }
                         UnitDrawing(animatedTarget).Present(reaction.Style,reactionTime,target,actor,motionTime,strikeMotion,reaction.EchoOnly);
                         if(!component.PresentationBlocked)
-                            CrownPresentation.PlayDeathAudio(reaction,target.Id,reactionTime,CombatCursor.DeathSoundUnits,deathAudio);
+                            CrownPresentation.PlayDeathAudio(reaction,target.Id,reactionTime,CombatCursor.DeathSoundUnits,impactAudio);
                         int soundFrame=reaction.DedicatedDeath?reactionClip.FrameAt(reactionTime):0;
                         if((!elemental || reaction.DedicatedDeath) && !reaction.EchoOnly && soundFrame>=0 && !component.PresentationBlocked && e.Kind!="疆域伤害")
                         {
@@ -2629,7 +2643,7 @@ namespace HighLevelWar
                         BeginReaction(source);
                         var actor=source.VisualUnits.Find(u=>u.Id==e.Actor);
                         var reaction=CrownPresentation.ResolveHitReaction(source,e,target,actor);
-                        CrownPresentation.PlayDeathAudio(reaction,target.Id,reaction.Duration,CombatCursor.DeathSoundUnits,deathAudio);
+                        CrownPresentation.PlayDeathAudio(reaction,target.Id,reaction.Duration,CombatCursor.DeathSoundUnits,impactAudio);
                     }
                 }
             }
@@ -2676,7 +2690,7 @@ namespace HighLevelWar
         private void ResetReaction(bool stop=false)
         {
             CombatCursor.AreaReactionFrames.Clear();
-            CombatCursor.DeathSoundUnits.Clear();CombatCursor.ElementalSoundHits.Clear();
+            CombatCursor.DeathSoundUnits.Clear();CombatCursor.ElementalSoundHits.Clear();CombatCursor.ImpactTaskTargets.Clear();
             CombatCursor.SpellReleaseCues=0;CombatCursor.FrostGround=null;
             actionPoseStrike=-1;
             foreach(var drawing in unitDrawings)
@@ -2691,12 +2705,12 @@ namespace HighLevelWar
         {
             constructionAudio.Prune(true);
             PauseSettlementAudio();
-            deathAudio.Prune(true);
+            impactAudio.Prune(true);
         }
         private void ResetConstructionAudio(bool stop=false)
         {
             constructionAudio.Prune(stop);constructionRevision=constructionEvent=-1;
-            deathAudio.Prune(stop);
+            impactAudio.Prune(stop);
             headquartersEvents.Reset();smokeEvents.Reset();malletEvents.Reset();fireworksEvents.Reset();
         }
         private static void RunConstructionEvents(CrownAnimationData clip,float seconds,bool loop,ConstructionEventCursor cursor,CrownBattleEvent e,IFrameAnimationAudioOutput audio)

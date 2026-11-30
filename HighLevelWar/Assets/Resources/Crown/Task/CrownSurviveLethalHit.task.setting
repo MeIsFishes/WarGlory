@@ -1,0 +1,74 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownBuff",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Sequence"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Sequence",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "RetainHealth",
+          "QueueImpact"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "RetainHealth",
+      "Type": "HighLevelWar.TaskOnceCrownRetainHealth",
+      "Fields": {
+        "MinimumHp": {
+          "Source": "Blackboard",
+          "Value": "MinimumHp"
+        },
+        "RecoveryTurns": {
+          "Source": "Blackboard",
+          "Value": "RecoveryTurns"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "QueueImpact",
+      "Type": "HighLevelWar.TaskOnceCrownQueueImpact",
+      "Fields": {
+        "PresentationTask": {
+          "Source": "Blackboard",
+          "Value": "PresentationTask"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

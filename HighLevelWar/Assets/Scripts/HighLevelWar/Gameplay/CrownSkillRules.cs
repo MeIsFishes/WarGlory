@@ -169,13 +169,39 @@ namespace HighLevelWar
                     (source.Damage!=null?unit!=source.Damage.Actor && unit!=source.Damage.Target:source.Unit!=null?unit!=source.Unit:unit.Owner!=source.Player)))continue;
                 // Serialized snapshots carry identities only; rebuild listeners lazily before the first event.
                 EnsurePassives(unit);
-                foreach(var mounted in unit.PassiveSkills)
+                foreach(var mounted in unit.PassiveSkills)DispatchMounted(mounted,source);
+            }
+        }
+        private static void DispatchMounted(TaskContextCrownPassive mount,TaskContextCrownBuff source)
+        {
+            if(mount.Root==null)return;
+            var previous=mount.CurrentEvent;
+            mount.CurrentEvent=source;
+            try { mount.Events.Dispatch(source.Event); }
+            finally { mount.CurrentEvent=previous; }
+        }
+
+        internal static void DispatchIncomingHit(TaskContextCrownBuff source)
+        {
+            var unit=source.Target;
+            if(source.Damage.ForecastSkills==null)EnsurePassives(unit);
+            foreach(var mount in unit.PassiveSkills)DispatchMounted(mount,source);
+            if(source.Damage.ForecastSkills==null)return;
+            // A restored unit may not have mounted its listeners yet. Probe its graph in
+            // description mode without installing attributes or listeners on the live unit.
+            foreach(var owned in unit.Skills)
+            {
+                var skill=DataApi.GetData<CrownSkillCsvData>(owned.Id);
+                if(skill?.IsPassive!=true || unit.PassiveSkills.Exists(m=>m.Skill==skill))continue;
+                var probe=TaskApi.CreateContext<TaskContextCrownPassive>();
+                try
                 {
-                    if(mounted.Root==null)continue;
-                    mounted.CurrentEvent=source;
-                    try { mounted.Events.Dispatch(source.Event); }
-                    finally { mounted.CurrentEvent=null; }
+                    probe.Unit=unit;probe.Skill=skill;probe.Describe=true;probe.CurrentEvent=source;
+                    probe.ApplyBlackBoardInjection(skill.PassiveBlackboard);
+                    probe.Root=TaskApi.AttachTask(skill.PassiveTask,probe,allowCompleted:true);
+                    DispatchMounted(probe,source);
                 }
+                finally { probe.CollectToPool(); }
             }
         }
         public static void Restore(CrownUnitState unit,int amount)

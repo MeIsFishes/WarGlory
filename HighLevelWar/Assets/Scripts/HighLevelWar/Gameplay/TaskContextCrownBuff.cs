@@ -16,6 +16,7 @@ namespace HighLevelWar
         internal string SourceId,SourceName;
         internal CrownCombatEventKind Event;
         internal CrownDamageEvent Damage;
+        internal bool EffectTriggered;
         internal readonly MessageHandler<CrownCombatEventKind> Events=new();
         public enum EField { Unit }
         public override Type GetFieldEnumType()=>typeof(EField);
@@ -23,7 +24,7 @@ namespace HighLevelWar
         protected override void OnContextCollect()
         {
             Events.RemoveAllListeners();State=null;Unit=Target=null;Deaths=null;Player=0;Event=default;CompletedCallbacks=0;
-            HealingRoll=PrimaryHealing=0;Damage=null;
+            HealingRoll=PrimaryHealing=0;Damage=null;EffectTriggered=false;
             AttackId=SkillId=TriggerSkillId=null;AttackTags=null;
             SourceId=SourceName=null;
         }

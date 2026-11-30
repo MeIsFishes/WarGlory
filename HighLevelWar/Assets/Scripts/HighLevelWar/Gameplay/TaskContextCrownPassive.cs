@@ -45,7 +45,7 @@ namespace HighLevelWar
             var problem=TaskApi.ValidateImmediateDefinition(EffectTask,typeof(TaskContextCrownBuff));
             if(problem!=null)throw new ArgumentException("Invalid passive effect: "+problem);
             bound=TaskContext as TaskContextCrownPassive??throw new InvalidOperationException("Passive context required");
-            if(!bound.Describe)bound.Events.AddListener(Event,this);
+            if(!bound.Describe || bound.CurrentEvent!=null)bound.Events.AddListener(Event,this);
         }
         protected override ETaskRunState OnUpdate(float deltaTime)=>ETaskRunState.Running;
         public void OnRespond(CrownCombatEventKind key,MessageData data)
@@ -68,7 +68,7 @@ namespace HighLevelWar
         }
         private void Unbind()
         {
-            if(bound!=null && !bound.Describe)bound.Events.RemoveListener(Event,this);
+            if(bound!=null)bound.Events.RemoveListener(Event,this);
             bound=null;
         }
         protected override void OnExit()=>Unbind();

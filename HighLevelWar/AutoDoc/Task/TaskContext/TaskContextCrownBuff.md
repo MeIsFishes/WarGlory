@@ -34,3 +34,6 @@
 - `TriggerSkillId`，`string`，被动回调所接收的实际施放技能，供魔法屏障判断触发范围。被动效果使用自己的 `SkillId` 标识来源，回池清空触发技能字段。
 
 - Damage，CrownDamageEvent，单次伤害准备/完成阶段的借用输入；条件可空，其他事件为空；持有Actor/Target、护甲后Amount、攻击完成时的税前PreMitigationAmount、强化标记、AttackId及完成后的Loss；税前值包含本击出手倍率与反击修正，不含主目标护甲、来源减伤或盾血截断，非攻击附带效果保持零，事件回池归零，回池只解除引用。
+
+- `EffectTriggered`，bool，仅在本次效果图上下文生效。保命节点成功设置后，表现请求节点才可登记命中表现。
+- LethalDamagePending 借用 Damage 的 HpBefore、PendingHpLoss 与 Target。ForecastSkills 非空时是伤害区间预览，各次命中只消费该列表中的技能冷却，禁止登记表现。

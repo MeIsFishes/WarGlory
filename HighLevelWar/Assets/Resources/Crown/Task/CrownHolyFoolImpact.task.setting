@@ -1,0 +1,78 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownAnimationEvent",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "Sequence"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "Sequence",
+      "Type": "BbxCommon.TaskNodeSequence",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "GoldLight",
+          "HolySound"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "GoldLight",
+      "Type": "HighLevelWar.TaskOnceCrownShader",
+      "Fields": {
+        "Config": {
+          "Source": "Value",
+          "Value": "{\"material\":\"Crown/Art/Effects/HolyFool/Crown_HolyFoolLight\",\"duration\":1.15,\"width\":1.9,\"height\":1.9,\"verticalOffset\":0.17}"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "HolySound",
+      "Type": "BbxCommon.TaskOnceFrameAnimationSound",
+      "Fields": {
+        "Key": {
+          "Source": "Value",
+          "Value": "Crown_Priest_HolyBurst"
+        },
+        "Volume": {
+          "Source": "Value",
+          "Value": 1
+        },
+        "GroupKey": {
+          "Source": "Value",
+          "Value": "Combat"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

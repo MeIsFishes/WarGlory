@@ -245,4 +245,54 @@ namespace HighLevelWar
         }
         protected override void OnTaskCollect() { }
     }
+    [TaskComment("致死净损失提交前保留配置生命，消费监听拥有者的技能冷却")]
+    public sealed class TaskOnceCrownRetainHealth : TaskOnceBase
+    {
+        public int MinimumHp,RecoveryTurns;
+        public enum EField { MinimumHp,RecoveryTurns }
+        protected override void RegisterFields()
+        {
+            RegisterField(EField.MinimumHp,MinimumHp,(f,c)=>MinimumHp=ReadInt(f,c));
+            RegisterField(EField.RecoveryTurns,RecoveryTurns,(f,c)=>RecoveryTurns=ReadInt(f,c));
+        }
+        protected override EOnceState OnExecute()
+        {
+            var c=(TaskContextCrownBuff)TaskContext;
+            var hit=c.Damage;
+            if(MinimumHp<1 || RecoveryTurns<0)throw new ArgumentException("Invalid survival parameters");
+            if(c.Event!=CrownCombatEventKind.LethalDamagePending || hit==null || hit.Target!=c.Unit ||
+                 hit.PendingHpLoss<hit.HpBefore)return EOnceState.Succeeded;
+            var skills=hit.ForecastSkills??c.Unit.Skills;
+            for(int i=0;i<skills.Count;i++)
+            {
+                var owned=skills[i];
+                if(owned.Id!=c.SkillId)continue;
+                int turn=CrownBuffRules.OwnTurn(c.State,c.Unit.Owner);
+                if(owned.ReadyOwnTurn>turn)break;
+                owned.ReadyOwnTurn=checked(turn+RecoveryTurns);
+                hit.PendingHpLoss=Math.Max(0,hit.HpBefore-MinimumHp);
+                if(hit.ForecastSkills!=null)skills[i]=owned;
+                else CrownSkillRules.SetCooldown(c.Unit,i,owned);
+                c.EffectTriggered=true;
+                break;
+            }
+            return EOnceState.Succeeded;
+        }
+        protected override void OnTaskCollect(){MinimumHp=RecoveryTurns=0;}
+    }
+
+    [TaskComment("为已触发的本次命中登记目标表现图，预测不发出演出")]
+    public sealed class TaskOnceCrownQueueImpact : TaskOnceBase
+    {
+        public string PresentationTask;
+        public enum EField { PresentationTask }
+        protected override void RegisterFields()=>RegisterField(EField.PresentationTask,PresentationTask,(f,c)=>PresentationTask=ReadString(f,c));
+        protected override EOnceState OnExecute()
+        {
+            var c=(TaskContextCrownBuff)TaskContext;
+            if(c.EffectTriggered && c.Damage.ForecastSkills==null)c.Damage.Loss.ImpactTask=PresentationTask;
+            return EOnceState.Succeeded;
+        }
+        protected override void OnTaskCollect()=>PresentationTask=null;
+    }
 }

@@ -42,7 +42,7 @@
 
 冲刺类能力图标以完整长矛和沿矛杆向矛尖延伸的风痕表达方向，科技版本保持浅蓝满底与简洁金属、木质块面；图标中不叠加盾牌。当前参考为[冲锋图标](../../../../Assets/Resources/Crown/Art/Technology/Crown_Tech_empire_charge.png)，完整源图保存在`ArtSources/General/Originals/Crown/Art/Technology/`。
 
-冲锋与狙击的科技版本均使用浅蓝底，与技能栏深蓝主动版本分开维护文件及IconKey。主动版本分别为Skills/Crown_Skill_EmpireCharge_Active和Skills/Crown_Skill_EmpireSniping_Active；研究图标仍引用Technology下原科技键。科技即使解锁主动能力也显示科技浅蓝版本。北境的淬火、锥头箭、步兵护甲、骑兵护甲和血统复用帝国与共和国的同名科技图标。北境专属科技使用浅蓝底图标，碾压冲锋和圣水在主动技能栏使用同一主体的独立深蓝版本。强力一击使用独立的深蓝斧刃命中图。
+冲锋与狙击的科技版本均使用浅蓝底，与技能栏深蓝主动版本分开维护文件及IconKey。主动版本分别为Skills/Crown_Skill_EmpireCharge_Active和Skills/Crown_Skill_EmpireSniping_Active；研究图标仍引用Technology下原科技键。科技即使解锁主动能力也显示科技浅蓝版本。北境的淬火、锥头箭、步兵护甲、骑兵护甲和血统复用帝国与共和国的同名科技图标。北境专属科技使用浅蓝底图标，碾压冲锋和圣水在主动技能栏使用同一主体的独立深蓝版本。强力一击使用独立的深蓝斧刃命中图。圣愚的科技与被动共用护烛图标：粗布袖口与弯掌围住残烛，浅色火芯和烛身的正教十字在缩略图中形成两个辨识点。
 
 碾压冲锋的主体是一匹向前奔跃的棕色战马前半身，用钢护额、深色鬃毛和前蹄形成小尺寸轮廓。技能栏和科技树各使用同一主体与各自的标准底色。
 

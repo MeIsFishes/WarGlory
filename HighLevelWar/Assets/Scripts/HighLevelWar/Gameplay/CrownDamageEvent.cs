@@ -19,6 +19,8 @@ namespace HighLevelWar
         public bool PlayHitReaction=true;
         public CrownHitType HitType;
         public CrownBattleEvent Loss;
-        protected override void OnCollect(){DamageTags=default;Actor=Target=null;AttackId=null;AttackRound=null;DirectionalArea=default;Amount=PreMitigationAmount=0;FlatAttackBonus=StunTurns=0;Empowered=false;PlayHitReaction=true;HitType=default;Loss=default;}
+        internal int HpBefore,PendingHpLoss;
+        internal System.Collections.Generic.List<CrownUnitSkillState> ForecastSkills;
+        protected override void OnCollect(){HpBefore=PendingHpLoss=0;ForecastSkills=null;DamageTags=default;Actor=Target=null;AttackId=null;AttackRound=null;DirectionalArea=default;Amount=PreMitigationAmount=0;FlatAttackBonus=StunTurns=0;Empowered=false;PlayHitReaction=true;HitType=default;Loss=default;}
     }
 }

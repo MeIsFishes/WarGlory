@@ -244,6 +244,7 @@ namespace HighLevelWar
         public CrownHitType HitType;
         public int FrozenUntilOwnTurn;
         public CrownHitPresentationOptions HitPresentation;
+        public string ImpactTask;
         public float FixedImpactTime,ActionDuration;
         public CrownActionPose Pose;
         public string AttackPoseGroup;

@@ -25,7 +25,7 @@ namespace HighLevelWar
         {
             public string material;
             public float duration, reactionSeconds, chargeSeconds, afterglowSeconds;
-            public float width = 1, height = 1, opacity = 1;
+            public float width = 1, height = 1, opacity = 1, verticalOffset;
             public bool replaceFrames, useHealingOpacity, useImpactAudio;
             public Property[] properties;
         }
@@ -41,6 +41,7 @@ namespace HighLevelWar
         public float AfterglowSeconds=>settings.afterglowSeconds;
         public Vector2 Size=>new(settings.width,settings.height);
         public float Opacity=>settings.opacity;
+        public float VerticalOffset=>settings.verticalOffset;
         public bool ReplaceFrames=>settings.replaceFrames;
         public bool UseHealingOpacity=>settings.useHealingOpacity;
         public bool UseImpactAudio=>settings.useImpactAudio;
@@ -49,7 +50,7 @@ namespace HighLevelWar
         {
             this.settings=settings;
             if(string.IsNullOrWhiteSpace(settings.material) || !Positive(settings.width) || !Positive(settings.height) ||
-                !NonNegative(settings.duration) || !NonNegative(settings.reactionSeconds) ||
+                !CrownProjectileStyle.Finite(settings.verticalOffset) || !NonNegative(settings.duration) || !NonNegative(settings.reactionSeconds) ||
                 !NonNegative(settings.chargeSeconds) || !NonNegative(settings.afterglowSeconds) ||
                 !NonNegative(settings.opacity) || settings.opacity>1)
                 throw new ArgumentException("Invalid Shader presentation size, time, opacity or material");

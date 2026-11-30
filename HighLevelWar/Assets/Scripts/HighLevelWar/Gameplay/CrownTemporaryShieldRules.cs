@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using BbxCommon;
 namespace HighLevelWar
 {
     /// <summary>Expiring protection is separate from regenerating and formation shields.</summary>
@@ -31,6 +33,25 @@ namespace HighLevelWar
             if((tags&ECrownAttackTag.Physical)!=0)return amount+unit.PhysicalBarrier;
             return amount;
         }
+        // The target's listener gets the final unshielded loss before death or kill rewards.
+        internal static int ResolveHpLoss(CrownUnitState target,int hpBefore,int pending,
+            List<CrownUnitSkillState> forecastSkills,out string impactTask)
+        {
+            impactTask=null;
+            if(hpBefore<=0 || pending<hpBefore || target.ResourceState==null || target.Skills.Count==0)return pending;
+            var hit=ObjectPool<CrownDamageEvent>.Alloc();
+            var context=TaskApi.CreateContext<TaskContextCrownBuff>();
+            try
+            {
+                hit.Target=target;hit.HpBefore=hpBefore;hit.PendingHpLoss=pending;hit.ForecastSkills=forecastSkills;
+                context.State=target.ResourceState;context.Unit=context.Target=target;context.Player=target.Owner;
+                context.Event=CrownCombatEventKind.LethalDamagePending;context.Damage=hit;
+                CrownSkillRules.DispatchIncomingHit(context);
+                impactTask=hit.Loss.ImpactTask;
+                return hit.PendingHpLoss;
+            }
+            finally { context.CollectToPool();hit.CollectToPool(); }
+        }
         // This is shared by authoritative hits and isolated previews, after armor exactly once.
         public static CrownBattleEvent Absorb(CrownUnitState target,int damage,bool bypassShields=false,ECrownAttackTag tags=ECrownAttackTag.None)
         {
@@ -42,11 +63,12 @@ namespace HighLevelWar
             // Record the whole hit for feedback and lifesteal. Only the target's HP is bounded.
             int hp=damage-temporary-shield;
             bool wasAlive=target.Hp>0;
+            hp=ResolveHpLoss(target,target.Hp,hp,null,out var impactTask);
             target.TemporaryShield-=temporary;target.Shield-=shield;target.Hp=Math.Max(0,target.Hp-hp);
             target.GrantedShieldRemaining=Math.Max(0,target.GrantedShieldRemaining-shield);
             CrownFormationRules.ShieldDamaged(target,shield);
             if(target.Hp<=0){if(!bypassShields)Clear(target);if(wasAlive)CrownUnitChanges.Notify(target.ResourceState,CrownUnitChangeKind.Died,target);}
-            return new CrownBattleEvent{TemporaryShieldLoss=temporary,ShieldLoss=shield,HpLoss=hp,
+            return new CrownBattleEvent{ImpactTask=impactTask,TemporaryShieldLoss=temporary,ShieldLoss=shield,HpLoss=hp,
                 PhysicalBarrierAfter=target.PhysicalBarrier,MagicalBarrierAfter=target.MagicalBarrier,TemporaryShieldAfter=target.TemporaryShield,ShieldAfter=target.Shield,HpAfter=target.Hp};
         }
     }

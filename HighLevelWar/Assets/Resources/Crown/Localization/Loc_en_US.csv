@@ -2586,3 +2586,8 @@ CROWN_TECH_GOBLIN_FOREST_PASSAGE_NAME,Woodland Passage
 CROWN_TECH_GOBLIN_FOREST_PASSAGE_DESC,Goblin units enter forest tiles at the same movement cost as plains.
 CROWN_MORGAN_WYVERN_BITE,Wyvern Bite
 CROWN_AI_RESOURCE_LEVEL_HINT,Each point of AI difficulty bonus increases the AI player’s resource production by 10%.
+CROWN_TECH_NORTHERN_HOLY_FOOL_NAME,Holy Fool
+CROWN_TECH_NORTHERN_HOLY_FOOL_DESC,Orthodox Church units survive lethal damage with {Skill.technology-northern-holy-fool.MinimumHp} HP. Each unit has a separate {Skill.technology-northern-holy-fool.RecoveryTurns}-turn cooldown.
+CROWN_TECH_NORTHERN_HOLY_FOOL_PASSIVE,Survive lethal damage with {MinimumHp} HP. Cooldown lasts {RecoveryTurns} turns.
+CROWN_SKILL_PASSIVE_COOLING,Passive skill ({0} turns remaining)
+CROWN_TAG_ORTHODOX,Orthodox

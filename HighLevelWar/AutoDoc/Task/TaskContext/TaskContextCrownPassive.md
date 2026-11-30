@@ -22,3 +22,5 @@
 - Events，MessageHandler<CrownCombatEventKind>，本挂载的既有消息通道；不可空，初始无监听，回收时清空。
 - MovementEvents，MessageHandler<CrownMovementPresentationEvent>，本挂载的移动表现通道；不可空，初始无监听；Started表示当前移动开始，Ended表示当前移动结束，回收清空。
 - MovementModelOperation，long，本挂载持有的移动模型启用输出；可空，默认0表示不替换，正值仅对同身份移动有效，结束或回收归零。
+
+数值预览对尚未挂载的监听使用临时描述 Context，借用当前受击事件并在查询后退订和回收。正式授予和存档恢复仍持有单位自己的监听。

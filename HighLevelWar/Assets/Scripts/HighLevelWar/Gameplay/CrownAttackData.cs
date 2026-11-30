@@ -94,7 +94,32 @@ namespace HighLevelWar
             long lower=Minimum-TemporaryMinimum,upper=Maximum-TemporaryMaximum;
             ShieldMinimum=(int)Math.Min(target.Shield,lower);ShieldMaximum=(int)Math.Min(target.Shield,upper);
             HpMinimum=(int)Math.Min(target.Hp,lower-ShieldMinimum);HpMaximum=(int)Math.Min(target.Hp,upper-ShieldMaximum);
+            if(target.Hp>0 && HpMaximum==target.Hp && target.ResourceState!=null && target.Skills.Count>0)
+            {
+                long shields=(long)eligible+target.Shield;
+                HpMaximum=ForecastLethalLoss(target,data.DamageMaximum,strikes,shields);
+                if(HpMinimum==target.Hp)HpMinimum=data.DamageMinimum==data.DamageMaximum?HpMaximum:
+                    ForecastLethalLoss(target,data.DamageMinimum,strikes,shields);
+            }
             Expected=CrownCombatRules.ExpectedDamage(data.Minimum,data.Maximum,data.Bonus,data.Armor,0,data.Reduction,RollMode,strikes);
+        }
+
+        private static int ForecastLethalLoss(CrownUnitState target,int perStrike,int strikes,long shields)
+        {
+            // Skip the guaranteed nonlethal prefix; simulate each possible save on a private cooldown list.
+            int skipped=(int)((shields+target.Hp-1)/perStrike);
+            long spent=(long)skipped*perStrike;
+            int hp=target.Hp-(int)Math.Max(0,spent-shields);
+            int firstLoss=perStrike-(int)Math.Max(0,shields-spent);
+            var skills=SimplePool<List<CrownUnitSkillState>>.Alloc();
+            try
+            {
+                skills.AddRange(target.Skills);
+                for(int i=skipped;i<strikes && hp>0;i++)
+                    hp=Math.Max(0,hp-CrownTemporaryShieldRules.ResolveHpLoss(target,hp,i==skipped?firstLoss:perStrike,skills,out _));
+                return target.Hp-hp;
+            }
+            finally { skills.Clear();skills.CollectToPool(); }
         }
     }
 
@@ -277,7 +302,7 @@ namespace HighLevelWar
                 LastRoll=loss.DamageRoll;
                 var hit=new CrownBattleEvent{Kind=kind,Actor=attacker.Id,Target=target.Id,Cell=cell,HpLoss=loss.HpLoss,ShieldLoss=loss.ShieldLoss,HpAfter=loss.HpAfter,ShieldAfter=loss.ShieldAfter,
                     PhysicalBarrierAfter=loss.PhysicalBarrierAfter,MagicalBarrierAfter=loss.MagicalBarrierAfter,TemporaryShieldLoss=loss.TemporaryShieldLoss,TemporaryShieldAfter=loss.TemporaryShieldAfter,EmpoweredDamage=damage.Empowered,SuppressHitReaction=loss.SuppressHitReaction,
-                    HitPresentation=MuteDefaultHitSound?CrownHitPresentationOptions.MuteDefaultSound:CrownHitPresentationOptions.None,
+                    ImpactTask=loss.ImpactTask,HitPresentation=loss.HitPresentation|(MuteDefaultHitSound?CrownHitPresentationOptions.MuteDefaultSound:CrownHitPresentationOptions.None),
                     AttackId=Profile.Definition.Id,HitType=loss.HitType,RollMode=rollInfo.Mode,AdvantageLayers=rollInfo.Advantage,DisadvantageLayers=rollInfo.Disadvantage,
                     HasDamageRoll=true,DamageRoll=LastRoll,DamageMinimum=(int)Math.Min(int.MaxValue,decimal.Floor(CrownCombatRules.CounterAmount(PostMitigation(Minimum,context.DamageScale,damage.FlatAttackBonus)*preparationScale,Profile.Unit,context.Counter))),
                     DamageMaximum=(int)Math.Min(int.MaxValue,decimal.Floor(CrownCombatRules.CounterAmount(PostMitigation(Maximum,context.DamageScale,damage.FlatAttackBonus)*preparationScale,Profile.Unit,context.Counter))),
