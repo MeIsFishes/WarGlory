@@ -636,7 +636,7 @@ CROWN_TECH_EMPIRE_SERFDOM_DESC,Food income per turn <b>+{Food}</b>.
 CROWN_TECH_EMPIRE_BODKIN_ARROW_NAME,Bodkin Arrow I
 CROWN_TECH_EMPIRE_BODKIN_ARROW_DESC,Ranged physical attack power increases by <b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>.
 CROWN_TECH_EMPIRE_HEROIC_EPIC_NAME,Heroic Epic
-CROWN_TECH_EMPIRE_HEROIC_EPIC_DESC,Heroes recover <b>{HeroRegeneration}</b> health per turn. <color=#A85B35>Unavailable.</color>
+CROWN_TECH_EMPIRE_HEROIC_EPIC_DESC,Your heroes recover <b>{Changes.Regeneration.Flat}</b> additional health at the start of your turn.
 CROWN_TECH_EMPIRE_HORSE_ARMOR_NAME,Cavalry Armor I
 CROWN_TECH_EMPIRE_HORSE_ARMOR_DESC,Cavalry and beasts gain <b>+{Changes.Armor.Flat}</b> armor.
 CROWN_TECH_EMPIRE_COURT_MAGES_NAME,Court Mages

@@ -636,7 +636,7 @@ CROWN_TECH_EMPIRE_SERFDOM_DESC,每回合食物收入<b>+{Food}</b>。
 CROWN_TECH_EMPIRE_BODKIN_ARROW_NAME,锥头箭 I
 CROWN_TECH_EMPIRE_BODKIN_ARROW_DESC,远程物理攻击力增加<b>{Changes.DamageMin.Flat} ~ {Changes.DamageMax.Flat}</b>。
 CROWN_TECH_EMPIRE_HEROIC_EPIC_NAME,英雄史诗
-CROWN_TECH_EMPIRE_HEROIC_EPIC_DESC,英雄每回合恢复<b>{HeroRegeneration}</b>生命。<color=#A85B35>暂未开放。</color>
+CROWN_TECH_EMPIRE_HEROIC_EPIC_DESC,己方英雄在己方回合开始时额外恢复<b>{Changes.Regeneration.Flat}</b>点生命。
 CROWN_TECH_EMPIRE_HORSE_ARMOR_NAME,骑兵护甲 I
 CROWN_TECH_EMPIRE_HORSE_ARMOR_DESC,骑兵与野兽护甲<b>+{Changes.Armor.Flat}</b>。
 CROWN_TECH_EMPIRE_COURT_MAGES_NAME,宫廷法师
