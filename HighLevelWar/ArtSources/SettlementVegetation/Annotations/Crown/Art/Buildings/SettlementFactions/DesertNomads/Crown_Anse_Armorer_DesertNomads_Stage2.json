@@ -1,0 +1,14 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Anse_Armorer_DesertNomads_Stage2",
+  "Width": 1254,
+  "Height": 1254,
+  "SourceHash": "93a4100b11a8646ec0879471f4e65c449fcb6011ea85ea166e6e44253ef5ab35",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_anse_armorer.json",
+  "LayoutHash": "bd2af12243a4d812080e6aba96648873bd3822a52b3afe0ebe0f743ce39a6ab6",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/DesertNomads/Crown_Anse_Armorer_DesertNomads_Stage2.png",
+  "AtlasColumns": 1,
+  "AtlasRows": 1,
+  "Roads": "Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths.",
+  "Vegetation": "Source-aligned gray-olive leaves and crop entities; optional plantless states render empty protective masks."
+}

@@ -4,11 +4,15 @@
 
 ## 1. 模块范围
 
-摩根飞龙骑乘模型按五个等级绘制，共 60 张独立动作图，覆盖待机、移动、疲劳、普攻、轻重受击、举杖和持续汲取。飞龙的低平头颈、橄榄鳞、暖棕翼膜与鞍具在动作间保持，翼膜以硬边大色块表现。移动双帧保持骑手前倾和稳坐，重受击时骑手后仰、飞龙头颈继续朝前。阵营染色作用于绯红衣料和鞍具挂旗，飞龙保留暖棕翼膜。绿色汲取光丝从目标汇入杖头，各级两张伸杖帧共用可镜像的挂点。举杖时，火苗以窄根贴住杖尖，电流在杖尖附近短促闪动，两套表现共用本级挂点。全身像素头像采用五级的同款宽檐帽、双袍尾和椭圆环悬晶杖。详见[摩根单位文档](../../../Project/Units/empire/imp-morgan.md)。
+摩根飞龙骑乘模型按五个等级绘制，共 65 张独立主体帧，覆盖待机、移动、疲劳、普攻、轻重受击、举杖、持续汲取和飞龙啃咬。低平头颈、橄榄鳞、暖棕翼膜与鞍具在动作间保持，主体有黑色描边，翼膜以硬边大色块表现。二级以低兜帽、紫晶叉杖和一级同款短肩饰识别。三、四级分别使用开放式紫晶叉杖与椭圆环悬晶杖。五级沿用四级的软尖宽檐帽，加绯红立领、单片披风、细金边骑袍、黄铜书角和带细箍的窄环紫晶杖。阵营染色作用于绯红肩饰、衣料与鞍具挂旗，飞龙保留暖棕翼膜。移动双帧保持骑手前倾和稳坐，重受击时骑手后仰、飞龙头颈继续朝前。绿色汲取光丝从目标汇入杖头，各级两张伸杖帧分别标注杖头，连线随当前帧及朝向更新。火苗与电流共用本级的举杖表现挂点。全身像素头像参照当前五级待机；招募身份肖像为独立手绘胸像。详见[摩根单位文档](../../../Project/Units/empire/imp-morgan.md)。
 
 单位主体、武装、动作帧及召唤结构的当前美术表现。模型布局的CanTurn控制是否随目标镜像转向；关闭时，动作、待机和虚影保持原画初始朝向。24个完成塔及木、石施工架均关闭转向且没有移动动画。
 
 ## 2. 模块风格
+
+帝国与共和国的人形和骑乘棋子以深棕轮廓、克制的金属高光和成块布褶表现装备。帝国保留绯红衣甲和冠盾，艾略特的披风、盾面和甲片按等级区分，威尔用皮围裙、肩甲和方锤辨识等级。北境苦修士的破布和僧侣战士的马衣使用同样的清楚材质分界，半猛犸的浅奶油色毛皮按大毛束分层，冰霜巨龙以冷浅色鳞片和深蓝翼膜区分受光面。
+
+持弩民兵通过深棕细轮廓、米白布褶和皮革的大块明暗与沙漠轻装人形保持一致。普通和塔盾的待机均双脚落地，塔盾置于侧前方，保留清楚的靴子轮廓。兜帽、无袖罩衣和盾面蓝木随阵营换色，米白袖面和塔徽保留本色。[双待机红蓝对照](../../../media/art/crossbow-militia-style/idle-player-colors.png)。
 
 格奥里的火焰爆轰从受击者轮廓的几何中心扩散，近白的亮核叠在橙色光晕内，薄环和飞火从亮核向外展开。轻火着色贴合受击轮廓，细小的琥珀色火花沿目标身体向上飘散。深橙热浪铺在占格内并由内向外消散。
 
@@ -87,6 +91,8 @@
 这七张最初均为Assets外的候选源图：六张1254方形，游侠1199×1312，完整透明画布保留；[制作提示词与来源](../../../../ArtSources/Animations/FrameBakeSources/grizzik-style-revision-20261111/prompts.json)可追溯。战士、武士、游侠、基础爆破手和基础弓箭手现已整套替换正式动作，武士以当前宽稿、游侠以加长弓/长直剑为准，详见下文；其余外观描述仍对应旧库存，不能作为新风格验收结论。旧掷弹兵11张源稿和后续托弹基准均未导入，托可投圆壳的武装也因近战刀具要求失效，仅保留编辑溯源；当前爆炸锤兵以长柄七孔钢锤为武装。食人魔复用和裸野猪保持原游戏物种风格；战锚、巨弩与火箭等分支的现行美术见对应分支后文；装药拳套爆裂拳手已配齐预备资源，见下文。
 
 波耶铁骑参照共和国手枪骑兵的简洁绘画风格：深色外轮廓、银灰铁甲、奶油色毛领、低饱和蓝布与棕马。保留大块明暗和材质区分，以轮廓表达精良装备，避免细碎装饰。
+
+共和国手枪骑兵的射击帧保留抬枪与举刀的剪影。枪口点亮后形成紧凑的橙白火团，随后灰褐色烟团翻卷。骑兵虚影退场后，余烟继续向前上方漂浮并淡出。火焰轮廓、烟团密度和边缘扰动由独立 Shader 随时间绘制。
 
 哥布林阵营以明显深色外轮廓和简洁绘画明暗块表现人物、武器与坐骑，细节程度沿用帝国长矛手；皮肤不画细碎毛孔、血管和肌肉纹理，毛发以整簇分色。小型成年哥布林的头部相对躯干略大、耳尖向上，保持矮小体型。哥布林小子、掷矛兵及普通野猪骑士仅穿浅褐干草裙式短裤衩；重装兵与施法者保留职业衣甲和头饰。两种食人魔、野猪和蝙蝠保持各自物种结构与装备。
 
@@ -281,6 +287,12 @@
 
 爆破骑射手远程预备作者已引用独立正式行`Projectile_GOB_GrizzikFusion_ExplosiveMountedArcherArrow`，复用与其细杆、白羽、双绑带纸药筒及燃烧短引线一致的独立爆破箭原图。爆破箭大小沿正式投射物配置，离弓点随骑射模型配准；共享图从原始2172×724导出为208×69/8Mip/Trilinear/Kaiser/Bias0，满足本骑射手6倍显示需求，同时保留法外狂徒原Size27.65与所有人物帧。[两消费者高尺度](../../../media/art/grizzik-ogre-crossbow-projectile-20261113/mounted-arrow-high-blue.png)/[小尺寸](../../../media/art/grizzik-ogre-crossbow-projectile-20261113/mounted-arrow-low-blue.png)为正式运行人物图与独立箭的静态放置诊断，不是飞行或命中验证。普通共享箭1254²/11Mip保持原像素和GUID，公开完整导入入口补齐遗留未完成记录。七远程外观均有实际图与正式行，完整107人物帧/67作者/十独立预览已通过当前美术总核对；玩法已完成正式接入。
 
+### 沙漠人形、骑乘与动物
+
+移动采用四张独立姿态，在两张原支撑姿态之间各有一张过渡。步兵以低位过步交接重心，骆驼与披甲战马补出蹄步中段，蛇身横波与毒蝎足组依次推进，秃鹫在上下拍之间经过两张不同翼姿。地面单位沿各自待机支撑基线配准，秃鹫沿待机悬空高度配准。骆驼骑射手的腰间使用布腰封与袍褶，保留弓、箭袋、鞍包和近战手持弯刀。[沙漠游牧民双向移动对照](../../../media/desert-nomads-faction/movement-comparison.png) · [骆驼骑射手全姿态](../../../media/desert-nomads-faction/camel-archer-frames.png)
+
+沙漠部队沿用右向全身构图和深色描边。蒙面步兵和骆驼骑乘使用手绘块面与哑光明暗，白布仅露眼睛，披布用平织边收口。轻骑的长吻、小眼和窄腿塑造成年单峰骆驼体型，重装护甲集中在胸颈的分段护片。两类远程仰射帧可见近镜侧的两段弓弦与箭尾相接。弯刀风痕沿用部落民下劈的浅象牙色、中段饱满和两端收尖，按战场显示比例协调粗细。步兵用上下两道短风痕表现前刺，用下坠长弧表现下劈，用侧向弧线表现横劈。部落民和古拉姆的下劈弯刃沿用各自待机的比例与刀弧。古拉姆的持刀手降至腰下，刀尖下探至前腿胫部。骆驼骑兵和重装骆驼骑兵的近战由短直风痕的前刺和下坠弧线的下劈组成。骆驼骑射手近战使用单张下劈姿态。沙漠弓箭手的箭筒沿近镜侧配准。待机、走动、疲劳和受击时，近镜侧的握点和持弓倾角随动作变化。弓把清楚可见，弓弦从握拳外侧直连两梢。前刺和下劈沿用待机的暖米白布料、低饱和靛蓝与哑光棕色皮木材质。反曲木弓斜跨近镜侧肩背，皮带扣住中部握把。箭筒位于可见的同一侧，筒身从肩背延伸至腰封下方。两张近战使用同款棕皮箭筒，筒口包边、圆底与单行缝线一致。衣料和箭筒遮住腰封布尾、腰间小袋和腰带扣。马穆鲁克的乘骑和步战形态共用冷灰钢甲、素面圆盾、棱头锤和暖白披布，战马保留分层钢甲。骑乘马穆鲁克在待机、移动和疲惫时于腰前斜持长柄棱头锤，锤头朝向前上方。前刺时两道浅象牙色剑风在锤头上方沿前送方向收尖。下挥的弧形风痕沿锤头下落轨迹收尖。钢甲、米白布、靛蓝腰封与罩布及皮木材质以待机外观为基准。毒蝎甲壳与眼镜王蛇鳞片使用自然土色、连贯的深色描边和成组明暗。部落民、古拉姆和下马马穆鲁克在盾击时前推各自的圆盾，浅象牙色细弧贴着盾牌外缘，战锤或弯刀收在身侧。下马马穆鲁克的下砸用长弧跟随锤头落到胫部附近，前刺用短直风痕表现长锤平送。钢甲、圆盾与暖白蓝边长披风沿用其待机造型。队伍色在腰带、鞍毯、鳞纹、背甲或短羽带上切换，白衣、铁甲与刀刃保留原有材质色。两色和镜像沿共用单位材质显示。[沙漠游牧民动作图](../../../desert-nomads-faction.md)
+
 ## 3. UI 资产风格
 
 | UI 资产或资产组 | UI 风格分组 ID | 分组名称 | 适用界面或区域 |
@@ -308,7 +320,7 @@
 
 ## 5. 人物规格
 
-艾略特强力攻击先保持本级待机姿态，身上金色细放射光在蓄力期间独立展开与消散，随后沿原普通攻击候选出手，目标同刻出现红白交错细冲击线。人物与特效分层，未重画或烘焙攻击姿态；两套光线分别为八张完整透明帧，保留留白与独立时间采样。形态参考[经典强力攻击动画展示](https://meowdb.com/msclassic/skills/warrior/power-strike)，播放时序以本项目配置为准。[正式Controller分段采样](../../../media/art/elliott-power-strike-20261118/native-sequence.png)为Edit Mode证据，非游戏截图。
+艾略特强力攻击与北境强力一击共用金色蓄力放射光。金光在施放者身上展开并消散，随后播放对应的近战攻击帧，目标同刻出现红白交错的细冲击线。人物与特效分层，未重画或烘焙攻击姿态；两套光线分别为八张完整透明帧，保留留白与独立时间采样。形态参考[经典强力攻击动画展示](https://meowdb.com/msclassic/skills/warrior/power-strike)，播放时序以本项目配置为准。[正式Controller分段采样](../../../media/art/elliott-power-strike-20261118/native-sequence.png)为Edit Mode证据，非游戏截图。
 
 可转向单位按战斗朝向左右镜像，固定塔楼保留模型方向。投石车、大篷车和受影响的火枪/希腊火塔外观已将完整原图与全部正式姿态统一校正为朝右；颜色、透明边和脚底配准保留。当前原生红蓝配色对照见[投石车](../../../media/art/unit-native-orientation/empire-catapult.png)、[大篷车](../../../media/art/unit-native-orientation/republic-will-caravan.png)与[武装塔楼](../../../media/art/unit-native-orientation/republic-will-watchtower-musket01.png)。镜像预览用于核对左右朝向的主体、脚底和发射点配准。
 
@@ -368,6 +380,8 @@
 
 各外观的动作帧按待机基准比较头部、躯干、骨盆和支撑区，人物、坐骑与器械保持各自既定体型。源图尺寸校正采用完整PNG等比处理并保留透明安全边，重新导入后以固定镜头和地图尺度检查双待机、攻击、技能、轻重受击及镜像；屈膝、前倾、骑乘摆动与收翼不被拉成同一屏幕高度。共用要求见人物规格 `CHAR-001`。
 
+沙漠游牧民的地面外观以原脚底基线为支撑，秃鹫沿原悬空中心配准。毒蝎的钳、腿和尾刺在左右朝向各姿态均收于一格静止绘制范围。帝国长矛兵的长矛和盾牌与人物一同从完整原图重烘焙。沙漠弓箭手及骆驼骑射手的发射点对齐箭杆与弓身的交点。
+
 征召农兵与哥布林步行、施法及野猪骑乘主体的整套姿态共享正式模型尺寸和地面基线，运行帧由完整原图按实际展示尺寸重新导出、导入；人物、武器及坐骑保持同倍率变化，独立投射物从相应的出手位置发出。双待机、独立移动四帧、攻击、技能和轻重受击沿既有身体基准与透明画布配准，移动终点虚影沿同一布局显示。
 
 双手长柄钝器重步兵沿民兵的简洁绘画明暗块和深色轮廓，灰钢采用哑光、低对比亮面与克制边饰，不使用密集写实金属纹理或刺眼白色反光。两手拇指和四指包握直柄，杆身穿过各自虎口并在握点两侧沿同一直轴延续；方块锤头、背刺和金属柄尾跨姿态保持一致。上挑与下劈的细风痕沿身体右侧分别向上或向下收束到当前锤头，下劈不以左上斜穿身体的光带代替锤头轨迹。
@@ -414,6 +428,7 @@
 | 石质投射物 | 居中不规则多面灰石，克制深轮廓，四周透明；不烘焙烟尘、光焰或外部投影 | 保持石块原比例，散射使用较小显示尺度；离车后具有上升减速、下降加速的轨迹 |
 | 箭矢与弩矢 | 细长透明轮廓，杆身、箭头和尾羽比例一致 | 发射方向与器物朝向匹配，飞行转向不改变长度；释放位置沿主体配准 |
 | 法术与治疗效果 | 独立透明逐帧图片，治疗为翠绿/薄荷绿光点与短拖尾，白光束为半透明光芯和流动丝带 | 治疗与白光束分别采用十二张独立绘制帧；治疗上方错时生成、分别下行、闪烁与消散，粒子场不整体平移；白光束保持原模型比例尺寸与固定落地锚点，只改变光流和透明度，不烘焙进人物 |
+| 甘露 | 单滴半透明亮青露水，细椭圆高光和逐渐淡去的湿痕 | 露滴从头顶加速坠落，按脚底支撑点配准。涟漪前缘经过足尖，后缘与湿痕贴地。起浪时叠加共享牧师现用的受疗光层 |
 | 能量注入与施法虚影 | 独立重绘的紫色细线序列，象牙紫亮心与稀疏流动微光，独立于球体与施法者；虚影复用完整施法主体 | 单束细线从接收球体正上方插入，与祭司施法动作和注入音效同起；旧等级球保持至接触后渐隐，新等级球随后渐显，细线收束并随声音尾部消散。主体周围的同姿态虚影从明显放大的轮廓继续扩散淡出，人物保持原比例 |
 | 机械附属与碎片 | 与车架一致的木材和金属笔触，独立轮组、投臂与碎片保留形制 | 移动只改变可见木轮面的拼板/纹理或轮辐相位，轮毂、轮缘、车架和武器稳定；其他机械动作围绕固定轴心，散架或离场保留各部件轨迹；完整运行帧包含其遮挡关系 |
 | 召唤结构与施工架 | 蓝屋顶、暖木/石墙与金属部件分材质，完整透明主体；完工时已有的升级特征可叠加，整体视角与光照一致 | 旗布顶边挂点和塔体尺度固定；射箭/火枪的主阁楼与瞭望台均方形，希腊火两者均圆形；瞭望台独立位于上层且无武器，射击孔扩大主阁楼；管身从孔内朝外伸出，普通与多装置版本分开绘制。加固将全部承重、交叉支撑和塔身改为石质，保留蓝瓦屋顶；木/石构架各接对应成品，未完成构架退场不出现成品废墟；全部完成塔及施工架没有移动动画；模型布局关闭转向，所有姿态和虚影均保持原画初始方向 |
@@ -525,13 +540,13 @@ Northern_BoyarCavalry使用九张独立完整姿态：双待机、移动双帧�
 
 ### 北境步兵统一画风参考
 
-边防军当前[待机、前刺与射击对照](../../../media/art/border-guard-weapons-20261112/idle-melee-archery-native.png)保留蓝灰棉衣、奶油毛边、棕皮木及深色描边；长矛约等身，前刺补齐后手之后的矛杆。射击整帧重绘为抬弓向斜上开弓，稍加长的反曲弓由双手使用，箭袋及肩带结构完整，无背部重复弓。斜背长矛从完整画稿独立提取，先校正矛头与杆轴，再作为一件刚体整体右移，以人物、箭袋前景恢复遮挡，矛尾离地。独立矛、去矛人物与最终合成保留于`ArtSources/Animations/FrameBakeSources/border-guard-weapons-20261112/composite/`，当前原图仍沿Originals镜像目录维护。
+猎人与边防军各有十一张新画稿，采用统一的灰蓝菱格棉衣、奶油色毛边、三枚黄铜衣扣、箭袋和窄靴。以沙漠阵营人形单位的材质和线条为参照，保留柔和明暗与成簇毛边。双待机以同一套头身比例和落脚位置配准。猎人常规动作持加长柄单手斧，边防军手与矛杆共同绘入整帧。边防军前刺以新待机为人物参照，双手共同握住连续矛杆。常规动作离线合成独立背弓，两者射击共用抬弓底图，分别挂左腰短斧或箭袋背侧长矛。
 
-[边防军当前全姿态](../../../media/art/border-guard-weapons-20261112/Northern_BorderGuard-native-poses.png)覆盖11张正式姿态的红蓝染色及左右朝向；固定相机与共同锚点采样，属于Edit Mode生产Controller验证。修改的两张完整源均为1254像素画布，射击与前刺运行帧分别428、480像素，保留GUID及原采样方式。此前北境描边对照中的边防军射击、前刺列属于旧稿，当前表现以本节新图为准。
+[猎人全姿态](../../../media/art/northern-shared-uniform-20261207/Northern_Hunter-native-poses.png)与[边防军全姿态](../../../media/art/northern-shared-uniform-20261207/Northern_BorderGuard-native-poses.png)来自正式 Controller 的固定镜头 Edit Mode 采样，覆盖蓝右、蓝左、红右和红左。边防军前刺新增矛尖方向的浅蓝白风痕。原画、共用射击底图与分离武器归档在北境共用冬装制作目录。[绘制与配准索引](../../../../ArtSources/Animations/FrameBakeSources/northern-shared-uniform-20261207/generation-index.json)。
 
-[猎人](../../../media/art/hunter-bow-redraw-20261112/Northern_Hunter-native-poses.png)、[边防军](../../../media/art/border-guard-weapons-20261112/Northern_BorderGuard-native-poses.png)、[射击军](../../../media/art/northern-outlines-2026-11-08/Northern_Streltsy-native-poses.png)、[维京人战士](../../../media/art/northern-outlines-2026-11-08/Northern_VikingWarrior-native-poses.png)、[维京人持斧战士](../../../media/art/northern-outlines-2026-11-08/Northern_VikingAxeman-native-poses.png)为正式运行帧经生产Controller的统一镜头Edit Mode对照，非游戏截图。每图行序为蓝右、蓝左、红右、红左；列序为疲劳双帧、普通双待机、移动双帧、近战两候选、远射（两种维京无此列）、重受击、轻受击。近战风痕沿横挥、下劈或上挑的刃尖轨迹，远射无剑风。
+[射击军](../../../media/art/northern-streltsy-horizontal-wind-20261208/Northern_Streltsy-native-poses.png)、[维京人战士](../../../media/art/northern-outlines-2026-11-08/Northern_VikingWarrior-native-poses.png)与[维京人持斧战士](../../../media/art/northern-outlines-2026-11-08/Northern_VikingAxeman-native-poses.png)的固定镜头对照保留同一行序。
 
-猎人当前十一张姿态全部整帧重绘，保留毛皮帽、菱形绗缝冬衣、三枚黄铜衣扣、奶油毛边和棕色皮木。反曲长弓参照边防军的长度与连续弓臂结构，皮革握把与钢质弓梢清楚；非射击姿态斜背并以皮带承托，独立箭袋随肩背倾斜。下劈帧采用正常头身、肩肘腕和屈腿关系，背弓贴近身体，由可见皮扣固定，箭袋贴上背；短斧保留宽钢刃，直木柄较原稿延长约15%。[待机与攻击](../../../media/art/hunter-bow-redraw-20261112/attacks.png)展示前踏横挥、斜向下劈及向上抛射；[待机与移动](../../../media/art/hunter-bow-redraw-20261112/movement.png)和[疲劳与受击](../../../media/art/hunter-bow-redraw-20261112/reactions.png)为同一正式全姿态采样的等尺度裁列。完整源为1254像素画稿加四边等量透明安全区后的1318像素画布，运行帧428～444像素，全身Preview沿新待机A重建；独立头像保持原图。[采用索引与精确提示词](../../../../ArtSources/Animations/FrameBakeSources/hunter-bow-redraw-20261112/selected.json)记录内置imagegen逐帧整绘和下劈背挂修订，旧变形稿不作正式输入。
+[射击军全姿态](../../../media/art/northern-streltsy-horizontal-wind-20261208/Northern_Streltsy-native-poses.png)沿用猎人与边防军的手绘材质和体型。待机和移动的斧杆斜向一致，刃口位于斧杆右下侧。各姿态使用同一宽刃腹与上下双尖轮廓。近战横劈以前手从下托握、后手从上握持斧柄中后段，斧头前伸，双尖宽月刃位于横杆下侧，靠柄一尖微翘。横劈与斜劈使用同一风痕色调和由淡到亮的渐变，横劈风痕沿上方弧线贴至前刃尖。蓝灰冬衣、毛边、皮木和钢刃与射击帧对齐。斜劈风痕与横劈同样轻细，重受击沿轻受击的宽月刃斧形，刃口朝右下。疲惫时斧杆接地，两帧使用独立斧定稿刃片，凸刃朝角色前方。人物与月刃斧按完整动作出图，直管火绳枪在非射击姿态斜背。射击时斧柄接地，枪身架在斧头顶部，枪口的橙白短闪和灰烟由手枪骑兵同款 Shader 绘制，挂点随枪口左右镜像。其余动作的蓝灰冬衣、奶油毛边、棕皮木及透明轮廓以正式射击帧为准。[射击色板浅底与深底对照](../../../media/art/northern-streltsy-shot-palette-20261208/Northern_Streltsy-shot-palette.png)。[原画和挂载索引](../../../../ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/generation-index.json)。
 
 这五个单位的53张完整原图保存在`ArtSources/Animations/Originals/`镜像目录；猎人与边防军采用上述当前制作索引，其余描边成稿与提示词归档在`ArtSources/Animations/FrameBakeSources/northern-outlines-2026-11-08/final-prompts.json`。运行帧按正式布局、帧倍率和最大地图缩放导出，所有源图满足当前需求。[正教牧师](../../../media/art/orthodox-priest-2026-11-09/Northern_OrthodoxPriest-native-poses.png)同样参照剑士与威尔的清楚深色描边和中等手绘明暗，长袍只保留主要褶皱，去除织物颗粒与密集细纹；灰蓝布、奶油白和少量旧黄铜参照北境边防军与战僧。人物主体按头顶至支撑脚与剑士、威尔对齐，[同尺度对照](../../../media/art/orthodox-priest-2026-11-09/style-comparison.png)保留同镜头、同锚点与脚底基线。
 
@@ -570,9 +585,9 @@ Northern_BoyarCavalry使用九张独立完整姿态：双待机、移动双帧�
 本批完整源图均1254方形，运行帧依次为飞马868、飞龙1254、长弓360、刺客392方形，保留完整画布与Mip。飞龙最大地图缩放需求约1758像素，源精度不足，按公开管线保留1254原图，不以插值放大冒充原生精度；最高缩放锐度仍受源图限制。八图沿Originals与Resources镜像目录保存，[最终八帧、提示词与修正来源](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/flying-mounts-guard-assassin-prompts.json)可追溯。以上均为Edit Mode证据，未做游戏内动态验收。
 飞行疲劳翼姿经用户反馈重绘：飞马、飞龙及猎鹰均以A下拍/B明显上拍维持飞行，每帧0.4秒；保留低头疲态、体型、服色及躯干悬空锚点，不能把疲劳画成静止垂翼。[三张上拍源图与提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/wing-correction-prompts.json)。飞龙抬翼超出默认姿态表视口，疲劳双向图采用360世界单位固定视口展示完整双翼。
 
-北境普通步兵疲劳参考：[猎人](../../../media/art/hunter-bow-redraw-20261112/reactions.png)扶腿喘息并垂短斧，[边防军](../../../media/art/fatigue/northern-border-guard-fatigue-native-frames.png)双手扶接地长矛，[射击军](../../../media/art/fatigue/northern-streltsy-fatigue-native-frames.png)扶腿并握住近竖直长枪前托、枪托接地，[维京人战士](../../../media/art/fatigue/northern-viking-warrior-fatigue-native-frames.png)以接地直剑支撑、垂圆盾。前两者背弓/箭袋及射击军腰斧完整，维京保留钢盔、金发辫、毛皮披肩与裸手。逐张对照普通待机A核对低饱和蓝灰冬衣、象牙毛边、棕手套/靴与衣甲体型；边防军多余衣扣、维京额外胸带金属扣已修正。
+北境普通步兵疲劳参考：[猎人](../../../media/art/hunter-bow-redraw-20261112/reactions.png)扶腿喘息并垂短斧，[边防军](../../../media/art/fatigue/northern-border-guard-fatigue-native-frames.png)双手扶接地长矛，[射击军](../../../media/art/northern-streltsy-horizontal-wind-20261208/Northern_Streltsy-native-poses.png)以接地长柄斧支撑，火枪斜背，[维京人战士](../../../media/art/fatigue/northern-viking-warrior-fatigue-native-frames.png)以接地直剑支撑、垂圆盾。前两者保留背弓和箭袋，射击军保留斜背火枪，维京保留钢盔、金发辫、毛皮披肩与裸手。逐张核对低饱和蓝灰冬衣、象牙毛边、棕手套/靴与衣甲体型，射击军以正式射击帧为材质基准；边防军多余衣扣、维京额外胸带金属扣已修正。
 
-四套均独立双帧、每帧0.8秒，呼吸由头肩/胸部小幅变化表达，不用整图缩放。正式帧偏移对齐普通待机A靴底及双脚支撑中心；服色、头身、武器与手部握点按同尺度对照核验。[猎人全姿态](../../../media/art/hunter-bow-redraw-20261112/Northern_Hunter-native-poses.png)、[边防军全姿态](../../../media/art/border-guard-weapons-20261112/Northern_BorderGuard-native-poses.png)、[射击军全姿态](../../../media/art/fatigue/northern-streltsy-all-poses.png)、[维京全姿态](../../../media/art/fatigue/northern-viking-warrior-all-poses.png)为正式Controller固定镜头Edit Mode采样，含普通/疲劳、全部动作、左右镜像及红蓝染色，未进入游戏。
+四套均独立双帧、每帧0.8秒，呼吸由头肩/胸部小幅变化表达，不用整图缩放。正式帧偏移对齐普通待机A靴底及双脚支撑中心；服色、头身、武器与手部握点按同尺度对照核验。[猎人全姿态](../../../media/art/northern-shared-uniform-20261207/Northern_Hunter-native-poses.png)、[边防军全姿态](../../../media/art/northern-shared-uniform-20261207/Northern_BorderGuard-native-poses.png)、[射击军全姿态](../../../media/art/northern-streltsy-horizontal-wind-20261208/Northern_Streltsy-native-poses.png)、[维京全姿态](../../../media/art/fatigue/northern-viking-warrior-all-poses.png)为正式Controller固定镜头Edit Mode采样，含普通/疲劳、全部动作、左右镜像及红蓝染色，未进入游戏。
 
 猎人、边防军、射击军、剑盾维京及巨斧维京的当前疲劳原图与运行图沿各外观Fatigue子目录镜像保存，运行图按各自正式布局与帧倍率导出并带Mip，均满足当前地图最大缩放需求。猎人当前成稿采用上述长弓全帧重绘索引；[描边制作提示词](../../../../ArtSources/Animations/FrameBakeSources/northern-outlines-2026-11-08/final-prompts.json)保留此前描边修正过程，画风重绘历史另见northern-swordsman-style-2026-11-08/generation-history.json。
 
@@ -582,7 +597,7 @@ Northern_BoyarCavalry使用九张独立完整姿态：双待机、移动双帧�
 
 上述十二帧沿普通待机A逐张复核，苦修士多余肩部补丁已移除；北极熊根据躯干与爪掌比例使用正式单帧倍率配准，保持呼吸双帧稳定。原图及运行图沿Originals/Resources镜像路径，运行精度按正式布局和最大地图缩放导出；本轮全部原图满足需求。[制作提示词及修正](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/northern-casters-beasts-prompts.json)，各单位文档提供包含普通、疲劳、行动、受击的完整镜像染色对照。全部为Edit Mode生产Controller证据，未进入游戏。
 
-五单位当前描边以剑士及威尔的外轮廓和内部结构线为参照，在正式地图导出精度下保留黑色线条；风痕和枪口火光保持轻透。此前描边修正以180视口、3像素/世界单位采样，上排修正前、下排当次修订运行图：[northern-hunter](../../../media/art/northern-outlines-2026-11-08/Northern_Hunter-outline-before-after.png)、[northern-border-guard](../../../media/art/northern-outlines-2026-11-08/Northern_BorderGuard-outline-before-after.png)、[northern-streltsy](../../../media/art/northern-outlines-2026-11-08/Northern_Streltsy-outline-before-after.png)、[northern-viking-warrior](../../../media/art/northern-outlines-2026-11-08/Northern_VikingWarrior-outline-before-after.png)、[northern-viking-axeman](../../../media/art/northern-outlines-2026-11-08/Northern_VikingAxeman-outline-before-after.png)。猎人与边防军当前姿态以上述长弓和武器修订图为准。
+射击军与两类维京人当前描边以剑士及威尔的外轮廓和内部结构线为参照，在正式地图导出精度下保留黑色线条；风痕和枪口火光保持轻透。此前描边修正以180视口、3像素/世界单位采样，上排修正前、下排当次修订运行图：[northern-hunter](../../../media/art/northern-outlines-2026-11-08/Northern_Hunter-outline-before-after.png)、[northern-border-guard](../../../media/art/northern-outlines-2026-11-08/Northern_BorderGuard-outline-before-after.png)、[northern-streltsy](../../../media/art/northern-outlines-2026-11-08/Northern_Streltsy-outline-before-after.png)、[northern-viking-warrior](../../../media/art/northern-outlines-2026-11-08/Northern_VikingWarrior-outline-before-after.png)、[northern-viking-axeman](../../../media/art/northern-outlines-2026-11-08/Northern_VikingAxeman-outline-before-after.png)。猎人与边防军沿本节的沙漠阵营风格与共用冬装对照。
 
 北境飞行疲劳参考：[冰霜巨龙](../../../media/art/fatigue/northern-frost-dragon-fatigue-native-frames.png)保留冰白青鳞、白翼膜和深蓝外翼带，[冰霜双足飞龙](../../../media/art/fatigue/northern-frost-wyvern-fatigue-native-frames.png)保留冰蓝鳞甲与深蓝浅蓝翼膜。两者低头张口喘息，双翼A下拍、B上拍，每帧0.4秒；始终两后足和双翼前肢，不增加前腿。正式作者参数按躯干/骨盆的悬空位置与普通A配准，上拍横画布使用独立倍率补偿，不按翼尖或整幅alpha包围框定高。巨龙完整红蓝镜像[全姿态对照](../../../media/art/fatigue/northern-frost-dragon-all-poses.png)使用260世界单位宽视口，容纳既有动作全部翼尖；双足飞龙[全姿态对照](../../../media/art/fatigue/northern-frost-wyvern-all-poses.png)沿普通固定镜头。
 

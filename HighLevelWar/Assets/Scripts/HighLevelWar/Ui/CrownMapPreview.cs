@@ -148,13 +148,16 @@ namespace HighLevelWar
             var data=DataApi.GetData<CrownUnitCsvData>(placement.UnitId);
             var layout=presentation.Find(placement.UnitId);
             if(data==null || layout==null)throw new InvalidOperationException("Missing preview unit: "+placement.UnitId);
-            var sprite=load(data.PortraitKey);
-            if(sprite==null)throw new InvalidOperationException("Missing preview sprite: "+data.PortraitKey);
-            CrownPlayerColors.ConfigureSource(unit,data.PortraitKey);
+            bool registered=layout.PreviewRasterPadding>0;
+            string key=registered?layout.PreviewSpriteKey:data.PortraitKey;
+            var sprite=load(key);
+            if(sprite==null)throw new InvalidOperationException("Missing preview sprite: "+key);
+            CrownPlayerColors.ConfigureSource(unit,key);
             unit.SetColor("_TeamColor",CrownPlayerColors.Color(placement.Owner<0?CrownPlayerColors.Neutral:CrownPlayerColors.Presets[placement.Owner]));
-            float size=layout.MapSize/48;
+            float size=layout.MapSize/48*(registered?layout.PreviewScale*layout.PreviewRasterExtent:1);
             var dimensions=sprite.rect.size;dimensions*=size/Mathf.Max(dimensions.x,dimensions.y);
-            var position=new Vector2(placement.Cell.X+(data.FootprintWidth-1)*.5f,-placement.Cell.Y+(data.FootprintHeight-1)*.5f)+layout.MapOffset/48;
+            var center=registered?layout.RegisteredCenter(layout.PreviewOffset,false):layout.MapOffset;
+            var position=new Vector2(placement.Cell.X+(data.FootprintWidth-1)*.5f,-placement.Cell.Y+(data.FootprintHeight-1)*.5f)+center/48;
             Draw(sprite,unit,position,dimensions);
         }
         private void Draw(Sprite sprite,Material material,Vector2 position,Vector2 size,float angle=0)

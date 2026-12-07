@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using BbxCommon.Ui;
+using UnityEngine;
 namespace HighLevelWar
 {
     public static class CrownSkillItemUiBuilder
@@ -22,14 +23,16 @@ namespace HighLevelWar
                 v.Selection.sprite=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/UI/Crown_SelectionFrame.png");v.Selection.type=UnityEngine.UI.Image.Type.Sliced;v.Selection.enabled=false;
                 v.Grayscale=UnityEditor.AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/UI/CrownTechnologyGrayscale.mat");
                 if(v.Grayscale==null)throw new System.InvalidOperationException("Missing shared UI grayscale material");
-                // 30% overhang on each axis relative to the 80 x 80 icon frame.
-                v.SpCostIcon=CrownUiEditor.Rect("SpCost",v.Select.transform,34,-34,30,30).gameObject.AddComponent<UnityEngine.UI.RawImage>();
-                v.SpCostIcon.texture=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_SpDroplet.png");
-                v.SpCostIcon.uvRect=new Rect(.08f,.02f,.84f,.96f);v.SpCostIcon.raycastTarget=false;
-                v.SpCostText=CrownUiEditor.Text("Cost",v.SpCostIcon.transform,"",0,0,25,25,18);
-                v.SpCostText.font=CrownUiEditor.SerifFont();v.SpCostText.fontSharedMaterial=CrownUiEditor.FeedbackTextMaterial();
-                v.SpCostText.color=Color.white;v.SpCostText.alignment=TMPro.TextAlignmentOptions.Center;v.SpCostText.enableWordWrapping=false;
-                v.SpCostText.enableAutoSizing=true;v.SpCostText.fontSizeMin=8;v.SpCostText.fontSizeMax=18;v.SpCostText.UpdateMeshPadding();
+                var costs=CrownUiEditor.Rect("Costs",v.Select.transform,34,-49,30,0);
+                costs.pivot=new Vector2(.5f,0);
+                v.Costs=costs.gameObject.AddComponent<UiList>();
+                v.Costs.ArragementType=UiList.EArrangement.AreaFit;
+                v.Costs.AreaDirection=UiList.EDirection.Vertical;
+                v.Costs.AreaSlotSize=new Vector2(30,30);
+                v.SpCostTexture=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_SpDroplet.png");
+                v.ResourceCostAtlas=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_ResourceIcons.png");
+                if(v.SpCostTexture==null || v.ResourceCostAtlas==null)
+                    throw new System.InvalidOperationException("Missing skill cost icon textures");
                 v.DurationBackground=CrownUiEditor.Image("DurationBadge",v.Select.transform,30,30,36,26,new Color(.08f,.14f,.25f,.96f));
                 v.DurationBackground.raycastTarget=false;
                 v.DurationText=CrownUiEditor.Text("Duration",v.DurationBackground.transform,"",0,0,34,24,16);

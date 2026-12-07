@@ -1,0 +1,357 @@
+{
+  "generator": "Built-in imagegen",
+  "images": [
+    {
+      "spriteKey": "Crown_DNM_CAB_Move_AB",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Move_B.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the CamelArcher in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Near front hoof planted below shoulder; far front hoof passing just behind it with tiny knee flexion, hind feet compensate. Exact seated archer, bow and quiver. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. There must be no handle or blade at the waist. KEEP the archer's bow. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Move_AB.png",
+      "sourceSha256": "a535a3cc6878d654525a034ba5db0cce7f71a29f359025b339d2cf1a722b18bc",
+      "runtimeSha256": "68f05a313243b1b338a2f668a3986b0876f0393bdda631155c4158d2829feb92"
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Move_BA",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Move_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Move_A.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the CamelArcher in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Far forehoof plants under shoulder. Near front hoof clears baseline by one hoof and passes a bit forward. Natural hind hoof opposition. Exact seated archer, bow and quiver. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. There must be no handle or blade at the waist. KEEP the archer's bow. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Move_BA.png",
+      "sourceSha256": "36ee32c523356a2730b280a372c5447de9121d2c902c0b090d4ed6f14b034b93",
+      "runtimeSha256": "53c9fb4d02a3fe38aa84f73eecb3113acfd1671669db4e28a9ba19754642e189"
+    },
+    {
+      "spriteKey": "Crown_DNM_CMR_Move_AB",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelRider/Crown_DNM_CMR_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelRider/Crown_DNM_CMR_Move_B.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the CamelRider in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Near tan foreleg vertical and weight bearing below shoulder, shaded far foreleg bends slightly back passing behind it. Near hind leg comes under body; unchanged seated rider, saber and shield. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelRider/Crown_DNM_CMR_Move_AB.png",
+      "sourceSha256": "29b752fa31806a77f26fc7e161e94de770b60dc5a1ee1babfcee41ccfa09df60",
+      "runtimeSha256": "70e9d18a518601bb2e9c09ab690f59c40390f2cae4f5ac9fa268f831a74130ac"
+    },
+    {
+      "spriteKey": "Crown_DNM_CMR_Move_BA",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelRider/Crown_DNM_CMR_Move_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelRider/Crown_DNM_CMR_Move_A.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the CamelRider in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Far shaded foreleg vertical and weight bearing below shoulder; near tan foreleg lifted only a hoof height and moving forward past it. Hind legs alternate; rider keeps original saber and shield. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelRider/Crown_DNM_CMR_Move_BA.png",
+      "sourceSha256": "d2c7ade0f07d66bf9abc7070c8f7d085375b6e2cef50329a64087fafc06bdf79",
+      "runtimeSha256": "4b724f8bdb66095995cacad3ecdae042ad3f59553d288e7b20dcb3d31f4ac7f9"
+    },
+    {
+      "spriteKey": "Crown_DNM_DAB_Move_AB",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DesertArcher/Crown_DNM_DAB_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DesertArcher/Crown_DNM_DAB_Move_B.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the DesertArcher in a four-phase right-facing walk or flight cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between movement pose between them: Near boot supports directly below hip; farther boot passes behind it, with a tiny visible gap and raised heel in the split of the robe. Bow remains carried at same height and grip. This single independent sprite is a deliberately distinct intermediate silhouette. Preserve the character's precise head and torso, three-quarter camera, scaling, baseline and center, bright blue and warm native details exactly as shown, original textured hand-rendered coloring and consistent thin dark contour line, clothing layers and equipment and proportion. Keep the full silhouette within the image with breathing room. Do not add anything. Genuinely transparent external background and transparencies between limbs. No ground, shadow, floor, motion lines, cropped parts, layout, captions, watermarks, extra objects, pose sheets, or duplicate characters.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DesertArcher/Crown_DNM_DAB_Move_AB.png",
+      "sourceSha256": "4ed47fb26ce8b4c659a740ceb21f44e2f57225ef445ed2caa5d0a48d01246d93",
+      "runtimeSha256": "637a239037f6263d7d5352eda79dba206875c38c1009c312cd72d58dbac719eb"
+    },
+    {
+      "spriteKey": "Crown_DNM_DAB_Move_BA",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DesertArcher/Crown_DNM_DAB_Move_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DesertArcher/Crown_DNM_DAB_Move_A.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the DesertArcher in a four-phase right-facing walk or flight cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between movement pose between them: Farther boot supports below hip through the robe slit; near boot is just ahead of it and barely raised, with a distinct forward hem fold. Bow remains carried with exactly the same grip and ornament. This single independent sprite is a deliberately distinct intermediate silhouette. Preserve the character's precise head and torso, three-quarter camera, scaling, baseline and center, bright blue and warm native details exactly as shown, original textured hand-rendered coloring and consistent thin dark contour line, clothing layers and equipment and proportion. Keep the full silhouette within the image with breathing room. Do not add anything. Genuinely transparent external background and transparencies between limbs. No ground, shadow, floor, motion lines, cropped parts, layout, captions, watermarks, extra objects, pose sheets, or duplicate characters.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DesertArcher/Crown_DNM_DAB_Move_BA.png",
+      "sourceSha256": "d1e35f64507617317b0f13ffc313457e263ba8fe105594566ad05b639c108bb7",
+      "runtimeSha256": "3c29dcf9f34afbd461f954af1b3b055f4f71fa77440d7811926dbb20b9781c64"
+    },
+    {
+      "spriteKey": "Crown_DNM_DMM_Move_AB",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DismountedMamluk/Crown_DNM_DMM_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DismountedMamluk/Crown_DNM_DMM_Move_B.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the DismountedMamluk in a four-phase right-facing walk or flight cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between movement pose between them: Near armored boot planted under body. Far foot is visibly passing behind its near shin just off the floor. Move the lower robe forward a little with that weight transfer. Shield and saber stay in same arms. This single independent sprite is a deliberately distinct intermediate silhouette. Preserve the character's precise head and torso, three-quarter camera, scaling, baseline and center, bright blue and warm native details exactly as shown, original textured hand-rendered coloring and consistent thin dark contour line, clothing layers and equipment and proportion. Keep the full silhouette within the image with breathing room. Do not add anything. Genuinely transparent external background and transparencies between limbs. No ground, shadow, floor, motion lines, cropped parts, layout, captions, watermarks, extra objects, pose sheets, or duplicate characters.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DismountedMamluk/Crown_DNM_DMM_Move_AB.png",
+      "sourceSha256": "555d2618003a2d7e5c6e1b1bc1813b538e3f2b62639447fd838de4d5b9bfe900",
+      "runtimeSha256": "3edfa2b3c40e9eb6e0d099e662f21ff6f551a4e8fcc2bda55519d3668f8afe8f"
+    },
+    {
+      "spriteKey": "Crown_DNM_DMM_Move_BA",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DismountedMamluk/Crown_DNM_DMM_Move_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DismountedMamluk/Crown_DNM_DMM_Move_A.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the DismountedMamluk in a four-phase right-facing walk or flight cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between movement pose between them: Far armored boot planted under body. The near foot swings forward and barely clears the ground past the other shin. Move the lower robe back a little with that weight transfer. Shield and saber stay in same arms. This single independent sprite is a deliberately distinct intermediate silhouette. Preserve the character's precise head and torso, three-quarter camera, scaling, baseline and center, bright blue and warm native details exactly as shown, original textured hand-rendered coloring and consistent thin dark contour line, clothing layers and equipment and proportion. Keep the full silhouette within the image with breathing room. Do not add anything. Genuinely transparent external background and transparencies between limbs. No ground, shadow, floor, motion lines, cropped parts, layout, captions, watermarks, extra objects, pose sheets, or duplicate characters.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DismountedMamluk/Crown_DNM_DMM_Move_BA.png",
+      "sourceSha256": "8f95482fbfa066275a5705045bb7c49359ec443e10adb4224b74b0c209032aff",
+      "runtimeSha256": "7856abf8e8645a9316fd64f4bbfbe0e7f4ff4501b44910bfc43ee6969fb32f4b"
+    },
+    {
+      "spriteKey": "Crown_DNM_GHL_Move_AB",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Ghulam/Crown_DNM_GHL_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Ghulam/Crown_DNM_GHL_Move_B.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the Ghulam in a four-phase right-facing walk or flight cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between movement pose between them: Near boot directly under hip takes weight; darker far boot passes behind it, toe close to baseline. Keep bronze armor and shield stable, with a low restrained saber carry. This single independent sprite is a deliberately distinct intermediate silhouette. Preserve the character's precise head and torso, three-quarter camera, scaling, baseline and center, bright blue and warm native details exactly as shown, original textured hand-rendered coloring and consistent thin dark contour line, clothing layers and equipment and proportion. Keep the full silhouette within the image with breathing room. Do not add anything. Genuinely transparent external background and transparencies between limbs. No ground, shadow, floor, motion lines, cropped parts, layout, captions, watermarks, extra objects, pose sheets, or duplicate characters.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Ghulam/Crown_DNM_GHL_Move_AB.png",
+      "sourceSha256": "8d277a790b2b7922014718d33d691930e7b4c7f38a00ce35d1ac695f1b092a62",
+      "runtimeSha256": "a92c2a2d6c33dd56757c56da3fc08aa43e61b18e5e7e479fd7c3fa342cf779a1"
+    },
+    {
+      "spriteKey": "Crown_DNM_GHL_Move_BA",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Ghulam/Crown_DNM_GHL_Move_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Ghulam/Crown_DNM_GHL_Move_A.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the Ghulam in a four-phase right-facing walk or flight cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between movement pose between them: Far boot directly under hip takes weight; near boot slips forward under the striped skirts, heel barely high. Keep bronze armor and shield stable, low restrained saber carry. This single independent sprite is a deliberately distinct intermediate silhouette. Preserve the character's precise head and torso, three-quarter camera, scaling, baseline and center, bright blue and warm native details exactly as shown, original textured hand-rendered coloring and consistent thin dark contour line, clothing layers and equipment and proportion. Keep the full silhouette within the image with breathing room. Do not add anything. Genuinely transparent external background and transparencies between limbs. No ground, shadow, floor, motion lines, cropped parts, layout, captions, watermarks, extra objects, pose sheets, or duplicate characters.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Ghulam/Crown_DNM_GHL_Move_BA.png",
+      "sourceSha256": "754244b0e0b16a6d74e55a9b35ac350fcc4f6df983de586626895ff6d1c1e39e",
+      "runtimeSha256": "0fd94073ed0ee9481083f3db52670df6d67e4c409d1296ecfa8b28737caaf138"
+    },
+    {
+      "spriteKey": "Crown_DNM_HCR_Move_AB",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_HeavyCamelRider/Crown_DNM_HCR_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_HeavyCamelRider/Crown_DNM_HCR_Move_B.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the HeavyCamelRider in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Near foreleg bears weight under shoulder slightly behind brass breast collar; far foreleg passes behind, hoof close to baseline. Four naturally connected legs; same armor and rider. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_HeavyCamelRider/Crown_DNM_HCR_Move_AB.png",
+      "sourceSha256": "22729f5157c56f5c8db9e797332e68933474c78e9dc749f0453a2712ddbf535d",
+      "runtimeSha256": "1e412a62d86dfc0abb723a5315627b1b5ae7b6e6485fb5db7cb99cf678952105"
+    },
+    {
+      "spriteKey": "Crown_DNM_HCR_Move_BA",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_HeavyCamelRider/Crown_DNM_HCR_Move_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_HeavyCamelRider/Crown_DNM_HCR_Move_A.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the HeavyCamelRider in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Far foreleg bears the weight under shoulder; foreground hoof swings directly in front of it just above baseline. Hind legs alternate. Same armor, arms and rider. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_HeavyCamelRider/Crown_DNM_HCR_Move_BA.png",
+      "sourceSha256": "3d5ded2330c9be9bd5505d261ecf1e25b96561c7ab2c773bd63fa2ba820b9f7a",
+      "runtimeSha256": "c556904cb2d160e3d621c26dc22acc7d57db6d9a3a19fe8e96362321fa64efb2"
+    },
+    {
+      "spriteKey": "Crown_DNM_KCB_Move_AB",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_KingCobra/Crown_DNM_KCB_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_KingCobra/Crown_DNM_KCB_Move_B.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the KingCobra in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Wave moves toward front. Head and hood lean mildly forward/right over a visible front coil that slides open on the right; narrow neck has a gentle S. Same golden color, blue hood lining and grounded belly. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_KingCobra/Crown_DNM_KCB_Move_AB.png",
+      "sourceSha256": "c6382b5a24e6befbba1aace4cdfbf09f81969806a0a61c26c43792e7546288ba",
+      "runtimeSha256": "f27717a7e6fe93a355d7f298d79ae471f43d9d43e29de1afea8c5e9fa538c926"
+    },
+    {
+      "spriteKey": "Crown_DNM_KCB_Move_BA",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_KingCobra/Crown_DNM_KCB_Move_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_KingCobra/Crown_DNM_KCB_Move_A.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the KingCobra in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Wave moves to rear. Near floor coil narrows on right and opens back/left. Head and hood upright and slightly back, looking right, the neck curves subtly the opposite way. Same colors, patterns, silhouette thickness and connection. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_KingCobra/Crown_DNM_KCB_Move_BA.png",
+      "sourceSha256": "d35a8686e255988e830b62a485099ca4cad60041537f3596f10da417dcd2a40c",
+      "runtimeSha256": "f2ff50d4ef2735979d4a02e90b947ae8061bf957d8e319c861e5ebf4bd046e63"
+    },
+    {
+      "spriteKey": "Crown_DNM_MAM_Move_AB",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Mamluk/Crown_DNM_MAM_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Mamluk/Crown_DNM_MAM_Move_B.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the Mamluk in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Near armored horse foreleg vertical and taking weight. Far armored forehoof appears tucked low just behind it. Rear leg lengths and hoof heights are natural. Preserve rider, tack, robe and horse armor. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Mamluk/Crown_DNM_MAM_Move_AB.png",
+      "sourceSha256": "f91080b490c1869ca7ce314fc619c29621deb43eeb53e3519b57ef37187a5900",
+      "runtimeSha256": "81c62e23681b100f78378f828de734c7ecb329dfa47696d40a66382d1d76cc4f"
+    },
+    {
+      "spriteKey": "Crown_DNM_MAM_Move_BA",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Mamluk/Crown_DNM_MAM_Move_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Mamluk/Crown_DNM_MAM_Move_A.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the Mamluk in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Far armored horse foreleg carries weight under chest. Foreground hoof curls slightly and passes low ahead of it, with alternating hind hooves. Same seated rider, horse armor, tack, blade and cape. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Mamluk/Crown_DNM_MAM_Move_BA.png",
+      "sourceSha256": "713d0d1388bb8ba89d0f8fd1a019bedf116571b4fccea64998f77f9da2a537c6",
+      "runtimeSha256": "514701cbb6a2711a6dd1e4663bcb79093f3a3c88eab22bf536e0d5c359375632"
+    },
+    {
+      "spriteKey": "Crown_DNM_RTS_Move_AB",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Rattlesnake/Crown_DNM_RTS_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Rattlesnake/Crown_DNM_RTS_Move_B.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the Rattlesnake in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Propagate the leading S bend toward the middle: front loop moderately narrower with coils opening behind it. Rattle curves a little forward and rises. Same head direction, markings and uniform continuous body thickness. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Rattlesnake/Crown_DNM_RTS_Move_AB.png",
+      "sourceSha256": "c99e1c30f6bde63a7228005dca8691096e45b8f2bed781a88dcdaddd44ac0601",
+      "runtimeSha256": "1b886297315a19e9aba329f774cad3e93400c5eb429d55b02c5e146d544d282f"
+    },
+    {
+      "spriteKey": "Crown_DNM_RTS_Move_BA",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Rattlesnake/Crown_DNM_RTS_Move_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Rattlesnake/Crown_DNM_RTS_Move_A.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the Rattlesnake in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Propagate the trailing S bend into the broad front loop as the back loop contracts under the elevated rattle. Rattle falls a little back. Same anchored low body, head, exact markings and full continuous body. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Rattlesnake/Crown_DNM_RTS_Move_BA.png",
+      "sourceSha256": "e8d123152aca5e71ce64eadec0e41489b8c0a97c045c813c08b37cc90c984e73",
+      "runtimeSha256": "2b6c8e03964954834cdfd1b544bea0c86bc7a2dd3347fef27efd76d8cb9706d0"
+    },
+    {
+      "spriteKey": "Crown_DNM_SCO_Move_AB",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Scorpion/Crown_DNM_SCO_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Scorpion/Crown_DNM_SCO_Move_B.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the Scorpion in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Foremost near walking leg is planted at midpoint of reach, next near leg swings a little forward low, rear legs counterstep. Main shell, claws and segmented tail stay the same; tip angled slightly forward. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Scorpion/Crown_DNM_SCO_Move_AB.png",
+      "sourceSha256": "d1615be4d1167300b50e4d79953262b0160e97fe1c7722beb999bc28aae52c20",
+      "runtimeSha256": "78bc0d064730fcd6e24337526b7efe8b86ddc72001b8653742eb3d8f06c1da38"
+    },
+    {
+      "spriteKey": "Crown_DNM_SCO_Move_BA",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Scorpion/Crown_DNM_SCO_Move_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Scorpion/Crown_DNM_SCO_Move_A.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the Scorpion in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Near middle walking leg is planted while leading near walking leg recovers closer to shell, rear near limb swings a little. Far legs counterstep. Original claw spread and body height; tip angled slightly back. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Scorpion/Crown_DNM_SCO_Move_BA.png",
+      "sourceSha256": "e1cf55487c557e2f20f7cc62f9a1df67095514c9c384f6af5a4639306739dad3",
+      "runtimeSha256": "b6fca8c131f66ab3010859e178882710705c9310d570591c232020cf0b9caa36"
+    },
+    {
+      "spriteKey": "Crown_DNM_TRB_Move_AB",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Tribesman/Crown_DNM_TRB_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Tribesman/Crown_DNM_TRB_Move_B.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the Tribesman in a four-phase right-facing walk or flight cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between movement pose between them: Weight borne by his forward near boot as it straightens below his hip, farther boot with visible dark cuff passes slightly behind the near shin, heel just above baseline; shield and blade retain their hand contacts. This single independent sprite is a deliberately distinct intermediate silhouette. Preserve the character's precise head and torso, three-quarter camera, scaling, baseline and center, bright blue and warm native details exactly as shown, original textured hand-rendered coloring and consistent thin dark contour line, clothing layers and equipment and proportion. Keep the full silhouette within the image with breathing room. Do not add anything. Genuinely transparent external background and transparencies between limbs. No ground, shadow, floor, motion lines, cropped parts, layout, captions, watermarks, extra objects, pose sheets, or duplicate characters.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Tribesman/Crown_DNM_TRB_Move_AB.png",
+      "sourceSha256": "427c6f3b068dda0dd812341cccad10fa2fd3aed9824806a87d2177b48ab9f90e",
+      "runtimeSha256": "0e10ebd4ca08938d92b68cbf4315667c83c190394c5c154b2785a1e87f9d2edf"
+    },
+    {
+      "spriteKey": "Crown_DNM_TRB_Move_BA",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Tribesman/Crown_DNM_TRB_Move_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Tribesman/Crown_DNM_TRB_Move_A.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the Tribesman in a four-phase right-facing walk or flight cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between movement pose between them: Weight borne by the farther boot directly below hip, clearly show its toe touching baseline; near boot with shin wrap lifts just above baseline and passes it forward. Preserve small wooden shield and curved blade. This single independent sprite is a deliberately distinct intermediate silhouette. Preserve the character's precise head and torso, three-quarter camera, scaling, baseline and center, bright blue and warm native details exactly as shown, original textured hand-rendered coloring and consistent thin dark contour line, clothing layers and equipment and proportion. Keep the full silhouette within the image with breathing room. Do not add anything. Genuinely transparent external background and transparencies between limbs. No ground, shadow, floor, motion lines, cropped parts, layout, captions, watermarks, extra objects, pose sheets, or duplicate characters.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Tribesman/Crown_DNM_TRB_Move_BA.png",
+      "sourceSha256": "329e986e9cc06e997b496d536c9072697cafbc58542e55a0df883101a2309eca",
+      "runtimeSha256": "b0ae4f7e1513db1d21c363cd763a140419af527d8cdc08da76c7ee83fdfa9a4a"
+    },
+    {
+      "spriteKey": "Crown_DNM_VUL_Move_AB",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Vulture/Crown_DNM_VUL_Move_A.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Vulture/Crown_DNM_VUL_Move_B.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the Vulture in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Downstroke passing phase. The wings are close to horizontal at the shoulders, their extended middle angled a little down, fingertips trailing gently up. Original asymmetric perspective, beak, body, claws tucked and tail. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Vulture/Crown_DNM_VUL_Move_AB.png",
+      "sourceSha256": "a8bfce158b33e43b5f3b6c0f4fc1158f97e3a8efac159d9d1b72e97ce88cba55",
+      "runtimeSha256": "e2b7b1204eace484fcfe16a3653d45b4fc9549f623d496c95febec58b6e6b3ef"
+    },
+    {
+      "spriteKey": "Crown_DNM_VUL_Move_BA",
+      "referencePaths": [
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Vulture/Crown_DNM_VUL_Move_B.png",
+        "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Vulture/Crown_DNM_VUL_Move_A.png"
+      ],
+      "motionPrompt": "Draw ONE full-body frame for the Vulture in a four-phase right-facing locomotion cycle of this original hand-painted 2D strategy game. Reference 1 is the preceding support pose and the main exact identity and registration reference. Reference 2 is the following support pose. In-between pose: Upstroke passing phase. Both wings just above horizontal at each shoulder, elbows bend slightly and fingerprints of individual primaries rake gently down and back while wings start rising. Original asymmetric perspective, body, head, claws tucked and tail. Preserve the exact head, torso, three-quarter camera, scaling, baseline and center, original hand-painted textured colors, outline, all layer and equipment choices. Make the intended intermediate silhouette clearly distinct. Full silhouette within the canvas. Genuinely transparent background, including space between limbs. No dust, ground, floor, cast shadow, effects, captions, crop, sheets, duplicate characters or extras.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Vulture/Crown_DNM_VUL_Move_BA.png",
+      "sourceSha256": "7abb89933f18802b21bf9bd7ba0865f288ba2dacba2ebff2a64102783becb274",
+      "runtimeSha256": "88c40e0aa7983790ec2f4c7f70f11dc6a558686180af47bd40e719c8a4d99198"
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Attack_A",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. KEEP the drawn steel saber already gripped in the attack hand, exactly unchanged, including all the original slash streak that already exists. Remove the separate empty scabbard and any duplicate waist hilt. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "retired": true,
+      "formerSource": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Attack_A.png",
+      "sourceSha256": "cd573b1ea5d48c1f069d414cebf9ba1871a7ad2bbf0f508142387a1bc2e78c34",
+      "runtimeSha256": "2db1cfaf21d3e3a4a94b93d94661da267873a8cb8a7ec2e8eb3560c2a2735a5c"
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Attack_B",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. KEEP the drawn steel saber already gripped in the attack hand, exactly unchanged, including all the original slash streak that already exists. Remove the separate empty scabbard and any duplicate waist hilt. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Attack_B.png",
+      "sourceSha256": "2886147125c45876989191d15c3ea4a7d2893b600dd0530690a2bbb16f93ca18",
+      "runtimeSha256": "5dcdce1739ebfc28281b4132dec6a1e2b1814d2a1fb5a9b9f4287810763eec4b"
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Attack_C",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. KEEP the drawn steel saber already gripped in the attack hand, exactly unchanged, including all the original slash streak that already exists. Remove the separate empty scabbard and any duplicate waist hilt. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "retired": true,
+      "formerSource": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Attack_C.png",
+      "sourceSha256": "5bc79689d1bbb96056c9d2e5e7927560f325444a48a019a9b06021e8e7b6c48a",
+      "runtimeSha256": "6a98d58fed71bd0ab252b0d2e8987a9886c2fecf43f55abd1045ee32596e9ab7"
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Fatigue_A",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. There must be no handle or blade at the waist. KEEP the archer's bow. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Fatigue_A.png",
+      "sourceSha256": "ec0959ff27a7cd9a372fea6be007d642ca5efd0498e4d33535e8321e874f72c5",
+      "runtimeSha256": "ad9daaee77fd98b854ea5e2e1f2b68defe117d8894095c8cd3472c559bcd70fc"
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Fatigue_B",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. There must be no handle or blade at the waist. KEEP the archer's bow. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Fatigue_B.png",
+      "sourceSha256": "901aaf29dbaf635684f044da3d109b695bb8b2edb63c45185a56bc72a29251c2",
+      "runtimeSha256": "6df46a65a9f0d85e47795a3f2e7c14d1a32fc85e27c8171693e60b98ff98da1c"
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Hit_Heavy",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. There must be no handle or blade at the waist. KEEP the archer's bow. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Hit_Heavy.png",
+      "sourceSha256": "7ca8b72e2b93f3ce3f34ec4599e27dcd7d9e2696092716b4ae50d79d6e03b812",
+      "runtimeSha256": "55db067bef3868c091959b5306bbd29cebb1874127c11b85b38831c446137b29"
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Hit_Light",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. There must be no handle or blade at the waist. KEEP the archer's bow. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Hit_Light.png",
+      "sourceSha256": "e5eb0be1fec7301004ba70d570bafb1664bbca4f958e748e81cd598bfd23f5ee",
+      "runtimeSha256": "6dba4a90357305f341686270b1af5b428a0a7b2e6de06b461551d34f09186e04"
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Idle_A",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. There must be no handle or blade at the waist. KEEP the archer's bow. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Idle_A.png",
+      "sourceSha256": "1d55def58993178af570c48b33709ffd201840e5509608ead8b00c79ce650cbd",
+      "runtimeSha256": "3f9580f812eee695f5e7adef72a5f48cf692a856b9d71f2aff92ca4baf14b7d1"
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Idle_B",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. There must be no handle or blade at the waist. KEEP the archer's bow. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Idle_B.png",
+      "sourceSha256": "b25fd4e81002a4e66517aad50fa692e5a7d49335b02e45c6db4f23f088c9adea",
+      "runtimeSha256": "fd476b913bb0fd9c8b32a0db50cf4824280e3bda4ebf74c8b5663535c80a0879"
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Move_A",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. There must be no handle or blade at the waist. KEEP the archer's bow. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Move_A.png",
+      "sourceSha256": "4a19722bf320abfd2bd512a83c8f05ace00f15b0fe2dcdcfa81b0fc0b1c55a25",
+      "runtimeSha256": "3e0ce323856411567659d0dc057f32b7623d5b343f17f3bea8946c9d96bee394"
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Move_B",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. There must be no handle or blade at the waist. KEEP the archer's bow. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Move_B.png",
+      "sourceSha256": "d52a1c2727686ff03094151831d04a54fa66a35e75c9f9eb36eadd590cc73fe6",
+      "runtimeSha256": "fa663a85d3c0f29534b2b18426ce4eed04f1700e4d57dfdf01c343e0bdd7405e"
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Release",
+      "retouchPrompt": "Perform one very localized image edit of this exact original transparent game sprite. Remove the entire brown curved sword SCABBARD hanging diagonally down from the near waist, with its gold fittings, and remove any little gold sword pommel/hilt emerging from the waist sash. The object in question is the narrow curved leather object over the cream cloth and above and just across the brown rectangular saddlebag. RECONSTRUCT the cream robe beneath it and red sash naturally. There must be no handle or blade at the waist. KEEP the archer's bow. Keep the exact same entire full-body image and transparent canvas dimensions and framing, exact locations of hooves, head, camel, all arms, headwrap, reins, cross chest straps, bow, tail, quiver, metal stirrup, rectangular saddlebag and other saddle straps. Do not repaint anything outside that small near-hip scabbard region. Do not change overall shape, rotation, pose, proportions, material, viewpoint, colors, scale, style or external transparency. No replacement accessory, no extra detail, no ground, no labels. Output the one whole unchanged sprite with just that small part removed, alpha transparency preserved.",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Release.png",
+      "sourceSha256": "ff3823f0505ea6643773dc1c728415553de4687d7a98e0b138b9fed66c93721e",
+      "runtimeSha256": "2d2d46cdbb13ad363a3f856a20d8110f05d216ae8c4d73458a27307799380f01"
+    }
+  ]
+}

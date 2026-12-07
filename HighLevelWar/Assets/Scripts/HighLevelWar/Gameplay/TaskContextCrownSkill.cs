@@ -181,22 +181,31 @@ namespace HighLevelWar
         }
         protected override void OnTaskCollect(){MaxTargets=3;BounceRange=2;Policy=default;}
     }
-    [TaskComment("请求施法者的配置动画；仅记录表现事件，不标记技能生效或等待播放")]
+    [TaskComment("请求施法者的配置姿态或独立叠层；仅记录表现事件，不标记技能生效或等待播放")]
     public sealed class TaskOnceCrownSkillAnimation : TaskOnceBase
     {
         public string AnimationGroup;
-        public enum EField { AnimationGroup }
-        protected override void RegisterFields()=>RegisterField(EField.AnimationGroup,AnimationGroup,(f,c)=>AnimationGroup=ReadString(f,c));
+        public bool UnitOverlay;
+        public enum EField { AnimationGroup,UnitOverlay }
+        protected override void RegisterFields()
+        {
+            RegisterField(EField.AnimationGroup,AnimationGroup,(f,c)=>AnimationGroup=ReadString(f,c));
+            RegisterField(EField.UnitOverlay,UnitOverlay,(f,c)=>UnitOverlay=ReadBool(f,c));
+        }
         protected override EOnceState OnExecute()
         {
             var c=(TaskContextCrownSkill)TaskContext;
             if(string.IsNullOrWhiteSpace(AnimationGroup))throw new InvalidOperationException("Skill animation group is required");
             c.Problem=CrownSkillRules.Error(c.State,c.Unit,c.Skill,c.Target,c.Cell);
             if(c.Problem!=null)return EOnceState.Failed;
-            CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=c.Unit.Id,Cell=c.Unit.Cell,SubjectId=AnimationGroup});
+            CrownBattleLog.Add(c.State,new CrownBattleEvent
+            {
+                Kind=UnitOverlay?CrownPresentation.UnitOverlayEventKind:"技能动画",
+                Actor=c.Unit.Id,Target=c.Unit.Id,Cell=c.Unit.Cell,SubjectId=AnimationGroup
+            });
             return EOnceState.Succeeded;
         }
-        protected override void OnTaskCollect(){AnimationGroup=null;}
+        protected override void OnTaskCollect(){AnimationGroup=null;UnitOverlay=false;}
     }
 
     [TaskComment("将技能攻击请求交给既有攻击结算；不复制伤害规则")]
@@ -346,11 +355,7 @@ namespace HighLevelWar
                 if(reduction>0)source.Changes.Add(new CrownAttributeChange{Attribute=ECrownAttribute.Move,Flat=-reduction,Multiplier=1});
             }
             source.Id=sourceId;source.Duration=sourceTurnStart?LocApi.GetLocText("CROWN_SKILL_UNTIL_CASTER_TURN"):LocApi.GetLocText("CROWN_SKILL_UNTIL_OWN_END",expires);
-            CrownAttributeRules.SetTemporary(target,source);
-            var buff=new CrownUnitBuff{Kind=CrownBuffKind.TimedAttributes,SourceId=sourceId,
-                DisplayName=c.Skill.DisplayName,ExpiresOnOwnTurn=expires,SourcePlayer=c.Unit.Owner,ExpiresAtSourceTurnStart=sourceTurnStart};
-            if(existing<0)target.Buffs.Add(buff);else target.Buffs[existing]=buff;
-            target.AttributesReady=false;
+            CrownBuffRules.SetTimedAttributes(target,source,c.Unit.Owner,expires,sourceTurnStart);
             if(!hitTarget)CrownSkillUtility.RequestAnimation(c);
             c.Resolved=true;return EOnceState.Succeeded;
         }

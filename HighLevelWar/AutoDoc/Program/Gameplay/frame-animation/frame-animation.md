@@ -14,9 +14,9 @@ ChannelAnimations按单位身份持有本次持续施法的Task作用域、专�
 
 ### 1.2 Csv和ScriptableObject配置项
 
-新增正式动画除保存作者资产外，还必须经BbxScriptableObject.ExportAssetPath登记到ScriptableObjectAssets中对应数据组。强力攻击五级PowerStrikeFlash与两套独立光线均属于Crown组；正常Stage只按登记表加载，不能以Editor扫描目录后手动Load作为启动可用证据。CrownRulesVerification.RunRegisteredStartup按正式登记路径验证模型并执行自定义光标初始化，RunPowerStrike默认使用同一登记来源；离线美术预览仍可显式扫描作者资产。
+新增正式动画除保存作者资产外，还必须经BbxScriptableObject.ExportAssetPath登记到ScriptableObjectAssets中对应数据组。强力攻击的共用起手光线与目标冲击光线均属于 Crown 组；正常Stage只按登记表加载，不能以Editor扫描目录后手动Load作为启动可用证据。CrownRulesVerification.RunRegisteredStartup按正式登记路径验证模型并执行自定义光标初始化，RunPowerStrike默认使用同一登记来源；离线美术预览仍可显式扫描作者资产。
 
-艾略特强力攻击通过CrownSkillPreparedAttack的Sequence显式依次调用TaskOnceCrownSkillAnimation和原TaskOnceCrownSkillAttack，前者仅提交施法者技能动画事件，AnimationGroup来自EffectBlackboard的Prepare.AnimationGroup。各级 PowerStrikeFlash 为待机首帧的 SkillAction，持帧与金光总跨度相同，首帧沿 CrownAnimationSound 触发预加载的低沉起手音。队列播完后沿原 Primary 与零接触延迟同步播放攻击和目标 Impact，既有图片、候选和配准不变。独立光线沿FrameAnimation资源租约、原事件时钟及UnitController.AnimationEffect回收，无单位专属播放器；原攻击节点无前段字段或排序特判。
+艾略特强力攻击与北境强力一击共用 CrownSkillPreparedAttack。前段通过 TaskOnceCrownSkillAnimation 提交施法者叠层，金光首帧由 CrownAnimationSound 播放低沉起手音。后段由原攻击节点提交命中事件。CrownAttackProfile 以 `@melee` 从单位攻击列表中选出第一项普通近战攻击，其伤害及动画组分别供结算和出手使用。CrownPresentation 按共用起手动画的完整时长推进，随后沿近战接触时钟同步播放攻击帧和目标 Impact。特效由既有 FrameAnimation 资源租约及 UnitController.AnimationEffect 管理。
 
 单位模型表`CrownUnitModelCsvData.DeathSoundKeys`保存死亡表现的音频资源键，分号分隔表示同次死亡按列出顺序提交多条声音，空值表示不附加死亡叫声；缺少该可选列的旧表也保持静音。目录验证通过ResourceApi核对资源存在，声音不写入共享重受击动画资产。当前人类、马、龙、双足飞龙、哥布林、食人魔分别使用`Crown_Death_Human`、`Crown_HorseWhinny`、`Crown_Death_Dragon`、`Crown_Death_Wyvern`、`Crown_Death_Goblin`、`Crown_Death_Ogre`。马骑兵与天马取马声，双足飞龙骑兵取飞龙声，野猪骑兵取骑手种族声，熊骑兵取人声；猎鹰、蝙蝠、半猛犸、北极熊、野猪分别使用Falcon、Bat、Mammoth、Bear、Boar后缀的Crown_Death资源键；投石车与弩车共用Crown_Death_WoodMachine，哥布林臼炮使用Crown_Death_Mortar。死亡运行音频位于`Assets/Resources/Sound/UnitDeath/`，马声复用既有资源，原始文件与授权归档于`ArtSources/Audio/UnitDeath/`。
 
@@ -24,11 +24,13 @@ ChannelAnimations按单位身份持有本次持续施法的Task作用域、专�
 
 单位染色沿CrownPlayerColors.ConfigureSource统一选择来源色板与可选排除区域；CrownPresentationData.DyeExclusions按SpriteKey保存最多4个归一化Rect，未配置时保持原染色。Grizzik_L五级55帧使用红布Profile0并配置82处眼口/耳内保护，帧图、动画参数和布局不变。CrownFrontEndComponent仅对有区域配置的Sprite区分材质缓存，其他单位继续共享原色板材质；复用时清零无用区域，回收沿原对象池销毁缓存材质，EditMode使用DestroyImmediate、PlayMode使用Destroy。地图预览、编辑器虚影、临时建筑材质及正式动画预览共用该入口，白色遮挡与行动灰化通道保持。
 
-动作配置的 ActionSettings.ConcurrentPoseSeconds 可让施法者和杖尖叠加动画使用独立的表现时长。事件切换后，由原表现轨道保留动作和叠加动画的资源租约，结束或跳过时释放。杖尖的 OriginOffsetX、OriginOffsetY 按外观设置，Impact 帧的 SourceUv 选择图集内的子帧。
+动作配置的 ActionSettings.ConcurrentPoseSeconds 可让施法者和杖尖叠加动画使用独立的表现时长。事件切换后，由原表现轨道保留动作和叠加动画的资源租约，结束或跳过时释放。杖尖的 OriginOffsetX、OriginOffsetY 按外观设置，Impact 帧的 SourceUv 选择图集内的子帧。CrownAnimationData.ActionSettings.FrameEffectOrigins 可按候选帧存储相对单位绘制锚点的坐标，填写时覆盖完整序列。攻击叠层使用所选姿态的挂点，随模型镜像和纯表现位移。
 
 碾压冲锋的移动事件通过模型 `CrushingCharge` 动作组读取各自四帧 `SkillAction` 资产。移动段按恒加速至上限的累计路程安排时长，棋盘沿同一曲线采样位置；跑步时钟跨格连续，在碰撞期间冻结。移动中的脚底特效使用动作资产的程序化材质。棋盘按当前姿态的脚底、身宽及朝向确定后足发尘点，按地图行进方向和跑步时钟展开尘迹。扬尘透明度由移动阶段控制，独立于受击闪光强度。碰撞批次在起点一次更新双方伤害，存活的冲锋者只显示伤害反馈，保留奔跑姿态和位置。冲锋者阵亡则由致死受击占用剩余表现时间。普通攻击与反击沿现有各自动作时钟播放。
 
 正式动画ActionSettings.ContactSeconds声明从动作开始至接触或投射物发射的表现时间，省略或零保持立即命中；负数与非有限值无效。CrownAnimationData创建动作时复制该字段，CrownPresentation.ImpactAt和ScatterImpactAt沿原接触/飞行时钟使用它，伤害数字与受击共用同一命中边界；不延迟或重复权威伤害结算。帧间隔、主体HoldSeconds与尾段FadeOutSeconds仍分别由正式资产配置，修改特效帧速不自动改变主体保持时间。
+
+`CrownAttackTimeline` 提供连击起点、出手、弹道弧长和抵达、受击反馈及溅射延迟的共用计算。游戏在原投射物和表现事件中调用该计算，网页工作台从同一源码生成离线模块。两个入口都从正式动画与投射物配置读取演出参数，工作台按当前预览的阵位和掷值生成时间点，供画布、标记和音效使用。
 
 哥布林臼炮的PrimaryAttack声音事件读取共享枪炮库`CannonFire`；该单位轻、重受击声音事件从原发射用的`impactWood_heavy_000`至`impactWood_heavy_004`随机选取。配置直接保存在对应CrownAnimationData.Sequence.Events，经既有CrownAnimationSound图和IFrameAnimationAudioOutput提交；不修改通用受击素材、不增加硬编码单位分支，候选声音沿原事件依赖准备和音频作用域管理。
 
@@ -46,11 +48,11 @@ Loop资产的InteractionAnimationKey引用独立注入动画，InteractionTaskKe
 
 投射物行的 `MaterialPath` 可引用独立材质。火球、单体电束和落雷沿投射物自身的播放时钟更新材质参数。`DescentSeconds` 和 `HoldSeconds` 控制扫掠前的下落与驻留，`GroundOffset` 对齐地面落点，`AfterglowSeconds` 控制接触后的留存。颜色、宽度和闪烁等造型参数保存在相应材质中。
 
-持续连线和树林传播的材质从 `CrownPresentationData` 按技能 ID 选择。`ChannelLinks` 设置两端偏移与连线宽度，`PropagatingCells` 设置地格尺寸、层间间隔和消退时间。传播事件保留每个格子的深度及可见性，覆盖没有单位的树林格。燃烧术把同一传播深度的伤害放在同一法术节拍，地格火焰、生命变化和受击表现按同一播放时钟触发。
+持续连线和树林传播的材质从 `CrownPresentationData` 按技能 ID 选择。`ChannelLinks` 设置默认两端偏移与连线宽度。当前持续施法帧声明 FrameEffectOrigins 时，由原 ChannelAnimations 帧游标选择施法端挂点，`PropagatingCells` 设置地格尺寸、层间间隔和消退时间。传播事件保留每个格子的深度及可见性，覆盖没有单位的树林格。燃烧术把同一传播深度的伤害放在同一法术节拍，地格火焰、生命变化和受击表现按同一播放时钟触发。
 
 Stage先加载动画SO，再加载CSV。动画加载只检查自身结构；投射物数值与跨表引用在数据组完成后的既有目录验证中检查。FrameAnimationAsset.AdditionalDependencies默认空，业务资产从投射物表枚举普通/强分支图片和动画帧；资源框架合入本次准备序列并沿原租约管理，CSV改动不要求回写动作依赖。
 
-FrameAnimationAsset 定义通用 Sequence：完整帧图片 Key、时长、配准、UV、事件参数、随机池和显式依赖。CrownAnimationData 派生该类型，保留外观路由、条件、动作参数及根级 SettlementBody 扩展；通用配置只维护一份。
+FrameAnimationAsset 定义通用 Sequence，保存完整帧图片 Key、时长、配准、UV、可选头部圆、事件参数、随机池和显式依赖。CrownAnimationData 派生该类型，保留外观路由、条件、动作参数及根级 SettlementBody 扩展；通用配置只维护一份。单位帧的 Head 以左下为原点保存圆心的帧内比例，半径以帧宽归一化。准备序列与 JSON 导出共用此字段，旧帧缺省为零。
 
 单位普通攻击在同一正式资产的Sequence.Frames中配置候选列表，规格见[单位 skill](../../../../.codex/project-files/skills/edit-unit/SKILL.md)。同一动作组的兼容旧候选已合并，保留主资产的稳定ID；旧附加资产移至Assets/Editor/ArchivedAnimationCandidates，保留GUID且不参与Resources加载。候选图片SpriteKey及PNG文件名按列表顺序使用01、02等连续数字后缀，当前109个列表共179张图片；列表资产稳定ID保留历史名称。普通攻击逐击选帧，持帧时间来自攻击间隔及Task末击保持字段，邻击在多候选时排除上次结果；近战接触和投射物释放从零时刻开始，投射物受击从实际抵达时刻开始，声音使用该事件的独立游标。
 
@@ -171,6 +173,8 @@ CrownPresentation.PoseAttack提供普通攻击或显式攻击姿态的事实；�
 模型布局位于CrownPresentationData.Units。CanTurn默认为true；false时，ResolveFacing始终返回SpriteFacesLeft所定义的原画初始方向，MirrorForFacing始终不镜像。生产Controller的Face、Pose、布局切换与配准均遵守该开关，单位帧窗口、目标虚影及出手偏移共用相同镜像判定。全部瞭望塔外观关闭转向，其余模型保留默认转向；这一开关控制模型表现，不改变攻击目标和命中规则。
 
 IdleFrameInterval在CrownAnimationData配置每帧停留的最小/最大秒数，Controller在区间内独立抽取，相同端点采用固定停留；飞行与地面共用。行动打断后从第一帧重新计时，闲置停留由Controller的原表现时钟推进。Move按正式Sequence采样；并行移动沿CrownMoveFlight.Time，逐格日志沿已完成移动秒数与当前PresentationTime，由CrownAnimationRules.MovementFrameAt共用连续游标。跨格累计实际秒数，暂停/资源等待不推进；结束、死亡/中断及回收释放资源与相位，活动模型切换沿同一时钟继续，不重播已过的事件。
+
+沙漠游牧民的 Move 资产以两张支撑帧和两张过渡帧组成循环。脚步、蹄声和翼拍事件绑在支撑帧，第一张过渡在一格移动结束前播放。普通移动的速度和起收步速度比例来自 `CrownPresentationData`。启用 `EaseMovementEndpoints` 时，棋盘并行移动和逐格日志复用 `CrownPresentation.MovementProgress`，连续格交界保持正常速度。网页工作台从同一批 Move 资产与战场表现配置导出逐帧时长、事件、移速和缓动参数，供普通移动及移动后攻击行进段共用。
 
 格里兹克的四十一种召唤外观使用四张独立移动图，与其他四相外观沿同一动画序列和时钟播放。飞行外观继续使用各自配置的原翼姿。新增过步分担原帧停留时间，总循环时长与原声音事件时刻保持；声音帧游标相应移到接触姿态。哥布林与北境移动组通过 CrownAnimationSound 分发移动音效。哥布林步行、骑乘、轮式和飞行外观分别引用脚步、蹄声、木车和翼拍素材。轮式外观以轮面相位表达移动，车架和武器固定；威尔各级与车队仍沿原移动模型作用域选择和恢复。模型目录、四相边界与循环事件由CrownUnitModelAssets.VerifyAnimationPlayback验证，资源等待与释放沿生产Controller及原移动作用域核验。
 

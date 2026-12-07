@@ -50,6 +50,22 @@ namespace HighLevelWar
                 var horizontal=view.SectionDivider.rectTransform;
                 horizontal.anchorMin=horizontal.anchorMax=topLeft;horizontal.pivot=new Vector2(0,.5f);
                 horizontal.anchoredPosition=new Vector2(0,CrownAttributeTooltipController.SectionGap*.5f);
+
+                var track=CrownUiEditor.Image("GaugeTrack",root,0,0,400,10,CrownBattleInteractionUiLayout.VitalTrackColor);
+                track.raycastTarget=false;
+                view.GaugeTrack=track.rectTransform;
+                view.GaugeTrack.anchorMin=new Vector2(0,.5f);
+                view.GaugeTrack.anchorMax=new Vector2(1,.5f);
+                view.GaugeTrack.sizeDelta=new Vector2(0,10);
+
+                var fill=CrownUiEditor.Image("GaugeFill",view.GaugeTrack,0,0,0,0,CrownShieldBar.Universal);
+                fill.raycastTarget=false;
+                view.GaugeFill=fill.rectTransform;
+                view.GaugeFill.anchorMin=Vector2.zero;
+                view.GaugeFill.anchorMax=Vector2.one;
+                view.GaugeFill.offsetMin=Vector2.one;
+                view.GaugeFill.offsetMax=-Vector2.one;
+                view.GaugeTrack.gameObject.SetActive(false);
                 CrownUiEditor.Save(view,"CrownAttackTooltipColumn",true);
             }
             finally

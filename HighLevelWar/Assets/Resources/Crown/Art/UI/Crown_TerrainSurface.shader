@@ -73,10 +73,15 @@ Shader "Crown/TerrainSurface"
             UNITY_DECLARE_TEX2D_NOSAMPLER(_BorderCells);
             UNITY_DECLARE_TEX2D_NOSAMPLER(_BorderFromCells);
             UNITY_DECLARE_TEX2D_NOSAMPLER(_BorderToCells);
-            float4 _FactionEdgeStyles[4];
+            float4 _FactionEdgeStyles[5];
             float4 _NeutralEdgeStyle;
             float _NeutralBorderLayer;
             float4 _FactionBorderLayers;
+            float _ExtraFactionBorderLayer;
+            float _FactionMeadowSuppression[6];
+            float4 _FactionRoadStyles[6];
+            float4 _FactionRoadCompaction[6];
+            float _FactionSandVerge[6];
             float4 _PlayerFactions[2];
             sampler2D _ForestSurface;
             float _UseFactionTransition;
@@ -97,8 +102,6 @@ Shader "Crown/TerrainSurface"
                 return o;
             }
             #include "Crown_RoadField.cginc"
-            #define CROWN_PLAYER_TERRITORY 1
-            float4 playerTerrainWeights(float2 q);
             #include "Crown_FactionTerrain.cginc"
             float4 tagAt(float2 cell) { return tex2D(_WetCells,(cell+.5)/_MapSize.xy); }
             float wet(float2 cell) { return step(.5,tagAt(cell).r); }
@@ -107,21 +110,27 @@ Shader "Crown/TerrainSurface"
                 if(any(cell<0) || any(cell>=_MapSize.xy))return 0;
                 float tag=tagAt(cell).a;return step(.04,tag)*(1-step(.08,tag));
             }
-            float4 edgeStyle(float4 weights)
+            float4 edgeStyle(FactionWeights weights)
             {
-                float4 style=float4(.20,.36,0,0)*saturate(1-dot(weights,1));
-                [unroll]for(int n=0;n<4;n++)style+=_FactionEdgeStyles[n]*weights[n];
+                float4 style=float4(.20,.36,0,0)*saturate(1-dot(weights.packed,1)-weights.extra);
+                [unroll]for(int n=0;n<4;n++)style+=_FactionEdgeStyles[n]*weights.packed[n];
+                style+=_FactionEdgeStyles[4]*weights.extra;
                 return style;
             }
-            float3 snowRelief(float3 snow,float2 q)
+            float3 snowRelief(float3 snow,float2 q,float grainVisibility)
             {
                 float drift=noise(q*1.35+21),ridge=noise(q*4.2+8);
+                float2 wind=float2(q.x*8+q.y*5,q.y*18-q.x*7);
+                float ripple=noise(wind+ridge*.65+37)-.5;
+                float grain=noise(q*27+71)-.5;
+                float relief=grainVisibility*(.070*ripple+.032*grain);
                 return snow*lerp(float3(.86,.90,.96),float3(1.01,1.015,1.02),smoothstep(.18,.8,drift))
-                    +float3(.025,.028,.035)*(ridge-.5);
+                    +float3(.025,.028,.035)*(ridge-.5)+float3(.94,.98,1.07)*relief;
             }
             float4 borderTexture(int faction,float across,float along,float lod)
             {
-                float layer=faction<0?_NeutralBorderLayer:_FactionBorderLayers[max(0,faction)];if(layer<0)return 0;
+                float layer=faction<0?_NeutralBorderLayer:(faction==4?_ExtraFactionBorderLayer:_FactionBorderLayers[faction&3]);
+                if(layer<0)return 0;
                 // Overlap translated phases so the authored end edges cannot make a repeat seam.
                 float v=frac(along*.25);
                 float blend=1-smoothstep(.20,.45,abs(v-.5));
@@ -157,16 +166,31 @@ Shader "Crown/TerrainSurface"
             }
             int playerFaction(int player)
             {return player<8?(int)_PlayerFactions[player<4?0:1][player&3]:-1;}
-            float4 playerTerrainWeights(float2 q)
+            FactionWeights factionPairWeights(int first,int second,float firstWeight)
             {
-                int winner=8,runner=8;float margin=0,active=0;float2 scoreGradient=0;playerTerritory(q,winner,runner,margin,active,scoreGradient);
-                float a=.5+.5*smoothstep(0,max(.0001,abs(scoreGradient.x)*fwidth(q.x)+abs(scoreGradient.y)*fwidth(q.y)),abs(margin));
-                float4 weights=0;int first=playerFaction(winner),second=playerFaction(runner);
-                weights+=float4(first==0,first==1,first==2,first==3)*a;
-                weights+=float4(second==0,second==1,second==2,second==3)*(1-a);
+                FactionWeights weights;
+                weights.packed=float4(first==0,first==1,first==2,first==3)*firstWeight;
+                weights.packed+=float4(second==0,second==1,second==2,second==3)*(1-firstWeight);
+                weights.extra=(first==4?firstWeight:0)+(second==4?1-firstWeight:0);
                 return weights;
             }
-            float3 borderDressing(float3 color,float2 q,float4 weights,float road,float wetness,float deck)
+            FactionWeights playerTerrainWeights(float2 q,out float4 roadStyle,out FactionWeights roadWeights)
+            {
+                int winner,runner;float margin,active;float2 gradient;
+                playerTerritory(q,winner,runner,margin,active,gradient);
+                float a=.5+.5*smoothstep(0,max(.0001,abs(gradient.x)*fwidth(q.x)+abs(gradient.y)*fwidth(q.y)),margin);
+                int first=playerFaction(winner),second=playerFaction(runner);
+                float4 firstStyle=_FactionRoadStyles[first<0?5:first],secondStyle=_FactionRoadStyles[second<0?5:second];
+                float halfBlend=max(firstStyle.w,secondStyle.w)*.5;
+                // The two profiles meet halfway on the same influence contour as the ground.
+                // World-space distance makes the taper independent of pixel density and cell faces.
+                float distance=margin/max(.00001,length(gradient));
+                float roadWeight=halfBlend>0?.5+.5*smoothstep(0,halfBlend,distance):a;
+                roadStyle=lerp(secondStyle,firstStyle,roadWeight);
+                roadWeights=factionPairWeights(first,second,roadWeight);
+                return factionPairWeights(first,second,a);
+            }
+            float3 borderDressing(float3 color,float2 q,float road,float wetness,float deck)
             {
                 int winner=8,runner=8;float margin=0,active=0;float2 scoreGradient=0;playerTerritory(q,winner,runner,margin,active,scoreGradient);
                 float2 gradient=scoreGradient;
@@ -204,6 +228,25 @@ Shader "Crown/TerrainSurface"
                     coverage+=weight.x*weight.y;
                 }
                 return (.5-coverage)*.12;
+            }
+            float bridgeApproachBlend(float2 q)
+            {
+                float distance=2;float2 cell=floor(q);
+                [loop]for(int y=-2;y<=2;y++)
+                [loop]for(int x=-2;x<=2;x++)
+                {
+                    float2 bridge=cell+float2(x,y);
+                    if(any(bridge<0) || any(bridge>=_MapSize.xy) || tagAt(bridge).b<.9)continue;
+                    distance=min(distance,length(max(abs(q-bridge-.5)-.5,0)));
+                }
+                return 1-smoothstep(.08,1.4,distance);
+            }
+            float2 mapGradient(float field,float2 mapDx,float2 mapDy)
+            {
+                float determinant=mapDx.x*mapDy.y-mapDx.y*mapDy.x;
+                float dx=ddx(field),dy=ddy(field);
+                return float2(dx*mapDy.y-dy*mapDx.y,dy*mapDx.x-dx*mapDy.x)*
+                    (sign(determinant)/max(.000001,abs(determinant)));
             }
             // Only bridge/water boundaries get rails. Shared deck cells and dry
             // landings stay open, including elbows, crossings and wide bridges.
@@ -276,11 +319,15 @@ Shader "Crown/TerrainSurface"
                     return cached;
                 }
                 float2 cell=floor(q),f=frac(q);float4 topology=tagAt(cell);
-                fixed3 ground=paintedField(_GroundTex,i.map*2.8);
-                float4 factionBlend=factionWeights(q);
-                ground=factionField(ground,i.map*2.8,0,factionBlend);
+                fixed3 baseGround=paintedField(_GroundTex,i.map*2.8);
+                float4 roadStyle;
+                FactionWeights roadWeights,factionBlend=playerTerrainWeights(q,roadStyle,roadWeights);
+                fixed3 ground=factionField(baseGround,i.map*2.8,0,factionBlend);
                 float snowAmount=edgeStyle(factionBlend).w;
-                ground=lerp(ground,snowRelief(ground,q),snowAmount);
+                float2 mapDx=ddx(q),mapDy=ddy(q);
+                float pixelFootprint=max(length(mapDx),length(mapDy));
+                float grainVisibility=1-smoothstep(.035,.075,pixelFootprint);
+                if(snowAmount>0)ground=lerp(ground,snowRelief(ground,q,grainVisibility),snowAmount);
                 fixed4 source=fixed4(ground,1);
                 // All receiving cells evaluate one continuous wetness field. Deep/shallow
                 // water, banks and dry land cannot choose unrelated textures at a grid edge.
@@ -304,15 +351,77 @@ Shader "Crown/TerrainSurface"
                 source.rgb=lerp(ground,river,waterCover);
                 fixed3 bank=paintedField(_RoadGravelTex,i.map*2.2)*.77;
                 source.rgb=lerp(source.rgb,bank,bankCover*.8);
-                // Authored meadow templates supply all low ground variation; roads and terrain silhouettes cover them.
-                fixed4 meadow=UNITY_SAMPLE_TEX2D_SAMPLER(_MeadowSurface,_FactionTextures,q/_MapSize.xy);
-                source.rgb=meadow.rgb+source.rgb*(1-meadow.a);
+                // The ground template cache shares meadow and road sprites. Their cell type sets the layer.
+                fixed4 groundProps=UNITY_SAMPLE_TEX2D_SAMPLER(_MeadowSurface,_FactionTextures,q/_MapSize.xy);
+                bool roadTile=topology.b>.02 && topology.b<.55;
+                if(!roadTile)source.rgb=groundProps.rgb+source.rgb*(1-groundProps.a);
+                FactionWeights compacted;
+                float neutralWeight=saturate(1-dot(roadWeights.packed,1)-roadWeights.extra);
+                float4 compactionSettings=neutralWeight*_FactionRoadCompaction[5];
+                float sandVerge=neutralWeight*_FactionSandVerge[5];
+                [unroll]for(int n=0;n<4;n++)
+                {
+                    float4 setting=roadWeights.packed[n]*_FactionRoadCompaction[n];
+                    compacted.packed[n]=setting.x;
+                    compactionSettings+=setting;
+                    sandVerge+=roadWeights.packed[n]*_FactionSandVerge[n];
+                }
+                float4 extra=roadWeights.extra*_FactionRoadCompaction[4];
+                compacted.extra=extra.x;
+                compactionSettings+=extra;
+                sandVerge+=roadWeights.extra*_FactionSandVerge[4];
+                float compaction=compactionSettings.x;
+                float2 bankShape=compactionSettings.yz/max(.0001,compaction);
+                float flatness=1-smoothstep(0,.025,bankShape.y);
+                float softEdge=flatness*compaction;
                 float3 roadMaterials;float road=roadDensity(q,roadMaterials);
-                float roadCover=roadCoverage(q,road);
-                fixed3 roadColor=roadSurface(q,i.map,roadMaterials);
-                roadColor=factionField(roadColor,i.map*2,1,factionBlend);
-                // Courtyard follows the authored footprint, never model overhang.
+                float wide=wideRoadAmount(q);float2 widthOffsets=roadWidthOffsets(roadStyle.xy);
+                float2 track;
+                float roadEdge,pathEdge;
+                float mapRoadCover=roadCoverage(q,road,wide,widthOffsets,compactionSettings.w,softEdge,roadStyle.z>.001,track,roadEdge);
                 float4 buildingRoad=tex2D(_BuildingRoads,q/_MapSize.xy);
+                float bridgeBlend=0;
+                if(buildingRoad.b>0 && buildingRoad.a>.01 && (any(widthOffsets>0) || roadStyle.z>.001))
+                    bridgeBlend=bridgeApproachBlend(q);
+                float pathCover=buildingRoadCoverage(q,buildingRoad,wide,widthOffsets,bridgeBlend,compactionSettings.w,softEdge,pathEdge);
+                float visibleMapRoad=mapRoadCover*(1-buildingRoad.g);
+                float roadCover=max(visibleMapRoad,pathCover);
+                float pathMix=smoothstep(-.12,.12,pathCover-visibleMapRoad)*smoothstep(0,.40,pathCover);
+                // Measure the side of the actual road and authored approaches before adding eroded edge noise.
+                float2 roadNormal=mapGradient(roadEdge,mapDx,mapDy),pathNormal=mapGradient(pathEdge,mapDx,mapDy);
+                float roadRate=max(.14,length(roadNormal)),pathRate=max(.14,length(pathNormal));
+                float edgeDistance=lerp(roadEdge/roadRate,pathEdge/pathRate,pathMix);
+                float2 inward=lerp(roadNormal/roadRate,pathNormal/pathRate,pathMix);
+                FactionWeights laid;
+                laid.packed=roadWeights.packed-compacted.packed;
+                laid.extra=roadWeights.extra-compacted.extra;
+                float3 baseRoad=roadSurface(q,i.map,roadMaterials);
+                float3 roadColor=factionField(baseRoad,i.map*2,1,laid)-baseRoad*compaction;
+                if(compaction>.0001)
+                {
+                    float roadFloor=smoothstep(.35,.90,roadCover);
+                    // Flat tracks read as unevenly worn wind ripples in the same ground material.
+                    float wear=lerp(roadFloor,smoothstep(.13,.86,roadCover)*lerp(.55,1,noise(q*4.8+59)),flatness);
+                    float3 sand=factionField(baseGround,i.map*2.8,0,compacted,wear*lerp(.95,1.2,flatness))-baseGround*(1-compaction);
+                    float bankWidth=max(.001,bankShape.x);
+                    float t=saturate(edgeDistance/bankWidth);
+                    float slope=6*t*(1-t)*bankShape.y/bankWidth*(1-bridgeBlend);
+                    float3 normal=normalize(float3(inward*slope,1));
+                    float3 mapLight=normalize(float3(-1,1,1.2));
+                    float illumination=lerp(.92,1-.055*wear,flatness)+.54*(max(0,dot(normal,mapLight))-mapLight.z);
+                    float grain=(noise(q*float2(49,41)+23)-.5)*(1-smoothstep(.012,.039,pixelFootprint));
+                    illumination+=grain*wear*.055*sandVerge;
+                    roadColor+=sand*illumination;
+                }
+                if(roadStyle.z>.001 && (mapRoadCover>.001 || buildingRoad.r>.01))
+                {
+                    // The road's sand color also blends through the contour so its wheel lanes do not show a hard seam.
+                    float3 roadGround=factionField(baseGround,i.map*2.8,0,roadWeights);
+                    float strength=roadStyle.z*max(1-buildingRoad.g,buildingRoad.a);
+                    track.y*=1-bridgeBlend;
+                    roadColor=wheelWornSand(roadColor,roadGround,q,track,lerp(roadStyle.x,roadStyle.y,wide),strength,pixelFootprint);
+                }
+                // Courtyard follows the authored footprint, never model overhang.
                 if(courtyard(cell)>.5 && buildingRoad.g<.01)
                 {
                     float distance=2;
@@ -327,9 +436,25 @@ Shader "Crown/TerrainSurface"
                     yard=factionField(yard,i.map*2,1,factionBlend);
                     source.rgb=lerp(source.rgb,lerp(yard,roadColor,smoothstep(.08,.70,road)),cover);
                 }
-                float pathCover=buildingRoadCoverage(q,buildingRoad);
-                roadCover=max(roadCover*(1-buildingRoad.g),pathCover);
                 source.rgb=lerp(source.rgb,roadColor,roadCover*(1-waterCover));
+                float vergeAA=min(.24,fwidth(q.x*42-q.y*12)*.45);
+                float exposedVerge=(1-max(courtyard(cell),step(.5,buildingRoad.g)))*(1-waterCover)*(1-snowAmount);
+                float neutralGround=saturate(1-dot(factionBlend.packed,1)-factionBlend.extra);
+                float suppression=_FactionMeadowSuppression[4]*factionBlend.extra+_FactionMeadowSuppression[5]*neutralGround;
+                [unroll]for(int n=0;n<4;n++)suppression+=_FactionMeadowSuppression[n]*factionBlend.packed[n];
+                exposedVerge*=1-saturate(suppression);
+                if(roadCover>.12 && roadCover<.91 && exposedVerge>0)
+                {
+                    float verge=meadowVergeCoverage(q,roadCover,vergeAA)*exposedVerge;
+                    source.rgb=lerp(source.rgb,ground*fixed3(1.07,1.12,1.02),verge);
+                }
+                if(sandVerge>.001 && roadCover>.015 && roadCover<.73)
+                {
+                    float dry=(1-waterCover)*(1-step(.5,buildingRoad.g))*(1-bridgeBlend);
+                    float drift=roadVergeCoverage(q,roadCover,pixelFootprint)*sandVerge*dry;
+                    float lightSand=lerp(.075,.018,softEdge)*(1+noise(q*9.5+67));
+                    source.rgb=lerp(source.rgb,ground*(1+lightSand),drift);
+                }
                 float snowPatch=noise(q*6.7+12),snowDrift=noise(q*2.3+81);
                 // A broad density band supplies the snow shoulder; the narrow alpha feather alone is insufficient.
                 float roadUnion=max(road*(1-buildingRoad.g),buildingRoad.r);
@@ -341,12 +466,24 @@ Shader "Crown/TerrainSurface"
                 float snowLod=factionLod(ddx(q)*float2(2,.25),ddy(q)*float2(2,.25));
                 float4 bankX=borderTexture(3,snowAcross,q.x,snowLod),bankY=borderTexture(3,snowAcross,q.y,snowLod);
                 // Density derivatives select the along-road direction and a fixed map-space light.
-                float2 snowGradientX=ddx(q),snowGradientY=ddy(q);float determinant=snowGradientX.x*snowGradientY.y-snowGradientX.y*snowGradientY.x;
-                float2 normal=float2(ddx(roadUnion)*snowGradientY.y-ddy(roadUnion)*snowGradientX.y,ddy(roadUnion)*snowGradientX.x-ddx(roadUnion)*snowGradientY.x)/max(.000001,abs(determinant))*sign(determinant);
+                float2 normal=mapGradient(roadUnion,mapDx,mapDy);
                 float horizontal=abs(normal.y)/max(.00001,abs(normal.x)+abs(normal.y));
                 float4 snowBank=lerp(bankY,bankX,horizontal);
                 snowBank.rgb*=1+dot(normal/max(.00001,length(normal)),normalize(float2(-1,1)))*.10;
                 source.rgb=lerp(source.rgb,snowBank.rgb,snowMask*snowBank.a);
+                float vergeRate=length(mapGradient(roadCover,mapDx,mapDy));
+                if(snowAmount>.001)
+                {
+                    // The combined contour includes bridge approaches and tapered ends.
+                    // Keep a feather in map units even when the road alpha changes abruptly.
+                    float vergeDistance=(roadCover-.5)/max(.001,vergeRate);
+                    float shoulderBand=1-smoothstep(.012,.065+pixelFootprint*.5,abs(vergeDistance));
+                    float continuousSnow=shoulderBand*lerp(.27,.45,snowDrift);
+                    float dust=max(roadVergeCoverage(q,roadCover*.84,pixelFootprint)*1.45,continuousSnow);
+                    dust*=1-smoothstep(.70,.96,roadCover);
+                    float3 vergeSnow=lerp(ground,snowBank.rgb,snowBank.a*.35);
+                    source.rgb=lerp(source.rgb,vergeSnow,saturate(dust)*snowAmount*(1-waterCover));
+                }
                 float bankSnow=snowAmount*bankCover*(1-waterCover)*smoothstep(.3,.65,snowPatch)*.7;
                 source.rgb=lerp(source.rgb,snowBank.rgb,bankSnow*snowBank.a);
                 // Bridge decks support every four-way connection mask, including islands,
@@ -361,7 +498,12 @@ Shader "Crown/TerrainSurface"
                 float2 railing=bridgeRail(q);
                 fixed3 timber=lerp(fixed3(.22,.13,.065),fixed3(.62,.43,.22),railing.y);
                 source.rgb=lerp(source.rgb,timber,railing.x);
-                source.rgb=borderDressing(source.rgb,q,factionBlend,roadCover,waterCover,deck);
+                source.rgb=borderDressing(source.rgb,q,roadCover,waterCover,deck);
+                if(roadTile)
+                {
+                    float dry=(1-waterCover)*(1-deck)*(1-step(.5,buildingRoad.g));
+                    source.rgb=lerp(source.rgb,groundProps.rgb+source.rgb*(1-groundProps.a),dry);
+                }
                 // Authored village decoration remains a separate choice from terrain type.
                 if(topology.a>.02 && topology.a<.04)
                 {

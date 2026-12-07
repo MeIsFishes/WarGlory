@@ -30,7 +30,6 @@ namespace HighLevelWar
         public TextMeshProUGUI ConstructionInfoFoodIncome,ConstructionInfoGoldIncome;
         public TextMeshProUGUI VillageTitle,VillageHint;
         public RectTransform CellInfo;
-        public TextMeshProUGUI CellInfoText;
         public UiList Villages;
         public UiList SettlementParts;
         public RectTransform UnitLayer,VillageForeground,OverlayLayer,ForegroundStatus;

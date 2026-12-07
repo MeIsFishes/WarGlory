@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_DesertNomads_KingCobra_PrimaryAttack_Light
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: DesertNomads_KingCobra_PrimaryAttack_Light
+  Script: "\u4E09\u5F20\u72EC\u7ACB\u547D\u4E2D\u59FF\u6001\u8868\u73B0\u62AC\u5934\u524D\u63A2\u3001\u8D34\u5730\u63A2\u54AC\u4E0E\u4F4E\u8EAB\u76D8\u5C3E\u7A81\u54AC\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_DNM_KCB_Attack_A
+      Offset: {x: 1.5058892, y: -1.3270645}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.97
+      RasterPadding: 0.1647
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.8413809, y: 0.9071413, z: 0.06794118}
+    - SpriteKey: Crown_DNM_KCB_Attack_B
+      Offset: {x: 1.0470184, y: -0.5487311}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9828477
+      RasterPadding: 0.1304
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.83800185, y: 0.65273935, z: 0.07163785}
+    - SpriteKey: Crown_DNM_KCB_Attack_C
+      Offset: {x: 1.9257948, y: -1.3627602}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9797
+      RasterPadding: 0.1379
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.8264545, y: 0.47327048, z: 0.07079558}
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice;Audio.Volume,float,0.6
+      RandomStrings: []
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice;Audio.Volume,float,0.6
+      RandomStrings: []
+    - Frame: 2
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice;Audio.Volume,float,0.6
+      RandomStrings: []
+    Dependencies: []
+  GroupId: DesertNomads_KingCobra_PrimaryAttack
+  VisualId: DesertNomads_KingCobra
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

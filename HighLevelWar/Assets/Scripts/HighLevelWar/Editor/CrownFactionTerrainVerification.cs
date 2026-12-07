@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using BbxCommon;
 using UnityEditor;
 using UnityEngine;
@@ -257,6 +258,9 @@ namespace HighLevelWar.Editor
             void Check(bool value,string text){records.Add((value?"PASS ":"FAIL ")+text);if(!value)throw new InvalidOperationException(text);}
             var scene=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
             CrownBoardController board=null;RenderTexture target=null;Texture2D image=null;var previous=RenderTexture.active;
+            const System.Reflection.BindingFlags boardMembers=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+            var componentField=typeof(CrownBoardController).GetField("component",boardMembers);
+            var refreshTrees=typeof(CrownBoardController).GetMethod("RefreshForestDrawings",boardMembers);
             try
             {
                 var root=new GameObject("Board terrain transition verification",typeof(RectTransform),typeof(Canvas));
@@ -274,21 +278,49 @@ namespace HighLevelWar.Editor
                     "actual board SpriteRenderer is bound to its live terrain material rather than the cached-texture sprite shader");
                 var map=new CrownMapDefinition{Id="native-transition-proof",Width=15,Height=9};
                 map.Buildings.Add(new CrownBuildingDefinition{Id="capture",TemplateId="village-spawn-4",Anchor=new CrownCell(4,4)});
+                for(int y=5;y<=6;y++)for(int x=6;x<=9;x++)
+                    map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(x,y),Terrain=CrownTerrain.Forest});
+                map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(0,0),Terrain=CrownTerrain.Forest});
+                map.Terrain.Add(new CrownTerrainPlacement{Cell=new CrownCell(map.Width-1,map.Height-1),Terrain=CrownTerrain.Forest});
                 var state=new CrownBattleState{ActiveMap=map,MapId=map.Id,Fog=false,
                     Armies=new[]{new CrownArmyState{Info={Faction=CrownFaction.Empire}},new CrownArmyState{Info={Faction=CrownFaction.Republic}}},Intel=Array.Empty<CrownIntel>()};
                 state.Buildings.Add(new CrownBuildingState{Id="capture",Owner=0,Prosperity=3});
                 using var layout=CrownTerrainAdapter.Build(map,DataApi.GetData<CrownMapCatalogData>());
-                CrownTerritoryRules.Refresh(state);layout.Factions.Update(state,0,true);layout.Bind(material);layout.PrepareSurface(material);
+                CrownTerritoryRules.Refresh(state);layout.Factions.Update(state,0,true);layout.Bind(material);
+                material.SetFloat("_ForestOpacity",0);layout.PrepareSurface(material);
                 material.SetMatrix("_WorldToMap",Matrix4x4.identity);material.SetVector("_PreviewCell",Vector4.zero);
                 view.MapTerrain.rectTransform.sizeDelta=new Vector2(720,432);view.MapTerrain.texture=layout.Surface;view.MapTerrain.enabled=true;
                 foreach(var renderer in view.Board.GetComponentsInChildren<SpriteRenderer>(true))if(renderer!=view.MapTerrain.Renderer)renderer.enabled=false;
+                componentField.SetValue(board,new CrownBattleComponent{State=state,Terrain=layout});
+                refreshTrees.Invoke(board,new object[]{map});
+                var rows=view.Tiles.GetComponentsInChildren<UnityEngine.Rendering.SortingGroup>();
+                var expectedRows=layout.Forests.Drawings.GroupBy(p=>p.Cell.Y).ToArray();
+                Check(rows.Length==expectedRows.Length && view.Tiles.ItemWrapper.Count==layout.Forests.Drawings.Count,
+                    "native board binds one pooled renderer per plant, including at map corners");
+                foreach(var expectedRow in expectedRows)
+                {
+                    int y=expectedRow.Key;
+                    var row=rows.Single(g=>g.sortingOrder==CrownSpriteOrder.ForestCell(0,y,map.Width));
+                    Check((y==0 || CrownSpriteOrder.UnitCell(map.Width-1,y-1,map.Width)<row.sortingOrder) &&
+                        row.sortingOrder<CrownSpriteOrder.UnitCell(0,y,map.Width),"native forest row keeps the adjacent unit depths: "+y);
+                    var drawn=row.GetComponentsInChildren<SpriteRenderer>().OrderBy(renderer=>renderer.sortingOrder).ToArray();
+                    var expected=expectedRow.ToArray();
+                    Check(drawn.Length==expected.Length && drawn.Select((renderer,i)=>
+                        renderer.sortingOrder==i && Vector2.Distance(
+                            ((RectTransform)renderer.GetComponentInParent<CrownTileView>().transform).anchoredPosition,
+                            new Vector2((expected[i].DrawRect.center.x-map.Width*.5f)*48,
+                                (map.Height*.5f-expected[i].DrawRect.center.y)*48))<.01f).All(valid=>valid),
+                        "native row orders individual plants at the authored positions: "+y);
+                }
                 target=new RenderTexture(720,432,24,RenderTextureFormat.ARGB32){name="Native board transition evidence"};target.Create();
                 image=new Texture2D(720,432,TextureFormat.RGBA32,false);
                 viewport.Camera.enabled=false;viewport.Camera.targetTexture=target;viewport.Camera.orthographicSize=216;viewport.Camera.aspect=720f/432;
                 viewport.Camera.transform.SetPositionAndRotation(new Vector3(0,0,-100),Quaternion.identity);viewport.Camera.clearFlags=CameraClearFlags.SolidColor;viewport.Camera.backgroundColor=Color.magenta;
                 Color[] Frame(string name)
                 {
-                    Canvas.ForceUpdateCanvases();view.MapTerrain.Refresh();viewport.Camera.Render();RenderTexture.active=target;
+                    refreshTrees.Invoke(board,new object[]{map});
+                    Canvas.ForceUpdateCanvases();view.MapTerrain.Refresh();
+                    UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();viewport.Camera.Render();RenderTexture.active=target;
                     image.ReadPixels(new Rect(0,0,720,432),0,0);image.Apply();File.WriteAllBytes(Output+name+".png",image.EncodeToPNG());
                     Color Sample(int x,int y)
                     {
@@ -342,7 +374,9 @@ namespace HighLevelWar.Editor
             catch(Exception error){records.Add("FAIL "+error);throw;}
             finally
             {
-                RenderTexture.active=previous;board?.Close();board?.Destroy();
+                RenderTexture.active=previous;
+                if(board!=null)componentField.SetValue(board,null);
+                board?.Close();board?.Destroy();
                 if(target!=null){target.Release();UnityEngine.Object.DestroyImmediate(target);}if(image!=null)UnityEngine.Object.DestroyImmediate(image);
                 UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);
                 File.WriteAllLines(Output+"board-transition-verification.txt",records);
@@ -474,7 +508,7 @@ namespace HighLevelWar.Editor
             camera.transform.position=new Vector3(120,-24,-100);camera.orthographicSize=40;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.blue;
             var target=RenderTexture.GetTemporary(400,400,24);camera.targetTexture=target;
             var image=new Texture2D(400,400,TextureFormat.RGBA32,false);var prior=RenderTexture.active;
-            var table=new List<string>{"| 地形 | Neutral | Empire | Republic | Goblin | Northern |","| --- | --- | --- | --- | --- | --- |"};
+            var table=new List<string>{"| 地形 | Neutral | Empire | Republic | Goblin | Northern | DesertNomads |","| --- | --- | --- | --- | --- | --- | --- |"};
             try
             {
                 var missing=new CrownFactionTerrainDocument{Faction="Neutral"};bool rejected=false;
@@ -507,7 +541,8 @@ namespace HighLevelWar.Editor
                             {
                                 var entries=CrownFactionCsvData.Get(faction).TerrainDocument.Textures;
                                 bool configured=Array.Exists(entries,entry=>entry.Type==type);
-                                float layer=layers[(int)type][(int)faction];
+                                int channel=(int)faction;
+                                float layer=layers[(int)type+channel/4*8][channel%4];
                                 Check(configured ? layer>=0 && layer<palette.depth : layer==-1,"GPU override matches configured terrain "+type+"/"+faction);
                             }
                 }

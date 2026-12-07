@@ -14,13 +14,51 @@ namespace HighLevelWar
         public readonly string AtlasSpriteKey;
         public readonly float OutlinePixels;
         public readonly Rect DrawRect;
-        public CrownForestTemplatePlacement(CrownCell cell,CrownForestTemplate template,CrownForestTemplateDocument document,Rect drawRect)
-        {Cell=cell;Template=template;AtlasSpriteKey=document.AtlasSpriteKey;OutlinePixels=document.OutlinePixels;DrawRect=drawRect;}
+        public readonly Rect SourceUv;
+        public readonly Vector2 Foot;
+        public readonly float RotationDegrees;
+        public CrownForestTemplatePlacement(CrownCell cell,CrownForestTemplate template,CrownForestTemplateDocument document,Rect drawRect,float rotationDegrees=0)
+        {
+            Cell=cell;Template=template;AtlasSpriteKey=document.AtlasSpriteKey;OutlinePixels=document.OutlinePixels;
+            DrawRect=drawRect;SourceUv=template.SourceUv;Foot=new Vector2(cell.X+.5f,cell.Y+1);
+            RotationDegrees=rotationDegrees;
+        }
+        public CrownForestTemplatePlacement(CrownForestTemplatePlacement group,CrownForestPlantModel model,Vector2 root)
+        {
+            Cell=group.Cell;Template=group.Template;AtlasSpriteKey=group.AtlasSpriteKey;OutlinePixels=group.OutlinePixels;
+            SourceUv=model.SourceUv;Foot=new Vector2(Cell.X,Cell.Y)+root;
+            DrawRect=new Rect(Foot-Vector2.Scale(model.Root,model.Size),model.Size);
+            RotationDegrees=0;
+        }
+        private CrownForestTemplatePlacement(CrownForestTemplatePlacement source,Rect drawRect)
+        {
+            Cell=source.Cell;Template=source.Template;AtlasSpriteKey=source.AtlasSpriteKey;OutlinePixels=source.OutlinePixels;
+            DrawRect=drawRect;SourceUv=source.SourceUv;Foot=source.Foot+(drawRect.position-source.DrawRect.position);
+            RotationDegrees=source.RotationDegrees;
+        }
+        internal CrownForestTemplatePlacement InsideMap(Vector2 mapSize)
+        {
+            var position=new Vector2(
+                Mathf.Clamp(DrawRect.x,0,mapSize.x-DrawRect.width),
+                Mathf.Clamp(DrawRect.y,0,mapSize.y-DrawRect.height));
+            return position.Equals(DrawRect.position)?this:new CrownForestTemplatePlacement(this,new Rect(position,DrawRect.size));
+        }
+        public static int CompareDepth(CrownForestTemplatePlacement a,CrownForestTemplatePlacement b)
+        {
+            int order=a.Cell.Y.CompareTo(b.Cell.Y);
+            if(order!=0)return order;
+            order=a.Foot.y.CompareTo(b.Foot.y);
+            return order!=0?order:b.Foot.x.CompareTo(a.Foot.x);
+        }
     }
 
-    /// <summary>Authored forest or meadow templates; both layers share selection, composition and ownership lifetime.</summary>
+    /// <summary>Authored forest or ground templates with shared selection, composition and ownership lifetime.</summary>
     public sealed class CrownForestLayout : IDisposable
     {
+        private const uint MeadowRotationSalt=58439u;
+        private const uint RoadDecorationSalt=7319u;
+        private const uint RoadShoulderSalt=48149u;
+        private const float MaximumMeadowRotation=18f;
         private struct DrawBatch {public (string Atlas,float Outline) Key;public int Start,Count;}
         private readonly CrownMapDefinition map;
         private readonly CrownFactionTerrainLayout factions;
@@ -28,14 +66,18 @@ namespace HighLevelWar
         private readonly CrownForestBoundary[] boundaries;
         private readonly CrownForestTemplateDocument neutral;
         private readonly bool meadow;
+        private readonly bool[] occupied;
         private readonly CrownForestTemplateDocument[] documents;
         private readonly int[] forestCells,selected;
         private readonly ulong[] domains,tried;
         private readonly int forestCount;
         private readonly List<CrownForestTemplatePlacement> placements;
+        private readonly List<CrownForestTemplatePlacement> roadDecorations;
+        private readonly List<CrownForestTemplatePlacement> trees;
         private readonly List<DrawBatch> batches;
         private readonly Dictionary<(string Atlas,float Outline),Material> materials;
         private readonly Dictionary<(string Atlas,float Outline),Material> drawingMaterials;
+        private readonly Dictionary<string,Sprite> drawingSprites;
         private readonly CommandBuffer commands=new(){name="Crown forest template composition"};
         private Mesh mesh;
         private RenderTexture surface;
@@ -44,6 +86,8 @@ namespace HighLevelWar
         public RenderTexture Surface=>surface;
         public int BakeCount {get;private set;}
         public IReadOnlyList<CrownForestTemplatePlacement> Placements=>placements;
+        public IReadOnlyList<CrownForestTemplatePlacement> RoadDecorations=>roadDecorations??(IReadOnlyList<CrownForestTemplatePlacement>)Array.Empty<CrownForestTemplatePlacement>();
+        public IReadOnlyList<CrownForestTemplatePlacement> Drawings=>meadow?placements:trees;
         public Material DrawingMaterial(CrownForestTemplatePlacement placement)
         {
             var key=(placement.AtlasSpriteKey,placement.OutlinePixels);
@@ -53,6 +97,17 @@ namespace HighLevelWar
                 material.SetFloat("_SpriteUv",1);drawingMaterials.Add(key,material);
             }
             return material;
+        }
+        public Sprite DrawingSprite(CrownForestTemplatePlacement placement)
+        {
+            if(!drawingSprites.TryGetValue(placement.AtlasSpriteKey,out var sprite))
+            {
+                var texture=(Texture2D)materials[(placement.AtlasSpriteKey,placement.OutlinePixels)].GetTexture("_ForestTemplateTex");
+                sprite=Sprite.Create(texture,new Rect(0,0,texture.width,texture.height),Vector2.one*.5f,1,0,SpriteMeshType.FullRect);
+                sprite.hideFlags=HideFlags.HideAndDontSave;
+                drawingSprites.Add(placement.AtlasSpriteKey,sprite);
+            }
+            return sprite;
         }
         public CrownForestBoundary BoundaryAt(CrownCell cell)=>boundaries[cell.Y*map.Width+cell.X];
 
@@ -64,30 +119,49 @@ namespace HighLevelWar
             domains=new ulong[count];tried=new ulong[count];forestCells=new int[count];
             foreach(var tile in map.Terrain)terrain[tile.Cell.Y*map.Width+tile.Cell.X]=tile.Terrain;
             if(meadow)
+            {
+                occupied=new bool[count];
                 foreach(var building in map.Buildings)
                 {
-                    terrain[building.Anchor.Y*map.Width+building.Anchor.X]=CrownTerrain.Road;
-                    foreach(var cell in building.Members)terrain[cell.Y*map.Width+cell.X]=CrownTerrain.Road;
+                    CoverGround(building.Anchor);
+                    foreach(var cell in building.Members)CoverGround(cell);
                 }
+            }
             for(int y=0;y<map.Height;y++)for(int x=0;x<map.Width;x++)
             {
-                if(!IsForest(x,y))continue;
-                int index=y*map.Width+x;forestCells[forestCount++]=index;
-                if(!IsForest(x,y-1))boundaries[index]|=CrownForestBoundary.Top;
-                if(!IsForest(x,y+1))boundaries[index]|=CrownForestBoundary.Bottom;
-                if(!IsForest(x-1,y))boundaries[index]|=CrownForestBoundary.Left;
-                if(!IsForest(x+1,y))boundaries[index]|=CrownForestBoundary.Right;
+                int index=y*map.Width+x;
+                var type=terrain[index];
+                if(!CanDecorate(x,y,type))continue;
+                forestCells[forestCount++]=index;
+                if(!CanDecorate(x,y-1,type))boundaries[index]|=CrownForestBoundary.Top;
+                if(!CanDecorate(x,y+1,type))boundaries[index]|=CrownForestBoundary.Bottom;
+                if(!CanDecorate(x-1,y,type))boundaries[index]|=CrownForestBoundary.Left;
+                if(!CanDecorate(x+1,y,type))boundaries[index]|=CrownForestBoundary.Right;
             }
             var text=ResourceApi.LoadTextAsset(meadow?"CrownMeadowTemplates_Neutral":"CrownForestTemplates_Neutral");
             neutral=text==null?throw new ArgumentException("Missing neutral forest templates"):JsonUtility.FromJson<CrownForestTemplateDocument>(text.text);
             neutral.Validate();
             if(!meadow)neutral.AtlasSpriteKey=factions.ResolveTexture(CrownTerrain.Forest).SpriteKey;
             placements=SimplePool<List<CrownForestTemplatePlacement>>.Alloc();placements.Clear();
+            if(meadow){roadDecorations=SimplePool<List<CrownForestTemplatePlacement>>.Alloc();roadDecorations.Clear();}
+            if(!meadow){trees=SimplePool<List<CrownForestTemplatePlacement>>.Alloc();trees.Clear();}
             batches=SimplePool<List<DrawBatch>>.Alloc();batches.Clear();
             materials=SimplePool<Dictionary<(string Atlas,float Outline),Material>>.Alloc();materials.Clear();
             drawingMaterials=SimplePool<Dictionary<(string Atlas,float Outline),Material>>.Alloc();drawingMaterials.Clear();
+            drawingSprites=SimplePool<Dictionary<string,Sprite>>.Alloc();drawingSprites.Clear();
+
+            void CoverGround(CrownCell cell)
+            {
+                int index=cell.Y*map.Width+cell.X;
+                terrain[index]=CrownTerrain.Road;occupied[index]=true;
+            }
         }
-        private bool IsForest(int x,int y)=>x>=0 && y>=0 && x<map.Width && y<map.Height && terrain[y*map.Width+x]==(meadow?CrownTerrain.Plain:CrownTerrain.Forest);
+        private bool CanDecorate(int x,int y,CrownTerrain type)
+        {
+            if(x<0 || y<0 || x>=map.Width || y>=map.Height)return false;
+            int index=y*map.Width+x;
+            return terrain[index]==type && (meadow?(type==CrownTerrain.Plain || type==CrownTerrain.Road && !occupied[index]):type==CrownTerrain.Forest);
+        }
         private bool Eligible(CrownForestTemplate template,int index)
         {
             if(template.Weight<=0 || !template.AllowBoundary && boundaries[index]!=CrownForestBoundary.None)return false;
@@ -102,14 +176,20 @@ namespace HighLevelWar
         private bool Matches(int neighbour,string id)=>selected[neighbour]>=0 && documents[neighbour].Templates[selected[neighbour]].Id==id;
         private void Generate()
         {
-            placements.Clear();Array.Fill(selected,-1);Array.Clear(tried,0,tried.Length);
+            placements.Clear();roadDecorations?.Clear();trees?.Clear();Array.Fill(selected,-1);Array.Clear(tried,0,tried.Length);
             for(int i=0;i<forestCount;i++)
             {
                 int index=forestCells[i];int faction=factions.FactionAt(new CrownCell(index%map.Width,index/map.Width));
                 var factionDocument=faction<0?null:CrownFactionCsvData.Get((CrownFaction)faction).TerrainDocument;
-                var document=(meadow?factionDocument?.MeadowTemplates:factionDocument?.ForestTemplates)??neutral;
+                bool onRoad=meadow && terrain[index]==CrownTerrain.Road;
+                var document=onRoad?factionDocument?.RoadDecorationTemplates:(meadow?factionDocument?.MeadowTemplates:factionDocument?.ForestTemplates)??neutral;
+                if(document==null || meadow && !onRoad && factionDocument?.SuppressMeadow==true)
+                {
+                    documents[index]=null;selected[index]=-2;domains[index]=0;continue;
+                }
                 documents[index]=document;ulong mask=0;
-                if(CrownTerrainAdapter.Hash(index%map.Width,index/map.Width,(uint)(map.Width+map.Height*257+5819))<document.EmptyProbability)
+                uint salt=(uint)(map.Width+map.Height*257+5819)+(onRoad?RoadDecorationSalt:0);
+                if(CrownTerrainAdapter.Hash(index%map.Width,index/map.Width,salt)<document.EmptyProbability)
                 {selected[index]=-2;domains[index]=0;continue;}
                 for(int t=0;t<document.Templates.Length;t++)if(Eligible(document.Templates[t],index))mask|=1UL<<t;
                 domains[index]=mask;
@@ -141,12 +221,53 @@ namespace HighLevelWar
                 }
                 selected[index]=best;tried[index]|=1UL<<best;cursor++;
             }
+            var mapSize=new Vector2(map.Width,map.Height);
             for(int i=0;i<forestCount;i++)
             {
                 int index=forestCells[i];var document=documents[index];
                 if(selected[index]<0)continue;
                 var cell=new CrownCell(index%map.Width,index/map.Width);var template=document.Templates[selected[index]];
-                placements.Add(new CrownForestTemplatePlacement(cell,template,document,DrawingRect(cell,template)));
+                if(meadow && terrain[index]==CrownTerrain.Road)
+                {
+                    roadDecorations.Add(new CrownForestTemplatePlacement(cell,template,document,RoadDecorationRect(cell,template)));
+                    continue;
+                }
+                float angle=meadow?Mathf.Lerp(-MaximumMeadowRotation,MaximumMeadowRotation,
+                    CrownTerrainAdapter.Hash(cell.X,cell.Y,MeadowRotationSalt)):0;
+                var placement=new CrownForestTemplatePlacement(cell,template,document,DrawingRect(cell,template),angle);
+                placements.Add(placement);
+                if(meadow)continue;
+                if(!document.HasIndividualModels){trees.Add(placement.InsideMap(mapSize));continue;}
+                foreach(var plant in template.Plants)
+                    trees.Add(new CrownForestTemplatePlacement(placement,document.Models[plant.Model],plant.Root).InsideMap(mapSize));
+            }
+            trees?.Sort(CrownForestTemplatePlacement.CompareDepth);
+        }
+        private Rect RoadDecorationRect(CrownCell cell,CrownForestTemplate template)
+        {
+            var bounds=(Rect)template.ContentBounds;
+            var drawing=DrawingRect(cell,template);
+            float side=CrownTerrainAdapter.Hash(cell.X,cell.Y,RoadShoulderSalt)<.5f?-1:1;
+            int west=Connects(cell.X-1,cell.Y)?1:0,east=Connects(cell.X+1,cell.Y)?1:0;
+            int north=Connects(cell.X,cell.Y-1)?1:0,south=Connects(cell.X,cell.Y+1)?1:0;
+            var shoulder=west+east==0 && north+south>0?new Vector2(side,0):
+                north+south==0?new Vector2(0,side):new Vector2(west-east,north-south);
+            if(shoulder==Vector2.zero)
+                shoulder=new Vector2(side,CrownTerrainAdapter.Hash(cell.X,cell.Y,RoadShoulderSalt+1)<.5f?-1:1);
+            var shift=shoulder.normalized*template.RoadsideOffset;
+            // Keep painted pixels inside the road cell where its overlay is composited.
+            float left=cell.X+.015f-drawing.xMin-bounds.xMin*drawing.width;
+            float right=cell.X+.985f-drawing.xMin-bounds.xMax*drawing.width;
+            float top=cell.Y+.015f-drawing.yMin-bounds.yMin*drawing.height;
+            float bottom=cell.Y+.985f-drawing.yMin-bounds.yMax*drawing.height;
+            drawing.position+=new Vector2(Mathf.Clamp(shift.x,left,right),Mathf.Clamp(shift.y,top,bottom));
+            return drawing;
+
+            bool Connects(int x,int y)
+            {
+                if(x<0 || y<0 || x>=map.Width || y>=map.Height)return false;
+                int index=y*map.Width+x;
+                return !occupied[index] && (terrain[index]==CrownTerrain.Road || terrain[index]==CrownTerrain.Bridge);
             }
         }
         private Rect DrawingRect(CrownCell cell,CrownForestTemplate template)
@@ -169,23 +290,54 @@ namespace HighLevelWar
                 offset.x-=Mathf.Max(0,offset.x+content.xMax*size.x-1.08f);
             return new Rect(cell.X+offset.x,cell.Y+offset.y,size.x,size.y);
         }
+        private static void AppendQuad(List<Vector3> vertices,CrownForestTemplatePlacement placement)
+        {
+            Rect rect=placement.DrawRect;
+            if(placement.RotationDegrees==0)
+            {
+                vertices.Add(new Vector3(rect.xMin,rect.yMin,0));vertices.Add(new Vector3(rect.xMax,rect.yMin,0));
+                vertices.Add(new Vector3(rect.xMax,rect.yMax,0));vertices.Add(new Vector3(rect.xMin,rect.yMax,0));
+                return;
+            }
+
+            float angle=placement.RotationDegrees*Mathf.Deg2Rad;
+            float sin=Mathf.Sin(angle),cos=Mathf.Cos(angle);
+            var right=new Vector2(cos,sin);
+            var down=new Vector2(-sin,cos);
+            var half=rect.size*.5f;
+
+            // Fit the rotated visible silhouette inside its original drawing area, leaving the transparent UV margins intact.
+            Rect content=placement.Template.ContentBounds;
+            var offset=Vector2.Scale(content.center-Vector2.one*.5f,rect.size);
+            var extent=Vector2.Scale(content.size,half);
+            var rotatedOffset=right*offset.x+down*offset.y;
+            float expandedX=Mathf.Abs(rotatedOffset.x)+Mathf.Abs(cos)*extent.x+Mathf.Abs(sin)*extent.y;
+            float expandedY=Mathf.Abs(rotatedOffset.y)+Mathf.Abs(sin)*extent.x+Mathf.Abs(cos)*extent.y;
+            float fit=Mathf.Min(1f,Mathf.Min(half.x/expandedX,half.y/expandedY));
+            var x=right*(half.x*fit);
+            var y=down*(half.y*fit);
+            var center=rect.center;
+            vertices.Add(center-x-y);vertices.Add(center+x-y);
+            vertices.Add(center+x+y);vertices.Add(center-x+y);
+        }
+
         private void BuildMesh()
         {
             var vertices=SimplePool<List<Vector3>>.Alloc();var uvs=SimplePool<List<Vector2>>.Alloc();var bounds=SimplePool<List<Vector4>>.Alloc();var indices=SimplePool<List<int>>.Alloc();
             try
             {
                 vertices.Clear();uvs.Clear();bounds.Clear();indices.Clear();batches.Clear();
-                foreach(var placement in placements)
+                var drawings=Drawings;
+                int count=drawings.Count+(roadDecorations?.Count??0);
+                for(int drawIndex=0;drawIndex<count;drawIndex++)
                 {
+                    var placement=drawIndex<drawings.Count?drawings[drawIndex]:roadDecorations[drawIndex-drawings.Count];
                     var key=(placement.AtlasSpriteKey,placement.OutlinePixels);
                     if(batches.Count==0 || batches[batches.Count-1].Key!=key)
                         batches.Add(new DrawBatch{Key=key,Start=indices.Count});
-                    var template=placement.Template;var rect=placement.DrawRect;var size=rect.size;
-                    float left=rect.x,top=rect.y;
                     int first=vertices.Count;
-                    vertices.Add(new Vector3(left,top,0));vertices.Add(new Vector3(left+size.x,top,0));
-                    vertices.Add(new Vector3(left+size.x,top+size.y,0));vertices.Add(new Vector3(left,top+size.y,0));
-                    Rect uv=template.SourceUv;
+                    AppendQuad(vertices,placement);
+                    Rect uv=placement.SourceUv;
                     uvs.Add(new Vector2(uv.xMin,uv.yMax));uvs.Add(new Vector2(uv.xMax,uv.yMax));
                     uvs.Add(new Vector2(uv.xMax,uv.yMin));uvs.Add(new Vector2(uv.xMin,uv.yMin));
                     for(int i=0;i<4;i++)bounds.Add(new Vector4(uv.xMin,uv.yMin,uv.xMax,uv.yMax));
@@ -243,8 +395,11 @@ namespace HighLevelWar
             if(disposed)return;disposed=true;commands.Release();
             if(surface!=null)surface.Release();Destroy(surface);Destroy(mesh);surface=null;mesh=null;
             placements.Clear();placements.CollectToPool();batches.Clear();batches.CollectToPool();
+            if(roadDecorations!=null){roadDecorations.Clear();roadDecorations.CollectToPool();}
+            if(trees!=null){trees.Clear();trees.CollectToPool();}
             foreach(var material in materials.Values)Destroy(material);materials.Clear();materials.CollectToPool();
             foreach(var material in drawingMaterials.Values)Destroy(material);drawingMaterials.Clear();drawingMaterials.CollectToPool();
+            foreach(var sprite in drawingSprites.Values)Destroy(sprite);drawingSprites.Clear();drawingSprites.CollectToPool();
         }
     }
 }

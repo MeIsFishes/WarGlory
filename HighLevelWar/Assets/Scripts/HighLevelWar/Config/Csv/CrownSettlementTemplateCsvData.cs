@@ -11,6 +11,7 @@ namespace HighLevelWar
     {
         public string Id, DisplayName, ModelId, ShapeTag;
         public int DefaultFood, DefaultGold, BuildLimit, ConstructionRouteLimit;
+        public int MaxDefense;
         public bool Placeable;
         public bool RecruitmentEnabled=true;
         public string[] ConstructionVisualIds = Array.Empty<string>();
@@ -40,6 +41,8 @@ namespace HighLevelWar
             DefaultFood = ParseIntFromKey(nameof(DefaultFood)); DefaultGold = ParseIntFromKey(nameof(DefaultGold));
             BuildLimit = ParseIntFromKey(nameof(BuildLimit)); Placeable = ParseBoolFromKey(nameof(Placeable));
             ConstructionRouteLimit = ParseIntFromKey(nameof(ConstructionRouteLimit));
+            if(!string.IsNullOrWhiteSpace(GetStringFromKey(nameof(MaxDefense),"")))
+                MaxDefense = ParseIntFromKey(nameof(MaxDefense));
             string recruitment=GetStringFromKey(nameof(RecruitmentEnabled));
             RecruitmentEnabled=string.IsNullOrWhiteSpace(recruitment) || bool.Parse(recruitment);
             string visuals = GetStringFromKey(nameof(ConstructionVisualIds));
@@ -58,7 +61,7 @@ namespace HighLevelWar
                 }
             }
             if (string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(DisplayName) || string.IsNullOrWhiteSpace(ModelId) ||
-                DefaultFood < 0 || DefaultGold < 0 || BuildLimit < 0 || ConstructionRouteLimit < 0 || ConstructionRouteLimit > BuildLimit)
+                DefaultFood < 0 || DefaultGold < 0 || MaxDefense < 0 || BuildLimit < 0 || ConstructionRouteLimit < 0 || ConstructionRouteLimit > BuildLimit)
                 throw new ArgumentException("Invalid settlement template: " + Id);
             DataApi.SetData(Id, this);
         }

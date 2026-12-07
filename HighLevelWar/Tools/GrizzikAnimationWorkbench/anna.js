@@ -293,7 +293,7 @@ function paintFrame(frame, x, y, size, mirror=false, alpha=1) {
 function unitBody(model,frame,p,mirror,dx=0,dy=0) {
   const pos=xy(p), offset=model.offset.x+frame.x*model.size/46;
   const x=pos.x+(mirror?2*model.facingCenter-offset:offset)+dx;
-  const y=pos.y-model.offset.y-frame.y*model.size/46+dy, size=model.size*frame.scale;
+  const y=pos.y-model.offset.y-frame.y*model.size/46+dy, size=model.size*frame.scale*(1+2*(frame.rasterPadding??0));
   return {x,y,size};
 }
 function unitDraw(model,frame,p,mirror,age,style={},dx=0,dy=0) {

@@ -1,0 +1,174 @@
+{
+  "generator": "Built-in imagegen",
+  "date": "2026-12-05",
+  "images": [
+    {
+      "spriteKey": "Crown_DNM_CAB_Move_A",
+      "referenceSpriteKey": "Crown_DNM_CAB_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Move_A.png",
+      "sourceSha256": "edaf10eb89794c38c913654e0d5a13076721660e4fa2882e9dc7e113d4058fd7",
+      "prompt": "Identity-preserving strategy game sprite redraw. Attached image is the exact design and registration reference. One complete independent A movement pose of the same right-facing tan dromedary with cloth saddle, seated beige-and-blue mounted archer carrying the same bow and quiver. Pose: first landing of a restrained camel pace: near front hoof half a step forward and under load, near rear hoof easing off toe, far hooves close to ground and clearly separated. Redraw the whole figure, match reference three-quarter side camera, hand-painted sharp dark outlines, rendering, silhouette proportions, all coloring and equipment. Body/head orientation, volume and scale closely match idle. Maintain the subject's reference position and baseline in the transparent canvas. Complete unobstructed figure, transparent background, no floor, dust, shadows, text, border, extra limbs, pose alternatives or cropping."
+    },
+    {
+      "spriteKey": "Crown_DNM_CAB_Move_B",
+      "referenceSpriteKey": "Crown_DNM_CAB_Move_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelArcher/Crown_DNM_CAB_Move_B.png",
+      "sourceSha256": "ecbc9a1eb02773305336c0cdd0a03ac30e725496d40c35bd905e80cef809446f",
+      "prompt": "Direct identity-preserving image edit for an RTS move cycle. Reference is movement pose A; draw one single independent movement pose B on transparent background at the same full frame composition, same facing right and camera. Close the reference's open stride into a reverse contact phase. The prominent near foreleg now points back-left and plants underneath the belly, and the far foreleg, darker shaded and partly hidden by its shoulder, now reaches forward-right out in front. Give the opposite rear leg the forward planted hoof just left of the lead foreleg; the other hind hoof trails behind. Change the shape of the foreground foreleg substantially. Four connected natural low camel legs; near foreleg behind the far foreleg. Same exact tan single-humped camel, reins, rider posture, wooden bow and quiver, saddle and artwork. Keep very close to the reference hand-painted 2D shading and outlining. No ground, shadow, text, graphic overlays or crop."
+    },
+    {
+      "spriteKey": "Crown_DNM_CMR_Move_A",
+      "referenceSpriteKey": "Crown_DNM_CMR_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelRider/Crown_DNM_CMR_Move_A.png",
+      "sourceSha256": "2e22676d6770fae825248f2ff83a6f46ee6bc365f27797b739cb575429846588",
+      "prompt": "Identity-preserving strategy game sprite redraw. Attached image is the exact design and registration reference. One complete independent A movement pose of the same right-facing tan dromedary with leather saddle, seated beige-and-blue rider holding round blue shield and curved saber as in reference. Pose: first landing of a restrained camel pace: near front hoof half a step forward and under load, near rear hoof easing off toe, far hooves close to ground and clearly separated. Redraw the whole figure, match reference three-quarter side camera, hand-painted sharp dark outlines, rendering, silhouette proportions, all coloring and equipment. Body/head orientation, volume and scale closely match idle. Maintain the subject's reference position and baseline in the transparent canvas. Complete unobstructed figure, transparent background, no floor, dust, shadows, text, border, extra limbs, pose alternatives or cropping."
+    },
+    {
+      "spriteKey": "Crown_DNM_CMR_Move_B",
+      "referenceSpriteKey": "Crown_DNM_CMR_Move_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_CamelRider/Crown_DNM_CMR_Move_B.png",
+      "sourceSha256": "bf5c3b71bc8ed0104cdd5500953f0388daf2ed7523b24966f2fb2267b06c6241",
+      "prompt": "Direct identity-preserving image edit for an RTS move cycle. Reference is movement pose A; draw one single independent movement pose B on transparent background at the same full frame composition, same facing right and camera. The prominent near foreleg swings back-left under the chest and its hoof is clearly left of the darker far forehoof which plants forward-right. Near hind hoof comes forward under the saddle. Close the stride a little. Far hind leg trails. Four natural low camel legs with leg overlap opposite the reference. Preserve exact tan dromedary, mounted masked figure, curved sword, blue steel-edged round shield, saddle and whole pose above the knees. Keep very close to the reference hand-painted 2D shading and outlining. No ground, shadow, text, graphic overlays or crop."
+    },
+    {
+      "spriteKey": "Crown_DNM_DAB_Move_A",
+      "referenceSpriteKey": "Crown_DNM_DAB_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DesertArcher/Crown_DNM_DAB_Move_A.png",
+      "sourceSha256": "7adb2ed7c7a2409aa23f03515804d2b0f52b202054b88cd92a39a3d2c0453e4b",
+      "prompt": "Identity-preserving strategy game sprite redraw. Attached image is the exact design and registration reference. One complete independent A movement pose of the same right-facing beige-robed archer with blue sash, wooden bow carried low at rest and back quiver. Pose: near boot extends half a step and lands heel first, far boot trailing at toe off. Subtle knee bend with low soles; keep robe modestly shifted. Redraw the whole figure, match reference three-quarter side camera, hand-painted sharp dark outlines, rendering, silhouette proportions, all coloring and equipment. Body/head orientation, volume and scale closely match idle. Maintain the subject's reference position and baseline in the transparent canvas. Complete unobstructed figure, transparent background, no floor, dust, shadows, text, border, extra limbs, pose alternatives or cropping."
+    },
+    {
+      "spriteKey": "Crown_DNM_DAB_Move_B",
+      "referenceSpriteKey": "Crown_DNM_DAB_Move_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DesertArcher/Crown_DNM_DAB_Move_B.png",
+      "sourceSha256": "fb9db7ec5a00304713810a54aba804ea3ab4b321f0c56455c340a17cd8a90264",
+      "prompt": "Direct identity-preserving image edit for an RTS move cycle. Reference is movement pose A; draw one single independent movement pose B on transparent background at the same full frame composition, same facing right and camera. Compact reversed passing step from the reference. The brighter FRONT layer of trouser and boot moves back diagonal to image LEFT as a shorter stride with the trailing toe almost under his hip. Make the pale robe fold follow this close front layer backward. The far darker boot emerges under the hem to image RIGHT, planted close to the body. Reverse the occlusion from current stance, keep both knees low. Same exact turban, face, blue sash, archer's wooden curved bow and quiver retained whole; torso and head at reference height. Keep very close to the reference hand-painted 2D shading and outlining. No ground, shadow, text, graphic overlays or crop."
+    },
+    {
+      "spriteKey": "Crown_DNM_DMM_Move_A",
+      "referenceSpriteKey": "Crown_DNM_DMM_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DismountedMamluk/Crown_DNM_DMM_Move_A.png",
+      "sourceSha256": "a3add1995119c197204824e0169b0ac87d462f315dcccc699eb4b864542aea7a",
+      "prompt": "Identity-preserving strategy game sprite redraw. Attached image is the exact design and registration reference. One complete independent A movement pose of the same right-facing steel-armored infantry with blue-cream cape and round steel shield, carry exact same slim blade as idle. Pose: near plated boot comes forward landing, opposite boot behind with heel slightly raised. Compact weight under torso. Redraw the whole figure, match reference three-quarter side camera, hand-painted sharp dark outlines, rendering, silhouette proportions, all coloring and equipment. Body/head orientation, volume and scale closely match idle. Maintain the subject's reference position and baseline in the transparent canvas. Complete unobstructed figure, transparent background, no floor, dust, shadows, text, border, extra limbs, pose alternatives or cropping."
+    },
+    {
+      "spriteKey": "Crown_DNM_DMM_Move_B",
+      "referenceSpriteKey": "Crown_DNM_DMM_Move_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_DismountedMamluk/Crown_DNM_DMM_Move_B.png",
+      "sourceSha256": "b5cca80d65d8d4f07fc1f338cd0985944c257f74d54a8839287e6a3a5973076c",
+      "prompt": "Direct identity-preserving image edit for an RTS move cycle. Reference is movement pose A; draw one single independent movement pose B on transparent background at the same full frame composition, same facing right and camera. The boot that is on the LEFT side of the image (behind) must be the brighter FRONTMOST layer of polished steel greave with a visible pale cuff and knee, coming down directly under the weapon hand. Draw this brighter leg diagonally back below the beige cape, its near knee must be clearly left of the far knee. The darker rear-layer leg reaches only a little forward to image right, planted closer under the torso than the referenced stride. Low knee, both feet near the ground in a compact passing step. Keep the same steel helmet, round steel shield, and short steel-headed war hammer crossing the waist with continuous handle. Keep cape, face, torso, palette fixed. Keep very close to the reference hand-painted 2D shading and outlining. No ground, shadow, text, graphic overlays or crop."
+    },
+    {
+      "spriteKey": "Crown_DNM_GHL_Move_A",
+      "referenceSpriteKey": "Crown_DNM_GHL_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Ghulam/Crown_DNM_GHL_Move_A.png",
+      "sourceSha256": "0087ecf8a91986a41a5ebea3b53b284f5650b0a624b77ae3e05a1e30758ce29c",
+      "prompt": "Identity-preserving strategy game sprite redraw. Attached image is the exact design and registration reference. One complete independent A movement pose of the same right-facing bronze and blue lamellar infantry, cream wraps, round bronze shield and low curved blade. Pose: near boot steps forward and bears weight, far boot behind and easing off toe. Keep knees low, pelvis aligned. Redraw the whole figure, match reference three-quarter side camera, hand-painted sharp dark outlines, rendering, silhouette proportions, all coloring and equipment. Body/head orientation, volume and scale closely match idle. Maintain the subject's reference position and baseline in the transparent canvas. Complete unobstructed figure, transparent background, no floor, dust, shadows, text, border, extra limbs, pose alternatives or cropping."
+    },
+    {
+      "spriteKey": "Crown_DNM_GHL_Move_B",
+      "referenceSpriteKey": "Crown_DNM_GHL_Move_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Ghulam/Crown_DNM_GHL_Move_B.png",
+      "sourceSha256": "89f40571ca3bd2a5054d9253d9c79bd3018b466de24463ee33e06ccec283d675",
+      "prompt": "Direct identity-preserving image edit for an RTS move cycle. Reference is movement pose A; draw one single independent movement pose B on transparent background at the same full frame composition, same facing right and camera. Make a narrower reverse-foot passing step. Draw the bright front-layer lamellar thigh and shin slanting down LEFT to the trailing foot below the sword hand. The frontmost-layer brighter greave must be the rearward left leg, with its knee visibly left of the other knee. The DARKER far shin and boot reach to the RIGHT, under the shield, and bear weight. The lifted heel of the left trailing boot just clears the low baseline. Compact grounded step. Same blue textile, metal lames, round shield and saber as reference, exactly same head, torso and stance height. Keep very close to the reference hand-painted 2D shading and outlining. No ground, shadow, text, graphic overlays or crop."
+    },
+    {
+      "spriteKey": "Crown_DNM_HCR_Move_A",
+      "referenceSpriteKey": "Crown_DNM_HCR_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_HeavyCamelRider/Crown_DNM_HCR_Move_A.png",
+      "sourceSha256": "04dad4793649786fbccb760375d446f474a1afc6458dd735a30b405af1059317",
+      "prompt": "Identity-preserving strategy game sprite redraw. Attached image is the exact design and registration reference. One complete independent A movement pose of the same right-facing tan dromedary with blue and metal barding and dark blue cape rider with the exact same shield and raised curved saber. Pose: weight-bearing near front hoof ahead, near rear hoof rolling off, far legs beneath body as a slow compact armored pace, little rider bob. Redraw the whole figure, match reference three-quarter side camera, hand-painted sharp dark outlines, rendering, silhouette proportions, all coloring and equipment. Body/head orientation, volume and scale closely match idle. Maintain the subject's reference position and baseline in the transparent canvas. Complete unobstructed figure, transparent background, no floor, dust, shadows, text, border, extra limbs, pose alternatives or cropping."
+    },
+    {
+      "spriteKey": "Crown_DNM_HCR_Move_B",
+      "referenceSpriteKey": "Crown_DNM_HCR_Move_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_HeavyCamelRider/Crown_DNM_HCR_Move_B.png",
+      "sourceSha256": "1605661890fc088826733afaf382d9b1965d0a8531d5bfbe3260d65f305df112",
+      "prompt": "Direct identity-preserving image edit for an RTS move cycle. Reference is movement pose A; draw one single independent movement pose B on transparent background at the same full frame composition, same facing right and camera. The prominent near foreleg swings back-left under the chest and its hoof is clearly left of the darker far forehoof which plants forward-right. Near hind hoof comes forward under the saddle. Close the stride a little. Far hind leg trails. Four natural low camel legs with leg overlap opposite the reference. Preserve the exact dark blue cape, helmet, curved saber, round shield, calf-size tan dromedary and its blue/steel armor and trim. Keep very close to the reference hand-painted 2D shading and outlining. No ground, shadow, text, graphic overlays or crop."
+    },
+    {
+      "spriteKey": "Crown_DNM_KCB_Move_A",
+      "referenceSpriteKey": "Crown_DNM_KCB_Move_B",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_KingCobra/Crown_DNM_KCB_Move_A.png",
+      "sourceSha256": "8daf9c75a0522920e8984c7233dbe67cdd05246d74b79347fd1a2225cdc5fc5c",
+      "prompt": "Identity-preserving RTS sprite editing. ONE complete independent second pose, transparent background, matching original fine painted dark outlines and lighting. Keep the exact hood, high head, neck, perspective, and ground baseline the same. Only the grounded bottom coils progress to their next lateral S-wave pose, so the flat front edge and lowest scales stay at this exact same height and the rear loop extends slightly on the left. Keep the whole extended underside flat at reference bottom edge, do not raise the body on the canvas. The front loop draws inward a few scales, and the rear loop broadens slightly. Maintain gold scales and deep blue hood markings, and the same body width and height. No change of framing. No text, no shadows, no background or dust."
+    },
+    {
+      "spriteKey": "Crown_DNM_KCB_Move_B",
+      "referenceSpriteKey": "Crown_DNM_KCB_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_KingCobra/Crown_DNM_KCB_Move_B.png",
+      "sourceSha256": "1950ed2da920d18a6e0e78621b2b36c9a6172629266bbe02f268588f2b91cba5",
+      "prompt": "Identity-preserving strategy game sprite redraw. Attached image is the exact design and registration reference. One complete independent B movement pose of the same right-facing gold king cobra, raised head and hood with deep blue markings. Pose: next phase of compact slither: grounded S curvature shifts towards tail, front bend pulls slightly in, rear bend spreads slightly outward, head and hood still raised at same height. Clearly asymmetric but similar length and width, no compact circular coil. Redraw the whole figure, match reference three-quarter side camera, hand-painted sharp dark outlines, rendering, silhouette proportions, all coloring and equipment. Body/head orientation, volume and scale closely match idle. Maintain the subject's reference position and baseline in the transparent canvas. Complete unobstructed figure, transparent background, no floor, dust, shadows, text, border, extra limbs, pose alternatives or cropping."
+    },
+    {
+      "spriteKey": "Crown_DNM_MAM_Move_A",
+      "referenceSpriteKey": "Crown_DNM_MAM_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Mamluk/Crown_DNM_MAM_Move_A.png",
+      "sourceSha256": "62a85736372cfcc0b9736ddf9f8e8701f91051aeb6fbbd830bc68eb7666ab338",
+      "prompt": "Identity-preserving strategy game sprite redraw. Attached image is the exact design and registration reference. One complete independent A movement pose of the same right-facing steel-armored horse with pale cream cape and blue details, mounted helmeted rider holding the same round shield and blade. Pose: controlled horse walk, near front hoof half a step forward bearing weight, near rear leg trailing, far legs grounded close to the body; preserve horse shape and barding. Redraw the whole figure, match reference three-quarter side camera, hand-painted sharp dark outlines, rendering, silhouette proportions, all coloring and equipment. Body/head orientation, volume and scale closely match idle. Maintain the subject's reference position and baseline in the transparent canvas. Complete unobstructed figure, transparent background, no floor, dust, shadows, text, border, extra limbs, pose alternatives or cropping."
+    },
+    {
+      "spriteKey": "Crown_DNM_MAM_Move_B",
+      "referenceSpriteKey": "Crown_DNM_MAM_Move_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Mamluk/Crown_DNM_MAM_Move_B.png",
+      "sourceSha256": "f523bb3a40ddca8606063a8d06b4c43b2f802cc6969ddd6a13e4d125102f7302",
+      "prompt": "Identity-preserving RTS sprite editing. ONE complete independent second pose, transparent background, matching original fine painted dark outlines and lighting. Change the silhouettes below the horse’s belly to reverse the walking phase: near bright front hoof lands back-left under the chest, prominently near shin slopes left. Far dark front hoof reaches forward-right, with slimmer far foreleg emerging distinctly from behind. Near hind leg comes forward under the flank with planted hoof. Far hind hoof trails on the left. Four grounded anatomical legs in a compact relaxed horse walk. Rider and equipment, war hammer and steel shield, cream cape and horse’s armor remain the same as reference. Preserve the head, torso and color locations as closely as possible. No text, no shadows, no background or dust."
+    },
+    {
+      "spriteKey": "Crown_DNM_RTS_Move_A",
+      "referenceSpriteKey": "Crown_DNM_RTS_Move_B",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Rattlesnake/Crown_DNM_RTS_Move_A.png",
+      "sourceSha256": "235fb51f855adfac4bc305f6fcf13ee9c258240a270d585429de0eee3fd3edbc",
+      "prompt": "Identity-preserving RTS sprite editing. ONE complete independent second pose, transparent background, matching original fine painted dark outlines and lighting. The entire head, neck curve up from its chest, rattle tip height, and ground baseline must remain locked to the same positions. Only redraw the bottom coils as one loose lateral S, exchanging the near and far loop widths: make the portion directly under the head slightly narrower and extend the rear coil to image left by just a few scales. Keep the existing large rust, beige, and blue saddle diamond marks. Compact motion very close to this reference, avoid lowered head, floating tail or shrinking height, width or volume. Preserve camera and rightward orientation. No text, no shadows, no background or dust."
+    },
+    {
+      "spriteKey": "Crown_DNM_RTS_Move_B",
+      "referenceSpriteKey": "Crown_DNM_RTS_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Rattlesnake/Crown_DNM_RTS_Move_B.png",
+      "sourceSha256": "5fc1184bf2a55d52c41b2287019955feb6e7a066289ba168161c7b4a64b7de91",
+      "prompt": "Identity-preserving strategy game sprite redraw. Attached image is the exact design and registration reference. One complete independent B movement pose of the same right-facing brown orange patterned rattlesnake with bold blue diamonds on its back and recognizable rattle tail. Pose: low compact slither with similar width and height; foremost bend draws inward as rear bend widens, tail sways very slightly left, do not return to a tight idle coil, same raised head height. Redraw the whole figure, match reference three-quarter side camera, hand-painted sharp dark outlines, rendering, silhouette proportions, all coloring and equipment. Body/head orientation, volume and scale closely match idle. Maintain the subject's reference position and baseline in the transparent canvas. Complete unobstructed figure, transparent background, no floor, dust, shadows, text, border, extra limbs, pose alternatives or cropping."
+    },
+    {
+      "spriteKey": "Crown_DNM_SCO_Move_A",
+      "referenceSpriteKey": "Crown_DNM_SCO_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Scorpion/Crown_DNM_SCO_Move_A.png",
+      "sourceSha256": "36c26f97eb5874000b39adee4342eac2039a3c37421c13844d83cdc622b6b603",
+      "prompt": "Identity-preserving strategy game sprite redraw. Attached image is the exact design and registration reference. One complete independent A movement pose of the same right-facing orange armored scorpion with cobalt dorsal markings and held up segmented tail, two forward pincers. Pose: alternate walking leg groups, first group reaches forward close to ground while opposite group plants, front claw tips stagger slightly, tail remains upright nearly fixed. Redraw the whole figure, match reference three-quarter side camera, hand-painted sharp dark outlines, rendering, silhouette proportions, all coloring and equipment. Body/head orientation, volume and scale closely match idle. Maintain the subject's reference position and baseline in the transparent canvas. Complete unobstructed figure, transparent background, no floor, dust, shadows, text, border, extra limbs, pose alternatives or cropping."
+    },
+    {
+      "spriteKey": "Crown_DNM_SCO_Move_B",
+      "referenceSpriteKey": "Crown_DNM_SCO_Move_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Scorpion/Crown_DNM_SCO_Move_B.png",
+      "sourceSha256": "a8b156b5e46caae2262f2256033a563e1bfdabf262c198f0d12d82f1a67c6f74",
+      "prompt": "Transparent real alpha PNG cutout on perfectly EMPTY transparent background, absolutely no gray, gradient, smoke, checkerboard artwork, ground, cast shadow, bloom or haze. Use reference as exact scorpion sprite identity and style, one complete pose. Paint the next locomotion pose of this same right-facing burnt-orange giant scorpion with matching dark painted outline, exact cobalt dorsal plates, upright curled tail in the same position, unshifted body and matching feel. Change the small walking legs below the body to the other grounded alternating phase so leftmost visible knee reaches forward slightly, bent far legs retract, and the near claw comes half a step farther forward, while all legs remain anatomically plausible with the small legs separate from the pair of large claws. One complete transparent sprite centered on the same canvas, no clipped edges. Keep background alpha exactly zero outside the animal."
+    },
+    {
+      "spriteKey": "Crown_DNM_TRB_Move_A",
+      "referenceSpriteKey": "Crown_DNM_TRB_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Tribesman/Crown_DNM_TRB_Move_A.png",
+      "sourceSha256": "5e62692f994ddf0e69395924dfdf4ea7a9fe810414c49eccef644114cd94d46b",
+      "prompt": "Identity-preserving game sprite redraw, exactly ONE complete independent movement frame on genuinely transparent PNG. Reference is the exact model, palette, equipment, perspective and hand-painted fine dark outlined illustration. Same right-facing slight three-quarter side view, same beige turban and robe, brown round shield forward with same hand, same curved saber held low across the robe and same hand, blue sash. Redraw the whole figure in a restrained first contact step from idle: near boot 15 degrees ahead, heel barely touching, far boot under the hips rolling off the toe, both knees low and natural, torso upright and head over the pelvis, keep the far and near boots readable with occlusion and darker far limb. Limit stride to around one boot length, no running or jump. Preserve head, torso and equipment size, pose and location closely, and preserve the reference's placement and frame margins with all extremities visible. Centered cutout, crisp painted edges, same line weight, no floor, no shadow, no dust, no labels."
+    },
+    {
+      "spriteKey": "Crown_DNM_TRB_Move_B",
+      "referenceSpriteKey": "Crown_DNM_TRB_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Tribesman/Crown_DNM_TRB_Move_B.png",
+      "sourceSha256": "05b3942ce79f4ccd3d1fb2db6072a3742eea200c429badcf99c269b7f9dd4d30",
+      "prompt": "Identity-preserving strategy game sprite redraw. Attached image is the exact design and registration reference. One complete independent B movement pose of the same right-facing beige turban and robe with blue sash, wooden round shield and low curved saber. Pose: far boot leads (visibly darker, slightly occluded, same grounded fore-aft spacing), near boot behind, heel lifting lightly. Both boots low, pelvis upright and weapon steady. Redraw the whole figure, match reference three-quarter side camera, hand-painted sharp dark outlines, rendering, silhouette proportions, all coloring and equipment. Body/head orientation, volume and scale closely match idle. Maintain the subject's reference position and baseline in the transparent canvas. Complete unobstructed figure, transparent background, no floor, dust, shadows, text, border, extra limbs, pose alternatives or cropping."
+    },
+    {
+      "spriteKey": "Crown_DNM_VUL_Move_A",
+      "referenceSpriteKey": "Crown_DNM_VUL_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Vulture/Crown_DNM_VUL_Move_A.png",
+      "sourceSha256": "84095ab3c349ef7f3af6800a43c1097d39c9962591ce600c5a1f7041ca80d67d",
+      "prompt": "Identity-preserving strategy game sprite redraw. Attached image is the exact design and registration reference. One complete independent A movement pose of the same right-facing brown vulture with cream feather ruff and head, vivid narrow blue feather accents. Pose: wing upstroke with wings raised moderately above shoulder level, wing tips arc up and back, span and head-height comparable to idle, body nearly horizontal and same screen height. Redraw the whole figure, match reference three-quarter side camera, hand-painted sharp dark outlines, rendering, silhouette proportions, all coloring and equipment. Body/head orientation, volume and scale closely match idle. Maintain the subject's reference position and baseline in the transparent canvas. Complete unobstructed figure, transparent background, no floor, dust, shadows, text, border, extra limbs, pose alternatives or cropping."
+    },
+    {
+      "spriteKey": "Crown_DNM_VUL_Move_B",
+      "referenceSpriteKey": "Crown_DNM_VUL_Idle_A",
+      "source": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/DesertNomads_Vulture/Crown_DNM_VUL_Move_B.png",
+      "sourceSha256": "ca221da1f68d26987206fde6a00fd9891055d07e51c0af3c48e0fdbb6454232a",
+      "prompt": "Identity-preserving strategy game sprite redraw. Attached image is the exact design and registration reference. One complete independent B movement pose of the same right-facing brown vulture with cream feather ruff and head, vivid narrow blue feather accents. Pose: subtle wing downstroke just beneath shoulder plane with long primaries separated and swept back. Same body orientation, screen height, silhouette span, anchor and tucked claws, never a dive. Redraw the whole figure, match reference three-quarter side camera, hand-painted sharp dark outlines, rendering, silhouette proportions, all coloring and equipment. Body/head orientation, volume and scale closely match idle. Maintain the subject's reference position and baseline in the transparent canvas. Complete unobstructed figure, transparent background, no floor, dust, shadows, text, border, extra limbs, pose alternatives or cropping."
+    }
+  ]
+}

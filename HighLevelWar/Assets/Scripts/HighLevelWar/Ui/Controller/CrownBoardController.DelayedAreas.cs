@@ -160,7 +160,7 @@ namespace HighLevelWar
             EndAreaCompanions();
         }
 
-        private Material ritualRing,roarRefraction;
+        private Material ritualRing,roarRefraction,dewHealingSurface;
         private Material RitualMaterial(ref Material cached,string name)
         {
             if(cached==null)cached=Array.Find(ResourceApi.LoadNativeMaterials("Crown/Art/Effects/NorthernRitual"),m=>m.name==name)
@@ -231,6 +231,11 @@ namespace HighLevelWar
             int index=component.PresentationIndex;
             if(index>=component.PresentationEvents.Count)return;
             var hit=component.PresentationEvents[index];
+            if(!string.IsNullOrEmpty(hit.DewHealingStyleId))
+            {
+                RenderDewHealing(hit,observer,ref count);
+                return;
+            }
             if(hit.Kind==CrownMythicRitualRules.InterruptedKind)
             {
                 revealingRituals.Add(hit.Cell);
@@ -252,6 +257,33 @@ namespace HighLevelWar
             }
             if(hit.SpellEventCount>0){RenderSpellSurfaces(hit,state,map,observer,ref count);return;}
             RenderFireblastCells(hit,component.PresentationTime-CrownPresentation.ImpactAt(component,hit),state,map,observer,ref count);
+        }
+
+        private void RenderDewHealing(CrownBattleEvent hit,int observer,ref int count)
+        {
+            if(!component.VisualVisible[observer].Contains(hit.Target))return;
+            var drawing=UnitDrawing(hit.Target);
+            if(drawing==null || !drawing.DewAnchors(out var head,out var foot))return;
+            float elapsed=component.PresentationTime;
+            float contact=CrownPresentation.ImpactAt(component,hit),age=elapsed-contact;
+            if(age>=CrownPresentation.DewSurfaceSeconds)return;
+            dewHealingSurface??=Array.Find(ResourceApi.LoadNativeMaterials("Crown/Art/Effects/Nectar"),m=>m.name=="Crown_NectarSurface")
+                ??throw new InvalidOperationException("Missing Crown_NectarSurface material");
+            float height=Mathf.Max(12,head.y-foot.y);
+            // The approved preview puts the center just above the sole, with a flattened ground ellipse.
+            var ground=foot+Vector2.up*(.012f*height);
+            if(age<0)
+            {
+                float fall=Mathf.InverseLerp(.30f,contact,elapsed);
+                var release=head+Vector2.up*(.24f*height);
+                var center=Vector2.Lerp(release,ground+Vector2.up*(.042f*height),Mathf.Pow(fall,1.88f));
+                AreaItem(count++).Surface(dewHealingSurface,center,new Vector2(.135f,.245f)*height,0,
+                    new Vector4(0,Mathf.Clamp01(elapsed/.25f),fall,0));
+                return;
+            }
+            var size=new Vector2(.90f,.297f)*height;
+            AreaItem(count++).Surface(dewHealingSurface,ground,size,0,new Vector4(1,age,0,0),ground:true);
+            if(age<1.12f)AreaItem(count++).Surface(dewHealingSurface,ground,size,0,new Vector4(2,age,0,0));
         }
         private void RenderFireblastCells(CrownBattleEvent hit,float elapsed,CrownBattleState state,CrownMapDefinition map,int observer,ref int count)
         {
@@ -549,9 +581,9 @@ namespace HighLevelWar
                     CrownBuffRules.IsFrozen(actual),surfaceClock);
                 bool stunned=pair.Value.Hp>0 && CrownBuffRules.IsStunned(pair.Value) && CrownBuffRules.IsStunned(actual);
                 if(drawing.StunSurface(stunned,surfaceClock,
-                    out var frame,out var rect,out var parameters))
+                    out var frame,out var rect,out var parameters,out var head))
                     AreaItem(count++).Surface(CrownUnitController.ElementalSurface,rect.center,rect.size,0,parameters,
-                        spellFrame:frame);
+                        spellLayout:head,spellFrame:frame);
             }
         }
 
@@ -627,7 +659,8 @@ namespace HighLevelWar
         }
         private void RenderChannelLinks(CrownBattleState state,CrownMapDefinition map,int observer,ref int count)
         {
-            var styles=DataApi.GetData<CrownPresentationData>().ChannelLinks;
+            var art=DataApi.GetData<CrownPresentationData>();
+            var styles=art.ChannelLinks;
             foreach(var caster in state.Units)
             {
                 var channel=caster.Channel;
@@ -638,8 +671,16 @@ namespace HighLevelWar
                 {
                     if(style.SkillId!=channel.SkillId || style.Material==null)continue;
                     float sign=caster.FacingLeft?-1:1;
-                    var end=(unitDrawings.TryGetValue(caster.Id,out var casterView)?casterView.DrawPosition:UnitPoint(caster,map))+
-                        new Vector2(sign*style.CasterOffset.x,style.CasterOffset.y);
+                    var casterOffset=new Vector2(sign*style.CasterOffset.x,style.CasterOffset.y);
+                    if(component.ChannelAnimations.TryGetValue(caster.Id,out var pose) &&
+                        pose.Clip?.ActionSettings.FrameEffectOrigins?.Length>0)
+                    {
+                        if(pose.Clip.ActionSettings.FrameEffectOrigin(pose.Frame) is not Vector2 origin)break;
+                        var layout=art.Find(CrownBoardRules.UnitData(caster).VisualId);
+                        if(layout.MirrorForFacing(caster.FacingLeft))origin.x=2*layout.FacingCenterX-origin.x;
+                        casterOffset=origin;
+                    }
+                    var end=(unitDrawings.TryGetValue(caster.Id,out var casterView)?casterView.DrawPosition:UnitPoint(caster,map))+casterOffset;
                     var start=(unitDrawings.TryGetValue(target.Id,out var targetView)?targetView.DrawPosition:UnitPoint(target,map))+
                         new Vector2(sign*style.TargetOffset.x,style.TargetOffset.y);
                     var delta=end-start;

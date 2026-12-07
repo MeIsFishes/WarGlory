@@ -1,0 +1,9 @@
+{
+  "id": "light",
+  "prompt": "Make one very local image edit on Image 1. Keep exact stance, step, canvas, body, clothes, boundaries and both boots and hands. Keep the single brown axe shaft with its current RISING from lower-left towards upper-right angle, length and positions identical. Change only orientation of crescent blade of the axe at the same upper-right end of its shaft: mirror it onto the lower-right side of the unchanged wooden shaft, so its outer convex edge opens toward BOTTOM RIGHT, like our exact idle carry in Image 2. The point near the handle should remain free with a clear alpha gap and no lower collar. Preserve the fitted upper collar, same blade size, materials, one weapon and body. Absolutely no extra gun, object or new background. True square transparent PNG, all portions in frame.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-all-frames-20261207/plates/light.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-all-frames-20261207/plates/idleA-flip.png"
+  ],
+  "filename": "C:\\Users\\Administrator\\.codex\\generated_images\\01a250b2-adea-7442-b1e5-da1ed02083b3\\exec-62ceb324-78f6-48e8-9de7-fe77f21e2d53.png"
+}

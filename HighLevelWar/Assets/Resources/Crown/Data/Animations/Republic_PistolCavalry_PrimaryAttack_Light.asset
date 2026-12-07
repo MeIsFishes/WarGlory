@@ -15,13 +15,14 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Republic_PistolCavalry_PrimaryAttack_Light
-  Script: "\u5355\u5E27\u63A5\u89E6\u59FF\u6001\uFF1B\u8EAB\u4F53\u4E0E\u6301\u68B0\u5171\u540C\u53D1\u529B\uFF0C\u8FD1\u6218\u98CE\u75D5\u6CBF\u6B66\u5668\u8FD0\u52A8\u8DEF\u5F84\uFF0C\u653B\u51FB\u865A\u5F71\u5411\u5916\u6269\u6563\u3002"
+  Script: "\u9A91\u624B\u62AC\u67AA\u5C04\u51FB\uFF0C\u9A6C\u5339\u4E0E\u9A6C\u5200\u4FDD\u6301\u539F\u59FF\u6001\u3002\u53D1\u5C04\u65F6\u5728\u67AA\u53E3\u64AD\u653E\u77ED\u4FC3\u706B\u5149\u548C\u6269\u6563\u70DF\u96FE\uFF0C\u5E76\u89E6\u53D1\u65E2\u6709\u67AA\u58F0\u97F3\u6548\u4E0E\u865A\u5F71\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_REP_PCV_PrimaryAttack_01
       Offset: {x: 1.0821736, y: -1.2089709}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.8618357
+      RasterPadding: 0
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -29,6 +30,7 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.48295453, y: 0.78787875, z: 0.043560605}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -40,26 +42,40 @@ MonoBehaviour:
   VisualId: Republic_PistolCavalry
   ConditionTask: CrownAnimationNotMoving
   Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 7
-    ProjectileSize: 24
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins:
+    - {x: 34.8044, y: 35.160225}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: '{"material":"Crown/Art/Effects/Crown_RocketOgre_MuzzleSmoke","width":0.26,"height":0.17,"properties":[{"name":"_Mode","values":[2]}]}'
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.5}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

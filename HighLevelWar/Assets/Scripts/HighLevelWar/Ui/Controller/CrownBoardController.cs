@@ -312,7 +312,7 @@ namespace HighLevelWar
             }
             hudScale=-1;
         }
-        protected override void OnCrownShow(){SetSkillHotkeys(true);ResetInteraction();BindProjectileEvents(EcsApi.GetSingletonRawComponent<CrownBattleComponent>());infoCell=null;m_View.CellInfo.gameObject.SetActive(false);CloseVillageActions();RestoreFinalMap();hovered=null;hoverTarget=-1;attackCells.Clear();hudScale=-1;reframeSelection=false;component=null;selectionPlayer=selectionTurn=-1;selected=-1;revision=-1;cameraObserver=-1;inspected=default;destination=default;SelectedBuilding=null;threatMode=0;threats.Clear();pending=null;resultShown=false;m_View.ConfirmPanel.SetActive(false);SetUnitPanelVisible(false);
+        protected override void OnCrownShow(){SetSkillHotkeys(true);ResetInteraction();BindProjectileEvents(EcsApi.GetSingletonRawComponent<CrownBattleComponent>());infoCell=null;CloseCellTooltip();CloseVillageActions();RestoreFinalMap();hovered=null;hoverTarget=-1;attackCells.Clear();hudScale=-1;reframeSelection=false;component=null;selectionPlayer=selectionTurn=-1;selected=-1;revision=-1;cameraObserver=-1;inspected=default;destination=default;SelectedBuilding=null;threatMode=0;threats.Clear();pending=null;resultShown=false;m_View.ConfirmPanel.SetActive(false);SetUnitPanelVisible(false);
             ConfigureBattleMessageSorting();
             m_View.UnitAttributes.ModifyCount<CrownUnitAttributeController>(UnitAttributeGroups.Length);
             CloseToolDropdown();if(HighLevelWarGameEngine.Instance!=null && HighLevelWarGameEngine.Instance.StageGroupReady)BindBattle();}
@@ -408,7 +408,6 @@ namespace HighLevelWar
             if(skillHoverChanged)RefreshBoard(selectionOnly:true);
             RefreshCombatHover();UpdateCombatPulse(deltaTime);
             AnimateBattle();
-            RenderDelayedAreas();
             if(component.UiBlockers<=component.NonPausingUiBlockers+component.TurnBannerUiBlockers &&
                 component.Terrain.Factions.TickTransition(deltaTime,component.PresentationWasSkipped))
             {
@@ -418,6 +417,7 @@ namespace HighLevelWar
             }
             AnimateBreathing(deltaTime);
             AnimateConcurrentMovement();
+            RenderDelayedAreas();
             UpdateShieldReady();
             SortDrawings();
             UpdateMapOutside();
@@ -657,11 +657,13 @@ namespace HighLevelWar
                 var tile=unit==null?null:UnitDrawing(unit.Id);if(tile==null || !tile.HasDrawnUnit)continue;
                 float distance=move.Distance;int step=Mathf.Min(move.Path.Count-1,Mathf.FloorToInt(distance));
                 var from=step==0?move.Origin:move.Path[step-1];var to=move.Path[step];
-                var position=Vector2.Lerp(UnitPoint(unit,map,from),UnitPoint(unit,map,to),distance-step);
-                tile.AttachLayers(m_View.UnitLayer,m_View.OverlayLayer,position,m_View.OccludedUnits,m_View.ForegroundStatus);
-                string modelId=CrownBoardRules.UnitData(unit).VisualId;
-                var poses=CrownUnitModelRules.MovementPoses(unit);
                 move.Animation??=CrownAnimationRules.Movement(unit);
+                float progress=distance-step;
+                if(move.Animation.EaseMovementEndpoints)
+                    progress=CrownPresentation.MovementProgress(progress,step==0,step==move.Path.Count-1);
+                var position=Vector2.Lerp(UnitPoint(unit,map,from),UnitPoint(unit,map,to),progress);
+                tile.AttachLayers(m_View.UnitLayer,m_View.OverlayLayer,position,m_View.OccludedUnits,m_View.ForegroundStatus);
+                var poses=CrownUnitModelRules.MovementPoses(unit);
                 move.AnimationResources??=new FrameAnimationResourceScope();
                 if(!move.AnimationResources.Request(move.Animation))continue;
                 var frames=move.Animation.Frames;
@@ -903,9 +905,13 @@ namespace HighLevelWar
                         var first=idle.Frames[0];
                         UnitDrawing(actor.Id).Pose(Sprite(first.SpriteKey),first,CrownPresentation.FacesLeft(component,actor.Id));
                     }
-                    var clip=CrownAnimationRules.Presentation(e.SubjectId);
-                    RunAnimationEvents(clip,actionSoundFrame,0,false,actor,actor,e);
-                    if(!component.PresentationBlocked)actionSoundFrame=0;
+                    var clip=CrownAnimationRules.UnitOverlay(e.SubjectId);
+                    // Standalone effects dispatch their frame events through DrawActorOverlay.
+                    if(clip.Kind!=CrownAnimationKind.Impact)
+                    {
+                        RunAnimationEvents(clip,actionSoundFrame,0,false,actor,actor,e);
+                        if(!component.PresentationBlocked)actionSoundFrame=0;
+                    }
                     DrawActorOverlay(UnitDrawing(animatedActor),CrownPresentation.Style(component,clip,e,actor,actor),seconds,actor,actor,e);
                 }
                 return;
@@ -923,15 +929,22 @@ namespace HighLevelWar
             if(actorVisible)
             {
                 var poses=art?.Find(CrownBoardRules.UnitData(actor).VisualId);
-                animatedActor=actor.Id;Vector2 offset=Vector2.zero;
+                animatedActor=actor.Id;
                 var travel=new Vector2(e.Cell.X-actor.Cell.X,actor.Cell.Y-e.Cell.Y);
                 bool charging=e.Kind=="移动" && e.SubjectId==CrownPresentation.ChargeRunGroup;
-                if(e.Kind=="移动")offset=travel*(48*(charging?CrownPresentation.ChargeProgress(e,seconds):t));
-                UnitDrawing(animatedActor).Animate(offset,1,"",0);
                 if(e.Kind=="移动")
                 {
                     poses=CrownPresentation.MovementPoses(component,e);
                     var clip=component.Animations.Event(component,charging?e.SubjectId:"Move",CrownBoardRules.UnitData(actor).VisualId,e);
+                    float progress=charging?CrownPresentation.ChargeProgress(e,seconds):t;
+                    if(!charging && clip.EaseMovementEndpoints)
+                    {
+                        int index=component.PresentationIndex;
+                        progress=CrownPresentation.MovementProgress(t,
+                            !CrownPresentation.IsOrdinaryMoveBy(component,index-1,e.Actor),
+                            !CrownPresentation.IsOrdinaryMoveBy(component,index+1,e.Actor));
+                    }
+                    UnitDrawing(animatedActor).Animate(travel*(48*progress),1,"",0);
                     float completedSeconds=charging?(float)e.PresentationValue:component.CompletedMoveSeconds;
                     int soundFrame=CrownAnimationRules.MovementFrameAt(clip,completedSeconds+component.PresentationTime);
                     var frame=clip.Frames[soundFrame%clip.Frames.Length];
@@ -953,6 +966,7 @@ namespace HighLevelWar
                         UnitDrawing(animatedActor).ShowTravelSurface(clip,travel.normalized,completedSeconds+seconds,fadeIn*fadeOut);
                     }
                 }
+                else UnitDrawing(animatedActor).Animate(Vector2.zero,1,"",0);
                 if(e.Kind==CrownPresentation.ChargeContactKind)
                 {
                     var clip=component.Animations.Event(component,CrownPresentation.ChargeRunGroup,CrownBoardRules.UnitData(actor).VisualId,e);
@@ -1114,10 +1128,13 @@ namespace HighLevelWar
                     }
                     finally { context.CollectToPool(); }
                 }
-                var impactAttack=actor!=null && (CrownProjectileSystem.IsAttack(e) || e.Kind=="区域伤害" && !string.IsNullOrEmpty(e.AttackId))?CrownAnimationRules.AttackDefinition(e,CrownBoardRules.UnitData(actor)):null;
+                var dewStyle=CrownPresentation.DewHealingStyle(e);
+                var impactAttack=dewStyle??(actor!=null && (CrownProjectileSystem.IsAttack(e) || e.Kind=="区域伤害" && !string.IsNullOrEmpty(e.AttackId))
+                    ?CrownAnimationRules.AttackDefinition(e,CrownBoardRules.UnitData(actor)):null);
+                float feedbackAge=seconds-impact-(dewStyle!=null?CrownPresentation.DewFeedbackDelay:0);
                 UnitDrawing(animatedTarget).SetFeedbackRegion(spriteViewport,NavigationRect());
                 string feedback="";
-                if(seconds>=impact)
+                if(feedbackAge>=0)
                 {
                     if(e.Kind=="炼金术")feedback=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0542")+e.GoldDelta;
                     else if(e.Kind=="治疗" || e.Kind=="区域治疗")
@@ -1162,7 +1179,8 @@ namespace HighLevelWar
                 float effectSpanSeconds=centeredFireblast?CrownPresentation.FireblastEffectSeconds:
                     reactionShader is { Duration: >0 }?reactionShader.Duration:CrownPresentation.ElementalEffectSeconds(e.HitType);
                 bool showElement=!burningTick && !replaceImpact && (elemental || healingLayer) && reactionTime>=0 && reactionTime<effectSpanSeconds;
-                var audioKey=impactAttack?.ReactionAudioKey;
+                var dewAudioKey=dewStyle!=null?e.DewHealingAudioKey:null;
+                var audioKey=string.IsNullOrEmpty(dewAudioKey)?impactAttack?.ReactionAudioKey:dewAudioKey;
                 bool customAudio=!string.IsNullOrEmpty(audioKey);
                 bool useElementalSound=customAudio || elemental && reactionShader?.UseImpactAudio!=true;
                 var strikeMotion=Vector2.zero;
@@ -1181,7 +1199,9 @@ namespace HighLevelWar
                         strikeMotion=(position-new Vector2(target.Cell.X,-target.Cell.Y))*48+Vector2.up*(Mathf.Sin(flight*Mathf.PI)*80);
                     }
                 }
-                UnitDrawing(animatedTarget).Animate(strikeMotion,alpha,feedback,Mathf.Clamp01((seconds-impact)/CrownPresentation.FeedbackSeconds),(!elemental && !reaction.DedicatedDeath && (reacting || e.Kind=="疆域伤害")) && seconds>=impact && seconds<impact+.12f,empowered:e.EmpoweredDamage && damaging && (e.HpLoss+e.ShieldLoss+e.TemporaryShieldLoss)>0,blueFlash:e.Kind=="疆域伤害",holdIdle:burningTick || reaction.KeepIdle,elemental:showElement,shake:(e.HitPresentation&CrownHitPresentationOptions.KeepPosition)==0);
+                bool flash=!elemental && !reaction.DedicatedDeath && (reacting || e.Kind=="疆域伤害") &&
+                    seconds>=impact && seconds<impact+CrownAttackTimeline.FlashSeconds;
+                UnitDrawing(animatedTarget).Animate(strikeMotion,alpha,feedback,Mathf.Clamp01(feedbackAge/CrownPresentation.FeedbackSeconds),flash,empowered:e.EmpoweredDamage && damaging && (e.HpLoss+e.ShieldLoss+e.TemporaryShieldLoss)>0,blueFlash:e.Kind=="疆域伤害",holdIdle:burningTick || reaction.KeepIdle,elemental:showElement,shake:(e.HitPresentation&CrownHitPresentationOptions.KeepPosition)==0);
                 if(target==actor && CrownProjectileSystem.IsAttack(e) && art!=null && e.ChainIndex<=1 &&
                     (e.HitPresentation&CrownHitPresentationOptions.Simultaneous)==0)
                     ApplyActionPose(UnitDrawing(animatedTarget),actor,e,seconds);
@@ -1220,7 +1240,7 @@ namespace HighLevelWar
                 if((showElement || (customAudio || burningTick) && reactionTime>=0) && useElementalSound && !muteAllHit && (!muteHit || customAudio || !string.IsNullOrEmpty(impactAttack?.ReactionAudioTask)) &&
                     !component.PresentationBlocked && CombatCursor.ElementalSoundHits.Add((target.Id,e.StrikeIndex)))
                 {
-                    var audioTask=impactAttack?.ReactionAudioTask;
+                    var audioTask=string.IsNullOrEmpty(dewAudioKey)?impactAttack?.ReactionAudioTask:null;
                     if(!string.IsNullOrEmpty(audioTask))CrownAudio.PlayTask(audioTask,this);
                     else
                     {
@@ -1472,10 +1492,10 @@ namespace HighLevelWar
             float visualTime=overlay.VisualTime(localTime,reverse);
             int visualFrame=effect.FrameAt(visualTime);
             bool areaOverlay=overlay.Placement==ECrownOverlayPlacement.ActorToCapturedArea;
-            bool actorSurface=effect.ImpactSurface!=null || effect.ImpactShader!=null;
+            bool actorSurface=overlay.Shader!=null || effect.ImpactSurface!=null || effect.ImpactShader!=null;
             tile.AnimationEffect(Sprite(effect.Frames[visualFrame].SpriteKey),effect,actorSurface && areaOverlay?localTime:visualTime,overlay.OpacityAt(seconds),
                 fadeSeconds:localTime,fadeLastFrame:overlay.FadeOutSeconds<=0,
-                sizeMultiplier:style.ImpactSizeMultiplier,alignToFeet:style.AlignImpactToFeet,actorSurface:actorSurface);
+                sizeMultiplier:style.ImpactSizeMultiplier,alignToFeet:style.AlignImpactToFeet,actorSurface:actorSurface,surfaceOverride:overlay.Shader);
             if(areaOverlay)
             {
                 if(e.AimArea.width<=0 || e.AimArea.height<=0)throw new System.InvalidOperationException("Area overlays require a captured cell rectangle");
@@ -1492,10 +1512,10 @@ namespace HighLevelWar
                 if(delta.sqrMagnitude<.0001f)throw new System.InvalidOperationException("Aimed overlay has no direction");
                 if(overlay.AimMode==ECrownOverlayAimMode.CardinalToCell)delta=Mathf.Abs(delta.x)>Mathf.Abs(delta.y)?new Vector2(Mathf.Sign(delta.x),0):new Vector2(0,Mathf.Sign(delta.y));
                 tile.PlaceAnimationEffect(overlay.OriginOffset,
-                    overlay.AimMode==ECrownOverlayAimMode.HorizontalSweepToCell || overlay.AimMode==ECrownOverlayAimMode.HorizontalToCell?0:Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg,reverse,followMotion:actorSurface);
+                    overlay.AimMode==ECrownOverlayAimMode.HorizontalSweepToCell || overlay.AimMode==ECrownOverlayAimMode.HorizontalToCell?0:Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg,reverse,followMotion:actorSurface || overlay.UseFrameOrigin);
             }
-            else if(overlay.OriginOffset!=Vector2.zero || actorSurface)
-                tile.PlaceAnimationEffect(overlay.OriginOffset,0,followMotion:actorSurface);
+            else if(overlay.OriginOffset!=Vector2.zero || actorSurface || overlay.UseFrameOrigin)
+                tile.PlaceAnimationEffect(overlay.OriginOffset,0,followMotion:actorSurface || overlay.UseFrameOrigin,mirrorWithPose:overlay.UseFrameOrigin && !actorSurface);
             RunAnimationEvents(effect,continuing?component.Playback.ContinuingOverlayFrame:overlaySoundFrame,frame,false,actor,target,e);
             if(continuing)component.Playback.ContinuingOverlayFrame=frame;
             else overlaySoundFrame=frame;
@@ -1809,7 +1829,7 @@ namespace HighLevelWar
             if(m_Destroying)return;
             spriteViewport.UseViewport(m_View.MapViewport);spriteViewport.Pan=finalMapPosition;spriteViewport.Zoom=finalMapZoom;
         }
-        protected override void OnUiHide(){displayedWorld=default;SetSkillHotkeys(false);ClearAreaCompanions();foreach(var group in m_View.ResourceGroups)UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(group);CloseToolDropdown();ResetTerritoryPresentation();unitChanged.RebindTarget(null);UiApi.GetUiController<CrownUnitOverviewController>()?.Hide();resourceChanged.RebindTarget(null);resourceObserverChanged.RebindTarget(null);resourceArmy=null;CloseHeroMenu();ResetInteraction();BindProjectileEvents(null);focusedRevision=focusedEvent=-1;ResetAllReactions();StopConstructionAudio();CloseVillageActions();RestoreFinalMap();}
+        protected override void OnUiHide(){CloseCellTooltip();displayedWorld=default;SetSkillHotkeys(false);ClearAreaCompanions();foreach(var group in m_View.ResourceGroups)UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(group);CloseToolDropdown();ResetTerritoryPresentation();unitChanged.RebindTarget(null);UiApi.GetUiController<CrownUnitOverviewController>()?.Hide();resourceChanged.RebindTarget(null);resourceObserverChanged.RebindTarget(null);resourceArmy=null;CloseHeroMenu();ResetInteraction();BindProjectileEvents(null);focusedRevision=focusedEvent=-1;ResetAllReactions();StopConstructionAudio();CloseVillageActions();RestoreFinalMap();}
         private void BuildBoard()
         {
             ClearUnitForeground();actualUnits.Clear();heroDrawings.Clear();
@@ -1998,7 +2018,7 @@ namespace HighLevelWar
             }
             pointerHoverDelay.Reset();pointerMoveGoal=null;
             bool areaInspected=infoCell.HasValue && component?.State!=null && CrownDelayedAreaRules.At(component.State,infoCell.Value)!=null;
-            infoCell=null;m_View.CellInfo.gameObject.SetActive(false);RefreshUnitForeground();
+            infoCell=null;CloseCellTooltip();RefreshUnitForeground();
             var previous=hovered;
             if(previous.HasValue)
             {
@@ -2048,28 +2068,26 @@ namespace HighLevelWar
             {destination=origin;hoverTarget=target.Id;}
             return true;
         }
+        private void CloseCellTooltip()
+            =>UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(m_View.CellInfo);
+
+        private string ReadCellTooltipBody()
+            => infoCell is CrownCell cell && component?.State is CrownBattleState state
+                ? CrownMapHoverContent.Body(state,cell,CrownObserver.Player(state)):null;
+
         private void RefreshCellInfo()
         {
             using var profile=cellInfoMarker.Auto();
-            var s=component?.State;
-            bool show=infoCell.HasValue && s!=null && component.UiBlockers==0 && (s.Phase==CrownPhase.Ready || s.Phase==CrownPhase.Finished);
-            m_View.CellInfo.gameObject.SetActive(show);if(!show)return;
-            var cell=infoCell.Value;var map=CrownBoardRules.Map(s);int observer=CrownObserver.Player(s);
-            string text=CrownUiText.Terrain(CrownNavigationCache.For(s).MapInfo.Cells[cell.Y*map.Width+cell.X].Terrain)+" · ("+cell+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0560")+CrownBoardRules.TerrainArmor(s,cell);
-            var building=CrownBoardRules.BuildingAt(s,cell);
-            if(building!=null)
+            var state=component?.State;
+            if(infoCell is not CrownCell cell || state==null || component.UiBlockers>0 ||
+                state.Phase is not (CrownPhase.Ready or CrownPhase.Finished))
             {
-                int owner=s.Intel[observer].BuildingOwners[map.Buildings.IndexOf(building)];
-                text+="\n"+BbxCommon.LocApi.GetLocText(building.Name)+" · "+(owner==-2?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0561"):owner<0?BbxCommon.LocApi.GetLocText("CROWN_TEXT_0352"):BbxCommon.LocApi.GetLocText("CROWN_TEXT_0024")+(owner+1));
+                CloseCellTooltip();
+                return;
             }
-            var unit=CrownBoardRules.UnitAt(s,cell);
-            if(unit!=null && CrownBoardRules.UnitVisible(s,observer,unit))text+="\n"+CrownBoardRules.UnitData(unit).DisplayName+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0562")+unit.Hp;
-            var area=CrownDelayedAreaRules.At(s,cell);
-            if(area!=null && CrownBoardRules.CellVisible(s,observer,cell))text+="\n"+LocApi.GetLocText("CROWN_AREA_NAME")+"\n"+CrownDelayedAreaRules.Summary(s,area);
-            m_View.CellInfoText.text=text;
-            float height=Mathf.Max(120,m_View.CellInfoText.GetPreferredValues(text,280,0).y+64);
-            m_View.CellInfo.sizeDelta=new Vector2(344,height);m_View.CellInfoText.rectTransform.sizeDelta=new Vector2(280,height-64);
+            var (title,owner)=CrownMapHoverContent.Header(state,cell,CrownObserver.Player(state));
             PositionCellInfo();
+            UiApi.GetUiController<CrownAttributeTooltipController>()?.OpenMapPreview(m_View.CellInfo,title,owner,ReadCellTooltipBody);
         }
         private bool CanAct()=>component?.State!=null && CrownObserver.CanControl(component.State) && component.UiBlockers==0 && !component.TurnBannerPending && (component.State.Phase==CrownPhase.Ready || component.State.Phase==CrownPhase.Presenting && component.State.PresentationPlayer==component.State.CurrentPlayer && component.State.PhaseAfterPresentation==CrownPhase.Ready) && component.State.Winner==-2;
         private void Prepare(CrownActionKind kind,int target=-1,CrownCell area=default)
@@ -2200,7 +2218,7 @@ namespace HighLevelWar
             selected=-1;SelectedBuilding=null;inspected=default;destination=default;
             pending=null;hovered=null;hoverTarget=-1;infoCell=null;
             reachable.Clear();attackCells.Clear();healCells.Clear();reframeSelection=false;pointerSuppressed=true;
-            m_View.ConfirmPanel.SetActive(false);m_View.CellInfo.gameObject.SetActive(false);CloseVillageActions();
+            m_View.ConfirmPanel.SetActive(false);CloseCellTooltip();CloseVillageActions();
         }
         private void Submit(CrownActionKind kind)
         {
@@ -2767,7 +2785,7 @@ namespace HighLevelWar
         }
         private static void ReleaseDrawingResource(UnityEngine.Object resource)
         {if(Application.isPlaying)UnityEngine.Object.Destroy(resource);else UnityEngine.Object.DestroyImmediate(resource);}
-        protected override void OnUiClose(){activeStatusBars.Clear();displayedWorld=default;occupiedIndices.Clear();hintIndices.Clear();hintScheduled=null;selectionFootprint.Clear();directTargetStyles.Clear();rangeSprites.Release();ReleaseUnitIconSurfaces();SetSkillHotkeys(false);ClearAreaCompanions();ResetInteraction();ReleaseDrawingMap();ReleaseSettlementParts();if(headquartersRoadMaterial!=null)ReleaseDrawingResource(headquartersRoadMaterial);headquartersRoadMaterial=null;BindProjectileEvents(null);ResetAllReactions();ResetConstructionAudio(true);infoCell=null;if(component!=null)CrownPresentation.SetResourcesEnabled(component,false);component=null;cellOccupants=null;cellVisibility=null;unitDrawings.Clear();drawnUnits.Clear();wantedUnits.Clear();if(fogTexture!=null)ReleaseDrawingResource(fogTexture);fogTexture=null;fogPixels=null;villageDrawings.Clear();animationImages.Dispose();reachable.Clear();attackCells.Clear();healCells.Clear();hovered=null;pointerData=null;selected=-1;SelectedBuilding=null;}
+        protected override void OnUiClose(){activeStatusBars.Clear();displayedWorld=default;occupiedIndices.Clear();hintIndices.Clear();hintScheduled=null;selectionFootprint.Clear();directTargetStyles.Clear();rangeSprites.Release();ReleaseUnitIconSurfaces();SetSkillHotkeys(false);ClearAreaCompanions();ResetInteraction();ReleaseDrawingMap();ReleaseSettlementParts();if(headquartersRoadMaterial!=null)ReleaseDrawingResource(headquartersRoadMaterial);headquartersRoadMaterial=null;BindProjectileEvents(null);ResetAllReactions();ResetConstructionAudio(true);infoCell=null;CloseCellTooltip();if(component!=null)CrownPresentation.SetResourcesEnabled(component,false);component=null;cellOccupants=null;cellVisibility=null;unitDrawings.Clear();drawnUnits.Clear();wantedUnits.Clear();if(fogTexture!=null)ReleaseDrawingResource(fogTexture);fogTexture=null;fogPixels=null;villageDrawings.Clear();animationImages.Dispose();reachable.Clear();attackCells.Clear();healCells.Clear();hovered=null;pointerData=null;selected=-1;SelectedBuilding=null;}
         protected override void OnCrownDestroy(){activeStatusBars.Clear();rangeSprites.Release();ReleaseUnitIconSurfaces();SetSkillHotkeys(false);ClearAreaCompanions();ClearUnitForeground();ReleaseDrawingMap();ReleaseSelectionHudColors();if(m_UnitPlayerNameMaterial!=null)ReleaseDrawingResource(m_UnitPlayerNameMaterial);m_UnitPlayerNameMaterial=null;if(headquartersRoadMaterial!=null)ReleaseDrawingResource(headquartersRoadMaterial);headquartersRoadMaterial=null;BindProjectileEvents(null);ResetAllReactions();ResetConstructionAudio(true);RestoreFinalMap();if(terrainSurface!=null)ReleaseDrawingResource(terrainSurface);terrainSurface=null;if(rockSurface!=null)ReleaseDrawingResource(rockSurface);rockSurface=null;}
     }
 }

@@ -1,14 +1,13 @@
 {
- "Version":1,
- "SpriteKey":"Crown_Settlement_Whole_FarmPost_Republic",
- "Width":1254, "Height":1254,
- "SourceHash":"b18c9db92ba7304e966a75dfbef2ff7e34ba4b262b3a44133fd0e5fef93a6ffd",
- "LayoutPath":"Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
- "LayoutHash":"6ae2e614aaca449d70683c98b0ee2f8949da429050012ce1975a938011cad290",
- "GroundAnnotation":"ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_Whole_FarmPost_Republic.png",
- "AtlasColumns":1, "AtlasRows":1,
- "Roads":"Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths",
- "Vegetation":"White labels grass and green leaves; entities mask protects source-aligned bushes and crops; golden wheat and red fruits are protected materials.",
- "Ground":"Opaque grayscale; source-aligned per-cell contact feather only; plants/buildings/props/blank gutters protected.",
- "ManualProtectionBoxesTopLeft1254":"440,80,105,245;815,225,130,175;405,295,115,95;655,365,90,125;15,480,200,255;305,415,210,155;800,485,155,145;1120,485,100,290;825,745,380,125;395,865,185,125;635,945,285,205"
+  "Version": 1,
+  "SpriteKey": "Crown_Settlement_Whole_FarmPost_Republic",
+  "Width": 1254, "Height": 1254,
+  "SourceHash": "93bbcbbe67bbaac3c960350d3ebf88c92b92fa5bf5b16fe1938f9310484cbaab",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
+  "LayoutHash": "1673f1eb5dde593b4293554cba9b6741c1c0bba7945aeace5a06518c6c7d5b5f",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_Whole_FarmPost_Republic.png",
+  "AtlasColumns": 1, "AtlasRows": 1,
+  "Roads": "Rasterized from registered layout nodes and sampled vector paths",
+  "Vegetation": "Source-aligned edge vegetation and solid foliage protection masks",
+  "Ground": "Source-aligned grayscale contact mask, with fixed pixels inherited from the preceding state"
 }

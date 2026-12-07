@@ -5,6 +5,140 @@ using UnityEngine;
 
 namespace HighLevelWar
 {
+    internal static class CrownAttackTimeline
+    {
+        // BEGIN WORKBENCH ATTACK TIMING
+        // Keep these deterministic scalar functions portable. The workbench build generates its sampler from this block.
+        internal const float DefaultStrikeInterval=.6f;
+        internal const float FeedbackSeconds=1.15f;
+        internal const float FlashSeconds=.12f;
+        internal const float DeathSoundDelay=.3f;
+        internal const float BlastHitDelay=.6f;
+        internal const float BlastTravelSeconds=1f;
+        internal const float BlastTimeScatter=.2f;
+        internal const float BlastPulseSeconds=.42f;
+        internal const int BlastSteps=5;
+        internal const float SweepLeadCells=.5f;
+
+        internal static bool UsesMuzzleClearance(string projectileId)
+        {
+            return projectileId=="Projectile_NOR_IceSpear";
+        }
+        internal static float MuzzleClearance(float sizeInCells,float distance)
+        {
+            return Math.Min(sizeInCells*.105f,distance*.25f);
+        }
+        internal static float TravelDelay(float descent,float hold)
+        {
+            return descent+hold;
+        }
+
+        internal static float StrikeAt(int index,float interval)
+        {
+            return Math.Max(0,index)*(interval>0?interval:DefaultStrikeInterval);
+        }
+        internal static float ReleaseAt(float strikeAt,float contact)
+        {
+            return strikeAt+contact;
+        }
+        internal static float ImpactAt(float releaseAt,float flightSeconds)
+        {
+            return releaseAt+flightSeconds;
+        }
+        internal static float ReactionAt(float impactAt,float delay)
+        {
+            return impactAt+delay;
+        }
+        internal static float ReactionSpan(float poseSeconds,float effectSeconds)
+        {
+            return Math.Max(FeedbackSeconds,Math.Max(poseSeconds,effectSeconds));
+        }
+        internal static float ActionEnd(float poseEnd,float reactionAt,float reactionSeconds)
+        {
+            return Math.Max(poseEnd,reactionAt+reactionSeconds);
+        }
+        internal static bool HeavyReaction(int hpLoss,int maxHp)
+        {
+            return hpLoss>3 && maxHp>0 && hpLoss*10.0>=maxHp;
+        }
+        internal static bool HighRoll(int roll,int minimum,int maximum)
+        {
+            return roll>minimum*.5+maximum*.5;
+        }
+        internal static float ElementalReactionSeconds(CrownHitType hitType)
+        {
+            if(hitType==CrownHitType.FireHeavy)return 1.5f;
+            if(hitType==CrownHitType.FrostHeavy || hitType==CrownHitType.LightningHeavy)return 2f;
+            if(hitType==CrownHitType.FireLight || hitType==CrownHitType.FrostLight || hitType==CrownHitType.LightningLight)return 1.2f;
+            return 0;
+        }
+        internal static float ElementalEffectSeconds(CrownHitType hitType)
+        {
+            if(hitType==CrownHitType.FireLight || hitType==CrownHitType.LightningLight)return .9f;
+            if(hitType==CrownHitType.FrostLight)return 1.12f;
+            return ElementalReactionSeconds(hitType);
+        }
+        internal static float RemainingReaction(float poseSeconds,float reactionSeconds,float firstImpact,float currentImpact)
+        {
+            return Math.Max(poseSeconds,reactionSeconds-(currentImpact-firstImpact));
+        }
+        internal static double BlastPulseAt(double nominal,double sample)
+        {
+            double earliest=Math.Max(0,nominal-BlastTimeScatter);
+            return earliest+(nominal+BlastTimeScatter-earliest)*sample;
+        }
+        internal static float BlastVisualSpan(float travel,float pulse)
+        {
+            return travel+BlastTimeScatter+pulse;
+        }
+        internal static double ArcLength(double dx,double dy,double height,double u)
+        {
+            if(height<.00001)return Math.Sqrt(dx*dx+dy*dy)*u;
+            double first=dy+4*height;
+            double curvature=8*height;
+            return (ArcPrimitive(first,dx)-ArcPrimitive(first-curvature*u,dx))/curvature;
+        }
+        internal static double ArcHeightAt(double height,double progress)
+        {
+            return 4*height*progress*(1-progress);
+        }
+        internal static double ArcPrimitive(double y,double x)
+        {
+            double a=Math.Abs(x);
+            if(a<1e-8)return .5*y*Math.Abs(y);
+            double root=Math.Sqrt(a*a+y*y);
+            double v=y/a;
+            double asinh=Math.Sign(v)*Math.Log(Math.Abs(v)+Math.Sqrt(v*v+1));
+            return .5*(y*root+a*a*asinh);
+        }
+        internal static double ArcProgress(double dx,double dy,double height,double distance)
+        {
+            double lo=0;
+            double hi=1;
+            for(int i=0;i<20;i++)
+            {
+                double middle=(lo+hi)*.5;
+                if(ArcLength(dx,dy,height,middle)<distance)lo=middle;
+                else hi=middle;
+            }
+            return (lo+hi)*.5;
+        }
+        internal static double BallisticSeconds(double startY,double endY,double height,double gravity,double scale)
+        {
+            double apex=Math.Max(startY,endY)+height;
+            return (Math.Sqrt(2*gravity*(apex-startY))+Math.Sqrt(2*gravity*(apex-endY)))/gravity*scale;
+        }
+        internal static double BallisticVelocityY(double startY,double endY,double gravity,double seconds)
+        {
+            return (endY-startY)/seconds+gravity*seconds*.5;
+        }
+        internal static double ApexVelocityY(double startY,double endY,double height,double gravity)
+        {
+            return Math.Sqrt(2*gravity*(Math.Max(startY,endY)+height-startY));
+        }
+        // END WORKBENCH ATTACK TIMING
+    }
+
     /// <summary>Reusable presentation flight, owned by the pooled battle component. Coordinates are cells, Y up.</summary>
     public sealed class CrownProjectileFlight
     {
@@ -18,7 +152,8 @@ namespace HighLevelWar
         public bool Beam;
         public float BeamHoldSeconds;
         public CrownProjectileCsvData SurfaceDefinition;
-        public float TravelStart=>ReleaseTime+(SurfaceDefinition?.DescentSeconds??0)+(SurfaceDefinition?.HoldSeconds??0);
+        public float TravelStart=>CrownAttackTimeline.ReleaseAt(ReleaseTime,
+            CrownAttackTimeline.TravelDelay(SurfaceDefinition?.DescentSeconds??0,SurfaceDefinition?.HoldSeconds??0));
         public string SpriteKey;
         public string TetherKey;
         public Vector2? TetherOrigin;
@@ -26,27 +161,18 @@ namespace HighLevelWar
         public CrownAnimationData Animation;
         public int AnimationEventFrame=-1;
         public void Reset(){Revision=EventIndex=AnimationEventFrame=-1;Start=End=Position=Tangent=Velocity=Acceleration=default;Height=Speed=ReleaseTime=Length=FlightSeconds=Size=arrivalTime=SpinSpeed=BeamHoldSeconds=0;HasProjectile=Visible=Arrived=HasBallisticTrajectory=ImpactApplied=ReturnsToCaster=MirrorSprite=Beam=false;SpriteKey=TetherKey=null;TetherOrigin=null;Animation=null;SurfaceDefinition=null;}
-        public Vector2 Point(float u)=>Vector2.LerpUnclamped(Start,End,u)+Vector2.up*(4*Height*u*(1-u));
+        public Vector2 Point(float u)=>Vector2.LerpUnclamped(Start,End,u)+Vector2.up*(float)CrownAttackTimeline.ArcHeightAt(Height,u);
         // Exact integral of |P'(u)| for P(u)=A+(B-A)u+(0,4hu(1-u)).
         public double ArcLength(double u)
         {
             var delta=End-Start;
-            if(Height<.00001f)return delta.magnitude*u;
-            double b=delta.y+4*Height,c=8*Height;
-            return (Primitive(b,delta.x)-Primitive(b-c*u,delta.x))/c;
-        }
-        private static double Primitive(double y,double x)
-        {
-            double a=Math.Abs(x);if(a<1e-8)return .5*y*Math.Abs(y);
-            double root=Math.Sqrt(a*a+y*y),v=y/a;
-            double asinh=Math.Sign(v)*Math.Log(Math.Abs(v)+Math.Sqrt(v*v+1));
-            return .5*(y*root+a*a*asinh);
+            return CrownAttackTimeline.ArcLength(delta.x,delta.y,Height,u);
         }
         public void Configure(Vector2 start,Vector2 end,float height,float speed,float release)
         {
             HasBallisticTrajectory=false;
             Start=start;End=end;Height=height;Speed=speed;ReleaseTime=release;
-            Length=(float)ArcLength(1);FlightSeconds=Length/speed;arrivalTime=ReleaseTime+FlightSeconds;Position=start;Tangent=end-start;
+            Length=(float)ArcLength(1);FlightSeconds=Length/speed;arrivalTime=CrownAttackTimeline.ImpactAt(ReleaseTime,FlightSeconds);Position=start;Tangent=end-start;
         }
         public void Configure(Vector2 start,Vector2 end,CrownProjectileStyle style,float release)
         {
@@ -57,14 +183,14 @@ namespace HighLevelWar
                 Configure(start,end,style.ArcHeight,style.Speed,release);
                 if(SurfaceDefinition!=null)
                 {
-                    FlightSeconds+=SurfaceDefinition.DescentSeconds+SurfaceDefinition.HoldSeconds;
-                    arrivalTime=ReleaseTime+FlightSeconds;
+                    FlightSeconds+=CrownAttackTimeline.TravelDelay(SurfaceDefinition.DescentSeconds,SurfaceDefinition.HoldSeconds);
+                    arrivalTime=CrownAttackTimeline.ImpactAt(ReleaseTime,FlightSeconds);
                 }
                 return;
             }
             style.Validate();Start=start;End=end;Height=style.ArcHeight;Speed=style.Speed;ReleaseTime=release;
             HasBallisticTrajectory=true;Velocity=style.Velocity;Acceleration=style.Acceleration;
-            FlightSeconds=style.FlightSeconds;arrivalTime=release+FlightSeconds;Position=start;Tangent=Velocity;
+            FlightSeconds=style.FlightSeconds;arrivalTime=CrownAttackTimeline.ImpactAt(release,FlightSeconds);Position=start;Tangent=Velocity;
         }
         public void Advance(float eventTime)
         {
@@ -93,12 +219,12 @@ namespace HighLevelWar
                 Position=Arrived?End:Start+Velocity*time+Acceleration*(.5f*time*time);
                 Tangent=Velocity+Acceleration*time;return;
             }
-            float distance=Mathf.Clamp((eventTime-ReleaseTime)*Speed,0,Length),lo=0,hi=1;
-            for(int i=0;i<20;i++){float middle=(lo+hi)*.5f;if(ArcLength(middle)<distance)lo=middle;else hi=middle;}
-            float u=Arrived?1:eventTime<=ReleaseTime?0:(lo+hi)*.5f;
+            float distance=Mathf.Clamp((eventTime-ReleaseTime)*Speed,0,Length);
+            var delta=End-Start;
+            float u=Arrived?1:eventTime<=ReleaseTime?0:(float)CrownAttackTimeline.ArcProgress(delta.x,delta.y,Height,distance);
             Position=Point(u);Tangent=End-Start+Vector2.up*(4*Height*(1-2*u));
         }
-        public void Delay(float seconds){ReleaseTime+=seconds;arrivalTime+=seconds;}
+        public void Delay(float seconds){ReleaseTime=CrownAttackTimeline.ReleaseAt(seconds,ReleaseTime);arrivalTime+=seconds;}
         public bool ReturnsToCaster;
         public bool MirrorSprite;
         public float SpinSpeed;
@@ -137,8 +263,10 @@ namespace HighLevelWar
             if(component?.State?.Phase!=CrownPhase.Presenting || component.PresentationBlocked)return;
             CrownPresentation.Tick(component,Mathf.Clamp(elapsed,0,.1f),false);
         }
-        // Passive turn-start healing has no healing roll or authored attack action.
-        public static bool IsAttack(CrownBattleEvent e)=>e.Kind=="攻击" || e.Kind=="反击" || e.Kind=="散射" || e.Kind=="散射落空" || e.Kind=="治疗" && e.HasDamageRoll;
+        // Healing rolls can also come from standalone recovery skills without an authored attack.
+        public static bool IsAttack(CrownBattleEvent e)
+            =>e.Kind is "攻击" or "反击" or "散射" or "散射落空" ||
+                (e.Kind=="治疗" && e.HasDamageRoll && !string.IsNullOrEmpty(e.AttackId));
         public static CrownAttackAnimation Animation(CrownBattleComponent component,CrownBattleEvent e)
         {
             if(component==null || !IsAttack(e))return null;
@@ -296,11 +424,11 @@ namespace HighLevelWar
                 }
                 end=new Vector2(targetCenter.x,-targetCenter.y)+centerOffset/48;
             }
-            if(projectileId=="Projectile_NOR_IceSpear")
+            if(CrownAttackTimeline.UsesMuzzleClearance(projectileId))
             {
                 var travel=end-start;
-                float clearance=DataApi.GetData<CrownProjectileCsvData>(projectileId).Size*.105f/48;
-                start+=travel.normalized*Mathf.Min(clearance,travel.magnitude*.25f);
+                float size=DataApi.GetData<CrownProjectileCsvData>(projectileId).Size/48;
+                start+=travel.normalized*CrownAttackTimeline.MuzzleClearance(size,travel.magnitude);
             }
             try
             {
@@ -334,7 +462,7 @@ namespace HighLevelWar
                         -Mathf.Clamp(first.Y,footprint.Top,footprint.Bottom));
                     var near=new Vector2(first.X,-first.Y);
                     var baseline=Vector2.up*(style.SurfaceDefinition.GroundOffset/48);
-                    start=edge+(near-edge).normalized*.5f+baseline;
+                    start=edge+(near-edge).normalized*CrownAttackTimeline.SweepLeadCells+baseline;
                     end=new Vector2(e.Cell.X,-e.Cell.Y)+baseline;
                 }
                 flight.HasProjectile=true;flight.SpriteKey=string.IsNullOrEmpty(style.SpriteKey)?clip?.Frames[0].SpriteKey:style.SpriteKey;

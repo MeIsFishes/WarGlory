@@ -8,8 +8,11 @@ namespace HighLevelWar
     {
         private float labelWidth, valueWidth;
 
-        public float Bind(string body, string value, float width, float columnGap, CrownAttackRollMode roll)
+        public float Bind(string body, string value, float width, float columnGap, CrownAttackRollMode roll, TMP_SpriteAsset icons = null)
         {
+            m_View.GaugeTrack.gameObject.SetActive(false);
+            m_View.Body.spriteAsset = icons;
+            m_View.Value.spriteAsset = icons;
             m_View.Body.color = CrownUiColors.Ink;
             m_View.Body.alignment = TextAlignmentOptions.TopLeft;
             m_View.Body.text = body;
@@ -48,6 +51,8 @@ namespace HighLevelWar
 
         public float BindTitle(string title, float width)
         {
+            m_View.GaugeTrack.gameObject.SetActive(false);
+            m_View.Body.spriteAsset = null;
             labelWidth = width;
             valueWidth = 0;
             m_View.Value.gameObject.SetActive(false);
@@ -57,6 +62,21 @@ namespace HighLevelWar
             m_View.Body.alignment = TextAlignmentOptions.MidlineLeft;
             m_View.Body.text = "<b><size=+2>" + title + "</size></b>";
             return string.IsNullOrEmpty(title) ? 0 : m_View.Body.GetPreferredValues(m_View.Body.text, width, 0).y;
+        }
+
+        internal float BindGauge(float ratio, float width)
+        {
+            labelWidth = width;
+            valueWidth = 0;
+            m_View.Body.text = string.Empty;
+            m_View.Value.gameObject.SetActive(false);
+            m_View.RollArrow.gameObject.SetActive(false);
+            m_View.GaugeTrack.gameObject.SetActive(true);
+            var fill = m_View.GaugeFill;
+            fill.gameObject.SetActive(ratio > 0);
+            fill.anchorMax = new Vector2(Mathf.Clamp01(ratio), 1);
+            fill.offsetMax = new Vector2(Mathf.Lerp(1, -1, ratio), -1);
+            return m_View.GaugeTrack.rect.height;
         }
 
         public void Layout(float x, float top, float width, float height, float pageDividerHeight, bool sectionDivider, float pageDividerInset = 0)
@@ -78,6 +98,9 @@ namespace HighLevelWar
 
         protected override void OnUiClose()
         {
+            m_View.GaugeTrack.gameObject.SetActive(false);
+            m_View.Body.spriteAsset = null;
+            m_View.Value.spriteAsset = null;
             m_View.Body.text = string.Empty;
             m_View.Value.text = string.Empty;
         }

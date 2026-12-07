@@ -445,6 +445,36 @@
           "height": 1.0
         }
       ]
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "anse-village-east-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Village_West_DesertNomads_Empty",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "anse-village-east-4",
+      "State": "anse-farm",
+      "ModelSpriteKey": "Crown_Anse_Village_West_DesertNomads_Stage1",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "anse-village-east-4",
+      "State": "anse-trade",
+      "ModelSpriteKey": "Crown_Anse_Village_West_DesertNomads_Stage2",
+      "MirrorX": true,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
     }
   ],
   "UnoccupiedModels": [

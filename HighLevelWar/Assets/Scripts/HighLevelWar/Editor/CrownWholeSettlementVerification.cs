@@ -291,6 +291,7 @@ namespace HighLevelWar.Editor
                 foreach(CrownFaction faction in Enum.GetValues(typeof(CrownFaction)))for(int tier=1;tier<=3;tier++)
                 {
                     terrainState.Armies[0].Info.Faction=faction;CrownTerritoryRules.Refresh(terrainState);ground.Factions.Update(terrainState);
+                    ground.Bind(terrain);
                     var b=map.Buildings[0];var model=catalog.HeadquartersTemplate(faction,tier);var layout=CrownSettlementLayoutCsvData.Find(map.Id,model.Id);var appearance=layout.Document.Find(faction,"tier-"+tier);var v=views[0];
                     v.Bind(model,ResourceApi.LoadSprite(appearance.ModelSpriteKey),Point(b),layer);v.AdaptRoad(model,terrain,b.Anchor,map);v.WholeAppearance(layout,model,appearance,Point(b));v.WholeModel(ResourceApi.LoadSprite(appearance.ModelSpriteKey));
                     var offset=layout.Document.Offset(model,appearance);var center=Point(b)+new Vector2(offset.x,-offset.y)*48;

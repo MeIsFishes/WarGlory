@@ -95,15 +95,19 @@ CrownBoardRenderPreparation.Batch复用加载离屏目标，多次Render提交�
 
 ## 2. UI界面
 
+`CrownShieldBar` 集中保存普通、魔法和物理护盾的填充色。单位状态条和攻击预览各自由 Builder 写入同一配色，城防条读取普通护盾色。单位护盾尾条沿用普通护盾色和既有透明度，SP 颜色由独立状态轨道配置。
+
 地图格子的地形与据点索引统一读取 `CrownNavigationCache.MapInfo.Cells`，Board 不再自行维护 `cellBuildings` 副本。鼠标指向单元格时即时更新操作目标，寻路规则直接查询预先准备的最近可用锚点；远距离移动预览止于本次移动的合法范围边缘，仍校验单位及预留完整占地。静态信息由地图加载项恢复或构建，悬停不会访问磁盘。
 
 界面提示通过 `UiEventListener` 的 `EUiEvent.Hover` 等待统一停留时长，`PointerExit` 即时关闭；英雄、属性、技能、建设和科技入口共用此机制。`CrownBoardController.HoverCell` 即时发布操作目标，单位目标寻路、攻击范围和技能目标范围不等待；`UiHoverDelay<CrownCell>` 控制格子说明，结算卡RefreshCombatHover读取就绪后的infoCell，也使用同一短暂停留门槛。`UpdatePointerPreview` 在说明等待期间继续采样；地图矩阵改变或检测到滚轮输入时清除旧预览并设置 `pointerSuppressed`，该帧直接返回，地图停止后等实际鼠标移动才恢复预览。鼠标按住、失去导航条件或退出地图时同样清理旧预览；`ResetInteraction` 负责显隐与回池重入的计时清理。已就绪且目标不变时允许战局通知刷新信息，实际点击下令仍即时处理。
 
 延迟区域显示由CrownBoardController.DelayedAreas与CrownAreaEffectController/View负责；Board已有Changed监听刷新知识状态，动态球与分级爆裂由AreaEffects UiList复用。球图不接收射线，Board原有格子HoverCell/CellInfo展示说明并更新范围提示；全部主动技能沿QueueSkill直接提交顺序指令，无技能二次确认或确认Stamp；目标选择与悬停预览保留，IssueOrder先校验目标，Execute再次校验合法性及费用。五级球体按注入次数选择独立AnimationKey，CrownAreaEffectController通过FrameAnimationResourceScope异步准备，再由Runtime.FrameAt和SpriteAt按序列时长循环取帧，FrameAnimationViewResources持有显示帧；形态切换、Hide、Close和Destroy释放租约。无动画声明的其他效果仍用SpriteKey。体积、脉动、形变与摆动随强度增加；相邻同施法者的技能动画与区域注入事件由CrownDelayedAreaPresentation.ConcurrentInjection配对，在技能动画的PresentationTime零时刻同步启动祭司动作、专用细线和去重音效；后继区域事件只展示完成后的新球，不重新播放细线或音效。球体以事件捕获等级的前一等级保留至细线接触，然后旧层渐隐、再让新等级层渐显。两层复用AreaEffects条目，Orb的injections与opacity参数只控制显示，不改写区域状态；结束后隐藏额外条目并释放旧帧租约。到期炸裂由AreaBurstTask同步提交对应等级的独立Overlay及FadeOutSeconds，正式Impact动画以EffectSize定义画布尺寸；PrepareCurrent等待帧资源就绪后才推进PresentationTime。Burst沿该时钟单次播放十二帧，并以VisualTime保持末帧、OpacityAt采样尾段渐隐；事件跨度覆盖完整序列与渐隐，始终只显示一个爆裂条目。隐藏、换事件和回收释放旧帧。配置源为CrownBoardUiBuilder和CrownAreaEffectUiBuilder，正式Prefab在Crown/UI，动态条目导入PreLoadUiData；既有Assets/Scenes/UI/CrownBattleUI.unity的Group和导出元数据不变。
 
+CrownBoardView 的 CellInfo 为地图预览的定位锚点，跟随左上资源栏和战场消息。就绪格子由 RefreshCellInfo 交给共用悬浮窗，根据观察者情报显示据点的已知归属、收益、城防与建设阶段。离开格子、清空选择、显示阻挡界面或退出棋盘时，Board 关闭该锚点的悬浮窗。预制体内部由 CrownBoardUiBuilder 和 CrownAttributeTooltipUiBuilder 保存，战场 UiScene 继续使用原页面入口。
+
 战场升级栏沿既有 CrownBoardUiBuilder 与 CrownHeroUpgradeChoiceUiBuilder 序列化静态层级；UpdateAbilityTrays 只更新既有 Board Prefab 的两个能力栏，保留其他面板配置。View 保存 HeroUpgradeViewport、SkillViewport 与 UiList 引用，不再保存这两栏的 ScrollRect。升级栏没有 Scrollbar，升级图标和加号不转交滚动拖动；动态条目继续沿 UiList 生命周期复用。UiScene 的 Group、默认显隐和整体导出位置保持原配置。
 
-生命汲取时，`CrownBoardController.RenderLifeDrainLinks` 根据可见施法者和目标的绘制位置更新连线，由现有 `CrownAreaEffectController.Link` 和 `AreaEffects` 列表提供底线及移动流光。施法者一端加上 `LifeDrainStaffAnchor`，各级和两张持续施法帧共用该挂点，朝左时镜像横向偏移。角色动作采样与连线端点计算使用同一单位绘制坐标系。摩根普攻、火球术、雷电术和天雷滚滚的投射物起点由各级动画的 `ActionSettings.LaunchOffset` 对准对应杖头。
+生命汲取时，`CrownBoardController.RenderChannelLinks` 根据可见施法者和目标的绘制位置更新连线，从 `CrownPresentationData.ChannelLinks` 取得 `Crown_ChannelFilaments` 材质并用 `AreaItem.Surface` 绘制。持续施法时，施法者一端由当前等级动画的 `ActionSettings.FrameEffectOrigins` 对准当前帧的杖头，并按单位朝向镜像。角色动作采样与连线端点计算使用同一单位绘制坐标系。摩根普攻、火球术、雷电术和天雷滚滚的投射物起点由各级动画的 `ActionSettings.LaunchOffset` 对准对应杖头。
 
 原独立UiBuilder经CrownUiEditor.Save对已有ScrollRect的Scrollbar应用共享CrownScrollbarSkin，静态保存轨道、滑块、两端箭头及引用。组件[UiScrollbarArrows](../../../UIItem/UiScrollbarArrows/UiScrollbarArrows.md)沿View初始化和销毁注册/移除点击，显示期间更新可滚动状态，仅无溢出或滚动条不可用时禁用；端点保持可点击与亮度，值通过Clamp01钳制；保留原ScrollRect方向和自动隐藏策略，不创建运行时静态层级。导入参数由CrownScrollbarSkin.ConfigureSampling接入公共ImportArt。
 
@@ -201,7 +205,7 @@ CrownBoardController.Refresh依据当前观察者知识重建可见单位及可�
 
 棋盘 MapInput 接收点击，将屏幕点换算为地图单格坐标，再沿 ClickCell 查询该格上的单位、据点并按操作模式分派。地形、单位与提示不拦截射线。静止指针且相机、屏幕尺寸和导航状态未变化时跳过 RaycastAll；Refresh 使指针预览缓存失效。无键盘平移输入时不重复写地图位置；地表采样矩阵只在变化时写入。静止据点成品在 Refresh 后恢复一次，演出期间继续按表现时钟刷新。
 
-技能栏位于单选单位卡右侧，仅有真实技能时显示；名称、描述、SP消耗、冷却与攻击动作状态沿悬停回调显示。SkillSidebar 随 SkillPanel 显隐，标题沿 UiLocText 本地化。CrownSkillItemView 的图标76、按钮100、框80、间隔12、内边距20保持一致；条目通过 UiApi 与 UiList 复用，在左侧 Pivot 内容区从半按钮宽起按索引排列。LayoutSkillTray 根据条目总宽设置完整视口、内容与面板宽度，不再钳宽或水平滚动。面板高140，按单位卡可见右缘、侧边标题与 PanelVisibleBottomPadding 定位，可见底边和单位卡齐平。关闭清除回调、模型引用及悬浮说明，Board关闭回收预览计划、手势与选择。
+技能栏位于单选单位卡右侧，仅有真实技能时显示；名称、描述、SP 与粮金消耗、冷却和攻击动作状态沿悬停回调显示。SkillSidebar 随 SkillPanel 显隐，标题沿 UiLocText 本地化。CrownSkillItemView 的图标76、按钮100、框80、间隔12、内边距20保持一致；条目通过 UiApi 与 UiList 复用，在左侧 Pivot 内容区从半按钮宽起按索引排列。LayoutSkillTray 根据条目总宽设置完整视口、内容与面板宽度，不再钳宽或水平滚动。面板高140，按单位卡可见右缘、侧边标题与 PanelVisibleBottomPadding 定位，可见底边和单位卡齐平。关闭清除回调、模型引用及悬浮说明，Board关闭回收预览计划、手势与选择。
 
 单选且悬停另一可见单位时，CombatPanel经CanvasGroup与右侧位移快速淡入淡出，双向使用相同过渡时长；UpdateInteraction从当前alpha向目标递进，中途反转接续，不跳变，使用原Board子面板。默认显示伤害区间、无数值生命/护盾条及居中总判定；护盾量包含临时护盾，合计为空则整行隐藏。按住左右Alt展开详细计算、具体状态数值、整数预期伤害及有击杀可能时的概率，松开或失焦收起。来源因素在下方用小字号加减号左对齐，总判定弯箭头与文字整体居中；无优势常态不生成空判定。面板固定315宽、正文279宽且不缩放，预期与概率上下排列，缺少概率时收紧空白；页眉按攻击者和目标各自的 Owner 绑定像素头像及玩家色，并显示大方向箭头，移除名称字段和更新逻辑；BuildCombatPanel离线扫描既有Avatar的Alpha轮廓，随原Prefab保存CombatPortraitKeys/Bounds，SetCombatPortrait仅用其尺寸与中心等比适配、补偿透明留边，运行时不读回纹理、不创建Sprite或新资产。页眉、条形、正文和间距按窄版重新配置，右侧淡入定位读取实际卡宽。展开时视口接收滚动，指针移入卡片保留原目标，长内容沿ScrollRect裁切而不缩小正文字号。一级标签固定单行24号、伤害值与总判定26号，全部二级内容16号。CombatDetails与CombatFactors为UiList，复用独立预加载的CrownCombatLine条目；VerticalLayoutGroup以12间距排列，CrownCombatLineController.Bind更新文字及框架Controller包装层和View的实际高度，换行不改变字号。预期/概率静态纵向列表使用相同间距，跨计算与预期列表的留白也一致；主伤害行按需要增高。攻击/治疗技能按SkillType和AttackId复用，确定性连锁说明仅在展开时查询，不运行随机目标抽样。不可攻击、多选和模态阻挡沿原资格与显隐控制。缓存加入Alt状态、语言、生命、护盾、临时护盾及内容区高度，按键变化不被目标缓存吞掉。
 
@@ -217,7 +221,7 @@ SetUnitForeground统一管理Movement、Action、Reaction、Selected、Hovered�
 
 技能、科技及英雄升级通过各自CSV的IconKey配置图标。主动冲锋改用Crown_Skill_EmpireCharge_Active，罗宾汉瞄准、狙击及ROBINHOOD-SNIPE升级改用Crown_Skill_EmpireSniping_Active；科技原键保留并使用浅蓝纹理，与深蓝主动版分开资源。UI仍直接读取配置，不根据用途临时染色或替换底图。
 
-RefreshSkills先获取单位Skills对应配置，在Controller复用skillBarSkills列表稳定重排被动在前、主动在后，不改动单位权威列表；不再追加欠薪、冻结等Buff条目，技能项移除BindStatus。activeSkillIds仅保存主动顺序。混合分组时LayoutSkillTray计入GroupGap=24，SkillDivider引用既有Crown_UI_TooltipDivider精灵，位于两组间、尺寸3×76；单类或收起时隐藏。条目Bind接收hotkey与groupOffset，主动图标左下角点Hotkey显示白字黑描边，位置为IconSize一半的负偏移(-38,-38)，字号24，MidlineGeoAligned按字形几何居中对准图标顶点，独立CrownSkillHotkeyText材质描边宽度0.4；SP消耗标记位于右下(34,-34)，换绑被动及Close清空。Builder维护标签材质与静态层级，Board Builder维护分割线引用，技能条目继续沿UiList复用。
+RefreshSkills先获取单位Skills对应配置，在Controller复用skillBarSkills列表稳定重排被动在前、主动在后，不改动单位权威列表；不再追加欠薪、冻结等Buff条目，技能项移除BindStatus。activeSkillIds仅保存主动顺序。混合分组时LayoutSkillTray计入GroupGap=24，SkillDivider引用既有Crown_UI_TooltipDivider精灵，位于两组间、尺寸3×76；单类或收起时隐藏。条目Bind接收hotkey与groupOffset，主动图标左下角点Hotkey显示白字黑描边，位置为IconSize一半的负偏移(-38,-38)，字号24，MidlineGeoAligned按字形几何居中对准图标顶点，独立CrownSkillHotkeyText材质描边宽度0.4。费用标记从右下角 (34,-34) 向上堆叠，换绑被动或关闭时清空。Builder维护标签材质与静态层级，Board Builder维护分割线引用，技能条目继续沿UiList复用。
 
 技能快捷键按主动顺序映射Z/X/C/V/B/N/M，OnCrownShow通过InputApi注册，Hide、Close、Destroy幂等注销；复用回调只记录当帧槽位。Board.HandleInput沿既有文本输入、模态及pending守卫后处理，HandleSkillHotkey再检查单选、显示、导航和行动权限、Ctrl/Alt、单位归属及技能所有权，转交原SelectSkill，与点击共享技能校验和目标选择。ResetInteraction清理分组缓存与待处理按键。固定按钮及Hover监听仍在Init注册，Bind更新当前字段，Hide/Close清理悬停和预览，无逐次换绑订阅。
 
@@ -296,7 +300,7 @@ CrownSettlementConstructionRules.ValidateState除阶段、路线、槽、额度�
 
 状态条预览由CrownUnitStatusUiLayout静态构建每条轨道的PreviewGuaranteed与PreviewPossible覆盖层并保存到CrownUnitView。CrownUnitController.PreviewStatusLoss按最大属性值将实际损失上下限映射为互不重叠的保证损失与额外可能损失区域；UpdateStatusPreview通过页面更新时钟驱动透明度，使用CrownPreferences.Flash。PreviewSp覆盖整条SP轨道。Board沿RefreshCombatHover的普通攻击结果传入实际生命/护盾损失，ResetCombatPulse清理旧目标；技能项Hover/PointerExit经SkillHover回调更新当前选中单位SP条。Item退出、隐藏、关闭与换数据，Board重置或技能栏收起，以及Unit绑定、换单位、关闭时清理预览，沿用UiApi/UiList生命周期，不改变战斗状态。
 
-CrownSkillItemUiBuilder复用CrownTechnologyGrayscale材质与Crown_SpDroplet纹理，静态构建SpCostIcon、SpCostText；RefreshSkills 用施法者的实际战局状态调用 CrownSkillRules.AvailabilityProblem，再将主动技能的可用状态交给 Bind 切换灰度。Bind 同时刷新非零消耗徽章，保留悬停与点击反馈。图标76、框80、按钮100、间距12、内边距20，徽章30且中心(34,-34)，XY各30%越框；按钮容纳区完整包含外伸徽章，防止视口裁切。Board的技能布局同步使用ButtonSize计算视口、内容与面板尺寸。技能图标的取景由 CrownSkillCsvData.IconUv 配置，未配置时保留完整图。
+技能项复用 CrownTechnologyGrayscale。RefreshSkills 通过 CrownSkillRules.AvailabilityProblem 判断可用状态，通过 CrownSkillRules.Cost 读取实际 SP 消耗。CrownSkillItemController.Bind 将非零的 SP、黄金、食物传给 UiList 中预加载的 CrownSkillCostBadge。UiList 采用底部锚定的纵向 AreaFit，槽位高 30，数量变化时紧贴右下角向上排列。SP 使用 Crown_SpDroplet，黄金和食物采样 Crown_ResourceIcons。三个徽章同存时持续回合徽章显示在左上角。技能图标按 CrownSkillCsvData.IconUv 裁切，空值采用完整图。
 
 CrownBoardUiBuilder.UnitInfo 保存羊皮纸、肖像和属性的静态布局。UnitTitle、UnitPlayerName 与 HeroExperienceRoot 共用 UnitHeader，等级圈相对文字中心下调3个UI单位。RefreshHeroProgression 在单选英雄时显示标题左侧的等级圆环。底框使用等级徽章 Sprite，圈内黄色进度使用内置 Knob 圆形 Sprite 和 Image Radial360，从顶部顺时针显示 NextThreshold 对应的比例，达到满级时填满。中央等级文本与并排升级栏点数沿用当前 UnitState。徽章通过 UiEventListener 悬停打开共享属性提示，从当前战斗状态或演出快照读取经验与门槛，战局变更时更新。选择变更或收起面板时清理旧提示。属性列表以顶边为锚按条件调整高度，标签紧随列表，值区填充剩余空间。生命与护盾属性以带空格的斜杠显示当前值和上限，护盾属性根据当前护盾、上限和临时护盾显隐。CrownUnitAttribute.prefab由独立Builder保存并经UiApi.EditorOperation.ExportPreloadedView导出，Board重建沿原入口，UiScene分组不变。
 

@@ -1041,7 +1041,7 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
-  tint: {r: 0.9372549, g: 0.7490196, b: 0.2509804, a: 1}
+  tint: {r: 0.2627451, g: 0.3647059, b: 0.8784314, a: 1}
   surface: {fileID: 0}
 --- !u!1 &1510660353093626732
 GameObject:
@@ -2692,7 +2692,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 32002
   m_Sprite: {fileID: -5292581587823437426, guid: f257a1214a767dd43ada59bd9ffe055c, type: 2}
-  m_Color: {r: 0.9372549, g: 0.7490196, b: 0.2509804, a: 1}
+  m_Color: {r: 0.2627451, g: 0.3647059, b: 0.8784314, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -3288,7 +3288,7 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
-  tint: {r: 0.28627452, g: 0.6156863, b: 0.9098039, a: 1}
+  tint: {r: 0.69803923, g: 0.3882353, b: 0.85490197, a: 1}
   surface: {fileID: 0}
 --- !u!1 &4822298480740688007
 GameObject:
@@ -3370,7 +3370,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 32002
   m_Sprite: {fileID: -5292581587823437426, guid: f257a1214a767dd43ada59bd9ffe055c, type: 2}
-  m_Color: {r: 0.28627452, g: 0.6156863, b: 0.9098039, a: 1}
+  m_Color: {r: 0.69803923, g: 0.3882353, b: 0.85490197, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -4333,7 +4333,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 32001
   m_Sprite: {fileID: -5292581587823437426, guid: f257a1214a767dd43ada59bd9ffe055c, type: 2}
-  m_Color: {r: 0.45, g: 0.8, b: 1, a: 0.45}
+  m_Color: {r: 0.2627451, g: 0.3647059, b: 0.8784314, a: 0.45}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -6489,7 +6489,7 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
-  tint: {r: 0.45, g: 0.8, b: 1, a: 0.45}
+  tint: {r: 0.2627451, g: 0.3647059, b: 0.8784314, a: 0.45}
   surface: {fileID: 0}
 --- !u!1 &8927437150916337491
 GameObject:

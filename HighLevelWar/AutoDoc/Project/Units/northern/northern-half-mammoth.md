@@ -63,7 +63,7 @@
 
 征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Northern_HalfMammoth_Transparent`，采用当前待机参照的蓝底三头身无五官像素像；原PortraitKey继续承担模型图用途，详情使用当前普通Idle首帧预览。
 
-单位/攻击/模型见同名CSV，仪式`northern-half-mammoth`见`CrownMythicRitualCsvData.csv`；不属于普通招募名单，SupportsFaction识别北境归属。主体`Crown/Art/Units/FlatFrames/Northern_HalfMammoth/`，头像`Crown_NOR_MAM_Portrait`、预览`Crown_NOR_MAM_Preview`，双语`CROWN_NOR_MAM_NAME/DESC`。
+单位/攻击/模型见同名CSV，仪式`northern-half-mammoth`见`CrownMythicRitualCsvData.csv`；不属于普通招募名单，SupportsFaction识别北境归属。主体`Crown/Art/Units/FlatFrames/Northern_HalfMammoth/`，头像`Crown_NOR_MAM_Portrait`、预览`Crown_IdlePreview_Northern_HalfMammoth`，双语`CROWN_NOR_MAM_NAME/DESC`。
 
 
 疲劳正式资产：Northern_HalfMammoth_Fatigue，位于同外观Animations目录；完整原图与运行图沿各自Fatigue子目录镜像保存。[全帧同尺度预览](../../../media/art/northern-half-mammoth/redraw-frame-overview.png)与[疲劳双向采样](../../../media/art/northern-half-mammoth/redraw-fatigue-poses.png)来自编辑模式的正式单位控制器。[重绘制作记录](../../../../ArtSources/Animations/FrameBakeSources/northern-half-mammoth-redraw-2026-11-25.json)保存原图索引和绘制提示，帧时序由正式动画资产配置。

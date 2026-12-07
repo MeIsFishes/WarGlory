@@ -8,6 +8,10 @@ namespace HighLevelWar
     /// <summary>Map-owned derived influence texture and GPU palette; authoritative owners stay in battle/intel.</summary>
     public sealed class CrownFactionTerrainLayout : IDisposable
     {
+        private const int PackedFactionCount=4;
+        private const int ExtraFactionIndex=(int)CrownFaction.DesertNomads;
+        private const int TerrainCount=8;
+        private const int ExtraWeightPlane=2;
         private readonly CrownMapDefinition map;
         private readonly CrownMapCatalogData catalog;
         private readonly int[] factions,prosperity,ownership;
@@ -19,8 +23,9 @@ namespace HighLevelWar
         private readonly int[] previewOwners;
         private int influenceRevision=-1;
         private Texture2D borders,fromBorders,toBorders;
-        private readonly Vector4[] edgeStyles=new Vector4[4];
+        private readonly Vector4[] edgeStyles=new Vector4[ExtraFactionIndex+1];
         private Vector4 borderLayers=new(-1,-1,-1,-1);
+        private float extraBorderLayer=-1;
         private Vector4 neutralEdgeStyle;
         private int neutralBorderLayer=-1;
         private CrownFactionTerrainDocument neutralDocument;
@@ -46,8 +51,12 @@ namespace HighLevelWar
                 return remaining;
             }
         }
-        private readonly Vector4[] layers=new Vector4[8];
-        private readonly Vector4[] fieldScales=new Vector4[8];
+        private readonly Vector4[] layers=new Vector4[TerrainCount*2];
+        private readonly Vector4[] fieldScales=new Vector4[TerrainCount*2];
+        private readonly float[] meadowSuppression=new float[ExtraFactionIndex+2];
+        private readonly Vector4[] roadStyles=new Vector4[ExtraFactionIndex+2];
+        private readonly Vector4[] roadCompaction=new Vector4[ExtraFactionIndex+2];
+        private readonly float[] sandVerge=new float[ExtraFactionIndex+2];
         private Texture2D cells;
         private Texture2D fromCells,toCells;
         private Color32[] targetPixels;
@@ -55,13 +64,16 @@ namespace HighLevelWar
         private bool initialized;
         public int Revision {get;private set;}
         public int FactionAt(CrownCell cell)=>ownership[cell.Y*map.Width+cell.X];
-        // Bit zero represents neutral, followed by the four uploaded faction channels.
+        // Bit zero represents neutral, followed by one bit for each faction.
         internal float DrawingWeight(CrownCell cell,int mask)
         {
-            Color weights=pixels[(map.Height-1-cell.Y)*map.Width+cell.X];
-            float weight=(mask&1)!=0?Mathf.Max(0,1-weights.r-weights.g-weights.b-weights.a):0;
-            for(int i=0;i<4;i++)
+            int pixel=(map.Height-1-cell.Y)*map.Width+cell.X;
+            Color weights=pixels[pixel];
+            float extra=borderPixels[ExtraWeightPlane*ownership.Length+pixel].g;
+            float weight=(mask&1)!=0?Mathf.Max(0,1-weights.r-weights.g-weights.b-weights.a-extra):0;
+            for(int i=0;i<PackedFactionCount;i++)
                 if((mask&(2<<i))!=0)weight+=weights[i];
+            if((mask&(2<<ExtraFactionIndex))!=0)weight+=extra;
             return Mathf.Clamp01(weight);
         }
         public CrownFaction PreviewFaction(int owner)
@@ -105,8 +117,8 @@ namespace HighLevelWar
                     foreach(var building in map.Buildings){owners.Add(building.Owner);competitors=Math.Max(competitors,building.Owner+1);}
                     CrownTerritoryRules.Fill(map,owners,prosperity,competitors,previewOwners,null,previewWeights);
                     for(int i=0;i<ownership.Length;i++)ownership[i]=previewOwners[i]<0?-1:(int)PreviewFaction(previewOwners[i]);
-                    for(int p=0;p<8;p++){var group=playerFactions[p/4];group[p%4]=p<competitors?(int)PreviewFaction(p):-1;playerFactions[p/4]=group;}
-                    BuildBorders(previewWeights);
+                    for(int p=0;p<8;p++){var group=playerFactions[p/4];group[p%4]=p<competitors?TerrainStyleIndex(PreviewFaction(p)):-1;playerFactions[p/4]=group;}
+                    BuildInfluenceTexture(previewWeights,ownership);
                 }
                 finally{owners.Clear();owners.CollectToPool();}
             }
@@ -118,8 +130,8 @@ namespace HighLevelWar
                 bool snap=!animate || !liveInitialized || observerChanged;
                 bool changed=!initialized || !liveInitialized || observerChanged || (!animate && IsTransitioning);
                 if(influenceRevision!=influence.Revision || observerChanged || !liveInitialized)
-                {BuildBorders(influence.PlayerWeights);influenceRevision=influence.Revision;
-                    for(int p=0;p<8;p++){var group=playerFactions[p/4];group[p%4]=p<state.Armies.Length?(int)state.Armies[p].Info.Faction:-1;playerFactions[p/4]=group;}}
+                {BuildInfluenceTexture(influence.PlayerWeights,influence.Cells);influenceRevision=influence.Revision;
+                    for(int p=0;p<8;p++){var group=playerFactions[p/4];group[p%4]=p<state.Armies.Length?TerrainStyleIndex(state.Armies[p].Info.Faction):-1;playerFactions[p/4]=group;}}
                 for(int i=0;i<factions.Length;i++)
                     if(factions[i]!=influence.Factions[i] || prosperity[i]!=influence.Prosperity[i])
                     {factions[i]=influence.Factions[i];prosperity[i]=influence.Prosperity[i];changed=true;}
@@ -163,18 +175,22 @@ namespace HighLevelWar
             Array.Copy(borderTargets,borderCommitted,borderCommitted.Length);
             Upload();initialized=true;Revision++;
         }
-        // Three packed planes hold all eight independent player scores and the neutral score.
-        private void BuildBorders(float[] weights)
+        // The final plane holds neutral's score in R and the extra faction's object weight in G.
+        private void BuildInfluenceTexture(float[] weights,int[] cellFactions)
         {
             for(int y=0;y<map.Height;y++)for(int x=0;x<map.Width;x++)
             {
-                int source=(y*map.Width+x)*9,pixel=(map.Height-1-y)*map.Width+x;
+                int cell=y*map.Width+x,source=cell*9,pixel=(map.Height-1-y)*map.Width+x;
                 for(int group=0;group<3;group++)
                 {
                     Color value=Color.clear;
                     for(int c=0;c<4;c++){int p=group*4+c;value[c]=p<9?weights[source+p]:0;}
                     borderTargets[group*ownership.Length+pixel]=value;
                 }
+                int extra=ExtraWeightPlane*ownership.Length+pixel;
+                var finalPlane=borderTargets[extra];
+                finalPlane.g=cellFactions[cell]==ExtraFactionIndex?1:0;
+                borderTargets[extra]=finalPlane;
             }
         }
         private bool SameBorders(int pixel)
@@ -182,7 +198,9 @@ namespace HighLevelWar
             for(int group=0;group<3;group++){int b=group*ownership.Length+pixel;if(borderCommitted[b]!=borderTargets[b])return false;}
             return true;
         }
-        // Four faction channels; neutral ground is the remaining weight, represented by zero.
+        private static int TerrainStyleIndex(CrownFaction faction)=>(int)faction<=ExtraFactionIndex?(int)faction:-1;
+
+        // The first four faction channels occupy the original ownership texture.
         private static Color Weights(int faction)=>faction==0?new Color(1,0,0,0):faction==1?new Color(0,1,0,0):faction==2?new Color(0,0,1,0):faction==3?new Color(0,0,0,1):Color.clear;
         private float DistanceToSource(int index,CrownFactionInfluence influence,string immediate)
         {
@@ -251,10 +269,15 @@ namespace HighLevelWar
             material.SetTexture("_FactionCells",cells);material.SetTexture("_FactionTextures",textures);
             material.SetVectorArray("_FactionLayers",layers);
             material.SetVectorArray("_FactionFieldScales",fieldScales);
+            material.SetFloatArray("_FactionMeadowSuppression",meadowSuppression);
+            material.SetVectorArray("_FactionRoadStyles",roadStyles);
+            material.SetVectorArray("_FactionRoadCompaction",roadCompaction);
+            material.SetFloatArray("_FactionSandVerge",sandVerge);
             material.SetFloatArray("_NeutralTerrainLayers",neutralLayers);
             material.SetFloat("_FactionTextureEdge",textures.width);
             material.SetTexture("_BorderCells",borders);material.SetVectorArray("_FactionEdgeStyles",edgeStyles);
             material.SetVector("_FactionBorderLayers",borderLayers);material.SetVectorArray("_PlayerFactions",playerFactions);
+            material.SetFloat("_ExtraFactionBorderLayer",extraBorderLayer);
             material.SetVector("_NeutralEdgeStyle",neutralEdgeStyle);material.SetFloat("_NeutralBorderLayer",neutralBorderLayer);
         }
         public CrownFactionTerrainTexture ResolveTexture(CrownTerrain type,CrownFaction? faction=null)
@@ -285,10 +308,14 @@ namespace HighLevelWar
                     if(layer<0){layer=keys.Count;keys.Add(entry.SpriteKey);sources.Add(sprite.texture);}
                     neutralLayers[(int)type]=layer;
                 }
-                for(int faction=0;faction<Enum.GetValues(typeof(CrownFaction)).Length;faction++)
+                for(int faction=0;faction<=ExtraFactionIndex;faction++)
                 {
                     var style=CrownFactionCsvData.Get((CrownFaction)faction).TerrainDocument;
                     edgeStyles[faction]=new Vector4(style.BorderWidth,style.BorderOpacity,0,style.SnowCover);
+                    meadowSuppression[faction]=style.SuppressMeadow || style.RoadStyle?.SandVerge>0?1:0;
+                    roadStyles[faction]=style.RoadStyle?.Parameters??CrownFactionRoadStyle.DefaultParameters;
+                    roadCompaction[faction]=style.RoadStyle?.CompactionParameters??Vector4.zero;
+                    sandVerge[faction]=style.RoadStyle?.SandVerge??0;
                     if(!string.IsNullOrEmpty(style.BorderSpriteKey))
                     {
                         int borderLayer=keys.IndexOf(style.BorderSpriteKey);
@@ -298,7 +325,8 @@ namespace HighLevelWar
                             if(border==null)throw new ArgumentException("Missing border texture: "+style.BorderSpriteKey);
                             borderLayer=keys.Count;keys.Add(style.BorderSpriteKey);sources.Add(border.texture);
                         }
-                        borderLayers[faction]=borderLayer;
+                        if(faction==ExtraFactionIndex)extraBorderLayer=borderLayer;
+                        else borderLayers[faction]=borderLayer;
                     }
                     foreach(var replacement in style.Textures)
                     {
@@ -312,11 +340,16 @@ namespace HighLevelWar
                             if(sprite==null)throw new ArgumentException("Missing faction terrain texture: "+replacement.SpriteKey);
                             layer=keys.Count;keys.Add(replacement.SpriteKey);sources.Add(sprite.texture);
                         }
-                        var mapping=layers[(int)replacement.Type];mapping[faction]=layer;layers[(int)replacement.Type]=mapping;
-                        var scale=fieldScales[(int)replacement.Type];scale[faction]=replacement.FieldScale;fieldScales[(int)replacement.Type]=scale;
+                        int row=(int)type+(faction/PackedFactionCount)*TerrainCount,channel=faction%PackedFactionCount;
+                        var mapping=layers[row];mapping[channel]=layer;layers[row]=mapping;
+                        var scale=fieldScales[row];scale[channel]=replacement.FieldScale;fieldScales[row]=scale;
                     }
                 }
                 var neutral=neutralDocument;
+                roadStyles[ExtraFactionIndex+1]=neutral.RoadStyle?.Parameters??CrownFactionRoadStyle.DefaultParameters;
+                roadCompaction[ExtraFactionIndex+1]=neutral.RoadStyle?.CompactionParameters??Vector4.zero;
+                sandVerge[ExtraFactionIndex+1]=neutral.RoadStyle?.SandVerge??0;
+                meadowSuppression[ExtraFactionIndex+1]=neutral.SuppressMeadow || sandVerge[ExtraFactionIndex+1]>0?1:0;
                 neutralEdgeStyle=new Vector4(neutral.BorderWidth,neutral.BorderOpacity,0,neutral.SnowCover);
                 neutralBorderLayer=-1;
                 if(!string.IsNullOrEmpty(neutral.BorderSpriteKey))
@@ -326,9 +359,13 @@ namespace HighLevelWar
                     neutralBorderLayer=keys.IndexOf(neutral.BorderSpriteKey);
                     if(neutralBorderLayer<0){neutralBorderLayer=keys.Count;keys.Add(neutral.BorderSpriteKey);sources.Add(border.texture);}
                 }
-                foreach(CrownFaction faction in Enum.GetValues(typeof(CrownFaction)))
-                    if(string.IsNullOrEmpty(CrownFactionCsvData.Get(faction).TerrainDocument.BorderSpriteKey))
-                    {borderLayers[(int)faction]=neutralBorderLayer;edgeStyles[(int)faction]=neutralEdgeStyle;}
+                for(int faction=0;faction<edgeStyles.Length;faction++)
+                    if(string.IsNullOrEmpty(CrownFactionCsvData.Get((CrownFaction)faction).TerrainDocument.BorderSpriteKey))
+                    {
+                        if(faction==ExtraFactionIndex)extraBorderLayer=neutralBorderLayer;
+                        else borderLayers[faction]=neutralBorderLayer;
+                        edgeStyles[faction]=neutralEdgeStyle;
+                    }
                 // One shared sampler for all overrides keeps the existing terrain shader within its sampler budget.
                 int edge=4;foreach(var source in sources)edge=Math.Max(edge,Math.Max(source.width,source.height));
                 textures=new Texture2DArray(edge,edge,Math.Max(1,sources.Count),TextureFormat.RGBA32,true,false)

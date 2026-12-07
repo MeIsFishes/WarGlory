@@ -282,8 +282,9 @@ namespace HighLevelWar
                 {
                     var faction=players[placed.Owner].Info.Faction;
                     placed.Tier=1;
-                    placed.Name=CrownHeadquartersCsvData.Get(faction,1).DisplayName;
-                    placed.TemplateId="hq-"+faction.ToString().ToLowerInvariant()+"-"+placed.Tier;
+                    var headquarters=CrownHeadquartersCsvData.Get(faction,placed.Tier);
+                    placed.Name=headquarters.DisplayName;
+                    placed.TemplateId=headquarters.TemplateId;
                     placed.SettlementTemplateId=null;
                     placed.SettlementMenu=new CrownSettlementMenuDefinition();
                     var rules=DataApi.GetData<CrownRulesData>();placed.Food=rules.HeadquartersFood;placed.Gold=rules.HeadquartersGold;

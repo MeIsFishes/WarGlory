@@ -88,10 +88,18 @@ namespace HighLevelWar
                     {
                         var effect=CrownAnimationPresentationStyles.Resolve(animation,e,actor,interaction,contactAttack,meleeAttack,
                             attack.AttackEffectTask,attack.AttackEffectBlackboard,overlayOnly:true).Overlay;
-                        effect.OriginOffset+=animation.ActionSettings.LaunchOffset;
+                        var frameOrigin=animation.ActionSettings.FrameEffectOrigin(style.Frame);
+                        effect.UseFrameOrigin=frameOrigin.HasValue;
+                        effect.OriginOffset=frameOrigin??(effect.OriginOffset+animation.ActionSettings.LaunchOffset);
+                        effect.Shader=animation.OverlayShader;
                         effect.Validate();
                         style.Overlay=effect;
                     }
+                }
+                if(e.Kind==CrownPresentation.UnitOverlayEventKind && animation.Kind==CrownAnimationKind.Impact)
+                {
+                    style.Overlay=new CrownAnimationOverlay { Animation=animation, PlaybackRate=1, Opacity=1 };
+                    style.Overlay.Validate();
                 }
                 if(e.Kind==CrownPresentation.UnitOverlayEventKind && e.Spawn!=null && actor!=null && style.Overlay.Animation!=null)
                 {
@@ -204,7 +212,7 @@ namespace HighLevelWar
             {
                 if(e.Spawn!=null && actor!=null)
                     _=Event(battle,CrownAnimationRules.IdleGroup(actor),CrownBoardRules.UnitData(actor).VisualId,e);
-                var overlay=CrownAnimationRules.Presentation(e.SubjectId);
+                var overlay=CrownAnimationRules.UnitOverlay(e.SubjectId);
                 Prepare(overlay);
                 Prepare(CrownPresentation.Style(battle,overlay,e,actor,actor).Overlay.Animation);
             }
@@ -220,7 +228,6 @@ namespace HighLevelWar
             if(actor!=null && CrownProjectileSystem.IsAttack(e))
             {
                 var attack=CrownAnimationRules.AttackDefinition(e,CrownBoardRules.UnitData(actor));
-                _=Event(battle,attack.AnimationGroupId,CrownBoardRules.UnitData(actor).VisualId,e);
                 Prepare(CrownPresentation.Style(battle,CrownAnimationRules.Action(battle,e,actor),e,actor,target).Overlay.Animation);
                 if(!string.IsNullOrEmpty(attack.ImpactAnimationGroupId))
                     _=Event(battle,attack.ImpactAnimationGroupId,CrownBoardRules.UnitData(actor).VisualId,e);
@@ -322,6 +329,13 @@ namespace HighLevelWar
             var model=CrownUnitModelRules.ForVisual(CrownBoardRules.UnitData(unit).VisualId);
             return string.IsNullOrEmpty(model.Group("Fatigue",true))?"Idle":"Fatigue";
         }
+        internal static CrownAnimationData UnitOverlay(string id)
+        {
+            var clip=DataApi.GetData<CrownAnimationData>(id);
+            if(clip==null || clip.Kind is not (CrownAnimationKind.Presentation or CrownAnimationKind.Impact))
+                throw new InvalidOperationException("Missing unit overlay animation: "+id);
+            return clip;
+        }
         public static CrownAnimationData Presentation(string id)
         {
             var clip=DataApi.GetData<CrownAnimationData>(id);
@@ -368,7 +382,8 @@ namespace HighLevelWar
         public static CrownAnimationData Action(CrownBattleComponent battle,CrownBattleEvent e,CrownUnitState actor)
         {
             var stats=CrownBoardRules.UnitData(actor);
-            return battle.Animations.Event(battle,e.Pose.Enabled?e.Pose.AnimationGroup:e.AttackPoseGroup??AttackDefinition(e,stats).AnimationGroupId,stats.VisualId,e);
+            string group=e.Pose.Enabled?e.Pose.AnimationGroup:e.AttackPoseGroup??new CrownAttackProfile(stats,e.AttackId).AnimationGroup;
+            return battle.Animations.Event(battle,group,stats.VisualId,e);
         }
         public static CrownAnimationData OptionalEvent(CrownBattleComponent battle,string group,CrownUnitState unit,CrownBattleEvent e)
         {

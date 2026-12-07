@@ -62,7 +62,8 @@ namespace HighLevelWar
         public static CrownUnitState UnitAt(CrownBattleState s,CrownCell c)
         {foreach(var unit in s.Units)if(unit.Hp>0 && Footprint(unit).Contains(c))return unit;return null;}
         public static int Distance(CrownUnitState a,CrownCell origin,CrownUnitState b)=>Footprint(a,origin).DistanceTo(Footprint(b));
-        internal static bool CanFlyOverUnits(ICrownUnitStats unit)=>(unit.Tags&ECrownUnitTag.Flying)!=0;
+        internal static bool CanTraverseEnemyUnits(ICrownUnitStats unit)
+            =>(unit.Tags&ECrownUnitTag.Flying)!=0 || (unit.TagFlags&CrownUnitFlags.TraverseEnemies)!=0;
         public static CrownUnitState Occupant(CrownBattleState s,CrownUnitState unit,CrownCell anchor,bool enemiesOnly=false,bool knownOnly=false,int? observer=null)
         {
             var footprint=Footprint(unit,anchor);
@@ -90,6 +91,15 @@ namespace HighLevelWar
             return null;
         }
         public static CrownBuildingState Building(CrownBattleState s,string id) => s.Buildings.Find(b=>b.Id==id);
+        internal static string SettlementEntryProblem(CrownBattleState state,int owner,CrownUnitFootprint footprint,
+            bool knownOnly=false)
+        {
+            var buildings=Map(state).Buildings;
+            for(int i=0;i<state.Buildings.Count;i++)
+                if(CrownSettlementDefenseRules.Blocks(state,owner,i,knownOnly) && footprint.Intersects(buildings[i]))
+                    return CrownSettlementDefenseRules.NoEntryKey;
+            return CrownMythicRitualRules.BlocksEntry(state,owner,footprint)?CrownMythicRitualRules.NoEntryKey:null;
+        }
         public static int TerrainArmor(CrownBattleState s,CrownCell c)
         {
             if(BuildingAt(s,c)!=null) return 0;
@@ -262,7 +272,11 @@ namespace HighLevelWar
                     while(intel.BuildingObservedRevision.Count<s.Buildings.Count)intel.BuildingObservedRevision.Add(-1);
                     while(intel.CapturePlayers.Count<s.Buildings.Count)intel.CapturePlayers.Add(-1);
                     while(intel.Prosperity.Count<s.Buildings.Count)intel.Prosperity.Add(0);
-                    while(intel.Settlements.Count<s.Buildings.Count)intel.Settlements.Add(new CrownSettlementKnowledge());
+                    while(intel.Settlements.Count<s.Buildings.Count)
+                    {
+                        var initial=s.Buildings[intel.Settlements.Count];
+                        intel.Settlements.Add(new CrownSettlementKnowledge{Defense=initial.Defense,MaxDefense=initial.MaxDefense});
+                    }
                     for(int i=0;i<s.Buildings.Count;i++)
                     {
                         var def=map.Buildings[i];
@@ -315,7 +329,7 @@ namespace HighLevelWar
             Dictionary<CrownCell,CrownCell> parents=null,int? visibilityPlayer=null,int? movementBudget=null,bool ignoreUnitOccupancy=false,ISet<CrownCell> reserved=null)
         {
             using var profile=reachableMarker.Auto();
-            var data=UnitData(u);bool ignoreTransitOccupancy=ignoreUnitOccupancy || CanFlyOverUnits(data);
+            var data=UnitData(u);bool ignoreTransitOccupancy=ignoreUnitOccupancy || CanTraverseEnemyUnits(data);
             var shape=new CrownNavigationQuery(data);var navigation=CrownNavigationCache.For(s);var map=Map(s); var result=new Dictionary<CrownCell,int>{{u.Cell,0}};
             var pending=new List<CrownCell>{u.Cell};
             int budget=movementBudget??(MovementRemaining(u));
@@ -331,7 +345,7 @@ namespace HighLevelWar
                     int total=result[c]+cost;
                     if(result.TryGetValue(next,out int old) && old<=total)continue;
                     var footprint=shape.At(next);
-                    if(footprint.Intersects(reserved) || CrownMythicRitualRules.BlocksEntry(s,u.Owner,footprint))continue;
+                    if(footprint.Intersects(reserved) || SettlementEntryProblem(s,u.Owner,footprint,knownOnly:true)!=null)continue;
                     if(!ignoreTransitOccupancy && (occupancy!=null?occupancy.Blocks(footprint,true):Occupant(s,u,next,true,true,visibilityPlayer)!=null))continue;
                     result[next]=total;
                     if(parents!=null)parents[next]=c;
@@ -377,14 +391,15 @@ namespace HighLevelWar
         {
             if(CrownBuffRules.IsFrozen(u) && (path?.Count>0 || !destination.Equals(u.Cell)))return BbxCommon.LocApi.GetLocText("CROWN_STATUS_FROZEN_DESC");
             if((CrownChannelRules.BlocksActions(u) || CrownSummonRules.ActionBlocked(u)) && (path?.Count>0 || !destination.Equals(u.Cell)))return BbxCommon.LocApi.GetLocText("CROWN_CHANNEL_BUSY");
-            var d=UnitData(u);bool canFlyOver=CanFlyOverUnits(d);var c=u.Cell;int budget=MovementRemaining(u);
+            var d=UnitData(u);bool canTraverse=CanTraverseEnemyUnits(d);var c=u.Cell;int budget=MovementRemaining(u);
             if(path==null) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0158");
             foreach(var next in path)
             {
-                if(CrownMythicRitualRules.BlocksEntry(s,u.Owner,new CrownUnitFootprint(next,d)))return BbxCommon.LocApi.GetLocText(CrownMythicRitualRules.NoEntryKey);
+                string entryProblem=SettlementEntryProblem(s,u.Owner,new CrownUnitFootprint(next,d),knownOnly:true);
+                if(entryProblem!=null)return LocApi.GetLocText(entryProblem);
                 int cost=FootprintCost(s,d,next);
                 if(c.Distance(next)!=1 || cost<0 || (budget-=cost)<0) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0159");
-                if(!canFlyOver && Occupant(s,u,next,true,true)!=null) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0160");
+                if(!canTraverse && Occupant(s,u,next,true,true)!=null) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0160");
                 c=next;
             }
             if(!c.Equals(destination)) return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0161");
@@ -455,7 +470,8 @@ namespace HighLevelWar
             for(int i=0;i<s.Buildings.Count;i++)
             {
                 var order=s.Buildings[i];
-                if(order.Order!=CrownOrderKind.Ritual || !CrownTeamRules.SameTeam(s,u.Owner,order.Owner))continue;
+                bool ritual=order.Order==CrownOrderKind.Ritual && CrownTeamRules.SameTeam(s,u.Owner,order.Owner);
+                if(!ritual && !CrownSettlementDefenseRules.Blocks(s,u.Owner,i,knownOnly:true))continue;
                 var home=map.Buildings[i];
                 for(int n=-1;n<home.Members.Count;n++)
                 {
@@ -465,11 +481,11 @@ namespace HighLevelWar
                         occupied[y*width+x]=blocked[y*width+x]=stamp;
                 }
             }
-            bool canFlyOver=CrownBoardRules.CanFlyOverUnits(data);
+            bool canTraverse=CrownBoardRules.CanTraverseEnemyUnits(data);
             foreach(var other in s.Units)
             {
                 if(ignoreUnitOccupancy || other==u || other.Hp<=0 || !CrownBoardRules.UnitVisible(s,u.Owner,other))continue;
-                var footprint=CrownBoardRules.Footprint(other);bool blocksTransit=!canFlyOver && !CrownTeamRules.SameTeam(s,u.Owner,other.Owner);
+                var footprint=CrownBoardRules.Footprint(other);bool blocksTransit=!canTraverse && !CrownTeamRules.SameTeam(s,u.Owner,other.Owner);
                 for(int y=Math.Max(0,footprint.Top);y<=Math.Min(height-1,footprint.Bottom+data.FootprintHeight-1);y++)
                 for(int x=Math.Max(0,footprint.Anchor.X-data.FootprintWidth+1);x<=Math.Min(width-1,footprint.Right);x++)
                 {int index=y*width+x;occupied[index]=stamp;if(blocksTransit)blocked[index]=stamp;}

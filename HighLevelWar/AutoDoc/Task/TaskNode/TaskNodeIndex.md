@@ -75,7 +75,7 @@
 | TaskOnceCrownPermanentVillageIncome.md | HighLevelWar.TaskOnceCrownPermanentVillageIncome | TaskOnceBase | 持久经济 | 为玩家按稳定来源登记普通据点持久收益修正。 |
 
 | TaskOnceCrownGlobalIncome.md | HighLevelWar.TaskOnceCrownGlobalIncome | TaskOnceBase | 玩家经济 | 累计本次全局粮金收入。 |
-| [TaskOnceCrownHitStatus](TaskOnceCrownHitStatus.md) | HighLevelWar.TaskOnceCrownHitStatus | TaskOnceBase | 命中状态 | 向实际命中目标施加附伤眩晕或流血。 |
+| [TaskOnceCrownHitStatus](TaskOnceCrownHitStatus.md) | HighLevelWar.TaskOnceCrownHitStatus | TaskOnceBase | 命中状态 | 登记附伤和眩晕，并处理命中流血和双向施毒。 |
 | [TaskOnceCrownAttackLifesteal](TaskOnceCrownAttackLifesteal.md) | HighLevelWar.TaskOnceCrownAttackLifesteal | TaskOnceBase | 攻击恢复 | 将指定攻击实际造成的伤害按比例转为自疗。 |
 | TaskOnceCrownModifier.md | HighLevelWar.TaskOnceCrownModifier | TaskOnceBase | 修正查询 | 筛选目标并返回只读参数。 |
 
@@ -97,7 +97,7 @@
 | `TaskOnceCrownAiScoreLog.md` | `HighLevelWar.TaskOnceCrownAiScoreLog` | `TaskOnceBase` | 评分日志 | 记录因素本地化参数与实际分数变化。 |
 | `TaskOnceCrownAttributeSourceSet.md` | `HighLevelWar.TaskOnceCrownAttributeSourceSet` | `TaskOnceBase` | 属性来源 | 原子替换限定命名空间的来源集，空集合撤回且不补生命护盾。 |
 | TaskOnceCrownSkillAttack.md | HighLevelWar.TaskOnceCrownSkillAttack | TaskOnceBase | 技能效果 | 将既定目标交给共享攻击或治疗结算并派发技能局部死亡回调。 |
-| TaskOnceCrownSkillAnimation.md | HighLevelWar.TaskOnceCrownSkillAnimation | TaskOnceBase | 技能表现 | 复核资格后仅提交施法者技能动画事件，不等待、不标记生效。 |
+| TaskOnceCrownSkillAnimation.md | HighLevelWar.TaskOnceCrownSkillAnimation | TaskOnceBase | 技能表现 | 复核资格后提交施法者姿态或独立叠层事件。 |
 | TaskOnceCrownSkillFreezeHits.md | HighLevelWar.TaskOnceCrownSkillFreezeHits | TaskOnceBase | 技能效果 | 为本次真实命中的存活敌人去重附加标准冰冻。 |
 | TaskOnceCrownSkillRemoveBuff.md | HighLevelWar.TaskOnceCrownSkillRemoveBuff | TaskOnceBase | 技能效果 | 实际移除指定Buff才标记技能生效，并请求配置动画。 |
 | `TaskOnceCrownKillReward.md` | `HighLevelWar.TaskOnceCrownKillReward` | `TaskOnceBase` | 击杀奖励 | 整体死亡确定后发放本人回复或队友即时治疗与延期基础伤害。 |
@@ -114,7 +114,7 @@
 | TaskOnceCrownAttackSourceFactors.md | HighLevelWar.TaskOnceCrownAttackSourceFactors | TaskOnceBase | 攻击数据 | 透传攻防来源的条件优势/劣势、生命阈值及背后声明，保存来源ID与科技、升级或技能名称键。 |
 
 | TaskOnceCrownAttackExplanation.md | HighLevelWar.TaskOnceCrownAttackExplanation | TaskOnceBase | 攻击说明 | 仅注册本地化说明与加成、减成或中性颜色，不修改攻击计算。 |
-| TaskOnceCrownSkillRestore.md | HighLevelWar.TaskOnceCrownSkillRestore | TaskOnceBase | 战斗技能 | 恢复自身生命或完整移动及一次攻击机会；没有实际收益时失败，不标记Resolved。 |
+| TaskOnceCrownSkillRestore.md | HighLevelWar.TaskOnceCrownSkillRestore | TaskOnceBase | 战斗技能 | 恢复自身生命或已经消耗的行动，支持给甘露附加独立受疗表现。 |
 | TaskOnceCrownRequireWounded.md | HighLevelWar.TaskOnceCrownRequireWounded | TaskOnceBase | 战斗技能 | 检查施法者存活且当前生命值低于有效上限，满足时成功，其余情况失败。 |
 | TaskOnceCrownRequireSpentAction.md | HighLevelWar.TaskOnceCrownRequireSpentAction | TaskOnceBase | 战斗技能 | 检查施法者本回合是否已经移动、消耗移动点或使用攻击行动，满足任一条件即成功。 |
 | TaskOnceCrownFindUnits.md | HighLevelWar.TaskOnceCrownFindUnits | TaskOnceBase | 战斗技能 | 检索欧氏半径内的存活单位，按候选占地离中心最近的单元格计算距离。 |

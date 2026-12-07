@@ -1,0 +1,15 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Settlement_Whole_FarmMill_DesertNomads",
+  "Width": 1254,
+  "Height": 1254,
+  "SourceHash": "ddcfe7b80846d311883c7e5f0ac5cc86b8162d406c41b498648ed9c141701f36",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
+  "LayoutHash": "1673f1eb5dde593b4293554cba9b6741c1c0bba7945aeace5a06518c6c7d5b5f",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/DesertNomads/Crown_Settlement_Whole_FarmMill_DesertNomads.png",
+  "AtlasColumns": 1,
+  "AtlasRows": 1,
+  "Roads": "Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths and the village-cross-farm-5 model transform",
+  "Vegetation": "Source-aligned foliage and beds; entities also protect golden cereal stalks",
+  "Ground": "Opaque grayscale removes detached low-alpha matte while preserving authored silhouettes and antialiasing"
+}

@@ -45,7 +45,7 @@ namespace HighLevelWar.Editor
 
         public static void ImportAvatarDyeMasks()
         {
-            ImportImage("Crown/Art/UI/Crown_AvatarDyeMasks.png", 1088, 544, true);
+            ImportImage("Crown/Art/UI/Crown_AvatarDyeMasks.png", 1088, 612, true);
         }
 
         private static int AvatarDisplaySize(CrownUnitCsvData unit)

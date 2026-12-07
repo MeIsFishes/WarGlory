@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_DesertNomads_CamelRider_Movement
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: DesertNomads_CamelRider_Movement
+  Script: "\u56DB\u5F20\u72EC\u7ACB\u79FB\u52A8\u59FF\u6001\u6CBF\u8868\u73B0\u65F6\u949F\u5FAA\u73AF\u3002\u4E24\u5F20\u8FC7\u6E21\u59FF\u6001\u8FDE\u63A5\u539F\u6709\u652F\u6491\u76F8\u4F4D\u3002\u811A\u6B65\u6216\u7FFC\u62CD\u6CBF\u539F\u652F\u6491\u76F8\u4F4D\u89E6\u53D1\uFF0C\u8DE8\u683C\u5EF6\u7EED\u6362\u5E27\u65F6\u949F\uFF0C\u8D77\u6B65\u548C\u6536\u6B65\u6CBF\u8DEF\u5F84\u7F13\u52A8\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_DNM_CMR_Move_A
+      Offset: {x: 0.40463087, y: 1.0173829}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0673108
+      RasterPadding: 0.0466
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.47326297, y: 0.83429515, z: 0.05526068}
+    - SpriteKey: Crown_DNM_CMR_Move_AB
+      Offset: {x: 0.4650536, y: 0.9834285}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0666516
+      RasterPadding: 0.0474
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.47216073, y: 0.83464503, z: 0.055214003}
+    - SpriteKey: Crown_DNM_CMR_Move_B
+      Offset: {x: 0.41487908, y: 0.9063586}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.0747371
+      RasterPadding: 0.0471
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.47328255, y: 0.8337342, z: 0.05482868}
+    - SpriteKey: Crown_DNM_CMR_Move_BA
+      Offset: {x: 0.469614, y: 0.9358701}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.069824
+      RasterPadding: 0.0473
+      Seconds: 0.3
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.47215354, y: 0.8345965, z: 0.055060346}
+    DefaultFrameSeconds: 0.3
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_HorseHoof;Audio.Volume,float,0.65
+      RandomStrings: []
+    - Frame: 2
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_HorseHoof;Audio.Volume,float,0.65
+      RandomStrings: []
+    Dependencies: []
+  GroupId: DesertNomads_CamelRider_Movement
+  VisualId: DesertNomads_CamelRider
+  ConditionTask: CrownAnimationMoving
+  Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 1
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

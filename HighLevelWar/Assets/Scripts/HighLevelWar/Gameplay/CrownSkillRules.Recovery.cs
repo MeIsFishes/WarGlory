@@ -96,10 +96,23 @@ namespace HighLevelWar
             {
                 if(c.Unit.Hp>=CrownBoardRules.UnitData(c.Unit).Hp)return EOnceState.Failed;
                 int min=checked((int)c.GetBlackBoardLongValue("Minimum")),max=checked((int)c.GetBlackBoardLongValue("Maximum"));
+                string rangeModifier=CrownTaskInputs.Text(c,"HealingRangeModifier");
+                if(rangeModifier.Length>0)
+                {
+                    var modifier=CrownTechnologyRules.Capability(c.State,c.Unit.Owner,CrownBoardRules.UnitData(c.Unit),rangeModifier);
+                    min=checked(min+(modifier?.EffectAmount??0));
+                    max=checked(max+(modifier?.SecondaryAmount??0));
+                }
                 if(min<0 || max<min)throw new ArgumentException("Invalid recovery range");
-                int roll=CrownCombatRules.RollDamage(c.State,min,max);
                 string attack=CrownTaskInputs.Text(c,"HealingAttackId");
-                if(CrownHealingRules.ApplySingle(c.State,c.Unit,c.Unit,roll,attackId:attack.Length==0?null:attack)<=0)return EOnceState.Failed;
+                string dewStyle=CrownTaskInputs.Text(c,"DewHealingStyleId");
+                string dewAudio=CrownTaskInputs.Text(c,"DewHealingAudioKey");
+                if(dewStyle.Length>0 && (attack.Length>0 || BbxCommon.DataApi.GetData<CrownAttackCsvData>(dewStyle) is not { IsHealing: true } style ||
+                    string.IsNullOrEmpty(style.ImpactAnimationGroupId)))
+                    throw new ArgumentException("Invalid dew healing presentation: "+dewStyle);
+                int roll=CrownCombatRules.RollDamage(c.State,min,max);
+                if(CrownHealingRules.ApplySingle(c.State,c.Unit,c.Unit,roll,attackId:attack.Length==0?null:attack,
+                    dewHealing:dewStyle.Length==0?null:(dewStyle,min,max,dewAudio))<=0)return EOnceState.Failed;
             }
             c.Resolved=true;return EOnceState.Succeeded;
         }

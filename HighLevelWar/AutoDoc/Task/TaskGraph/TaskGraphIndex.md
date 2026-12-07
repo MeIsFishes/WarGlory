@@ -40,6 +40,10 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownSkillFrostBreath.md | CrownSkillFrostBreath | CrownSkillCsvData.csv / northern-frost-breath / EffectTask；实际技能命中后附加冻结。 |
 | CrownSkillReload.md | CrownSkillReload | CSV配置：Assets/Resources/Crown/Data/CrownSkillCsvData.csv / Id=reload / EffectTask；重装填技能的独立结算入口。 |
 | CrownTechRestoreSp.md | CrownTechRestoreSp | CSV配置：Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv / Id=republic-justification / HealCompleted对应TaskKeys；治疗完成恢复目标SP。 |
+| CrownTechCaptureSpawn.md | CrownTechCaptureSpawn | 科技 SettlementCaptured 响应。 |
+| CrownTurnEndHeal.md | CrownTurnEndHeal | 沙漠之舟被动的回合结束监听。 |
+| CrownTechSkillCompletedAttributes.md | CrownTechSkillCompletedAttributes | 科技 SkillCompleted 响应。 |
+| CrownTechnologyApplyTwoSources.md | CrownTechnologyApplyTwoSources | 科技 Attributes 响应。 |
 | CrownAgricultureIncome.md | CrownAgricultureIncome | CSV配置：Assets/Resources/Crown/Data/CrownTechnologyCsvData.csv，Id=republic-agriculture-guild，ResponseTargets=VillageIncome与TaskKeys；满繁荣普通村庄食物固定加成。 |
 | `CrownKillRecovery.md` | `CrownKillRecovery` | CSV配置：CrownHeroUpgradeCsvData.csv / ELLIOTT-BATTLE_VIGOR / ResponseTargets、TaskKeys，整体击杀回复。 |
 | `CrownKillAura.md` | `CrownKillAura` | CSV配置：CrownSkillCsvData.csv / elliott-battle-example / PassiveBlackboard，经CrownPassiveBattleExample监听整体死亡后执行队友奖励。 |
@@ -61,16 +65,16 @@ Crown AI默认图集驱动独立战略支点与单位战术，角色开局作弊
 | CrownAttackHealing.md | CrownAttackHealing | CSV配置：CrownAttackCsvData.csv / BuildTask。 |
 | CrownAttackArmorPiercing.md | CrownAttackArmorPiercing | CSV配置：CrownAttackCsvData.csv / Id=Republic_WarhammerInfantry_PrimaryAttack / BuildTask，构建部分忽略护甲攻击。 |
 | CrownSkillRingTargets.md | CrownSkillRingTargets | karl-windmill的TargetTask |
-| CrownSkillRestore.md | CrownSkillRestore | karl-second-wind / karl-action-surge的EffectTask |
+| CrownSkillRestore.md | CrownSkillRestore | CSV 配置：CrownSkillCsvData 中 karl-second-wind、karl-action-surge、nomad-nectar 和 nomad-royal-nectar 的 EffectTask。 |
 | CrownSkillCastConditions.md | CrownSkillRequireWounded、CrownSkillRequireSpentAction、CrownSkillFindUnits | CrownSkillCsvData.CastConditionTask，主动技能同步资格检查。 |
-| CrownPassiveDamage.md | CrownPassiveDamage | 卡尔、哥布林和北境圣愚等监听被动的 PassiveTask；圣愚关联保命图与命中表现图 |
+| CrownPassiveDamage.md | CrownPassiveDamage | 卡尔、哥布林、北境圣愚及沙漠游牧民毒素等监听被动的 PassiveTask |
 | [CrownGoblinTechnologyHits](CrownGoblinTechnologyHits.md) | CrownHitStun / CrownHitBleed / CrownKillRestoreSp / CrownAttackLifesteal | 哥布林科技授予的被动监听命中或死亡结算。 |
 | CrownDamageCritical.md | CrownDamageCritical | CrownPassiveDamage的EffectTask参数 |
 | CrownDamageShield.md | CrownDamageShield | CrownPassiveDamage的EffectTask参数 |
 | CrownSkillDelayedAreaCells.md | CrownSkillDelayedAreaCells | CrownSkillRules.QueryCells，延迟区域只读选格。 |
 | CrownSkillDelayedArea.md | CrownSkillDelayedArea | CrownSkillRules.Execute，延迟区域正式效果。 |
 | CrownAnimationActionPresentation.md | CrownAnimationActionPresentation | CrownAnimationData.PresentationTaskKey，普通攻击逐击选帧与显式配置的技能动作；同资产PresentationTaskParameters注入。 |
-| CrownSkillPreparedAttack.md | CrownSkillPreparedAttack | 技能EffectTask；单体伤害前按配置提交施法者技能动画，当前为艾略特强力攻击。 |
+| CrownSkillPreparedAttack.md | CrownSkillPreparedAttack | 技能 EffectTask 在单体伤害前提交施法者姿态或独立叠层，供艾略特强力攻击和北境强力一击共用。 |
 | CrownAnimationHitPresentation.md | CrownAnimationHitPresentation / CrownAnimationEchoHitPresentation | 显式Hit组使用轻重受击；HitGroup为空时经Shared_NoHitReaction复制待机虚影后退，本体不动。 |
 | CrownChannelAnimation.md | CrownChannelAnimation | CSV配置：CrownSkillCsvData.csv / Id=will-build、northern-prayer / ChannelTask；单位独立持有持续施法图，单帧保持、多帧轮换。 |
 | CrownPassiveMovementModel.md | CrownPassiveMovementModel | CSV配置：CrownSkillCsvData.csv / Id=will-caravan / PassiveTask；由WILL-CARAVAN升级授予的自身移动外观监听。 |

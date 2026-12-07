@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.125
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_PowerStrikeCast_02
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.125
       SourceUv:
         serializedVersion: 2
@@ -40,10 +43,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_PowerStrikeCast_03
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.125
       SourceUv:
         serializedVersion: 2
@@ -51,10 +56,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_PowerStrikeCast_04
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.125
       SourceUv:
         serializedVersion: 2
@@ -62,10 +69,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_PowerStrikeCast_05
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.125
       SourceUv:
         serializedVersion: 2
@@ -73,10 +82,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_PowerStrikeCast_06
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.125
       SourceUv:
         serializedVersion: 2
@@ -84,10 +95,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_PowerStrikeCast_07
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.125
       SourceUv:
         serializedVersion: 2
@@ -95,10 +108,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_PowerStrikeCast_08
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.125
       SourceUv:
         serializedVersion: 2
@@ -106,9 +121,16 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
     DefaultFrameSeconds: 0.125
-    Events: []
-    Dependencies: []
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,Crown_Hit_Heavy;Audio.Volume,float,0.55
+      RandomStrings: []
+    Dependencies:
+    - Kind: 1
+      Key: Crown_Hit_Heavy
   GroupId: Shared_Effects_PowerStrikeCast
   VisualId: '*'
   ConditionTask: CrownAnimationAlways
@@ -117,17 +139,35 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 72
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.1}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

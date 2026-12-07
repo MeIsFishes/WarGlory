@@ -1,0 +1,13 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Anse_Hospital_Northern_Frame_09",
+  "Width": 418, "Height": 418,
+  "SourceHash": "347329d3a88e480898baec3f117c49c60693983f6232806192310f0dbecdcd4c",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_anse_hospital.json",
+  "LayoutHash": "020a78f5f00d66057b408eb9810976a9f645055511427aac5be907829d7321f4",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Anse/Crown_Anse_Hospital_Northern_Frame_09.png",
+  "AtlasColumns": 1, "AtlasRows": 1,
+  "Roads": "Rasterized from registered layout nodes and sampled vector paths",
+  "Vegetation": "Source-aligned edge vegetation and solid foliage protection masks",
+  "Ground": "Source-aligned grayscale contact mask, with fixed pixels inherited from the preceding state"
+}

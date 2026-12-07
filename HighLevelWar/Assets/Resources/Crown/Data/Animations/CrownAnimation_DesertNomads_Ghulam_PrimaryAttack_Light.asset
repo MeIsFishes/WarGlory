@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_DesertNomads_Ghulam_PrimaryAttack_Light
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: DesertNomads_Ghulam_PrimaryAttack_Light
+  Script: "\u5F2F\u5200\u8FD1\u6218\u6709\u524D\u523A\u3001\u4E0B\u5288\u548C\u76FE\u51FB\u4E09\u5F20\u72EC\u7ACB\u547D\u4E2D\u59FF\u6001\u3002\u524D\u523A\u6CBF\u5200\u5C16\u65B9\u5411\u77ED\u4FC3\u9001\u51FA\uFF0C\u4E0B\u5288\u81EA\u4E0A\u800C\u4E0B\uFF0C\u76FE\u51FB\u65F6\u91CD\u5FC3\u524D\u79FB\uFF0C\u4EE5\u9970\u7EB9\u5706\u76FE\u524D\u7F18\u547D\u4E2D\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_DNM_GHL_Attack_A
+      Offset: {x: 14.218089, y: -5.1898594}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.6833131
+      RasterPadding: 0.1063
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.46748745, y: 0.7753208, z: 0.0497574}
+    - SpriteKey: Crown_DNM_GHL_Attack_B
+      Offset: {x: 1.6692314, y: -0.85611033}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.4112169
+      RasterPadding: 0.0997
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.48185113, y: 0.830222, z: 0.05945137}
+    - SpriteKey: Crown_DNM_GHL_Attack_C
+      Offset: {x: 5.021534, y: -2.947228}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1.3901613
+      RasterPadding: 0.0795
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.51945627, y: 0.8002189, z: 0.06688484}
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice;Audio.Volume,float,0.6
+      RandomStrings: []
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,knifeSlice;Audio.Volume,float,0.6
+      RandomStrings: []
+    - Frame: 2
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactMetal_medium_000;Audio.Volume,float,0.6
+      RandomStrings: []
+    Dependencies: []
+  GroupId: DesertNomads_Ghulam_PrimaryAttack
+  VisualId: DesertNomads_Ghulam
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

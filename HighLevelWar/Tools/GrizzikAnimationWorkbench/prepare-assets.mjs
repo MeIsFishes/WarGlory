@@ -1,4 +1,5 @@
 import { convertElementalShader } from '../Shared/elemental-shader.mjs';
+import { exportAttackTimeline } from '../Shared/crown-attack-timeline.mjs';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,6 +10,8 @@ const crown = join(resources, 'Crown');
 const dist = join(folder, 'dist');
 const output = join(dist, 'media');
 const read = path => readFileSync(join(crown, path), 'utf8');
+const attackTimeline = exportAttackTimeline(readFileSync(join(folder,
+  '../../Assets/Scripts/HighLevelWar/Ecs/System/CrownProjectileSystem.cs'), 'utf8'));
 const scalar = (body, key) => {
   const value = body.match(new RegExp('^ +' + key + ': *([^\\r\\n]*)', 'm'))?.[1]?.trim() ?? '';
   return value.startsWith("'") && value.endsWith("'") ? value.slice(1, -1).replaceAll("''", "'") : value;
@@ -51,6 +54,16 @@ function asset(key, extensions) {
 }
 
 const image = key => asset(key, ['.png', '.jpg', '.webp']);
+// Inline dyeable source pixels so Canvas can read them when the workbench opens from disk.
+const dyeFrames = new Map();
+function frameImage(key) {
+  if (!key.startsWith('Crown_DNM_')) return image(key);
+  if (!dyeFrames.has(key)) {
+    const path = join(resources, requireEntry(resourceIndex, key) + '.png');
+    dyeFrames.set(key, 'data:image/png;base64,' + readFileSync(path).toString('base64'));
+  }
+  return dyeFrames.get(key);
+}
 const sound = key => asset(key, ['.wav', '.ogg', '.mp3']);
 function taskFields(task, type) {
   const graph = JSON.parse(read('Task/' + task + '.editor.json'));
@@ -62,6 +75,12 @@ function taskFields(task, type) {
 const [audioFields] = taskFields('CrownAnimationSound', 'TaskOnceFrameAnimationSound');
 const audioOptions = { maxConcurrent: +audioFields.MaxConcurrent, falloff: +audioFields.ConcurrencyVolumeFalloff };
 const rangedFactors = taskFields('CrownAttackRangedPhysical', 'TaskOnceCrownAttackFactor');
+const [armorPiercing] = taskFields('CrownAttackArmorPiercing', 'TaskOnceCrownAttackBuild');
+const strongProjectileCondition = taskFields('CrownProjectileStyle', 'TaskConditionCompare')
+  .find(fields => fields.LeftValue === 'Crown.Projectile.DamageRoll' &&
+    fields.RightValue === 'Crown.Projectile.DamageMidpoint');
+if (strongProjectileCondition?.CompareType !== 'Greater')
+  throw new Error('投射物强弱条件与共享攻击演出解析不兼容');
 const table = name => csv('Data/Crown' + name + 'CsvData.csv');
 const units = table('Unit');
 const models = table('UnitModel');
@@ -70,15 +89,29 @@ const skills = table('Skill');
 const summons = table('Summon');
 const projectiles = table('Projectile');
 const recipes = table('SummonRecipe');
+const factionRows = table('Faction');
+const defaultModels = new Map([...models.values()].filter(model => model.Priority === '0')
+  .map(model => [model.UnitId, model]));
 const birthFolder = join(folder, 'art', 'birth');
 const birthFrames = JSON.parse(readFileSync(join(birthFolder, 'frames.json'), 'utf8'));
 const smokeFeet = JSON.parse(readFileSync(join(birthFolder, 'smoke-feet.json'), 'utf8'));
 const loc = csv('Localization/Loc_zh_CN.csv');
 const translate = key => loc.get(key)?.Text || key;
-const layouts = new Map(read('Data/CrownPresentationData.asset').split(/^  - UnitId: /m).slice(1)
+const presentation = read('Data/CrownPresentationData.asset');
+const rawMoveSpeed = scalar(presentation, 'MovementCellsPerSecond');
+const rawEndpointSpeed = scalar(presentation, 'MovementEndpointSpeedRatio');
+const movement = { cellsPerSecond: Number(rawMoveSpeed), endpointSpeedRatio: Number(rawEndpointSpeed) };
+if (!rawMoveSpeed || !Number.isFinite(movement.cellsPerSecond) || movement.cellsPerSecond <= 0 ||
+    !rawEndpointSpeed || !Number.isFinite(movement.endpointSpeedRatio) ||
+    movement.endpointSpeedRatio < 0 || movement.endpointSpeedRatio > 1) {
+  throw new Error('战场表现配置缺少有效的普通移动时序');
+}
+const layouts = new Map(presentation.split(/^  - UnitId: /m).slice(1)
   .map(block => [block.split(/\r?\n/, 1)[0], block]));
 const clips = {};
 const groups = new Map();
+const registeredPaths = new Set();
+const registeredClips = new Map();
 
 function params(value) {
   return Object.fromEntries(parts(value).map(part => {
@@ -89,15 +122,37 @@ function params(value) {
   }));
 }
 
-function registerClip(path) {
-  const body = read(path);
-  const key = scalar(body, 'GroupId') + '/' + scalar(body, 'VisualId');
-  if (!groups.has(key)) groups.set(key, []);
-  groups.get(key).push({ path, body, id: scalar(body, 'Id'), condition: scalar(body, 'ConditionTask') });
+function projectilePreview(id, includeStrong = true) {
+  const definition = requireEntry(projectiles, id);
+  const shader = definition.ShaderConfig ? JSON.parse(definition.ShaderConfig) : {};
+  const animation = definition.AnimationId
+    ? readClip(requireEntry(registeredClips, definition.AnimationId)) : null;
+  const strong = includeStrong && definition.StrongProjectileId
+    ? projectilePreview(definition.StrongProjectileId, false) : null;
+  return { ...definition, url: image(definition.SpriteKey), tether: image(definition.TetherKey),
+    charge: shader.chargeSeconds ?? (Number(definition.ChargeSeconds) || 0),
+    afterglow: shader.afterglowSeconds ?? (Number(definition.AfterglowSeconds) || 0),
+    animation, strong };
 }
 
-for (const file of readdirSync(join(crown, 'Data/Animations'))) {
-  if (file.endsWith('.asset') && /(GrizzikFusion|Empire_Spearman|Grizzik_L)/.test(file)) registerClip('Data/Animations/' + file);
+function registerClip(path) {
+  if (registeredPaths.has(path)) return;
+  registeredPaths.add(path);
+  const body = read(path);
+  const group = scalar(body, 'GroupId'), visual = scalar(body, 'VisualId'), id = scalar(body, 'Id');
+  if (!group || !visual || !id) return;
+  const key = group + '/' + visual;
+  if (!groups.has(key)) groups.set(key, []);
+  const entry = { path, body, id, condition: scalar(body, 'ConditionTask') };
+  groups.get(key).push(entry);
+  if (!registeredClips.has(id)) registeredClips.set(id, entry);
+}
+
+const registry = readFileSync(join(resources, 'BbxCommon/ScriptableObjectAssets.asset'), 'utf8');
+const animationPaths = new Set([...registry.matchAll(/^\s*- Assets\/Resources\/Crown\/(Data\/Animations\/[^\r\n]+\.asset)\s*$/gm)]
+  .map(([, path]) => path));
+for (const path of [...animationPaths].sort()) {
+  if (existsSync(join(crown, path))) registerClip(path);
 }
 
 function readClip(entry) {
@@ -108,8 +163,9 @@ function readClip(entry) {
     const block = raw.split(/^    (?:DefaultFrameSeconds|Events|Dependencies):/m)[0];
     const key = block.split(/\r?\n/, 1)[0];
     const frame = {
-      key, url: image(key), ...point(scalar(block, 'Offset')),
+      key, url: frameImage(key), ...point(scalar(block, 'Offset')),
       ground: point(scalar(block, 'GroundMotion')), scale: +scalar(block, 'Scale'),
+      rasterPadding: +scalar(block, 'RasterPadding') || 0,
       seconds: +scalar(block, 'Seconds') || +scalar(body, 'DefaultFrameSeconds'),
       uv: ['x', 'y', 'width', 'height'].map(axis => +scalar(block.split('SourceUv:')[1] ?? '', axis)),
     };
@@ -126,6 +182,7 @@ function readClip(entry) {
     });
   clips[id] = {
     id, path: 'Assets/Resources/Crown/' + path, frames, condition, events, group: scalar(body, 'GroupId'),
+    easeMovementEndpoints: scalar(body, 'EaseMovementEndpoints') === '1',
     kind: +scalar(body, 'Kind'), interval: point(scalar(body, 'IdleFrameInterval')),
     task: scalar(body, 'PresentationTaskKey'), settings: params(scalar(body, 'PresentationTaskParameters')),
     spellFocus: scalar(body, 'SpellFocusPoint') ? point(scalar(body, 'SpellFocusPoint')) : null,
@@ -136,21 +193,49 @@ function readClip(entry) {
   return id;
 }
 
+function clipEntries(group, visual) {
+  const direct = groups.get(group + '/' + visual) ?? [];
+  return visual === '*' ? direct : [...direct, ...(groups.get(group + '/*') ?? [])];
+}
+
 function clip(group, visual, condition) {
-  const entries = requireEntry(groups, group + '/' + visual).filter(row => !condition || row.condition === condition);
+  const entries = clipEntries(group, visual).filter(row => !condition || row.condition === condition);
   if (entries.length !== 1) throw new Error('动作路由不唯一 ' + group + '/' + visual + '/' + (condition ?? ''));
   return readClip(entries[0]);
 }
 
-function buildUnit(id) {
+function muzzleOverlay(entry, attack, unitSize) {
+  const raw = scalar(entry.body, 'OverlayShaderConfig');
+  if (!raw || attack.AttackEffectTask !== 'CrownAnimationOverlayPresentation') return null;
+  const shader = JSON.parse(raw.startsWith('"') ? JSON.parse(raw) : raw);
+  if (!shader.material.endsWith('/Crown_RocketOgre_MuzzleSmoke') ||
+      !shader.properties.some(value => value.name === '_Mode' && value.values[0] === 2)) return null;
+  const settings = params(attack.AttackEffectBlackboard);
+  const animation = requireEntry(registeredClips, settings['Overlay.AnimationKey']);
+  const frames = clips[readClip(animation)].frames;
+  const origins = entry.body.match(/^    FrameEffectOrigins: *\r?\n((?:    - \{[^\r\n]+\}\r?\n)+)/m)?.[1] ?? '';
+  const frameOrigins = [...origins.matchAll(/\{[^}]+\}/g)].map(match => point(match[0]));
+  if (frameOrigins.length !== clips[entry.id].frames.length) throw new Error('枪口挂点数量与帧数不一致 ' + entry.id);
+  const size = +scalar(animation.body, 'EffectSize') *
+    (scalar(animation.body, 'EffectScaleWithModel') === '1' ? unitSize / 46 : 1);
+  return {
+    frameOrigins, anchor: point(scalar(animation.body, 'GroundAnchor')),
+    width: size * (shader.width ?? 1), height: size * (shader.height ?? 1),
+    delay: settings['Overlay.Delay'] ?? 0,
+    duration: frames.reduce((sum, frame) => sum + frame.seconds, 0) / (settings['Overlay.PlaybackRate'] ?? 1),
+    opacity: (settings['Overlay.Opacity'] ?? 1) * (shader.opacity ?? 1),
+  };
+}
+
+function buildUnit(id, includeActions = true) {
   const unit = requireEntry(units, id);
-  const model = requireEntry(models, id);
+  const model = requireEntry(defaultModels, id);
   const layout = requireEntry(layouts, model.VisualId);
   const visual = model.VisualId;
   const actionGroups = new Map(parts(model.ActionGroups).map(entry => entry.split('=')));
   const hit = weight => {
     const condition = 'CrownAnimation' + weight + 'Hit';
-    const configured = (groups.get(model.HitGroup + '/' + visual) ?? []).find(entry => entry.condition === condition);
+    const configured = clipEntries(model.HitGroup, visual).find(entry => entry.condition === condition);
     if (configured) return readClip(configured);
     const candidates = [...groups.values()].flat().filter(entry =>
       scalar(entry.body, 'VisualId') === visual && entry.condition === condition);
@@ -158,7 +243,7 @@ function buildUnit(id) {
     return readClip(candidates[0]);
   };
   const result = {
-    id, name: translate(unit.DisplayName), description: translate(unit.DescriptionKey),
+    id, name: translate(unit.DisplayName), description: translate(unit.DescriptionKey), tier: +unit.Tier,
     portrait: image(unit.AvatarKey), size: +scalar(layout, 'MapSize'),
     offset: point(scalar(layout, 'MapOffset')), facingCenter: +scalar(layout, 'FacingCenterX'),
     canTurn: scalar(layout, 'CanTurn') === '1', footprint: [+unit.FootprintWidth || 1, +unit.FootprintHeight || 1],
@@ -166,12 +251,13 @@ function buildUnit(id) {
     movement: unit.Movement, tags: unit.Tags,
     idle: clip(model.IdleGroup, visual), light: hit('Light'), heavy: hit('Heavy'),
     death: model.DeathGroup ? clip(model.DeathGroup, visual) : hit('Heavy'),
+    dedicatedDeath: Boolean(model.DeathGroup),
     deathSounds: parts(model.DeathSoundKeys).map(key => ({ key, sound: sound(key) })), hitGroup: model.HitGroup,
   };
-  if (!id.includes('GrizzikFusion')) return result;
+  if (!includeActions) return result;
   Object.assign(result, {
-    move: clip(model.MoveGroup, model.MoveVisualId || visual),
-    fatigue: clip(requireEntry(actionGroups, 'Fatigue'), visual),
+    move: model.MoveGroup ? clip(model.MoveGroup, model.MoveVisualId || visual) : null,
+    fatigue: actionGroups.has('Fatigue') ? clip(actionGroups.get('Fatigue'), visual) : null,
     skills: parts(unit.SkillIds).map(key => {
       const skill = requireEntry(skills, key);
       const effect = params(skill.PassiveBlackboard);
@@ -188,9 +274,18 @@ function buildUnit(id) {
         .replace('{Radius}', String(splash.radius)).replace('{Multiplier:0%}', Math.round(splash.multiplier * 100) + '%') : description,
         splash, firstAdvantage };
     }),
-    attacks: parts(unit.AttackIds).map(key => {
+    attacks: parts(unit.AttackIds).flatMap(key => {
       const row = requireEntry(attacks, key);
-      const id = clip(requireEntry(actionGroups, row.AnimationGroupId), visual);
+      const weapon = row.AnimationGroupId === '@melee'
+        ? parts(unit.AttackIds).map(id => requireEntry(attacks, id))
+          .find(attack => attack.SkillOnly !== '1' && attack.DamageType !== 'Healing' && parts(attack.Tags).includes('Melee'))
+        : row;
+      if (!weapon) throw new Error('找不到用于动作的近战武器 ' + unit.Id + '/' + key);
+      const group = requireEntry(actionGroups, weapon.AnimationGroupId);
+      const entries = clipEntries(group, visual);
+      if (!entries.length) throw new Error('找不到攻击动画 ' + key + '/' + group + '/' + visual);
+      return entries.map((entry, index) => ({ row, entry, clipId: readClip(entry), index, count: entries.length }));
+    }).map(({ row, entry, clipId: id, index, count }) => {
       const projectileId = row.ProjectileId === undefined || row.ProjectileId === 'Inherit' ? clips[id].projectileId : row.ProjectileId;
       const cannon = row.Id === 'Goblin_GrizzikFusion_RocketOgre_Ranged' ? { sound: sound('CannonFire') } : null;
       if (cannon) {
@@ -206,14 +301,16 @@ function buildUnit(id) {
           y: result.offset.y + frame.y * result.size / 46 + (512 - 465) * pixelsToMap,
         };
       }
-      let projectile = null;
-      if (!cannon && projectileId) {
-        const definition = requireEntry(projectiles, projectileId);
-        projectile = { ...definition, url: image(definition.SpriteKey), tether: image(definition.TetherKey) };
-      }
+      const projectile = !cannon && projectileId ? projectilePreview(projectileId) : null;
       let groundImpact;
       const impactGroup = row.ImpactAnimationGroupId;
       const effects = [...(groups.get(impactGroup + '/' + visual) ?? []), ...(groups.get(impactGroup + '/*') ?? [])];
+      const impactSeconds = Math.max(0, ...effects.map(entry => {
+        const shader = scalar(entry.body, 'ImpactShaderConfig');
+        return (shader && JSON.parse(shader).duration) ||
+          clips[readClip(entry)].frames.reduce((seconds, frame) => seconds + frame.seconds, 0);
+      }));
+      const reactionShader = row.ReactionShaderConfig ? JSON.parse(row.ReactionShaderConfig) : null;
       const ground = effects.find(entry => scalar(entry.body, 'PresentationTaskKey') === 'CrownGroundImpactPlacement');
       if (ground) {
         const effect = clips[readClip(ground)];
@@ -225,14 +322,22 @@ function buildUnit(id) {
           size: +scalar(ground.body, 'EffectSize') / (result.size * clips[id].frames[0].scale),
           xCells: +placement.HorizontalCells, yCells: +placement.DownCells };
       }
-      return { ...row, clip: id, ranged: parts(row.Tags).includes('Ranged'), name: row.Tags.includes('Ranged') ? '远程攻击' : '近战攻击', projectile, groundImpact, cannon,
+      const ranged = parts(row.Tags).includes('Ranged');
+      const healing = row.DamageType === 'Healing';
+      const label = unit.IsSummon === '1' ? (ranged ? '远程攻击' : '近战攻击') :
+        (translate(row.DisplayName) || (healing ? '治疗' : ranged ? '远程攻击' : '近战攻击'));
+      return { ...row, clip: id, previewKey: index ? row.Id + '@' + id : row.Id, ranged, healing,
+        name: count > 1 ? label + ' · ' + (index + 1) : label, projectile, groundImpact, cannon, impactSeconds,
+        muzzle: muzzleOverlay(entry, row, result.size),
+        reactionSeconds: reactionShader?.reactionSeconds ?? 0, reactionEffectSeconds: reactionShader?.duration ?? 0,
+        ignoreArmorPercent: row.BuildTask === 'CrownAttackArmorPiercing' ? +armorPiercing.IgnoreArmorPercent : 0,
         rollFactors: row.BuildTask === 'CrownAttackRangedPhysical' ? rangedFactors : [] };
     }),
   });
   return result;
 }
 
-const catalog = [...recipes.values()].map(recipe => {
+const summonCatalog = [...recipes.values()].map(recipe => {
   const summonSkill = requireEntry(skills, recipe.SkillId);
   const summon = requireEntry(summons, summonSkill.SummonId);
   const unit = buildUnit(summon.UnitId);
@@ -243,7 +348,7 @@ const catalog = [...recipes.values()].map(recipe => {
   if (wanderer && (smokeFoot?.spriteKey !== clips[unit.idle].frames[0].key ||
       ![smokeFoot.x, smokeFoot.y].every(value => Number.isFinite(value) && Math.abs(value) <= 0.5)))
     throw new Error('缺少有效待机脚底配准 ' + recipe.Id);
-  return { ...unit, recipe: recipe.Id, components, summonSkill, summon, birth, smokeFoot };
+  return { ...unit, category: 'summons', recipe: recipe.Id, components, summonSkill, summon, birth, smokeFoot };
 });
 function addBirthClip(recipe, unit) {
   const data = birthFrames[recipe];
@@ -277,7 +382,26 @@ const birthSounds = {
   light: recruitment.events[0],
   smoke: { key: 'BirthSmokePuff', sound: 'media/' + smokeSound, values: { 'Audio.Volume': 0.78 } },
 };
-const target = buildUnit('Empire_Spearman');
+const target = buildUnit('Empire_Spearman', false);
+const factionRosters = Object.fromEntries([...factionRows.values()].map(faction => [faction.Id, parts(faction.UnitIds)]));
+const factionCatalog = [...new Set(Object.values(factionRosters).flat())].map(id => {
+  const unit = buildUnit(id);
+  // Calibrate the workbench view without changing the exported game values.
+  // Scale around the shared support line so the scorpion's feet stay planted.
+  const scale = id === 'DesertNomads_Scorpion' ? .60 : 1;
+  const atPrecision = value => Number(value.toFixed(4));
+  const previewLayout = scale === 1 ? null : {
+    size: atPrecision(unit.size * scale), facingCenter: atPrecision(unit.facingCenter * scale),
+    offset: { x: atPrecision(unit.offset.x * scale), y: atPrecision(-19 + (unit.offset.y + 19) * scale) },
+  };
+  return { ...unit, teamDye: clips[unit.idle].frames[0].key.startsWith('Crown_DNM_'), previewLayout };
+});
+const catalog = [...summonCatalog, ...factionCatalog];
+const factions = { summons: '铁冠王召唤物',
+  ...Object.fromEntries([...factionRows.values()].map(faction => [faction.Id, translate(faction.DisplayName)])) };
+const colorsSource = readFileSync(join(resources, '../Scripts/HighLevelWar/Gameplay/CrownPlayerColors.cs'), 'utf8');
+const teamColors = [...(colorsSource.match(/Presets\s*=\s*\{([^}]+)\}/)?.[1] ?? '').matchAll(/0x([a-f\d]{6})/gi)]
+  .map(([, rgb]) => '#' + rgb.toLowerCase());
 const blastSample = sound('Crown_Sfx_ChainBlast');
 const bowSounds = {
   original: { label: '旧版脱手声', url: sound('Crown_Sfx_Arrow') },
@@ -322,9 +446,9 @@ for (const [id, label, extension] of [
 }
 const unitClips = [...new Set(catalog.flatMap(unit =>
   [unit.idle, unit.move, unit.fatigue, unit.light, unit.heavy, unit.death, ...unit.attacks.map(row => row.clip),
-    ...(unit.birth ? [unit.birth] : [])]))];
+    ...(unit.birth ? [unit.birth] : [])].filter(Boolean)))];
 const manifest = {
-  catalog, clips, target, beam, birthSounds,
+  catalog, clips, target, beam, birthSounds, factions, factionRosters, teamColors, movement,
   audioOptions, bowSounds, bombSounds, anchorSounds, blastSound: blastSample,
   terrain: {
     '.': image('Crown_Terrain_Plain_Quiet'), f: image('Crown_Terrain_Forest'),
@@ -334,8 +458,9 @@ const manifest = {
   totals: { units: catalog.length, clips: unitClips.length, frames: frameCount(unitClips), attacks: catalog.reduce((n, unit) => n + unit.attacks.length, 0) },
 };
 for (const file of ['index.html', 'style.css', 'app.js', 'board.js', 'combat.js', 'effect-shader.js', 'chain-blast.js', 'cannon-effects.js', 'birth-smoke.js', 'preview.js', 'sound.js']) copyFileSync(join(folder, file), join(dist, file));
+writeFileSync(join(dist, 'attack-timeline.js'), attackTimeline);
 writeFileSync(join(dist, 'catalog.js'), 'globalThis.summonCatalog = ' + JSON.stringify(manifest) + ';\n');
-console.log(JSON.stringify({ ...manifest.totals, assets: media.size }));
+console.log(JSON.stringify({ ...manifest.totals, assets: media.size + dyeFrames.size }));
 
 
 for (const file of readdirSync(join(crown, 'Data/Animations/Northern_IceWitch'))) {
@@ -395,7 +520,7 @@ for(const file of ['sophia-magic-shield.wav','anna-shard-soft-soil.wav','anchor-
   hitSounds[file.slice(0,-extname(file).length)]='media/'+file;
 }
 copyFileSync(join(folder,'audio','SOURCES.md'),join(dist,'audio-sources.txt'));
-const haloSize=point(scalar(read('Data/CrownPresentationData.asset'),'HeroHaloSize'));
+const haloSize=point(scalar(presentation,'HeroHaloSize'));
 const ellipse=read('Art/UI/Crown_HeroHalo.mat').match(/_FootEllipse: \{[^}]*?b: ([\d.]+), a: ([\d.]+)/);
 const wardAspect=Number(ellipse?.[2])*haloSize.y/(Number(ellipse?.[1])*haloSize.x);
 if(!(wardAspect>0 && wardAspect<=1))throw new Error('英雄脚底光环比例无效');

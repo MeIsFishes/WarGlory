@@ -42,15 +42,16 @@ namespace HighLevelWar
             var attack=Data.Profile;var target=Data.TargetStats;Data.Factors.Clear();Data.Explanations.Clear();Data.Bonus=Data.Reduction=Data.LastRoll=0;
             Data.Minimum=attack.Minimum;Data.Maximum=attack.Maximum;Data.Strikes=attack.Strikes;Data.Healing=Healing;Data.IgnoreArmorPercent=IgnoreArmor?100:IgnoreArmorPercent;
             Data.Armor=Data.ArmorAgainst(Data.InputArmor);
-            if(!Healing && target!=null)
+            if(!Healing && Data.HasTarget)
             {
-                Data.Bonus=CrownAttackRules.Bonus(attack,target);Data.Reduction=CrownCombatRules.SourceReduction(attack,target);
+                var targetTags=Data.TargetTags;
+                Data.Bonus=CrownAttackRules.Bonus(attack,targetTags);Data.Reduction=CrownCombatRules.SourceReduction(attack,target);
                 foreach(var tag in attack.BonusKinds)
                 {
-                    if(!CrownAttackRules.MatchesBonusTag(tag,target.Tags))continue;
+                    if(!CrownAttackRules.MatchesBonusTag(tag,targetTags))continue;
                     int value=attack.BonusForTag(tag);if(value==0)continue;
-                    var label=tag&target.Tags;
-                    if((tag&ECrownUnitTag.Archer)!=0 && (target.Tags&ECrownUnitTag.Crossbow)!=0)label|=ECrownUnitTag.Archer;
+                    var label=tag&targetTags;
+                    if((tag&ECrownUnitTag.Archer)!=0 && (targetTags&ECrownUnitTag.Crossbow)!=0)label|=ECrownUnitTag.Archer;
                     if((label&ECrownUnitTag.Archer)!=0)label&=~ECrownUnitTag.Crossbow;
                     Data.AddFactor(new CrownAttackFactor{Kind=ECrownAttackFactorKind.DamageBonus,Amount=value,LocKey=BonusLocKey,LabelTags=label});
                 }

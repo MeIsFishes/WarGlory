@@ -16,9 +16,28 @@ namespace HighLevelWar
         public const string PageTitleEnd = "</title>";
         private static readonly string[] PageSeparators = { PageBreak };
         private static readonly string[] SectionSeparators = { SectionBreak };
-        private static readonly Regex BodyRows = new("<row(?: (advantage|disadvantage))?>(.*?)(?:<value>(.*?))?</row>", RegexOptions.Singleline);
+        private static readonly Regex BodyRows = new("<row(?: (advantage|disadvantage))?>(.*?)(?:<value>(.*?))?</row>|<gauge=([0-9]+)/([0-9]+)>", RegexOptions.Singleline);
+        private readonly struct Section
+        {
+            public readonly string Label, Value;
+            public readonly CrownAttackRollMode Roll;
+            public readonly bool Divider;
+            public readonly float? Gauge;
+
+            public Section(string label, string value, CrownAttackRollMode roll, bool divider, float? gauge = null)
+            {
+                Label = label;
+                Value = value;
+                Roll = roll;
+                Divider = divider;
+                Gauge = gauge;
+            }
+        }
 
         private const float PageWidth = 400;
+        private const float MapPageWidth = 376;
+        private const float MapBottomPadding = 8;
+        private const float MapOwnerWidth = 100;
         public const float PageGap = 32;
         public const float SectionGap = 24;
         private const float BodyInset = 40;
@@ -28,7 +47,7 @@ namespace HighLevelWar
         private const float TitlePadding = 8;
         private const float PageTitleDividerInset = 2;
 
-        private bool closeOnExit;
+        private bool closeOnExit, mapPreview;
         private RectTransform source;
         private Func<string> readBody;
         private string displayedBody;
@@ -42,7 +61,28 @@ namespace HighLevelWar
 
         public void Open(RectTransform anchor, string title, Func<string> body, Sprite icon = null,
             float rowSpacing = 8, float columnGap = 20, bool closeOnPointerExit = true)
+            => OpenCore(anchor, title, body, icon, rowSpacing, columnGap, closeOnPointerExit, false, null);
+
+        internal void OpenMapPreview(RectTransform anchor, string title, string owner, Func<string> body)
         {
+            if (mapPreview && source == anchor && IsShown())
+            {
+                if (m_View.Title.text != title || m_View.MapOwner.text != owner)
+                {
+                    SetHeader(title, owner, null);
+                    displayedBody = null;
+                }
+                Refresh();
+                return;
+            }
+            OpenCore(anchor, title, body, null, 4, 20, false, true, owner);
+        }
+
+        private void OpenCore(RectTransform anchor, string title, Func<string> body, Sprite icon,
+            float rowSpacing, float columnGap, bool closeOnPointerExit, bool map, string owner)
+        {
+            mapPreview = map;
+            m_View.InputGroup.blocksRaycasts = !map;
             closeOnExit = closeOnPointerExit;
             source = anchor;
             readBody = body;
@@ -50,18 +90,26 @@ namespace HighLevelWar
             outsideTime = 0;
             this.rowSpacing = Mathf.Max(0, rowSpacing);
             this.columnGap = Mathf.Max(0, columnGap);
-            m_View.Header.gameObject.SetActive(icon != null || !string.IsNullOrEmpty(title));
-            m_View.Title.text = title ?? string.Empty;
-            m_View.Icon.sprite = icon;
-            m_View.Icon.gameObject.SetActive(icon != null);
-            var titleRect = m_View.Title.rectTransform;
-            titleRect.offsetMin = new Vector2(icon == null ? 0 : 66, titleRect.offsetMin.y);
+            SetHeader(title, owner, icon);
             transform.SetAsLastSibling();
             Show();
             Refresh();
             m_View.Scroll.StopMovement();
             m_View.Scroll.normalizedPosition = new Vector2(0, 1);
             SyncPageTitlePosition(Vector2.zero);
+        }
+
+        private void SetHeader(string title, string owner, Sprite icon)
+        {
+            m_View.Header.gameObject.SetActive(icon != null || !string.IsNullOrEmpty(title));
+            m_View.Title.text = title ?? string.Empty;
+            m_View.Icon.sprite = icon;
+            m_View.Icon.gameObject.SetActive(icon != null);
+            m_View.MapOwner.text = owner ?? string.Empty;
+            m_View.MapOwner.gameObject.SetActive(!string.IsNullOrEmpty(owner));
+            var titleRect = m_View.Title.rectTransform;
+            titleRect.offsetMin = new Vector2(icon == null ? 0 : 66, titleRect.offsetMin.y);
+            titleRect.offsetMax = new Vector2(string.IsNullOrEmpty(owner) ? 0 : -MapOwnerWidth, titleRect.offsetMax.y);
         }
 
         public void CloseFor(RectTransform anchor)
@@ -113,7 +161,7 @@ namespace HighLevelWar
             var pages = body.Split(PageSeparators, StringSplitOptions.None);
             var titles = new string[pages.Length];
             bool hasPageTitles = false;
-            var sections = new List<(string Label, string Value, CrownAttackRollMode Roll, bool Divider)>[pages.Length];
+            var sections = new List<Section>[pages.Length];
             int count = 0;
             for (int page = 0; page < pages.Length; page++)
             {
@@ -134,7 +182,7 @@ namespace HighLevelWar
 
             float availableWidth = anchor.HasValue ? area.rect.xMax - anchor.Value.x - CrownBoardController.BattleMessageDropdownGap : layoutSize.x - 48;
             float maxWidth = Mathf.Max(BodyInset * 2 + 1, availableWidth);
-            float pageWidth = Mathf.Min(PageWidth, maxWidth - BodyInset * 2);
+            float pageWidth = Mathf.Min(mapPreview ? MapPageWidth : PageWidth, maxWidth - BodyInset * 2);
             float contentWidth = pages.Length * pageWidth + (pages.Length - 1) * PageGap;
             m_View.Sections.ModifyCount<CrownAttackTooltipColumnController>(count);
             var heights = new float[count];
@@ -148,7 +196,8 @@ namespace HighLevelWar
                     var section = page[i];
                     if (i > 0) pageHeight += section.Divider ? SectionGap : rowSpacing;
                     var controller = m_View.Sections.GetItem<CrownAttackTooltipColumnController>(item);
-                    float height = controller.Bind(section.Label, section.Value, pageWidth, columnGap, section.Roll);
+                    float height = section.Gauge is float ratio ? controller.BindGauge(ratio, pageWidth) :
+                        controller.Bind(section.Label, section.Value, pageWidth, columnGap, section.Roll, mapPreview ? m_View.MapIcons : null);
                     heights[item++] = height;
                     pageHeight += height;
                 }
@@ -176,7 +225,7 @@ namespace HighLevelWar
             if (m_View.Header.gameObject.activeSelf)
             {
                 var title = m_View.Title;
-                float textWidth = Mathf.Max(1, panelWidth - BodyInset * 2 - title.rectTransform.offsetMin.x);
+                float textWidth = Mathf.Max(1, panelWidth - BodyInset * 2 - title.rectTransform.offsetMin.x + title.rectTransform.offsetMax.x);
                 float textHeight = title.GetPreferredValues(title.text, textWidth, 0).y;
                 float iconHeight = 0;
                 if (m_View.Icon.sprite != null)
@@ -210,11 +259,13 @@ namespace HighLevelWar
                 headerHeight += titleHeight;
             }
             if (headerHeight > 0) headerHeight += TitleTopInset - PaperInset;
-            float padding = BodyInset * 2 + headerHeight;
-            float availableHeight = anchor.HasValue ? anchor.Value.y - area.rect.yMin - CrownBoardController.BattleMessageBottomSpace : layoutSize.y - 48;
+            float extraBottom = mapPreview ? MapBottomPadding : 0;
+            float padding = BodyInset * 2 + headerHeight + extraBottom;
+            float availableHeight = anchor.HasValue ? anchor.Value.y - area.rect.yMin -
+                (mapPreview ? CrownBoardController.BattleMessageDropdownGap : CrownBoardController.BattleMessageBottomSpace) : layoutSize.y - 48;
             float panelHeight = Mathf.Min(contentHeight + padding, Mathf.Max(padding + 1, availableHeight));
             var scroll = m_View.Scroll;
-            scroll.viewport.anchoredPosition = new Vector2(0, -headerHeight * .5f);
+            scroll.viewport.anchoredPosition = new Vector2(0, (extraBottom - headerHeight) * .5f);
             scroll.viewport.sizeDelta = new Vector2(panelWidth - BodyInset * 2, -padding);
             float paperTop = headerHeight > 0 ? PaperInset + headerHeight - PaperTitleOverlap : PaperInset;
             m_View.Paper.offsetMax = new Vector2(-PaperInset, -paperTop);
@@ -237,9 +288,9 @@ namespace HighLevelWar
             rect.anchoredPosition = new Vector2(0, -top - height * .5f);
         }
 
-        private static List<(string Label, string Value, CrownAttackRollMode Roll, bool Divider)> ParseSections(string body)
+        private static List<Section> ParseSections(string body)
         {
-            var blocks = new List<(string Label, string Value, CrownAttackRollMode Roll, bool Divider)>();
+            var blocks = new List<Section>();
             foreach (string section in body.Split(SectionSeparators, StringSplitOptions.None))
             {
                 bool divider = blocks.Count > 0;
@@ -249,7 +300,7 @@ namespace HighLevelWar
                     string prefix = section.Substring(start, row.Index - start).Trim('\r', '\n');
                     if (!string.IsNullOrWhiteSpace(prefix))
                     {
-                        blocks.Add((prefix, null, CrownAttackRollMode.Normal, divider));
+                        blocks.Add(new Section(prefix, null, CrownAttackRollMode.Normal, divider));
                         divider = false;
                     }
                     var roll = row.Groups[1].Value switch
@@ -258,13 +309,17 @@ namespace HighLevelWar
                         "disadvantage" => CrownAttackRollMode.Disadvantage,
                         _ => CrownAttackRollMode.Normal
                     };
-                    blocks.Add((row.Groups[2].Value, row.Groups[3].Success ? row.Groups[3].Value : null, roll, divider));
+                    if (int.TryParse(row.Groups[4].Value, out int progress) &&
+                        int.TryParse(row.Groups[5].Value, out int maximum) && maximum > 0)
+                        blocks.Add(new Section(null, null, CrownAttackRollMode.Normal, divider, (float)progress / maximum));
+                    else if (row.Groups[2].Success)
+                        blocks.Add(new Section(row.Groups[2].Value, row.Groups[3].Success ? row.Groups[3].Value : null, roll, divider));
                     divider = false;
                     start = row.Index + row.Length;
                 }
                 string tail = section.Substring(start).Trim('\r', '\n');
                 if (!string.IsNullOrWhiteSpace(tail) || start == 0)
-                    blocks.Add((tail, null, CrownAttackRollMode.Normal, divider));
+                    blocks.Add(new Section(tail, null, CrownAttackRollMode.Normal, divider));
             }
             return blocks;
         }
@@ -310,12 +365,15 @@ namespace HighLevelWar
                 return;
             }
 
-            bool inside = ContainsPointer(source) || ContainsPointer(m_View.Panel);
-            outsideTime = inside ? 0 : outsideTime + deltaTime;
-            if (closeOnExit && outsideTime > .25f)
+            if (closeOnExit)
             {
-                Hide();
-                return;
+                bool inside = ContainsPointer(source) || ContainsPointer(m_View.Panel);
+                outsideTime = inside ? 0 : outsideTime + deltaTime;
+                if (outsideTime > .25f)
+                {
+                    Hide();
+                    return;
+                }
             }
 
             var area = (RectTransform)m_View.Panel.parent;
@@ -341,6 +399,7 @@ namespace HighLevelWar
         private void ClearContent()
         {
             source = null;
+            mapPreview = false;
             readBody = null;
             displayedBody = null;
             outsideTime = 0;

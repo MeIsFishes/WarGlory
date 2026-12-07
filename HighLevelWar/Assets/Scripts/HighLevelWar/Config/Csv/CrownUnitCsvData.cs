@@ -3,7 +3,7 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    public enum CrownFaction { Empire=0, Republic=1, Goblin=2, Northern=3 }
+    public enum CrownFaction { Empire=0, Republic=1, Goblin=2, Northern=3, DesertNomads=4 }
     public enum CrownMovement { Foot, Mounted }
     public enum CrownTerrain { Plain, Road, Forest, Hill, Mountain, Shoal, Water, Bridge }
 

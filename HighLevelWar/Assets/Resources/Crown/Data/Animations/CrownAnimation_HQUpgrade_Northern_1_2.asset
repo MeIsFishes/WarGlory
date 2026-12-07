@@ -15,58 +15,125 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: HQUpgrade-Northern-1-2
-  Script: "3.6\u79D2\u539F\u5347\u7EA7\u70DF\u5C18\u4E0E\u9524\u51FB\u4E2D\u70B9\u5207\u6362\u4E24\u7EA7\u5B8C\u6574\u6A21\u578B\uFF1B\u9996\u5E27\u8865\u507F\u6E90/\u76EE\u6807\u4E2D\u5FC3\u5DEE\uFF0C\u9996\u5C3E\u56FA\u5B9A\u5730\u57FA\u548C\u95E8\u8F74\uFF0C\u5E86\u795D\u6CBF\u516C\u5171\u7279\u6548\u3002"
+  Script: "\u5728\u539F\u96EA\u9876\u524D\u54E8\u548C\u95E8\u8F74\u4E0A\u5907\u6750\u642D\u67B6\u3001\u780C\u4F4E\u77F3\u57FA\u3001\u52A0\u9AD8\u53F3\u4FA7\u77AD\u671B\u5854\u3001\u5B89\u88C5\u793C\u62DC\u5802\u5C0F\u5706\u9876\uFF0C\u518D\u64A4\u67B6\u5B8C\u6210\u5821\u5792\u3002\u56DB\u5F20\u72EC\u7ACB\u4E2D\u95F4\u56FE\u4E0E\u9996\u5C3E\u5B8C\u6574\u6210\u54C1\u91C7\u7528\u540C\u4E00\u57FA\u5740\u548C\u753B\u5E03\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_HQ_Northern_1
-      Offset: {x: 0, y: -0.042307686}
+      Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 1.8
+      RasterPadding: 0
+      Seconds: 0.45
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
+    - SpriteKey: Crown_HQ_Northern_2_3_Build_01
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.55
+      SourceUv:
+        serializedVersion: 2
+        x: 0.5
+        y: 0
+        width: 0.5
+        height: 1
+      Head: {x: 0, y: 0, z: 0}
+    - SpriteKey: Crown_HQ_Northern_2_3_Build_02
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.65
+      SourceUv:
+        serializedVersion: 2
+        x: 0.5
+        y: 0
+        width: 0.5
+        height: 1
+      Head: {x: 0, y: 0, z: 0}
+    - SpriteKey: Crown_HQ_Northern_2_3_Build_03
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.7
+      SourceUv:
+        serializedVersion: 2
+        x: 0.5
+        y: 0
+        width: 0.5
+        height: 1
+      Head: {x: 0, y: 0, z: 0}
+    - SpriteKey: Crown_HQ_Northern_2_3_Build_04
+      Offset: {x: 0, y: 0}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 1
+      RasterPadding: 0
+      Seconds: 0.65
+      SourceUv:
+        serializedVersion: 2
+        x: 0.5
+        y: 0
+        width: 0.5
+        height: 1
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_HQ_Northern_2
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
-      Seconds: 1.8
+      RasterPadding: 0
+      Seconds: 0.6
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1
         height: 1
-    DefaultFrameSeconds: 1.8
+      Head: {x: 0, y: 0, z: 0}
+    DefaultFrameSeconds: 0.6
     Events: []
     Dependencies: []
   GroupId: HQUpgrade-Northern-1-2
   VisualId: Northern-1
   ConditionTask: CrownAnimationAlways
   Kind: 6
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

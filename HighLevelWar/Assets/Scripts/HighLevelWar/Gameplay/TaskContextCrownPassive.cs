@@ -32,6 +32,7 @@ namespace HighLevelWar
         public CrownCombatEventKind Event;
         public string EffectTask;
         private TaskContextCrownPassive bound;
+        private CrownCombatEventKind? additionalEvent;
         public enum EField { Event,EffectTask }
         protected override void RegisterFields()
         {
@@ -45,7 +46,16 @@ namespace HighLevelWar
             var problem=TaskApi.ValidateImmediateDefinition(EffectTask,typeof(TaskContextCrownBuff));
             if(problem!=null)throw new ArgumentException("Invalid passive effect: "+problem);
             bound=TaskContext as TaskContextCrownPassive??throw new InvalidOperationException("Passive context required");
-            if(!bound.Describe || bound.CurrentEvent!=null)bound.Events.AddListener(Event,this);
+            string additional=bound.Skill.PassiveBlackboard.GetString("AdditionalEvent");
+            if(!string.IsNullOrEmpty(additional))
+            {
+                if(!Enum.TryParse(additional,out CrownCombatEventKind parsed) || !Enum.IsDefined(typeof(CrownCombatEventKind),parsed))
+                    throw new ArgumentException("Invalid additional passive event: "+additional);
+                if(parsed!=Event)additionalEvent=parsed;
+            }
+            if(bound.Describe && bound.CurrentEvent==null)return;
+            bound.Events.AddListener(Event,this);
+            if(additionalEvent.HasValue)bound.Events.AddListener(additionalEvent.Value,this);
         }
         protected override ETaskRunState OnUpdate(float deltaTime)=>ETaskRunState.Running;
         public void OnRespond(CrownCombatEventKind key,MessageData data)
@@ -56,6 +66,7 @@ namespace HighLevelWar
             try
             {
                 c.State=source.State;c.Unit=bound.Unit;c.Player=bound.Unit.Owner;c.Target=source.Target;
+                c.DispatchScope=source;
                 c.Event=key;c.Deaths=source.Deaths;c.HealingRoll=source.HealingRoll;c.PrimaryHealing=source.PrimaryHealing;
                 c.AttackId=source.AttackId;c.SkillId=bound.Skill.Id;c.Damage=source.Damage;
                 c.TriggerSkillId=source.SkillId;
@@ -68,8 +79,12 @@ namespace HighLevelWar
         }
         private void Unbind()
         {
-            if(bound!=null)bound.Events.RemoveListener(Event,this);
-            bound=null;
+            if(bound!=null)
+            {
+                bound.Events.RemoveListener(Event,this);
+                if(additionalEvent.HasValue)bound.Events.RemoveListener(additionalEvent.Value,this);
+            }
+            bound=null;additionalEvent=null;
         }
         protected override void OnExit()=>Unbind();
         protected override void OnTaskCollect(){Unbind();Event=default;EffectTask=null;}

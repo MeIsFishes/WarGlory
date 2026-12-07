@@ -1,0 +1,14 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Anse_Village_West_DesertNomads_Stage1",
+  "Width": 1254,
+  "Height": 1254,
+  "SourceHash": "32cedd5746f1086b1298cccb9ce6304460f87e239e6454bfa31cac8aecfc0f9f",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_anse_village_west.json",
+  "LayoutHash": "20fff657165b0c8d55de2c89a31755c5bd0db6525c3eb02623fbb455512bdf7b",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/DesertNomads/Crown_Anse_Village_West_DesertNomads_Stage1.png",
+  "AtlasColumns": 1,
+  "AtlasRows": 1,
+  "Roads": "Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths. West is mirrored for the east layout.",
+  "Vegetation": "Source-aligned gray-olive leaves and crop entities; optional plantless states render empty protective masks."
+}

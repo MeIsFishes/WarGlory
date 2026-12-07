@@ -18,10 +18,27 @@ namespace HighLevelWar.Editor
             ResourceApi.Initialize();using var scope=new CrownVerificationDataScope(registeredAnimationsOnly);
             var checks=new List<string>();
             void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks.Add("PASS "+label);}
-            var skill=DataApi.GetData<CrownSkillCsvData>("elliott-power-strike");
-            Check(skill!=null && !skill.IsPassive && skill.SpCost==20 && skill.Cooldown==0 && skill.UsesAttackAction,"power strike active contract");
-            for(int level=1;level<=5;level++)
+            var northernCases=new (string UnitId,int Level,string Technology,string MeleeId)[]
             {
+                ("Northern_Hunter",1,"northern-drill","Northern_Hunter_Axe"),
+                ("Northern_BorderGuard",1,"northern-drill","Northern_BorderGuard_Spear"),
+                ("Northern_Streltsy",1,"northern-drill","Northern_Streltsy_Axe"),
+                ("Northern_VikingWarrior",1,"northern-viking-fury","Northern_VikingWarrior_Sword"),
+                ("Northern_VikingAxeman",1,"northern-viking-fury","Northern_VikingAxeman_Axe"),
+                ("Northern_Hunter",1,"northern-drill","Northern_Streltsy_Axe")
+            };
+            var cases=Enumerable.Range(1,5).Select(level=>("Republic_Elliott",level,(string)null,"Republic_Elliott_PrimaryAttack")).Concat(northernCases);
+            const string overlayEventKind="单位叠层";
+            var castEffect=DataApi.GetData<CrownAnimationData>("Shared_Effects_PowerStrikeCast");
+            var impactEffect=DataApi.GetData<CrownAnimationData>("Shared_Effects_PowerStrikeImpact");
+            foreach(var (unitId,level,technology,meleeId) in cases)
+            {
+                bool reordered=unitId=="Northern_Hunter" && meleeId=="Northern_Streltsy_Axe";
+                string label=reordered?"hunter with reordered attack list":unitId+" level "+level;
+                var skill=DataApi.GetData<CrownSkillCsvData>(technology==null?"elliott-power-strike":"northern-power-strike");
+                Check(skill!=null && !skill.IsPassive && skill.SpCost==20 && skill.Cooldown==0 && skill.UsesAttackAction,label+" active contract");
+                var unitDefinition=DataApi.GetData<CrownUnitCsvData>(unitId);
+                var originalAttacks=unitDefinition.AttackIds;
                 var battle=ObjectPool<CrownBattleComponent>.Alloc();
                 var map=new CrownMapDefinition{Id="power-strike-verification",Width=12,Height=12};
                 battle.State=new CrownBattleState{MapId=map.Id,ActiveMap=map,Fog=false,CurrentPlayer=0,Phase=CrownPhase.Ready,RandomState=12345,
@@ -29,60 +46,90 @@ namespace HighLevelWar.Editor
                     Intel=new[]{new CrownIntel(),new CrownIntel()}};
                 try
                 {
+                    if(reordered)unitDefinition.AttackIds=new[]{skill.AttackId,"Northern_Hunter_Bow",meleeId,"Northern_Hunter_Axe"};
                     var state=battle.State;
-                    var actor=CrownEconomyRules.AddUnit(state,"Republic_Elliott",0,new CrownCell(2,2),false,startup:new CrownUnitStartupData{HeroLevel=level});
+                    var actor=CrownEconomyRules.AddUnit(state,unitId,0,new CrownCell(2,2),false,
+                        startup:technology==null?new CrownUnitStartupData{HeroLevel=level}:null);
                     var target=CrownEconomyRules.AddUnit(state,"Republic_Will",1,new CrownCell(3,2),false,shield:0);
                     var friend=CrownEconomyRules.AddUnit(state,"Shared_Priest",0,new CrownCell(2,3),false);
                     var distant=CrownEconomyRules.AddUnit(state,"Shared_Priest",1,new CrownCell(5,2),false);
-                    Check(actor.Skills.Any(s=>s.Id==skill.Id),"level "+level+" initial skill granted");
+                    if(technology!=null)
+                    {
+                        Check(!actor.Skills.Any(s=>s.Id==skill.Id),label+" skill unavailable before research");
+                        var research=DataApi.GetData<CrownTechnologyCsvData>(technology);
+                        CrownAttributeRules.SetPermanent(state,0,research.Source());
+                        state.Armies[0].Progression.CompletedTechnologies.Add(technology);
+                        CrownTechnologyRules.ApplyOwnedToUnit(state,actor);
+                        actor.Sp=CrownBoardRules.UnitData(actor).SpMax;
+                    }
+                    Check(actor.Skills.Any(s=>s.Id==skill.Id),label+" skill granted");
                     var stats=CrownBoardRules.UnitData(actor);
-                    var normal=new CrownAttackProfile(stats,"Republic_Elliott_PrimaryAttack");
+                    var normal=new CrownAttackProfile(stats,meleeId);
                     var power=new CrownAttackProfile(stats,skill.AttackId);
-                    Check(power.Minimum==(int)Math.Round(normal.Minimum*1.4,MidpointRounding.AwayFromZero) &&
-                        power.Maximum==(int)Math.Round(normal.Maximum*1.4,MidpointRounding.AwayFromZero),"level "+level+" scales current normal damage");
+                    int Scaled(int value)=>(int)Math.Round(value*power.Definition.DamageMultiplier,MidpointRounding.AwayFromZero);
+                    Check(power.Definition.DamageMultiplier==1.4 &&
+                        power.Minimum==Scaled(normal.Minimum) && power.Maximum==Scaled(normal.Maximum),label+" first ordinary melee supplies damage");
+                    if(unitId=="Northern_BorderGuard")
+                        Check(power.BonusForTag(ECrownUnitTag.CavalryOrFlying)==Scaled(normal.BonusForTag(ECrownUnitTag.CavalryOrFlying)),
+                            label+" retains the spear target bonus");
+
                     uint random=state.RandomState;int sp=actor.Sp;
-                    Check(CrownSkillRules.Error(state,actor,skill,target,target.Cell)==null,"level "+level+" adjacent enemy legal");
+                    Check(CrownSkillRules.Error(state,actor,skill,target,target.Cell)==null,label+" adjacent enemy legal");
                     Check(CrownSkillRules.Error(state,actor,skill,friend,friend.Cell)!=null &&
-                        CrownSkillRules.Error(state,actor,skill,distant,distant.Cell)!=null,"level "+level+" friendly and distant targets rejected");
-                    actor.Sp=19;int rejectedEvents=state.Events.Count;
-                    Check(CrownSkillRules.Execute(state,new CrownAction{SkillId=skill.Id,Unit=actor.Id,Target=target.Id,Destination=target.Cell})!=null &&
-                        actor.Sp==19 && state.Events.Count==rejectedEvents,"level "+level+" insufficient SP leaves no flash or payment");actor.Sp=sp;
+                        CrownSkillRules.Error(state,actor,skill,distant,distant.Cell)!=null,label+" friendly and distant targets rejected");
+                    var action=new CrownAction{Kind=CrownActionKind.Skill,Player=0,Revision=state.Revision,SkillId=skill.Id,
+                        Unit=actor.Id,Target=target.Id,Destination=target.Cell};
+                    actor.Sp=skill.SpCost-1;int rejectedEvents=state.Events.Count;
+                    Check(CrownSkillRules.Execute(state,action)!=null && actor.Sp==skill.SpCost-1 &&
+                        state.Events.Count==rejectedEvents,label+" insufficient SP leaves no flash or payment");
+                    actor.Sp=sp;
                     Check(CrownSkillRules.Execute(state,new CrownAction{SkillId=skill.Id,Unit=actor.Id,Target=friend.Id,Destination=friend.Cell})!=null &&
-                        actor.Sp==sp && state.Events.Count==rejectedEvents,"level "+level+" invalid target leaves no flash or payment");
-                    Check(state.RandomState==random,"level "+level+" validation leaves battle RNG unchanged");
-                    var original=DataApi.GetData<CrownAnimationData>("Republic_Elliott_Level"+level+"_PrimaryAttack_Light");
-                    var flash=DataApi.GetData<CrownAnimationData>("Republic_Elliott_Level"+level+"_PowerStrikeFlash");
-                    var idle=DataApi.GetData<CrownAnimationData>("Republic_Elliott_Level"+level+"_Idle");
-                    Check(power.Definition.AnimationGroupId=="Primary" && original.ActionSettings.ContactSeconds==0,
-                        "level "+level+" uses unmodified ordinary attack with immediate impact");
-                    Check(CrownAnimationRules.Select(power.Definition.ImpactAnimationGroupId,stats.VisualId).Id=="Shared_Effects_PowerStrikeImpact",
-                        "level "+level+" target flash resolves through the actual impact route");
-                    Check(flash.Frames.Length==1 && flash.Frames[0].SpriteKey==idle.Frames[0].SpriteKey &&
-                        flash.Frames[0].Offset==idle.Frames[0].Offset && flash.Frames[0].Scale==idle.Frames[0].Scale,
-                        "level "+level+" waits in original idle pose");
-                    var e=new CrownBattleEvent{Kind="技能动画",Actor=actor.Id,Target=actor.Id,SubjectId="PowerStrikeFlash"};
-                    var style=CrownAnimationPresentationStyles.Resolve(flash,e,actor,actor,false,false);
-                    Check(!style.Motion.Enabled && !style.Echo.Enabled && style.Overlay.Animation?.Id=="Shared_Effects_PowerStrikeCast" &&
-                        Mathf.Abs(flash.PoseSeconds(0)-1f)<.00001f && Mathf.Abs(style.Overlay.Duration-1f)<.00001f,
-                        "level "+level+" stationary pose and gold flash each last exactly 1 second");
-                    int eventStart=state.Events.Count;
-                    Check(CrownSkillRules.Execute(state,new CrownAction{SkillId=skill.Id,Unit=actor.Id,Target=target.Id,Destination=target.Cell})==null,"level "+level+" formal cast succeeds");
-                    var sequence=state.Events.Skip(eventStart).Where(x=>x.Actor==actor.Id && (x.Kind=="技能动画" || x.Kind=="攻击")).ToArray();
-                    Check(sequence.Length>=2 && sequence[0].Kind=="技能动画" && sequence[0].SubjectId=="PowerStrikeFlash" &&
-                        sequence[0].KnowledgeCaptured && sequence[1].Kind=="攻击" && sequence[1].AttackId==skill.AttackId,
-                        "level "+level+" pre-cast event precedes attack and target hit");
-                    Check(actor.Sp==sp-20 && actor.Acted,"level "+level+" one payment and attack action consumed");
-                    Check(CrownSkillRules.Error(state,actor,skill,target,target.Cell)!=null,"level "+level+" spent attack action blocks recast");
+                        actor.Sp==sp && state.Events.Count==rejectedEvents && state.RandomState==random,label+" invalid target leaves no flash, payment or RNG change");
+
+                    battle.AnnouncedTurnPlayer=state.CurrentPlayer;
+                    battle.AnnouncedOwnTurn=state.Armies[state.CurrentPlayer].Info.OwnTurn;
+                    CrownPresentation.SetResourcesEnabled(battle,false);
+                    CrownPresentation.Capture(battle);
+                    Check(CrownActionRules.Execute(state,action)==null,label+" formal action succeeds");
+                    var sequence=state.Events.Where(x=>x.Actor==actor.Id && (x.Kind==overlayEventKind || x.Kind=="攻击")).ToArray();
+                    Check(sequence.Length==2 && sequence[0].Kind==overlayEventKind && sequence[0].SubjectId==castEffect.Id &&
+                        sequence[0].Target==actor.Id && sequence[0].KnowledgeCaptured && sequence[1].Kind=="攻击" &&
+                        sequence[1].AttackId==skill.AttackId && sequence[1].Target==target.Id,label+" caster VFX precedes one enemy hit");
+                    Check(actor.Sp==sp-skill.SpCost && actor.Acted,label+" one payment and attack action consumed");
+                    Check(CrownSkillRules.Error(state,actor,skill,target,target.Cell)!=null,label+" spent attack action blocks recast");
+
+                    var visualActor=battle.VisualUnits.Find(u=>u.Id==actor.Id);
+                    var visualTarget=battle.VisualUnits.Find(u=>u.Id==target.Id);
+                    int initialVisualHp=visualTarget.Hp;
+                    var castStyle=CrownPresentation.Style(battle,castEffect,sequence[0],visualActor,visualActor);
+                    Check(castStyle.Overlay.Animation==castEffect && Mathf.Approximately(CrownPresentation.Duration(battle,sequence[0]),castEffect.Duration),
+                        label+" shared cast effect uses the entire presentation span");
+                    CrownPresentation.Tick(battle,castEffect.Duration*.5f,false);
+                    Check(battle.PresentationEvents[battle.PresentationIndex].Kind==overlayEventKind &&
+                        visualTarget.Hp==initialVisualHp,label+" target holds HP while caster VFX plays");
+                    CrownPresentation.Tick(battle,castEffect.Duration*.5f,false);
+                    var hit=battle.PresentationEvents[battle.PresentationIndex];
+                    var clip=CrownAnimationRules.Action(battle,hit,visualActor);
+                    var model=CrownUnitModelRules.ForVisual(CrownBoardRules.UnitData(visualActor).VisualId);
+                    Check(hit.AttackId==skill.AttackId && clip.GroupId==model.Group(normal.Definition.AnimationGroupId) &&
+                        visualTarget.Hp<initialVisualHp && CrownPresentation.ImpactAt(battle,hit)==0 && !battle.Projectile.HasProjectile &&
+                        CrownAnimationRules.Select(power.Definition.ImpactAnimationGroupId,model.VisualId)==impactEffect,
+                        label+" melee frame and target impact start together after the cast effect");
                 }
-                finally{battle.CollectToPool();}
+                finally
+                {
+                    battle.CollectToPool();
+                    unitDefinition.AttackIds=originalAttacks;
+                }
             }
-            foreach(var id in new[]{"Shared_Effects_PowerStrikeCast","Shared_Effects_PowerStrikeImpact"})
+            foreach(var effect in new[]{castEffect,impactEffect})
             {
-                var effect=DataApi.GetData<CrownAnimationData>(id);effect.Validate();
-                Check(effect.Frames.Length==8 && effect.Frames.Select(f=>f.SpriteKey).Distinct().Count()==8,"independent eight-frame sequence "+id);
-                Check(effect.Frames.All(f=>ResourceApi.LoadSprite(f.SpriteKey)!=null),"all effect sprites resolve "+id);
+                effect.Validate();
+                Check(effect.Frames.Length==8 && effect.Frames.Select(f=>f.SpriteKey).Distinct().Count()==8,"independent eight-frame sequence "+effect.Id);
+                Check(effect.Frames.All(f=>ResourceApi.LoadSprite(f.SpriteKey)!=null),"all effect sprites resolve "+effect.Id);
             }
-            File.WriteAllLines("AutoDoc/Temp/2026-11-18-ElliottPowerStrike-Verification.txt",checks);
+            Check(castEffect.Events.Any(e=>e.Frame==0 && e.TaskKey=="CrownAnimationSound"),"shared cast effect has the frame-zero cue");
+            File.WriteAllLines("AutoDoc/Temp/2026-12-08-SharedPowerStrike-Verification.txt",checks);
             return "PASS "+checks.Count+" power strike checks";
         }
 

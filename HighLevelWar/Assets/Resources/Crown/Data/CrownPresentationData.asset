@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LoadingType: 1
   GroupName: Crown
+  MovementCellsPerSecond: 2.5
+  MovementEndpointSpeedRatio: 0
   TerritorySecondsPerCell: 0.8
   CaptureFlagDropSeconds: 0.45
   CaptureFlagDropHeight: 120
@@ -58,6 +60,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Spearman
     PreviewScale: 1.2038192
     PreviewOffset: {x: -1.0191686, y: -3.711008}
+    PreviewRasterPadding: 0.018058468
     MapSize: 67.72159
     MapOffset: {x: 0.70691824, y: 12.370111}
     FacingCenterX: 0
@@ -73,6 +76,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Archer
     PreviewScale: 0.850648
     PreviewOffset: {x: 0.021225989, y: -1.9031881}
+    PreviewRasterPadding: 0
     MapSize: 67.40805
     MapOffset: {x: 0.47096413, y: 11.109623}
     FacingCenterX: 0
@@ -88,6 +92,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_ScoutCavalry
     PreviewScale: 1.0264397
     PreviewOffset: {x: 1.9229941, y: 0.049805403}
+    PreviewRasterPadding: 0
     MapSize: 76.236885
     MapOffset: {x: -2.7816486, y: 10.5780525}
     FacingCenterX: 0
@@ -103,6 +108,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Swordsman
     PreviewScale: 1.026678
     PreviewOffset: {x: 1.2365363, y: 0.7559552}
+    PreviewRasterPadding: 0.021174245
     MapSize: 65.35008
     MapOffset: {x: 0.5199061, y: 11.901976}
     FacingCenterX: 0
@@ -118,6 +124,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Mage
     PreviewScale: 0.88634765
     PreviewOffset: {x: 2.4132369, y: -1.0660274}
+    PreviewRasterPadding: 0
     MapSize: 63.080044
     MapOffset: {x: -1.1959717, y: 9.737556}
     FacingCenterX: 0
@@ -133,6 +140,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Shared_Priest
     PreviewScale: 0.90331507
     PreviewOffset: {x: 1.4152308, y: -0.34458733}
+    PreviewRasterPadding: 0
     MapSize: 66.6833
     MapOffset: {x: -0.64705163, y: 10.074327}
     FacingCenterX: 0
@@ -148,6 +156,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Knight
     PreviewScale: 0.9571809
     PreviewOffset: {x: 0.98221517, y: 0.32337737}
+    PreviewRasterPadding: 0.022711622
     MapSize: 104.20655
     MapOffset: {x: -0.9884285, y: 19.539537}
     FacingCenterX: 0
@@ -163,6 +172,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Catapult
     PreviewScale: 0.9083675
     PreviewOffset: {x: -0.48852718, y: -0.20149302}
+    PreviewRasterPadding: 0
     MapSize: 64.39535
     MapOffset: {x: -0.49688375, y: 8.864341}
     FacingCenterX: 0
@@ -178,6 +188,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_SpearMilitia
     PreviewScale: 0.92415434
     PreviewOffset: {x: 1.5163184, y: -0.21779299}
+    PreviewRasterPadding: 0.03898446
     MapSize: 67.96541
     MapOffset: {x: -0.98403335, y: 11.472755}
     FacingCenterX: 0
@@ -193,6 +204,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_SwordMilitia
     PreviewScale: 0.71946776
     PreviewOffset: {x: 0.36292076, y: -0.31906414}
+    PreviewRasterPadding: 0.030215573
     MapSize: 76.59142
     MapOffset: {x: 2.8886504, y: 7.733635}
     FacingCenterX: 0
@@ -208,6 +220,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_CrossbowMilitia
     PreviewScale: 0.78205717
     PreviewOffset: {x: 1.7187259, y: -1.3783175}
+    PreviewRasterPadding: 0.03169142
     MapSize: 70.88957
     MapOffset: {x: 0.34864378, y: 9.14654}
     FacingCenterX: 0
@@ -223,6 +236,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_CitizenCavalry
     PreviewScale: 1.0476347
     PreviewOffset: {x: 2.140824, y: 0.85023403}
+    PreviewRasterPadding: 0
     MapSize: 84.97882
     MapOffset: {x: -3.2902853, y: 14.033562}
     FacingCenterX: 0
@@ -238,6 +252,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Halberdier
     PreviewScale: 1.044927
     PreviewOffset: {x: 6.1411123, y: 1.8199801}
+    PreviewRasterPadding: 0
     MapSize: 66.72937
     MapOffset: {x: 1.3964013, y: 11.8104515}
     FacingCenterX: 0
@@ -253,6 +268,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_WarhammerInfantry
     PreviewScale: 0.91620576
     PreviewOffset: {x: 4.524679, y: -0.22231507}
+    PreviewRasterPadding: 0.023727344
     MapSize: 59.988956
     MapOffset: {x: -0.00479224, y: 7.7414875}
     FacingCenterX: 0
@@ -268,6 +284,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Ballista
     PreviewScale: 0.9204507
     PreviewOffset: {x: 0.35800016, y: -2.2221053}
+    PreviewRasterPadding: 0
     MapSize: 59.878788
     MapOffset: {x: -5.527878, y: 4.3976126}
     FacingCenterX: 0
@@ -283,6 +300,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_PeasantLevy
     PreviewScale: 0.8049406
     PreviewOffset: {x: 6.467984, y: -4.583246}
+    PreviewRasterPadding: 0.027007123
     MapSize: 78.01662
     MapOffset: {x: 1.015732, y: 14.595673}
     FacingCenterX: 0
@@ -298,6 +316,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_CrossbowMilitia_TowerShield
     PreviewScale: 0.75475544
     PreviewOffset: {x: 5.765625, y: -1.734375}
+    PreviewRasterPadding: 0.04050405
     MapSize: 73.99785
     MapOffset: {x: -3.666121, y: 9.939312}
     FacingCenterX: 0
@@ -313,6 +332,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Shared_Falcon
     PreviewScale: 0.96882564
     PreviewOffset: {x: 0.645576, y: 1.7147083}
+    PreviewRasterPadding: 0
     MapSize: 62.498917
     MapOffset: {x: -9.57491, y: 9.026001}
     FacingCenterX: 0
@@ -328,6 +348,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_PegasusKnight
     PreviewScale: 1.0622169
     PreviewOffset: {x: 0.10283025, y: 1.17239}
+    PreviewRasterPadding: 0
     MapSize: 86.598595
     MapOffset: {x: -1.4502158, y: 15.831885}
     FacingCenterX: 0
@@ -343,6 +364,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_WyvernKnight
     PreviewScale: 0.758059
     PreviewOffset: {x: -0.9271071, y: 4.0364676}
+    PreviewRasterPadding: 0.028677357
     MapSize: 164.05905
     MapOffset: {x: -3.738325, y: 11.474908}
     FacingCenterX: 0
@@ -358,6 +380,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_LongbowGuard
     PreviewScale: 0.8968285
     PreviewOffset: {x: -6.279487, y: -2.7416604}
+    PreviewRasterPadding: 0.02424001
     MapSize: 65.455124
     MapOffset: {x: -1.1965784, y: 12.660665}
     FacingCenterX: 0
@@ -373,6 +396,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_PistolCavalry
     PreviewScale: 0.6099873
     PreviewOffset: {x: 1.7252715, y: -1.2909737}
+    PreviewRasterPadding: 0
     MapSize: 142.79863
     MapOffset: {x: -3.8674111, y: 17.585964}
     FacingCenterX: 0
@@ -388,6 +412,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Elliott_Level1
     PreviewScale: 0.9839363
     PreviewOffset: {x: -13.357489, y: -0.2224667}
+    PreviewRasterPadding: 0.022094043
     MapSize: 55.64486
     MapOffset: {x: 14.518692, y: 7.6074753}
     FacingCenterX: 0
@@ -403,6 +428,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Elliott_Level2
     PreviewScale: 1.0801216
     PreviewOffset: {x: -12.8653965, y: 2.0847507}
+    PreviewRasterPadding: 0.020126557
     MapSize: 55.601555
     MapOffset: {x: 14.466926, y: 7.586769}
     FacingCenterX: 0
@@ -418,6 +444,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Elliott_Level3
     PreviewScale: 1.0422225
     PreviewOffset: {x: -1.042544, y: 1.1353111}
+    PreviewRasterPadding: 0.020858435
     MapSize: 55.55832
     MapOffset: {x: 1.0513219, y: 7.5660954}
     FacingCenterX: 0
@@ -433,6 +460,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Elliott_Level4
     PreviewScale: 1.0171036
     PreviewOffset: {x: -1.3168168, y: 0.5288029}
+    PreviewRasterPadding: 0.021373566
     MapSize: 55.56386
     MapOffset: {x: 0.3847352, y: 7.647976}
     FacingCenterX: 0
@@ -448,6 +476,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Elliott_Level5
     PreviewScale: 1.0339512
     PreviewOffset: {x: -12.914755, y: 1.368743}
+    PreviewRasterPadding: 0.021025298
     MapSize: 55.775177
     MapOffset: {x: 14.5121, y: 7.1826706}
     FacingCenterX: 0
@@ -463,6 +492,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Level1Caravan
     PreviewScale: 1.1078036
     PreviewOffset: {x: 6.76987, y: 24.662287}
+    PreviewRasterPadding: 0.019623632
     MapSize: 49.22
     MapOffset: {x: 0, y: -19}
     FacingCenterX: 0
@@ -478,6 +508,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Level2Caravan
     PreviewScale: 1.1007395
     PreviewOffset: {x: 6.804938, y: 24.556885}
+    PreviewRasterPadding: 0.019749569
     MapSize: 49.22
     MapOffset: {x: 0, y: -19}
     FacingCenterX: 0
@@ -493,6 +524,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Level3Caravan
     PreviewScale: 1.1313505
     PreviewOffset: {x: 6.612658, y: 25.250916}
+    PreviewRasterPadding: 0.019215204
     MapSize: 49.22
     MapOffset: {x: 0, y: -19}
     FacingCenterX: 0
@@ -508,6 +540,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Level4Caravan
     PreviewScale: 1.1148677
     PreviewOffset: {x: 6.358618, y: 24.864233}
+    PreviewRasterPadding: 0.019499293
     MapSize: 49.22
     MapOffset: {x: 0, y: -19}
     FacingCenterX: 0
@@ -523,6 +556,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Level5Caravan
     PreviewScale: 1.1242864
     PreviewOffset: {x: 6.213973, y: 25.079813}
+    PreviewRasterPadding: 0.019335937
     MapSize: 49.22
     MapOffset: {x: 0, y: -19}
     FacingCenterX: 0
@@ -538,6 +572,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_UpgradeCombination00
     PreviewScale: 1.8253758
     PreviewOffset: {x: -1.2492638, y: 19.07042}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -553,6 +588,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_UpgradeCombination01
     PreviewScale: 1.9951596
     PreviewOffset: {x: 0, y: 23.071022}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -568,6 +604,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_UpgradeCombination02
     PreviewScale: 1.8431131
     PreviewOffset: {x: 0, y: 19.473854}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -583,6 +620,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_UpgradeCombination04
     PreviewScale: 1.7866423
     PreviewOffset: {x: -0.72151566, y: 20.097713}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -598,6 +636,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_UpgradeCombination05
     PreviewScale: 2.004352
     PreviewOffset: {x: -0.092041016, y: 23.085815}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -613,6 +652,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_UpgradeCombination07
     PreviewScale: 2.0098717
     PreviewOffset: {x: 0, y: 23.460083}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -628,6 +668,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_UpgradeCombination09
     PreviewScale: 1.8290591
     PreviewOffset: {x: 0, y: 19.015411}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -643,6 +684,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_UpgradeCombination12
     PreviewScale: 2.0187776
     PreviewOffset: {x: 0, y: 23.376976}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -658,6 +700,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_Site
     PreviewScale: 1.287917
     PreviewOffset: {x: 0, y: 6.665001}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -673,6 +716,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_SiteStone
     PreviewScale: 1.2382904
     PreviewOffset: {x: 0, y: 5.4820023}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -688,6 +732,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Will_Caravan_Body
     PreviewScale: 1
     PreviewOffset: {x: 0, y: 0}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -703,6 +748,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_MusketShot
     PreviewScale: 1.7794243
     PreviewOffset: {x: 0.33860016, y: 20.079102}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -718,6 +764,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_GreekFireShot
     PreviewScale: 1.8262143
     PreviewOffset: {x: -0.92531204, y: 19.183056}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -733,6 +780,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_Musket01
     PreviewScale: 2.002038
     PreviewOffset: {x: 0.09082031, y: 22.93151}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -748,6 +796,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_Musket02
     PreviewScale: 1.8400136
     PreviewOffset: {x: 0, y: 19.589203}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -763,6 +812,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_Musket03
     PreviewScale: 2.0003502
     PreviewOffset: {x: 0, y: 22.993774}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -778,6 +828,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_Musket04
     PreviewScale: 1.8018003
     PreviewOffset: {x: 1.0237808, y: 19.784523}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -793,6 +844,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_Musket05
     PreviewScale: 2.0098717
     PreviewOffset: {x: 0, y: 23.460083}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -808,6 +860,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_Musket06
     PreviewScale: 1.8191236
     PreviewOffset: {x: 0.11727142, y: 19.166016}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -823,6 +876,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_Musket07
     PreviewScale: 2.0019107
     PreviewOffset: {x: 0, y: 23.643188}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -838,6 +892,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_GreekFire01
     PreviewScale: 1.9968474
     PreviewOffset: {x: -1.2266998, y: 23.068382}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -853,6 +908,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_GreekFire02
     PreviewScale: 1.8095703
     PreviewOffset: {x: 0.24614716, y: 20.338005}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -868,6 +924,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_GreekFire03
     PreviewScale: 2.004076
     PreviewOffset: {x: 0.0067367554, y: 23.13256}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -883,6 +940,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_GreekFire04
     PreviewScale: 1.7613791
     PreviewOffset: {x: -0.026313782, y: 20.660156}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -898,6 +956,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_GreekFire05
     PreviewScale: 2.017833
     PreviewOffset: {x: -0.091552734, y: 23.276978}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -913,6 +972,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_GreekFire06
     PreviewScale: 1.8294837
     PreviewOffset: {x: 0.02646637, y: 19.064629}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -928,6 +988,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Will_Watchtower_GreekFire07
     PreviewScale: 2.0101902
     PreviewOffset: {x: -0.009017944, y: 23.314987}
+    PreviewRasterPadding: 0
     MapSize: 46
     MapOffset: {x: 0, y: 3}
     FacingCenterX: 0
@@ -943,6 +1004,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Karl_Level1
     PreviewScale: 0.66938543
     PreviewOffset: {x: -1.4941766, y: -3.1110322}
+    PreviewRasterPadding: 0
     MapSize: 137.6256
     MapOffset: {x: 4.3072968, y: 32.764786}
     FacingCenterX: 0
@@ -958,6 +1020,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Karl_Level2
     PreviewScale: 0.70514065
     PreviewOffset: {x: -1.1949784, y: -2.6234517}
+    PreviewRasterPadding: 0
     MapSize: 137.6256
     MapOffset: {x: 4.2659674, y: 32.816444}
     FacingCenterX: 0
@@ -973,6 +1036,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Karl_Level3
     PreviewScale: 0.7073727
     PreviewOffset: {x: -1.2614594, y: -2.6189945}
+    PreviewRasterPadding: 0
     MapSize: 137.6256
     MapOffset: {x: 4.275207, y: 32.805954}
     FacingCenterX: 0
@@ -988,6 +1052,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Karl_Level4
     PreviewScale: 0.68221265
     PreviewOffset: {x: -1.5995319, y: -3.1596222}
+    PreviewRasterPadding: 0
     MapSize: 137.6256
     MapOffset: {x: 4.3304663, y: 32.813217}
     FacingCenterX: 0
@@ -1003,6 +1068,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Karl_Level5
     PreviewScale: 0.6626851
     PreviewOffset: {x: -1.6532842, y: -3.608841}
+    PreviewRasterPadding: 0
     MapSize: 137.6256
     MapOffset: {x: 4.3328986, y: 32.823006}
     FacingCenterX: 0
@@ -1018,6 +1084,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_GoblinBoy
     PreviewScale: 0.9905131
     PreviewOffset: {x: 2.999016, y: 2.05064}
+    PreviewRasterPadding: 0
     MapSize: 65.65242
     MapOffset: {x: 0.10470881, y: 9.678112}
     FacingCenterX: 0
@@ -1033,6 +1100,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_GoblinJavelinThrower
     PreviewScale: 0.91234994
     PreviewOffset: {x: 0.013146773, y: 0.41998124}
+    PreviewRasterPadding: 0
     MapSize: 65.591125
     MapOffset: {x: 0.104611054, y: 10.167358}
     FacingCenterX: 0
@@ -1048,6 +1116,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_Bat
     PreviewScale: 1.1572059
     PreviewOffset: {x: 2.8816686, y: 2.2911682}
+    PreviewRasterPadding: 0
     MapSize: 65.685715
     MapOffset: {x: -3.8238094, y: 13.061904}
     FacingCenterX: 0
@@ -1063,6 +1132,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_ArmoredBoarRider
     PreviewScale: 0.96467394
     PreviewOffset: {x: 0.046875, y: 1.1019993}
+    PreviewRasterPadding: 0
     MapSize: 91.12444
     MapOffset: {x: 0, y: 19.474861}
     FacingCenterX: 0
@@ -1078,6 +1148,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_OgreWarrior
     PreviewScale: 0.9463315
     PreviewOffset: {x: 1.921875, y: -0.3641243}
+    PreviewRasterPadding: 0
     MapSize: 122.058075
     MapOffset: {x: 0, y: 12.061678}
     FacingCenterX: 0
@@ -1093,6 +1164,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_GoblinHighPriest
     PreviewScale: 0.9748641
     PreviewOffset: {x: 2.296875, y: 0.5943756}
+    PreviewRasterPadding: 0
     MapSize: 63.25383
     MapOffset: {x: 0, y: 8.71188}
     FacingCenterX: 0
@@ -1108,6 +1180,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_ArmoredGoblin
     PreviewScale: 1.069039
     PreviewOffset: {x: 2.1981022, y: -2.9556699}
+    PreviewRasterPadding: 0
     MapSize: 55.18008
     MapOffset: {x: 0, y: 12.185751}
     FacingCenterX: 0
@@ -1123,6 +1196,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_BoarRider
     PreviewScale: 1.0891918
     PreviewOffset: {x: 1.7345443, y: -1.6045127}
+    PreviewRasterPadding: 0
     MapSize: 63.22861
     MapOffset: {x: 0, y: 15.050238}
     FacingCenterX: 0
@@ -1138,6 +1212,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_Ogre
     PreviewScale: 2.0323539
     PreviewOffset: {x: 9.875587, y: 11.978912}
+    PreviewRasterPadding: 0
     MapSize: 51.55659
     MapOffset: {x: 0, y: -6.007226}
     FacingCenterX: 0
@@ -1153,6 +1228,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_GoblinShaman
     PreviewScale: 1.1129756
     PreviewOffset: {x: 2.5490642, y: -2.5495973}
+    PreviewRasterPadding: 0
     MapSize: 57.405815
     MapOffset: {x: 0, y: 13.646141}
     FacingCenterX: 0
@@ -1168,6 +1244,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_RobinHood_Level1_Aiming
     PreviewScale: 1.1775757
     PreviewOffset: {x: 1.6204559, y: 5.7228317}
+    PreviewRasterPadding: 0
     MapSize: 56
     MapOffset: {x: 1.1, y: 5.35}
     FacingCenterX: 0
@@ -1183,6 +1260,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_RobinHood_Level2_Aiming
     PreviewScale: 1.1799684
     PreviewOffset: {x: 1.6677865, y: 5.667802}
+    PreviewRasterPadding: 0
     MapSize: 56
     MapOffset: {x: 1.1, y: 5.35}
     FacingCenterX: 0
@@ -1198,6 +1276,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_RobinHood_Level3_Aiming
     PreviewScale: 1.1919315
     PreviewOffset: {x: 1.1251855, y: 6.1630726}
+    PreviewRasterPadding: 0
     MapSize: 56
     MapOffset: {x: 1.1, y: 5.35}
     FacingCenterX: 0
@@ -1213,6 +1292,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_RobinHood_Level4_Aiming
     PreviewScale: 1.1919315
     PreviewOffset: {x: 0.2997347, y: 6.1630726}
+    PreviewRasterPadding: 0
     MapSize: 56
     MapOffset: {x: 1.1, y: 5.35}
     FacingCenterX: 0
@@ -1228,6 +1308,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_RobinHood_Level5_Aiming
     PreviewScale: 1.1895388
     PreviewOffset: {x: -0.41565585, y: 6.108042}
+    PreviewRasterPadding: 0
     MapSize: 56
     MapOffset: {x: 1.1, y: 5.35}
     FacingCenterX: 0
@@ -1241,8 +1322,9 @@ MonoBehaviour:
       height: 0.6
   - UnitId: Northern_Hunter
     PreviewSpriteKey: Crown_IdlePreview_Northern_Hunter
-    PreviewScale: 0.82797194
-    PreviewOffset: {x: 0.860154, y: 2.2330437}
+    PreviewScale: 0.7616767
+    PreviewOffset: {x: 0.18246931, y: 0.7082529}
+    PreviewRasterPadding: 0
     MapSize: 82
     MapOffset: {x: -3.2629733, y: 8.238754}
     FacingCenterX: 0
@@ -1258,6 +1340,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Northern_Ascetic
     PreviewScale: 0.8974185
     PreviewOffset: {x: 1.5377159, y: -1.3900948}
+    PreviewRasterPadding: 0.024224073
     MapSize: 56.8
     MapOffset: {x: 0, y: 6.5}
     FacingCenterX: 0
@@ -1273,6 +1356,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Northern_VikingWarrior
     PreviewScale: 0.74472153
     PreviewOffset: {x: -4.5646143, y: -0.20871091}
+    PreviewRasterPadding: 0
     MapSize: 85.8
     MapOffset: {x: 11.070307, y: 11.106745}
     FacingCenterX: 0
@@ -1288,6 +1372,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Northern_VikingAxeman
     PreviewScale: 0.9525379
     PreviewOffset: {x: 1.5769541, y: -0.045597076}
+    PreviewRasterPadding: 0
     MapSize: 62.48
     MapOffset: {x: 0, y: 9.050001}
     FacingCenterX: 0
@@ -1301,8 +1386,9 @@ MonoBehaviour:
       height: 0
   - UnitId: Northern_Streltsy
     PreviewSpriteKey: Crown_IdlePreview_Northern_Streltsy
-    PreviewScale: 0.7242965
-    PreviewOffset: {x: 1.280684, y: -0.36832166}
+    PreviewScale: 0.7277436
+    PreviewOffset: {x: 3.6195962, y: -0.20975137}
+    PreviewRasterPadding: 0
     MapSize: 80
     MapOffset: {x: 2.4913502, y: 8.128028}
     FacingCenterX: 0
@@ -1318,6 +1404,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Northern_IceWitch
     PreviewScale: 0.8138587
     PreviewOffset: {x: 1.921875, y: 0.65625}
+    PreviewRasterPadding: 0.026711185
     MapSize: 62
     MapOffset: {x: 0, y: 3.3}
     FacingCenterX: 0
@@ -1333,6 +1420,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Northern_HalfMammoth
     PreviewScale: 0.80774456
     PreviewOffset: {x: 4.290209, y: 0.140625}
+    PreviewRasterPadding: 0.026913373
     MapSize: 151.20001
     MapOffset: {x: 0, y: 12.070206}
     FacingCenterX: 0
@@ -1348,6 +1436,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Northern_FrostDragon
     PreviewScale: 1.0038214
     PreviewOffset: {x: 1.816407, y: 0.5115242}
+    PreviewRasterPadding: 0.021656374
     MapSize: 170
     MapOffset: {x: 0, y: 20}
     FacingCenterX: 0
@@ -1361,8 +1450,9 @@ MonoBehaviour:
       height: 0
   - UnitId: Northern_BorderGuard
     PreviewSpriteKey: Crown_IdlePreview_Northern_BorderGuard
-    PreviewScale: 0.73598605
-    PreviewOffset: {x: 1.4461759, y: -0.5632942}
+    PreviewScale: 0.7785234
+    PreviewOffset: {x: 0.6243547, y: 0.18025851}
+    PreviewRasterPadding: 0
     MapSize: 80
     MapOffset: {x: 0.13840914, y: 8.958478}
     FacingCenterX: 0
@@ -1378,6 +1468,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Northern_WarriorMonk
     PreviewScale: 1.0074729
     PreviewOffset: {x: -0.515625, y: -0.328125}
+    PreviewRasterPadding: 0.021577882
     MapSize: 82
     MapOffset: {x: 0.8, y: 20.2}
     FacingCenterX: 0
@@ -1393,6 +1484,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Northern_OrthodoxPriest
     PreviewScale: 0.87703806
     PreviewOffset: {x: -0.984375, y: -0.328125}
+    PreviewRasterPadding: 0
     MapSize: 70.18
     MapOffset: {x: 3.9735088, y: 10.605438}
     FacingCenterX: 0
@@ -1408,6 +1500,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Northern_FrostWyvern
     PreviewScale: 0.96189535
     PreviewOffset: {x: -0.29203123, y: -2.2433593}
+    PreviewRasterPadding: 0
     MapSize: 103.68
     MapOffset: {x: -4, y: 17.37372}
     FacingCenterX: 0
@@ -1423,6 +1516,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Northern_BearCavalry
     PreviewScale: 1.0115489
     PreviewOffset: {x: 1.265625, y: -0.515625}
+    PreviewRasterPadding: 0
     MapSize: 84
     MapOffset: {x: 2.4, y: 21.5}
     FacingCenterX: 0
@@ -1438,6 +1532,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Northern_PolarBear
     PreviewScale: 0.70788044
     PreviewOffset: {x: 0, y: 0.140625}
+    PreviewRasterPadding: 0
     MapSize: 155
     MapOffset: {x: 0, y: -8.370351}
     FacingCenterX: 0
@@ -1453,6 +1548,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Assassin
     PreviewScale: 0.95652175
     PreviewOffset: {x: 0.375, y: 1.3862286}
+    PreviewRasterPadding: 0
     MapSize: 57.85
     MapOffset: {x: 0.35600007, y: 5.5629997}
     FacingCenterX: 0
@@ -1468,6 +1564,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_GoblinMortar
     PreviewScale: 0.7551528
     PreviewOffset: {x: 0.03433895, y: -2.956774}
+    PreviewRasterPadding: 0
     MapSize: 74.4
     MapOffset: {x: 0, y: 3.8000011}
     FacingCenterX: 0
@@ -1483,6 +1580,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Northern_BoyarCavalry
     PreviewScale: 0.8444294
     PreviewOffset: {x: 1.21875, y: 0.609375}
+    PreviewRasterPadding: 0
     MapSize: 102
     MapOffset: {x: 2.2, y: 20.36842}
     FacingCenterX: 0
@@ -1498,6 +1596,7 @@ MonoBehaviour:
     PreviewSpriteKey: Grizzik_L1_Idle_A_Preview
     PreviewScale: 0.9769022
     PreviewOffset: {x: 0.1875, y: 0.5625}
+    PreviewRasterPadding: 0
     MapSize: 59
     MapOffset: {x: 0, y: 7.629984}
     FacingCenterX: 0
@@ -1513,6 +1612,7 @@ MonoBehaviour:
     PreviewSpriteKey: Grizzik_L2_Idle_A_Preview
     PreviewScale: 0.9748641
     PreviewOffset: {x: 0.1875, y: 0.515625}
+    PreviewRasterPadding: 0
     MapSize: 59
     MapOffset: {x: 0, y: 7.6770334}
     FacingCenterX: 0
@@ -1528,6 +1628,7 @@ MonoBehaviour:
     PreviewSpriteKey: Grizzik_L3_Idle_A_Preview
     PreviewScale: 0.9789402
     PreviewOffset: {x: 0.1875, y: 0.609375}
+    PreviewRasterPadding: 0
     MapSize: 59
     MapOffset: {x: 0, y: 7.629984}
     FacingCenterX: 0
@@ -1543,6 +1644,7 @@ MonoBehaviour:
     PreviewSpriteKey: Grizzik_L4_Idle_A_Preview
     PreviewScale: 0.9789402
     PreviewOffset: {x: -0.5625, y: 0.609375}
+    PreviewRasterPadding: 0
     MapSize: 59
     MapOffset: {x: 0, y: 7.6770334}
     FacingCenterX: 0
@@ -1558,6 +1660,7 @@ MonoBehaviour:
     PreviewSpriteKey: Grizzik_L5_Idle_A_Preview
     PreviewScale: 0.98097825
     PreviewOffset: {x: -0.984375, y: 0.65625}
+    PreviewRasterPadding: 0
     MapSize: 59
     MapOffset: {x: 0, y: 7.6770334}
     FacingCenterX: 0
@@ -1573,6 +1676,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_Warrior_Idle_A_Preview
     PreviewScale: 0.9585598
     PreviewOffset: {x: 0.1875, y: -0.234375}
+    PreviewRasterPadding: 0
     MapSize: 52.93684
     MapOffset: {x: 0.74930537, y: 5.399915}
     FacingCenterX: 0
@@ -1588,6 +1692,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_Spearman_Idle_A_Preview
     PreviewScale: 1.0115489
     PreviewOffset: {x: 0.046875, y: 0.046875}
+    PreviewRasterPadding: 0
     MapSize: 61.393887
     MapOffset: {x: 0, y: 10.52194}
     FacingCenterX: 0
@@ -1603,6 +1708,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_OGR_Idle_01_Preview
     PreviewScale: 2.0323539
     PreviewOffset: {x: 9.875587, y: 11.978912}
+    PreviewRasterPadding: 0
     MapSize: 51.55659
     MapOffset: {x: 0, y: -6.007226}
     FacingCenterX: 0
@@ -1618,6 +1724,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_Archer_Idle_A_Preview
     PreviewScale: 0.9605978
     PreviewOffset: {x: 0.890625, y: -0.375}
+    PreviewRasterPadding: 0
     MapSize: 52.983032
     MapOffset: {x: 0.6865823, y: 5.54796}
     FacingCenterX: 0
@@ -1633,6 +1740,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_Bomber_Idle_A_Preview
     PreviewScale: 0.96467394
     PreviewOffset: {x: 0.75, y: -0.28125}
+    PreviewRasterPadding: 0
     MapSize: 52.983032
     MapOffset: {x: 1.0351549, y: 5.5057087}
     FacingCenterX: 0
@@ -1648,6 +1756,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_BOAR_GrizzikFusion_Idle_A_Preview
     PreviewScale: 0.97051346
     PreviewOffset: {x: 1.133043, y: -10.557901}
+    PreviewRasterPadding: 0
     MapSize: 56.29328
     MapOffset: {x: 0.67307186, y: 8.922201}
     FacingCenterX: 0
@@ -1663,6 +1772,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_Samurai_Idle_A_Preview
     PreviewScale: 0.9830163
     PreviewOffset: {x: -0.234375, y: -0.09375}
+    PreviewRasterPadding: 0
     MapSize: 82.20484
     MapOffset: {x: 23.652056, y: 5.313743}
     FacingCenterX: 0
@@ -1678,6 +1788,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_Ranger_Idle_A_Preview
     PreviewScale: 0.9850544
     PreviewOffset: {x: 2.015625, y: -0.09375}
+    PreviewRasterPadding: 0
     MapSize: 51.52223
     MapOffset: {x: 1.2173697, y: 5.2688546}
     FacingCenterX: 0
@@ -1693,6 +1804,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_BurstBlade_Idle_A_Preview
     PreviewScale: 0.92407286
     PreviewOffset: {x: 5.8770285, y: -1.508501}
+    PreviewRasterPadding: 0
     MapSize: 56.368153
     MapOffset: {x: 0.39741266, y: 7.6803527}
     FacingCenterX: 0
@@ -1708,6 +1820,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_BoarSwordsman_Idle_A_Preview
     PreviewScale: 0.6508152
     PreviewOffset: {x: 0.375, y: -0.140625}
+    PreviewRasterPadding: 0
     MapSize: 97.67519
     MapOffset: {x: 2.0905416, y: 9.394007}
     FacingCenterX: 0
@@ -1723,6 +1836,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_OgreSwordsman_Idle_A_Preview
     PreviewScale: 0.86277175
     PreviewOffset: {x: 2.25, y: -0.375}
+    PreviewRasterPadding: 0
     MapSize: 146.54764
     MapOffset: {x: 12.068927, y: 8.969889}
     FacingCenterX: 0
@@ -1738,6 +1852,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_HappyOgre_Idle_A_Preview
     PreviewScale: 0.67527175
     PreviewOffset: {x: -1.40625, y: 0.09375}
+    PreviewRasterPadding: 0
     MapSize: 162.36641
     MapOffset: {x: 11.15212, y: 7.077287}
     FacingCenterX: 0
@@ -1753,6 +1868,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_OgreSpearman_Idle_A_Preview
     PreviewScale: 1.0074729
     PreviewOffset: {x: 0.375, y: 0.328125}
+    PreviewRasterPadding: 0
     MapSize: 187.33101
     MapOffset: {x: 4.0655265, y: 44.934692}
     FacingCenterX: 0
@@ -1768,6 +1884,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_FireLancer_Idle_A_Preview
     PreviewScale: 0.9157609
     PreviewOffset: {x: 1.59375, y: 0.09375}
+    PreviewRasterPadding: 0
     MapSize: 74.373116
     MapOffset: {x: 7.763613, y: 5.1131587}
     FacingCenterX: 0
@@ -1783,6 +1900,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_BlastFist_Preview
     PreviewScale: 0.7004944
     PreviewOffset: {x: 0.77433884, y: 0.046845436}
+    PreviewRasterPadding: 0
     MapSize: 156.22725
     MapOffset: {x: 6.4331856, y: 7.4004226}
     FacingCenterX: 0
@@ -1798,6 +1916,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_BurstSamurai_Preview
     PreviewScale: 0.9994229
     PreviewOffset: {x: -0.51281106, y: 0.0044674873}
+    PreviewRasterPadding: 0
     MapSize: 82.20484
     MapOffset: {x: 23.652056, y: 5.313743}
     FacingCenterX: 0
@@ -1813,6 +1932,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_BoarLancer_Idle_A_Preview
     PreviewScale: 0.8179348
     PreviewOffset: {x: 4.012369, y: -1.0950527}
+    PreviewRasterPadding: 0
     MapSize: 98.99512
     MapOffset: {x: 2.118792, y: 9.791876}
     FacingCenterX: 0
@@ -1828,6 +1948,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_SamuraiArcher_Preview
     PreviewScale: 0.9552157
     PreviewOffset: {x: 1.722594, y: 2.146553}
+    PreviewRasterPadding: 0
     MapSize: 80.19562
     MapOffset: {x: 18.92757, y: 8.074127}
     FacingCenterX: 0
@@ -1843,6 +1964,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_Outlaw_Preview
     PreviewScale: 1.0273633
     PreviewOffset: {x: 6.4073515, y: -0.015904188}
+    PreviewRasterPadding: 0
     MapSize: 49.20476
     MapOffset: {x: 1.1379092, y: 5.1707606}
     FacingCenterX: 0
@@ -1858,6 +1980,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_ForestRanger_Idle_A_Preview
     PreviewScale: 0.82608694
     PreviewOffset: {x: 0.796875, y: -0.1875}
+    PreviewRasterPadding: 0
     MapSize: 66.416916
     MapOffset: {x: -0.4833837, y: 7.07855}
     FacingCenterX: 0
@@ -1873,6 +1996,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_HalberdCavalry_Preview
     PreviewScale: 0.98913044
     PreviewOffset: {x: 0.46875, y: -0.234375}
+    PreviewRasterPadding: 0
     MapSize: 90.79422
     MapOffset: {x: 5.356164, y: 7.953306}
     FacingCenterX: 0
@@ -1888,6 +2012,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_BoarKingCavalry_Preview
     PreviewScale: 0.98168737
     PreviewOffset: {x: -0.007743381, y: 0.046825647}
+    PreviewRasterPadding: 0
     MapSize: 147.32677
     MapOffset: {x: 14.651279, y: 10.635319}
     FacingCenterX: 0
@@ -1903,6 +2028,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_ForestCavalry_Preview
     PreviewScale: 0.8688859
     PreviewOffset: {x: 0.890625, y: -0.09375}
+    PreviewRasterPadding: 0
     MapSize: 77.100426
     MapOffset: {x: 0.10892444, y: 10.259844}
     FacingCenterX: 0
@@ -1918,6 +2044,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_BoarArcher_Idle_A_Preview
     PreviewScale: 0.7201087
     PreviewOffset: {x: 0.28125, y: 0.1875}
+    PreviewRasterPadding: 0
     MapSize: 88.33204
     MapOffset: {x: -0.8541274, y: 7.9095078}
     FacingCenterX: 0
@@ -1933,6 +2060,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_FireLanceCavalry_Preview
     PreviewScale: 0.9789402
     PreviewOffset: {x: 1.171875, y: -0.140625}
+    PreviewRasterPadding: 0
     MapSize: 94.89926
     MapOffset: {x: 13.026575, y: 7.5770874}
     FacingCenterX: 0
@@ -1948,6 +2076,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_WarfireRanger_Preview
     PreviewScale: 1.0237771
     PreviewOffset: {x: -0.75, y: 0.046875}
+    PreviewRasterPadding: 0
     MapSize: 50.916603
     MapOffset: {x: 0.10549019, y: 5.6847057}
     FacingCenterX: 0
@@ -1963,6 +2092,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_BoarBomber_Idle_A_Preview
     PreviewScale: 0.69972825
     PreviewOffset: {x: 0.09375, y: 0.28125}
+    PreviewRasterPadding: 0
     MapSize: 88.33205
     MapOffset: {x: 0.38229123, y: 7.4494457}
     FacingCenterX: 0
@@ -1978,6 +2108,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_OgreBomber_Idle_A_Preview
     PreviewScale: 0.7927715
     PreviewOffset: {x: -0.6212721, y: -0.54638696}
+    PreviewRasterPadding: 0
     MapSize: 139.54337
     MapOffset: {x: -0.83262414, y: 10.091047}
     FacingCenterX: 0
@@ -1993,6 +2124,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_RovingCavalry_Preview
     PreviewScale: 0.9076087
     PreviewOffset: {x: 0.46875, y: 0}
+    PreviewRasterPadding: 0
     MapSize: 71.7178
     MapOffset: {x: 1.9312651, y: 9.747292}
     FacingCenterX: 0
@@ -2008,6 +2140,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_OgreBattleAnchor_Preview
     PreviewScale: 1.0028023
     PreviewOffset: {x: -1.7875, y: 0.8378906}
+    PreviewRasterPadding: 0
     MapSize: 109.37781
     MapOffset: {x: 12.609494, y: 6.7381763}
     FacingCenterX: 0
@@ -2023,6 +2156,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_GiantFireLancer_Preview
     PreviewScale: 1.0115489
     PreviewOffset: {x: 0.421875, y: -0.328125}
+    PreviewRasterPadding: 0
     MapSize: 128.01994
     MapOffset: {x: 13.975976, y: 8.387535}
     FacingCenterX: 0
@@ -2038,6 +2172,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_OgreLongClub_Preview
     PreviewScale: 0.921875
     PreviewOffset: {x: 2.390625, y: -0.140625}
+    PreviewRasterPadding: 0
     MapSize: 124.94199
     MapOffset: {x: 10.639165, y: 7.8661222}
     FacingCenterX: 0
@@ -2053,6 +2188,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_ExplosiveHammerCavalry_Preview
     PreviewScale: 0.8097826
     PreviewOffset: {x: 1.875, y: 0.328125}
+    PreviewRasterPadding: 0
     MapSize: 91.20924
     MapOffset: {x: 5.965038, y: 6.968979}
     FacingCenterX: 0
@@ -2068,6 +2204,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_ExplosiveMountedArcher_Preview
     PreviewScale: 0.9830163
     PreviewOffset: {x: 0.234375, y: 0.328125}
+    PreviewRasterPadding: 0
     MapSize: 75.80045
     MapOffset: {x: 0.34408042, y: 14.892662}
     FacingCenterX: 0
@@ -2083,6 +2220,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_ArmoredOgre_Preview
     PreviewScale: 1.0360054
     PreviewOffset: {x: -0.7604141, y: 0.140625}
+    PreviewRasterPadding: 0
     MapSize: 103.94416
     MapOffset: {x: -6.5908065, y: 7.22446}
     FacingCenterX: 0
@@ -2098,6 +2236,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_RocketOgre_Preview
     PreviewScale: 1.0330802
     PreviewOffset: {x: 1.7883824, y: -0.31944656}
+    PreviewRasterPadding: 0
     MapSize: 128.84285
     MapOffset: {x: 7.4079947, y: 8.346339}
     FacingCenterX: 0
@@ -2113,6 +2252,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_ExplosiveArcher_Idle_A_Preview
     PreviewScale: 0.9870924
     PreviewOffset: {x: 0.515625, y: 0.046875}
+    PreviewRasterPadding: 0
     MapSize: 51.743286
     MapOffset: {x: -1.2328339, y: 5.1563964}
     FacingCenterX: 0
@@ -2128,6 +2268,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_OgreHunter_Preview
     PreviewScale: 1.0395821
     PreviewOffset: {x: 1.777967, y: 0.3755417}
+    PreviewRasterPadding: 0
     MapSize: 107.52693
     MapOffset: {x: 3.6470642, y: 8.813694}
     FacingCenterX: 0
@@ -2143,6 +2284,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_OgreArcher_Idle_A_Preview
     PreviewScale: 0.73641306
     PreviewOffset: {x: 0.09375, y: 0.20020866}
+    PreviewRasterPadding: 0
     MapSize: 161.70406
     MapOffset: {x: -2.2107975, y: 9.29208}
     FacingCenterX: 0
@@ -2158,6 +2300,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_GrenadierHunter_Preview
     PreviewScale: 1.0134312
     PreviewOffset: {x: -0.20968041, y: 0.09881306}
+    PreviewRasterPadding: 0
     MapSize: 105.77622
     MapOffset: {x: 3.419833, y: 7.184266}
     FacingCenterX: 0
@@ -2173,6 +2316,7 @@ MonoBehaviour:
     PreviewSpriteKey: Goblin_GrizzikFusion_OgreCrossbow_Preview
     PreviewScale: 0.9850544
     PreviewOffset: {x: 0.75, y: 0.140625}
+    PreviewRasterPadding: 0
     MapSize: 157.95865
     MapOffset: {x: 30.896404, y: 7.0396204}
     FacingCenterX: 0
@@ -2188,6 +2332,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Empire_George_Level1_Preview
     PreviewScale: 0.9805595
     PreviewOffset: {x: 1.9448367, y: 3.2559838}
+    PreviewRasterPadding: 0
     MapSize: 104
     MapOffset: {x: 0, y: 14.599998}
     FacingCenterX: 0
@@ -2203,6 +2348,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Empire_George_Level2_Preview
     PreviewScale: 0.998517
     PreviewOffset: {x: 1.1736693, y: 3.5503435}
+    PreviewRasterPadding: 0
     MapSize: 104
     MapOffset: {x: 0, y: 14.929998}
     FacingCenterX: 0
@@ -2218,6 +2364,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Empire_George_Level3_Preview
     PreviewScale: 1.0005561
     PreviewOffset: {x: 1.7693193, y: 3.577783}
+    PreviewRasterPadding: 0
     MapSize: 104
     MapOffset: {x: 0, y: 14.799999}
     FacingCenterX: 0
@@ -2233,6 +2380,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Empire_George_Level4_Preview
     PreviewScale: 0.980346
     PreviewOffset: {x: 1.1701746, y: 3.1215715}
+    PreviewRasterPadding: 0
     MapSize: 104
     MapOffset: {x: 0, y: 14.779999}
     FacingCenterX: 0
@@ -2248,6 +2396,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Empire_George_Level5_Preview
     PreviewScale: 0.95200133
     PreviewOffset: {x: 0.49593174, y: 2.472024}
+    PreviewRasterPadding: 0
     MapSize: 104
     MapOffset: {x: 0, y: 14.709999}
     FacingCenterX: 0
@@ -2263,6 +2412,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Empire_OrderKnight_Preview
     PreviewScale: 0.9640249
     PreviewOffset: {x: 1.4566295, y: -0.5677593}
+    PreviewRasterPadding: 0.022550382
     MapSize: 104
     MapOffset: {x: 0, y: 22}
     FacingCenterX: 0
@@ -2278,6 +2428,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Empire_SquireCavalry_Preview
     PreviewScale: 0.7527894
     PreviewOffset: {x: 0.06437379, y: -5.1773834}
+    PreviewRasterPadding: 0
     MapSize: 104
     MapOffset: {x: 0, y: 22}
     FacingCenterX: 0
@@ -2293,6 +2444,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level1_Preview
     PreviewScale: 0.9932065
     PreviewOffset: {x: 3.140625, y: -0.09375}
+    PreviewRasterPadding: 0
     MapSize: 59.367
     MapOffset: {x: 1.35, y: 9.073869}
     FacingCenterX: 0
@@ -2308,6 +2460,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level2_Preview
     PreviewScale: 0.98913044
     PreviewOffset: {x: 3.046875, y: 0}
+    PreviewRasterPadding: 0
     MapSize: 59.367
     MapOffset: {x: 1.35, y: 8.931843}
     FacingCenterX: 0
@@ -2323,6 +2476,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level3_Preview
     PreviewScale: 0.98913044
     PreviewOffset: {x: 2.90625, y: -0.09375}
+    PreviewRasterPadding: 0
     MapSize: 59.367
     MapOffset: {x: 1.35, y: 9.026526}
     FacingCenterX: 0
@@ -2338,6 +2492,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level4_Preview
     PreviewScale: 0.99524456
     PreviewOffset: {x: 1.828125, y: -0.140625}
+    PreviewRasterPadding: 0
     MapSize: 59.367
     MapOffset: {x: 1.35, y: 9.168553}
     FacingCenterX: 0
@@ -2353,6 +2508,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level5_Preview
     PreviewScale: 1.0013587
     PreviewOffset: {x: -1.921875, y: 0}
+    PreviewRasterPadding: 0
     MapSize: 59.367
     MapOffset: {x: 1.35, y: 9.168553}
     FacingCenterX: 0
@@ -2368,6 +2524,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Morgan_Level1_Preview
     PreviewScale: 0.7687664
     PreviewOffset: {x: -0.27000046, y: 1.2744808}
+    PreviewRasterPadding: 0.028277941
     MapSize: 164.05905
     MapOffset: {x: -3.738325, y: 11.474908}
     FacingCenterX: 0
@@ -2383,6 +2540,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Morgan_Level2_Preview
     PreviewScale: 0.7703228
     PreviewOffset: {x: -0.23420298, y: 1.2744808}
+    PreviewRasterPadding: 0.028220806
     MapSize: 164.05905
     MapOffset: {x: -3.738325, y: 11.474908}
     FacingCenterX: 0
@@ -2398,6 +2556,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Morgan_Level3_Preview
     PreviewScale: 0.7703228
     PreviewOffset: {x: -0.23420298, y: 1.3102779}
+    PreviewRasterPadding: 0.028220806
     MapSize: 164.05905
     MapOffset: {x: -3.738325, y: 11.474908}
     FacingCenterX: 0
@@ -2413,6 +2572,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Morgan_Level4_Preview
     PreviewScale: 0.7687664
     PreviewOffset: {x: -0.27000046, y: 1.3102779}
+    PreviewRasterPadding: 0.028277941
     MapSize: 164.05905
     MapOffset: {x: -3.738325, y: 11.474908}
     FacingCenterX: 0
@@ -2428,6 +2588,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Morgan_Level5_Preview
     PreviewScale: 0.7656536
     PreviewOffset: {x: -0.27000046, y: 1.2744808}
+    PreviewRasterPadding: 0.028392905
     MapSize: 164.05905
     MapOffset: {x: -3.738325, y: 11.474908}
     FacingCenterX: 0
@@ -2443,6 +2604,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Martin_Level1_Teal_Preview
     PreviewScale: 0.9692785
     PreviewOffset: {x: -0.35901913, y: 1.1827822}
+    PreviewRasterPadding: 0
     MapSize: 62
     MapOffset: {x: 0, y: 9}
     FacingCenterX: 0
@@ -2458,6 +2620,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Martin_Level2_Teal_Preview
     PreviewScale: 0.9538929
     PreviewOffset: {x: -0.14520308, y: 1.1982551}
+    PreviewRasterPadding: 0
     MapSize: 63
     MapOffset: {x: 0, y: 9}
     FacingCenterX: 0
@@ -2473,6 +2636,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Martin_Level3_Teal_Preview
     PreviewScale: 0.9258898
     PreviewOffset: {x: 0.9543559, y: 1.1301422}
+    PreviewRasterPadding: 0
     MapSize: 65
     MapOffset: {x: 0, y: 9}
     FacingCenterX: 0
@@ -2488,6 +2652,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Martin_Level4_Teal_Preview
     PreviewScale: 0.95514363
     PreviewOffset: {x: 0.15974331, y: 1.220357}
+    PreviewRasterPadding: 0
     MapSize: 63
     MapOffset: {x: 0, y: 9}
     FacingCenterX: 0
@@ -2503,6 +2668,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Martin_Level5_Teal_Preview
     PreviewScale: 0.94131386
     PreviewOffset: {x: 0.17988761, y: 1.1433344}
+    PreviewRasterPadding: 0
     MapSize: 64
     MapOffset: {x: 0, y: 9}
     FacingCenterX: 0
@@ -2518,6 +2684,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L1
     PreviewScale: 0.9435458
     PreviewOffset: {x: 1.04849, y: 3.2969437}
+    PreviewRasterPadding: 0
     MapSize: 118
     MapOffset: {x: 0, y: 0}
     FacingCenterX: 0
@@ -2533,6 +2700,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L2
     PreviewScale: 0.96753454
     PreviewOffset: {x: 1.0228667, y: 3.851223}
+    PreviewRasterPadding: 0
     MapSize: 118
     MapOffset: {x: 0, y: 0}
     FacingCenterX: 0
@@ -2548,6 +2716,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L3
     PreviewScale: 0.9601124
     PreviewOffset: {x: 1.0164368, y: 3.781681}
+    PreviewRasterPadding: 0
     MapSize: 118
     MapOffset: {x: 0, y: 0}
     FacingCenterX: 0
@@ -2563,6 +2732,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L4
     PreviewScale: 0.9666678
     PreviewOffset: {x: -1.2624817, y: 3.8309221}
+    PreviewRasterPadding: 0
     MapSize: 118
     MapOffset: {x: 0, y: 0}
     FacingCenterX: 0
@@ -2578,6 +2748,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Goblin_Geori_L5
     PreviewScale: 0.9680577
     PreviewOffset: {x: -1.53935, y: 3.7959938}
+    PreviewRasterPadding: 0
     MapSize: 118
     MapOffset: {x: 0, y: 0}
     FacingCenterX: 0
@@ -2593,6 +2764,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_Wanderer_Idle_A_Preview
     PreviewScale: 0.7282609
     PreviewOffset: {x: -0.046875, y: -4.40625}
+    PreviewRasterPadding: 0
     MapSize: 71.154236
     MapOffset: {x: 0, y: 11.896753}
     FacingCenterX: 0
@@ -2608,6 +2780,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererKiller_Idle_A_Preview
     PreviewScale: 0.7567935
     PreviewOffset: {x: -0.09375, y: -3.75}
+    PreviewRasterPadding: 0
     MapSize: 68.443596
     MapOffset: {x: 0, y: 10.722949}
     FacingCenterX: 0
@@ -2623,6 +2796,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererMob_Idle_A_Preview
     PreviewScale: 0.73029894
     PreviewOffset: {x: 0, y: -4.359375}
+    PreviewRasterPadding: 0
     MapSize: 71.40728
     MapOffset: {x: 0, y: 12.006338}
     FacingCenterX: 0
@@ -2638,6 +2812,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererAmbusher_Idle_A_Preview
     PreviewScale: 0.73641306
     PreviewOffset: {x: 0, y: -4.21875}
+    PreviewRasterPadding: 0
     MapSize: 70.70369
     MapOffset: {x: 0, y: 11.57497}
     FacingCenterX: 0
@@ -2653,6 +2828,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererSaboteur_Idle_A_Preview
     PreviewScale: 0.8138587
     PreviewOffset: {x: 0, y: -2.4375}
+    PreviewRasterPadding: 0
     MapSize: 63.98854
     MapOffset: {x: 0, y: 8.7515745}
     FacingCenterX: 0
@@ -2668,6 +2844,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererProwler_Idle_A_Preview
     PreviewScale: 0.7629076
     PreviewOffset: {x: -0.046875, y: -4.171875}
+    PreviewRasterPadding: 0
     MapSize: 84.907196
     MapOffset: {x: 0, y: 16.846577}
     FacingCenterX: 0
@@ -2683,6 +2860,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOgreAssassin_Idle_A_Preview
     PreviewScale: 0.7649456
     PreviewOffset: {x: 1.40625, y: -3.65625}
+    PreviewRasterPadding: 0
     MapSize: 145.95389
     MapOffset: {x: 0, y: 19.646738}
     FacingCenterX: 0
@@ -2698,6 +2876,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererBounty_Idle_A_Preview
     PreviewScale: 0.76086956
     PreviewOffset: {x: 0, y: -4.453125}
+    PreviewRasterPadding: 0
     MapSize: 71.84205
     MapOffset: {x: 0, y: 12.213968}
     FacingCenterX: 0
@@ -2713,6 +2892,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererNinja_Idle_A_Preview
     PreviewScale: 0.7527174
     PreviewOffset: {x: -0.046875, y: -3.84375}
+    PreviewRasterPadding: 0
     MapSize: 69.187675
     MapOffset: {x: 0, y: 11.000004}
     FacingCenterX: 0
@@ -2728,6 +2908,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererBlastRaider_Idle_A_Preview
     PreviewScale: 0.7425272
     PreviewOffset: {x: -0.046875, y: -4.078125}
+    PreviewRasterPadding: 0
     MapSize: 71.62914
     MapOffset: {x: 0, y: 12.097987}
     FacingCenterX: 0
@@ -2743,6 +2924,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererHuntRider_Idle_A_Preview
     PreviewScale: 0.73845106
     PreviewOffset: {x: -0.046875, y: -4.640625}
+    PreviewRasterPadding: 0
     MapSize: 87.48014
     MapOffset: {x: 0, y: 17.960754}
     FacingCenterX: 0
@@ -2758,6 +2940,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOgreAssault_Idle_A_Preview
     PreviewScale: 0.7445652
     PreviewOffset: {x: 0, y: -4.03125}
+    PreviewRasterPadding: 0
     MapSize: 148.78795
     MapOffset: {x: 0, y: 20.873987}
     FacingCenterX: 0
@@ -2773,6 +2956,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererPursuer_Idle_A_Preview
     PreviewScale: 0.72214675
     PreviewOffset: {x: 0, y: -4.546875}
+    PreviewRasterPadding: 0
     MapSize: 73.23919
     MapOffset: {x: 0, y: 12.700184}
     FacingCenterX: 0
@@ -2788,6 +2972,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererArsonist_Idle_A_Preview
     PreviewScale: 0.7506794
     PreviewOffset: {x: -0.046875, y: -3.890625}
+    PreviewRasterPadding: 0
     MapSize: 69.45662
     MapOffset: {x: 0, y: 10.980356}
     FacingCenterX: 0
@@ -2803,6 +2988,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererSoulReaper_Idle_A_Preview
     PreviewScale: 0.8118206
     PreviewOffset: {x: -0.046875, y: -4.875}
+    PreviewRasterPadding: 0
     MapSize: 83.647156
     MapOffset: {x: 0, y: 16.178696}
     FacingCenterX: 0
@@ -2818,6 +3004,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOgreSpearman_Idle_A_Preview
     PreviewScale: 0.78532606
     PreviewOffset: {x: 0, y: -4.3125}
+    PreviewRasterPadding: 0
     MapSize: 150.82614
     MapOffset: {x: 0, y: 21.967798}
     FacingCenterX: 0
@@ -2833,6 +3020,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererNightFlower_Idle_A_Preview
     PreviewScale: 0.73029894
     PreviewOffset: {x: 0, y: -4.359375}
+    PreviewRasterPadding: 0
     MapSize: 71.64411
     MapOffset: {x: 0, y: 11.917255}
     FacingCenterX: 0
@@ -2848,6 +3036,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererThunderRider_Idle_A_Preview
     PreviewScale: 0.69972825
     PreviewOffset: {x: 0, y: -5.0625}
+    PreviewRasterPadding: 0
     MapSize: 86.321045
     MapOffset: {x: 0, y: 17.283283}
     FacingCenterX: 0
@@ -2863,6 +3052,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOgreArcher_Idle_A_Preview
     PreviewScale: 0.73845106
     PreviewOffset: {x: 0, y: -4.171875}
+    PreviewRasterPadding: 0
     MapSize: 166.51787
     MapOffset: {x: 0, y: 29.03619}
     FacingCenterX: 0
@@ -2878,6 +3068,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOutlaw_Idle_A_Preview
     PreviewScale: 0.7241848
     PreviewOffset: {x: 0, y: -4.5}
+    PreviewRasterPadding: 0
     MapSize: 84.577194
     MapOffset: {x: 0, y: 16.528133}
     FacingCenterX: 0
@@ -2893,6 +3084,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOgreBomber_Idle_A_Preview
     PreviewScale: 0.72214675
     PreviewOffset: {x: 0, y: -4.546875}
+    PreviewRasterPadding: 0
     MapSize: 155.02124
     MapOffset: {x: 0, y: 23.573809}
     FacingCenterX: 0
@@ -2908,8 +3100,201 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_GOB_GrizzikFusion_WandererOgreShapeshifter_Idle_A_Preview
     PreviewScale: 0.7506794
     PreviewOffset: {x: -0.046875, y: -3.890625}
+    PreviewRasterPadding: 0
     MapSize: 147.35728
     MapOffset: {x: 0, y: 20.254457}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_Tribesman
+    PreviewSpriteKey: Crown_DNM_TRB_Preview
+    PreviewScale: 0.9950837
+    PreviewOffset: {x: 0.7945297, y: 0.35330105}
+    PreviewRasterPadding: 0.021846535
+    MapSize: 52.40708
+    MapOffset: {x: 2.2876108, y: 5.3318596}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_DesertArcher
+    PreviewSpriteKey: Crown_DNM_DAB_Preview
+    PreviewScale: 1.0066488
+    PreviewOffset: {x: -3.3520575, y: 0.2983544}
+    PreviewRasterPadding: 0.035441358
+    MapSize: 53.05263
+    MapOffset: {x: 1.8947369, y: 5.842106}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_CamelRider
+    PreviewSpriteKey: Crown_DNM_CMR_Preview
+    PreviewScale: 1.0815666
+    PreviewOffset: {x: 0.4991763, y: 1.0753703}
+    PreviewRasterPadding: 0.028272826
+    MapSize: 64.64348
+    MapOffset: {x: 2.5652175, y: 13.065216}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_Rattlesnake
+    PreviewSpriteKey: Crown_DNM_RTS_Preview
+    PreviewScale: 0.76086956
+    PreviewOffset: {x: -0.1875, y: -1.171875}
+    PreviewRasterPadding: 0.15401785
+    MapSize: 41.742332
+    MapOffset: {x: 0.8282209, y: -4.2576685}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_Ghulam
+    PreviewSpriteKey: Crown_DNM_GHL_Preview
+    PreviewScale: 1.0164386
+    PreviewOffset: {x: 0.15282245, y: -0.2884693}
+    PreviewRasterPadding: 0.02138755
+    MapSize: 52.500004
+    MapOffset: {x: 4.166667, y: 7.041668}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_HeavyCamelRider
+    PreviewSpriteKey: Crown_DNM_HCR_Preview
+    PreviewScale: 0.925187
+    PreviewOffset: {x: 0.5352056, y: -0.64295554}
+    PreviewRasterPadding: 0.045745693
+    MapSize: 75.3593
+    MapOffset: {x: 4.709956, y: 15.077919}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_CamelArcher
+    PreviewSpriteKey: Crown_DNM_CAB_Preview
+    PreviewScale: 1.0397478
+    PreviewOffset: {x: 2.29925, y: -0.048684835}
+    PreviewRasterPadding: 0.051673412
+    MapSize: 63.2636
+    MapOffset: {x: 3.0125523, y: 11.878662}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_Scorpion
+    PreviewSpriteKey: Crown_DNM_SCO_Preview
+    PreviewScale: 0.8648098
+    PreviewOffset: {x: -0.82598686, y: 0.234375}
+    PreviewRasterPadding: 0.025137471
+    MapSize: 111.09859
+    MapOffset: {x: 4.084507, y: 15.718311}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_Mamluk
+    PreviewSpriteKey: Crown_DNM_MAM_Preview
+    PreviewScale: 1.0360054
+    PreviewOffset: {x: 0.6653042, y: -0.4194126}
+    PreviewRasterPadding: 0.020983608
+    MapSize: 69.3
+    MapOffset: {x: 1.9250001, y: 15.100002}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_DismountedMamluk
+    PreviewSpriteKey: Crown_DNM_DMM_Preview
+    PreviewScale: 1.0008026
+    PreviewOffset: {x: -1.1942458, y: 0.17086148}
+    PreviewRasterPadding: 0.021721695
+    MapSize: 54.689358
+    MapOffset: {x: 1.9531913, y: 6.825531}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_KingCobra
+    PreviewSpriteKey: Crown_DNM_KCB_Preview
+    PreviewScale: 0.94225544
+    PreviewOffset: {x: -0.62021255, y: -0.140625}
+    PreviewRasterPadding: 0.04783431
+    MapSize: 38.594597
+    MapOffset: {x: 0.45945945, y: -1.6936932}
+    FacingCenterX: 0
+    CanTurn: 1
+    HealingEffectOpacity: 1
+    InfoPortrait:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - UnitId: DesertNomads_Vulture
+    PreviewSpriteKey: Crown_DNM_VUL_Preview
+    PreviewScale: 0.96875
+    PreviewOffset: {x: 0, y: 0.328125}
+    PreviewRasterPadding: 0.025245441
+    MapSize: 59.34545
+    MapOffset: {x: 1.5272726, y: 9.345454}
     FacingCenterX: 0
     CanTurn: 1
     HealingEffectOpacity: 1

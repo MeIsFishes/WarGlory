@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_DesertNomads_Mamluk_PrimaryAttack_Light
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: DesertNomads_Mamluk_PrimaryAttack_Light
+  Script: "\u957F\u67C4\u68F1\u5934\u6218\u9524\u7684\u4E24\u5F20\u547D\u4E2D\u5019\u9009\u3002\u6A2A\u523A\u6CBF\u9524\u67C4\u65B9\u5411\u76F4\u5411\u524D\u9001\uFF0C\u4E24\u9053\u6D45\u8C61\u7259\u8272\u5251\u98CE\u6CBF\u51FA\u9524\u65B9\u5411\u5728\u9524\u5934\u4E0A\u65B9\u6536\u5C16\u3002\u4E0B\u6325\u4ECE\u9AD8\u5904\u659C\u5411\u524D\u4E0B\u843D\u9524\uFF0C\u6536\u5C16\u5F27\u7EBF\u6CBF\u843D\u9524\u8DEF\u5F84\u6536\u675F\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_DNM_MAM_Attack_A
+      Offset: {x: 0.39683703, y: -1.3026626}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9580247
+      RasterPadding: 0.0145
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.6, y: 0.8654, z: 0.0654}
+    - SpriteKey: Crown_DNM_MAM_Attack_B
+      Offset: {x: 2.2209995, y: -2.5487359}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9675443
+      RasterPadding: 0
+      Seconds: 1.2
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.672567, y: 0.87002426, z: 0.07455}
+    DefaultFrameSeconds: 1.2
+    Events:
+    - Frame: 0
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactWood_heavy_000;Audio.Volume,float,0.6
+      RandomStrings:
+      - Key: Audio.Key
+        Values:
+        - impactWood_heavy_000
+        - impactWood_heavy_001
+        - impactWood_heavy_002
+        - impactWood_heavy_003
+        - impactWood_heavy_004
+    - Frame: 1
+      TaskKey: CrownAnimationSound
+      Parameters: Audio.Key,string,impactWood_heavy_000;Audio.Volume,float,0.6
+      RandomStrings:
+      - Key: Audio.Key
+        Values:
+        - impactWood_heavy_000
+        - impactWood_heavy_001
+        - impactWood_heavy_002
+        - impactWood_heavy_003
+        - impactWood_heavy_004
+    Dependencies: []
+  GroupId: DesertNomads_Mamluk_PrimaryAttack
+  VisualId: DesertNomads_Mamluk
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: CrownAnimationActionPresentation
+  PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

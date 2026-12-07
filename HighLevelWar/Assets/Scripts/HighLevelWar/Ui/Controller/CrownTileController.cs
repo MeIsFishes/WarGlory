@@ -14,16 +14,18 @@ namespace HighLevelWar
             m_View.Terrain.rectTransform.sizeDelta=Vector2.one*48;
             m_View.Terrain.uvRect=new Rect(0,0,1,1);m_View.Terrain.Renderer.sortingOrder=CrownSpriteOrder.Ground;
         }
-        public void BindForest(CrownForestTemplatePlacement placement,CrownMapDefinition map,Material material)
+        public void BindForest(CrownForestTemplatePlacement placement,CrownMapDefinition map,Material material,Sprite sprite,RectTransform row,int order)
         {
             var rect=placement.DrawRect;
-            ((RectTransform)m_View.transform).anchoredPosition=new Vector2(
+            var root=(RectTransform)m_View.transform;
+            if(root.parent!=row)root.SetParent(row,false);
+            root.anchoredPosition=new Vector2(
                 (rect.center.x-map.Width*.5f)*48,(map.Height*.5f-rect.center.y)*48);
-            m_View.Terrain.texture=BbxCommon.ResourceApi.LoadSprite(placement.AtlasSpriteKey).texture;
-            m_View.Terrain.material=material;m_View.Terrain.uvRect=placement.Template.SourceUv;
+            m_View.Terrain.SetTextureFrame(sprite);
+            m_View.Terrain.material=material;m_View.Terrain.uvRect=placement.SourceUv;
             m_View.Terrain.rectTransform.localRotation=Quaternion.identity;
             m_View.Terrain.rectTransform.sizeDelta=rect.size*48;
-            m_View.Terrain.Renderer.sortingOrder=CrownSpriteOrder.ForestCell(placement.Cell.X,placement.Cell.Y,map.Width);
+            m_View.Terrain.Renderer.sortingOrder=order;
             m_View.Terrain.Refresh();
         }
         internal void SetForestOpacity(float opacity)=>m_View.Terrain.color=new Color(1,1,1,opacity);

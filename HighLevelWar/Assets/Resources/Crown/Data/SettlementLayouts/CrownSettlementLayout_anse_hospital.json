@@ -313,6 +313,36 @@
           "height": 1
         }
       ]
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "anse-hospital-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Hospital_DesertNomads_Empty",
+      "MirrorX": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "anse-hospital-4",
+      "State": "anse-hospital-1",
+      "ModelSpriteKey": "Crown_Anse_Hospital_DesertNomads_Stage1",
+      "MirrorX": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "anse-hospital-4",
+      "State": "anse-hospital-2",
+      "ModelSpriteKey": "Crown_Anse_Hospital_DesertNomads_Stage2",
+      "MirrorX": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
     }
   ],
   "UnoccupiedModels": [

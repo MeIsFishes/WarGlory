@@ -34,7 +34,8 @@ namespace HighLevelWar
             s.HeroFeedbackMessage=null;
             s.Events.Clear();CrownBattleLog.Begin(s,action);string error;
             var actor=s.Units.Find(x=>x.Id==action.Unit && x.Owner==action.Player && x.Hp>0);
-            bool trackUnit=actor!=null && actor.Strategy!=null && actor.Strategy.Kind!=ECrownStrategicTask.None && action.Kind<=CrownActionKind.Heal;
+            bool trackUnit=actor!=null && actor.Strategy!=null && actor.Strategy.Kind!=ECrownStrategicTask.None &&
+                (action.Kind<=CrownActionKind.Heal || action.Kind==CrownActionKind.AttackSettlementDefense);
             var originalCell=trackUnit?actor.Cell:default;
             int originalDistance=trackUnit?CrownAiUnitBehavior.Distance(s,actor):0;
             var b=CrownBoardRules.Building(s,action.Building);
@@ -90,6 +91,8 @@ namespace HighLevelWar
         private static string UnitAction(CrownBattleState s,CrownAction a,CrownUnitState u,bool fromPointCandidates,CrownAttackProfile? weapon)
         {
             var target=s.Units.Find(x=>x.Id==a.Target);
+            var fortification=a.Kind==CrownActionKind.AttackSettlementDefense
+                ?CrownBoardRules.Map(s).Buildings.Find(site=>site.Id==a.Building):null;
             var center=a.Kind==CrownActionKind.Scatter?new CrownCell(a.Target%CrownBoardRules.Map(s).Width,a.Target/CrownBoardRules.Map(s).Width):default;
             if(!fromPointCandidates)
             {
@@ -99,6 +102,7 @@ namespace HighLevelWar
                 string problem=a.Kind switch
                 {
                     CrownActionKind.Attack=>CrownCombatRules.AttackProblem(s,u,a.Destination,target,a.AttackId,out weapon,explain:true),
+                    CrownActionKind.AttackSettlementDefense=>CrownSettlementDefenseRules.AttackProblem(s,u,a.Destination,fortification,a.AttackId,out weapon),
                     CrownActionKind.Scatter=>CrownCombatRules.ScatterProblem(s,u,a.Destination,center,a.AttackId,out weapon),
                     CrownActionKind.Heal=>CrownHealingRules.HealingProblem(s,u,a.Destination,target,a.AttackId,out weapon),
                     CrownActionKind.Wait=>null,
@@ -116,6 +120,9 @@ namespace HighLevelWar
             switch(a.Kind)
             {
                 case CrownActionKind.Attack:CrownCombatRules.ResolveAttack(s,u,target,default,false,a.AttackId,weapon);return null;
+                case CrownActionKind.AttackSettlementDefense:
+                    if((!weapon.HasValue && CrownSettlementDefenseRules.AttackProblem(s,u,u.Cell,fortification,a.AttackId,out weapon)!=null) || u.Hp<=0)return null;
+                    CrownSettlementDefenseRules.Resolve(s,u,fortification,weapon.Value);return null;
                 case CrownActionKind.Scatter:
                     CrownCombatRules.ResolveAttack(s,u,null,center,true,a.AttackId,weapon);return null;
                 case CrownActionKind.Heal:
@@ -145,6 +152,7 @@ namespace HighLevelWar
             var village=CrownBoardRules.BuildingUnder(s,unit,cell);
             if(unit==null || village==null)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0010");
             int index=CrownBoardRules.Map(s).Buildings.IndexOf(village);
+            if(CrownSettlementDefenseRules.Blocks(s,unit.Owner,index,knownOnly))return LocApi.GetLocText(CrownSettlementDefenseRules.NoEntryKey);
             int owner=knownOnly?s.Intel[unit.Owner].BuildingOwners[index]:CrownBoardRules.Building(s,village.Id).Owner;
             if(CrownTeamRules.SameTeam(s,owner,unit.Owner))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0011");
             if(!village.Headquarters && owner>=0)return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0012");
@@ -155,13 +163,20 @@ namespace HighLevelWar
         private static bool Move(CrownBattleState s,CrownUnitState u,CrownAction action)
         {
             var original=u.Cell;var lastEmpty=u.Cell;
-            bool canFlyOver=CrownBoardRules.CanFlyOverUnits(CrownBoardRules.UnitData(u));
+            bool canTraverse=CrownBoardRules.CanTraverseEnemyUnits(CrownBoardRules.UnitData(u));
             for(int i=0;i<action.Path.Count;i++)
             {
                 var cell=action.Path[i];
+                string entryProblem=CrownBoardRules.SettlementEntryProblem(s,u.Owner,CrownBoardRules.Footprint(u,cell));
+                if(entryProblem!=null)
+                {
+                    u.Cell=lastEmpty;CrownUnitChanges.Notify(s,CrownUnitChangeKind.Position,u);u.Acted=true;CrownFormationRules.Refresh(s);
+                    if(!u.Cell.Equals(original))CrownBuffRules.Dispatch(s,CrownCombatEventKind.MoveCompleted,u);
+                    s.LastMessage=LocApi.GetLocText(entryProblem);CrownBoardRules.UpdateVisibility(s);return false;
+                }
                 u.Moved=true;u.MovementSpent+=CrownBoardRules.FootprintCost(s,CrownBoardRules.UnitData(u),cell);
                 // The landing check includes hidden units and every cell of the mover's footprint.
-                var other=canFlyOver && i<action.Path.Count-1?null:CrownBoardRules.Occupant(s,u,cell,!canFlyOver);
+                var other=canTraverse && i<action.Path.Count-1?null:CrownBoardRules.Occupant(s,u,cell,!canTraverse);
                 if(other!=null)
                 {
                     if(!s.Intel[u.Owner].RevealedUnits.Contains(other.Id))s.Intel[u.Owner].RevealedUnits.Add(other.Id);
@@ -196,6 +211,7 @@ namespace HighLevelWar
                 s.Armies[u.Owner].Info.Captured++;
                 if(def.Headquarters && former>=0 && CrownTeamRules.IsEnemy(s,former,u.Owner))Retire(s,former);
                 CrownBattleLog.Add(s,new CrownBattleEvent{Kind="占领完成",Actor=u.Id,Cell=u.Cell,SubjectId=b.Id,Player=u.Owner});
+                CrownBuffRules.Dispatch(s,CrownCombatEventKind.SettlementCaptured,u,settlement:b);
             }
             else CrownBattleLog.Add(s,new CrownBattleEvent{Kind="占领进度",Actor=u.Id,Cell=u.Cell,HpAfter=b.CapturePoints,SubjectId=b.Id,Player=u.Owner});
         }

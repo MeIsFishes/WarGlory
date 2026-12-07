@@ -1,12 +1,18 @@
 'use strict';
 
 const Combat = (() => {
-  const feedbackSeconds = 1.15;
-  const flashSeconds = 0.12;
+  const feedbackSeconds = AttackTimeline.FeedbackSeconds;
+  const flashSeconds = AttackTimeline.FlashSeconds;
   const defaultSeed = 0xA341316C;
   const tagsOf = value => new Set((value ?? '').split(/[;,]/).filter(Boolean));
   const hasAny = (selectors, tags) => [...tagsOf(selectors)].some(tag => tags.has(tag));
   const hasAll = (selectors, tags) => [...tagsOf(selectors)].every(tag => tags.has(tag));
+  const bonusAliases = {
+    Archer: ['Archer', 'Crossbow'],
+    ArchersOrMages: ['Archer', 'Crossbow', 'Mage'],
+    CavalryOrFlying: ['Cavalry', 'Flying'],
+    Ranged: ['Archer', 'Crossbow', 'Mage', 'Firearm', 'Siege'],
+  };
 
   function random(seed) {
     let state = seed >>> 0 || defaultSeed;
@@ -58,7 +64,7 @@ const Combat = (() => {
     const shieldLoss = Math.min(current.shield, damage - temporaryLoss);
     const hpLoss = Math.min(current.hp, damage - temporaryLoss - shieldLoss);
     const after = { ...current, hp: current.hp - hpLoss, shield: current.shield - shieldLoss, temporary: current.temporary - temporaryLoss };
-    const reaction = after.hp === 0 ? 'death' : hpLoss > 3 && hpLoss * 10 >= current.maxHp ? 'heavy' : 'light';
+    const reaction = after.hp === 0 ? 'death' : AttackTimeline.HeavyReaction(hpLoss, current.maxHp) ? 'heavy' : 'light';
     return { amount, armor, damage, temporaryLoss, shieldLoss, hpLoss, before: current, after, reaction };
   }
 
@@ -71,16 +77,23 @@ const Combat = (() => {
     const minimum = +attack.DamageMin, maximum = +attack.DamageMax;
     const targetTags = tagsOf(target.tags);
     const bonusValues = (attack.BonusValues ?? '').split(/[;,]/).map(Number);
-    const bonus = [...tagsOf(attack.BonusTags)].reduce((sum, tag, index) =>
-      sum + (targetTags.has(tag) ? bonusValues[index] : 0), 0);
+    const bonus = (attack.BonusTags ?? '').split(';').reduce((sum, group, index) => {
+      const matches = group.split(',').some(name => {
+        const tag = name.trim();
+        return (bonusAliases[tag] ?? [tag]).some(candidate => targetTags.has(candidate));
+      });
+      return sum + (matches ? bonusValues[index] : 0);
+    }, 0);
     const rolls = [];
     const strikes = [];
+    const physicalCombo = +attack.Strikes > 1 && (!attack.HitType || attack.HitType === 'Physical');
     const sample = () => minimum === maximum ? minimum : minimum + next(maximum - minimum + 1);
     const hitTarget = (index, amount) => {
       const terrain = Board.terrainAt(board.map, enemies[index]);
       const cover = target.footprint.every(size => size === 1) ? ({ f: 2, h: 1, m: 3 }[terrain] ?? 0) : 0;
       const before = current[index];
-      const result = hit(amount, before, before.armor + cover);
+      const armor = Math.ceil(Math.max(0, before.armor + cover) * (100 - (attack.ignoreArmorPercent ?? 0)) / 100);
+      const result = hit(amount, before, armor);
       current[index] = result.after;
       return { ...result, index, cover, manual: false };
     };
@@ -90,6 +103,12 @@ const Combat = (() => {
         roll.mode > 0 ? Math.max(first, sample()) : Math.min(first, sample());
       rolls.push(raw);
       const primary = hitTarget(enemyIndex, raw + bonus);
+      primary.highRoll = AttackTimeline.HighRoll(primary.damage,
+        Math.max(1, Math.floor(minimum + bonus - primary.armor)),
+        Math.max(1, Math.floor(maximum + bonus - primary.armor)));
+      if (physicalCombo && primary.reaction !== 'death') {
+        primary.reaction = i === +attack.Strikes - 1 ? 'heavy' : 'light';
+      }
       if (options.reaction !== 'auto') { primary.reaction = options.reaction; primary.manual = true; }
       const splashHits = (splash?.indices ?? []).filter(index => current[index].hp > 0)
         .map(index => hitTarget(index, (raw + bonus) * splash.multiplier));

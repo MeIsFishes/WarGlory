@@ -15,13 +15,14 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_Streltsy_Fatigue
-  Script: "\u4FEF\u8EAB\u4F4E\u5934\u5598\u606F\uFF0C\u4FDD\u6301\u539F\u8863\u7532\u6B66\u88C5\u4E0E\u652F\u6491\u4F4D\u7F6E\uFF1B\u4E24\u5F20\u5B8C\u6574\u59FF\u6001\u4EE5\u5934\u80A9\u80F8\u90E8\u53D8\u5316\u4EA4\u66FF\uFF0C\u6BCF\u5E270.8\u79D2\u3002"
+  Script: "\u4FEF\u8EAB\u6276\u63A5\u5730\u957F\u67C4\u65A7\u5598\u606F\uFF0C\u5B9A\u7A3F\u5BBD\u6708\u5203\u955C\u50CF\u653E\u5728\u7AD6\u67C4\u53F3\u4FA7\u3002\u4FDD\u7559\u659C\u80CC\u706B\u67AA\u4E0E\u4E24\u5F20\u4E0D\u540C\u7684\u6276\u65A7\u624B\u52BF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_STR_Fatigue_01
       Offset: {x: -0.87665504, y: 0.10301611}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9883571
+      RasterPadding: 0
       Seconds: 0.8
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.5677361, y: 0.6780581, z: 0.06194593}
     - SpriteKey: Crown_NOR_STR_Fatigue_02
       Offset: {x: -0.877671, y: -0.01560846}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.9947644
+      RasterPadding: 0
       Seconds: 0.8
       SourceUv:
         serializedVersion: 2
@@ -40,6 +43,7 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.595238, y: 0.6801774, z: 0.0631851}
     DefaultFrameSeconds: 0.8
     Events: []
     Dependencies: []
@@ -47,17 +51,39 @@ MonoBehaviour:
   VisualId: Northern_Streltsy
   ConditionTask: CrownAnimationNotMoving
   Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 0.8, y: 0.8}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

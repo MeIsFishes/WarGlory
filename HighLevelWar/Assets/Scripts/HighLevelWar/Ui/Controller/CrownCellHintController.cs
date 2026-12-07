@@ -22,7 +22,7 @@ namespace HighLevelWar
             m_View.Ghost.rectTransform.anchoredPosition=(layout?.MapOffset??new Vector2(0,3));
             if(ghost!=null && layout!=null && ghost.name==layout.PreviewSpriteKey)
             {
-                m_View.Ghost.rectTransform.sizeDelta*=layout.PreviewScale;
+                m_View.Ghost.rectTransform.sizeDelta*=layout.PreviewScale*layout.PreviewRasterExtent;
                 m_View.Ghost.rectTransform.anchoredPosition+=layout.PreviewOffset*(layout.MapSize/46);
             }
             bool mirror=layout?.MirrorForFacing(ghostLeft)??ghostLeft;

@@ -104,7 +104,8 @@ namespace HighLevelWar
             return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0229")+technology.Value.EffectRange+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0230")+minimum+"～"+maximum+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0231")+(technology.Value.EffectMultiplier*100).ToString("0.#")+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0232");
         }
         // Secondary effects call this leaf; it never dispatches another HealCompleted event.
-        internal static int ApplySingle(CrownBattleState state,CrownUnitState healer,CrownUnitState target,int amount,double multiplier=1,string attackId=null,bool regeneration=false,CrownAttackData payload=null,bool splash=false)
+        internal static int ApplySingle(CrownBattleState state,CrownUnitState healer,CrownUnitState target,int amount,double multiplier=1,string attackId=null,bool regeneration=false,CrownAttackData payload=null,bool splash=false,
+            (string StyleId,int Minimum,int Maximum,string AudioKey)? dewHealing=null)
         {
             if(amount<0 || target==null || target.Hp<=0 || !CrownTeamRules.SameTeam(state,healer.Owner,target.Owner) ||
                 !CrownBoardRules.UnitVisible(state,healer.Owner,target))return 0;
@@ -113,15 +114,20 @@ namespace HighLevelWar
             if(!regeneration)amount=ReceivedHealing(target,amount);
             if(amount<=0)return 0;
             int missing=Math.Max(0,CrownBoardRules.UnitData(target).Hp-target.Hp);
-            target.Hp+=Math.Min(amount,missing);
+            int applied=Math.Min(amount,missing);
+            target.Hp+=applied;
             if(missing>0)target.Healed=true;
             var stats=CrownBoardRules.UnitData(healer);
-            var attack=regeneration?(CrownAttackProfile?)null:CrownAttackRules.Select(stats,Distance(healer,healer.Cell,target),true,attackId);
+            var attack=regeneration || dewHealing.HasValue?(CrownAttackProfile?)null:CrownAttackRules.Select(stats,Distance(healer,healer.Cell,target),true,attackId);
             if(!regeneration && !attack.HasValue && attackId!=null)attack=new CrownAttackProfile(stats,attackId);
-            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="治疗",AttackId=attack?.Definition.Id,Actor=healer.Id,Target=target.Id,Cell=target.Cell,HpLoss=-amount,HpAfter=target.Hp,ShieldAfter=target.Shield,
+            CrownBattleLog.Add(state,new CrownBattleEvent{Kind="治疗",AttackId=attack?.Definition.Id,Actor=healer.Id,Target=target.Id,Cell=target.Cell,
+                DewHealingStyleId=dewHealing?.StyleId,DewHealingAudioKey=dewHealing?.AudioKey,
+                HpLoss=-(dewHealing.HasValue?applied:amount),HpAfter=target.Hp,ShieldAfter=target.Shield,
                 HitPresentation=(splash?CrownHitPresentationOptions.Simultaneous|CrownHitPresentationOptions.MuteSound:CrownHitPresentationOptions.None)|
                     (dispelsFire?CrownHitPresentationOptions.DispelBurning:CrownHitPresentationOptions.None),
-                HasDamageRoll=!regeneration,DamageRoll=amount,DamageMinimum=regeneration?amount:ReceivedHealing(target,payload?.DamageMinimum??(int)Math.Round((attack?.Minimum??stats.HealMin)*multiplier,MidpointRounding.AwayFromZero)),DamageMaximum=regeneration?amount:ReceivedHealing(target,payload?.DamageMaximum??(int)Math.Round((attack?.Maximum??stats.HealMax)*multiplier,MidpointRounding.AwayFromZero))});
+                HasDamageRoll=!regeneration,DamageRoll=amount,
+                DamageMinimum=regeneration?amount:ReceivedHealing(target,dewHealing?.Minimum??payload?.DamageMinimum??(int)Math.Round((attack?.Minimum??stats.HealMin)*multiplier,MidpointRounding.AwayFromZero)),
+                DamageMaximum=regeneration?amount:ReceivedHealing(target,dewHealing?.Maximum??payload?.DamageMaximum??(int)Math.Round((attack?.Maximum??stats.HealMax)*multiplier,MidpointRounding.AwayFromZero))});
             CrownResourceRules.Changed(state);
             return amount;
         }

@@ -50,7 +50,7 @@
 
 | 技能 | 类型 | 当前效果 | 来源与触发 |
 | --- | --- | --- | --- |
-| 强力攻击 `elliott-power-strike` | 主动 | 消耗SP，对相邻敌人造成按当前普通攻击放大的物理伤害，占用攻击行动。 | 单位初始SkillIds；主动选择敌人施放 |
+| 强力攻击 `elliott-power-strike` | 主动 | 消耗 SP，对相邻敌人造成按攻击列表中第一项近战普攻放大的物理伤害，占用攻击行动。 | 单位初始SkillIds；主动选择敌人施放 |
 | 战场楷模 `elliott-battle-example` | 被动 | 本人击杀敌军后，使附近其他友军在各自下一个本人回合获得伤害增益；同名效果不叠加，鼓舞和旗帜升级可扩展治疗与范围。 | 单位初始SkillIds；获得后自动挂载，不可点击选中 |
 
 ## 6. 可获得技能
@@ -96,7 +96,7 @@
 
 ## 8. 动画剧本
 
-- 强力攻击：先保持本级普通待机首帧并播放低沉起手音，身上金色放射光随蓄力持续 1 秒。随后切换本级原 Primary 攻击候选，沿原位移、剑风与声音演出，同刻在目标身上播放红白交错冲击光线。五级人物攻击图片、配准与候选保持原样；特效各有独立序列，结束清理并恢复待机。
+- 强力攻击先在艾略特身上播放共用金色蓄力光和低沉起手音。金光结束后播放攻击列表中第一项近战普攻的动作。当前各级使用挥剑候选，沿原位移、剑风与声音演出，目标同时出现红白冲击光线。
 
 - 疲劳待机：各级以本级普通A为基准俯身低头喘息，右手持接地直剑支撑或压住柄尾，左臂保留低垂圆盾；胸肩与头部小幅起伏，每帧0.8秒，动作或受击结束后按疲劳状态恢复，所属阵营回合开始清除后恢复普通待机。金色柄尾、握柄、护手与刀根保持连续直轴；低级裸手/皮靴、锁甲层、板甲和盾面按各级现有武装分别保留，脚底沿普通A正式基线配准。
 
@@ -108,7 +108,7 @@
 
 ## 9. 配置与资源索引
 
-强力攻击关联`Republic_Elliott_PowerStrike`载荷，伤害来源为原普通攻击；`PowerStrikeFlash`请求映射本级`Republic_Elliott_LevelN_PowerStrikeFlash`，攻击直接复用`Primary`。主动图标`Crown_Skill_ElliottPowerStrike`为深蓝底手绘剑与金色光线；独立金光和命中光分别为`Shared_Effects_PowerStrikeCast`、`Shared_Effects_PowerStrikeImpact`。[分段采样](../../../media/art/elliott-power-strike-20261118/native-sequence.png)由正式Controller在Edit Mode生成，非游戏截图。
+强力攻击关联 `Republic_Elliott_PowerStrike` 载荷。伤害与动作都绑定攻击列表中的第一项近战普攻。起手与北境强力一击共用 `CrownSkillPreparedAttack`。主动图标`Crown_Skill_ElliottPowerStrike`为深蓝底手绘剑与金色光线；独立金光和命中光分别为`Shared_Effects_PowerStrikeCast`、`Shared_Effects_PowerStrikeImpact`。[分段采样](../../../media/art/elliott-power-strike-20261118/native-sequence.png)由正式Controller在Edit Mode生成，非游戏截图。
 
 单位简版头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Republic_Elliott_Transparent`，以当前5级正常待机帧为参考，采用透明背景、三头身、无五官像素全身像。招募身份头像由英雄表 `PortraitKey` 配置：`Crown_Elliott_Portrait`，透明手绘胸像以钢盔、蓝披肩与圆形铜扣为识别特征。
 

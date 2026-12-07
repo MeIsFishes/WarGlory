@@ -27,7 +27,7 @@ namespace HighLevelWar
         public ECrownAttackTag Tags;
         public int DamageMin, DamageMax, Strikes, MinRange, MaxRange, ScatterCount;
         public int ReloadTurns;
-        public float StrikeInterval=.6f;
+        public float StrikeInterval=CrownAttackTimeline.DefaultStrikeInterval;
         public float VolleyInterval=>StrikeInterval;
         public ECrownUnitTag[] BonusTags=Array.Empty<ECrownUnitTag>();
         public int[] BonusValues=Array.Empty<int>();
@@ -103,8 +103,8 @@ namespace HighLevelWar
             Indirect=ParseIntFromKey(nameof(Indirect))==1; Scatter=ParseIntFromKey(nameof(Scatter))==1;
             Reload=ParseIntFromKey(nameof(Reload))==1;SkillOnly=ParseIntFromKey(nameof(SkillOnly))==1;
             ReloadTurns=ParseIntFromKey(nameof(ReloadTurns));
-            StrikeInterval=ParseFloatFromKey(nameof(StrikeInterval),.6f);
-            if(StrikeInterval==0 && !Scatter)StrikeInterval=.6f;
+            StrikeInterval=ParseFloatFromKey(nameof(StrikeInterval),CrownAttackTimeline.DefaultStrikeInterval);
+            if(StrikeInterval==0 && !Scatter)StrikeInterval=CrownAttackTimeline.DefaultStrikeInterval;
             if(StrikeInterval<0 || float.IsNaN(StrikeInterval) || float.IsInfinity(StrikeInterval))throw new ArgumentException("Invalid strike interval: "+Id);
             GridColor=ParseColorFromKey(nameof(GridColor),Color.red);
             string bonusTags=GetStringFromKey(nameof(BonusTags));
@@ -133,7 +133,8 @@ namespace HighLevelWar
             if((string.IsNullOrWhiteSpace(AttackEffectTask) || AttackEffectTask=="Inherit") && AttackEffectBlackboard.Entries.Count>0)
                 throw new ArgumentException("Attack effect parameters require a Task: "+Id);
             if(DamageMultiplier<=0 || double.IsNaN(DamageMultiplier) || double.IsInfinity(DamageMultiplier) ||
-                DamageSourceAttackId==Id || IsHealing && !string.IsNullOrEmpty(DamageSourceAttackId))
+                DamageSourceAttackId==Id || IsHealing && !string.IsNullOrEmpty(DamageSourceAttackId) ||
+                AnimationGroupId==OwnMeleeDamageSource && DamageSourceAttackId!=OwnMeleeDamageSource)
                 throw new ArgumentException("Invalid attack damage source or multiplier: "+Id);
             CrownTaskInputs.ValidateAttackTags(Tags);
             if(BonusTags==null || BonusValues==null || BonusTags.Length!=BonusValues.Length || IsHealing && BonusTags.Length!=0)

@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: -0.18518807, y: 1.9399151}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.7620615
+      RasterPadding: 0
       Seconds: 0.6
       SourceUv:
         serializedVersion: 2
@@ -29,6 +30,7 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.52778, y: 0.61667, z: 0.03889}
     DefaultFrameSeconds: 0.6
     Events: []
     Dependencies: []
@@ -40,19 +42,34 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 0.4, y: 0.4}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 1.2
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationAimedOverlayPresentation
-  PresentationTaskParameters: Overlay.AnimationKey,string,Morgan_StaffFlame;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,-8.25;Overlay.OriginOffsetY,float,63.11
+  PresentationTaskParameters: Overlay.AnimationKey,string,Morgan_StaffFlame;Overlay.Delay,float,0;Overlay.PlaybackRate,float,1;Overlay.Opacity,float,1;Overlay.AimMode,int,0;Overlay.OriginOffsetX,float,-10.32;Overlay.OriginOffsetY,float,64.52
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

@@ -41,12 +41,17 @@ namespace BbxCommon
             foreach (var frame in Frames)
             {
                 if (frame == null || string.IsNullOrWhiteSpace(frame.SpriteKey) || !Positive(frame.Scale) ||
-                    !Positive(frame.Seconds) || !Finite(frame.Offset) || !Finite(frame.GroundMotion))
+                    !Positive(frame.Seconds) || !Finite(frame.Offset) || !Finite(frame.GroundMotion) ||
+                    !float.IsFinite(frame.RasterPadding) || frame.RasterPadding < 0)
                     throw new ArgumentException(id + ": invalid frame animation frame");
                 var uv = frame.SourceUv;
                 if (!float.IsFinite(uv.x) || !float.IsFinite(uv.y) || !Positive(uv.width) || !Positive(uv.height) ||
                     uv.x < 0 || uv.y < 0 || uv.xMax > 1.00001f || uv.yMax > 1.00001f)
                     throw new ArgumentException(id + ": invalid animation source UV");
+                var head = frame.Head;
+                if (!head.Equals(Vector3.zero) && (!Finite((Vector2)head) || !Positive(head.z) ||
+                    head.x < 0 || head.x > 1 || head.y < 0 || head.y > 1 || head.z > .5f))
+                    throw new ArgumentException(id + ": invalid animation head circle for " + frame.SpriteKey);
             }
             foreach (var entry in Events)
                 if (entry == null) throw new ArgumentException(id + ": null animation event");

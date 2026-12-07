@@ -1,0 +1,14 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Anse_Recruitment_DesertNomads_Stage2",
+  "Width": 1254,
+  "Height": 1254,
+  "SourceHash": "3316c34031a188c3091785c3974da94be97a1aea47ec7b11bb5541cdecac94c4",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_anse_recruitment.json",
+  "LayoutHash": "71c92408dd5eb29426099f0293b3e25e4499e80df736e9a9417a68871dbca637",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/DesertNomads/Crown_Anse_Recruitment_DesertNomads_Stage2.png",
+  "AtlasColumns": 1,
+  "AtlasRows": 1,
+  "Roads": "Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths.",
+  "Vegetation": "Source-aligned gray-olive leaves and crop entities; optional plantless states render empty protective masks."
+}

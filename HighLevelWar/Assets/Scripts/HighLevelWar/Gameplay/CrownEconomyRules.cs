@@ -251,6 +251,11 @@ namespace HighLevelWar
             if(building.Tier==2) building.TierTwoStartOwnTurn=Math.Max(1,state.Armies[building.Owner].Info.OwnTurn);
             if(building.Order==CrownOrderKind.Upgrade)ClearOrder(state,building);
             var definition=CrownBoardRules.Map(state).Buildings.Find(d=>d.Id==building.Id);
+            int maximum=CrownSettlementDefenseRules.ConfiguredMaximum(state,definition,building);
+            building.Defense=building.Defense>0 || building.MaxDefense==0
+                ?(int)Math.Clamp(building.Defense+(long)maximum-building.MaxDefense,0,maximum)
+                :0;
+            building.MaxDefense=maximum;
             CrownBattleLog.Add(state,new CrownBattleEvent{Kind="主城升级",Player=building.Owner,SubjectId=building.Id,
                 Cell=definition.Anchor,HpAfter=building.Tier});
         }
@@ -448,14 +453,15 @@ namespace HighLevelWar
                 if(other.Hp>0 && footprint.Overlaps(CrownBoardRules.Footprint(other)) && (!knownOnly || other.Owner==b.Owner || CrownBoardRules.UnitVisible(s,b.Owner,other)))return BbxCommon.LocApi.GetLocText("CROWN_TEXT_0209");
             return null;
         }
-        public static bool LocalDeploymentCell(CrownBattleState state,CrownBuildingState building,ICrownUnitStats data,out CrownCell result,bool knownOnly=false)
+        public static bool LocalDeploymentCell(CrownBattleState state,CrownBuildingState building,ICrownUnitStats data,out CrownCell result,
+            bool knownOnly=false,bool ritualDeployment=true)
         {
             result=default;if(data==null)return false;
             var map=CrownBoardRules.Map(state);var home=map.Buildings.Find(x=>x.Id==building.Id);if(home==null)return false;
             for(int i=-1;i<home.Members.Count;i++)
             {
                 var cell=i<0?home.Anchor:home.Members[i];
-                if(!new CrownUnitFootprint(cell,data).Fits(home) || SpawnFootprintError(state,building,data,cell,knownOnly,ritualDeployment:true)!=null)continue;
+                if(!new CrownUnitFootprint(cell,data).Fits(home) || SpawnFootprintError(state,building,data,cell,knownOnly,ritualDeployment:ritualDeployment)!=null)continue;
                 result=cell;return true;
             }
             return false;

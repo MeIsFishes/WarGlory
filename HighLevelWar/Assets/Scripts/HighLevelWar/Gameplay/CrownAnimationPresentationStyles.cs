@@ -181,10 +181,12 @@ namespace HighLevelWar
     public struct CrownAnimationOverlay
     {
         public CrownAnimationData Animation;
+        public CrownShaderPresentation Shader;
         public float Delay,PlaybackRate,Opacity,FadeOutSeconds;
         public ECrownOverlayAimMode AimMode;
         public ECrownOverlayPlacement Placement;
         public Vector2 OriginOffset;
+        public bool UseFrameOrigin;
         public float Duration=>Animation==null?0:Delay+Animation.Duration/PlaybackRate+FadeOutSeconds;
         public bool FacesLeftForAim(Vector2 delta,bool facingLeft)=>Mathf.Abs(delta.x)>Mathf.Abs(delta.y)?delta.x<0:facingLeft;
         public bool ReverseForAim(Vector2 delta,bool facingLeft)=>AimMode==ECrownOverlayAimMode.HorizontalSweepToCell &&

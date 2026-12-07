@@ -15,13 +15,14 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_Streltsy_PrimaryAttack_Release
-  Script: "\u53CC\u624B\u5E73\u7AEF\u706B\u67AA\u53D1\u5C04\u59FF\u6001\uFF1B\u67AA\u7130\u548C\u5F39\u9053\u72EC\u7ACB\uFF0C\u53D1\u5C04\u5E27\u65E0\u8FD1\u6218\u5251\u98CE\u3002"
+  Script: "\u957F\u67C4\u65A7\u63A5\u5730\u6258\u4F4F\u706B\u67AA\u3002\u53D1\u5C04\u59FF\u6001\u7B2C\u4E00\u5E27\u64AD\u653E\u5C04\u51FB\u519B\u4E13\u7528\u706B\u67AA\u58F0\uFF0C\u67AA\u53E3\u51FA\u73B0\u6A59\u767D\u706B\u5149\uFF0C\u5176\u540E\u4F59\u70DF\u5411\u524D\u4E0A\u65B9\u6269\u6563\u5E76\u6DE1\u51FA\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_Northern_Streltsy_PrimaryAttack_01
       Offset: {x: -0.09985, y: -1.89255}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.98897064
+      RasterPadding: 0
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -29,28 +30,52 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4011334, y: 0.7677379, z: 0.07357366}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
       TaskKey: CrownAnimationSound
-      Parameters: Audio.Key,string,Crown_PistolShot_Single;Audio.Volume,float,0.7
+      Parameters: Audio.Key,string,Crown_Streltsy_MusketShot;Audio.Volume,float,0.7
       RandomStrings: []
     Dependencies: []
   GroupId: Northern_Streltsy_PrimaryAttack
   VisualId: Northern_Streltsy
   ConditionTask: CrownAnimationNotMoving
   Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins:
+    - {x: 38.382, y: 23.011}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,false;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.12;Echo.FromAlpha,float,0.5;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: '{"material":"Crown/Art/Effects/Crown_RocketOgre_MuzzleSmoke","width":0.26,"height":0.17,"properties":[{"name":"_Mode","values":[2]}]}'
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

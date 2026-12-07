@@ -1,0 +1,38 @@
+[
+  {
+    "source": "plates/Idle-A.png",
+    "bootMin": 0.337,
+    "bootMax": 0.639,
+    "hatMin": 0.372,
+    "hatMax": 0.545,
+    "mount": [
+      0.31,
+      0.443
+    ],
+    "gunAngle": 85,
+    "gunRatio": 0.83,
+    "headRadius": 0.088,
+    "head": [
+      0.473,
+      0.147
+    ]
+  },
+  {
+    "source": "plates/Idle-B.png",
+    "bootMin": 0.337,
+    "bootMax": 0.639,
+    "hatMin": 0.372,
+    "hatMax": 0.545,
+    "mount": [
+      0.31,
+      0.443
+    ],
+    "gunAngle": 85,
+    "gunRatio": 0.83,
+    "headRadius": 0.088,
+    "head": [
+      0.472,
+      0.143
+    ]
+  }
+]

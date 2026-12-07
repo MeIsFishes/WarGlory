@@ -1,0 +1,14 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Anse_Blade_DesertNomads_Stage1",
+  "Width": 1254,
+  "Height": 1254,
+  "SourceHash": "a47336dbeede58b39b64149fb0bd05997aadabcb532a6523d99366cb3befb746",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_anse_blade.json",
+  "LayoutHash": "184a1e7354bb76d5b07e8cb1109522c2c7969a35eb8024fa33a45eb48e458be6",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/DesertNomads/Crown_Anse_Blade_DesertNomads_Stage1.png",
+  "AtlasColumns": 1,
+  "AtlasRows": 1,
+  "Roads": "Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths.",
+  "Vegetation": "Source-aligned gray-olive leaves and crop entities; optional plantless states render empty protective masks."
+}

@@ -36,10 +36,11 @@ namespace HighLevelWar
                 {
                     if (technology.Placeholder || !technology.Responses.Has(ECrownTaskResponse.Attributes)) continue;
                     // Describe is the existing read-only Task route; it does not research or grant the technology.
-                    var source = technology.Source();
-                    if (source == null) continue;
-                    source.Validate();
-                    if (AffectsIntervals(source)) technologies.Add((technology.Faction, source));
+                    technology.DescribeSources(source =>
+                    {
+                        source.Validate();
+                        if (AffectsIntervals(source)) technologies.Add((technology.Faction, source));
+                    });
                 }
                 foreach (var unit in DataApi.GetEnumerator<CrownUnitCsvData>())
                 {
@@ -114,11 +115,14 @@ namespace HighLevelWar
                 foreach(var technology in DataApi.GetEnumerator<CrownTechnologyCsvData>())
                 {
                     if(technology.Placeholder || !unit.SupportsFaction(technology.Faction) || !technology.Responses.Has(ECrownTaskResponse.Attributes))continue;
-                    var source=technology.Source();if(source==null || !source.Applies(unit))continue;
-                    source.Validate();bool relevant=AffectsIntervals(source);
-                    foreach(var change in source.Changes)foreach(var effect in effects)
-                        relevant|=effect.Kind==ECrownSettlementEffectKind.Attribute && effect.Filter.Matches(unit) && change.Attribute==effect.Attribute;
-                    if(relevant)technologies.Add((technology.Faction,source));
+                    technology.DescribeSources(source =>
+                    {
+                        if(!source.Applies(unit))return;
+                        source.Validate();bool relevant=AffectsIntervals(source);
+                        foreach(var change in source.Changes)foreach(var effect in effects)
+                            relevant|=effect.Kind==ECrownSettlementEffectKind.Attribute && effect.Filter.Matches(unit) && change.Attribute==effect.Attribute;
+                        if(relevant)technologies.Add((technology.Faction,source));
+                    });
                 }
                 foreach(CrownFaction faction in Enum.GetValues(typeof(CrownFaction)))
                     VisitBaselines(unit,faction,technologies,(baseline,selected)=>

@@ -57,20 +57,17 @@ namespace HighLevelWar
                 if(!context.HasProjectileEndpoints || !CrownProjectileStyle.Finite(start.x) || !CrownProjectileStyle.Finite(start.y) ||
                     !CrownProjectileStyle.Finite(end.x) || !CrownProjectileStyle.Finite(end.y))
                     throw new InvalidOperationException("Ballistic projectile requires finite endpoints");
-                double gravity=Gravity,apex=Math.Max(start.y,end.y)+(double)ArcHeight;
-                double vy=Math.Sqrt(2*gravity*(apex-start.y));
-                double seconds=(vy+Math.Sqrt(2*gravity*(apex-end.y)))/gravity;
-                if(FlightTimeScaleMin!=1 || FlightTimeScaleMax!=1)
-                {
-                    double scale=FlightTimeScaleMin+(FlightTimeScaleMax-FlightTimeScaleMin)*LaunchSample(context);
-                    seconds*=scale;
-                    // Keep gravity identical between stones; variation changes the launch velocity and apex.
-                    vy=((double)end.y-start.y)/seconds+gravity*seconds*.5;
-                }
+                bool randomized=FlightTimeScaleMin!=1 || FlightTimeScaleMax!=1;
+                double scale=!randomized?1:
+                    FlightTimeScaleMin+(FlightTimeScaleMax-FlightTimeScaleMin)*LaunchSample(context);
+                double seconds=CrownAttackTimeline.BallisticSeconds(start.y,end.y,ArcHeight,Gravity,scale);
                 if(seconds<=0 || double.IsNaN(seconds) || double.IsInfinity(seconds))
                     throw new InvalidOperationException("Ballistic projectile requires positive flight time");
                 style.HasBallisticTrajectory=true;style.FlightSeconds=(float)seconds;
-                style.Velocity=new Vector2((float)(((double)end.x-start.x)/seconds),(float)vy);
+                // Keep gravity identical between stones; variation changes the launch velocity and apex.
+                style.Velocity=new Vector2((float)(((double)end.x-start.x)/seconds),
+                    (float)(randomized?CrownAttackTimeline.BallisticVelocityY(start.y,end.y,Gravity,seconds):
+                        CrownAttackTimeline.ApexVelocityY(start.y,end.y,ArcHeight,Gravity)));
                 style.Acceleration=new Vector2(0,-Gravity);style.Validate();
             }
             context.ProjectileStyle=style;context.HasProjectileStyle=true;

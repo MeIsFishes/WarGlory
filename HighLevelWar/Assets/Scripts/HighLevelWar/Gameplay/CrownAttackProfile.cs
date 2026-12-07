@@ -94,6 +94,8 @@ namespace HighLevelWar
         public int ReloadTurns=>Definition.Reload?Value(ECrownAttribute.ReloadTurns,Definition.ReloadTurns):0;
         public int ScatterCount=>Value(ECrownAttribute.ScatterCount,Definition.ScatterCount,1);
         internal CrownAttackCsvData DamageBasis=>string.IsNullOrEmpty(Definition.DamageSourceAttackId)?Definition:DamageSource.Definition;
+        internal string AnimationGroup=>Definition.AnimationGroupId==CrownAttackCsvData.OwnMeleeDamageSource
+            ?DamageBasis.AnimationGroupId:Definition.AnimationGroupId;
         public ECrownUnitTag[] BonusKinds=>DamageBasis.BonusKinds;
         public int BonusForTag(ECrownUnitTag tag)
         {
@@ -106,6 +108,7 @@ namespace HighLevelWar
                 ECrownUnitTag.Infantry=>ECrownAttribute.AntiInfantry, ECrownUnitTag.Armored=>ECrownAttribute.AntiArmor,
                 ECrownUnitTag.CavalryOrFlying=>ECrownAttribute.AntiCavalryOrFlying, ECrownUnitTag.Archer=>ECrownAttribute.AntiArcher,
                 ECrownUnitTag.ArchersOrMages=>ECrownAttribute.AntiArcherOrMage, ECrownUnitTag.Mage=>ECrownAttribute.AntiMage,
+                ECrownUnitTag.Ranged=>ECrownAttribute.AntiRanged, ECrownUnitTag.CavalryOrGiant=>ECrownAttribute.AntiCavalryOrGiant,
                 _=>ECrownAttribute.Count
             };
             return ScaleDamage(attribute==ECrownAttribute.Count?value:Value(attribute,value));

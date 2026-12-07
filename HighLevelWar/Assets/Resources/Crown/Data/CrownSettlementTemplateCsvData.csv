@@ -1,19 +1,22 @@
-Id,DisplayName,ModelId,DefaultFood,DefaultGold,BuildLimit,Placeable,ShapeTag,ConstructionVisualIds,BuildSlots,ConstructionRouteLimit,RecruitmentEnabled,VariantModelIds
-// Unique gameplay template id,Localized display name key,Visual model id in map catalog,Default food income per turn,Default gold income per turn,Cumulative construction stage allowance,Allowed in editor catalog,Footprint category for filtering,Allowed visual ids separated by semicolons,Model relative slot coordinates x;y separated by pipes,Maximum concurrent selected fixed routes independent of art slots,Whether the settlement supports unit recruitment,Additional allowed visual model IDs separated by semicolons; default remains ModelId
+Id,DisplayName,ModelId,DefaultFood,DefaultGold,BuildLimit,Placeable,ShapeTag,ConstructionVisualIds,BuildSlots,ConstructionRouteLimit,RecruitmentEnabled,VariantModelIds,MaxDefense
+// Unique gameplay template id,Localized display name key,Visual model id in map catalog,Default food income per turn,Default gold income per turn,Cumulative construction stage allowance,Allowed in editor catalog,Footprint category for filtering,Allowed visual ids separated by semicolons,Model relative slot coordinates x;y separated by pipes,Maximum concurrent selected fixed routes independent of art slots,Whether the settlement supports unit recruitment,Additional allowed visual model IDs separated by semicolons; default remains ModelId,Maximum fortification points with zero disabling fortifications
 // Associated: CrownSettlementModelCsvData, CrownSettlementVisualCsvData
-hq-empire-1,CROWN_SETTLEMENT_NAME_hq-empire-1,hq-empire-1,50,10,0,false,Square,,,0,true,
-hq-empire-2,CROWN_SETTLEMENT_NAME_hq-empire-2,hq-empire-2,50,10,0,false,Square,,,0,true,
-hq-empire-3,CROWN_SETTLEMENT_NAME_hq-empire-3,hq-empire-3,50,10,0,false,Square,,,0,true,
-hq-republic-1,CROWN_SETTLEMENT_NAME_hq-republic-1,hq-republic-1,50,10,0,false,Square,,,0,true,
-hq-republic-2,CROWN_SETTLEMENT_NAME_hq-republic-2,hq-republic-2,50,10,0,false,Square,,,0,true,
-hq-republic-3,CROWN_SETTLEMENT_NAME_hq-republic-3,hq-republic-3,50,10,0,false,Square,,,0,true,
-village-spawn-4,CROWN_SETTLEMENT_NAME_village-spawn-4,village-spawn-4,50,10,0,true,Square,,,0,true,
-forest-village-north,CROWN_SETTLEMENT_NAME_forest-village-north,village-rectangle-north-6,45,10,1,true,Rectangle,granary;market,,1,true,
-forest-village-south,CROWN_SETTLEMENT_NAME_forest-village-south,village-rectangle-south-6,45,10,1,true,Rectangle,granary;market,,1,true,
-forest-farm,CROWN_SETTLEMENT_NAME_forest-farm,village-cross-farm-5,25,25,1,true,Cross,mill;post,,1,true,
-anse-village,CROWN_ANSE_TEMPLATE_anse-village,anse-village-l-3,30,15,1,true,Square,anse-farm;anse-trade,,1,true,anse-village-north-4;anse-village-west-4;anse-village-east-4
-anse-mercenary,CROWN_ANSE_TEMPLATE_anse-mercenary,anse-mercenary-cross-20,40,15,0,true,Cross,,,0,true,
-anse-recruitment,CROWN_ANSE_BONUS_recruitment,anse-recruitment-4,20,10,2,true,Square,anse-recruitment-1;anse-recruitment-2,,1,true,
-anse-blade,CROWN_ANSE_BONUS_blade,anse-blade-4,20,10,2,true,Square,anse-blade-1;anse-blade-2,,1,true,
-anse-hospital,CROWN_ANSE_BONUS_hospital,anse-hospital-4,20,10,2,true,Square,anse-hospital-1;anse-hospital-2,,1,true,
-anse-armorer,CROWN_ANSE_BONUS_armorer,anse-armorer-4,20,10,2,true,Square,anse-armorer-1;anse-armorer-2,,1,true,
+hq-empire-1,CROWN_SETTLEMENT_NAME_hq-empire-1,hq-empire-1,50,10,0,false,Square,,,0,true,,0
+hq-empire-2,CROWN_SETTLEMENT_NAME_hq-empire-2,hq-empire-2,50,10,0,false,Square,,,0,true,,0
+hq-empire-3,CROWN_SETTLEMENT_NAME_hq-empire-3,hq-empire-3,50,10,0,false,Square,,,0,true,,0
+hq-republic-1,CROWN_SETTLEMENT_NAME_hq-republic-1,hq-republic-1,50,10,0,false,Square,,,0,true,,0
+hq-republic-2,CROWN_SETTLEMENT_NAME_hq-republic-2,hq-republic-2,50,10,0,false,Square,,,0,true,,0
+hq-republic-3,CROWN_SETTLEMENT_NAME_hq-republic-3,hq-republic-3,50,10,0,false,Square,,,0,true,,0
+village-spawn-4,CROWN_SETTLEMENT_NAME_village-spawn-4,village-spawn-4,50,10,0,true,Square,,,0,true,,0
+forest-village-north,CROWN_SETTLEMENT_NAME_forest-village-north,village-rectangle-north-6,30,10,1,true,Rectangle,granary;market,,1,true,,0
+forest-village-south,CROWN_SETTLEMENT_NAME_forest-village-south,village-rectangle-south-6,30,10,1,true,Rectangle,granary;market,,1,true,,0
+forest-farm,CROWN_SETTLEMENT_NAME_forest-farm,village-cross-farm-5,20,20,1,true,Cross,mill;post,,1,true,,0
+anse-village,CROWN_ANSE_TEMPLATE_anse-village,anse-village-l-3,30,15,1,true,Square,anse-farm;anse-trade,,1,true,anse-village-north-4;anse-village-west-4;anse-village-east-4,0
+anse-mercenary,CROWN_ANSE_TEMPLATE_anse-mercenary,anse-mercenary-cross-20,40,15,0,true,Cross,,,0,true,,0
+anse-recruitment,CROWN_ANSE_BONUS_recruitment,anse-recruitment-4,20,10,2,true,Square,anse-recruitment-1;anse-recruitment-2,,1,true,,0
+anse-blade,CROWN_ANSE_BONUS_blade,anse-blade-4,20,10,2,true,Square,anse-blade-1;anse-blade-2,,1,true,,0
+anse-hospital,CROWN_ANSE_BONUS_hospital,anse-hospital-4,20,10,2,true,Square,anse-hospital-1;anse-hospital-2,,1,true,,0
+anse-armorer,CROWN_ANSE_BONUS_armorer,anse-armorer-4,20,10,2,true,Square,anse-armorer-1;anse-armorer-2,,1,true,,0
+hq-desert-nomads-1,CROWN_HEADQUARTERS_DNM_1_DISPLAYNAME,hq-desert-nomads-1,50,10,0,false,Square,,,0,true,,0
+hq-desert-nomads-2,CROWN_HEADQUARTERS_DNM_2_DISPLAYNAME,hq-desert-nomads-2,50,10,0,false,Square,,,0,true,,0
+hq-desert-nomads-3,CROWN_HEADQUARTERS_DNM_3_DISPLAYNAME,hq-desert-nomads-3,50,10,0,false,Square,,,0,true,,0

@@ -1,10 +1,10 @@
 'use strict';
 
 const ChainBlast = (() => {
-  const defaults = Object.freeze({ delay: 0.6, travel: 1, duration: 0.42, size: 1.55, intensity: 1,
+  const defaults = Object.freeze({ delay: AttackTimeline.BlastHitDelay, travel: AttackTimeline.BlastTravelSeconds,
+    duration: AttackTimeline.BlastPulseSeconds, size: 1.55, intensity: 1,
     jitter: 0.5, fixedPositions: false });
-  const steps = 5;
-  const timeScatter = 0.2;
+  const steps = AttackTimeline.BlastSteps;
 
   function schedule(blast, anchor, branches, impact, seed, strike, replay = 0) {
     // Spatial offsets use a different stream from the propagation clock and damage rolls.
@@ -18,7 +18,7 @@ const ChainBlast = (() => {
       return { x: x + Math.cos(angle) * radius, y: y + Math.sin(angle) * radius };
     };
     const stepDuration = blast.travel / steps;
-    const baseTimes = Array.from({ length: steps }, (_, i) => impact + (i + 1) * stepDuration);
+    const baseTimes = Array.from({ length: steps }, (_, i) => (i + 1) * stepDuration);
     const start = { x: anchor.x * Board.size, y: anchor.y * Board.size };
     const primary = { cell: anchor, step: 0, time: impact, origin: scatterAround(start.x, start.y),
       size: 1, duration: blast.duration };
@@ -27,11 +27,9 @@ const ChainBlast = (() => {
       const dx = (cell.x - anchor.x) * Board.size * 1.14;
       const dy = (cell.y - anchor.y) * Board.size * 1.14;
       // Order the sampled times along the path. Both time bounds increase with each step.
-      const times = baseTimes.slice(0, blocked ? 1 : steps).map(baseTime => {
-        const earliest = Math.max(impact, baseTime - timeScatter);
-        const latest = baseTime + timeScatter;
-        return earliest + (latest - earliest) * (clock(65536) + 0.5) / 65536;
-      }).sort((a, b) => a - b);
+      const times = baseTimes.slice(0, blocked ? 1 : steps)
+        .map(baseTime => AttackTimeline.ImpactAt(impact, AttackTimeline.BlastPulseAt(baseTime, (clock(65536) + 0.5) / 65536)))
+        .sort((a, b) => a - b);
       return times.map((time, i) => {
         const step = i + 1;
         const progress = step / steps;

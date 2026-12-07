@@ -170,6 +170,13 @@ namespace HighLevelWar
                 ConfigureRoleSampling(importer);
                 CrownScrollbarSkin.ConfigureSampling(importer);
                 CrownAttributeTooltipUiBuilder.ConfigureDividerSampling(importer);
+                if(path==CrownAttributeTooltipUiBuilder.FortificationPath)
+                {
+                    importer.npotScale=TextureImporterNPOTScale.None;
+                    importer.textureCompression=TextureImporterCompression.Uncompressed;
+                    importer.wrapMode=TextureWrapMode.Clamp;
+                    importer.filterMode=FilterMode.Bilinear;
+                }
                 ConfigureSetupRulesSampling(importer);
                 CrownTurnBannerUiBuilder.ConfigureSampling(importer);
                 ConfigureMapBorderSampling(importer);

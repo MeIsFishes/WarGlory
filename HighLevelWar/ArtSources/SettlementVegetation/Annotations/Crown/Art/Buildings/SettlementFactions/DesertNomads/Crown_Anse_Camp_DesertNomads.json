@@ -1,0 +1,14 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Anse_Camp_DesertNomads",
+  "Width": 1254,
+  "Height": 1254,
+  "SourceHash": "8f3dc25fe0b3b7baa20d413a060597bc72ecae8421dd4c383fd284c5d18c049e",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_anse_camp.json",
+  "LayoutHash": "ca9eb40edcec9eae8abc821dd610dcdca0811857f4ff0b1c4af15cf08ec5218c",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/DesertNomads/Crown_Anse_Camp_DesertNomads.png",
+  "AtlasColumns": 1,
+  "AtlasRows": 1,
+  "Roads": "Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths.",
+  "Vegetation": "Source-aligned gray-olive leaves and crop entities; optional plantless states render empty protective masks."
+}

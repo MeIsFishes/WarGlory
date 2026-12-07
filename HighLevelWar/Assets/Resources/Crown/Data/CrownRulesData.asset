@@ -27,9 +27,9 @@ MonoBehaviour:
   ScatterCells: 5
   InitialFood: 200
   InitialGold: 50
-  HeadquartersFood: 100
-  HeadquartersGold: 40
-  HeadquartersFoodPerTier: 25
+  HeadquartersFood: 60
+  HeadquartersGold: 20
+  HeadquartersFoodPerTier: 20
   HeadquartersGoldPerTier: 10
   UpgradeFood: 2c01000058020000
   UpgradeGold: 6400000090010000

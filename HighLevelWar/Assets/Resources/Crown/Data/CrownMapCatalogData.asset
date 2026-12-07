@@ -1168,7 +1168,7 @@ MonoBehaviour:
       Headquarters: 0
       Tier: 3
       Owner: 0
-      Food: 45
+      Food: 30
       Gold: 10
       SupplyCapacity: 10
       SpawnPoint: 0
@@ -1249,7 +1249,7 @@ MonoBehaviour:
       Headquarters: 0
       Tier: 3
       Owner: 1
-      Food: 45
+      Food: 30
       Gold: 10
       SupplyCapacity: 10
       SpawnPoint: 0
@@ -1330,8 +1330,8 @@ MonoBehaviour:
       Headquarters: 0
       Tier: 3
       Owner: -1
-      Food: 25
-      Gold: 25
+      Food: 20
+      Gold: 20
       SupplyCapacity: 10
       SpawnPoint: 0
       TemplateId: village-cross-farm-5
@@ -1416,8 +1416,8 @@ MonoBehaviour:
       Headquarters: 0
       Tier: 3
       Owner: -1
-      Food: 25
-      Gold: 25
+      Food: 20
+      Gold: 20
       SupplyCapacity: 10
       SpawnPoint: 0
       TemplateId: village-cross-farm-5
@@ -13910,7 +13910,7 @@ MonoBehaviour:
       Y: 1
     - X: 1
       Y: 1
-    ModelSize: {x: 2.6, y: 2.376067}
+    ModelSize: {x: 2.6, y: 2.6}
     ModelOffset: {x: 0.5, y: 0.2}
     Occluders:
     - serializedVersion: 2
@@ -13951,7 +13951,7 @@ MonoBehaviour:
       Y: 1
     - X: 1
       Y: 1
-    ModelSize: {x: 2.6, y: 1.9499999}
+    ModelSize: {x: 2.6, y: 2.6}
     ModelOffset: {x: 0.5, y: 0.2}
     Occluders:
     - serializedVersion: 2
@@ -14440,7 +14440,7 @@ MonoBehaviour:
     - X: 1
       Y: 1
     ModelSize: {x: 2.6, y: 2.6}
-    ModelOffset: {x: 0.35, y: 0.42}
+    ModelOffset: {x: 0.35, y: 0.31}
     Occluders:
     - serializedVersion: 2
       x: 0.16
@@ -14570,6 +14570,126 @@ MonoBehaviour:
       height: 0.165
     OwnershipTintStraw: 0
     ClothBrightness: 1
+    RoadGroundRegions: []
+    Roads:
+      Points:
+      - {x: 0.5, y: 0.1}
+      - {x: 0.5, y: 0.015}
+      Links:
+      - From: 0
+        To: 1
+      Exits: 01000000
+      GroundCutouts: []
+      Strokes: []
+      Width: 0.3
+  - Id: hq-desert-nomads-1
+    Name: CROWN_HEADQUARTERS_DNM_1_DISPLAYNAME
+    SpriteKey: Crown_HQ_DesertNomads_1
+    Headquarters: 1
+    Faction: 4
+    Tier: 1
+    UseMapGround: 1
+    UseChromaMatte: 0
+    Footprint:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    - X: 0
+      Y: 1
+    - X: 1
+      Y: 1
+    ModelSize: {x: 2.4, y: 2.4}
+    ModelOffset: {x: 0.69, y: 0.42}
+    Occluders:
+    - serializedVersion: 2
+      x: 0.16
+      y: 0.15
+      width: 0.79
+      height: 0.73
+    OwnershipTintRegions: []
+    OwnershipTintStraw: 0
+    ClothBrightness: 0.68
+    RoadGroundRegions: []
+    Roads:
+      Points:
+      - {x: 0.5, y: 0.1}
+      - {x: 0.5, y: 0.015}
+      Links:
+      - From: 0
+        To: 1
+      Exits: 01000000
+      GroundCutouts: []
+      Strokes: []
+      Width: 0.3
+  - Id: hq-desert-nomads-2
+    Name: CROWN_HEADQUARTERS_DNM_2_DISPLAYNAME
+    SpriteKey: Crown_HQ_DesertNomads_2
+    Headquarters: 1
+    Faction: 4
+    Tier: 2
+    UseMapGround: 1
+    UseChromaMatte: 0
+    Footprint:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    - X: 0
+      Y: 1
+    - X: 1
+      Y: 1
+    ModelSize: {x: 2.4, y: 2.4}
+    ModelOffset: {x: 0.69, y: 0.42}
+    Occluders:
+    - serializedVersion: 2
+      x: 0.16
+      y: 0.15
+      width: 0.79
+      height: 0.73
+    OwnershipTintRegions: []
+    OwnershipTintStraw: 0
+    ClothBrightness: 0.68
+    RoadGroundRegions: []
+    Roads:
+      Points:
+      - {x: 0.5, y: 0.1}
+      - {x: 0.5, y: 0.015}
+      Links:
+      - From: 0
+        To: 1
+      Exits: 01000000
+      GroundCutouts: []
+      Strokes: []
+      Width: 0.3
+  - Id: hq-desert-nomads-3
+    Name: CROWN_HEADQUARTERS_DNM_3_DISPLAYNAME
+    SpriteKey: Crown_HQ_DesertNomads_3
+    Headquarters: 1
+    Faction: 4
+    Tier: 3
+    UseMapGround: 1
+    UseChromaMatte: 0
+    Footprint:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    - X: 0
+      Y: 1
+    - X: 1
+      Y: 1
+    ModelSize: {x: 2.4, y: 2.4}
+    ModelOffset: {x: 0.69, y: 0.42}
+    Occluders:
+    - serializedVersion: 2
+      x: 0.16
+      y: 0.15
+      width: 0.79
+      height: 0.73
+    OwnershipTintRegions: []
+    OwnershipTintStraw: 0
+    ClothBrightness: 0.68
     RoadGroundRegions: []
     Roads:
       Points:

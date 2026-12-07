@@ -1,0 +1,50 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownBuff",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "HealNearbyScavenger"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "HealNearbyScavenger",
+      "Type": "HighLevelWar.TaskOnceCrownKillReward",
+      "Fields": {
+        "Operation": {
+          "Source": "Value",
+          "Value": "SelfHeal"
+        },
+        "DeathFilter": {
+          "Source": "Value",
+          "Value": "AnyWithinRadius"
+        },
+        "DeathRadius": {
+          "Source": "Value",
+          "Value": 3
+        },
+        "SelfHeal": {
+          "Source": "Value",
+          "Value": 7
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

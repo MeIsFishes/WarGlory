@@ -134,6 +134,7 @@ namespace HighLevelWar
         public uint TargetTerrainMask {get;private set;}
         public int TargetMaxHp {get;private set;}
         public int TargetCurrentHp {get;private set;}=-1;
+        internal bool HasTarget=>TargetStats!=null || TargetMaxHp>0;
         public int Minimum,Maximum,Strikes,Bonus,Armor,Reduction,LastRoll;
         public bool Healing,Initialized;
         internal bool MuteDefaultHitSound;
@@ -173,13 +174,20 @@ namespace HighLevelWar
             try{data.Build(profile,target,armor,targetTerrainMask,targetHp,targetFromBehind,counter);return data;}catch{data.CollectToPool();throw;}
         }
         public void Build(CrownAttackProfile profile,ICrownUnitStats target=null,int armor=0,uint targetTerrainMask=0,int targetHp=-1,bool targetFromBehind=false,bool counter=false)
+            =>Build(profile,target,armor,targetTerrainMask,targetHp,target?.Hp??0,target?.Tags??0,targetFromBehind,counter);
+
+        internal void BuildForSettlementDefense(CrownAttackProfile profile,int defense,int maximum)
+            =>Build(profile,null,0,0,defense,maximum,ECrownUnitTag.Construct,false,false);
+
+        private void Build(CrownAttackProfile profile,ICrownUnitStats target,int armor,uint targetTerrainMask,
+            int targetHp,int targetMaxHp,ECrownUnitTag targetTags,bool targetFromBehind,bool counter)
         {
             Counter=counter;
             Directional=default;
             DependsOnTargetHealth=false;
             TargetCurrentHp=targetHp;TargetFromBehindFact=targetFromBehind;
             TargetTerrainMask=targetTerrainMask;
-            Profile=profile;TargetStats=target;TargetTags=target?.Tags??0;TargetMaxHp=target?.Hp??0;InputArmor=Math.Max(0,armor);Factors.Clear();Explanations.Clear();
+            Profile=profile;TargetStats=target;TargetTags=targetTags;TargetMaxHp=targetMaxHp;InputArmor=Math.Max(0,armor);Factors.Clear();Explanations.Clear();
             Minimum=Maximum=Strikes=Bonus=Armor=Reduction=LastRoll=0;IgnoreArmorPercent=0;MuteDefaultHitSound=Healing=Initialized=false;
             var context=TaskApi.CreateContext<TaskContextCrownAttackBuild>();
             try
@@ -236,7 +244,7 @@ namespace HighLevelWar
         {
             if(string.IsNullOrWhiteSpace(factor.LocKey))throw new ArgumentException("Attack factor requires LocKey");
             // Keep health predicates as declarations: a later strike can cross their threshold.
-            if(TargetStats==null || factor.MatchesSelectors(TargetTags,TargetTerrainMask))Factors.Add(factor);
+            if(!HasTarget || factor.MatchesSelectors(TargetTags,TargetTerrainMask))Factors.Add(factor);
         }
         public static uint TerrainMask(CrownBattleState state,CrownUnitState target)
             =>TerrainMask(state,target,target.Cell);

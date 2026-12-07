@@ -367,6 +367,50 @@
         "width": 1,
         "height": 1
       }
+    },
+    {
+      "Faction": 4,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Whole_Village_DesertNomads",
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [
+        { "x": 0.685, "y": 0.750, "width": 0.045, "height": 0.075 },
+        { "x": 0.530, "y": 0.550, "width": 0.100, "height": 0.065 },
+        { "x": 0.186, "y": 0.303, "width": 0.078, "height": 0.050 },
+        { "x": 0.715, "y": 0.137, "width": 0.067, "height": 0.068 }
+      ],
+      "ConstructionRegion": { "x": 0.12, "y": 0.50, "width": 0.28, "height": 0.24 }
+    },
+    {
+      "Faction": 4,
+      "State": "granary",
+      "ModelSpriteKey": "Crown_Settlement_Whole_VillageGranary_DesertNomads",
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [
+        { "x": 0.685, "y": 0.750, "width": 0.045, "height": 0.075 },
+        { "x": 0.530, "y": 0.550, "width": 0.100, "height": 0.065 },
+        { "x": 0.186, "y": 0.303, "width": 0.078, "height": 0.050 },
+        { "x": 0.715, "y": 0.137, "width": 0.067, "height": 0.068 }
+      ],
+      "ConstructionRegion": { "x": 0.12, "y": 0.50, "width": 0.28, "height": 0.24 }
+    },
+    {
+      "Faction": 4,
+      "State": "market",
+      "ModelSpriteKey": "Crown_Settlement_Whole_VillageMarket_DesertNomads",
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [
+        { "x": 0.685, "y": 0.750, "width": 0.045, "height": 0.075 },
+        { "x": 0.530, "y": 0.550, "width": 0.100, "height": 0.065 },
+        { "x": 0.186, "y": 0.303, "width": 0.078, "height": 0.050 },
+        { "x": 0.715, "y": 0.137, "width": 0.067, "height": 0.068 },
+        { "x": 0.222, "y": 0.570, "width": 0.037, "height": 0.036 },
+        { "x": 0.306, "y": 0.521, "width": 0.033, "height": 0.034 }
+      ],
+      "ConstructionRegion": { "x": 0.12, "y": 0.50, "width": 0.28, "height": 0.24 }
     }
   ],
   "SharedGrassEdges": true,

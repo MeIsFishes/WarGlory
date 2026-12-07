@@ -115,6 +115,7 @@ namespace HighLevelWar
 
         internal Vector2? BattleTooltipAnchor(RectTransform source,RectTransform space)
         {
+            if(source==m_View.CellInfo)return space.InverseTransformPoint(source.position);
             var dropdown=Match(Dropdown) ?? Match(headquartersDropdown) ??
                 Match(UiApi.GetUiController<CrownTechnologyController>()?.VisibleDropdown) ??
                 Match(UiApi.GetUiController<CrownUnitOverviewController>()?.VisibleDropdown) ??
@@ -178,7 +179,7 @@ namespace HighLevelWar
                 battleMessageVelocity=Vector2.zero;
             }
             root.anchoredPosition=position;
-            if(m_View.CellInfo.gameObject.activeSelf)PositionCellInfo();
+            if(infoCell.HasValue)PositionCellInfo();
 
             void IncludeDropdown(RectTransform frame)
             {
@@ -196,18 +197,16 @@ namespace HighLevelWar
 
         private void PositionCellInfo()
         {
-            const float centerX=196;
             var panel=m_View.CellInfo;
             float top=-ResourceBarHeight-20;
             var root=BattleMessageRoot;
             var messages=m_View.BattleMessages.ItemWrapper;
-            if(messages.Count>0 && root.anchoredPosition.x<centerX+panel.rect.xMax &&
-                root.anchoredPosition.y>top-panel.rect.height)
+            if(messages.Count>0 && root.anchoredPosition.x<480)
             {
                 var last=(RectTransform)messages.GetItem<CrownBattleMessageController>(messages.Count-1).transform;
                 top=Mathf.Min(top,root.anchoredPosition.y+last.localPosition.y+last.rect.yMin-BattleMessageSpacing);
             }
-            panel.anchoredPosition=new Vector2(centerX,top-panel.rect.height*.5f);
+            panel.anchoredPosition=new Vector2(24,top);
         }
 
         private void PostBattleMessage(string message,bool richText=false)
@@ -276,6 +275,12 @@ namespace HighLevelWar
 
         private void PostVitalMessage(CrownBattleComponent source,CrownBattleEvent entry)
         {
+            if(entry.IsSettlementDefenseAttack)
+            {
+                if((entry.ObserverMask&(1<<CrownObserver.Player(source.State)))!=0)
+                    PostBattleMessage(LocApi.GetLocText("CROWN_SETTLEMENT_DEFENSE_HIT",entry.HpLoss,entry.HpAfter),true);
+                return;
+            }
             bool healing=entry.Kind is "治疗" or "区域治疗";
             if(!healing && !CrownPresentation.IsDamage(entry))return;
             long amount=healing?-(long)entry.HpLoss:(long)entry.HpLoss+entry.ShieldLoss+entry.TemporaryShieldLoss;

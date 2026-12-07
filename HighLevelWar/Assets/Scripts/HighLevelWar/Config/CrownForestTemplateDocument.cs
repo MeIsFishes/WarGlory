@@ -10,13 +10,25 @@ namespace HighLevelWar
         public string AtlasSpriteKey;
         public float OutlinePixels;
         public float EmptyProbability;
+        public CrownForestPlantModel[] Models=Array.Empty<CrownForestPlantModel>();
         public CrownForestTemplate[] Templates=Array.Empty<CrownForestTemplate>();
+        public bool HasIndividualModels=>Version==2;
         public void Validate()
         {
-            if(Version!=1 || string.IsNullOrWhiteSpace(AtlasSpriteKey) || AtlasSpriteKey.IndexOfAny(new[]{'/','\\','.'})>=0 ||
+            if((Version!=1 && Version!=2) || string.IsNullOrWhiteSpace(AtlasSpriteKey) || AtlasSpriteKey.IndexOfAny(new[]{'/','\\','.'})>=0 ||
                 Templates==null || Templates.Length<8 || Templates.Length>64 || !float.IsFinite(OutlinePixels) || OutlinePixels<0 || OutlinePixels>16)
-                throw new ArgumentException("A forest needs an atlas and 8 to 64 whole-cell templates");
+                throw new ArgumentException("A terrain template set needs an atlas and 8 to 64 templates");
             var ids=new HashSet<string>();bool positive=false;
+            if(HasIndividualModels)
+            {
+                if(Models==null || Models.Length==0)throw new ArgumentException("Missing forest plant models");
+                foreach(var model in Models)
+                    if(model==null || string.IsNullOrWhiteSpace(model.Id) || !ids.Add(model.Id) ||
+                        !ValidUv(model.SourceUv) || !float.IsFinite(model.Size.x) || !float.IsFinite(model.Size.y) ||
+                        model.Size.x<=0 || model.Size.x>1.4f || model.Size.y<=0 || model.Size.y>1.4f || !InsideCell(model.Root))
+                        throw new ArgumentException("Invalid forest plant model");
+                ids.Clear();
+            }
             if(!float.IsFinite(EmptyProbability) || EmptyProbability<0 || EmptyProbability>1)
                 throw new ArgumentException("Invalid terrain template empty probability");
             foreach(var template in Templates)
@@ -24,10 +36,20 @@ namespace HighLevelWar
                 if(template==null || string.IsNullOrWhiteSpace(template.Id) || !ids.Add(template.Id) ||
                     !float.IsFinite(template.Weight) || template.Weight<0 || template.Weight>100 || template.RequiredCells==null)
                     throw new ArgumentException("Invalid forest template identity, weight or requirements");
+                if(!float.IsFinite(template.RoadsideOffset) || template.RoadsideOffset<0 || template.RoadsideOffset>.4f)
+                    throw new ArgumentException("Invalid road decoration offset: "+template.Id);
                 positive|=template.Weight>0;
+                if(HasIndividualModels)
+                {
+                    if(template.Plants==null || template.Plants.Length==0)
+                        throw new ArgumentException("A forest template must place at least one plant: "+template.Id);
+                    var roots=new HashSet<Vector2>();
+                    foreach(var plant in template.Plants)
+                        if(plant==null || (uint)plant.Model>=(uint)Models.Length || !InsideCell(plant.Root) || !roots.Add(plant.Root))
+                            throw new ArgumentException("Invalid or duplicate forest plant placement: "+template.Id);
+                }
                 Rect uv=template.SourceUv;
-                if(!float.IsFinite(uv.x) || !float.IsFinite(uv.y) || !float.IsFinite(uv.width) || !float.IsFinite(uv.height) ||
-                    uv.width<=0 || uv.height<=0 || uv.xMin<0 || uv.yMin<0 || uv.xMax>1 || uv.yMax>1)
+                if(!ValidUv(uv))
                     throw new ArgumentException("Invalid forest template UV: "+template.Id);
                 Rect content=template.ContentBounds;
                 if(!float.IsFinite(content.x) || !float.IsFinite(content.y) || !float.IsFinite(content.width) || !float.IsFinite(content.height) ||
@@ -45,6 +67,22 @@ namespace HighLevelWar
             }
             if(!positive)throw new ArgumentException("At least one forest template weight must be positive");
         }
+        private static bool InsideCell(Vector2 p)=>p.x>=0 && p.x<=1 && p.y>=0 && p.y<=1;
+        private static bool ValidUv(Rect uv)=>uv.width>0 && uv.height>0 && uv.xMin>=0 && uv.yMin>=0 && uv.xMax<=1 && uv.yMax<=1;
+    }
+    [Serializable] public sealed class CrownForestPlantModel
+    {
+        public string Id;
+        public CrownTextureRegion SourceUv;
+        public Vector2 Size;
+        // Root contact within the sprite rectangle, measured from the top left.
+        public Vector2 Root;
+    }
+    [Serializable] public sealed class CrownForestPlantPlacement
+    {
+        public int Model;
+        // Fixed contact position within the map cell, measured from the top left.
+        public Vector2 Root;
     }
     [Serializable] public sealed class CrownForestTemplate
     {
@@ -57,6 +95,8 @@ namespace HighLevelWar
         public CrownTextureRegion ContentBounds=new(0,0,1,1);
         public Vector2 DrawSize=Vector2.one;
         public Vector2 DrawOffset;
+        public float RoadsideOffset;
+        public CrownForestPlantPlacement[] Plants=Array.Empty<CrownForestPlantPlacement>();
         public CrownForestCellRequirement[] RequiredCells=Array.Empty<CrownForestCellRequirement>();
     }
     [Serializable] public sealed class CrownForestCellRequirement

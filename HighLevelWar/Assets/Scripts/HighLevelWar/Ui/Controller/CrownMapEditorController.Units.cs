@@ -190,15 +190,18 @@ namespace HighLevelWar
             var id=moving?.UnitId??m_Session.SelectedUnitId;var data=DataApi.GetData<CrownUnitCsvData>(id);if(data==null)return;
             int owner=moving?.Owner??m_Session.UnitOwner;
             string problem=CrownMapUnitEditingRules.PlacementProblem(m_Session.Draft,id,owner,cell,moving);
-            m_UnitGhostMaterial??=new Material(m_View.Materials.Unit);
-            CrownPlayerColors.ConfigureSource(m_UnitGhostMaterial,data.PortraitKey);
-            m_UnitGhostMaterial.SetColor("_TeamColor",CrownPlayerColors.Color(owner<0?CrownPlayerColors.Neutral:CrownPlayerColors.Presets[owner]));
-            m_View.UnitGhost.material=m_UnitGhostMaterial;m_View.UnitGhost.sprite=ResourceApi.LoadSprite(data.PortraitKey);
-            m_View.UnitGhost.color=problem==null?new Color(1,1,1,.72f):new Color(1,.48f,.4f,.65f);m_View.UnitGhost.gameObject.SetActive(true);
             var size=CellSize();var layout=DataApi.GetData<CrownPresentationData>().Find(id);
-            float artScale=layout.MapSize/48;
+            bool registered=layout.PreviewRasterPadding>0;
+            string key=registered?layout.PreviewSpriteKey:data.PortraitKey;
+            m_UnitGhostMaterial??=new Material(m_View.Materials.Unit);
+            CrownPlayerColors.ConfigureSource(m_UnitGhostMaterial,key);
+            m_UnitGhostMaterial.SetColor("_TeamColor",CrownPlayerColors.Color(owner<0?CrownPlayerColors.Neutral:CrownPlayerColors.Presets[owner]));
+            m_View.UnitGhost.material=m_UnitGhostMaterial;m_View.UnitGhost.sprite=ResourceApi.LoadSprite(key);
+            m_View.UnitGhost.color=problem==null?new Color(1,1,1,.72f):new Color(1,.48f,.4f,.65f);m_View.UnitGhost.gameObject.SetActive(true);
+            float artScale=layout.MapSize/48*(registered?layout.PreviewScale*layout.PreviewRasterExtent:1);
             m_View.UnitGhost.rectTransform.sizeDelta=size*artScale;
-            m_View.UnitGhost.rectTransform.anchoredPosition=CellPosition(cell)+Vector2.Scale(layout.MapOffset/48+new Vector2((data.FootprintWidth-1)*.5f,(data.FootprintHeight-1)*.5f),size);
+            var center=registered?layout.RegisteredCenter(layout.PreviewOffset,false):layout.MapOffset;
+            m_View.UnitGhost.rectTransform.anchoredPosition=CellPosition(cell)+Vector2.Scale(center/48+new Vector2((data.FootprintWidth-1)*.5f,(data.FootprintHeight-1)*.5f),size);
             DrawUnitMarks(cell,data,problem==null?new Color(.45f,.95f,.4f):new Color(1,.25f,.16f));
             m_View.Status.text=(m_Session.Notice??BbxCommon.LocApi.GetLocText("CROWN_EDITOR_UnitPlaceHint"))+" · "+(problem??OwnerName(owner));
         }

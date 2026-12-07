@@ -1,0 +1,645 @@
+{
+  "targetHeightRatio": 1.05,
+  "coordinateSystem": "Normalized source or original image, y increases down. Hands are the two spear-axis grip points, in shaft order.",
+  "bowSource": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/components/hatamoto/BackBow.png",
+  "spearSource": "ArtSources/Animations/FrameBakeSources/border-guard-weapons-20261112/composite/spear-isolated-straight.png",
+  "axeSource": "components/HunterWaistAxe.png",
+  "poses": [
+    {
+      "id": "hunter_idleA",
+      "unit": "Northern_Hunter",
+      "mode": "idleA",
+      "source": "plates/hunter_idleA.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Idle/Crown_NOR_HUN_Idle_A.png",
+      "originalHead": [
+        0.5450819672131147,
+        0.23770491803278687
+      ],
+      "originalHat": 0.15163934426229508,
+      "head": [
+        0.5327868852459017,
+        0.1885245901639344
+      ],
+      "hat": 0.0860655737704918,
+      "mount": [
+        0.3483606557377049,
+        0.45901639344262296
+      ],
+      "angle": 0
+    },
+    {
+      "id": "hunter_idleB",
+      "unit": "Northern_Hunter",
+      "mode": "idleB",
+      "source": "plates/hunter_idleB.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Idle/Crown_NOR_HUN_Idle_B.png",
+      "originalHead": [
+        0.5450819672131147,
+        0.2336065573770492
+      ],
+      "originalHat": 0.14754098360655737,
+      "head": [
+        0.5368852459016393,
+        0.22950819672131148
+      ],
+      "hat": 0.13934426229508196,
+      "mount": [
+        0.3524590163934426,
+        0.48770491803278687
+      ],
+      "angle": 0
+    },
+    {
+      "id": "hunter_moveA",
+      "unit": "Northern_Hunter",
+      "mode": "moveA",
+      "source": "plates/hunter_moveA.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Movement/Crown_NOR_HUN_Movement_A.png",
+      "originalHead": [
+        0.5286885245901639,
+        0.24180327868852458
+      ],
+      "originalHat": 0.1557377049180328,
+      "head": [
+        0.5368852459016393,
+        0.20491803278688525
+      ],
+      "hat": 0.11065573770491803,
+      "mount": [
+        0.3155737704918033,
+        0.45081967213114754
+      ],
+      "angle": -1
+    },
+    {
+      "id": "hunter_moveB",
+      "unit": "Northern_Hunter",
+      "mode": "moveB",
+      "source": "plates/hunter_moveB.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Movement/Crown_NOR_HUN_Movement_B.png",
+      "originalHead": [
+        0.5409836065573771,
+        0.2459016393442623
+      ],
+      "originalHat": 0.1598360655737705,
+      "head": [
+        0.5327868852459017,
+        0.21721311475409835
+      ],
+      "hat": 0.12295081967213115,
+      "mount": [
+        0.319672131147541,
+        0.45491803278688525
+      ],
+      "angle": -2
+    },
+    {
+      "id": "hunter_fatigue1",
+      "unit": "Northern_Hunter",
+      "mode": "fatigue1",
+      "source": "plates/hunter_fatigue1.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Fatigue/Crown_NOR_HUN_Fatigue_01.png",
+      "originalHead": [
+        0.6680327868852459,
+        0.3114754098360656
+      ],
+      "originalHat": 0.20901639344262296,
+      "head": [
+        0.6516393442622951,
+        0.29508196721311475
+      ],
+      "hat": 0.18032786885245902,
+      "mount": [
+        0.4016393442622951,
+        0.45491803278688525
+      ],
+      "angle": -22
+    },
+    {
+      "id": "hunter_fatigue2",
+      "unit": "Northern_Hunter",
+      "mode": "fatigue2",
+      "source": "plates/hunter_fatigue2.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Fatigue/Crown_NOR_HUN_Fatigue_02.png",
+      "originalHead": [
+        0.6065573770491803,
+        0.3073770491803279
+      ],
+      "originalHat": 0.20491803278688525,
+      "head": [
+        0.610655737704918,
+        0.27459016393442626
+      ],
+      "hat": 0.1680327868852459,
+      "mount": [
+        0.38934426229508196,
+        0.4426229508196721
+      ],
+      "angle": -15
+    },
+    {
+      "id": "hunter_light",
+      "unit": "Northern_Hunter",
+      "mode": "light",
+      "source": "plates/hunter_light.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Hit/Crown_NOR_HUN_Hit_Light.png",
+      "originalHead": [
+        0.5040983606557377,
+        0.25
+      ],
+      "originalHat": 0.1598360655737705,
+      "head": [
+        0.5122950819672131,
+        0.23770491803278687
+      ],
+      "hat": 0.13524590163934427,
+      "mount": [
+        0.3278688524590164,
+        0.4426229508196721
+      ],
+      "angle": 0
+    },
+    {
+      "id": "hunter_heavy",
+      "unit": "Northern_Hunter",
+      "mode": "heavy",
+      "source": "plates/hunter_heavy.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Hit/Crown_NOR_HUN_Hit_Heavy.png",
+      "originalHead": [
+        0.3483606557377049,
+        0.2581967213114754
+      ],
+      "originalHat": 0.16393442622950818,
+      "head": [
+        0.3237704918032787,
+        0.2336065573770492
+      ],
+      "hat": 0.14754098360655737,
+      "mount": [
+        0.21311475409836064,
+        0.47950819672131145
+      ],
+      "angle": 15
+    },
+    {
+      "id": "hunter_melee1",
+      "unit": "Northern_Hunter",
+      "mode": "melee1",
+      "source": "plates/hunter_melee1.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Melee/Crown_NOR_HUN_MeleeAttack_01.png",
+      "originalHead": [
+        0.4713114754098361,
+        0.29918032786885246
+      ],
+      "originalHat": 0.20081967213114754,
+      "head": [
+        0.47540983606557374,
+        0.2786885245901639
+      ],
+      "hat": 0.19262295081967212,
+      "mount": [
+        0.24180327868852458,
+        0.4139344262295082
+      ],
+      "angle": -14
+    },
+    {
+      "id": "hunter_melee2",
+      "unit": "Northern_Hunter",
+      "mode": "melee2",
+      "source": "plates/hunter_melee2.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Melee/Crown_NOR_HUN_MeleeAttack_02.png",
+      "originalHead": [
+        0.5983606557377049,
+        0.29918032786885246
+      ],
+      "originalHat": 0.19672131147540983,
+      "head": [
+        0.6024590163934426,
+        0.29098360655737704
+      ],
+      "hat": 0.19262295081967212,
+      "mount": [
+        0.3483606557377049,
+        0.45081967213114754
+      ],
+      "angle": -21,
+      "wind": {
+        "polygon": [
+          0.610655737704918,
+          0.15163934426229508,
+          0.6967213114754098,
+          0.19672131147540983,
+          0.7868852459016393,
+          0.3155737704918033,
+          0.8565573770491803,
+          0.45901639344262296,
+          0.8934426229508197,
+          0.610655737704918,
+          0.889344262295082,
+          0.7336065573770492,
+          0.860655737704918,
+          0.75,
+          0.8565573770491803,
+          0.6762295081967213,
+          0.8401639344262295,
+          0.5450819672131147,
+          0.7950819672131147,
+          0.4057377049180328,
+          0.7295081967213115,
+          0.29098360655737704,
+          0.6639344262295082,
+          0.20491803278688525
+        ],
+        "anchor": [
+          0.860655737704918,
+          0.7459016393442623
+        ],
+        "target": [
+          0.8401639344262295,
+          0.7622950819672131
+        ]
+      }
+    },
+    {
+      "id": "hunter_shot",
+      "unit": "Northern_Hunter",
+      "mode": "shot",
+      "source": "plates/hunter_shot.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Primary/Crown_NOR_HUN_PrimaryAttack_01.png",
+      "originalHead": [
+        0.4139344262295082,
+        0.3073770491803279
+      ],
+      "originalHat": 0.22131147540983606,
+      "head": [
+        0.4098360655737705,
+        0.30327868852459017
+      ],
+      "hat": 0.22131147540983606,
+      "mount": [
+        0.3319672131147541,
+        0.5409836065573771
+      ],
+      "angle": -9,
+      "arrow": [
+        0.7950819672131147,
+        0.20901639344262296
+      ]
+    },
+    {
+      "id": "guard_idleA",
+      "unit": "Northern_BorderGuard",
+      "mode": "idleA",
+      "source": "plates/guard_idleA.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Crown_NOR_BDG_Idle_A.png",
+      "originalHead": [
+        0.4918032786885246,
+        0.20081967213114754
+      ],
+      "originalHat": 0.09836065573770492,
+      "head": [
+        0.47950819672131145,
+        0.1598360655737705
+      ],
+      "hat": 0.05737704918032787,
+      "mount": [
+        0.36885245901639346,
+        0.4959016393442623
+      ],
+      "angle": -12,
+      "grips": [
+        0.4262295081967213,
+        0.5081967213114754,
+        0.6065573770491803,
+        0.3442622950819672
+      ]
+    },
+    {
+      "id": "guard_idleB",
+      "unit": "Northern_BorderGuard",
+      "mode": "idleB",
+      "source": "plates/guard_idleB.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Crown_NOR_BDG_Idle_B.png",
+      "originalHead": [
+        0.46311475409836067,
+        0.26639344262295084
+      ],
+      "originalHat": 0.1680327868852459,
+      "head": [
+        0.4672131147540984,
+        0.18032786885245902
+      ],
+      "hat": 0.0778688524590164,
+      "mount": [
+        0.3401639344262295,
+        0.48770491803278687
+      ],
+      "angle": -11,
+      "grips": [
+        0.4426229508196721,
+        0.5122950819672131,
+        0.6065573770491803,
+        0.36885245901639346
+      ]
+    },
+    {
+      "id": "guard_moveA",
+      "unit": "Northern_BorderGuard",
+      "mode": "moveA",
+      "source": "plates/guard_moveA.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Crown_NOR_BDG_Move_A.png",
+      "originalHead": [
+        0.4918032786885246,
+        0.1557377049180328
+      ],
+      "originalHat": 0.05327868852459016,
+      "head": [
+        0.4098360655737705,
+        0.14754098360655737
+      ],
+      "hat": 0.040983606557377046,
+      "mount": [
+        0.27049180327868855,
+        0.5040983606557377
+      ],
+      "angle": -12,
+      "grips": [
+        0.4180327868852459,
+        0.5286885245901639,
+        0.5983606557377049,
+        0.36065573770491804
+      ]
+    },
+    {
+      "id": "guard_moveB",
+      "unit": "Northern_BorderGuard",
+      "mode": "moveB",
+      "source": "plates/guard_moveB.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Crown_NOR_BDG_Move_B.png",
+      "originalHead": [
+        0.48770491803278687,
+        0.22540983606557377
+      ],
+      "originalHat": 0.12295081967213115,
+      "head": [
+        0.36065573770491804,
+        0.20901639344262296
+      ],
+      "hat": 0.10655737704918032,
+      "mount": [
+        0.3073770491803279,
+        0.5286885245901639
+      ],
+      "angle": -9,
+      "grips": [
+        0.45491803278688525,
+        0.5409836065573771,
+        0.6557377049180327,
+        0.38934426229508196
+      ]
+    },
+    {
+      "id": "guard_fatigue1",
+      "unit": "Northern_BorderGuard",
+      "mode": "fatigue1",
+      "source": "plates/guard_fatigue1.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Fatigue/Crown_NOR_BDG_Fatigue_01.png",
+      "originalHead": [
+        0.44672131147540983,
+        0.3483606557377049
+      ],
+      "originalHat": 0.2540983606557377,
+      "head": [
+        0.44672131147540983,
+        0.2581967213114754
+      ],
+      "hat": 0.15163934426229508,
+      "mount": [
+        0.2827868852459016,
+        0.44672131147540983
+      ],
+      "angle": -22,
+      "grips": [
+        0.6475409836065574,
+        0.45081967213114754,
+        0.6639344262295082,
+        0.319672131147541
+      ]
+    },
+    {
+      "id": "guard_fatigue2",
+      "unit": "Northern_BorderGuard",
+      "mode": "fatigue2",
+      "source": "plates/guard_fatigue2.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Fatigue/Crown_NOR_BDG_Fatigue_02.png",
+      "originalHead": [
+        0.430327868852459,
+        0.3442622950819672
+      ],
+      "originalHat": 0.22950819672131148,
+      "head": [
+        0.42213114754098363,
+        0.319672131147541
+      ],
+      "hat": 0.20901639344262296,
+      "mount": [
+        0.29508196721311475,
+        0.45491803278688525
+      ],
+      "angle": -17,
+      "grips": [
+        0.6065573770491803,
+        0.47950819672131145,
+        0.6147540983606558,
+        0.3524590163934426
+      ]
+    },
+    {
+      "id": "guard_light",
+      "unit": "Northern_BorderGuard",
+      "mode": "light",
+      "source": "plates/guard_light.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Crown_NOR_BDG_Hit_Light.png",
+      "originalHead": [
+        0.4180327868852459,
+        0.1762295081967213
+      ],
+      "originalHat": 0.0778688524590164,
+      "head": [
+        0.4016393442622951,
+        0.16393442622950818
+      ],
+      "hat": 0.06557377049180328,
+      "mount": [
+        0.23360655737704916,
+        0.47950819672131145
+      ],
+      "angle": -10,
+      "grips": [
+        0.42213114754098363,
+        0.5,
+        0.6024590163934426,
+        0.3360655737704918
+      ]
+    },
+    {
+      "id": "guard_heavy",
+      "unit": "Northern_BorderGuard",
+      "mode": "heavy",
+      "source": "plates/guard_heavy.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Crown_NOR_BDG_Hit_Heavy.png",
+      "originalHead": [
+        0.36475409836065575,
+        0.2786885245901639
+      ],
+      "originalHat": 0.19262295081967212,
+      "head": [
+        0.3524590163934426,
+        0.22540983606557377
+      ],
+      "hat": 0.11885245901639344,
+      "mount": [
+        0.2581967213114754,
+        0.5040983606557377
+      ],
+      "angle": 17,
+      "grips": [
+        0.4016393442622951,
+        0.5081967213114754,
+        0.5778688524590164,
+        0.36475409836065575
+      ]
+    },
+    {
+      "id": "guard_melee1",
+      "unit": "Northern_BorderGuard",
+      "mode": "melee1",
+      "source": "plates/guard_melee1.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Crown_NOR_BDG_MeleeAttack_01.png",
+      "originalHead": [
+        0.44672131147540983,
+        0.3114754098360656
+      ],
+      "originalHat": 0.22540983606557377,
+      "head": [
+        0.4385245901639344,
+        0.3237704918032787
+      ],
+      "hat": 0.22540983606557377,
+      "mount": [
+        0.19672131147540983,
+        0.5040983606557377
+      ],
+      "angle": -27,
+      "grips": [
+        0.38114754098360654,
+        0.4016393442622951,
+        0.6065573770491803,
+        0.4016393442622951
+      ],
+      "wind": {
+        "polygon": [
+          0.8278688524590164,
+          0.38524590163934425,
+          0.9590163934426229,
+          0.3975409836065574,
+          0.9590163934426229,
+          0.4344262295081967,
+          0.8319672131147541,
+          0.44672131147540983
+        ],
+        "anchor": [
+          0.8483606557377049,
+          0.4139344262295082
+        ]
+      }
+    },
+    {
+      "id": "guard_melee2",
+      "unit": "Northern_BorderGuard",
+      "mode": "melee2",
+      "source": "plates/guard_melee2.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Crown_NOR_BDG_MeleeAttack_02.png",
+      "originalHead": [
+        0.26639344262295084,
+        0.3319672131147541
+      ],
+      "originalHat": 0.2459016393442623,
+      "head": [
+        0.26229508196721313,
+        0.3237704918032787
+      ],
+      "hat": 0.22540983606557377,
+      "mount": [
+        0.21721311475409835,
+        0.4918032786885246
+      ],
+      "angle": -15,
+      "grips": [
+        0.35655737704918034,
+        0.45081967213114754,
+        0.5942622950819673,
+        0.3114754098360656
+      ],
+      "wind": {
+        "polygon": [
+          0.4098360655737705,
+          0.5286885245901639,
+          0.5409836065573771,
+          0.4918032786885246,
+          0.6680327868852459,
+          0.3729508196721312,
+          0.7418032786885246,
+          0.2581967213114754,
+          0.7909836065573771,
+          0.1557377049180328,
+          0.8360655737704918,
+          0.15163934426229508,
+          0.8483606557377049,
+          0.19672131147540983,
+          0.8360655737704918,
+          0.319672131147541,
+          0.7622950819672131,
+          0.4344262295081967,
+          0.6557377049180327,
+          0.5204918032786885,
+          0.5368852459016393,
+          0.5737704918032787,
+          0.430327868852459,
+          0.5901639344262295
+        ],
+        "anchor": [
+          0.819672131147541,
+          0.16393442622950818
+        ]
+      }
+    },
+    {
+      "id": "guard_shot",
+      "unit": "Northern_BorderGuard",
+      "mode": "shot",
+      "source": "plates/guard_shot.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Crown_NOR_BDG_PrimaryAttack_01.png",
+      "originalHead": [
+        0.27459016393442626,
+        0.2827868852459016
+      ],
+      "originalHat": 0.18442622950819673,
+      "head": [
+        0.2827868852459016,
+        0.26639344262295084
+      ],
+      "hat": 0.1721311475409836,
+      "mount": [
+        0.25,
+        0.4426229508196721
+      ],
+      "angle": -12,
+      "arrow": [
+        0.8565573770491803,
+        0.1885245901639344
+      ]
+    }
+  ]
+}

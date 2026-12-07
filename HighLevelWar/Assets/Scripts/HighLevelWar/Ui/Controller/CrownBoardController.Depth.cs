@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace HighLevelWar
 {
@@ -11,6 +12,7 @@ namespace HighLevelWar
         private readonly List<(CrownForestTemplatePlacement Placement,int Mask)> forestLayers=new();
         private readonly Dictionary<(CrownCell Cell,string Atlas,Rect Uv,Rect Bounds,float Outline),int> forestGroups=new();
         private readonly List<(CrownTileController Tile,CrownCell Cell,int Mask)> fadingForests=new();
+        private readonly Dictionary<int,RectTransform> forestRows=new();
         private void RefreshForestDrawings(CrownMapDefinition map)
         {
             var forests=component.Terrain.Forests;
@@ -39,7 +41,7 @@ namespace HighLevelWar
             }
             forestLayers.RemoveRange(retained,forestLayers.Count-retained);
             for(int i=0;i<retained;i++)forestGroups.Add(Key(forestLayers[i].Placement),i);
-            foreach(var placement in forests.Placements)
+            foreach(var placement in forests.Drawings)
             {
                 var key=Key(placement);
                 int mask=1<<(1+factions.FactionAt(placement.Cell));
@@ -52,13 +54,25 @@ namespace HighLevelWar
                 }
             }
 
-            int count=terrainTileCount;
+            forestLayers.Sort((a,b)=>
+            {
+                int order=CrownForestTemplatePlacement.CompareDepth(a.Placement,b.Placement);
+                return order!=0?order:a.Mask.CompareTo(b.Mask);
+            });
+            int count=terrainTileCount,row=-1,orderInRow=0;
+            RectTransform rowRoot=null;
             foreach(var layer in forestLayers)
             {
                 var placement=layer.Placement;
+                if(placement.Cell.Y!=row)
+                {
+                    row=placement.Cell.Y;
+                    rowRoot=ForestRow(row,map.Width);
+                    orderInRow=0;
+                }
                 if(count>=m_View.Tiles.ItemWrapper.Count)m_View.Tiles.AddItem<CrownTileController>();
                 var tile=m_View.Tiles.GetItem<CrownTileController>(count++);
-                tile.BindForest(placement,map,forests.DrawingMaterial(placement));
+                tile.BindForest(placement,map,forests.DrawingMaterial(placement),forests.DrawingSprite(placement),rowRoot,orderInRow++);
                 float opacity=factions.DrawingWeight(placement.Cell,layer.Mask);
                 tile.SetForestOpacity(opacity);
                 int target=1<<(1+factions.FactionAt(placement.Cell));
@@ -66,9 +80,33 @@ namespace HighLevelWar
                     fadingForests.Add((tile,placement.Cell,layer.Mask));
             }
             static (CrownCell,string,Rect,Rect,float) Key(CrownForestTemplatePlacement p)=>
-                (p.Cell,p.AtlasSpriteKey,p.Template.SourceUv,p.DrawRect,p.OutlinePixels);
+                (p.Cell,p.AtlasSpriteKey,p.SourceUv,p.DrawRect,p.OutlinePixels);
             while(m_View.Tiles.ItemWrapper.Count>count)m_View.Tiles.RemoveItem(m_View.Tiles.ItemWrapper.Count-1);
             forestBake=forests.BakeCount;
+        }
+        private RectTransform ForestRow(int row,int width)
+        {
+            if(forestRows.TryGetValue(row,out var root))return root;
+            var parent=(RectTransform)m_View.Tiles.transform;
+            var group=new GameObject("Forest row "+row,typeof(RectTransform),typeof(SortingGroup));
+            root=(RectTransform)group.transform;
+            root.SetParent(parent,false);
+            root.anchorMin=Vector2.zero;root.anchorMax=Vector2.one;root.pivot=parent.pivot;
+            root.offsetMin=Vector2.zero;root.offsetMax=Vector2.zero;
+            // The row keeps its existing slot between units of the preceding row and its own units.
+            group.GetComponent<SortingGroup>().sortingOrder=CrownSpriteOrder.ForestCell(0,row,width);
+            forestRows.Add(row,root);
+            return root;
+        }
+        private void ReleaseForestRows()
+        {
+            foreach(var root in forestRows.Values)
+            {
+                if(root==null)continue;
+                while(root.childCount>0)root.GetChild(0).SetParent(m_View.Tiles.transform,false);
+                if(Application.isPlaying)Destroy(root.gameObject);else DestroyImmediate(root.gameObject);
+            }
+            forestRows.Clear();forestLayers.Clear();forestGroups.Clear();fadingForests.Clear();forestBake=-1;
         }
         private struct UnitCellLocation {public int Index,Width,Height;}
         private readonly Dictionary<int,UnitCellLocation> unitCells=new();
@@ -177,6 +215,7 @@ namespace HighLevelWar
         }
         private void ReleaseDrawingMap()
         {
+            ReleaseForestRows();
             if(drawingMap==null)return;
             foreach(var village in villageByBuilding)if(village!=null)village.RenderingChanged=null;
             drawingMap=null;cellDrawings=null;villageByBuilding=null;

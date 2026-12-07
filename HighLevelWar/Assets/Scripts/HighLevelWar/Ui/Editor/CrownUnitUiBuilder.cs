@@ -42,12 +42,17 @@ namespace HighLevelWar
         public static void ConfigureBarriers(CrownUnitView view)
         {
             view.ShieldFill.color=CrownShieldBar.Universal;
-            if(view.PhysicalBarrierFill==null)view.PhysicalBarrierFill=Clone("PhysicalShield",CrownShieldBar.Physical);
-            if(view.MagicalBarrierFill==null)view.MagicalBarrierFill=Clone("MagicalShield",CrownShieldBar.Magical);
-            CrownSpriteVisual Clone(string name,Color color)
+            var trail=CrownShieldBar.Universal;
+            trail.a=view.ShieldTrail.color.a;
+            view.ShieldTrail.color=trail;
+            if(view.PhysicalBarrierFill==null)view.PhysicalBarrierFill=Clone("PhysicalShield");
+            if(view.MagicalBarrierFill==null)view.MagicalBarrierFill=Clone("MagicalShield");
+            view.PhysicalBarrierFill.color=CrownShieldBar.Physical;
+            view.MagicalBarrierFill.color=CrownShieldBar.Magical;
+            CrownSpriteVisual Clone(string name)
             {
                 var part=Object.Instantiate(view.ShieldFill,view.ShieldFill.transform.parent);
-                part.name=name;part.color=color;part.enabled=false;
+                part.name=name;part.enabled=false;
                 return part;
             }
         }
@@ -96,9 +101,9 @@ namespace HighLevelWar
             view.HealthTrack=CrownSpriteEditor.StatusImage("HealthTrack",root,0,0,32,2,new Color(.025f,.045f,.06f));
             view.HealthTrail=CrownSpriteEditor.StatusImage("HealthTrail",view.HealthTrack.transform,1,0,30,1,new Color(.4f,.82f,.55f,.45f));view.HealthTrail.enabled=false;
             view.HealthFill=CrownSpriteEditor.StatusImage("HealthFill",view.HealthTrack.transform,1,0,30,1,new Color(.4f,.82f,.55f));
-            view.ShieldTrack=CrownSpriteEditor.StatusImage("ShieldTrack",root,0,0,32,2,new Color(.19f,.36f,.48f));
-            view.ShieldTrail=CrownSpriteEditor.StatusImage("ShieldTrail",view.ShieldTrack.transform,1,0,30,1,new Color(.45f,.8f,1,.45f));view.ShieldTrail.enabled=false;
-            view.ShieldFill=CrownSpriteEditor.StatusImage("ShieldFill",view.ShieldTrack.transform,1,0,30,1,new Color(.45f,.8f,1));
+            view.ShieldTrack=CrownSpriteEditor.StatusImage("ShieldTrack",root,0,0,32,2,CrownShieldBar.Track);
+            view.ShieldTrail=CrownSpriteEditor.StatusImage("ShieldTrail",view.ShieldTrack.transform,1,0,30,1,Color.white*.45f);view.ShieldTrail.enabled=false;
+            view.ShieldFill=CrownSpriteEditor.StatusImage("ShieldFill",view.ShieldTrack.transform,1,0,30,1,CrownShieldBar.Universal);
             view.ReloadIcon=CrownSpriteEditor.StatusImage("ReloadIcon",root,-14,14,18,18,Color.white);view.ReloadIcon.preserveAspect=true;
             view.ShieldPulse=CrownSpriteEditor.StatusImage("ShieldPulse",view.UnitFooter,-14,-5,12,12,Color.white);
             view.UnitBounds=CrownUiEditor.Rect("UnitDrawBounds",view.UnitLayer,0,3,46,46);

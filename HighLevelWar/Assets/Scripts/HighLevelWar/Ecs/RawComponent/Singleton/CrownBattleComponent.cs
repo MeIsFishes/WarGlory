@@ -6,7 +6,7 @@ namespace HighLevelWar
 {
     public enum CrownPhase { Ready=1, Presenting=2, Finished=3 }
     public enum CrownOrderKind { None, Recruit, Upgrade, Construction=4, Ritual=5 }
-    public enum CrownActionKind { Wait, Attack, Capture, Heal, Scatter, Recruit, Upgrade, Deploy, CancelOrder, Command, EndTurn, Surrender, Research=13, Construction, Skill, BuyHeroUpgrade, BeginRitual=18, ReviveHero, Defer }
+    public enum CrownActionKind { Wait, Attack, Capture, Heal, Scatter, Recruit, Upgrade, Deploy, CancelOrder, Command, EndTurn, Surrender, Research=13, Construction, Skill, BuyHeroUpgrade, BeginRitual=18, ReviveHero, Defer, AttackSettlementDefense }
 
     [Serializable] public struct CrownResearchState
     {
@@ -95,6 +95,7 @@ namespace HighLevelWar
     [Serializable] public sealed class CrownSettlementKnowledge
     {
         public int UsedBuilds;
+        public int Defense,MaxDefense;
         public string ConstructionStageId;
         public List<CrownSettlementBuiltStage> Completed=new();
     }
@@ -117,6 +118,7 @@ namespace HighLevelWar
     [Serializable] public sealed class CrownBuildingState
     {
         public string Id; public int Owner,Tier;
+        public int Defense,MaxDefense;
         public int TierTwoStartOwnTurn;
         public int Prosperity,CapturePoints,CaptureOwner=-1;
         public bool CaptureCelebration;
@@ -250,10 +252,12 @@ namespace HighLevelWar
         public string AttackPoseGroup;
         public bool AttackPoseMirror;
         public string SubjectId,AttackId;
+        public string DewHealingStyleId,DewHealingAudioKey;
         public string RecruitmentSiteName;
         public int ChainIndex;
         public bool HasEffectOrigin;
         public bool IsBuildingAttack => Actor < 0 && Kind == "攻击" && HasEffectOrigin && !string.IsNullOrEmpty(SubjectId);
+        public bool IsSettlementDefenseAttack;
         public UnityEngine.Vector2 EffectOrigin;
         public bool HasAimCell;
         public CrownCell AimCell;
@@ -280,7 +284,7 @@ namespace HighLevelWar
         public CrownAttackRollMode RollMode;
         public long AdvantageLayers,DisadvantageLayers;
         public bool HasDamageRoll;
-        public bool HeavyAttack=>HasDamageRoll && (long)DamageRoll*2>(long)DamageMinimum+DamageMaximum;
+        public bool HeavyAttack=>HasDamageRoll && CrownAttackTimeline.HighRoll(DamageRoll,DamageMinimum,DamageMaximum);
         public bool KnowledgeCaptured;
         public bool ActorFacingLeft,TargetFacingLeft;
         public int ObserverMask,ActorMask,TargetMask,CellMask;

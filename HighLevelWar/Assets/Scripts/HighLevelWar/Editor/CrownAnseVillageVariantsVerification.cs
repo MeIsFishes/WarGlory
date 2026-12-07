@@ -84,7 +84,12 @@ namespace HighLevelWar.Editor
                 {
                     if(target==null||target.width!=edge)
                     {
-                        camera.targetTexture=null;if(target!=null){target.Release();UnityEngine.Object.DestroyImmediate(target);}
+                        camera.targetTexture=null;
+                        if(target!=null)
+                        {
+                            if(RenderTexture.active==target)RenderTexture.active=previous;
+                            target.Release();UnityEngine.Object.DestroyImmediate(target);
+                        }
                         if(pixels!=null)UnityEngine.Object.DestroyImmediate(pixels);
                         target=new RenderTexture(edge,edge,24,RenderTextureFormat.ARGB32);target.Create();pixels=new Texture2D(edge,edge,TextureFormat.RGBA32,false);
                     }
@@ -135,6 +140,14 @@ namespace HighLevelWar.Editor
                                 string to=kind==ECrownSettlementTransitionKind.Build?"anse-village:"+state:"anse-village:empty";
                                 var transition=DataApi.GetEnumerator<CrownSettlementTransitionCsvData>().First(t=>t.Kind==kind&&t.FromModelId==from&&t.ToModelId==to&&
                                     (kind==ECrownSettlementTransitionKind.Demolish?string.IsNullOrEmpty(t.ActionVisualId):t.ActionVisualId==state));
+                                var authoredClipId=kind==ECrownSettlementTransitionKind.Build?appearance.ConstructionAnimationId:
+                                    kind==ECrownSettlementTransitionKind.Demolish?appearance.DemolitionAnimationId:appearance.CancelAnimationId;
+                                if(string.IsNullOrWhiteSpace(authoredClipId))
+                                {
+                                    Check(ResourceApi.LoadSprite(empty.ModelSpriteKey)!=null&&sprite!=null,
+                                        "static endpoints for shared transition "+id+" "+faction+" "+state+" "+kind);
+                                    continue;
+                                }
                                 var clip=CrownWholeSettlementRules.TransitionClip(layout,faction,transition);
                                 Check(clip!=null&&clip.SettlementBody==null,"authored full frames "+id+" "+faction+" "+state+" "+kind);
                                 if(kind!=ECrownSettlementTransitionKind.Cancel)

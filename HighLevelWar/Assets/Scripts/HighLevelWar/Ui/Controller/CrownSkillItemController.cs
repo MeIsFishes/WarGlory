@@ -12,8 +12,10 @@ namespace HighLevelWar
         private Action<string,bool> hoverChanged;
         private bool hovering;
         private string m_UnitId;
+        private float durationCenterX;
         protected override void OnCrownInit()
         {
+            durationCenterX=m_View.DurationBackground.rectTransform.anchoredPosition.x;
             m_View.Select.onClick.AddListener(()=>{if(data!=null && !data.IsPassive)select?.Invoke(data.Id);});
             m_View.Hover.AddCallback(EUiEvent.PointerEnter,_=>
             {
@@ -47,8 +49,26 @@ namespace HighLevelWar
             m_View.Selection.enabled=chosen && !skill.IsPassive;
             int cost=effectiveCost<0?skill.SpCost:effectiveCost;
             m_View.Icon.material=!skill.IsPassive && unavailable?m_View.Grayscale:null;
-            m_View.SpCostIcon.gameObject.SetActive(cost>0);m_View.SpCostText.text=cost.ToString();
+            BindCosts(cost,skill.GoldCost,skill.FoodCost);
             if(hovering)hoverChanged?.Invoke(skill.Id,true);
+        }
+        private void BindCosts(int sp,int gold,int food)
+        {
+            var list=m_View.Costs;
+            int count=(sp>0?1:0)+(gold>0?1:0)+(food>0?1:0);
+            ((RectTransform)list.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,count*list.AreaSlotSize.y);
+            list.ModifyCount<CrownSkillCostBadgeController>(count);
+            list.RefreshLayout();
+
+            int index=0;
+            if(sp>0)list.GetItem<CrownSkillCostBadgeController>(index++).Bind(m_View.SpCostTexture,new Rect(.08f,.02f,.84f,.96f),sp);
+            if(gold>0)list.GetItem<CrownSkillCostBadgeController>(index++).Bind(m_View.ResourceCostAtlas,new Rect(1f/3,0,1f/3,1),gold);
+            if(food>0)list.GetItem<CrownSkillCostBadgeController>(index).Bind(m_View.ResourceCostAtlas,new Rect(0,0,1f/3,1),food);
+
+            var duration=m_View.DurationBackground.rectTransform;
+            var position=duration.anchoredPosition;
+            position.x=count==3?-durationCenterX:durationCenterX;
+            duration.anchoredPosition=position;
         }
         protected override void OnUiClose()
         {EndHover();data=null;select=null;status=null;hoverChanged=null;m_UnitId=null;m_View.Icon.texture=null;m_View.Icon.uvRect=new Rect(0,0,1,1);m_View.Icon.material=null;m_View.DurationBackground.gameObject.SetActive(false);m_View.DurationText.text=string.Empty;m_View.Hotkey.text=string.Empty;m_View.Hotkey.gameObject.SetActive(false);}

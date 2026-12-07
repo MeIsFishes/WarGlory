@@ -4,7 +4,7 @@ const WorkbenchAudio = (() => {
   const { maxConcurrent, falloff } = globalThis.summonCatalog.audioOptions;
   const blastSound = globalThis.summonCatalog.blastSound;
   const birthSounds = globalThis.summonCatalog.birthSounds;
-  const deathDelay = 0.3;
+  const deathDelay = AttackTimeline.DeathSoundDelay;
   const bank = document.getElementById('audio-bank');
   const sources = new Map();
   const active = new Map();
@@ -22,7 +22,7 @@ const WorkbenchAudio = (() => {
     const addDeath = (unit, time, label) => {
       for (const event of unit.deathSounds) add(event, time + deathDelay, label);
     };
-    const addLoop = (clip, limit, label) => {
+    const addLoop = (clip, limit, label, offset = 0) => {
       const starts = [0];
       for (const frame of clip.frames) starts.push(starts.at(-1) + frame.seconds);
       const cycle = starts.at(-1);
@@ -30,7 +30,7 @@ const WorkbenchAudio = (() => {
       for (let start = 0; start < limit; start += cycle) {
         for (const event of clip.events) {
           const time = start + starts[event.frame];
-          if (time < limit) add(event, time, label);
+          if (time < limit) add(event, time + offset, label);
         }
       }
     };
@@ -44,18 +44,22 @@ const WorkbenchAudio = (() => {
           gain: 0.52 * (0.65 + 0.35 * pulse.size), rate: 0.95 + 0.0125 * variation });
       }
       // Keep projectile launches. Melee impact audio is supplied by the center blast.
-      const shots = scene.cannon || (scene.blast && !scene.path) ? [] : scene.clip.events.filter(event => event.frame === scene.candidate);
+      const poseEvents = scene.cannon || (scene.blast && !scene.path) ? [] : scene.clip.events;
       const deaths = new Set();
       for (const [index, hits] of scene.hitTimes.entries()) {
         const releaseAt = scene.preparation + scene.releases[index];
-        const poseAt = releaseAt - scene.clip.contact;
+        const poseAt = scene.preparation + scene.strikeStarts[index];
+        const flight = scene.flights[index];
+        if (flight?.projectile.animation)
+          addLoop(scene.clips[flight.projectile.animation], flight.seconds + flight.beamHold, '弹道', releaseAt);
         if (scene.cannon) {
           add({ sound: scene.cannon.sound, key: 'CannonFire', values: { 'Audio.Volume': 0.95 } }, releaseAt, '炮声');
         }
         if (!anchorSound) {
           for (const event of scene.groundStrike?.events ?? []) add(event, releaseAt, '弓箭脱手');
         }
-        for (const event of shots) {
+        for (const event of poseEvents) {
+          if (event.frame !== scene.strikeFrames[index]) continue;
           const audioKey = event.values?.['Audio.Key'];
           if (scene.path && (audioKey === 'Crown_Sfx_BombRelease' || audioKey === 'Crown_Sfx_BombReleaseHeavy')) {
             add({ ...event, sound: bombSound?.url ?? event.sound }, releaseAt, '炸弹脱手');
@@ -72,7 +76,7 @@ const WorkbenchAudio = (() => {
           } else if (primary && anchorSound?.url) {
             add({ sound: anchorSound.url, key: anchorSound.url, values: { 'Audio.Volume': 0.65 } }, hitAt, '战锚落地');
           } else if (!scene.blast && (scene.action.attack.MuteHitSound !== '1' || (primary && anchorSound))) {
-            for (const event of scene.clips[scene.target[hit.reaction]].events) {
+            for (const event of hit.keepIdle ? [] : scene.clips[hit.reactionClip].events) {
               add(event, hitAt, primary ? '主目标受击' : label + ' 溅射受击');
             }
           }

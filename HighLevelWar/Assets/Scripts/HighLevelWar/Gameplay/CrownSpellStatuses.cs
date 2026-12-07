@@ -64,29 +64,30 @@ namespace HighLevelWar
             if (resolved) CrownCombatRules.CollectDead(state);
         }
 
-        internal static void Bleed(CrownUnitState source,CrownUnitState target,string skillId,int amount,int turns,int maximumLayers)
+        internal static void AddLifeLossLayer(CrownBuffKind kind,CrownUnitState source,CrownUnitState target,string skillId,int amount,int turns,int maximumLayers)
         {
-            int count=0,earliest=-1;
-            for(int i=0;i<target.Buffs.Count;i++)
+            int count;
+            do
             {
-                var layer=target.Buffs[i];
-                if(layer.Kind!=CrownBuffKind.Bleeding)continue;
-                count++;
-                if(earliest<0 || layer.Stacks<target.Buffs[earliest].Stacks)earliest=i;
+                count=0;
+                int earliest=-1;
+                for(int i=0;i<target.Buffs.Count;i++)
+                {
+                    var layer=target.Buffs[i];
+                    if(layer.Kind!=kind)continue;
+                    count++;
+                    if(earliest<0 || layer.Stacks<target.Buffs[earliest].Stacks)earliest=i;
+                }
+                // An older snapshot may already exceed the current cap.
+                if(count>=maximumLayers)target.Buffs.RemoveAt(earliest);
             }
-            var newLayer=new CrownUnitBuff{Kind=CrownBuffKind.Bleeding,SourceId=skillId,SourceActorId=source.Id,
-                SourcePlayer=source.Owner,EffectAmount=amount,Stacks=turns};
-            if(count<maximumLayers)target.Buffs.Add(newLayer);
-            else
-            {
-                // Insert a refreshed layer after existing layers so ties continue to favor the oldest application.
-                target.Buffs.RemoveAt(earliest);
-                target.Buffs.Add(newLayer);
-            }
+            while(count>maximumLayers);
+            target.Buffs.Add(new CrownUnitBuff{Kind=kind,SourceId=skillId,SourceActorId=source.Id,
+                SourcePlayer=source.Owner,EffectAmount=amount,Stacks=turns});
             CrownUnitChanges.Detail(target);
         }
 
-        private static void TickBleeding(CrownBattleState state,int player)
+        private static void TickLifeLossLayers(CrownBattleState state,int player)
         {
             bool resolved=false;
             foreach(var unit in state.Units)
@@ -95,7 +96,7 @@ namespace HighLevelWar
                 for(int i=0;i<unit.Buffs.Count && unit.Hp>0;)
                 {
                     var layer=unit.Buffs[i];
-                    if(layer.Kind!=CrownBuffKind.Bleeding){i++;continue;}
+                    if(layer.Kind is not (CrownBuffKind.Bleeding or CrownBuffKind.Poisoned)){i++;continue;}
                     if(--layer.Stacks<=0)unit.Buffs.RemoveAt(i);
                     else unit.Buffs[i++]=layer;
                     CrownCombatRules.ApplyEffectLifeLoss(state,layer.SourceActorId,layer.SourcePlayer,unit,layer.EffectAmount,layer.SourceId);

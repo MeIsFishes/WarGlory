@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: -0.28547984, y: -3.3806682}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.7699483
+      RasterPadding: 0
       Seconds: 0.4
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.60375, y: 0.73889, z: 0.03273}
     - SpriteKey: Crown_Morgan_L3_Fatigue_B
       Offset: {x: 0.015962858, y: 2.189188}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.75142026
+      RasterPadding: 0
       Seconds: 0.4
       SourceUv:
         serializedVersion: 2
@@ -40,6 +43,7 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.57682, y: 0.55311, z: 0.03391}
     DefaultFrameSeconds: 0.4
     Events: []
     Dependencies: []
@@ -51,17 +55,33 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 0.4, y: 0.4}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
     ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

@@ -5,7 +5,7 @@ const Board = (() => {
   const width = 4;
   const height = 4;
   const size = 48;
-  const moveSpeed = 2.5;
+  const { cellsPerSecond: moveSpeed, endpointSpeedRatio } = globalThis.summonCatalog.movement;
   const cardinal = [[1, 0], [0, -1], [-1, 0], [0, 1]];
   const terrainMap = [
     '...f',
@@ -87,7 +87,7 @@ const Board = (() => {
     return best;
   }
 
-  function movementAt(origin, route, unit, time, left) {
+  function movementAt(origin, route, unit, time, left, easeEndpoints = false) {
     if (route.length === 0) return { ...center(origin, unit), left };
     const distance = Math.min(Math.max(0, time * moveSpeed), route.length);
     const step = Math.min(Math.floor(distance), route.length - 1);
@@ -98,8 +98,12 @@ const Board = (() => {
     }
     const a = center(source[Math.max(0, step)], unit);
     const b = center(source[step + 1], unit);
-    const t = Math.max(0, distance - step);
-    return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, left };
+    const t = distance - step;
+    const startSlope = easeEndpoints && step === 0 ? endpointSpeedRatio : 1;
+    const endSlope = easeEndpoints && step === route.length - 1 ? endpointSpeedRatio : 1;
+    // Cubic Hermite interpolation preserves unit slope where adjacent cell segments meet.
+    const progress = t + t * (1 - t) * ((startSlope - 1) * (1 - t) + (1 - endSlope) * t);
+    return { x: a.x + (b.x - a.x) * progress, y: a.y + (b.y - a.y) * progress, left };
   }
 
   function defaults(unit, enemyUnit, attack, map, origin = { x: 0, y: 2 }) {

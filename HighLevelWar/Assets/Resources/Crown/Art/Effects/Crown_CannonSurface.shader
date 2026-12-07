@@ -4,7 +4,7 @@ Shader "Crown/Effects/CannonSurface"
     {
         [PerRendererData] _Playback ("Age, travel, opacity, seed", Vector) = (0,0,1,0)
         [PerRendererData] _Impact ("Playback progress", Range(0,1)) = 0
-        [Enum(Muzzle smoke,0,Impact burst,1)] _Mode ("Effect", Float) = 0
+        [Enum(Muzzle smoke,0,Impact burst,1,Pistol muzzle,2)] _Mode ("Effect", Float) = 0
     }
     SubShader
     {
@@ -73,6 +73,57 @@ Shader "Crown/Effects/CannonSurface"
               return smoke;
             }
         
+            float powderLobe(float2 p, float2 center, float2 radius, float age, float seed) {
+              float2 q = (p - center) / radius;
+              float turn = age * (2.0 + seed * 0.12) + seed;
+              float c = cos(turn), s = sin(turn);
+              float2 rolled = float2(c * q.x - s * q.y, s * q.x + c * q.y);
+              float2 flow = float2(seed * 2.37, -age * 1.65);
+              float2 warp = float2(cannonNoise(rolled * 3.0 + flow),
+                                   cannonNoise(rolled.yx * 3.7 + flow + 5.4)) - 0.5;
+              float grain = cannonNoise(rolled * 7.2 - flow + 8.7) - 0.5;
+              float distance = length(q + warp * 0.47) + grain * 0.15;
+              return 1.0 - smoothstep(0.36, 1.07, distance);
+            }
+
+            float4 pistolMuzzle(float2 p, float t) {
+              float lift = 1.0 - exp(-3.8 * t);
+              float2 cloudCenter = float2(0.055 + lift * 0.34, lift * 0.20 + t * 0.08);
+              float roll = sin(t * 8.0) * 0.038 * lift;
+              float2 cloudSize = float2(0.12 + lift * 0.22, 0.12 + lift * 0.19);
+              float cloud = powderLobe(p, cloudCenter, cloudSize, t, 1.0);
+              float curl = powderLobe(p, cloudCenter + float2(lift * 0.13, lift * 0.085 + roll),
+                                      cloudSize * float2(0.74, 0.87), t, 4.0);
+              float tail = powderLobe(p, cloudCenter - float2(lift * 0.22, lift * 0.13),
+                                      cloudSize * 0.62, t, 7.0);
+              float density = saturate(max(cloud * 0.83, curl * 0.70) + tail * 0.32 + min(cloud, curl) * 0.18);
+              float ashGrain = cannonNoise(p * 18.0 - float2(t * 3.1, t * 4.6));
+              float light = saturate(0.30 + ashGrain * 0.47 + (p.y - cloudCenter.y) * 0.68);
+              float3 ash = lerp(float3(0.27, 0.26, 0.25), float3(0.73, 0.71, 0.67), light);
+              float smokeAge = smoothstep(0.010, 0.08, t) * (1.0 - smoothstep(0.52, 1.0, t));
+              float4 smoke = layer(ash, density * smokeAge * 0.76);
+              const float fireEnd = 0.105;
+              if (t >= fireEnd) return smoke;
+
+              float burn = t / fireEnd;
+              float swell = 1.0 - exp(-5.0 * burn);
+              float2 fireCenter = float2(0.065 + swell * 0.19, swell * 0.045);
+              float2 fireSize = float2(0.115 + swell * 0.115, 0.11 + swell * 0.13);
+              float baseFire = powderLobe(p, fireCenter, fireSize, burn, 2.0);
+              float upper = powderLobe(p, fireCenter + swell * float2(0.13, 0.085), fireSize * 0.73, burn, 5.0);
+              float lower = powderLobe(p, fireCenter + swell * float2(0.10, -0.11), fireSize * 0.62, burn, 8.0);
+              float fire = saturate(max(baseFire, max(upper, lower) * 0.9) + min(baseFire, upper) * 0.16);
+              float heat = saturate(fire * 0.72 + cannonNoise(p * 31.0 + burn * 2.0) * 0.28 - burn * 0.4);
+              float3 flame = lerp(float3(0.91, 0.14, 0.025), float3(1.0, 0.66, 0.20), smoothstep(0.23, 0.74, heat));
+              float life = 1.0 - smoothstep(0.018, fireEnd, t);
+              float aperture = smoothstep(-0.095, 0.04, p.x);
+              float4 front = layer(flame, fire * aperture * life);
+              float root = powderLobe(p, float2(0.044 + swell * 0.045, 0.006),
+                                      float2(0.15 - burn * 0.052, 0.091), burn, 0.0);
+              front = over(layer(float3(1.0, 0.94, 0.72), root * aperture * (1.0 - smoothstep(0.0, 0.058, t))), front);
+              return over(front, smoke);
+            }
+
             float4 impactBurst(float2 p, float t) {
               float shockAge = smoothstep(0.0, 0.44, t);
               float ringDistance = length((p + float2(0.0, 0.18)) * float2(1.0, 2.35));
@@ -110,7 +161,9 @@ Shader "Crown/Effects/CannonSurface"
             float4 frag(Varyings input) : SV_Target
             {
                 float2 p = input.uv * 2.0 - 1.0;
-                float4 color = _Mode < 0.5 ? muzzleSmoke(p + float2(0.34, 0.25), _Impact) : impactBurst(p, _Impact);
+                float2 muzzle = p + float2(0.34, 0.25);
+                float4 color = _Mode < 0.5 ? muzzleSmoke(muzzle, _Impact)
+                    : _Mode < 1.5 ? impactBurst(p, _Impact) : pistolMuzzle(muzzle, _Impact);
                 float edge = 1.0 - smoothstep(0.85, 1.0, max(abs(p.x), abs(p.y)));
                 return color * (edge * saturate(_Playback.z));
             }

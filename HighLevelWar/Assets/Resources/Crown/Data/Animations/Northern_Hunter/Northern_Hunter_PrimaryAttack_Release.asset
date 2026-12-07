@@ -15,13 +15,14 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_Hunter_PrimaryAttack_Release
-  Script: "\u5B8C\u6574\u91CD\u7ED8\u62AC\u5F13\u659C\u4E0A\u629B\u5C04\uFF1B\u957F\u53CD\u66F2\u5F13\u7531\u53CC\u624B\u4F7F\u7528\uFF0C\u7BAD\u888B\u80CC\u8D1F\uFF0C\u77ED\u65A7\u6536\u6302\u8170\u4FA7\u3002\u9AD8\u5F27\u7BAD\u77E2\u7531\u6B63\u5F0F\u91CA\u653E\u70B9\u98DE\u884C\u62B5\u8FBE\u540E\u547D\u4E2D\uFF0C\u4EBA\u7269\u65E0\u8FD1\u6218\u98CE\u75D5\u3002"
+  Script: "\u6CBF\u5171\u7528\u62AC\u5F13\u5E95\u7A3F\u5411\u659C\u4E0A\u65B9\u629B\u5C04\uFF0C\u72EC\u7ACB\u52A0\u957F\u67C4\u5355\u624B\u65A7\u56FA\u5B9A\u5728\u5DE6\u8170\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_HUN_PrimaryAttack_01
       Offset: {x: 4.884185, y: 2.7703135}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.89938736
+      RasterPadding: 0
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -29,6 +30,7 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4280625, y: 0.7187392, z: 0.06718359}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -44,23 +46,34 @@ MonoBehaviour:
   InteractionTaskKey: 
   InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: Projectile_FX_Arrow_02
-    LaunchOffset: {x: 28.105722, y: 34.72013}
+    LaunchOffset: {x: 28.81418, y: 35.87439}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76
   ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
+  ImpactShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

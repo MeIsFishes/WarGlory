@@ -17,7 +17,7 @@ namespace HighLevelWar.Editor
         private const string Output="Assets/Resources/Crown/Art/Units/Previews/";
         private const string Evidence="AutoDoc/Temp/CombatAnimation20260926/unit-previews/";
         public static string Build(string onlyVisual=null,string[] visuals=null,bool includeStaged=false,
-            bool preserveImporterSettings=false)
+            bool preserveImporterSettings=false,bool preserveRegistration=false)
         {
             if(EditorApplication.isPlaying || EditorApplication.isCompiling)throw new InvalidOperationException("Idle Edit Mode required");
             if(includeStaged && onlyVisual==null && (visuals==null || visuals.Length==0))
@@ -25,6 +25,7 @@ namespace HighLevelWar.Editor
             ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();using var preload=UiApi.EditorOperation.BeginPreloadedViewValidationScope();
             Directory.CreateDirectory(Output);Directory.CreateDirectory(Evidence);
             var art=AssetDatabase.LoadAssetAtPath<CrownPresentationData>("Assets/Resources/Crown/Data/CrownPresentationData.asset");
+            var sourceManifest=CrownAnimationResolutionAssets.ReadManifest();
             if(!File.Exists(Evidence+"presentation-before.json"))File.WriteAllText(Evidence+"presentation-before.json",JsonUtility.ToJson(art,true));
             var original=SceneManager.GetActiveScene();var scene=EditorSceneManager.NewPreviewScene();
             var previous=RenderTexture.active;RenderTexture target=null;Texture2D pixels=null;Material material=null;Camera camera=null;
@@ -84,10 +85,8 @@ namespace HighLevelWar.Editor
                     var frame=clip.Frames[0];
                     ResizeCapture(512);
                     // Preview authoring must use the original, never magnify an already reduced map derivative.
-                    var sourceTexture=new Texture2D(2,2,TextureFormat.RGBA32,false);
+                    var sourceTexture=CrownAnimationResolutionAssets.LoadPreviewSource(frame.SpriteKey,sourceManifest);
                     sourceTextures.Add(sourceTexture);
-                    if(!sourceTexture.LoadImage(File.ReadAllBytes(CrownAnimationResolutionAssets.SourcePath(frame.SpriteKey))))
-                        throw new IOException("Invalid preview source "+frame.SpriteKey);
                     var sprite=Sprite.Create(sourceTexture,new Rect(0,0,sourceTexture.width,sourceTexture.height),Vector2.one*.5f);
                     sprite.name=frame.SpriteKey;sourceSprites.Add(sprite);
                     tile.Paint(sprite,0);tile.Animate(Vector2.zero,1,"",0);tile.Pose(sprite,frame,false);
@@ -102,8 +101,24 @@ namespace HighLevelWar.Editor
                     for(int y=0;y<512;y++)for(int x=0;x<512;x++)if(coverage[y*512+x].a>2)
                     {minX=Math.Min(minX,x);maxX=Math.Max(maxX,x);minY=Math.Min(minY,y);maxY=Math.Max(maxY,y);}
                     if(maxX<0)throw new InvalidOperationException("Empty unit preview "+layout.UnitId);
-                    center+=new Vector3((minX+maxX+1)*.5f-256,(minY+maxY+1)*.5f-256,0)*(extent/512);
-                    extent=Mathf.Max(maxX-minX+1,maxY-minY+1)*(extent/512)+2;
+                    if(preserveRegistration)
+                    {
+                        var previewCenter=(Vector3)(layout.PreviewOffset+new Vector2(0,3));
+                        float pixelSize=extent/512;
+                        var low=center+new Vector3(minX-256,minY-256,0)*pixelSize-previewCenter;
+                        var high=center+new Vector3(maxX+1-256,maxY+1-256,0)*pixelSize-previewCenter;
+                        float edge=Mathf.Max(Mathf.Abs(low.x),Mathf.Abs(low.y),Mathf.Abs(high.x),Mathf.Abs(high.y));
+                        float authorExtent=46*layout.PreviewScale;
+                        extent=Mathf.Max(authorExtent+2,2*edge+2);
+                        layout.PreviewRasterPadding=(extent/authorExtent-1)*.5f;
+                        center=previewCenter;
+                    }
+                    else
+                    {
+                        center+=new Vector3((minX+maxX+1)*.5f-256,(minY+maxY+1)*.5f-256,0)*(extent/512);
+                        extent=Mathf.Max(maxX-minX+1,maxY-minY+1)*(extent/512)+2;
+                        layout.PreviewRasterPadding=0;
+                    }
                     if(stagedPreview)
                     {
                         int required=Mathf.Max(512,Mathf.CeilToInt(layout.MapSize*extent/46*CrownMapZoom.Maximum/4)*4);
@@ -133,7 +148,12 @@ namespace HighLevelWar.Editor
                         importer.textureCompression=TextureImporterCompression.Uncompressed;
                         importer.wrapMode=TextureWrapMode.Clamp;importer.SaveAndReimport();
                     }
-                    layout.PreviewSpriteKey=key;layout.PreviewScale=extent/46;layout.PreviewOffset=new Vector2(center.x,center.y)-new Vector2(0,3);
+                    layout.PreviewSpriteKey=key;
+                    if(!preserveRegistration)
+                    {
+                        layout.PreviewScale=extent/46;
+                        layout.PreviewOffset=new Vector2(center.x,center.y)-new Vector2(0,3);
+                    }
                     rows.Add(layout.UnitId+"\t"+clip.Id+"\t"+key+"\t"+layout.PreviewScale+"\t"+layout.PreviewOffset+"\t"+new FileInfo(path).Length);
                 }
                 EditorUtility.SetDirty(art);AssetDatabase.SaveAssetIfDirty(art);ResourcesDictionaryBuilder.BuildResourcesDictionary();

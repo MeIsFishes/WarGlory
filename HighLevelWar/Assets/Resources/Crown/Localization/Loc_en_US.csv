@@ -1819,7 +1819,7 @@ CROWN_NOR_ATTACK_GREATAXE,"Great Axe"
 "CROWN_PRAYER_INTERRUPTED","Prayer interrupted; refunded {0} SP."
 "CROWN_PRAYER_PROGRESS","Prayer: {0} · {1} turn(s); leaving {2} cells interrupts and refunds SP"
 CROWN_NOR_STR_NAME,"Streltsy"
-CROWN_NOR_STR_DESC,"Northern musketeers use powerful ranged volleys and switch to axes at close quarters."
+CROWN_NOR_STR_DESC,"Northern musketeers use powerful ranged volleys and switch to two-handed axes at close quarters."
 CROWN_NOR_WIT_NAME,"Ice Witch"
 CROWN_NOR_WIT_DESC,"An allied northern spellcaster who hurls ice spears and defends herself with a staff."
 CROWN_NOR_MAM_NAME,"Half-Mammoth"
@@ -1829,6 +1829,7 @@ CROWN_NOR_FDR_DESC,"A flying northern mythic dragon whose magical breath and fre
 CROWN_NOR_PBR_NAME,"Polar Bear"
 CROWN_NOR_PBR_DESC,"A huge white mythic beast that breaks enemy lines with claws and bites."
 CROWN_NOR_ATTACK_MUSKET,"Musket"
+CROWN_NOR_ATTACK_STRELTSY_AXE,"Two-Handed Axe"
 CROWN_NOR_ATTACK_ICE_SPEAR,"Ice Spear"
 CROWN_NOR_ATTACK_BEAR_CLAWS,"Bite and Claws"
 CROWN_FROST_BREATH_NAME,"Frost Breath"
@@ -2132,7 +2133,7 @@ CROWN_SKILL_HERO_TENACITY_DESC,Restore {Changes.Regeneration.Flat} health at the
 CROWN_SKILL_HERO_PROFICIENCY_NAME,Practiced Expertise
 CROWN_SKILL_HERO_PROFICIENCY_DESC,"Each level gained grants {GrowthChanges.Hp.Percent:0%} health, {GrowthChanges.DamageMin.Percent:0%} attack damage and {GrowthChanges.Shield.Percent:0%} shield growth. Maximum SP +{UpgradeChanges.SpMax.Flat} and SP recovery +{UpgradeChanges.SpRecovery.Flat}."
 CROWN_ELLIOTT_POWER_STRIKE_NAME,Power Strike
-CROWN_ELLIOTT_POWER_STRIKE_DESC,Deal {Attack.DamageMultiplier:0%} of normal attack damage to one enemy as physical damage. Costs {SpCost} SP and uses the attack action.
+CROWN_ELLIOTT_POWER_STRIKE_DESC,Strike an adjacent enemy for {Attack.DamageMultiplier:0%} of your melee attack damage as physical damage. Costs {SpCost} SP and uses an attack action.
 CROWN_GEORGE_NAME,George
 CROWN_GEORGE_TITLE,Grand Master
 CROWN_GEORGE_DESC,The Empire's grand master knights allied cavalry.
@@ -2485,7 +2486,7 @@ CROWN_TECH_NORTHERN_HOLY_WATER_NAME,Holy Water
 CROWN_TECH_NORTHERN_HOLY_WATER_DESC,Orthodox Priests gain Holy Water.
 CROWN_TECH_NORTHERN_HOLY_WATER_TARGETS,Holy Water
 CROWN_SKILL_NORTHERN_POWER_STRIKE_NAME,Power Strike
-CROWN_SKILL_NORTHERN_POWER_STRIKE_DESC,Spend {SpCost} SP and an attack action to strike an adjacent enemy for {Attack.DamageMultiplier:0%} of your melee physical damage.
+CROWN_SKILL_NORTHERN_POWER_STRIKE_DESC,Strike an adjacent enemy for {Attack.DamageMultiplier:0%} of your melee attack damage as physical damage. Costs {SpCost} SP and uses an attack action.
 CROWN_SKILL_NORTHERN_CRUSHING_CHARGE_DESC,"Spend {SpCost} SP and an attack action to charge up to {Effect.Range} tiles. Briefly stop on contact and exchange attacks immediately with the unit, allied or enemy. Continue if the caster survives."
 CROWN_SKILL_NORTHERN_HOLY_WATER_DESC,Spend {SpCost} SP and an attack action. Another friendly unit within {Cast.Range} tiles takes half magic damage until the start of the caster’s next turn.
 CROWN_SKILL_UNTIL_CASTER_TURN,Until the caster’s next turn
@@ -2591,3 +2592,126 @@ CROWN_TECH_NORTHERN_HOLY_FOOL_DESC,Orthodox Church units survive lethal damage w
 CROWN_TECH_NORTHERN_HOLY_FOOL_PASSIVE,Survive lethal damage with {MinimumHp} HP. Cooldown lasts {RecoveryTurns} turns.
 CROWN_SKILL_PASSIVE_COOLING,Passive skill ({0} turns remaining)
 CROWN_TAG_ORTHODOX,Orthodox
+CROWN_UNIT_DNM_TRB_NAME,Tribesman
+CROWN_UNIT_DNM_TRB_DESC,A light sword-and-shield infantryman who excels against infantry with two quick cuts.
+CROWN_ATK_DNM_TRB_PRIMARY,Saber strike
+CROWN_UNIT_DNM_DAB_NAME,Desert Archer
+CROWN_UNIT_DNM_DAB_DESC,A bowman who checks ranged and flying enemies and draws a saber at close range.
+CROWN_ATK_DNM_DAB_PRIMARY,Bow shot
+CROWN_ATK_DNM_DAB_MELEE,Saber strike
+CROWN_UNIT_DNM_CMR_NAME,Camel Rider
+CROWN_UNIT_DNM_CMR_DESC,A light camel rider who counters enemy cavalry or large units.
+CROWN_ATK_DNM_CMR_PRIMARY,Saber strike
+CROWN_UNIT_DNM_RTS_NAME,Rattlesnake
+CROWN_UNIT_DNM_RTS_DESC,A venomous snake that can slip through enemy lines.
+CROWN_ATK_DNM_RTS_PRIMARY,Venomous bite
+CROWN_UNIT_DNM_GHL_NAME,Ghulam
+CROWN_UNIT_DNM_GHL_DESC,An armored sword-and-shield infantryman with consecutive strikes against infantry.
+CROWN_ATK_DNM_GHL_PRIMARY,Saber strike
+CROWN_UNIT_DNM_HCR_NAME,Heavy Camel Rider
+CROWN_UNIT_DNM_HCR_DESC,Armored camel cavalry that delivers heavy blows against enemy cavalry or large units.
+CROWN_ATK_DNM_HCR_PRIMARY,Saber strike
+CROWN_UNIT_DNM_CAB_NAME,Camel Archer
+CROWN_UNIT_DNM_CAB_DESC,A mounted archer who suppresses ranged and flying targets and counters cavalry or large units in melee.
+CROWN_ATK_DNM_CAB_PRIMARY,Bow shot
+CROWN_ATK_DNM_CAB_MELEE,Saber strike
+CROWN_UNIT_DNM_SCO_NAME,Venomous Scorpion
+CROWN_UNIT_DNM_SCO_DESC,A thick-shelled scorpion that applies venom on hit.
+CROWN_ATK_DNM_SCO_PRIMARY,Venom strike
+CROWN_UNIT_DNM_MAM_NAME,Mounted Mamluk
+CROWN_UNIT_DNM_MAM_DESC,A heavily barded rider with an armor-piercing mace against constructs.
+CROWN_ATK_DNM_MAM_PRIMARY,War-mace
+CROWN_UNIT_DNM_DMM_NAME,Dismounted Mamluk
+CROWN_UNIT_DNM_DMM_DESC,Armored foot infantry that delivers repeated armor-piercing blows to constructs.
+CROWN_ATK_DNM_DMM_PRIMARY,War-mace
+CROWN_UNIT_DNM_KCB_NAME,King Cobra
+CROWN_UNIT_DNM_KCB_DESC,A large venomous snake that slips through enemy lines and strikes twice.
+CROWN_ATK_DNM_KCB_PRIMARY,Venomous bite
+CROWN_UNIT_DNM_VUL_NAME,Vulture
+CROWN_UNIT_DNM_VUL_DESC,An aerial hunter that excels against fliers and recovers when nearby units die.
+CROWN_ATK_DNM_VUL_PRIMARY,Talons
+CROWN_FACTION_DNM_NAME,Desert Nomads
+CROWN_FACTION_DNM_DESCRIPTION,"Humankind has left its mark across the continent, even in its dry, barren reaches. Following water and pasture, a nomadic people established a realm in the desert.\n\n<b>Nectar</b>: The Desert Nomads lack conventional healing, but they can spend resources to drink nectar. This magical desert dew heals wounds.\n\n<b>Specialized Troops</b>: Their troops have weaker base stats, but excel against specific foes, putting their commander's judgment to the test.\n\n<b>Camels and Warriors</b>: Towering camel riders and fierce desert warriors form the backbone of the faction."
+CROWN_SKILL_DNM_NECTAR_NAME,Nectar
+CROWN_SKILL_DNM_NECTAR_DESC,Spend 20 gold to restore 6–10 health. Two-turn cooldown. Does not use an attack action.
+CROWN_SKILL_DNM_POISON_NAME,Venom
+CROWN_SKILL_DNM_POISON_DESC,Hits against enemies apply a stack of poison. Enemies also gain a stack when they make a melee attack against this unit. Each stack deals {Amount} damage at the start of the poisoned unit's turn for {Turns} turns. Stacks up to {MaxLayers} times.
+CROWN_SKILL_DNM_PASSAGE_NAME,Slither Through
+CROWN_SKILL_DNM_PASSAGE_DESC,Move through enemy units. The destination must be unoccupied.
+CROWN_SKILL_DNM_SCAVENGE_NAME,Scavenge
+CROWN_SKILL_DNM_SCAVENGE_DESC,Restore 7 health whenever a unit dies within 3 tiles.
+CROWN_SKILL_GOLD_LOW,Not enough gold to use this ability
+CROWN_SKILL_FOOD_LOW,Not enough food to use this ability
+CROWN_STATUS_POISONED_DESC,Poisoned ({0} stacks)
+CROWN_SKILL_GOLD_COST,Gold cost {0}
+CROWN_SKILL_FOOD_COST,Food cost {0}
+CROWN_HEADQUARTERS_DNM_1_DISPLAYNAME,Encampment
+CROWN_HEADQUARTERS_DNM_2_DISPLAYNAME,Sandwell Fort
+CROWN_HEADQUARTERS_DNM_3_DISPLAYNAME,Wind-Sand Citadel
+CROWN_TECH_DNM_OASIS,Oasis
+CROWN_TAG_CAMEL,Camel
+CROWN_ATTACK_TAG_SCIMITAR,Scimitar
+CROWN_ATTRIBUTE_ANTI_RANGED,Damage vs. ranged units
+CROWN_ATTRIBUTE_ANTI_CAVALRY_OR_GIANT,Damage vs. cavalry or large units
+CROWN_ATTRIBUTE_POISON_DAMAGE,Poison damage
+CROWN_SKILL_DNM_ROYAL_NECTAR_NAME,Royal Nectar
+CROWN_SKILL_DNM_ROYAL_NECTAR_DESC,Spend {GoldCost} gold to restore {Minimum}–{Maximum} of your own HP. Cooldown {Cooldown} turns. Does not consume an attack action.
+CROWN_SKILL_DNM_DESERT_SHIP_NAME,Ship of the Desert
+CROWN_SKILL_DNM_DESERT_SHIP_DESC,"At the end of your turn, restore {Amount} HP to friendly units within {Range} tiles, including this unit."
+CROWN_TECH_DNM_DAMASCUS_STEEL_NAME,Damascus Steel I
+CROWN_TECH_DNM_DAMASCUS_STEEL_DESC,Scimitar attacks deal +{Changes.AntiInfantry.Flat} damage to infantry.
+CROWN_TECH_DNM_DAMASCUS_STEEL_TARGETS,Scimitar attacks
+CROWN_TECH_DNM_FRIGHTEN_HORSES_NAME,Frighten Horses I
+CROWN_TECH_DNM_FRIGHTEN_HORSES_DESC,Camel units gain +{Changes.AntiCavalryOrGiant.Flat} damage against cavalry or large units.
+CROWN_TECH_DNM_FRIGHTEN_HORSES_TARGETS,Camel units
+CROWN_TECH_DNM_PARTHIAN_TACTICS_NAME,Parthian Tactics I
+CROWN_TECH_DNM_PARTHIAN_TACTICS_DESC,Archers gain +{Changes.AntiRanged.Flat} damage against ranged units.
+CROWN_TECH_DNM_PARTHIAN_TACTICS_TARGETS,Archers
+CROWN_TECH_DNM_VENOM_NAME,Potent Venom I
+CROWN_TECH_DNM_VENOM_DESC,Each layer of Poison deals +{Changes.PoisonDamage.Flat} damage per turn.
+CROWN_TECH_DNM_VENOM_TARGETS,Units with Poison
+CROWN_TECH_DNM_DAMASCUS_STEEL_2_NAME,Damascus Steel II
+CROWN_TECH_DNM_DAMASCUS_STEEL_2_DESC,Scimitar attacks deal +{Changes.AntiInfantry.Flat} damage to infantry.
+CROWN_TECH_DNM_DAMASCUS_STEEL_2_TARGETS,Scimitar attacks
+CROWN_TECH_DNM_FRIGHTEN_HORSES_2_NAME,Frighten Horses II
+CROWN_TECH_DNM_FRIGHTEN_HORSES_2_DESC,Camel units gain +{Changes.AntiCavalryOrGiant.Flat} damage against cavalry or large units.
+CROWN_TECH_DNM_FRIGHTEN_HORSES_2_TARGETS,Camel units
+CROWN_TECH_DNM_PARTHIAN_TACTICS_2_NAME,Parthian Tactics II
+CROWN_TECH_DNM_PARTHIAN_TACTICS_2_DESC,Archers gain +{Changes.AntiRanged.Flat} damage against ranged units.
+CROWN_TECH_DNM_PARTHIAN_TACTICS_2_TARGETS,Archers
+CROWN_TECH_DNM_VENOM_2_NAME,Potent Venom II
+CROWN_TECH_DNM_VENOM_2_DESC,Each layer of Poison deals +{Changes.PoisonDamage.Flat} damage per turn.
+CROWN_TECH_DNM_VENOM_2_TARGETS,Units with Poison
+CROWN_TECH_DNM_NOMADIC_EXPANSION_NAME,Nomadic Expansion
+CROWN_TECH_DNM_NOMADIC_EXPANSION_DESC,"After capturing a settlement, spawn either a Tribesman or a Desert Archer at random in a legal empty tile inside it."
+CROWN_TECH_DNM_NOMADIC_EXPANSION_TARGETS,Newly captured settlements
+CROWN_TECH_DNM_SHIP_OF_THE_DESERT_NAME,Ship of the Desert
+CROWN_TECH_DNM_SHIP_OF_THE_DESERT_DESC,"Camel units learn Ship of the Desert. At the end of your turn, restore {Skill.nomad-desert-ship.Amount} HP to friendly units within {Skill.nomad-desert-ship.Range} tiles, including the camel unit."
+CROWN_TECH_DNM_SHIP_OF_THE_DESERT_TARGETS,Camel units
+CROWN_TECH_DNM_PREMIUM_NECTAR_NAME,Premium Nectar
+CROWN_TECH_DNM_PREMIUM_NECTAR_DESC,Human units learn Royal Nectar. Spend {Skill.nomad-royal-nectar.GoldCost} gold to restore {Skill.nomad-royal-nectar.Minimum}–{Skill.nomad-royal-nectar.Maximum} of your own HP. Cooldown {Skill.nomad-royal-nectar.Cooldown} turns.
+CROWN_TECH_DNM_PREMIUM_NECTAR_TARGETS,Human units
+CROWN_TECH_DNM_EVERLASTING_YOUTH_NAME,Everlasting Youth
+CROWN_TECH_DNM_EVERLASTING_YOUTH_DESC,"After using Nectar or Royal Nectar, attack damage increases by {Changes.DamageMin.Percent:0%} for the rest of the turn."
+CROWN_TECH_DNM_EVERLASTING_YOUTH_TARGETS,Units that use Nectar or Royal Nectar
+CROWN_TECH_DNM_COURT_RESERVE_NAME,Court Reserve
+CROWN_TECH_DNM_COURT_RESERVE_DESC,"For Mamluks and Dismounted Mamluks, Nectar and Royal Nectar restore an additional {Amount}–{SecondaryAmount} HP."
+CROWN_TECH_DNM_COURT_RESERVE_TARGETS,Mamluks and Dismounted Mamluks
+CROWN_TECH_DNM_BREAK_THE_LINE_NAME,Break the Line
+CROWN_TECH_DNM_BREAK_THE_LINE_DESC,Mamluks deal +{Changes.AntiRanged.Flat} damage to ranged units. Dismounted Mamluks deal +{DismountedChanges.AntiRanged.Flat}.
+CROWN_TECH_DNM_BREAK_THE_LINE_TARGETS,Mamluks and Dismounted Mamluks
+CROWN_TECH_DNM_VENOMOUS_BEAK_NAME,Venomous Beak
+CROWN_TECH_DNM_VENOMOUS_BEAK_DESC,Vultures learn Poison.
+CROWN_TECH_DNM_VENOMOUS_BEAK_TARGETS,Vultures
+CROWN_TECH_DNM_BEAST_TRAINING_NAME,Beast Training
+CROWN_TECH_DNM_BEAST_TRAINING_DESC,Beast units gain +{Changes.Move.Flat} movement.
+CROWN_TECH_DNM_BEAST_TRAINING_TARGETS,Beast units
+CROWN_SETTLEMENT_DEFENSE_POINTS,Fortifications {0}/{1}
+CROWN_SETTLEMENT_DEFENSE_NO_ENTRY,Enemy fortifications block entry.
+CROWN_SETTLEMENT_DEFENSE_INVALID_TARGET,These fortifications cannot be attacked.
+CROWN_SETTLEMENT_DEFENSE_ATTACK,Attack fortifications
+CROWN_SETTLEMENT_DEFENSE_HIT,Fortifications -{0} ({1} remaining)
+CROWN_MAP_HOVER_NO_BONUS,{0} · No bonuses
+CROWN_MAP_HOVER_ARMOR,Armor +{0}
+CROWN_MAP_HOVER_RECOVERY,Recovery per turn +{0}
+CROWN_MAP_HOVER_ARMY,All friendly units

@@ -19,16 +19,21 @@ namespace HighLevelWar.Editor
             public AudioHandle PlayAnimationAudio(string key,AudioPlayOptions options){PlayAnimationAudio(key,options.Volume);return default;}
             public void StopAnimationAudio(AudioHandle handle){}
         }
-        public static string Run()
+        public static string Run()=>Run(pistolOnly:false);
+        public static string RunPistol()=>Run(pistolOnly:true);
+        private static string Run(bool pistolOnly)
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
             ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
             var checks=new List<string>();
             void Check(bool ok,string label){if(!ok)throw new InvalidOperationException(label);checks.Add("PASS "+label);}
-            var karl=DataApi.GetData<CrownAttackCsvData>("Empire_Karl_PrimaryAttack");
-            Check(karl.DamageMin==8 && karl.DamageMax==15 && karl.Strikes==2,"Karl primary damage is 8 to 15 and keeps double strike");
-            var windmill=DataApi.GetData<CrownAttackCsvData>("Empire_Karl_Windmill");
-            Check(windmill.DamageMin==14 && windmill.DamageMax==21,"Karl windmill remains independent");
+            if(!pistolOnly)
+            {
+                var karl=DataApi.GetData<CrownAttackCsvData>("Empire_Karl_PrimaryAttack");
+                Check(karl.DamageMin==8 && karl.DamageMax==15 && karl.Strikes==2,"Karl primary damage is 8 to 15 and keeps double strike");
+                var windmill=DataApi.GetData<CrownAttackCsvData>("Empire_Karl_Windmill");
+                Check(windmill.DamageMin==14 && windmill.DamageMax==21,"Karl windmill remains independent");
+            }
             var battle=new CrownBattleComponent{State=new CrownBattleState{Revision=1}};
             var target=new CrownUnitState{Id=2,UnitId="Empire_Spearman",Hp=10,Cell=new CrownCell(2,0)};
             var actor=new CrownUnitState{Id=1,UnitId="Republic_PistolCavalry",Hp=35,Cell=new CrownCell(0,0)};
@@ -39,6 +44,19 @@ namespace HighLevelWar.Editor
             var style=CrownPresentation.Style(battle,pistol,e,actor,target);
             Check(!style.Motion.Enabled && style.Motion.At(.2f,false,actor,target)==Vector2.zero,"pistol stays at its origin");
             Check(style.Echo.Sample(.2f,out float scale,out float alpha) && scale>1 && alpha>0,"pistol keeps expanding echo at its origin");
+            var muzzle=style.Overlay;
+            Check(muzzle.UseFrameOrigin && muzzle.OriginOffset.x>0 && muzzle.OriginOffset.y>0 &&
+                muzzle.Shader?.Material.shader.name=="Crown/Effects/CannonSurface","pistol submits a Shader overlay at its pose muzzle");
+            Check(Mathf.Abs(muzzle.Duration-1.5f)<.001f && muzzle.Sample(0,out float ignition) && ignition==0 &&
+                muzzle.Sample(1.4f,out float smoke) && smoke>0 && !muzzle.Sample(1.51f,out _),
+                "pistol muzzle overlay plays from release to about 1.5 seconds");
+            Check(CrownPresentation.PoseDuration(battle,pistol,e,actor,target)>=muzzle.Duration,
+                "pistol presentation holds through the muzzle overlay");
+            Check(!style.Echo.Sample(.70f,out _,out _) && muzzle.Sample(1.4f,out _),
+                "pistol smoke continues after the pose echo has ended");
+            var properties=new MaterialPropertyBlock();
+            muzzle.Shader.Apply(properties);
+            Check(properties.GetFloat("_Mode")==2,"pistol uses the flash and smoke Shader mode");
             var output=new SoundOutput();
             var context=TaskApi.CreateContext<TaskContextCrownAnimationEvent>();
             try
@@ -53,7 +71,14 @@ namespace HighLevelWar.Editor
             Check(audio!=null && audio.samples>0 && ResourceApi.GetAllFile("Crown_PistolShot_Single")?.Count==1,"pistol sound exists with a unique resource key");
             e.AttackId="Republic_PistolCavalry_Sabre";battle.Animations.Clear();
             var sabre=CrownAnimationRules.Action(battle,e,actor);
-            Check(CrownPresentation.Style(battle,sabre,e,actor,target).Motion.Enabled,"pistol cavalry sabre retains melee movement");
+            var sabreStyle=CrownPresentation.Style(battle,sabre,e,actor,target);
+            Check(sabreStyle.Motion.Enabled && sabreStyle.Overlay.Shader==null,
+                "pistol cavalry sabre retains melee movement without the muzzle Shader");
+            if(pistolOnly)
+            {
+                battle.Animations.Clear();
+                return string.Join("\n",checks);
+            }
             int count=0;
             foreach(var unit in DataApi.GetEnumerator<CrownUnitCsvData>())
             {

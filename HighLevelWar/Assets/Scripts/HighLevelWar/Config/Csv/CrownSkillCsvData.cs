@@ -29,7 +29,7 @@ namespace HighLevelWar
         public bool CancelChannel,UsesAttackAction;
         public bool FreeAttackActionOnSelf=>UsesAttackAction && CastCellBlackboard.GetLong("FreeAttackActionOnSelf")!=0;
         public ECrownSkillType SkillType;
-        public int SpCost,Cooldown;
+        public int SpCost,Cooldown,GoldCost,FoodCost;
         public TaskBlackboardInjection CastCellBlackboard=TaskBlackboardInjection.Empty,TargetBlackboard=TaskBlackboardInjection.Empty,EffectBlackboard=TaskBlackboardInjection.Empty;
         public string DisplayName=>LocApi.GetLocText(NameKey);
         public string Description=>CrownTechnologyText.Get(DescriptionKey,IsPassive?PassiveBlackboard:EffectBlackboard,this);
@@ -62,6 +62,8 @@ namespace HighLevelWar
             SkillType=IsPassive?ECrownSkillType.Other:ParseEnumFromKey<ECrownSkillType>(nameof(SkillType));
             if(!IsPassive && SkillType!=ECrownSkillType.Other && string.IsNullOrEmpty(EffectTask))
                 EffectTask="CrownSkillCatapult";
+            GoldCost=ParseIntFromKey(nameof(GoldCost),0);
+            FoodCost=string.IsNullOrWhiteSpace(GetStringFromKey(nameof(FoodCost),""))?0:ParseIntFromKey(nameof(FoodCost));
             SpCost=ParseIntFromKey(nameof(SpCost));Cooldown=ParseIntFromKey(nameof(Cooldown),0);UsesAttackAction=ParseIntFromKey(nameof(UsesAttackAction))!=0;
             CastCellBlackboard=ParseTaskBlackboardInjectionFromKey(nameof(CastCellBlackboard));
             TargetBlackboard=ParseTaskBlackboardInjectionFromKey(nameof(TargetBlackboard));
@@ -85,7 +87,7 @@ namespace HighLevelWar
             if(IsPassive)
             {
                 if(string.IsNullOrWhiteSpace(PassiveTask) || !string.IsNullOrEmpty(CastCellTask) || !string.IsNullOrEmpty(TargetTask) ||
-                    !string.IsNullOrEmpty(EffectTask) || !string.IsNullOrEmpty(AttackId) || SpCost!=0 || Cooldown!=0 || UsesAttackAction ||
+                    !string.IsNullOrEmpty(EffectTask) || !string.IsNullOrEmpty(AttackId) || SpCost!=0 || GoldCost!=0 || FoodCost!=0 || Cooldown!=0 || UsesAttackAction ||
                     !string.IsNullOrEmpty(RequiredBuff) || !string.IsNullOrEmpty(AnimationGroup) || !string.IsNullOrEmpty(SummonId) ||
                     !string.IsNullOrEmpty(SpCostModifier) || CancelChannel || CastCellBlackboard.Entries.Count>0 ||
                     TargetBlackboard.Entries.Count>0 || EffectBlackboard.Entries.Count>0 ||
@@ -96,7 +98,7 @@ namespace HighLevelWar
             }
             if(!string.IsNullOrEmpty(PassiveTask) || !string.IsNullOrEmpty(LevelChangedTask) || PassiveBlackboard.Entries.Count>0 ||
                 string.IsNullOrWhiteSpace(CastCellTask) || string.IsNullOrWhiteSpace(EffectTask) ||
-                !Enum.IsDefined(typeof(ECrownSkillType),SkillType) || SpCost<0 || Cooldown<0 ||
+                !Enum.IsDefined(typeof(ECrownSkillType),SkillType) || SpCost<0 || GoldCost<0 || FoodCost<0 || Cooldown<0 ||
                 SkillType!=ECrownSkillType.Other && string.IsNullOrWhiteSpace(AttackId) ||
                 SkillType==ECrownSkillType.Other && (!string.IsNullOrEmpty(AttackId) || !string.IsNullOrEmpty(TargetTask)))
                 throw new ArgumentException("Invalid skill: "+Id);

@@ -1,0 +1,5 @@
+# 横劈风痕对照的内置 ImageGen 提示词
+
+用于核对尾端、亮度和刃尖衔接。正式帧使用近战 B 已有风痕笔触保留人物与武器。
+
+A precise local edit of the first sprite. Keep the exact transparent-canvas pixels of the figure and blade, and edit only the pale blue slash trail above the blade. The second image's slash ribbon is the close visual style reference: thin pointed faint tail, gradually widening luminous satin-white blue core and soft translucent sky-blue edges, trailing behind the strike and visibly physically meeting the front edge of the cut. In image 1 keep the upper-right curved path but replace its thick head at the TOP with a tiny drawn-out, fading point. Curvature begins lightly to the right, gently rounds over and descends toward the crescent. Grow its thickness and pale blue-white brightness mostly around the last third of the curve adjacent to the blade, then seat the luminous ribbon directly at the far right steel tip, with no dark air gap and no overlay on the main steel surface. Same overall width class as image 2 at equivalent source size, no extra slashes. Same canvas and camera, genuinely transparent background.

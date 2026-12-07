@@ -421,6 +421,49 @@
         "width": 1,
         "height": 1
       }
+    },
+    {
+      "Faction": 4,
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmEmpty_DesertNomads",
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [
+        { "x": 0.194, "y": 0.365, "width": 0.124, "height": 0.061 },
+        { "x": 0.771, "y": 0.258, "width": 0.071, "height": 0.047 },
+        { "x": 0.575, "y": 0.238, "width": 0.056, "height": 0.038 },
+        { "x": 0.395, "y": 0.588, "width": 0.051, "height": 0.061 },
+        { "x": 0.495, "y": 0.713, "width": 0.089, "height": 0.046 }
+      ],
+      "ConstructionRegion": { "x": 0.34, "y": 0.58, "width": 0.40, "height": 0.42 }
+    },
+    {
+      "Faction": 4,
+      "State": "mill",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmMill_DesertNomads",
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [
+        { "x": 0.194, "y": 0.365, "width": 0.124, "height": 0.061 },
+        { "x": 0.771, "y": 0.258, "width": 0.071, "height": 0.047 },
+        { "x": 0.575, "y": 0.238, "width": 0.056, "height": 0.038 },
+        { "x": 0.395, "y": 0.588, "width": 0.051, "height": 0.061 }
+      ],
+      "ConstructionRegion": { "x": 0.34, "y": 0.58, "width": 0.40, "height": 0.42 }
+    },
+    {
+      "Faction": 4,
+      "State": "post",
+      "ModelSpriteKey": "Crown_Settlement_Whole_FarmPost_DesertNomads",
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [
+        { "x": 0.194, "y": 0.365, "width": 0.124, "height": 0.061 },
+        { "x": 0.771, "y": 0.258, "width": 0.071, "height": 0.047 },
+        { "x": 0.575, "y": 0.238, "width": 0.056, "height": 0.038 },
+        { "x": 0.395, "y": 0.588, "width": 0.051, "height": 0.061 }
+      ],
+      "ConstructionRegion": { "x": 0.34, "y": 0.58, "width": 0.40, "height": 0.42 }
     }
   ],
   "SharedGrassEdges": true,

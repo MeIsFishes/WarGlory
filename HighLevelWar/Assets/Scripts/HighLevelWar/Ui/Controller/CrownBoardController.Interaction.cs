@@ -516,7 +516,7 @@ namespace HighLevelWar
             }
             CrownGroupOrderRules.Build(component,selectedUnits,cell,orderPlans,null,goalCenter??new Vector2(cell.X,cell.Y));
             foreach(var plan in orderPlans)
-                component.QueueUnitIntent(new CrownAction{Kind=plan.Kind,Player=component.State.CurrentPlayer,Revision=component.State.Revision,Unit=plan.Unit,Target=plan.Target,Destination=plan.Destination,Path=new List<CrownCell>(plan.Path),AttackId=null});
+                component.QueueUnitIntent(new CrownAction{Kind=plan.Kind,Player=component.State.CurrentPlayer,Revision=component.State.Revision,Unit=plan.Unit,Target=plan.Target,Building=plan.Building,Destination=plan.Destination,Path=new List<CrownCell>(plan.Path),AttackId=null});
             CrownGroupOrderRules.Clear(orderPlans);hovered=null;Refresh();CrownAudio.Play("Confirm");
         }
         private void SelectSkill(string id)
@@ -564,6 +564,8 @@ namespace HighLevelWar
             string status=CrownSkillRules.IsInstant(component.State,unit,skill)?
                 LocApi.GetLocText("CROWN_SKILL_INSTANT_STATUS",CrownSkillRules.Cost(unit,skill),turns,action):
                 LocApi.GetLocText("CROWN_SKILL_STATUS",CrownSkillRules.Cost(unit,skill),turns,CrownSkillRules.MaximumRange(component.State,unit,skill),action);
+            if(skill.GoldCost>0)status+="\n"+LocApi.GetLocText("CROWN_SKILL_GOLD_COST",skill.GoldCost);
+            if(skill.FoodCost>0)status+="\n"+LocApi.GetLocText("CROWN_SKILL_FOOD_COST",skill.FoodCost);
             int duration=CrownBuffRules.SkillStatusTurns(component.State,unit,skill.Id);
             if(duration>0)status+="\n"+LocApi.GetLocText("CROWN_SKILL_DURATION",duration);
             return status;
@@ -693,6 +695,8 @@ namespace HighLevelWar
             if(production.TryRitualFootprint(out var birth))
                 for(int i=0;i<birth.Width*birth.Height;i++)
                     PaintTarget(map,birth.CellAt(i),1,new Color(.4f,.85f,1f,.5f));
+            if(hovered.HasValue && orderPlans.Exists(plan=>plan.Kind==CrownActionKind.AttackSettlementDefense))
+                PaintTarget(map,hovered.Value,6);
             if(selectedUnits.Count==1)
             {
                 var state=component.State;var caster=state.Units.Find(x=>x.Id==selected);

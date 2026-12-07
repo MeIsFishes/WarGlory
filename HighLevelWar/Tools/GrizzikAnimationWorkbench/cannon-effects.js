@@ -56,6 +56,57 @@ const CannonEffects = (() => {
       return smoke;
     }
 
+    float powderLobe(vec2 p, vec2 center, vec2 radius, float age, float seed) {
+      vec2 q = (p - center) / radius;
+      float turn = age * (2.0 + seed * 0.12) + seed;
+      float c = cos(turn), s = sin(turn);
+      vec2 rolled = vec2(c * q.x - s * q.y, s * q.x + c * q.y);
+      vec2 flow = vec2(seed * 2.37, -age * 1.65);
+      vec2 warp = vec2(noise(rolled * 3.0 + flow),
+                           noise(rolled.yx * 3.7 + flow + 5.4)) - 0.5;
+      float grain = noise(rolled * 7.2 - flow + 8.7) - 0.5;
+      float distance = length(q + warp * 0.47) + grain * 0.15;
+      return 1.0 - smoothstep(0.36, 1.07, distance);
+    }
+
+    vec4 pistolMuzzle(vec2 p, float t) {
+      float lift = 1.0 - exp(-3.8 * t);
+      vec2 cloudCenter = vec2(0.055 + lift * 0.34, lift * 0.20 + t * 0.08);
+      float roll = sin(t * 8.0) * 0.038 * lift;
+      vec2 cloudSize = vec2(0.12 + lift * 0.22, 0.12 + lift * 0.19);
+      float cloud = powderLobe(p, cloudCenter, cloudSize, t, 1.0);
+      float curl = powderLobe(p, cloudCenter + vec2(lift * 0.13, lift * 0.085 + roll),
+                              cloudSize * vec2(0.74, 0.87), t, 4.0);
+      float tail = powderLobe(p, cloudCenter - vec2(lift * 0.22, lift * 0.13),
+                              cloudSize * 0.62, t, 7.0);
+      float density = clamp(max(cloud * 0.83, curl * 0.70) + tail * 0.32 + min(cloud, curl) * 0.18, 0.0, 1.0);
+      float ashGrain = noise(p * 18.0 - vec2(t * 3.1, t * 4.6));
+      float light = clamp(0.30 + ashGrain * 0.47 + (p.y - cloudCenter.y) * 0.68, 0.0, 1.0);
+      vec3 ash = mix(vec3(0.27, 0.26, 0.25), vec3(0.73, 0.71, 0.67), light);
+      float smokeAge = smoothstep(0.010, 0.08, t) * (1.0 - smoothstep(0.52, 1.0, t));
+      vec4 smoke = layer(ash, density * smokeAge * 0.76);
+      const float fireEnd = 0.105;
+      if (t >= fireEnd) return smoke;
+
+      float burn = t / fireEnd;
+      float swell = 1.0 - exp(-5.0 * burn);
+      vec2 fireCenter = vec2(0.065 + swell * 0.19, swell * 0.045);
+      vec2 fireSize = vec2(0.115 + swell * 0.115, 0.11 + swell * 0.13);
+      float baseFire = powderLobe(p, fireCenter, fireSize, burn, 2.0);
+      float upper = powderLobe(p, fireCenter + swell * vec2(0.13, 0.085), fireSize * 0.73, burn, 5.0);
+      float lower = powderLobe(p, fireCenter + swell * vec2(0.10, -0.11), fireSize * 0.62, burn, 8.0);
+      float fire = clamp(max(baseFire, max(upper, lower) * 0.9) + min(baseFire, upper) * 0.16, 0.0, 1.0);
+      float heat = clamp(fire * 0.72 + noise(p * 31.0 + burn * 2.0) * 0.28 - burn * 0.4, 0.0, 1.0);
+      vec3 flame = mix(vec3(0.91, 0.14, 0.025), vec3(1.0, 0.66, 0.20), smoothstep(0.23, 0.74, heat));
+      float life = 1.0 - smoothstep(0.018, fireEnd, t);
+      float aperture = smoothstep(-0.095, 0.04, p.x);
+      vec4 front = layer(flame, fire * aperture * life);
+      float root = powderLobe(p, vec2(0.044 + swell * 0.045, 0.006),
+                              vec2(0.15 - burn * 0.052, 0.091), burn, 0.0);
+      front = over(layer(vec3(1.0, 0.94, 0.72), root * aperture * (1.0 - smoothstep(0.0, 0.058, t))), front);
+      return over(front, smoke);
+    }
+
     vec4 impactBurst(vec2 p, float t) {
       float shockAge = smoothstep(0.0, 0.44, t);
       float ringDistance = length((p + vec2(0.0, 0.18)) * vec2(1.0, 2.35));
@@ -91,19 +142,15 @@ const CannonEffects = (() => {
     }
 
     void main() {
-      vec4 color = effect == 0 ? muzzleSmoke(uv + vec2(0.34, 0.25), phase) : impactBurst(uv, phase);
+      vec2 muzzle = uv + vec2(0.34, 0.25);
+      vec4 color = effect == 0 ? muzzleSmoke(muzzle, phase)
+        : effect == 1 ? impactBurst(uv, phase) : pistolMuzzle(muzzle, phase);
       gl_FragColor = color * (1.0 - smoothstep(0.85, 1.0, max(abs(uv.x), abs(uv.y))));
     }
   `;
 
   let renderer;
-  function paint(ctx, scene, time, recoilX, recoilY) {
-    const { cannon, launch, end, left, releases, impacts } = scene;
-    const smoke = time - releases.findLast(release => release <= time);
-    const burst = time - impacts.findLast(impact => impact <= time);
-    const smoking = smoke >= 0 && smoke < cannon.smokeDuration;
-    const bursting = burst >= 0 && burst < cannon.burstDuration;
-    if (!smoking && !bursting) return true;
+  function surface() {
     if (renderer === undefined) {
       try {
         const shader = EffectShader.create(fragment);
@@ -113,8 +160,19 @@ const CannonEffects = (() => {
         renderer = null;
       }
     }
-    if (!renderer || renderer.gl.isContextLost()) return false;
-    const { canvas, gl, phase, effect } = renderer;
+    return renderer && !renderer.gl.isContextLost() ? renderer : null;
+  }
+
+  function paint(ctx, scene, time, recoilX, recoilY) {
+    const { cannon, launch, end, left, releases, impacts } = scene;
+    const smoke = time - releases.findLast(release => release <= time);
+    const burst = time - impacts.findLast(impact => impact <= time);
+    const smoking = smoke >= 0 && smoke < cannon.smokeDuration;
+    const bursting = burst >= 0 && burst < cannon.burstDuration;
+    if (!smoking && !bursting) return true;
+    const shader = surface();
+    if (!shader) return false;
+    const { canvas, gl, phase, effect } = shader;
     if (bursting) {
       gl.uniform1i(effect, 1);
       gl.uniform1f(phase, burst / cannon.burstDuration);
@@ -136,6 +194,24 @@ const CannonEffects = (() => {
     return true;
   }
 
-  return { defaults, recoil, paint };
+  function paintMuzzle(ctx, style, time, x, y, mirror) {
+    const age = time - style.delay;
+    if (age < 0 || age >= style.duration) return true;
+    const shader = surface();
+    if (!shader) return false;
+    const { canvas, gl, phase, effect } = shader;
+    gl.uniform1i(effect, 2);
+    gl.uniform1f(phase, age / style.duration);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    ctx.save();
+    ctx.translate(x, y);
+    if (mirror) ctx.scale(-1, 1);
+    ctx.globalAlpha *= style.opacity;
+    ctx.drawImage(canvas, -style.width * style.anchor.x, -style.height * (1 - style.anchor.y), style.width, style.height);
+    ctx.restore();
+    return true;
+  }
+
+  return { defaults, recoil, paint, paintMuzzle };
 })();
 

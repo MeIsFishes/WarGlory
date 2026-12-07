@@ -16,7 +16,7 @@ namespace HighLevelWar
         public int UpkeepHpLossPercent=20;
         public int ScatterCells=5;
         public int InitialFood=200,InitialGold=50;
-        public int HeadquartersFood=100,HeadquartersGold=40,HeadquartersFoodPerTier=25,HeadquartersGoldPerTier=10;
+        public int HeadquartersFood=60,HeadquartersGold=20,HeadquartersFoodPerTier=20,HeadquartersGoldPerTier=10;
         public int[] UpgradeFood={300,600}, UpgradeGold={100,400};
         protected override void OnLoad()
         {

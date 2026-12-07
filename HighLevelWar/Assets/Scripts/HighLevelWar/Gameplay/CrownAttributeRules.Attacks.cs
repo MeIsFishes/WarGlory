@@ -146,7 +146,8 @@ namespace HighLevelWar
         private static readonly (ECrownUnitTag,ECrownAttribute)[] AttackBonusAttributes={
             (ECrownUnitTag.Infantry,ECrownAttribute.AntiInfantry),(ECrownUnitTag.Armored,ECrownAttribute.AntiArmor),
             (ECrownUnitTag.CavalryOrFlying,ECrownAttribute.AntiCavalryOrFlying),(ECrownUnitTag.Archer,ECrownAttribute.AntiArcher),
-            (ECrownUnitTag.Mage,ECrownAttribute.AntiMage),(ECrownUnitTag.ArchersOrMages,ECrownAttribute.AntiArcherOrMage)};
+            (ECrownUnitTag.Mage,ECrownAttribute.AntiMage),(ECrownUnitTag.ArchersOrMages,ECrownAttribute.AntiArcherOrMage),
+            (ECrownUnitTag.Ranged,ECrownAttribute.AntiRanged),(ECrownUnitTag.CavalryOrGiant,ECrownAttribute.AntiCavalryOrGiant)};
         private static string AttackInterval(int minimum,int maximum)=>minimum==maximum?minimum.ToString():minimum+" ~ "+maximum;
         private static void AttackSourceLine(StringBuilder text){if(text.Length>0)text.Append('\n');}
         private static bool AttackModifierVisible(CrownAttributeModifier modifier,ECrownAttackTag tags)

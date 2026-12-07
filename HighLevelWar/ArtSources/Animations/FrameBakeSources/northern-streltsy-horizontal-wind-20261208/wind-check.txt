@@ -1,0 +1,1 @@
+Mapped 558 painted strips from melee B; removed 2815 old A trail pixels and added 4067 painted pixels; unchanged opaque subject verified.

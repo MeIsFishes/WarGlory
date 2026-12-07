@@ -43,13 +43,15 @@ namespace HighLevelWar
         public static void ConfigureBarriers(CrownBoardView view)
         {
             var fill=view.CombatFills[1];fill.color=CrownShieldBar.Universal;
-            if(view.PhysicalBarrierFill==null)view.PhysicalBarrierFill=Clone("PhysicalShield",CrownShieldBar.Physical);
-            if(view.MagicalBarrierFill==null)view.MagicalBarrierFill=Clone("MagicalShield",CrownShieldBar.Magical);
-            Image Clone(string name,Color color)
+            if(view.PhysicalBarrierFill==null)view.PhysicalBarrierFill=Clone("PhysicalShield");
+            if(view.MagicalBarrierFill==null)view.MagicalBarrierFill=Clone("MagicalShield");
+            view.PhysicalBarrierFill.color=CrownShieldBar.Physical;
+            view.MagicalBarrierFill.color=CrownShieldBar.Magical;
+            Image Clone(string name)
             {
                 var part=Object.Instantiate(fill,fill.transform.parent);
                 part.transform.SetSiblingIndex(fill.transform.GetSiblingIndex()+1);
-                part.name=name;part.color=color;part.enabled=false;
+                part.name=name;part.enabled=false;
                 return part;
             }
         }
@@ -72,6 +74,23 @@ namespace HighLevelWar
                 view.CombatPanel.SetSiblingIndex(sibling);
                 CrownUiEditor.LocalizeTexts(view);
                 UiApi.EditorOperation.PreInitializeView(view);
+                UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path);
+            }
+            finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
+        }
+        public static void UpdateMapHoverAnchor()
+        {
+            const string path="Assets/Resources/Crown/UI/CrownBoard.prefab";
+            var root=UnityEditor.PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var anchor=root.GetComponent<CrownBoardView>().CellInfo;
+                if(anchor.Find("Text") is Transform text)Object.DestroyImmediate(text.gameObject);
+                if(anchor.TryGetComponent<Image>(out var image))Object.DestroyImmediate(image);
+                if(anchor.TryGetComponent<CanvasRenderer>(out var renderer))Object.DestroyImmediate(renderer);
+                anchor.sizeDelta=Vector2.zero;
+                Pin(anchor,new Vector2(0,1),new Vector2(24,-92));
+                anchor.gameObject.SetActive(true);
                 UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path);
             }
             finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
@@ -435,12 +454,8 @@ namespace HighLevelWar
             v.Confirm=CrownUiEditor.Button("Confirm",confirm,"CROWN_TEXT_0873",170,-330,250);v.Cancel=CrownUiEditor.Button("Cancel",confirm,"CROWN_TEXT_0874",-170,-330,250);v.ConfirmPanel.SetActive(false);
             CrownUiEditor.ConfirmationActions(v.Confirm,v.Cancel);
             AddVillagePanels(v,root);
-            var cellInfo=CrownUiEditor.Image("CellInfo",root,0,0,344,144,Color.white,true);
-            cellInfo.pixelsPerUnitMultiplier=12;
-            Pin(cellInfo.transform,new Vector2(0,1),new Vector2(196,-180));v.CellInfo=cellInfo.rectTransform;
-            v.CellInfoText=CrownUiEditor.Text("Text",cellInfo.transform,"",0,0,280,80,20);
-            v.CellInfoText.alignment=TMPro.TextAlignmentOptions.MidlineLeft;
-            cellInfo.gameObject.SetActive(false);
+            v.CellInfo=CrownUiEditor.Rect("CellInfo",root,0,0,0,0);
+            Pin(v.CellInfo,new Vector2(0,1),new Vector2(24,-92));
             var serif=CrownUiEditor.SerifFont();
             foreach(var text in root.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true))text.font=serif;
             CrownBattleInteractionUiLayout.Add(v,root);

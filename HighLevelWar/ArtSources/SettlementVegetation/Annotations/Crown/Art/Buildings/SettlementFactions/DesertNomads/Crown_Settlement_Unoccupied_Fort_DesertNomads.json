@@ -1,0 +1,14 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Settlement_Unoccupied_Fort_DesertNomads",
+  "Width": 1254,
+  "Height": 1254,
+  "SourceHash": "a345ba5b49e7f88d4e733a69dac1ccb8168b7812f2867d0850b3389f19c79b01",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_unoccupied_fort.json",
+  "LayoutHash": "a520c1a87826e588d1e8438c40ecda69b27229b0c1d73548748dc271e236e359",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/DesertNomads/Crown_Settlement_Unoccupied_Fort_DesertNomads.png",
+  "AtlasColumns": 1,
+  "AtlasRows": 1,
+  "Roads": "Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths.",
+  "Vegetation": "Source-aligned gray-olive leaves and crop entities; optional plantless states render empty protective masks."
+}

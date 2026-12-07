@@ -70,6 +70,8 @@ namespace HighLevelWar
                 if(e.Kind is "区域伤害" or "区域治疗" or "疆域伤害")visible=targetKnown || target?.Owner==p;
                 if(e.Settlement!=null)
                     visible=e.Player==p || (e.Kind==CrownSettlementPresentation.CompletedKind || e.Kind=="建筑拆除") && placeVisible;
+                if(e.IsSettlementDefenseAttack)
+                    visible=involved || CrownTeamRules.SameTeam(s,p,e.Player) || placeVisible;
                 // A lethal strike can remove the observer's last source of forest vision.
                 if(e.Kind=="死亡")foreach(var prior in s.Events)
                     if(prior.Target==e.Target && (prior.Kind=="攻击" || prior.Kind=="反击" || prior.Kind=="散射" || prior.Kind=="区域伤害" || prior.Kind=="疆域伤害") && (prior.ObserverMask&(1<<p))!=0)visible=true;
@@ -157,6 +159,11 @@ namespace HighLevelWar
                     var entry=pending.Entries[i];if((entry.Visible&(1<<p))==0)continue;
                     var e=entry.Event;string actor=(entry.ActorKnown&(1<<p))!=0?entry.Actor:CrownLocalization.Token("CROWN_TEXT_0121");
                     string cell="（"+e.Cell+"）";
+                    if(e.IsSettlementDefenseAttack)
+                    {
+                        lines.Add(actor+cell+" · "+LocApi.GetLocText("CROWN_SETTLEMENT_DEFENSE_HIT",e.HpLoss,e.HpAfter));
+                        continue;
+                    }
                     switch(e.Kind)
                     {
                         case "开始建造":case "取消建造":case CrownSettlementPresentation.CompletedKind:case "建筑拆除":
@@ -213,6 +220,7 @@ namespace HighLevelWar
             switch(kind)
             {
                 case CrownActionKind.Attack:return CrownLocalization.Token("CROWN_TEXT_0112");case CrownActionKind.Scatter:return CrownLocalization.Token("CROWN_TEXT_0114");
+                case CrownActionKind.AttackSettlementDefense:return CrownLocalization.Token("CROWN_SETTLEMENT_DEFENSE_ATTACK");
                 case CrownActionKind.Wait:return CrownLocalization.Token("CROWN_TEXT_0143");case CrownActionKind.Heal:return CrownLocalization.Token("CROWN_TEXT_0061");
                 case CrownActionKind.Capture:return CrownLocalization.Token("CROWN_TEXT_0144");case CrownActionKind.Command:return CrownLocalization.Token("CROWN_TEXT_0141");
                 case CrownActionKind.Recruit:return CrownLocalization.Token("CROWN_TEXT_0145");case CrownActionKind.Upgrade:return CrownLocalization.Token("CROWN_TEXT_0146");

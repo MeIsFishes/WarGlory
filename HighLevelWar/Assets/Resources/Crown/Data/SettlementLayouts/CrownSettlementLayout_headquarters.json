@@ -357,7 +357,7 @@
             },
             "DrawOffset": {
                 "x": 0.3499999940395355,
-                "y": 0.41999998688697817
+                "y": 0.31
             },
             "ConstructionRegion": {
                 "x": 0.0,
@@ -367,22 +367,22 @@
             },
             "TintRegions": [
                 {
-                    "x": 0.6700000166893005,
-                    "y": 0.8149999976158142,
-                    "width": 0.13500000536441804,
-                    "height": 0.0820000022649765
+                    "x": 0.666,
+                    "y": 0.768,
+                    "width": 0.147,
+                    "height": 0.088
                 },
                 {
-                    "x": 0.6000000238418579,
-                    "y": 0.4699999988079071,
-                    "width": 0.06499999761581421,
-                    "height": 0.11999999731779099
+                    "x": 0.599,
+                    "y": 0.425,
+                    "width": 0.072,
+                    "height": 0.126
                 },
                 {
-                    "x": 0.30000001192092898,
-                    "y": 0.20999999344348908,
-                    "width": 0.09000000357627869,
-                    "height": 0.12999999523162843
+                    "x": 0.299,
+                    "y": 0.164,
+                    "width": 0.102,
+                    "height": 0.14
                 }
             ]
         },
@@ -415,22 +415,22 @@
             },
             "TintRegions": [
                 {
-                    "x": 0.6600000262260437,
-                    "y": 0.8799999952316284,
-                    "width": 0.14000000059604646,
-                    "height": 0.07999999821186066
+                    "x": 0.657,
+                    "y": 0.763,
+                    "width": 0.155,
+                    "height": 0.201
                 },
                 {
-                    "x": 0.5899999737739563,
-                    "y": 0.5400000214576721,
-                    "width": 0.06499999761581421,
-                    "height": 0.11999999731779099
+                    "x": 0.585,
+                    "y": 0.455,
+                    "width": 0.083,
+                    "height": 0.211
                 },
                 {
-                    "x": 0.30000001192092898,
-                    "y": 0.1599999964237213,
-                    "width": 0.09000000357627869,
-                    "height": 0.12999999523162843
+                    "x": 0.292,
+                    "y": 0.137,
+                    "width": 0.109,
+                    "height": 0.169
                 }
             ]
         },
@@ -473,6 +473,144 @@
                     "y": 0.14499999582767487,
                     "width": 0.11500000208616257,
                     "height": 0.16500000655651093
+                }
+            ]
+        },
+        {
+            "Faction": 4,
+            "TemplateId": "*",
+            "State": "tier-1",
+            "ModelSpriteKey": "Crown_HQ_DesertNomads_1",
+            "ConstructionAnimationId": "",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": false,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 2,
+            "DrawSize": {
+                "x": 0,
+                "y": 0
+            },
+            "DrawOffset": {
+                "x": 0,
+                "y": 0
+            },
+            "ConstructionRegion": {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1
+            },
+            "TintRegions": [
+                {
+                    "x": 0.275,
+                    "y": 0.105,
+                    "width": 0.06,
+                    "height": 0.145
+                }
+            ]
+        },
+        {
+            "Faction": 4,
+            "TemplateId": "*",
+            "State": "tier-2",
+            "ModelSpriteKey": "Crown_HQ_DesertNomads_2",
+            "ConstructionAnimationId": "CrownAnimation_HQUpgrade_DesertNomads_1_2",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": true,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 2,
+            "DrawSize": {
+                "x": 0,
+                "y": 0
+            },
+            "DrawOffset": {
+                "x": 0,
+                "y": 0
+            },
+            "ConstructionRegion": {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1
+            },
+            "TintRegions": [
+                {
+                    "x": 0.275,
+                    "y": 0.105,
+                    "width": 0.06,
+                    "height": 0.145
+                },
+                {
+                    "x": 0.825,
+                    "y": 0.54,
+                    "width": 0.065,
+                    "height": 0.11
+                }
+            ]
+        },
+        {
+            "Faction": 4,
+            "TemplateId": "*",
+            "State": "tier-3",
+            "ModelSpriteKey": "Crown_HQ_DesertNomads_3",
+            "ConstructionAnimationId": "CrownAnimation_HQUpgrade_DesertNomads_2_3",
+            "DemolitionAnimationId": "",
+            "CancelAnimationId": "",
+            "MirrorX": false,
+            "SolidAccents": false,
+            "ConstructionFullFrame": true,
+            "TintPalette": 2,
+            "ConstructionTintPalette": 2,
+            "DrawSize": {
+                "x": 0,
+                "y": 0
+            },
+            "DrawOffset": {
+                "x": 0,
+                "y": 0
+            },
+            "ConstructionRegion": {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1
+            },
+            "TintRegions": [
+                {
+                    "x": 0.275,
+                    "y": 0.105,
+                    "width": 0.06,
+                    "height": 0.145
+                },
+                {
+                    "x": 0.675,
+                    "y": 0.69,
+                    "width": 0.065,
+                    "height": 0.11
+                },
+                {
+                    "x": 0.375,
+                    "y": 0.255,
+                    "width": 0.065,
+                    "height": 0.10
+                },
+                {
+                    "x": 0.825,
+                    "y": 0.54,
+                    "width": 0.065,
+                    "height": 0.11
+                },
+                {
+                    "x": 0.205,
+                    "y": 0.105,
+                    "width": 0.06,
+                    "height": 0.128
                 }
             ]
         }

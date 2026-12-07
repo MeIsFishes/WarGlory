@@ -11,6 +11,10 @@ namespace HighLevelWar
         public Vector2 LaunchOffset;
         public bool OverrideTetherOrigin;
         public Vector2 TetherOriginOffset;
+        [Tooltip("可选的逐帧特效挂点，相对单位绘制锚点。留空时沿用该特效的原挂点。")]
+        public Vector2[] FrameEffectOrigins=Array.Empty<Vector2>();
+        public Vector2? FrameEffectOrigin(int frame)=>FrameEffectOrigins!=null && (uint)frame<(uint)FrameEffectOrigins.Length
+            ?FrameEffectOrigins[frame]:null;
         [Tooltip("动作开始后到接触或投射物发射的表现秒数；零表示立即生效。")]
         public float ContactSeconds;
         [Min(0),Tooltip("施法姿态独立显示的秒数；后续事件继续使用原动作时序。零表示随事件结束。")]
@@ -43,6 +47,8 @@ namespace HighLevelWar
         public string InteractionAnimationKey;
         [Tooltip("待机每帧随机停留秒数的最小值与最大值；相同值表示固定间隔。")]
         public Vector2 IdleFrameInterval=new(2,3);
+        [Tooltip("普通移动的起步和收步沿原路径缓动，连续跨格维持原节奏。")]
+        public bool EaseMovementEndpoints;
         [SerializeReference] public CrownSettlementBodyTrack SettlementBody;
         public override Type EventContextType=>typeof(TaskContextCrownAnimationEvent);
         public override System.Collections.Generic.IEnumerable<FrameAnimationDependency> AdditionalDependencies
@@ -53,6 +59,8 @@ namespace HighLevelWar
                 if(!string.IsNullOrWhiteSpace(InteractionTaskKey))yield return new FrameAnimationDependency{Kind=FrameAnimationDependencyKind.Task,Key=InteractionTaskKey};
                 if(!string.IsNullOrWhiteSpace(ImpactShaderTask) || !string.IsNullOrWhiteSpace(ImpactShaderConfig))
                     yield return new FrameAnimationDependency{Kind=FrameAnimationDependencyKind.Task,Key=string.IsNullOrWhiteSpace(ImpactShaderTask)?CrownShaderPresentation.ConfigTaskKey:ImpactShaderTask};
+                if(!string.IsNullOrWhiteSpace(OverlayShaderConfig))
+                    yield return new FrameAnimationDependency{Kind=FrameAnimationDependencyKind.Task,Key=CrownShaderPresentation.ConfigTaskKey};
             if(!string.IsNullOrWhiteSpace(GroundTetherSpriteKey))
                 yield return new FrameAnimationDependency{Kind=FrameAnimationDependencyKind.Sprite,Key=GroundTetherSpriteKey};
                 if(string.IsNullOrEmpty(ActionSettings.ProjectileId))yield break;
@@ -89,6 +97,9 @@ namespace HighLevelWar
         [NonSerialized] private CrownShaderPresentation impactShader;
         public CrownShaderPresentation ImpactShader=>impactShader??=CrownShaderPresentation.Resolve(ImpactShaderTask,ImpactShaderConfig);
         public float ImpactDuration=>ImpactShader is { Duration: >0 } shader?shader.Duration:Duration;
+        [Tooltip("按当前攻击姿态覆盖独立叠加特效的 Shader 材质、尺寸与参数。")]
+        [TextArea] public string OverlayShaderConfig;
+        public CrownShaderPresentation OverlayShader=>CrownShaderPresentation.Resolve(null,OverlayShaderConfig);
         public bool EffectScaleWithModel=true;
         [Min(0)] public float EffectFootprintGrowth=1;
         [Tooltip("将地面特效锚点对齐当前目标的脚底基线。")]
@@ -156,6 +167,14 @@ namespace HighLevelWar
         private void ValidatePoseSequence(FrameAnimationSequence sequence)
         {
             int count=sequence.Frames.Length;
+            var origins=ActionSettings.FrameEffectOrigins;
+            if(origins!=null && origins.Length!=0)
+            {
+                if(origins.Length!=count)throw new ArgumentException(Id+": effect origin count must match pose count");
+                foreach(var origin in origins)
+                    if(!float.IsFinite(origin.x) || !float.IsFinite(origin.y))
+                        throw new ArgumentException(Id+": invalid frame effect origin");
+            }
             if(Kind==CrownAnimationKind.Hit && count!=1 ||
                 Kind==CrownAnimationKind.Idle && count!=2)
                 throw new ArgumentException(Id+": animation does not match its required pose count");

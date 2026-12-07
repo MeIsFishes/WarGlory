@@ -1,0 +1,135 @@
+{
+  "visual": "Northern_Streltsy",
+  "approvedWeaponModels": "../northern-streltsy-idle-20261207/components/",
+  "idleBladeRevision": "Only the blade-head region was replaced on the original whole idle portrait; unchanged diagonal haft and both grips outside that region.",
+  "gunLayer": "Independent approved Matchlock.png behind all ten non-shooting poses.",
+  "flashLayer": "Historical baked flash layer removed. The current firing frame uses the shared muzzle Shader.",
+  "frames": [
+    {
+      "id": "idleA",
+      "spriteKey": "Crown_NOR_STR_Pose_01",
+      "plate": "plates/idleA.png",
+      "priorFile": "Crown_NOR_STR_Pose_01.png",
+      "prompt": "Precise in-place local weapon-head edit of the supplied image 1. Preserve EXACTLY the standing character, face, feet, colors, fur, canvas, and both hands. Preserve the brown wooden axe shaft exactly where it already is: FROM LOWER LEFT UP TOWARD UPPER RIGHT. Keep the existing collar at the upper right TIP of that shaft in the exact same screen location, same lower left butt cap, exact same length, angle and silhouette of wood. Change ONLY the metal crescent blade shape orientation. Rotate the silver crescent around the FIXED pole axis, simply mirror/reflect the existing blade onto the other side of this same diagonal straight pole. Currently the crescent opens UP-LEFT relative to the shaft. The FINAL crescent must clearly be ENTIRELY BELOW AND TO RIGHT OF THE unchanged pole, its broad convex CUTTING EDGE facing LOWER-RIGHT of the picture (southeast). The cutting head still sits at the far upper-right end of the fixed shaft, do NOT move it down to his feet. Its blade curves outward toward southeast, not northwest. Mirror existing shape and proportions, keep same slim metallic bevel, one upper metal collar and the little sharp free lower point separated from the wood with transparent gap. The crescent pole head is the only edit. Do not tilt or move hands or pole, do not replicate or bend pole or redraw pose. No gun or shadow; alpha transparent. Identical square canvas and margins, medium painted finish. Output one same whole figure with only steel blade flipped relative to fixed shaft.",
+      "refs": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png"
+      ]
+    },
+    {
+      "id": "idleB",
+      "spriteKey": "Crown_NOR_STR_Pose_02",
+      "plate": "plates/idleB.png",
+      "priorFile": "Crown_NOR_STR_Pose_02.png",
+      "prompt": "Precise in-place local weapon-head edit of the supplied image 1. Preserve EXACTLY the standing character, face, feet, colors, fur, canvas, and both hands. Preserve the brown wooden axe shaft exactly where it already is: FROM LOWER LEFT UP TOWARD UPPER RIGHT. Keep the existing collar at the upper right TIP of that shaft in the exact same screen location, same lower left butt cap, exact same length, angle and silhouette of wood. Change ONLY the metal crescent blade shape orientation. Rotate the silver crescent around the FIXED pole axis, simply mirror/reflect the existing blade onto the other side of this same diagonal straight pole. Currently the crescent opens UP-LEFT relative to the shaft. The FINAL crescent must clearly be ENTIRELY BELOW AND TO RIGHT OF THE unchanged pole, its broad convex CUTTING EDGE facing LOWER-RIGHT of the picture (southeast). The cutting head still sits at the far upper-right end of the fixed shaft, do NOT move it down to his feet. Its blade curves outward toward southeast, not northwest. Mirror existing shape and proportions, keep same slim metallic bevel, one upper metal collar and the little sharp free lower point separated from the wood with transparent gap. The crescent pole head is the only edit. Do not tilt or move hands or pole, do not replicate or bend pole or redraw pose. No gun or shadow; alpha transparent. Identical square canvas and margins, medium painted finish. Output one same whole figure with only steel blade flipped relative to fixed shaft.",
+      "refs": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-B.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png"
+      ]
+    },
+    {
+      "id": "shot",
+      "spriteKey": "Crown_Northern_Streltsy_PrimaryAttack_01",
+      "plate": "plates/shot-alt.png",
+      "priorFile": "Crown_Northern_Streltsy_PrimaryAttack_01.png",
+      "prompt": "Local game illustration edit preserving image 1 EXACTLY, including right-facing figure, face, outfit, existing rifle angle, hands, both feet, original transparent layout, axe foot cap firmly planted, and the current obvious continuous contact between underside of the wooden fore-end and the top of the axe's sole metal socket. Correct only the axe blade contour so it is the same elongated crescent as Image 2. Keep its lower horn tapered and separated by visible air from the shaft, one metal socket only; introduce the crescent's graceful upper horn extending slightly upwards on the LEFT side of the contact behind the rifle and angling away from the axis so it looks like the matching original crescent blade partly occluded by the wooden rifle stock, not an extra blade or steel crossing in front of the firearm. The shaft should not grow or move. Don't move the weapon support point or add a second prop of any kind. Exact painting style, safe margins, fully transparent square RGBA with no shadow, flashes or effects.",
+      "refs": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-all-frames-20261207/plates/shot.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png"
+      ]
+    },
+    {
+      "id": "moveA",
+      "spriteKey": "Crown_NOR_STR_Move_01",
+      "plate": "plates/moveA-flip.png",
+      "priorFile": "Crown_NOR_STR_Move_01.png",
+      "prompt": "Make one very local image edit on Image 1. Keep exact stance, step, canvas, body, clothes, boundaries and both boots and hands. Keep the single brown axe shaft with its current RISING from lower-left towards upper-right angle, length and positions identical. Change only orientation of crescent blade of the axe at the same upper-right end of its shaft: mirror it onto the lower-right side of the unchanged wooden shaft, so its outer convex edge opens toward BOTTOM RIGHT, like our exact idle carry in Image 2. The point near the handle should remain free with a clear alpha gap and no lower collar. Preserve the fitted upper collar, same blade size, materials, one weapon and body. Absolutely no extra gun, object or new background. True square transparent PNG, all portions in frame.",
+      "refs": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-all-frames-20261207/plates/moveA.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-all-frames-20261207/plates/idleA-flip.png"
+      ]
+    },
+    {
+      "id": "moveB",
+      "spriteKey": "Crown_NOR_STR_Move_02",
+      "plate": "plates/moveB-flip.png",
+      "priorFile": "Crown_NOR_STR_Move_02.png",
+      "prompt": "Precisely edit only the axe head in Image 1. Keep full stance, face, hands, blue fabric, dimensions and same wooden handle placement and angle, going from lower-left to upper-right. Rotate the steel crescent around the exact same haft so the crescent edge has the same lower-right direction and fully visible free lower point as in Image 2: blade attached to SAME upper right end of shaft but its cutting edge extends outward toward lower-right side of shaft. One upper collar, no second collar and no second weapon. Preserve original exact foot positions. Truly transparent isolated full sprite, crisp clean edges and exact style.",
+      "refs": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-all-frames-20261207/plates/moveB.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-all-frames-20261207/plates/idleA-flip.png"
+      ]
+    },
+    {
+      "id": "meleeA",
+      "spriteKey": "Crown_Northern_Streltsy_MeleeAttack_01",
+      "plate": "plates/meleeA.png",
+      "priorFile": "Crown_Northern_Streltsy_MeleeAttack_01.png",
+      "prompt": "Make ONE complete right-facing three-quarter sprite on a square transparent RGBA canvas. Image 1 is the final game character and style, use it as exact identity. Repeat the sapphire/steel-blue slate diamond-quilted winter coat and drooping cream fur-edged pointed hat, clustered warm ivory fur, warm wood powder tubes and leather cross strap, dark gloves, short dark beard and slim brown leather boots, exactly the same adult body, compact head-to-body ratio and restrained northern 2D hand-painted material. No realism, excessive cartoon shapes, fuzzy blur, fringe, particles, shadows, dirt or background. Image 2 is our exact current long crescent bardiche (one upper collar, a visibly free lower blade point with clear air gap, uninterrupted ruler-straight shaft and a small iron butt cap). Its long haft and hands are drawn as part of the same coherent figure. Image 3 is the OLD frame used only for basic screen direction/body position, never borrow its rifle color, short axe, stumpy body or shape. Preserve all weapon tips, fingers and both boots in canvas, ample margins, right-facing eyeline. Keep the clothes a clearly blue source hue like image 1 for the existing team dye shader. Right-facing horizontal sweep contact keyframe. Turn shoulders and hips strongly to the right while a wide planted foot stance carries the weight, both arms used to swing the single two-handed bardiche, the blade visibly leading and its straight haft passing both grips. Long handle, separated gloved fists, weapons tips and soles fully in frame, counterbalance chest and legs. Place a modest tapered blue-white horizontal swoosh tracing the curved path of the ACTUAL cutting edge, a soft fade to the rear and no wind across fingers or face. No spark, dirt, dust or cinematic flare. Absolutely no drawn gun, scabbard, bow or extra body-slung item: a matching independent rifle will be placed behind his torso offline. Keep the back of the coat clear.",
+      "refs": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Streltsy/Crown_Northern_Streltsy_MeleeAttack_01.png"
+      ]
+    },
+    {
+      "id": "meleeB",
+      "spriteKey": "Crown_Northern_Streltsy_MeleeAttack_02",
+      "plate": "plates/meleeB.png",
+      "priorFile": "Crown_Northern_Streltsy_MeleeAttack_02.png",
+      "prompt": "Make ONE complete right-facing three-quarter sprite on a square transparent RGBA canvas. Image 1 is the final game character and style, use it as exact identity. Repeat the sapphire/steel-blue slate diamond-quilted winter coat and drooping cream fur-edged pointed hat, clustered warm ivory fur, warm wood powder tubes and leather cross strap, dark gloves, short dark beard and slim brown leather boots, exactly the same adult body, compact head-to-body ratio and restrained northern 2D hand-painted material. No realism, excessive cartoon shapes, fuzzy blur, fringe, particles, shadows, dirt or background. Image 2 is our exact current long crescent bardiche (one upper collar, a visibly free lower blade point with clear air gap, uninterrupted ruler-straight shaft and a small iron butt cap). Its long haft and hands are drawn as part of the same coherent figure. Image 3 is the OLD frame used only for basic screen direction/body position, never borrow its rifle color, short axe, stumpy body or shape. Preserve all weapon tips, fingers and both boots in canvas, ample margins, right-facing eyeline. Keep the clothes a clearly blue source hue like image 1 for the existing team dye shader. Right-facing downward chop at the end of a strong diagonal two-handed motion, axe blade ending low at the right just ahead of his planted front foot, visible single straight shaft between two gloved hands. Natural flexed front knee and shoulder turning from raised right into low strike; visually distinct from horizontal sweep. A thin restrained blue-white crescent traces the blade from above down to the real cutting edge, keep shaft, hands and axe tip clear. Preserve light tactical staging and both boots; no ground shadow or additional object. Absolutely no drawn gun, scabbard, bow or extra body-slung item: a matching independent rifle will be placed behind his torso offline. Keep the back of the coat clear.",
+      "refs": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Streltsy/Crown_Northern_Streltsy_MeleeAttack_02.png"
+      ]
+    },
+    {
+      "id": "heavy",
+      "spriteKey": "Crown_NOR_STR_Pose_09",
+      "plate": "plates/heavy.png",
+      "priorFile": "Crown_NOR_STR_Pose_09.png",
+      "prompt": "Make ONE complete right-facing three-quarter sprite on a square transparent RGBA canvas. Image 1 is the final game character and style, use it as exact identity. Repeat the sapphire/steel-blue slate diamond-quilted winter coat and drooping cream fur-edged pointed hat, clustered warm ivory fur, warm wood powder tubes and leather cross strap, dark gloves, short dark beard and slim brown leather boots, exactly the same adult body, compact head-to-body ratio and restrained northern 2D hand-painted material. No realism, excessive cartoon shapes, fuzzy blur, fringe, particles, shadows, dirt or background. Image 2 is our exact current long crescent bardiche (one upper collar, a visibly free lower blade point with clear air gap, uninterrupted ruler-straight shaft and a small iron butt cap). Its long haft and hands are drawn as part of the same coherent figure. Image 3 is the OLD frame used only for basic screen direction/body position, never borrow its rifle color, short axe, stumpy body or shape. Preserve all weapon tips, fingers and both boots in canvas, ample margins, right-facing eyeline. Keep the clothes a clearly blue source hue like image 1 for the existing team dye shader. Heavy hit reaction to force from viewer-right. Lean torso farther back and bend front knee; one boot strongly supports him while the other steps slightly out. Expressions controlled, one side of coat lifted by momentum. Preserve dark blue cloth, narrow boots and head mass. He still holds the exact crescent bardiche, hands may brace shaft across torso; show both anatomically attached wrists and clean stable geometry. No violence, blood, impact marks, extra icon, or floating weapon. Absolutely no drawn gun, scabbard, bow or extra body-slung item: a matching independent rifle will be placed behind his torso offline. Keep the back of the coat clear.",
+      "refs": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Streltsy/Crown_NOR_STR_Pose_09.png"
+      ]
+    },
+    {
+      "id": "fatigueA",
+      "spriteKey": "Crown_NOR_STR_Fatigue_01",
+      "plate": "plates/fatigueA.png",
+      "priorFile": "Fatigue/Crown_NOR_STR_Fatigue_01.png",
+      "prompt": "Make ONE complete right-facing three-quarter sprite on a square transparent RGBA canvas. Image 1 is the final game character and style, use it as exact identity. Repeat the sapphire/steel-blue slate diamond-quilted winter coat and drooping cream fur-edged pointed hat, clustered warm ivory fur, warm wood powder tubes and leather cross strap, dark gloves, short dark beard and slim brown leather boots, exactly the same adult body, compact head-to-body ratio and restrained northern 2D hand-painted material. No realism, excessive cartoon shapes, fuzzy blur, fringe, particles, shadows, dirt or background. Image 2 is our exact current long crescent bardiche (one upper collar, a visibly free lower blade point with clear air gap, uninterrupted ruler-straight shaft and a small iron butt cap). Its long haft and hands are drawn as part of the same coherent figure. Image 3 is the OLD frame used only for basic screen direction/body position, never borrow its rifle color, short axe, stumpy body or shape. Preserve all weapon tips, fingers and both boots in canvas, ample margins, right-facing eyeline. Keep the clothes a clearly blue source hue like image 1 for the existing team dye shader. Fatigue first breathing pose. Head bowed, upper torso leaned forward with tired rounded shoulders, but supported over two stable legs. He rests both gloved hands onto the long crescent bardiche near the top of the shaft as a support, shaft almost upright on his front-right with metal cap grounded, blade clearly clear of his face. Do not rest hand on the cutting edge. Model axes and foot anchors believable, same outfit, no particles. Absolutely no drawn gun, scabbard, bow or extra body-slung item: a matching independent rifle will be placed behind his torso offline. Keep the back of the coat clear.",
+      "refs": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Streltsy/Fatigue/Crown_NOR_STR_Fatigue_01.png"
+      ]
+    },
+    {
+      "id": "fatigueB",
+      "spriteKey": "Crown_NOR_STR_Fatigue_02",
+      "plate": "plates/fatigueB.png",
+      "priorFile": "Fatigue/Crown_NOR_STR_Fatigue_02.png",
+      "prompt": "Make ONE complete right-facing three-quarter sprite on a square transparent RGBA canvas. Image 1 is the final game character and style, use it as exact identity. Repeat the sapphire/steel-blue slate diamond-quilted winter coat and drooping cream fur-edged pointed hat, clustered warm ivory fur, warm wood powder tubes and leather cross strap, dark gloves, short dark beard and slim brown leather boots, exactly the same adult body, compact head-to-body ratio and restrained northern 2D hand-painted material. No realism, excessive cartoon shapes, fuzzy blur, fringe, particles, shadows, dirt or background. Image 2 is our exact current long crescent bardiche (one upper collar, a visibly free lower blade point with clear air gap, uninterrupted ruler-straight shaft and a small iron butt cap). Its long haft and hands are drawn as part of the same coherent figure. Image 3 is the OLD frame used only for basic screen direction/body position, never borrow its rifle color, short axe, stumpy body or shape. Preserve all weapon tips, fingers and both boots in canvas, ample margins, right-facing eyeline. Keep the clothes a clearly blue source hue like image 1 for the existing team dye shader. Fatigue second breathing pose. Same leg separation, boots stay planted and the exact bardiche remains standing ground-supported to his front-right, same metal cap spot. Shoulders rise subtly out of first fatigue while head stays slightly bowed and lower arm naturally relieves the other. No large displacement or new costume, small real shift in wrists and folds, keep all body proportions, clean alpha. Absolutely no drawn gun, scabbard, bow or extra body-slung item: a matching independent rifle will be placed behind his torso offline. Keep the back of the coat clear.",
+      "refs": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Streltsy/Fatigue/Crown_NOR_STR_Fatigue_02.png"
+      ]
+    },
+    {
+      "id": "light",
+      "spriteKey": "Crown_NOR_STR_Pose_08",
+      "plate": "plates/light-flip.png",
+      "priorFile": "Crown_NOR_STR_Pose_08.png",
+      "prompt": "Make one very local image edit on Image 1. Keep exact stance, step, canvas, body, clothes, boundaries and both boots and hands. Keep the single brown axe shaft with its current RISING from lower-left towards upper-right angle, length and positions identical. Change only orientation of crescent blade of the axe at the same upper-right end of its shaft: mirror it onto the lower-right side of the unchanged wooden shaft, so its outer convex edge opens toward BOTTOM RIGHT, like our exact idle carry in Image 2. The point near the handle should remain free with a clear alpha gap and no lower collar. Preserve the fitted upper collar, same blade size, materials, one weapon and body. Absolutely no extra gun, object or new background. True square transparent PNG, all portions in frame.",
+      "refs": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-all-frames-20261207/plates/light.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-all-frames-20261207/plates/idleA-flip.png"
+      ]
+    }
+  ]
+}

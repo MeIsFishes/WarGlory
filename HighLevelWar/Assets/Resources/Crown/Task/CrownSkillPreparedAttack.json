@@ -159,6 +159,19 @@
                         "Value": "Blackboard"
                     },
                     "Value": "Prepare.AnimationGroup"
+                },
+                "1": {
+                    "Default.TypeInfo": {
+                        "FullType": "BbxCommon.TaskFieldInfo"
+                    },
+                    "FieldName": "UnitOverlay",
+                    "ValueSource": {
+                        "Default.TypeInfo": {
+                            "FullType": "BbxCommon.ETaskFieldValueSource"
+                        },
+                        "Value": "Blackboard"
+                    },
+                    "Value": "Prepare.UnitOverlay"
                 }
             },
             "EnterConditionReferences": {

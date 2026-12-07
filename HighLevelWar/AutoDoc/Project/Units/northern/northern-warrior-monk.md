@@ -52,5 +52,5 @@
 
 单位、攻击、模型和技能表位于`Assets/Resources/Crown/Data/`的CrownUnitCsvData、CrownAttackCsvData、CrownUnitModelCsvData、CrownSkillCsvData。双语名称/描述键`CROWN_UNIT_NOR_WMK_NAME/DESC`。
 
-运行帧`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_WarriorMonk/`，完整原图在`ArtSources/Animations/Originals/`镜像目录；原始姿态表在`ArtSources/Animations/Originals/Crown/Art/Units/Sheets/Northern_WarriorMonk/`。独立头像`Crown_NOR_WMK_Portrait`位于Units/Portraits，全身预览`Crown_NOR_WMK_Preview`位于Units/Previews。正式布局由CrownPresentationData维护，原图与运行精度关系由既有导出manifest记录。
+运行帧`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_WarriorMonk/`，完整原图在`ArtSources/Animations/Originals/`镜像目录；原始姿态表在`ArtSources/Animations/Originals/Crown/Art/Units/Sheets/Northern_WarriorMonk/`。独立头像`Crown_NOR_WMK_Portrait`位于Units/Portraits，全身预览`Crown_IdlePreview_Northern_WarriorMonk`位于Units/Previews。正式布局由CrownPresentationData维护，原图与运行精度关系由既有导出manifest记录。
 疲劳正式资产：Northern_WarriorMonk_Fatigue，位于同外观Animations目录；完整原图与运行图沿各自Fatigue子目录镜像保存。[疲劳双向采样](../../../media/art/fatigue/northern-warrior-monk-fatigue-native-frames.png)与[全部姿态镜像/染色](../../../media/art/fatigue/northern-warrior-monk-all-poses.png)均为固定镜头同尺度Edit Mode生产Controller证据，非游戏截图。[本轮完整源图与提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/northern-casters-beasts-prompts.json)仅作制作追溯，实际参数以正式动画资产为准。

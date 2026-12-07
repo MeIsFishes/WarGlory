@@ -47,6 +47,8 @@ namespace HighLevelWar
                 if(key.StartsWith("Attack.Build.",StringComparison.Ordinal))
                     return Read(DataApi.GetData<CrownAttackCsvData>(skill.AttackId)?.BuildBlackboard,key.Substring(13));
                 if(key==nameof(skill.SpCost))return skill.SpCost;
+                if(key==nameof(skill.GoldCost))return skill.GoldCost;
+                if(key==nameof(skill.FoodCost))return skill.FoodCost;
                 if(key==nameof(skill.Cooldown))return skill.Cooldown;
                 if(key=="Attack.DamageMultiplier")
                     return (DataApi.GetData<CrownAttackCsvData>(skill.AttackId)

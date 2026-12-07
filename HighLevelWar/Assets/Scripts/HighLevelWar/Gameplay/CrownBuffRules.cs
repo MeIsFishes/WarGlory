@@ -3,8 +3,8 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    public enum CrownBuffKind { AttackBlocked, ArmorShred, SpawnMovement, ConsumeSpawnMovement, DelayedDamage, Arrears, TimedAttributes, Frozen, Fatigue, MeleeCounterRounds, NextAttackMagical, MeleeGuardSpent, LifeDrainProgress, Stunned, Burning, Bloodlust, Bleeding }
-    public enum CrownCombatEventKind { AttackCompleted, OwnTurnStarted, AttackStarted, HealCompleted, UnitSpawned, OwnTurnEnded, MoveCompleted, SkillStarted, SkillCompleted, DeathsSettled, UnitCreating, DamagePreparing, DamageCompleted, LethalDamagePending }
+    public enum CrownBuffKind { AttackBlocked, ArmorShred, SpawnMovement, ConsumeSpawnMovement, DelayedDamage, Arrears, TimedAttributes, Frozen, Fatigue, MeleeCounterRounds, NextAttackMagical, MeleeGuardSpent, LifeDrainProgress, Stunned, Burning, Bloodlust, Bleeding, Poisoned }
+    public enum CrownCombatEventKind { AttackCompleted, OwnTurnStarted, AttackStarted, HealCompleted, UnitSpawned, OwnTurnEnded, MoveCompleted, SkillStarted, SkillCompleted, DeathsSettled, UnitCreating, DamagePreparing, DamageCompleted, LethalDamagePending, SettlementCaptured }
     public enum CrownBuffOperation { ApplyReload, Expire, ActivateScheduled, ExpireScheduled }
     [Serializable] public struct CrownUnitBuff
     {
@@ -36,7 +36,7 @@ namespace HighLevelWar
                 var buff=unit.Buffs[i];
                 if(buff.Kind is not (CrownBuffKind.ArmorShred or CrownBuffKind.SpawnMovement or CrownBuffKind.ConsumeSpawnMovement
                     or CrownBuffKind.DelayedDamage or CrownBuffKind.Arrears or CrownBuffKind.TimedAttributes
-                    or CrownBuffKind.Frozen or CrownBuffKind.Fatigue or CrownBuffKind.Stunned or CrownBuffKind.Burning or CrownBuffKind.Bloodlust or CrownBuffKind.Bleeding))continue;
+                    or CrownBuffKind.Frozen or CrownBuffKind.Fatigue or CrownBuffKind.Stunned or CrownBuffKind.Burning or CrownBuffKind.Bloodlust or CrownBuffKind.Bleeding or CrownBuffKind.Poisoned))continue;
                 if(!string.IsNullOrEmpty(buff.SourceId))unit.AttributeSources.RemoveAll(source=>source.Id==buff.SourceId);
                 if(buff.Kind==CrownBuffKind.Bloodlust)unit.AttributeSources.RemoveAll(source=>source.Id==BloodlustAttackSource);
                 unit.Buffs.RemoveAt(i);
@@ -80,10 +80,14 @@ namespace HighLevelWar
             unit.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.NextAttackMagical,SourceId="CROWN_GEORGE_HOLY_LANCE",ExpiresOnOwnTurn=int.MaxValue});
             CrownUnitChanges.Detail(unit,CrownUnitChangeKind.AttackProfile);
         }
+        internal static void ConsumeNextAttackMagical(CrownUnitState attacker)
+        {
+            if(attacker.Buffs.RemoveAll(buff=>buff.Kind==CrownBuffKind.NextAttackMagical)>0)
+                CrownUnitChanges.Detail(attacker,CrownUnitChangeKind.AttackProfile);
+        }
         internal static void CompleteAttackRound(TaskContextCrownAttack context)
         {
-            if(context.Attacker.Buffs.RemoveAll(buff=>buff.Kind==CrownBuffKind.NextAttackMagical)>0)
-                CrownUnitChanges.Detail(context.Attacker,CrownUnitChangeKind.AttackProfile);
+            ConsumeNextAttackMagical(context.Attacker);
             if(context.ReceivedAttackTargets.Count==0)return;
             context.State.PointScenario?.CountAttacks(context.ReceivedAttackTargets);
             foreach(var unit in context.State.Units)if(context.ReceivedAttackTargets.Contains(unit.Id))RecordAttackRound(unit);
@@ -157,7 +161,7 @@ namespace HighLevelWar
         public static bool CannotAttack(CrownBattleState state,CrownUnitState unit,int turnsAhead=0)
             =>unit.NextAttackTurn>OwnTurn(state,unit.Owner)+turnsAhead;
 
-        public static int Dispatch(CrownBattleState state,CrownCombatEventKind kind,CrownUnitState unit=null,int player=-1,CrownUnitState target=null,System.Collections.Generic.List<CrownAttackDeath> deaths=null,int healingRoll=0,int primaryHealing=0,string attackId=null,string skillId=null,CrownDamageEvent damage=null,ECrownAttackTag? attackTags=null)
+        public static int Dispatch(CrownBattleState state,CrownCombatEventKind kind,CrownUnitState unit=null,int player=-1,CrownUnitState target=null,System.Collections.Generic.List<CrownAttackDeath> deaths=null,int healingRoll=0,int primaryHealing=0,string attackId=null,string skillId=null,CrownDamageEvent damage=null,ECrownAttackTag? attackTags=null,CrownBuildingState settlement=null)
         {
             if(kind is CrownCombatEventKind.OwnTurnStarted or CrownCombatEventKind.OwnTurnEnded)
                 foreach(var subject in state.Units)
@@ -181,21 +185,32 @@ namespace HighLevelWar
             {
                 ClearFatigue(state,unit?.Owner??player);
                 TickBurning(state,unit?.Owner??player);
-                TickBleeding(state,unit?.Owner??player);
+                TickLifeLossLayers(state,unit?.Owner??player);
             }
             var context=TaskApi.CreateContext<TaskContextCrownBuff>();
             try
             {
                 context.State=state;context.Unit=unit;context.Player=unit?.Owner??player;context.Event=kind;context.Target=target;context.Deaths=deaths;
                 context.HealingRoll=healingRoll;context.PrimaryHealing=primaryHealing;
-                context.AttackId=attackId;context.AttackTags=attackTags;context.SkillId=skillId;context.Damage=damage;
+                context.AttackId=attackId;context.AttackTags=attackTags;context.SkillId=skillId;context.Damage=damage;context.Settlement=settlement;
                 if(TaskApi.RunImmediate(EventTaskKey,context)!=ETaskRunState.Succeeded)
                     throw new InvalidOperationException("Buff event graph failed: "+kind);
                 CrownSkillRules.DispatchPassives(context);
-                if(kind is CrownCombatEventKind.SkillStarted or CrownCombatEventKind.SkillCompleted)CrownTechnologyRules.DispatchEffects(context);
+                if(kind is CrownCombatEventKind.SkillStarted or CrownCombatEventKind.SkillCompleted or CrownCombatEventKind.SettlementCaptured)
+                    CrownTechnologyRules.DispatchEffects(context);
                 return context.CompletedCallbacks;
             }
             finally {context.CollectToPool();}
+        }
+
+        internal static void SetTimedAttributes(CrownUnitState target,CrownAttributeSource source,int sourcePlayer,int expires,
+            bool atSourceTurnStart=false)
+        {
+            CrownAttributeRules.SetTemporary(target,source);
+            var buff=new CrownUnitBuff{Kind=CrownBuffKind.TimedAttributes,SourceId=source.Id,DisplayName=source.Description,
+                ExpiresOnOwnTurn=expires,SourcePlayer=sourcePlayer,ExpiresAtSourceTurnStart=atSourceTurnStart};
+            int existing=target.Buffs.FindIndex(b=>b.Kind==CrownBuffKind.TimedAttributes && b.SourceId==source.Id);
+            if(existing<0)target.Buffs.Add(buff);else target.Buffs[existing]=buff;
         }
 
         public static void Apply(CrownUnitState unit,CrownBuffKind kind,int expiry)
@@ -252,7 +267,7 @@ namespace HighLevelWar
         {
             var text=new System.Text.StringBuilder();
             int turn=OwnTurn(state,unit.Owner);
-            int bleedLayers=0;
+            int bleedLayers=0,poisonLayers=0;
             foreach(var buff in unit.Buffs)
             {
                 if(buff.Kind==CrownBuffKind.Frozen)
@@ -262,6 +277,7 @@ namespace HighLevelWar
                 if(buff.Kind==CrownBuffKind.Burning)
                 {text.Append('\n').Append(LocApi.GetLocText("CROWN_STATUS_BURNING_DESC",buff.EffectAmount,buff.Stacks));continue;}
                 if(buff.Kind==CrownBuffKind.Bleeding){bleedLayers++;continue;}
+                if(buff.Kind==CrownBuffKind.Poisoned){poisonLayers++;continue;}
                 if(buff.Kind==CrownBuffKind.LifeDrainProgress)
                 {text.Append('\n').Append(LocApi.GetLocText(buff.SourceId,buff.Stacks));continue;}
                 if(buff.Kind==CrownBuffKind.Arrears)
@@ -272,6 +288,7 @@ namespace HighLevelWar
                     buff.DisplayName,(buff.DamagePercent*100).ToString("0.#",System.Globalization.CultureInfo.InvariantCulture)));
             }
             if(bleedLayers>0)text.Append('\n').Append(LocApi.GetLocText("CROWN_STATUS_BLEEDING_DESC",bleedLayers));
+            if(poisonLayers>0)text.Append('\n').Append(LocApi.GetLocText("CROWN_STATUS_POISONED_DESC",poisonLayers));
             return text.ToString();
         }
     }

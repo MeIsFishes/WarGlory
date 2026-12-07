@@ -1,0 +1,14 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Anse_Hospital_DesertNomads_Stage1",
+  "Width": 1254,
+  "Height": 1254,
+  "SourceHash": "b5107623088612cc09b2053ddb6af3b6712ec0606ce149bc8c7bddaf15869fe1",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_anse_hospital.json",
+  "LayoutHash": "020a78f5f00d66057b408eb9810976a9f645055511427aac5be907829d7321f4",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/DesertNomads/Crown_Anse_Hospital_DesertNomads_Stage1.png",
+  "AtlasColumns": 1,
+  "AtlasRows": 1,
+  "Roads": "Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths.",
+  "Vegetation": "Source-aligned gray-olive leaves and crop entities; optional plantless states render empty protective masks."
+}

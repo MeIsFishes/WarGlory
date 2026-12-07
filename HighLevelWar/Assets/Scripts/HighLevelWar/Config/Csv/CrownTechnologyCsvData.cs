@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BbxCommon;
 namespace HighLevelWar
 {
@@ -41,8 +42,23 @@ namespace HighLevelWar
         public CrownAttributeSource Source()
         {
             var c=TaskApi.CreateContext<TaskContextCrownTechnology>();
-            try{c.SourceId=Id;c.SourceName=DisplayName;c.Mode=ECrownTechnologyMode.Describe;Responses.Run(ECrownTaskResponse.Attributes,c);return c.Source;}
+            try{Describe(c);return c.Source;}
             finally{c.CollectToPool();}
+        }
+        internal void DescribeSources(Action<CrownAttributeSource> add)
+        {
+            var c=TaskApi.CreateContext<TaskContextCrownTechnology>();
+            try
+            {
+                Describe(c);
+                foreach(var source in c.DescribedSources)add(source);
+            }
+            finally{c.CollectToPool();}
+        }
+        private void Describe(TaskContextCrownTechnology context)
+        {
+            context.SourceId=Id;context.SourceName=DisplayName;context.Mode=ECrownTechnologyMode.Describe;
+            Responses.Run(ECrownTaskResponse.Attributes,context);
         }
         public CrownTechnologyModifier? Modifier(string kind,ICrownUnitStats unit=null)
         {

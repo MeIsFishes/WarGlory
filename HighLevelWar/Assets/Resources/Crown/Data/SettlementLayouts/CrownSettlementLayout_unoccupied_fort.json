@@ -17,7 +17,17 @@
     {"Faction": 0, "TemplateId": "village-spawn-4", "State": "empty", "ModelSpriteKey": "Crown_Settlement_Unoccupied_Fort_Empire", "TintPalette": 2, "TintRegions": [{"x": 0, "y": 0, "width": 1, "height": 1}]},
     {"Faction": 1, "TemplateId": "village-spawn-4", "State": "empty", "ModelSpriteKey": "Crown_Settlement_Unoccupied_Fort_Republic", "TintPalette": 2, "TintRegions": [{"x": 0, "y": 0, "width": 1, "height": 1}]},
     {"Faction": 2, "TemplateId": "village-spawn-4", "State": "empty", "ModelSpriteKey": "Crown_Settlement_Unoccupied_Fort_Goblin", "TintPalette": 2, "TintRegions": [{"x": 0, "y": 0, "width": 1, "height": 1}]},
-    {"Faction": 3, "TemplateId": "village-spawn-4", "State": "empty", "ModelSpriteKey": "Crown_Settlement_Unoccupied_Fort_Northern", "TintPalette": 2, "TintRegions": [{"x": 0, "y": 0, "width": 1, "height": 1}]}
+    {"Faction": 3, "TemplateId": "village-spawn-4", "State": "empty", "ModelSpriteKey": "Crown_Settlement_Unoccupied_Fort_Northern", "TintPalette": 2, "TintRegions": [{"x": 0, "y": 0, "width": 1, "height": 1}]},
+    {
+      "Faction": 4,
+      "TemplateId": "village-spawn-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Settlement_Unoccupied_Fort_DesertNomads",
+      "MirrorX": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
+    }
   ],
   "UnoccupiedModels": [
     {"Faction": 0, "TemplateId": "village-spawn-4", "State": "empty", "ModelSpriteKey": "Crown_Settlement_Unoccupied_Fort", "TintPalette": 2, "TintRegions": [{"x": 0, "y": 0, "width": 1, "height": 1}]}

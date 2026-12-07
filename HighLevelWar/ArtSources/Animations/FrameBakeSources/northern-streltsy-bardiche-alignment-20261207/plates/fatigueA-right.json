@@ -1,0 +1,9 @@
+{
+  "id": "fatigueA",
+  "prompt": "Make only one local weapon edit in this already polished complete full-body tactical 2D sprite. Keep mouth/face, hat, coat and every hand exact. Keep the metal butt cap touching the ground and keep the existing wood SHAFT vertical in the SAME exact place and height. The steel crescent head currently sticks out LEFT of the vertical shaft close to the head. Mirror the steel silhouette across the undisturbed shaft so the entire projecting broad convex CUTTING FACE stretches to the RIGHT OF THE VERTICAL WOOD POLE, away from the man's face (user-specified screen right). Tip and lower heel both on right side, one upper collar stays in same mounting position. Preserve the genuine WIDE BELL-BELLIED TWIN-POINT BARDICHE shape exactly as Image 2 reflected horizontally to the RIGHT: upper pointed horn rising past the upper metal collar, big solid middle belly, distinctive lower free pointed horn curving back with air gap before pole, full broad amount of steel, not a narrow sickle or single curve. Existing wood, glove connection, body, cap, feet, posture and elbows exactly unchanged. Navy blue and pale clusters of fur clarity, same 1254 square-framing, same existing source shape and pure true transparency. No blur, halo, outlines or color bleed, no extra gun, effects or duplicate weapon. Use genuine crisp right-facing full silver crescent, x greater than the wood along its belly.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/fatigueA-paint.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png"
+  ],
+  "filename": "C:\\Users\\Administrator\\.codex\\generated_images\\01a250b2-adea-7442-b1e5-da1ed02083b3\\exec-bd0e3b4f-8c88-4cb4-b2a4-5a7abaad5f65.png"
+}

@@ -41,6 +41,10 @@
         "AnimationGroup": {
           "Source": "Blackboard",
           "Value": "Prepare.AnimationGroup"
+        },
+        "UnitOverlay": {
+          "Source": "Blackboard",
+          "Value": "Prepare.UnitOverlay"
         }
       },
       "ConnectPoints": {},

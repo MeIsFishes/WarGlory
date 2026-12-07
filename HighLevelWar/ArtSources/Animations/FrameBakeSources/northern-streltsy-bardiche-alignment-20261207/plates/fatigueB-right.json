@@ -1,0 +1,9 @@
+{
+  "id": "fatigueB-right",
+  "prompt": "A simple visual consistency edit of one idle fantasy game character resting with an upright pole prop. Keep the head, body, both gloves, feet and wood pole of image 1 exactly in place. Copy the finished broad silver crescent prop trim of image 2 onto the RIGHT side of the upright wood, away from the face, same two tapered ends, fresh transparent cutout with no fragments. Keep steel and blue winter coat finish matching image 2. Same exact canvas and existing pose with metal toe of prop resting level to boots. No extra person, text or shadow.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/fatigueB-paint.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/fatigueA-right.png"
+  ],
+  "filename": "C:\\Users\\Administrator\\.codex\\generated_images\\01a250b2-adea-7442-b1e5-da1ed02083b3\\exec-7f644576-82fc-4e72-b1f3-7786880206b5.png"
+}

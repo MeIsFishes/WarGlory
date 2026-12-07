@@ -170,6 +170,11 @@ namespace HighLevelWar
                     s.Buildings.Add(new CrownBuildingState{Id=b.Id,Owner=b.Owner,Tier=b.Tier,TierTwoStartOwnTurn=b.Headquarters && b.Tier==2 ? 1 : 0});
                 }
                 InitializeConfiguredPlayers(s,input);
+                for(int i=0;i<s.Buildings.Count;i++)
+                {
+                    var building=s.Buildings[i];
+                    building.Defense=building.MaxDefense=CrownSettlementDefenseRules.ConfiguredMaximum(s,map.Buildings[i],building);
+                }
                 InitializeMapUnits(s,input);
                 InitializeConfiguredUnits(s,input);
                 CrownEconomyRules.BeginTurn(s);CrownResourceRules.Initialize(s);

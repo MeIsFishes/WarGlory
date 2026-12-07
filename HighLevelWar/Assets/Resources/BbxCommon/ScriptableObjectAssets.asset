@@ -17,23 +17,14 @@ MonoBehaviour:
     - Key: Crown
       Value:
         m_Items:
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_IMP_CAT_Primary_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_REP_BAL_Primary_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_REP_BAL_Primary_Light.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_IMP_CAT_Primary_Light.asset
-        - Assets/Resources/Crown/Data/Animations/CrownAnimation_FALCON_Primary_Heavy_Reload.asset
         - Assets/Resources/Crown/Data/CrownHeroProgression.asset
         - Assets/Resources/Crown/Data/CrownMapCatalogData.asset
         - Assets/Resources/Crown/Data/CrownRulesData.asset
         - Assets/Resources/Crown/Data/CrownPresentationData.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_ActionSurge.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Halberdier_PrimaryAttack_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_Archer_MeleeAttack_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_WyvernKnight_PrimaryAttack_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_ScoutCavalry_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level2_ActionSurge.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire_Projectile.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket03_Spawn.asset
         - Assets/Resources/Crown/Data/Animations/Republic_CrossbowMilitia_Movement.asset
@@ -43,18 +34,13 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Shared_Effects_ArcaneImpact_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_CrossbowMilitia_TowerShield_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket05_Departure.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Caravan_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Goblin_OgreWarrior_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_LongbowGuard_MeleeAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_Ogre_HitReaction_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level2_SecondWind.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire03_Idle.asset
-        - Assets/Resources/Crown/Data/Animations/Goblin_Ogre_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_CitizenCavalry_HitReaction_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level4_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Upgrade_Smoke.asset
         - Assets/Resources/Crown/Data/Animations/Empire_ScoutCavalry_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinShaman_Idle.asset
@@ -101,7 +87,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_PegasusKnight_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_ArmoredBoarRider_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_Idle.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_SwordMilitia_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_ArmoredGoblin_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level2_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket01_TowerShot.asset
@@ -110,7 +95,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Goblin_Bat_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_FlyingHammer.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Ballista_Idle.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_SecondWind.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level2_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_Upgrade_Fireworks.asset
@@ -138,7 +122,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinHighPriest_Idle.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementMarketDemolish.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket01_Idle.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_WarhammerInfantry_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_CrossbowMilitia_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket_Impact.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Spearman_HitReaction_Heavy.asset
@@ -153,10 +136,8 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Empire_PeasantLevy_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket03_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Empire_ScoutCavalry_HitReaction_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_Swordsman_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinBoy_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_ArmoredGoblin_HitReaction_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/Goblin_ArmoredGoblin_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination07_Spawn.asset
         - Assets/Resources/Crown/Data/Animations/Shared_Effects_HealingImpact_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level3_Idle.asset
@@ -169,7 +150,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Site_Spawn.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_ArmoredBoarRider_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination04_Spawn.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level4_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination09_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level4_HitReaction_Heavy.asset
@@ -187,7 +167,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Empire_PeasantLevy_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Archer_Idle.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level2_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_CitizenCavalry_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level5_Windmill.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_ArmoredBoarRider_PrimaryAttack_Light.asset
@@ -197,7 +176,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Goblin_Ogre_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Empire_ScoutCavalry_PrimaryAttack_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_SpearMilitia_Movement.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementGranaryDemolish.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinHighPriest_Cast_Chaos.asset
@@ -210,8 +188,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination00_Spawn.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket06_Departure.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinHighPriest_HitReaction_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_Knight_PrimaryAttack_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/Goblin_GoblinBoy_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire07_Departure.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level1_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Empire_WyvernKnight_Idle.asset
@@ -220,7 +196,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire05_TowerShot.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire04_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket07_Spawn.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level3_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_MusketShot_Departure.asset
@@ -230,7 +205,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Empire_LongbowGuard_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level2_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Shared_Effects_HolyImpact_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_Mage_MeleeAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Halberdier_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_LongbowGuard_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinShaman_PrimaryAttack_Light.asset
@@ -254,14 +228,12 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire06_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_PegasusKnight_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_LongbowGuard_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_CrossbowMilitia_TowerShield_MeleeAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Shared_Falcon_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket02_Spawn.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire03_Spawn.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_SiteStone_Idle.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_SpearMilitia_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket06_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level5_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_Idle.asset
@@ -280,8 +252,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Shared_Falcon_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level2_Windmill.asset
         - Assets/Resources/Crown/Data/Animations/Republic_CitizenCavalry_PrimaryAttack_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_MeleeAttack_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level3_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level1_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire01_TowerShot.asset
         - Assets/Resources/Crown/Data/Animations/Republic_CitizenCavalry_HitReaction_Light.asset
@@ -330,12 +300,9 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Mage_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_ArmoredGoblin_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level5_PrimaryAttack_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_Spearman_Death_3.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_PegasusKnight_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Halberdier_HitReaction_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_PegasusKnight_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire02_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_Run.asset
         - Assets/Resources/Crown/Data/Animations/Republic_PistolCavalry_Reload.asset
@@ -347,7 +314,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Goblin_ArmoredGoblin_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level5_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_OgreWarrior_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_PeasantLevy_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Swordsman_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination00_TowerShot.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Swordsman_HitReaction_Heavy.asset
@@ -362,18 +328,14 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Shared_Effects_HolyImpact_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinShaman_LightningHit.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_CrossbowMilitia_MeleeAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Spearman_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_BoarRider_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level5_PrimaryAttack_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Goblin_Bat_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination12_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_FlyingHammer.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_BoarRider_PrimaryAttack_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_CitizenCavalry_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinJavelinThrower_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Shared_Priest_MeleeAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level3_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level4_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_ArmoredGoblin_HitReaction_Light.asset
@@ -383,22 +345,17 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Empire_Karl_Level4_ActionSurge.asset
         - Assets/Resources/Crown/Data/Animations/Shared_Falcon_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket04_Idle.asset
-        - Assets/Resources/Crown/Data/Animations/Shared_Falcon_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Shared_Priest_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire04_Spawn.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level5_Idle.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Level1_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFireShot_Spawn.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_HitReaction_Heavy.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level2_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinShaman_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_LongbowGuard_MeleeAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket06_TowerShot.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Knight_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Republic_CrossbowMilitia_TowerShield_PrimaryAttack_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Goblin_BoarRider_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Knight_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_CrossbowMilitia_TowerShield_MeleeAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level2_HitReaction_Light.asset
@@ -426,15 +383,12 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination07_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinShaman_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_HitReaction_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_Spearman_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Knight_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinBoy_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_HQUpgrade_Republic_1_2.asset
         - Assets/Resources/Crown/Data/Animations/Empire_PeasantLevy_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_Ogre_PrimaryAttack_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Level4_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_SettlementSiteDemolish.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_Spearman_Death_2.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination05_Spawn.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket07_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket07_TowerShot.asset
@@ -457,9 +411,7 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_Musket02_TowerShot.asset
         - Assets/Resources/Crown/Data/Animations/Empire_Archer_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_ArmoredBoarRider_HitReaction_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Will_Level3_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_WarhammerInfantry_Idle.asset
-        - Assets/Resources/Crown/Data/Animations/Goblin_ArmoredBoarRider_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_SwordMilitia_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinJavelinThrower_PrimaryAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_UpgradeCombination09_Spawn.asset
@@ -468,7 +420,6 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Republic_Elliott_Level4_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Republic_CrossbowMilitia_MeleeAttack_Light.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Will_Watchtower_GreekFire07_Spawn.asset
-        - Assets/Resources/Crown/Data/Animations/Republic_Halberdier_PrimaryAttack_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Republic_WarhammerInfantry_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_WholeBuild_Farm_Mill_Empire.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_WholeBuild_Farm_Post_Empire.asset
@@ -595,68 +546,58 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_PrimaryAttack_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_MeleeAttack_Thrust.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_MeleeAttack_Slash.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level1_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_PrimaryAttack_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_MeleeAttack_Thrust.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_MeleeAttack_Slash.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level2_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_PrimaryAttack_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_MeleeAttack_Thrust.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_MeleeAttack_Slash.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level3_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_PrimaryAttack_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_MeleeAttack_Thrust.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_MeleeAttack_Slash.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level4_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_PrimaryAttack_Light.asset
-        - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_MeleeAttack_Thrust.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_MeleeAttack_Slash.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Empire_RobinHood_Level5_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_MeleeAttack_A.asset
-        - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_MeleeAttack_B.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Hunter/Northern_Hunter_PrimaryAttack_Release.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_PrimaryAttack_A.asset
-        - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_PrimaryAttack_B.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Ascetic/Northern_Ascetic_Fanaticism.asset
         - Assets/Resources/Crown/Data/Animations/Northern_VikingWarrior/Northern_VikingWarrior_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Northern_VikingWarrior/Northern_VikingWarrior_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Northern_VikingWarrior/Northern_VikingWarrior_PrimaryAttack_A.asset
-        - Assets/Resources/Crown/Data/Animations/Northern_VikingWarrior/Northern_VikingWarrior_PrimaryAttack_B.asset
         - Assets/Resources/Crown/Data/Animations/Northern_VikingWarrior/Northern_VikingWarrior_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Northern_VikingWarrior/Northern_VikingWarrior_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Northern_VikingAxeman/Northern_VikingAxeman_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Northern_VikingAxeman/Northern_VikingAxeman_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Northern_VikingAxeman/Northern_VikingAxeman_PrimaryAttack_A.asset
-        - Assets/Resources/Crown/Data/Animations/Northern_VikingAxeman/Northern_VikingAxeman_PrimaryAttack_B.asset
         - Assets/Resources/Crown/Data/Animations/Northern_VikingAxeman/Northern_VikingAxeman_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Northern_VikingAxeman/Northern_VikingAxeman_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_HQUpgrade_Northern_1_2.asset
         - Assets/Resources/Crown/Data/Animations/CrownAnimation_HQUpgrade_Northern_2_3.asset
         - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_PrimaryAttack_A.asset
-        - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_PrimaryAttack_B.asset
         - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Northern_HalfMammoth/Northern_HalfMammoth_HornToss.asset
@@ -666,15 +607,12 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Northern_WarriorMonk/Northern_WarriorMonk_PrimaryAttack_A.asset
         - Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Northern_FrostWyvern/Northern_FrostWyvern_Idle.asset
-        - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_MeleeAttack_B.asset
         - Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_Idle.asset
-        - Assets/Resources/Crown/Data/Animations/Northern_WarriorMonk/Northern_WarriorMonk_PrimaryAttack_B.asset
         - Assets/Resources/Crown/Data/Animations/Northern_FrostWyvern/Northern_FrostWyvern_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Northern_FrostWyvern/Northern_FrostWyvern_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_PrayerChannel.asset
-        - Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_PrimaryAttack_B.asset
         - Assets/Resources/Crown/Data/Animations/Northern_FrostWyvern/Northern_FrostWyvern_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Northern_WarriorMonk/Northern_WarriorMonk_Idle.asset
@@ -688,13 +626,11 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Northern_BorderGuard/Northern_BorderGuard_PrimaryAttack_Release.asset
         - Assets/Resources/Crown/Data/Animations/Northern_WarriorMonk/Northern_WarriorMonk_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Northern_OrthodoxPriest/Northern_OrthodoxPriest_Movement.asset
-        - Assets/Resources/Crown/Data/Animations/Northern_BorderGuard/Northern_BorderGuard_MeleeAttack_B.asset
         - Assets/Resources/Crown/Data/Animations/Northern_BorderGuard/Northern_BorderGuard_MeleeAttack_A.asset
         - Assets/Resources/Crown/Data/Animations/Northern_WarriorMonk/Northern_WarriorMonk_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Northern_WarriorMonk/Northern_WarriorMonk_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Northern_BearCavalry/Northern_BearCavalry_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Northern_PolarBear/Northern_PolarBear_PrimaryAttack_A.asset
-        - Assets/Resources/Crown/Data/Animations/Northern_PolarBear/Northern_PolarBear_PrimaryAttack_B.asset
         - Assets/Resources/Crown/Data/Animations/Northern_PolarBear/Northern_PolarBear_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Northern_PolarBear/Northern_PolarBear_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Northern_PolarBear/Northern_PolarBear_HitReaction_Heavy.asset
@@ -713,78 +649,15 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_MeleeAttack_A.asset
-        - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_MeleeAttack_B.asset
         - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Northern_IceWitch_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_HitReaction_Heavy.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_HitReaction_Light.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_MeleeAttack_A.asset
-        - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_MeleeAttack_B.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Northern_Streltsy/Northern_Streltsy_PrimaryAttack_Release.asset
         - Assets/Resources/Crown/Data/Animations/Northern_HornToss_Impact.asset
-        - Assets/Resources/Crown/Data/Animations/Goblin_GoblinJavelinThrower_MeleeAttack_Thrust.asset
         - Assets/Resources/Crown/Data/Animations/Goblin_GoblinJavelinThrower_MeleeAttack_Sweep.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_SpearMilitia_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_WarhammerInfantry_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Northern_PolarBear_PrimaryAttack_B.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_Spearman_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_Archer_MeleeAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Northern_Ascetic_PrimaryAttack_B.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Shared_Falcon_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_WyvernKnight_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_ScoutCavalry_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_Karl_Level5_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Northern_Hunter_MeleeAttack_B.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Northern_Streltsy_MeleeAttack_B.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_PegasusKnight_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_Elliott_Level5_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_Knight_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Goblin_GoblinBoy_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_Will_Level4_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_Swordsman_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_Will_Level1_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Northern_BearCavalry_PrimaryAttack_B.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_Elliott_Level2_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Goblin_ArmoredGoblin_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_SwordMilitia_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_Elliott_Level3_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_PistolCavalry_MeleeAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_Karl_Level3_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_LongbowGuard_MeleeAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_Elliott_Level1_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Northern_VikingAxeman_PrimaryAttack_B.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_PeasantLevy_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Northern_HalfMammoth_PrimaryAttack_B.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_RobinHood_Level3_MeleeAttack_Thrust.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_Mage_MeleeAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Goblin_BoarRider_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Goblin_OgreWarrior_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_RobinHood_Level4_MeleeAttack_Thrust.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Northern_WarriorMonk_PrimaryAttack_B.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_Will_Level5_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Goblin_Ogre_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_Karl_Level1_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_RobinHood_Level2_MeleeAttack_Thrust.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_Elliott_Level4_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_Karl_Level4_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_CrossbowMilitia_MeleeAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Goblin_GoblinJavelinThrower_MeleeAttack_Thrust.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Northern_IceWitch_MeleeAttack_B.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Goblin_Bat_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Northern_OrthodoxPriest_MeleeAttack_B.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Shared_Priest_MeleeAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_Will_Level3_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_RobinHood_Level5_MeleeAttack_Thrust.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Northern_VikingWarrior_PrimaryAttack_B.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_CrossbowMilitia_TowerShield_MeleeAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Goblin_ArmoredBoarRider_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_CitizenCavalry_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_Karl_Level2_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_Will_Level2_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Northern_BorderGuard_MeleeAttack_B.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Republic_Halberdier_PrimaryAttack_Heavy.asset
-        - Assets/Editor/ArchivedAnimationCandidates/Empire_RobinHood_Level1_MeleeAttack_Thrust.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Assassin_Idle.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Assassin_Movement.asset
         - Assets/Resources/Crown/Data/Animations/Republic_Assassin_PrimaryAttack.asset
@@ -1752,6 +1625,82 @@ MonoBehaviour:
         - Assets/Resources/Crown/Data/Animations/Morgan/Morgan_Level4_MeleeAttack_Contact.asset
         - Assets/Resources/Crown/Data/Animations/Morgan/Morgan_Level5_MeleeAttack_Contact.asset
         - Assets/Resources/Crown/Data/Animations/Northern_IceWitch/Sophia_StaffSweep.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Tribesman_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Tribesman_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Tribesman_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Tribesman_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Tribesman_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Tribesman_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_DesertArcher_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_DesertArcher_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_DesertArcher_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_DesertArcher_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_DesertArcher_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_DesertArcher_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_DesertArcher_MeleeAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_CamelRider_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_CamelRider_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_CamelRider_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_CamelRider_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_CamelRider_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_CamelRider_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Rattlesnake_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Rattlesnake_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Rattlesnake_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Rattlesnake_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Rattlesnake_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Rattlesnake_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Ghulam_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Ghulam_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Ghulam_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Ghulam_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Ghulam_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Ghulam_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_HeavyCamelRider_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_HeavyCamelRider_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_HeavyCamelRider_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_HeavyCamelRider_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_HeavyCamelRider_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_HeavyCamelRider_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_CamelArcher_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_CamelArcher_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_CamelArcher_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_CamelArcher_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_CamelArcher_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_CamelArcher_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_CamelArcher_MeleeAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Scorpion_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Scorpion_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Scorpion_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Scorpion_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Scorpion_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Scorpion_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Mamluk_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Mamluk_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Mamluk_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Mamluk_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Mamluk_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Mamluk_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_DismountedMamluk_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_DismountedMamluk_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_DismountedMamluk_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_DismountedMamluk_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_DismountedMamluk_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_DismountedMamluk_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_KingCobra_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_KingCobra_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_KingCobra_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_KingCobra_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_KingCobra_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_KingCobra_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Vulture_Idle.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Vulture_Movement.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Vulture_Fatigue.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Vulture_HitReaction_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Vulture_HitReaction_Heavy.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_DesertNomads_Vulture_PrimaryAttack_Light.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_HQUpgrade_DesertNomads_1_2.asset
+        - Assets/Resources/Crown/Data/Animations/CrownAnimation_HQUpgrade_DesertNomads_2_3.asset
     - Key: GameEngineDefault
       Value:
         m_Items:

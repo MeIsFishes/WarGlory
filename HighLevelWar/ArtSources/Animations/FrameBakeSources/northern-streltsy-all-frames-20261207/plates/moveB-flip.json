@@ -1,0 +1,8 @@
+{
+  "prompt": "Precisely edit only the axe head in Image 1. Keep full stance, face, hands, blue fabric, dimensions and same wooden handle placement and angle, going from lower-left to upper-right. Rotate the steel crescent around the exact same haft so the crescent edge has the same lower-right direction and fully visible free lower point as in Image 2: blade attached to SAME upper right end of shaft but its cutting edge extends outward toward lower-right side of shaft. One upper collar, no second collar and no second weapon. Preserve original exact foot positions. Truly transparent isolated full sprite, crisp clean edges and exact style.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-all-frames-20261207/plates/moveB.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-all-frames-20261207/plates/idleA-flip.png"
+  ],
+  "filename": "C:\\Users\\Administrator\\.codex\\generated_images\\01a250b2-adea-7442-b1e5-da1ed02083b3\\exec-7da99960-cc9c-45eb-8f92-769a57a57845.png"
+}

@@ -80,7 +80,7 @@
 - 本地化：`Assets/Resources/Crown/Localization/Loc_zh_CN.csv`与`Loc_en_US.csv`，单位键前缀`CROWN_UNIT_NOR_BOY`，技能键前缀`CROWN_SKILL_FINE_PROTECTION`与`CROWN_SKILL_TENACITY`。
 - 正式动画：`Assets/Resources/Crown/Data/Animations/Northern_BoyarCavalry/`；布局：`CrownPresentationData.asset`中的同名单元。
 - 运行姿态：`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_BoyarCavalry/Crown_NOR_BOY_Pose_01..09.png`；完整原图在`ArtSources/Animations/Originals/`镜像目录。
-- 独立头像：`Crown_NOR_BOY_Portrait`；全身预览：`Crown_NOR_BOY_Preview`；技能图标：`Crown_Skill_FineProtection`、`Crown_Skill_Tenacity`。头像与图标完整源在`ArtSources/General/Originals/`镜像目录。
+- 独立头像：`Crown_NOR_BOY_Portrait`；全身预览：`Crown_IdlePreview_Northern_BoyarCavalry`；技能图标：`Crown_Skill_FineProtection`、`Crown_Skill_Tenacity`。头像与图标完整源在`ArtSources/General/Originals/`镜像目录。
 - [正式姿态双向与染色对照](../../../media/art/fatigue/northern-boyar-cavalry-all-poses.png)，为生产Controller的Edit Mode采样，非游戏截图。
 
 疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Northern_BoyarCavalry/Northern_BoyarCavalry_Fatigue.asset)。完整源图与运行帧沿Originals/Resources的本外观Fatigue子目录镜像保存。[当前成稿与提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/northern-flyers-cavalry-prompts.json)，实际动画参数以正式资产为准。

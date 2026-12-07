@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf1fea50a34d874d98c88291619ffde, type: 3}
+  m_Name: CrownAnimation_DesertNomads_HeavyCamelRider_Fatigue
+  m_EditorClassIdentifier: 
+  LoadingType: 1
+  GroupName: Crown
+  Id: DesertNomads_HeavyCamelRider_Fatigue
+  Script: "\u75B2\u52B3\u53CC\u5E27\uFF0C\u7EF4\u6301\u540C\u4E00\u5957\u8863\u7532\u548C\u5668\u68B0\u7684\u63E1\u6301\u5173\u7CFB\u3002"
+  Sequence:
+    Frames:
+    - SpriteKey: Crown_DNM_HCR_Fatigue_A
+      Offset: {x: -0.15181923, y: -0.32725343}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.9460569
+      RasterPadding: 0.0504
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.5071346, y: 0.86863697, z: 0.060188044}
+    - SpriteKey: Crown_DNM_HCR_Fatigue_B
+      Offset: {x: -0.36584997, y: -2.5040061}
+      GroundMotion: {x: 0, y: 0}
+      Scale: 0.8592389
+      RasterPadding: 0.0421
+      Seconds: 0.8
+      SourceUv:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      Head: {x: 0.48549542, y: 0.88338745, z: 0.061109573}
+    DefaultFrameSeconds: 0.8
+    Events: []
+    Dependencies: []
+  GroupId: DesertNomads_HeavyCamelRider_Fatigue
+  VisualId: DesertNomads_HeavyCamelRider
+  ConditionTask: CrownAnimationNotMoving
+  Kind: 3
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
+  IdleFrameInterval: {x: 0.8, y: 0.8}
+  EaseMovementEndpoints: 0
+  SettlementBody:
+    rid: -2
+  ActionSettings:
+    ProjectileId: 
+    LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
+  PresentationTaskKey: 
+  PresentationTaskParameters: 
+  EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
+  GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

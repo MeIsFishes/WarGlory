@@ -56,6 +56,6 @@
 
 单位、攻击、模型和技能表位于`Assets/Resources/Crown/Data/`的CrownUnitCsvData、CrownAttackCsvData、CrownUnitModelCsvData、CrownSkillCsvData。双语名称/描述键`CROWN_UNIT_NOR_OPR_NAME/DESC`。
 
-运行帧`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_OrthodoxPriest/`，完整原图在`ArtSources/Animations/Originals/`镜像目录；旧姿态表仅保留为制作历史。独立头像`Crown_NOR_OPR_Portrait`位于Units/Portraits，全身预览`Crown_NOR_OPR_Preview`位于Units/Previews。正式布局由CrownPresentationData维护，原图与运行精度关系由既有导出manifest记录。
+运行帧`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_OrthodoxPriest/`，完整原图在`ArtSources/Animations/Originals/`镜像目录；旧姿态表仅保留为制作历史。独立头像`Crown_NOR_OPR_Portrait`位于Units/Portraits，全身预览`Crown_IdlePreview_Northern_OrthodoxPriest`位于Units/Previews。正式布局由CrownPresentationData维护，原图与运行精度关系由既有导出manifest记录。
 
 [当前全姿态双向与染色对照](../../../media/art/northern-scale-20261110/Northern_OrthodoxPriest-native-poses.png)来自正式生产Controller的固定镜头Edit Mode采样，非游戏截图。整套地图模型已放大10%，围绕脚底基线同步校正布局；十二张运行帧从完整Originals重新导出并导入，全身预览同步重建。全姿态列序为疲劳双帧、普通双待机、移动双帧、近战两候选、远程发射、祷告、重受击、轻受击；行序为蓝右、蓝左、红右、红左。[此前剑士、威尔同尺度画风对照](../../../media/art/orthodox-priest-2026-11-09/style-comparison.png)保留为画风参考。完整新画稿已作为正式Originals原图导入，[提示词与来源](../../../../ArtSources/Animations/FrameBakeSources/orthodox-priest-2026-11-09/prompts.json)仅作追溯，实际动画参数以正式资产为准。

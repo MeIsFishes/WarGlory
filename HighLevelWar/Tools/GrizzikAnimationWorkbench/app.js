@@ -1,10 +1,11 @@
 'use strict';
 
-const { catalog, clips, target, totals, bowSounds, bombSounds, anchorSounds } = globalThis.summonCatalog;
+const { catalog, clips, target, totals, factions, factionRosters, teamColors, bowSounds, bombSounds, anchorSounds } = globalThis.summonCatalog;
 const $ = id => document.getElementById(id);
 const storageKey = 'crown.grizzik.animation-workbench.v1';
 const component = { W: '战士', S: '长矛手', A: '弓箭手', B: '爆破手', P: '野猪', O: '食人魔', R: '游荡者' };
-const tiers = ['全部', '基础', '双融合', '三融合'];
+const summonTiers = ['全部', '基础', '双融合', '三融合'];
+const factionTiers = ['全部', '一本', '二本', '三本'];
 const tabs = ['帧配准', '演出', '单位', '战斗'];
 const easeOptions = ['线性', '渐入', '渐出', '渐入渐出', '平滑'];
 const directionOptions = ['面向', '反向', '朝向目标', '远离目标', '向右', '向左', '向上', '向下'];
@@ -61,16 +62,19 @@ const sceneFields = [
 
 function actionsFor(unit) {
   return [
-    ...unit.attacks.map(attack => ({ key: attack.Id, label: attack.name, clip: attack.clip, attack })),
+    ...unit.attacks.map(attack => ({ key: attack.previewKey ?? attack.Id, label: attack.name, clip: attack.clip,
+      attack: attack.healing ? null : attack })),
     { key: 'move', label: '移动', clip: unit.move },
     { key: 'idle', label: '待机', clip: unit.idle },
     { key: 'fatigue', label: '疲劳', clip: unit.fatigue },
     { key: 'light', label: '轻受击', clip: unit.light },
     { key: 'heavy', label: '重受击', clip: unit.heavy },
     { key: 'death', label: '死亡', clip: unit.death },
-    { key: 'spawn', label: '召唤入场', clip: unit.birth ?? unit.idle, spawn: unit.birth ? 'light' : 'smoke' },
-    { key: 'depart', label: '到期撤离', clip: unit.idle, fade: 'out' },
-  ];
+    ...(unit.summon ? [
+      { key: 'spawn', label: '召唤入场', clip: unit.birth ?? unit.idle, spawn: unit.birth ? 'light' : 'smoke' },
+      { key: 'depart', label: '到期撤离', clip: unit.idle, fade: 'out' },
+    ] : []),
+  ].filter(action => action.clip);
 }
 
 const unitById = new Map(catalog.map(unit => [unit.id, unit]));
@@ -81,7 +85,7 @@ const allowedFields = new Map([...fields, ...modelFields, ...motionFields, ...ec
   .map(field => [field[0], field]));
 const initialUnit = catalog.find(unit => unit.recipe === 'Bomber');
 const state = {
-  unit: initialUnit, actionKey: initialUnit.attacks.find(attack => attack.ranged).Id, search: '', tier: 0, rangedOnly: false,
+  unit: initialUnit, actionKey: initialUnit.attacks.find(attack => attack.ranged).Id, category: initialUnit.category, search: '', tier: 0, rangedOnly: false,
   tab: 0, frame: 0, candidate: 0,
   time: 0, playing: false, reaction: 'auto', still: false,
   combat: { seed: Combat.defaultSeed, firstAttack: true, enemies: {} },
@@ -98,7 +102,11 @@ let audioCues = [];
 const baseAction = () => actionById.get(state.unit.id + '/' + state.actionKey);
 const fieldKey = (group, key) => state.unit.id + '/' + group + '/' + key;
 const heading = (text, className = 'section-title') => element('h3', { textContent: text, className });
-const queryRecipe = unit => unit.components.map(key => component[key]).join(' + ');
+const unitTier = unit => unit.components?.length ?? unit.tier;
+const unitSubtitle = unit => unit.components?.map(key => component[key]).join(' + ') ??
+  (unit.tags.split(';').includes('Hero') ? '英雄' : factionTiers[unitTier(unit)] ?? unit.id);
+const unitsIn = category => category === 'summons' ? catalog.filter(unit => unit.summon) :
+  factionRosters[category].map(id => unitById.get(id));
 
 function element(tag, props = {}) {
   return Object.assign(document.createElement(tag), props);
@@ -161,9 +169,15 @@ function getEdit(group, field, fallback, ignore = $('original').checked) {
   return ignore ? fallback : edits[fieldKey(group, field)] ?? fallback;
 }
 
+function defaultLayout(unit) {
+  return !$('original').checked && unit.previewLayout ? unit.previewLayout : unit;
+}
+
 function withLayout(unit) {
-  return { ...unit, size: getEdit('model', 'size', unit.size), facingCenter: getEdit('model', 'facingCenter', unit.facingCenter),
-    offset: { x: getEdit('model', 'offset.x', unit.offset.x), y: getEdit('model', 'offset.y', unit.offset.y) } };
+  const layout = defaultLayout(unit);
+  return { ...unit, teamColor: unit.teamDye ? $('team-dye').value : '', size: getEdit('model', 'size', layout.size),
+    facingCenter: getEdit('model', 'facingCenter', layout.facingCenter),
+    offset: { x: getEdit('model', 'offset.x', layout.offset.x), y: getEdit('model', 'offset.y', layout.offset.y) } };
 }
 
 function withFrames(clip, key) {
@@ -235,12 +249,12 @@ function placementProblem(cell) {
 
 const coordinates = ({ x, y }) => '(' + x + ', ' + y + ')';
 const targetLabel = index => ((state.combat.allies ?? []).includes(index) ? '友军 ' : '敌军 ') + (index + 1);
-const placementLabels = { origin: '召唤物', enemy: '目标', goal: '移动落点' };
+const placementLabels = { origin: '单位', enemy: '目标', goal: '移动落点' };
 const placementCell = mode => mode === 'enemy' ? state.board.enemies[state.enemyIndex] : state.board[mode];
 
 function renderPlacement() {
   $('placement').replaceChildren(...Object.entries(placementLabels).map(([mode, label]) =>
-    button(label + ' ' + coordinates(placementCell(mode)), () => {
+    button((mode === 'origin' && state.unit.summon ? '召唤物' : label) + ' ' + coordinates(placementCell(mode)), () => {
       state.placement = mode;
       state.hover = null;
       renderPlacement();
@@ -335,7 +349,7 @@ function recalculate() {
   const idle = clips[unit.idle];
   const move = clips[unit.move];
   const sceneClips = { ...clips, [unit.idle]: { ...idle, frames: withFrames(idle, 'idle') },
-    [unit.move]: { ...move, frames: withFrames(move, 'move') } };
+    ...(move ? { [unit.move]: { ...move, frames: withFrames(move, 'move') } } : {}) };
   const { origin, enemies, goal, reach } = state.board;
   const route = reach.get(Board.key(goal)).path;
   const attackOrigin = state.afterMove ? goal : origin;
@@ -355,21 +369,22 @@ function recalculate() {
 }
 
 function renderUnits() {
-  const shown = catalog.filter(unit => (!state.tier || unit.components.length === state.tier) &&
+  const group = unitsIn(state.category);
+  const shown = group.filter(unit => (!state.tier || unitTier(unit) === state.tier) &&
     (!state.rangedOnly || unit.attacks.some(attack => attack.ranged)) &&
-    [unit.name, unit.id, queryRecipe(unit)].some(value => value.toLowerCase().includes(state.search)));
-  $('count').textContent = shown.length + ' / ' + catalog.length;
+    [unit.name, unit.id, unitSubtitle(unit)].some(value => value.toLowerCase().includes(state.search)));
+  $('count').textContent = shown.length + ' / ' + group.length;
   const rows = shown.map(unit => {
     const b = button('', () => chooseUnit(unit), state.unit === unit);
     b.className = 'unit-row';
     const names = element('span');
     names.append(element('strong', { textContent: unit.name }), element('small', {
-      textContent: queryRecipe(unit) + (unit.attacks.some(attack => attack.ranged) ? ' · 远程' : ''),
+      textContent: unitSubtitle(unit) + (unit.attacks.some(attack => attack.ranged) ? ' · 远程' : ''),
     }));
     b.append(element('img', { src: unit.portrait, alt: '', loading: 'lazy' }), names);
     return b;
   });
-  $('units').replaceChildren(...(rows.length ? rows : [element('p', { textContent: '没有匹配的召唤物。', className: 'empty' })]));
+  $('units').replaceChildren(...(rows.length ? rows : [element('p', { textContent: '没有匹配的单位。', className: 'empty' })]));
 }
 
 function chooseUnit(unit) {
@@ -399,7 +414,10 @@ function selectAction(action, unitChanged = false) {
 }
 
 function renderUnitHeader() {
-  $('recipe').textContent = tiers[state.unit.components.length] + ' / ' + queryRecipe(state.unit);
+  $('recipe').textContent = state.unit.summon
+    ? summonTiers[unitTier(state.unit)] + ' / ' + unitSubtitle(state.unit)
+    : factions[state.category] + ' / ' + unitSubtitle(state.unit);
+  $('team-dye-control').hidden = !state.unit.teamDye;
   $('unit-name').textContent = state.unit.name;
   $('footprint').textContent = state.unit.footprint.join(' × ') + ' 格';
   $('brand-icon').src = catalog[0].portrait;
@@ -412,18 +430,18 @@ function renderActions() {
 
 function renderFrames() {
   const { clip, action, unit, left } = scene;
-  const signature = JSON.stringify([unit.id, unit.size, unit.offset, unit.facingCenter, action.key, left,
-    clip.frames.map(frame => [frame.key, frame.scale, frame.x, frame.y, frame.uv])]);
+  const signature = JSON.stringify([unit.id, unit.size, unit.offset, unit.facingCenter, action.key, left, unit.teamColor,
+    clip.frames.map(frame => [frame.key, frame.scale, frame.rasterPadding, frame.x, frame.y, frame.uv])]);
   if (signature === renderedThumbnails) return;
   renderedThumbnails = signature;
 
   // Use one camera for the unit across all actions, including when adjusting a frame.
-  const base = state.unit;
+  const base = { ...state.unit, ...defaultLayout(state.unit) };
   const cameraHeight = actionsFor(base).reduce((height, entry) => {
     for (const frame of clips[entry.clip].frames) {
       const x = base.offset.x + frame.x * base.size / 46;
       const y = base.offset.y + frame.y * base.size / 46;
-      const edge = base.size * frame.scale;
+      const edge = base.size * frame.scale * (1 + 2 * (frame.rasterPadding ?? 0));
       const reachX = Math.max(Math.abs(x), Math.abs(2 * base.facingCenter - x));
       height = Math.max(height, edge + 2 * Math.abs(y), (edge + 2 * reachX) * thumbnailHeight / thumbnailWidth);
     }
@@ -478,26 +496,38 @@ function renderMarkers() {
   const pathPulses = firstPath ? scene.blastWaves.filter(pulse => pulse.step > 0 && Board.same(pulse.cell, firstPath.cell))
     .slice(0, ChainBlast.steps) : [];
   const secondary = scene.blast && scene.hitTimes[0]?.find(hit => hit.index !== scene.board.enemyIndex);
+  const lastPrimary = scene.hitTimes.at(-1)?.find(hit => hit.index === scene.board.enemyIndex);
+  const multiStrike = +scene.action.attack?.Strikes > 1;
   const markers = scene.action.attack ? scene.legalAttack ? [
     ...(scene.preparation ? [['移动起点', 0], ['移动终点', scene.preparation]] : []),
-    ...(!scene.cannon && scene.groundStrike === undefined && (!scene.blast || scene.path)
-      ? [[scene.path ? '出手' : '接触', scene.preparation + scene.releases[0]]] : []),
-    [scene.cannon ? '开炮 / 即时命中' : scene.groundStrike !== undefined ? '插地命中' : scene.blast ? '主击 / 中心起爆'
-      : scene.splash?.indices.length ? '命中 + 溅射' : '首次命中', scene.preparation + scene.impact],
+    ...(multiStrike ? scene.impacts.flatMap((impact, i) => {
+      const label = '第 ' + (i + 1) + ' 击';
+      return [
+        ...(scene.flights[i] ? [[label + '出手', scene.preparation + scene.releases[i]]] : []),
+        [label + '命中', scene.preparation + impact],
+      ];
+    }) : [
+      ...(!scene.cannon && scene.groundStrike === undefined && (!scene.blast || scene.path)
+        ? [[scene.path ? '出手' : '接触', scene.preparation + scene.releases[0]]] : []),
+      [scene.cannon ? '开炮 / 即时命中' : scene.groundStrike !== undefined ? '插地命中' : scene.blast ? '主击 / 中心起爆'
+        : scene.splash?.indices.length ? '命中 + 溅射' : '首次命中', scene.preparation + scene.impact],
+    ]),
     ...(scene.blast ? [
       ...pathPulses.map(pulse => [
         pulse.step === ChainBlast.steps ? '传播抵达邻格' : '传播第 ' + pulse.step + ' 段',
         scene.preparation + pulse.time,
       ]),
       ...(secondary ? [['邻格受击', scene.preparation + secondary.time]] : []),
-    ].sort((a, b) => a[1] - b[1]) : []),
-    ...(scene.impacts.length > 1 ? [['末次命中', scene.preparation + scene.impacts.at(-1)]] : []),
-    ...(scene.returning ? [['回收', scene.preparation + scene.impact + scene.path.duration]] : []),
+    ] : []),
+    ...(lastPrimary ? [['主目标受击结束', scene.preparation +
+      AttackTimeline.ReactionAt(lastPrimary.time, lastPrimary.feedbackSeconds)]] : []),
+    ...scene.flights.filter(flight => flight?.returnAt != null)
+      .map(flight => ['回收', scene.preparation + flight.returnAt]),
   ] : [] : scene.action.spawn === 'light' ? [['征召白光', 0], ['回到待机', scene.spawnPoseEnd]] :
     scene.action.spawn === 'smoke' ? [['烟雾展开', 0], ['开始现身', BirthSmoke.revealStart], ['烟雾消散', scene.duration]] :
     scene.action.fade ? [['开始撤离', 0]] :
     scene.action.key === 'move' && !scene.still && scene.moveDuration > 0 ? [['移动起点', 0], ['移动终点', scene.moveDuration]] : [];
-  $('markers').replaceChildren(...markers.map(([name, time]) =>
+  $('markers').replaceChildren(...markers.sort((a, b) => a[1] - b[1]).map(([name, time]) =>
     button(name + ' ' + time.toFixed(2) + ' s', () => setTime(time))));
 }
 
@@ -568,7 +598,8 @@ function renderInspector() {
         ...ref, seconds: base.kind === 3 ? (base.interval.x + base.interval.y) / 2 : ref.seconds, 'ground.x': ref.ground.x ?? 0, 'ground.y': ref.ground.y ?? 0,
       }),
       heading('模型配准'), fieldGrid('model', modelFields, {
-        size: state.unit.size, 'offset.x': state.unit.offset.x, 'offset.y': state.unit.offset.y, facingCenter: state.unit.facingCenter,
+        size: defaultLayout(state.unit).size, 'offset.x': defaultLayout(state.unit).offset.x,
+        'offset.y': defaultLayout(state.unit).offset.y, facingCenter: defaultLayout(state.unit).facingCenter,
       }),
       heading('正式动画资源'), element('p', { className: 'meta-line', textContent: base.path }));
     if (action.key === 'light' && base.group !== unit.hitGroup) {
@@ -657,8 +688,8 @@ function renderInspector() {
   pane.append(heading(unit.name), element('p', { textContent: unit.description }),
     dataList([['生命', unit.stats.Hp], ['护盾', unit.stats.Shield], ['护甲', unit.stats.Armor], ['移动力', unit.stats.Move],
       ['视野', unit.stats.Vision], ['人口占用', unit.stats.Supply], ['占地', unit.footprint.join(' × ')],
-      ['召唤 SP', unit.summonSkill.SpCost], ['冷却', unit.summonSkill.Cooldown + ' 回合'], ['基础寿命', unit.summon.Lifetime + ' 回合']]),
-    heading('被动技能'));
+      ...(unit.summon ? [['召唤 SP', unit.summonSkill.SpCost], ['冷却', unit.summonSkill.Cooldown + ' 回合'],
+        ['基础寿命', unit.summon.Lifetime + ' 回合']] : [])]), heading(unit.summon ? '被动技能' : '技能'));
   if (!unit.skills.length) pane.append(element('p', { textContent: '无' }));
   for (const skill of unit.skills) {
     pane.append(element('strong', { textContent: skill.name }), element('p', { textContent: skill.description }));
@@ -773,6 +804,7 @@ function resampleBlast() {
 function refreshAudioCues() {
   const isWarfireThrow = scene.action.attack?.Id === 'Goblin_GrizzikFusion_WarfireRanger_Ranged';
   const isAnchorThrow = scene.action.attack?.Id === 'Goblin_GrizzikFusion_OgreBattleAnchor_Ranged';
+  $('bow-release-controls').hidden = !state.unit.summon && !scene.action.attack?.ranged;
   $('bomb-release-controls').hidden = !isWarfireThrow;
   $('anchor-impact-controls').hidden = !isAnchorThrow;
   const bombSound = isWarfireThrow ? bombSounds[$('bomb-sound').value] : undefined;
@@ -848,7 +880,8 @@ function tick(now) {
 }
 
 function renderFilters() {
-  $('filters').replaceChildren(...tiers.map((name, index) => button(name, () => {
+  const labels = state.category === 'summons' ? summonTiers : factionTiers;
+  $('filters').replaceChildren(...labels.map((name, index) => button(name, () => {
     state.tier = index;
     renderFilters();
     renderUnits();
@@ -856,7 +889,26 @@ function renderFilters() {
 }
 
 function start() {
-  $('coverage').textContent = totals.units + ' 个召唤物 · ' + totals.clips + ' 个动画配置 · ' + totals.frames + ' 个帧条目';
+  $('coverage').textContent = totals.units + ' 个单位 · ' + totals.clips + ' 个动画配置 · ' + totals.frames + ' 个帧条目';
+  const group = $('unit-category');
+  group.replaceChildren(...Object.entries(factions).map(([value, name]) => element('option', { value, textContent: name })));
+  group.value = state.category;
+  group.onchange = () => {
+    state.category = group.value;
+    state.tier = 0;
+    state.search = $('search').value = '';
+    state.rangedOnly = false;
+    $('ranged-filter').setAttribute('aria-pressed', 'false');
+    state.unit = state.category === initialUnit.category ? initialUnit : unitsIn(state.category)[0];
+    selectAction(actionsFor(state.unit).find(action => action.key === 'idle'), true);
+    renderFilters();
+    renderUnits();
+  };
+  const colorNames = ['绯红', '青绿', '蓝色', '紫色', '金色', '橙色', '银灰', '石板灰'];
+  const dye = $('team-dye');
+  dye.replaceChildren(element('option', { value: '', textContent: '原色' }),
+    ...teamColors.map((value, index) => element('option', { value, textContent: colorNames[index] ?? value })));
+  dye.onchange = recalculate;
   $('loop').checked = false;
   $('audio-enabled').checked = true;
   $('audio-enabled').onchange = refreshAudioControls;

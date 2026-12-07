@@ -4,9 +4,10 @@ namespace HighLevelWar
 {
     public static class CrownShieldBar
     {
-        public static readonly Color Universal=new Color32(239,191,64,255);
+        public static readonly Color Universal=new Color32(67,93,224,255);
+        public static readonly Color Track=new(.19f,.36f,.48f);
         public static readonly Color Physical=new Color32(216,72,58,255);
-        public static readonly Color Magical=new Color32(73,157,232,255);
+        public static readonly Color Magical=new Color32(178,99,218,255);
         public static void Layout(RectTransform universal,RectTransform physical,RectTransform magical,int total,int red,int blue,
             ECrownAttackTag incoming,float unitWidth,float limit)
         {

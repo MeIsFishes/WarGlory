@@ -1,13 +1,123 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 using System;
+using System.IO;
 using BbxCommon.Ui;
+using TMPro;
 using UnityEditor;
+using UnityEngine.TextCore;
 namespace HighLevelWar
 {
     public static class CrownAttributeTooltipUiBuilder
     {
         public const string DividerPath="Assets/Resources/Crown/Art/UI/Crown_UI_TooltipDivider.png";
+        public const string FortificationPath="Assets/Resources/Crown/Art/UI/Crown_UI_Fortification.png";
+        private const string MapIconsPath="Assets/Resources/Crown/UI/CrownMapHoverIcons.asset";
+
+        public static void UpdateMapPreview()
+        {
+            BuildMapIcons();
+            const string path="Assets/Resources/Crown/UI/CrownAttributeTooltip.prefab";
+            var root=PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                ConfigureMapPreview(root.GetComponent<CrownAttributeTooltipView>());
+                PrefabUtility.SaveAsPrefabAsset(root,path);
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+        }
+
+        private static void ConfigureMapPreview(CrownAttributeTooltipView view)
+        {
+            if(!view.Panel.TryGetComponent<CanvasGroup>(out var group))group=view.Panel.gameObject.AddComponent<CanvasGroup>();
+            view.InputGroup=group;
+            view.MapIcons=AssetDatabase.LoadAssetAtPath<TMP_SpriteAsset>(MapIconsPath);
+            if(view.MapOwner==null)view.MapOwner=CrownUiEditor.Text("MapOwner",view.Header,"",0,0,94,64,20);
+            view.MapOwner.color=view.Title.color;
+            view.MapOwner.alignment=TextAlignmentOptions.MidlineRight;
+            view.MapOwner.fontSizeMin=14;
+            view.MapOwner.fontSizeMax=20;
+            view.MapOwner.enableAutoSizing=true;
+            view.MapOwner.enableWordWrapping=false;
+            var rect=view.MapOwner.rectTransform;
+            rect.anchorMin=new Vector2(1,0);
+            rect.anchorMax=Vector2.one;
+            rect.sizeDelta=new Vector2(94,0);
+            rect.anchoredPosition=new Vector2(-47,0);
+            rect.gameObject.SetActive(false);
+        }
+
+        private static void BuildMapIcons()
+        {
+            const string ui="Assets/Resources/Crown/Art/UI/";
+            const string bonus="Assets/Resources/Crown/Art/UnitBonus/";
+            const int size=32, pitch=36, columns=4, atlasWidth=144, atlasHeight=108;
+            var full=new Rect(0,0,1,1);
+            var sources=new (string Name,string Path,Rect Region)[]
+            {
+                ("Food",ui+"Crown_ResourceIcons.png",new Rect(0,0,1f/3,1)),
+                ("Gold",ui+"Crown_ResourceIcons.png",new Rect(1f/3,0,1f/3,1)),
+                ("Tribute",ui+"Crown_TributeIcon.png",full),
+                ("Fortification",FortificationPath,full),
+                ("Recruitment",bonus+"Crown_Bonus_Recruitment.png",full),
+                ("Attack",bonus+"Crown_Bonus_Attack.png",full),
+                ("Health",bonus+"Crown_Bonus_Health.png",full),
+                ("Armor",bonus+"Crown_Bonus_Armor.png",full),
+                ("Move",ui+"Crown_AttributeIcons.png",new Rect(1f/3,0,1f/3,.5f))
+            };
+            var asset=AssetDatabase.LoadAssetAtPath<TMP_SpriteAsset>(MapIconsPath);
+            if(asset==null)
+            {
+                asset=ScriptableObject.CreateInstance<TMP_SpriteAsset>();
+                var serialized=new SerializedObject(asset);
+                serialized.FindProperty("m_Version").stringValue="1.1.0";
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                AssetDatabase.CreateAsset(asset,MapIconsPath);
+            }
+            var atlas=asset.spriteSheet as Texture2D;
+            if(atlas==null)
+            {
+                atlas=new Texture2D(atlasWidth,atlasHeight,TextureFormat.RGBA32,false){name="MapHoverAtlas",wrapMode=TextureWrapMode.Clamp};
+                AssetDatabase.AddObjectToAsset(atlas,asset);
+                asset.spriteSheet=atlas;
+            }
+            else if(atlas.width!=atlasWidth || atlas.height!=atlasHeight)
+                atlas.Reinitialize(atlasWidth,atlasHeight,TextureFormat.RGBA32,false);
+            atlas.SetPixels32(new Color32[atlasWidth*atlasHeight]);
+            if(asset.material==null)
+            {
+                asset.material=new Material(Shader.Find("TextMeshPro/Sprite")){name="MapHoverSprites"};
+                AssetDatabase.AddObjectToAsset(asset.material,asset);
+            }
+            asset.material.mainTexture=atlas;
+            asset.spriteGlyphTable.Clear();
+            asset.spriteCharacterTable.Clear();
+            var source=new Texture2D(2,2,TextureFormat.RGBA32,false);
+            try
+            {
+                for(int i=0;i<sources.Length;i++)
+                {
+                    var (name,path,region)=sources[i];
+                    if(!source.LoadImage(File.ReadAllBytes(path)))throw new InvalidOperationException(path);
+                    int left=i%columns*pitch+2, bottom=i/columns*pitch+2;
+                    for(int y=0;y<size;y++)
+                    for(int x=0;x<size;x++)
+                        atlas.SetPixel(left+x,bottom+y,source.GetPixelBilinear(
+                            region.x+region.width*(x+.5f)/size,region.y+region.height*(y+.5f)/size));
+                    var glyph=new TMP_SpriteGlyph((uint)i,new GlyphMetrics(size,size,0,27,size),new GlyphRect(left,bottom,size,size),1,0);
+                    asset.spriteGlyphTable.Add(glyph);
+                    asset.spriteCharacterTable.Add(new TMP_SpriteCharacter((uint)(0xE000+i),glyph){name=name});
+                }
+            }
+            finally{UnityEngine.Object.DestroyImmediate(source);}
+            atlas.Apply();
+            asset.UpdateLookupTables();
+            EditorUtility.SetDirty(atlas);
+            EditorUtility.SetDirty(asset.material);
+            EditorUtility.SetDirty(asset);
+            AssetDatabase.SaveAssets();
+        }
+
         public static void ConfigureDividerSampling(TextureImporter importer)
         {
             if(importer.assetPath!=DividerPath)return;
@@ -93,6 +203,7 @@ namespace HighLevelWar
             sections.anchorMin=sections.anchorMax=sections.pivot=new Vector2(0,1);sections.anchoredPosition=Vector2.zero;
             v.Sections=sections.gameObject.AddComponent<UiList>();v.Sections.ArragementType=UiList.EArrangement.Manual;
             AddScrollbar(v,false);AddScrollbar(v,true);
+            ConfigureMapPreview(v);
             CrownUiEditor.Save(v,"CrownAttributeTooltip");
         }
         private static void AddScrollbar(CrownAttributeTooltipView view,bool vertical)

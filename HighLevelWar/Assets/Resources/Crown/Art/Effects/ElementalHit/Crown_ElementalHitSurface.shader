@@ -12,7 +12,7 @@ Shader "Crown/ElementalHit"
         [PerRendererData] _CenterFireBurst ("Centered fire burst", Float) = 0
         [PerRendererData] _FireburstLayout ("Frame proportions and facing", Vector) = (1,1,1,0)
         [PerRendererData] _Effect ("Ground progress + 1, cell to center, flash", Vector) = (0,0,0,0)
-        [PerRendererData] _SpellLayout ("Spell path endpoints", Vector) = (0,0,0,0)
+        [PerRendererData] _SpellLayout ("Spell layout or head circle", Vector) = (0,0,0,0)
         [PerRendererData] _SpellScale ("Spell size", Vector) = (1,1,0,0)
         _FlameAtlas ("Flame, 12 frames in 4 columns", 2D) = "black" {}
         _Icicle ("Hanging icicle", 2D) = "black" {}
@@ -128,7 +128,8 @@ Shader "Crown/ElementalHit"
             {
                 Varyings o;
                 o.vertex=UnityObjectToClipPos(vertex);
-                o.uv=uv*1.6-.3;
+                float framePadding=_Effect.x==-4 && _SpellLayout.w>0?_SpellLayout.w:1.6;
+                o.uv=(uv-.5)*framePadding+.5;
                 o.mounts01=o.mounts23=-1;
                 o.edge0=o.edge1=o.edge2=o.edge3=float3(2,-1,0);
                 float kind=_Reaction.x;
@@ -146,8 +147,7 @@ Shader "Crown/ElementalHit"
                 }
                 if(_Effect.x==-4)
                 {
-                    // Find the geometric horizontal center, then the highest occupied point
-                    // on that column, reusing the ice attachment's alpha sampling.
+                    // Use the current pose's head circle. Legacy frames use the silhouette.
                     float left=1,right=0;
                     [loop] for(int row=0;row<13;row++)
                     {
@@ -155,16 +155,23 @@ Shader "Crown/ElementalHit"
                         left=min(left,span.x);right=max(right,span.y);
                     }
                     float center=(left+right)*.5;
-                    float2 tip=UpperSurface(center,false);
-                    if(tip.x<0)
-                        [loop] for(int n=1;n<=12;n++)
-                        {
-                            float dx=n/40.;
-                            float2 a=UpperSurface(center-dx,false),b=UpperSurface(center+dx,false);
-                            tip=a.y>b.y?a:b;
-                            if(tip.x>=0)break;
-                        }
-                    o.mounts01=float4(center,tip.y,max(.19,right-left),0);
+                    float ratio=_SpellScale.x/max(1,_SpellScale.y);
+                    if(_SpellLayout.z>0)
+                        o.mounts01=float4(_SpellLayout.x,_SpellLayout.y+1.45*_SpellLayout.z*ratio,1.25*_SpellLayout.z,0);
+                    else
+                    {
+                        float2 tip=UpperSurface(center,false);
+                        if(tip.x<0)
+                            [loop] for(int n=1;n<=12;n++)
+                            {
+                                float dx=n/40.;
+                                float2 a=UpperSurface(center-dx,false),b=UpperSurface(center+dx,false);
+                                tip=a.y>b.y?a:b;
+                                if(tip.x>=0)break;
+                            }
+                        float radius=clamp(min(max(.19,right-left)*_SpellScale.x,_SpellScale.y)*.18,6,14)/max(1,_SpellScale.x);
+                        o.mounts01=float4(center,tip.y<0?-1:tip.y+radius*ratio*.58,radius,0);
+                    }
                     float cycle=floor(_Effect.y/.96);
                     [unroll] for(int s=0;s<2;s++)
                     {
@@ -489,10 +496,10 @@ Shader "Crown/ElementalHit"
                 float brightness=.36+.64*dot(body.rgb,float3(.22,.62,.16));
                 Over(layer,lerp(gold,hot,brightness)*brightness,body.a*pulse*.78*_Effect.w);
                 float ratio=_SpellScale.x/max(1,_SpellScale.y);
-                float radius=clamp(min(i.mounts01.z*_SpellScale.x,_SpellScale.y)*.18,6,14)/max(1,_SpellScale.x);
+                float radius=i.mounts01.z;
                 if(i.mounts01.y>=0)
                 {
-                    float2 ring=uv-float2(i.mounts01.x,i.mounts01.y+radius*ratio*.58);
+                    float2 ring=uv-i.mounts01.xy;
                     float band=abs(length(ring/float2(radius,radius*ratio*.28))-1);
                     Over(layer,gold,(1-smoothstep(.035,.36,band))*(.48+.13*pulse));
                     Over(layer,hot,(1-smoothstep(.028,.16,band))*.89);

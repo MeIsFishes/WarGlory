@@ -10,8 +10,9 @@ namespace HighLevelWar
         public Button Select;
         public RawImage Icon;
         public Image Selection;
-        public RawImage SpCostIcon;
-        public TextMeshProUGUI SpCostText,Hotkey;
+        public UiList Costs;
+        public Texture2D SpCostTexture,ResourceCostAtlas;
+        public TextMeshProUGUI Hotkey;
         public Image DurationBackground;
         public TextMeshProUGUI DurationText;
         public Material Grayscale;

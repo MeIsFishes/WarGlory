@@ -42,7 +42,7 @@ namespace HighLevelWar
         private const float ChargeContactSeconds=.42f;
         // This presentation already packages Action Surge's light column and frame-zero sound without a character pose.
         private const string RecruitmentOverlayId="Knighthood";
-        public const float DeathSoundDelay=.3f;
+        public const float DeathSoundDelay=CrownAttackTimeline.DeathSoundDelay;
         internal static void RecordRecruitment(CrownBattleState state,CrownUnitState unit,string recruitmentSiteName=null)
         {
             CrownBattleLog.Add(state,new CrownBattleEvent
@@ -122,6 +122,7 @@ namespace HighLevelWar
                 {
                     var from=source.Buildings[i];var to=State.Buildings[i];
                     to.Prosperity=from.Prosperity;to.CapturePoints=from.CapturePoints;to.CaptureOwner=from.CaptureOwner;to.Id=from.Id;to.Owner=from.Owner;to.Tier=from.Tier;to.TierTwoStartOwnTurn=from.TierTwoStartOwnTurn;to.Order=from.Order;to.Remaining=from.Remaining;
+                    to.Defense=from.Defense;to.MaxDefense=from.MaxDefense;
                     to.UnitId=from.UnitId;to.ProductionTotal=from.ProductionTotal;to.ProductionRemaining=from.ProductionRemaining;
                     to.RecruitmentUsedThisTurn=from.RecruitmentUsedThisTurn;
                     to.SecondRecruitmentUsedThisTurn=from.SecondRecruitmentUsedThisTurn;
@@ -300,6 +301,22 @@ namespace HighLevelWar
             if(poses==null || !CrownUnitPoses.PositiveFinite(poses.MovementSpeed) || !CrownUnitPoses.PositiveFinite(1/poses.MovementSpeed))throw new InvalidOperationException("Missing or invalid movement presentation: "+actor?.UnitId);
             return poses;
         }
+        internal static float MovementProgress(float segmentProgress,bool startsMove,bool endsMove)
+        {
+            if(!startsMove && !endsMove)return segmentProgress;
+            // Cubic Hermite interpolation uses unit slope where adjacent cell segments meet.
+            float t=segmentProgress;
+            float endpointSpeed=DataApi.GetData<CrownPresentationData>()?.MovementEndpointSpeedRatio??0f;
+            float startSlope=startsMove?endpointSpeed:1f;
+            float endSlope=endsMove?endpointSpeed:1f;
+            return t+t*(1f-t)*((startSlope-1f)*(1f-t)+(1f-endSlope)*t);
+        }
+        internal static bool IsOrdinaryMoveBy(CrownBattleComponent component,int index,int actor)
+        {
+            if(index<0 || index>=component.PresentationEvents.Count)return false;
+            var move=component.PresentationEvents[index];
+            return move.Actor==actor && move.Kind=="移动" && move.SubjectId!=ChargeRunGroup;
+        }
         internal static void BeginMovement(CrownBattleComponent component,CrownBattleEvent e)
         {
             if(component.MovementEvent==component.PresentationIndex)return;
@@ -320,17 +337,17 @@ namespace HighLevelWar
             if(actor!=null)
                 CrownMovementPresentation.Begin(actor);
         }
-        public const float FeedbackSeconds=1.15f;
+        public const float FeedbackSeconds=CrownAttackTimeline.FeedbackSeconds;
         public static CrownHeadquartersCsvData.Level UpgradeConfiguration(CrownBattleState state,CrownBattleEvent e)
         {
             var definition=CrownBoardRules.BuildingAt(state,e.Cell);
             var building=CrownBoardRules.Building(state,definition.Id);
             return CrownHeadquartersCsvData.Get(state.Armies[building.Owner].Info.Faction,e.HpAfter-1);
         }
-        public static bool IsHeavyHit(int hpLoss,int maxHp)=>hpLoss>3 && maxHp>0 && (long)hpLoss*10>=maxHp;
+        public static bool IsHeavyHit(int hpLoss,int maxHp)=>CrownAttackTimeline.HeavyReaction(hpLoss,maxHp);
 
         public static bool IsMultiStrike(CrownBattleEvent e)=>!e.Pose.Enabled && e.StrikeCount>1 && (e.Kind=="攻击" || e.Kind=="反击");
-        public static float StrikeDelay(CrownBattleEvent e)=>Math.Max(0,e.StrikeIndex-1)*(e.VolleyInterval>0?e.VolleyInterval:.6f);
+        public static float StrikeDelay(CrownBattleEvent e)=>CrownAttackTimeline.StrikeAt(e.StrikeIndex-1,e.VolleyInterval);
         public static CrownProjectileFlight FlightForStrike(CrownBattleComponent battle,CrownBattleEvent e)
         {
             for(int n=0;n<battle.ScatterEventIndices.Count;n++)
@@ -465,21 +482,15 @@ namespace HighLevelWar
             return duration;
         }
 
-        public static float ElementalReactionSeconds(CrownHitType hitType)=>hitType switch
-        {
-            CrownHitType.FireHeavy=>1.5f,
-            CrownHitType.FrostHeavy or CrownHitType.LightningHeavy=>2f,
-            CrownHitType.FireLight or CrownHitType.FrostLight or CrownHitType.LightningLight=>1.2f,
-            _=>0
-        };
-        public static float ElementalEffectSeconds(CrownHitType hitType)=>hitType switch
-        {
-            CrownHitType.FireLight or CrownHitType.LightningLight=>.9f,
-            CrownHitType.FrostLight=>1.12f,
-            _=>ElementalReactionSeconds(hitType)
-        };
+        public static float ElementalReactionSeconds(CrownHitType hitType)=>CrownAttackTimeline.ElementalReactionSeconds(hitType);
+        public static float ElementalEffectSeconds(CrownHitType hitType)=>CrownAttackTimeline.ElementalEffectSeconds(hitType);
+        internal const float DewContactSeconds=.87f,DewFeedbackDelay=.24f,DewSurfaceSeconds=1.63f;
+        internal static CrownAttackCsvData DewHealingStyle(CrownBattleEvent e)
+            =>string.IsNullOrEmpty(e.DewHealingStyleId)?null:DataApi.GetData<CrownAttackCsvData>(e.DewHealingStyleId);
+
         public static CrownShaderPresentation ReactionShader(CrownBattleEvent e,CrownUnitState source)
         {
+            if(DewHealingStyle(e) is { } dew)return dew.ReactionShader;
             if(source==null || !(CrownProjectileSystem.IsAttack(e) || e.Kind=="区域伤害" && !string.IsNullOrEmpty(e.AttackId)))return null;
             var attack=CrownAnimationRules.AttackDefinition(e,CrownBoardRules.UnitData(source));
             return attack.HitType==e.HitType || e.Kind=="治疗"?attack.ReactionShader:null;
@@ -521,6 +532,12 @@ namespace HighLevelWar
         {
             float duration=FeedbackSeconds;
             var source=component.VisualUnits.Find(u=>u.Id==e.Actor)??component.State.Units.Find(u=>u.Id==e.Actor);
+            if(source!=null && DewHealingStyle(e) is { } dew)
+            {
+                var healingClip=component.Animations.Event(component,dew.ImpactAnimationGroupId,CrownBoardRules.UnitData(source).VisualId,e);
+                return Math.Max(DewSurfaceSeconds,
+                    Math.Max(DewFeedbackDelay+FeedbackSeconds,Math.Max(healingClip.ImpactDuration,dew.ReactionShader?.Duration??0)));
+            }
             if(source!=null && CrownProjectileSystem.IsAttack(e))
             {
                 var sourceStats=CrownBoardRules.UnitData(source);
@@ -540,12 +557,13 @@ namespace HighLevelWar
                 float at=first;
                 for(int n=0;n<component.ScatterEventIndices.Count;n++)
                     if(component.PresentationEvents[component.ScatterEventIndices[n]].StrikeIndex==e.StrikeIndex)at=ScatterImpactAt(component,n);
-                reaction=Math.Max(clip.PoseSeconds(0),reaction-(at-first));
+                reaction=CrownAttackTimeline.RemainingReaction(clip.PoseSeconds(0),reaction,first,at);
             }
-            return Math.Max(duration,reaction);
+            return CrownAttackTimeline.ReactionSpan(reaction,duration);
         }
         public static float Duration(CrownBattleComponent component,CrownBattleEvent e)
         {
+            if(!string.IsNullOrEmpty(e.DewHealingStyleId))return DewContactSeconds+ReactionSeconds(component,e);
             if(e.Kind==CrownMythicRitualRules.StartedKind)return 0;
             if(e.Kind==CrownMythicRitualRules.InterruptedKind)return CrownMythicRitualRules.InterruptSeconds;
             if(e.Kind==ChargeContactKind)
@@ -571,7 +589,7 @@ namespace HighLevelWar
             if(e.Kind==UnitOverlayEventKind)
             {
                 var unit=component.VisualUnits.Find(u=>u.Id==e.Actor);
-                return PoseDuration(component,CrownAnimationRules.Presentation(e.SubjectId),e,unit,unit);
+                return PoseDuration(component,CrownAnimationRules.UnitOverlay(e.SubjectId),e,unit,unit);
             }
             if(e.HasDisplacement)
             {
@@ -659,7 +677,7 @@ namespace HighLevelWar
                     if(component.Projectile.ReturnsToCaster)actorDuration=Math.Max(actorDuration,attack.ContactTime+2*component.Projectile.FlightSeconds);
                 }
                 if(e.ChainIndex>1)actorDuration=0;
-                return Math.Max(actorDuration,impact+feedback);
+                return CrownAttackTimeline.ActionEnd(actorDuration,impact,feedback);
             }
             if(e.Kind=="主城升级"&&HasWholeHeadquarters(component.State,e))
             {var clip=CrownWholeSettlementRules.HeadquartersClip(component.State,e);return clip==null?0:clip.Duration+CrownAnimationRules.Presentation("Upgrade-Fireworks").Duration;}
@@ -673,6 +691,7 @@ namespace HighLevelWar
         // Authored actions retain their complete timeline.
         public static float ImpactAt(CrownBattleComponent component,CrownBattleEvent e)
         {
+            if(!string.IsNullOrEmpty(e.DewHealingStyleId))return DewContactSeconds;
             if(e.IsBuildingAttack)
             {
                 CrownProjectileSystem.Prepare(component,e,null);
@@ -701,7 +720,7 @@ namespace HighLevelWar
             {
                 CrownProjectileSystem.Prepare(component,e,attack);
                 float release=component.Projectile.HasProjectile?component.Projectile.ReleaseTime:attack.ContactTime;
-                return release+component.Projectile.FlightSeconds;
+                return CrownAttackTimeline.ImpactAt(release,component.Projectile.FlightSeconds);
             }
             return e.Kind=="主城升级"?(HasWholeHeadquarters(component.State,e)?CrownWholeSettlementRules.HeadquartersClip(component.State,e)?.Duration??0:UpgradeConfiguration(component.State,e).UpgradeDuration):CrownProjectileSystem.IsAttack(e)?0:Duration(component,e)*.55f;
         }
@@ -710,9 +729,8 @@ namespace HighLevelWar
             var stone=component.ScatterProjectiles[stoneIndex];
             var fixedEvent=component.PresentationEvents[component.ScatterEventIndices[stoneIndex]];
             if(fixedEvent.Pose.Enabled)return fixedEvent.FixedImpactTime;
-            if(fixedEvent.ChainIndex>1)return stone.ReleaseTime+stone.FlightSeconds;
-            return stone.HasProjectile?stone.ReleaseTime+stone.FlightSeconds:
-                ImpactAt(component,fixedEvent)+(IsMultiStrike(fixedEvent)?StrikeDelay(fixedEvent):0);
+            if(fixedEvent.ChainIndex>1 || stone.HasProjectile)return CrownAttackTimeline.ImpactAt(stone.ReleaseTime,stone.FlightSeconds);
+            return CrownAttackTimeline.ImpactAt(ImpactAt(component,fixedEvent),IsMultiStrike(fixedEvent)?StrikeDelay(fixedEvent):0);
         }
         public static float ScatterDuration(CrownBattleComponent component,int stoneIndex)
         {
@@ -723,7 +741,8 @@ namespace HighLevelWar
             var flight=component.ScatterProjectiles[stoneIndex];
             if(flight.Beam)feedback=Math.Max(feedback,flight.BeamHoldSeconds);
             if(flight.ReturnsToCaster)actorDuration=Math.Max(actorDuration,2*flight.FlightSeconds);
-            return Math.Max(Math.Max(e.ActionDuration,actorDuration+(IsMultiStrike(e)?StrikeDelay(e):0)),ScatterImpactAt(component,stoneIndex)+feedback);
+            return CrownAttackTimeline.ActionEnd(Math.Max(e.ActionDuration,actorDuration+(IsMultiStrike(e)?StrikeDelay(e):0)),
+                ScatterImpactAt(component,stoneIndex),feedback);
         }
         private static void Apply(CrownBattleComponent component,CrownBattleEvent e,bool complete)
             =>Apply(component,e,complete,component.PresentationIndex);
@@ -987,7 +1006,8 @@ namespace HighLevelWar
                             }
                             component.ImpactShown=true;component.Changed.SetValue(component.Changed.Value+1);
                         }
-                        if(current.ChainBlast && !track.AreaFollowupShown && component.PresentationTime>=impactAt+CrownChainBlast.HitDelay)
+                        if(current.ChainBlast && !track.AreaFollowupShown &&
+                            component.PresentationTime>=CrownAttackTimeline.ReactionAt(impactAt,CrownChainBlast.HitDelay))
                         {
                             for(int i=first+1;i<end;i++)
                             {

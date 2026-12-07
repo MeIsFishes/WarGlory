@@ -1,0 +1,9 @@
+{
+  "id": "meleeA-paint",
+  "prompt": "Finish the single static fantasy game keyframe in image 1. Exact blue wool and cream trim colors from image 2. Preserve the figure parts, face, shoulder, boots and wrist positions of image 1, full body and pose. The crescent costume prop must be drawn as one broad curved two-point steel head attached to a single straight wooden shaft. Polish exactly one translucent curved blue highlight as in image 1 around the far prop head, one whole curve, no cut marks, no duplicate edge. No second character. Pure transparent background, crisp outlines, no haze. Exact same spatial arrangement as image 1.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/meleeA.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png"
+  ],
+  "filename": "C:\\Users\\Administrator\\.codex\\generated_images\\01a250b2-adea-7442-b1e5-da1ed02083b3\\exec-175af7ec-7042-4264-ba08-d04d936714e2.png"
+}

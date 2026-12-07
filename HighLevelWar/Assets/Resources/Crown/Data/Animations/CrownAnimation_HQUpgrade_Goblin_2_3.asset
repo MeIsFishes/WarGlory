@@ -1,5 +1,5 @@
 %YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
+%TAG !u! tag:yousandi.cn,2023:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,13 +15,14 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: HQUpgrade-Goblin-2-3
-  Script: "\u4FDD\u7559\u5B8C\u6574\u603B\u90E8\u56F4\u5899\u3001\u5854\u697C\u548C\u95E8\u8F74\uFF1B\u589E\u5EFA\u6728\u6784\u3001\u5C4B\u67B6\u53CA\u5B8C\u6574\u4E0D\u89C4\u5219\u8305\u8349\uFF0C\u53CC\u5C16\u4E0A\u7FD8\u77DB\u6881\uFF0C\u5185\u7ED8\u65D7\u5E03\u67D3\u73A9\u5BB6\u8272\uFF1B\u9996\u5C3E\u4E3A\u6B63\u5F0F\u9759\u6001\u603B\u90E8\u3002"
+  Script: "\u6CBF\u7528\u6728\u5BE8\u539F\u524D\u95E8\u3001\u524D\u6805\u548C\u5DE6\u5854\u3002\u5728\u53F3\u4FA7\u539F\u89D2\u843D\u8D77\u67F1\u642D\u6881\uFF0C\u9010\u6B65\u52A0\u76D6\u53F3\u5854\u3001\u67B6\u8BBE\u53CC\u5C42\u4E3B\u5C4B\u5C4B\u9876\uFF0C\u6700\u540E\u88C5\u4E0A\u95E8\u6963\u9AA8\u9970\u5E76\u64A4\u53BB\u652F\u6491\u3002\u516D\u5F20\u72EC\u7ACB\u65BD\u5DE5\u753B\u9762\u5171\u540C\u57FA\u5740\uFF0C\u9996\u5C3E\u76F4\u63A5\u5F15\u7528\u6B63\u5F0F\u603B\u90E8\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_HQ_Goblin_2
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.32
       SourceUv:
         serializedVersion: 2
@@ -29,76 +30,90 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_HQ_Upgrade_Goblin_2_3
-      Offset: {x: 0.010809109, y: -0.058910646}
+      Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.97276616
+      Scale: 1
+      RasterPadding: 0
       Seconds: 0.32
       SourceUv:
         serializedVersion: 2
-        x: 0.25
+        x: 0
         y: 0.5
-        width: 0.25
+        width: 0.33333334
         height: 0.5
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_HQ_Upgrade_Goblin_2_3
-      Offset: {x: 0.010809109, y: -0.058910646}
+      Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.97276616
+      Scale: 1
+      RasterPadding: 0
       Seconds: 0.32
       SourceUv:
         serializedVersion: 2
-        x: 0.5
+        x: 0.33333334
         y: 0.5
-        width: 0.25
+        width: 0.33333334
         height: 0.5
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_HQ_Upgrade_Goblin_2_3
-      Offset: {x: 0.010809109, y: -0.058910646}
+      Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.97276616
+      Scale: 1
+      RasterPadding: 0
       Seconds: 0.32
       SourceUv:
         serializedVersion: 2
-        x: 0.75
+        x: 0.6666667
         y: 0.5
-        width: 0.25
+        width: 0.33333334
         height: 0.5
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_HQ_Upgrade_Goblin_2_3
-      Offset: {x: 0.010809109, y: -0.058910646}
+      Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.97276616
+      Scale: 1
+      RasterPadding: 0
       Seconds: 0.32
       SourceUv:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 0.25
+        width: 0.33333334
         height: 0.5
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_HQ_Upgrade_Goblin_2_3
-      Offset: {x: 0.010809109, y: -0.058910646}
+      Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.97276616
+      Scale: 1
+      RasterPadding: 0
       Seconds: 0.32
       SourceUv:
         serializedVersion: 2
-        x: 0.25
+        x: 0.33333334
         y: 0
-        width: 0.25
+        width: 0.33333334
         height: 0.5
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_HQ_Upgrade_Goblin_2_3
-      Offset: {x: 0.010809109, y: -0.058910646}
+      Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.97276616
+      Scale: 1
+      RasterPadding: 0
       Seconds: 0.32
       SourceUv:
         serializedVersion: 2
-        x: 0.5
+        x: 0.6666667
         y: 0
-        width: 0.25
+        width: 0.33333334
         height: 0.5
+      Head: {x: 0, y: 0, z: 0}
     - SpriteKey: Crown_HQ_Goblin_3
       Offset: {x: 0, y: 0}
       GroundMotion: {x: 0, y: 0}
       Scale: 1
+      RasterPadding: 0
       Seconds: 0.32
       SourceUv:
         serializedVersion: 2
@@ -106,6 +121,7 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0, y: 0, z: 0}
     DefaultFrameSeconds: 0.32
     Events: []
     Dependencies: []
@@ -113,26 +129,37 @@ MonoBehaviour:
   VisualId: '*'
   ConditionTask: CrownAnimationAlways
   Kind: 6
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 0
-    ProjectileSize: 0
-    ArcHeight: 0
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 0
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0, y: 0}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

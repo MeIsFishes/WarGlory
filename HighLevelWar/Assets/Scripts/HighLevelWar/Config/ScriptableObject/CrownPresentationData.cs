@@ -27,10 +27,13 @@ namespace HighLevelWar
     {
         public string UnitId;
         public const float InfantryMoveSpeed=2.5f;
-        public float MovementSpeed=>InfantryMoveSpeed;
+        public float MovementSpeed=>DataApi.GetData<CrownPresentationData>()?.MovementCellsPerSecond??InfantryMoveSpeed;
         public string PreviewSpriteKey;
         public float PreviewScale=1;
         public Vector2 PreviewOffset;
+        [Tooltip("站立预览原画幅每边新增的透明像素边距。")]
+        public float PreviewRasterPadding;
+        public float PreviewRasterExtent=>1+2*PreviewRasterPadding;
         public float MapSize=46;
         public Vector2 MapOffset=new(0,3);
         [Tooltip("主体镜像中心相对逻辑占格中心的横向偏移；按人体、坐骑躯干或车架配准。")]
@@ -69,6 +72,10 @@ namespace HighLevelWar
     [CreateAssetMenu(fileName="CrownPresentationData",menuName="HighLevelWar/Crown Presentation")]
     public sealed class CrownPresentationData : BbxScriptableObject
     {
+        [Min(.01f), Tooltip("普通移动表现每秒经过的格数。")]
+        public float MovementCellsPerSecond=CrownUnitPoses.InfantryMoveSpeed;
+        [Range(0,1), Tooltip("启用移动缓动时，起步与收步瞬时速度相对正常速度的比例。")]
+        public float MovementEndpointSpeedRatio;
         [UnityEngine.Serialization.FormerlySerializedAs("TerritoryTransitionSeconds")]
         [Min(.01f), Tooltip("疆域渐显每格距离的总耗时；按半格分圈，每圈用该值的一半整体渐显。变化范围越大，总耗时越长。")]
         public float TerritorySecondsPerCell=.8f;
@@ -155,7 +162,14 @@ namespace HighLevelWar
                 default:return Slash;
             }
         }
-        public void ValidateMovement(){foreach(var unit in Units)unit.ValidateMovement();}
+        private bool MovementTimingValid=>CrownUnitPoses.PositiveFinite(MovementCellsPerSecond) &&
+            CrownUnitPoses.PositiveFinite(1f/MovementCellsPerSecond) &&
+            float.IsFinite(MovementEndpointSpeedRatio) && MovementEndpointSpeedRatio>=0f && MovementEndpointSpeedRatio<=1f;
+        public void ValidateMovement()
+        {
+            if(!MovementTimingValid)throw new InvalidOperationException("Invalid ordinary movement presentation timing");
+            foreach(var unit in Units)unit.ValidateMovement();
+        }
         public void ValidateHeroHalo()
         {
             if(!CrownUnitPoses.PositiveFinite(HeroHaloSize.x) || !CrownUnitPoses.PositiveFinite(HeroHaloSize.y) ||
@@ -169,9 +183,9 @@ namespace HighLevelWar
         private void OnValidate()
         {
             dyeExclusionIndex=null;
+            if(!MovementTimingValid)Debug.LogError("Invalid ordinary movement presentation timing",this);
             foreach(var unit in Units)
             {
-                if(!CrownUnitPoses.PositiveFinite(unit.MovementSpeed))Debug.LogError(unit.UnitId+": invalid movement speed",this);
                 if(!CrownUnitPoses.PositiveFinite(unit.MapSize))Debug.LogError(unit.UnitId+": invalid model size",this);
             }
         }
@@ -182,12 +196,10 @@ namespace HighLevelWar
                 throw new InvalidOperationException("Invalid territory transition or capture flag timing");
             ValidateHeroHalo();
             ValidateDyeExclusions();
+            ValidateMovement();
             // Unit animation frames, timing, sounds and conditions are owned by CrownAnimationData assets.
             foreach(var unit in Units)
-            {
-                unit.ValidateMovement();
-                if(!CrownUnitPoses.PositiveFinite(unit.MapSize) || !CrownUnitPoses.PositiveFinite(unit.MovementSpeed))throw new InvalidOperationException(unit.UnitId+": invalid model layout");
-            }
+                if(!CrownUnitPoses.PositiveFinite(unit.MapSize))throw new InvalidOperationException(unit.UnitId+": invalid model layout");
             DataApi.SetData(this);
         }
         protected override void OnUnload(){dyeExclusionIndex=null;DataApi.ReleaseData<CrownPresentationData>();}

@@ -58,7 +58,7 @@ Northern_BearCavalry_Axe沿Primary挥斩/下劈；由骑手月刃斧攻击，步
 
 单位、攻击、模型和技能表位于`Assets/Resources/Crown/Data/`的CrownUnitCsvData、CrownAttackCsvData、CrownUnitModelCsvData、CrownSkillCsvData。双语名称/描述键`CROWN_UNIT_NOR_BRC_NAME/DESC`。
 
-运行帧`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_BearCavalry/`，完整原图在`ArtSources/Animations/Originals/`镜像目录；原始姿态表在`ArtSources/Animations/Originals/Crown/Art/Units/Sheets/Northern_BearCavalry/`。独立头像`Crown_NOR_BRC_Portrait`位于Units/Portraits，全身预览`Crown_NOR_BRC_Preview`位于Units/Previews。正式布局由CrownPresentationData维护，原图与运行精度关系由既有导出manifest记录。
+运行帧`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_BearCavalry/`，完整原图在`ArtSources/Animations/Originals/`镜像目录；原始姿态表在`ArtSources/Animations/Originals/Crown/Art/Units/Sheets/Northern_BearCavalry/`。独立头像`Crown_NOR_BRC_Portrait`位于Units/Portraits，全身预览`Crown_IdlePreview_Northern_BearCavalry`位于Units/Previews。正式布局由CrownPresentationData维护，原图与运行精度关系由既有导出manifest记录。
 
 
 

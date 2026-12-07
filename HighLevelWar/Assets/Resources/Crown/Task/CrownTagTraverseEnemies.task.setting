@@ -1,0 +1,38 @@
+{
+  "TaskType": "BehaviorTree",
+  "BindingContext": "TaskContextCrownTagEffect",
+  "Root": "Root",
+  "Nodes": [
+    {
+      "Name": "Root",
+      "Type": "BbxCommon.TaskBtRoot",
+      "Fields": {},
+      "ConnectPoints": {
+        "Tasks": [
+          "ApplyFlag"
+        ]
+      },
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    },
+    {
+      "Name": "ApplyFlag",
+      "Type": "HighLevelWar.TaskOnceCrownUnitFlag",
+      "Fields": {
+        "Flags": {
+          "Source": "Value",
+          "Value": "TraverseEnemies"
+        }
+      },
+      "ConnectPoints": {},
+      "Conditions": {
+        "Enter": [],
+        "During": [],
+        "Exit": []
+      }
+    }
+  ]
+}

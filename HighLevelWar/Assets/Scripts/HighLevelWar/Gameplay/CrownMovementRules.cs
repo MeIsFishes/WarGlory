@@ -9,12 +9,15 @@ namespace HighLevelWar
             var s=c.State;
             if(!CrownActionScheduling.CanStart(c,action))return false;
             if(action.SequentialIntent && (c.Movements.Count>0 || s.Phase!=CrownPhase.Ready))return false;
-            if((s.Phase!=CrownPhase.Ready && !(s.Phase==CrownPhase.Presenting && s.PresentationPlayer==s.CurrentPlayer && s.PhaseAfterPresentation==CrownPhase.Ready && s.Winner==-2)) || action.Kind>CrownActionKind.Scatter || action.Kind==CrownActionKind.Capture)return false;
+            if((s.Phase!=CrownPhase.Ready && !(s.Phase==CrownPhase.Presenting && s.PresentationPlayer==s.CurrentPlayer && s.PhaseAfterPresentation==CrownPhase.Ready && s.Winner==-2)) ||
+                action.Kind is not (CrownActionKind.Wait or CrownActionKind.Attack or CrownActionKind.Heal or CrownActionKind.Scatter or CrownActionKind.AttackSettlementDefense))return false;
             var unit=s.Units.Find(u=>u.Id==action.Unit);
             if(unit==null || unit.Acted || unit.Owner!=s.CurrentPlayer || action.Player!=s.CurrentPlayer || c.MovementFor(unit.Id)!=null)return false;
             if(!action.QueuedIntent && action.Revision!=s.Revision)return false;
             if(action.QueuedIntent && action.QueuedOwnTurn!=s.Armies[action.Player].Info.OwnTurn)return false;
             if(action.Kind is CrownActionKind.Attack or CrownActionKind.Heal && !s.Units.Exists(x=>x.Id==action.Target && x.Hp>0))return false;
+            if(action.Kind==CrownActionKind.AttackSettlementDefense &&
+                CrownSettlementDefenseRules.AttackProblem(s,unit,action.Destination,CrownBoardRules.Map(s).Buildings.Find(site=>site.Id==action.Building),action.AttackId,out _)!=null)return false;
             if(action.Path==null || action.Path.Count==0)return false;
             if(CrownBoardRules.ValidatePath(s,unit,action.Path,action.Destination)!=null)return false;
             float speed=CrownUnitModelRules.MovementPoses(unit).MovementSpeed;

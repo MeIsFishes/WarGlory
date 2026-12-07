@@ -271,6 +271,9 @@ namespace HighLevelWar
             var owned=unit.Skills[ownedIndex];
             if(skill.UsesAttackAction && unit.Acted && !skill.FreeAttackActionOnSelf)return LocApi.GetLocText("CROWN_SKILL_ACTION_USED");
             if(unit.Sp<Cost(unit,skill))return LocApi.GetLocText("CROWN_SKILL_SP_LOW");
+            var economy=state.Armies[unit.Owner].Economy;
+            if(skill.GoldCost>0 && economy.Gold<skill.GoldCost)return LocApi.GetLocText("CROWN_SKILL_GOLD_LOW");
+            if(skill.FoodCost>0 && economy.Food<skill.FoodCost)return LocApi.GetLocText("CROWN_SKILL_FOOD_LOW");
             if(owned.ReadyOwnTurn>state.Armies[unit.Owner].Info.OwnTurn)return LocApi.GetLocText("CROWN_SKILL_COOLING");
             if(!string.IsNullOrEmpty(skill.RequiredBuff) && !unit.Buffs.Exists(x=>x.Kind==Enum.Parse<CrownBuffKind>(skill.RequiredBuff)))return LocApi.GetLocText("CROWN_SKILL_NO_EFFECT");
             TaskContextCrownSkill query=null;
@@ -503,6 +506,12 @@ namespace HighLevelWar
                                 entry.AimArea=new UnityEngine.RectInt(area.Anchor.X,area.Top,area.Width,area.Height);
                                 state.Events[i]=entry;
                             }
+                        }
+                        if(skill.GoldCost>0 || skill.FoodCost>0)
+                        {
+                            var economy=state.Armies[unit.Owner].Economy;
+                            economy.Gold-=skill.GoldCost;
+                            economy.Food-=skill.FoodCost;
                         }
                         unit.Sp-=Cost(unit,skill);int index=unit.Skills.FindIndex(x=>x.Id==skill.Id);var owned=unit.Skills[index];
                         owned.ReadyOwnTurn=checked(state.Armies[unit.Owner].Info.OwnTurn+skill.Cooldown);SetCooldown(unit,index,owned);

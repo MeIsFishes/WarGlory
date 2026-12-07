@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BbxCommon;
 
 namespace HighLevelWar
@@ -7,6 +8,9 @@ namespace HighLevelWar
     {
         internal CrownBattleState State;
         internal CrownUnitState Unit, Target;
+        internal CrownBuildingState Settlement;
+        internal TaskContextCrownBuff DispatchScope;
+        private HashSet<(string SourceId,int TargetId)> affectedTargets;
         internal System.Collections.Generic.List<CrownAttackDeath> Deaths;
         internal int Player;
         internal int CompletedCallbacks;
@@ -21,8 +25,15 @@ namespace HighLevelWar
         public enum EField { Unit }
         public override Type GetFieldEnumType()=>typeof(EField);
         protected override void RegisterFields()=>RegisterObject(EField.Unit,Unit);
+        internal bool TryAffectTargetOnce(string sourceId,int targetId)
+        {
+            affectedTargets??=SimplePool<HashSet<(string,int)>>.Alloc();
+            return affectedTargets.Add((sourceId,targetId));
+        }
         protected override void OnContextCollect()
         {
+            if(affectedTargets!=null){affectedTargets.Clear();affectedTargets.CollectToPool();affectedTargets=null;}
+            Settlement=null;DispatchScope=null;
             Events.RemoveAllListeners();State=null;Unit=Target=null;Deaths=null;Player=0;Event=default;CompletedCallbacks=0;
             HealingRoll=PrimaryHealing=0;Damage=null;EffectTriggered=false;
             AttackId=SkillId=TriggerSkillId=null;AttackTags=null;

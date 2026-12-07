@@ -149,6 +149,7 @@ namespace HighLevelWar.Editor
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode required");
             ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
+            using var ui=UiApi.EditorOperation.BeginPreloadedViewValidationScope();
             var records=new List<string>();
             void Check(bool value,string text){if(!value)throw new InvalidOperationException(text);records.Add("PASS "+text);}
             var states=new List<CrownBattleState>();
@@ -219,11 +220,11 @@ namespace HighLevelWar.Editor
                 var view=item.GetComponentInChildren<CrownSkillItemView>(true);
                 view.Select.onClick.Invoke();
                 Check(clicks==0,"passive click callback cannot select it even when invoked directly");
-                Check(!view.Select.interactable && !view.Selection.enabled && !view.SpCostIcon.gameObject.activeSelf && view.Icon.material==view.Icon.defaultMaterial,"passive icon uses normal material without selection or SP cost");
+                Check(!view.Select.interactable && !view.Selection.enabled && view.Costs.VisibleCount==0 && view.Icon.material==view.Icon.defaultMaterial,"passive icon uses normal material without selection or SP cost");
                 var construct=DataApi.GetData<CrownSkillCsvData>("construct");
                 item.Bind(construct,0,true,_=>clicks++,()=>"passive",true,null);
                 view.Select.onClick.Invoke();
-                Check(clicks==0 && !view.Select.interactable && !view.Selection.enabled && !view.SpCostIcon.gameObject.activeSelf,"construct passive cannot be selected or cast");
+                Check(clicks==0 && !view.Select.interactable && !view.Selection.enabled && view.Costs.VisibleCount==0,"construct passive cannot be selected or cast");
                 Check(view.Icon.texture==ResourceApi.LoadSprite("Crown_Skill_Construct").texture && view.Icon.texture.width==76 && view.Icon.texture.height==76,"construct shows the measured wrench and gear icon");
                 var reload=DataApi.GetData<CrownSkillCsvData>("reload");
                 item.Bind(reload,0,false,null,null,true,null);

@@ -1,0 +1,9 @@
+{
+  "id": "idleB-paint",
+  "prompt": "Make one polished stationary fantasy infantry sprite in the exact pose shown in image 1, with the finish and two-tip wide crescent prop from image 2. Replace the damaged patch on the prop edge as part of one clean whole-character painting. Keep hands, feet, sleeve angles, shoulder height, crop and the prop position exactly aligned with image 1; follow image 2's wide blue-gray steel face and 2 clearly readable ends. One coherent object, no stray or duplicate fragment. Flat 3/4 view, hand-painted medium detail wool, clean alpha.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/idleB.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/idleA-paint.png"
+  ],
+  "filename": "C:\\Users\\Administrator\\.codex\\generated_images\\01a250b2-adea-7442-b1e5-da1ed02083b3\\exec-23419850-49cb-46e8-8905-cd45d621018a.png"
+}

@@ -1,0 +1,14 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Anse_Village_North_DesertNomads_Stage2",
+  "Width": 1254,
+  "Height": 1254,
+  "SourceHash": "b3e06e3b952ad195185fe6aad21aacd7f9d18b1c6b020af68fc23c64a694be3c",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_anse_village_north.json",
+  "LayoutHash": "ce091e77a125ec9c2e361ca2759f68529901416badd8416d9790c53a350633f9",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/DesertNomads/Crown_Anse_Village_North_DesertNomads_Stage2.png",
+  "AtlasColumns": 1,
+  "AtlasRows": 1,
+  "Roads": "Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths.",
+  "Vegetation": "Source-aligned gray-olive leaves and crop entities; optional plantless states render empty protective masks."
+}

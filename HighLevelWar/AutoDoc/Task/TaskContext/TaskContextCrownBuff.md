@@ -14,6 +14,8 @@
 - `Unit`，`CrownUnitState`，攻击、治疗、出生或完成移动的主体；条件可空，回合事件不需要；默认null。
 - `AttackId`，`string`，本次实际攻击或治疗方式；条件可空，回合及出生事件可空，默认null；用于按实际方式判定装填与治疗溅射。装填节点UseAttackReloadTurns启用时读取该方式的ReloadTurns；反击同样使用发起者武器和Owner回合。
 - `Player`，`int`，事件所属玩家；攻击/治疗为发起者Owner，回合事件为该回合所属方；默认0，-1表示中立按完整轮数计时，其余须为有效玩家编号。
+- `Settlement`，`CrownBuildingState`，占领完成后的据点，只在 SettlementCaptured 提供。
+- `DispatchScope`，`TaskContextCrownBuff`，被动回调借用的原事件上下文。范围效果按来源与目标去重，去重集合随原事件回池，子回调不持久化。
 - `Event`，`CrownCombatEventKind`，本次事件；不可空，默认AttackCompleted，OwnTurnStarted表示所属方回合开始。
 - `Events`，`MessageHandler<CrownCombatEventKind>`，本次同步图或技能效果作用域的事件通道；不可空，默认空订阅集合。
 

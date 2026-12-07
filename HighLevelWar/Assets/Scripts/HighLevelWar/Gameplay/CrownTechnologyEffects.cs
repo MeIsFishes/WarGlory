@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using BbxCommon;
 namespace HighLevelWar
 {
-    public enum ECrownTechnologyEffect { Invalid=0, RewardDeaths=1, ApplySpawnMovement=2, InstantReload=5, HealingSplash=6, ApplyArmorShred=7, ExpireArmorShred=8, ConsumeSpawnMovement=9, RestoreSp=10 }
+    public enum ECrownTechnologyEffect { Invalid=0, RewardDeaths=1, ApplySpawnMovement=2, InstantReload=5, HealingSplash=6, ApplyArmorShred=7, ExpireArmorShred=8, ConsumeSpawnMovement=9, RestoreSp=10, CaptureSpawn=11, TurnEndHeal=12, SkillCompletedAttributes=13 }
     public static class CrownTechnologyEffects
     {
         internal const string SpawnSource="technology:spawn-movement";
@@ -27,6 +27,12 @@ namespace HighLevelWar
             var state=context.State;if(state==null)return false;
             switch(operation)
             {
+                case ECrownTechnologyEffect.CaptureSpawn:
+                    return SpawnAtCapturedSettlement(context);
+                case ECrownTechnologyEffect.TurnEndHeal:
+                    return HealAtTurnEnd(context);
+                case ECrownTechnologyEffect.SkillCompletedAttributes:
+                    return GrantSkillCompletionAttributes(context);
                 case ECrownTechnologyEffect.ApplyArmorShred:
                     if(context.Event!=CrownCombatEventKind.AttackStarted || context.Unit==null)return false;
                     if(context.Target==null || context.Target.Hp<=0)return true;
@@ -136,13 +142,73 @@ namespace HighLevelWar
         public static void EndBattle(CrownBattleState state)
         {CrownDelayedAreaRules.Clear(state);foreach(var unit in state.Units)ClearMovement(unit);}
 
+        private static bool SpawnAtCapturedSettlement(TaskContextCrownBuff context)
+        {
+            var settlement=context.Settlement;
+            if(context.Event!=CrownCombatEventKind.SettlementCaptured || settlement==null || settlement.Owner!=context.Player)return false;
+            string ids=CrownTaskInputs.Text(context,"SpawnUnitIds");
+            if(ids.Length==0)return false;
+            var state=context.State;
+            var candidates=SimplePool<List<(string Id,CrownCell Cell)>>.Alloc();
+            try
+            {
+                foreach(string id in ids.Split('|'))
+                {
+                    var unit=DataApi.GetData<CrownUnitCsvData>(id);
+                    if(unit==null)throw new ArgumentException("Unknown capture reward unit "+id);
+                    if(CrownEconomyRules.LocalDeploymentCell(state,settlement,unit,out var cell,ritualDeployment:false))
+                        candidates.Add((id,cell));
+                }
+                if(candidates.Count==0)return true;
+                int index=candidates.Count==1?0:(int)CrownCombatRules.NextRandom(state,(uint)candidates.Count);
+                var choice=candidates[index];
+                var spawned=CrownEconomyRules.AddUnit(state,choice.Id,settlement.Owner,choice.Cell,true);
+                var definition=CrownBoardRules.Map(state).Buildings.Find(site=>site.Id==settlement.Id);
+                CrownPresentation.RecordRecruitment(state,spawned,definition.Name);
+                return true;
+            }
+            finally{candidates.Clear();candidates.CollectToPool();}
+        }
+
+        private static bool HealAtTurnEnd(TaskContextCrownBuff context)
+        {
+            if(context.Event!=CrownCombatEventKind.OwnTurnEnded || context.Unit==null || context.DispatchScope==null)return false;
+            int range=checked((int)context.GetBlackBoardLongValue("Range"));
+            int amount=checked((int)context.GetBlackBoardLongValue("Amount"));
+            if(range<0 || amount<=0)return false;
+            var state=context.State;
+            var source=context.Unit;
+            foreach(var target in state.Units)
+            {
+                if(target.Hp<=0 || !CrownTeamRules.SameTeam(state,source.Owner,target.Owner) ||
+                    CrownHealingRules.Distance(source,source.Cell,target)>range ||
+                    target.Hp>=CrownBoardRules.UnitData(target).Hp || !CrownBoardRules.UnitVisible(state,source.Owner,target) ||
+                    !context.DispatchScope.TryAffectTargetOnce(context.SourceId,target.Id))continue;
+                CrownHealingRules.ApplySingle(state,source,target,amount,regeneration:true);
+            }
+            return true;
+        }
+
+        private static bool GrantSkillCompletionAttributes(TaskContextCrownBuff context)
+        {
+            var unit=context.Unit;
+            if(context.Event!=CrownCombatEventKind.SkillCompleted || unit==null)return false;
+            string ids=CrownTaskInputs.Text(context,"CompletedSkillIds");
+            if(unit.Hp<=0 || Array.IndexOf(ids.Split('|'),context.SkillId)<0)return true;
+            var source=CrownTaskInputs.Source(context,context.SourceId,context.SourceName);
+            source.Id=context.SourceId;
+            source.Duration=LocApi.GetLocText("CROWN_HERO_BUFF_CURRENT_TURN");
+            CrownBuffRules.SetTimedAttributes(unit,source,unit.Owner,CrownBuffRules.OwnTurn(context.State,unit.Owner));
+            return true;
+        }
+
         private static bool Unfiltered(CrownAttributeSource source)=>string.IsNullOrEmpty(source.UnitId) && string.IsNullOrEmpty(source.ExcludedUnitId) &&
             source.AllTags==0 && source.AnyTags==0 && source.ExcludedTags==0 && (source.AnyUnitIds==null || source.AnyUnitIds.Length==0);
 
     }
-    public enum CrownHitStatusOperation { StunWithDamage, Bleed }
+    public enum CrownHitStatusOperation { StunWithDamage, Bleed, Poison }
 
-    [TaskComment("主动普攻准备时登记本击附伤和眩晕，流血在命中结算后施加")]
+    [TaskComment("攻击准备时登记附伤和眩晕或反施中毒，实际命中后施加流血和中毒")]
     public sealed class TaskOnceCrownHitStatus : TaskOnceBase
     {
         private CrownHitStatusOperation operation;
@@ -154,9 +220,18 @@ namespace HighLevelWar
         protected override EOnceState OnExecute()
         {
             var c=(TaskContextCrownBuff)TaskContext;
-            var damage=c.Damage;var round=damage?.AttackRound;var target=damage?.Target;
-            if(round==null || c.Unit!=damage.Actor || target==null || !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner) ||
-                damage.AttackId!=CrownTaskInputs.Text(c,"AttackIdFilter"))return EOnceState.Succeeded;
+            var damage=c.Damage;var round=damage?.AttackRound;
+            if(round==null)return EOnceState.Succeeded;
+            bool incomingPoison=operation==CrownHitStatusOperation.Poison && c.Event==CrownCombatEventKind.DamagePreparing;
+            var target=incomingPoison?damage.Actor:damage.Target;
+            if(c.Unit!=(incomingPoison?damage.Target:damage.Actor) || target==null ||
+                !CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))return EOnceState.Succeeded;
+            // The group records each target after its first strike, including fully blocked strikes.
+            if(incomingPoison && ((damage.DamageTags&ECrownAttackTag.Melee)==0 || round.ReceivedAttackTargets.Contains(c.Unit.Id)))
+                return EOnceState.Succeeded;
+            string attackFilter=CrownTaskInputs.Text(c,"AttackIdFilter");
+            if((operation!=CrownHitStatusOperation.Poison || attackFilter.Length>0) && damage.AttackId!=attackFilter)
+                return EOnceState.Succeeded;
             int amount=checked((int)c.GetBlackBoardLongValue("Amount")),turns=checked((int)c.GetBlackBoardLongValue("Turns"));
             if(amount<=0 || turns<=0)return EOnceState.Failed;
             switch(operation)
@@ -174,10 +249,18 @@ namespace HighLevelWar
                     }
                     return EOnceState.Succeeded;
                 case CrownHitStatusOperation.Bleed:
-                    if(c.Event!=CrownCombatEventKind.DamageCompleted || damage.Loss.DamageRoll<=0)return EOnceState.Succeeded;
+                case CrownHitStatusOperation.Poison:
+                    if(!incomingPoison && (c.Event!=CrownCombatEventKind.DamageCompleted || damage.Loss.DamageRoll<=0))
+                        return EOnceState.Succeeded;
                     int maximum=checked((int)c.GetBlackBoardLongValue("MaxLayers"));
                     if(maximum<=0)return EOnceState.Failed;
-                    if(target.Hp>0)CrownBuffRules.Bleed(c.Unit,target,c.SkillId,amount,turns,maximum);
+                    if(target.Hp>0)
+                    {
+                        var kind=operation==CrownHitStatusOperation.Poison?CrownBuffKind.Poisoned:CrownBuffKind.Bleeding;
+                        if(kind==CrownBuffKind.Poisoned)
+                            amount=CrownAttributeRules.ForUnit(c.Unit).Attribute(ECrownAttribute.PoisonDamage).Value(1,baseValue:amount);
+                        CrownBuffRules.AddLifeLossLayer(kind,c.Unit,target,c.SkillId,amount,turns,maximum);
+                    }
                     return EOnceState.Succeeded;
                 default:return EOnceState.Failed;
             }

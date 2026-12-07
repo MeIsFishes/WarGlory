@@ -1,0 +1,13 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Settlement_Whole_VillageGranary_Goblin",
+  "Width": 1254, "Height": 1254,
+  "SourceHash": "645c8fce8ac08e5f6142e902dea40bfa2a7582d76deaa349dcd64af9302e0187",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_village_north.json",
+  "LayoutHash": "0ef81b08dd8305647a6ccd595ecf0ecdd16b04c58b50a1918b3baa210d4ab1a8",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_Whole_VillageGranary_Goblin.png",
+  "AtlasColumns": 1, "AtlasRows": 1,
+  "Roads": "Rasterized from registered layout nodes and sampled vector paths",
+  "Vegetation": "Source-aligned edge vegetation and solid foliage protection masks",
+  "Ground": "Source-aligned grayscale contact mask, with fixed pixels inherited from the preceding state"
+}

@@ -24,6 +24,7 @@ namespace HighLevelWar
                 throw new ArgumentException("Missing unoccupied settlement: "+LayoutId+":"+templateId);
             }
             foreach(var model in Models)if(model.Faction==faction&&(model.State==state||Placeholder))return model;
+            if(faction==CrownFaction.DesertNomads)return Find(CrownFaction.Empire,state);
             if(Models.Length>0)throw new ArgumentException("Missing faction settlement state: "+LayoutId+":"+faction+":"+state);
             return null;
         }

@@ -313,6 +313,36 @@
           "height": 1
         }
       ]
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "anse-blade-4",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Blade_DesertNomads_Empty",
+      "MirrorX": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "anse-blade-4",
+      "State": "anse-blade-1",
+      "ModelSpriteKey": "Crown_Anse_Blade_DesertNomads_Stage1",
+      "MirrorX": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "anse-blade-4",
+      "State": "anse-blade-2",
+      "ModelSpriteKey": "Crown_Anse_Blade_DesertNomads_Stage2",
+      "MirrorX": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
     }
   ],
   "UnoccupiedModels": [

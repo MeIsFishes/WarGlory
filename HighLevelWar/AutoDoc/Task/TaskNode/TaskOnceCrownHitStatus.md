@@ -4,8 +4,8 @@ TaskOnceCrownHitStatus，HighLevelWar.TaskOnceCrownHitStatus。
 
 ## 2. 节点功能
 
-筛选具名攻击对敌方的命中。击晕模式在伤害准备时按主动普通攻击组抽样，将加值和击晕期限写入本击载荷。目标承受本击后仍存活时施加击晕。流血保存独立到期层，满层刷新最早到期的一层。成功跳过不满足条件的事件，非法效果数值返回失败。
+击晕模式在主动普通攻击的伤害准备时抽样，登记本击附伤及眩晕。流血和中毒在命中后给目标增加一层，满层时刷新最早到期的一层。中毒模式也可在伤害准备时向敌方近战攻击者反施中毒，同一攻击组对同一受击者触发一次。
 
 ## 3. 字段列表
 
-- `Operation`，`CrownHitStatusOperation`，效果类型。不可空，默认 `StunWithDamage`。该值表示主动普攻击晕和附伤，`Bleed` 表示为目标施加流血层。
+- `Operation`，`CrownHitStatusOperation`，效果类型。不可空，默认 `StunWithDamage`。`StunWithDamage` 登记主动普攻的附伤及眩晕，`Bleed` 施加流血层，`Poison` 按事件施加命中或受击中毒层。

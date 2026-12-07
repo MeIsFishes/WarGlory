@@ -122,16 +122,14 @@ namespace HighLevelWar.Editor
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode only");
             var catalog=AssetDatabase.LoadAssetAtPath<CrownMapCatalogData>(Data+"CrownMapCatalogData.asset");
-            var rules=AssetDatabase.LoadAssetAtPath<CrownRulesData>(Data+"CrownRulesData.asset");
             var draft=UnityEngine.Object.Instantiate(catalog);
             try
             {
                 ApplyVillageRevision(draft);CrownMapAuthoringValidation.Validate(draft);
-                Undo.RecordObjects(new UnityEngine.Object[]{catalog,rules},"Spawn village model and income");
+                Undo.RecordObject(catalog,"Spawn village model and income");
                 EditorUtility.CopySerialized(draft,catalog);
-                rules.HeadquartersFood=100;rules.HeadquartersGold=40;rules.HeadquartersFoodPerTier=25;rules.HeadquartersGoldPerTier=10;
-                EditorUtility.SetDirty(catalog);EditorUtility.SetDirty(rules);AssetDatabase.SaveAssets();
-                return "Spawn model corrected; village income revision "+catalog.VillageIncomeRevision+"; HQ 100/40, 125/50, 150/60";
+                EditorUtility.SetDirty(catalog);AssetDatabase.SaveAssets();
+                return "Spawn model corrected; village income revision "+catalog.VillageIncomeRevision;
             }
             finally{UnityEngine.Object.DestroyImmediate(draft);}
         }
@@ -193,7 +191,7 @@ namespace HighLevelWar.Editor
                 Undo.RecordObject(catalog,"Install headquarters");
                 EditorUtility.CopySerialized(draft,catalog);
                 var rules=AssetDatabase.LoadAssetAtPath<CrownRulesData>(Data+"CrownRulesData.asset");
-                Undo.RecordObject(rules,"Headquarters economy");rules.InitialFood=200;rules.InitialGold=50;rules.HeadquartersFood=100;rules.HeadquartersGold=40;rules.HeadquartersFoodPerTier=25;rules.HeadquartersGoldPerTier=10;
+                Undo.RecordObject(rules,"Initial resources");rules.InitialFood=200;rules.InitialGold=50;
                 EditorUtility.SetDirty(catalog);EditorUtility.SetDirty(rules);AssetDatabase.SaveAssets();ResourcesDictionaryBuilder.BuildResourcesDictionary();
                 return log+"Installed 6 headquarters models / "+catalog.Maps.Count+" maps";
             }

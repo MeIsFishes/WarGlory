@@ -1,0 +1,130 @@
+{
+  "visual": "Northern_Streltsy",
+  "referenceBardiche": "../northern-streltsy-idle-20261207/components/Bardiche.png",
+  "standardColors": "../northern-streltsy-idle-20261207/plates/Idle-A.png",
+  "guides": "blade-registration.json and the intermediate plates establish grip and full two-point crescent; each final body and axe are painted in a single image.",
+  "frames": [
+    {
+      "id": "idleA",
+      "key": "Crown_NOR_STR_Pose_01",
+      "painting": "plates/idleA-paint.png",
+      "prompt": "Redraw a single genuine transparent square tactical-game sprite as a clean whole painting. Image 1 is the exact desired full-body pose, anatomy, axe position and proportions, but it may contain temporary cut-and-paste edge breaks and bits of old blade: use it as your geometry template and REMOVE ALL pasted joins, remove all ghost lines and duplicate silver fragments and redraw one continuous weapon and two convincing gloved wrists. Do not change the locations of his boots, head, silhouette or hand centers. Image 2 is the strict polished style and source-blue palette: same Northern man and dark blue dye-ready diamond quilted coat, cream fur clumps, gloves, cap, caramel accents, simple leather grain, smooth hand-painted clear outlines and restrained medium detail. MATCH BLUE cloth and material values. Image 3 is the exact Russian bardiche head silhouette: a WIDE BELL-BELLIED long axe head with two clearly distinct horns and one convex cutting edge. Copy the broad steel face exactly, its upperside horn extends visibly past the upper mounting collar (do not omit it), lower horn curves inward, stops BEFORE the wood and has a small air gap to the shaft, prominent blade belly remains broad. One top steel collar only, small steel butt cap, straight and unbroken long wood pole exactly through the finger centers. Viewed on the opposite face it remains the same full broad two-ended crescent. NO NARROW SINGLE-TOOTH SICKLE, scythe shape, one-horn blade, uniform thin strip, dark cut-out notches or floating blade. Upper and lower horn both must remain real steel. One object continuous pole. Keep the image visually sharp, finished, clean controlled alpha edges, no noise, blur, thick cartoon outlines, gritty realism, background, shadow or transparency checker. Same body scale and readable exact complete frame. Neutral upright idle A. Same exact feet and two-hand resting pose in Image 1. Carry on the forward-right diagonal and blade on the far lower-right side of the rising shaft. Do not paint the gun from any other picture; a separately layered holstered gun is attached behind the body.",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/idleA.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png"
+      ]
+    },
+    {
+      "id": "idleB",
+      "key": "Crown_NOR_STR_Pose_02",
+      "painting": "plates/idleB-paint.png",
+      "prompt": "Make one polished stationary fantasy infantry sprite in the exact pose shown in image 1, with the finish and two-tip wide crescent prop from image 2. Replace the damaged patch on the prop edge as part of one clean whole-character painting. Keep hands, feet, sleeve angles, shoulder height, crop and the prop position exactly aligned with image 1; follow image 2's wide blue-gray steel face and 2 clearly readable ends. One coherent object, no stray or duplicate fragment. Flat 3/4 view, hand-painted medium detail wool, clean alpha.",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/idleB.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/idleA-paint.png"
+      ],
+      "renderedPlate": "plates/idleB-steel.png",
+      "paletteAdjustment": "Neutral steel correction near blade, existing luminance and alpha preserved."
+    },
+    {
+      "id": "shot",
+      "key": "Crown_Northern_Streltsy_PrimaryAttack_01",
+      "painting": "plates/shot-paint.png",
+      "prompt": "Redraw a single genuine transparent square tactical-game sprite as a clean whole painting. Image 1 is the exact desired full-body pose, anatomy, axe position and proportions, but it may contain temporary cut-and-paste edge breaks and bits of old blade: use it as your geometry template and REMOVE ALL pasted joins, remove all ghost lines and duplicate silver fragments and redraw one continuous weapon and two convincing gloved wrists. Do not change the locations of his boots, head, silhouette or hand centers. Image 2 is the strict polished style and source-blue palette: same Northern man and dark blue dye-ready diamond quilted coat, cream fur clumps, gloves, cap, caramel accents, simple leather grain, smooth hand-painted clear outlines and restrained medium detail. MATCH BLUE cloth and material values. Image 3 is the exact Russian bardiche head silhouette: a WIDE BELL-BELLIED long axe head with two clearly distinct horns and one convex cutting edge. Copy the broad steel face exactly, its upperside horn extends visibly past the upper mounting collar (do not omit it), lower horn curves inward, stops BEFORE the wood and has a small air gap to the shaft, prominent blade belly remains broad. One top steel collar only, small steel butt cap, straight and unbroken long wood pole exactly through the finger centers. Viewed on the opposite face it remains the same full broad two-ended crescent. NO NARROW SINGLE-TOOTH SICKLE, scythe shape, one-horn blade, uniform thin strip, dark cut-out notches or floating blade. Upper and lower horn both must remain real steel. One object continuous pole. Keep the image visually sharp, finished, clean controlled alpha edges, no noise, blur, thick cartoon outlines, gritty realism, background, shadow or transparency checker. Same body scale and readable exact complete frame. The existing deliberate firing keyframe: same stock, two hands and composition of image 1. One straight matchlock rifle held by both hands; axe visibly planted vertically on the same plane as both feet, tip of upper fitting in direct visual support underneath rifle fore-end. Broad matching two-horn bardiche blade visible behind barrel; keep wide silhouette but look exactly like Image 3. No second gun, no flash or smoke (existing flash is added separately). Keep gun muzzle visible at right with safe margin.",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-all-frames-20261207/plates/shot-alt.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png"
+      ]
+    },
+    {
+      "id": "moveA",
+      "key": "Crown_NOR_STR_Move_01",
+      "painting": "plates/moveA-paint.png",
+      "prompt": "Redraw a single genuine transparent square tactical-game sprite as a clean whole painting. Image 1 is the exact desired full-body pose, anatomy, axe position and proportions, but it may contain temporary cut-and-paste edge breaks and bits of old blade: use it as your geometry template and REMOVE ALL pasted joins, remove all ghost lines and duplicate silver fragments and redraw one continuous weapon and two convincing gloved wrists. Do not change the locations of his boots, head, silhouette or hand centers. Image 2 is the strict polished style and source-blue palette: same Northern man and dark blue dye-ready diamond quilted coat, cream fur clumps, gloves, cap, caramel accents, simple leather grain, smooth hand-painted clear outlines and restrained medium detail. MATCH BLUE cloth and material values. Image 3 is the exact Russian bardiche head silhouette: a WIDE BELL-BELLIED long axe head with two clearly distinct horns and one convex cutting edge. Copy the broad steel face exactly, its upperside horn extends visibly past the upper mounting collar (do not omit it), lower horn curves inward, stops BEFORE the wood and has a small air gap to the shaft, prominent blade belly remains broad. One top steel collar only, small steel butt cap, straight and unbroken long wood pole exactly through the finger centers. Viewed on the opposite face it remains the same full broad two-ended crescent. NO NARROW SINGLE-TOOTH SICKLE, scythe shape, one-horn blade, uniform thin strip, dark cut-out notches or floating blade. Upper and lower horn both must remain real steel. One object continuous pole. Keep the image visually sharp, finished, clean controlled alpha edges, no noise, blur, thick cartoon outlines, gritty realism, background, shadow or transparency checker. Same body scale and readable exact complete frame. Walking contact A as image 1, both feet specifically same step and weight, preserve exact same holding geometry, two grips spaced at same distance and the exact 35 degree upward angle from lower left to upper right. Foreground leg trails and far leg leads at picture-right. Keep the blade on the lower-right side of shaft; axe carries uneventfully. Do not paint the gun from any other picture; a separately layered holstered gun is attached behind the body.",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/moveA.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png"
+      ]
+    },
+    {
+      "id": "moveB",
+      "key": "Crown_NOR_STR_Move_02",
+      "painting": "plates/moveB-aligned.png",
+      "prompt": "Make a minimal static sprite art correction. Image 1 is the finished blue-costume WALK pose we must retain. Preserve both boots, coat, face, head, both hands and EXACT same rising diagonal wooden pole, points, shaft angle and hand positions. Replace only the silhouette of the silver design on its upper-right end. It should be IDENTICAL to the broad two-tip silver shape in Image 2 with the SAME metal surface on the LOWER-RIGHT SIDE of the long brown diagonal. Image 1 shows the wrong upward-facing orientation; match exactly Image 2's two-point lower-right orientation, broad center and upper tip rising farther through the outside of that broad crescent, same one collar and same clear open gap between lower end and wood. Whole static sprite with transparent background, exact blue paint and outfit as source. No other changes, no extra objects.",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/moveB-paint.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/moveA-paint.png"
+      ]
+    },
+    {
+      "id": "meleeA",
+      "key": "Crown_Northern_Streltsy_MeleeAttack_01",
+      "painting": "plates/meleeA-paint.png",
+      "prompt": "Finish the single static fantasy game keyframe in image 1. Exact blue wool and cream trim colors from image 2. Preserve the figure parts, face, shoulder, boots and wrist positions of image 1, full body and pose. The crescent costume prop must be drawn as one broad curved two-point steel head attached to a single straight wooden shaft. Polish exactly one translucent curved blue highlight as in image 1 around the far prop head, one whole curve, no cut marks, no duplicate edge. No second character. Pure transparent background, crisp outlines, no haze. Exact same spatial arrangement as image 1.",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/meleeA.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png"
+      ]
+    },
+    {
+      "id": "meleeB",
+      "key": "Crown_Northern_Streltsy_MeleeAttack_02",
+      "painting": "plates/meleeB-paint.png",
+      "prompt": "Redraw a single genuine transparent square tactical-game sprite as a clean whole painting. Image 1 is the exact desired full-body pose, anatomy, axe position and proportions, but it may contain temporary cut-and-paste edge breaks and bits of old blade: use it as your geometry template and REMOVE ALL pasted joins, remove all ghost lines and duplicate silver fragments and redraw one continuous weapon and two convincing gloved wrists. Do not change the locations of his boots, head, silhouette or hand centers. Image 2 is the strict polished style and source-blue palette: same Northern man and dark blue dye-ready diamond quilted coat, cream fur clumps, gloves, cap, caramel accents, simple leather grain, smooth hand-painted clear outlines and restrained medium detail. MATCH BLUE cloth and material values. Image 3 is the exact Russian bardiche head silhouette: a WIDE BELL-BELLIED long axe head with two clearly distinct horns and one convex cutting edge. Copy the broad steel face exactly, its upperside horn extends visibly past the upper mounting collar (do not omit it), lower horn curves inward, stops BEFORE the wood and has a small air gap to the shaft, prominent blade belly remains broad. One top steel collar only, small steel butt cap, straight and unbroken long wood pole exactly through the finger centers. Viewed on the opposite face it remains the same full broad two-ended crescent. NO NARROW SINGLE-TOOTH SICKLE, scythe shape, one-horn blade, uniform thin strip, dark cut-out notches or floating blade. Upper and lower horn both must remain real steel. One object continuous pole. Keep the image visually sharp, finished, clean controlled alpha edges, no noise, blur, thick cartoon outlines, gritty realism, background, shadow or transparency checker. Same body scale and readable exact complete frame. A lower diagonal chop. Preserve same hands, leg position and weapon inclination as image 1. One coherent restrained blue-white downward wind arc flows down into actual cutting edge. Finish uninterrupted wind shape, no patches or detached wind fragments. Do not paint the gun from any other picture; a separately layered holstered gun is attached behind the body.",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/meleeB.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png"
+      ]
+    },
+    {
+      "id": "heavy",
+      "key": "Crown_NOR_STR_Pose_09",
+      "painting": "plates/heavy-paint.png",
+      "prompt": "Redraw a single genuine transparent square tactical-game sprite as a clean whole painting. Image 1 is the exact desired full-body pose, anatomy, axe position and proportions, but it may contain temporary cut-and-paste edge breaks and bits of old blade: use it as your geometry template and REMOVE ALL pasted joins, remove all ghost lines and duplicate silver fragments and redraw one continuous weapon and two convincing gloved wrists. Do not change the locations of his boots, head, silhouette or hand centers. Image 2 is the strict polished style and source-blue palette: same Northern man and dark blue dye-ready diamond quilted coat, cream fur clumps, gloves, cap, caramel accents, simple leather grain, smooth hand-painted clear outlines and restrained medium detail. MATCH BLUE cloth and material values. Image 3 is the exact Russian bardiche head silhouette: a WIDE BELL-BELLIED long axe head with two clearly distinct horns and one convex cutting edge. Copy the broad steel face exactly, its upperside horn extends visibly past the upper mounting collar (do not omit it), lower horn curves inward, stops BEFORE the wood and has a small air gap to the shaft, prominent blade belly remains broad. One top steel collar only, small steel butt cap, straight and unbroken long wood pole exactly through the finger centers. Viewed on the opposite face it remains the same full broad two-ended crescent. NO NARROW SINGLE-TOOTH SICKLE, scythe shape, one-horn blade, uniform thin strip, dark cut-out notches or floating blade. Upper and lower horn both must remain real steel. One object continuous pole. Keep the image visually sharp, finished, clean controlled alpha edges, no noise, blur, thick cartoon outlines, gritty realism, background, shadow or transparency checker. Same body scale and readable exact complete frame. Stronger recoil with same wider feet and bent knees exactly like image 1, tool close and restrained. Preserve both visible gripping fists and weapon angle, marked body lean, no additional items. Do not paint the gun from any other picture; a separately layered holstered gun is attached behind the body.",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/heavy.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png"
+      ]
+    },
+    {
+      "id": "fatigueA",
+      "key": "Crown_NOR_STR_Fatigue_01",
+      "painting": "plates/fatigueA-right.png",
+      "prompt": "Make only one local weapon edit in this already polished complete full-body tactical 2D sprite. Keep mouth/face, hat, coat and every hand exact. Keep the metal butt cap touching the ground and keep the existing wood SHAFT vertical in the SAME exact place and height. The steel crescent head currently sticks out LEFT of the vertical shaft close to the head. Mirror the steel silhouette across the undisturbed shaft so the entire projecting broad convex CUTTING FACE stretches to the RIGHT OF THE VERTICAL WOOD POLE, away from the man's face (user-specified screen right). Tip and lower heel both on right side, one upper collar stays in same mounting position. Preserve the genuine WIDE BELL-BELLIED TWIN-POINT BARDICHE shape exactly as Image 2 reflected horizontally to the RIGHT: upper pointed horn rising past the upper metal collar, big solid middle belly, distinctive lower free pointed horn curving back with air gap before pole, full broad amount of steel, not a narrow sickle or single curve. Existing wood, glove connection, body, cap, feet, posture and elbows exactly unchanged. Navy blue and pale clusters of fur clarity, same 1254 square-framing, same existing source shape and pure true transparency. No blur, halo, outlines or color bleed, no extra gun, effects or duplicate weapon. Use genuine crisp right-facing full silver crescent, x greater than the wood along its belly.",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/fatigueA-paint.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png"
+      ],
+      "renderedPlate": "plates/fatigueA-master.png",
+      "silhouette": "Accepted original master blade; mirrored and uniformly scaled without any shape warp."
+    },
+    {
+      "id": "fatigueB",
+      "key": "Crown_NOR_STR_Fatigue_02",
+      "painting": "plates/fatigueB-right.png",
+      "prompt": "A simple visual consistency edit of one idle fantasy game character resting with an upright pole prop. Keep the head, body, both gloves, feet and wood pole of image 1 exactly in place. Copy the finished broad silver crescent prop trim of image 2 onto the RIGHT side of the upright wood, away from the face, same two tapered ends, fresh transparent cutout with no fragments. Keep steel and blue winter coat finish matching image 2. Same exact canvas and existing pose with metal toe of prop resting level to boots. No extra person, text or shadow.",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/fatigueB-paint.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/fatigueA-right.png"
+      ],
+      "renderedPlate": "plates/fatigueB-master.png",
+      "silhouette": "Accepted original master blade; mirrored and uniformly scaled without any shape warp."
+    },
+    {
+      "id": "light",
+      "key": "Crown_NOR_STR_Pose_08",
+      "painting": "plates/light-paint.png",
+      "prompt": "Redraw a single genuine transparent square tactical-game sprite as a clean whole painting. Image 1 is the exact desired full-body pose, anatomy, axe position and proportions, but it may contain temporary cut-and-paste edge breaks and bits of old blade: use it as your geometry template and REMOVE ALL pasted joins, remove all ghost lines and duplicate silver fragments and redraw one continuous weapon and two convincing gloved wrists. Do not change the locations of his boots, head, silhouette or hand centers. Image 2 is the strict polished style and source-blue palette: same Northern man and dark blue dye-ready diamond quilted coat, cream fur clumps, gloves, cap, caramel accents, simple leather grain, smooth hand-painted clear outlines and restrained medium detail. MATCH BLUE cloth and material values. Image 3 is the exact Russian bardiche head silhouette: a WIDE BELL-BELLIED long axe head with two clearly distinct horns and one convex cutting edge. Copy the broad steel face exactly, its upperside horn extends visibly past the upper mounting collar (do not omit it), lower horn curves inward, stops BEFORE the wood and has a small air gap to the shaft, prominent blade belly remains broad. One top steel collar only, small steel butt cap, straight and unbroken long wood pole exactly through the finger centers. Viewed on the opposite face it remains the same full broad two-ended crescent. NO NARROW SINGLE-TOOTH SICKLE, scythe shape, one-horn blade, uniform thin strip, dark cut-out notches or floating blade. Upper and lower horn both must remain real steel. One object continuous pole. Keep the image visually sharp, finished, clean controlled alpha edges, no noise, blur, thick cartoon outlines, gritty realism, background, shadow or transparency checker. Same body scale and readable exact complete frame. Subtle leaning back away small recoil, axe still carried with both hands exactly with blade on the lower-right side of the rising shaft. Keep body and expressed weight on image 1. Do not paint the gun from any other picture; a separately layered holstered gun is attached behind the body.",
+      "references": [
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/light.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/plates/Idle-A.png",
+        "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-idle-20261207/components/Bardiche.png"
+      ]
+    }
+  ]
+}

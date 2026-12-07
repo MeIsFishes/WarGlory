@@ -15,13 +15,14 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_Streltsy_HitReaction_Light
-  Script: "\u8F7B\u53D7\u51FB\u5C0F\u5E45\u540E\u64A4\uFF0C\u4E3B\u4F53\u5B8C\u6574\u4E14\u4FDD\u6301\u6301\u68B0\u6216\u7FFC\u90E8\u7ED3\u6784\u3002"
+  Script: "\u8F7B\u5FAE\u540E\u64A4\u80A9\u5934\uFF0C\u706B\u67AA\u4ECD\u659C\u80CC\uFF0C\u53CC\u624B\u7A33\u4F4F\u6708\u5203\u65A7\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_STR_Pose_08
       Offset: {x: 0.3169868, y: -0.832854}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.98901105
+      RasterPadding: 0
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -29,6 +30,7 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4743738, y: 0.7607258, z: 0.06831136}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -40,17 +42,39 @@ MonoBehaviour:
   VisualId: Northern_Streltsy
   ConditionTask: CrownAnimationLightHit
   Kind: 1
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationHitPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1.1;Echo.ToScale,float,1;Echo.FromAlpha,float,0;Echo.ToAlpha,float,1;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

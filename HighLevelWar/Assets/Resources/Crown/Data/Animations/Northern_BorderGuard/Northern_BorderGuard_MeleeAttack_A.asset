@@ -15,14 +15,14 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: Northern_BorderGuard_MeleeAttack_A
-  Script: "Northern_BorderGuard MeleeAttack_A; complete authored pose(s); movement
-    alternates at 0.6 seconds.\n\u666E\u901A\u653B\u51FB\uFF1A\u7531\u8868\u73B0Task\u4ECE\u5019\u9009\u5E27\u5217\u8868\u7B49\u6982\u7387\u62BD\u53D6\u4E00\u5F20\uFF0C\u6574\u6B21\u52A8\u4F5C\u4FDD\u6301\u540C\u4E00\u5E27\u3002\u5019\u9009\u540D\u79F0\u4E2D\u7684Light/Heavy\u4EC5\u4E3A\u5386\u53F2\u8D44\u6E90\u6807\u8BC6\u3002"
+  Script: "\u524D\u523A\u4EE5\u5171\u7528\u5F85\u673A\u4E3A\u4EBA\u7269\u57FA\u51C6\uFF0C\u524D\u624B\u627F\u6258\u3001\u540E\u624B\u63A8\u8FDB\uFF0C\u53CC\u624B\u4E0E\u76F4\u77DB\u3001\u6574\u8EAB\u548C\u77DB\u5C16\u98CE\u75D5\u5F62\u6210\u5B8C\u6574\u59FF\u6001\uFF1B\u540E\u7EED\u8FD1\u6218\u5019\u9009\u6CBF\u77DB\u5C16\u4E0A\u6311\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_NOR_BDG_MeleeAttack_01
       Offset: {x: -0.6118796, y: -2.1495888}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.99598926
+      RasterPadding: 0
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -30,10 +30,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.508301, y: 0.7292476, z: 0.05381424}
     - SpriteKey: Crown_NOR_BDG_MeleeAttack_02
       Offset: {x: -0.36965507, y: -1.0343082}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.99591285
+      RasterPadding: 0
       Seconds: 1.2
       SourceUv:
         serializedVersion: 2
@@ -41,6 +43,7 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.4261506, y: 0.7022446, z: 0.05199023}
     DefaultFrameSeconds: 1.2
     Events:
     - Frame: 0
@@ -56,17 +59,38 @@ MonoBehaviour:
   VisualId: Northern_BorderGuard
   ConditionTask: CrownAnimationNotMoving
   Kind: 0
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
     ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: CrownAnimationActionPresentation
   PresentationTaskParameters: Motion.Enabled,bool,true;Motion.HoldEnd,bool,true;Motion.FromDistance,float,0;Motion.ToDistance,float,0.4;Motion.Delay,float,0;Motion.Duration,float,1.2;Echo.Enabled,bool,true;Echo.FromScale,float,1;Echo.ToScale,float,1.2;Echo.FromAlpha,float,1;Echo.ToAlpha,float,0;Echo.Delay,float,0;Echo.Duration,float,0.6
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

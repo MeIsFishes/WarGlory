@@ -4,7 +4,7 @@
 | Task图 | 图类型 | 绑定Context | 作用 |
 | --- | --- | --- | --- |
 | FrameAnimationSound | BehaviorTree | TaskContextFrameAnimationEvent | 向通用动画音效输出作用域提交一次播放请求。 |
-| CrownSkillPreparedAttack | BehaviorTree | TaskContextCrownSkill | 单体直接伤害前提交可配置施法者动画事件，随后复用公共攻击与原表现队列。 |
+| CrownSkillPreparedAttack | BehaviorTree | TaskContextCrownSkill | 单体伤害前提交可配置的施法者姿态或独立叠层，随后走公共攻击和原表现队列。 |
 | CrownAnimationSound | BehaviorTree | TaskContextCrownAnimationEvent | 复用事件 Audio.Key/Audio.Volume，图内声明其他播放选项并提交至业务声音作用域。 |
 | CrownPassiveAttributes | BehaviorTree | TaskContextCrownPassive | 从被动黑板注册单位实例属性、按等级重算成长及条件因素，或只读声明来源。 |
 | CrownIncomingDamage | BehaviorTree | TaskContextCrownIncomingDamage | 根据攻击来源标签累计本次减伤，供伤害规则及快照估算复用。 |

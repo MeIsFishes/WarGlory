@@ -8,10 +8,11 @@ namespace HighLevelWar
     public sealed class CrownUnitOrderPlan : PooledObject
     {
         public int Unit,Target=-1;
+        public string Building;
         public CrownActionKind Kind;
         public CrownCell Origin,Destination;
         public readonly List<CrownCell> Path=new();
-        protected override void OnCollect(){Unit=0;Target=-1;Kind=default;Origin=Destination=default;Path.Clear();}
+        protected override void OnCollect(){Unit=0;Target=-1;Building=null;Kind=default;Origin=Destination=default;Path.Clear();}
     }
     public static class CrownGroupOrderRules
     {
@@ -45,6 +46,7 @@ namespace HighLevelWar
         {
             Clear(plans);var state=battle.State;var target=CrownBoardRules.UnitAt(state,goal);
             if(target!=null && !CrownBoardRules.UnitVisible(state,state.CurrentPlayer,target))target=null;
+            var building=CrownBoardRules.BuildingAt(state,goal);
             var reserved=SimplePool<HashSet<CrownCell>>.Alloc();reserved.Clear();
             try
             {
@@ -63,10 +65,16 @@ namespace HighLevelWar
                         {path=CrownBoardRules.Path(state,unit,destination,null,reserved);kind=healing?CrownActionKind.Heal:CrownActionKind.Attack;}
                         else path=MarchPath(state,unit,goal,reserved,goalCenter);
                     }
+                    else if(CrownSettlementDefenseRules.AttackPosition(state,unit,building,out destination,attackId,reserved))
+                    {
+                        path=CrownBoardRules.Path(state,unit,destination,reserved:reserved);
+                        kind=CrownActionKind.AttackSettlementDefense;
+                    }
                     else path=MarchPath(state,unit,goal,reserved,goalCenter);
                     if(path==null || kind==CrownActionKind.Wait && path.Count==0)continue;
                     if(path.Count>0)destination=path[path.Count-1];else destination=unit.Cell;
                     var plan=ObjectPool<CrownUnitOrderPlan>.Alloc();plan.Unit=id;plan.Kind=kind;plan.Target=target?.Id??-1;plan.Origin=unit.Cell;plan.Destination=destination;plan.Path.AddRange(path);plans.Add(plan);
+                    if(kind==CrownActionKind.AttackSettlementDefense)plan.Building=building.Id;
                     Reserve(unit.Id,destination);
                 }
             }

@@ -49,6 +49,6 @@ ID：`Northern_Ascetic`，北境之民一本步兵。衣衫褴褛的苦修者双
 
 征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Northern_Ascetic_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Northern_Ascetic_Transparent.png`；参照当前普通待机帧制作透明背景、三头身、无五官的像素全身像。
 
-单位、攻击、模型表位于`Assets/Resources/Crown/Data/`；名称/描述键`CROWN_UNIT_NOR_ASC_NAME/DESC`。技能表`CrownSkillCsvData.csv`与`CrownSkillTimedAttributes`正式Task负责效果。主体`Crown_NOR_ASC_Preview`，独立头像`Crown_NOR_ASC_Portrait`。含疲劳双帧的十一张完整人物图位于`Crown/Art/Units/FlatFrames/Northern_Ascetic/`，完整原图镜像位于`ArtSources/Animations/Originals/`；普通攻击两帧为完整补绘版，旧坏切片仅保留在Sheets来源归档。
+单位、攻击、模型表位于`Assets/Resources/Crown/Data/`；名称/描述键`CROWN_UNIT_NOR_ASC_NAME/DESC`。技能表`CrownSkillCsvData.csv`与`CrownSkillTimedAttributes`正式Task负责效果。主体`Crown_IdlePreview_Northern_Ascetic`，独立头像`Crown_NOR_ASC_Portrait`。含疲劳双帧的十一张完整人物图位于`Crown/Art/Units/FlatFrames/Northern_Ascetic/`，完整原图镜像位于`ArtSources/Animations/Originals/`；普通攻击两帧为完整补绘版，旧坏切片仅保留在Sheets来源归档。
 
 疲劳正式资产：Northern_Ascetic_Fatigue，位于同外观Animations目录；完整原图与运行图沿各自Fatigue子目录镜像保存。[疲劳双向采样](../../../media/art/fatigue/northern-ascetic-fatigue-native-frames.png)与[全部姿态镜像/染色](../../../media/art/fatigue/northern-ascetic-all-poses.png)均为固定镜头同尺度Edit Mode生产Controller证据，非游戏截图。[本轮完整源图与提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/northern-casters-beasts-prompts.json)仅作制作追溯，实际参数以正式动画资产为准。

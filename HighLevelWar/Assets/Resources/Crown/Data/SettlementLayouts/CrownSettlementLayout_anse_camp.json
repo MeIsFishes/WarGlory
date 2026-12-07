@@ -113,6 +113,16 @@
           "height": 1
         }
       ]
+    },
+    {
+      "Faction": 4,
+      "TemplateId": "anse-mercenary-cross-20",
+      "State": "empty",
+      "ModelSpriteKey": "Crown_Anse_Camp_DesertNomads",
+      "MirrorX": false,
+      "SolidAccents": false,
+      "TintPalette": 2,
+      "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
     }
   ],
   "UnoccupiedModels": [

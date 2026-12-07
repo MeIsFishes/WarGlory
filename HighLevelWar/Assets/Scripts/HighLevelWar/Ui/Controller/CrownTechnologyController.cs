@@ -19,7 +19,8 @@ namespace HighLevelWar
         public static string[] Buildings(CrownFaction faction)=>faction==CrownFaction.Empire?new[]{BbxCommon.LocApi.GetLocText("CROWN_TEXT_0779"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0780"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0781"),BbxCommon.LocApi.GetLocText("CROWN_TECH_BUILDING_TRAINING_GROUND")}:
             faction==CrownFaction.Republic?new[]{BbxCommon.LocApi.GetLocText("CROWN_TEXT_0783"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0784"),BbxCommon.LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS"),BbxCommon.LocApi.GetLocText("CROWN_TEXT_0786")}:
             faction==CrownFaction.Northern?new[]{LocApi.GetLocText("CROWN_TECH_BUILDING_NORTHERN_COURT"),LocApi.GetLocText("CROWN_TEXT_0780"),LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS")}:
-            faction==CrownFaction.Goblin?new[]{LocApi.GetLocText("CROWN_TECH_GOBLIN_ARMORY"),LocApi.GetLocText("CROWN_TECH_GOBLIN_PIT"),LocApi.GetLocText("CROWN_TECH_GOBLIN_SHAMAN_HUT")}:System.Array.Empty<string>();
+            faction==CrownFaction.Goblin?new[]{LocApi.GetLocText("CROWN_TECH_GOBLIN_ARMORY"),LocApi.GetLocText("CROWN_TECH_GOBLIN_PIT"),LocApi.GetLocText("CROWN_TECH_GOBLIN_SHAMAN_HUT")}:
+            faction==CrownFaction.DesertNomads?new[]{LocApi.GetLocText("CROWN_TEXT_0780"),LocApi.GetLocText("CROWN_TECH_BUILDING_BARRACKS"),LocApi.GetLocText("CROWN_TECH_DNM_OASIS")}:System.Array.Empty<string>();
         public static string TierName(CrownFaction faction,int tier)=>CrownUiText.BaseName(faction,tier);
         public void Open(RectTransform icon,CrownBattleComponent data=null)
         {

@@ -3,7 +3,7 @@ using BbxCommon;
 
 namespace HighLevelWar
 {
-    [Flags] public enum CrownUnitFlags { None=0, IgnoreTerrain=1 }
+    [Flags] public enum CrownUnitFlags { None=0, IgnoreTerrain=1, TraverseEnemies=2 }
 
     public sealed class TaskContextCrownTagEffect : TaskContextBase
     {
@@ -23,7 +23,7 @@ namespace HighLevelWar
             =>RegisterField(EField.Flags,Flags,(f,c)=>Flags=ReadEnum<CrownUnitFlags>(f,c));
         protected override EOnceState OnExecute()
         {
-            if((Flags & ~CrownUnitFlags.IgnoreTerrain)!=0)throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0446")+Flags);
+            if((Flags & ~(CrownUnitFlags.IgnoreTerrain|CrownUnitFlags.TraverseEnemies))!=0)throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0446")+Flags);
             ((TaskContextCrownTagEffect)TaskContext).PendingFlags|=Flags;
             return EOnceState.Succeeded;
         }

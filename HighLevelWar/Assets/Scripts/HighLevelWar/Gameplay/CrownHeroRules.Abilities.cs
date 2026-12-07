@@ -59,17 +59,22 @@ namespace HighLevelWar
 
     public enum CrownKillRewardOperation { SelfHeal, AllyAura }
 
-    [TaskComment("整体死亡确定后按本人击杀归属发放参数化奖励；不持有跨回合状态")]
+    public enum CrownKillRewardDeathFilter { OwnEnemyKill, AnyWithinRadius }
+
+    [TaskComment("死亡结算后按击杀归属或死亡范围发放奖励；不持有跨回合状态")]
     public sealed class TaskOnceCrownKillReward : TaskOnceBase
     {
         public CrownKillRewardOperation Operation;
-        public int SelfHeal,AllyRadius,AllyHeal,SelfRestoreSp;
+        public CrownKillRewardDeathFilter DeathFilter;
+        public int SelfHeal,AllyRadius,AllyHeal,SelfRestoreSp,DeathRadius;
         public double DamageBonus;
         public string StackKey,RadiusModifier,HealModifier;
-        public enum EField { Operation,SelfHeal,AllyRadius,AllyHeal,DamageBonus,StackKey,RadiusModifier,HealModifier,SelfRestoreSp }
+        public enum EField { Operation,SelfHeal,AllyRadius,AllyHeal,DamageBonus,StackKey,RadiusModifier,HealModifier,SelfRestoreSp,DeathFilter,DeathRadius }
         protected override void RegisterFields()
         {
             RegisterField(EField.Operation,Operation,(f,c)=>Operation=ReadEnum<CrownKillRewardOperation>(f,c));
+            RegisterField(EField.DeathFilter,DeathFilter,(f,c)=>DeathFilter=ReadEnum<CrownKillRewardDeathFilter>(f,c));
+            RegisterField(EField.DeathRadius,DeathRadius,(f,c)=>DeathRadius=ReadInt(f,c));
             RegisterField(EField.SelfHeal,SelfHeal,(f,c)=>SelfHeal=ReadInt(f,c));
             RegisterField(EField.SelfRestoreSp,SelfRestoreSp,(f,c)=>SelfRestoreSp=ReadInt(f,c));
             RegisterField(EField.AllyRadius,AllyRadius,(f,c)=>AllyRadius=ReadInt(f,c));
@@ -81,7 +86,7 @@ namespace HighLevelWar
         }
         protected override EOnceState OnExecute()
         {
-            if(SelfHeal<0 || SelfRestoreSp<0 || AllyRadius<0 || AllyHeal<0 || DamageBonus<0 || DamageBonus>99 ||
+            if(DeathRadius<0 || !Enum.IsDefined(typeof(CrownKillRewardDeathFilter),DeathFilter) || SelfHeal<0 || SelfRestoreSp<0 || AllyRadius<0 || AllyHeal<0 || DamageBonus<0 || DamageBonus>99 ||
                 double.IsNaN(DamageBonus) || double.IsInfinity(DamageBonus) || !Enum.IsDefined(typeof(CrownKillRewardOperation),Operation) ||
                 Operation==CrownKillRewardOperation.AllyAura && DamageBonus>0 && string.IsNullOrWhiteSpace(StackKey))
                 throw new ArgumentException("Invalid kill reward configuration");
@@ -95,8 +100,7 @@ namespace HighLevelWar
             {
                 foreach(var death in context.Deaths)
                 {
-                    if(death.ActorId!=hero.Id || death.ActorOwner!=hero.Owner || death.TargetOwner<0 ||
-                        !CrownTeamRules.IsEnemy(context.State,hero.Owner,death.TargetOwner) || !seen.Add(death.TargetId))continue;
+                    if(!MatchesDeath(context.State,hero,death) || !seen.Add(death.TargetId))continue;
                     if(Operation==CrownKillRewardOperation.SelfHeal)
                     {
                         int beforeSp=hero.Sp;
@@ -125,9 +129,17 @@ namespace HighLevelWar
             }
             finally{seen.Clear();seen.CollectToPool();recipients.Clear();recipients.CollectToPool();}
         }
+        private bool MatchesDeath(CrownBattleState state,CrownUnitState recipient,CrownAttackDeath death)
+        {
+            if(DeathFilter==CrownKillRewardDeathFilter.OwnEnemyKill)
+                return death.ActorId==recipient.Id && death.ActorOwner==recipient.Owner && death.TargetOwner>=0 &&
+                    CrownTeamRules.IsEnemy(state,recipient.Owner,death.TargetOwner);
+            var defeated=state.Units.Find(unit=>unit.Id==death.TargetId);
+            return defeated!=null && CrownBoardRules.Distance(recipient,recipient.Cell,defeated)<=DeathRadius;
+        }
         protected override void OnTaskCollect()
         {
-            Operation=default;SelfHeal=AllyRadius=AllyHeal=SelfRestoreSp=0;DamageBonus=0;
+            Operation=default;DeathFilter=default;SelfHeal=AllyRadius=AllyHeal=SelfRestoreSp=DeathRadius=0;DamageBonus=0;
             StackKey=RadiusModifier=HealModifier=null;
         }
     }

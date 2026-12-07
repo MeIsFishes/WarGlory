@@ -24,6 +24,7 @@ namespace HighLevelWar
         {
             if(ReferenceEquals(source,target))return;
             target.UsedBuilds=source.UsedBuilds;target.ConstructionStageId=source.ConstructionStageId;
+            target.Defense=source.Defense;target.MaxDefense=source.MaxDefense;
             target.Completed.Clear();
             foreach(var built in source.Completed)target.Completed.Add(built.Copy());
         }
@@ -31,6 +32,7 @@ namespace HighLevelWar
         public static void ReadKnowledge(CrownBuildingState source,CrownSettlementKnowledge target)
         {
             target.UsedBuilds=source.UsedBuilds;
+            target.Defense=source.Defense;target.MaxDefense=source.MaxDefense;
             target.ConstructionStageId=source.Order==CrownOrderKind.Construction?source.ConstructionStageId:null;
             target.Completed.Clear();
             foreach(var built in source.CompletedConstruction)target.Completed.Add(built.Copy());

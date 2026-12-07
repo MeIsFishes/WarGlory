@@ -355,9 +355,25 @@ namespace HighLevelWar
                     }
                     action.Path=marchedIntention && marchPaths.TryGetValue(destination,out var marchPath)?marchPath:
                         actionPaths.TryGetValue(destination,out var finalPath)?finalPath:CrownBoardRules.Path(s,u,destination);
+                    if(action.Kind==CrownActionKind.Wait && tactics!=ECrownSquadTactics.PassiveAvoid &&
+                        CrownSettlementDefenseRules.IsTarget(s,u,objective))
+                    {
+                        int bestCost=int.MaxValue;
+                        foreach(var cell in cells)
+                        {
+                            var path=actionPaths[cell];
+                            int cost=reachable[cell];
+                            if(cost>=bestCost || CrownSettlementDefenseRules.AttackProblem(s,u,cell,objective,null,out var attack)!=null)continue;
+                            bestCost=cost;action.Kind=CrownActionKind.AttackSettlementDefense;
+                            action.Building=objective.Id;action.AttackId=attack.Value.Definition.Id;
+                            action.Destination=cell;action.Path=path;
+                        }
+                        destination=action.Destination;
+                    }
                     if(action.Path==null || CrownBoardRules.ValidatePath(s,u,action.Path,destination)!=null)
                         throw new InvalidOperationException("B* candidate lost its validated action path");
-                    return new CrownUnitActionCandidate{Action=action,Priority=duty.Priority,Score=(float)(targetScore+chosenPositionScore),UsefulAttack=action.Kind==CrownActionKind.Attack || action.Kind==CrownActionKind.Scatter};
+                    return new CrownUnitActionCandidate{Action=action,Priority=duty.Priority,Score=(float)(targetScore+chosenPositionScore),
+                        UsefulAttack=action.Kind is CrownActionKind.Attack or CrownActionKind.Scatter or CrownActionKind.AttackSettlementDefense};
                 }
             }
             finally

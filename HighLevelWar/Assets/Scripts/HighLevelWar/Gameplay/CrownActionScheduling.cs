@@ -54,9 +54,10 @@ namespace HighLevelWar
 
     internal static class CrownChainBlast
     {
-        internal const int Steps=5,MaximumPulses=1+4*Steps;
-        internal const float HitDelay=.6f,Travel=1f,Jitter=.5f,TimeScatter=.2f,PulseDuration=.42f;
-        internal const float VisualDuration=Travel+TimeScatter+PulseDuration;
+        internal const int Steps=CrownAttackTimeline.BlastSteps,MaximumPulses=1+4*Steps;
+        internal const float HitDelay=CrownAttackTimeline.BlastHitDelay,Travel=CrownAttackTimeline.BlastTravelSeconds,
+            Jitter=.5f,TimeScatter=CrownAttackTimeline.BlastTimeScatter,PulseDuration=CrownAttackTimeline.BlastPulseSeconds;
+        internal static float VisualDuration=>CrownAttackTimeline.BlastVisualSpan(Travel,PulseDuration);
         private static readonly CrownCell[] Directions={new(1,0),new(-1,0),new(0,1),new(0,-1)};
 
         internal struct Pulse
@@ -101,7 +102,7 @@ namespace HighLevelWar
                 {
                     float progress=step/(float)Steps;
                     float nominal=Travel*progress;
-                    float time=Mathf.Lerp(Mathf.Max(0,nominal-TimeScatter),nominal+TimeScatter,(float)clock.NextDouble());
+                    float time=(float)CrownAttackTimeline.BlastPulseAt(nominal,clock.NextDouble());
                     bool arrives=step==Steps;
                     var origin=new Vector2(delta.X,-delta.Y)*(1.14f*progress);
                     pulses.Add(new Pulse{Cell=blocked?center:cell,Offset=origin+Scatter(),Time=time,
@@ -123,7 +124,7 @@ namespace HighLevelWar
     public static class CrownActionScheduling
     {
         private static readonly Unity.Profiling.ProfilerMarker sealPresentationMarker=new("HighLevelWar.Presentation.Seal");
-        public static bool IsUnitAction(CrownAction action)=>action.Kind is CrownActionKind.Wait or CrownActionKind.Attack or CrownActionKind.Heal or CrownActionKind.Scatter or CrownActionKind.Skill;
+        public static bool IsUnitAction(CrownAction action)=>action.Kind is CrownActionKind.Wait or CrownActionKind.Attack or CrownActionKind.Heal or CrownActionKind.Scatter or CrownActionKind.Skill or CrownActionKind.AttackSettlementDefense;
         public static bool HasPendingActions(CrownBattleComponent c)
             =>c.Commands.Count>0 || c.Movements.Count>0 || c.Presentations.Count>0 || c.State.Phase==CrownPhase.Presenting;
         public static bool CanSchedule(CrownBattleComponent c)

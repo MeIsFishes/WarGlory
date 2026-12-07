@@ -1,14 +1,13 @@
 {
- "Version":1,
- "SpriteKey":"Crown_Settlement_Whole_FarmMill_Goblin",
- "Width":1254, "Height":1254,
- "SourceHash":"944ef8b29c5444ad1b9b55500f9b30221d77196c7f16c68228f478b214f72196",
- "LayoutPath":"Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
- "LayoutHash":"6ae2e614aaca449d70683c98b0ee2f8949da429050012ce1975a938011cad290",
- "GroundAnnotation":"ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_Whole_FarmMill_Goblin.png",
- "AtlasColumns":1, "AtlasRows":1,
- "Roads":"Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths",
- "Vegetation":"White labels grass and green leaves; entities mask protects source-aligned bushes and crops; golden wheat and red fruits are protected materials.",
- "Ground":"Opaque grayscale; source-aligned per-cell contact feather only; plants/buildings/props/blank gutters protected.",
- "ManualProtectionBoxesTopLeft1254":"410,185,185,180;755,220,185,170;15,430,225,290;350,410,220,160;800,525,170,95;1150,550,105,235;825,745,370,135;360,875,200,145;635,945,275,215"
+  "Version": 1,
+  "SpriteKey": "Crown_Settlement_Whole_FarmMill_Goblin",
+  "Width": 1254, "Height": 1254,
+  "SourceHash": "b1df3de77e2fef91e183b10ac9f709722562e28dca5b5907e2b8f78ce02c5d66",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_farm.json",
+  "LayoutHash": "1673f1eb5dde593b4293554cba9b6741c1c0bba7945aeace5a06518c6c7d5b5f",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_Whole_FarmMill_Goblin.png",
+  "AtlasColumns": 1, "AtlasRows": 1,
+  "Roads": "Rasterized from registered layout nodes and sampled vector paths",
+  "Vegetation": "Source-aligned edge vegetation and solid foliage protection masks",
+  "Ground": "Source-aligned grayscale contact mask, with fixed pixels inherited from the preceding state"
 }

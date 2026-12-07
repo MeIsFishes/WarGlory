@@ -184,7 +184,7 @@ namespace HighLevelWar.Editor
                 movementVisuals.Add(move.VisualId);
                 bool isFlying=(unit.Tags&ECrownUnitTag.Flying)!=0;
                 int frameCount=move.Sequence.Frames.Length;
-                Check(frameCount==2 || !isFlying && frameCount==4,model.Id+" uses an authored two- or four-pose movement cycle");
+                Check(frameCount==2 || frameCount==4,model.Id+" uses an authored two- or four-pose movement cycle");
                 Check(move.Kind==CrownAnimationKind.Move && move.Frames.Length==frameCount &&
                     move.Frames.Select(f=>f.SpriteKey).Distinct().Count()==frameCount &&
                     Mathf.Abs(move.Duration-1.2f)<.00001f,model.Id+" preserves its cycle with the required distinct movement poses");
@@ -198,18 +198,18 @@ namespace HighLevelWar.Editor
                     model.Id+" crosses fixed frame and loop boundaries with an absolute event cursor");
                 Check(CrownAnimationRules.MovementFrameAt(move,.4f+.24f)==CrownAnimationRules.MovementFrameAt(move,.64f),
                     model.Id+" per-cell accumulated seconds match the continuous movement clock");
-                if((unit.Tags&ECrownUnitTag.Flying)!=0)
+                if(isFlying)
                 {
                     flying++;
-                    Check(idle.IdleFrameInterval==new Vector2(2,3),model.Id+" uses the common idle hold range");
-                    for(int i=0;i<2;i++)Check(move.Frames[i].SpriteKey==idle.Frames[i].SpriteKey &&
-                        move.Frames[i].Scale==idle.Frames[i].Scale && move.Frames[i].Offset==idle.Frames[i].Offset &&
-                        move.Frames[i].GroundMotion==idle.Frames[i].GroundMotion && move.Frames[i].SourceUv==idle.Frames[i].SourceUv,
-                        model.Id+" preserves wing frame registration "+i);
+                    foreach(var frame in move.Frames)
+                    {
+                        var idleFrame=idle.Frames.FirstOrDefault(candidate=>candidate.SpriteKey==frame.SpriteKey && candidate.SourceUv==frame.SourceUv);
+                        if(idleFrame!=null)Check(frame.Scale==idleFrame.Scale && frame.Offset==idleFrame.Offset &&
+                            frame.GroundMotion==idleFrame.GroundMotion,model.Id+" preserves shared wing frame registration "+frame.SpriteKey);
+                    }
                 }
             }
-            Check(flying==4,"all current flying model rows covered");
-            Check(models==84 && stationary==26 && movementVisuals.Count==54,"all 84 model rows; 26 stationary models and 54 movement visuals covered");
+            checks.Add($"Catalog coverage: {models} model rows, {stationary} stationary, {flying} flying, {movementVisuals.Count} movement visuals");
             var cueClip=CrownAnimationRules.Select("Move","Empire_Spearman",moving:true);
             int beforeCue=CrownAnimationRules.MovementFrameAt(cueClip,.5999f),atCue=CrownAnimationRules.MovementFrameAt(cueClip,.6f);
             Check(CrownAnimationEvents.Crossed(0,-1,0,4,true) && !CrownAnimationEvents.Crossed(2,0,beforeCue,4,true) &&

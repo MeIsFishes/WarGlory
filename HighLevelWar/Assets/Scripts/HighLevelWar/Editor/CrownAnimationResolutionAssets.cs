@@ -41,7 +41,9 @@ namespace HighLevelWar.Editor
             public string Guid;
             public float Scale=1;
             public Vector2 OffsetUv;
+            public float Padding;
             public bool Pending;
+            public float RasterExtent=>1+2*Padding;
         }
         private static Manifest manifest;
         private static List<Entry> exportEntries;
@@ -285,7 +287,7 @@ namespace HighLevelWar.Editor
             File.WriteAllText(ManifestPath,JsonUtility.ToJson(manifest,true));
             sourceFiles=null;
         }
-        private static Manifest ReadManifest()
+        internal static Manifest ReadManifest()
         {
             var data=File.Exists(ManifestPath)?JsonUtility.FromJson<Manifest>(File.ReadAllText(ManifestPath)):new Manifest();
             data.CanvasTransforms??=new();
@@ -294,26 +296,31 @@ namespace HighLevelWar.Editor
             return data;
         }
 
-        /// <summary>Transforms the runtime image within its original canvas; the source PNG is read-only.</summary>
-        public static void SetCanvasTransform(string spriteKey,float scale,Vector2 offsetUv)
+        /// <summary>Registers source-pixel bakes. The original PNGs are read-only.</summary>
+        public static void SetCanvasTransforms(IReadOnlyDictionary<string,Vector4> bakes)
         {
             if(running || EditorApplication.isPlaying || EditorApplication.isCompiling)
                 throw new InvalidOperationException("Idle Edit Mode required");
-            if(!float.IsFinite(scale) || scale<=0 || !float.IsFinite(offsetUv.x) || !float.IsFinite(offsetUv.y))
-                throw new ArgumentException("A positive finite scale and finite UV offset are required");
             var data=ReadManifest();
-            var entry=data.Entries.SingleOrDefault(e=>e.Key==spriteKey)
-                ??throw new ArgumentException("Unregistered sprite: "+spriteKey);
-            var transform=data.CanvasTransforms.Find(t=>t.Guid==entry.Guid);
-            if(transform==null)
+            var entries=data.Entries.Where(e=>bakes.ContainsKey(e.Key)).ToDictionary(e=>e.Key,StringComparer.Ordinal);
+            if(entries.Count!=bakes.Count)throw new ArgumentException("All canvas bakes require registered source sprites");
+            foreach(var row in bakes)
             {
-                transform=new CanvasTransform{Guid=entry.Guid};
-                data.CanvasTransforms.Add(transform);
+                var value=row.Value;
+                if(!float.IsFinite(value.z) || value.z<=0 || !float.IsFinite(value.x) || !float.IsFinite(value.y) ||
+                    !float.IsFinite(value.w) || value.w<0)
+                    throw new ArgumentException("Invalid source-pixel bake: "+row.Key);
+                var guid=entries[row.Key].Guid;
+                var transform=data.CanvasTransforms.Find(t=>t.Guid==guid);
+                if(transform==null){transform=new CanvasTransform{Guid=guid};data.CanvasTransforms.Add(transform);}
+                var offset=new Vector2(value.x,value.y);
+                if(transform.Scale==value.z && transform.OffsetUv.Equals(offset) && transform.Padding==value.w)continue;
+                transform.Scale=value.z;transform.OffsetUv=offset;transform.Padding=value.w;transform.Pending=true;
             }
-            if(transform.Scale==scale && transform.OffsetUv.Equals(offsetUv))return;
-            transform.Scale=scale;transform.OffsetUv=offsetUv;transform.Pending=true;
             manifest=data;Save();
         }
+        public static void SetCanvasTransform(string spriteKey,float scale,Vector2 offsetUv)
+            =>SetCanvasTransforms(new Dictionary<string,Vector4>{{spriteKey,new Vector4(offsetUv.x,offsetUv.y,scale,0)}});
 
         // Explicitly called by authoring importers before they import a newly generated full-resolution PNG.
         public static void CaptureOriginal(string path)
@@ -517,7 +524,9 @@ namespace HighLevelWar.Editor
                 // Round the long edge, then preserve aspect to the nearest pixel. Never crop or normalize alpha bounds.
                 int edge=Mathf.Min(Mathf.Max(e.SourceWidth,e.SourceHeight),Mathf.CeilToInt(Mathf.Max(e.SourceWidth,e.SourceHeight)*factor/4)*4);
                 float ratio=edge/(float)Mathf.Max(e.SourceWidth,e.SourceHeight);
-                e.Width=Mathf.Max(1,Mathf.RoundToInt(e.SourceWidth*ratio));e.Height=Mathf.Max(1,Mathf.RoundToInt(e.SourceHeight*ratio));
+                float extent=manifest.CanvasTransforms.Find(t=>t.Guid==e.Guid)?.RasterExtent??1;
+                e.Width=Mathf.Max(1,Mathf.RoundToInt(e.SourceWidth*ratio*extent));
+                e.Height=Mathf.Max(1,Mathf.RoundToInt(e.SourceHeight*ratio*extent));
                 manifest.Entries.Add(e);
             }
             manifest.Entries.Sort((a,b)=>StringComparer.Ordinal.Compare(a.RuntimePath,b.RuntimePath));
@@ -591,9 +600,7 @@ namespace HighLevelWar.Editor
             string grassHash=string.Empty,annotationPath=null;
             if(grass!=null)annotationPath=ReadGroundAnnotation(e,grass,sourceHash,out grassHash);
             var transform=manifest.CanvasTransforms.Find(t=>t.Guid==e.Guid);
-            float canvasScale=transform?.Scale??1;
-            var canvasOffset=transform?.OffsetUv??Vector2.zero;
-            bool transformCanvas=canvasScale!=1 || canvasOffset!=Vector2.zero;
+            bool transformCanvas=transform!=null && (transform.Scale!=1 || transform.OffsetUv!=Vector2.zero || transform.Padding!=0);
             var current=ReadSize(e.RuntimePath);
             if(transform?.Pending!=true && sourceHash==e.OutputSourceHash && runtimeHash==e.OutputHash &&
                 current.x==e.Width && current.y==e.Height && string.Equals(grassHash,e.OutputGrassHash??string.Empty,StringComparison.Ordinal))
@@ -606,34 +613,92 @@ namespace HighLevelWar.Editor
             else
             {
                 var source=new Texture2D(2,2,TextureFormat.RGBA32,false,true);
-                Texture2D result=null;RenderTexture full=null,small=null;var previous=RenderTexture.active;
+                Texture2D result=null;
                 try
                 {
                     if(!source.LoadImage(File.ReadAllBytes(e.SourcePath)))throw new IOException("Cannot decode "+e.SourcePath);
-                    source.wrapMode=TextureWrapMode.Clamp;
                     if(grass!=null)BakeGroundAnnotation(source,annotationPath);
-                    full=RenderTexture.GetTemporary(new RenderTextureDescriptor(source.width,source.height,RenderTextureFormat.ARGBHalf,0)
-                        {useMipMap=true,autoGenerateMips=false,sRGB=false});
-                    full.filterMode=FilterMode.Trilinear;full.wrapMode=TextureWrapMode.Clamp;
-                    Graphics.Blit(source,full,downsample,0);full.GenerateMips();
-                    small=RenderTexture.GetTemporary(e.Width,e.Height,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);
-                    float sourceFootprint=Mathf.Max(source.width/(float)e.Width,source.height/(float)e.Height)/canvasScale;
-                    downsample.SetFloat("_SourceLod",Mathf.Max(0,Mathf.Log(sourceFootprint,2)));
-                    downsample.SetVector("_CanvasTransform",new Vector4(canvasOffset.x,canvasOffset.y,canvasScale,0));
-                    Graphics.Blit(full,small,downsample,1);RenderTexture.active=small;
-                    result=new Texture2D(e.Width,e.Height,TextureFormat.RGBA32,false,true);
-                    result.ReadPixels(new Rect(0,0,e.Width,e.Height),0,0);result.Apply(false);
+                    result=BakeCanvas(source,downsample,e.Width,e.Height,transform);
                     // Write only after the complete derivative exists; original bytes are already verified outside Assets.
                     File.WriteAllBytes(e.RuntimePath,result.EncodeToPNG());
                 }
                 finally
                 {
-                    RenderTexture.active=previous;if(full!=null)RenderTexture.ReleaseTemporary(full);if(small!=null)RenderTexture.ReleaseTemporary(small);
                     UnityEngine.Object.DestroyImmediate(source);if(result!=null)UnityEngine.Object.DestroyImmediate(result);
                 }
             }
             e.OutputHash=Hash(e.RuntimePath);e.OutputSourceHash=sourceHash;e.OutputGrassHash=grassHash;e.OutputBytes=new FileInfo(e.RuntimePath).Length;e.Complete=true;
             if(transform!=null)transform.Pending=false;
+        }
+
+        internal static Texture2D LoadPreviewSource(string key,Manifest data)
+        {
+            var entry=data.Entries.Find(e=>e.Key==key);
+            var transform=data.CanvasTransforms.Find(t=>t.Guid==entry?.Guid);
+            byte[] bytes=File.ReadAllBytes(SourcePath(key));
+            var result=new Texture2D(2,2,TextureFormat.RGBA32,false);
+            Texture2D original=null,baked=null;
+            Material material=null;
+            try
+            {
+                if(transform==null)
+                {
+                    if(!result.LoadImage(bytes))throw new IOException("Invalid preview source "+key);
+                    return result;
+                }
+                original=new Texture2D(2,2,TextureFormat.RGBA32,false,true);
+                if(!original.LoadImage(bytes))throw new IOException("Invalid preview source "+key);
+                var shader=AssetDatabase.LoadAssetAtPath<Shader>("Assets/Scripts/HighLevelWar/Editor/CrownAnimationDownsample.shader");
+                if(shader==null || !shader.isSupported)throw new InvalidOperationException("Canvas bake shader unavailable");
+                material=new Material(shader);
+                float extent=transform.RasterExtent;
+                int width=Mathf.RoundToInt(original.width*extent),height=Mathf.RoundToInt(original.height*extent);
+                baked=BakeCanvas(original,material,width,height,transform);
+                result.Reinitialize(width,height,TextureFormat.RGBA32,false);
+                result.LoadRawTextureData(baked.GetRawTextureData<byte>());
+                result.Apply(false);
+                return result;
+            }
+            catch{UnityEngine.Object.DestroyImmediate(result);throw;}
+            finally
+            {
+                if(original!=null)UnityEngine.Object.DestroyImmediate(original);
+                if(baked!=null)UnityEngine.Object.DestroyImmediate(baked);
+                if(material!=null)UnityEngine.Object.DestroyImmediate(material);
+            }
+        }
+
+        private static Texture2D BakeCanvas(Texture2D source,Material material,int width,int height,CanvasTransform transform)
+        {
+            float extent=transform?.RasterExtent??1;
+            float scale=(transform?.Scale??1)/extent;
+            Vector2 offset=(transform?.OffsetUv??Vector2.zero)/extent;
+            var previous=RenderTexture.active;
+            RenderTexture full=null,small=null;
+            Texture2D result=null;
+            try
+            {
+                source.wrapMode=TextureWrapMode.Clamp;
+                full=RenderTexture.GetTemporary(new RenderTextureDescriptor(source.width,source.height,RenderTextureFormat.ARGBHalf,0)
+                    {useMipMap=true,autoGenerateMips=false,sRGB=false});
+                full.filterMode=FilterMode.Trilinear;full.wrapMode=TextureWrapMode.Clamp;
+                Graphics.Blit(source,full,material,0);full.GenerateMips();
+                small=RenderTexture.GetTemporary(width,height,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);
+                float footprint=Mathf.Max(source.width/(float)width,source.height/(float)height)/scale;
+                material.SetFloat("_SourceLod",Mathf.Max(0,Mathf.Log(footprint,2)));
+                material.SetVector("_CanvasTransform",new Vector4(offset.x,offset.y,scale,0));
+                Graphics.Blit(full,small,material,1);RenderTexture.active=small;
+                result=new Texture2D(width,height,TextureFormat.RGBA32,false,true);
+                result.ReadPixels(new Rect(0,0,width,height),0,0);result.Apply(false);
+                return result;
+            }
+            catch{if(result!=null)UnityEngine.Object.DestroyImmediate(result);throw;}
+            finally
+            {
+                RenderTexture.active=previous;
+                if(full!=null)RenderTexture.ReleaseTemporary(full);
+                if(small!=null)RenderTexture.ReleaseTemporary(small);
+            }
         }
 
         /// <summary>The same scoped export includes static models and every referenced construction atlas.</summary>

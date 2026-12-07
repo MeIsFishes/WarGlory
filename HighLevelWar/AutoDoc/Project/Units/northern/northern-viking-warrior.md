@@ -24,7 +24,7 @@ ID：`Northern_VikingWarrior`，北境之民一本盟友步兵。持圆盾与短
 
 ## 6. 可获得技能
 
-无已配置的授予途径。
+军营科技「维京狂暴」授予主动技能强力一击（`northern-power-strike`）。消耗 SP 和攻击行动，按攻击列表中第一项近战普攻对相邻敌军造成强化伤害。
 
 ## 7. 动画清单
 
@@ -46,11 +46,13 @@ ID：`Northern_VikingWarrior`，北境之民一本盟友步兵。持圆盾与短
 
 死亡声音：致死重受击渐隐过程中按共用死亡音效时点播放一次人类惨叫，资源键为`Crown_Death_Human`；当前所有模型变体均由模型表的`DeathSoundKeys`配置。非致死受击和撤离不播放该死亡声，尸体消失不截断已启动的音频尾段。
 
+强力一击先在施放者身上播放蓄力金光，随后复用直剑近战攻击帧，目标在接触时出现红白冲击光线。
+
 ## 9. 配置与资源索引
 
 征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Northern_VikingWarrior_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Northern_VikingWarrior_Transparent.png`；参照当前普通待机帧制作透明背景、三头身、无五官的像素全身像。
 
-单位/攻击/模型/技能CSV位于`Assets/Resources/Crown/Data/`；本地化键`CROWN_UNIT_NOR_VKW_NAME/DESC`。主体`Crown_NOR_VKW_Preview`，独立头像`Crown_NOR_VKW_Portrait`。含疲劳在内十张正式帧`Crown/Art/Units/FlatFrames/Northern_VikingWarrior/`，原图位于`ArtSources/Animations/Originals/`对应路径。CrownPresentationData配置统一身高、朝向与脚底；整套姿态按普通待机双脚支撑中心对齐单元格中心，脚底采用同类步兵基线，移动终点虚影沿同一布局与归一预览配准。
+单位/攻击/模型/技能CSV位于`Assets/Resources/Crown/Data/`；本地化键`CROWN_UNIT_NOR_VKW_NAME/DESC`。主体`Crown_IdlePreview_Northern_VikingWarrior`，独立头像`Crown_NOR_VKW_Portrait`。含疲劳在内十张正式帧`Crown/Art/Units/FlatFrames/Northern_VikingWarrior/`，原图位于`ArtSources/Animations/Originals/`对应路径。CrownPresentationData配置统一身高、朝向与脚底；整套姿态按普通待机双脚支撑中心对齐单元格中心，脚底采用同类步兵基线，移动终点虚影沿同一布局与归一预览配准。
 
 [当前双向与染色姿态对照](../../../media/art/northern-scale-20261110/Northern_VikingWarrior-native-poses.png)：正式生产Controller的固定镜头Edit Mode采样，覆盖全部十张姿态、左右朝向与红蓝染色，非游戏截图。整套地图模型已放大10%，保持支撑中心与脚底基线；运行帧从完整Originals按当前显示需求重新导出并导入，全身预览同步重建。完整新画稿与提示词归档在`ArtSources/Animations/FrameBakeSources/northern-outlines-2026-11-08/final-prompts.json`，实际动画参数以正式资产为准。
 

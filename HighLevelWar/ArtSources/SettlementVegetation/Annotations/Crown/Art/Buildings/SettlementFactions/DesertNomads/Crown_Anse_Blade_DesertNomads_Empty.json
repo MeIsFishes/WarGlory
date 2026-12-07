@@ -1,0 +1,14 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Anse_Blade_DesertNomads_Empty",
+  "Width": 1254,
+  "Height": 1254,
+  "SourceHash": "a7cb699aba3e63832cf33151a65c2e224551e4c452f5e5b270f1026a7be7f400",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_anse_blade.json",
+  "LayoutHash": "184a1e7354bb76d5b07e8cb1109522c2c7969a35eb8024fa33a45eb48e458be6",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/DesertNomads/Crown_Anse_Blade_DesertNomads_Empty.png",
+  "AtlasColumns": 1,
+  "AtlasRows": 1,
+  "Roads": "Rasterized from authoritative RoadNodes/RoadLinks/RoadPaths.",
+  "Vegetation": "Source-aligned gray-olive leaves and crop entities; optional plantless states render empty protective masks."
+}

@@ -15,5 +15,6 @@ TaskContextCrownTechnology；HighLevelWar.TaskContextCrownTechnology。
 - SourceId，string，来源标识；条件可空，Spawn可空，其余不可空，默认null。
 - SourceName，string，来源显示名称；条件可空，Spawn可空，其余用于描述，默认null。
 - Source，CrownAttributeSource，生成的属性来源，包含单位身份筛选、攻击标签筛选、数值/表现修正与条件伤害抽样规则；可空，默认null，Spawn不生成，Describe可为授予被动的来源声明，无属性声明的被动可返回null。
+- DescribedSources，List<CrownAttributeSource>，Describe 模式依节点顺序记录只读来源，默认空；Context 回池时清除。
 - Unit，CrownUnitState，出生单位；条件可空，仅Spawn不可空，默认null。
 - Mode，ECrownTechnologyMode，执行模式；不可空，默认Complete；Complete登记并补足新增上限，Spawn核验单位归属，Describe仅构造来源。

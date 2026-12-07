@@ -58,7 +58,7 @@
 
 征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Northern_PolarBear_Transparent`，采用当前待机参照的蓝底三头身无五官像素像；原PortraitKey继续承担模型图用途，详情使用当前普通Idle首帧预览。
 
-单位/攻击/模型及`northern-polar-bear`仪式见同名CSV。含疲劳双帧的主体十一帧位于`Crown/Art/Units/FlatFrames/Northern_PolarBear/`，攻击资源键为`Crown_Northern_PolarBear_PrimaryAttack_01`～`03`；完整源图按相对路径归档于`ArtSources/Animations/Originals/`。头像`Crown_NOR_PBR_Portrait`，预览`Crown_NOR_PBR_Preview`，双语`CROWN_NOR_PBR_NAME/DESC`；二连击复用`CrownSkillCsvData.csv`中的`double-strike`及双剑图标。北境AI具有本单位战术，普通招募名单不包含本单位。
+单位/攻击/模型及`northern-polar-bear`仪式见同名CSV。含疲劳双帧的主体十一帧位于`Crown/Art/Units/FlatFrames/Northern_PolarBear/`，攻击资源键为`Crown_Northern_PolarBear_PrimaryAttack_01`～`03`；完整源图按相对路径归档于`ArtSources/Animations/Originals/`。头像`Crown_NOR_PBR_Portrait`，预览`Crown_IdlePreview_Northern_PolarBear`，双语`CROWN_NOR_PBR_NAME/DESC`；二连击复用`CrownSkillCsvData.csv`中的`double-strike`及双剑图标。北境AI具有本单位战术，普通招募名单不包含本单位。
 
 
 疲劳正式资产：Northern_PolarBear_Fatigue，位于同外观Animations目录；完整原图与运行图沿各自Fatigue子目录镜像保存。[疲劳双向采样](../../../media/art/fatigue/northern-polar-bear-fatigue-native-frames.png)与[全部姿态镜像/染色](../../../media/art/fatigue/northern-polar-bear-all-poses.png)均为固定镜头同尺度Edit Mode生产Controller证据，非游戏截图。[本轮完整源图与提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/northern-casters-beasts-prompts.json)仅作制作追溯，实际参数以正式动画资产为准。

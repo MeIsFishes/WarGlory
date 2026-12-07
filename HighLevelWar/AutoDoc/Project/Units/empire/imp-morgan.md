@@ -10,15 +10,15 @@
 
 ## 3. 外观与武装
 
-飞龙为帝国骑兵同种坐骑。五级共用银发老年面容、骑乘体型、皮鞍和打开的魔法书。飞龙以低平头颈、橄榄色鳞片和暖棕色翼膜成形，翼膜用大色块表现拍动。
+飞龙为帝国骑兵同种坐骑。五级共用银发老年面容、骑乘体型、皮鞍和打开的魔法书。主体用黑色描边勾勒，低平头颈、橄榄色鳞片和暖棕翼膜用大色块表现。二级的绯红短肩饰沿用一级形制，随阵营换色。五级的金边与书角保留本色。
 
 | 等级 | 模型 | 外形 | 预览键 |
 | --- | --- | --- | --- |
-| 1 | Morgan_Level1 | 绯红短披肩、纯炭灰裙摆、素木叉杖 | Crown_Morgan_Level1_Preview |
-| 2 | Morgan_Level2 | 酒红骑行长袍、短披肩、单钢箍叉杖 | Crown_Morgan_Level2_Preview |
-| 3 | Morgan_Level3 | 低兜帽、绯红单片披风、双钢箍叉杖 | Crown_Morgan_Level3_Preview |
-| 4 | Morgan_Level4 | 暗紫宽檐帽、单道绯红滚边窄袍、开放式紫晶叉杖 | Crown_Morgan_Level4_Preview |
-| 5 | Morgan_Level5 | 同款宽檐帽、外展宽肩、双绯红袍尾、椭圆环悬晶杖 | Crown_Morgan_Level5_Preview |
+| 1 | Morgan_Level1 | 绯红短肩饰、炭灰袍、素木叉杖 | Crown_Morgan_Level1_Preview |
+| 2 | Morgan_Level2 | 奶白滚边低兜帽、绯红短肩饰、窄袖深紫灰骑袍、双钢箍紫晶叉杖 | Crown_Morgan_Level2_Preview |
+| 3 | Morgan_Level3 | 暗紫宽檐帽、单道绯红滚边窄袍、开放式紫晶叉杖 | Crown_Morgan_Level3_Preview |
+| 4 | Morgan_Level4 | 暗紫软尖宽檐帽、外展宽肩、双绯红袍尾、椭圆环悬晶木杖 | Crown_Morgan_Level4_Preview |
+| 5 | Morgan_Level5 | 沿用四级软尖宽檐帽，绯红立领、单片披风、暗紫细金边骑袍、黄铜包角书本与窄环紫晶杖 | Crown_Morgan_Level5_Preview |
 
 ## 4. 攻击与特殊行为
 
@@ -58,12 +58,12 @@
 
 五级模型各自映射到同级的 `Morgan_LevelN_MeleeAttack`。每级使用一张飞龙前扑张口、双腿并收的啃咬帧，接触时结算，骑手仍持书和法杖。
 
-待机保持悬停并在上拍和下拍间交替。移动上下拍均保持骑手前倾。疲劳时低头收肩，飞龙降颈并继续拍翼。普攻用伸杖帧和独立魔法弹，普攻与法术投射物的发射位置对准本级动作的杖头。火系举杖播放杖尖火苗，雷系举杖闪过电流；举杖可以延续到投射物出手或树林开始传播之后。生命汲取在本级两张伸杖姿势间交替，绿色连线使用各级共用的杖头挂点，并随单位朝向镜像。轻受击收肘收颌，重受击由骑手后仰表现，飞龙头颈维持向前。死亡使用重受击与飞龙死亡声音。
+待机保持悬停并在上拍和下拍间交替。移动上下拍均保持骑手前倾。疲劳时低头收肩，飞龙降颈并继续拍翼。普攻用伸杖帧和独立魔法弹，普攻与法术投射物的发射位置对准本级动作的杖头。火系举杖播放杖尖火苗，雷系举杖闪过电流；举杖可以延续到投射物出手或树林开始传播之后。生命汲取在本级两张伸杖姿势间交替，绿色连线逐帧跟随当前等级的杖头，并随单位朝向镜像。轻受击收肘收颌，重受击由骑手后仰表现，飞龙头颈维持向前。死亡使用重受击与飞龙死亡声音。
 
 ## 9. 配置与资源索引
 
 - [英雄目录](../../../../Assets/Resources/Crown/Data/CrownHeroCsvData.csv) · [单位及攻击配置](../../../../Assets/Resources/Crown/Data/) · [正式动画](../../../../Assets/Resources/Crown/Data/Animations/Morgan/)
-- [招募胸像与图标](../../../../Assets/Resources/Crown/Art/Heroes/Morgan/) · [透明全身头像](../../../../Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Empire_Morgan_Transparent.png) · [生命汲取连接](../../../../Assets/Resources/Crown/Art/Effects/Morgan/Crown_Morgan_LifeDrain_Link.png)
+- [招募胸像与图标](../../../../Assets/Resources/Crown/Art/Heroes/Morgan/) · [透明全身头像](../../../../Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Empire_Morgan_Transparent.png) · [火球材质](../../../../Assets/Resources/Crown/Art/Effects/Morgan/Crown_FireballSurfaceMaterial.mat) · [生命汲取连线材质](../../../../Assets/Resources/Crown/Art/Effects/Morgan/Crown_ChannelFilaments.mat)
 
 ## 10. 升级项
 

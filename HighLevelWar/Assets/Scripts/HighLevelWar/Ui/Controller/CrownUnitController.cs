@@ -54,7 +54,7 @@ namespace HighLevelWar
         private float healingEffectOpacity=1;
         private Sprite impactGroundSprite;
         private Vector2 impactGroundLocal;
-        private float facingCenterX,poseScale=1;
+        private float facingCenterX,poseScale=1,poseRasterPadding;
         private Vector2 poseOffset;
         private CrownPresentationData m_HaloPresentation;
         private bool m_Hero,m_HeroAlive;
@@ -210,7 +210,7 @@ namespace HighLevelWar
             breathingActive=false;
             StopImpactOverlay();ClearElementalHit();stunSurfaceStart=frozenSurfaceStart=thawSurfaceStart=-1;standing=null;DrawnUnitId=-1;m_View.Unit.enabled=false;m_View.Effect.enabled=false;motion=Vector2.zero;modelOffset=new Vector2(0,3);modelSize=46;
             healingEffectOpacity=1;
-            facingLeft=false;canTurn=true;facingCenterX=0;poseScale=1;poseOffset=Vector2.zero;ClearShieldPulse();
+            facingLeft=false;canTurn=true;facingCenterX=0;poseScale=1;poseRasterPadding=0;poseOffset=Vector2.zero;poseHead=Vector3.zero;ClearShieldPulse();
             m_View.Unit.rectTransform.localScale=Vector3.one;m_View.Unit.color=Color.white;
             SetStatusLayout(new CrownUnitFootprint(default));m_View.HitFlash.enabled=false;
             UpdateDisplayVisibility(numbersShown);
@@ -220,6 +220,7 @@ namespace HighLevelWar
             if(standing==sprite && playerColor==color && HasDrawnUnit)return;
             var priorStanding=standingLease;standingLease=ResourceApi.RetainAnimationSprite(sprite);
             standing=sprite;playerColor=color;priorStanding?.Dispose();
+            poseHead=Vector3.zero;
             animationImages.Bind(m_View.Unit,sprite);m_View.Unit.enabled=sprite!=null;
             CrownPlayerColors.Apply(m_View.Unit,color,false,CrownDyePass.WorldUnit);
             idlePoseDirty=true;occlusionDirty=true;SyncUnitParts();
@@ -574,6 +575,7 @@ namespace HighLevelWar
         private bool elementalActive;
         private bool burningSurface;
         private float stunSurfaceStart=-1;
+        private Vector3 poseHead;
         private CrownSpriteVisual previousSpellEcho;
         private static readonly int ReactionTex=Shader.PropertyToID("_ReactionTex");
         private static readonly int ReactionRect=Shader.PropertyToID("_ReactionRect");
@@ -681,7 +683,7 @@ namespace HighLevelWar
             echo.Renderer.gameObject.layer=m_View.PoseEcho.Renderer.gameObject.layer;
             animationImages.Bind(echo,sprite);echo.material=source.material;echo.preserveAspect=source.preserveAspect;
             var rect=echo.rectTransform;
-            rect.sizeDelta=source.rectTransform.sizeDelta;
+            rect.sizeDelta=Vector2.one*(modelSize*frame.RasterExtent);
             rect.anchoredPosition=CrownUnitPoses.RegisteredCenter(modelOffset,frame.Offset,modelSize,facingCenterX,canTurn && left);
             rect.localRotation=Quaternion.identity;
             rect.localScale=new Vector3(canTurn && left?-1:1,1,1)*frame.Scale*scale;
@@ -698,7 +700,7 @@ namespace HighLevelWar
         {
             left=canTurn && left;
             float longest=Mathf.Max(sprite.rect.width,sprite.rect.height);
-            var size=sprite.rect.size*(modelSize*pose.Scale/longest);
+            var size=sprite.rect.size*(modelSize*pose.Scale*pose.RasterExtent/longest);
             var center=CrownUnitPoses.RegisteredCenter(modelOffset,pose.Offset,modelSize,facingCenterX,left);
             var local=center+Vector2.Scale(size,new Vector2(left?-point.x:point.x,point.y));
             return DrawRoot.parent.InverseTransformPoint(DrawRoot.TransformPoint(local));
@@ -751,15 +753,26 @@ namespace HighLevelWar
             return size.x>0 && size.y>0;
         }
 
-        internal bool StunSurface(bool stunned,float seconds,out Sprite frame,out Rect rect,out Vector4 parameters)
+        internal bool StunSurface(bool stunned,float seconds,out Sprite frame,out Rect rect,out Vector4 parameters,out Vector4 head)
         {
-            frame=null;rect=default;parameters=default;
+            frame=null;rect=default;parameters=default;head=default;
             if(!stunned){stunSurfaceStart=-1;return false;}
             if(stunSurfaceStart<0)stunSurfaceStart=seconds;
             float age=seconds-stunSurfaceStart-CrownPresentation.StunDelay;
             if(age<0 || ElementalSurface==null)return false;
             if(!SpellBodySurface(out frame,out rect,out var mirrored))return false;
             parameters=new Vector4(-4,age+DrawnUnitId%17*.96f,mirrored?-1:1,CrownPreferences.Current.Flash);
+            if(poseHead.z>0)
+            {
+                const float bodyPadding=1.6f;
+                float horizontal=Mathf.Abs(poseHead.x-.5f)+1.25f*poseHead.z;
+                float top=poseHead.y-.5f+1.8f*poseHead.z*rect.width/rect.height;
+                float padding=Mathf.Max(bodyPadding,2*Mathf.Max(horizontal,top)+.04f);
+                var center=rect.center;
+                rect.size*=padding/bodyPadding;
+                rect.center=center;
+                head=new Vector4(poseHead.x,poseHead.y,poseHead.z,padding);
+            }
             return true;
         }
         public void Present(CrownAnimationPresentationStyle style,float seconds,CrownUnitState owner,CrownUnitState interaction,float motionSeconds=-1,Vector2 displacement=default,bool echoOnly=false)
@@ -791,8 +804,6 @@ namespace HighLevelWar
             modelOffset=layout?.MapOffset??new Vector2(0,3);
             facingCenterX=layout?.FacingCenterX??0;
             canTurn=layout?.CanTurn??true;
-            m_View.Unit.rectTransform.sizeDelta=Vector2.one*modelSize;
-            m_View.HitFlash.rectTransform.sizeDelta=Vector2.one*modelSize;
             ApplyRegistration(facingLeft,poseScale,poseOffset);
         }
         public void Pose(Sprite sprite,FrameAnimationFrame frame,bool left)
@@ -800,6 +811,8 @@ namespace HighLevelWar
             if(sprite==null || frame==null)return;
             m_View.Unit.rectTransform.localRotation=Quaternion.identity;
             m_GroundMotion=frame.GroundMotion;
+            poseHead=frame.Head;
+            poseRasterPadding=frame.RasterPadding;
             animationImages.Bind(m_View.Unit,sprite);CrownPlayerColors.Apply(m_View.Unit,playerColor,dimmed,CrownDyePass.WorldUnit);
             ApplyRegistration(left,frame.Scale,frame.Offset);
             if(!elementalActive)animationImages.Bind(m_View.HitFlash,sprite);
@@ -881,7 +894,9 @@ namespace HighLevelWar
         private int breathingResourceRevision;
         private void RegisterStandingPreview()
         {
+            poseHead=Vector3.zero;
             bool registered=standing!=null && standing.name==breathingPoses?.PreviewSpriteKey;
+            poseRasterPadding=registered?breathingPoses.PreviewRasterPadding:0;
             ApplyRegistration(facingLeft,registered?breathingPoses.PreviewScale:1,registered?breathingPoses.PreviewOffset:Vector2.zero);
         }
         private bool ApplyRegistration(bool left,float scale,Vector2 offset)
@@ -890,8 +905,10 @@ namespace HighLevelWar
             poseScale=scale;poseOffset=offset;
             var registered=CrownUnitPoses.RegisteredCenter(modelOffset,offset,modelSize,facingCenterX,facingLeft);
             var rect=m_View.Unit.rectTransform;var position=motion+registered;var size=new Vector3(facingLeft?-scale:scale,scale,1);
-            bool changed=rect.anchoredPosition!=position||rect.localScale!=size;
-            if(changed){rect.anchoredPosition=position;rect.localScale=size;}
+            var canvas=Vector2.one*(modelSize*(1+2*poseRasterPadding));
+            bool changed=rect.anchoredPosition!=position||rect.localScale!=size||rect.sizeDelta!=canvas;
+            if(changed){rect.anchoredPosition=position;rect.localScale=size;rect.sizeDelta=canvas;}
+            if(m_View.HitFlash.rectTransform.sizeDelta!=canvas)m_View.HitFlash.rectTransform.sizeDelta=canvas;
             return changed;
         }
         public void Impact(Sprite sprite,float progress,float angle,Color tint)
@@ -909,10 +926,20 @@ namespace HighLevelWar
         }
         public void ClearAnimationEffect()
         {RestoreImpactMaterial();animationImages.Bind(m_View.Effect,null);m_View.Effect.enabled=false;}
-        public void PlaceAnimationEffect(Vector2 origin,float angle,bool reflectOffset=false,bool followMotion=false)
+        public void PlaceAnimationEffect(Vector2 origin,float angle,bool reflectOffset=false,bool followMotion=false,bool mirrorWithPose=false)
         {
             var image=m_View.Effect;if(!image.enabled)return;
-            if(facingLeft)origin.x=2*facingCenterX-origin.x;
+            if(facingLeft)
+            {
+                origin.x=2*facingCenterX-origin.x;
+                if(mirrorWithPose)
+                {
+                    reflectOffset=!reflectOffset;
+                    var scale=image.rectTransform.localScale;
+                    scale.x=-scale.x;
+                    image.rectTransform.localScale=scale;
+                }
+            }
             if(followMotion)origin+=motion;
             var rotation=Quaternion.Euler(0,0,angle);
             var offset=image.rectTransform.anchoredPosition-new Vector2(0,-19);
@@ -920,7 +947,7 @@ namespace HighLevelWar
             image.rectTransform.anchoredPosition=origin+(Vector2)(rotation*offset);
             image.rectTransform.localRotation=rotation;
             // The procedural surface is already bound. Refresh would clear its sampled property block.
-            if(!followMotion)image.Refresh();
+            if(!followMotion || !impactMaterialActive)image.Refresh();
         }
         public void PlaceAnimationEffectToArea(Vector2 mouth,Vector2 center,Vector2 areaSize,Vector2 anchor,float scale,bool mirror)
         {
@@ -981,13 +1008,30 @@ namespace HighLevelWar
             return DrawRoot.parent.InverseTransformPoint(DrawRoot.TransformPoint(sole));
         }
 
+        internal bool DewAnchors(out Vector2 head,out Vector2 foot)
+        {
+            head=foot=default;
+            var body=m_View.Unit.Renderer;
+            if(body.sprite==null)return false;
+            var bounds=body.bounds;
+            var parent=DrawRoot.parent;
+            var top=poseHead.z>0
+                ?new Vector2(facingLeft?1-poseHead.x:poseHead.x,
+                    Mathf.Clamp01(poseHead.y+poseHead.z*bounds.size.x/Mathf.Max(.001f,bounds.size.y)))
+                :new Vector2(.5f,.96f);
+            head=parent.InverseTransformPoint(new Vector3(Mathf.Lerp(bounds.min.x,bounds.max.x,top.x),
+                Mathf.Lerp(bounds.min.y,bounds.max.y,top.y),bounds.center.z));
+            foot=SpellFootPoint();
+            return true;
+        }
+
         private float ImpactFootY()=>ImpactFootPosition().y;
-        public void AnimationEffect(Sprite sprite,CrownAnimationData effect,float seconds,float opacity=1,bool healing=false,float fadeSeconds=-1,bool fadeLastFrame=true,float sizeMultiplier=1,bool alignToFeet=false,bool alignToTargetCenter=false,Vector2? groundPoint=null,bool mirror=false,bool actorSurface=false)
+        public void AnimationEffect(Sprite sprite,CrownAnimationData effect,float seconds,float opacity=1,bool healing=false,float fadeSeconds=-1,bool fadeLastFrame=true,float sizeMultiplier=1,bool alignToFeet=false,bool alignToTargetCenter=false,Vector2? groundPoint=null,bool mirror=false,bool actorSurface=false,CrownShaderPresentation surfaceOverride=null)
         {
             if(sprite==null || opacity<=0){ClearAnimationEffect();return;}
             bool useFootBaseline=effect.AlignImpactToFootBaseline && !actorSurface;
             if(useFootBaseline)alignToTargetCenter=false;
-            var shader=alignToTargetCenter || actorSurface?effect.ImpactShader:null;
+            var shader=alignToTargetCenter || actorSurface?surfaceOverride??effect.ImpactShader:null;
             var surface=shader?.Material??effect.ImpactSurface;
             if((alignToTargetCenter || actorSurface) && surface!=null && surface.shader.isSupported)
             {

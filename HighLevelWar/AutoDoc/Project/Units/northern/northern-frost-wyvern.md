@@ -59,5 +59,5 @@
 
 单位、攻击、模型和技能表位于`Assets/Resources/Crown/Data/`的CrownUnitCsvData、CrownAttackCsvData、CrownUnitModelCsvData、CrownSkillCsvData。双语名称/描述键`CROWN_UNIT_NOR_FWY_NAME/DESC`。
 
-运行帧`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_FrostWyvern/`，完整原图在`ArtSources/Animations/Originals/`镜像目录；原始姿态表在`ArtSources/Animations/Originals/Crown/Art/Units/Sheets/Northern_FrostWyvern/`。独立头像`Crown_NOR_FWY_Portrait`位于Units/Portraits，全身预览`Crown_NOR_FWY_Preview`位于Units/Previews。正式布局由CrownPresentationData维护，原图与运行精度关系由既有导出manifest记录。
+运行帧`Assets/Resources/Crown/Art/Units/FlatFrames/Northern_FrostWyvern/`，完整原图在`ArtSources/Animations/Originals/`镜像目录；原始姿态表在`ArtSources/Animations/Originals/Crown/Art/Units/Sheets/Northern_FrostWyvern/`。独立头像`Crown_NOR_FWY_Portrait`位于Units/Portraits，全身预览`Crown_IdlePreview_Northern_FrostWyvern`位于Units/Previews。正式布局由CrownPresentationData维护，原图与运行精度关系由既有导出manifest记录。
 疲劳正式配置：[动画资产](../../../../Assets/Resources/Crown/Data/Animations/Northern_FrostWyvern/Northern_FrostWyvern_Fatigue.asset)。完整源图与运行帧沿Originals/Resources的本外观Fatigue子目录镜像保存。[当前成稿与提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/northern-flyers-cavalry-prompts.json)，实际动画参数以正式资产为准。

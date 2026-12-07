@@ -6,7 +6,7 @@ using BbxCommon;
 namespace HighLevelWar
 {
     // Shared by configuration callers, not tied to a particular technology ID.
-    public enum ECrownTaskResponse { Attributes, GlobalIncome, UnitModifiers, VillageIncome, AttackStarted, AttackCompleted, HealCompleted, UnitSpawned, MoveCompleted, IncomingDamage, SkillStarted, SkillCompleted, DeathsSettled, SummonAttributes, UnitCreating }
+    public enum ECrownTaskResponse { Attributes, GlobalIncome, UnitModifiers, VillageIncome, AttackStarted, AttackCompleted, HealCompleted, UnitSpawned, MoveCompleted, IncomingDamage, SkillStarted, SkillCompleted, DeathsSettled, SummonAttributes, UnitCreating, SettlementCaptured }
 
     public sealed class CrownTaskResponseBinding
     {
@@ -72,7 +72,7 @@ namespace HighLevelWar
         public static void ValidateAttackTags(ECrownAttackTag tags)
         {
             const ECrownAttackTag known=ECrownAttackTag.Melee|ECrownAttackTag.Ranged|ECrownAttackTag.Physical|ECrownAttackTag.Magical|
-                ECrownAttackTag.Healing|ECrownAttackTag.Skill|ECrownAttackTag.Fire|ECrownAttackTag.Lightning|ECrownAttackTag.SingleTargetSpell|ECrownAttackTag.AreaSpell;
+                ECrownAttackTag.Healing|ECrownAttackTag.Skill|ECrownAttackTag.Fire|ECrownAttackTag.Lightning|ECrownAttackTag.SingleTargetSpell|ECrownAttackTag.AreaSpell|ECrownAttackTag.Scimitar;
             if((tags&~known)!=0)throw new ArgumentException("Unknown attack tags: "+tags);
         }
         public static ECrownAttackTag AttackTags(string value)
@@ -112,6 +112,7 @@ namespace HighLevelWar
                 ECrownAttribute.HealMin or ECrownAttribute.HealMax or ECrownAttribute.HealRange or
                 ECrownAttribute.AntiInfantry or ECrownAttribute.AntiArmor or ECrownAttribute.AntiCavalryOrFlying or
                 ECrownAttribute.AntiArcher or ECrownAttribute.AntiArcherOrMage or ECrownAttribute.AntiMage or
+                ECrownAttribute.AntiRanged or ECrownAttribute.AntiCavalryOrGiant or
                 ECrownAttribute.TargetHealthDamagePercent or ECrownAttribute.AdvantageDamage or ECrownAttribute.FirstMeleeCounterDamage;
         public static bool Matches(TaskContextBase c,ICrownUnitStats unit,string prefix="")
         {

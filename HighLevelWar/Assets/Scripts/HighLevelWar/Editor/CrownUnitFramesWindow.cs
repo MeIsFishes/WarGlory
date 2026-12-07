@@ -132,7 +132,7 @@ namespace HighLevelWar.Editor
             Repaint();
         }
 
-        private bool mirror;
+        private bool mirror,showHead;
 
         private void OnGUI()
         {
@@ -142,6 +142,7 @@ namespace HighLevelWar.Editor
                 using(new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode))
                     if(GUILayout.Button("刷新",EditorStyles.toolbarButton,GUILayout.Width(48)))Reload();
                 mirror=GUILayout.Toggle(mirror,"朝左",EditorStyles.toolbarButton,GUILayout.Width(48));
+                showHead=GUILayout.Toggle(showHead,"头部标注",EditorStyles.toolbarButton,GUILayout.Width(70));
                 GUILayout.FlexibleSpace();
                 using(new EditorGUI.DisabledScope(previewZoom<=CrownMapZoom.Minimum))
                     if(GUILayout.Button(ZoomOutLabel,EditorStyles.toolbarButton,GUILayout.Width(48)))ChangePreviewZoom(false);
@@ -253,13 +254,15 @@ namespace HighLevelWar.Editor
         {
             // Auxiliary groups can contain Idle clips (for example an escaping horse).
             // A routed dependency is not one of this unit's own poses.
+            string fatigueGroup=model.Group("Fatigue",allowMissing:true);
             return source.Where(clip=>
             {
                 bool ownGroup=clip.Kind switch
                 {
-                    CrownAnimationKind.Idle=>clip.GroupId==model.IdleGroup,
+                    CrownAnimationKind.Idle=>clip.GroupId==model.IdleGroup || clip.GroupId==fatigueGroup,
                     CrownAnimationKind.Move=>clip.GroupId==model.MoveGroup,
                     CrownAnimationKind.Hit=>clip.GroupId==model.HitGroup,
+                    CrownAnimationKind.Death=>clip.GroupId==model.DeathGroup,
                     CrownAnimationKind.Action or CrownAnimationKind.SkillAction=>model.ActionGroups.ContainsValue(clip.GroupId),
                     _=>false
                 };
@@ -301,6 +304,14 @@ namespace HighLevelWar.Editor
                     {
                         EditorGUI.DrawRect(new Rect(0,rect.height*.5f+39*pixels,rect.width,1),new Color(.3f,.4f,.43f));
                         GUI.DrawTextureWithTexCoords(new Rect(center-size*.5f-rect.position,size),sprite.texture,uv,true);
+                        if(showHead && frame.Head.z>0)
+                        {
+                            var head=frame.Head;
+                            float x=flip?1-head.x:head.x;
+                            var headCenter=center-rect.position+new Vector2((x-.5f)*size.x,(.5f-head.y)*size.y);
+                            using(new Handles.DrawingScope(Color.yellow))
+                                Handles.DrawWireDisc(headCenter,Vector3.forward,head.z*size.x);
+                        }
                     }
                     finally{GUI.EndClip();}
                 }

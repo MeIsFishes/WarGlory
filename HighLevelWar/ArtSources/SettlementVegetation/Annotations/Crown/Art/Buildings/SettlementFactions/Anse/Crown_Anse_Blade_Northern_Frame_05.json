@@ -1,0 +1,13 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Anse_Blade_Northern_Frame_05",
+  "Width": 418, "Height": 418,
+  "SourceHash": "637b4c22af550197186d1dc900a28cd8a081eb7185e606fe559ab78e87f5121b",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_anse_blade.json",
+  "LayoutHash": "184a1e7354bb76d5b07e8cb1109522c2c7969a35eb8024fa33a45eb48e458be6",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Anse/Crown_Anse_Blade_Northern_Frame_05.png",
+  "AtlasColumns": 1, "AtlasRows": 1,
+  "Roads": "Rasterized from registered layout nodes and sampled vector paths",
+  "Vegetation": "Source-aligned edge vegetation and solid foliage protection masks",
+  "Ground": "Source-aligned grayscale contact mask, with fixed pixels inherited from the preceding state"
+}

@@ -283,6 +283,7 @@ namespace HighLevelWar
                 {
                     c.State=source.State;c.Unit=source.Unit;c.Target=source.Target;c.Player=source.Player;c.Event=source.Event;c.Deaths=source.Deaths;
                     c.HealingRoll=source.HealingRoll;c.PrimaryHealing=source.PrimaryHealing;c.AttackId=source.AttackId;c.AttackTags=source.AttackTags;c.SkillId=source.SkillId;
+                    c.Settlement=source.Settlement;
                     c.SourceId="technology:"+data.Id;c.SourceName=data.DisplayName;
                     c.ApplyBlackBoardInjection(data.Responses.Blackboard);
                     if(CrownTaskInputs.Matches(c,CrownBoardRules.UnitData(c.Unit)) &&

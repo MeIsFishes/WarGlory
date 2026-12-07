@@ -122,3 +122,6 @@ MonoBehaviour:
     - Key: HighLevelWar.CrownGlobalBonusIconController
       Value:
         UiViewPrefabPath: Crown/UI/CrownGlobalBonusIcon
+    - Key: HighLevelWar.CrownSkillCostBadgeController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownSkillCostBadge

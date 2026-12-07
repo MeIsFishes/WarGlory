@@ -1,0 +1,8 @@
+{
+  "prompt": "Make a minimal static sprite art correction. Image 1 is the finished blue-costume WALK pose we must retain. Preserve both boots, coat, face, head, both hands and EXACT same rising diagonal wooden pole, points, shaft angle and hand positions. Replace only the silhouette of the silver design on its upper-right end. It should be IDENTICAL to the broad two-tip silver shape in Image 2 with the SAME metal surface on the LOWER-RIGHT SIDE of the long brown diagonal. Image 1 shows the wrong upward-facing orientation; match exactly Image 2's two-point lower-right orientation, broad center and upper tip rising farther through the outside of that broad crescent, same one collar and same clear open gap between lower end and wood. Whole static sprite with transparent background, exact blue paint and outfit as source. No other changes, no extra objects.",
+  "refs": [
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/moveB-paint.png",
+    "D:/Git/WarGlory/HighLevelWar/ArtSources/Animations/FrameBakeSources/northern-streltsy-bardiche-alignment-20261207/plates/moveA-paint.png"
+  ],
+  "filename": "C:\\Users\\Administrator\\.codex\\generated_images\\01a250b2-adea-7442-b1e5-da1ed02083b3\\exec-765f1938-76ba-43be-a226-e12a48a5c0be.png"
+}

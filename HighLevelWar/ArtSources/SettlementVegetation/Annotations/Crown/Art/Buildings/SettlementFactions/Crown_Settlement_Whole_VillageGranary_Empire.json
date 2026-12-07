@@ -1,0 +1,13 @@
+{
+  "Version": 1,
+  "SpriteKey": "Crown_Settlement_Whole_VillageGranary_Empire",
+  "Width": 1254, "Height": 1254,
+  "SourceHash": "8f0c79a529c9d1165fc5ab7a02a62c8a93e9248ed8bb6b0f2aaff99aa6a82e0e",
+  "LayoutPath": "Assets/Resources/Crown/Data/SettlementLayouts/CrownSettlementLayout_forest_village_north.json",
+  "LayoutHash": "0ef81b08dd8305647a6ccd595ecf0ecdd16b04c58b50a1918b3baa210d4ab1a8",
+  "GroundAnnotation": "ArtSources/Animations/GroundAnnotations/Crown/Art/Buildings/SettlementFactions/Crown_Settlement_Whole_VillageGranary_Empire.png",
+  "AtlasColumns": 1, "AtlasRows": 1,
+  "Roads": "Rasterized from registered layout nodes and sampled vector paths",
+  "Vegetation": "Source-aligned edge vegetation and solid foliage protection masks",
+  "Ground": "Source-aligned grayscale contact mask, with fixed pixels inherited from the preceding state"
+}

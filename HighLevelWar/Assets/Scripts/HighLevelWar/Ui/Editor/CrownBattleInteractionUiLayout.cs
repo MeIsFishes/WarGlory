@@ -8,6 +8,8 @@ namespace HighLevelWar
 {
     public static class CrownBattleInteractionUiLayout
     {
+        internal static readonly Color VitalTrackColor=new(.38f,.33f,.23f,.25f);
+
         public static void Add(CrownBoardView v,RectTransform root)
         {
             AddSkillTray(v,root);
@@ -95,7 +97,7 @@ namespace HighLevelWar
                 var holder=CrownUiEditor.Rect(row==0?"Health":"Shield",content,0,0,279,54);Top(holder,0);v.CombatVitalRows[row]=holder;
                 var caption=Label("Caption",holder,"",-93.5f,-18,92,36,24);caption.enableAutoSizing=false;caption.enableWordWrapping=false;v.CombatVitalLabels[row]=caption;
                 v.CombatVitalValues[row]=Label("Values",holder,"",0,-45,279,22,16);v.CombatVitalValues[row].enableAutoSizing=false;v.CombatVitalValues[row].alignment=TextAlignmentOptions.MidlineRight;AtTop(caption.rectTransform);AtTop(v.CombatVitalValues[row].rectTransform);
-                var track=CrownUiEditor.Image("Track",holder,50,-18,179,10,new Color(.38f,.33f,.23f,.25f));v.CombatTracks[row]=track;AtTop(track.rectTransform);
+                var track=CrownUiEditor.Image("Track",holder,50,-18,179,10,VitalTrackColor);v.CombatTracks[row]=track;AtTop(track.rectTransform);
                 var fill=CrownUiEditor.Image("Fill",track.transform,0,0,0,8,row==0?new Color(.30f,.52f,.30f):new Color(.29f,.51f,.63f));
                 fill.rectTransform.anchorMin=fill.rectTransform.anchorMax=new Vector2(0,.5f);fill.rectTransform.pivot=new Vector2(0,.5f);v.CombatFills[row]=fill;
                 var possible=CrownUiEditor.Image("PossibleLoss",track.transform,0,0,0,8,Color.clear);var guaranteed=CrownUiEditor.Image("GuaranteedLoss",track.transform,0,0,0,8,Color.clear);

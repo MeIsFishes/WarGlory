@@ -1,0 +1,53 @@
+{
+  "targetHeightRatio": 1.05,
+  "coordinateSystem": "Normalized source or original image, y increases down. Hands are the two spear-axis grip points, in shaft order.",
+  "bowSource": "ArtSources/Animations/FrameBakeSources/grizzik-four-phase-2026-11-22/components/hatamoto/BackBow.png",
+  "spearSource": "ArtSources/Animations/FrameBakeSources/border-guard-weapons-20261112/composite/spear-isolated-straight.png",
+  "axeSource": "components/HunterWaistAxe.png",
+  "poses": [
+    {
+      "id": "hunter_idleA",
+      "unit": "Northern_Hunter",
+      "mode": "idleA",
+      "source": "plates/hunter_idleA.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_Hunter/Idle/Crown_NOR_HUN_Idle_A.png",
+      "originalHead": [
+        0.5450819672131147,
+        0.23770491803278687
+      ],
+      "originalHat": 0.15163934426229508,
+      "head": [
+        0.49,
+        0.113
+      ],
+      "hat": 0.017,
+      "mount": [
+        0.342,
+        0.41
+      ],
+      "angle": -6
+    },
+    {
+      "id": "guard_idleA",
+      "unit": "Northern_BorderGuard",
+      "mode": "idleA",
+      "source": "plates/guard_idleA.png",
+      "original": "ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Northern_BorderGuard/Crown_NOR_BDG_Idle_A.png",
+      "originalHead": [
+        0.4918032786885246,
+        0.20081967213114754
+      ],
+      "originalHat": 0.09836065573770492,
+      "head": [
+        0.49,
+        0.105
+      ],
+      "hat": 0.015,
+      "mount": [
+        0.345,
+        0.439
+      ],
+      "angle": -12
+    }
+  ]
+}
