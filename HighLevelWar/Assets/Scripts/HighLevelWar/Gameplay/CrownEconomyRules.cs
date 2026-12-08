@@ -528,6 +528,7 @@ namespace HighLevelWar
             s.PointScenario?.ResetAttackCounts(s);
             // Settle existing holdings before capture so newly captured villages start at zero prosperity.
             CrownActionRules.SettleVillageProsperity(s,p);
+            CrownSettlementDefenseRules.Recover(s,p);
             CrownActionRules.SettleVillageCapture(s);
             foreach(var building in s.Buildings)
                 if(building.Owner==p)building.RecruitmentUsedThisTurn=building.SecondRecruitmentUsedThisTurn=false;

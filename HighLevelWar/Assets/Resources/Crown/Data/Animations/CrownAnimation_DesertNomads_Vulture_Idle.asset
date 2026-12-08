@@ -15,14 +15,14 @@ MonoBehaviour:
   LoadingType: 1
   GroupName: Crown
   Id: DesertNomads_Vulture_Idle
-  Script: "\u4E24\u5F20\u5F85\u673A\u4EA4\u66FF\uFF0C\u4FDD\u6301\u88C5\u5907\u3001\u4F53\u578B\u548C\u9635\u8425\u67D3\u8272\u3002"
+  Script: "\u60AC\u7A7A\u5F85\u673A\uFF0C\u7FC5\u8180\u4E0A\u626C\u4E0E\u4E0B\u6251\u4E24\u5E27\u4EA4\u66FF\u3002"
   Sequence:
     Frames:
     - SpriteKey: Crown_DNM_VUL_Idle_A
-      Offset: {x: 0, y: 0}
+      Offset: {x: -0.13, y: 2.4}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.99999994
-      RasterPadding: 0
+      Scale: 1.05
+      RasterPadding: 0.012
       Seconds: 0.42
       SourceUv:
         serializedVersion: 2
@@ -30,11 +30,11 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.6170956, y: 0.736871, z: 0.0694853}
+      Head: {x: 0.58392334, y: 0.6602173, z: 0.05849202}
     - SpriteKey: Crown_DNM_VUL_Idle_B
-      Offset: {x: 0, y: 0}
+      Offset: {x: -0.38, y: -0.35}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.99999994
+      Scale: 1.05
       RasterPadding: 0
       Seconds: 0.42
       SourceUv:
@@ -43,7 +43,7 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
-      Head: {x: 0.6170956, y: 0.736871, z: 0.0694853}
+      Head: {x: 0.6015625, y: 0.74609375, z: 0.059895832}
     DefaultFrameSeconds: 0.42
     Events: []
     Dependencies: []
@@ -63,6 +63,7 @@ MonoBehaviour:
     LaunchOffset: {x: 0, y: 0}
     OverrideTetherOrigin: 0
     TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
     ContactSeconds: 0
     ConcurrentPoseSeconds: 0
     PlaySkillFrameSequence: 0
@@ -74,6 +75,7 @@ MonoBehaviour:
   ImpactSurfaceSize: {x: 0, y: 0}
   ImpactShaderTask: 
   ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
   EffectFootprintGrowth: 1
   AlignImpactToFootBaseline: 0

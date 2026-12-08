@@ -12,12 +12,14 @@ namespace HighLevelWar
         private readonly HashSet<CrownCell> revealingRituals=new();
         private readonly Dictionary<CrownCell,float> lastRitualEmission=new();
         private float surfaceClock;
+        private const float SettlementFireLow=-13,SettlementFireBreached=-14;
         private readonly ScopedAudioOutput blastAudio=new();
         private void ClearAreaCompanions()
         {
             foreach(var companion in areaCompanions.Values)companion.CollectToPool();
             areaCompanions.Clear();seenAreaCompanions.Clear();activeCellWaves.Clear();lastRitualEmission.Clear();surfaceClock=0;
             blastAudio.Prune(true);
+            if(!m_Destroying)HideUnusedAreaEffects(0);
         }
         private void StopAreaCompanion((int id,bool burst) key)
         {
@@ -156,8 +158,56 @@ namespace HighLevelWar
             RenderSpellStatuses(ref count);
             RenderCellWaves(map,observer,ref count);
             RenderChannelLinks(state,map,observer,ref count);
-            for(int i=count;i<m_View.AreaEffects.ItemWrapper.Count;i++)m_View.AreaEffects.GetItem<CrownAreaEffectController>(i).Hide();
+            RenderSettlementDefenseFires(state,map,observer,ref count);
+            HideUnusedAreaEffects(count);
             EndAreaCompanions();
+        }
+
+        private void HideUnusedAreaEffects(int count)
+        {
+            for(int i=count;i<m_View.AreaEffects.ItemWrapper.Count;i++)m_View.AreaEffects.GetItem<CrownAreaEffectController>(i).Hide();
+        }
+
+        internal static int DefenseFireStage(CrownSettlementKnowledge defense)
+        {
+            if(defense is not { MaxDefense: >0 })return 0;
+            if(defense.Defense<=0)return 2;
+            return defense.Defense*2L<defense.MaxDefense?1:0;
+        }
+
+        private void RenderSettlementDefenseFires(CrownBattleState state,CrownMapDefinition map,int observer,ref int count)
+        {
+            var knowledge=state.Intel[observer].Settlements;
+            foreach(var drawing in villageDrawings)
+            {
+                int index=drawing.BuildingIndex;
+                if(index>=knowledge.Count)continue;
+                int stage=DefenseFireStage(knowledge[index]);
+                if(stage==0)continue;
+                var site=map.Buildings[index];
+                if(!IsVisibleSettlement(state,observer,site) ||
+                    !drawing.Controller.TryGetDefenseFireModel(out var sprite,out var uv,out float facing))continue;
+
+                var material=CrownUnitController.ElementalSurface;
+                if(material==null || !material.shader.isSupported)return;
+                var rect=drawing.Controller.DrawingRect;
+                if(rect.width<=0 || rect.height<=0)continue;
+                float seed=site.Anchor.Y*map.Width+site.Anchor.X;
+                var texture=sprite.texture;
+                float mode=stage==2?SettlementFireBreached:SettlementFireLow;
+                AreaItem(count++).Surface(material,rect.center,rect.size,0,
+                    new Vector4(mode,surfaceClock,seed,facing),spellLayout:uv,
+                    spellScale:new Vector2(texture.width,texture.height),
+                    spellFrame:sprite,sortOrder:drawing.DrawOrder+1);
+            }
+        }
+
+        private static bool IsVisibleSettlement(CrownBattleState state,int observer,CrownBuildingDefinition site)
+        {
+            if(CrownBoardRules.CellVisible(state,observer,site.Anchor))return true;
+            foreach(var cell in site.Members)
+                if(CrownBoardRules.CellVisible(state,observer,cell))return true;
+            return false;
         }
 
         private Material ritualRing,roarRefraction,dewHealingSurface;

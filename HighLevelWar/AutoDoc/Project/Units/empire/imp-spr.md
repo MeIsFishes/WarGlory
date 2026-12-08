@@ -14,7 +14,7 @@
 
 ## 3. 外观与武装
 
-暗砖红制服与披肩、暖象牙白滚边和冠纹、深灰钢盔与上臂袖层、棕色皮革；棕色长筒皮手套连续包覆前臂、手腕和手掌，前臂没有额外钢制护板。一手冠纹盾护胸，一手平持长矛。攻击完整帧以待机为体型、配色和材质基准；上挑采用正常臂长，通过转肩、侧身和伸肘将直矛向前上方挑出。
+暗砖红制服与披肩、暖象牙白滚边和冠纹、深灰钢盔与上臂袖层、棕色皮革。当前使用有细微纤维纹理的哑光羊毛，肩、腰和膝处的褶皱与钢盔的短边缘高光各自成组。棕色长筒皮手套连续包覆前臂、手腕和手掌，前臂没有额外钢制护板。一手冠纹盾护胸，一手平持长矛。攻击完整帧以待机为体型、配色和材质基准；上挑采用正常臂长，通过转肩、侧身和伸肘将直矛向前上方挑出。
 
 ### 模型选择
 
@@ -54,7 +54,7 @@
 | 轻受击 | `Empire_Spearman_HitReaction_Light` | `CrownAnimationLightHit`；单帧 |
 | 重受击与致死 | `Empire_Spearman_HitReaction_Heavy` | `CrownAnimationHeavyHit`；致死复用并渐隐 |
 
-两种攻击姿态是同组候选，不按伤害轻重区分。[全姿态双向预览](../../../media/art/spear-upswing/empire-spearman-all-poses.png)为生产Controller固定镜头的Edit Mode运行帧采样，非游戏截图；上排向右、下排向左，依次为待机A、待机B、前刺、上挑、轻受击、重受击。
+两种攻击姿态是同组候选，不按伤害轻重区分。[红方全姿态](../../../media/art/desert-style-18/empire-spearman-red.png)与[蓝方全姿态](../../../media/art/desert-style-18/empire-spearman-blue.png)为生产 Controller 固定镜头的 Edit Mode 运行帧采样，包含左右朝向、双待机、双疲劳、四张移动姿态、两种攻击姿态和两种受击姿态。
 
 ## 8. 动画剧本
 
@@ -76,10 +76,10 @@
 | --- | --- |
 | 单位 / 攻击 / 模型 | Assets/Resources/Crown/Data/ 下 CrownUnitCsvData.csv、CrownAttackCsvData.csv、CrownUnitModelCsvData.csv；ID为 Empire_Spearman、Empire_Spearman_PrimaryAttack、Empire_Spearman |
 | 布局 | Assets/Resources/Crown/Data/CrownPresentationData.asset；Empire_Spearman |
-| 复用帧 | Crown_IMP_SPR_Idle_Flat_01、Crown_IMP_SPR_Hit_Light_Flat_03、Crown_IMP_SPR_Hit_Heavy_Flat_03 |
-| 补绘帧 | Crown_IMP_SPR_Six_Breath（第二待机，保留历史键名）、Crown_IMP_SPR_Six_PrimaryAttack_01、Crown_IMP_SPR_Six_PrimaryAttack_02 |
+| 待机 A 与受击帧 | Crown_IMP_SPR_Idle_Flat_01、Crown_IMP_SPR_Hit_Light_Flat_03、Crown_IMP_SPR_Hit_Heavy_Flat_03 |
+| 待机 B 与攻击帧 | Crown_IMP_SPR_Six_Breath（第二待机，保留历史键名）、Crown_IMP_SPR_Six_PrimaryAttack_01、Crown_IMP_SPR_Six_PrimaryAttack_02 |
 | 完整原图 / 提示词 | ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-SPR-Six/；ArtSources/Animations/SpearmanSixFrames/ |
-| 运行帧 | Assets/Resources/Crown/Art/Units/FlatFrames/IMP-SPR-Six/ 与 IMP-SPR/ 三张复用帧；精度映射见 ArtSources/Animations/manifest.json |
+| 运行帧 | Assets/Resources/Crown/Art/Units/FlatFrames/IMP-SPR-Six/ 与 IMP-SPR/ 三张待机和受击帧；精度映射见 ArtSources/Animations/manifest.json |
 | 技能及科技 | CrownSkillCsvData.csv、CrownTechnologyCsvData.csv 中第6章实际ID |
 | 帧浏览工具 | Crown/单位帧预览；中文名/ID查询、模型/动作选择、统一取景及镜像；按动作类型筛选自身姿态，不展示公共逃马散件 |
 

@@ -411,7 +411,7 @@ namespace HighLevelWar
             }
             var preview=CrownAiObservation.AttackPreview(s,u,cell,target.Id,-1,attack.Definition.Id,actionPath);
             if(preview==null || preview.Error!=null)return false;
-            option.Damage=Math.Max(0,target.Hp-preview.TargetHp)+Math.Max(0,target.Shield-preview.TargetShield)+Math.Max(0,target.TemporaryShield-preview.TargetTemporaryShield);
+            option.Damage=preview.FortificationLoss+Math.Max(0,target.Hp-preview.TargetHp)+Math.Max(0,target.Shield-preview.TargetShield)+Math.Max(0,target.TemporaryShield-preview.TargetTemporaryShield);
             option.TargetDamage=option.Damage;
             option.Counter=Math.Max(0,u.Hp-preview.AttackerHp)+Math.Max(0,u.Shield-preview.AttackerShield)+Math.Max(0,u.TemporaryShield-preview.AttackerTemporaryShield);
             option.KillProbability=CrownCombatRules.KillProbability(s,u,target,attack.Definition.Id,attack.Strikes);

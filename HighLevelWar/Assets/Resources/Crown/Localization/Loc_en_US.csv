@@ -2125,6 +2125,8 @@ CROWN_COMBAT_SHIELD_LABEL,Shield
 CROWN_COMBAT_EXPECTED,Expected damage  {0}
 CROWN_COMBAT_EXPECTED_HEAL,Expected healing  {0}
 CROWN_COMBAT_KILL,Kill chance  {0}
+CROWN_COMBAT_BREACH,Breach chance  {0}
+CROWN_COMBAT_DEFENSE_LABEL,Defense
 CROWN_COMBAT_RAW_HEAL,Raw healing  {0}
 CROWN_SKILL_HERO_ROAD_NAME,Hero's Path
 CROWN_SKILL_HERO_ROAD_DESC,"Each level gained grants {GrowthChanges.Hp.Percent:0%} health, {GrowthChanges.DamageMin.Percent:0%} attack damage and {GrowthChanges.Shield.Percent:0%} shield growth. Maximum SP +{UpgradeChanges.SpMax.Flat}; SP recovery +{IntervalChanges.SpRecovery.Flat} at every even level."
@@ -2715,3 +2717,7 @@ CROWN_MAP_HOVER_NO_BONUS,{0} · No bonuses
 CROWN_MAP_HOVER_ARMOR,Armor +{0}
 CROWN_MAP_HOVER_RECOVERY,Recovery per turn +{0}
 CROWN_MAP_HOVER_ARMY,All friendly units
+CROWN_MAP_HOVER_NO_EFFECT,No bonuses
+CROWN_MAP_HOVER_CAPTURE,Capture
+CROWN_MAP_HOVER_PROSPERITY,Prosperity
+CROWN_MAP_HOVER_INCOME_DETAIL,Base +{0} · Prosperity {1}

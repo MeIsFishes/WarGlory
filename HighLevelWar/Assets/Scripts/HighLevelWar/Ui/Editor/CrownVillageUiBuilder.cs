@@ -1,22 +1,32 @@
 using UnityEngine;
+using UnityEditor;
 namespace HighLevelWar
 {
     public static class CrownVillageUiBuilder
     {
         public static void Build()
         {
-            ImportBusyFrames();
+            const string busyAtlas="Assets/Resources/Crown/Art/UI/Crown_BuildingBusyAtlas.png";
+            var frames=System.Array.FindAll(AssetDatabase.LoadAllAssetsAtPath(busyAtlas),asset=>asset is Sprite);
+            if(frames.Length!=8)
+            {
+                ImportBusyFrames();
+                frames=System.Array.FindAll(AssetDatabase.LoadAllAssetsAtPath(busyAtlas),asset=>asset is Sprite);
+            }
             var root=CrownUiEditor.Rect("CrownVillage",null,0,0,96,96);
             var view=root.gameObject.AddComponent<CrownVillageView>();
             view.Order=CrownUiEditor.Text("Order",root,"",0,-42,128,24,12);view.Order.enableWordWrapping=false;view.Order.alignment=TMPro.TextAlignmentOptions.Center;
             view.Ground=CrownSpriteEditor.Image("Ground",root,0,0,96,96,Color.white);
             view.Ground.material=SurfaceMaterial();
             view.MatteSurface=SurfaceMaterial(true);
-            view.Flag=CrownUiEditor.Image("Flag",root,0,0,40,60,Color.white);
-            view.Flag.rectTransform.pivot=new Vector2(.5f,.5f);view.Flag.preserveAspect=true;view.Flag.raycastTarget=false;view.Flag.enabled=false;
-            view.BusyIcon=CrownUiEditor.Image("BusyHourglass",root,-26,4,30,30,Color.white);
-            view.BusyIcon.preserveAspect=true;view.BusyIcon.raycastTarget=false;view.BusyIcon.gameObject.SetActive(false);
-            var frames=System.Array.FindAll(UnityEditor.AssetDatabase.LoadAllAssetsAtPath("Assets/Resources/Crown/Art/UI/Crown_BuildingBusyAtlas.png"),asset=>asset is Sprite);
+            view.Flag=CrownSpriteEditor.Image("Flag",root,0,0,40,60,Color.white);
+            view.Flag.Renderer.sortingOrder=CrownSpriteOrder.SettlementMarkers-3;
+            view.Flag.preserveAspect=true;view.Flag.enabled=false;
+            view.BusyIcon=CrownSpriteEditor.Image("BusyHourglass",root,-26,4,30,30,Color.white);
+            view.BusyIcon.Renderer.sortingOrder=CrownSpriteOrder.SettlementMarkers-2;
+            view.BusyIcon.DefaultMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/Crown/Art/UI/Crown_WorldUi.mat");
+            view.BusyIcon.preserveAspect=true;view.BusyIcon.FixedArtwork=true;
+            view.BusyIcon.gameObject.SetActive(false);
             view.BusyFrames=System.Array.ConvertAll(frames,asset=>(Sprite)asset);
             System.Array.Sort(view.BusyFrames,(a,b)=>string.CompareOrdinal(a.name,b.name));
             if(view.BusyFrames.Length!=8)throw new System.InvalidOperationException("Busy hourglass requires eight imported sand frames");
@@ -31,13 +41,25 @@ namespace HighLevelWar
             {
                 view.FlagFrames[i]=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Crown/Art/Buildings/Flags/Crown_VillageFlag_REP_"+(i+1).ToString("00")+".png");
             }
-            view.CapturePips=CrownUiEditor.Rect("CapturePoints",root,0,-35,30,9).gameObject.AddComponent<UiVillagePips>();
-            view.CapturePips.Graphic=view.CapturePips.GetComponent<UnityEngine.UI.Image>();view.CapturePips.Graphic.raycastTarget=false;
-            view.ProsperityPips=CrownUiEditor.Rect("Prosperity",root,22,0,10,32).gameObject.AddComponent<UiVillagePips>();
-            view.ProsperityPips.Vertical=true;view.ProsperityPips.Sides=6;view.ProsperityPips.Graphic=view.ProsperityPips.GetComponent<UnityEngine.UI.Image>();view.ProsperityPips.Graphic.raycastTarget=false;
-            view.Flag.transform.SetAsLastSibling();
+            view.CapturePips=Pips(root,"CapturePoints",0,-35,30,9,false,material);
+            view.ProsperityPips=Pips(root,"Prosperity",22,0,10,32,true,material);
             UnityEditor.EditorUtility.SetDirty(material);
             CrownUiEditor.Save(view,"CrownVillage",true);
+        }
+        private static UiVillagePips Pips(Transform parent,string name,float x,float y,float width,float height,
+            bool vertical,Material material)
+        {
+            var root=CrownUiEditor.Rect(name,parent,x,y,width,height);
+            var pips=root.gameObject.AddComponent<UiVillagePips>();
+            var drawing=new GameObject("Sprite",typeof(SpriteRenderer)){layer=CrownBattleSpriteViewport.Layer};
+            drawing.transform.SetParent(root,false);
+            pips.Renderer=drawing.GetComponent<SpriteRenderer>();
+            pips.Renderer.sprite=CrownSpriteEditor.SharedQuad();
+            pips.Renderer.sharedMaterial=material;
+            pips.Renderer.sortingOrder=CrownSpriteOrder.SettlementMarkers-1;
+            pips.Vertical=vertical;
+            root.gameObject.SetActive(false);
+            return pips;
         }
         private static void ImportBusyFrames()
         {

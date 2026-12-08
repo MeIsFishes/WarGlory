@@ -33,15 +33,17 @@ namespace HighLevelWar
                 result.SetVector("_AvatarMaskRect", new UnityEngine.Vector4(
                     avatarDyeTile % columns * width, avatarDyeTile / columns * height, width, height));
             }
-            // Reserve the high stencil bit for the last opaque world surface.
-            // A front unit clears it; a village sets it. Ghosts only read it.
+            // The building bit controls the occlusion ghost. Both unit passes
+            // set the unit bit so the settlement markers respect their silhouette.
             if(pass!=CrownDyePass.Default)
             {
                 bool ghost=pass==CrownDyePass.OccludedUnit;
-                result.SetInt("_Stencil",ghost?128:0);
+                int unitBit=CrownSpriteOrder.UnitStencilBit,buildingBit=CrownSpriteOrder.BuildingStencilBit;
+                result.SetInt("_Stencil",ghost?buildingBit|unitBit:unitBit);
                 result.SetInt("_StencilComp",ghost?3:8);
-                result.SetInt("_StencilOp",ghost?0:1);
-                result.SetInt("_StencilReadMask",128);result.SetInt("_StencilWriteMask",ghost?0:128);
+                result.SetInt("_StencilOp",2);
+                result.SetInt("_StencilReadMask",buildingBit);
+                result.SetInt("_StencilWriteMask",ghost?unitBit:buildingBit|unitBit);
                 result.EnableKeyword("UNITY_UI_ALPHACLIP");result.SetFloat("_UseUIAlphaClip",1);
                 if(ghost)result.SetFloat("_SourceProfile",3);
             }

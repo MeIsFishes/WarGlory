@@ -101,12 +101,7 @@ namespace HighLevelWar
             surfaceProperties??=new MaterialPropertyBlock();
             surfaceProperties.Clear();
             surfaceProperties.SetVector(Effect,playback);
-            if(spellScale!=default || spellFrame!=null)
-            {
-                surfaceProperties.SetVector("_SpellLayout",spellLayout);
-                if(spellFrame==null)
-                    surfaceProperties.SetVector("_SpellScale",new Vector4(spellScale.x,spellScale.y,0,0));
-            }
+            if(spellScale!=default || spellFrame!=null)surfaceProperties.SetVector("_SpellLayout",spellLayout);
             if(spellFrame!=null)
             {
                 var texture=spellFrame.texture;
@@ -115,8 +110,9 @@ namespace HighLevelWar
                 surfaceProperties.SetVector("_ReactionRect",new Vector4(rect.x/texture.width,rect.y/texture.height,
                     rect.width/texture.width,rect.height/texture.height));
                 float framePadding=playback.x==-4 && spellLayout.w>0?spellLayout.w:1.6f;
-                surfaceProperties.SetVector("_SpellScale",new Vector4(size.x/framePadding,size.y/framePadding,0,0));
+                if(spellScale==default)spellScale=size/framePadding;
             }
+            if(spellScale!=default)surfaceProperties.SetVector("_SpellScale",new Vector4(spellScale.x,spellScale.y,0,0));
             CommitSurface();
         }
         protected override void OnUiHide(){ClearSurface();ReleaseAnimation();m_View.Sprite.sprite=null;}

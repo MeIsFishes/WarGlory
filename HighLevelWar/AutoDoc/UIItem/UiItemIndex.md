@@ -39,9 +39,9 @@
 | [CrownSpriteVisual](CrownSpriteVisual/CrownSpriteVisual.md) | 在战场作者矩形上绘制 Sprite、纹理及 RenderTexture 地表，复用动画帧及 UV 配准。 |
 | [CrownBattleSpriteViewport](CrownBattleSpriteViewport/CrownBattleSpriteViewport.md) | 以相机导航固定战场及状态 UI，并管理视口、显隐与纹理生命周期。 |
 | [CrownWorldCanvas](CrownWorldCanvas/CrownWorldCanvas.md) | 为战场世界 Canvas 中的 UI 图形提供保留覆盖透明度的默认材质。 |
-| `UiVillagePips` | 为据点占领或繁荣状态绘制横向或纵向点数标记。 |
+| [UiVillagePips](UiVillagePips/UiVillagePips.md) | 以单个 SpriteRenderer 显示据点占领或繁荣点数。 |
 
-| `UiPathShape` | 为棋格移动路径或任意两点连接绘制三层描边箭头，复用原Image的画布与裁剪。 |
+| [UiPathShape](UiPathShape/UiPathShape.md) | 以 SpriteRenderer 绘制棋格路径或任意两点之间的描边箭头。 |
 | `UiGearIcon` | 在Image上显示可随尺寸缩放、颜色可配置的简洁八齿菜单图标。 |
 | [UiUnitInfoIcon](UiUnitInfoIcon/UiUnitInfoIcon.md) | 在 Image 内绘制可着色的单个人形头肩剪影，适用于单位信息入口。 |
 | `UiHelmetIcon` | 在Image上绘制可随尺寸缩放、主体可着色的向右侧向头盔标记，用于英雄入口。 |

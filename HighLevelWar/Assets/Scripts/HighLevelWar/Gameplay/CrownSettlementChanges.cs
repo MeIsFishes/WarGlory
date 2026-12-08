@@ -20,6 +20,7 @@ namespace HighLevelWar
             if(kind==0)return;
             using var resources=CrownResourceRules.Batch(state);
             if((kind&CrownSettlementChangeKind.Owner)!=0 && building.Order==CrownOrderKind.Ritual)CrownEconomyRules.ClearOrder(state,building);
+            if(building.Owner!=owner)building.DefenseDamagedSinceTurnStart=false;
             building.Owner=owner;building.Prosperity=prosperity;
             CrownMythicRitualRules.Validate(state);
             if((kind&CrownSettlementChangeKind.Owner)!=0)state.OwnershipRevision++;
@@ -31,6 +32,91 @@ namespace HighLevelWar
     public static class CrownSettlementDefenseRules
     {
         public const string NoEntryKey="CROWN_SETTLEMENT_DEFENSE_NO_ENTRY";
+
+        internal static void Recover(CrownBattleState state,int owner)
+        {
+            foreach(var building in state.Buildings)
+            {
+                if(building.Owner!=owner)continue;
+                if(!building.DefenseDamagedSinceTurnStart && building.Defense<building.MaxDefense)
+                    building.Defense=(int)Math.Min(building.MaxDefense,building.Defense+((long)building.MaxDefense+4)/5);
+                building.DefenseDamagedSinceTurnStart=false;
+            }
+        }
+
+        internal static CrownBuildingDefinition ProtectingSite(CrownBattleState state,int attackerOwner,CrownUnitState target,
+            CrownCell? impact=null)
+        {
+            if(target==null || target.Hp<=0 || !CrownTeamRules.IsEnemy(state,attackerOwner,target.Owner))return null;
+            var footprint=CrownBoardRules.Footprint(target);
+            if(impact.HasValue && footprint.Contains(impact.Value))
+            {
+                var site=CrownBoardRules.BuildingAt(state,impact.Value);
+                if(Protects(site))return site;
+            }
+            for(int i=0;i<footprint.Width*footprint.Height;i++)
+            {
+                var site=CrownBoardRules.BuildingAt(state,footprint.CellAt(i));
+                if(Protects(site))return site;
+            }
+            return null;
+
+            bool Protects(CrownBuildingDefinition site)
+            {
+                if(site==null)return false;
+                var building=CrownBoardRules.Building(state,site.Id);
+                return building is {Defense:>0} && CrownTeamRules.SameTeam(state,building.Owner,target.Owner) &&
+                    CrownTeamRules.IsEnemy(state,attackerOwner,building.Owner);
+            }
+        }
+
+        internal static void Absorb(CrownBattleState state,CrownBuildingState building,CrownBattleEvent hit)
+        {
+            int loss=Math.Min(Math.Max(0,hit.DamageRoll),building.Defense);
+            if(loss<=0)return;
+            building.Defense-=loss;
+            building.DefenseDamagedSinceTurnStart=true;
+            hit.IsSettlementDefenseAttack=true;hit.Target=-1;hit.Player=building.Owner;hit.SubjectId=building.Id;
+            hit.HpLoss=loss;hit.HpAfter=building.Defense;
+            CrownBattleLog.Add(state,hit);
+        }
+
+        internal static int StrikeDamage(CrownAttackData attack,int roll,double scale=1,bool counter=false)
+        {
+            decimal amount=CrownCombatRules.MitigatedAmount((roll+(decimal)attack.Bonus)*(decimal)scale,0,attack.Reduction);
+            return (int)Math.Min(int.MaxValue,CrownCombatRules.CounterAmount(amount,attack.Profile.Unit,counter));
+        }
+
+        internal static bool InterceptStrike(TaskContextCrownAttack context,CrownUnitState target,CrownCell cell,
+            CrownAttackProfile profile,int index,int count)
+        {
+            var state=context.State;var attacker=context.Attacker;
+            var site=ProtectingSite(state,attacker.Owner,target,cell);
+            if(site==null)
+            {
+                var footprint=CrownBoardRules.Footprint(target);
+                foreach(var prior in context.InterceptingFortifications)
+                    if(footprint.Intersects(prior) && CrownTeamRules.SameTeam(state,CrownBoardRules.Building(state,prior.Id).Owner,target.Owner))return true;
+                return false;
+            }
+            context.InterceptingFortifications.Add(site);
+            context.ReceivedAttackTargets.Add(target.Id);
+            var building=CrownBoardRules.Building(state,site.Id);
+            var attack=ObjectPool<CrownAttackData>.Alloc();
+            try
+            {
+                attack.BuildForSettlementDefense(profile,building.Defense,building.MaxDefense);
+                var roll=attack.RollInfo;
+                int damage=CrownCombatRules.RollDamage(state,attack.Minimum,attack.Maximum,roll.Mode);
+                Absorb(state,building,new CrownBattleEvent{Kind="攻击",Actor=attacker.Id,Cell=cell,AttackId=profile.Definition.Id,
+                    DamageRoll=StrikeDamage(attack,damage,context.DamageScale,context.Counter),
+                    DamageMinimum=StrikeDamage(attack,attack.Minimum,context.DamageScale,context.Counter),
+                    DamageMaximum=StrikeDamage(attack,attack.Maximum,context.DamageScale,context.Counter),
+                    RollMode=roll.Mode,HasDamageRoll=true,StrikeIndex=index,StrikeCount=count});
+            }
+            finally{attack.CollectToPool();}
+            return true;
+        }
 
         internal static int ConfiguredMaximum(CrownBattleState state,CrownBuildingDefinition definition,CrownBuildingState building)
         {
@@ -62,13 +148,14 @@ namespace HighLevelWar
         }
 
         internal static string AttackProblem(CrownBattleState state,CrownUnitState attacker,CrownCell origin,
-            CrownBuildingDefinition definition,string attackId,out CrownAttackProfile? attack)
+            CrownBuildingDefinition definition,string attackId,out CrownAttackProfile? attack,bool allowSkill=false,bool useCastRange=false)
         {
             attack=null;
             if(!IsTarget(state,attacker,definition))return "CROWN_SETTLEMENT_DEFENSE_INVALID_TARGET";
-            int distance=CrownBoardRules.Footprint(attacker,origin).DistanceTo(definition);
+            int distance=useCastRange?new CrownAttackProfile(CrownBoardRules.UnitData(attacker),attackId).MinRange:
+                CrownBoardRules.Footprint(attacker,origin).DistanceTo(definition);
             if(distance==0 || CrownBoardRules.UnitData(attacker).Strikes<=0)return "CROWN_TEXT_0168";
-            attack=CrownAttackRules.FindAvailable(state,attacker,distance,false,attackId,false,false,false,true,out bool reloading);
+            attack=CrownAttackRules.FindAvailable(state,attacker,distance,false,attackId,false,false,allowSkill,true,out bool reloading);
             return attack.HasValue?null:reloading?"CROWN_TEXT_0169":"CROWN_TEXT_0168";
         }
 
@@ -93,7 +180,7 @@ namespace HighLevelWar
         }
 
         internal static void Resolve(CrownBattleState state,CrownUnitState attacker,CrownBuildingDefinition definition,
-            CrownAttackProfile attack)
+            CrownAttackProfile attack,bool skill=false,double damageScale=1)
         {
             var building=CrownBoardRules.Building(state,definition.Id);
             var footprint=CrownBoardRules.Footprint(attacker);
@@ -112,15 +199,13 @@ namespace HighLevelWar
                     data.BuildForSettlementDefense(attack,building.Defense,building.MaxDefense);
                     var rollInfo=data.RollInfo;
                     int roll=CrownCombatRules.RollDamage(state,data.Minimum,data.Maximum,rollInfo.Mode);
-                    int damage=CrownCombatRules.DamageFromStats((long)roll+data.Bonus,data.Armor,sourceReduction:data.Reduction);
-                    int loss=Math.Min(damage,building.Defense);
-                    building.Defense-=loss;
-                    CrownBattleLog.Add(state,new CrownBattleEvent
+                    Absorb(state,building,new CrownBattleEvent
                     {
-                        Kind="攻击",IsSettlementDefenseAttack=true,Actor=attacker.Id,Target=-1,Player=building.Owner,
+                        Kind="攻击",Actor=attacker.Id,
                         Cell=impact,SubjectId=definition.Id,AttackId=attackId,StrikeIndex=i+1,StrikeCount=count,
-                        HpLoss=loss,HpAfter=building.Defense,HasDamageRoll=true,
-                        DamageMinimum=data.DamageMinimum,DamageMaximum=data.DamageMaximum,DamageRoll=damage,
+                        HasDamageRoll=true,
+                        DamageMinimum=StrikeDamage(data,data.Minimum,damageScale),DamageMaximum=StrikeDamage(data,data.Maximum,damageScale),
+                        DamageRoll=StrikeDamage(data,roll,damageScale),
                         RollMode=rollInfo.Mode,AdvantageLayers=rollInfo.Advantage,DisadvantageLayers=rollInfo.Disadvantage
                     });
                 }
@@ -129,7 +214,7 @@ namespace HighLevelWar
             CrownBuffRules.ConsumeNextAttackMagical(attacker);
             attacker.UsedFirstAttackModes|=(attack.Definition.Tags&ECrownAttackTag.Melee)!=0?1:2;
             CrownBuffRules.Dispatch(state,CrownCombatEventKind.AttackCompleted,attacker,attackId:attackId,attackTags:attack.EffectiveTags);
-            attacker.Acted=true;
+            if(!skill)attacker.Acted=true;
         }
     }
 }

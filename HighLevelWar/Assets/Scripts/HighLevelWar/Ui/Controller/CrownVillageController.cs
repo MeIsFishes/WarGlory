@@ -1,5 +1,7 @@
 using BbxCommon.Ui;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.UI;
 namespace HighLevelWar
 {
     public sealed class CrownVillageController : CrownUiControllerBase<CrownVillageView>
@@ -9,6 +11,21 @@ namespace HighLevelWar
         public System.Action<CrownVillageController> RenderingChanged {get;set;}
         public bool IsModelVisible=>m_View.Ground.enabled && m_View.Ground.gameObject.activeSelf && m_View.Ground.sprite!=null;
         public Rect DrawingRect=>new Rect(DrawRoot.anchoredPosition+DrawRoot.rect.position,DrawRoot.rect.size);
+        private static readonly int ArchitectureUv=Shader.PropertyToID("_ArchitectureUv");
+        private static readonly int ArchitectureMirror=Shader.PropertyToID("_ArchitectureMirrorX");
+        private static readonly int ChromaMatte=Shader.PropertyToID("_ChromaMatte");
+
+        internal bool TryGetDefenseFireModel(out Sprite sprite,out Vector4 uv,out float facing)
+        {
+            sprite=m_View.Ground.sprite;
+            uv=default;
+            facing=0;
+            if(!IsModelVisible || groundMaterial==null)return false;
+            uv=groundMaterial.GetVector(ArchitectureUv);
+            facing=groundMaterial.GetFloat(ArchitectureMirror)>.5f?-1:1;
+            if(groundMaterial.GetFloat(ChromaMatte)>.5f)facing*=2;
+            return true;
+        }
         private Rect lastDrawingRect;
         private bool lastModelVisible;
         private void NotifyRenderingChanged()
@@ -29,7 +46,9 @@ namespace HighLevelWar
         private float busyTime;
         private Vector2 flagGroundPosition;
         private bool captureDropping;
-        private CrownBattleSpriteViewport overlayViewport;
+        private Material orderMaterial,maskedOrderMaterial,maskedPipMaterial,maskedBusyMaterial;
+        private int orderLayer;
+        private bool maskMarkers;
         public void ShowCaptureDrop(int color,float seconds)
         {
             ShowCapture(color,0,0,true,true);
@@ -42,12 +61,11 @@ namespace HighLevelWar
         {
             if(!captureDropping)return;
             FlagDrawRoot.anchoredPosition=flagGroundPosition;captureDropping=false;
-            overlayViewport?.InvalidateForeground();
         }
         public void ShowCaptureTint(float progress)
         {
             if(captureMaterial==null)return;
-            captureMaterial.SetFloat("_Progress",Mathf.Clamp01(progress));overlayViewport?.InvalidateForeground();
+            captureMaterial.SetFloat("_Progress",Mathf.Clamp01(progress));
         }
         public int FlagFrame=>windFrame;
         public float WindWait=>windWait;
@@ -72,14 +90,12 @@ namespace HighLevelWar
             var next=flagFrames[windFrame];
             if(m_View.Flag.sprite==next)return;
             m_View.Flag.sprite=next;
-            if(m_View.Flag.enabled)overlayViewport?.InvalidateForeground();
         }
         public void ShowOrder(string text,Vector2 position,RectTransform parent)
         {
             var order=m_View.Order;order.text=text;order.enabled=!string.IsNullOrEmpty(text);
             if(order.rectTransform.parent!=parent)order.rectTransform.SetParent(parent,false);
             order.rectTransform.anchoredPosition=position;
-            overlayViewport?.InvalidateForeground();
         }
         public void ShowModel(bool visible){m_View.Ground.enabled=visible;NotifyRenderingChanged();}
         public void WholeModel(Sprite sprite)
@@ -234,14 +250,9 @@ namespace HighLevelWar
         {
             bool busy=visible && (order!=CrownOrderKind.None || recruitedThisTurn);
             var position=FlagDrawRoot.anchoredPosition+(headquarters?Vector2.zero:new Vector2(-26,4));
-            if(BusyDrawRoot.anchoredPosition!=position)
-            {
-                BusyDrawRoot.anchoredPosition=position;
-                if(busy)overlayViewport?.InvalidateForeground();
-            }
+            if(BusyDrawRoot.anchoredPosition!=position)BusyDrawRoot.anchoredPosition=position;
             if(m_View.BusyIcon.gameObject.activeSelf==busy)return;
             busyTime=0;m_View.BusyIcon.gameObject.SetActive(busy);TickBusy(0);
-            overlayViewport?.InvalidateForeground();
         }
         public void TickBusy(float seconds)
         {
@@ -254,11 +265,43 @@ namespace HighLevelWar
             var rotation=Quaternion.Euler(0,0,flipping?-15*(1+Mathf.Min(11,Mathf.FloorToInt((busyTime-3.4f)/.05f))):0);
             if(m_View.BusyIcon.sprite==sprite && BusyDrawRoot.localRotation==rotation)return;
             m_View.BusyIcon.sprite=sprite;BusyDrawRoot.localRotation=rotation;
-            overlayViewport?.InvalidateForeground();
         }
         public RectTransform CaptureDrawRoot=>m_View.CapturePips.rectTransform;
         public RectTransform ProsperityDrawRoot=>m_View.ProsperityPips.rectTransform;
-        protected override void OnCrownInit(){surface=m_View.Ground.material;}
+        protected override void OnCrownInit()
+        {
+            surface=m_View.Ground.material;
+            orderMaterial=m_View.Order.fontSharedMaterial;
+            orderLayer=m_View.Order.gameObject.layer;
+        }
+        private static Material MaskMarkerMaterial(Material material)=>StencilMaterial.Add(
+            material,CrownSpriteOrder.UnitStencilBit,StencilOp.Keep,CompareFunction.NotEqual,
+            ColorWriteMask.All,CrownSpriteOrder.UnitStencilBit,0);
+        private void SetMarkerMask(bool enabled)
+        {
+            if(maskMarkers==enabled)return;
+            maskMarkers=enabled;
+            // Keep the shared stencil variants for the lifetime of the pooled View.
+            if(enabled && maskedBusyMaterial==null)
+            {
+                maskedBusyMaterial=MaskMarkerMaterial(m_View.BusyIcon.DefaultMaterial);
+                maskedPipMaterial=MaskMarkerMaterial(m_View.CaptureMaterial);
+                maskedOrderMaterial=MaskMarkerMaterial(orderMaterial);
+            }
+            m_View.BusyIcon.material=enabled?maskedBusyMaterial:null;
+            var pipMaterial=enabled?maskedPipMaterial:m_View.CaptureMaterial;
+            m_View.CapturePips.Renderer.sharedMaterial=pipMaterial;
+            m_View.ProsperityPips.Renderer.sharedMaterial=pipMaterial;
+            m_View.Order.fontSharedMaterial=enabled?maskedOrderMaterial:orderMaterial;
+            m_View.Order.gameObject.layer=enabled?CrownBattleSpriteViewport.Layer:orderLayer;
+            if(captureMaterial!=null)ConfigureFlagStencil();
+        }
+        private void ConfigureFlagStencil()
+        {
+            captureMaterial.SetInt("_Stencil",CrownSpriteOrder.UnitStencilBit);
+            captureMaterial.SetInt("_StencilReadMask",CrownSpriteOrder.UnitStencilBit);
+            captureMaterial.SetInt("_StencilComp",(int)(maskMarkers?CompareFunction.NotEqual:CompareFunction.Always));
+        }
         public void Bind(CrownBuildingTemplate template,Sprite sprite,Vector2 center,RectTransform front)
         {
             wholeDocument=null;wholeAppearance=null;
@@ -279,17 +322,15 @@ namespace HighLevelWar
             rect.anchoredPosition=position;rect.sizeDelta=template.ModelSize*48;m_View.Ground.sprite=sprite;
             ShowModel(true);
         }
-        public void PlaceFlag(Vector2 position,RectTransform layer,CrownBattleSpriteViewport viewport=null)
+        public void PlaceFlag(Vector2 position,RectTransform layer,bool hideBehindUnits=false)
         {
-            overlayViewport?.InvalidateForeground();
-            overlayViewport=viewport;
+            SetMarkerMask(hideBehindUnits);
             flagGroundPosition=position;captureDropping=false;
             m_View.Flag.rectTransform.SetParent(layer,false);m_View.Flag.rectTransform.anchoredPosition=position;
             BusyDrawRoot.SetParent(layer,false);
             CaptureDrawRoot.SetParent(layer,false);ProsperityDrawRoot.SetParent(layer,false);
             CaptureDrawRoot.anchoredPosition=position+new Vector2(0,-35);
             ProsperityDrawRoot.anchoredPosition=position+new Vector2(22,0);
-            overlayViewport?.InvalidateForeground();
         }
         public void AdaptRoad(CrownBuildingTemplate template,Material terrain,CrownCell anchor,CrownMapDefinition map)
         {
@@ -307,7 +348,6 @@ namespace HighLevelWar
         }
         public void ShowCapture(int color,int capture,int prosperity,bool owned,bool visible,bool headquarters=false)
         {
-            overlayViewport?.InvalidateForeground();
             m_View.Flag.gameObject.SetActive(visible);m_View.Flag.enabled=visible && !headquarters;
             m_View.CapturePips.gameObject.SetActive(visible && (headquarters || !owned));
             m_View.ProsperityPips.gameObject.SetActive(visible && owned && !headquarters);
@@ -319,30 +359,36 @@ namespace HighLevelWar
             if(flagFrames!=frames){flagFrames=frames;windFrame=0;waving=false;windTime=0;windWait=.8f+(float)windRandom.NextDouble()*.7f;}
             m_View.Flag.sprite=flagFrames!=null && flagFrames.Length==4?flagFrames[windFrame]:null;
             if(!visible)return;
-            if(captureMaterial==null)captureMaterial=new Material(m_View.CaptureMaterial);
+            if(captureMaterial==null)
+            {
+                captureMaterial=new Material(m_View.CaptureMaterial);
+                ConfigureFlagStencil();
+            }
             m_View.Flag.material=captureMaterial;captureMaterial.SetColor("_PlayerColor",CrownPlayerColors.Color(color));
             captureMaterial.SetFloat("_Progress",owned?1:capture/3f);
             m_View.CapturePips.Set(capture,CrownPlayerColors.Color(color));m_View.ProsperityPips.Set(prosperity,CrownPlayerColors.Color(color));
         }
         protected override void OnUiClose()
         {
-            overlayViewport?.InvalidateForeground();overlayViewport=null;
-            ResetCaptureDrop();
+            if(m_Destroying)captureDropping=false;else ResetCaptureDrop();
             RenderingChanged=null;
             // Normal Close restores the reusable View. During destruction the board
             // may already have destroyed these detached nodes; only release resources.
             if(!m_Destroying)
             {
+                SetMarkerMask(false);
                 m_View.Order.enabled=false;m_View.Order.rectTransform.SetParent(m_View.transform,false);
                 m_View.BusyIcon.gameObject.SetActive(false);BusyDrawRoot.localRotation=Quaternion.identity;
                 BusyDrawRoot.SetParent(m_View.transform,false);
                 CaptureDrawRoot.SetParent(m_View.transform,false);ProsperityDrawRoot.SetParent(m_View.transform,false);
-                foreach(var image in new Component[]{m_View.Ground,m_View.Flag})
-                {
-                    if(image==null)continue;
-                    image.transform.SetParent(m_View.transform,false);
-                    if(image is CrownSpriteVisual sprite)sprite.sprite=null;else if(image is UnityEngine.UI.Image ui)ui.sprite=null;
-                }
+                m_View.CapturePips.gameObject.SetActive(false);
+                m_View.ProsperityPips.gameObject.SetActive(false);
+                m_View.Ground.transform.SetParent(m_View.transform,false);
+                m_View.Flag.transform.SetParent(m_View.transform,false);
+                m_View.Ground.sprite=null;
+                m_View.Flag.sprite=null;
+                m_View.Flag.material=null;
+                m_View.Flag.enabled=false;
                 m_View.Ground.material=surface;
             }
             busyTime=0;
@@ -358,6 +404,9 @@ namespace HighLevelWar
         }
         protected override void OnCrownDestroy()
         {
+            StencilMaterial.Remove(maskedBusyMaterial);
+            StencilMaterial.Remove(maskedPipMaterial);
+            StencilMaterial.Remove(maskedOrderMaterial);
             // Still-live detached nodes remain owned by this controller. Do not
             // reparent anything into a hierarchy Unity is currently destroying.
             foreach(var item in new Component[]{m_View.Order,m_View.BusyIcon,m_View.CapturePips,m_View.ProsperityPips,m_View.Ground,m_View.Flag})

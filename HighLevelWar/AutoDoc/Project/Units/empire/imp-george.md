@@ -10,7 +10,7 @@
 
 ## 3. 外观与武装
 
-乔治骑白马，采用绯红源色披风与象牙白服饰。左臂持钢边白盾，盾面十字随所属玩家染色。马缰松垂，右手独握圆护手后的骑枪握柄。前四级露出灰发短须，随等级增加身甲和马铠。前两级使用木制骑枪，三、四级使用包铁骑枪，五级使用钢色骑枪、厚重全身马铠和上弯板片大翼盔。骑枪按一级普通待机 A 对照长度，以单一直轴连接枪尖、锥形枪身、圆护手、握柄和柄尾。三级的尖端铁覆层沿木质枪身的锥度连续收尖。
+乔治骑白马，采用绯红源色披风与象牙白服饰。左臂持钢边白盾，盾面十字随所属玩家染色。马缰松垂，右手独握圆护手后的骑枪握柄。前四级露出灰发短须，随等级增加身甲和马铠。前两级使用木制骑枪，三、四级使用包铁骑枪，五级使用钢色骑枪、厚重全身马铠和上弯板片大翼盔。骑枪按各级正式原图与同级待机核对，以单一直轴连接枪尖、锥形枪身、圆护手、握柄和柄尾。一级保留白色罩衣、薄锁甲和单片马胸护具；二级保留早期木骑枪、镀金铜马镫及叠层颈胸马甲。三级的尖端铁覆层沿木质枪身的锥度连续收尖。
 
 乔治的透明手绘胸像采用完整头肩构图。胸像按五级外形描绘近方形银色面甲与宽展的分段双翼，保留绯红披风、银色肩甲和象牙白十字罩袍。[乔治招募胸像](../../../../Assets/Resources/Crown/Art/Heroes/George/Crown_George_Portrait.png)
 
@@ -65,7 +65,8 @@
 - [模型与动作路由](../../../../Assets/Resources/Crown/Data/CrownUnitModelCsvData.csv)
 - [英雄与升级配置](../../../../Assets/Resources/Crown/Data/CrownHeroUpgradeCsvData.csv)
 - [战斗预测用像素头像](../../../../Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Empire_George_Pixel_Transparent.png)以五级普通待机为参考，保留翼盔、十字盾、骑枪及披甲白马。
-- 乔治双阵营色和双向姿态：[一级](../../../media/art/george-shield-20261119/george-level-1-poses.png)、[二级](../../../media/art/george-shield-20261119/george-level-2-poses.png)、[三级](../../../media/art/george-shield-20261119/george-level-3-poses.png)、[四级](../../../media/art/george-shield-20261119/george-level-4-poses.png)、[五级](../../../media/art/george-shield-20261119/george-level-5-poses.png)。
+- [当前乔治五级与授勋外观的红方待机、蓝方动作](../../../media/art/desert-style-18/george-ranks-and-honors.png)。
+- 此前的乔治双阵营色和双向姿态：[一级](../../../media/art/george-shield-20261119/george-level-1-poses.png)、[二级](../../../media/art/george-shield-20261119/george-level-2-poses.png)、[三级](../../../media/art/george-shield-20261119/george-level-3-poses.png)、[四级](../../../media/art/george-shield-20261119/george-level-4-poses.png)、[五级](../../../media/art/george-shield-20261119/george-level-5-poses.png)。
 - [斥候、扈从与骑士团骑士逐帧对照](../../../media/art/squire-20261119/cavalry-poses.jpg) · [普通骑士与骑士团骑士逐帧对照（双阵营、含冲锋）](../../../media/art/order-knight-20261120/poses.jpg)
 - [升级与授勋图标](../../../media/art/george-redraw-20261118/icons-native.png)
 

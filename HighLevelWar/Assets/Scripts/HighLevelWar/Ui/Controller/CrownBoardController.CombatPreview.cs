@@ -92,14 +92,25 @@ namespace HighLevelWar
             }
         }
         private void PresentCombatPreview(CrownUnitState actor,CrownUnitState target,CrownAttackData data,string extra,bool expanded)
+            =>PaintCombatPreview(actor,target,null,data,extra,expanded);
+
+        private void PaintCombatPreview(CrownUnitState actor,CrownUnitState target,CrownBuildingState fortification,CrownAttackData data,string extra,bool expanded)
         {
-            var stats=CrownBoardRules.UnitData(target);bool valid=data!=null;
+            bool defense=fortification!=null,valid=data!=null;
+            var stats=defense?null:CrownBoardRules.UnitData(target);
             var display=valid?CrownCombatPreviewDisplay.Build(data,target):default;
             SetCombatPortrait(m_View.CombatActorPortrait,actor,-78);
-            SetCombatPortrait(m_View.CombatTargetPortrait,target,78);
+            if(defense)
+            {
+                var portrait=m_View.CombatTargetPortrait;
+                portrait.sprite=ResourceApi.LoadSprite("Crown_UI_Fortification");portrait.material=null;
+                portrait.enabled=portrait.sprite!=null;portrait.rectTransform.sizeDelta=new Vector2(64,64);
+                portrait.rectTransform.anchoredPosition=new Vector2(78,0);
+            }
+            else SetCombatPortrait(m_View.CombatTargetPortrait,target,78);
             m_View.CombatAmountLabel.text=LocApi.GetLocText(display.Healing?"CROWN_COMBAT_HEAL_LABEL":"CROWN_COMBAT_DAMAGE_LABEL");
             m_View.CombatVitalLabels[0].text=LocApi.GetLocText("CROWN_COMBAT_HP_LABEL");
-            m_View.CombatVitalLabels[1].text=LocApi.GetLocText("CROWN_COMBAT_SHIELD_LABEL");
+            m_View.CombatVitalLabels[1].text=LocApi.GetLocText(defense?"CROWN_COMBAT_DEFENSE_LABEL":"CROWN_COMBAT_SHIELD_LABEL");
             m_View.CombatAmount.text=valid?display.Amount:LocApi.GetLocText("CROWN_COMBAT_UNAVAILABLE");
             m_View.CombatAmount.fontStyle=FontStyles.Normal;
             combatPulseMinimum=valid && display.MinimumLethal;combatPulseMaximum=valid && display.MaximumLethal && data.DamageMinimum!=data.DamageMaximum;
@@ -119,26 +130,40 @@ namespace HighLevelWar
                 {
                     bool healthDependent=data.DependsOnTargetHealth;
                     foreach(var factor in data.Factors)healthDependent|=factor.TargetHpBelowPercent>0;
-                    probability=healthDependent && data.Strikes>1?
+                    probability=defense?
+                        CrownCombatRules.KillProbability(data.Minimum,data.Maximum,data.Strikes,fortification.Defense,0,data.Bonus,0,0,data.Reduction,data.RollInfo.Mode):
+                        healthDependent && data.Strikes>1?
                         CrownCombatRules.KillProbability(component.State,actor,target,data.Profile.Definition.Id,data.Strikes):
                         CrownCombatRules.KillProbability(data.Minimum,data.Maximum,data.Strikes,target.Hp,checked(target.Shield+CrownTemporaryShieldRules.Available(target,data.Profile.EffectiveTags)),data.Bonus,data.Armor,0,data.Reduction,data.RollInfo.Mode);
                 }
                 m_View.CombatKill.gameObject.SetActive(probability>0);
-                if(probability>0)m_View.CombatKill.text=LocApi.GetLocText("CROWN_COMBAT_KILL",FormatCombatProbability(probability));
+                if(probability>0)m_View.CombatKill.text=LocApi.GetLocText(defense?"CROWN_COMBAT_BREACH":"CROWN_COMBAT_KILL",FormatCombatProbability(probability));
             }
             ClearAttackBarPreview();
-            if(valid && !display.Healing)PreviewAttackBars(target,display,data.Profile.EffectiveTags);
-            SetCombatVital(0,target.Hp,stats.Hp,display.HpMinimum,display.HpMaximum,(display.Healing?"+":"−")+(display.Healing?CrownCombatPreviewDisplay.Range(display.HealMinimum,display.HealMaximum):CrownCombatPreviewDisplay.Range(display.HpMinimum,display.HpMaximum)));
-            int shield=target.Shield+target.TemporaryShield;
-            int shieldCapacity=Math.Max(shield,stats.Shield+target.GrantedShieldCapacity+target.TemporaryShield);
-            SetCombatVital(1,shield,shieldCapacity,display.ShieldMinimum+display.TemporaryMinimum,display.ShieldMaximum+display.TemporaryMaximum,"−"+CrownCombatPreviewDisplay.Range(display.ShieldMinimum+display.TemporaryMinimum,display.ShieldMaximum+display.TemporaryMaximum));
-            float perPoint=shieldCapacity>0?(m_View.CombatTracks[1].rectTransform.rect.width-2)/shieldCapacity:0;
-            m_View.PhysicalBarrierFill.enabled=target.PhysicalBarrier>0;
-            m_View.MagicalBarrierFill.enabled=target.MagicalBarrier>0;
-            CrownShieldBar.Layout(m_View.CombatFills[1].rectTransform,m_View.PhysicalBarrierFill.rectTransform,m_View.MagicalBarrierFill.rectTransform,
-                shield,target.PhysicalBarrier,target.MagicalBarrier,valid?data.Profile.EffectiveTags:0,perPoint,
-                (shield-display.ShieldMaximum-display.TemporaryMaximum)*perPoint);
-            m_View.CombatVitalRows[1].gameObject.SetActive(shield>0);
+            m_View.CombatVitalRows[0].gameObject.SetActive(!defense);
+            if(defense)
+            {
+                m_View.CombatVitalRows[1].gameObject.SetActive(true);
+                m_View.PhysicalBarrierFill.enabled=m_View.MagicalBarrierFill.enabled=false;
+                SetCombatVital(0,0,0,0,0,"−0");
+                SetCombatVital(1,fortification.Defense,fortification.MaxDefense,display.HpMinimum,display.HpMaximum,
+                    "−"+CrownCombatPreviewDisplay.Range(display.HpMinimum,display.HpMaximum));
+            }
+            else
+            {
+                if(valid && !display.Healing)PreviewAttackBars(target,display,data.Profile.EffectiveTags);
+                SetCombatVital(0,target.Hp,stats.Hp,display.HpMinimum,display.HpMaximum,(display.Healing?"+":"−")+(display.Healing?CrownCombatPreviewDisplay.Range(display.HealMinimum,display.HealMaximum):CrownCombatPreviewDisplay.Range(display.HpMinimum,display.HpMaximum)));
+                int shield=target.Shield+target.TemporaryShield;
+                int shieldCapacity=Math.Max(shield,stats.Shield+target.GrantedShieldCapacity+target.TemporaryShield);
+                SetCombatVital(1,shield,shieldCapacity,display.ShieldMinimum+display.TemporaryMinimum,display.ShieldMaximum+display.TemporaryMaximum,"−"+CrownCombatPreviewDisplay.Range(display.ShieldMinimum+display.TemporaryMinimum,display.ShieldMaximum+display.TemporaryMaximum));
+                float perPoint=shieldCapacity>0?(m_View.CombatTracks[1].rectTransform.rect.width-2)/shieldCapacity:0;
+                m_View.PhysicalBarrierFill.enabled=target.PhysicalBarrier>0;
+                m_View.MagicalBarrierFill.enabled=target.MagicalBarrier>0;
+                CrownShieldBar.Layout(m_View.CombatFills[1].rectTransform,m_View.PhysicalBarrierFill.rectTransform,m_View.MagicalBarrierFill.rectTransform,
+                    shield,target.PhysicalBarrier,target.MagicalBarrier,valid?data.Profile.EffectiveTags:0,perPoint,
+                    (shield-display.ShieldMaximum-display.TemporaryMaximum)*perPoint);
+                m_View.CombatVitalRows[1].gameObject.SetActive(shield>0);
+            }
             for(int row=0;row<2;row++)m_View.CombatVitalValues[row].gameObject.SetActive(expanded);
             bool roll=valid && !display.Healing && display.RollMode!=CrownAttackRollMode.Normal;
             bool factors=expanded && valid && !string.IsNullOrEmpty(display.Factors);

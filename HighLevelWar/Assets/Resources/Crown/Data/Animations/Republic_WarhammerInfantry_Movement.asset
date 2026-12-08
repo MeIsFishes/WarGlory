@@ -22,6 +22,7 @@ MonoBehaviour:
       Offset: {x: 4.8307996, y: 0.96211594}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.93002164
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.286, y: 0.867, z: 0.11}
     - SpriteKey: Crown_REP_HAM_Movement_PassingA
       Offset: {x: 2.8841949, y: 0.32908607}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.97169846
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -40,10 +43,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.486, y: 0.895, z: 0.102}
     - SpriteKey: Crown_REP_HAM_Movement_B
       Offset: {x: 4.8307996, y: 0.5186128}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.93002164
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -51,10 +56,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.281, y: 0.862, z: 0.11}
     - SpriteKey: Crown_REP_HAM_Movement_PassingB
       Offset: {x: 3.8920445, y: 0.32908607}
       GroundMotion: {x: 0, y: 0}
       Scale: 0.97169846
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -62,6 +69,7 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.452, y: 0.89, z: 0.11}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -91,26 +99,39 @@ MonoBehaviour:
   VisualId: Republic_WarhammerInfantry
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 7
-    ProjectileSize: 32
-    ArcHeight: 0.25
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

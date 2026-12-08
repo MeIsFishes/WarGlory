@@ -28,6 +28,7 @@ namespace HighLevelWar
         internal IReadOnlyList<CrownCell> SelectedCells;
         internal readonly List<CrownAttackDeath> Deaths = new();
         internal readonly HashSet<int> ReceivedAttackTargets = new();
+        internal readonly HashSet<CrownBuildingDefinition> InterceptingFortifications=new();
         public enum EField { }
         public override Type GetFieldEnumType() => typeof(EField);
         protected override void RegisterFields() { }
@@ -37,6 +38,7 @@ namespace HighLevelWar
             FacingBeforeAttack=null;DirectionalAttack=PreserveTargetFacing=false;
             Scatter = Counter = Skill = ForcedContact = HitStatusRolled = false;PoseSteps=null;Pose=default;PoseTime=0;DamageScale=1; Deaths.Clear();
             AttackId=null;Weapon=null;HitType=CrownHitType.Inherit;SelectedCells=null;ReceivedAttackTargets.Clear();
+            InterceptingFortifications.Clear();
         }
     }
 

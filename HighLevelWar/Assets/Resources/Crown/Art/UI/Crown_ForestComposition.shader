@@ -7,12 +7,14 @@ Shader "Crown/ForestComposition"
         _OutlinePixels ("Black silhouette outline (atlas pixels)",Float)=0
         _SpriteUv ("Use sprite UV rectangle",Float)=0
         _CrownUvRect ("Sprite UV rectangle",Vector)=(0,0,1,1)
+        _StencilWriteMask ("World unit coverage mask",Float)=0
     }
     SubShader
     {
         Tags {"Queue"="Transparent" "RenderType"="Transparent"}
         Cull Off ZWrite Off ZTest Always
         Blend One OneMinusSrcAlpha
+        Stencil { Ref 0 Comp Always Pass Replace WriteMask [_StencilWriteMask] }
         Pass
         {
             CGPROGRAM
@@ -54,7 +56,9 @@ Shader "Crown/ForestComposition"
                     // Premultiplied black sits behind the original painted silhouette.
                     grove.a=max(grove.a,outline);
                 }
-                return grove*i.opacity;
+                grove*=i.opacity;
+                if(_SpriteUv>0.5)clip(grove.a-.001);
+                return grove;
             }
             ENDCG
         }

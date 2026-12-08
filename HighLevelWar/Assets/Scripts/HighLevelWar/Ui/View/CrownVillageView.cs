@@ -1,12 +1,10 @@
 using System;
 using BbxCommon.Ui;
-using UnityEngine.UI;
 namespace HighLevelWar
 {
     public sealed class CrownVillageView : UiViewBase
     {
-        public CrownSpriteVisual Ground;
-        public Image Flag,BusyIcon;
+        public CrownSpriteVisual Ground,Flag,BusyIcon;
         public TMPro.TextMeshProUGUI Order;
         public UnityEngine.Material MatteSurface,CaptureMaterial;
         public UiVillagePips CapturePips,ProsperityPips;

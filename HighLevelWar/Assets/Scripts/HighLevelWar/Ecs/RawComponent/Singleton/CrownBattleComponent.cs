@@ -119,6 +119,7 @@ namespace HighLevelWar
     {
         public string Id; public int Owner,Tier;
         public int Defense,MaxDefense;
+        public bool DefenseDamagedSinceTurnStart;
         public int TierTwoStartOwnTurn;
         public int Prosperity,CapturePoints,CaptureOwner=-1;
         public bool CaptureCelebration;

@@ -20,7 +20,7 @@
 | 4 | John_Level4 | 大块板甲、细镶边、半披风和铁战靴 | 深灰铁箍配窄金边及旧金铆钉 | Crown_John_Level4_Preview |
 | 5 | John_Level5 | 金边大板甲、象牙里衬长披风和铁战靴 | 加宽深铁箍、金边和圆铆钉 | Crown_John_Level5_Preview |
 
-五级战场外形共用同一主体展示尺寸。全套动作沿已登记的支撑脚基线展示，运行帧按各动作画布的显示尺寸从透明原图重新导出。洗礼的施法圣光继续跟随锤面四向十字镜像。
+五级战场外形共用同一主体展示尺寸。全套动作沿已登记的支撑脚基线展示，运行帧按各动作画布的显示尺寸从透明原图重新导出。各级动作依据本级待机绘制绯红布料和分层甲片，方锤保留同级原图的锤面和柄长。洗礼的施法圣光以各级举锤帧的四向十字为挂点，随朝向镜像。
 
 ## 4. 攻击与特殊行为
 
@@ -57,6 +57,7 @@
 
 ## 9. 配置与资源索引
 
+- [当前五级红方待机与蓝方洗礼](../../../media/art/desert-style-18/john-ranks.png)。
 - [身份](../../../../Assets/Resources/Crown/Data/CrownHeroCsvData.csv) · [单位](../../../../Assets/Resources/Crown/Data/CrownUnitCsvData.csv) · [模型](../../../../Assets/Resources/Crown/Data/CrownUnitModelCsvData.csv)
 - [攻击](../../../../Assets/Resources/Crown/Data/CrownAttackCsvData.csv) · [技能](../../../../Assets/Resources/Crown/Data/CrownSkillCsvData.csv) · [升级](../../../../Assets/Resources/Crown/Data/CrownHeroUpgradeCsvData.csv)
 - [正式动画资产](../../../../Assets/Resources/Crown/Data/Animations/John/) · [招募胸像](../../../../Assets/Resources/Crown/Art/Heroes/John/Crown_John_Portrait.png)，采用透明手绘头肩构图。约翰低头祈祷，右手在胸前划十字，保留银发、红色高领和金边肩甲。另见[简版像素头像](../../../../Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Empire_John_Transparent.png)

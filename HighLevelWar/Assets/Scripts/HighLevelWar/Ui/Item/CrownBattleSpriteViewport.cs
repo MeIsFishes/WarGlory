@@ -17,7 +17,7 @@ namespace HighLevelWar
         private Transform boardOwner,foregroundOwner;
         private Camera mainCamera;
         private int removedMainLayers;
-        private bool foregroundVisible,settlementOverlayVisible,shown;
+        private bool foregroundVisible,shown;
         private Matrix4x4 lastMatrix;
         private Vector2 lastSize,pan;
         private float zoom=2.4f;
@@ -41,14 +41,8 @@ namespace HighLevelWar
             if(mainCamera!=null)mainCamera.cullingMask&=~removedMainLayers;
             Synchronize(true);Camera.enabled=true;Surface.enabled=true;RefreshForeground();
             Canvas.preWillRenderCanvases+=BeforeCanvasRender;
-            UnityEngine.Camera.onPostRender+=AfterCameraRender;
         }
         private void BeforeCanvasRender()=>Synchronize();
-        private void AfterCameraRender(Camera camera)
-        {
-            // The RawImage keeps compositing the last completed settlement texture.
-            if(camera==ForegroundCamera && !foregroundVisible)camera.enabled=false;
-        }
         public void UseViewport(RectTransform viewport)
         {
             Viewport=viewport;
@@ -78,18 +72,9 @@ namespace HighLevelWar
             if(foregroundVisible==visible)return;
             foregroundVisible=visible;RefreshForeground();
         }
-        public void SetSettlementOverlayVisible(bool visible)
-        {
-            if(settlementOverlayVisible==visible)return;
-            settlementOverlayVisible=visible;RefreshForeground();
-        }
-        public void InvalidateForeground()
-        {
-            if(shown && settlementOverlayVisible && ForegroundCamera!=null && !ForegroundCamera.enabled)ForegroundCamera.enabled=true;
-        }
         private void RefreshForeground()
         {
-            bool active=shown && (foregroundVisible || settlementOverlayVisible);
+            bool active=shown && foregroundVisible;
             if(active && target!=null && foregroundTarget==null)AllocateForeground(target.width,target.height);
             ForegroundCamera.enabled=ForegroundSurface.enabled=active;
         }
@@ -119,7 +104,6 @@ namespace HighLevelWar
             ForegroundCamera.transform.SetPositionAndRotation(Camera.transform.position,Quaternion.identity);
             Camera.orthographicSize=ForegroundCamera.orthographicSize=Mathf.Max(.001f,Viewport.rect.height/(2*zoom));
             Camera.aspect=ForegroundCamera.aspect=Viewport.rect.width/Mathf.Max(.001f,Viewport.rect.height);
-            InvalidateForeground();
         }
         private static RenderTexture CreateTarget(string name,int width,int height)
         {
@@ -132,7 +116,6 @@ namespace HighLevelWar
         public void OnUiHide(UiControllerBase controller)
         {
             shown=false;Canvas.preWillRenderCanvases-=BeforeCanvasRender;
-            UnityEngine.Camera.onPostRender-=AfterCameraRender;
             if(Camera!=null)Camera.enabled=false;
             if(ForegroundCamera!=null)ForegroundCamera.enabled=false;
             if(Surface!=null)Surface.enabled=false;
@@ -143,7 +126,7 @@ namespace HighLevelWar
         }
         public void OnUiClose(UiControllerBase controller)
         {
-            OnUiHide(controller);ReleaseTargets();foregroundVisible=settlementOverlayVisible=false;
+            OnUiHide(controller);ReleaseTargets();foregroundVisible=false;
             if(boardOwner!=null && Board!=null)Board.SetParent(boardOwner,false);
             if(foregroundOwner!=null && ForegroundWorld!=null)ForegroundWorld.SetParent(foregroundOwner,false);
         }

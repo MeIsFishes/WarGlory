@@ -113,6 +113,7 @@ RectTransform:
   - {fileID: 4224945709214025007}
   - {fileID: 5616349576734330302}
   - {fileID: 1980875669527948454}
+  - {fileID: 2160690952132069195}
   m_Father: {fileID: 105451912238184628}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -10623,7 +10624,8 @@ GameObject:
   serializedVersion: 7
   m_Component:
   - component: {fileID: 2160690952132069195}
-  m_Layer: 0
+  - component: {fileID: 1306946927553209697}
+  m_Layer: 31
   m_HasEditorInfo: 1
   m_Name: SettlementStatus
   m_TagString: Untagged
@@ -10643,13 +10645,37 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4143483746108356991}
+  m_Father: {fileID: 7952484364683580684}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1152, y: 864}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!223 &1306946927553209697
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2004278044442845842}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AlwaysInGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 31999
+  m_TargetDisplay: 0
 --- !u!1 &2004690050307877601
 GameObject:
   m_ObjectHideFlags: 0
@@ -29051,7 +29077,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2201769507673166482}
-  - {fileID: 2160690952132069195}
   m_Father: {fileID: 7496816953837562517}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}

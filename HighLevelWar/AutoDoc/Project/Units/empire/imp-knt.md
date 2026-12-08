@@ -14,7 +14,7 @@
 
 ## 3. 外观与武装
 
-钢盔重甲骑手、红白马具与棕色战马；长枪和盾牌保持固定尺度。
+骑手戴与弓箭手同式的可露出眼鼻的钢盔，身披重甲，乘深鬃长尾的棕色战马。披风、白边马衣和冠盾按阵营染色。长枪按各动作原帧的枪尖至柄尾长度配准。冲锋时长枪沿握点水平前伸，保留较长的前伸段和可见柄尾；两张普攻的被遮挡柄尾沿枪轴估读。冲锋和冲锋推击共用一帧，披风下沿、马腿、马蹄和长枪保留深棕轮廓。[六张长枪修复帧同尺度对照](../../../media/art/empire-charge/knight-lance-restoration.png)。
 
 ### 模型选择
 
@@ -91,6 +91,6 @@
 
 四帧移动对照（固定镜头、同尺度的 Edit Mode 生产 Controller 采样）：[Empire_Knight](../../../media/art/unit-four-frame-movement/empire-knight.png)。新增完整生图及提示词归档在 ArtSources/Animations/Originals/Crown/Art/Units/MoveFourFrames/，运行图与参数沿正式动画及精度导出流程维护。
 
-冲锋原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Knight/Crown_IMP_KNT_Charge.png`；运行图使用同相对目录。正式[冲锋动画](../../../../Assets/Resources/Crown/Data/Animations/Empire_Knight_Charge.asset)与[命中虚影动画](../../../../Assets/Resources/Crown/Data/Animations/Empire_Knight_ChargePush.asset)分别接入表现图；[同尺度正式帧对照](../../../media/art/empire-charge/knight-poses.png)覆盖原待机、移动、攻击、冲锋、受击及镜像。
+冲锋原图：`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/Empire_Knight/Crown_IMP_KNT_Charge.png`；运行图使用同相对目录。正式[冲锋动画](../../../../Assets/Resources/Crown/Data/Animations/Empire_Knight_Charge.asset)与[命中虚影动画](../../../../Assets/Resources/Crown/Data/Animations/Empire_Knight_ChargePush.asset)分别接入表现图；[同尺度正式帧对照](../../../media/art/empire-charge/knight-lance-official-poses.png)覆盖双待机、四张移动帧、疲劳、普攻、冲锋与推击、轻重受击和红蓝双向。
 
 疲劳正式动画：[配置](../../../../Assets/Resources/Crown/Data/Animations/Empire_Knight_Fatigue.asset)。完整源图位于`ArtSources/Animations/Originals/Crown/Art/Units/FlatFrames/IMP-KNT-Fatigue/`，运行帧位于对应`Assets/Resources/`镜像目录；[生成提示词](../../../../ArtSources/Animations/FrameBakeSources/fatigue-2026-11-08/knight-militia-prompts.json)保留逐帧来源。

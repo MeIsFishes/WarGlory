@@ -2,13 +2,14 @@ using System;
 using BbxCommon.Ui;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 namespace HighLevelWar
 {
     public sealed class CrownCellHintView : UiViewBase
     {
-        public Image Ghost,DestinationFrame;
-        public Image[] DestinationEdges;
+        public CrownSpriteVisual Ghost;
+        public CrownSpriteVisual[] DestinationEdges;
+        public RectTransform DestinationEdgesRoot;
+        public SpriteRenderer DestinationFrame,TargetIcon;
         public TextMeshProUGUI TargetMark;
         public RectTransform PathRoot;
         public UiPathShape PathShape;

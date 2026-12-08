@@ -110,7 +110,7 @@ namespace HighLevelWar
             var hints=view.CellHints.GetComponent<Canvas>();
             if(hints==null)hints=view.CellHints.gameObject.AddComponent<Canvas>();
             hints.gameObject.layer=CrownBattleSpriteViewport.Layer;
-            // Inherit world-canvas sorting so the path mesh draws above the range sprites.
+            // Chain labels inherit world-canvas sorting above the native hint sprites.
             hints.overrideSorting=false;
             hints.additionalShaderChannels=view.GetComponent<CrownBattleSpriteViewport>().WorldCanvas.additionalShaderChannels;
         }
@@ -464,6 +464,20 @@ namespace HighLevelWar
             AddHeadquartersMenu(v,root);
             v.SettlementOverlay.SetAsLastSibling();
             AddCombatEffects(v);AddBattleMessages(v);AddPlayerNotices(v);CrownSpriteEditor.ConfigureBoard(v);ConfigureRangeLayer(v);CrownUiEditor.Save(v,"CrownBoard");
+        }
+        public static void UpdateSettlementOverlay()
+        {
+            const string path=CrownUiEditor.Folder+"CrownBoard.prefab";
+            var root=UnityEditor.PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var view=root.GetComponent<CrownBoardView>();
+                CrownSpriteEditor.ConfigureSettlementOverlay(view);
+                UiApi.EditorOperation.PreInitializeView(view);
+                UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,path,out bool saved);
+                if(!saved)throw new System.InvalidOperationException("Could not save settlement overlay.");
+            }
+            finally{UnityEditor.PrefabUtility.UnloadPrefabContents(root);}
         }
         public static void UpdateVillagePanels()
         {

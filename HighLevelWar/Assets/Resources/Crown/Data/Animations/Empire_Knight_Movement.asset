@@ -19,9 +19,10 @@ MonoBehaviour:
   Sequence:
     Frames:
     - SpriteKey: Crown_IMP_KNT_Movement_A
-      Offset: {x: 2.269908, y: 1.2715402}
+      Offset: {x: 2.4295464, y: -0.36475384}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.103129
+      Scale: 1.0163691
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -29,10 +30,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.449, y: 0.688, z: 0.058}
     - SpriteKey: Crown_IMP_KNT_Movement_PassingA
-      Offset: {x: -0.64369375, y: 0.10924131}
+      Offset: {x: -0.6240966, y: -0.107307896}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9686297
+      Scale: 0.957979
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -40,10 +43,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.514, y: 0.757, z: 0.065}
     - SpriteKey: Crown_IMP_KNT_Movement_B
-      Offset: {x: 2.269908, y: 1.2310746}
+      Offset: {x: 2.3511794, y: -0.4553057}
       GroundMotion: {x: 0, y: 0}
-      Scale: 1.103129
+      Scale: 1.0147905
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -51,10 +56,12 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.458, y: 0.711, z: 0.065}
     - SpriteKey: Crown_IMP_KNT_Movement_PassingB
-      Offset: {x: 1.867973, y: 0.10924131}
+      Offset: {x: 1.867973, y: -0.4079373}
       GroundMotion: {x: 0, y: 0}
-      Scale: 0.9686297
+      Scale: 0.943193
+      RasterPadding: 0
       Seconds: 0.3
       SourceUv:
         serializedVersion: 2
@@ -62,6 +69,7 @@ MonoBehaviour:
         y: 0
         width: 1
         height: 1
+      Head: {x: 0.452, y: 0.769, z: 0.062}
     DefaultFrameSeconds: 0.3
     Events:
     - Frame: 0
@@ -77,26 +85,39 @@ MonoBehaviour:
   VisualId: Empire_Knight
   ConditionTask: CrownAnimationMoving
   Kind: 4
+  CompanionTaskKey: 
+  InteractionTaskKey: 
+  InteractionAnimationKey: 
   IdleFrameInterval: {x: 2, y: 3}
+  EaseMovementEndpoints: 0
   SettlementBody:
     rid: -2
   ActionSettings:
-    ReturnProjectile: 0
-    Beam: 0
-    BeamHoldSeconds: 0
-    ProjectileKey: 
-    ProjectileTaskKey: 
-    ProjectileTaskParameters: 
-    ProjectileSpeed: 7
-    ProjectileSize: 32
-    ArcHeight: 0.25
-    ProjectileSpinSpeed: 0
+    ProjectileId: 
     LaunchOffset: {x: 0, y: 0}
+    OverrideTetherOrigin: 0
+    TetherOriginOffset: {x: 0, y: 0}
+    FrameEffectOrigins: []
+    ContactSeconds: 0
+    ConcurrentPoseSeconds: 0
+    PlaySkillFrameSequence: 0
+    SpawnReveal: {x: 0, y: 0}
   PresentationTaskKey: 
   PresentationTaskParameters: 
   EffectSize: 76
+  ImpactSurface: {fileID: 0}
+  ImpactSurfaceSize: {x: 0, y: 0}
+  ImpactShaderTask: 
+  ImpactShaderConfig: 
+  OverlayShaderConfig: 
   EffectScaleWithModel: 1
+  EffectFootprintGrowth: 1
+  AlignImpactToFootBaseline: 0
   GroundAnchor: {x: 0.5, y: 0.17}
+  SpellFocusPoint: {x: 0, y: 0}
+  GroundTetherSpriteKey: 
+  GroundTetherAttachment: {x: 0, y: 0}
+  GroundTetherLinkSize: {x: 8, y: 5}
   references:
     version: 2
     RefIds:

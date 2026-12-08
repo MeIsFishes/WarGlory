@@ -5,64 +5,99 @@ namespace HighLevelWar
 {
     public sealed class CrownCellHintController : CrownUiControllerBase<CrownCellHintView>
     {
-        private Color destinationFrameColor;
-        protected override void OnCrownInit()=>destinationFrameColor=m_View.DestinationFrame.color;
+        private static readonly int HintKindId=Shader.PropertyToID("_CrownHintKind");
+        private Color? destinationFrameColor;
+        private MaterialPropertyBlock targetProperties;
+        private int targetShape,chainNumber;
         public void Bind(Vector2 position)
         {
-            m_View.PathRoot.gameObject.SetActive(false);
-            m_View.PathRoot.anchoredPosition=Vector2.zero;
-            ((RectTransform)m_View.transform).anchoredPosition=position;
+            if(m_View.PathShape.Renderer.enabled)m_View.PathShape.Renderer.enabled=false;
+            var rect=(RectTransform)m_View.transform;
+            if(rect.anchoredPosition!=position)rect.anchoredPosition=position;
         }
         public static bool HasTargetMark(int target)=>target==2 || target==3 || target==4 || target==6;
         public void Preview(Sprite ghost,int target,int ghostColor=0,string ghostUnitId=null,string ghostVisualId=null,Color? hintColor=null,bool ghostLeft=false)
         {
-            m_View.TargetMark.rectTransform.anchoredPosition=Vector2.zero;
-            var layout=ghostUnitId==null?null:BbxCommon.DataApi.GetData<CrownPresentationData>()?.Find(ghostVisualId??ghostUnitId);
-            m_View.Ghost.rectTransform.sizeDelta=Vector2.one*(layout?.MapSize??46);
-            m_View.Ghost.rectTransform.anchoredPosition=(layout?.MapOffset??new Vector2(0,3));
-            if(ghost!=null && layout!=null && ghost.name==layout.PreviewSpriteKey)
+            if(m_View.TargetMark.enabled)m_View.TargetMark.enabled=false;
+            SetTargetIcon(target,hintColor);
+            if(ghost==null)
             {
-                m_View.Ghost.rectTransform.sizeDelta*=layout.PreviewScale*layout.PreviewRasterExtent;
-                m_View.Ghost.rectTransform.anchoredPosition+=layout.PreviewOffset*(layout.MapSize/46);
+                if(m_View.Ghost.enabled)m_View.Ghost.enabled=false;
+                if(m_View.DestinationFrame.enabled)m_View.DestinationFrame.enabled=false;
+                if(m_View.DestinationEdgesRoot.gameObject.activeSelf)m_View.DestinationEdgesRoot.gameObject.SetActive(false);
+                return;
+            }
+
+            var layout=ghostUnitId==null?null:BbxCommon.DataApi.GetData<CrownPresentationData>()?.Find(ghostVisualId??ghostUnitId);
+            var size=Vector2.one*(layout?.MapSize??46);
+            var position=layout?.MapOffset??new Vector2(0,3);
+            if(layout!=null && ghost.name==layout.PreviewSpriteKey)
+            {
+                size*=layout.PreviewScale*layout.PreviewRasterExtent;
+                position+=layout.PreviewOffset*(layout.MapSize/46);
             }
             bool mirror=layout?.MirrorForFacing(ghostLeft)??ghostLeft;
-            if(mirror)
-            {
-                var position=m_View.Ghost.rectTransform.anchoredPosition;
-                position.x=2*(layout?.FacingCenterX??0)-position.x;
-                m_View.Ghost.rectTransform.anchoredPosition=position;
-            }
+            if(mirror)position.x=2*(layout?.FacingCenterX??0)-position.x;
             var unit=ghostUnitId==null?null:BbxCommon.DataApi.GetData<CrownUnitCsvData>(ghostUnitId);
             var footprint=new CrownUnitFootprint(default,unit);
-            m_View.Ghost.rectTransform.anchoredPosition+=new Vector2((footprint.Width-1)*24,(footprint.Height-1)*24);
-            m_View.Ghost.rectTransform.localScale=new Vector3(mirror?-1:1,1,1);
-            m_View.Ghost.sprite=ghost;m_View.Ghost.enabled=ghost!=null;CrownPlayerColors.Apply(m_View.Ghost,ghostColor);m_View.Ghost.color=new Color(1,1,1,BbxCommon.DataApi.GetData<CrownPresentationData>().DestinationAlpha);
-            m_View.DestinationFrame.enabled=false;
-            if(ghost!=null && footprint.IsMultiCell)ShowDestinationFrame(footprint);
+            var center=new Vector2((footprint.Width-1)*24,(footprint.Height-1)*24);
+            var drawing=m_View.Ghost;
+            drawing.rectTransform.sizeDelta=size;
+            drawing.rectTransform.anchoredPosition=position+center;
+            drawing.rectTransform.localScale=new Vector3(mirror?-1:1,1,1);
+            drawing.sprite=ghost;
+            if(!drawing.enabled)drawing.enabled=true;
+            CrownPlayerColors.Apply(drawing,ghostColor);
+            var data=BbxCommon.DataApi.GetData<CrownPresentationData>();
+            drawing.color=new Color(1,1,1,data.DestinationAlpha);
+
+            bool single=!footprint.IsMultiCell;
+            if(m_View.DestinationEdgesRoot.gameObject.activeSelf!=single)m_View.DestinationEdgesRoot.gameObject.SetActive(single);
+            if(!single)
+            {
+                ShowDestinationFrame(footprint);
+                return;
+            }
+            if(m_View.DestinationFrame.enabled)m_View.DestinationFrame.enabled=false;
+            var half=new Vector2(footprint.Width*24-3,footprint.Height*24-3);
             for(int i=0;i<m_View.DestinationEdges.Length;i++)
             {
-                var edge=m_View.DestinationEdges[i];edge.enabled=ghost!=null && !footprint.IsMultiCell;
-                edge.color=BbxCommon.DataApi.GetData<CrownPresentationData>().PathHighlight;
-                var center=new Vector2((footprint.Width-1)*24,(footprint.Height-1)*24);var half=new Vector2(footprint.Width*24-3,footprint.Height*24-3);
+                var edge=m_View.DestinationEdges[i];
+                edge.color=data.PathHighlight;
                 edge.rectTransform.anchoredPosition=center+new Vector2(i==0?-half.x:i==1?half.x:0,i==2?half.y:i==3?-half.y:0);
                 edge.rectTransform.sizeDelta=i<2?new Vector2(2,footprint.Height*48-4):new Vector2(footprint.Width*48-4,2);
             }
-            m_View.TargetMark.text=target==6?"╳":target==2?"+":target==3?"◇":target==4?"↗":"";
-            m_View.TargetMark.enabled=HasTargetMark(target);
-            m_View.TargetMark.color=CrownRangePaint.TargetColor(target,hintColor);
+        }
+        private void SetTargetIcon(int target,Color? hintColor)
+        {
+            var icon=m_View.TargetIcon;
+            int shape=target switch {2=>4,3=>5,4=>6,6=>7,_=>0};
+            if(icon.enabled!=(shape!=0))icon.enabled=shape!=0;
+            if(shape==0)return;
+            icon.color=CrownRangePaint.TargetColor(target,hintColor);
+            if(shape==targetShape)return;
+            targetShape=shape;
+            targetProperties??=new MaterialPropertyBlock();
+            targetProperties.SetFloat(HintKindId,shape);
+            icon.SetPropertyBlock(targetProperties);
         }
         public void ShowDestinationFrame(CrownUnitFootprint footprint,bool invalid=false)
         {
             var frame=m_View.DestinationFrame;
+            var normalColor=destinationFrameColor??=frame.color;
             frame.enabled=true;
-            frame.color=invalid?new Color(1,.24f,.24f,.9f):destinationFrameColor;
-            frame.rectTransform.anchoredPosition=new Vector2((footprint.Width-1)*24,(footprint.Height-1)*24);
-            frame.rectTransform.sizeDelta=new Vector2(footprint.Width*48,footprint.Height*48);
+            frame.color=invalid?new Color(1,.24f,.24f,.9f):normalColor;
+            frame.transform.localPosition=new Vector2((footprint.Width-1)*24,(footprint.Height-1)*24);
+            frame.size=new Vector2(footprint.Width*48,footprint.Height*48)/frame.transform.localScale.x;
         }
         public void PathGeometry(bool active,Vector2 incoming,Vector2 outgoing,bool endpoint,Vector2 centerOffset=default)
         {
+            if(!active)
+            {
+                if(m_View.PathShape.Renderer.enabled)m_View.PathShape.Renderer.enabled=false;
+                return;
+            }
             m_View.PathRoot.anchoredPosition=centerOffset;
-            m_View.PathRoot.gameObject.SetActive(active);if(!active)return;
             var data=BbxCommon.DataApi.GetData<CrownPresentationData>();
             m_View.PathShape.Set(incoming,outgoing,endpoint,data.PathWidth*48,data.PathOutline,data.PathHighlight,data.PathColor);
         }
@@ -70,10 +105,9 @@ namespace HighLevelWar
         {
             m_View.PathRoot.anchoredPosition=Vector2.zero;
             var data=BbxCommon.DataApi.GetData<CrownPresentationData>();
-            m_View.PathRoot.gameObject.SetActive(true);
             m_View.PathShape.SetLink(from,to,data.PathWidth*36,data.PathOutline,Color.white,color);
-            m_View.TargetMark.text=order.ToString();m_View.TargetMark.enabled=true;m_View.TargetMark.color=color;
-            m_View.TargetMark.rectTransform.anchoredPosition=new Vector2(-16,-16);
+            if(chainNumber!=order){chainNumber=order;m_View.TargetMark.text=order.ToString();}
+            m_View.TargetMark.enabled=true;m_View.TargetMark.color=color;
         }
     }
 

@@ -15,6 +15,9 @@ namespace HighLevelWar
         public TMP_SpriteAsset MapIcons;
         public ScrollRect Scroll;
         public UiList Sections, PageTitles;
-        public override Type GetControllerType()=>typeof(CrownAttributeTooltipController);
+        public UiList MapCards;
+        public bool IsMapCard;
+        public override Type GetControllerType()=>IsMapCard
+            ?typeof(CrownMapTooltipCardController):typeof(CrownAttributeTooltipController);
     }
 }

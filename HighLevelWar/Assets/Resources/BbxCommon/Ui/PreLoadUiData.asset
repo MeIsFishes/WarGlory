@@ -125,3 +125,6 @@ MonoBehaviour:
     - Key: HighLevelWar.CrownSkillCostBadgeController
       Value:
         UiViewPrefabPath: Crown/UI/CrownSkillCostBadge
+    - Key: HighLevelWar.CrownMapTooltipCardController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownMapTooltipCard

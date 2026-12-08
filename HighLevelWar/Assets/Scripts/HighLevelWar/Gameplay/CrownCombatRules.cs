@@ -12,6 +12,7 @@ namespace HighLevelWar
         public string Error,CounterReason;
         public int AttackerHp,AttackerShield,TargetHp,TargetShield,DamageMinimum,DamageMaximum;
         public int AttackerTemporaryShield,TargetTemporaryShield;
+        internal int FortificationLoss;
         public CrownAttackRollInfo RollInfo;
         public List<CrownBattleEvent> Hits=new();
     }
@@ -305,6 +306,9 @@ namespace HighLevelWar
             if(d.Strikes<=0)return "CROWN_TEXT_0164";
             var targetProblem=AttackTargetProblem(s,a,origin,target);
             if(targetProblem!=null)return targetProblem;
+            var fortification=CrownSettlementDefenseRules.ProtectingSite(s,a.Owner,target);
+            if(fortification!=null)
+                return CrownSettlementDefenseRules.AttackProblem(s,a,origin,fortification,attackId,out selected,allowSkill,useCastRange);
             int distance=useCastRange?new CrownAttackProfile(d,attackId).MinRange:CrownBoardRules.Distance(a,origin,target);
             selected=CrownAttackRules.FindAvailable(s,a,distance,false,attackId,false,false,allowSkill,explain,out bool reloading);
             return selected.HasValue?null:reloading?"CROWN_TEXT_0169":"CROWN_TEXT_0168";
@@ -368,6 +372,25 @@ namespace HighLevelWar
             path??=CrownBoardRules.Path(s,attacker,origin);
             if(path==null){result.Error=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0170");return result;}
             result.Error=CrownBoardRules.ValidatePath(s,attacker,path,origin);if(result.Error!=null)return result;
+            var fortification=CrownSettlementDefenseRules.ProtectingSite(s,attacker.Owner,target);
+            if(fortification!=null)
+            {
+                CrownSettlementDefenseRules.AttackProblem(s,attacker,origin,fortification,attackId,out var weapon);
+                var defense=CrownBoardRules.Building(s,fortification.Id);
+                var payload=ObjectPool<CrownAttackData>.Alloc();
+                try
+                {
+                    payload.BuildForSettlementDefense(weapon.Value,defense.Defense,defense.MaxDefense);
+                    var forecast=new CrownAttackForecast(payload,null,payload.Strikes);
+                    result.FortificationLoss=Math.Min(defense.Defense,forecast.Expected);
+                    result.DamageMinimum=payload.DamageMinimum;result.DamageMaximum=payload.DamageMaximum;result.RollInfo=payload.RollInfo;
+                    result.TargetHp=target.Hp;result.TargetShield=target.Shield;result.TargetTemporaryShield=target.TemporaryShield;
+                    result.AttackerHp=attacker.Hp;result.AttackerShield=attacker.Shield;result.AttackerTemporaryShield=attacker.TemporaryShield;
+                    result.CounterReason=LocApi.GetLocText("CROWN_TEXT_0173");
+                    return result;
+                }
+                finally{payload.CollectToPool();}
+            }
             var snapshot=ObjectPool<PreviewSnapshot>.Alloc();
             try
             {
@@ -663,6 +686,13 @@ namespace HighLevelWar
                 problem=scatter?ScatterProblem(s,attacker,attacker.Cell,center,attackId,out weapon,skill):
                     AttackProblem(s,attacker,attacker.Cell,target,attackId,out weapon,skill,skill && selectedCells!=null,explain:true);
             if(problem!=null || !skill && attacker.Acted || attacker.Hp<=0)throw new InvalidOperationException(BbxCommon.LocApi.GetLocText(problem??"CROWN_TEXT_0007"));
+            if(!scatter && weapon.HasValue && CrownSettlementDefenseRules.ProtectingSite(s,attacker.Owner,target) is { } fortification)
+            {
+                CrownSettlementDefenseRules.Resolve(s,attacker,fortification,weapon.Value,skill,damageScale);
+                if(!skill)CollectDead(s);
+                CrownResourceRules.Changed(s);
+                return true;
+            }
             if(target==null && scatter && selectedCells==null)CrownBoardRules.FaceHorizontally(attacker,center.X-CrownBoardRules.Footprint(attacker).Center.x);
             if(!RunGroup(s,attacker,target,center,scatter,false,attackId,out bool directional,skill,selectedCells,poseSteps,damageScale,hitType,weapon:weapon))return false;
             if(!skill)attacker.Acted=true;

@@ -24,7 +24,8 @@ namespace HighLevelWar
             Calculation=calculation;Factors=factors;Healing=data.Healing;
             Forecast=new CrownAttackForecast(data,target,data.Strikes);
             Amount=Healing?Range(Forecast.Minimum,Forecast.Maximum):Range(data.DamageMinimum,data.DamageMaximum)+(data.Strikes>1?" × "+data.Strikes:"");
-            MinimumLethal=!Healing && target.Hp>0 && Forecast.HpMinimum==target.Hp;MaximumLethal=!Healing && target.Hp>0 && Forecast.HpMaximum==target.Hp;
+            int hp=target?.Hp??data.TargetCurrentHp;
+            MinimumLethal=!Healing && hp>0 && Forecast.HpMinimum==hp;MaximumLethal=!Healing && hp>0 && Forecast.HpMaximum==hp;
         }
         public static string Range(long minimum,long maximum)=>minimum==maximum?minimum.ToString():minimum+" ~ "+maximum;
         public static CrownCombatPreviewDisplay Build(CrownBattleState state,CrownUnitState actor,CrownUnitState target,CrownAttackProfile attack)

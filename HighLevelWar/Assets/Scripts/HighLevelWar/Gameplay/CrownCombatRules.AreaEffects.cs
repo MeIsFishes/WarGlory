@@ -49,6 +49,7 @@ namespace HighLevelWar
             CrownHitType hitType=CrownHitType.Physical,CrownHitPresentationOptions presentation=CrownHitPresentationOptions.None)
         {
             if(amount<=0 || target==null || target.Hp<=0)return;
+            if(InterceptEffect(state,creatorId,owner,target,amount,hitType))return;
             // Existing fixed effects retain their integer rounding before preparation callbacks.
             int resolved=DamageFromStats(amount,0,sourceReduction:CrownIncomingDamageListeners.Reduction(tags,CrownBoardRules.UnitData(target)));
             ApplyMitigatedEffectDamage(state,creatorId,owner,target,resolved,skillId,true,hitType:hitType,presentation:presentation,tags:tags);
@@ -58,6 +59,7 @@ namespace HighLevelWar
             CrownHitPresentationOptions presentation=CrownHitPresentationOptions.None,bool respectMeleeGuard=false)
         {
             if(amount<=0 || target==null || target.Hp<=0)return;
+            if(InterceptEffect(state,creatorId,owner,target,amount,hitType))return;
             decimal resolved=MitigatedAmount(amount,armor,CrownIncomingDamageListeners.Reduction(tags,CrownBoardRules.UnitData(target)));
             bool guarded=respectMeleeGuard && CrownBuffRules.TrySpendMeleeGuard(state,target,tags,resolved);
             ApplyMitigatedEffectDamage(state,creatorId,owner,target,guarded?0:resolved,skillId,prepareDamage,hitType:hitType,
@@ -68,12 +70,48 @@ namespace HighLevelWar
             =>ApplyEffectLifeLoss(state,source.Id,source.Owner,target,amount,skillId);
 
         internal static int ApplyEffectLifeLoss(CrownBattleState state,int sourceId,int sourceOwner,CrownUnitState target,int amount,string skillId)
-            =>ApplyMitigatedEffectDamage(state,sourceId,sourceOwner,target,amount,skillId,false,true,
+            =>amount>0 && InterceptEffect(state,sourceId,sourceOwner,target,amount,CrownHitType.Physical)?0:
+                ApplyMitigatedEffectDamage(state,sourceId,sourceOwner,target,amount,skillId,false,true,
                 presentation:CrownHitPresentationOptions.KeepPosition|CrownHitPresentationOptions.KeepFacing);
+
+        private static bool InterceptEffect(CrownBattleState state,int creatorId,int owner,CrownUnitState target,decimal amount,CrownHitType hitType)
+        {
+            var site=CrownSettlementDefenseRules.ProtectingSite(state,owner,target);
+            if(site==null)return false;
+            CrownSettlementDefenseRules.Absorb(state,CrownBoardRules.Building(state,site.Id),new CrownBattleEvent
+            {
+                Kind="区域伤害",Actor=creatorId,Cell=target.Cell,HitType=hitType,StrikeIndex=1,StrikeCount=1,
+                DamageRoll=(int)Math.Min(int.MaxValue,Math.Max(1,amount))
+            });
+            return true;
+        }
 
         internal static void ApplyBuildingAttack(CrownBattleState state, CrownBuildingDefinition site, int owner,
             CrownUnitState target, CrownAttackProfile attack)
         {
+            var fortification=CrownSettlementDefenseRules.ProtectingSite(state,owner,target);
+            if(fortification!=null)
+            {
+                var defense=CrownBoardRules.Building(state,fortification.Id);
+                var payload=ObjectPool<CrownAttackData>.Alloc();
+                try
+                {
+                    for(int strike=1;strike<=attack.Strikes && defense.Defense>0;strike++)
+                    {
+                        payload.BuildForSettlementDefense(attack,defense.Defense,defense.MaxDefense);
+                        int roll=RollDamage(state,payload.Minimum,payload.Maximum,payload.RollInfo.Mode);
+                        CrownSettlementDefenseRules.Absorb(state,defense,new CrownBattleEvent
+                        {
+                            Kind="攻击",Actor=-1,Cell=target.Cell,AttackId=attack.Definition.Id,HitType=attack.Definition.HitType,
+                            HasDamageRoll=true,StrikeIndex=strike,StrikeCount=attack.Strikes,
+                            DamageRoll=CrownSettlementDefenseRules.StrikeDamage(payload,roll),
+                            DamageMinimum=payload.DamageMinimum,DamageMaximum=payload.DamageMaximum
+                        });
+                    }
+                }
+                finally{payload.CollectToPool();}
+                return;
+            }
             var data = CrownAttackData.Create(attack, CrownBoardRules.UnitData(target), Armor(state, target),
                 CrownAttackData.TerrainMask(state, target), target.Hp);
             try

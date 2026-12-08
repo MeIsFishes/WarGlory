@@ -39,21 +39,22 @@ namespace HighLevelWar
                 }
                 visual.DefaultMaterial=material;
             }
-            if(visual.DefaultSprite==null)
-            {
-                const string path="Assets/Resources/Crown/Art/UI/Crown_SpriteQuad.asset";
-                var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);
-                if(sprite==null)
-                {
-                    var white=new Texture2D(2,2,TextureFormat.RGBA32,false){name="Crown shared sprite quad",filterMode=FilterMode.Point};
-                    white.SetPixels(new[]{Color.white,Color.white,Color.white,Color.white});white.Apply();AssetDatabase.CreateAsset(white,path);
-                    sprite=Sprite.Create(white,new Rect(0,0,2,2),Vector2.one*.5f,1,0,SpriteMeshType.FullRect);sprite.name="Crown_SpriteQuad";
-                    AssetDatabase.AddObjectToAsset(sprite,white);AssetDatabase.SaveAssetIfDirty(white);
-                }
-                visual.DefaultSprite=sprite;
-            }
+            if(visual.DefaultSprite==null)visual.DefaultSprite=SharedQuad();
             if(texture)visual.texture=visual.texture;
             visual.Refresh();
+        }
+        internal static Sprite SharedQuad()
+        {
+            const string path="Assets/Resources/Crown/Art/UI/Crown_SpriteQuad.asset";
+            var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if(sprite==null)
+            {
+                var white=new Texture2D(2,2,TextureFormat.RGBA32,false){name="Crown shared sprite quad",filterMode=FilterMode.Point};
+                white.SetPixels(new[]{Color.white,Color.white,Color.white,Color.white});white.Apply();AssetDatabase.CreateAsset(white,path);
+                sprite=Sprite.Create(white,new Rect(0,0,2,2),Vector2.one*.5f,1,0,SpriteMeshType.FullRect);sprite.name="Crown_SpriteQuad";
+                AssetDatabase.AddObjectToAsset(sprite,white);AssetDatabase.SaveAssetIfDirty(white);
+            }
+            return sprite;
         }
         public static SortingGroup Group(RectTransform root)
         {
@@ -141,10 +142,9 @@ namespace HighLevelWar
             world.ForegroundCamera.CopyFrom(world.Camera);world.ForegroundCamera.cullingMask=1<<CrownBattleSpriteViewport.ForegroundLayer;world.ForegroundCamera.enabled=false;
             if(world.ForegroundWorld==null)world.ForegroundWorld=CrownUiEditor.Rect("ForegroundWorld",v.transform,0,0,1152,864);
             v.ForegroundStatus.SetParent(world.ForegroundWorld,false);
-            // Settlement labels and flags belong above normal sprites, alongside temporary foreground units.
-            v.SettlementOverlay.SetParent(world.ForegroundWorld,false);
             world.WorldCanvas=ConfigureCanvas(v.Board,world.Camera,CrownBattleSpriteViewport.Layer);
             world.ForegroundCanvas=ConfigureCanvas(world.ForegroundWorld,world.ForegroundCamera,CrownBattleSpriteViewport.ForegroundLayer);
+            ConfigureSettlementOverlay(v);
             foreach(var surface in new[]{world.Surface,world.ForegroundSurface})
             {
                 var rect=surface.rectTransform;rect.SetParent(v.MapViewport,false);
@@ -155,6 +155,18 @@ namespace HighLevelWar
             if(tween!=null){v.CameraPanCurve=tween.Curve;v.CameraPanDuration=tween.Duration;Object.DestroyImmediate(tween);}
             if(v.CameraPanCurve==null || v.CameraPanCurve.length==0)v.CameraPanCurve=AnimationCurve.EaseInOut(0,0,1,1);
             if(v.CameraPanDuration<=0)v.CameraPanDuration=.55f;
+        }
+        internal static void ConfigureSettlementOverlay(CrownBoardView view)
+        {
+            var overlay=view.SettlementOverlay;
+            overlay.SetParent(view.Board,false);
+            overlay.gameObject.layer=CrownBattleSpriteViewport.Layer;
+            var canvas=overlay.GetComponent<Canvas>();
+            if(canvas==null)canvas=overlay.gameObject.AddComponent<Canvas>();
+            canvas.renderMode=RenderMode.WorldSpace;
+            canvas.overrideSorting=true;
+            canvas.sortingOrder=CrownSpriteOrder.SettlementMarkers;
+            canvas.additionalShaderChannels=view.Board.GetComponent<Canvas>().additionalShaderChannels;
         }
         private static Material WorldMaterial()
         {

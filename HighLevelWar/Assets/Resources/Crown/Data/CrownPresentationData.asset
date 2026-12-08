@@ -76,7 +76,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Archer
     PreviewScale: 0.850648
     PreviewOffset: {x: 0.021225989, y: -1.9031881}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.025555966
     MapSize: 67.40805
     MapOffset: {x: 0.47096413, y: 11.109623}
     FacingCenterX: 0
@@ -92,7 +92,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_ScoutCavalry
     PreviewScale: 1.0264397
     PreviewOffset: {x: 1.9229941, y: 0.049805403}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.02117916
     MapSize: 76.236885
     MapOffset: {x: -2.7816486, y: 10.5780525}
     FacingCenterX: 0
@@ -124,7 +124,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Mage
     PreviewScale: 0.88634765
     PreviewOffset: {x: 2.4132369, y: -1.0660274}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.02452664
     MapSize: 63.080044
     MapOffset: {x: -1.1959717, y: 9.737556}
     FacingCenterX: 0
@@ -140,7 +140,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Shared_Priest
     PreviewScale: 0.90331507
     PreviewOffset: {x: 1.4152308, y: -0.34458733}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.024065943
     MapSize: 66.6833
     MapOffset: {x: -0.64705163, y: 10.074327}
     FacingCenterX: 0
@@ -172,7 +172,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Empire_Catapult
     PreviewScale: 0.9083675
     PreviewOffset: {x: -0.48852718, y: -0.20149302}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.023932088
     MapSize: 64.39535
     MapOffset: {x: -0.49688375, y: 8.864341}
     FacingCenterX: 0
@@ -252,7 +252,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Halberdier
     PreviewScale: 1.044927
     PreviewOffset: {x: 6.1411123, y: 1.8199801}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.020804448
     MapSize: 66.72937
     MapOffset: {x: 1.3964013, y: 11.8104515}
     FacingCenterX: 0
@@ -284,7 +284,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_Ballista
     PreviewScale: 0.9204507
     PreviewOffset: {x: 0.35800016, y: -2.2221053}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.02361792
     MapSize: 59.878788
     MapOffset: {x: -5.527878, y: 4.3976126}
     FacingCenterX: 0
@@ -332,7 +332,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Shared_Falcon
     PreviewScale: 0.96882564
     PreviewOffset: {x: 0.645576, y: 1.7147083}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.022438642
     MapSize: 62.498917
     MapOffset: {x: -9.57491, y: 9.026001}
     FacingCenterX: 0
@@ -348,7 +348,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_PegasusKnight
     PreviewScale: 1.0622169
     PreviewOffset: {x: 0.10283025, y: 1.17239}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.020465812
     MapSize: 86.598595
     MapOffset: {x: -1.4502158, y: 15.831885}
     FacingCenterX: 0
@@ -396,7 +396,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_IdlePreview_Republic_PistolCavalry
     PreviewScale: 0.6099873
     PreviewOffset: {x: 1.7252715, y: -1.2909737}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.03563866
     MapSize: 142.79863
     MapOffset: {x: -3.8674111, y: 17.585964}
     FacingCenterX: 0
@@ -2332,7 +2332,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Empire_George_Level1_Preview
     PreviewScale: 0.9805595
     PreviewOffset: {x: 1.9448367, y: 3.2559838}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.022170128
     MapSize: 104
     MapOffset: {x: 0, y: 14.599998}
     FacingCenterX: 0
@@ -2348,7 +2348,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Empire_George_Level2_Preview
     PreviewScale: 0.998517
     PreviewOffset: {x: 1.1736693, y: 3.5503435}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.021771418
     MapSize: 104
     MapOffset: {x: 0, y: 14.929998}
     FacingCenterX: 0
@@ -2364,7 +2364,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Empire_George_Level3_Preview
     PreviewScale: 1.0005561
     PreviewOffset: {x: 1.7693193, y: 3.577783}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.021727048
     MapSize: 104
     MapOffset: {x: 0, y: 14.799999}
     FacingCenterX: 0
@@ -2380,7 +2380,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Empire_George_Level4_Preview
     PreviewScale: 0.980346
     PreviewOffset: {x: 1.1701746, y: 3.1215715}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.022174956
     MapSize: 104
     MapOffset: {x: 0, y: 14.779999}
     FacingCenterX: 0
@@ -2396,7 +2396,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Empire_George_Level5_Preview
     PreviewScale: 0.95200133
     PreviewOffset: {x: 0.49593174, y: 2.472024}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.02283519
     MapSize: 104
     MapOffset: {x: 0, y: 14.709999}
     FacingCenterX: 0
@@ -2428,7 +2428,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_Empire_SquireCavalry_Preview
     PreviewScale: 0.7527894
     PreviewOffset: {x: 0.06437379, y: -5.1773834}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.028878104
     MapSize: 104
     MapOffset: {x: 0, y: 22}
     FacingCenterX: 0
@@ -2444,7 +2444,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level1_Preview
     PreviewScale: 0.9932065
     PreviewOffset: {x: 3.140625, y: -0.09375}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.021887826
     MapSize: 59.367
     MapOffset: {x: 1.35, y: 9.073869}
     FacingCenterX: 0
@@ -2460,7 +2460,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level2_Preview
     PreviewScale: 0.98913044
     PreviewOffset: {x: 3.046875, y: 0}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.021978023
     MapSize: 59.367
     MapOffset: {x: 1.35, y: 8.931843}
     FacingCenterX: 0
@@ -2476,7 +2476,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level3_Preview
     PreviewScale: 0.98913044
     PreviewOffset: {x: 2.90625, y: -0.09375}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.021978023
     MapSize: 59.367
     MapOffset: {x: 1.35, y: 9.026526}
     FacingCenterX: 0
@@ -2492,7 +2492,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level4_Preview
     PreviewScale: 0.99524456
     PreviewOffset: {x: 1.828125, y: -0.140625}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.021843003
     MapSize: 59.367
     MapOffset: {x: 1.35, y: 9.168553}
     FacingCenterX: 0
@@ -2508,7 +2508,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_John_Level5_Preview
     PreviewScale: 1.0013587
     PreviewOffset: {x: -1.921875, y: 0}
-    PreviewRasterPadding: 0
+    PreviewRasterPadding: 0.021709632
     MapSize: 59.367
     MapOffset: {x: 1.35, y: 9.168553}
     FacingCenterX: 0
@@ -3292,7 +3292,7 @@ MonoBehaviour:
     PreviewSpriteKey: Crown_DNM_VUL_Preview
     PreviewScale: 0.96875
     PreviewOffset: {x: 0, y: 0.328125}
-    PreviewRasterPadding: 0.025245441
+    PreviewRasterPadding: 0.022440393
     MapSize: 59.34545
     MapOffset: {x: 1.5272726, y: 9.345454}
     FacingCenterX: 0

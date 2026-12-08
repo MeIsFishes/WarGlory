@@ -1921,7 +1921,9 @@ namespace HighLevelWar.Editor
                             if(layout.MirrorForFacing(left))expected.x=2*layout.FacingCenterX-expected.x;
                             expected+=center-anchor;
                             if(Vector2.Distance(expected,view.Ghost.rectTransform.anchoredPosition)>.001f)throw new InvalidOperationException("Ghost center drift");
-                            if(view.DestinationEdges[2].rectTransform.sizeDelta.x!=footprint.Width*48-4 || view.DestinationEdges[0].rectTransform.anchoredPosition.x!=-21)
+                            if(!view.DestinationFrame.enabled || view.DestinationEdgesRoot.gameObject.activeSelf ||
+                                Vector2.Distance(view.DestinationFrame.size*view.DestinationFrame.transform.localScale.x,
+                                    new Vector2(footprint.Width*48,footprint.Height*48))>.001f)
                                 throw new InvalidOperationException("Destination bounds must span the complete footprint from its lower-left anchor");
                         }
                     }

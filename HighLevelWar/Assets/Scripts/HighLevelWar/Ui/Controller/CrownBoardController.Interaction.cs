@@ -200,6 +200,7 @@ namespace HighLevelWar
         private bool leftHeld,rightHeld,boxing,rightPanned;
         private bool combatWanted;
         private int combatTarget=-1,combatRevision=-1,combatSelection=-1;
+        private string combatDefenseId;
         private string combatSkill;
         private string recruitUnit,recruitSite;
         private int revivalUnitId;
@@ -356,6 +357,7 @@ namespace HighLevelWar
             ClearSkillBarPreview();ResetCombatPulse();selectedUnits.Clear();selectedSkill=null;relocationTarget=-1;tossSide=-1;CrownGroupOrderRules.Clear(orderPlans);
             groupReachable.Clear();groupMoveCells.Clear();groupAttackScratch.Clear();ClearUnitForeground();
             leftHeld=rightHeld=boxing=rightPanned=false;combatWanted=false;combatTarget=combatRevision=combatSelection=-1;combatSkill=null;combatExpanded=false;combatLanguage=null;combatViewportHeight=-1;combatHp=combatShield=combatTemporaryShield=combatPhysicalBarrier=combatMagicalBarrier=-1;
+            combatDefenseId=null;
             m_View.SelectionBox.gameObject.SetActive(false);m_View.CombatFade.alpha=0;m_View.SkillPanel.gameObject.SetActive(false);
             RefreshHeroProgression(null);
             ClearHeroFeedback();
@@ -616,7 +618,8 @@ namespace HighLevelWar
         }
         private void RefreshCombatHover()
         {
-            var s=component?.State;var unit=s?.Units.Find(x=>x.Id==selected);var target=infoCell.HasValue?CrownBoardRules.UnitAt(s,infoCell.Value):null;
+            var s=component?.State;var unit=s?.Units.Find(x=>x.Id==selected);var target=s!=null && infoCell.HasValue?CrownBoardRules.UnitAt(s,infoCell.Value):null;
+            if(target!=null && !CrownBoardRules.UnitVisible(s,CrownObserver.Player(s),target))target=null;
             if(s!=null)
             {
                 s.AttackPreviewCache??=ObjectPool<CrownAttackDataCache>.Alloc();
@@ -624,13 +627,24 @@ namespace HighLevelWar
             }
             var skill=selectedSkill==null?null:DataApi.GetData<CrownSkillCsvData>(selectedSkill);
             bool skillPreview=skill!=null && skill.SkillType!=ECrownSkillType.Other;
-            combatWanted=s!=null && (selectedSkill==null || skillPreview) && selectedUnits.Count==1 && unit!=null && target!=null && (target!=unit || skillPreview && skill.SkillType==ECrownSkillType.Heal) && component.UiBlockers==0 && s.Phase==CrownPhase.Ready && CrownBoardRules.UnitVisible(s,CrownObserver.Player(s),target);
-            if(!combatWanted){combatTarget=-1;combatExpanded=false;m_View.CombatFade.blocksRaycasts=false;ResetCombatPulse();return;}
+            bool canPreview=s!=null && infoCell.HasValue && (selectedSkill==null || skillPreview) && selectedUnits.Count==1 && unit!=null && component.UiBlockers==0 && s.Phase==CrownPhase.Ready;
+            CrownBuildingDefinition site=null;
+            if(canPreview && skill?.SkillType!=ECrownSkillType.Heal)
+            {
+                site=target==null && !skillPreview?CrownBoardRules.BuildingAt(s,infoCell.Value):
+                    CrownSettlementDefenseRules.ProtectingSite(s,unit.Owner,target,infoCell.Value);
+                if(!CrownSettlementDefenseRules.IsTarget(s,unit,site))site=null;
+            }
+            var defense=site==null?null:CrownBoardRules.Building(s,site.Id);
+            combatWanted=canPreview && (defense!=null || target!=null && (target!=unit || skillPreview && skill.SkillType==ECrownSkillType.Heal));
+            if(!combatWanted){combatTarget=-1;combatDefenseId=null;combatExpanded=false;m_View.CombatFade.blocksRaycasts=false;ResetCombatPulse();return;}
             bool expanded=CrownPreferences.BattleDetailsHeld;
             string language=LocApi.GetCurrentLanguage();float viewportHeight=((RectTransform)transform).rect.height;
-            if(combatTarget==target.Id && combatRevision==s.Revision && combatSelection==selected && combatSkill==selectedSkill && combatExpanded==expanded && combatLanguage==language && combatHp==target.Hp && combatShield==target.Shield && combatTemporaryShield==target.TemporaryShield && combatPhysicalBarrier==target.PhysicalBarrier && combatMagicalBarrier==target.MagicalBarrier && combatViewportHeight==viewportHeight)return;
-            combatTarget=target.Id;combatRevision=s.Revision;combatSelection=selected;combatSkill=selectedSkill;combatExpanded=expanded;combatLanguage=language;
-            combatHp=target.Hp;combatShield=target.Shield;combatTemporaryShield=target.TemporaryShield;combatPhysicalBarrier=target.PhysicalBarrier;combatMagicalBarrier=target.MagicalBarrier;combatViewportHeight=viewportHeight;
+            int targetId=target?.Id??-1,hp=defense?.Defense??target.Hp,shield=defense?.MaxDefense??target.Shield;
+            int temporary=target?.TemporaryShield??0,physical=target?.PhysicalBarrier??0,magical=target?.MagicalBarrier??0;
+            if(combatTarget==targetId && combatDefenseId==defense?.Id && combatRevision==s.Revision && combatSelection==selected && combatSkill==selectedSkill && combatExpanded==expanded && combatLanguage==language && combatHp==hp && combatShield==shield && combatTemporaryShield==temporary && combatPhysicalBarrier==physical && combatMagicalBarrier==magical && combatViewportHeight==viewportHeight)return;
+            combatTarget=targetId;combatDefenseId=defense?.Id;combatRevision=s.Revision;combatSelection=selected;combatSkill=selectedSkill;combatExpanded=expanded;combatLanguage=language;
+            combatHp=hp;combatShield=shield;combatTemporaryShield=temporary;combatPhysicalBarrier=physical;combatMagicalBarrier=magical;combatViewportHeight=viewportHeight;
             CrownAttackProfile? profile=null;
             CrownCell origin=unit.Cell;
             if(skillPreview)
@@ -639,8 +653,24 @@ namespace HighLevelWar
                 if(CrownSkillRules.Error(s,unit,skill,target,infoCell.Value)==null)
                     profile=new CrownAttackProfile(CrownBoardRules.UnitData(unit),skill.AttackId);
             }
+            else if(defense!=null)
+            {
+                if(CrownSettlementDefenseRules.AttackPosition(s,unit,site,out origin))
+                    CrownSettlementDefenseRules.AttackProblem(s,unit,origin,site,null,out profile);
+            }
             else if(CrownBoardRules.AttackPosition(s,unit,target,out origin,null))
                 profile=CrownAttackRules.Available(s,unit,CrownBoardRules.Distance(unit,origin,target),requestedId:null);
+            if(defense!=null)
+            {
+                var payload=profile.HasValue?ObjectPool<CrownAttackData>.Alloc():null;
+                try
+                {
+                    if(payload!=null)payload.BuildForSettlementDefense(profile.Value,defense.Defense,defense.MaxDefense);
+                    PaintCombatPreview(unit,null,defense,payload,null,expanded);
+                }
+                finally{payload?.CollectToPool();}
+                return;
+            }
             CrownAttackData attackData=null;string extra=null;
             if(profile.HasValue)
             {

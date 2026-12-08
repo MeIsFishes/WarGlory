@@ -68,7 +68,8 @@ Shader "Crown/VillageForeground"
     {
         Tags { "Queue"="Transparent" "RenderType"="Transparent" "IgnoreProjector"="True" "CanUseSpriteAtlas"="False" }
         ColorMask [_ColorMask]
-        Stencil { Ref 128 Comp Always Pass [_VillageStencilOp] ReadMask 128 WriteMask 128 }
+        // Mark the building and clear any unit silhouette behind its visible pixels.
+        Stencil { Ref 128 Comp Always Pass [_VillageStencilOp] WriteMask 192 }
         Cull Off Lighting Off ZWrite Off ZTest [unity_GUIZTestMode]
         Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
         Pass

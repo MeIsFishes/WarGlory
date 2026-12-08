@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using BbxCommon;
 using BbxCommon.Ui;
 using UnityEditor;
@@ -283,8 +284,80 @@ namespace HighLevelWar.Editor
                 alphaPixels.ReadPixels(new Rect(world.Camera.targetTexture.width/2,world.Camera.targetTexture.height/2,1,1),0,0);alphaPixels.Apply();
                 Check(Mathf.Abs(alphaPixels.GetPixel(0,0).a-.5f)<.02f,"translucent world UI preserves coverage alpha in its render target");
                 ordinary.color=Color.blue;ordinary.rectTransform.anchoredPosition=Vector2.zero;world.Pan=Vector2.zero;
-                world.SetSettlementOverlayVisible(true);Check(world.ForegroundCamera.enabled,"settlement annotations keep their channel active without a foreground unit");
-                world.SetSettlementOverlayVisible(false);Check(!world.ForegroundCamera.enabled,"empty settlement channel stops rendering");
+                var markerLayer=boardView.SettlementOverlay.GetComponent<Canvas>();
+                Check(boardView.SettlementOverlay.parent==world.Board && markerLayer.renderMode==RenderMode.WorldSpace &&
+                    markerLayer.overrideSorting && markerLayer.sortingOrder==CrownSpriteOrder.SettlementMarkers,
+                    "settlement annotations share the battlefield stencil and draw below unit status");
+                var settlement=boardView.Villages.AddItem<CrownVillageController>();
+                settlement.PlaceFlag(Vector2.zero,boardView.SettlementOverlay,hideBehindUnits:true);
+                settlement.ShowCapture(CrownPlayerColors.Neutral,1,1,false,true);
+                settlement.ShowBusy(CrownOrderKind.None,true,false,true);
+                settlement.ShowOrder("Order",Vector2.zero,boardView.SettlementOverlay);
+                var settlementView=settlement.GetComponentInChildren<CrownVillageView>(true);
+                var markers=new[]{settlementView.Flag.rectTransform,settlementView.BusyIcon.rectTransform,
+                    settlementView.CapturePips.rectTransform,settlementView.ProsperityPips.rectTransform,settlementView.Order.rectTransform};
+                foreach(var icon in markers.Take(4))
+                {
+                    var drawing=icon.GetComponentInChildren<SpriteRenderer>(true);
+                    Check(drawing!=null && drawing.sprite!=null && drawing.sortingOrder<markerLayer.sortingOrder &&
+                        icon.GetComponentInChildren<Graphic>(true)==null && icon.GetComponentInChildren<CanvasRenderer>(true)==null,
+                        "settlement icon uses only a native sprite: "+icon.name);
+                }
+                foreach(var marker in markers)
+                {
+                    marker.anchoredPosition=Vector2.zero;
+                    marker.gameObject.SetActive(false);
+                }
+                ordinary.enabled=false;
+                quad.Renderer.gameObject.layer=CrownBattleSpriteViewport.Layer;
+                quad.rectTransform.sizeDelta=Vector2.one*240;
+                // This Edit Mode fixture has no front-end singleton. Use the same
+                // dye material factory as the battle rather than the preview fallback.
+                var unitDye=new CrownFrontEndComponent().DyeMaterial(quad.sprite.name,0,false,CrownDyePass.WorldUnit);
+                owned.Add(unitDye);quad.material=unitDye;
+                var markerPixels=new Texture2D(96,96,TextureFormat.RGBA32,false,true);owned.Add(markerPixels);
+                Color32[] RenderMarkerArea()
+                {
+                    Canvas.ForceUpdateCanvases();world.Camera.Render();var surface=world.Camera.targetTexture;
+                    RenderTexture.active=surface;markerPixels.ReadPixels(new Rect(surface.width/2-48,surface.height/2-48,96,96),0,0);
+                    markerPixels.Apply();return markerPixels.GetPixels32();
+                }
+                quadObject.SetActive(true);
+                var unitPixels=RenderMarkerArea();
+                Check(markerPixels.GetPixel(48,48).r>.9f,"ordinary unit draws in the marker probe");
+                quadObject.SetActive(false);
+                var emptyPixels=RenderMarkerArea();
+                foreach(var marker in markers)
+                {
+                    marker.gameObject.SetActive(true);
+                    var pips=marker.GetComponent<UiVillagePips>();
+                    if(pips!=null)
+                    {
+                        pips.Set(1,Color.red);
+                        RenderMarkerArea();
+                        Color SamplePip(Vector2 mapPosition)
+                        {
+                            var mapped=world.Camera.WorldToScreenPoint(marker.TransformPoint(mapPosition));
+                            var surface=world.Camera.targetTexture;
+                            return markerPixels.GetPixel(Mathf.FloorToInt(mapped.x)-surface.width/2+48,
+                                Mathf.FloorToInt(mapped.y)-surface.height/2+48);
+                        }
+                        var first=pips.Vertical?Vector2.up*marker.rect.height/3:Vector2.left*marker.rect.width/3;
+                        var filled=SamplePip(first);
+                        var empty=SamplePip(Vector2.zero);
+                        Check(filled.r>.75f && filled.g<.15f && empty.r<.65f,"pip fill starts at the authored end: "+marker.name);
+                        pips.Set(2,Color.green);
+                        RenderMarkerArea();
+                        var updated=SamplePip(Vector2.zero);
+                        Check(updated.g>.75f && updated.r<.15f,"pip fill count and tint update on the same SpriteRenderer: "+marker.name);
+                    }
+                    Check(!System.Linq.Enumerable.SequenceEqual(emptyPixels,RenderMarkerArea()),"visible marker without unit: "+marker.name);
+                    quadObject.SetActive(true);
+                    Check(System.Linq.Enumerable.SequenceEqual(unitPixels,RenderMarkerArea()),"ordinary unit covers marker: "+marker.name);
+                    quadObject.SetActive(false);
+                    marker.gameObject.SetActive(false);
+                }
+                boardView.Villages.ClearItems();
                 using(var batch=new CrownBoardRenderPreparation.Batch())Check(batch.Render(world.ForegroundWorld,false)==0,"loading preparation accepts an empty foreground world");
                 var battleField=typeof(CrownBoardController).GetField("component",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
                 var finalMap=new CrownMapDefinition{Width=16,Height=12};battleField.SetValue(board,new CrownBattleComponent{State=new CrownBattleState{ActiveMap=finalMap,Phase=CrownPhase.Finished}});

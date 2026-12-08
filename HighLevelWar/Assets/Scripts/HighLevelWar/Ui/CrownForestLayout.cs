@@ -94,7 +94,9 @@ namespace HighLevelWar
             if(!drawingMaterials.TryGetValue(key,out var material))
             {
                 material=new Material(materials[key]){name="Crown cell grove "+key.AtlasSpriteKey,hideFlags=HideFlags.DontSave};
-                material.SetFloat("_SpriteUv",1);drawingMaterials.Add(key,material);
+                material.SetFloat("_SpriteUv",1);
+                material.SetInt("_StencilWriteMask",CrownSpriteOrder.UnitStencilBit);
+                drawingMaterials.Add(key,material);
             }
             return material;
         }

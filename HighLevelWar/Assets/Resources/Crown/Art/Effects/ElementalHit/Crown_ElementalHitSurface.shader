@@ -42,6 +42,8 @@ Shader "Crown/ElementalHit"
             float4 _FleckShape,_FleckFade,_FleckOuter,_FleckInner,_HolyMix,_HealingMix;
             float _Flash, _Seed, _HealingWave, _CenterFireBurst, _SlowFrost;
             float4 _FireburstLayout, _Effect, _SpellLayout, _SpellScale;
+            static const float SettlementFireLow=-13, SettlementFireBreached=-14;
+            static const float2 SettlementFireBand=float2(.50,.75);
 
             struct Varyings
             {
@@ -124,6 +126,71 @@ Shader "Crown/ElementalHit"
                 return float3(left,right,y);
             }
 
+            bool IsSettlementFire()
+            {
+                return _Effect.x==SettlementFireLow || _Effect.x==SettlementFireBreached;
+            }
+
+            float SettlementCoverage(float2 uv)
+            {
+                float inside=Inside(uv);
+                if(_Effect.w<0)uv.x=1-uv.x;
+                float4 model=tex2Dlod(_ReactionTex,float4(_SpellLayout.xy+saturate(uv)*_SpellLayout.zw,0,0));
+                float matte=step(1.5,abs(_Effect.w))*smoothstep(.12,.55,min(model.r,model.b)-model.g);
+                return model.a*inside*(1-matte);
+            }
+
+            bool SettlementMountPixel(float2 uv)
+            {
+                if(SettlementCoverage(uv)<.72 || SettlementCoverage(uv-float2(0,.024))<.65)return false;
+                return max(SettlementCoverage(uv-float2(.016,0)),SettlementCoverage(uv+float2(.016,0)))>.65;
+            }
+
+            float SettlementFireSeed()
+            {
+                return fmod(_Effect.z,31);
+            }
+
+            float2 SettlementFireMount(int index)
+            {
+                int2 size=max(1,int2(round(_SpellScale.xy*_SpellLayout.zw)));
+                float rowStep=1./size.y;
+                float lane=(index+.5)/4;
+                float x=lerp(.15,.87,lane)+(Hash(float2(index,SettlementFireSeed()))-.5)*.065;
+                float placement=frac((_Effect.z+53)*.1031);
+                placement*=placement+33.33;
+                float stagger=frac(index*.618+frac(2*placement*placement)*.87);
+                float ratio=lerp(SettlementFireBand.x,SettlementFireBand.y,stagger);
+
+                [loop] for(int attempt=0;attempt<4;attempt++)
+                {
+                    float column=(floor(lerp(x,.5,attempt*.20)*size.x)+.5)/size.x;
+                    int bottom=-1, top=-1;
+                    [loop] for(int row=0;row<size.y;row++)
+                    {
+                        int fromTop=size.y-1-row;
+                        if(bottom<0 && SettlementMountPixel(float2(column,(row+.5)*rowStep)))bottom=row;
+                        if(top<0 && SettlementMountPixel(float2(column,(fromTop+.5)*rowStep)))top=fromTop;
+                        if(bottom>=0 && top>=0)break;
+                    }
+                    if(bottom<0 || top<=bottom)continue;
+
+                    float2 band=lerp((float)bottom,(float)top,SettlementFireBand);
+                    int first=(int)ceil(band.x), last=(int)floor(band.y);
+                    if(first>last)continue;
+                    int target=clamp((int)round(lerp((float)bottom,(float)top,ratio)),first,last);
+                    [loop] for(int offset=0;offset<=last-first;offset++)
+                    {
+                        int lower=target-offset, higher=target+offset;
+                        float2 candidate=float2(column,(lower+.5)*rowStep);
+                        if(lower>=first && SettlementMountPixel(candidate))return candidate;
+                        candidate.y=(higher+.5)*rowStep;
+                        if(offset>0 && higher<=last && SettlementMountPixel(candidate))return candidate;
+                    }
+                }
+                return float2(-1,-1);
+            }
+
             Varyings vert(float4 vertex : POSITION, float2 uv : TEXCOORD0)
             {
                 Varyings o;
@@ -132,6 +199,13 @@ Shader "Crown/ElementalHit"
                 o.uv=(uv-.5)*framePadding+.5;
                 o.mounts01=o.mounts23=-1;
                 o.edge0=o.edge1=o.edge2=o.edge3=float3(2,-1,0);
+                if(IsSettlementFire())
+                {
+                    o.uv=uv;
+                    o.mounts01=float4(SettlementFireMount(0),SettlementFireMount(1));
+                    o.mounts23=float4(SettlementFireMount(2),SettlementFireMount(3));
+                    return o;
+                }
                 float kind=_Reaction.x;
                 if((kind==2 || kind==4) && _CenterFireBurst<=.5)
                 {
@@ -199,16 +273,63 @@ Shader "Crown/ElementalHit"
                 return length(p-a-ab*saturate(dot(p-a,ab)/max(dot(ab,ab),.000001)));
             }
 
+            void FlameFrame(inout float4 layer,float2 fromMount,float size,float frame)
+            {
+                float2 q=fromMount/size*float2(1.1,1)+float2(.5,.11);
+                if(Inside(q)==0)return;
+                float2 tile=float2(fmod(frame,4),2-floor(frame/4));
+                float4 flame=tex2D(_FlameAtlas,(tile+clamp(q,.005,.995))/float2(4,3));
+                Over(layer,flame.rgb,flame.a*.91);
+            }
+
             void Flame(inout float4 layer,float2 uv,float2 anchor,float index,float progress)
             {
                 if(anchor.x<0)return;
                 float size=lerp(.20,.31,Hash(float2(index,_Seed+7)));
-                float2 q=(uv-anchor)/size*float2(1.1,1)+float2(.5,.11);
-                if(Inside(q)==0)return;
-                float frame=min(11,floor(progress*12));
-                float2 tile=float2(fmod(frame,4),2-floor(frame/4));
-                float4 flame=tex2D(_FlameAtlas,(tile+clamp(q,.005,.995))/float2(4,3));
-                Over(layer,flame.rgb,flame.a*.91);
+                FlameFrame(layer,uv-anchor,size,min(11,floor(progress*12)));
+            }
+
+            void SettlementFireCluster(inout float4 layer,float2 uv,float2 anchor,int index)
+            {
+                if(anchor.x<0)return;
+                float2 p=uv-anchor;
+                if(abs(p.x)>.30 || p.y<-.13 || p.y>.62)return;
+                bool breached=_Effect.x==SettlementFireBreached;
+                float seed=SettlementFireSeed();
+                float light=0;
+                [unroll] for(int mote=0;mote<3;mote++)
+                {
+                    float id=index*8+mote+seed*21;
+                    float r=Hash(float2(id,2)), s=Hash(float2(id,8));
+                    float progress=frac(_Effect.y/.9+r+index*.21);
+                    float delay=r*_FleckFade.x;
+                    if(progress<delay)continue;
+                    float life=saturate((progress-delay)/(1-delay));
+                    float2 origin=float2((r-.5)*.12,(s-.1)*.09);
+                    float2 travel=float2((r-.5)*.35+sin(life*7+id)*.029,.18+s*.26)*life;
+                    float radius=(s*.009+.005)*(1-life*.68)*(breached?1:.56);
+                    float distance=length((p-origin-travel)*float2(1,.65));
+                    float fade=1-smoothstep(_FleckFade.y,_FleckFade.z,life);
+                    light=max(light,fade*exp(-distance/radius)*1.55);
+                }
+                Over(layer,_FleckOuter.rgb,light*.55);
+                Over(layer,_FleckInner.rgb,light*.90);
+
+                // The last four hit frames extinguish the flame. Keep the burning frames at 8 FPS.
+                float frame=fmod(floor((_Effect.y+index*.18)*8),8);
+                float size=lerp(.20,.31,Hash(float2(index,seed+7)))*(breached?1:.46);
+                FlameFrame(layer,p,size,frame);
+            }
+
+            float4 SettlementFire(Varyings input)
+            {
+                float4 layer=0;
+                SettlementFireCluster(layer,input.uv,input.mounts01.xy,0);
+                SettlementFireCluster(layer,input.uv,input.mounts01.zw,1);
+                SettlementFireCluster(layer,input.uv,input.mounts23.xy,2);
+                SettlementFireCluster(layer,input.uv,input.mounts23.zw,3);
+                float2 uv=input.uv;
+                return layer*smoothstep(0,.03,uv.x)*(1-smoothstep(.97,1,uv.x))*(1-smoothstep(.94,1,uv.y));
             }
 
             void Icicle(inout float4 layer,float2 uv,float2 anchor,float index,float progress,float melt)
@@ -659,6 +780,7 @@ Shader "Crown/ElementalHit"
                 float kind=_Reaction.x, progress=_Reaction.z;
                 // Begin Unity spell surfaces
                 float2 plane=(i.uv+.3)/1.6;
+                if(IsSettlementFire())return SettlementFire(i);
                 if(_Effect.x<=-6)return FrostSpellSurface(plane);
                 if(_Effect.x==-1)return Bloodlust(plane);
                 if(_Effect.x==-2 || _Effect.x==-3)return IgniteTrail(plane);

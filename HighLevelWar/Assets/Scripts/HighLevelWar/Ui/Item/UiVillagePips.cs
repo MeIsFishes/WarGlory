@@ -1,34 +1,41 @@
 using BbxCommon.Ui;
 using UnityEngine;
-using UnityEngine.UI;
 namespace HighLevelWar
 {
-    [RequireComponent(typeof(Image))]
-    public sealed class UiVillagePips : BbxUiItem, IMeshModifier
+    [RequireComponent(typeof(RectTransform))]
+    public sealed class UiVillagePips : BbxUiItem,IUiOpen
     {
-        public Image Graphic;
+        private static readonly int PipsId=Shader.PropertyToID("_SettlementPips");
+        public SpriteRenderer Renderer;
         public RectTransform rectTransform=>(RectTransform)transform;
-        private Color tintColor=Color.white;
-        public int Sides=32,Count;
         public bool Vertical;
-        public void Set(int count,Color tint){Count=Mathf.Clamp(count,0,3);tintColor=tint;Graphic.SetVerticesDirty();}
-        public void ModifyMesh(VertexHelper vh)
+        private int count;
+        private MaterialPropertyBlock properties;
+        private Vector4 lastPips;
+
+        public void OnUiOpen(UiControllerBase controller)=>Refresh();
+        private void OnEnable()=>Refresh();
+        private void OnRectTransformDimensionsChange()=>Refresh();
+
+        public void Set(int filled,Color tint)
         {
-            vh.Clear();var r=rectTransform.rect;float step=(Vertical?r.height:r.width)/3;
-            float radius=Mathf.Min(step,Vertical?r.width:r.height)*.44f;
-            for(int point=0;point<3;point++)
-            {
-                var center=Vertical?new Vector2(r.center.x,r.yMax-step*(point+.5f)):new Vector2(r.xMin+step*(point+.5f),r.center.y);
-                Disc(vh,center,radius,Color.black);
-                Disc(vh,center,Mathf.Max(0,radius-1.2f),point<Count?tintColor:new Color(.18f,.19f,.2f,1));
-            }
+            count=Mathf.Clamp(filled,0,3);
+            if(Renderer.color!=tint)Renderer.color=tint;
+            Refresh();
         }
-        public void ModifyMesh(Mesh mesh){}
-        private void Disc(VertexHelper vh,Vector2 center,float radius,Color tint)
+        private void Refresh()
         {
-            int start=vh.currentVertCount;vh.AddVert(center,tint,Vector2.zero);
-            for(int i=0;i<Sides;i++){float a=2*Mathf.PI*i/Sides+Mathf.PI*.5f;vh.AddVert(center+new Vector2(Mathf.Cos(a),Mathf.Sin(a))*radius,tint,Vector2.zero);}
-            for(int i=0;i<Sides;i++)vh.AddTriangle(start,start+1+i,start+1+(i+1)%Sides);
+            if(Renderer==null || Renderer.sprite==null)return;
+            var rect=rectTransform.rect;
+            var pips=new Vector4(Vertical?-1:1,count,rect.width,rect.height);
+            if(properties!=null && lastPips==pips && Renderer.transform.localPosition==(Vector3)rect.center)return;
+            var size=Renderer.sprite.bounds.size;
+            Renderer.transform.localScale=new Vector3(rect.width/size.x,rect.height/size.y,1);
+            Renderer.transform.localPosition=rect.center;
+            properties??=new MaterialPropertyBlock();
+            lastPips=pips;
+            properties.SetVector(PipsId,pips);
+            Renderer.SetPropertyBlock(properties);
         }
     }
 }

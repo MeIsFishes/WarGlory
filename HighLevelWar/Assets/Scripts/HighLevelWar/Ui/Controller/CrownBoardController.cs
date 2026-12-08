@@ -1834,8 +1834,6 @@ namespace HighLevelWar
         {
             ClearUnitForeground();actualUnits.Clear();heroDrawings.Clear();
             ReleaseDrawingMap();staticDepthDirty=true;
-            m_View.SettlementOverlay.SetAsLastSibling();
-            spriteViewport.SetSettlementOverlayVisible(CrownBoardRules.Map(component.State).Buildings.Count>0);
             m_View.Villages.ClearItems();m_View.Tiles.ClearItems();m_View.Units.ClearItems();m_View.CellHints.ClearItems();unitDrawings.Clear();drawnUnits.Clear();villageDrawings.Clear();var map=CrownBoardRules.Map(component.State);
             component.Terrain.Bind(terrainSurface);
             m_View.MapBorder.rectTransform.sizeDelta=new Vector2(map.Width*48+16,map.Height*48+16);
@@ -1874,7 +1872,7 @@ namespace HighLevelWar
                 village.Bind(template,ResourceApi.LoadSprite(CrownHeadquartersCsvData.ModelSprite(template)),MapPoint(building.Anchor,map),m_View.UnitLayer);
                 village.AdaptRoad(template,terrainSurface,building.Anchor,map);
                 var centroid=building.Centroid;
-                village.PlaceFlag(new Vector2((centroid.x-(map.Width-1)*.5f)*48,((map.Height-1)*.5f-centroid.y)*48),m_View.SettlementOverlay,spriteViewport);
+                village.PlaceFlag(new Vector2((centroid.x-(map.Width-1)*.5f)*48,((map.Height-1)*.5f-centroid.y)*48),m_View.SettlementOverlay,hideBehindUnits:true);
                 villageDrawings.Add(new VillageDrawing{Controller=village,BuildingIndex=index,DrawOrder=CrownVillageDrawRules.SortOrder(building,map.Width),TemplateId=template.Id});
             }
             spriteViewport.Zoom=2.4f;
@@ -2071,9 +2069,12 @@ namespace HighLevelWar
         private void CloseCellTooltip()
             =>UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(m_View.CellInfo);
 
-        private string ReadCellTooltipBody()
-            => infoCell is CrownCell cell && component?.State is CrownBattleState state
-                ? CrownMapHoverContent.Body(state,cell,CrownObserver.Player(state)):null;
+        private void ReadCellTooltipCards(List<CrownMapHoverCard> cards, bool altHeld)
+        {
+            if(infoCell is CrownCell cell && component?.State is CrownBattleState state &&
+                component.UiBlockers==0 && state.Phase is CrownPhase.Ready or CrownPhase.Finished)
+                CrownMapHoverContent.AppendCards(cards,state,cell,CrownObserver.Player(state),altHeld);
+        }
 
         private void RefreshCellInfo()
         {
@@ -2085,9 +2086,8 @@ namespace HighLevelWar
                 CloseCellTooltip();
                 return;
             }
-            var (title,owner)=CrownMapHoverContent.Header(state,cell,CrownObserver.Player(state));
             PositionCellInfo();
-            UiApi.GetUiController<CrownAttributeTooltipController>()?.OpenMapPreview(m_View.CellInfo,title,owner,ReadCellTooltipBody);
+            UiApi.GetUiController<CrownAttributeTooltipController>()?.OpenMapPreview(m_View.CellInfo,ReadCellTooltipCards);
         }
         private bool CanAct()=>component?.State!=null && CrownObserver.CanControl(component.State) && component.UiBlockers==0 && !component.TurnBannerPending && (component.State.Phase==CrownPhase.Ready || component.State.Phase==CrownPhase.Presenting && component.State.PresentationPlayer==component.State.CurrentPlayer && component.State.PhaseAfterPresentation==CrownPhase.Ready) && component.State.Winner==-2;
         private void Prepare(CrownActionKind kind,int target=-1,CrownCell area=default)

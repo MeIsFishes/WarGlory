@@ -6,6 +6,8 @@
 
 据点当前城防及上限保存在战斗状态的 `CrownBuildingState`，观察者通过 `CrownSettlementKnowledge` 保留最近观测到的值。
 
+`CrownBuildingState.DefenseDamagedSinceTurnStart` 在城防实际承伤时置位。归属者下一次回合开始时，`CrownSettlementDefenseRules.Recover` 根据该标记决定是否按上限比例恢复并封顶，然后清除标记。旧存档缺少该字段时使用默认值。
+
 `CrownBattleComponent`保存战斗、表现时钟、地形派生资源和观察者知识；`CrownMapEditorComponent`保存地图草稿及菜单工作副本。阵营外观从现有归属、总部等级和完成阶段推导，不建立另一份建设状态。
 
 活动地图的单元格、移动层和据点导航数据由 `CrownNavigationCache.MapInfo` 分层维护，并在地图加载阶段校验、恢复或生成磁盘缓存。结构、版本与动态状态边界见[地图单元格与寻路缓存](../map-navigation/map-navigation.md)。
@@ -57,7 +59,7 @@
 
 `CrownBuildingRoadLayout`也在同一派生道路场内处理桥头：按连续桥梁端面分组，从桥面完整宽度出发，推导相邻道路的中心线及收边后宽度，再以平滑半径和中心位移连接陆地路面。桥两端及横纵方向共用流程，不改变桥面、护栏或规则地形；没有建筑但存在桥梁的地图同样生成该派生纹理，仍由原TerrainLayout释放。
 
-建筑摆放、重复围栏、挂件和通用地表/种植物配置已移除。作物、灌木与适量旗布直接画入完整模型，状态旗仍使用原独立UI。`CrownAnimationData.Sequence`是帧键、UV、Scale/Offset、逐帧时间和事件的唯一动画配置源；总部通过`CrownHeadquartersCsvData`路由原有模型键与升级动画键。帝国、共和国、哥布林和北境之民的总部静态图及施工帧按本阵营共用方形绘制范围与锚点。`CrownVillageController.WholeFrame`按正式序列取整帧或图集单元，四个阵营两段升级的 Scale 与 Offset 分别为固定尺度和零偏移，首末帧直接引用静态等级键。
+建筑摆放、重复围栏、挂件和通用地表/种植物配置已移除。作物、灌木与适量旗布直接画入完整模型，状态旗使用独立 SpriteRenderer。`CrownAnimationData.Sequence`是帧键、UV、Scale/Offset、逐帧时间和事件的唯一动画配置源；总部通过`CrownHeadquartersCsvData`路由原有模型键与升级动画键。帝国、共和国、哥布林和北境之民的总部静态图及施工帧按本阵营共用方形绘制范围与锚点。`CrownVillageController.WholeFrame`按正式序列取整帧或图集单元，四个阵营两段升级的 Scale 与 Offset 分别为固定尺度和零偏移，首末帧直接引用静态等级键。
 
 建筑模板的`ClothBrightness`保存染色布料的局部亮度校正，未配置时沿用原亮度；配置校验拒绝非有限值及合法范围外的值。`CrownPlayerColors.ConfigureVillage`将其绑定到原建筑材质，地图、施工及生产头像沿原视图继承；`CrownMapPreview.RenderBuilding`同样读取该模板字段。Shader在原染色遮罩内、Gamma空间中校正染色结果，保留源图褶皱与非染色材质，不改变玩家色定义或单位材质。帝国总部三个模板使用相同校正，其余建筑维持原值。
 
@@ -162,6 +164,8 @@ CrownFactionTerrainLayout以RGBA分别保存四阵营权重，中立为四通道
 标注PNG位于`ArtSources/Animations/GroundAnnotations/`，路径镜像Resources相对路径；它是完整母版同尺寸的不透明灰度图，黑色保留、白色清除、灰色按比例降低Alpha。配套同名JSON的`Version/SpriteKey/SourceHash/Width/Height/RecipeHash`绑定版本、资源身份、原图、完整画布和UV/羽化需求。生成入口默认保留已有有效标注，显式overwrite仅重建指定图片初稿；像素校正直接保存PNG。Start在写输出前拒绝缺失、过期或画布不符的标注，烘焙时拒绝彩色或透明标注；manifest的`OutputGrassHash`同时绑定处理需求指纹和标注PNG的hash，因此修改标注会使缓存失效。原图查找限定`Originals/`，同名标注不会遮蔽母版；关闭SharedGrassEdges后重新导出可从完整母版恢复。当前提供像素标注输入，没有新增矢量绘制界面；标注范围和制作要求统一见[据点美术制作](../../../../.codex/project-files/skills/edit-settlement/art-pipeline.md#逐图地表标注与前处理)。
 
 普通据点的建造、取消与拆除共用多点烟雾。`CrownSettlementPresentation`使用同一时间轴控制完整模型切换和烟雾结束，`CrownSettlementPartController.TransitionEffects`通过池化视图按占地布点，并只在建造中播放锤子。碎石声使用单段交叉淡化混音，经`CrownAudio`应用特效音量，演出暂停恢复后按时间轴位置续播。
+
+`CrownBoardController.RenderSettlementDefenseFires` 根据当前表现快照和观察者已知的城防，沿战场表现时钟在可见据点的模型上绘制持续火焰。它复用池化战场表面条目与火焰重受击材质，排序紧跟据点模型。`Crown_ElementalHitSurface.shader` 按对应模型 UV、朝向及据点坐标种子取样，各火点限定在所在列有效轮廓自下而上的 50%～75%。城防低于一半和归零时共用火点、火焰帧序列与火星轨迹，只改变火焰和火星的大小。
 
 共和国总部的正式升级Sequence首尾直接引用对应等级静态SpriteKey，中间使用各自3×2完整建筑施工图集；所有帧Scale=1、Offset/GroundMotion为零，保留原时序及现有资源准备/释放合同。施工画面对应主厅上层/三拱廊或双前阁楼的增建；准备与撤架/收梯画面复用正式主体。完整图和图集各自保存绑定母版的全黑地表标注，总部SharedGrassEdges仍关闭。动画参数直接维护正式资产，未添加生成参数的Editor脚本或运行时施工分支。
 

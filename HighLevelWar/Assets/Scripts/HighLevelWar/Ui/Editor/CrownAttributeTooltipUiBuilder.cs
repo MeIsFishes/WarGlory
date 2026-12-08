@@ -21,7 +21,9 @@ namespace HighLevelWar
             var root=PrefabUtility.LoadPrefabContents(path);
             try
             {
-                ConfigureMapPreview(root.GetComponent<CrownAttributeTooltipView>());
+                var view=root.GetComponent<CrownAttributeTooltipView>();
+                ConfigureMapPreview(view);
+                UiApi.EditorOperation.PreInitializeView(view);
                 PrefabUtility.SaveAsPrefabAsset(root,path);
             }
             finally{PrefabUtility.UnloadPrefabContents(root);}
@@ -45,13 +47,22 @@ namespace HighLevelWar
             rect.sizeDelta=new Vector2(94,0);
             rect.anchoredPosition=new Vector2(-47,0);
             rect.gameObject.SetActive(false);
+            if(view.MapCards==null)
+            {
+                var queue=CrownUiEditor.Rect("MapCards",view.transform,0,0,456,0);
+                queue.anchorMin=queue.anchorMax=new Vector2(.5f,.5f);
+                queue.pivot=new Vector2(0,1);
+                view.MapCards=queue.gameObject.AddComponent<UiList>();
+                view.MapCards.ArragementType=UiList.EArrangement.Manual;
+            }
+            view.MapCards.gameObject.SetActive(false);
         }
 
         private static void BuildMapIcons()
         {
             const string ui="Assets/Resources/Crown/Art/UI/";
             const string bonus="Assets/Resources/Crown/Art/UnitBonus/";
-            const int size=32, pitch=36, columns=4, atlasWidth=144, atlasHeight=108;
+            const int size=32, pitch=36, columns=4, atlasWidth=144, atlasHeight=144;
             var full=new Rect(0,0,1,1);
             var sources=new (string Name,string Path,Rect Region)[]
             {
@@ -63,7 +74,14 @@ namespace HighLevelWar
                 ("Attack",bonus+"Crown_Bonus_Attack.png",full),
                 ("Health",bonus+"Crown_Bonus_Health.png",full),
                 ("Armor",bonus+"Crown_Bonus_Armor.png",full),
-                ("Move",ui+"Crown_AttributeIcons.png",new Rect(1f/3,0,1f/3,.5f))
+                ("Move",ui+"Crown_AttributeIcons.png",new Rect(1f/3,0,1f/3,.5f)),
+                ("SiteArrows",ui+"Crown_ProductionAttributeIcons.png",new Rect(.75f,.5f,.25f,.5f)),
+                ("SiteTarget",ui+"Crown_ProductionAttributeIcons.png",new Rect(.5f,0,.25f,.5f)),
+                ("FlagEmpire",ui+"Crown_Flag_Empire.png",full),
+                ("FlagRepublic",ui+"Crown_Flag_Republic.png",full),
+                ("FlagGoblin",ui+"Crown_Flag_Goblin.png",full),
+                ("FlagNorthern",ui+"Crown_Flag_Northern.png",full),
+                ("FlagDesertNomads",ui+"Crown_Flag_DesertNomads.png",full)
             };
             var asset=AssetDatabase.LoadAssetAtPath<TMP_SpriteAsset>(MapIconsPath);
             if(asset==null)
@@ -100,11 +118,15 @@ namespace HighLevelWar
                     var (name,path,region)=sources[i];
                     if(!source.LoadImage(File.ReadAllBytes(path)))throw new InvalidOperationException(path);
                     int left=i%columns*pitch+2, bottom=i/columns*pitch+2;
-                    for(int y=0;y<size;y++)
-                    for(int x=0;x<size;x++)
+                    float aspect=name.StartsWith("Flag",StringComparison.Ordinal)?(float)source.width/source.height:1;
+                    int width=Mathf.Clamp(Mathf.RoundToInt(size*aspect),1,size);
+                    int height=Mathf.Clamp(Mathf.RoundToInt(size/aspect),1,size);
+                    for(int y=0;y<height;y++)
+                    for(int x=0;x<width;x++)
                         atlas.SetPixel(left+x,bottom+y,source.GetPixelBilinear(
-                            region.x+region.width*(x+.5f)/size,region.y+region.height*(y+.5f)/size));
-                    var glyph=new TMP_SpriteGlyph((uint)i,new GlyphMetrics(size,size,0,27,size),new GlyphRect(left,bottom,size,size),1,0);
+                            region.x+region.width*(x+.5f)/width,region.y+region.height*(y+.5f)/height));
+                    var glyph=new TMP_SpriteGlyph((uint)i,new GlyphMetrics(width,height,0,27-(size-height)*.5f,width),
+                        new GlyphRect(left,bottom,width,height),1,0);
                     asset.spriteGlyphTable.Add(glyph);
                     asset.spriteCharacterTable.Add(new TMP_SpriteCharacter((uint)(0xE000+i),glyph){name=name});
                 }
@@ -144,6 +166,7 @@ namespace HighLevelWar
         public static void Build()
         {
             if(EditorApplication.isPlaying)throw new InvalidOperationException("Edit Mode only");
+            BuildMapIcons();
             var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
             var temporary=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Additive);
             try

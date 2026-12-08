@@ -217,11 +217,12 @@
 
 ### 秃鹫
 
-| 待机 A | 待机 B |
-| --- | --- |
-| ![秃鹫待机 A](./media/desert-nomads-faction/vulture-idle-a.png) | ![秃鹫待机 B](./media/desert-nomads-faction/vulture-idle-b.png) |
+| 状态 | 上扬 | 下扑 |
+| --- | --- | --- |
+| 待机 | ![秃鹫待机上扬](../Assets/Resources/Crown/Art/Units/FlatFrames/DesertNomads_Vulture/Crown_DNM_VUL_Idle_A.png) | ![秃鹫待机下扑](../Assets/Resources/Crown/Art/Units/FlatFrames/DesertNomads_Vulture/Crown_DNM_VUL_Idle_B.png) |
+| 疲劳 | ![秃鹫疲劳上扬](../Assets/Resources/Crown/Art/Units/FlatFrames/DesertNomads_Vulture/Crown_DNM_VUL_Fatigue_A.png) | ![秃鹫疲劳下扑](../Assets/Resources/Crown/Art/Units/FlatFrames/DesertNomads_Vulture/Crown_DNM_VUL_Fatigue_B.png) |
 
-悬空待机，裸露头颈、宽翼及分开的初级飞羽。
+待机和疲劳时都悬空扇翼，各由上扬、下扑两帧交替表现。疲劳时头颈前垂，爪子放松。
 
 | 食物 | 黄金 | 人口 | 生命 | 护甲 | 护盾 |
 | ---: | ---: | ---: | ---: | ---: | ---: |

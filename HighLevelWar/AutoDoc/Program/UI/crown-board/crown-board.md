@@ -4,7 +4,7 @@
 
 `CollectSelectedFootprint` 根据每名已选单位的锚点和矩形占地生成金色高亮。棋盘按移动与目标范围、路径、可见单位占格和选中据点收集涉及的格子，依棋盘顺序合成提示。`CrownRangeSpriteLayer.Apply` 比较上一次显示与本次绘制的格子，仅在样式变化时替换 Sprite 或切换可见性。
 
-普通单选路径预览在战局版本与回合一致时，将移出旧格和进入新格合为一次棋盘刷新。离开地图时清除预览，格子信息继续使用悬停延迟，大体型单位继续响应格内鼠标位置。路径箭头和终点框使用 `CellHints` 的 Canvas。Builder 将它放在棋盘相机的渲染图层，并继承棋盘 Canvas 的排序，使路径网格和终点框绘制在范围底色上方。`BuildUnitPreview` 按行动单位的视野将其他存活单位的完整占地写入格子表。可达搜索读取敌对占格，落点筛选读取全部已知占格。移动底色与攻击、治疗范围共享筛过的落点。群选逐单位重建该表。`CrownAttackRules` 按可用武器和落点的原顺序填入每格首个攻击定义。
+普通单选路径预览在战局版本与回合一致时，将移出旧格和进入新格合为一次棋盘刷新。离开地图时清除预览，格子信息继续使用悬停延迟，大体型单位继续响应格内鼠标位置。路径箭头和终点框通过 `CellHints` 的 SpriteRenderer 在战场相机中绘制，排序高于范围底色。只有连锁序号使用该容器的 Canvas。`BuildUnitPreview` 按行动单位的视野将其他存活单位的完整占地写入格子表。可达搜索读取敌对占格，落点筛选读取全部已知占格。移动底色与攻击、治疗范围共享筛过的落点。群选逐单位重建该表。`CrownAttackRules` 按可用武器和落点的原顺序填入每格首个攻击定义。
 
 CrownHeroPreviewController通过公开Open沿原UiApi的Show/Hide生命周期显示英雄悬浮预览，升级卡复用原UiList。当前能力正文和升级项说明分别读取CurrentAbilityScroll、AbilityScroll的实际viewport宽度，以同一宽度测量TMP首选高度并设置content，不将旧固定宽度写回。原Builder统一维护面板内界、肖像和说明视口，横向选项与纵向说明沿既有ScrollRect及RectMask2D；OptionScroll绑定上移后的常显水平Scrollbar与UiScrollbarArrows，内容宽度取视口宽与选项总宽的较大值。Panel底边向下扩展，Position读取实际Panel尺寸钳制边缘。
 
@@ -97,6 +97,8 @@ CrownBoardRenderPreparation.Batch复用加载离屏目标，多次Render提交�
 
 `CrownShieldBar` 集中保存普通、魔法和物理护盾的填充色。单位状态条和攻击预览各自由 Builder 写入同一配色，城防条读取普通护盾色。单位护盾尾条沿用普通护盾色和既有透明度，SP 颜色由独立状态轨道配置。
 
+攻击预览通过 `CrownSettlementDefenseRules.ProtectingSite` 识别守军受到的城防保护，使用构装体攻击数据和同一伤害预估。`CrownBoardController.RefreshCombatHover` 把据点标识、城防现值和上限加入刷新条件。现有面板在右侧换用城防图标，并使用蓝色城防条显示预计扣减。
+
 地图格子的地形与据点索引统一读取 `CrownNavigationCache.MapInfo.Cells`，Board 不再自行维护 `cellBuildings` 副本。鼠标指向单元格时即时更新操作目标，寻路规则直接查询预先准备的最近可用锚点；远距离移动预览止于本次移动的合法范围边缘，仍校验单位及预留完整占地。静态信息由地图加载项恢复或构建，悬停不会访问磁盘。
 
 界面提示通过 `UiEventListener` 的 `EUiEvent.Hover` 等待统一停留时长，`PointerExit` 即时关闭；英雄、属性、技能、建设和科技入口共用此机制。`CrownBoardController.HoverCell` 即时发布操作目标，单位目标寻路、攻击范围和技能目标范围不等待；`UiHoverDelay<CrownCell>` 控制格子说明，结算卡RefreshCombatHover读取就绪后的infoCell，也使用同一短暂停留门槛。`UpdatePointerPreview` 在说明等待期间继续采样；地图矩阵改变或检测到滚轮输入时清除旧预览并设置 `pointerSuppressed`，该帧直接返回，地图停止后等实际鼠标移动才恢复预览。鼠标按住、失去导航条件或退出地图时同样清理旧预览；`ResetInteraction` 负责显隐与回池重入的计时清理。已就绪且目标不变时允许战局通知刷新信息，实际点击下令仍即时处理。
@@ -133,21 +135,21 @@ Unity Profiler 的 `HighLevelWar.Board.Update`、`Board.Refresh`、`Board.UnitDr
 
 生命、护盾和 SP 共用 `CrownUnitController.UnitStatus` 的表现快照。单位的第一条过渡开始时向棋盘登记，最后一条结束时移除。棋盘只对已登记单位调用 `UpdateStatusBars`，单位只推进正在变化的条，沿用演出时钟、模态暂停和跳过语义。减少时实心条即时扣除、同色半透明尾条渐缩，增加时实心条从当前宽度渐进扩张。连续变化和方向反转接续当前宽度，容量改变先保留显示量，轨道宽度改变以现有进度重绘。首次绑定和换绑直接对齐，护盾耗尽等尾条结束再收起，隐藏、关闭与复用会结束原过渡。`CrownUnitUiBuilder.Build` 保存三条后方的 `HealthTrail/ShieldTrail/SpTrail`，View 保存引用，颜色沿用 Prefab，数值文字显示当前快照。
 
-前景有选中、悬停、移动中的单位或战斗演出时，前景相机逐帧绘制，置顶浮字随演出更新。只显示据点标记时，合成面板继续显示最近一次画面。旗帧、沙漏、订单、占领或繁荣标记、视口投影及目标纹理变化时重新绘制前景。
+有选中、悬停、移动中的单位或战斗演出时，前景相机逐帧绘制，置顶浮字随演出更新。据点标识随战场相机绘制。
 
-单选及框选的移动路径在调用 CrownCellHintController.PathGeometry 时传入 UnitPoint 与锚点 MapPoint 的差值，将 PathRoot 定位到完整占地中心，起点、转角与终点箭头沿用原 UiPathShape 几何及方向；终点虚影和四角框仍使用原占地布局，避免重复偏移。Bind 与 ChainGeometry 将 PathRoot 的偏移清零，单格调用的偏移为零，条目复用不影响技能连线。
+单选及框选的移动路径在调用 CrownCellHintController.PathGeometry 时传入 UnitPoint 与锚点 MapPoint 的差值，将 PathRoot 定位到完整占地中心，起点、转角与终点箭头由 UiPathShape 的单个 SpriteRenderer 绘制，虚影和四角框沿同一占地坐标定位。CrownCellHintController.PathGeometry 每次写入本次占地偏移，ChainGeometry 使用零偏移。
 
-多格单位的预览与右键下令通过 CrownGroupOrderRules.Build 传入鼠标地图坐标，MarchPath 复用 CrownBoardRules.Reachable 的完整占地、移动预算和预留约束，以占地中心到鼠标的平方距离选择终点，等距优先低消耗再按网格顺序，并从原父节点恢复路径。单格单位及攻击/治疗站位沿原导航规则。PointerGoal 与 MapPoint 使用一致的格心坐标系，格内鼠标移动会刷新多格预览。CrownCellHintUiBuilder 在原预加载条目中序列化 DestinationFrame 图片引用与九宫格显示方式，CrownCellHintController 将多格终点图片定位到占地中心并设置完整占地尺寸。生图资源 Crown_MoveDestinationFrame 为白边蓝心、轻微圆角的透明四角框，Sprite border 固定角区，Image.Type.Sliced 保持角部比例，fillCenter 关闭；运行图收紧外透明留白，使可见框贴合占地格外边，Builder 的 pixelsPerUnitMultiplier 控制加粗角线的实际尺寸；单格保留原四条 DestinationEdges，条目经原 UiList 回收复用。
+多格单位的预览与右键下令通过 CrownGroupOrderRules.Build 传入鼠标地图坐标，MarchPath 复用 CrownBoardRules.Reachable 的完整占地、移动预算和预留约束，以占地中心到鼠标的平方距离选择终点，等距优先低消耗再按网格顺序，并从原父节点恢复路径。单格单位及攻击/治疗站位沿原导航规则。PointerGoal 与 MapPoint 使用一致的格心坐标系，格内鼠标移动会刷新多格预览。CrownCellHintUiBuilder 在原预加载条目中保存透明四角框 Sprite 及 Sliced 模式，CrownCellHintController 按完整占地设置中心与尺寸。单格使用四条原生 Sprite 边线，预览虚影复用 CrownSpriteVisual。条目经原 UiList 回收复用。
 
 普通攻击读取 CrownAttackCsvData.GridColor；攻击类技能的 QueryCells 在施放格 Task 成功后从关联攻击同步 GridColor，因此方向吐息等攻击范围与普通攻击统一为红色，治疗及其他技能继续采用自己的范围色。范围查询不改变目标筛选、消耗或战局。
 
-战场地形、单位、建筑主体、虚影、光环、施工、范围特效和弹道使用原生 SpriteRenderer；CrownSpriteVisual 保留作者 RectTransform 的位置、尺寸与镜像配准，不包含 Graphic 或 CanvasRenderer，也没有逐帧镜像绘制。棋盘单位的生命、护盾、SP 条、预估损失段、装填和属性图标同样使用原生 Sprite。状态数值、文字、旗帜、路径和操作控件保留 UGUI。单位信息侧栏的属性图标按正式条目布局使用原生 SpriteRenderer 绘制。侧栏为有盾和无盾布局分别缓存透明图层，尺寸改变时重新绘制。图层跟随上层界面裁切，鼠标命中仍由属性条目原有的悬停区域接收。
+战场地形、单位、建筑主体、虚影、光环、施工、范围特效和弹道使用原生 SpriteRenderer；CrownSpriteVisual 保留作者 RectTransform 的位置、尺寸与镜像配准，不包含 Graphic 或 CanvasRenderer，也没有逐帧镜像绘制。棋盘单位的生命、护盾、SP 条、预估损失段、装填和属性图标同样使用原生 Sprite。据点旗帜、沙漏、占领点和繁荣点同样使用原生 SpriteRenderer。路径、技能预览连线和固定目标符号也使用原生 SpriteRenderer。状态数值、连锁序号、其他文字和操作控件使用 UGUI。单位信息侧栏的属性图标按正式条目布局使用原生 SpriteRenderer 绘制。侧栏为有盾和无盾布局分别缓存透明图层，尺寸改变时重新绘制。图层跟随上层界面裁切，鼠标命中仍由属性条目原有的悬停区域接收。
 
-战场树林、山丘和山体通过现有 Tiles/UiList 复用 CrownTileController，岩体位于地面之上、普通单位之下。每行先按列绘制树林，再按列绘制单位；下方行的树林可遮挡上方单位。多格单位取占地左下脚点，据点取占地最上行起始深度。地表材质通过 _ForestOpacity、_RockOpacity 关闭重复贡献；树林读取原整格模板与描边材质，岩体沿原地表 Shader 的 _RockOnly 分支显示透明轮廓。MapForest 不再显示整图固定层。树林条目仅在模板版本变化时重绑；岩体材质随阵营渐变同步。普通地表、迷雾、交互置顶及据点状态标记沿现有层级。
+战场树林、山丘和山体通过现有 Tiles/UiList 复用 CrownTileController，岩体位于地面之上、普通单位之下。每行先按列绘制树林，再按列绘制单位；下方行的树林可遮挡上方单位。多格单位取占地左下脚点，据点取占地最上行起始深度。地表材质通过 _ForestOpacity、_RockOpacity 关闭重复贡献；树林读取原整格模板与描边材质，岩体沿原地表 Shader 的 _RockOnly 分支显示透明轮廓。MapForest 不再显示整图固定层。树林条目仅在模板版本变化时重绑；岩体材质随阵营渐变同步。
 
-CrownBattleSpriteViewport 通过 Pan、Zoom 驱动正交相机，拖拽、键盘及边缘平移、滚轮及按钮缩放、聚焦和事件取景均保持地图内容节点固定。普通与前景世界分别使用 CrownBattleSprites、CrownBattleForeground；两台相机分别绘制对应图层，再通过两张固定合成面板显示到 MapViewport。单位状态条和图标的 Sprite 保持在原父节点，升到前景时切换绘制层。有可见战斗浮字、Alt 数值或临时护盾数值的前景单位，将只含文字的 `StatusTextLayer` 挂到 `ForegroundStatus`。文字收起、前景结束或单位回收时，文字层回到本单位。前景单位或据点标记存在时才启用前景通道。输入、框选及安全区域取景经 MapToViewport、ViewportToMap、MapToScreen 和 ScreenToMap 转换；单位反馈按同一地图坐标限制边缘，不逐帧投影全体单位。
+CrownBattleSpriteViewport 通过 Pan、Zoom 驱动正交相机，拖拽、键盘及边缘平移、滚轮及按钮缩放、聚焦和事件取景均保持地图内容节点固定。普通与前景世界分别使用 CrownBattleSprites、CrownBattleForeground；两台相机分别绘制对应图层，再通过两张固定合成面板显示到 MapViewport。单位状态条和图标的 Sprite 保持在原父节点，升到前景时切换绘制层。有可见战斗浮字、Alt 数值或临时护盾数值的前景单位，将只含文字的 `StatusTextLayer` 挂到 `ForegroundStatus`。文字收起、前景结束或单位回收时，文字层回到本单位。前景通道按单位置顶或战斗演出启用。输入、框选及安全区域取景经 MapToViewport、ViewportToMap、MapToScreen 和 ScreenToMap 转换；单位反馈按同一地图坐标限制边缘，不逐帧投影全体单位。
 
-两个世界 Canvas、相机与合成面板由 CrownBoardUiBuilder 配置，Open 分离世界根，Show 激活世界并订阅渲染前通知；通知仅检查视口几何和屏幕尺寸。Hide 隐藏世界、撤销通知并停相机，Close 释放纹理并恢复归属，Destroy 清理仍分离的根。主相机剔除位在 Show/Hide 成对处理。世界 UI 默认使用 Crown_WorldUi，旗帜与普通图形保留目标纹理覆盖透明度，TMP 沿原预乘透明度材质绘制。加载预绘制覆盖两个世界，空前景允许没有绘制几何。结算只切换合成面板所在视口并保存、恢复 Pan、Zoom，不移动地图内容。
+两个世界 Canvas、相机与合成面板由 CrownBoardUiBuilder 配置，Open 分离世界根，Show 激活世界并订阅渲染前通知；通知仅检查视口几何和屏幕尺寸。Hide 隐藏世界、撤销通知并停相机，Close 释放纹理并恢复归属，Destroy 清理仍分离的根。主相机剔除位在 Show/Hide 成对处理。世界 UI 默认使用 Crown_WorldUi，旗帜精灵与普通图形保留目标纹理覆盖透明度，TMP 沿原预乘透明度材质绘制。加载预绘制覆盖两个世界，空前景允许没有绘制几何。结算只切换合成面板所在视口并保存、恢复 Pan、Zoom，不移动地图内容。
 
 普通帧复用资源层持有的 Sprite；Raw 帧复用同一已准备 Sprite 并映射作者 UV，不为每次换帧创建 Sprite。普通 Sprite 沿 Unity 原生纹理与颜色绑定；UV 裁片、重复纹理和 Raw RenderTexture 使用属性块。RenderTexture 沿共享白色 Sprite 提供几何，通过 Crown/SpriteSurface 的 _CrownRawTex 与 _CrownUseRawTex 采样真实 GPU 内容，完整 UV 同样保留绑定；_MainTex 继续由 SpriteRenderer 管理，其后续帧的纹理刷新不改变地面缓存采样。preserveAspect 按目标纹理宽高比布局。切回普通 Sprite 时清除 Raw 绑定。动态帧在关闭时清除引用，标记为 FixedArtwork 的状态图标保留预制体原图，回池再打开仍采样同一图集区域。FrameAnimationViewResources 同时支持 UGUI 与 SpriteRenderer 的帧租约。加载预绘制及离线预览提交真实 Sprite 相机绘制。
 
@@ -167,7 +169,7 @@ CrownBattleSpriteViewport 通过 Pan、Zoom 驱动正交相机，拖拽、键盘
 
 占领进度事件携带据点 SubjectId 和 Player；`CrownPresentation` 在读条结束时提交进度知识，`CrownBoardController` 从事件前的 KnowledgeFrame 读取同一占领方的起始进度，按表现时钟插值，并由 `CrownVillageController.ShowCaptureTint` 写入既有旗帜材质的 _Progress。更换占领方时起点归零，持续旗帜帧刷新不会重置染色。
 
-`CrownVillageController.ShowCapture` 互斥显示占领与繁荣标记；大本营隐藏独立旗帜图像并将占领标记置于模型上方。完整建筑主体在 UnitLayer 原生绘制，PlaceFlag 将旗帜、沙漏与点数组挂至 SettlementOverlay。沙漏读取正式订单和观察者知识，只对可见据点显示；TickBusy 和 TickFlag 只推进持续动画。Builder 保存统一切片的漏沙图集，关闭时将所有外置节点归还所属 View。主体、施工与单位直接应用缓存排序，不做全场混排。
+`CrownVillageController.ShowCapture` 互斥显示占领与繁荣标记；大本营隐藏独立旗帜图像并将占领标记置于模型上方。完整建筑主体在 UnitLayer 原生绘制，PlaceFlag 将旗帜、沙漏与点数组挂至 SettlementOverlay。沙漏读取正式订单和观察者知识，只对可见据点显示；TickBusy 和 TickFlag 只推进持续动画。Builder 复用漏沙图集的现有切片，关闭时将所有外置节点归还所属 View。主体、施工与单位直接应用缓存排序，不做全场混排。
 
 每座据点绘制完整阵营模型，内绘旗布随模型遮挡。世界村庄材质在有覆盖的像素写入stencil高位128，世界单位材质在自身像素清除该位；CrownDyePass.Default用于其他UI并保持原材质行为。OccludedUnits位于模型层之后、状态层之前，读取该位显示明亮虚影，颜色为玩家色向白色混合85%，不透明度为身体的70%，避免与同色屋顶混在一起；透明缺口和正常前景单位不染虚影。材质由CrownFrontEndComponent按色彩、状态和Pass缓存，并在Singleton回收时销毁；不为每座村庄分配stencil位。
 
@@ -255,7 +257,7 @@ CrownBoardController 的技能范围与悬停区域直接读取 CastCellTask 的
 
 施工特效条目`CrownSettlementPartController`在正常Hide时隐藏Drawing，正常Close时清空显示纹理、归还Drawing并释放显示帧引用；销毁时允许棋盘先销毁Drawing，跳过隐藏、重挂及纹理重置，仍释放显示帧引用。仍存活且脱离Controller层级的Drawing由原Controller销毁，已在自身层级中的Drawing随父级销毁。
 
-`CrownBoardView.SettlementOverlay`由Builder保存为Board末端容器，识别旗、占领点、繁荣点、沙漏和订单挂在该层，不进入世界脚点排序。刷新保持其在雾、前景单位及弹道上方。据点状态旗统一使用 CrownVillageView.FlagFrames 中带支架的公共动画，不再由调用方传入阵营图片；ShowCapture 和 ShowCaptureDrop 只接收玩家色与显示状态，所有阵营沿同一材质蓝布色域染色。
+`CrownBoardView.SettlementOverlay` 是 Board 下的据点标识根。旗帜、沙漏、占领点及繁荣点的 SpriteRenderer 排在迷雾与世界弹道之后，订单文字画布紧随其后，单位状态位于两者上方。占领点与繁荣点各由 UiVillagePips 使用一个方形 Sprite 绘制形状和填充。普通单位与建筑遮挡虚影写入单位模板位，建筑与树冠在覆盖处清除该位。标识材质读取该位，前景单位则通过前景合成层覆盖标识。旗帜沿 `CrownVillageView.FlagFrames` 使用带支架的公共动画，`ShowCapture` 和 `ShowCaptureDrop` 按所属玩家颜色染制旗布。
 
 CSV索引引用JSON中的完整阵营状态与道路，草皮过渡由据点Shader在透明边缘附近采样相同地图草纹理并渐隐，不建立通用地表或植株散布配置。具体字段及精度导出见[地图内容与据点配置](../../Gameplay/map-content/map-content.md)。
 

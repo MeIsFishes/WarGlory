@@ -77,6 +77,14 @@ namespace HighLevelWar
         public CrownAttackForecast(CrownAttackData data,CrownUnitState target,int strikes)
         {
             RollMode=data.RollInfo.Mode;
+            if(target==null)
+            {
+                Minimum=(long)data.DamageMinimum*strikes;Maximum=(long)data.DamageMaximum*strikes;
+                HpMinimum=(int)Math.Min(data.TargetCurrentHp,Minimum);HpMaximum=(int)Math.Min(data.TargetCurrentHp,Maximum);
+                Expected=CrownCombatRules.ExpectedDamage(data.Minimum,data.Maximum,data.Bonus,data.Armor,0,data.Reduction,RollMode,strikes);
+                ShieldMinimum=ShieldMaximum=TemporaryMinimum=TemporaryMaximum=HealMinimum=HealMaximum=0;
+                return;
+            }
             if(data.Healing)
             {
                 int missing=Math.Max(0,data.TargetMaxHp-target.Hp);
@@ -272,6 +280,7 @@ namespace HighLevelWar
             var state=context.State;var attacker=context.Attacker;
             if(!Initialized || Healing || attacker.Hp<=0 && !context.ForcedContact || target.Hp<=0)
                 throw new InvalidOperationException("Invalid attack process payload");
+            if(CrownSettlementDefenseRules.InterceptStrike(context,target,cell,Profile,index,count))return;
             bool directional=Directional.TryResolve(CrownBoardRules.Footprint(attacker),CrownBoardRules.Footprint(target),
                 out var area,out var group,out bool mirror);
             if(directional)

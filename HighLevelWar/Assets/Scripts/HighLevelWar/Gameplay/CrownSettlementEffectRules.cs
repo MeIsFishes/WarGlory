@@ -15,7 +15,7 @@ namespace HighLevelWar
             foreach (var site in CrownBoardRules.Map(state).Buildings)
             {
                 if (CrownBoardRules.Building(state, site.Id)?.Owner != owner) continue;
-                string attackId = site.Headquarters ? CrownHeadquartersCsvData.Get(army.Info.Faction).AttackId : settlementAttack;
+                string attackId = site.Headquarters ? AttackId(state, site, owner, false) : settlementAttack;
                 if (string.IsNullOrEmpty(attackId)) continue;
                 var attack = new CrownAttackProfile(army, attackId);
                 int minRange = attack.MinRange, maxRange = attack.MaxRange;
@@ -32,6 +32,13 @@ namespace HighLevelWar
                 if (target == null) continue;
                 CrownCombatRules.ApplyBuildingAttack(state, site, owner, target, attack);
             }
+        }
+
+        internal static string AttackId(CrownBattleState state, CrownBuildingDefinition site, int owner, bool includeTechnology)
+        {
+            if (owner < 0 || owner >= state.Armies.Length) return null;
+            if (site.Headquarters) return CrownHeadquartersCsvData.Get(state.Armies[owner].Info.Faction).AttackId;
+            return includeTechnology ? CrownTechnologyRules.Capability(state, owner, null, "SettlementAttack")?.AttackId : null;
         }
 
         private static readonly ECrownUnitTag m_KnownTags = BuildKnownTags();
