@@ -42,7 +42,8 @@ namespace HighLevelWar
                     string sourceId="technology:armor-shred:"+state.NextTechnologyBuffId++;
                     CrownAttributeRules.SetTemporary(context.Target,new CrownAttributeSource{Id=sourceId,Description=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0377"),Duration=duration+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0378"),
                         Changes=new List<CrownAttributeChange>{new CrownAttributeChange{Attribute=ECrownAttribute.Armor,Flat=-reduction,Multiplier=1}}});
-                    context.Target.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.ArmorShred,SourceId=sourceId,
+                    CrownBuffRules.AddLayer(context.Target,new CrownUnitBuff{Kind=CrownBuffKind.ArmorShred,SourceId=sourceId,
+                        SourceActorId=context.Unit.Id,SourcePlayer=context.Unit.Owner,EffectAmount=reduction,
                         ExpiresOnOwnTurn=checked(CrownBuffRules.OwnTurn(state,context.Target.Owner)+duration)});
                     return true;
                 case ECrownTechnologyEffect.ExpireArmorShred:
@@ -51,11 +52,7 @@ namespace HighLevelWar
                     foreach(var subject in state.Units)
                     {
                         if(subject.Owner!=context.Player)continue;
-                        for(int i=subject.Buffs.Count-1;i>=0;i--)
-                        {
-                            var buff=subject.Buffs[i];if(buff.Kind!=CrownBuffKind.ArmorShred || buff.ExpiresOnOwnTurn>ownTurn)continue;
-                            CrownAttributeRules.RemoveTemporary(subject,buff.SourceId);subject.Buffs.RemoveAt(i);
-                        }
+                        CrownBuffRules.Remove(subject,CrownBuffKind.ArmorShred,throughTurn:ownTurn);
                     }
                     return true;
                 case ECrownTechnologyEffect.RestoreSp:
@@ -76,8 +73,7 @@ namespace HighLevelWar
                     if(chance<=0 || chance>1)return false;
                     if(CrownCombatRules.NextRandom(state,10000)<Math.Round(chance*10000,MidpointRounding.AwayFromZero))
                     {
-                        for(int i=context.Unit.Buffs.Count-1;i>=0;i--)
-                            if(context.Unit.Buffs[i].Kind==CrownBuffKind.AttackBlocked)context.Unit.Buffs.RemoveAt(i);
+                        CrownBuffRules.Remove(context.Unit,CrownBuffKind.AttackBlocked);
                         UnityEngine.Debug.Log("[CrownFlow] instant-reload actor="+context.Unit.Id);
                     }
                     return true;
@@ -135,9 +131,9 @@ namespace HighLevelWar
         }
         private static void ClearMovement(CrownUnitState unit)
         {
-            CrownAttributeRules.RemoveTemporary(unit,SpawnSource);
-            for(int i=unit.Buffs.Count-1;i>=0;i--)
-                if(unit.Buffs[i].Kind==CrownBuffKind.SpawnMovement || unit.Buffs[i].Kind==CrownBuffKind.ConsumeSpawnMovement)unit.Buffs.RemoveAt(i);
+            if(CrownBuffRules.Remove(unit,CrownBuffKind.SpawnMovement)==0)
+                CrownAttributeRules.RemoveTemporary(unit,SpawnSource);
+            CrownBuffRules.Remove(unit,CrownBuffKind.ConsumeSpawnMovement);
         }
         public static void EndBattle(CrownBattleState state)
         {CrownDelayedAreaRules.Clear(state);foreach(var unit in state.Units)ClearMovement(unit);}
@@ -198,7 +194,7 @@ namespace HighLevelWar
             var source=CrownTaskInputs.Source(context,context.SourceId,context.SourceName);
             source.Id=context.SourceId;
             source.Duration=LocApi.GetLocText("CROWN_HERO_BUFF_CURRENT_TURN");
-            CrownBuffRules.SetTimedAttributes(unit,source,unit.Owner,CrownBuffRules.OwnTurn(context.State,unit.Owner));
+            CrownBuffRules.SetTimedAttributes(unit,source,unit.Owner,CrownBuffRules.OwnTurn(context.State,unit.Owner),sourceActorId:unit.Id);
             return true;
         }
 

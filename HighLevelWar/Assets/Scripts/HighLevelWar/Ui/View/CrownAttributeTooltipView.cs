@@ -9,6 +9,7 @@ namespace HighLevelWar
     {
         public RectTransform Panel, Paper, Header, PageTitleViewport;
         public Image Icon;
+        public RawImage SkillRange;
         public TextMeshProUGUI Title;
         public TextMeshProUGUI MapOwner;
         public CanvasGroup InputGroup;

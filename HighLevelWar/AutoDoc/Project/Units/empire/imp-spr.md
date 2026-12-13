@@ -4,7 +4,8 @@
 
 配置ID：`Empire_Spearman`。阵营：帝国。
 
-一句话描述：帝国征召各地壮丁，以长矛和盾牌训练成军。他们能凭借护甲稳住前线，掩护后方的弓手。
+> 各地征来的壮丁，入营先学持盾列阵。<br>
+> 他们凭借护甲和盾牌掩护后排弓手，长矛突刺对骑兵和飞行单位尤其有效。
 
 名称键：`CROWN_UNIT_IMP_SPR_DISPLAYNAME`；描述键：`CROWN_UNIT_IMP_SPR_DESCRIPTION`。
 

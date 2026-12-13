@@ -180,8 +180,11 @@ namespace HighLevelWar.Editor
                 var ally=CrownEconomyRules.AddUnit(s,"Empire_Spearman",0,new CrownCell(3,2),false);ally.Hp-=20;
                 var far=CrownEconomyRules.AddUnit(s,"Empire_Spearman",0,new CrownCell(8,8),false);far.Hp-=20;
                 Check(hero.Skills.Count(x=>x.Id==passive.Id)==1,"innate passive granted without buying the removed upgrade");
+                var activeBefore=hero.Skills.Where(x=>!DataApi.GetData<CrownSkillCsvData>(x.Id).IsPassive).Select(x=>x.Id).ToArray();
                 CrownSkillRules.Grant(hero,passive.Id);CrownSkillRules.Grant(hero,passive.Id);
-                Check(hero.Skills.Count(x=>x.Id==passive.Id)==1 && !CrownSkillRules.HasActiveSkill(hero),"duplicate grant preserves one passive and no active SP ability");
+                Check(hero.Skills.Count(x=>x.Id==passive.Id)==1 && activeBefore.Contains("elliott-power-strike") &&
+                    CrownSkillRules.HasActiveSkill(hero) && activeBefore.SequenceEqual(hero.Skills.Where(x=>!DataApi.GetData<CrownSkillCsvData>(x.Id).IsPassive).Select(x=>x.Id)),
+                    "duplicate grant preserves one passive and the original active skills");
                 uint random=s.RandomState;int sp=hero.Sp;
                 Check(CrownSkillRules.Execute(s,new CrownAction{Unit=hero.Id,SkillId=passive.Id,Destination=hero.Cell})!=null &&
                     !CrownSkillRules.IsInstant(s,hero,passive) && hero.Sp==sp && s.RandomState==random,"forged passive cast is rejected without spending or RNG");

@@ -4,7 +4,8 @@
 
 配置ID：`Republic_WarhammerInfantry`。阵营：共和国。
 
-一句话描述：共和国为精锐步兵配备重甲与战锤，攻击无视目标一半护甲。破甲锤科技使其对装甲单位及持盾单位具有优势。
+> 共和国的工匠常拿旧甲试新锤。<br>
+> 战锤兵身披重甲，近战重击无视目标一半护甲。研究破甲锤后，攻击装甲或持盾单位时获得优势。
 
 名称键：`CROWN_UNIT_REP_HAM_DISPLAYNAME`；描述键：`CROWN_UNIT_REP_HAM_DESCRIPTION`。
 

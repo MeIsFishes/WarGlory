@@ -58,12 +58,15 @@ namespace HighLevelWar
             view.MapCards.gameObject.SetActive(false);
         }
 
-        private static void BuildMapIcons()
+        public static void BuildMapIcons()
         {
             const string ui="Assets/Resources/Crown/Art/UI/";
             const string bonus="Assets/Resources/Crown/Art/UnitBonus/";
-            const int size=32, pitch=36, columns=4, atlasWidth=144, atlasHeight=144;
+            const string attacks="ArtSources/General/Originals/Crown/Art/UI/Attacks/";
+            const int size=32, pitch=36, columns=4, atlasWidth=columns*pitch, attackSize=24;
             var full=new Rect(0,0,1,1);
+            // The offset healing staff needs a wider crop to keep the pearl inside the symbol.
+            var symbol=new Rect(.1f,.1f,.8f,.8f);
             var sources=new (string Name,string Path,Rect Region)[]
             {
                 ("Food",ui+"Crown_ResourceIcons.png",new Rect(0,0,1f/3,1)),
@@ -81,8 +84,13 @@ namespace HighLevelWar
                 ("FlagRepublic",ui+"Crown_Flag_Republic.png",full),
                 ("FlagGoblin",ui+"Crown_Flag_Goblin.png",full),
                 ("FlagNorthern",ui+"Crown_Flag_Northern.png",full),
-                ("FlagDesertNomads",ui+"Crown_Flag_DesertNomads.png",full)
+                ("FlagDesertNomads",ui+"Crown_Flag_DesertNomads.png",full),
+                ("Crown_Attack_Melee",attacks+"Crown_Attack_Melee.png",symbol),
+                ("Crown_Attack_Ranged",attacks+"Crown_Attack_Ranged.png",symbol),
+                ("Crown_Attack_Magical",attacks+"Crown_Attack_Magical.png",symbol),
+                ("Crown_Attack_Healing",attacks+"Crown_Attack_Healing.png",new Rect(.06f,.06f,.88f,.88f))
             };
+            int atlasHeight=(sources.Length+columns-1)/columns*pitch;
             var asset=AssetDatabase.LoadAssetAtPath<TMP_SpriteAsset>(MapIconsPath);
             if(asset==null)
             {
@@ -119,14 +127,23 @@ namespace HighLevelWar
                     if(!source.LoadImage(File.ReadAllBytes(path)))throw new InvalidOperationException(path);
                     int left=i%columns*pitch+2, bottom=i/columns*pitch+2;
                     float aspect=name.StartsWith("Flag",StringComparison.Ordinal)?(float)source.width/source.height:1;
-                    int width=Mathf.Clamp(Mathf.RoundToInt(size*aspect),1,size);
-                    int height=Mathf.Clamp(Mathf.RoundToInt(size/aspect),1,size);
+                    bool attack=path.StartsWith(attacks,StringComparison.Ordinal);
+                    int width=attack?attackSize:Mathf.Clamp(Mathf.RoundToInt(size*aspect),1,size);
+                    int height=attack?attackSize:Mathf.Clamp(Mathf.RoundToInt(size/aspect),1,size);
+                    var pixels=attack?source.GetPixels32():null;
                     for(int y=0;y<height;y++)
                     for(int x=0;x<width;x++)
-                        atlas.SetPixel(left+x,bottom+y,source.GetPixelBilinear(
-                            region.x+region.width*(x+.5f)/width,region.y+region.height*(y+.5f)/height));
-                    var glyph=new TMP_SpriteGlyph((uint)i,new GlyphMetrics(width,height,0,27-(size-height)*.5f,width),
-                        new GlyphRect(left,bottom,width,height),1,0);
+                    {
+                        float u=region.x+region.width*(x+.5f)/width,v=region.y+region.height*(y+.5f)/height;
+                        var color=attack?HighLevelWar.Editor.CrownRecruitmentArtAssets.SamplePaintedImage(
+                            source,pixels,u,v,source.width*region.width/width,source.height*region.height/height):
+                            source.GetPixelBilinear(u,v);
+                        // Lift the dark wood against the navy heading without changing alpha.
+                        if(attack)color*=new Color(1.55f,1.55f,1.55f,1);
+                        atlas.SetPixel(left+x,bottom+y,color);
+                    }
+                    var glyph=new TMP_SpriteGlyph((uint)i,new GlyphMetrics(width,height,0,attack?20:27-(size-height)*.5f,width),
+                        new GlyphRect(left,bottom,width,height),attack ? .87f : 1f,0);
                     asset.spriteGlyphTable.Add(glyph);
                     asset.spriteCharacterTable.Add(new TMP_SpriteCharacter((uint)(0xE000+i),glyph){name=name});
                 }
@@ -225,6 +242,7 @@ namespace HighLevelWar
             var sections=CrownUiEditor.Rect("Sections",content,0,0,400,400);
             sections.anchorMin=sections.anchorMax=sections.pivot=new Vector2(0,1);sections.anchoredPosition=Vector2.zero;
             v.Sections=sections.gameObject.AddComponent<UiList>();v.Sections.ArragementType=UiList.EArrangement.Manual;
+            v.SkillRange=CrownUiEditor.SkillRange(content);
             AddScrollbar(v,false);AddScrollbar(v,true);
             ConfigureMapPreview(v);
             CrownUiEditor.Save(v,"CrownAttributeTooltip");

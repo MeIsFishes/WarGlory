@@ -32,7 +32,7 @@ Editor 的 `Assets/Resources/Editor/GoblinVsNorthern.asset` 显示为“哥布�
 
 `InitializeConfiguredPlayers` 为启用槽生成 `CrownArmyState.Info.Identity` 入口快照。本地名称头像来自个人设置，空名称使用本地化玩家槽位名称，缺失头像由 UI 纯黑填充，AI 使用角色配置。身份包含队伍与独立玩家色，不跟随表现帧重建。`PrepareBattleRendering` 同时验证正式横幅 Controller 已由 Battle UI 创建。
 
-Base配置组包含CrownHeroCsvData与CrownHeroUpgradeCsvData，加载后校验英雄单位/攻击/阵营/名册、初级资源和升级预览引用。Battle通过共用CrownEconomyRules.AddUnit创建英雄，不另设英雄生成Stage或ECS生命周期；英雄初始状态和回收清理在原池化实体链完成。战斗UI正式导出数据包含CrownHeroPreview和动态Roster/Upgrade卡的预加载关系。
+Base配置组包含CrownHeroCsvData与CrownHeroUpgradeCsvData，加载后校验英雄单位/攻击/阵营/名册、初级资源和升级预览引用。Battle通过共用CrownEconomyRules.AddUnit创建英雄，不另设英雄生成Stage或ECS生命周期；英雄初始状态和回收清理在原池化实体链完成。战斗 UI 场景登记 CrownUnitOverview、CrownProduction 和共用的 CrownHeroPreview。名册、兵种行和招募详情条目通过预加载数据绑定。
 
 首个LateLoadItem为CrownStages.InitializeBattle。DataApi配置可用后，从StageData读取工厂快照并验证地图。新局按Players槽位初始化独立控制、阵营、颜色、队伍和资源；活动地图投影剔除关闭槽的筑筑与单位并保留中立内容，随后在同一个InitializeBattle.Load中调用CrownTerrainAdapter.Build，并将布局保存在CrownBattleComponent.Terrain，适配器同时按村庄和大本营模板路径点生成内部及邻格连接道路，再初始化筑筑、守军和初始单位，再执行一次BeginTurn。对局统一校验启动配置，控制方式与 AI 参数来自启动快照。
 

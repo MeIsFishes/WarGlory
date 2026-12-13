@@ -64,7 +64,7 @@ namespace HighLevelWar.Editor
                         float x=cell.X,y=cell.Y;Line(new Vector2(x-.5f,y-.5f),new Vector2(x+.5f,y-.5f),green);Line(new Vector2(x+.5f,y-.5f),new Vector2(x+.5f,y+.5f),green);
                         Line(new Vector2(x+.5f,y+.5f),new Vector2(x-.5f,y+.5f),green);Line(new Vector2(x-.5f,y+.5f),new Vector2(x-.5f,y-.5f),green);
                     }
-                    var roads=row.RoadModel(model,owned?appearance.Faction:null).Roads;
+                    var roads=row.RoadModel(model,owned?appearance.Faction:null,owned?appearance:null).Roads;
                     Vector2 RoadPoint(int index)
                     {
                         var uv=roads.Points[index];

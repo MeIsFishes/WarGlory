@@ -13,6 +13,8 @@ CrownUnitCsvData.csv 的 Supply 严格按整数读取，拒绝小数配置；ICr
 
 当前队伍关系由CrownTeamRules集中提供，Team与Faction/ColorRgb相互独立。控制与经济仍按Owner；中立位位不归任何友军队伍。
 ### 1.1 Component
+
+战局用 `CrownBattleComponent.UnitEntities` 按单位 ID 索引战场实体。`CrownPlayerEntities.Initialize` 为场上单位（含中立单位）挂载 `CrownUnitBuffComponent`，生成与离场经 `UpdateUnits` 维护。死亡先移出玩家名册，移出战场时销毁实体，战局释放时统一清理。组件的 `Buffs` 与可序列化的 `CrownUnitState.Buffs` 共用同一列表，组件只读暴露，回收时解除引用。推演单位与演出快照使用各自的副本。
 
 `CrownArmyState.Progression.AttributeCache` 按玩家与兵种复用 `CrownUnitStats`，战场实例通过 `CrownUnitState.Attributes/AttributesReady` 保存含个人修正的投影。每个 `CrownAttribute` 同时缓存最终整数结果，查询键包含最低值、额外倍率、有效基础值、攻击标签及向下取整模式；相同条件复用结果，不再重复遍历修正。首个查询直接使用属性内字段，出现其他查询条件时才建立附加字典，缓存随属性对象复用。
 
@@ -91,9 +93,9 @@ MP-PRn` 定义，猎鹰只有 `Shared_Falcon` 定义，两阵营分别在自己�
 
 共享牧师统一引用`Shared_Priest_Healing`、`Shared_Priest_HolyBolt`和`Shared_Staff_MeleeAttack`，两阵营名册及相关科技目标引用同一兵种Id。科技由Owner所属军队决定。帝国圣餐礼通过 CrownTechnologyApply 以 Shared_Priest 为目标登记生命上限加成，供现有单位和招募投影读取。双方牧师通过同一默认模型行关联动画、配准与预览，不建立独立播放分支。
 
-兵种与攻击定义分离：`CrownUnitCsvData.AttackIds` 按顺序关联 `CrownAttackCsvData.Id`。攻击表配置目标、DamageType、伤害区间、次数、距离、装填、散射、网格颜色、动画组、Tags及BonusTags/BonusValues。Tags使用分号分隔，ECrownAttackTag分别保存近战/远程和物理/魔法/治疗分类，仅用于分类及通用筛选；未知标签拒绝加载，不强制与DamageType或射程配对，不据此推导结算策略。单位Tags只保留身份，法师配置Mage，手枪骑兵配置Firearm，弩车配置Crossbow。基础加成使用 BonusTags/BonusValues 对应数组：BonusTags 用分号分隔加成组，组内用逗号分隔任一匹配标签；含逗号的整个单元格按标准 CSV 加双引号。BonusValues 仅用分号分隔，与组数一一对应。单标签组直接写标签名，多标签组内部取 OR，同组只贡献一次，不同匹配组仍可累计。两列均空表示无基础加成；组数不等、空组、空标签、组内重复身份、重复标签组、未知标签、负数和治疗伤害加成拒绝加载。ArchersOrMages是Archer|Crossbow|Mage的目标集合别名，不是额外单位身份；还支持其他已定义身份标签及其 OR 组合。CrownAttackProfile以选中攻击的Tags筛选每项数值和抽样来源，面板默认属性按默认攻击投影，各攻击说明显示各自标签和有效值。行动与事件携带AttackId。
+`CrownUnitCsvData.AttackIds` 与模型 `AttackIdsOverride` 按顺序只关联普通攻击和常规治疗，单位没有普通方式时允许留空。`CrownUnitModelRules.ValidateCatalog` 校验两处都不能引用 `SkillOnly`。攻击表配置目标、DamageType、伤害区间、次数、距离、装填、散射、网格颜色、动画组、Tags及BonusTags/BonusValues。Tags使用分号分隔，ECrownAttackTag分别保存近战/远程和物理/魔法/治疗分类，仅用于分类及通用筛选；未知标签拒绝加载，不强制与DamageType或射程配对，不据此推导结算策略。单位Tags只保留身份，法师配置Mage，手枪骑兵配置Firearm，弩车配置Crossbow。基础加成使用 BonusTags/BonusValues 对应数组：BonusTags 用分号分隔加成组，组内用逗号分隔任一匹配标签；含逗号的整个单元格按标准 CSV 加双引号。BonusValues 仅用分号分隔，与组数一一对应。单标签组直接写标签名，多标签组内部取 OR，同组只贡献一次，不同匹配组仍可累计。两列均空表示无基础加成；组数不等、空组、空标签、组内重复身份、重复标签组、未知标签、负数和治疗伤害加成拒绝加载。ArchersOrMages是Archer|Crossbow|Mage的目标集合别名，不是额外单位身份；还支持其他已定义身份标签及其 OR 组合。CrownAttackProfile以选中攻击的Tags筛选每项数值和抽样来源，面板默认属性按默认攻击投影，各攻击说明显示各自标签和有效值。行动与事件携带AttackId。
 
-单位身份表使用独立的 `ECrownUnitTag.Ranged` 位。当前标签配置按 `AttackIds` 首项的远程攻击分类填写，北境兵种排除。沙漠弓箭手和骆驼骑射手的主攻击使用单组 `RangedOrFlying`，经 `CrownAttackRules.MatchesBonusTag` 匹配任一身份。单位详情通过 `CrownAttributeRules.Tags` 展示单体身份，攻击说明沿 `BonusTargetTags` 展示组内任一条件。
+单位身份表使用独立的 `ECrownUnitTag.Ranged` 位。没有普通攻击的单位仍可具有远程身份。沙漠弓箭手和骆驼骑射手的主攻击使用单组 `RangedOrFlying`，经 `CrownAttackRules.MatchesBonusTag` 匹配任一身份。单位详情通过 `CrownAttributeRules.Tags` 展示单体身份，攻击说明沿 `BonusTargetTags` 展示组内任一条件。
 
 攻击表的BuildTask为必填构建入口，BuildBlackboard为TaskBlackboardInjection。每项攻击通过TaskContextCrownAttackBuild.AttackData传入池化CrownAttackData。基础图分别处理通用物理、持盾劣势物理远程、忽略护甲、部分忽略护甲与治疗；构建写数值、护甲策略和带LocKey的Factors，不消耗战斗随机或触发伤害。
 
@@ -146,7 +148,7 @@ Crown_BuildingGround.cginc 按各多边形独立覆盖取并集，避免重叠�
 
 `CrownSkillRules` 统一校验归属、存活、可见目标、敌友、射程、SP、冷却、必要Buff及配置的攻击动作。`TaskContextCrownSkill` 从池分配，效果图成功且Resolved才扣SP、设置冷却并按配置标记Acted；失效请求不扣费。不占动作的技能允许已行动位位使用，保留已有Acted。SkillStarted/SkillCompleted经Buff/科技响应派发，携带Skillnd；攻击载荷继续执行CrownAttackGroup的前后回调。效果与完成回调结束后才回收死亡位位。
 
-攻击表 `SkillOnly` 排除普通攻击、反击与普通散射入口，技能桥接允许其配置载荷。TaskOnceCrownSkillAttack 是通用攻击与治疗效果节点；攻击复用 CrownAttackGroup，治疗复用 CrownHealingRules 和 HealCompleted，不另建伤害或表现播放器。投石车使用 CrownSkillAreaTargets 无放回抽取施放格图的区域格，空格保留落空，友军与隐藏单位免伤；动画、投射物和命中继续消费原战斗事件。飞锤图先通过既有 TaskOnceCrownListenCombatEvent 订阅本次技能的 DeathsSettled，再运行通用攻击。整体主动与反击完成后在效果图回收之前派发局部死亡事件；节点回收退订，Context回池清理通道，全局死亡奖励与经验仍由技能 finally 中的 CollectDead 结算一次。WILL-STRONG_THROW 只通过 Attributes 来源 AddedTags 授予 HeroHammerKillSp，移除旧 DeathsSettled 响应；CrownWillKillSp 按该标签判断并读取技能效果参数恢复SP，没有标签安全跳过。攻击与治疗技能在EffectTask留空时共用CrownSkillCatapult，重装填引用CrownSkillReload，没有按位位nD选择效果的运行分支。共和国工业行会通过现有CrownTechnologyApply的Skillnd黑板与位位筛选，在科技完成和出生时赋予技能；学院通过SpRecovery属性来源，称义通过HealCompleted的CrownTechRestoreSp恢复SP，实际恢复量以SP恢复事件展示。
+`CrownSkillCsvData.PayloadId` 从技能的 `AttackId` 或效果任务黑板读取技能专用攻击。`CrownSkillRules.OwnsPayload` 检查当前单位已获得且形态匹配的技能，自动召唤物按当前选用的攻击核对。`CrownAttackProfile` 只投影数值，普通武器及技能引用的基础武器仍须归属当前单位。普通攻击、反击和普通散射均不能选取技能专用攻击。TaskOnceCrownSkillAttack 是通用攻击与治疗效果节点；攻击复用 CrownAttackGroup，治疗复用 CrownHealingRules 和 HealCompleted，不另建伤害或表现播放器。投石车使用 CrownSkillAreaTargets 无放回抽取施放格图的区域格，空格保留落空，落点可以命中敌我单位；动画、投射物和命中继续消费原战斗事件。飞锤图先通过既有 TaskOnceCrownListenCombatEvent 订阅本次技能的 DeathsSettled，再运行通用攻击。整体主动与反击完成后在效果图回收之前派发局部死亡事件；节点回收退订，Context回池清理通道，全局死亡奖励与经验仍由技能 finally 中的 CollectDead 结算一次。WILL-STRONG_THROW 只通过 Attributes 来源 AddedTags 授予 HeroHammerKillSp，移除旧 DeathsSettled 响应；CrownWillKillSp 按该标签判断并读取技能效果参数恢复SP，没有标签安全跳过。攻击与治疗技能在EffectTask留空时共用CrownSkillCatapult，重装填引用CrownSkillReload，没有按单位 ID选择效果的运行分支。共和国工业行会通过现有CrownTechnologyApply的SkillId黑板与单位筛选，在科技完成和出生时赋予技能；学院通过SpRecovery属性来源，称义通过HealCompleted的CrownTechRestoreSp恢复SP，实际恢复量以SP恢复事件展示。
 
 ## 2. 战斗流程驱动
 
@@ -213,7 +215,7 @@ CrownBattleSystem 仅在 FactionAbility 命令成功后将 CastSoundTask 交给 
 
 构装体被动通过 AddedTags 声明 Construct 单位标签。学徒制与轮轴技术的属性来源按有效标签筛选；轮轴技术还配置 MinimumBaseMove，按单位基础移动力筛选。招募属性投影先给临时单位授予定义中的初始技能，再应用玩家已完成的科技，与创建单位时的顺序一致。
 
-科技属性通过CrownTechnologyApply登记永久来源；CrownAttributeSource使用AllTags/AnyTags/ExcludedTags筛选位位身份，AttackAllTags/AttackAnyTags/AttackExcludedTags筛选具体攻击，两组条件同时成立。攻击限制只允许作用于攻击属性和RollRules，不能限制位位生命、护甲、费用或替换外观。CrownAttributeModifier复制攻击筛选，属性所有加法、倍率和极端数值回退分支仅计算匹配项；无攻击查询排除有攻击限制的来源。投影CopyFrom、来源Copy和An观察保持筛选语义，普通查询不创建临时集合。据点属性组合与区间校验、建筑效果数值预览亦传入当前攻击Tags。An观察按武器保存Tags，战术ActorMelee按实际评估武器判断，初始职责按PrimaryAttacknd判断，不按位位是否拥有任一近战副武器判断。抗魔训练保留AntiMage攻击加成，受击减伤通过nncomingDamage启动CrownnncomingDamage。监听快照不引用实时科技列表；SourceReduction接受CrownAttackProfile，TaskContextCrownnncomingDamage.SourceTags使用ECrownAttackTag，按本次实际攻击而非攻击者身份减伤。正式逐击、反击、散射、预览与An估算共享该入口。
+科技属性通过 CrownTechnologyApply 登记永久来源。CrownAttributeSource 按单位身份与模型登记属性修正和附加标签，计算每次攻击时再按其实际标签筛选修正。普通武器缺少某个元素标签时，该元素的法术仍能获得对应精通加成。攻击限制只允许作用于攻击属性和RollRules，不能限制单位生命、护甲、费用或替换外观。CrownAttributeModifier复制攻击筛选，属性所有加法、倍率和极端数值回退分支仅计算匹配项；无攻击查询排除有攻击限制的来源。投影CopyFrom、来源Copy和AI 观察保持筛选语义，普通查询不创建临时集合。据点属性组合与区间校验、建筑效果数值预览亦传入当前攻击Tags。AI 按实际评估武器判断 ActorMelee。无普通攻击时，战术表留空 PrimaryAttackId，战力估算可按当前模型的天生攻击技能计算，行动仍由技能规划选择。抗魔训练保留AntiMage攻击加成，受击减伤通过IncomingDamage启动CrownIncomingDamage。监听快照不引用实时科技列表；SourceReduction接受CrownAttackProfile，TaskContextCrownIncomingDamage.SourceTags使用ECrownAttackTag，按本次实际攻击而非攻击者身份减伤。正式逐击、反击、散射、预览与AI 估算共享该入口。
 
 俯冲与长弓的原远程目标加成统一使用AntiArcherOrMage及ArchersOrMages目标集合：弓手、弩手或魔法师任意身份匹配时该项只贡献一次，不涵盖其他仅拥有远程攻击的位位。AntiArcher继续合并Archer/Crossbow，AntiMage仅针对Mage。淬火各档对Melee|Physical攻击生效；宫廷法师对研发方Magical攻击生效，包括圣光，不影响物理法杖和治疗。锥头箭各档按Ranged|Physical攻击筛选，包括大本营和边境要塞解锁的普通据点射击；长弓射程科技仍按弓弩身份筛选。弩车通过Crossbow获得相关科技，不再通过AnyUnitnds位列。工业行会的AnyTags包括Crossbow|Firearm，通过科技触发Task的Skillnd赋予重装填技能；攻击后不再抽取被动装填概率。炼金事件仅对本次Magical攻击产生的死亡计奖并去重。
 
@@ -308,7 +310,7 @@ QueuedIntent/QueuedOwnTurn 仅属于瞬时 CrownAction：Board 允许本地本�
 
 厨师的「新鲜的食材」和「开膛破肚」在 DeathsSettled 时由 TaskOnceCrownDeathRecovery 逐个筛选死亡记录，沿用 CrownSkillRules.Restore 结算。每个被动按该批次实际增加的 SP 写入一条「SP恢复」事件，SubjectId 标识来源技能，SpChange 和 SpAfter 分别保存增量和结算后的数值。增量为零时不发事件。
 
-人形厨师的「上等佳肴」通过 `CrownUnitCsvData.AttackIds` 关联技能专用攻击 `Werewolf_Cook_Normal_Meal`。`CrownSkillCatapult` 沿用治疗结算，攻击行显式指定 `Projectile_CookRoast` 和目标中心。`CrownPresentation.SampleActionPose` 按 `PlaySkillFrameSequence` 采样整段动作。第一轮通过 `CrownAnimationAimedOverlayPresentation` 在锅口播放 `Werewolf_Cook_MealFlip`，第二轮由原治疗事件的投射物接手。`Projectile_CookRoast` 在第二次上抛时绘制独立肉块。收锅帧自带烤肉，着色器在此期间隐藏独立肉块。再次扬锅时恢复绘制，出手声与发射同步。对于带表面材质的非光束治疗投射物，`CrownPresentation.ImpactAt` 取 `CrownProjectileFlight.SurfaceEndTime`，使表现快照、治疗雨和回复数字在命中余辉结束时一起生效。该技能在攻击行用 `ReactionAudioKey` 指定 `Crown_Sfx_Heal`，与治疗雨共用这个时刻。
+人形厨师的「上等佳肴」通过 `werewolf-meal` 的 `AttackId` 关联技能专用攻击 `Werewolf_Cook_Normal_Meal`。`CrownSkillCatapult` 沿用治疗结算，攻击行显式指定 `Projectile_CookRoast` 和目标中心。`CrownPresentation.SampleActionPose` 按 `PlaySkillFrameSequence` 采样整段动作。第一轮通过 `CrownAnimationAimedOverlayPresentation` 在锅口播放 `Werewolf_Cook_MealFlip`，第二轮由原治疗事件的投射物接手。`Projectile_CookRoast` 在第二次上抛时绘制独立肉块。收锅帧自带烤肉，着色器在此期间隐藏独立肉块。再次扬锅时恢复绘制，出手声与发射同步。对于带表面材质的非光束治疗投射物，`CrownPresentation.ImpactAt` 取 `CrownProjectileFlight.SurfaceEndTime`，使表现快照、治疗雨和回复数字在命中余辉结束时一起生效。该技能在攻击行用 `ReactionAudioKey` 指定 `Crown_Sfx_Heal`，与治疗雨共用这个时刻。
 
 异端审判通过科技表的 UnitModifiers 响应为所属玩家的牧师提供 MagicAttackBounce。普通魔法攻击在同一攻击组内按 Amount 与 Range 决定后继，沿 CrownSkillChainRules 选择敌军。每跳调用既有攻击载荷并写入上一目标足迹对应的表现起点。CrownCombatRules.Preview 在隔离副本上沿同一选敌规则计算弹射。
 
@@ -406,6 +408,12 @@ CrownPresentation.FeedbackSeconds控制反馈时长，治疗与攻击/反击/散
 连环爆炸在主击日记上保存中心格和受阻方向，伤害仍在同步攻击提交中只结算一次。主击在接触或投射物到达时显示，副目标的扣血反馈、受击、死亡和音效沿所属表现轨分阶段推进。连爆采用独立的传播时序及位置取样，不消耗伤害随机流。空邻格照常传播，越界及攻击者占格方向只播放首段。战斗棋盘复用区域特效池及音频并发，跳过或离开表现时沿现有作用域清理。
 
 ### 3.4 Buff与状态结算
+
+`CrownBuffRules.AddTimed` 接收单层属性来源、施加单位、回合数、图标、说明、增减益标志和层数上限。每个目标按 `buff:` 加来源 ID 合并，默认一层。重复施加沿用较晚的到期时间，按上限累层并记录最近施加者。固定值按层数相乘，Legacy 倍率连乘，其他层的百分比按层累加。按目标的所属回合末到期，在自己回合获得时计入当前回合。通过 `SetTimedAttributes` 与 `CrownAttributeRules.SetTemporary` 只登记一条生效来源。`RemoveTimed` 按原始 ID 移除，驱散或到期同时撤销对应属性修正。已有技能继续使用 `skill-status:` 来源以及各自的施法方开始、目标方结束或攻击后消耗规则。
+
+`CrownBuffRules.CollectVisible` 将单位效果写入调用方复用的列表，只补全展示副本。计数未达阈值的疲劳、首次反击、消耗标记与成长计数不占图标。组装、拆卸、战场楷模保留等待生效阶段。技能来源取 `skill-status:` 后的技能 ID，瞄准的移动与武器修正合成一项。枪阵、强行军与青春永驻读取科技配置。授勋、换装、摆摊、生命汲取、临时护盾、引导与召唤从已有属性来源或单位字段派生显示，不另建计时器。
+
+`SameStatus` 按图标和正负类型归并，通用 `buff:` 记录还要求来源键相同。`DescribeStatus` 提供本地化效果、在场来源与解除条件。`RemainingTurns` 区分持有者回合末、施法者回合初和待激活的时点。引燃、流血和中毒的 `Stacks` 保存剩余结算次数，`DisplayStacks` 将单条记录按一层展示。通用限时效果直接读取实际叠层。
 
 精良武器的 FineWeapons 动画开启 PlaySkillFrameSequence。技能事件按帧时长选姿势，表现跨度取动作与三层特效时长的最大值。CrownAnimationPairedOverlayPresentation 从 Overlay、TargetOverlay 和 TargetBackdrop 读取砧面火星、金锤和光柱。CrownAnimationRules 预载三项 Impact 与换装后的待机动画。CrownBoardController 在目标反馈更新后分别采样光柱与金锤，独立记录帧事件进度。CrownShaderFromConfig 读取下落高度、角度、击打时刻及火花参数。第二帧通过 CrownAnimationSound 播放 Crown_ForgeAnvil。换装节点把目标快照写入技能动画事件。CrownPresentation 在 InteractionBackdrop.Delay 到达时应用快照。Forge_WhiteColumn 复用出生光柱的第 3 至 12 帧，首帧播放光柱声。UniformScale 同时缩放宽高，普通征募沿用原配置。
 
@@ -554,7 +562,7 @@ CrownSkillRules.HasSpResource将配置有SpMax且默认非零或拥有主动技�
 
 萨满两链法术由确定性纯查询生成完整预览，在原SkillAttack逐击调用公共Combat/Healing后重选后继，沿原事件驱动连接与命中；关键入口为`CrownSkillChainRules`、`TaskOnceCrownSkillAttack`、`CrownBoardController.ChainSkills`。ChainTargets的MaxTargets/BounceRange/Policy为有类型黑板字段；治疗按当前HP/有效MaxHP整数交叉乘法、再距离，闪电按距离、再HP，最终Top/Left/Id稳定排序，同一Id最多一次，显式排除中立。每击前保存足迹值，死亡来源仍可续跳；局部死亡回调和技能finally的CollectDead沿既有生命周期执行，Context回池清空链状态。UI保留悬停链预览，选择合法首目标后直接提交顺序Skill指令，不保存技能确认快照；执行时按当前战局重新校验并结算后继。
 
-两技能的AttackId必须同时登记于单位AttackIds以满足CrownAttackProfile拥有检查，SkillOnly排除普通攻击/反击、普通Threat、AI武器观察与默认PrimaryAttack/HealingAttack分类；主动治疗不使萨满成为普通Healer。动态描述的`Attack.DamageMin/Max`读取技能真实载荷，旧DamageMultiplier投影保留。BattleEvent以ChainIndex和HasEffectOrigin/EffectOrigin保存跳号与来源，旧事件默认0/false；Action/Projectile的Beam和BeamHold默认false/0，连接段只首击起手，后跳ReleaseTime0。普通飞行仍用ReleaseTime+TravelTime，无投射物治疗保留ContactTime。实际普通萨满、牧师、随机投石和固定八槽回归见[萨满法术正式Review](../../../DesignPlan/Review/goblin-shaman-chain-spells-review.md)。
+萨满的治疗波与闪电链分别由各自的技能引用。普通攻击、反击、威胁范围及 AI 武器观察只读取单位当前的普通方式，治疗波不使萨满成为普通治疗者。动态描述的`Attack.DamageMin/Max`读取技能真实载荷，旧DamageMultiplier投影保留。BattleEvent以ChainIndex和HasEffectOrigin/EffectOrigin保存跳号与来源，旧事件默认0/false；Action/Projectile的Beam和BeamHold默认false/0，连接段只首击起手，后跳ReleaseTime0。普通飞行仍用ReleaseTime+TravelTime，无投射物治疗保留ContactTime。实际普通萨满、牧师、随机投石和固定八槽回归见[萨满法术正式Review](../../../DesignPlan/Review/goblin-shaman-chain-spells-review.md)。
 
 攻击属性查询另使用 EffectiveTags：SkillOnly 派生 Skill 上下文，引用普通攻击的技能沿伤害源保留该上下文；用于排除只针对普通攻击的据点来源。原 Tags 配置与玩家可见分类保持原含义。参见[单位加成规则](../../Gameplay/unit-bonus.md)。
 

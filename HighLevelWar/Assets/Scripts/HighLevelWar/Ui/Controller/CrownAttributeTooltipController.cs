@@ -8,6 +8,8 @@ using UnityEngine;
 
 namespace HighLevelWar
 {
+    public enum CrownTooltipFrame { Standard, Dropdown }
+
     public sealed class CrownAttributeTooltipController : CrownUiControllerBase<CrownAttributeTooltipView>
     {
         public const string PageBreak = "<page>";
@@ -44,16 +46,19 @@ namespace HighLevelWar
         public const float PageGap = 32;
         public const float SectionGap = 24;
         private const float BodyInset = 40;
-        private const float PaperInset = 16;
         private const float PaperTitleOverlap = 8;
-        private const float TitleTopInset = 24;
         private const float TitlePadding = 8;
         private const float PageTitleDividerInset = 2;
 
-        private const float MapCardGap = 10;
+        private const float MapCardGap = 4;
+        private CrownTooltipFrame frame;
         private bool closeOnExit, mapAltHeld;
-        private RectTransform source;
+        private RectTransform source, besidePanel;
         private Func<string> readBody;
+        private readonly CrownSkillDiagram diagram = new();
+        private CrownSkillCsvData rangeSkill;
+        private CrownUnitStats rangeStats;
+        private CrownUnitState rangeCaster;
         private Action<List<CrownMapHoverCard>, bool> readMapCards;
         private readonly List<CrownMapHoverCard> mapCards = new();
         private string displayedBody;
@@ -63,17 +68,21 @@ namespace HighLevelWar
         private float outsideTime, rowSpacing, columnGap;
 
         protected override void InitListeners() =>
-            changed = ModelWrapper.CreateVariableDirtyListener<int>(EControllerLifeCycle.Show, _ => Refresh());
+            changed = ModelWrapper.CreateVariableDirtyListener<int>(EControllerLifeCycle.Show, _ =>
+            {
+                if (rangeCaster != null) displayedBody = null;
+                Refresh();
+            });
 
-        public void Open(RectTransform anchor, string title, Func<string> body, Sprite icon = null,
-            float rowSpacing = 8, float columnGap = 20, bool closeOnPointerExit = true)
-            => OpenCore(anchor, title, body, icon, rowSpacing, columnGap, closeOnPointerExit);
-
-        public void OpenMapPreview(RectTransform anchor, Action<List<CrownMapHoverCard>, bool> readCards)
+        public void OpenMapPreview(RectTransform anchor, Action<List<CrownMapHoverCard>, bool> readCards,
+            CrownTooltipFrame frame = CrownTooltipFrame.Standard)
         {
             bool opening = !IsShown() || source != anchor || readMapCards == null;
+            this.frame = frame;
             source = anchor;
+            besidePanel = null;
             readMapCards = readCards;
+            ClearRange();
             readBody = null;
             displayedBody = null;
             mapAltHeld = MapAltHeld();
@@ -90,9 +99,20 @@ namespace HighLevelWar
             Refresh();
         }
 
-        private void OpenCore(RectTransform anchor, string title, Func<string> body, Sprite icon,
-            float rowSpacing, float columnGap, bool closeOnPointerExit)
+        public void Open(RectTransform anchor, string title, Func<string> body, Sprite icon = null,
+            float rowSpacing = 8, float columnGap = 20, bool closeOnPointerExit = true,
+            CrownTooltipFrame frame = CrownTooltipFrame.Standard, RectTransform beside = null,
+            CrownSkillCsvData skill = null, CrownUnitStats stats = null, CrownUnitState caster = null)
         {
+            ClearRange();
+            if (skill != null && !skill.IsPassive)
+            {
+                rangeSkill = skill;
+                rangeStats = stats;
+                rangeCaster = caster;
+            }
+            besidePanel = beside;
+            this.frame = frame;
             readMapCards = null;
             mapCards.Clear();
             m_View.MapCards.ClearItems();
@@ -187,14 +207,21 @@ namespace HighLevelWar
                 ? area.rect.xMax - anchor.Value.x - CrownBoardController.BattleMessageDropdownGap : layoutSize.x - 48;
             float availableHeight = anchor.HasValue
                 ? anchor.Value.y - area.rect.yMin - CrownBoardController.BattleMessageBottomSpace : layoutSize.y - 48;
-            LayoutPanel(m_View, body, availableWidth, availableHeight, rowSpacing, columnGap, false);
+            if (rangeSkill != null)
+                diagram.Bind(m_View.SkillRange, rangeSkill, rangeCaster == null ? rangeStats : CrownBoardRules.UnitData(rangeCaster), rangeCaster);
+            LayoutPanel(m_View, body, availableWidth, availableHeight, rowSpacing, columnGap, false, frame);
             SyncPageTitlePosition(Vector2.zero);
             Position();
         }
 
         internal static void LayoutPanel(CrownAttributeTooltipView view, string body, float availableWidth,
-            float availableHeight, float rowSpacing, float columnGap, bool mapPreview)
+            float availableHeight, float rowSpacing, float columnGap, bool mapPreview, CrownTooltipFrame frame)
         {
+            bool thin = frame == CrownTooltipFrame.Dropdown;
+            view.Panel.GetComponent<UnityEngine.UI.Image>().pixelsPerUnitMultiplier =
+                thin ? CrownBoardController.DropdownFramePixelsPerUnitMultiplier : 4;
+            float paperInset = thin ? 6 : 16;
+            float titleTopInset = thin ? 12 : 24;
             var pages = body.Split(PageSeparators, StringSplitOptions.None);
             var titles = new string[pages.Length];
             bool hasPageTitles = false;
@@ -220,6 +247,8 @@ namespace HighLevelWar
             float maxWidth = Mathf.Max(BodyInset * 2 + 1, availableWidth);
             float pageWidth = Mathf.Min(mapPreview ? MapWidth - BodyInset * 2 : PageWidth, maxWidth - BodyInset * 2);
             float contentWidth = pages.Length * pageWidth + (pages.Length - 1) * PageGap;
+            float diagramHeight = mapPreview ? 0 : CrownSkillDiagram.Place(view.SkillRange, pageWidth * .5f, 0, pageWidth, 32);
+            if (diagramHeight > 0) diagramHeight += 12;
             view.Sections.ModifyCount<CrownAttackTooltipColumnController>(count);
             var heights = new float[count];
             float contentHeight = 0;
@@ -240,11 +269,11 @@ namespace HighLevelWar
                 contentHeight = Mathf.Max(contentHeight, pageHeight);
             }
 
-            contentHeight = Mathf.Max(24, contentHeight);
+            contentHeight = Mathf.Max(24, contentHeight) + diagramHeight;
             item = 0;
             for (int page = 0; page < sections.Length; page++)
             {
-                float top = 0;
+                float top = diagramHeight;
                 float x = page * (pageWidth + PageGap);
                 for (int section = 0; section < sections[page].Count; section++)
                 {
@@ -271,7 +300,7 @@ namespace HighLevelWar
                     iconHeight = Mathf.Min(iconRect.height, iconRect.width * spriteRect.height / spriteRect.width);
                 }
                 headerHeight = Mathf.Ceil(Mathf.Max(textHeight, iconHeight)) + TitlePadding;
-                SetTitleBand(view.Header, TitleTopInset, headerHeight);
+                SetTitleBand(view.Header, titleTopInset, headerHeight);
             }
             view.PageTitleViewport.gameObject.SetActive(hasPageTitles);
             view.PageTitles.ModifyCount<CrownAttackTooltipColumnController>(hasPageTitles ? pages.Length : 0);
@@ -281,9 +310,9 @@ namespace HighLevelWar
                 float textHeight = 0;
                 for (int page = 0; page < titles.Length; page++)
                     textHeight = Mathf.Max(textHeight, view.PageTitles.GetItem<CrownAttackTooltipColumnController>(page)
-                        .BindTitle(titles[page], pageWidth));
+                        .BindTitle(titles[page], pageWidth, view.MapIcons));
                 float titleHeight = Mathf.Ceil(textHeight) + TitlePadding;
-                SetTitleBand(titleViewport, TitleTopInset + headerHeight, titleHeight);
+                SetTitleBand(titleViewport, titleTopInset + headerHeight, titleHeight);
                 ((RectTransform)view.PageTitles.transform).sizeDelta = new Vector2(contentWidth, titleHeight);
                 for (int page = 0; page < titles.Length; page++)
                 {
@@ -294,15 +323,18 @@ namespace HighLevelWar
                 }
                 headerHeight += titleHeight;
             }
-            if (headerHeight > 0) headerHeight += TitleTopInset - PaperInset;
+            if (headerHeight > 0) headerHeight += titleTopInset - paperInset;
             float extraBottom = mapPreview ? MapBottomPadding : 0;
-            float padding = BodyInset * 2 + headerHeight + extraBottom;
+            // Map cards fit their full content and need no room for a scrollbar.
+            float verticalInset = mapPreview && thin ? 26 : BodyInset;
+            float padding = verticalInset * 2 + headerHeight + extraBottom;
             float panelHeight = Mathf.Min(contentHeight + padding, Mathf.Max(padding + 1, availableHeight));
             var scroll = view.Scroll;
             scroll.viewport.anchoredPosition = new Vector2(0, (extraBottom - headerHeight) * .5f);
             scroll.viewport.sizeDelta = new Vector2(panelWidth - BodyInset * 2, -padding);
-            float paperTop = headerHeight > 0 ? PaperInset + headerHeight - PaperTitleOverlap : PaperInset;
-            view.Paper.offsetMax = new Vector2(-PaperInset, -paperTop);
+            float paperTop = headerHeight > 0 ? paperInset + headerHeight - PaperTitleOverlap : paperInset;
+            view.Paper.offsetMin = new Vector2(paperInset, paperInset);
+            view.Paper.offsetMax = new Vector2(-paperInset, -paperTop);
             view.Panel.sizeDelta = new Vector2(panelWidth, panelHeight);
             scroll.content.sizeDelta = new Vector2(contentWidth, contentHeight);
             ((RectTransform)view.Sections.transform).sizeDelta = scroll.content.sizeDelta;
@@ -383,6 +415,24 @@ namespace HighLevelWar
             var right = parent.InverseTransformPoint(source.TransformPoint(new Vector3(source.rect.xMax, y)));
             var left = parent.InverseTransformPoint(source.TransformPoint(new Vector3(source.rect.xMin, y)));
             const float margin = 12;
+            // Keep adjacent status icons accessible. The icon remains the hover target.
+            if (besidePanel != null)
+            {
+                var corner = parent.InverseTransformPoint(besidePanel.TransformPoint(besidePanel.rect.max));
+                if (corner.x + panel.rect.width <= parent.rect.xMax - margin)
+                {
+                    panel.anchoredPosition = new Vector2(corner.x + halfWidth,
+                        Mathf.Clamp(right.y, parent.rect.yMin + halfHeight + margin, parent.rect.yMax - halfHeight - margin));
+                    return;
+                }
+                if (corner.y + panel.rect.height <= parent.rect.yMax - margin)
+                {
+                    panel.anchoredPosition = new Vector2(
+                        Mathf.Clamp(right.x, parent.rect.xMin + halfWidth + margin, parent.rect.xMax - halfWidth - margin),
+                        corner.y + halfHeight);
+                    return;
+                }
+            }
             float x = right.x + halfWidth + margin;
             if (x + halfWidth > parent.rect.xMax - margin) x = left.x - halfWidth - margin;
             panel.anchoredPosition = new Vector2(
@@ -410,8 +460,8 @@ namespace HighLevelWar
             for (int index = 0; index < mapCards.Count; index++)
             {
                 var card = m_View.MapCards.GetItem<CrownMapTooltipCardController>(index);
+                card.Bind(mapCards[index], width, height, frame);
                 if (index == 0 && board != null) inset = board.PanelTopLeftInset(card.Panel);
-                card.Bind(mapCards[index], width, height);
                 height += card.Height + MapCardGap;
             }
 
@@ -478,10 +528,21 @@ namespace HighLevelWar
             ClearContent();
         }
         protected override void OnUiClose() => ClearContent();
+        protected override void OnCrownDestroy() => diagram.Release();
+
+        private void ClearRange()
+        {
+            rangeSkill = null;
+            rangeStats = null;
+            rangeCaster = null;
+            m_View.SkillRange.gameObject.SetActive(false);
+        }
 
         private void ClearContent()
         {
+            ClearRange();
             source = null;
+            besidePanel = null;
             readBody = null;
             readMapCards = null;
             mapCards.Clear();
@@ -509,19 +570,22 @@ namespace HighLevelWar
     public sealed class CrownMapTooltipCardController : CrownUiControllerBase<CrownAttributeTooltipView>
     {
         private CrownMapHoverCard content;
+        private CrownTooltipFrame frame;
         private float width;
 
         internal RectTransform Panel => m_View.Panel;
         internal float Height => m_View.Panel.rect.height;
 
-        internal void Bind(CrownMapHoverCard value, float cardWidth, float top)
+        internal void Bind(CrownMapHoverCard value, float cardWidth, float top, CrownTooltipFrame frame)
         {
-            if (width != cardWidth || content.Title != value.Title || content.Owner != value.Owner || content.Body != value.Body)
+            if (this.frame != frame || width != cardWidth || content.Title != value.Title ||
+                content.Owner != value.Owner || content.Body != value.Body)
             {
+                this.frame = frame;
                 content = value;
                 width = cardWidth;
                 CrownAttributeTooltipController.SetHeader(m_View, content.Title, content.Owner, null);
-                CrownAttributeTooltipController.LayoutPanel(m_View, content.Body, width, float.PositiveInfinity, 4, 20, true);
+                CrownAttributeTooltipController.LayoutPanel(m_View, content.Body, width, float.PositiveInfinity, 4, 20, true, frame);
             }
 
             var rect = (RectTransform)transform;
@@ -539,7 +603,7 @@ namespace HighLevelWar
         }
     }
 
-    internal static class CrownAttackTooltipContent
+    public static class CrownAttackTooltipContent
     {
         private const int AttributeFontSize = 18;
 
@@ -553,22 +617,46 @@ namespace HighLevelWar
             foreach (string id in stats.AttackIds)
             {
                 if (body.Length > 0) body.Append(CrownAttributeTooltipController.PageBreak);
-                var attack = CrownAttributeRules.DescribeAttack(stats, id, FormatRow, FormatRoll, FormatDetails);
-                body.Append(CrownAttributeTooltipController.PageTitleStart).Append(attack.Name)
-                    .Append(CrownAttributeTooltipController.PageTitleEnd).Append(attack.Basic);
-                if (!string.IsNullOrEmpty(attack.Sources))
-                    body.Append("\n\n<size=16><color=#4F3D26>").Append(attack.Sources
-                        .Replace("<color=#80C884>", "<color=#567B34>")
-                        .Replace("<color=#E8877E>", "<color=#984D35>")
-                        .Replace("<color=#FFFFFF>", "<color=#68563E>"))
-                        .Append("</color></size>");
-                if (!string.IsNullOrEmpty(note) && !new CrownAttackProfile(stats, id).Definition.IsHealing)
-                    body.Append(string.IsNullOrEmpty(attack.Sources) ? "\n\n" : "\n")
-                        .Append("<size=16><color=#4F3D26>").Append(note).Append("</color></size>");
-                if (!string.IsNullOrEmpty(attack.Rolls))
-                    body.Append(CrownAttributeTooltipController.SectionBreak).Append(attack.Rolls);
+                AppendAttack(body, stats, id, note, skill: false);
             }
             return body.ToString();
+        }
+
+        internal static string FormatSingle(ICrownUnitStats stats, string id)
+        {
+            var body = new StringBuilder();
+            AppendAttack(body, stats, id, null, skill: false);
+            return body.ToString();
+        }
+
+        internal static string SkillDetails(ICrownUnitStats stats, CrownSkillCsvData skill)
+        {
+            string id = skill.PayloadId;
+            if (string.IsNullOrEmpty(id)) return string.Empty;
+            var body = new StringBuilder(CrownAttributeTooltipController.SectionBreak);
+            AppendAttack(body, stats, id, null, skill: true);
+            return body.ToString();
+        }
+
+        private static void AppendAttack(StringBuilder body, ICrownUnitStats stats, string id, string note, bool skill)
+        {
+            var attack = CrownAttributeRules.DescribeAttack(stats, id, FormatRow, FormatRoll, FormatDetails, skill);
+            if (!skill) body.Append(CrownAttributeTooltipController.PageTitleStart)
+                .Append("<sprite name=\"").Append(DataApi.GetData<CrownAttackCsvData>(id).IconKey)
+                .Append("\"> ").Append(attack.Name)
+                .Append(CrownAttributeTooltipController.PageTitleEnd);
+            body.Append(attack.Basic);
+            if (!string.IsNullOrEmpty(attack.Sources))
+                body.Append("\n\n<size=16><color=#4F3D26>").Append(attack.Sources
+                    .Replace("<color=#80C884>", "<color=#567B34>")
+                    .Replace("<color=#E8877E>", "<color=#984D35>")
+                    .Replace("<color=#FFFFFF>", "<color=#68563E>"))
+                    .Append("</color></size>");
+            if (!string.IsNullOrEmpty(note) && !new CrownAttackProfile(stats, id).Definition.IsHealing)
+                body.Append(string.IsNullOrEmpty(attack.Sources) ? "\n\n" : "\n")
+                    .Append("<size=16><color=#4F3D26>").Append(note).Append("</color></size>");
+            if (!string.IsNullOrEmpty(attack.Rolls))
+                body.Append(CrownAttributeTooltipController.SectionBreak).Append(attack.Rolls);
         }
 
         private static string FormatRow(string label, string value, bool mainAmount)

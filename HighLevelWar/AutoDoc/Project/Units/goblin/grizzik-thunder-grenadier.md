@@ -2,7 +2,10 @@
 
 ## 1. 基本信息与一句话描述
 
-单位 `Goblin_GrizzikFusion_WandererThunderRider` 属于铁冠王的「游荡者＋弓箭手＋野猪」召唤配方。骑野猪射箭，贴身时由野猪冲顶。
+单位 `Goblin_GrizzikFusion_WandererThunderRider` 属于铁冠王的「游荡者＋弓箭手＋野猪」召唤配方。
+
+> 喂食哨一响，野猪便驮着弓手直奔食槽。<br>
+> 他骑野猪射箭，近身由坐骑冲顶，首次远射和首次近战各获得一次优势。移动快，但射程短。
 
 ## 2. 单位定位
 

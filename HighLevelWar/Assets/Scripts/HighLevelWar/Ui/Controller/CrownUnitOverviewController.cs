@@ -68,10 +68,17 @@ namespace HighLevelWar
                 list.GetItem<CrownGlobalBonusIconController>(i).Bind(m_Bonuses[i]);
             return m_Bonuses.Count>0?height+12:0;
         }
+        internal void Preview(string unitId,CrownUnitBonusRowController row)
+        {
+            if(!IsShown() || Dropdown.IsClosing || unitId==null)return;
+            UiApi.GetUiController<CrownHeroPreviewController>().Open(m_Battle,m_View.Panel,unitId,m_Player,row);
+        }
         private void Layout()
         {
             var board=UiApi.GetUiController<CrownBoardController>();
-            LayoutDropdown(Dropdown,m_View.Panel,board?.ResourceBar,
+            var parent=(RectTransform)m_View.Panel.parent;
+            float scale=Mathf.Clamp((parent.rect.width-48)/(m_View.Panel.rect.width+CrownHeroPreviewController.Width),.1f,1);
+            LayoutDropdown(Dropdown,m_View.Panel,board?.ResourceBar,scale:scale,
                 above:board?.UnitInfoVisibleTop,bottomInset:board?.PanelFrameInset(m_View.Panel)??0);
         }
         protected override void OnCrownUpdate(float deltaTime)
@@ -79,15 +86,26 @@ namespace HighLevelWar
             if(m_Battle?.State==null || m_Battle.UiBlockers>m_Battle.NonPausingUiBlockers || CrownObserver.PanelPlayer(m_Battle.State)!=m_Player){Hide();return;}
             Layout();
             var canvas=transform.GetComponentInParent<Canvas>();var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
-            bool inside=RectTransformUtility.RectangleContainsScreenPoint(m_View.Panel,Input.mousePosition,camera) ||
-                m_Trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(m_Trigger,Input.mousePosition,camera);
-            if(CrownPreferences.Pressed(CrownHotkey.Cancel) || !inside && !Dropdown.OpenedThisFrame && Input.GetMouseButtonDown(0))Dismiss();
+            var preview=UiApi.GetUiController<CrownHeroPreviewController>();
+            var point=UiApi.PointerScreenPosition;
+            bool inside=RectTransformUtility.RectangleContainsScreenPoint(m_View.Panel,point,camera) ||
+                m_Trigger!=null && RectTransformUtility.RectangleContainsScreenPoint(m_Trigger,point,camera) ||
+                preview.ContainsPointerFor(m_View.Panel,camera);
+            if(CrownPreferences.Pressed(CrownHotkey.Cancel))
+            {
+                if(preview.CancelFor(m_View.Panel))return;
+                Dismiss();
+            }
+            if(!inside && !Dropdown.OpenedThisFrame && Input.GetMouseButtonDown(0))Dismiss();
             Dropdown.TrackHover(deltaTime,inside);
             if(Dropdown.Update(deltaTime))Hide();
             else Layout();
         }
         protected override void OnDropdownHide()
         {
+            UiApi.GetUiController<CrownHeroPreviewController>()?.CloseFor(m_View.Panel);
+            m_Changed.RebindTarget(null);
+            m_Invalid.RebindTarget(null);
             CrownDropdownController.Restore(m_View.Panel);m_View.Groups.ClearItems();m_View.BonusIcons.ClearItems();m_Roster.Clear();m_Bonuses.Clear();
             if(m_Battle!=null){m_Battle.UiBlockers=Mathf.Max(0,m_Battle.UiBlockers-1);m_Battle.NonPausingUiBlockers=Mathf.Max(0,m_Battle.NonPausingUiBlockers-1);}
             m_Battle=null;m_Trigger=null;

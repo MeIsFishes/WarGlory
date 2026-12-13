@@ -49,7 +49,7 @@ namespace HighLevelWar
                 var headquarters=CrownTechnologyRules.Headquarters(state,m_HeroMenuPlayer);
                 if(headquarters!=null && CrownObserver.CanOrderFromPanel(state))BeginRecruitPlacement(id,headquarters.Id);
             };
-            System.Action<string> hover=id=>UiApi.GetUiController<CrownHeroPreviewController>().Open(m_View.HeroMenu,id,m_HeroMenuPlayer);
+            System.Action<string> hover=id=>UiApi.GetUiController<CrownHeroPreviewController>().Open(component,m_View.HeroMenu,id,m_HeroMenuPlayer);
             for(int index=0;index<CrownHeroRules.RecruitmentLimit;index++)
                 m_View.HeroRoster.GetItem<CrownHeroRosterCardController>(index).BindSlot(state,m_HeroMenuPlayer,index,SelectRosterHero,hover);
             foreach(var hero in heroes)
@@ -96,14 +96,17 @@ namespace HighLevelWar
             var preview=UiApi.GetUiController<CrownHeroPreviewController>();
             var screenPoint=UiApi.PointerScreenPosition;
             bool inside=RectTransformUtility.RectangleContainsScreenPoint((RectTransform)m_View.Hero.transform,screenPoint,camera) ||
-                RectTransformUtility.RectangleContainsScreenPoint(m_View.HeroMenu,screenPoint,camera) || preview.ContainsPointer(camera);
+                RectTransformUtility.RectangleContainsScreenPoint(m_View.HeroMenu,screenPoint,camera) || preview.ContainsPointerFor(m_View.HeroMenu,camera);
             // Keep the connecting gaps inside the same hover group, without a fullscreen raycast cover.
             if(!inside)
             {
                 var groupBounds=new Bounds(m_View.HeroMenu.position,Vector3.zero);
                 Encapsulate(m_View.HeroMenu);Encapsulate((RectTransform)m_View.Hero.transform);
-                if(preview.IsShown())Encapsulate(preview.Panel);
-                if(preview.ActiveAbilityTooltip!=null)Encapsulate(preview.ActiveAbilityTooltip);
+                if(preview.VisiblePanelFor(m_View.HeroMenu) is RectTransform detail)
+                {
+                    Encapsulate(detail);
+                    if(preview.ActiveTooltip is RectTransform tip)Encapsulate(tip);
+                }
                 RectTransformUtility.ScreenPointToWorldPointInRectangle((RectTransform)transform,screenPoint,camera,out var pointer);
                 inside=groupBounds.Contains(pointer);
                 void Encapsulate(RectTransform rect){rect.GetWorldCorners(framingCorners);for(int i=0;i<4;i++)groupBounds.Encapsulate(framingCorners[i]);}
@@ -114,12 +117,12 @@ namespace HighLevelWar
         private void CloseHeroMenu()
         {
             m_View.HeroMenu.gameObject.SetActive(false);m_View.HeroRoster.ClearItems();m_View.HeroRecruitRoster.ClearItems();m_HeroMenuPlayer=-1;Dropdown.Reset();CrownDropdownController.Restore(m_View.HeroMenu);
-            UiApi.GetUiController<CrownHeroPreviewController>()?.Hide();
+            UiApi.GetUiController<CrownHeroPreviewController>()?.CloseFor(m_View.HeroMenu);
         }
         public bool CancelHeroMenu()
         {
             if(!m_View.HeroMenu.gameObject.activeSelf)return false;
-            if(UiApi.GetUiController<CrownHeroPreviewController>().CancelAbility())return true;
+            if(UiApi.GetUiController<CrownHeroPreviewController>().CancelFor(m_View.HeroMenu))return true;
             Dismiss();return true;
         }
     }

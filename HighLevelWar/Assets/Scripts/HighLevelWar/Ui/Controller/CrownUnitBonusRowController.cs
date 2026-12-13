@@ -8,15 +8,33 @@ namespace HighLevelWar
         private string m_Id;
         protected override void OnCrownInit()
         {
+            m_View.Hover.AddCallback(EUiEvent.Hover,_=>Preview());
+            m_View.Hover.AddCallback(EUiEvent.PointerClick,e=>
+            {
+                if(!e.dragging && e.button==UnityEngine.EventSystems.PointerEventData.InputButton.Left)
+                    Preview();
+            });
             m_View.Recruit.onClick.AddListener(()=>UiApi.GetUiController<CrownBoardController>()?.BeginRecruitPlacement(m_Id));
+        }
+        private void Preview()
+        {
+            if(m_Id!=null)UiApi.GetUiController<CrownUnitOverviewController>()?.Preview(m_Id,this);
+        }
+        internal void SetPreviewed(bool selected)
+        {
+            m_View.Background.color=selected?new Color(.89f,.68f,.31f,.44f):new Color(.5f,.4f,.2f,.04f);
         }
         public void Bind(CrownBattleComponent battle,int player,CrownUnitCsvData unit,bool showDivider)
         {
-            m_Id=unit.Id;
+            if(m_Id!=unit.Id)
+            {
+                m_View.Hover.CancelHover();
+                SetPreviewed(false);
+                m_Id=unit.Id;
+            }
             var state=battle.State;
             bool locked=unit.Tier>CrownEconomyRules.HeadquartersTier(state,player);
             m_View.Background.sprite=null;
-            m_View.Background.color=new Color(.5f,.4f,.2f,.04f);
             m_View.Portrait.sprite=ResourceApi.LoadSprite(CrownUnitPortrait.AvatarKey(unit.Id));
             m_View.Portrait.color=locked?new Color(.56f,.56f,.56f):Color.white;
             m_View.Name.text=unit.DisplayName;
@@ -38,6 +56,10 @@ namespace HighLevelWar
             if(amount>0)price.text=amount.ToString();
         }
         public void SetPosition(Vector2 position)=>CrownUnitBonusUiText.Position(this,m_View,position);
-        protected override void OnUiClose(){m_Id=null;}
+        protected override void OnUiClose()
+        {
+            m_View.Hover.CancelHover();
+            m_Id=null;
+        }
     }
 }

@@ -45,7 +45,7 @@ namespace HighLevelWar
         }
         internal float PanelFrameInset(RectTransform panel)=>PanelFrameInset(m_View,panel);
         private const float PanelLeftInsetRatio=75f/80f;
-        private const float DropdownFramePixelsPerUnitMultiplier=12f;
+        internal const float DropdownFramePixelsPerUnitMultiplier=12f;
 
         private static float PanelFrameInset(CrownBoardView view,RectTransform panel)
         {
@@ -257,6 +257,13 @@ namespace HighLevelWar
                 Prepare(CrownActionKind.EndTurn);
             });
             m_UnitAttributeHover=ShowUnitAttribute;
+            for(int i=0;i<m_View.UnitVitalHover.Length;i++)
+            {
+                var hover=m_View.UnitVitalHover[i];
+                int group=i==0?0:i==1?8:1;
+                hover.AddCallback(EUiEvent.Hover,_=>ShowUnitAttribute(group,(RectTransform)hover.transform));
+                hover.AddCallback(EUiEvent.PointerExit,_=>UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor((RectTransform)hover.transform));
+            }
             m_View.UnitTagHover.AddCallback(EUiEvent.Hover,_=>ShowUnitAttribute(7,(RectTransform)m_View.UnitTagHover.transform));
             m_View.UnitTagHover.AddCallback(EUiEvent.PointerExit,_=>UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor((RectTransform)m_View.UnitTagHover.transform));
             m_View.HeroExperienceHover.AddCallback(EUiEvent.Hover,_=>ShowHeroExperienceTooltip());
@@ -1890,7 +1897,7 @@ namespace HighLevelWar
             if(m_Destroying)return;
             spriteViewport.UseViewport(m_View.MapViewport);spriteViewport.Pan=finalMapPosition;spriteViewport.Zoom=finalMapZoom;
         }
-        protected override void OnUiHide(){detailPortrait.Clear(m_View.Portrait);CloseCellTooltip();displayedWorld=default;SetSkillHotkeys(false);ClearAreaCompanions();foreach(var group in m_View.ResourceGroups)UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(group);CloseToolDropdown();ResetTerritoryPresentation();changed.RebindTarget(null);resourcePreviewChanged.RebindTarget(null);unitChanged.RebindTarget(null);UiApi.GetUiController<CrownUnitOverviewController>()?.Hide();resourceChanged.RebindTarget(null);resourceObserverChanged.RebindTarget(null);resourceArmy=null;CloseHeroMenu();ResetInteraction();BindProjectileEvents(null);focusedRevision=focusedEvent=-1;ResetAllReactions();StopConstructionAudio();CloseVillageActions();RestoreFinalMap();}
+        protected override void OnUiHide(){ClearUnitStatuses();detailPortrait.Clear(m_View.Portrait);CloseCellTooltip();displayedWorld=default;SetSkillHotkeys(false);ClearAreaCompanions();foreach(var group in m_View.ResourceGroups)UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(group);CloseToolDropdown();ResetTerritoryPresentation();changed.RebindTarget(null);resourcePreviewChanged.RebindTarget(null);unitChanged.RebindTarget(null);UiApi.GetUiController<CrownUnitOverviewController>()?.Hide();resourceChanged.RebindTarget(null);resourceObserverChanged.RebindTarget(null);resourceArmy=null;CloseHeroMenu();ResetInteraction();BindProjectileEvents(null);focusedRevision=focusedEvent=-1;ResetAllReactions();StopConstructionAudio();CloseVillageActions();RestoreFinalMap();}
         private void BuildBoard()
         {
             ClearUnitForeground();actualUnits.Clear();heroDrawings.Clear();
@@ -2132,7 +2139,7 @@ namespace HighLevelWar
                 return;
             }
             PositionCellInfo();
-            UiApi.GetUiController<CrownAttributeTooltipController>()?.OpenMapPreview(m_View.CellInfo,ReadCellTooltipCards);
+            UiApi.GetUiController<CrownAttributeTooltipController>()?.OpenMapPreview(m_View.CellInfo,ReadCellTooltipCards,CrownTooltipFrame.Dropdown);
         }
         private bool CanAct()=>CrownActionScheduling.CanSchedule(component) && CrownObserver.CanControl(component.State) && component.UiBlockers==0 && !component.TurnBannerPending;
         private void Prepare(CrownActionKind kind,int target=-1,CrownCell area=default)
@@ -2613,7 +2620,7 @@ namespace HighLevelWar
         {
             bool show=selectedUnit!=null;
             RefreshSelectionHudColors(s,observer,show?selectedUnit.Owner:-2);
-            if(!show)detailPortrait.Clear(m_View.Portrait);
+            if(!show){ClearUnitStatuses();detailPortrait.Clear(m_View.Portrait);}
             m_View.InfoPortraitFrame.gameObject.SetActive(show);
             m_View.InfoFactionFlag.gameObject.SetActive(show && selectedUnit.Owner>=0);
             m_View.UnitSummary.SetActive(show);
@@ -2631,17 +2638,6 @@ namespace HighLevelWar
                     m_View.InfoFactionFlag.sprite=Sprite(CrownFactionCsvData.Get(s.Armies[selectedUnit.Owner].Info.Faction).HeaderFlagKey);
                     CrownPlayerColors.Apply(m_View.InfoFactionFlag,playerColor);
                 }
-                string stateStatus="";
-                if(selectedUnit.Channel?.Kind==ECrownChannelKind.Prayer)
-                {
-                    var target=s.Units.Find(x=>x.Id==selectedUnit.Channel.TargetUnitId);
-                    bool known=target!=null;
-                    stateStatus=LocApi.GetLocText("CROWN_PRAYER_PROGRESS",known?CrownBoardRules.UnitData(target).DisplayName:"?",System.Math.Max(0,selectedUnit.Channel.ReadyOwnTurn-s.Armies[selectedUnit.Owner].Info.OwnTurn),CrownChannelRules.PrayerRange(selectedUnit,selectedUnit.Channel.AttackId));
-                }
-                else if(selectedUnit.Channel?.Kind==ECrownChannelKind.LifeDrain)
-                    stateStatus=LocApi.GetLocText("CROWN_MORGAN_DRAIN_PROGRESS",selectedUnit.Channel.RemainingTicks,selectedUnit.Channel.BreakDistance);
-                else if(selectedUnit.Channel!=null)stateStatus=LocApi.GetLocText("CROWN_CHANNEL_PROGRESS",System.Math.Max(0,selectedUnit.Channel.ReadyOwnTurn-s.Armies[selectedUnit.Owner].Info.OwnTurn));
-                else if(selectedUnit.Summon!=null)stateStatus=LocApi.GetLocText(selectedUnit.Summon.Completed?"CROWN_SUMMON_LIFETIME":"CROWN_CHANNEL_PROGRESS",System.Math.Max(0,(selectedUnit.Summon.Completed?selectedUnit.Summon.ExpiresOwnTurn:selectedUnit.Summon.ReadyOwnTurn)-s.Armies[selectedUnit.Owner].Info.OwnTurn));
                 var hero=CrownHeroRules.Definition(selectedUnit.UnitId);
                 m_View.UnitTitle.text=hero?.DisplayName??d.DisplayName;
                 var nameRect=m_View.UnitTitle.rectTransform;
@@ -2650,7 +2646,6 @@ namespace HighLevelWar
                     ?s.Armies[selectedUnit.Owner].Info.Identity?.Name??string.Empty
                     :string.Empty;
                 m_View.UnitPlayerName.color=CrownPlayerColors.Color(playerColor);
-                m_View.UnitStateStatus.text=stateStatus;
                 RefreshUnitAttributes(s,selectedUnit);
             }
             RefreshSkills(selectedUnit);

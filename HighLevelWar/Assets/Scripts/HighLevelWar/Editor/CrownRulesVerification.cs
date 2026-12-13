@@ -45,7 +45,7 @@ namespace HighLevelWar.Editor
                     Armies=new[]{new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=0,OwnTurn=1}},new CrownArmyState{Info={Control=CrownPlayerControl.Local,Team=1,OwnTurn=1}}}};
                 try
                 {
-                    if(reordered)unitDefinition.AttackIds=new[]{skill.AttackId,"Northern_Hunter_Bow",meleeId,"Northern_Hunter_Axe"};
+                    if(reordered)unitDefinition.AttackIds=new[]{"Northern_Hunter_Bow",meleeId,"Northern_Hunter_Axe"};
                     var state=battle.State;
                     var actor=CrownEconomyRules.AddUnit(state,unitId,0,new CrownCell(2,2),false,
                         startup:technology==null?new CrownUnitStartupData{HeroLevel=level}:null);
@@ -1330,8 +1330,8 @@ namespace HighLevelWar.Editor
                 var w=CrownBoardRules.UnitData(will);var e=CrownBoardRules.UnitData(elliott);
                 var ordinary=new CrownAttackProfile(w,"Republic_Will_PrimaryAttack");var hammer=new CrownAttackProfile(w,"Republic_Will_Hammer");
                 var sword=new CrownAttackProfile(e,"Republic_Elliott_PrimaryAttack");
-                Check(w.Hp==40 && w.Armor==2 && ordinary.Minimum==6 && ordinary.Maximum==18,"Will uses requested base health armor and attack");
-                Check(e.Hp==50 && e.Armor==4 && sword.Minimum==12 && sword.Maximum==23,"Elliott uses requested base health armor and attack");
+                Check(w.Hp==50 && w.Armor==2 && ordinary.Minimum==6 && ordinary.Maximum==18,"Will uses requested base health armor and attack");
+                Check(e.Hp==60 && e.Armor==4 && sword.Minimum==12 && sword.Maximum==23,"Elliott uses requested base health armor and attack");
                 Check(hammer.Minimum==9 && hammer.Maximum==27,"hammer deals configured 150 percent of ordinary attack");
                 CrownAttributeRules.SetTemporary(will,new CrownAttributeSource{Id="verification:ordinary-damage",Description="verification",
                     AttackAllTags=ECrownAttackTag.Melee|ECrownAttackTag.Physical,
@@ -1375,6 +1375,9 @@ namespace HighLevelWar.Editor
                 var actor=CrownEconomyRules.AddUnit(state,"Empire_Catapult",0,new CrownCell(2,5),false);
                 var skill=DataApi.GetData<CrownSkillCsvData>("catapult");
                 var center=new CrownCell(7,5);
+                Check(CrownBoardRules.UnitData(actor).AttackIds.Length==0 &&
+                    !CrownAttackRules.Available(state,actor,3,requestedId:skill.AttackId).HasValue,
+                    "catapult has no ordinary attack even with an explicit skill payload ID");
                 for(int y=4;y<=6;y++)for(int x=6;x<=8;x++)CrownEconomyRules.AddUnit(state,"Shared_Priest",1,new CrownCell(x,y),false);
                 uint before=state.RandomState;
                 Check(!CrownSkillRules.IsInstant(state,actor,skill) && CrownSkillRules.MaximumRange(state,actor,skill)>0,"catapult cast-cell graph supplies targeting mode and range");
@@ -1480,7 +1483,8 @@ namespace HighLevelWar.Editor
             Scenario("Empire_Archer",2,null);
             Scenario("Republic_PistolCavalry",2,null);
             Scenario("Republic_PistolCavalry",1,"Republic_PistolCavalry_Sabre");
-            Scenario("Goblin_GoblinShaman",1,null);
+            Scenario("Goblin_GoblinShaman",1,"Shared_Staff_MeleeAttack");
+            Scenario("Empire_Catapult",1,null);
             Scenario("Empire_Spearman",1,"Empire_Spearman_PrimaryAttack");
             return records.Count+" counterattack checks passed\n"+string.Join("\n",records);
         }
@@ -1593,13 +1597,25 @@ namespace HighLevelWar.Editor
                 var target=CrownEconomyRules.AddUnit(state,"Republic_Will",1,new CrownCell(5,5),false);
                 CrownAttributeRules.SetTemporary(target,new CrownAttributeSource{Id="verification:target-tags",AddedTags=ECrownUnitTag.ShieldBearer|ECrownUnitTag.Armored});
                 uint rng=state.RandomState;int hp=target.Hp,shield=target.Shield,events=state.Events.Count,sp=actor.Sp;
-                var seen=new HashSet<string>();
-                foreach(var unit in DataApi.GetEnumerator<CrownUnitCsvData>())foreach(var id in unit.AttackIds)
+                void VerifyPayload(ICrownUnitStats owner,string id,bool skill)
                 {
-                    var stats=CrownAttributeRules.ForPlayer(state,0,unit.Id);var data=CrownAttackData.Create(new CrownAttackProfile(stats,id),CrownBoardRules.UnitData(target),40);
-                    try{Check(data.Initialized && data.DamageMinimum<=data.DamageMaximum,"attack task builds "+id);seen.Add(id);}finally{data.CollectToPool();}
+                    var attack=new CrownAttackProfile(owner,id);
+                    Check(attack.Definition.SkillOnly==skill,"correct ownership for "+id);
+                    var data=CrownAttackData.Create(attack,CrownBoardRules.UnitData(target),40);
+                    try{Check(data.Initialized && data.DamageMinimum<=data.DamageMaximum,"attack task builds "+id);}finally{data.CollectToPool();}
                 }
-                Check(seen.Count==DataApi.GetEnumerator<CrownAttackCsvData>().Count(),"every attack row has an executable owning-unit build entry");
+                foreach(var unit in DataApi.GetEnumerator<CrownUnitCsvData>())foreach(var id in unit.AttackIds)
+                    VerifyPayload(CrownAttributeRules.ForPlayer(state,0,unit.Id),id,false);
+                foreach(var skill in DataApi.GetEnumerator<CrownSkillCsvData>())
+                {
+                    if(string.IsNullOrEmpty(skill.PayloadId))continue;
+                    // Project the payload without granting it. Derived attacks require the matching weapon.
+                    var basis=DataApi.GetData<CrownAttackCsvData>(skill.PayloadId).DamageSourceAttackId;
+                    var owner=string.IsNullOrEmpty(basis) || basis==CrownAttackCsvData.OwnMeleeDamageSource?actor.UnitId:
+                        DataApi.GetEnumerator<CrownUnitCsvData>().First(u=>Array.IndexOf(u.AttackIds,basis)>=0).Id;
+                    VerifyPayload(CrownAttributeRules.ForPlayer(state,0,owner),skill.PayloadId,true);
+                }
+                CrownSkillRules.Grant(actor,"will-hammer");
                 Check(state.RandomState==rng && target.Hp==hp && target.Shield==shield && actor.Sp==sp && state.Events.Count==events,
                     "all attack builders are pure and do not consume combat randomness");
                 var profile=new CrownAttackProfile(CrownBoardRules.UnitData(actor),"Republic_Will_Hammer");

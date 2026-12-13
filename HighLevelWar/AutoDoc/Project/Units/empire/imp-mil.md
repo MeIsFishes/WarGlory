@@ -4,7 +4,8 @@
 
 配置ID：`Empire_PeasantLevy`。阵营：帝国。
 
-一句话描述：平日握着农具的农奴，在征召令下拿起长柄武器。征募便宜，适合补充战线和占领村庄。
+> 农奴应征时，扛来的还是田里那把三齿草叉。<br>
+> 他们用草叉近身突刺，克制骑兵和飞行单位。农兵征募费用低，适合占领村庄，但缺乏护甲，不宜久守。
 
 名称键：`CROWN_UNIT_IMP_MIL_DISPLAYNAME`；描述键：`CROWN_UNIT_IMP_MIL_DESCRIPTION`。
 

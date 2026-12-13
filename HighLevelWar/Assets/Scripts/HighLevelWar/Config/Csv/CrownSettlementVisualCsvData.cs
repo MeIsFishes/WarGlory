@@ -8,7 +8,7 @@ namespace HighLevelWar
     public sealed class CrownSettlementVisualCsvData : CsvDataBase<CrownSettlementVisualCsvData>
     {
         public string Id, DisplayName, ModelSpriteKey, DemolitionAnimationId, UpgradeFromVisualId;
-        public string RouteId, MutexGroup, SettlementAttackId;
+        public string RouteId, MutexGroup, SettlementAttackId, IconKey;
         public int Level, DefenseBonus;
         public Vector2 DrawSize;
         public override string GetDataGroup() => "Crown";
@@ -19,6 +19,7 @@ namespace HighLevelWar
         {
             Id = GetStringFromKey(nameof(Id)); DisplayName = GetStringFromKey(nameof(DisplayName));
             ModelSpriteKey = GetStringFromKey(nameof(ModelSpriteKey));
+            IconKey = GetStringFromKey(nameof(IconKey), ModelSpriteKey);
             DemolitionAnimationId = GetStringFromKey(nameof(DemolitionAnimationId)); UpgradeFromVisualId = GetStringFromKey(nameof(UpgradeFromVisualId));
             RouteId = GetStringFromKey(nameof(RouteId)); MutexGroup = GetStringFromKey(nameof(MutexGroup));
             Level = ParseIntFromKey(nameof(Level));

@@ -133,7 +133,7 @@ namespace HighLevelWar.Editor
 
         // Integrate the source footprint when reducing painted art; a single bilinear lookup
         // discards most source pixels and aliases thin strokes at small UI sizes.
-        private static Color SamplePaintedImage(Texture2D source,Color32[] pixels,float u,float v,float footprintX,float footprintY)
+        public static Color SamplePaintedImage(Texture2D source,Color32[] pixels,float u,float v,float footprintX,float footprintY)
         {
             if(footprintX<=1 && footprintY<=1)return source.GetPixelBilinear(u,v);
             float x0=u*source.width-footprintX*.5f,x1=x0+footprintX;

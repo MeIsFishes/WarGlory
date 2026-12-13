@@ -346,13 +346,7 @@ namespace HighLevelWar
             foreach(var unit in context.State.Units)
             {
                 if(unit.Owner!=context.Player || unit.Hp<=0)continue;
-                foreach(string id in ids)
-                {
-                    int removed=unit.Buffs.RemoveAll(buff=>buff.SourceId==id);
-                    if(removed==0 && !unit.AttributeSources.Exists(source=>source.Id==id))continue;
-                    CrownAttributeRules.RemoveTemporary(unit,id);
-                    CrownUnitChanges.Detail(unit);
-                }
+                foreach(string id in ids)CrownBuffRules.ClearSource(unit,id);
             }
             return EOnceState.Succeeded;
         }

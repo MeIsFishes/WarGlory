@@ -77,7 +77,13 @@ namespace HighLevelWar
         public RawImage InfoPortraitBackdrop;
         public RectTransform InfoPortraitFrame;
         public GameObject UnitSummary;
-        public TextMeshProUGUI UnitTitle,UnitPlayerName,UnitStateStatus;
+        public TextMeshProUGUI UnitTitle,UnitPlayerName;
+        public TextMeshProUGUI[] UnitVitalValues;
+        public Image[] UnitVitalTracks,UnitVitalFills;
+        public Image UnitPhysicalFill,UnitMagicalFill;
+        public UiEventListener[] UnitVitalHover;
+        public UiList UnitStatuses;
+        public ScrollRect UnitStatusScroll;
         public UiList UnitAttributes;
         public RawImage UnitAttributeIconSurface;
         public Camera UnitAttributeIconCamera;

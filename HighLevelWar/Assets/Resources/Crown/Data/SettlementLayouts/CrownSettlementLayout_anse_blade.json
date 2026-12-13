@@ -4,7 +4,7 @@
   "Placeholder": false,
   "SharedGrassEdges": true,
   "UseSharedTransitions": false,
-  "RoadWidth": 0.24,
+  "RoadWidth": 0.2,
   "DrawSize": {
     "x": 2.6,
     "y": 2.6
@@ -13,13 +13,16 @@
     "x": 0.5,
     "y": 0.2
   },
-  "FactionRoads": [{"Faction":5,"Nodes":[{"NodeId":"yard","Position":{"x":0.88,"y":0.846}},{"NodeId":"forge","Position":{"x":1,"y":0.596}}]}],
   "Models": [
     {
       "Faction": 0,
       "TemplateId": "anse-blade-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Blade_Empire_Frame_01",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.363,"y":1.356}},{"NodeId":"yard","Position":{"x":0.432,"y":1.009}},{"NodeId":"forge","Position":{"x":0.542,"y":0.729}}],
+      "RoadWidth": 0.15,
+      "DrawSize": {"x":2.2689,"y":2.2689},
+      "DrawOffset": {"x":0.6659,"y":0.5194},
       "ConstructionAnimationId": "",
       "ConstructionFullFrame": false,
       "SolidAccents": false,
@@ -45,6 +48,10 @@
       "TemplateId": "anse-blade-4",
       "State": "anse-blade-1",
       "ModelSpriteKey": "Crown_Anse_Blade_Empire_Frame_05",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.344,"y":1.36}},{"NodeId":"yard","Position":{"x":0.437,"y":0.968}},{"NodeId":"forge","Position":{"x":0.621,"y":0.808}}],
+      "RoadWidth": 0.15,
+      "DrawSize": {"x":2.0384,"y":2.0384},
+      "DrawOffset": {"x":0.6412,"y":0.4026},
       "ConstructionAnimationId": "AnseFaction-Blade-Empire-Build",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -70,6 +77,10 @@
       "TemplateId": "anse-blade-4",
       "State": "anse-blade-2",
       "ModelSpriteKey": "Crown_Anse_Blade_Empire_Frame_09",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.367,"y":1.204}},{"NodeId":"yard","Position":{"x":0.396,"y":1.067}},{"NodeId":"forge","Position":{"x":0.517,"y":0.95}}],
+      "RoadWidth": 0.19,
+      "DrawSize": {"x":2.2052,"y":2.2052},
+      "DrawOffset": {"x":0.6396,"y":0.3053},
       "ConstructionAnimationId": "AnseFaction-Blade-Empire-Upgrade",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -95,6 +106,10 @@
       "TemplateId": "anse-blade-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Blade_Republic_Frame_01",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.458,"y":1.204}},{"NodeId":"yard","Position":{"x":0.644,"y":1.088}},{"NodeId":"forge","Position":{"x":0.946,"y":0.996}}],
+      "RoadWidth": 0.13,
+      "DrawSize": {"x":2.3804,"y":2.3804},
+      "DrawOffset": {"x":0.6399,"y":0.4724},
       "ConstructionAnimationId": "",
       "ConstructionFullFrame": false,
       "SolidAccents": false,
@@ -120,6 +135,10 @@
       "TemplateId": "anse-blade-4",
       "State": "anse-blade-1",
       "ModelSpriteKey": "Crown_Anse_Blade_Republic_Frame_05",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.483,"y":1.215}},{"NodeId":"yard","Position":{"x":0.626,"y":1.068}},{"NodeId":"forge","Position":{"x":0.95,"y":0.975}}],
+      "RoadWidth": 0.13,
+      "DrawSize": {"x":2.2153,"y":2.2153},
+      "DrawOffset": {"x":0.6278,"y":0.3425},
       "ConstructionAnimationId": "AnseFaction-Blade-Republic-Build",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -145,6 +164,10 @@
       "TemplateId": "anse-blade-4",
       "State": "anse-blade-2",
       "ModelSpriteKey": "Crown_Anse_Blade_Republic_Frame_09",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.5,"y":1.292}},{"NodeId":"yard","Position":{"x":0.618,"y":1.244}},{"NodeId":"forge","Position":{"x":0.879,"y":1.163}}],
+      "RoadWidth": 0.14,
+      "DrawSize": {"x":2.1744,"y":2.1744},
+      "DrawOffset": {"x":0.5753,"y":0.3463},
       "ConstructionAnimationId": "AnseFaction-Blade-Republic-Upgrade",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -170,6 +193,10 @@
       "TemplateId": "anse-blade-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Blade_Goblin_Frame_01",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.5,"y":1.183}},{"NodeId":"yard","Position":{"x":0.592,"y":0.971}},{"NodeId":"forge","Position":{"x":0.846,"y":0.858}}],
+      "RoadWidth": 0.18,
+      "DrawSize": {"x":2.3655,"y":2.3655},
+      "DrawOffset": {"x":0.6276,"y":0.4852},
       "ConstructionAnimationId": "",
       "ConstructionFullFrame": false,
       "SolidAccents": false,
@@ -195,6 +222,10 @@
       "TemplateId": "anse-blade-4",
       "State": "anse-blade-1",
       "ModelSpriteKey": "Crown_Anse_Blade_Goblin_Frame_05",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.483,"y":1.171}},{"NodeId":"yard","Position":{"x":0.567,"y":0.983}},{"NodeId":"forge","Position":{"x":0.808,"y":0.867}}],
+      "RoadWidth": 0.18,
+      "DrawSize": {"x":2.1452,"y":2.1452},
+      "DrawOffset": {"x":0.5913,"y":0.3988},
       "ConstructionAnimationId": "AnseFaction-Blade-Goblin-Build",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -220,6 +251,9 @@
       "TemplateId": "anse-blade-4",
       "State": "anse-blade-2",
       "ModelSpriteKey": "Crown_Anse_Blade_Goblin_Frame_09",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.492,"y":1.196}},{"NodeId":"yard","Position":{"x":0.483,"y":1.058}},{"NodeId":"forge","Position":{"x":0.475,"y":0.917}}],
+      "DrawSize": {"x":2.2444,"y":2.2444},
+      "DrawOffset": {"x":0.5742,"y":0.3446},
       "ConstructionAnimationId": "AnseFaction-Blade-Goblin-Upgrade",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -245,6 +279,9 @@
       "TemplateId": "anse-blade-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Blade_Northern_Frame_01",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.425,"y":1.2}},{"NodeId":"yard","Position":{"x":0.463,"y":1.017}},{"NodeId":"forge","Position":{"x":0.575,"y":0.863}}],
+      "DrawSize": {"x":2.2965,"y":2.2965},
+      "DrawOffset": {"x":0.5846,"y":0.5388},
       "ConstructionAnimationId": "",
       "ConstructionFullFrame": false,
       "SolidAccents": false,
@@ -270,6 +307,10 @@
       "TemplateId": "anse-blade-4",
       "State": "anse-blade-1",
       "ModelSpriteKey": "Crown_Anse_Blade_Northern_Frame_05",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.438,"y":1.188}},{"NodeId":"yard","Position":{"x":0.521,"y":1.046}},{"NodeId":"forge","Position":{"x":0.717,"y":0.938}}],
+      "RoadWidth": 0.19,
+      "DrawSize": {"x":2.0511,"y":2.0511},
+      "DrawOffset": {"x":0.5535,"y":0.4745},
       "ConstructionAnimationId": "AnseFaction-Blade-Northern-Build",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -295,6 +336,10 @@
       "TemplateId": "anse-blade-4",
       "State": "anse-blade-2",
       "ModelSpriteKey": "Crown_Anse_Blade_Northern_Frame_09",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.412,"y":1.2}},{"NodeId":"yard","Position":{"x":0.542,"y":1.117}},{"NodeId":"forge","Position":{"x":0.762,"y":1.038}}],
+      "RoadWidth": 0.16,
+      "DrawSize": {"x":2.1744,"y":2.1744},
+      "DrawOffset": {"x":0.56,"y":0.3833},
       "ConstructionAnimationId": "AnseFaction-Blade-Northern-Upgrade",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -320,6 +365,10 @@
       "TemplateId": "anse-blade-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Blade_DesertNomads_Empty",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.423,"y":1.179}},{"NodeId":"yard","Position":{"x":0.458,"y":0.938}},{"NodeId":"forge","Position":{"x":0.512,"y":0.725}}],
+      "RoadWidth": 0.18,
+      "DrawSize": {"x":2.3655,"y":2.3655},
+      "DrawOffset": {"x":0.6886,"y":0.4497},
       "MirrorX": false,
       "SolidAccents": false,
       "TintPalette": 2,
@@ -330,6 +379,10 @@
       "TemplateId": "anse-blade-4",
       "State": "anse-blade-1",
       "ModelSpriteKey": "Crown_Anse_Blade_DesertNomads_Stage1",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.326,"y":1.338}},{"NodeId":"yard","Position":{"x":0.438,"y":0.979}},{"NodeId":"forge","Position":{"x":0.608,"y":0.721}}],
+      "RoadWidth": 0.15,
+      "DrawSize": {"x":2.2691,"y":2.2691},
+      "DrawOffset": {"x":0.6421,"y":0.3831},
       "MirrorX": false,
       "SolidAccents": false,
       "TintPalette": 2,
@@ -340,17 +393,20 @@
       "TemplateId": "anse-blade-4",
       "State": "anse-blade-2",
       "ModelSpriteKey": "Crown_Anse_Blade_DesertNomads_Stage2",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.408,"y":1.196}},{"NodeId":"yard","Position":{"x":0.442,"y":0.988}},{"NodeId":"forge","Position":{"x":0.55,"y":0.804}}],
+      "DrawSize": {"x":2.2851,"y":2.2851},
+      "DrawOffset": {"x":0.6421,"y":0.3304},
       "MirrorX": false,
       "SolidAccents": false,
       "TintPalette": 2,
       "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
     },
-    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_Forge_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.1,"y":0.33,"width":0.12,"height":0.25},{"x":0.75,"y":0.43,"width":0.16,"height":0.2},{"x":0.31,"y":0.37,"width":0.2,"height":0.18}],"DrawSize":{"x":2.3,"y":2.3},"DrawOffset":{"x":0.52,"y":0.38}},
-    {"Faction":5,"TemplateId":"*","State":"anse-blade-1","ModelSpriteKey":"Crown_Werewolf_Forge_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.1,"y":0.33,"width":0.12,"height":0.25},{"x":0.75,"y":0.43,"width":0.16,"height":0.2},{"x":0.31,"y":0.37,"width":0.2,"height":0.18}],"DrawSize":{"x":2.3,"y":2.3},"DrawOffset":{"x":0.52,"y":0.38}},
-    {"Faction":5,"TemplateId":"*","State":"anse-blade-2","ModelSpriteKey":"Crown_Werewolf_Forge_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.1,"y":0.33,"width":0.12,"height":0.25},{"x":0.75,"y":0.43,"width":0.16,"height":0.2},{"x":0.31,"y":0.37,"width":0.2,"height":0.18}],"DrawSize":{"x":2.3,"y":2.3},"DrawOffset":{"x":0.52,"y":0.38}},
-    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Forge_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.1,"y":0.33,"width":0.12,"height":0.25},{"x":0.75,"y":0.43,"width":0.16,"height":0.2},{"x":0.31,"y":0.37,"width":0.2,"height":0.18}],"DrawSize":{"x":2.3,"y":2.3},"DrawOffset":{"x":0.52,"y":0.38}},
-    {"Faction":5,"TemplateId":"*","State":"anse-blade-1","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Forge_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.1,"y":0.33,"width":0.12,"height":0.25},{"x":0.75,"y":0.43,"width":0.16,"height":0.2},{"x":0.31,"y":0.37,"width":0.2,"height":0.18}],"DrawSize":{"x":2.3,"y":2.3},"DrawOffset":{"x":0.52,"y":0.38}},
-    {"Faction":5,"TemplateId":"*","State":"anse-blade-2","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Forge_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.1,"y":0.33,"width":0.12,"height":0.25},{"x":0.75,"y":0.43,"width":0.16,"height":0.2},{"x":0.31,"y":0.37,"width":0.2,"height":0.18}],"DrawSize":{"x":2.3,"y":2.3},"DrawOffset":{"x":0.52,"y":0.38}}
+    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_Forge_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.136,"y":0.395,"width":0.089,"height":0.148},{"x":0.772,"y":0.455,"width":0.062,"height":0.094},{"x":0.411,"y":0.405,"width":0.041,"height":0.09},{"x":0.502,"y":0.372,"width":0.042,"height":0.108}],"DrawSize":{"x":2.2261,"y":2.2261},"DrawOffset":{"x":0.6087,"y":0.6624},"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.496,"y":1.192}},{"NodeId":"yard","Position":{"x":0.512,"y":1.058}},{"NodeId":"forge","Position":{"x":0.55,"y":0.942}}]},
+    {"Faction":5,"TemplateId":"*","State":"anse-blade-1","ModelSpriteKey":"Crown_Werewolf_Forge_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.093,"y":0.055,"width":0.096,"height":0.195},{"x":0.593,"y":0.023,"width":0.088,"height":0.166},{"x":0.829,"y":0.365,"width":0.06,"height":0.146},{"x":0.397,"y":0.283,"width":0.062,"height":0.149},{"x":0.512,"y":0.273,"width":0.047,"height":0.147}],"DrawSize":{"x":2.0051,"y":2.0051},"DrawOffset":{"x":0.582,"y":0.4226},"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.446,"y":1.204}},{"NodeId":"yard","Position":{"x":0.467,"y":1.038}},{"NodeId":"forge","Position":{"x":0.558,"y":0.929}}]},
+    {"Faction":5,"TemplateId":"*","State":"anse-blade-2","ModelSpriteKey":"Crown_Werewolf_Forge_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.34,"y":0.191,"width":0.147,"height":0.164},{"x":0.799,"y":0.276,"width":0.061,"height":0.147},{"x":0.068,"y":0.236,"width":0.065,"height":0.104}],"DrawSize":{"x":2.0868,"y":2.0868},"DrawOffset":{"x":0.5595,"y":0.4108},"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.429,"y":1.233}},{"NodeId":"yard","Position":{"x":0.4,"y":1.146}},{"NodeId":"forge","Position":{"x":0.404,"y":1.063}}]},
+    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Forge_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.136,"y":0.395,"width":0.089,"height":0.148},{"x":0.772,"y":0.455,"width":0.062,"height":0.094},{"x":0.411,"y":0.405,"width":0.041,"height":0.09},{"x":0.502,"y":0.372,"width":0.042,"height":0.108}],"DrawSize":{"x":2.2261,"y":2.2261},"DrawOffset":{"x":0.6087,"y":0.6624},"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.496,"y":1.192}},{"NodeId":"yard","Position":{"x":0.512,"y":1.058}},{"NodeId":"forge","Position":{"x":0.55,"y":0.942}}]},
+    {"Faction":5,"TemplateId":"*","State":"anse-blade-1","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Forge_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.093,"y":0.055,"width":0.096,"height":0.195},{"x":0.593,"y":0.023,"width":0.088,"height":0.166},{"x":0.829,"y":0.365,"width":0.06,"height":0.146},{"x":0.397,"y":0.283,"width":0.062,"height":0.149},{"x":0.512,"y":0.273,"width":0.047,"height":0.147}],"DrawSize":{"x":2.0051,"y":2.0051},"DrawOffset":{"x":0.582,"y":0.4226},"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.446,"y":1.204}},{"NodeId":"yard","Position":{"x":0.467,"y":1.038}},{"NodeId":"forge","Position":{"x":0.558,"y":0.929}}]},
+    {"Faction":5,"TemplateId":"*","State":"anse-blade-2","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Forge_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.34,"y":0.191,"width":0.147,"height":0.164},{"x":0.799,"y":0.276,"width":0.061,"height":0.147},{"x":0.068,"y":0.236,"width":0.065,"height":0.104}],"DrawSize":{"x":2.0868,"y":2.0868},"DrawOffset":{"x":0.5595,"y":0.4108},"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.429,"y":1.233}},{"NodeId":"yard","Position":{"x":0.4,"y":1.146}},{"NodeId":"forge","Position":{"x":0.404,"y":1.063}}]}
   ],
   "UnoccupiedModels": [
     {
@@ -389,26 +445,36 @@
       "ConnectExternal": true
     },
     {
+      "NodeId": "inner-gate",
+      "Position": {
+        "x": 0.45,
+        "y": 1.146
+      }
+    },
+    {
       "NodeId": "yard",
       "Position": {
-        "x": 0.5,
-        "y": 0.7
-      },
-      "ConnectExternal": false
+        "x": 0.425,
+        "y": 0.912
+      }
     },
     {
       "NodeId": "forge",
       "Position": {
-        "x": 0.89,
-        "y": 0.58
-      },
-      "ConnectExternal": false
+        "x": 0.475,
+        "y": 0.713
+      }
     }
   ],
   "RoadLinks": [
     {
-      "Id": "gate-yard",
+      "Id": "gate-threshold",
       "FromNodeId": "gate",
+      "ToNodeId": "inner-gate"
+    },
+    {
+      "Id": "threshold-yard",
+      "FromNodeId": "inner-gate",
       "ToNodeId": "yard"
     },
     {

@@ -17,7 +17,7 @@ namespace HighLevelWar
         internal static void DispelBurning(CrownUnitState unit)
             {if(unit.Buffs.RemoveAll(buff => buff.Kind == CrownBuffKind.Burning)>0)CrownUnitChanges.Detail(unit);}
 
-        internal static void Stun(CrownBattleState state, CrownUnitState target, int turns)
+        internal static void Stun(CrownBattleState state, CrownUnitState target, int turns, CrownUnitState caster=null)
         {
             CrownAttributeRules.SetTemporary(target, new CrownAttributeSource
             {
@@ -29,7 +29,7 @@ namespace HighLevelWar
             StoreStatus(target, new CrownUnitBuff
             {
                 Kind = CrownBuffKind.Stunned,
-                SourceId = StunnedSource,
+                SourceId = StunnedSource, SourceActorId = caster?.Id??0, SourcePlayer = caster?.Owner??-1,
                 ExpiresOnOwnTurn = checked(OwnTurn(state, target.Owner) + turns -
                     (target.Owner == state.CurrentPlayer ? 1 : 0))
             });
@@ -66,6 +66,8 @@ namespace HighLevelWar
 
         internal static void AddLifeLossLayer(CrownBuffKind kind,CrownUnitState source,CrownUnitState target,string skillId,int amount,int turns,int maximumLayers)
         {
+            if(kind is not (CrownBuffKind.Bleeding or CrownBuffKind.Poisoned) || maximumLayers<1 || turns<1 || amount<1)
+                throw new System.ArgumentException("Invalid life loss layer");
             int count;
             do
             {
@@ -126,15 +128,15 @@ namespace HighLevelWar
                 AttackExcludedTags = ECrownAttackTag.Healing,
                 RollRules = new[] { new CrownAttackRollModifier { Advantage = 1 } }
             });
-            StoreStatus(target, new CrownUnitBuff { Kind = CrownBuffKind.Bloodlust, SourceId = BloodlustSource, SourcePlayer = caster.Owner });
+            StoreStatus(target, new CrownUnitBuff { Kind = CrownBuffKind.Bloodlust, SourceId = BloodlustSource, SourcePlayer = caster.Owner, SourceActorId = caster.Id, EffectAmount = move });
         }
 
         internal static void StoreStatus(CrownUnitState unit, CrownUnitBuff status)
         {
             int index = unit.Buffs.FindIndex(buff => buff.Kind == status.Kind);
-            CrownUnitChanges.Detail(unit);
             if (index < 0) unit.Buffs.Add(status);
             else unit.Buffs[index] = status;
+            CrownUnitChanges.Detail(unit);
         }
     }
 }

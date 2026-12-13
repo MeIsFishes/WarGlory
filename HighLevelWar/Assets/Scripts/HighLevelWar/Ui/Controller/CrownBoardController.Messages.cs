@@ -154,15 +154,9 @@ namespace HighLevelWar
             IncludeDropdown(unitOverview);
             IncludeDropdown(UiApi.GetUiController<CrownUpgradeController>()?.VisibleDropdownFrame);
 
-            if(heroMenu!=null && heroMenu.gameObject.activeInHierarchy)
-            {
-                var heroPreview=UiApi.GetUiController<CrownHeroPreviewController>();
-                var preview=heroPreview?.VisiblePanelFor(heroMenu);
-                if(preview!=null)
-                {
-                    tooltip=heroPreview.ActiveAbilityTooltip ?? preview;
-                }
-            }
+            var preview=UiApi.GetUiController<CrownHeroPreviewController>();
+            var detail=preview?.VisiblePanelFor(heroMenu) ?? preview?.VisiblePanelFor(unitOverview);
+            if(detail!=null)tooltip=detail;
 
             if(tooltip!=null && tooltip.gameObject.activeInHierarchy)
             {

@@ -4,7 +4,7 @@
   "Placeholder": false,
   "SharedGrassEdges": true,
   "UseSharedTransitions": false,
-  "RoadWidth": 0.24,
+  "RoadWidth": 0.17,
   "DrawSize": {
     "x": 2.6,
     "y": 2.6
@@ -13,13 +13,16 @@
     "x": 0.5,
     "y": 0.2
   },
-  "FactionRoads": [{"Faction":5,"Nodes":[{"NodeId":"yard","Position":{"x":0.72,"y":0.73}},{"NodeId":"hall","Position":{"x":0.27,"y":0.586}}]}],
   "Models": [
     {
       "Faction": 0,
       "TemplateId": "anse-recruitment-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Recruitment_Empire_Frame_01",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.822,"y":1.134}},{"NodeId":"yard","Position":{"x":0.59,"y":0.881}},{"NodeId":"hall","Position":{"x":0.271,"y":0.651}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.0257,"y":2.0257},
+      "DrawOffset": {"x":0.4837,"y":0.4779},
       "ConstructionAnimationId": "",
       "ConstructionFullFrame": false,
       "SolidAccents": false,
@@ -45,6 +48,10 @@
       "TemplateId": "anse-recruitment-4",
       "State": "anse-recruitment-1",
       "ModelSpriteKey": "Crown_Anse_Recruitment_Empire_Frame_05",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.842,"y":1.143}},{"NodeId":"yard","Position":{"x":0.702,"y":0.991}},{"NodeId":"hall","Position":{"x":0.54,"y":0.897}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":1.9789,"y":1.9789},
+      "DrawOffset": {"x":0.502,"y":0.417},
       "ConstructionAnimationId": "AnseFaction-Recruitment-Empire-Build",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -70,6 +77,10 @@
       "TemplateId": "anse-recruitment-4",
       "State": "anse-recruitment-2",
       "ModelSpriteKey": "Crown_Anse_Recruitment_Empire_Frame_09",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.857,"y":1.184}},{"NodeId":"yard","Position":{"x":0.722,"y":1.073}},{"NodeId":"hall","Position":{"x":0.592,"y":0.973}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.4337,"y":2.4337},
+      "DrawOffset": {"x":0.4271,"y":0.1722},
       "ConstructionAnimationId": "AnseFaction-Recruitment-Empire-Upgrade",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -95,6 +106,10 @@
       "TemplateId": "anse-recruitment-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Recruitment_Republic_Frame_01",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.782,"y":1.141}},{"NodeId":"yard","Position":{"x":0.632,"y":0.903}},{"NodeId":"hall","Position":{"x":0.233,"y":0.685}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.2799,"y":2.2799},
+      "DrawOffset": {"x":0.5426,"y":0.3769},
       "ConstructionAnimationId": "",
       "ConstructionFullFrame": false,
       "SolidAccents": false,
@@ -120,6 +135,10 @@
       "TemplateId": "anse-recruitment-4",
       "State": "anse-recruitment-1",
       "ModelSpriteKey": "Crown_Anse_Recruitment_Republic_Frame_05",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.817,"y":1.141}},{"NodeId":"yard","Position":{"x":0.706,"y":0.987}},{"NodeId":"hall","Position":{"x":0.618,"y":0.803}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.0706,"y":2.0706},
+      "DrawOffset": {"x":0.4895,"y":0.3756},
       "ConstructionAnimationId": "AnseFaction-Recruitment-Republic-Build",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -145,6 +164,10 @@
       "TemplateId": "anse-recruitment-4",
       "State": "anse-recruitment-2",
       "ModelSpriteKey": "Crown_Anse_Recruitment_Republic_Frame_09",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.831,"y":1.161}},{"NodeId":"yard","Position":{"x":0.706,"y":1.029}},{"NodeId":"hall","Position":{"x":0.622,"y":0.942}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.4574,"y":2.4574},
+      "DrawOffset": {"x":0.4411,"y":0.1681},
       "ConstructionAnimationId": "AnseFaction-Recruitment-Republic-Upgrade",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -170,6 +193,10 @@
       "TemplateId": "anse-recruitment-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Recruitment_Goblin_Frame_01",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.824,"y":1.152}},{"NodeId":"yard","Position":{"x":0.632,"y":0.862}},{"NodeId":"hall","Position":{"x":0.385,"y":0.648}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.1141,"y":2.1141},
+      "DrawOffset": {"x":0.505,"y":0.4459},
       "ConstructionAnimationId": "",
       "ConstructionFullFrame": false,
       "SolidAccents": false,
@@ -195,6 +222,10 @@
       "TemplateId": "anse-recruitment-4",
       "State": "anse-recruitment-1",
       "ModelSpriteKey": "Crown_Anse_Recruitment_Goblin_Frame_05",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.837,"y":1.145}},{"NodeId":"yard","Position":{"x":0.719,"y":0.989}},{"NodeId":"hall","Position":{"x":0.634,"y":0.87}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.0511,"y":2.0511},
+      "DrawOffset": {"x":0.5194,"y":0.4135},
       "ConstructionAnimationId": "AnseFaction-Recruitment-Goblin-Build",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -220,6 +251,10 @@
       "TemplateId": "anse-recruitment-4",
       "State": "anse-recruitment-2",
       "ModelSpriteKey": "Crown_Anse_Recruitment_Goblin_Frame_09",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.846,"y":1.177}},{"NodeId":"yard","Position":{"x":0.744,"y":1.069}},{"NodeId":"hall","Position":{"x":0.648,"y":0.99}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.4279,"y":2.4279},
+      "DrawOffset": {"x":0.4564,"y":0.1872},
       "ConstructionAnimationId": "AnseFaction-Recruitment-Goblin-Upgrade",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -245,6 +280,10 @@
       "TemplateId": "anse-recruitment-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Recruitment_Northern_Frame_01",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.822,"y":1.14}},{"NodeId":"yard","Position":{"x":0.682,"y":0.898}},{"NodeId":"hall","Position":{"x":0.447,"y":0.674}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.3774,"y":2.3774},
+      "DrawOffset": {"x":0.5157,"y":0.4278},
       "ConstructionAnimationId": "",
       "ConstructionFullFrame": false,
       "SolidAccents": false,
@@ -270,6 +309,10 @@
       "TemplateId": "anse-recruitment-4",
       "State": "anse-recruitment-1",
       "ModelSpriteKey": "Crown_Anse_Recruitment_Northern_Frame_05",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.824,"y":1.143}},{"NodeId":"yard","Position":{"x":0.73,"y":0.961}},{"NodeId":"hall","Position":{"x":0.698,"y":0.85}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.1197,"y":2.1197},
+      "DrawOffset": {"x":0.4955,"y":0.3905},
       "ConstructionAnimationId": "AnseFaction-Recruitment-Northern-Build",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -295,6 +338,10 @@
       "TemplateId": "anse-recruitment-4",
       "State": "anse-recruitment-2",
       "ModelSpriteKey": "Crown_Anse_Recruitment_Northern_Frame_09",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.866,"y":1.196}},{"NodeId":"yard","Position":{"x":0.793,"y":1.099}},{"NodeId":"hall","Position":{"x":0.75,"y":1.025}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.5124,"y":2.5124},
+      "DrawOffset": {"x":0.4296,"y":0.1666},
       "ConstructionAnimationId": "AnseFaction-Recruitment-Northern-Upgrade",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -320,6 +367,10 @@
       "TemplateId": "anse-recruitment-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Recruitment_DesertNomads_Empty",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.812,"y":1.14}},{"NodeId":"yard","Position":{"x":0.626,"y":0.896}},{"NodeId":"hall","Position":{"x":0.403,"y":0.612}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.2157,"y":2.2157},
+      "DrawOffset": {"x":0.5039,"y":0.4377},
       "MirrorX": false,
       "SolidAccents": false,
       "TintPalette": 2,
@@ -330,6 +381,10 @@
       "TemplateId": "anse-recruitment-4",
       "State": "anse-recruitment-1",
       "ModelSpriteKey": "Crown_Anse_Recruitment_DesertNomads_Stage1",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.837,"y":1.151}},{"NodeId":"yard","Position":{"x":0.72,"y":0.985}},{"NodeId":"hall","Position":{"x":0.626,"y":0.844}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.1405,"y":2.1405},
+      "DrawOffset": {"x":0.5007,"y":0.4089},
       "MirrorX": false,
       "SolidAccents": false,
       "TintPalette": 2,
@@ -340,17 +395,21 @@
       "TemplateId": "anse-recruitment-4",
       "State": "anse-recruitment-2",
       "ModelSpriteKey": "Crown_Anse_Recruitment_DesertNomads_Stage2",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.838,"y":1.183}},{"NodeId":"yard","Position":{"x":0.767,"y":1.068}},{"NodeId":"hall","Position":{"x":0.732,"y":0.977}}],
+      "RoadWidth": 0.2,
+      "DrawSize": {"x":2.3488,"y":2.3488},
+      "DrawOffset": {"x":0.4392,"y":0.2229},
       "MirrorX": false,
       "SolidAccents": false,
       "TintPalette": 2,
       "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
     },
-    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_Recruitment_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.37,"y":0.41,"width":0.12,"height":0.19},{"x":0.3,"y":0.08,"width":0.13,"height":0.23}],"DrawSize":{"x":2.12,"y":2.12},"DrawOffset":{"x":0.5,"y":0.44}},
-    {"Faction":5,"TemplateId":"*","State":"anse-recruitment-1","ModelSpriteKey":"Crown_Werewolf_Recruitment_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.37,"y":0.41,"width":0.12,"height":0.19},{"x":0.3,"y":0.08,"width":0.13,"height":0.23}],"DrawSize":{"x":2.12,"y":2.12},"DrawOffset":{"x":0.5,"y":0.44}},
-    {"Faction":5,"TemplateId":"*","State":"anse-recruitment-2","ModelSpriteKey":"Crown_Werewolf_Recruitment_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.37,"y":0.41,"width":0.12,"height":0.19},{"x":0.3,"y":0.08,"width":0.13,"height":0.23}],"DrawSize":{"x":2.12,"y":2.12},"DrawOffset":{"x":0.5,"y":0.44}},
-    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Recruitment_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.37,"y":0.41,"width":0.12,"height":0.19},{"x":0.3,"y":0.08,"width":0.13,"height":0.23}],"DrawSize":{"x":2.12,"y":2.12},"DrawOffset":{"x":0.5,"y":0.44}},
-    {"Faction":5,"TemplateId":"*","State":"anse-recruitment-1","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Recruitment_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.37,"y":0.41,"width":0.12,"height":0.19},{"x":0.3,"y":0.08,"width":0.13,"height":0.23}],"DrawSize":{"x":2.12,"y":2.12},"DrawOffset":{"x":0.5,"y":0.44}},
-    {"Faction":5,"TemplateId":"*","State":"anse-recruitment-2","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Recruitment_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.37,"y":0.41,"width":0.12,"height":0.19},{"x":0.3,"y":0.08,"width":0.13,"height":0.23}],"DrawSize":{"x":2.12,"y":2.12},"DrawOffset":{"x":0.5,"y":0.44}}
+    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_Recruitment_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.59,"y":0.53,"width":0.058,"height":0.13},{"x":0.349,"y":0.117,"width":0.074,"height":0.11},{"x":0.44,"y":0.438,"width":0.024,"height":0.068}],"DrawSize":{"x":2.0499,"y":2.0499},"DrawOffset":{"x":0.5606,"y":0.4571},"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.793,"y":1.191}},{"NodeId":"yard","Position":{"x":0.74,"y":0.959}},{"NodeId":"hall","Position":{"x":0.422,"y":0.701}}]},
+    {"Faction":5,"TemplateId":"*","State":"anse-recruitment-1","ModelSpriteKey":"Crown_Werewolf_Recruitment_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.414,"y":0.39,"width":0.05,"height":0.181},{"x":0.585,"y":0.453,"width":0.05,"height":0.188},{"x":0.363,"y":0.097,"width":0.05,"height":0.117}],"DrawSize":{"x":2.0816,"y":2.0816},"DrawOffset":{"x":0.5499,"y":0.41},"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.811,"y":1.211}},{"NodeId":"yard","Position":{"x":0.777,"y":1.057}},{"NodeId":"hall","Position":{"x":0.708,"y":0.901}}]},
+    {"Faction":5,"TemplateId":"*","State":"anse-recruitment-2","ModelSpriteKey":"Crown_Werewolf_Recruitment_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.451,"y":0.266,"width":0.046,"height":0.146},{"x":0.579,"y":0.307,"width":0.045,"height":0.145},{"x":0.279,"y":0.901,"width":0.11,"height":0.073},{"x":0.421,"y":0.044,"width":0.043,"height":0.086},{"x":0.711,"y":0.273,"width":0.041,"height":0.051}],"DrawSize":{"x":2.6,"y":2.6},"DrawOffset":{"x":0.5263,"y":0.1096},"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.801,"y":1.268}},{"NodeId":"yard","Position":{"x":0.76,"y":1.095}},{"NodeId":"hall","Position":{"x":0.713,"y":0.973}}]},
+    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Recruitment_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.59,"y":0.53,"width":0.058,"height":0.13},{"x":0.349,"y":0.117,"width":0.074,"height":0.11},{"x":0.44,"y":0.438,"width":0.024,"height":0.068}],"DrawSize":{"x":2.0499,"y":2.0499},"DrawOffset":{"x":0.5606,"y":0.4571},"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.793,"y":1.191}},{"NodeId":"yard","Position":{"x":0.74,"y":0.959}},{"NodeId":"hall","Position":{"x":0.422,"y":0.701}}]},
+    {"Faction":5,"TemplateId":"*","State":"anse-recruitment-1","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Recruitment_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.414,"y":0.39,"width":0.05,"height":0.181},{"x":0.585,"y":0.453,"width":0.05,"height":0.188},{"x":0.363,"y":0.097,"width":0.05,"height":0.117}],"DrawSize":{"x":2.0816,"y":2.0816},"DrawOffset":{"x":0.5499,"y":0.41},"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.811,"y":1.211}},{"NodeId":"yard","Position":{"x":0.777,"y":1.057}},{"NodeId":"hall","Position":{"x":0.708,"y":0.901}}]},
+    {"Faction":5,"TemplateId":"*","State":"anse-recruitment-2","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Recruitment_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.451,"y":0.266,"width":0.046,"height":0.146},{"x":0.579,"y":0.307,"width":0.045,"height":0.145},{"x":0.279,"y":0.901,"width":0.11,"height":0.073},{"x":0.421,"y":0.044,"width":0.043,"height":0.086},{"x":0.711,"y":0.273,"width":0.041,"height":0.051}],"DrawSize":{"x":2.6,"y":2.6},"DrawOffset":{"x":0.5263,"y":0.1096},"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.801,"y":1.268}},{"NodeId":"yard","Position":{"x":0.76,"y":1.095}},{"NodeId":"hall","Position":{"x":0.713,"y":0.973}}]}
   ],
   "UnoccupiedModels": [
     {
@@ -389,26 +448,36 @@
       "ConnectExternal": true
     },
     {
+      "NodeId": "inner-gate",
+      "Position": {
+        "x": 0.978,
+        "y": 0.979
+      }
+    },
+    {
       "NodeId": "yard",
       "Position": {
-        "x": 0.5,
-        "y": 0.7
-      },
-      "ConnectExternal": false
+        "x": 0.691,
+        "y": 0.745
+      }
     },
     {
       "NodeId": "hall",
       "Position": {
-        "x": 0.3,
-        "y": 0.46
-      },
-      "ConnectExternal": false
+        "x": 0.204,
+        "y": 0.532
+      }
     }
   ],
   "RoadLinks": [
     {
-      "Id": "gate-yard",
+      "Id": "gate-threshold",
       "FromNodeId": "gate",
+      "ToNodeId": "inner-gate"
+    },
+    {
+      "Id": "threshold-yard",
+      "FromNodeId": "inner-gate",
       "ToNodeId": "yard"
     },
     {

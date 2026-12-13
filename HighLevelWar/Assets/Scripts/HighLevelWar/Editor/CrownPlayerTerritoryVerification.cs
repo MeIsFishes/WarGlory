@@ -128,10 +128,50 @@ namespace HighLevelWar.Editor
                 var unit=CrownEconomyRules.AddUnit(state,"Empire_Spearman",4,new CrownCell(10,5),false);
                 var units=owner.GetRawComponent<CrownPlayerUnitsComponent>();
                 Check(units.Units.Count==1 && ReferenceEquals(units.Units[0],unit),"ordinary unit spawn updates the owning entity roster");
+                var component=battle.UnitEntities[unit.Id].GetRawComponent<CrownUnitBuffComponent>();
+                Check(component.UnitId==unit.Id && ReferenceEquals(component.Buffs,unit.Buffs),"spawn binds a single shared buff list");
+                int armor=CrownBoardRules.UnitData(unit).Armor;
+                int savedTurn=state.Armies[4].Info.OwnTurn;
+                var protection=new CrownAttributeSource{Id="proof-ward",Description="Ward",
+                    Changes={new CrownAttributeChange{Attribute=ECrownAttribute.Armor,Flat=1,Multiplier=1}}};
+                void Ward(int duration)=>CrownBuffRules.AddTimed(state,unit,unit,protection,duration,
+                    "Crown_Tech_empire_iron_shield","Armor per layer",maxStacks:2);
+                Ward(1);Ward(2);Ward(1);
+                var visible=new List<CrownUnitBuff>();
+                CrownBuffRules.CollectVisible(unit,visible);
+                var ward=visible.Single(x=>x.SourceId=="buff:proof-ward");
+                Check(ward.Stacks==2 && ward.SourceActorId==unit.Id && ward.SourcePlayer==4 &&
+                    CrownBuffRules.RemainingTurns(state,unit,ward)==2 && !ward.Negative && ward.EffectDescription=="Armor per layer",
+                    "layer cap, longer refresh, origin and tooltip fields");
+                Check(CrownBoardRules.UnitData(unit).Armor==armor+2 && protection.Changes[0].Flat==1,
+                    "stacked attributes use one effective source without changing the template");
+                var saved=UnityEngine.JsonUtility.FromJson<CrownUnitBuff>(UnityEngine.JsonUtility.ToJson(ward));
+                Check(saved.IconKey==ward.IconKey && saved.Stacks==2 && saved.ExpiresOnOwnTurn==ward.ExpiresOnOwnTurn,
+                    "buff fields survive a snapshot round trip");
+                Check(CrownBuffRules.RemoveTimed(unit,protection.Id) && !CrownBuffRules.RemoveTimed(unit,protection.Id) &&
+                    CrownBoardRules.UnitData(unit).Armor==armor,"dispel restores attributes and is idempotent");
+                protection.Changes[0]=new CrownAttributeChange{Attribute=ECrownAttribute.Armor,Flat=-1,Multiplier=1};
+                CrownBuffRules.AddTimed(state,unit,unit,protection,1,"Crown_Tech_republic_armor_shred","Reduced armor",true);
+                Check(component.Buffs.Any(x=>x.Negative) && CrownBoardRules.UnitData(unit).Armor==armor-1,"debuff reduces effective armor");
+                state.Armies[4].Info.OwnTurn=savedTurn+1;
+                CrownBuffRules.Dispatch(state,CrownCombatEventKind.OwnTurnEnded,player:4);
+                state.Armies[4].Info.OwnTurn=savedTurn;
+                Check(!unit.Buffs.Exists(x=>x.SourceId=="buff:proof-ward") && CrownBoardRules.UnitData(unit).Armor==armor,
+                    "own turn expiry removes the status and its attribute source");
+                CrownBuffRules.ApplyFrozen(state,unit,unit);
+                CrownBuffRules.CollectVisible(unit,visible);
+                var frozen=visible.Single(b=>b.Kind==CrownBuffKind.Frozen);
+                Check(frozen.Negative && frozen.IconKey=="Crown_Buff_Frozen" && frozen.SourceActorId==unit.Id &&
+                    CrownBuffRules.DisplayStacks(frozen)==1,"legacy frozen effect exposes its icon and source");
+                Ward(1);
                 CrownTemporaryShieldRules.Absorb(unit,unit.Hp+unit.Shield+unit.TemporaryShield);
                 Check(units.Units.Count==0,"authoritative fatal damage removes the unit from its player's roster before pool reuse");
                 CrownUnitChanges.Notify(state,CrownUnitChangeKind.Removed,unit);state.Units.Remove(unit);unit.CollectToPool();
+                Check(battle.UnitEntities.Count==0 && component.Buffs==null,"withdrawal releases the buff component");
                 unit=CrownEconomyRules.AddUnit(state,"Empire_Spearman",4,new CrownCell(10,5),false);
+                Check(!unit.Buffs.Exists(x=>x.SourceId=="buff:proof-ward") &&
+                    ReferenceEquals(battle.UnitEntities[unit.Id].GetRawComponent<CrownUnitBuffComponent>().Buffs,unit.Buffs),
+                    "pooled unit and component retain no old buffs");
                 CrownUnitChanges.Notify(state,CrownUnitChangeKind.Removed,unit);state.Units.Remove(unit);unit.CollectToPool();
                 Check(units.Units.Count==0,"withdrawal removes roster references before the pooled unit is collected");
                 unit=CrownEconomyRules.AddUnit(state,"Empire_Spearman",1,new CrownCell(10,5),false);

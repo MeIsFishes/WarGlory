@@ -4,7 +4,8 @@
 
 配置ID：`Republic_PistolCavalry`。阵营：共和国。
 
-一句话描述：身披胸甲的共和国精锐骑兵，以短程手枪压制敌人，装填间隙使用马刀近战。
+> 城外练马时，披胸甲的骑手常绕着靶子兜圈。<br>
+> 他们能快速迂回到侧翼，用手枪近距离射击。装填耗时较长，期间仍可用马刀近战。
 
 名称键：`CROWN_UNIT_REP_PCV_DISPLAYNAME`；描述键：`CROWN_UNIT_REP_PCV_DESCRIPTION`。
 

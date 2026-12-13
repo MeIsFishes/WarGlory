@@ -25,7 +25,9 @@ namespace HighLevelWar
             foreach(string id in role.AllowedUnits)
             {
                 var row=role.Tactics.Unit(id);var unit=DataApi.GetData<CrownUnitCsvData>(id);
-                if(row==null || unit==null || Array.IndexOf(unit.AttackIds,row.PrimaryAttackId)<0)return "Missing unit tactical configuration: "+id;
+                if(row==null || unit==null || (unit.AttackIds.Length==0
+                    ?!string.IsNullOrEmpty(row.PrimaryAttackId)
+                    :Array.IndexOf(unit.AttackIds,row.PrimaryAttackId)<0))return "Missing unit tactical configuration: "+id;
                 problem=TaskApi.ValidateImmediateDefinition(row.BehaviorTask,typeof(TaskContextCrownUnit),NodeProblem);
                 if(problem!=null)return problem;
                 foreach(string key in new[]{row.TargetTask,row.PositionTask,row.MarchScoreTask,row.AfterMarchAttackTask})

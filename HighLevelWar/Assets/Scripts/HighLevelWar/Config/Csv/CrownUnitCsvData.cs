@@ -89,7 +89,8 @@ namespace HighLevelWar
             KillExperience=string.IsNullOrWhiteSpace(killExperience)?(int?)null:int.Parse(killExperience,System.Globalization.NumberStyles.Integer,System.Globalization.CultureInfo.InvariantCulture);
             SkillIds=GetStringFromKey(nameof(SkillIds)).Split(new[]{';'},StringSplitOptions.RemoveEmptyEntries);
             AllowedSpRecoverySources=GetStringFromKey(nameof(AllowedSpRecoverySources),"").Split(';',StringSplitOptions.RemoveEmptyEntries);
-            AttackIds=GetStringFromKey(nameof(AttackIds)).Split(';');
+            string attacks=GetStringFromKey(nameof(AttackIds),"");
+            AttackIds=attacks.Length==0?Array.Empty<string>():attacks.Split(';');
             Tags=ECrownUnitTag.None;
             foreach (var tag in GetStringFromKey(nameof(Tags)).Split(';'))
                 if (!string.IsNullOrEmpty(tag)) Tags |= (ECrownUnitTag)Enum.Parse(typeof(ECrownUnitTag), tag);
@@ -142,7 +143,7 @@ namespace HighLevelWar
             if (string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(AvatarKey) || FootprintWidth<1 || FootprintHeight<1 || Tier<1 || Tier>3 || Hp<1 ||
                 Armor<0 || Shield<0 || Move<0 || SpMax<0 || SpRecovery<0 ||
                 GoldUpkeep<0 || Tribute<0 || KillExperience<0 || ProductionCount<1 || Unique && ProductionCount!=1 ||
-                Food<0 || Gold<0 || Supply<0 || !IsSummon && Supply==0 || AttackIds==null || AttackIds.Length==0)
+                Food<0 || Gold<0 || Supply<0 || !IsSummon && Supply==0 || AttackIds==null)
                 throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0481") + Id);
             var ids=new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
             foreach(var id in AttackIds)if(string.IsNullOrWhiteSpace(id) || !ids.Add(id))throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0482")+Id);

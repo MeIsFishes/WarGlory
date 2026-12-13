@@ -71,6 +71,7 @@ Material:
     - _ContactShadow: 0.3
     - _GroundCutCount: 0
     - _OwnershipTint: 0
+    - _ReceiveGroundShadow: 0
     - _RegionClip: 0
     - _RoofStraw: 0
     - _SettlementFrameTintProfile: 0

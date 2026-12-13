@@ -108,7 +108,7 @@
 | TaskOnceCrownSkillAttack.md | HighLevelWar.TaskOnceCrownSkillAttack | TaskOnceBase | 技能效果 | 将既定目标交给共享攻击或治疗结算并派发技能局部死亡回调。 |
 | TaskOnceCrownSkillAnimation.md | HighLevelWar.TaskOnceCrownSkillAnimation | TaskOnceBase | 技能表现 | 复核资格后提交施法者姿态或独立叠层事件。 |
 | TaskOnceCrownSkillFreezeHits.md | HighLevelWar.TaskOnceCrownSkillFreezeHits | TaskOnceBase | 技能效果 | 为本次真实命中的存活敌人去重附加标准冰冻。 |
-| TaskOnceCrownSkillRemoveBuff.md | HighLevelWar.TaskOnceCrownSkillRemoveBuff | TaskOnceBase | 技能效果 | 实际移除指定Buff才标记技能生效，并请求配置动画。 |
+| TaskOnceCrownSkillRemoveBuff.md | HighLevelWar.TaskOnceCrownSkillRemoveBuff | TaskOnceBase | 技能效果 | 移除指定Buff及其关联临时属性，实际移除才标记生效并请求配置动画。 |
 | `TaskOnceCrownKillReward.md` | `HighLevelWar.TaskOnceCrownKillReward` | `TaskOnceBase` | 击杀奖励 | 整体死亡确定后发放本人回复或队友即时治疗与延期基础伤害。 |
 | TaskOnceCrownModelFacts.md | HighLevelWar.TaskOnceCrownModelFacts | TaskOnceBase | 模型条件 | 读取等级、科技、升级及施工状态，不改游戏状态。 |
 | TaskOnceCrownSummon.md | HighLevelWar.TaskOnceCrownSummon | TaskOnceBase | 持续施工 | 同步登记或取消施工，持久状态由单位拥有。 |
@@ -151,7 +151,7 @@
 | TaskOnceCrownImpactFootprintScale.md | HighLevelWar.TaskOnceCrownImpactFootprintScale | TaskOnceBase | 目标命中特效 | 按附着单位占地短边提交等比缩放与脚底定位样式。 |
 | TaskOnceCrownGroundImpactPlacement.md | HighLevelWar.TaskOnceCrownGroundImpactPlacement | TaskOnceBase | 目标命中特效 | 提交命中格内偏移和射击朝向镜像。 |
 | TaskOnceCrownSkillKnighthood.md | HighLevelWar.TaskOnceCrownSkillKnighthood | TaskOnceBase | 授勋 | 为合法友方骑兵登记持续授勋来源。 |
-| TaskOnceCrownSkillTimedAttributes.md | HighLevelWar.TaskOnceCrownSkillTimedAttributes | TaskOnceBase | 主动限时属性 | 为自身、命中单位或选定友军登记限时属性并按配置到期。 |
+| TaskOnceCrownSkillTimedAttributes.md | HighLevelWar.TaskOnceCrownSkillTimedAttributes | TaskOnceBase | 主动限时属性 | 为自身、命中单位或选定友军登记限时属性、施法者和图标并按配置到期。 |
 | TaskOnceCrownPrayer.md | HighLevelWar.TaskOnceCrownPrayer | TaskOnceBase | 持续治疗 | 同步登记友方单体祷告，跨回合由单位Channel维护。 |
 | [TaskOnceCrownSkillHornCells](TaskOnceCrownSkillHornCells.md) | HighLevelWar.TaskOnceCrownSkillHornCells | TaskOnceBase | 技能查询 | 只读抓取区与完整轴对称落点。 |
 | [TaskOnceCrownSkillContactCharge](TaskOnceCrownSkillContactCharge.md) | HighLevelWar.TaskOnceCrownSkillContactCharge | TaskOnceBase | 技能效果 | 沿正交路线提交冲锋和接触交锋。 |

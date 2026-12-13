@@ -32,6 +32,20 @@ namespace HighLevelWar
         public ECrownSkillType SkillType;
         public int SpCost,Cooldown,GoldCost,FoodCost;
         public TaskBlackboardInjection CastCellBlackboard=TaskBlackboardInjection.Empty,TargetBlackboard=TaskBlackboardInjection.Empty,EffectBlackboard=TaskBlackboardInjection.Empty;
+        // Custom effects carry their own payload in the task input. Normal weapon impacts (charge)
+        // keep using the equipped attack and are not a second skill attack.
+        public string PayloadId
+        {
+            get
+            {
+                if(IsPassive)return null;
+                if(!string.IsNullOrEmpty(AttackId))return AttackId;
+                foreach(var entry in EffectBlackboard.Entries)
+                    if(entry.Key is "AttackId" or "HealingAttackId" or "TossImpactAttackId" or "RelocationHealAttackId")
+                        return entry.StringValue;
+                return null;
+            }
+        }
         public string DisplayName=>LocApi.GetLocText(NameKey);
         public string Description=>CrownTechnologyText.Get(DescriptionKey,IsPassive?PassiveBlackboard:EffectBlackboard,this);
         public override string GetDataGroup()=>"Crown";

@@ -763,7 +763,7 @@ namespace HighLevelWar
                     if(result.Gold>=upkeep)
                     {
                         result.Gold-=upkeep;result.PaidUpkeepGold=checked(result.PaidUpkeepGold+upkeep);
-                        if(applyRepairs)unit.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.Arrears);
+                        if(applyRepairs)CrownBuffRules.Remove(unit,CrownBuffKind.Arrears);
                     }
                     else
                     {

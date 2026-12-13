@@ -33,7 +33,7 @@ namespace HighLevelWar
         public static CrownAttackDescription DescribeAttack(ICrownUnitStats unit,string id) => DescribeAttack(unit,id,null);
 
         internal static CrownAttackDescription DescribeAttack(ICrownUnitStats unit,string id,Func<string,string,bool,string> formatRow,
-            Func<bool,string,string,int,string> formatRoll=null,Func<string,string> formatDetails=null)
+            Func<bool,string,string,int,string> formatRoll=null,Func<string,string> formatDetails=null,bool skill=false)
         {
             var attack=new CrownAttackProfile(unit,id);var definition=attack.Definition;
             string damageLabel=LocApi.GetLocText(definition.IsHealing?"CROWN_TEXT_0061":"CROWN_ATTACK_TOOLTIP_DAMAGE");
@@ -98,24 +98,29 @@ namespace HighLevelWar
             FlushDetails();
             if(formatRow!=null)AddBasic(attackTags);
 
-            AddBasic(Row("CROWN_ATTACK_ATTRIBUTE_RANGE",AttackInterval(attack.MinRange,attack.MaxRange)));
-            AddModifiers(ECrownAttribute.MinRange,definition.IsHealing?ECrownAttribute.HealRange:ECrownAttribute.MaxRange,
-                LocApi.GetLocText("CROWN_TEXT_0857"),definition.MinRange,definition.MaxRange,definition.Tags,ignoreLow:definition.IsHealing);
-            FlushDetails();
+            // Skill range comes from its casting graph.
+            if(!skill)
+            {
+                AddBasic(Row("CROWN_ATTACK_ATTRIBUTE_RANGE",AttackInterval(attack.MinRange,attack.MaxRange)));
+                AddModifiers(ECrownAttribute.MinRange,definition.IsHealing?ECrownAttribute.HealRange:ECrownAttribute.MaxRange,
+                    LocApi.GetLocText("CROWN_TEXT_0857"),definition.MinRange,definition.MaxRange,attack.EffectiveTags,ignoreLow:definition.IsHealing);
+                FlushDetails();
+            }
 
             AddModifiers(ECrownAttribute.Strikes,ECrownAttribute.Strikes,AttributeName(ECrownAttribute.Strikes),
-                definition.Strikes,definition.Strikes,definition.Tags);
+                definition.Strikes,definition.Strikes,attack.EffectiveTags);
             if(attack.Strikes!=1 || (inlineDetails && details.Length>0))
                 AddBasic(Row("CROWN_ATTACK_ATTRIBUTE_STRIKES",attack.Strikes.ToString()));
             FlushDetails();
-            if(definition.Scatter)
+            // Skill target tasks select the landing cells, independent of the ordinary scatter count.
+            if(!skill && definition.Scatter)
             {
                 AddBasic(Row("CROWN_ATTACK_ATTRIBUTE_SCATTER",attack.ScatterCount.ToString()));
                 AddModifiers(ECrownAttribute.ScatterCount,ECrownAttribute.ScatterCount,
-                    LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_SCATTER"),definition.ScatterCount,definition.ScatterCount,definition.Tags);
+                    LocApi.GetLocText("CROWN_ATTACK_TOOLTIP_SCATTER"),definition.ScatterCount,definition.ScatterCount,attack.EffectiveTags);
                 FlushDetails();
             }
-            if(definition.SkillOnly)AddBasic(LocApi.GetLocText("CROWN_ATTACK_ATTRIBUTE_SKILL"));
+            if(!skill && definition.SkillOnly)AddBasic(LocApi.GetLocText("CROWN_ATTACK_ATTRIBUTE_SKILL"));
             if(definition.Reload)AddBasic(Row("CROWN_ATTACK_TOOLTIP_RELOAD",attack.ReloadTurns.ToString()));
             if(!inlineDetails)AddConditionalBonuses();
             if(!definition.IsHealing)

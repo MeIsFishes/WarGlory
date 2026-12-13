@@ -2,7 +2,10 @@
 
 ## 1. 基本信息与一句话描述
 
-单位 `Goblin_GrizzikFusion_WandererSoulReaper` 属于铁冠王的「游荡者＋长矛手＋野猪」召唤配方。骑野猪挥动长柄镰刀。由铁冠王召唤。
+单位 `Goblin_GrizzikFusion_WandererSoulReaper` 属于铁冠王的「游荡者＋长矛手＋野猪」召唤配方。
+
+> 索魂人回营，常顺路割些草铺床。<br>
+> 他骑野猪挥动长柄镰刀，移动快，对骑兵和飞行单位的近战伤害较高，适合拦截侧翼来敌。
 
 ## 2. 单位定位
 

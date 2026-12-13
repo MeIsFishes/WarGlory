@@ -16,7 +16,8 @@ namespace HighLevelWar
             var divider=CrownUiEditor.Image("Divider",root,0,0,0,1,new Color(.52f,.43f,.28f,.24f)).rectTransform;
             divider.anchorMin=new Vector2(0,0);divider.anchorMax=new Vector2(1,0);divider.anchoredPosition=new Vector2(0,1);
             view.Divider=divider;
-            var hover=view.Background.gameObject.AddComponent<UiEventListener>();hover.ForwardScrollDrag=true;
+            view.Hover=root.gameObject.AddComponent<UiEventListener>();
+            view.Hover.ForwardScrollDrag=true;
             view.Portrait=CrownUiEditor.Image("Portrait",root,-286,0,84,88,Color.white);view.Portrait.preserveAspect=true;
             view.Name=CrownUnitBonusUiParts.Text("Name",root,"",-139,0,196,42,28,true,true);
             view.Reason=CrownUnitBonusUiParts.Text("Reason",root,"",-139,-34,196,22,16,true,true);

@@ -2,7 +2,10 @@
 
 ## 1. 基本信息与一句话描述
 
-单位 `Goblin_GrizzikFusion_WandererOgreSpearman` 属于铁冠王的「游荡者＋长矛手＋食人魔」召唤配方。以削尖长木杆刺击的食人魔。由铁冠王召唤。
+单位 `Goblin_GrizzikFusion_WandererOgreSpearman` 属于铁冠王的「游荡者＋长矛手＋食人魔」召唤配方。
+
+> 这食人魔接刺客的活，偏要挑骑高头大马的显眼目标。<br>
+> 他用削尖的长木杆刺击，近战威力强，尤其克制骑兵，反击伤害只有平时的一半。
 
 ## 2. 单位定位
 

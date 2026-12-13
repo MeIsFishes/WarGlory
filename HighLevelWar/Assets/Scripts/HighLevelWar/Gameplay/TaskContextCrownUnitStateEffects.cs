@@ -28,9 +28,8 @@ namespace HighLevelWar
             CrownSkillUtility.RequestAnimation(context);
             if(delay>0)
             {
-                unit.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.PendingAttributeSource,SourceId=id,DisplayName=context.Skill.DisplayName,
+                CrownBuffRules.StoreStatus(unit,new CrownUnitBuff{Kind=CrownBuffKind.PendingAttributeSource,SourceId=id,DisplayName=context.Skill.DisplayName,
                     StartsOnOwnTurn=checked(CrownBuffRules.OwnTurn(context.State,unit.Owner)+delay),ScheduledSource=source});
-                CrownUnitChanges.Detail(unit);
             }
             else if(remove)CrownAttributeRules.RemoveTemporary(unit,id);
             else CrownAttributeRules.SetTemporary(unit,source);

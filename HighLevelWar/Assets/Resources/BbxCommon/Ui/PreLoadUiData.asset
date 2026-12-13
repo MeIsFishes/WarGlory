@@ -131,3 +131,9 @@ MonoBehaviour:
     - Key: HighLevelWar.CrownGlobalSkillController
       Value:
         UiViewPrefabPath: Crown/UI/CrownGlobalSkill
+    - Key: HighLevelWar.CrownUnitStatusController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownUnitStatus
+    - Key: HighLevelWar.CrownProductionEntryController
+      Value:
+        UiViewPrefabPath: Crown/UI/CrownProductionEntry

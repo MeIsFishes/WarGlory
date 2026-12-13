@@ -50,6 +50,13 @@ namespace HighLevelWar
                 foreach (string skillId in data.SkillIds) CrownSkillRules.Grant(subject, skillId);
                 if (state != null) CrownTechnologyRules.ApplyOwnedToUnit(state, subject);
                 stats.CopyFrom(ForUnit(subject));
+                // Grant appends to the configured skills. Reuse the CSV array unless technology granted more.
+                stats.SpawnSkillIds=data.SkillIds;
+                if(subject.Skills.Count!=data.SkillIds.Length)
+                {
+                    stats.SpawnSkillIds=new string[subject.Skills.Count];
+                    for(int i=0;i<subject.Skills.Count;i++)stats.SpawnSkillIds[i]=subject.Skills[i].Id;
+                }
             }
             finally { subject.CollectToPool(); }
         }
@@ -88,8 +95,15 @@ namespace HighLevelWar
             if (unit.AttributeSources == null) throw new ArgumentException("Missing unit attribute sources");
             // Older battle states serialized the former incoming advantage on the frozen source.
             foreach(var source in unit.AttributeSources)
+            {
                 if(source.Id==CrownBuffRules.FrozenSourceId && source.IncomingRollRules?.Length>0)
                     source.IncomingRollRules=Array.Empty<CrownAttackRollModifier>();
+                // Saved weapon changes used to include the model's skill-only payloads.
+                if(source.AttackIdsOverride is { Length: >0 } ids && source.Id?.StartsWith("weapon:",StringComparison.Ordinal)==true &&
+                    Array.Exists(ids,IsSkillPayload))
+                    source.AttackIdsOverride=Array.FindAll(ids,id=>!IsSkillPayload(id));
+            }
+            static bool IsSkillPayload(string id)=>DataApi.GetData<CrownAttackCsvData>(id)?.SkillOnly==true;
             if(unit.HeroUpgrades.Count>0)CrownHeroRules.ValidateUpgradeSelection(unit.HeroUpgrades);
             var data = DataApi.GetData<CrownUnitCsvData>(unit.UnitId)
                 ?? throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0064") + unit.UnitId);
@@ -120,7 +134,7 @@ namespace HighLevelWar
                 foreach(var source in temporary)
                     if(source.AttackIdsOverride!=null && source.AppliesToModel(stats.Model) && source.Applies(stats))
                         stats.SetAttackOverrides(source.AttackIdsOverride);
-            stats.SelectAttack(subject?.Summon?.AttackId);
+            stats.SelectSummonAttack(subject?.Summon);
             var permanent=permanentOverride ?? army?.Progression.AttributeSources;
             if (permanent != null) foreach (var source in permanent) stats.AddTags(source);
             if (temporary != null) foreach (var source in temporary) stats.AddTags(source);

@@ -21,6 +21,26 @@ namespace HighLevelWar
         public CrownPlayerProgression Progression=new();
         public CrownPlayerAi Ai=new();
     }
+    // Live units and their serializable rule records share one collection, as player components do.
+    public sealed class CrownUnitBuffComponent : EcsRawComponent
+    {
+        public int UnitId { get; private set; }
+        public IReadOnlyList<CrownUnitBuff> Buffs { get; private set; }
+
+        internal void Bind(CrownUnitState unit)
+        {
+            UnitId=unit.Id;
+            Buffs=unit.Buffs;
+        }
+
+        protected override void OnComponentCollect()
+        {
+            // A surviving hero may still own persistent counters after leaving the board.
+            Buffs=null;
+            UnitId=0;
+        }
+    }
+
     [Serializable] public sealed class CrownUnitState : PooledObject
     {
         public int HeroLevel,HeroExperience,HeroUpgradePoints;
@@ -59,7 +79,7 @@ namespace HighLevelWar
         public int NextAttackTurn
         {
             get {int turn=0;foreach(var buff in Buffs)if(buff.Kind==CrownBuffKind.AttackBlocked)turn=Math.Max(turn,buff.ExpiresOnOwnTurn);return turn;}
-            set {Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.AttackBlocked);if(value>0)CrownBuffRules.Apply(this,CrownBuffKind.AttackBlocked,value);}
+            set => CrownBuffRules.SetReload(this,value);
         }
         public string UnitId,CaptureBuilding;
         public CrownCell Cell;
@@ -314,6 +334,7 @@ namespace HighLevelWar
         public bool UnitOrdersLocked=>Terrain?.Factions?.UnitOrdersLocked==true;
         public CrownBattleState State;
         public readonly Dictionary<int,Unity.Entities.Entity> Players=new();
+        public readonly Dictionary<int,Unity.Entities.Entity> UnitEntities=new();
         public readonly Queue<CrownAction> Commands=new();
         public readonly List<CrownMoveFlight> Movements=new();
         public CrownMoveFlight MovementFor(int id)=>Movements.Find(m=>m.Action.Unit==id);

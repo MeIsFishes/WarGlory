@@ -26,7 +26,7 @@ namespace HighLevelWar.Editor
             var skill=DataApi.GetData<CrownSkillCsvData>("goblin-mortar");
             var attack=DataApi.GetData<CrownAttackCsvData>(skill.AttackId);
             Check(definition.Tier==1 && definition.Gold==80 && definition.Food==0 && definition.Hp==20 && definition.Supply==4,"recruitment and unit values");
-            Check(attack.SkillOnly && attack.DamageMin==10 && attack.DamageMax==14 && attack.MinRange==3 && attack.MaxRange==5 && !attack.Reload && attack.ReloadTurns==0,"skill-only payload values and no reload buff");
+            Check(definition.AttackIds.Length==0 && attack.SkillOnly && attack.DamageMin==11 && attack.DamageMax==15 && attack.MinRange==3 && attack.MaxRange==5 && !attack.Reload && attack.ReloadTurns==0,"skill-only payload values and no reload buff");
             Check(skill.Cooldown==0 && skill.SpCost==0 && skill.UsesAttackAction,"no cooldown and attack action");
             Check(definition.SupportsFaction(CrownFaction.Goblin),"Goblin recruitment roster");
             Check(definition.FootprintWidth==1 && definition.FootprintHeight==1,"single-cell footprint");

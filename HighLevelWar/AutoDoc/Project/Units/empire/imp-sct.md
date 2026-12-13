@@ -4,7 +4,8 @@
 
 配置ID：`Empire_ScoutCavalry`。阵营：帝国。
 
-一句话描述：斥候骑马往返于边境哨站，熟悉军队前方的道路。他们行动迅速，适合侦察、抢占村庄和迂回突袭。
+> 常年往返边哨，斥候熟知通往村庄的近路。<br>
+> 他们行动迅速，能抢占村庄或绕到敌后挥剑突袭，但缺乏护甲，不宜久战。
 
 名称键：`CROWN_UNIT_IMP_SCT_DISPLAYNAME`；描述键：`CROWN_UNIT_IMP_SCT_DESCRIPTION`。
 

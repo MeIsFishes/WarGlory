@@ -19,8 +19,8 @@ namespace HighLevelWar
                         throw new InvalidOperationException("Missing model death audio: "+row.Id+" / "+key);
                 if(row.AttackIdsOverride!=null)
                     foreach(string id in row.AttackIdsOverride)
-                        if(DataApi.GetData<CrownAttackCsvData>(id)==null)
-                            throw new InvalidOperationException("Missing model attack: "+row.Id+" / "+id);
+                        if(DataApi.GetData<CrownAttackCsvData>(id) is not { SkillOnly:false })
+                            throw new InvalidOperationException("Invalid ordinary model attack: "+row.Id+" / "+id);
                 if(!string.IsNullOrEmpty(row.ConditionTask))
                 {
                     string error=TaskApi.ValidateImmediateDefinition(row.ConditionTask,typeof(TaskContextCrownUnitModel));
@@ -40,6 +40,9 @@ namespace HighLevelWar
             }
             foreach(var unit in DataApi.GetEnumerator<CrownUnitCsvData>())
             {
+                foreach(string id in unit.AttackIds)
+                    if(DataApi.GetData<CrownAttackCsvData>(id) is not { SkillOnly:false })
+                        throw new InvalidOperationException("Invalid ordinary unit attack: "+unit.Id+" / "+id);
                 int defaults=0;
                 foreach(var row in DataApi.GetEnumerator<CrownUnitModelCsvData>())if(row.UnitId==unit.Id && row.Priority==0)defaults++;
                 if(defaults!=1)throw new InvalidOperationException("Exactly one default unit model required: "+unit.Id);

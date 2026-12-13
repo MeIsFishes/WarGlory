@@ -19,7 +19,7 @@ namespace HighLevelWar
         public string DamageSourceAttackId;
         public double DamageMultiplier=1;
         public TaskBlackboardInjection BuildBlackboard;
-        public string DisplayNameKey;
+        public string DisplayNameKey,IconKey;
         public string DisplayName { get => LocApi.GetLocText(DisplayNameKey); set => DisplayNameKey=value; }
         public CrownAttackTarget Target;
         public CrownDamageType DamageType;
@@ -63,6 +63,8 @@ namespace HighLevelWar
         protected override void ReadLine()
         {
             Id=GetStringFromKey(nameof(Id)); DisplayName=GetStringFromKey(nameof(DisplayName));
+            IconKey=GetStringFromKey(nameof(IconKey));
+            if(string.IsNullOrWhiteSpace(IconKey))throw new ArgumentException("Missing attack icon: "+Id);
             DamageSourceAttackId=GetStringFromKey(nameof(DamageSourceAttackId),"");
             string multiplier=GetStringFromKey(nameof(DamageMultiplier),"");
             DamageMultiplier=multiplier.Length==0?1:double.Parse(multiplier,CultureInfo.InvariantCulture);

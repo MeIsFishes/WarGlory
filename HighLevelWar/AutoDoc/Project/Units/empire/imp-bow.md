@@ -4,7 +4,8 @@
 
 配置ID：`Empire_Archer`。阵营：帝国。
 
-一句话描述：来自林地与猎场的弓手，将狩猎本领带上战场。他们擅长在后排射击，也能威胁空中的敌人。
+> 帝国的弓手多是林间射惯了飞鸟的猎手。<br>
+> 他们能从后排放箭，对飞行单位造成额外伤害。近身时只能用小刀自卫。
 
 名称键：`CROWN_UNIT_IMP_BOW_DISPLAYNAME`；描述键：`CROWN_UNIT_IMP_BOW_DESCRIPTION`。
 

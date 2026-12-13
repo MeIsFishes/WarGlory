@@ -4,7 +4,8 @@
 
 配置ID：`Republic_Ballista`。阵营：共和国。
 
-一句话描述：军械库的工匠将巨弩架上车轮，由专门的弩手操纵。弩车提供远程重火力并威胁空中目标，但移动缓慢且需要装填。
+> 军械库的工匠给巨弩装上了车轮。<br>
+> 弩车能从远处发射重弩箭，对骑兵和飞行单位格外有效，但移动缓慢，射击后需要装填。
 
 名称键：`CROWN_UNIT_REP_BAL_DISPLAYNAME`；描述键：`CROWN_UNIT_REP_BAL_DESCRIPTION`。
 

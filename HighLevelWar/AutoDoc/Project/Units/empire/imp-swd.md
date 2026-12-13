@@ -4,7 +4,8 @@
 
 配置ID：`Empire_Swordsman`。阵营：帝国。
 
-一句话描述：经历战阵的剑士披上重甲，成为帝国步兵的中坚。他们适合正面近战，用坚实的防护顶住敌军。
+> 新兵初入军营，常跟着久经战阵的剑士操练。<br>
+> 剑士凭重甲和盾牌稳守前线，以长剑近身劈砍，对敌军步兵伤害更高。
 
 名称键：`CROWN_UNIT_IMP_SWD_DISPLAYNAME`；描述键：`CROWN_UNIT_IMP_SWD_DESCRIPTION`。
 

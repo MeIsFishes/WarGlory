@@ -14,7 +14,7 @@ namespace HighLevelWar
             source.Id=CrownBuffRules.SkillStatusPrefix+sourceId;
             int expires=checked(CrownBuffRules.OwnTurn(state,target.Owner)+duration-(target.Owner==state.CurrentPlayer?1:0));
             source.Duration=LocApi.GetLocText("CROWN_SKILL_UNTIL_OWN_END",expires);
-            CrownBuffRules.SetTimedAttributes(target,source,caster.Owner,expires);
+            CrownBuffRules.SetTimedAttributes(target,source,caster.Owner,expires,sourceActorId:caster.Id);
         }
     }
 
@@ -111,7 +111,7 @@ namespace HighLevelWar
                 var attributes=CrownTaskInputs.Source(context,context.SkillId,context.SourceName,InputPrefix);
                 attributes.Id=CrownBuffRules.SkillStatusPrefix+context.SkillId+":"+source.Id+":"+InputPrefix;
                 int expires=checked(CrownBuffRules.OwnTurn(state,ally.Owner)+duration-(ally.Owner==state.CurrentPlayer?1:0));
-                CrownBuffRules.SetTimedAttributes(ally,attributes,source.Owner,expires);
+                CrownBuffRules.SetTimedAttributes(ally,attributes,source.Owner,expires,sourceActorId:source.Id);
             }
             return EOnceState.Succeeded;
         }

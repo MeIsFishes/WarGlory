@@ -4,7 +4,8 @@
 
 配置ID：`Empire_Knight`。阵营：帝国。
 
-一句话描述：宣誓效忠帝国的骑士身披重甲，策马奔赴最激烈的战线。他们兼具护甲与护盾，适合承担正面的重骑兵攻势。
+> 骑士从各处封地赶来，宣誓效忠帝国。<br>
+> 他们以骑枪突刺，近战伤害高。重甲和护盾使他们适合从正面突破敌阵。
 
 名称键：`CROWN_UNIT_IMP_KNT_DISPLAYNAME`；描述键：`CROWN_UNIT_IMP_KNT_DESCRIPTION`。
 

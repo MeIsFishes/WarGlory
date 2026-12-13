@@ -96,6 +96,16 @@ namespace HighLevelWar
             panel=(RectTransform)Image("Panel",root,0,0,width,height,Color.white,true).transform;
             Text("Title",panel,title,0,height*.5f-70,width-130,80,34);return view;
         }
+        internal static RawImage SkillRange(Transform parent)
+        {
+            var rect=Rect("SkillRange",parent,0,0,0,0);
+            rect.anchorMin=rect.anchorMax=new Vector2(0,1);
+            rect.pivot=new Vector2(.5f,1);
+            var image=rect.gameObject.AddComponent<RawImage>();
+            image.raycastTarget=false;
+            rect.gameObject.SetActive(false);
+            return image;
+        }
         public static void Save(UiViewBase view,string name,bool preload=false,float buttonPixelsPerUnit=0)
         {
             // Preserve the paper grain while reducing glare on information surfaces.

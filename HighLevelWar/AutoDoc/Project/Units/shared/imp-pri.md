@@ -4,7 +4,8 @@
 
 配置ID：`Shared_Priest`。阵营：帝国、共和国。
 
-一句话描述：国教会的牧师随军行走，在祷告中照料伤兵。他们负责治疗友军，也能用圣光协助作战。
+> 拔营前，国教会的牧师总要问问伤兵睡得可好。<br>
+> 他们能在后排祷告，为附近的友军恢复生命，也能用圣光弹攻击敌人。
 
 名称键：`CROWN_UNIT_IMP_PRI_DISPLAYNAME`；描述键：`CROWN_UNIT_IMP_PRI_DESCRIPTION`。
 

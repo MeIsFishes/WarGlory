@@ -140,8 +140,7 @@ namespace HighLevelWar
                 int turn=CrownBuffRules.OwnTurn(c.State,c.Player);
                 foreach(var unit in c.State.Units)
                     if(unit.Owner==c.Player)
-                        for(int i=unit.Buffs.Count-1;i>=0;i--)
-                            if(unit.Buffs[i].Kind==CrownBuffKind.AttackBlocked && unit.Buffs[i].ExpiresOnOwnTurn<=turn)unit.Buffs.RemoveAt(i);
+                        CrownBuffRules.Remove(unit,CrownBuffKind.AttackBlocked,throughTurn:turn);
             }
             else throw new InvalidOperationException("Unknown buff operation");
             return EOnceState.Succeeded;

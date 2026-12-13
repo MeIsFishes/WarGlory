@@ -4,7 +4,8 @@
 
 配置ID：`Empire_LongbowGuard`。阵营：帝国。
 
-一句话描述：戴钢盔、穿轻铁甲的精锐射手，以长弓压制敌方弓弩手与魔法师，近身时使用小刀。
+> 长弓卫队练箭，常把靶子立在一排旧头盔后面。<br>
+> 他们身穿轻铁甲，以长弓压制敌方弓弩手和法师，近身时用小刀自卫。
 
 名称键：`CROWN_UNIT_IMP_LBG_DISPLAYNAME`；描述键：`CROWN_UNIT_IMP_LBG_DESCRIPTION`。
 

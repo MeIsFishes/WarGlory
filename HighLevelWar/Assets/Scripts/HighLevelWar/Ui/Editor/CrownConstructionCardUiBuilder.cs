@@ -9,6 +9,8 @@ namespace HighLevelWar
 {
     public static class CrownConstructionCardUiBuilder
     {
+        internal const int IconSize=52;
+
         public static void Build()
         {
             if(EditorApplication.isPlaying)throw new System.InvalidOperationException("Edit Mode only");
@@ -19,8 +21,8 @@ namespace HighLevelWar
                 var root=CrownUiEditor.Rect("CrownConstructionCard",null,0,0,280,64);var v=root.gameObject.AddComponent<CrownConstructionCardView>();
                 v.Surface=root.gameObject.AddComponent<UnityEngine.UI.Image>();v.Action=root.gameObject.AddComponent<UnityEngine.UI.Button>();v.Action.targetGraphic=v.Surface;
                 CrownEditorSkin.StyleMenuRow(v.Action);v.Hover=root.gameObject.AddComponent<UiEventListener>();v.Hover.ForwardScrollDrag=true;
-                v.Model=CrownUiEditor.Image("Model",root,-110,0,42,42,Color.white);v.Model.preserveAspect=true;v.Model.raycastTarget=false;
-                v.LockMask=CrownUiEditor.Image("LockMask",root,-110,0,42,42,new Color(.18f,.18f,.18f,.72f));
+                v.Model=CrownUiEditor.Image("Model",root,-110,0,IconSize,IconSize,Color.white);v.Model.preserveAspect=true;v.Model.raycastTarget=false;
+                v.LockMask=CrownUiEditor.Image("LockMask",root,-110,0,IconSize,IconSize,new Color(.18f,.18f,.18f,.72f));
                 v.LockIcon=CrownUiEditor.Rect("Lock",root,-110,0,16,20).gameObject.AddComponent<RawImage>();
                 v.LockIcon.texture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_Icon_Lock.png");
                 v.LockIcon.raycastTarget=v.LockMask.raycastTarget=false;

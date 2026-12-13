@@ -64,7 +64,7 @@ namespace HighLevelWar
             }
             foreach(var row in Units)
             {
-                if(row==null || string.IsNullOrWhiteSpace(row.UnitId) || !uniqueUnits.Add(row.UnitId) || string.IsNullOrWhiteSpace(row.PrimaryAttackId) || row.Parameters==null)throw new ArgumentException("Invalid or repeated AI unit tactics");
+                if(row==null || string.IsNullOrWhiteSpace(row.UnitId) || !uniqueUnits.Add(row.UnitId) || row.Parameters==null)throw new ArgumentException("Invalid or repeated AI unit tactics");
                 foreach(string task in new[]{row.TargetTask,row.PositionTask})CrownAiJson.RequireTask(task);
                 row.Blackboard=row.Parameters.Build();
                 if(row.Blackboard.GetDouble("Tactics.Unit.TargetTemperature")<=0 || row.Blackboard.GetDouble("Tactics.Unit.PositionTemperature")<=0)

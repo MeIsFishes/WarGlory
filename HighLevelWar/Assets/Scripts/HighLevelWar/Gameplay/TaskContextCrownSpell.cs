@@ -155,7 +155,7 @@ namespace HighLevelWar
                 int start=c.State.Events.Count;
                 CrownCombatRules.SkillImpact(c.State,c.Unit,target,c.Skill.AttackId,hitType:CrownHitType.FrostHeavy,flatBonus:proc?Value("FreezeBonus"):0);
                 if(target.Hp<=0)continue;
-                if(proc)CrownBuffRules.ApplyFrozen(c.State,target);
+                if(proc)CrownBuffRules.ApplyFrozen(c.State,target,c.Unit);
                 int expiry=target.Buffs.Find(buff=>buff.Kind==CrownBuffKind.Frozen).ExpiresOnOwnTurn;
                 if(expiry>0)
                     for(int j=start;j<c.State.Events.Count;j++)
@@ -197,7 +197,7 @@ namespace HighLevelWar
                     int damage = CrownCombatRules.RollDamage(context.State, minimum, maximum);
                     CrownCombatRules.ApplyAreaDamage(context.State, context.Unit.Id, context.Unit.Owner, target,
                         damage, context.Skill.Id, CrownHitType.FireLight, CrownHitPresentationOptions.CenteredFireBurst);
-                    if (target.Hp > 0) CrownBuffRules.Stun(context.State, target, turns);
+                    if (target.Hp > 0) CrownBuffRules.Stun(context.State, target, turns, context.Unit);
                     break;
                 case ECrownSpellEffect.Ignite:
                     CrownBuffRules.Ignite(context.Unit, target, context.Skill.Id,

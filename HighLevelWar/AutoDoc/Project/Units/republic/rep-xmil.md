@@ -4,7 +4,8 @@
 
 配置ID：`Republic_CrossbowMilitia`。阵营：共和国。
 
-一句话描述：民兵在城墙上练习弩术，如今将弩机带往野战。他们能从后排射击并压制飞行目标，射击后需要装填。
+> 守城的民兵在城墙上练就一手弩术。<br>
+> 他们从后排发射弩箭，对飞行目标伤害更高。射击后需要装填，近战能力较弱。
 
 名称键：`CROWN_UNIT_REP_XMIL_DISPLAYNAME`；描述键：`CROWN_UNIT_REP_XMIL_DESCRIPTION`。
 

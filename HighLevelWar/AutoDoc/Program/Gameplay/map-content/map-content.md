@@ -18,7 +18,7 @@
 
 `CrownSettlementTemplateCsvData.RecruitmentEnabled`是据点生产资格的布尔配置，安塞列岛全部据点模板启用；生产资格不读取普通据点等级。`CrownMapCatalogData`提供地图、逻辑占地和原有模型尺寸、偏移；建设路线仍由`CrownSettlementTemplateCsvData`和`CrownSettlementVisualCsvData`定义，规范状态及过渡继续使用`CrownSettlementModelCsvData`、`CrownSettlementTransitionCsvData`。
 
-`CrownSettlementLayoutCsvData`仅保存`Id/MapId/TemplateId/JsonKey`索引，精确地图映射优先于`*`。林岭与安塞当前摆放建筑均映射完整阵营模型；安塞四类加成据点和四向村庄使用六阵营的完整状态图。沙漠游牧民、北境与狼人村庄的东向布局通过MirrorX复用西向模型。出生土堡统一使用中立与六阵营模型，总部使用对应阵营等级图，中央城镇沿用稳定的地图实例与空间身份，`Models` 登记六阵营各三阶，图集用 `ModelUv` 选取整座城镇，狼人使用各阶段独立整图。通过 `UnoccupiedModels` 绑定中立整图。按 `ShadowKey` 或精灵名查找独立的墙脚、建筑与雕像基座阴影标注。中央城镇的 `RoadNodes` 与 `RoadLinks` 维护四门接入和绕雕像的两侧车道，图集透明区域显示地图道路。林岭左下、右上的长形村庄布局共同登记沙漠游牧民的 `empty`、`granary`、`market` 三张整图，各自沿原模板放置。普通据点使用通用烟雾和锤击效果，在演出中切换整图。JSON由`CrownSettlementLayoutDocument`读取，版本为`Version=2`：
+`CrownSettlementLayoutCsvData`仅保存`Id/MapId/TemplateId/JsonKey`索引，精确地图映射优先于`*`。林岭与安塞当前摆放建筑均映射完整阵营模型；安塞四类加成据点和四向村庄使用六阵营的完整状态图。安塞小村庄的中立图与六阵营各状态均通过 `MirrorX` 复用西向模型生成东向外观。出生土堡统一使用中立与六阵营模型，总部使用对应阵营等级图，中央城镇沿用稳定的地图实例与空间身份，`Models` 登记六阵营各三阶，图集用 `ModelUv` 选取整座城镇，狼人使用各阶段独立整图。通过 `UnoccupiedModels` 绑定中立整图。按 `ShadowKey` 或精灵名查找独立的墙脚、建筑与雕像基座阴影标注。中央城镇的 `RoadNodes` 与 `RoadLinks` 维护四门接入和绕雕像的两侧车道，图集透明区域显示地图道路。林岭左下、右上的长形村庄布局共同登记沙漠游牧民的 `empty`、`granary`、`market` 三张整图，各自沿原模板放置。普通据点使用通用烟雾和锤击效果，在演出中切换整图。JSON由`CrownSettlementLayoutDocument`读取，版本为`Version=2`：
 
 | 字段 | 语义 |
 | --- | --- |
@@ -51,7 +51,7 @@
 
 `CrownBuildingRoadLayout`把建筑旁连续道路按接触面分组，每组只生成一次外接。对角相邻的两个接触格，仅在所有建筑占地外存在连接两者的道路或桥梁拐角格时合并；拐角是平地或被建筑占用时仍分开，避免连续支路绕村庄重复接入。
 
-外接出口落在实际院门或其外侧延长线上，院内链接穿过门洞。安塞征募所沿前侧右门接入营房，铸剑所接向炉房，医馆和铸甲匠通过门内节点续接诊疗入口与工棚。四类布局的地表标注使帝国和中立院心透出原地表，内路由 `RoadNodes/RoadLinks` 转成派生道路段。`CrownBuildingRoadLayout`从相邻连续路面推导局部横截面，多格路沿入口投向路面中心线，单格和多格道路的连接半径均从门口原宽平滑过渡到收边后的路宽。外接段先沿院内链接的出口方向伸出，再避开本建筑主体，靠边保留窄通道以适配临岸入口；落脚处沿可用外部道路向前延伸，再将接头作为内部折点用二次贝塞尔曲线倒角，逐渐转入外部道路方向。延伸段须全部位于建筑占地外的道路或桥梁，空间不足时保留原接入；倒角沿可通行地面采样，空间不足时缩小弧线，不改变规则地形。
+外接出口落在实际院门或其外侧延长线上，院内链接穿过门洞。安塞征募所沿前侧右门接入营房，铸剑所接向炉房，医馆和铸甲匠通过门内节点续接诊疗入口与工棚。四类布局各有 21 张已占领状态图，按各自的 `DrawSize` 和 `DrawOffset` 对齐墙脚。狼人日间与月圆共用各级绘制参数，`TintRegions` 限制旗布染色。院心和入口留透。中立图使用布局的 `RoadNodes` 和 `RoadWidth`。四类已占领外观在 `Models` 内按图覆盖 `inner-gate`、`yard` 和建筑终点，窄门另配 `RoadWidth`。外接点 `gate` 和连接关系 `RoadLinks` 共用。`CrownBuildingRoadLayout`从相邻连续路面推导局部横截面，多格路沿入口投向路面中心线，单格和多格道路的连接半径均从门口原宽平滑过渡到收边后的路宽。外接段先沿院内链接的出口方向伸出，再避开本建筑主体，靠边保留窄通道以适配临岸入口；落脚处沿可用外部道路向前延伸，再将接头作为内部折点用二次贝塞尔曲线倒角，逐渐转入外部道路方向。延伸段须全部位于建筑占地外的道路或桥梁，空间不足时保留原接入；倒角沿可通行地面采样，空间不足时缩小弧线，不改变规则地形。
 
 地表与建筑地面共用`Crown_RoadField.cginc`。普通单格路沿既有密度阈值；仅有两个垂直方向道路邻居的单格转角在格内平滑混入四分之一圆弧。格边沿用相邻格共享的道路密度，圆弧权重随宽路影响增加而减弱，再统一应用阈值、噪声与羽化。`wideRoadAmount`遍历平滑核能够覆盖当前位置的所有相邻完整道路块，不以当前位置所属格是否为道路或宽路作为裁剪条件，连续推导宽路强度并提高边缘阈值，使多格道路的外缘约收至边界单元格内40%，保留地图空间噪声。不同宽度通过同一密度场渐变，不按单元格矩形裁边；桥面几何仍沿原分支。
 
@@ -153,9 +153,9 @@ CrownFaction.Northern稳定序号3，阵营CSV关联独立地表JSON；总部CSV
 
 `CrownTerrainAdapter` 在原地形拓扑纹理的道路空闲色标中保存尽端支路和可配对转弯标记。支路沿路格追踪至分岔，每处分岔保留至少两条主臂；桥头、地图外缘、据点邻路与并排行车道作为受保护的连接。互相匹配的两个反向弯合成一段平顺曲线，短支路在弧形主路处渐入。地表形态由 `CrownFactionTerrainLayout.Bind` 按阵营配置混合，沿原距离覆盖生成路肩。
 
-狼人阵营稳定 ID 为 `Werewolf`，独立地形 JSON 绑定 `Plain`、`Road`、`Forest` 和道路配置。`Meadow.EmptyProbability = 1` 关闭平地草饰及中立回退，路肩从道路覆盖场与地表底纹过渡。狼人专属底纹启用笔触贴合和中央磨纹。`CrownFactionTerrainLayout` 上传阵营路纹方向和磨纹强度，`Crown_TerrainSurface` 使用已有道路方向采样底纹，使用道路中心距离绘制磨纹。两者在道路覆盖求解之后应用。狼人总部使用独立等级、空间模板、日间静态图和升级动画。`CrownFactionAbilityRules.TerrainState` 按所属军队读取当前地形状态。布局按阵营、建设状态和可选的 `TerrainState` 选图，`FullMoon` 使用月夜图和月夜动画。无匹配状态时使用默认图，空置时按 `UnoccupiedModels` 选图。战场、建设卡片与升级面板使用同一规则。棋盘用 CrownFactionTerrainLayout.TerrainWave 计算大本营中心到各格的直线距离，撤销时用最远角格距离减去该距离。月圆扩散与收缩的速度均为每秒 2.5 格，每格耗时 0.4 秒。据点按占地中心估算到达时刻，使用同一配准下的昼夜贴图渐变，地表着色仍按玩家归属裁切。
+狼人阵营稳定 ID 为 `Werewolf`，独立地形 JSON 绑定 `Plain`、`Road`、`Forest` 和道路配置。`Meadow.EmptyProbability = 1` 关闭平地草饰及中立回退，路肩从道路覆盖场与地表底纹过渡。狼人专属底纹启用笔触贴合和中央磨纹。`CrownFactionTerrainLayout` 上传阵营路纹方向和磨纹强度，`Crown_TerrainSurface` 使用已有道路方向采样底纹，使用道路中心距离绘制磨纹。两者在道路覆盖求解之后应用。狼人总部使用独立等级、空间模板、日间静态图和升级动画。`CrownFactionAbilityRules.TerrainState` 按所属军队读取当前地形状态。布局按阵营、建设状态和可选的 `TerrainState` 选图，`FullMoon` 使用月夜图和月夜动画。无匹配状态时使用默认图，空置时按 `UnoccupiedModels` 选图。战场地图上的建筑使用这套外观规则。普通据点的建设卡与悬停详情按 `CrownSettlementVisualCsvData.IconKey` 显示跨阵营共用图标，旧表缺少该列时沿用该阶段的 `ModelSpriteKey`。棋盘用 CrownFactionTerrainLayout.TerrainWave 计算大本营中心到各格的直线距离，撤销时用最远角格距离减去该距离。月圆扩散与收缩的速度均为每秒 2.5 格，每格耗时 0.4 秒。据点按占地中心估算到达时刻，使用同一配准下的昼夜贴图渐变，地表着色仍按玩家归属裁切。
 
-`FactionRoads` 按节点名覆盖指定阵营的内部路径坐标，保持对外接点和连接关系。`CrownBuildingRoadLayout.UpdateOwners` 在归属变化时切换缓存的道路模型，昼夜共用路径。`AnnotatedGround` 允许同一布局下的独立外观和升级帧参与原图地面标注导出。
+`CrownSettlementLayoutCsvData.RoadModel` 优先使用当前外观的 `RoadNodes`。没有逐图覆盖时沿用 `FactionRoads`，再回落到布局节点。变体只能覆盖内节点，宽度以格为单位。`CrownBoardController.DrawSettlementParts` 按当前实际显示的整图同步院路，在建设和拆除换图时切换。`CrownBuildingRoadLayout` 缓存并复用已解析的道路模型，未换图时不重复烘焙。只按阵营配路的村庄继续在归属改变时换路。`AnnotatedGround` 允许同一布局下的独立外观和升级帧参与原图地面标注导出。
 
 ### 沙漠游牧民总部配置
 
@@ -187,7 +187,7 @@ CrownFaction.Northern稳定序号3，阵营CSV关联独立地表JSON；总部CSV
 
 观察者知识及可见事件经`CrownWholeSettlementRules`选择完整模型，归属决定使用阵营完成状态或`UnoccupiedModels`中的中立外观，未知建筑也不借用某个阵营的模型；`CrownBoardController.DrawSettlementParts`交给池化`CrownVillageController`显示。普通据点按转场的前后快照选择整张模型。总部完整帧沿原UV、Scale/Offset和目标模型宽度取景。
 
-未占领图沿同一地表标注、母版和导出入口处理。通用Plan同时扫描完整模型JSON依赖，包含仅被布局引用的静态及未占领图片，不新增运行时遮罩或资源加载器。通用十字集落的Model/Transition配置继续提供整体组合、状态边与锤子位置；出生点沿用稳定ID village-spawn-4，基础SpriteKey指向Crown_Settlement_Unoccupied_Fort；唯一通配布局为CrownSettlementLayout_unoccupied_fort。该布局Models配置四阵营土堡，UnoccupiedModels配置无旗布中立图，DrawSize/DrawOffset与正面门洞共同配准，道路节点及连接复用一级总部接点。移除原出生院落两份地图布局与三套图片。
+未占领图沿同一地表标注、母版和导出入口处理。通用Plan同时扫描完整模型JSON依赖，包含仅被布局引用的静态及未占领图片，不新增运行时遮罩或资源加载器。通用十字集落的Model/Transition配置继续提供整体组合、状态边与锤子位置；出生点沿用稳定ID village-spawn-4，基础SpriteKey指向Crown_Settlement_Unoccupied_Fort；唯一通配布局为CrownSettlementLayout_unoccupied_fort。该布局的 `Models` 配置六阵营土堡，UnoccupiedModels配置无旗布中立图，DrawSize/DrawOffset与正面门洞共同配准，道路节点及连接复用一级总部接点。移除原出生院落两份地图布局与三套图片。
 
 北境二升三沿原`CrownAnimation_HQUpgrade_Northern_2_3`正式资产播放八帧，首尾键为`Crown_HQ_Northern_2/3`，六个中间帧为`Crown_HQ_Northern_2_3_Build_01..06`，保留原升级总时长与事件管线。三本ModelSize/ModelOffset及布局DrawSize/DrawOffset与二本一致，基址共用；所有帧使用完整UV、Scale=1和Offset=0，不通过逐帧缩放/偏移掩盖配准问题。三本只配置门前及塔身两处旗布遮罩，保护新圆顶和宫殿玻璃原色；`WholeFrame`对首帧正式二本仍读取其原三旗布配置，中间帧沿三本外观及施工色板显示。无额外播放分支或第二套作者参数。
 

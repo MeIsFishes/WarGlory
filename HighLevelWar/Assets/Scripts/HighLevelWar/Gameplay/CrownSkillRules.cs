@@ -17,6 +17,32 @@ namespace HighLevelWar
         public static string Description(CrownSkillCsvData skill,string unitId=null)
             =>CrownTechnologyText.Get(skill.DescriptionKey,skill.IsPassive?skill.PassiveBlackboard:skill.EffectBlackboard,
                 skill,string.IsNullOrEmpty(unitId)?null:DataApi.GetData<CrownUnitCsvData>(unitId));
+        internal static bool OwnsPayload(CrownUnitState unit,string attackId)
+        {
+            if(string.IsNullOrEmpty(attackId))return false;
+            if(unit.Summon?.AttackId==attackId)return true;
+            foreach(var owned in unit.Skills)
+            {
+                var skill=DataApi.GetData<CrownSkillCsvData>(owned.Id);
+                if(skill?.PayloadId==attackId && MatchesModel(unit,skill))return true;
+            }
+            return false;
+        }
+
+        // Siege units without a basic attack still have an offensive skill for AI scoring.
+        internal static CrownAttackProfile? InnateOffense(ICrownUnitStats stats)
+        {
+            var unit=DataApi.GetData<CrownUnitCsvData>(stats.Id);
+            if(unit!=null)foreach(string id in unit.SkillIds)
+            {
+                var skill=DataApi.GetData<CrownSkillCsvData>(id);
+                if(skill is { IsPassive:false, SkillType:ECrownSkillType.Attack } &&
+                    (skill.ModelIds.Length==0 || Array.IndexOf(skill.ModelIds,stats.VisualId)>=0))
+                    return new CrownAttackProfile(stats,skill.AttackId);
+            }
+            return null;
+        }
+
         public static int Cost(CrownUnitState unit,CrownSkillCsvData skill)
             =>skill.IsPassive?0:Math.Max(0,checked(skill.SpCost+CrownHeroRules.ModifierAmount(unit,skill.SpCostModifier)));
         public static void Grant(CrownUnitState unit,string id)

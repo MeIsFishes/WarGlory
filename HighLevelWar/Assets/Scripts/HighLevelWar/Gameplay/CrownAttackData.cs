@@ -340,7 +340,7 @@ namespace HighLevelWar
                     context.Deaths.Add(death);state.PendingAttackDeaths.Add(death);
                     CrownBattleLog.Add(state,new CrownBattleEvent{Kind="死亡",Actor=attacker.Id,Target=target.Id,Cell=target.Cell});CrownFormationRules.Refresh(state);
                 }
-                if(damage.StunTurns>0 && loss.DamageRoll>0 && target.Hp>0)CrownBuffRules.Stun(state,target,damage.StunTurns);
+                if(damage.StunTurns>0 && loss.DamageRoll>0 && target.Hp>0)CrownBuffRules.Stun(state,target,damage.StunTurns,attacker);
                 CrownBuffRules.Dispatch(state,CrownCombatEventKind.DamageCompleted,attacker,target:target,attackId:damage.AttackId,damage:damage);
             }
             finally{damage.CollectToPool();}

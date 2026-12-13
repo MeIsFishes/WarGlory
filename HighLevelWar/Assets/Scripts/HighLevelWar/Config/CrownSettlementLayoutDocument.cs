@@ -15,6 +15,7 @@ namespace HighLevelWar
         public CrownWholeSettlementAppearance[] UnoccupiedModels=Array.Empty<CrownWholeSettlementAppearance>();
         public CrownSettlementRoadNode[] RoadNodes=Array.Empty<CrownSettlementRoadNode>();
         public CrownSettlementRoadVariant[] FactionRoads=Array.Empty<CrownSettlementRoadVariant>();
+        public bool HasModelRoads {get;private set;}
         public CrownSettlementRoadLink[] RoadLinks=Array.Empty<CrownSettlementRoadLink>();
         public CrownSettlementVectorPath[] RoadPaths=Array.Empty<CrownSettlementVectorPath>();
         public CrownWholeSettlementAppearance Find(CrownFaction faction,string state,bool occupied=true,string templateId=null,string terrainState=null)
@@ -72,17 +73,28 @@ namespace HighLevelWar
             ids.Clear();
             foreach(var node in RoadNodes)if(node==null||string.IsNullOrWhiteSpace(node.NodeId)||!ids.Add(node.NodeId)||!Finite(node.Position))throw new ArgumentException("Invalid road node: "+source);
             FactionRoads??=Array.Empty<CrownSettlementRoadVariant>();
+            void ValidateInterior(CrownSettlementRoadNode[] nodes)
+            {
+                var moved=new HashSet<string>(StringComparer.Ordinal);
+                foreach(var point in nodes)
+                    if(point==null||!moved.Add(point.NodeId)||!Finite(point.Position)||point.ConnectExternal||
+                        !Array.Exists(RoadNodes,n=>n.NodeId==point.NodeId&&!n.ConnectExternal))
+                        throw new ArgumentException("Invalid interior road node: "+source);
+            }
             var variants=new HashSet<CrownFaction>();
             foreach(var variant in FactionRoads)
             {
                 if(variant==null||!variants.Add(variant.Faction)||!Enum.IsDefined(typeof(CrownFaction),variant.Faction)||variant.Nodes==null)
                     throw new ArgumentException("Invalid faction road: "+source);
-                var moved=new HashSet<string>(StringComparer.Ordinal);
-                foreach(var point in variant.Nodes)
-                    if(point==null||!moved.Add(point.NodeId)||!Finite(point.Position)||point.ConnectExternal||
-                        !Array.Exists(RoadNodes,n=>n.NodeId==point.NodeId&&!n.ConnectExternal))
-                        throw new ArgumentException("Invalid interior road node: "+source);
+                ValidateInterior(variant.Nodes);
             }
+            HasModelRoads=false;
+            foreach(var model in Models)
+                if(model.RoadNodes is {Length:>0})
+                {
+                    ValidateInterior(model.RoadNodes);
+                    HasModelRoads=true;
+                }
             var edges=new HashSet<string>(StringComparer.Ordinal);
             foreach(var edge in RoadLinks)if(edge==null||string.IsNullOrWhiteSpace(edge.Id)||!edges.Add(edge.Id)||!ids.Contains(edge.FromNodeId)||!ids.Contains(edge.ToNodeId)||edge.FromNodeId==edge.ToNodeId)throw new ArgumentException("Invalid road link: "+source);
             foreach(var path in RoadPaths){if(path==null||!edges.Add(path.Id))throw new ArgumentException("Invalid road path: "+source);path.Sample();}
@@ -103,6 +115,9 @@ namespace HighLevelWar
         public int TintPalette=2;
         public int ConstructionTintPalette;
         public Vector2 DrawSize,DrawOffset;
+        // Interior overrides for this drawing. The shared exit stays fixed on the map.
+        public CrownSettlementRoadNode[] RoadNodes;
+        public float RoadWidth;
         public CrownTextureRegion ModelUv;
         public string ShadowKey;
         public Rect EffectiveModelUv=>ModelUv.width==0&&ModelUv.height==0?new Rect(0,0,1,1):ModelUv;
@@ -110,6 +125,8 @@ namespace HighLevelWar
         public CrownTextureRegion[] TintRegions=Array.Empty<CrownTextureRegion>();
         public void Validate()
         {
+            if(RoadWidth!=0 && (RoadNodes is not {Length:>0} || !float.IsFinite(RoadWidth) || RoadWidth<.08f || RoadWidth>.8f))
+                throw new ArgumentException("Invalid model road width: "+ModelSpriteKey);
             if(!Enum.IsDefined(typeof(CrownFaction),Faction)||string.IsNullOrWhiteSpace(State)||string.IsNullOrWhiteSpace(ModelSpriteKey)||TintRegions==null||TintRegions.Length==0||TintRegions.Length>8||TintPalette<1||TintPalette>4||ConstructionTintPalette<0||ConstructionTintPalette>4||!CrownSettlementLayoutDocument.Finite(DrawSize)||!CrownSettlementLayoutDocument.Finite(DrawOffset)||DrawSize.x<0||DrawSize.y<0||(DrawSize.x>0)!=(DrawSize.y>0))throw new ArgumentException("Invalid whole settlement appearance: "+ModelSpriteKey);
             foreach(Rect r in TintRegions)if(!float.IsFinite(r.x)||!float.IsFinite(r.y)||!float.IsFinite(r.width)||!float.IsFinite(r.height)||r.x<0||r.y<0||r.width<=0||r.height<=0||r.xMax>1.00001f||r.yMax>1.00001f)throw new ArgumentException("Invalid whole settlement dye region: "+ModelSpriteKey);
             Rect uv=EffectiveModelUv;

@@ -41,7 +41,13 @@ namespace HighLevelWar
                 var building=map.Buildings[i];
                 var template=catalog.Template(building.TemplateId);
                 var layout=CrownSettlementLayoutCsvData.Find(map.Id,building.TemplateId);
-                if(!building.Headquarters && layout!=null && layout.Document.FactionRoads.Length>0)
+                if(!building.Headquarters && layout?.Document.HasModelRoads==true)
+                {
+                    var faction=factions.PreviewFaction(building.Owner);
+                    var appearance=layout.Document.Find(faction,"empty",building.Owner>=0,template.Id);
+                    models[i]=layout.RoadModel(template,building.Owner>=0?faction:null,appearance);
+                }
+                else if(!building.Headquarters && layout!=null && layout.Document.FactionRoads.Length>0)
                 {
                     factionRoads.Add((i,template,layout));
                     models[i]=layout.RoadModel(template,building.Owner>=0?factions.PreviewFaction(building.Owner):null);
@@ -60,9 +66,9 @@ namespace HighLevelWar
         private static Texture2D CreateTexture(string name,int width,int height)
             =>new Texture2D(width,height,TextureFormat.RGBA32,false,true)
             {name=name,hideFlags=HideFlags.DontSave,filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};
-        public void SetModel(int index,CrownBuildingTemplate model)
+        public void SetModel(int index,CrownBuildingTemplate model,CrownWholeSettlementAppearance appearance=null)
         {
-            model=CrownSettlementLayoutCsvData.Find(map.Id,model.Id)?.RoadModel(model)??model;
+            model=CrownSettlementLayoutCsvData.Find(map.Id,model.Id)?.RoadModel(model,appearance?.Faction,appearance)??model;
             if(Texture==null)throw new ObjectDisposedException(nameof(CrownBuildingRoadLayout));
             if(models[index]==model)return;
             models[index]=model;dirty=true;

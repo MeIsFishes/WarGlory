@@ -18,12 +18,14 @@ namespace HighLevelWar
         public CrownAttackProfile(ICrownUnitStats unit,string attackId) : this(unit,attackId,false) { }
         private CrownAttackProfile(ICrownUnitStats unit,string attackId,bool skillContext)
         {
-            if(unit==null || Array.IndexOf(unit.AttackIds,attackId)<0)
-                throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0062")+attackId);
             buildingOwner=null;
             Unit=unit;
             Definition=DataApi.GetData<CrownAttackCsvData>(attackId)
                 ??throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0063")+attackId);
+            // This is a value projection, not permission to cast. Skills supply their payload
+            // explicitly. A weapon used as the damage basis still has to belong to the unit.
+            if(unit==null || !Definition.SkillOnly && Array.IndexOf(unit.AttackIds,attackId)<0)
+                throw new ArgumentException(BbxCommon.LocApi.GetLocText("CROWN_TEXT_0062")+attackId);
             m_SkillContext=skillContext || Definition.SkillOnly;
             ConvertedToMagic=!Definition.IsHealing && unit is CrownUnitStats stats && stats.NextAttackMagical &&
                 (Definition.Tags&ECrownAttackTag.Magical)==0;
@@ -136,11 +138,18 @@ namespace HighLevelWar
                 return null;
             }
             var stats=CrownBoardRules.UnitData(unit);
+            if(allowSkill && !string.IsNullOrEmpty(requestedId) && DataApi.GetData<CrownAttackCsvData>(requestedId)?.SkillOnly==true)
+            {
+                if(counter || !CrownSkillRules.OwnsPayload(unit,requestedId))return null;
+                var payload=new CrownAttackProfile(stats,requestedId);
+                if(payload.Definition.Reload && CrownBuffRules.CannotAttack(state,unit))return null;
+                return Matches(payload,distance,healing,false,scatter,true)?payload:null;
+            }
             foreach(var id in stats.AttackIds)
             {
                 if(!string.IsNullOrEmpty(requestedId) && id!=requestedId)continue;
                 var profile=new CrownAttackProfile(stats,id);
-                if(!Matches(profile,distance,healing,counter,scatter,allowSkill))continue;
+                if(!Matches(profile,distance,healing,counter,scatter,false))continue;
                 if(profile.Definition.Reload && CrownBuffRules.CannotAttack(state,unit))
                 {
                     reloading|=!profile.Definition.SkillOnly;
@@ -179,16 +188,21 @@ namespace HighLevelWar
         }
         public static CrownAttackProfile? Select(ICrownUnitStats unit,int distance,bool healing=false,string requestedId=null,bool counter=false,bool? scatter=null,bool allowSkill=false)
         {
+            if(allowSkill && !counter && !string.IsNullOrEmpty(requestedId) && DataApi.GetData<CrownAttackCsvData>(requestedId)?.SkillOnly==true)
+            {
+                var payload=new CrownAttackProfile(unit,requestedId);
+                return Matches(payload,distance,healing,false,scatter,true)?payload:null;
+            }
             foreach(var id in unit.AttackIds)
             {
                 if(!string.IsNullOrEmpty(requestedId) && id!=requestedId)continue;
                 var attack=new CrownAttackProfile(unit,id);
-                if(Matches(attack,distance,healing,counter,scatter,allowSkill))return attack;
+                if(Matches(attack,distance,healing,counter,scatter,false))return attack;
             }
             return null;
         }
         private static bool Matches(CrownAttackProfile attack,int distance,bool healing,bool counter,bool? scatter,bool allowSkill)
-            =>(allowSkill || !attack.Definition.SkillOnly) && attack.Definition.IsHealing==healing &&
+            =>(!attack.Definition.SkillOnly || allowSkill && !counter) && attack.Definition.IsHealing==healing &&
                 (!counter || !attack.Definition.Indirect && (attack.Definition.Tags&ECrownAttackTag.Ranged)==0) &&
                 (!scatter.HasValue || attack.Definition.Scatter==scatter.Value) &&
                 InRange(distance,attack.MinRange,attack.MaxRange);

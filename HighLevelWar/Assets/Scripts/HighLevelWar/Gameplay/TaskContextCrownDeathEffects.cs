@@ -114,7 +114,7 @@ namespace HighLevelWar
                     Changes=new(){new(){Attribute=ECrownAttribute.DamageMin,Multiplier=multiplier},
                         new(){Attribute=ECrownAttribute.DamageMax,Multiplier=multiplier}}
                 };
-                CrownBuffRules.SetTimedAttributes(unit,source,listener.Owner,expires,consumesOnAttack:true);
+                CrownBuffRules.SetTimedAttributes(unit,source,listener.Owner,expires,consumesOnAttack:true,sourceActorId:listener.Id);
             }
         }
     }

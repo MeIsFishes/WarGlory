@@ -80,11 +80,11 @@ namespace HighLevelWar.Editor
                 tooltip=(CrownAttributeTooltipController)UiApi.OpenUiController(prefab,UiApi.GetUiControllerTypeId(prefab),area,false);
                 var view=tooltip.GetComponentInChildren<CrownAttributeTooltipView>(true);
                 bool appendThird=false;
-                void Bind() => tooltip.OpenMapPreview(anchor,(queue,alt)=>
+                void Bind(CrownTooltipFrame frame=CrownTooltipFrame.Dropdown) => tooltip.OpenMapPreview(anchor,(queue,alt)=>
                 {
                     CrownMapHoverContent.AppendCards(queue,state,cell,0,alt);
                     if(appendThird)queue.Add(new CrownMapHoverCard("Additional","Third item"));
-                });
+                },frame);
 
                 Bind();
                 var list=view.MapCards.ItemWrapper;
@@ -97,20 +97,63 @@ namespace HighLevelWar.Editor
                     lowerView.Panel.rect.height>upperView.Panel.rect.height,"equal width and content height");
                 Check(upperView.Title.fontSize==lowerView.Title.fontSize &&
                     upperView.Header.rect.height==lowerView.Header.rect.height,"matching title typography");
-                Check(upperView.Panel.TransformPoint(new Vector2(0,upperView.Panel.rect.yMin)).y>
-                    lowerView.Panel.position.y,"vertical card order without overlap");
+                var dropdown=Resources.Load<CrownBoardView>("Crown/UI/CrownBoard").HeadquartersMenu.GetComponent<UnityEngine.UI.Image>();
+                bool MatchesFrame(CrownAttributeTooltipView card,UnityEngine.UI.Image reference,float inset)
+                {
+                    var image=card.Panel.GetComponent<UnityEngine.UI.Image>();
+                    return image.sprite==reference.sprite && image.type==reference.type &&
+                        image.pixelsPerUnitMultiplier==reference.pixelsPerUnitMultiplier &&
+                        card.Paper.offsetMin==Vector2.one*inset && card.Paper.offsetMax.x==-inset;
+                }
+                Check(MatchesFrame(upperView,dropdown,6) && MatchesFrame(lowerView,dropdown,6),"both cards use the dropdown frame");
+                float gap=upperView.Panel.TransformPoint(new Vector2(0,upperView.Panel.rect.yMin)).y-lowerView.Panel.position.y;
+                Check(Mathf.Abs(gap-4)<.01f,"compact gap between cards");
+                var standard=prefab.Panel.GetComponent<UnityEngine.UI.Image>();
+                Bind(CrownTooltipFrame.Standard);
+                Check(MatchesFrame(upperView,standard,16),"same content updates when only the frame changes");
+                Bind();
+                Check(MatchesFrame(upperView,dropdown,6),"reused card restores dropdown frame");
                 appendThird=true;
                 Bind();
                 Check(list.Count==3 && list.GetItem<CrownMapTooltipCardController>(2).transform.position.y<lower.transform.position.y,
                     "an additional card joins the bottom");
+                area.sizeDelta=new Vector2(800,480);
+                anchor.anchoredPosition=new Vector2(-376,130);
+                Bind();
+                var queueRect=(RectTransform)view.MapCards.transform;
+                Check(queueRect.localScale.x<1 && queueRect.localScale.x==queueRect.localScale.y &&
+                    queueRect.TransformPoint(queueRect.rect.min).y>=area.rect.yMin,"short viewport fits the whole stack");
+                area.sizeDelta=new Vector2(1920,1080);
+                anchor.anchoredPosition=new Vector2(-936,430);
                 appendThird=false;
                 cell=default;
                 Bind();
                 Check(list.Count==1 && list.GetItem<CrownMapTooltipCardController>(0)==upper,"terrain reuses the first card");
                 tooltip.CloseFor(anchor);
                 Check(list.Count==0 && !view.MapCards.gameObject.activeSelf,"hover exit clears the queue");
+                tooltip.Open(anchor,"Attribute",()=>"Existing tooltip",frame:CrownTooltipFrame.Dropdown);
+                Check(MatchesFrame(view,dropdown,6),"single panel accepts dropdown frame");
                 tooltip.Open(anchor,"Attribute",()=>"Existing tooltip");
+                Check(MatchesFrame(view,standard,16),"default single panel restores the original frame");
                 Check(view.Panel.gameObject.activeSelf && !view.MapCards.gameObject.activeSelf,"single-panel tooltip still opens");
+                var priest=DataApi.GetData<CrownUnitCsvData>("Shared_Priest");
+                tooltip.Open(anchor,null,()=>CrownAttackTooltipContent.Format(priest));
+                Check(view.PageTitles.ItemWrapper.Count==priest.AttackIds.Length && !view.Scroll.horizontal,"ordinary attack titles fit");
+                for(int i=0;i<priest.AttackIds.Length;i++)
+                {
+                    var attack=DataApi.GetData<CrownAttackCsvData>(priest.AttackIds[i]);
+                    var label=view.PageTitles.GetItem<CrownAttackTooltipColumnController>(i)
+                        .GetComponentInChildren<CrownAttackTooltipColumnView>(true).Body;
+                    label.ForceMeshUpdate(true);
+                    var first=label.textInfo.characterInfo[0];
+                    Check(first.elementType==TMPro.TMP_TextElementType.Sprite &&
+                        first.spriteIndex==view.MapIcons.GetSpriteIndexFromName(attack.IconKey) &&
+                        Mathf.Abs(first.topRight.y-first.bottomLeft.y-first.pointSize)<1f &&
+                        label.text.Contains(attack.DisplayName),"correct attack title icon "+attack.Id);
+                }
+                tooltip.CloseFor(anchor);
+                tooltip.Open(anchor,"Attribute",()=>"Plain text");
+                Check(view.PageTitles.ItemWrapper.Count==0,"plain text clears attack headings");
                 return checks+" map hover checks passed";
             }
             finally
@@ -134,6 +177,9 @@ namespace HighLevelWar.Editor
             ResourceApi.Initialize();using var scope=new CrownVerificationDataScope();
             string language=LocApi.GetCurrentLanguage();var loader=LocApi.LoadCsvByNameFunction;int checks=0;
             var samples=new List<string>();
+            var icons=Resources.Load<CrownAttributeTooltipView>("Crown/UI/CrownAttributeTooltip").MapIcons;
+            foreach(var attack in DataApi.GetEnumerator<CrownAttackCsvData>())
+                Check(icons.GetSpriteIndexFromName(attack.IconKey)>=0,"Unknown attack icon: "+attack.Id+" / "+attack.IconKey);
             void Check(bool ok,string message){if(!ok)throw new InvalidOperationException(message);checks++;}
             try
             {

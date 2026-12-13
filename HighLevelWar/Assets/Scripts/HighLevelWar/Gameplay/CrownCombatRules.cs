@@ -626,7 +626,7 @@ namespace HighLevelWar
                 }
                 if(count>0)CrownBuffRules.RecordAttackRound(target);
                 if(count>0 && counter && (attack.Definition.Tags&ECrownAttackTag.Melee)!=0 && !attacker.Buffs.Exists(b=>b.Kind==CrownBuffKind.MeleeCounterRounds))
-                    attacker.Buffs.Add(new CrownUnitBuff{Kind=CrownBuffKind.MeleeCounterRounds,ReceivedAttackRounds=1});
+                    CrownBuffRules.StoreStatus(attacker,new CrownUnitBuff{Kind=CrownBuffKind.MeleeCounterRounds,ReceivedAttackRounds=1});
             }
             finally{payload.CollectToPool();}
         }

@@ -2,7 +2,10 @@
 
 ## 1. 基本信息与一句话描述
 
-单位 `Goblin_GrizzikFusion_WandererBlastRaider` 属于铁冠王的「游荡者＋战士＋爆破手」召唤配方。使用爆裂锤近战，命中可引发溅射。由铁冠王召唤。
+单位 `Goblin_GrizzikFusion_WandererBlastRaider` 属于铁冠王的「游荡者＋战士＋爆破手」召唤配方。
+
+> 搭帐篷时，大伙儿只借过一回他的爆裂锤。<br>
+> 他挥锤近战，命中后引发爆炸，对密集敌军效果显著，也会伤及目标周围的友军。
 
 ## 2. 单位定位
 

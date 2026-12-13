@@ -74,7 +74,7 @@ ID：`Goblin_GoblinShaman`；哥布林二本普通兵种，大王寨保留招募
 
 征募头像由单位表 `AvatarKey` 配置：`Crown_Avatar_Goblin_GoblinShaman_Transparent`，运行图位于 `Assets/Resources/Crown/Art/Units/Avatars/Crown_Avatar_Goblin_GoblinShaman_Transparent.png`；参照当前普通待机帧制作透明背景、三头身、无五官的像素全身像。
 
-- 单位/攻击/模型：`Assets/Resources/Crown/Data/CrownUnitCsvData.csv`的`Goblin_GoblinShaman`；AttackIds依次为`Goblin_GoblinShaman_PrimaryAttack`、`Goblin_GoblinShaman_HealingWave`、`Goblin_GoblinShaman_ChainLightning`，后二者SkillOnly，普攻仍只选PRIMARY。CrownUnitModelCsvData默认Visual `Goblin_GoblinShaman`；名册来自CrownFactionCsvData。
+- 单位/攻击/模型：`Assets/Resources/Crown/Data/CrownUnitCsvData.csv`的`Goblin_GoblinShaman`；普通攻击依次为 `Goblin_GoblinShaman_PrimaryAttack` 和 `Shared_Staff_MeleeAttack`。`goblin-healing-wave` 与 `goblin-chain-lightning` 分别引用 `Goblin_GoblinShaman_HealingWave` 和 `Goblin_GoblinShaman_ChainLightning`。CrownUnitModelCsvData默认Visual `Goblin_GoblinShaman`；名册来自CrownFactionCsvData。
 - 双语表：`CROWN_UNIT_GOB_SHM_DISPLAYNAME`、`_DESCRIPTION`、`CROWN_ATTACK_GOB_SHM_PRIMARY_DISPLAYNAME`。
 - 普攻特效：`Assets/Resources/Crown/Art/Units/Additional/Effects/Crown_GOB_SHM_Bolt.png`，普攻ActionSettings及Shared_Effects_ArcaneImpact。
 - 法术配置：CrownSkillCsvData中`goblin-healing-wave`、`goblin-chain-lightning`，CastCells→ChainTargets→SkillCatapult沿公共结算；预览也用只读ChainTargets。两图标为`Assets/Resources/Crown/Art/Skills/Crown_Goblin_HealingWave.png`、`Crown_Goblin_ChainLightning.png`。

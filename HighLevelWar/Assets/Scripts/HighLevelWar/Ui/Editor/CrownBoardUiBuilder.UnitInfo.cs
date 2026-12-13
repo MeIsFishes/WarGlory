@@ -66,10 +66,8 @@ namespace HighLevelWar
 
             var summary=CrownUiEditor.Rect("UnitSummary",detail,126,-29,440,278);
             view.UnitSummary=summary.gameObject;
-            view.UnitStateStatus=CrownUiEditor.Text("StateStatus",summary,"",-106,125,228,28,18);
-            view.UnitStateStatus.color=CrownUiColors.Ink;
-            view.UnitStateStatus.enableWordWrapping=false;
-            view.UnitStateStatus.overflowMode=TextOverflowModes.Ellipsis;
+            AddUnitVitals(view,summary);
+            AddUnitStatuses(view,summary);
             AddUnitAttributes(view,summary);
 
             var header=CrownUiEditor.Rect("UnitHeader",detail,0,144,detail.rect.width,52);
@@ -155,19 +153,79 @@ namespace HighLevelWar
             cam.cullingMask=1<<CrownBattleSpriteViewport.HudIconLayer;
             cam.nearClipPlane=.01f;cam.farClipPlane=30;cam.allowHDR=false;cam.allowMSAA=false;cam.useOcclusionCulling=false;
         }
+        private static void AddUnitVitals(CrownBoardView view,RectTransform summary)
+        {
+            view.UnitVitalValues=new TextMeshProUGUI[3];
+            view.UnitVitalFills=new Image[3];view.UnitVitalTracks=new Image[3];
+            view.UnitVitalHover=new UiEventListener[3];
+            var labels=new[]{"CROWN_TEXT_0854","CROWN_BUFF_SP","CROWN_TEXT_0855"};
+            var colors=new Color[]{new Color(.30f,.52f,.30f),new Color32(34,139,189,255),CrownShieldBar.Universal};
+            var icons=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_AttributeIcons.png");
+            var drop=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Crown/Art/UI/Crown_SpDroplet.png");
+            for(int i=0;i<3;i++)
+            {
+                var row=CrownUiEditor.Image("Vital"+i,summary,0,114-32*i,440,32,Color.clear);
+                row.raycastTarget=true;
+                view.UnitVitalHover[i]=row.gameObject.AddComponent<UiEventListener>();
+                var icon=CrownUiEditor.Rect("Icon",row.transform,-204,0,30,30).gameObject.AddComponent<RawImage>();
+                icon.texture=i==1?drop:icons;
+                if(i!=1)icon.uvRect=new Rect(i==0?0:1f/3,.5f,1f/3,.5f);
+                icon.raycastTarget=false;
+                var caption=CrownUiEditor.Text("Label",row.transform,labels[i],-152,0,56,32,22);
+                caption.enableWordWrapping=false;caption.color=CrownUiColors.Ink;
+                var track=CrownUiEditor.Image("Track",row.transform,-2,0,244,10,CrownBattleInteractionUiLayout.VitalTrackColor);
+                view.UnitVitalTracks[i]=track;track.raycastTarget=false;
+                var fill=CrownUiEditor.Image("Fill",track.transform,1,0,0,8,colors[i]);
+                fill.raycastTarget=false;
+                var rect=fill.rectTransform;
+                rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(0,.5f);
+                view.UnitVitalFills[i]=fill;
+                if(i==2)
+                {
+                    view.UnitPhysicalFill=Part("Physical",CrownShieldBar.Physical);
+                    view.UnitMagicalFill=Part("Magical",CrownShieldBar.Magical);
+                }
+                var value=CrownUiEditor.Text("Value",row.transform,"",171,0,96,36,25);
+                value.alignment=TextAlignmentOptions.MidlineRight;value.characterWidthAdjustment=18;
+                value.color=CrownUiColors.Ink;value.enableWordWrapping=false;
+                view.UnitVitalValues[i]=value;
+                Image Part(string name,Color color)
+                {
+                    var part=UnityEngine.Object.Instantiate(fill,track.transform,false);
+                    part.name=name;part.color=color;return part;
+                }
+            }
+        }
+
+        private static void AddUnitStatuses(CrownBoardView view,RectTransform summary)
+        {
+            var viewport=CrownUiEditor.Rect("StatusViewport",summary,0,-113.5f,440,34);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            var scroll=view.UnitStatusScroll=viewport.gameObject.AddComponent<ScrollRect>();
+            var row=CrownUiEditor.Rect("StatusList",viewport,0,0,440,34);
+            row.anchorMin=row.anchorMax=row.pivot=new Vector2(0,.5f);
+            scroll.viewport=viewport;scroll.content=row;scroll.horizontal=true;scroll.vertical=false;
+            scroll.movementType=ScrollRect.MovementType.Clamped;scroll.scrollSensitivity=32;
+            view.UnitStatuses=row.gameObject.AddComponent<UiList>();
+            view.UnitStatuses.ArragementType=UiList.EArrangement.ConstantSlot;
+            view.UnitStatuses.ConstantSlotDirection=UiList.EDirection.Horizontal;
+            view.UnitStatuses.ConstantSlotSize=new Vector2(CrownUnitStatusView.Stride,34);
+            view.UnitStatuses.UseTranslation=false;
+        }
+
         private static void AddUnitAttributes(CrownBoardView view,RectTransform summary)
         {
-            var list=CrownUiEditor.Rect("Attributes",summary,0,107,440,108);
+            var list=CrownUiEditor.Rect("Attributes",summary,0,32,440,64);
             list.pivot=new Vector2(.5f,1);
             view.UnitAttributes=list.gameObject.AddComponent<UiList>();
             view.UnitAttributes.ArragementType=UiList.EArrangement.ConstantSlot;
-            view.UnitAttributes.ConstantSlotDirection=UiList.EDirection.Vertical;
-            view.UnitAttributes.ConstantSlotSize=new Vector2(220,36);view.UnitAttributes.UseTranslation=false;
+            view.UnitAttributes.ConstantSlotDirection=UiList.EDirection.Horizontal;
+            view.UnitAttributes.ConstantSlotSize=new Vector2(220,32);view.UnitAttributes.UseTranslation=false;
             ConfigureUnitAttributeIcons(view);
-            view.UnitTagsRoot=CrownUiEditor.Rect("Tags",summary,0,-13,440,126);view.UnitTagsRoot.pivot=new Vector2(.5f,1);
+            view.UnitTagsRoot=CrownUiEditor.Rect("Tags",summary,0,-33,440,64);view.UnitTagsRoot.pivot=new Vector2(.5f,1);
             var label=CrownUiEditor.Text("Label",view.UnitTagsRoot,"CROWN_TEXT_0858",-190,-16,56,32,22);
             label.rectTransform.anchorMin=label.rectTransform.anchorMax=new Vector2(.5f,1);label.color=CrownUiColors.Ink;
-            view.UnitTags=CrownUiEditor.Text("Value",view.UnitTagsRoot,"",30,0,380,126,22);
+            view.UnitTags=CrownUiEditor.Text("Value",view.UnitTagsRoot,"",30,0,380,64,22);
             view.UnitTags.color=CrownUiColors.Ink;
             var valueRect=view.UnitTags.rectTransform;
             valueRect.anchorMin=new Vector2(.5f,0);
@@ -175,7 +233,8 @@ namespace HighLevelWar
             valueRect.sizeDelta=new Vector2(380,0);
             valueRect.anchoredPosition=new Vector2(30,0);
             view.UnitTags.alignment=TextAlignmentOptions.TopLeft;view.UnitTags.overflowMode=TextOverflowModes.Ellipsis;
-            view.UnitTags.enableWordWrapping=true;
+            view.UnitTags.enableWordWrapping=true;view.UnitTags.enableAutoSizing=true;
+            view.UnitTags.fontSizeMin=16;view.UnitTags.fontSizeMax=22;view.UnitTags.maxVisibleLines=2;
             var hit=CrownUiEditor.Image("Hover",view.UnitTagsRoot,-190,-16,56,32,Color.clear);hit.raycastTarget=true;
             hit.rectTransform.anchorMin=hit.rectTransform.anchorMax=new Vector2(.5f,1);
             view.UnitTagHover=hit.gameObject.AddComponent<UiEventListener>();

@@ -15,17 +15,16 @@ namespace HighLevelWar
         protected override void OnCrownInit()
         {
             m_View.Icon.Renderer.forceRenderingOff=true;
-            MaterialReferenceManager.AddFontAsset(m_View.AttackCountFont);
             m_View.Hover.AddCallback(EUiEvent.Hover,_=>m_Hover?.Invoke(m_Group,(RectTransform)m_View.Hover.transform));
             // The tooltip owns the short pointer-exit grace period so its scrollbars remain reachable.
         }
-        public void Bind(int unitId,int group,string value,int strikes,Action<int,RectTransform> hover)
+        public void Bind(int unitId,int group,string value,Action<int,RectTransform> hover)
         {
             if(m_Group!=group || m_UnitId!=unitId)EndHover();
             m_Group=group;m_UnitId=unitId;m_Hover=hover;
             int slot=SlotForGroup(group);
             m_View.Label.text=LocApi.GetLocText(Labels[slot]);
-            m_View.Value.text=strikes==1?value:value+" <size=80%><font=\""+m_View.AttackCountFont.name+"\">X "+strikes+"</font></size>";
+            m_View.Value.text=value;
             m_View.Icon.uvRect=new Rect(slot%3/3f,slot<3?.5f:0,1f/3f,.5f);
         }
         private static int SlotForGroup(int group)=>group>2?group-1:group;

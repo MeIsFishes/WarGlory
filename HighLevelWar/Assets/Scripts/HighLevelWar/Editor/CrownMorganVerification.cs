@@ -40,6 +40,12 @@ namespace HighLevelWar.Editor
                     CrownBattleSystem.IgnoresTerrain(stats),"2x1 flying footprint");
                 Check(caster.Skills.Select(s=>s.Id).OrderBy(id=>id).SequenceEqual(
                     new[]{"hero-tenacity","morgan-life-drain","morgan-proficiency"}),"initial skill identities");
+                var ordinary=new[]{"Empire_Morgan_Primary","Empire_Morgan_Bite"};
+                var fireball=DataApi.GetData<CrownSkillCsvData>("morgan-fireball");
+                Check(stats.AttackIds.SequenceEqual(ordinary) && CrownAttributeRules.ForPlayer(state,0,caster.UnitId).AttackIds.SequenceEqual(ordinary),
+                    "unit and recruitment expose only ordinary attacks");
+                Check(!CrownAttackRules.Available(state,caster,2,requestedId:fireball.AttackId,allowSkill:true).HasValue,
+                    "an unlearned spell cannot supply a payload");
                 var upgradeIds=CrownHeroRules.Definition(caster.UnitId).UpgradeIds;
                 Check(upgradeIds.Length==12,"twelve upgrade options");
                 int columns=CrownHeroUpgradeChoiceView.Columns;
@@ -159,6 +165,10 @@ namespace HighLevelWar.Editor
 
                 Check(Buy("FIREBALL")==null && Buy("BURN")==null && Buy("LIGHTNING")==null && Buy("THUNDER")==null,
                     "four spell upgrades grant abilities");
+                Check(CrownBoardRules.UnitData(caster).AttackIds.SequenceEqual(ordinary) &&
+                    !CrownAttackRules.Available(state,caster,2,requestedId:fireball.AttackId).HasValue &&
+                    CrownAttackRules.Available(state,caster,2,requestedId:fireball.AttackId,allowSkill:true).HasValue,
+                    "learned fireball remains a skill and cannot be used as an ordinary attack");
                 var single=CrownEconomyRules.AddUnit(state,"Empire_WyvernKnight",1,new CrownCell(5,2),false);
                 while(state.Armies[0].Info.OwnTurn<10)NextOwnTurn();
                 Check(Cast("life-drain",single,single.Cell)==null,"start a link before a different spell");

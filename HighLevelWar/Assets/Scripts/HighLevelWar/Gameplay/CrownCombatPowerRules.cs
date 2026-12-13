@@ -9,9 +9,10 @@ namespace HighLevelWar
         {
             if(stats==null)return 0;
             double attack=0,healing=0;
-            if(stats.AttackIds.Length>0)
+            var primary=stats.AttackIds.Length>0?new CrownAttackProfile(stats,stats.AttackIds[0]):CrownSkillRules.InnateOffense(stats);
+            if(primary is CrownAttackProfile p)
             {
-                var p=new CrownAttackProfile(stats,stats.AttackIds[0]);var d=p.Definition;
+                var d=p.Definition;
                 var payload=CrownAttackData.Create(p);
                 try
                 {

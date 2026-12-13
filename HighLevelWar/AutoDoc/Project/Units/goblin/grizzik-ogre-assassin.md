@@ -2,7 +2,10 @@
 
 ## 1. 基本信息与一句话描述
 
-单位 `Goblin_GrizzikFusion_WandererOgreAssassin` 属于铁冠王的「游荡者＋食人魔」召唤配方。以芭蕉叶作掩护，用重拳近战。由铁冠王召唤。
+单位 `Goblin_GrizzikFusion_WandererOgreAssassin` 属于铁冠王的「游荡者＋食人魔」召唤配方。
+
+> 铁冠王招刺客，食人魔摘片芭蕉叶遮住脸便来应征。<br>
+> 他体格强壮，以重拳近战，反击伤害只有主动攻击的一半。
 
 ## 2. 单位定位
 

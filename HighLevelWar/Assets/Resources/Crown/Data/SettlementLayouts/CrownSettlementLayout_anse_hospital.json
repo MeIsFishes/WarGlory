@@ -4,7 +4,7 @@
   "Placeholder": false,
   "SharedGrassEdges": true,
   "UseSharedTransitions": false,
-  "RoadWidth": 0.24,
+  "RoadWidth": 0.14,
   "DrawSize": {
     "x": 2.6,
     "y": 2.6
@@ -13,13 +13,16 @@
     "x": 0.5,
     "y": 0.2
   },
-  "FactionRoads": [{"Faction":5,"Nodes":[{"NodeId":"clinic","Position":{"x":0.27,"y":0.655}},{"NodeId":"yard","Position":{"x":0.99,"y":0.555}},{"NodeId":"inner-gate","Position":{"x":1.388,"y":0.86}}]}],
   "Models": [
     {
       "Faction": 0,
       "TemplateId": "anse-hospital-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Hospital_Empire_Frame_01",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.51,"y":1.24}},{"NodeId":"yard","Position":{"x":0.453,"y":1.09}},{"NodeId":"clinic","Position":{"x":0.37,"y":0.95}}],
+      "RoadWidth": 0.18,
+      "DrawSize": {"x":2.3744,"y":2.3744},
+      "DrawOffset": {"x":0.5214,"y":0.508},
       "ConstructionAnimationId": "",
       "ConstructionFullFrame": false,
       "SolidAccents": false,
@@ -45,6 +48,10 @@
       "TemplateId": "anse-hospital-4",
       "State": "anse-hospital-1",
       "ModelSpriteKey": "Crown_Anse_Hospital_Empire_Frame_05",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.5,"y":1.233}},{"NodeId":"yard","Position":{"x":0.447,"y":1.067}},{"NodeId":"clinic","Position":{"x":0.313,"y":0.947}}],
+      "RoadWidth": 0.18,
+      "DrawSize": {"x":2.1061,"y":2.1061},
+      "DrawOffset": {"x":0.4905,"y":0.3998},
       "ConstructionAnimationId": "AnseFaction-Hospital-Empire-Build",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -70,6 +77,10 @@
       "TemplateId": "anse-hospital-4",
       "State": "anse-hospital-2",
       "ModelSpriteKey": "Crown_Anse_Hospital_Empire_Frame_09",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.443,"y":1.243}},{"NodeId":"yard","Position":{"x":0.37,"y":1.097}},{"NodeId":"clinic","Position":{"x":0.227,"y":1.003}}],
+      "RoadWidth": 0.16,
+      "DrawSize": {"x":2.4969,"y":2.4969},
+      "DrawOffset": {"x":0.5162,"y":0.1935},
       "ConstructionAnimationId": "AnseFaction-Hospital-Empire-Upgrade",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -95,6 +106,10 @@
       "TemplateId": "anse-hospital-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Hospital_Republic_Frame_01",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.51,"y":1.25}},{"NodeId":"yard","Position":{"x":0.477,"y":1.04}},{"NodeId":"clinic","Position":{"x":0.393,"y":0.89}}],
+      "RoadWidth": 0.18,
+      "DrawSize": {"x":2.1236,"y":2.1236},
+      "DrawOffset": {"x":0.5042,"y":0.4723},
       "ConstructionAnimationId": "",
       "ConstructionFullFrame": false,
       "SolidAccents": false,
@@ -120,6 +135,10 @@
       "TemplateId": "anse-hospital-4",
       "State": "anse-hospital-1",
       "ModelSpriteKey": "Crown_Anse_Hospital_Republic_Frame_05",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.52,"y":1.237}},{"NodeId":"yard","Position":{"x":0.497,"y":1.06}},{"NodeId":"clinic","Position":{"x":0.343,"y":0.943}}],
+      "RoadWidth": 0.18,
+      "DrawSize": {"x":2.1785,"y":2.1785},
+      "DrawOffset": {"x":0.5,"y":0.327},
       "ConstructionAnimationId": "AnseFaction-Hospital-Republic-Build",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -145,6 +164,10 @@
       "TemplateId": "anse-hospital-4",
       "State": "anse-hospital-2",
       "ModelSpriteKey": "Crown_Anse_Hospital_Republic_Frame_09",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.493,"y":1.243}},{"NodeId":"yard","Position":{"x":0.453,"y":1.133}},{"NodeId":"clinic","Position":{"x":0.337,"y":1.06}}],
+      "RoadWidth": 0.16,
+      "DrawSize": {"x":2.5377,"y":2.5377},
+      "DrawOffset": {"x":0.5,"y":0.1411},
       "ConstructionAnimationId": "AnseFaction-Hospital-Republic-Upgrade",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -170,6 +193,10 @@
       "TemplateId": "anse-hospital-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Hospital_Goblin_Frame_01",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.48,"y":1.23}},{"NodeId":"yard","Position":{"x":0.433,"y":1.077}},{"NodeId":"clinic","Position":{"x":0.287,"y":0.937}}],
+      "RoadWidth": 0.18,
+      "DrawSize": {"x":2.2105,"y":2.2105},
+      "DrawOffset": {"x":0.4746,"y":0.5282},
       "ConstructionAnimationId": "",
       "ConstructionFullFrame": false,
       "SolidAccents": false,
@@ -195,6 +222,10 @@
       "TemplateId": "anse-hospital-4",
       "State": "anse-hospital-1",
       "ModelSpriteKey": "Crown_Anse_Hospital_Goblin_Frame_05",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.483,"y":1.227}},{"NodeId":"yard","Position":{"x":0.427,"y":1.083}},{"NodeId":"clinic","Position":{"x":0.283,"y":0.96}}],
+      "RoadWidth": 0.16,
+      "DrawSize": {"x":2.075,"y":2.075},
+      "DrawOffset": {"x":0.4948,"y":0.4017},
       "ConstructionAnimationId": "AnseFaction-Hospital-Goblin-Build",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -220,6 +251,10 @@
       "TemplateId": "anse-hospital-4",
       "State": "anse-hospital-2",
       "ModelSpriteKey": "Crown_Anse_Hospital_Goblin_Frame_09",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.447,"y":1.243}},{"NodeId":"yard","Position":{"x":0.417,"y":1.15}},{"NodeId":"clinic","Position":{"x":0.287,"y":1.043}}],
+      "RoadWidth": 0.18,
+      "DrawSize": {"x":2.3598,"y":2.3598},
+      "DrawOffset": {"x":0.4929,"y":0.2585},
       "ConstructionAnimationId": "AnseFaction-Hospital-Goblin-Upgrade",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -245,6 +280,10 @@
       "TemplateId": "anse-hospital-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Hospital_Northern_Frame_01",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.44,"y":1.233}},{"NodeId":"yard","Position":{"x":0.443,"y":1.033}},{"NodeId":"clinic","Position":{"x":0.48,"y":0.93}}],
+      "RoadWidth": 0.16,
+      "DrawSize": {"x":2.4138,"y":2.4138},
+      "DrawOffset": {"x":0.5717,"y":0.4235},
       "ConstructionAnimationId": "",
       "ConstructionFullFrame": false,
       "SolidAccents": false,
@@ -270,6 +309,10 @@
       "TemplateId": "anse-hospital-4",
       "State": "anse-hospital-1",
       "ModelSpriteKey": "Crown_Anse_Hospital_Northern_Frame_05",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.423,"y":1.247}},{"NodeId":"yard","Position":{"x":0.353,"y":1.07}},{"NodeId":"clinic","Position":{"x":0.227,"y":0.953}}],
+      "RoadWidth": 0.16,
+      "DrawSize": {"x":2.0619,"y":2.0619},
+      "DrawOffset": {"x":0.5737,"y":0.3584},
       "ConstructionAnimationId": "AnseFaction-Hospital-Northern-Build",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -295,6 +338,9 @@
       "TemplateId": "anse-hospital-4",
       "State": "anse-hospital-2",
       "ModelSpriteKey": "Crown_Anse_Hospital_Northern_Frame_09",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.393,"y":1.25}},{"NodeId":"yard","Position":{"x":0.323,"y":1.183}},{"NodeId":"clinic","Position":{"x":0.147,"y":1.1}}],
+      "DrawSize": {"x":2.3516,"y":2.3516},
+      "DrawOffset": {"x":0.5791,"y":0.2459},
       "ConstructionAnimationId": "AnseFaction-Hospital-Northern-Upgrade",
       "ConstructionFullFrame": true,
       "SolidAccents": false,
@@ -320,6 +366,10 @@
       "TemplateId": "anse-hospital-4",
       "State": "empty",
       "ModelSpriteKey": "Crown_Anse_Hospital_DesertNomads_Empty",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.38,"y":1.133}},{"NodeId":"yard","Position":{"x":0.443,"y":0.95}},{"NodeId":"clinic","Position":{"x":0.51,"y":0.78}}],
+      "RoadWidth": 0.16,
+      "DrawSize": {"x":2.4046,"y":2.4046},
+      "DrawOffset": {"x":0.643,"y":0.4055},
       "MirrorX": false,
       "SolidAccents": false,
       "TintPalette": 2,
@@ -330,6 +380,10 @@
       "TemplateId": "anse-hospital-4",
       "State": "anse-hospital-1",
       "ModelSpriteKey": "Crown_Anse_Hospital_DesertNomads_Stage1",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.34,"y":1.13}},{"NodeId":"yard","Position":{"x":0.377,"y":0.973}},{"NodeId":"clinic","Position":{"x":0.437,"y":0.797}}],
+      "RoadWidth": 0.16,
+      "DrawSize": {"x":2.1931,"y":2.1931},
+      "DrawOffset": {"x":0.6057,"y":0.3813},
       "MirrorX": false,
       "SolidAccents": false,
       "TintPalette": 2,
@@ -340,17 +394,20 @@
       "TemplateId": "anse-hospital-4",
       "State": "anse-hospital-2",
       "ModelSpriteKey": "Crown_Anse_Hospital_DesertNomads_Stage2",
+      "RoadNodes": [{"NodeId":"inner-gate","Position":{"x":0.337,"y":1.17}},{"NodeId":"yard","Position":{"x":0.387,"y":1.033}},{"NodeId":"clinic","Position":{"x":0.447,"y":0.897}}],
+      "DrawSize": {"x":2.4279,"y":2.4279},
+      "DrawOffset": {"x":0.6381,"y":0.2262},
       "MirrorX": false,
       "SolidAccents": false,
       "TintPalette": 2,
       "TintRegions": [ { "x": 0, "y": 0, "width": 1, "height": 1 } ]
     },
-    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_Infirmary_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.306,"y":0.44,"width":0.043,"height":0.116}],"DrawSize":{"x":2.28,"y":2.28},"DrawOffset":{"x":0.49,"y":0.37},"SolidAccents":true},
-    {"Faction":5,"TemplateId":"*","State":"anse-hospital-1","ModelSpriteKey":"Crown_Werewolf_Infirmary_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.306,"y":0.44,"width":0.043,"height":0.116}],"DrawSize":{"x":2.28,"y":2.28},"DrawOffset":{"x":0.49,"y":0.37},"SolidAccents":true},
-    {"Faction":5,"TemplateId":"*","State":"anse-hospital-2","ModelSpriteKey":"Crown_Werewolf_Infirmary_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.306,"y":0.44,"width":0.043,"height":0.116}],"DrawSize":{"x":2.28,"y":2.28},"DrawOffset":{"x":0.49,"y":0.37},"SolidAccents":true},
-    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Infirmary_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.306,"y":0.44,"width":0.043,"height":0.116}],"DrawSize":{"x":2.28,"y":2.28},"DrawOffset":{"x":0.49,"y":0.37},"SolidAccents":true},
-    {"Faction":5,"TemplateId":"*","State":"anse-hospital-1","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Infirmary_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.306,"y":0.44,"width":0.043,"height":0.116}],"DrawSize":{"x":2.28,"y":2.28},"DrawOffset":{"x":0.49,"y":0.37},"SolidAccents":true},
-    {"Faction":5,"TemplateId":"*","State":"anse-hospital-2","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Infirmary_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.306,"y":0.44,"width":0.043,"height":0.116}],"DrawSize":{"x":2.28,"y":2.28},"DrawOffset":{"x":0.49,"y":0.37},"SolidAccents":true}
+    {"Faction":5,"TemplateId":"*","State":"empty","ModelSpriteKey":"Crown_Werewolf_Infirmary_0","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.307,"y":0.408,"width":0.06,"height":0.155},{"x":0.342,"y":0.146,"width":0.049,"height":0.118},{"x":0.673,"y":0.136,"width":0.059,"height":0.119}],"DrawSize":{"x":2.2288,"y":2.2288},"DrawOffset":{"x":0.4955,"y":0.5278},"SolidAccents":false,"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.53,"y":1.243}},{"NodeId":"yard","Position":{"x":0.47,"y":1.103}},{"NodeId":"clinic","Position":{"x":0.37,"y":0.983}}],"RoadWidth":0.18},
+    {"Faction":5,"TemplateId":"*","State":"anse-hospital-1","ModelSpriteKey":"Crown_Werewolf_Infirmary_1","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.25,"y":0.325,"width":0.06,"height":0.176},{"x":0.322,"y":0.082,"width":0.054,"height":0.116},{"x":0.663,"y":0.076,"width":0.057,"height":0.124},{"x":0.516,"y":0.259,"width":0.063,"height":0.091}],"DrawSize":{"x":2.1175,"y":2.1175},"DrawOffset":{"x":0.4513,"y":0.4093},"SolidAccents":false,"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.467,"y":1.243}},{"NodeId":"yard","Position":{"x":0.437,"y":1.09}},{"NodeId":"clinic","Position":{"x":0.283,"y":0.983}}],"RoadWidth":0.18},
+    {"Faction":5,"TemplateId":"*","State":"anse-hospital-2","ModelSpriteKey":"Crown_Werewolf_Infirmary_2","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.265,"y":0.255,"width":0.062,"height":0.149},{"x":0.348,"y":0.03,"width":0.059,"height":0.1},{"x":0.633,"y":0.033,"width":0.057,"height":0.113},{"x":0.468,"y":0.176,"width":0.062,"height":0.093}],"DrawSize":{"x":2.4846,"y":2.4846},"DrawOffset":{"x":0.4516,"y":0.2068},"SolidAccents":false,"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.433,"y":1.233}},{"NodeId":"yard","Position":{"x":0.37,"y":1.08}},{"NodeId":"clinic","Position":{"x":0.227,"y":0.997}}],"RoadWidth":0.16},
+    {"Faction":5,"TemplateId":"*","State":"empty","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Infirmary_0_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.307,"y":0.408,"width":0.06,"height":0.155},{"x":0.342,"y":0.146,"width":0.049,"height":0.118},{"x":0.673,"y":0.136,"width":0.059,"height":0.119}],"DrawSize":{"x":2.2288,"y":2.2288},"DrawOffset":{"x":0.4955,"y":0.5278},"SolidAccents":false,"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.53,"y":1.243}},{"NodeId":"yard","Position":{"x":0.47,"y":1.103}},{"NodeId":"clinic","Position":{"x":0.37,"y":0.983}}],"RoadWidth":0.18},
+    {"Faction":5,"TemplateId":"*","State":"anse-hospital-1","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Infirmary_1_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.25,"y":0.325,"width":0.06,"height":0.176},{"x":0.322,"y":0.082,"width":0.054,"height":0.116},{"x":0.663,"y":0.076,"width":0.057,"height":0.124},{"x":0.516,"y":0.259,"width":0.063,"height":0.091}],"DrawSize":{"x":2.1175,"y":2.1175},"DrawOffset":{"x":0.4513,"y":0.4093},"SolidAccents":false,"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.467,"y":1.243}},{"NodeId":"yard","Position":{"x":0.437,"y":1.09}},{"NodeId":"clinic","Position":{"x":0.283,"y":0.983}}],"RoadWidth":0.18},
+    {"Faction":5,"TemplateId":"*","State":"anse-hospital-2","TerrainState":"FullMoon","ModelSpriteKey":"Crown_Werewolf_Infirmary_2_FullMoon","AnnotatedGround":true,"TintPalette":2,"TintRegions":[{"x":0.265,"y":0.255,"width":0.062,"height":0.149},{"x":0.348,"y":0.03,"width":0.059,"height":0.1},{"x":0.633,"y":0.033,"width":0.057,"height":0.113},{"x":0.468,"y":0.176,"width":0.062,"height":0.093}],"DrawSize":{"x":2.4846,"y":2.4846},"DrawOffset":{"x":0.4516,"y":0.2068},"SolidAccents":false,"RoadNodes":[{"NodeId":"inner-gate","Position":{"x":0.433,"y":1.233}},{"NodeId":"yard","Position":{"x":0.37,"y":1.08}},{"NodeId":"clinic","Position":{"x":0.227,"y":0.997}}],"RoadWidth":0.16}
   ],
   "UnoccupiedModels": [
     {
@@ -389,28 +446,25 @@
       "ConnectExternal": true
     },
     {
-      "NodeId": "yard",
-      "Position": {
-        "x": 0.5,
-        "y": 0.7
-      },
-      "ConnectExternal": false
-    },
-    {
       "NodeId": "inner-gate",
       "Position": {
-        "x": 0.59,
-        "y": 1.14
-      },
-      "ConnectExternal": false
+        "x": 0.66,
+        "y": 1.173
+      }
+    },
+    {
+      "NodeId": "yard",
+      "Position": {
+        "x": 0.527,
+        "y": 0.95
+      }
     },
     {
       "NodeId": "clinic",
       "Position": {
-        "x": 0.26,
-        "y": 0.58
-      },
-      "ConnectExternal": false
+        "x": 0.207,
+        "y": 0.617
+      }
     }
   ],
   "RoadLinks": [

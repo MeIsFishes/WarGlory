@@ -8,7 +8,7 @@ namespace HighLevelWar
     public sealed partial class CrownBoardController
     {
         // Retain the attribute IDs used by the shared tooltip rules.
-        private static readonly int[] UnitAttributeGroups={0,1,2,4,5,6};
+        private static readonly int[] UnitAttributeGroups={2,4,5,6};
         private System.Action<int,RectTransform> m_UnitAttributeHover;
         private enum HudRelation { Default, Own, Ally, Enemy }
         private static readonly int HudRelationProperty=Shader.PropertyToID("_HudRelation");
@@ -18,8 +18,8 @@ namespace HighLevelWar
         private Image m_CombatRelationBorder;
         private Color m_CombatDefaultBorder;
         // The overlay Canvas displays one clipped surface. The native icon camera runs
-        // only to populate a changed five- or six-row layout, never on an idle frame.
-        private readonly RenderTexture[] m_UnitIconLayouts=new RenderTexture[2];
+        // only to populate a changed four-attribute layout, never on an idle frame.
+        private RenderTexture m_UnitIconLayout;
 
         private void InitSelectionHudColors()
         {
@@ -82,44 +82,95 @@ namespace HighLevelWar
             m_View.UnitPanel.SetActive(visible);
         }
 
+        private readonly System.Collections.Generic.List<CrownUnitBuff> unitStatusRows=new();
+        private readonly System.Collections.Generic.List<int> unitStatusHeads=new();
+        private int statusUnitId=-1;
+        internal RectTransform UnitStatusPanel=>(RectTransform)m_View.UnitPanel.transform;
+
         private void RefreshUnitAttributes(CrownBattleState state,CrownUnitState unit)
         {
             var stats=CrownBoardRules.UnitData(unit);
-            int shieldMaximum=checked(stats.Shield+unit.GrantedShieldCapacity);
-            bool shield=shieldMaximum>0 || unit.Shield>0 || unit.TemporaryShield>0;
-            int count=UnitAttributeGroups.Length-(shield?0:1);
-            float height=Mathf.CeilToInt(count/2f)*36;
-            var attributes=m_View.UnitAttributes;
-            var list=(RectTransform)attributes.transform;
-            if(list.rect.height!=height)
+            int shield=checked(unit.Shield+unit.TemporaryShield);
+            SetVital(0,unit.Hp,stats.Hp);
+            SetVital(1,unit.Sp,stats.SpMax);
+            SetVital(2,shield,checked(stats.Shield+unit.GrantedShieldCapacity+unit.TemporaryShield));
+            for(int i=0;i<UnitAttributeGroups.Length;i++)
             {
-                list.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height);
-                attributes.RefreshLayout();
-            }
-            attributes.SetItemVisible(1,shield);
-            for(int index=0;index<UnitAttributeGroups.Length;index++)
-            {
-                int group=UnitAttributeGroups[index];
-                if(group==1 && !shield)continue;
+                int group=UnitAttributeGroups[i];
                 string value=group switch
                 {
-                    0=>unit.Hp+" / "+stats.Hp,
-                    1=>unit.TemporaryShield>0?LocApi.GetLocText("CROWN_TEMP_SHIELD_VALUES",unit.Shield,shieldMaximum,unit.TemporaryShield):unit.Shield+" / "+shieldMaximum,
                     2=>stats.DamageMin+" ~ "+stats.DamageMax,
                     4=>CrownCombatRules.Armor(state,unit).ToString(),
                     5=>CrownBoardRules.MovementTotal(unit).ToString(),
                     _=>CrownUiText.Range(stats)
                 };
-                attributes.GetItem<CrownUnitAttributeController>(index).Bind(
-                    unit.Id,group,value,group==2?stats.Strikes:1,m_UnitAttributeHover);
+                m_View.UnitAttributes.GetItem<CrownUnitAttributeController>(i).Bind(unit.Id,group,value,m_UnitAttributeHover);
             }
             RefreshUnitIconSurface();
-            float top=list.anchoredPosition.y-height-12;
-            var tags=m_View.UnitTagsRoot;
-            tags.anchoredPosition=new Vector2(tags.anchoredPosition.x,top);
-            tags.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,top+((RectTransform)tags.parent).rect.height*.5f);
-            m_View.UnitTags.text=CrownAttributeRules.Tags(stats);
+            m_View.UnitTags.text="<nobr>"+CrownAttributeRules.Tags(stats).Replace("、","</nobr>、<nobr>")+"</nobr>";
+            RefreshUnitStatuses(state,unit);
+
+            void SetVital(int row,int current,int maximum)
+            {
+                maximum=Mathf.Max(current,maximum);
+                m_View.UnitVitalValues[row].text=current+" / "+maximum;
+                float width=m_View.UnitVitalTracks[row].rectTransform.rect.width-2;
+                float perPoint=maximum>0?width/maximum:0;
+                var fill=m_View.UnitVitalFills[row].rectTransform;
+                if(row==2)
+                    CrownShieldBar.Layout(fill,m_View.UnitPhysicalFill.rectTransform,m_View.UnitMagicalFill.rectTransform,
+                        shield,unit.PhysicalBarrier,unit.MagicalBarrier,0,perPoint,width);
+                else fill.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,perPoint*current);
+            }
         }
+
+        private void ClearUnitStatuses()
+        {
+            if(statusUnitId<0)return;
+            m_View.UnitStatuses.ClearItems();
+            unitStatusRows.Clear();unitStatusHeads.Clear();statusUnitId=-1;
+        }
+
+        private void RefreshUnitStatuses(CrownBattleState state,CrownUnitState unit)
+        {
+            CrownBuffRules.CollectVisible(unit,unitStatusRows,state);
+            unitStatusHeads.Clear();
+            for(int i=0;i<unitStatusRows.Count;i++)
+            {
+                bool duplicate=false;
+                foreach(int head in unitStatusHeads)
+                    if(CrownBuffRules.SameStatus(unitStatusRows[i],unitStatusRows[head])){duplicate=true;break;}
+                if(!duplicate)unitStatusHeads.Add(i);
+            }
+            var list=m_View.UnitStatuses;
+            var scroll=m_View.UnitStatusScroll;
+            float width=Mathf.Max(scroll.viewport.rect.width,unitStatusHeads.Count*CrownUnitStatusView.Stride);
+            scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,width);
+            if(statusUnitId!=unit.Id || width<=scroll.viewport.rect.width)
+            {
+                scroll.StopMovement();scroll.content.anchoredPosition=Vector2.zero;
+            }
+            statusUnitId=unit.Id;
+            list.ModifyCount<CrownUnitStatusController>(unitStatusHeads.Count);
+            for(int i=0;i<unitStatusHeads.Count;i++)
+            {
+                var row=unitStatusRows[unitStatusHeads[i]];
+                int layers=0;
+                foreach(var item in unitStatusRows)
+                    if(CrownBuffRules.SameStatus(item,row))layers+=CrownBuffRules.DisplayStacks(item);
+                list.GetItem<CrownUnitStatusController>(i).Bind(this,unit.Id,i,row,layers);
+            }
+        }
+
+        internal string ReadUnitStatus(int unitId,int index,string key)
+        {
+            if(component?.State==null || selected!=unitId || statusUnitId!=unitId ||
+                (uint)index>=(uint)unitStatusHeads.Count)return null;
+            var row=unitStatusRows[unitStatusHeads[index]];
+            if(row.IconKey!=key || !drawnUnits.TryGetValue(unitId,out var unit) && !actualUnits.TryGetValue(unitId,out unit))return null;
+            return CrownBuffRules.DescribeStatus(component.State,unit,row,unitStatusRows);
+        }
+
         private void RefreshUnitIconSurface()
         {
             var surface=m_View.UnitAttributeIconSurface;
@@ -130,14 +181,13 @@ namespace HighLevelWar
             int width=Mathf.CeilToInt(size.x*Mathf.Max(1,Mathf.Abs(rect.lossyScale.x)));
             int height=Mathf.CeilToInt(size.y*Mathf.Max(1,Mathf.Abs(rect.lossyScale.y)));
             var items=m_View.UnitAttributes.ItemWrapper;
-            int layout=items.VisibleCount==UnitAttributeGroups.Length?1:0;
-            var target=m_UnitIconLayouts[layout];
+            var target=m_UnitIconLayout;
             if(target==null || target.width!=width || target.height!=height || !target.IsCreated())
             {
                 if(target!=null){target.Release();ReleaseDrawingResource(target);}
                 target=new RenderTexture(width,height,0,RenderTextureFormat.ARGB32)
                     {name="Unit attribute icons",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};
-                target.Create();m_UnitIconLayouts[layout]=target;
+                target.Create();m_UnitIconLayout=target;
                 var cam=m_View.UnitAttributeIconCamera;
                 cam.targetTexture=target;
                 cam.transform.SetPositionAndRotation(rect.TransformPoint(rect.rect.center)-rect.forward*10,rect.rotation);
@@ -160,11 +210,8 @@ namespace HighLevelWar
         private void ReleaseUnitIconSurfaces()
         {
             if(m_View.UnitAttributeIconSurface!=null)m_View.UnitAttributeIconSurface.texture=null;
-            for(int i=0;i<m_UnitIconLayouts.Length;i++)
-            {
-                var target=m_UnitIconLayouts[i];if(target==null)continue;
-                target.Release();ReleaseDrawingResource(target);m_UnitIconLayouts[i]=null;
-            }
+            if(m_UnitIconLayout==null)return;
+            m_UnitIconLayout.Release();ReleaseDrawingResource(m_UnitIconLayout);m_UnitIconLayout=null;
         }
 
         private void ShowUnitAttribute(int index,RectTransform anchor)
@@ -189,6 +236,7 @@ namespace HighLevelWar
                 var current=component?.State.Units.Find(u=>u.Id==unitId);
                 if(current==null || selected!=unitId)return LocApi.GetLocText("CROWN_TEXT_0535");
                 var stats=CrownBoardRules.UnitData(current);
+                if(index==8)return CrownAttributeRules.Describe(stats,ECrownAttribute.SpMax)+"\n"+CrownAttributeRules.Describe(stats,ECrownAttribute.SpRecovery);
                 string text=index==4?CrownAttributeRules.Describe(stats,ECrownAttribute.Armor,finalValue:CrownCombatRules.Armor(component.State,current)):
                     index==5?CrownAttributeRules.Describe(stats,ECrownAttribute.Move,finalValue:CrownBoardRules.MovementTotal(current)):
                     CrownAttributeRules.DescribeGroup(stats,index);

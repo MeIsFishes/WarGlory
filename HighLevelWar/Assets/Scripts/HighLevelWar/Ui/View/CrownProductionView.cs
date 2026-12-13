@@ -5,18 +5,27 @@ using UnityEngine;
 using UnityEngine.UI;
 namespace HighLevelWar
 {
-    public sealed class CrownProductionView : UiViewBase
+    public abstract class CrownRecruitDetailView : UiViewBase
+    {
+        public UiList Entries;
+        public Image Portrait,PortraitBackdrop,FactionFlag;
+        public RectTransform DetailContent,Panel,DetailPaper,CostFrame,Summary,IntroductionRule;
+        public ScrollRect DetailScroll;
+        public TextMeshProUGUI UnitName,Metadata,Description,RitualRules;
+        public TextMeshProUGUI[] ResourceAmounts,AttributeValues,AttributeLabels,SectionTitles;
+        public RawImage[] AttributeIcons,CostIcons;
+        public UiEventListener[] AttributeHover;
+    }
+
+    public sealed class CrownProductionView : CrownRecruitDetailView
     {
         public UiList Units;
-        public Image Portrait,BuildingPortrait,PortraitBackdrop;
+        public Image BuildingPortrait;
         public Material MatteBuildingSurface;
-        public RectTransform DetailContent,Panel,DetailPaper,CostFrame;
-        public ScrollRect DetailScroll,RosterScroll;
-        public TextMeshProUGUI Title,UnitName,Metadata,Cost,Supply,Description,Reasons;
-        public TextMeshProUGUI[] ResourceAmounts,AttributeValues,AttributeLabels,TierLabels;
-        public RawImage[] AttributeIcons,CostIcons;
+        public ScrollRect RosterScroll;
+        public TextMeshProUGUI Title,Reasons;
+        public TextMeshProUGUI[] TierLabels;
         public Button Start,Back,CancelOrder;
-        public UiEventListener[] AttributeHover;
         public override Type GetControllerType()=>typeof(CrownProductionController);
     }
 }

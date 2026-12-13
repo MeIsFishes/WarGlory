@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BbxCommon;
 
 namespace HighLevelWar
@@ -14,6 +15,8 @@ namespace HighLevelWar
         public int StartsOnOwnTurn;
         public double DamagePercent;
         public string DisplayName;
+        public string IconKey,EffectDescription;
+        public bool Negative;
         public int ReceivedAttackRounds;
         public int Stacks;
         public int SourceActorId,SourcePlayer,EffectAmount;
@@ -100,8 +103,7 @@ namespace HighLevelWar
             {
                 var buff=attacker.Buffs[i];
                 if(!buff.ConsumesOnAttack)continue;
-                attacker.Buffs.RemoveAt(i);
-                CrownAttributeRules.RemoveTemporary(attacker,buff.SourceId);
+                RemoveAt(attacker,i);
             }
             if(context.ReceivedAttackTargets.Count==0)return;
             context.State.PointScenario?.CountAttacks(context.ReceivedAttackTargets);
@@ -138,18 +140,19 @@ namespace HighLevelWar
                 if(hero.Owner==player)hero.Buffs.RemoveAll(b=>b.Kind==CrownBuffKind.MeleeCounterRounds);
         }
         public static bool IsFrozen(CrownUnitState unit)=>unit!=null && unit.Buffs.Exists(x=>x.Kind==CrownBuffKind.Frozen);
-        public static void ApplyFrozen(CrownBattleState state,CrownUnitState unit)
+        public static void ApplyFrozen(CrownBattleState state,CrownUnitState unit,CrownUnitState caster=null)
         {
             if(unit==null || unit.Hp<=0)return;
             if(unit.Channel!=null)CrownChannelRules.Cancel(state,unit,"frozen");
             int expiry=checked(OwnTurn(state,unit.Owner)+1);
-            SetFrozenExpiry(unit,expiry);
+            SetFrozenExpiry(unit,expiry,caster);
             CrownAttributeRules.SetTemporary(unit,FrozenSource(expiry));
         }
-        internal static void SetFrozenExpiry(CrownUnitState unit,int expiry)
+        internal static void SetFrozenExpiry(CrownUnitState unit,int expiry,CrownUnitState caster=null)
         {
             int index=unit.Buffs.FindIndex(buff=>buff.Kind==CrownBuffKind.Frozen);
-            var frozen=new CrownUnitBuff{Kind=CrownBuffKind.Frozen,SourceId=FrozenSourceId,ExpiresOnOwnTurn=expiry};
+            var frozen=new CrownUnitBuff{Kind=CrownBuffKind.Frozen,SourceId=FrozenSourceId,ExpiresOnOwnTurn=expiry,
+                SourceActorId=caster?.Id??0,SourcePlayer=caster?.Owner??-1};
             if(index<0)unit.Buffs.Add(frozen);
             else unit.Buffs[index]=frozen;
         }
@@ -190,9 +193,8 @@ namespace HighLevelWar
                             subject.Owner==player && (buff.Kind is CrownBuffKind.TimedAttributes or CrownBuffKind.Frozen or CrownBuffKind.Stunned) &&
                             buff.ExpiresOnOwnTurn<=OwnTurn(state,subject.Owner));
                         if(!expires)continue;
-                        CrownAttributeRules.RemoveTemporary(subject,buff.SourceId);
-                        if(buff.Kind==CrownBuffKind.Bloodlust)CrownAttributeRules.RemoveTemporary(subject,BloodlustAttackSource);
-                        subject.Buffs.RemoveAt(i);
+                        RemoveAt(subject,i);
+                        CrownUnitChanges.Detail(subject);
                         subject.AttributesReady=false;
                     }
                 }
@@ -235,26 +237,129 @@ namespace HighLevelWar
             finally {context.CollectToPool();}
         }
 
+        // Duration includes the current own turn when applied to its active player.
+        // A source key represents one stack group. All layers refresh together.
+        public static void AddTimed(CrownBattleState state,CrownUnitState target,CrownUnitState caster,
+            CrownAttributeSource perLayer,int turns,string iconKey,string description,bool negative=false,int maxStacks=1)
+        {
+            if(state==null || target==null || caster==null || perLayer==null)throw new ArgumentNullException();
+            if(turns<1 || maxStacks<1)throw new ArgumentOutOfRangeException(turns<1?nameof(turns):nameof(maxStacks));
+            if(string.IsNullOrWhiteSpace(perLayer.Id) || string.IsNullOrWhiteSpace(perLayer.Description) ||
+                string.IsNullOrWhiteSpace(iconKey) || string.IsNullOrWhiteSpace(description))
+                throw new ArgumentException("A timed effect needs an ID, name, icon and description.");
+            if(target.Hp<=0)return;
+            var source=perLayer.Copy();
+            source.Id="buff:"+perLayer.Id;
+            int expires=checked(OwnTurn(state,target.Owner)+turns-(state.CurrentPlayer==target.Owner?1:0));
+            int stacks=1;
+            foreach(var previous in target.Buffs)
+                if(previous.Kind==CrownBuffKind.TimedAttributes && previous.SourceId==source.Id)
+                {
+                    stacks=previous.Stacks>=maxStacks?maxStacks:previous.Stacks+1;
+                    expires=Math.Max(expires,previous.ExpiresOnOwnTurn);
+                    break;
+                }
+            for(int i=0;i<source.Changes.Count;i++)
+            {
+                var change=source.Changes[i];
+                change.Flat=checked(change.Flat*stacks);
+                change.Multiplier=source.Layer==ECrownAttributeLayer.Legacy
+                    ?Math.Pow(change.Multiplier,stacks):1+(change.Multiplier-1)*stacks;
+                source.Changes[i]=change;
+            }
+            source.Duration=LocApi.GetLocText("CROWN_SKILL_UNTIL_OWN_END",expires);
+            SetTimedAttributes(target,source,caster.Owner,expires,stacks:stacks,sourceActorId:caster.Id,
+                iconKey:iconKey,description:description,negative:negative);
+        }
+
+        // Convert the different combat clocks to display turns without changing the saved records.
+        public static int? RemainingTurns(CrownBattleState state,CrownUnitState target,CrownUnitBuff buff)
+        {
+            if(buff.Kind is CrownBuffKind.Poisoned or CrownBuffKind.Bleeding or CrownBuffKind.Burning)
+                return buff.Stacks;
+            if(buff.Kind is CrownBuffKind.Fatigue or CrownBuffKind.Bloodlust)return 1;
+            if(buff.ExpiresOnOwnTurn==int.MaxValue || buff.Kind is CrownBuffKind.Arrears or CrownBuffKind.NextAttackMagical)
+                return null;
+            int owner=buff.ExpiresAtSourceTurnStart?buff.SourcePlayer:target.Owner;
+            int final=buff.Kind==CrownBuffKind.PendingAttributeSource?buff.StartsOnOwnTurn:buff.ExpiresOnOwnTurn;
+            bool includeCurrent=!buff.ExpiresAtSourceTurnStart && state.CurrentPlayer==owner &&
+                buff.Kind is not (CrownBuffKind.AttackBlocked or CrownBuffKind.PendingAttributeSource);
+            return Math.Max(0,final-OwnTurn(state,owner)+(includeCurrent?1:0));
+        }
+
+        public static bool RemoveTimed(CrownUnitState unit,string id)
+            =>Remove(unit,CrownBuffKind.TimedAttributes,"buff:"+id)>0;
+
+        internal static void SetReload(CrownUnitState unit,int turn)
+        {
+            if(turn>0)StoreStatus(unit,new CrownUnitBuff{Kind=CrownBuffKind.AttackBlocked,ExpiresOnOwnTurn=turn});
+            else Remove(unit,CrownBuffKind.AttackBlocked);
+        }
+
+        internal static void AddLayer(CrownUnitState unit,CrownUnitBuff buff)
+        {
+            unit.Buffs.Add(buff);
+            CrownUnitChanges.Detail(unit);
+        }
+
+        internal static int Remove(CrownUnitState unit,CrownBuffKind kind,string sourceId=null,int throughTurn=int.MaxValue)
+        {
+            int count=0;
+            for(int i=unit.Buffs.Count-1;i>=0;i--)
+            {
+                var buff=unit.Buffs[i];
+                if(buff.Kind!=kind || sourceId!=null && buff.SourceId!=sourceId || buff.ExpiresOnOwnTurn>throughTurn)continue;
+                RemoveAt(unit,i);
+                count++;
+            }
+            if(count>0)CrownUnitChanges.Detail(unit);
+            return count;
+        }
+
+        private static void RemoveAt(CrownUnitState unit,int index)
+        {
+            var buff=unit.Buffs[index];
+            unit.Buffs.RemoveAt(index);
+            if(buff.Kind is CrownBuffKind.TimedAttributes or CrownBuffKind.Frozen or CrownBuffKind.Stunned
+                or CrownBuffKind.ArmorShred or CrownBuffKind.DelayedDamage or CrownBuffKind.Bloodlust or CrownBuffKind.Fatigue)
+            {
+                if(!string.IsNullOrEmpty(buff.SourceId))CrownAttributeRules.RemoveTemporary(unit,buff.SourceId);
+                if(buff.Kind==CrownBuffKind.Bloodlust)CrownAttributeRules.RemoveTemporary(unit,BloodlustAttackSource);
+            }
+            if(buff.Kind==CrownBuffKind.SpawnMovement)CrownAttributeRules.RemoveTemporary(unit,CrownTechnologyEffects.SpawnSource);
+        }
+
+        internal static void ClearSource(CrownUnitState unit,string id)
+        {
+            int removed=unit.Buffs.RemoveAll(buff=>buff.SourceId==id);
+            if(removed==0 && !unit.AttributeSources.Exists(source=>source.Id==id))return;
+            CrownAttributeRules.RemoveTemporary(unit,id);
+            CrownUnitChanges.Detail(unit);
+        }
+
         internal static void SetTimedAttributes(CrownUnitState target,CrownAttributeSource source,int sourcePlayer,int expires,
-            bool atSourceTurnStart=false,bool consumesOnAttack=false,int stacks=0)
+            bool atSourceTurnStart=false,bool consumesOnAttack=false,int stacks=0,int sourceActorId=0,
+            string iconKey=null,string description=null,bool negative=false)
         {
             CrownAttributeRules.SetTemporary(target,source);
             var buff=new CrownUnitBuff{Kind=CrownBuffKind.TimedAttributes,SourceId=source.Id,DisplayName=source.Description,
                 ExpiresOnOwnTurn=expires,SourcePlayer=sourcePlayer,ExpiresAtSourceTurnStart=atSourceTurnStart,
-                ConsumesOnAttack=consumesOnAttack,Stacks=stacks};
+                ConsumesOnAttack=consumesOnAttack,Stacks=stacks,SourceActorId=sourceActorId,
+                IconKey=iconKey,EffectDescription=description,Negative=negative};
             int existing=target.Buffs.FindIndex(b=>b.Kind==CrownBuffKind.TimedAttributes && b.SourceId==source.Id);
             if(existing<0)target.Buffs.Add(buff);else target.Buffs[existing]=buff;
+            CrownUnitChanges.Detail(target);
         }
 
         public static void Apply(CrownUnitState unit,CrownBuffKind kind,int expiry)
         {
-            CrownUnitChanges.Detail(unit);
             for(int i=0;i<unit.Buffs.Count;i++)
                 if(unit.Buffs[i].Kind==kind)
                 {
-                    var buff=unit.Buffs[i];buff.ExpiresOnOwnTurn=Math.Max(buff.ExpiresOnOwnTurn,expiry);unit.Buffs[i]=buff;return;
+                    var buff=unit.Buffs[i];buff.ExpiresOnOwnTurn=Math.Max(buff.ExpiresOnOwnTurn,expiry);unit.Buffs[i]=buff;
+                    CrownUnitChanges.Detail(unit);return;
                 }
-            unit.Buffs.Add(new CrownUnitBuff{Kind=kind,ExpiresOnOwnTurn=expiry});
+            AddLayer(unit,new CrownUnitBuff{Kind=kind,ExpiresOnOwnTurn=expiry});
         }
 
         public static void ScheduleDamage(CrownBattleState state,CrownUnitState unit,string stackKey,string name,double percent)

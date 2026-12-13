@@ -2,7 +2,10 @@
 
 ## 1. 基本信息与一句话描述
 
-单位 `Goblin_GrizzikFusion_WandererHuntRider` 属于铁冠王的「游荡者＋战士＋野猪」召唤配方。骑野猪挥砍弯刀。由铁冠王召唤。
+单位 `Goblin_GrizzikFusion_WandererHuntRider` 属于铁冠王的「游荡者＋战士＋野猪」召唤配方。
+
+> 猎骑兵分猎物总替野猪多讨一份。<br>
+> 他身披轻甲，骑在野猪背上用弯刀劈砍。移动较快，适合追击溃兵或绕到侧翼突袭。
 
 ## 2. 单位定位
 

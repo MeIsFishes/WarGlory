@@ -147,10 +147,11 @@ namespace HighLevelWar
                     string problem=TaskApi.ValidateImmediateDefinition(key,typeof(TaskContextCrownSkill));
                     if(problem!=null)throw new InvalidOperationException(skill.Id+": "+problem);
                 }
-                if(skill.SkillType!=ECrownSkillType.Other)
+                if(!string.IsNullOrEmpty(skill.PayloadId))
                 {
-                    var attack=DataApi.GetData<CrownAttackCsvData>(skill.AttackId);
-                    if(attack==null || attack.IsHealing!=(skill.SkillType==ECrownSkillType.Heal))throw new InvalidOperationException("Invalid skill attack: "+skill.Id);
+                    var attack=DataApi.GetData<CrownAttackCsvData>(skill.PayloadId);
+                    if(attack==null || !attack.SkillOnly || skill.SkillType!=ECrownSkillType.Other && attack.IsHealing!=(skill.SkillType==ECrownSkillType.Heal))
+                        throw new InvalidOperationException("Invalid skill attack: "+skill.Id);
                 }
                 if(!string.IsNullOrEmpty(skill.SummonId) && DataApi.GetData<CrownSummonCsvData>(skill.SummonId)==null)
                     throw new InvalidOperationException("Missing skill summon: "+skill.Id);

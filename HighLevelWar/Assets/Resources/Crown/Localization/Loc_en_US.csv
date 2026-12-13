@@ -1,11 +1,23 @@
 Key,Text
+CROWN_PRODUCTION_SP,SP
+CROWN_PRODUCTION_ATTACKS,Attacks
+CROWN_PRODUCTION_PASSIVE,Passive skills
+CROWN_PRODUCTION_ACTIVE,Active skills
+CROWN_PRODUCTION_OPTIONS,Hero upgrades　<size=16>{0} options</size>
+CROWN_PRODUCTION_FORM,Form specific
+CROWN_PRODUCTION_CD,Cooldown {0} turns
+CROWN_PRODUCTION_POINTS,{0} upgrade points
+CROWN_PRODUCTION_NEEDS,Requires {0}
+CROWN_PRODUCTION_MAX,May be taken up to {0} times
+CROWN_PRODUCTION_GROUP,Select up to {0} in this group
+CROWN_PRODUCTION_TRIBUTE,Tribute
 // Localization key,Localized text or format template
 // Associated: None
 CROWN_SKILL_CONSTRUCT_NAME,Construct
 CROWN_SKILL_CONSTRUCT_DESC,Immune to fatigue from repeated attacks.
 CROWN_HERO_ROBINHOOD_NAME,Robin Hood
 CROWN_HERO_ROBINHOOD_TITLE,Greenwood Archer
-CROWN_HERO_ROBINHOOD_DESCRIPTION,A country-born Empire ranger. Shoots enemies at range with an English longbow and draws his sword to thrust or slash in close combat.
+CROWN_HERO_ROBINHOOD_DESCRIPTION,"Robin Hood is famed across the Empire for his archery. He still ties a goose feather to his bow to read the wind, just as his teacher showed him.\nHis English longbow threatens the enemy back line. Taking aim slows him down but extends his range and gives him advantage against shield bearers. Specializing in Snipe helps him finish off wounded foes from afar."
 CROWN_ATTACK_ROBINHOOD_LONGBOW,English Longbow
 CROWN_ATTACK_ROBINHOOD_SWORD,Sword
 CROWN_UNIT_TAG_BEAST,Beast
@@ -754,25 +766,25 @@ CROWN_ATTRIBUTE_REGENERATION,Health recovery per turn
 CROWN_ATTRIBUTE_ANTI_ARCHER_OR_MAGE,"Bonus damage against archers, crossbowmen or mages"
 CROWN_ABILITY_REGENERATION, Recover {0} health per turn.
 CROWN_RECRUIT_TURN_LIMIT,Already recruited this turn
-CROWN_UNIT_IMP_MIL_DESCRIPTION,"Called from the fields, these serfs turn their long tools into weapons. Cheap to recruit, they fill gaps in the line and claim villages."
-CROWN_UNIT_IMP_SPR_DESCRIPTION,The Empire drills its recruits with spear and shield. Their armor helps them hold the line and shelter the archers behind them.
-CROWN_UNIT_IMP_BOW_DESCRIPTION,Archers from woods and hunting grounds bring their craft to war. They support the line from range and threaten enemies in the air.
-CROWN_UNIT_IMP_SCT_DESCRIPTION,"Scouts ride between frontier posts and know the roads ahead of the army. Their speed suits village capture and flanking raids."
-CROWN_UNIT_IMP_SWD_DESCRIPTION,Veteran swordsmen don heavy armor as the backbone of Imperial infantry. They excel in close combat and withstand pressure on the front line.
-CROWN_UNIT_IMP_MAG_DESCRIPTION,"Mages march with spells honed through years of study, wielding arcane power instead of steel. They provide magical firepower but need allies to protect them."
-CROWN_UNIT_IMP_PRI_DESCRIPTION,Priests of the Imperial church march beside the soldiers and tend their wounds in prayer. They heal allies and lend support with holy magic.
-CROWN_UNIT_IMP_KNT_DESCRIPTION,"Sworn to the Empire, armored knights ride toward the fiercest fighting. Armor and shields make them well suited to lead a heavy cavalry assault."
-CROWN_UNIT_IMP_CAT_DESCRIPTION,Army engineers assemble catapults to hurl stones into distant enemy ranks. They deliver indirect and scattered fire but move slowly and must reload after firing.
-CROWN_UNIT_REP_PMIL_DESCRIPTION,"Citizens answer the call with spears, standing shoulder to shoulder to defend their homes. These dependable infantry hold villages and the front line."
-CROWN_UNIT_REP_SMIL_DESCRIPTION,Citizens take up sword and shield to defend the Republic. Their modest supply burden makes them useful for extending the front line.
-CROWN_UNIT_REP_XMIL_DESCRIPTION,"Militia crossbowmen bring skills learned on the city walls to the field. They fire from the rear and threaten flying targets, then pause to reload."
-CROWN_UNIT_REP_CAV_DESCRIPTION,Citizens with horses answer the levy as cavalry. Mobility and armor let them reinforce the line and contest the flanks.
-CROWN_UNIT_REP_HAL_DESCRIPTION,Halberdiers trained at the city gates trust in disciplined shield formations. They withstand frontal pressure and excel against cavalry or flying foes.
-CROWN_UNIT_REP_HAM_DESCRIPTION,The Republic equips elite infantry with heavy armor and war hammers. Their attacks ignore half of target armor; Armor-Shredding Hammers grants advantage against armored units and shield bearers.
-CROWN_UNIT_REP_BAL_DESCRIPTION,"Arsenal craftsmen mount great crossbows on wheels for trained crews. Ballistae deliver heavy ranged fire and threaten aerial targets, but move slowly and require reloading."
-CROWN_UNIT_FALCON_DESCRIPTION,Falconers train these birds from hatching to respond to banners and commands. Their speed makes them effective against isolated enemies.
-CROWN_UNIT_REP_PEG_DESCRIPTION,"Pegasus riders practice the lance aloft, carrying the Republic's banners over the ridges. They flank swiftly and threaten cavalry or flying targets."
-CROWN_UNIT_IMP_WYV_DESCRIPTION,Imperial wyvern riders master fierce mounts through harsh training and patrol the skies in armor. They provide durable aerial melee power and cross terrain to join the fighting.
+CROWN_UNIT_IMP_MIL_DESCRIPTION,"Serfs answer the levy with the pitchforks they use in the fields.\nThese inexpensive troops can claim villages. Their pitchforks deal extra damage to cavalry and flying units in melee, but a lack of armor makes sustained defense difficult."
+CROWN_UNIT_IMP_SPR_DESCRIPTION,"Recruits from across the Empire first learn to form ranks with shields.\nArmor and shields help them protect archers in the rear. Their spear thrusts are especially effective against cavalry and flying foes."
+CROWN_UNIT_IMP_BOW_DESCRIPTION,"Many Imperial archers learned to shoot birds on the wing in the woods.\nThey fire from the rear and deal extra damage to flying enemies. In close combat they have only daggers for defense."
+CROWN_UNIT_IMP_SCT_DESCRIPTION,"Years of riding between frontier posts have taught scouts every shortcut to the villages.\nTheir speed lets them seize villages or flank the enemy and strike from behind with swords. Without armor, they fare poorly in prolonged fights."
+CROWN_UNIT_IMP_SWD_DESCRIPTION,"New recruits often drill alongside veteran swordsmen.\nHeavy armor and shields help these veterans hold the front line. Their longsword strikes deal extra damage to enemy infantry in close combat."
+CROWN_UNIT_IMP_MAG_DESCRIPTION,"After lights out, mages still rehearse spells studied for years.\nTheir arcane firebolts ignore armor, but the short range of the spell leaves these fragile casters dependent on allies for protection."
+CROWN_UNIT_IMP_PRI_DESCRIPTION,"Before breaking camp, priests of the state church ask how the wounded slept.\nFrom the rear, they can restore a nearby ally's health through prayer or attack enemies with bolts of holy light."
+CROWN_UNIT_IMP_KNT_DESCRIPTION,"Knights come from distant estates to swear fealty to the Empire.\nTheir mounted lance thrusts deal heavy damage at close range. Heavy armor and shields let them lead a frontal assault."
+CROWN_UNIT_IMP_CAT_DESCRIPTION,"On the march, army engineers push the catapults they built.\nA catapult hurls stones in a high arc to strike groups of distant enemies. Scattered impacts can hurt allies, and the crew must reload after firing."
+CROWN_UNIT_REP_PMIL_DESCRIPTION,"Citizens of the Republic bring their own spears to defend their homes.\nThey cost food alone. With round shields and spears effective against cavalry and fliers, they make good village defenders."
+CROWN_UNIT_REP_SMIL_DESCRIPTION,"Yesterday's market traders are today's militia.\nThey fight with sword and shield and deal extra damage to infantry. Their low food cost makes it easy to reinforce the front line."
+CROWN_UNIT_REP_XMIL_DESCRIPTION,"The militia learned to shoot crossbows on the city walls.\nThey fire from the rear and deal extra damage to flying targets. They must reload after each shot and are weak in close combat."
+CROWN_UNIT_REP_CAV_DESCRIPTION,"Citizens who ride to market don armor when the alarm sounds.\nThey can quickly reinforce either flank, where their armor helps them fight at close range with mounted lance thrusts."
+CROWN_UNIT_REP_HAL_DESCRIPTION,"The gate guards drill in armor every day.\nHalberdiers have both armor and shield points to absorb frontal attacks. Their two-handed halberd thrusts deal extra damage to cavalry and flying enemies."
+CROWN_UNIT_REP_HAM_DESCRIPTION,"Republic smiths test new hammers on old armor.\nThese heavily armored infantry strike with war hammers that ignore half the target's armor. Researching Armor-Shredding Hammers gives them an advantage against armored foes and shield bearers."
+CROWN_UNIT_REP_BAL_DESCRIPTION,"Arsenal craftsmen mount great crossbows on wheels.\nA ballista fires heavy bolts over long distances and is especially effective against cavalry and flying foes. It moves slowly and must reload after firing."
+CROWN_UNIT_FALCON_DESCRIPTION,"Falconers teach their birds to recognize banners before they fledge.\nFalcons fly swiftly over the front ranks to strike isolated enemies with their talons. Without armor, they are vulnerable to attack."
+CROWN_UNIT_REP_PEG_DESCRIPTION,"The Republic's lancewomen drill among the clouds.\nThey ride pegasi to outflank the enemy quickly and thrust with lances at close range, dealing extra damage to cavalry and flying foes."
+CROWN_UNIT_IMP_WYV_DESCRIPTION,"Imperial riders undergo rigorous training to master fierce wyverns.\nThey fly over obstacles and enemy lines to attack the rear with broadswords. Heavy armor helps them endure prolonged close combat."
 CROWN_RECRUIT_INSTANT,Produce immediately
 CROWN_RESEARCH_BUSY,Another technology is being researched
 CROWN_AI_FACTOR_TEMPLATE_PREFERENCE,Formation preference
@@ -1239,14 +1251,14 @@ CROWN_EDITOR_ValidationCombination,Combined effects of {0}: {1}
 CROWN_EDITOR_ValidationStructure,Map structure: {0}
 CROWN_EDITOR_ValidationLocated,"({0}, {1}) {2}"
 CROWN_UNIT_IMP_LBG_DISPLAYNAME,Longbow Guard
-CROWN_UNIT_IMP_LBG_DESCRIPTION,"Elite archers in steel helmets and light iron armor suppress enemy archers, crossbowmen and mages with longbows and use daggers at close range."
+CROWN_UNIT_IMP_LBG_DESCRIPTION,"The Longbow Guard practices on targets behind a row of old helmets.\nThese archers wear light iron armor and use longbows to suppress enemy archers, crossbowmen and mages. They rely on daggers at close range."
 CROWN_ATTACK_IMP_LBG_PRIMARY_DISPLAYNAME,Longbow shot
 CROWN_TECH_EMPIRE_SNIPING_NAME,Sniping
 CROWN_TECH_EMPIRE_SNIPING_TARGETS,Your Longbow Guards (longbow attacks against shield bearers only)
 CROWN_TECH_EMPIRE_SNIPING_DESC,"Longbow Guards gain <b>{Skill.technology-empire-sniping.RollRules.Empire_LongbowGuard_PrimaryAttack.Advantage}</b> level of advantage when firing at shield bearers."
 CROWN_CONSTRUCTION_StrikeLimit,The building effects raise attack {1} of {0} above {2} strikes per action. Reduce the strike bonus.
 CROWN_UNIT_REP_PCV_DISPLAYNAME,Pistol Cavalry
-CROWN_UNIT_REP_PCV_DESCRIPTION,Armored Republic riders use short-range pistols and fight with sabres while reloading.
+CROWN_UNIT_REP_PCV_DESCRIPTION,"Cuirassed riders circle targets on the drill ground.\nThey can quickly outflank enemies and fire their pistols at short range. Reloading takes time, but they can still fight with sabres in the meantime."
 CROWN_ATTACK_REP_PCV_PRIMARY_DISPLAYNAME,Pistol shot
 CROWN_ATTACK_REP_PCV_SABRE_DISPLAYNAME,Sabre slash
 CROWN_TECH_REPUBLIC_CLOSE_SHOT_NAME,Close Shot
@@ -1444,7 +1456,7 @@ CROWN_HERO_IDENTITY,{0} · {1}
 CROWN_HERO_ELLIOTT_NAME,Elliott
 CROWN_HERO_ELLIOTT_TITLE,Militia Captain
 CROWN_HERO_ELLIOTT_DISPLAYNAME,Elliott · Militia Captain
-CROWN_HERO_ELLIOTT_DESCRIPTION,A town militia captain who earned his command by holding the line and fighting beside his soldiers.
+CROWN_HERO_ELLIOTT_DESCRIPTION,"On the morning Elliott left for the front, the neighbors who had stood watch with him were already at the town gate, packs on their backs.\nElliott leads from the front with sword and shield. Use his heavy strike to finish off a wounded foe. Each kill he makes increases the damage adjacent allies deal on their next turn."
 CROWN_HERO_ELLIOTT_ATTACK,Sword
 CROWN_HERO_HEADQUARTERS_ONLY,Heroes can only be recruited at your headquarters
 CROWN_HERO_ALREADY_OWNED,Already recruited (including pending deployment)
@@ -1504,9 +1516,9 @@ CROWN_HERO_ROSTER_LEVEL,Level {0}
 CROWN_HERO_RECRUIT_CONFIRM,Confirm recruit · Gold {0} · Supply {1}
 CROWN_HERO_WILL_NAME,Will
 CROWN_HERO_WILL_TITLE,Engineer
-CROWN_HERO_WILL_DESCRIPTION,A Republic field engineer. Wields a heavy hammer and channels construction of temporary autonomous watchtowers.
+CROWN_HERO_WILL_DESCRIPTION,"Will still wears his old workshop apron. On the leather is the first tower he ever sketched as an apprentice.\nHe fights with a heavy hammer and builds temporary watchtowers to cover chokepoints with automatic fire. Equipping a tower with muskets extends its range, while Greek fire lets it bypass armor."
 CROWN_WILL_TOWER_NAME,Watchtower
-CROWN_WILL_TOWER_DESCRIPTION,A temporary summoned fortification. Acts automatically at the start of its owner turn. Cannot move or capture settlements.
+CROWN_WILL_TOWER_DESCRIPTION,"Will built this little tiled watchtower on the march.\nOnce complete, it stays in place for three turns and automatically attacks enemies in range at the start of each friendly turn. It cannot capture settlements."
 CROWN_WILL_BUILD_NAME,Build Watchtower
 CROWN_WILL_BUILD_DESC,Build a watchtower on an adjacent empty tile. Construction takes {Summon.ConstructionTurns} turn and prevents other actions. The tower inherits upgrades unlocked by the time it is complete and lasts {Summon.Lifetime} turns.
 CROWN_WILL_HAMMER_NAME,Flying Hammer
@@ -1582,7 +1594,7 @@ CROWN_TEMP_SHIELD_EXPIRED,Temporary shield expired
 CROWN_TEMP_SHIELD_NAME,Temporary shield
 CROWN_KARL_NAME,Karl
 CROWN_KARL_TITLE,Imperial Swordmaster
-CROWN_KARL_DESC,"An imperial melee hero sustaining frontline pressure through sweeping strikes, temporary shields and free actions."
+CROWN_KARL_DESC,"Karl starts each lesson by drawing a wide circle in the sand. Anyone who has seen him wield a sword knows to stand outside it.\nHis greatsword strikes twice against a single foe. In the midst of a formation, Windmill Dance hits every adjacent enemy. He can learn to gain a temporary shield for each enemy the dance hits."
 CROWN_KARL_ATTACK,Greatsword
 CROWN_KARL_ARMORED,Armored Harness
 CROWN_KARL_ARMORED_DESC,Gain {LevelChanges.Armor.Flat} armor per hero level.
@@ -1615,20 +1627,20 @@ CROWN_HEADQUARTERS_GOBLIN_3_DISPLAYNAME,Chieftain's Fort
 CROWN_UNIT_GOB_BOY_DISPLAYNAME,Goblin Boy
 CROWN_UNIT_GOB_JAV_DISPLAYNAME,Goblin Javelin Thrower
 CROWN_UNIT_GOB_BAT_DISPLAYNAME,Bat
-CROWN_UNIT_GOB_BOY_DESCRIPTION,"A barefoot goblin armed with a club and a shabby square shield of broken wooden slats."
-CROWN_UNIT_GOB_JAV_DESCRIPTION,"A javelin thrower sheltered by a broken-plank shield who thrusts or sweeps his spear in close combat against cavalry and flying foes."
-CROWN_UNIT_GOB_BAT_DESCRIPTION,A riderless flying beast that uses agile wingbeats to pursue wounded targets.
+CROWN_UNIT_GOB_BOY_DESCRIPTION,"This barefoot goblin cobbled a square shield together from broken slats.\nHe fights with a club and shield in close combat. He is cheap to recruit as a reinforcement but has little health or armor."
+CROWN_UNIT_GOB_JAV_DESCRIPTION,"Goblins test their aim on scraps of plank.\nThey throw javelins from behind round shields and thrust with spears at close range. Both attacks deal extra damage to cavalry and flying enemies."
+CROWN_UNIT_GOB_BAT_DESCRIPTION,"Brown bats circle the campfires at dusk.\nThey fly over the front ranks to bite wounded enemies. These fragile creatures gain an advantage when attacking targets below half health."
 CROWN_ATTACK_GOB_BOY_PRIMARY_DISPLAYNAME,Club Strike
 CROWN_ATTACK_GOB_JAV_PRIMARY_DISPLAYNAME,Throw Javelin
 CROWN_ATTACK_GOB_JAV_MELEE_DISPLAYNAME,Spear Strike
 CROWN_ATTACK_GOB_BAT_PRIMARY_DISPLAYNAME,Fanged Lunge
 CROWN_TAG_RANGED,Ranged Troops
 CROWN_UNIT_GOB_ABR_DISPLAYNAME,Armored Boar Rider
-CROWN_UNIT_GOB_ABR_DESCRIPTION,"A boar rider with scrap iron armor, a chopper and a rough shield for mobile close combat."
+CROWN_UNIT_GOB_ABR_DESCRIPTION,"The rider scrounged enough iron for armor and a brow guard for his boar.\nHe fights with a chopper and shield in close combat. He matches a regular Boar Rider's speed while dealing more damage and withstanding heavier attacks."
 CROWN_UNIT_GOB_OGW_DISPLAYNAME,Ogre Warrior
-CROWN_UNIT_GOB_OGW_DESCRIPTION,"A giant warrior with a spiked club, strong against cavalry or flying foes but weaker when counterattacking."
+CROWN_UNIT_GOB_OGW_DESCRIPTION,"Few in camp will wrestle an ogre warrior.\nHe strikes nearby enemies with a massive spiked club and has an advantage against cavalry and flying targets. His counterattacks deal half damage."
 CROWN_UNIT_GOB_HPR_DISPLAYNAME,Goblin High Priest
-CROWN_UNIT_GOB_HPR_DESCRIPTION,"A high priest wielding a long staff, attacking a single target with magical lightning."
+CROWN_UNIT_GOB_HPR_DESCRIPTION,"On the march, the high priest often surveys the horizon with his staff in hand.\nHe calls down lightning on a single distant enemy or places an Orb of Chaos that explodes two turns later, damaging enemies and healing allies."
 CROWN_ATTACK_GOB_ABR_PRIMARY_DISPLAYNAME,Chopper
 CROWN_ATTACK_GOB_OGW_PRIMARY_DISPLAYNAME,Spiked Greatclub
 CROWN_ATTACK_GOB_HPR_PRIMARY_DISPLAYNAME,Thunder Strike
@@ -1644,16 +1656,16 @@ CROWN_SKILL_GOBLIN_POOR_DEFENSE_NAME,Poor Defense
 CROWN_SKILL_GOBLIN_POOR_DEFENSE_DESC,Counterattacks deal {Changes.CounterDamageReduction.Flat}% less damage.
 CROWN_ATTRIBUTE_COUNTER_DAMAGE_REDUCTION,Counterattack damage reduction (%)
 CROWN_UNIT_GOB_ARM_DISPLAYNAME,Armored Goblin
-CROWN_UNIT_GOB_ARM_DESCRIPTION,"An axe-and-shield goblin in crude armor, trained to hold the line against infantry."
+CROWN_UNIT_GOB_ARM_DESCRIPTION,"Sleeping in a new helmet left this goblin with sore ears.\nIron armor and a wooden shield help him hold the front rank. His one-handed axe deals extra damage to infantry in close combat."
 CROWN_ATTACK_GOB_ARM_PRIMARY_DISPLAYNAME,Axe Chop
 CROWN_UNIT_GOB_BOAR_DISPLAYNAME,Boar Rider
-CROWN_UNIT_GOB_BOAR_DESCRIPTION,"A barefoot goblin riding a boar bareback, closing quickly with a broad chopper."
+CROWN_UNIT_GOB_BOAR_DESCRIPTION,"These goblins ride barefoot, gripping their boars' bristles without saddle or stirrups.\nThey can quickly reach the front and reinforce allies in close combat with blows from their choppers."
 CROWN_ATTACK_GOB_BOAR_PRIMARY_DISPLAYNAME,Chopper Slash
 CROWN_UNIT_GOB_OGR_DISPLAYNAME,Ogre
-CROWN_UNIT_GOB_OGR_DESCRIPTION,"A massive green bruiser with a wooden club, powerful on the attack but careless when countering."
+CROWN_UNIT_GOB_OGR_DESCRIPTION,"When an ogre sits by the fire, several goblins have to move.\nHe has high health and deals heavy melee damage with a huge wooden club. His counterattacks deal half damage, so he is best on the offensive."
 CROWN_ATTACK_GOB_OGR_PRIMARY_DISPLAYNAME,Great Club Strike
 CROWN_UNIT_GOB_SHM_DISPLAYNAME,Goblin Shaman
-CROWN_UNIT_GOB_SHM_DESCRIPTION,"A hunched, feather-crowned caster leaning on a staff and striking with a single lightning bolt."
+CROWN_UNIT_GOB_SHM_DESCRIPTION,"The wounded in camp recognize the shaman by his feathers.\nHe attacks from range with lightning. Chain Lightning strikes several enemies close together, while Healing Wave restores health to multiple allies."
 CROWN_ATTACK_GOB_SHM_PRIMARY_DISPLAYNAME,Lightning Bolt
 CROWN_SKILL_GOBLIN_AMBUSH_NAME,Ambush
 CROWN_SKILL_GOBLIN_AMBUSH_DESC,Gain advantage when attacking a target below {RollRules.TargetHpBelowPercent}% HP.
@@ -1774,28 +1786,28 @@ CROWN_HEADQUARTERS_NORTHERN_1_NAME,"Frontier Outpost"
 CROWN_HEADQUARTERS_NORTHERN_2_NAME,"Lord's Stronghold"
 CROWN_HEADQUARTERS_NORTHERN_3_NAME,"Tsar's Palace"
 CROWN_UNIT_NOR_HUN_NAME,"Hunter"
-CROWN_UNIT_NOR_HUN_DESC,"A northern hunter in a padded coat who fights at range with a bow and up close with a hand axe."
+CROWN_UNIT_NOR_HUN_DESC,"Northern hunters make a living in the snowy woods, bundled in padded coats.\nTheir hunting bows deal extra damage to flying targets. They switch to hand axes at close range, making them stronger in melee than ordinary archers."
 CROWN_UNIT_NOR_ASC_NAME,"Ascetic"
-CROWN_UNIT_NOR_ASC_DESC,"A staff-bearing ascetic whose growing faith grants advantage to his unpredictable strikes."
+CROWN_UNIT_NOR_ASC_DESC,"The ascetic travels barefoot, murmuring prayers.\nHis staff strikes vary widely in damage. Once he has built up enough faith, he can activate Fanaticism to improve his chances of dealing high damage for a short time."
 CROWN_UNIT_NOR_VKW_NAME,"Viking Warrior"
-CROWN_UNIT_NOR_VKW_DESC,"A sword-and-shield ally recruited with tribute who anchors the front with armor and a broad round shield."
+CROWN_UNIT_NOR_VKW_DESC,"Viking allies return with the tribute wagons.\nThey fight with one-handed swords, relying on heavy armor and broad round shields to hold the front line. They require pay each turn and lose health if unpaid."
 CROWN_UNIT_NOR_VKA_NAME,"Viking Axeman"
-CROWN_UNIT_NOR_VKA_DESC,"A tribute-recruited ally wielding a great two-handed axe for powerful assaults."
+CROWN_UNIT_NOR_VKA_DESC,"Viking axemen spend their evenings by the fire with their kin.\nTheir two-handed axes deal more melee damage than the swords of Viking Warriors, but axemen lack shields and draw higher wages."
 CROWN_NOR_ATTACK_BOW,"Hunting Bow"
 CROWN_NOR_ATTACK_AXE,"Hand Axe"
 CROWN_NOR_ATTACK_STAFF,"Wooden Staff"
 CROWN_NOR_ATTACK_SWORD,"Sword"
 CROWN_NOR_ATTACK_GREATAXE,"Great Axe"
 "CROWN_UNIT_NOR_BDG_NAME","Border Guard"
-"CROWN_UNIT_NOR_BDG_DESC","A quilted border guard combines a back-slung bow with a spear effective against cavalry or flying units."
+"CROWN_UNIT_NOR_BDG_DESC","Northern caravans often pass border patrols on the snow roads.\nThe guards shoot hunting bows at range and switch to spears to counter cavalry up close. Both weapons deal extra damage to flying enemies."
 "CROWN_UNIT_NOR_WMK_NAME","Warrior Monk"
-"CROWN_UNIT_NOR_WMK_DESC","An armored mounted monk supports the front line with a lance."
+"CROWN_UNIT_NOR_WMK_DESC","Northern monks saddle their horses after morning prayers.\nThey fight at close range with mounted lance thrusts. Their speed lets them reinforce the front quickly, and armor helps them withstand direct attacks."
 "CROWN_UNIT_NOR_OPR_NAME","Orthodox Priest"
-"CROWN_UNIT_NOR_OPR_DESC","An Orthodox priest fights with holy light and channels prayer to heal one ally."
+"CROWN_UNIT_NOR_OPR_DESC","The wounded know the sound of an Orthodox priest praying at their bedside.\nHe attacks at range with holy light or spends a turn praying in place to heal one ally. Moving out of range interrupts the prayer and prevents healing."
 "CROWN_UNIT_NOR_FWY_NAME","Frost Wyvern"
-"CROWN_UNIT_NOR_FWY_DESC","A light airborne wyvern brings magical firepower with frost breath."
+"CROWN_UNIT_NOR_FWY_DESC","Carters know the eight-pointed star streaming from the wyvern's neck.\nIt can fly over the front ranks and breathe frost on a single enemy, dealing magic damage that ignores armor. Its own defenses are weak."
 "CROWN_UNIT_NOR_BRC_NAME","Bear Cavalry"
-"CROWN_UNIT_NOR_BRC_DESC","A tribute-bound armored bear rider cuts through infantry with a crescent axe."
+"CROWN_UNIT_NOR_BRC_DESC","Bear tracks appear on the snow road soon after tribute is sent.\nMounted on armored brown bears, these riders fight with crescent axes that deal extra melee damage to infantry. They are well protected but expensive to maintain."
 "CROWN_NOR_ATTACK_SPEAR","Spear"
 "CROWN_NOR_ATTACK_LANCE","Lance"
 "CROWN_NOR_ATTACK_HOLY","Holy Light"
@@ -1807,15 +1819,15 @@ CROWN_NOR_ATTACK_GREATAXE,"Great Axe"
 "CROWN_PRAYER_INTERRUPTED","Prayer interrupted; refunded {0} SP."
 "CROWN_PRAYER_PROGRESS","Prayer: {0} · {1} turn(s); leaving {2} cells interrupts and refunds SP"
 CROWN_NOR_STR_NAME,"Streltsy"
-CROWN_NOR_STR_DESC,"Northern musketeers use powerful ranged volleys and switch to two-handed axes at close quarters."
+CROWN_NOR_STR_DESC,"Even resting by the fire, the Streltsy keep their two-handed axes close.\nMusket volleys deal heavy damage at range. While reloading, they can still fight with two-handed axes in close combat."
 CROWN_NOR_WIT_NAME,"Ice Witch"
 CROWN_NOR_WIT_DESC,"An allied northern spellcaster who hurls ice spears and defends herself with a staff."
 CROWN_NOR_MAM_NAME,"Half-Mammoth"
-CROWN_NOR_MAM_DESC,"A massive mythic spearman who anchors the northern battle line."
+CROWN_NOR_MAM_DESC,"Northern sentries spread their arms wide to describe the Half-Mammoth's size.\nHe has high health and sweeps his spear across the front row. His normal attack deals full damage to each enemy, but his counterattacks deal half damage."
 CROWN_NOR_FDR_NAME,"Frost Dragon"
-CROWN_NOR_FDR_DESC,"A flying northern mythic dragon whose magical breath and freezing gusts control the nearby battle line."
+CROWN_NOR_FDR_DESC,"Veterans remember the Frost Dragon's wings blotting out the sky.\nIt attacks at range with icy breath. Its Frost Breath spell deals magic damage to everyone in an adjacent 2×2 area but freezes only enemies."
 CROWN_NOR_PBR_NAME,"Polar Bear"
-CROWN_NOR_PBR_DESC,"A huge white mythic beast that breaks enemy lines with claws and bites."
+CROWN_NOR_PBR_DESC,"Northern children grow up on tales of the white bear.\nIt strikes twice with claws and fangs. High health makes it a strong attacker, but its counterattacks deal half damage."
 CROWN_NOR_ATTACK_MUSKET,"Musket"
 CROWN_NOR_ATTACK_STRELTSY_AXE,"Two-Handed Axe"
 CROWN_NOR_ATTACK_ICE_SPEAR,"Ice Spear"
@@ -1847,20 +1859,20 @@ CROWN_RITUAL_RULES,"Clear all four headquarters cells to begin. Friendly units c
 CROWN_NORTHERN_WINTER,Winter chill
 
 CROWN_UNIT_REP_ASN_NAME,Assassin
-CROWN_UNIT_REP_ASN_DESC,A mercenary from the Republic Assassins Guild who circles behind enemies to strike swiftly with twin daggers.
+CROWN_UNIT_REP_ASN_DESC,"This mercenary of the Republic's Assassins' Guild always dines with his back to a wall.\nHe strikes twice with twin daggers and gains advantage from behind. Without armor, he fares poorly in a prolonged melee."
 CROWN_ATTACK_REP_ASN_DAGGERS,Twin Daggers
 CROWN_SKILL_BACKSTAB_NAME,Backstab
 CROWN_SKILL_BACKSTAB_DESC,Gain advantage when attacking from behind.
 CROWN_SKILL_DOUBLE_STRIKE_NAME,Double Strike
 CROWN_SKILL_DOUBLE_STRIKE_DESC,Normal attacks strike twice.
 CROWN_UNIT_GOB_MORTAR_DISPLAYNAME,Goblin Mortar
-CROWN_UNIT_GOB_MORTAR_DESCRIPTION,A goblin pushes a battered wooden mortar cart into battle. Its erratic shells can strike friend and foe alike.
+CROWN_UNIT_GOB_MORTAR_DESCRIPTION,"The goblin gunner gambled away the money to mend his cart.\nEach mortar shot hits one random tile in a distant area. It works best against dense formations and can hit allies."
 CROWN_SKILL_GOBLIN_MORTAR_NAME,Mortar Bombardment
 CROWN_SKILL_GOBLIN_MORTAR_DESC,"Aim {Cast.MinRange}–{Cast.Range} tiles away and bombard {Target.Count} random tile in the surrounding 3×3 area, dealing {Attack.DamageMin}–{Attack.DamageMax} physical damage to friend or foe."
 "CROWN_SKILL_FINE_PROTECTION_DESC","Physical attacks against this unit have disadvantage."
 "CROWN_SKILL_TENACITY_NAME","Tenacity"
 "CROWN_SKILL_FINE_PROTECTION_NAME","Excellent Protection"
-"CROWN_UNIT_NOR_BOY_DESC","Northern noble cavalry in fine iron armor, wielding a long axe and a bow while recovering through tenacity."
+"CROWN_UNIT_NOR_BOY_DESC","Northern nobles ride through the snow to honor their pledge.\nThey use hunting bows at range and long axes in melee. Incoming physical attacks have disadvantage against their fine armor. They regain health at the start of each friendly turn."
 "CROWN_UNIT_NOR_BOY_NAME","Boyar Iron Cavalry"
 "CROWN_SKILL_TENACITY_DESC","Restore {Changes.Regeneration.Flat} HP at the start of your turn."
 "CROWN_NOR_ATTACK_LONG_AXE","Long Axe"
@@ -1908,133 +1920,133 @@ CROWN_TECH_EXCLUDED,Locked by an exclusive technology
 CROWN_TECH_PREREQUISITE,Prerequisite technology required
 CROWN_TECH_REQUIRES,Requires technology: {0}
 CROWN_GRIZZIK_WARRIOR_NAME,Goblin Warrior
-CROWN_GRIZZIK_WARRIOR_DESC,A goblin warrior summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_WARRIOR_DESC,"This goblin warrior polishes his breastplate until it doubles as a mirror.\nHe fights with a short sword. His armor absorbs some damage, making him a useful shield for archers when gaps open in the line."
 CROWN_GRIZZIK_WARRIOR_SUMMON,Summon: Goblin Warrior
 CROWN_GRIZZIK_SPEARMAN_NAME,Goblin Spearman
-CROWN_GRIZZIK_SPEARMAN_DESC,A goblin spearman summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_SPEARMAN_DESC,"The little spearman worries horses will steal the peas in his pocket.\nHis spear thrusts deal extra damage to cavalry and flying units in melee. He lacks armor for prolonged fighting."
 CROWN_GRIZZIK_SPEARMAN_SUMMON,Summon: Goblin Spearman
 CROWN_GRIZZIK_ARCHER_NAME,Goblin Archer
-CROWN_GRIZZIK_ARCHER_DESC,A goblin archer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_ARCHER_DESC,"The little archer blames birds for the missing dried fish.\nHe shoots at range and deals extra damage to flying units. His weaker melee attacks make frontline cover important."
 CROWN_GRIZZIK_ARCHER_SUMMON,Summon: Goblin Archer
 CROWN_GRIZZIK_BOMBER_NAME,Goblin Bomber
-CROWN_GRIZZIK_BOMBER_DESC,A goblin bomber summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOMBER_DESC,"To the bomber, Grizzik's summons is an invitation to a fireworks show.\nHis bombs hit targets two tiles away and damage friends and foes in the four adjoining tiles. Melee hits cause no explosion."
 CROWN_GRIZZIK_BOMBER_SUMMON,Summon: Goblin Bomber
 CROWN_GRIZZIK_BOAR_NAME,Boar
-CROWN_GRIZZIK_BOAR_DESC,A boar summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOAR_DESC,"This boar remembers who hid the acorns.\nIt rams enemies with its tusks in melee. Its speed helps it chase down isolated archers, but it shares the cavalry's vulnerability to spears."
 CROWN_GRIZZIK_BOAR_SUMMON,Summon: Boar
 CROWN_GRIZZIK_OGRE_NAME,Ogre
-CROWN_GRIZZIK_OGRE_DESC,A ogre summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGRE_DESC,"They've widened the gate twice and the ogre still has to turn sideways.\nHe has high health and hits hard with his club, but his counterattacks deal half damage. He needs space to advance."
 CROWN_GRIZZIK_OGRE_SUMMON,Summon: Ogre
 CROWN_GRIZZIK_SAMURAI_NAME,Goblin Samurai
-CROWN_GRIZZIK_SAMURAI_DESC,A goblin samurai summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_SAMURAI_DESC,"The samurai tore his king's tent on his first summons.\nHe wields a two-handed greatsword in melee and deals extra damage to cavalry and flying units, making him effective at defending gaps in the line."
 CROWN_GRIZZIK_SAMURAI_SUMMON,Summon: Goblin Samurai
 CROWN_GRIZZIK_RANGER_NAME,Ranger
-CROWN_GRIZZIK_RANGER_DESC,A ranger summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_RANGER_DESC,The ranger greets strangers by tossing a pine cone across the fire.\nHe uses a bow at range and a longsword in melee. His first attack with each weapon gains advantage on its damage roll.
 CROWN_GRIZZIK_RANGER_SUMMON,Summon: Ranger
 CROWN_GRIZZIK_BURSTBLADE_NAME,Explosive Hammer Soldier
-CROWN_GRIZZIK_BURSTBLADE_DESC,An explosive hammer soldier summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BURSTBLADE_DESC,"The hammer soldier guards his brass goggles more closely than his purse.\nHis hammer explodes on contact, damaging friends and foes in the four tiles adjoining the target. He excels against dense formations."
 CROWN_GRIZZIK_BURSTBLADE_SUMMON,Summon: Explosive Hammer Soldier
 CROWN_GRIZZIK_BOARSWORDSMAN_NAME,Boar Swordsman
-CROWN_GRIZZIK_BOARSWORDSMAN_DESC,A boar swordsman summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOARSWORDSMAN_DESC,"No garden fence has ever stopped his boar.\nHe fights from the saddle with a curved sword. His mobility lets him exploit gaps in the line to reach enemy archers."
 CROWN_GRIZZIK_BOARSWORDSMAN_SUMMON,Summon: Boar Swordsman
 CROWN_GRIZZIK_OGRESWORDSMAN_NAME,Ogre Swordsman
-CROWN_GRIZZIK_OGRESWORDSMAN_DESC,A ogre swordsman summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGRESWORDSMAN_DESC,"The smith begs the ogre to mind his pauldrons.\nThis armored swordsman delivers powerful blows with a broad blade. High health favors leading an advance, but his counterattacks deal half damage."
 CROWN_GRIZZIK_OGRESWORDSMAN_SUMMON,Summon: Ogre Swordsman
 CROWN_GRIZZIK_FORESTRANGER_NAME,Forest Ranger
-CROWN_GRIZZIK_FORESTRANGER_DESC,A forest ranger summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_FORESTRANGER_DESC,"Recruits love the ranger's tales of hunting wolves alone.\nHe shoots with a hunting bow and counters cavalry with a spear in melee. His first attack of each kind gains advantage on damage rolls."
 CROWN_GRIZZIK_FORESTRANGER_SUMMON,Summon: Forest Ranger
 CROWN_GRIZZIK_FIRELANCER_NAME,Fire Lancer
-CROWN_GRIZZIK_FIRELANCER_DESC,A fire lancer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_FIRELANCER_DESC,"The cook says the fire lancer brings spring to camp.\nHis fire lance deals extra melee damage to cavalry and fliers. The blast hits friends and foes in the four tiles adjoining the target."
 CROWN_GRIZZIK_FIRELANCER_SUMMON,Summon: Fire Lancer
 CROWN_GRIZZIK_BOARLANCER_NAME,Boar Lancer
-CROWN_GRIZZIK_BOARLANCER_DESC,A boar lancer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOARLANCER_DESC,"The lancer gets scolded for taking shortcuts in boar races.\nMounted on a boar, he uses his lance to intercept enemy cavalry. He lacks armor for a prolonged melee."
 CROWN_GRIZZIK_BOARLANCER_SUMMON,Summon: Boar Lancer
 CROWN_GRIZZIK_OGRESPEARMAN_NAME,Ogre Spearman
-CROWN_GRIZZIK_OGRESPEARMAN_DESC,A ogre spearman summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGRESPEARMAN_DESC,"The ogre picks fruit from the treetops for the little folk in camp.\nHis iron spear deals extra melee damage to cavalry and fliers. His bulk and weak counterattacks favor striking first on open ground."
 CROWN_GRIZZIK_OGRESPEARMAN_SUMMON,Summon: Ogre Spearman
 CROWN_GRIZZIK_EXPLOSIVEARCHER_NAME,Explosive Archer
-CROWN_GRIZZIK_EXPLOSIVEARCHER_DESC,A explosive archer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_EXPLOSIVEARCHER_DESC,"Last night's fresh fletching is scorched already.\nHis explosive arrows excel against groups of fliers. Only ranged hits cause explosions, damaging both sides in the four tiles adjoining the target."
 CROWN_GRIZZIK_EXPLOSIVEARCHER_SUMMON,Summon: Explosive Archer
 CROWN_GRIZZIK_BOARARCHER_NAME,Mounted Archer
-CROWN_GRIZZIK_BOARARCHER_DESC,A mounted archer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOARARCHER_DESC,"This archer races wild geese on his boar.\nHe can quickly move to a flank and shoot at range, dealing bonus damage to flying units. His melee attacks are weaker."
 CROWN_GRIZZIK_BOARARCHER_SUMMON,Summon: Mounted Archer
 CROWN_GRIZZIK_OGREARCHER_NAME,Greatbow Archer
-CROWN_GRIZZIK_OGREARCHER_DESC,A greatbow archer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGREARCHER_DESC,"Recruits often mistake this ogre's arrows for fence posts.\nHis greatbow deals heavy damage at range, with a bonus against fliers. His size makes open ground best for providing ranged support."
 CROWN_GRIZZIK_OGREARCHER_SUMMON,Summon: Greatbow Archer
 CROWN_GRIZZIK_BOARBOMBER_NAME,Mounted Grenadier
-CROWN_GRIZZIK_BOARBOMBER_DESC,A mounted grenadier summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOARBOMBER_DESC,The clatter behind his saddle ruins every attempt to sneak back into camp.\nHis boar brings him within throwing range of two tiles. Ranged and melee hits both blast friends and foes in the four adjoining tiles.
 CROWN_GRIZZIK_BOARBOMBER_SUMMON,Summon: Mounted Grenadier
 CROWN_GRIZZIK_OGREBOMBER_NAME,Ogre Grenadier
-CROWN_GRIZZIK_OGREBOMBER_DESC,A ogre grenadier summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGREBOMBER_DESC,"The ogre grenadier greets friends with a sooty handprint on the back.\nHe throws bombs just two tiles and hits harder in melee. Both attacks cause explosions that damage either side in the four adjoining tiles."
 CROWN_GRIZZIK_OGREBOMBER_SUMMON,Summon: Ogre Grenadier
 CROWN_GRIZZIK_HAPPYOGRE_NAME,Happy Ogre
-CROWN_GRIZZIK_HAPPYOGRE_DESC,A happy ogre summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_HAPPYOGRE_DESC,"The King promised supper after the fight.\nThe ogre swings a roast haunch like a club. Speed and powerful melee attacks make him effective in pursuit, but his counterattacks deal half damage."
 CROWN_GRIZZIK_HAPPYOGRE_SUMMON,Summon: Happy Ogre
 CROWN_GRIZZIK_SAMURAIARCHER_NAME,Hatamoto Samurai
-CROWN_GRIZZIK_SAMURAIARCHER_DESC,A Hatamoto Samurai summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_SAMURAIARCHER_DESC,"The hatamoto embroidered the white boars on his banners himself.\nHe shoots at range and counters cavalry with his long blade in melee. His first ranged and first melee attacks each gain advantage on damage rolls."
 CROWN_GRIZZIK_SAMURAIARCHER_SUMMON,Summon: Hatamoto Samurai
 CROWN_GRIZZIK_BURSTSAMURAI_NAME,Shenji Guard
-CROWN_GRIZZIK_BURSTSAMURAI_DESC,A Shenji Guard summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BURSTSAMURAI_DESC,"The Shenji guard keeps several paces from the throne.\nHis forked fire lance deals bonus melee damage to cavalry and fliers. Hits cause explosions that affect both sides in the four adjoining tiles."
 CROWN_GRIZZIK_BURSTSAMURAI_SUMMON,Summon: Shenji Guard
 CROWN_GRIZZIK_HALBERDCAVALRY_NAME,Halberd Cavalry
-CROWN_GRIZZIK_HALBERDCAVALRY_DESC,A halberd cavalry summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_HALBERDCAVALRY_DESC,The old bridge guard counts riders by their hoofbeats.\nHe rides a boar and wields a halberd that deals bonus melee damage to cavalry. He can quickly reinforce a flank and intercept enemy riders.
 CROWN_GRIZZIK_HALBERDCAVALRY_SUMMON,Summon: Halberd Cavalry
 CROWN_GRIZZIK_BOARKINGCAVALRY_NAME,Boar King Cavalry
-CROWN_GRIZZIK_BOARKINGCAVALRY_DESC,A boar king cavalry summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BOARKINGCAVALRY_DESC,"The Boar King carries only the ogre who shares his supper.\nHis rider's spiked club deals heavy melee damage, especially against cavalry. The pair move at infantry speed and are ill suited to prolonged pursuit."
 CROWN_GRIZZIK_BOARKINGCAVALRY_SUMMON,Summon: Boar King Cavalry
 CROWN_GRIZZIK_WARFIRERANGER_NAME,Warfire Ranger
-CROWN_GRIZZIK_WARFIRERANGER_DESC,A warfire ranger summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_WARFIRERANGER_DESC,"The warfire ranger would split a copper to make it last.\nHe slings bombs and fights with a sword up close. Each weapon gains advantage on its first damage roll. Every hit blasts both sides in the four adjoining tiles."
 CROWN_GRIZZIK_WARFIRERANGER_SUMMON,Summon: Warfire Ranger
 CROWN_GRIZZIK_ROVINGCAVALRY_NAME,Roving Cavalry
-CROWN_GRIZZIK_ROVINGCAVALRY_DESC,A roving cavalry summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_ROVINGCAVALRY_DESC,"The rider loves baiting friends into a chase.\nHe harasses enemies with mounted archery and deals more damage with his curved sword up close. His first ranged and melee attacks each gain advantage on damage rolls."
 CROWN_GRIZZIK_ROVINGCAVALRY_SUMMON,Summon: Roving Cavalry
 CROWN_GRIZZIK_OGREBATTLEANCHOR_NAME,Ogre Battle Anchor
-CROWN_GRIZZIK_OGREBATTLEANCHOR_DESC,A ogre battle anchor summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGREBATTLEANCHOR_DESC,"Sailors wonder what ship could carry such a chain.\nThe ogre swings his anchor in melee or hurls it at range. His first attack of each kind gains advantage on damage rolls. Both deal bonus damage to fliers."
 CROWN_GRIZZIK_OGREBATTLEANCHOR_SUMMON,Summon: Ogre Battle Anchor
 CROWN_GRIZZIK_EXPLOSIVEHAMMERCAVALRY_NAME,Explosive Hammer Cavalry
-CROWN_GRIZZIK_EXPLOSIVEHAMMERCAVALRY_DESC,A explosive hammer cavalry summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_EXPLOSIVEHAMMERCAVALRY_DESC,"The golden-brown boar likes to circle a crowd.\nIts rider can quickly flank dense formations and strike with his explosive hammer. Each hit damages allies and enemies in the four tiles adjoining the target."
 CROWN_GRIZZIK_EXPLOSIVEHAMMERCAVALRY_SUMMON,Summon: Explosive Hammer Cavalry
 CROWN_GRIZZIK_BLASTFIST_NAME,Blast Fist
-CROWN_GRIZZIK_BLASTFIST_DESC,A blast fist summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_BLASTFIST_DESC,"The audience moves to the back when this ogre enters the ring.\nHis explosive punches damage allies and enemies in the four adjoining tiles. He hits hard in melee but deals less damage on counterattacks."
 CROWN_GRIZZIK_BLASTFIST_SUMMON,Summon: Blast Fist
 CROWN_GRIZZIK_ARMOREDOGRE_NAME,Butcher
-CROWN_GRIZZIK_ARMOREDOGRE_DESC,A butcher summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_ARMOREDOGRE_DESC,"The butcher answered the call with his apron still on.\nHe wields a heavy cleaver in melee. High health and above-average speed make him effective at breaching enemy lines, though his counterattacks are weaker."
 CROWN_GRIZZIK_ARMOREDOGRE_SUMMON,Summon: Butcher
 CROWN_GRIZZIK_OUTLAW_NAME,Warmonger
-CROWN_GRIZZIK_OUTLAW_DESC,A warmonger summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OUTLAW_DESC,"When goblins argue, he eggs them on.\nHe shoots at range and counters cavalry with a fire lance. Each weapon gains advantage on its first damage roll. Hits blast friends and foes in the four adjoining tiles."
 CROWN_GRIZZIK_OUTLAW_SUMMON,Summon: Warmonger
 CROWN_GRIZZIK_FORESTCAVALRY_NAME,Forest Cavalry
-CROWN_GRIZZIK_FORESTCAVALRY_DESC,A forest cavalry summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_FORESTCAVALRY_DESC,"Mushroom gatherers ask this rider for directions.\nHe shoots fliers from the saddle and intercepts cavalry with a spear. His first shot and first spear thrust each gain advantage on damage rolls."
 CROWN_GRIZZIK_FORESTCAVALRY_SUMMON,Summon: Forest Cavalry
 CROWN_GRIZZIK_OGRECROSSBOW_NAME,Ogre Crossbowman
-CROWN_GRIZZIK_OGRECROSSBOW_DESC,A ogre crossbowman summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGRECROSSBOW_DESC,"The crossbowmen call the ogre's spears his bolts.\nHe fires them from a giant crossbow against fliers and wields them in melee against cavalry. His first attack of each kind gains advantage on damage rolls."
 CROWN_GRIZZIK_OGRECROSSBOW_SUMMON,Summon: Ogre Crossbowman
 CROWN_GRIZZIK_FIRELANCECAVALRY_NAME,Fire Lance Cavalry
-CROWN_GRIZZIK_FIRELANCECAVALRY_DESC,A fire lance cavalry summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_FIRELANCECAVALRY_DESC,"The former ferryman knows every shallow.\nHe rides his boar into melee and thrusts with a fire lance, especially effective against massed cavalry. The blast hits both sides in the four adjoining tiles."
 CROWN_GRIZZIK_FIRELANCECAVALRY_SUMMON,Summon: Fire Lance Cavalry
 CROWN_GRIZZIK_GIANTFIRELANCER_NAME,Giant Fire Lancer
-CROWN_GRIZZIK_GIANTFIRELANCER_DESC,A giant fire lancer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_GIANTFIRELANCER_DESC,"The camp bets on whether the ogre's fire lance outdoes summer thunder.\nHis giant lance deals heavy melee damage to cavalry, but his counterattacks are weaker. Hits blast both sides in the four adjoining tiles."
 CROWN_GRIZZIK_GIANTFIRELANCER_SUMMON,Summon: Giant Fire Lancer
 CROWN_GRIZZIK_OGRELONGCLUB_NAME,Ogre Longclub
-CROWN_GRIZZIK_OGRELONGCLUB_DESC,A ogre longclub summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGRELONGCLUB_DESC,"The ogre fetches meat before the cook's pot boils.\nHe moves quickly and strikes with a long club in melee. He deals bonus damage to cavalry and fliers, but his counterattacks are weaker."
 CROWN_GRIZZIK_OGRELONGCLUB_SUMMON,Summon: Ogre Longclub
 CROWN_GRIZZIK_EXPLOSIVEMOUNTEDARCHER_NAME,Explosive Mounted Archer
-CROWN_GRIZZIK_EXPLOSIVEMOUNTEDARCHER_DESC,A explosive mounted archer summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_EXPLOSIVEMOUNTEDARCHER_DESC,"Nobody will look after his explosive arrows anymore.\nHe fires from the saddle at packed formations and deals extra damage to fliers. Both ranged and melee hits blast friends and foes in the four adjoining tiles."
 CROWN_GRIZZIK_EXPLOSIVEMOUNTEDARCHER_SUMMON,Summon: Explosive Mounted Archer
 CROWN_GRIZZIK_ROCKETOGRE_NAME,Rocket Ogre
-CROWN_GRIZZIK_ROCKETOGRE_DESC,A rocket ogre summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_ROCKETOGRE_DESC,"The ogre counts birds from the grass after lunch.\nHe fires rockets from an iron tube and excels against groups of fliers. Both ranged and melee hits blast allies and enemies in the four adjoining tiles."
 CROWN_GRIZZIK_ROCKETOGRE_SUMMON,Summon: Rocket Ogre
 CROWN_GRIZZIK_OGREHUNTER_NAME,Ogre Hunter
-CROWN_GRIZZIK_OGREHUNTER_DESC,A ogre hunter summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_OGREHUNTER_DESC,"With days of pork on his shoulder, the hunter is already eyeing the sky.\nHe uses a hunting bow at range and a club in melee. His speed favors pursuing fliers, but his counterattacks are weak."
 CROWN_GRIZZIK_OGREHUNTER_SUMMON,Summon: Ogre Hunter
 CROWN_GRIZZIK_GRENADIERHUNTER_NAME,Grenadier Hunter
-CROWN_GRIZZIK_GRENADIERHUNTER_DESC,A grenadier hunter summoned by Grizzik for 3 own turns.
+CROWN_GRIZZIK_GRENADIERHUNTER_DESC,"The hunter waits for herds at the riverbank.\nHe throws bombs just two tiles but can quickly close on dense formations. Both thrown bombs and melee hits blast friends and foes in the four adjoining tiles."
 CROWN_GRIZZIK_GRENADIERHUNTER_SUMMON,Summon: Grenadier Hunter
 CROWN_GRIZZIK_MELEE,Melee attack
 CROWN_GRIZZIK_RANGED,Ranged attack
 CROWN_HERO_GRIZZIK_NAME,Grizzik the Iron-Crowned King
 CROWN_HERO_GRIZZIK_TITLE,Goblin Warlord
-CROWN_HERO_GRIZZIK_DESC,A goblin warlord commanding two summon slots. Each slot combines up to three troop types; the same type cannot be assigned to both slots.
+CROWN_HERO_GRIZZIK_DESC,"Grizzik can sit two feuding tribes down at one table and get them to agree on who gets the last piece of meat.\nThe Iron-Crowned King summons temporary troops to plug a breach or raid the enemy rear. He can learn two summons, each combining up to three troop types. No type can be assigned to both."
 CROWN_HERO_UPGRADE_GROUP_FULL,This summon slot allows at most {0} upgrades.
 CROWN_SUMMON_NO_SPACE,The summon footprint does not fit here.
 CROWN_SKILL_GRIZZIK_SKIRMISHER_NAME,Skirmisher
@@ -2126,7 +2138,7 @@ CROWN_ELLIOTT_POWER_STRIKE_NAME,Power Strike
 CROWN_ELLIOTT_POWER_STRIKE_DESC,Strike an adjacent enemy for {Attack.DamageMultiplier:0%} of your normal melee damage as physical damage.
 CROWN_GEORGE_NAME,George
 CROWN_GEORGE_TITLE,Grand Master
-CROWN_GEORGE_DESC,The Empire's grand master knights allied cavalry.
+CROWN_GEORGE_DESC,"When the order rides home in triumph, George reins in outside the gates and waits for the last scout to return.\nGeorge leads cavalry assaults with his lance. He can bestow honors on Scout Cavalry and Knights, permanently increasing their maximum health, armor and attack power."
 CROWN_SQUIRE_CAVALRY,Mounted Squire
 CROWN_ORDER_KNIGHT,Order Knight
 CROWN_TAG_GIANT,Giant
@@ -2161,7 +2173,7 @@ CROWN_GEORGE_KNIGHT_KNIGHT_DESC,"Promote an allied Knight within {Cast.Range} ti
 CROWN_GEORGE_KNIGHT_SUCCESS,Knighthood complete. The recipient is now a {0}.
 CROWN_JOHN_NAME,John
 CROWN_JOHN_TITLE,The Paladin
-CROWN_JOHN_DESC,The veteran paladin John guards his allies on the front line with a two-handed war hammer.
+CROWN_JOHN_DESC,"John returns to camp beside the last stretcher after every battle, his hammer resting at the wounded soldier's feet.\nHe holds the front with his war hammer and excels at rescuing surrounded allies. Baptism heals John or an ally. Enemies in the four adjacent tiles take magic damage equal to half the health restored."
 CROWN_JOHN_ATTACK,War Hammer
 CROWN_JOHN_BAPTISM,Baptism
 CROWN_JOHN_BAPTISM_DESC,Restore {Attack.DamageMin}–{Attack.DamageMax} HP to yourself or an ally within {Cast.Range} tiles. Enemies in the four tiles directly beside the target take magic damage equal to {Effect.SplashPercent}% of the HP restored.
@@ -2188,7 +2200,7 @@ CROWN_JOHN_UPGRADE_INQUISITION_DESC,Enemies in the eight tiles around John have 
 CROWN_HERO_MARTIN_NAME,Martin
 CROWN_HERO_MARTIN_TITLE,the Preacher
 CROWN_HERO_MARTIN_DISPLAYNAME,Martin the Preacher
-CROWN_HERO_MARTIN_DESCRIPTION,"A theologian of the Republic. Bible in hand, Martin heals his allies and uses scripture to disrupt his foes."
+CROWN_HERO_MARTIN_DESCRIPTION,"Martin brought his Bible from the lectern to the battlefield. Letters from his students across the city-states still lie between its pages.\nHe supports the front line with holy bolts from the rear. Healing Wave is best for clustered allies. Each jump seeks the nearby ally with the least health and heals a little less. He can also learn to teleport allies to safety."
 CROWN_MARTIN_KICK,Kick
 CROWN_MARTIN_BOLT,Holy Word
 CROWN_MARTIN_HEALING_WAVE_NAME,Healing Wave
@@ -2225,7 +2237,7 @@ CROWN_MARTIN_UPGRADE_BLESSING,Divine Protection
 CROWN_MARTIN_UPGRADE_BLESSING_DESC,Prevent the first instance of melee damage each round.
 CROWN_MORGAN_TITLE,Archmage
 CROWN_MORGAN_NAME,Morgan
-CROWN_MORGAN_DESC,"Morgan rides an Imperial wyvern into battle, wielding black magic that the Empire has never openly sanctioned."
+CROWN_MORGAN_DESC,"The Empire has never openly sanctioned Morgan's dark arts. Whenever the court mages come calling, her wyvern carries her into the clouds.\nMorgan flies over the front line to strike the rear with bolts of dark magic. Against durable foes, she can drain their life over time to heal herself. Moving breaks the link."
 CROWN_MORGAN_DRAIN_PROGRESS,Life Drain has {0} ticks remaining and breaks beyond range {1}.
 CROWN_MORGAN_DRAIN_GROWTH,Life Drain · Kills credited {0} · +{1} HP per drain
 CROWN_ATTACK_MORGAN_PRIMARY,Dark Bolt
@@ -2264,7 +2276,7 @@ CROWN_MORGAN_WITCH_MASTERY_NAME,Witchcraft Mastery
 CROWN_MORGAN_WITCH_MASTERY_DESC,Burning Woods and Rolling Thunder deal {Changes.DamageMin.Percent:0%} more damage.
 CROWN_GEORI_NAME,"Geori"
 CROWN_GEORI_TITLE,"Ogre Mage"
-CROWN_GEORI_DESC,"A blue ogre with a heavy wooden club. Geori breaks enemy lines with fire and spurs his allies on with Bloodlust."
+CROWN_GEORI_DESC,"Every time Geori learns a new spell, the camp cook has to find someone to mend the stove.\nGeori hits hard with his heavy club but deals only half damage on counterattacks, so he is best on the offensive. He can learn to stun dangerous foes with fire or use Bloodlust to give allies extra movement and advantage on attacks."
 CROWN_GEORI_CLUB,"Club Smash"
 CROWN_GEORI_FIREBLAST_NAME,"Fireblast"
 CROWN_GEORI_FIREBLAST_DESC,"Deal {DamageMin}–{DamageMax} damage to an enemy within {Cast.Range} tiles and stun it for {Turns} turn. Stunned units cannot counterattack. Attacks against them have advantage. Cooldown {Cooldown} turns."
@@ -2294,91 +2306,91 @@ CROWN_GRIZZIK_S1_WANDERER_DESC,"The summon gains 2 maximum HP and 1–2 damage o
 CROWN_GRIZZIK_S2_WANDERER,Slot II · Wanderer
 CROWN_GRIZZIK_S2_WANDERER_DESC,"The summon gains 2 maximum HP and 1–2 damage on melee and existing ranged attacks. Summoning from this slot gains 3 range and costs 5 more SP. On its own, the summon has {Skill.grizzik-summon-wanderer.Summon.Hp} HP, {Skill.grizzik-summon-wanderer.Summon.Armor} armor and {Skill.grizzik-summon-wanderer.Summon.Move} movement. Combines with other types in this slot."
 CROWN_GRIZZIK_WANDERER_NAME,Wanderer
-CROWN_GRIZZIK_WANDERER_DESC,A controlled summon of Grizzik: Wanderer.
+CROWN_GRIZZIK_WANDERER_DESC,"The masked Wanderer is back for a free meal in Grizzik's camp.\nHe gains advantage on his first dagger strike, making high damage more likely. His low health limits him in prolonged fights."
 CROWN_GRIZZIK_WANDERER_SUMMON,Summon: Wanderer
 CROWN_GRIZZIK_WANDERER_SUMMON_DESC,Summon one Wanderer under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_KILLER_NAME,Killer
-CROWN_GRIZZIK_WANDERER_KILLER_DESC,A controlled summon of Grizzik: Killer.
+CROWN_GRIZZIK_WANDERER_KILLER_DESC,"The masked Killer always asks what color his mark wears.\nHe fights in light armor with a scimitar. Advantage on his first melee attack makes him effective at striking priority targets."
 CROWN_GRIZZIK_WANDERER_KILLER_SUMMON,Summon: Killer
 CROWN_GRIZZIK_WANDERER_KILLER_SUMMON_DESC,Summon one Killer under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_MOB_NAME,Rioter
-CROWN_GRIZZIK_WANDERER_MOB_DESC,A controlled summon of Grizzik: Rioter.
+CROWN_GRIZZIK_WANDERER_MOB_DESC,"The loudest goblin at the meat pot ties on a mask and follows Grizzik to war.\nHis sharpened pole deals extra melee damage to cavalry and flying units, but he wears no armor."
 CROWN_GRIZZIK_WANDERER_MOB_SUMMON,Summon: Rioter
 CROWN_GRIZZIK_WANDERER_MOB_SUMMON_DESC,Summon one Rioter under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_AMBUSHER_NAME,Ambusher
-CROWN_GRIZZIK_WANDERER_AMBUSHER_DESC,A controlled summon of Grizzik: Ambusher.
+CROWN_GRIZZIK_WANDERER_AMBUSHER_DESC,"The masked Ambusher keeps birds off the cook's meat.\nHe shoots a wooden bow and excels against flying units. He gains advantage on both his first shot and his first melee strike."
 CROWN_GRIZZIK_WANDERER_AMBUSHER_SUMMON,Summon: Ambusher
 CROWN_GRIZZIK_WANDERER_AMBUSHER_SUMMON_DESC,Summon one Ambusher under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_SABOTEUR_NAME,Saboteur
-CROWN_GRIZZIK_WANDERER_SABOTEUR_DESC,A controlled summon of Grizzik: Saboteur.
+CROWN_GRIZZIK_WANDERER_SABOTEUR_DESC,"The cook chases the Saboteur away whenever he asks for a light.\nHe throws lit bombs over short distances. The blast is effective against clustered enemies but also damages allies beside the target."
 CROWN_GRIZZIK_WANDERER_SABOTEUR_SUMMON,Summon: Saboteur
 CROWN_GRIZZIK_WANDERER_SABOTEUR_SUMMON_DESC,Summon one Saboteur under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_PROWLER_NAME,Woodland Prowler
-CROWN_GRIZZIK_WANDERER_PROWLER_DESC,A controlled summon of Grizzik: Woodland Prowler.
+CROWN_GRIZZIK_WANDERER_PROWLER_DESC,"When a boar strays into the woods, the Prowler rides it home.\nHis mount lets him outpace infantry and flank enemy archers, but he must close to melee range to use his dagger."
 CROWN_GRIZZIK_WANDERER_PROWLER_SUMMON,Summon: Woodland Prowler
 CROWN_GRIZZIK_WANDERER_PROWLER_SUMMON_DESC,Summon one Woodland Prowler under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_OGRE_ASSASSIN_NAME,Ogre Assassin
-CROWN_GRIZZIK_WANDERER_OGRE_ASSASSIN_DESC,An ogre that shelters behind a banana leaf and fights with heavy punches. Summoned by Grizzik.
+CROWN_GRIZZIK_WANDERER_OGRE_ASSASSIN_DESC,"When Grizzik called for assassins, an ogre covered his face with a banana leaf and enlisted.\nThis sturdy melee fighter delivers powerful punches, but his counterattacks deal only half damage."
 CROWN_GRIZZIK_WANDERER_OGRE_ASSASSIN_SUMMON,Summon: Ogre Assassin
 CROWN_GRIZZIK_WANDERER_OGRE_ASSASSIN_SUMMON_DESC,Summon one Ogre Assassin under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_BOUNTY_NAME,Bounty Hunter
-CROWN_GRIZZIK_WANDERER_BOUNTY_DESC,A controlled summon of Grizzik: Bounty Hunter.
+CROWN_GRIZZIK_WANDERER_BOUNTY_DESC,"A few archers pooled their coin to hire this masked Bounty Hunter.\nHe wears armor and wields a glaive in both hands. His melee attacks are especially effective against cavalry and fliers threatening the rear ranks."
 CROWN_GRIZZIK_WANDERER_BOUNTY_SUMMON,Summon: Bounty Hunter
 CROWN_GRIZZIK_WANDERER_BOUNTY_SUMMON_DESC,Summon one Bounty Hunter under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_NINJA_NAME,Ninja
-CROWN_GRIZZIK_WANDERER_NINJA_DESC,A controlled summon of Grizzik: Ninja.
+CROWN_GRIZZIK_WANDERER_NINJA_DESC,"The Ninja likes to pin friends' hems with shuriken.\nHe gains advantage on his first shuriken throw and his first melee strike with a kunai. Both attacks are effective against fliers."
 CROWN_GRIZZIK_WANDERER_NINJA_SUMMON,Summon: Ninja
 CROWN_GRIZZIK_WANDERER_NINJA_SUMMON_DESC,Summon one Ninja under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_BLAST_RAIDER_NAME,Blast Raider
-CROWN_GRIZZIK_WANDERER_BLAST_RAIDER_DESC,A controlled summon of Grizzik: Blast Raider.
+CROWN_GRIZZIK_WANDERER_BLAST_RAIDER_DESC,"The goblins borrowed his blast hammer to pitch tents exactly once.\nHis melee hits trigger explosions that are especially effective against tightly packed enemies but also damage allies beside the target."
 CROWN_GRIZZIK_WANDERER_BLAST_RAIDER_SUMMON,Summon: Blast Raider
 CROWN_GRIZZIK_WANDERER_BLAST_RAIDER_SUMMON_DESC,Summon one Blast Raider under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_HUNT_RIDER_NAME,Hunt Rider
-CROWN_GRIZZIK_WANDERER_HUNT_RIDER_DESC,A controlled summon of Grizzik: Hunt Rider.
+CROWN_GRIZZIK_WANDERER_HUNT_RIDER_DESC,"The Hunt Rider claims an extra share of the hunt for his boar.\nHe fights with a scimitar from the saddle. His speed and light armor make him effective in pursuit and on the flank."
 CROWN_GRIZZIK_WANDERER_HUNT_RIDER_SUMMON,Summon: Hunt Rider
 CROWN_GRIZZIK_WANDERER_HUNT_RIDER_SUMMON_DESC,Summon one Hunt Rider under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_OGRE_ASSAULT_NAME,Ogre Assault Trooper
-CROWN_GRIZZIK_WANDERER_OGRE_ASSAULT_DESC,A controlled summon of Grizzik: Ogre Assault Trooper.
+CROWN_GRIZZIK_WANDERER_OGRE_ASSAULT_DESC,"The Ogre Assault Trooper is first in line for supper and first into battle.\nHe fights with a heavy club. High health and armor help him lead assaults, but his counterattacks deal half damage."
 CROWN_GRIZZIK_WANDERER_OGRE_ASSAULT_SUMMON,Summon: Ogre Assault Trooper
 CROWN_GRIZZIK_WANDERER_OGRE_ASSAULT_SUMMON_DESC,Summon one Ogre Assault Trooper under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_PURSUER_NAME,Pursuer
-CROWN_GRIZZIK_WANDERER_PURSUER_DESC,A controlled summon of Grizzik: Pursuer.
+CROWN_GRIZZIK_WANDERER_PURSUER_DESC,"The Pursuer carries a spare javelin on every hunt.\nHe throws javelins at fliers and can also counter cavalry in melee. He gains advantage on both his first throw and his first thrust."
 CROWN_GRIZZIK_WANDERER_PURSUER_SUMMON,Summon: Pursuer
 CROWN_GRIZZIK_WANDERER_PURSUER_SUMMON_DESC,Summon one Pursuer under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_ARSONIST_NAME,Arsonist
-CROWN_GRIZZIK_WANDERER_ARSONIST_DESC,A controlled summon of Grizzik: Arsonist.
+CROWN_GRIZZIK_WANDERER_ARSONIST_DESC,"A leaky powder pouch cost the Arsonist his place by the fire.\nHis fire lance deals extra melee damage to cavalry and fliers. On impact it explodes, damaging nearby enemies and allies alike."
 CROWN_GRIZZIK_WANDERER_ARSONIST_SUMMON,Summon: Arsonist
 CROWN_GRIZZIK_WANDERER_ARSONIST_SUMMON_DESC,Summon one Arsonist under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_SOUL_REAPER_NAME,Soul Reaper
-CROWN_GRIZZIK_WANDERER_SOUL_REAPER_DESC,A controlled summon of Grizzik: Soul Reaper.
+CROWN_GRIZZIK_WANDERER_SOUL_REAPER_DESC,"The Soul Reaper cuts bedding grass on the ride home.\nHe rides a swift boar and swings a long scythe in melee. His extra damage against cavalry and fliers makes him effective at intercepting flankers."
 CROWN_GRIZZIK_WANDERER_SOUL_REAPER_SUMMON,Summon: Soul Reaper
 CROWN_GRIZZIK_WANDERER_SOUL_REAPER_SUMMON_DESC,Summon one Soul Reaper under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_OGRE_SPEARMAN_NAME,Ogre Spear Assassin
-CROWN_GRIZZIK_WANDERER_OGRE_SPEARMAN_DESC,A controlled summon of Grizzik: Ogre Spear Assassin.
+CROWN_GRIZZIK_WANDERER_OGRE_SPEARMAN_DESC,"This ogre likes his assassination targets conspicuous, preferably on horseback.\nHis sharpened pole delivers powerful melee strikes, especially against cavalry. His counterattacks deal only half damage."
 CROWN_GRIZZIK_WANDERER_OGRE_SPEARMAN_SUMMON,Summon: Ogre Spear Assassin
 CROWN_GRIZZIK_WANDERER_OGRE_SPEARMAN_SUMMON_DESC,Summon one Ogre Spear Assassin under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_NIGHT_FLOWER_NAME,Night Flower
-CROWN_GRIZZIK_WANDERER_NIGHT_FLOWER_DESC,A masked archer that lobs arrows from a wooden bow. Summoned by Grizzik.
+CROWN_GRIZZIK_WANDERER_NIGHT_FLOWER_DESC,"A spark bloomed where the masked archer's arrow fell one night.\nHe fires arcing shots from a wooden bow and gains advantage on his first shot. His arrows explode on impact, hitting clustered enemies and nearby allies."
 CROWN_GRIZZIK_WANDERER_NIGHT_FLOWER_SUMMON,Summon: Night Flower
 CROWN_GRIZZIK_WANDERER_NIGHT_FLOWER_SUMMON_DESC,Summon one Night Flower under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_THUNDER_RIDER_NAME,Battlefield Skirmisher
-CROWN_GRIZZIK_WANDERER_THUNDER_RIDER_DESC,A boar-mounted archer whose mount charges in melee. Summoned by Grizzik.
+CROWN_GRIZZIK_WANDERER_THUNDER_RIDER_DESC,"At the feeding whistle, the boar races to the trough, archer aboard.\nThis swift rider has a short range but gains advantage on his first shot and his boar's first melee charge."
 CROWN_GRIZZIK_WANDERER_THUNDER_RIDER_SUMMON,Summon: Battlefield Skirmisher
 CROWN_GRIZZIK_WANDERER_THUNDER_RIDER_SUMMON_DESC,Summon one Battlefield Skirmisher under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_OGRE_ARCHER_NAME,Ogre Ambusher
-CROWN_GRIZZIK_WANDERER_OGRE_ARCHER_DESC,A controlled summon of Grizzik: Ogre Ambusher.
+CROWN_GRIZZIK_WANDERER_OGRE_ARCHER_DESC,"Playing hide-and-seek, the ogre covers himself in leaves but forgets his great bow.\nHe deals extra damage to fliers and gains advantage on his first shot. His counterattacks deal half damage."
 CROWN_GRIZZIK_WANDERER_OGRE_ARCHER_SUMMON,Summon: Ogre Ambusher
 CROWN_GRIZZIK_WANDERER_OGRE_ARCHER_SUMMON_DESC,Summon one Ogre Ambusher under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_OUTLAW_NAME,Outlaw
-CROWN_GRIZZIK_WANDERER_OUTLAW_DESC,A controlled summon of Grizzik: Outlaw.
+CROWN_GRIZZIK_WANDERER_OUTLAW_DESC,"When the Outlaw returns, sentries check his fuse.\nHe rides his boar close enough to throw lit powder charges. Both ranged and melee hits trigger explosions that can also harm nearby allies."
 CROWN_GRIZZIK_WANDERER_OUTLAW_SUMMON,Summon: Outlaw
 CROWN_GRIZZIK_WANDERER_OUTLAW_SUMMON_DESC,Summon one Outlaw under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_OGRE_BOMBER_NAME,Ogre Saboteur
-CROWN_GRIZZIK_WANDERER_OGRE_BOMBER_DESC,A controlled summon of Grizzik: Ogre Saboteur.
+CROWN_GRIZZIK_WANDERER_OGRE_BOMBER_DESC,"This ogre wins suppers tossing pebbles into bowls with a banana leaf over his eyes.\nHis thrown bombs hit a single target. Only his melee strikes trigger explosions that damage nearby enemies and allies."
 CROWN_GRIZZIK_WANDERER_OGRE_BOMBER_SUMMON,Summon: Ogre Saboteur
 CROWN_GRIZZIK_WANDERER_OGRE_BOMBER_SUMMON_DESC,Summon one Ogre Saboteur under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_GRIZZIK_WANDERER_OGRE_SHAPESHIFTER_NAME,Ogre Shapeshifter
-CROWN_GRIZZIK_WANDERER_OGRE_SHAPESHIFTER_DESC,A controlled summon of Grizzik: Ogre Shapeshifter.
+CROWN_GRIZZIK_WANDERER_OGRE_SHAPESHIFTER_DESC,"At Grizzik's races this ogre dons a boar mask and lines up with the riders.\nHe moves quickly and hits hard with his bone club in melee, but his size limits him in narrow passages."
 CROWN_GRIZZIK_WANDERER_OGRE_SHAPESHIFTER_SUMMON,Summon: Ogre Shapeshifter
 CROWN_GRIZZIK_WANDERER_OGRE_SHAPESHIFTER_SUMMON_DESC,Summon one Ogre Shapeshifter under your control for {Summon.Lifetime} turns. Range {Cast.Range}. Size {Summon.FootprintWidth}×{Summon.FootprintHeight}. Cooldown {Cooldown} turns.
 CROWN_TECH_BUILDING_NORTHERN_COURT,Royal Court
@@ -2546,7 +2558,7 @@ CROWN_TECH_GOBLIN_CHAOS_INFUSION_DESC,Each infusion into a newly summoned Chaos 
 CROWN_ATTRIBUTE_ANTI_INFANTRY,Damage against infantry
 CROWN_ANNA_NAME,Sophia
 CROWN_ANNA_TITLE,Daughter of Frost
-CROWN_ANNA_DESC,Sophia binds her enemies in frost and shelters her northern allies behind barriers of ice.
+CROWN_ANNA_DESC,"In the North they say the hearth was blazing the night Sophia was born, yet frost flowered all along her cradle.\nHer ice spears ignore armor at range. She can specialize in Frost Nova to slow an advancing formation or learn to shield nearby allies against magic."
 CROWN_ANNA_NOVA,Frost Nova
 CROWN_ANNA_SHATTER,Shattering Ice
 CROWN_ANNA_ZERO,Absolute Zero
@@ -2583,42 +2595,42 @@ CROWN_TECH_NORTHERN_HOLY_FOOL_PASSIVE,Survive a lethal hit with {MinimumHp} HP. 
 CROWN_SKILL_PASSIVE_COOLING,Passive skill ({0} turns remaining)
 CROWN_TAG_ORTHODOX,Orthodox
 CROWN_UNIT_DNM_TRB_NAME,Tribesman
-CROWN_UNIT_DNM_TRB_DESC,A light sword-and-shield infantryman who excels against infantry with two quick cuts.
+CROWN_UNIT_DNM_TRB_DESC,"The Tribesman loads heavy baggage onto camels and travels light.\nHe carries a shield and strikes twice with his scimitar, dealing extra damage to infantry. He can drink nectar to heal himself."
 CROWN_ATK_DNM_TRB_PRIMARY,Saber strike
 CROWN_UNIT_DNM_DAB_NAME,Desert Archer
-CROWN_UNIT_DNM_DAB_DESC,A bowman who checks ranged and flying enemies and draws a saber at close range.
+CROWN_UNIT_DNM_DAB_DESC,"The Desert Archer once guarded lambs against birds of prey.\nHe can shoot over friendly ranks and deals extra damage to ranged and flying units. His saber deals less damage in melee."
 CROWN_ATK_DNM_DAB_PRIMARY,Bow shot
 CROWN_ATK_DNM_DAB_MELEE,Saber strike
 CROWN_UNIT_DNM_CMR_NAME,Camel Rider
-CROWN_UNIT_DNM_CMR_DESC,A light camel rider who counters enemy cavalry or large units.
+CROWN_UNIT_DNM_CMR_DESC,"Caravan children know the rider's white robes from afar.\nHe fights from camelback with a scimitar. This fast rider deals extra damage to cavalry and giants but lacks armor."
 CROWN_ATK_DNM_CMR_PRIMARY,Saber strike
 CROWN_UNIT_DNM_RTS_NAME,Rattlesnake
-CROWN_UNIT_DNM_RTS_DESC,A venomous snake that can slip through enemy lines.
+CROWN_UNIT_DNM_RTS_DESC,"When camel bells fall silent, guards listen for a rattle in the sand.\nThe Rattlesnake has low health but can slip through enemy lines. Its bite poisons targets in the rear ranks, dealing damage over time."
 CROWN_ATK_DNM_RTS_PRIMARY,Venomous bite
 CROWN_UNIT_DNM_GHL_NAME,Ghulam
-CROWN_UNIT_DNM_GHL_DESC,An armored sword-and-shield infantryman with consecutive strikes against infantry.
+CROWN_UNIT_DNM_GHL_DESC,"The Ghulam keeps his armor on until the last waterskin is full.\nHe fights in heavy armor with a shield and delivers two consecutive scimitar strikes, both especially effective against infantry."
 CROWN_ATK_DNM_GHL_PRIMARY,Saber strike
 CROWN_UNIT_DNM_HCR_NAME,Heavy Camel Rider
-CROWN_UNIT_DNM_HCR_DESC,Armored camel cavalry that delivers heavy blows against enemy cavalry or large units.
+CROWN_UNIT_DNM_HCR_DESC,"The Heavy Camel Rider rises before dawn to don his armor.\nSlower but better protected than a regular Camel Rider, he delivers heavy scimitar blows that deal extra damage to cavalry and giants."
 CROWN_ATK_DNM_HCR_PRIMARY,Saber strike
 CROWN_UNIT_DNM_CAB_NAME,Camel Archer
-CROWN_UNIT_DNM_CAB_DESC,A mounted archer who suppresses ranged and flying targets and counters cavalry or large units in melee.
+CROWN_UNIT_DNM_CAB_DESC,"The Camel Archer keeps to high ground above the caravan.\nHe can quickly outflank enemies and fire on ranged and flying units. In melee his scimitar deals extra damage to cavalry and giants."
 CROWN_ATK_DNM_CAB_PRIMARY,Bow shot
 CROWN_ATK_DNM_CAB_MELEE,Saber strike
 CROWN_UNIT_DNM_SCO_NAME,Venomous Scorpion
-CROWN_UNIT_DNM_SCO_DESC,A thick-shelled scorpion that applies venom on hit.
+CROWN_UNIT_DNM_SCO_DESC,"Children striking camp leave the scorpion under its stone.\nIts hard shell protects it in melee. It poisons enemies it stings and those that strike it up close. Repeated exposure increases poison damage."
 CROWN_ATK_DNM_SCO_PRIMARY,Venom strike
 CROWN_UNIT_DNM_MAM_NAME,Mounted Mamluk
-CROWN_UNIT_DNM_MAM_DESC,A heavily barded rider with an armor-piercing mace against constructs.
+CROWN_UNIT_DNM_MAM_DESC,"The Mamluk removes his horse's armor first.\nHeavy armor protects both horse and rider. His armor-piercing war hammer deals extra melee damage to constructs such as trebuchets."
 CROWN_ATK_DNM_MAM_PRIMARY,War-mace
 CROWN_UNIT_DNM_DMM_NAME,Dismounted Mamluk
-CROWN_UNIT_DNM_DMM_DESC,Armored foot infantry that delivers repeated armor-piercing blows to constructs.
+CROWN_UNIT_DNM_DMM_DESC,"On stony slopes the Mamluk dismounts to walk beside his kin.\nHe moves slowly on foot in heavy armor with a shield. His two consecutive armor-piercing hammer blows are especially effective against constructs."
 CROWN_ATK_DNM_DMM_PRIMARY,War-mace
 CROWN_UNIT_DNM_KCB_NAME,King Cobra
-CROWN_UNIT_DNM_KCB_DESC,A large venomous snake that slips through enemy lines and strikes twice.
+CROWN_UNIT_DNM_KCB_DESC,"The King Cobra hunts in thick grass by the oasis.\nIt can slip through enemy lines to attack the rear ranks. It bites twice, and each hit adds a layer of poison that deals damage over time."
 CROWN_ATK_DNM_KCB_PRIMARY,Venomous bite
 CROWN_UNIT_DNM_VUL_NAME,Vulture
-CROWN_UNIT_DNM_VUL_DESC,An aerial hunter that excels against fliers and recovers when nearby units die.
+CROWN_UNIT_DNM_VUL_DESC,"Herders follow circling vultures to find lost livestock.\nThe Vulture is a fast flier whose talons deal extra melee damage to other flying units. It regains health whenever a nearby unit dies."
 CROWN_ATK_DNM_VUL_PRIMARY,Talons
 CROWN_FACTION_DNM_NAME,Desert Nomads
 CROWN_FACTION_DNM_DESCRIPTION,"Humankind has left its mark across the continent, even in its dry, barren reaches. Following water and pasture, a nomadic people established a realm in the desert.\n\n<b>Nectar</b>: The Desert Nomads lack conventional healing, but they can spend resources to drink nectar. This magical desert dew heals wounds.\n\n<b>Specialized Troops</b>: Their troops have weaker base stats, but excel against specific foes, putting their commander's judgment to the test.\n\n<b>Camels and Warriors</b>: Towering camel riders and fierce desert warriors form the backbone of the faction."
@@ -2775,34 +2787,34 @@ CROWN_WOLF_SPIRITS_DESC,Grant yourself and allies within {Radius} tiles a tempor
 CROWN_WOLF_FEAST_NAME,Victory Feast
 CROWN_WOLF_FEAST_DESC,"When you or an ally within {Radius} tiles kills an enemy, you and the killer each gain {Percent}% more damage on your next attack. The bonus stacks and lasts until the end of each recipient’s turn."
 CROWN_WEREWOLF_FARMER_NAME,Farmer
-CROWN_WEREWOLF_FARMER_DESC,Farmer.
+CROWN_WEREWOLF_FARMER_DESC,"The Farmer still has the hoe that broke his first field.\nThis militiaman fights with a hoe in melee and costs only food to recruit. In wolf form he moves faster and deals more damage with his claws."
 CROWN_WEREWOLF_HUNTER_NAME,Hunter
-CROWN_WEREWOLF_HUNTER_DESC,Hunter.
+CROWN_WEREWOLF_HUNTER_DESC,"The Hunter checks whose drying line needs meat before setting out.\nHe throws javelins at flying units and counters cavalry and giants with close-range thrusts. He moves faster in wolf form."
 CROWN_WEREWOLF_CARPENTER_NAME,Carpenter
-CROWN_WEREWOLF_CARPENTER_DESC,Carpenter.
+CROWN_WEREWOLF_CARPENTER_DESC,A new house keeps the Carpenter's mallet busy.\nHe fights with it in melee and builds temporary barricades. In wolf form he wields a heavy iron hammer that pierces armor and deals extra damage to constructs.
 CROWN_WEREWOLF_NUN_NAME,Nun
-CROWN_WEREWOLF_NUN_DESC,Nun.
+CROWN_WEREWOLF_NUN_DESC,"The Nun knows every wounded soldier by name.\nIn human form she heals nearby allies but is weak in melee. In wolf form she loses her healing ability and uses a staff to call down lightning for ranged magical damage."
 CROWN_WEREWOLF_SWORDSERGEANT_NAME,Sword Sergeant
-CROWN_WEREWOLF_SWORDSERGEANT_DESC,Sword Sergeant.
+CROWN_WEREWOLF_SWORDSERGEANT_DESC,"Village children copy the Sergeant's sword drills.\nHe wears armor and wields a two-handed sword that deals extra damage to infantry. In wolf form he sweeps a broadsword across the three tiles in front of him."
 CROWN_WEREWOLF_SPEARSERGEANT_NAME,Spear Sergeant
-CROWN_WEREWOLF_SPEARSERGEANT_DESC,Spear Sergeant.
+CROWN_WEREWOLF_SPEARSERGEANT_DESC,"The Spear Sergeant brings up the rear through mountain passes.\nHis spear thrusts deal extra melee damage to cavalry and giants. In wolf form his spear pierces the target and damages the enemy one tile directly behind it."
 CROWN_WEREWOLF_GUNNERSERGEANT_NAME,Gunner Sergeant
-CROWN_WEREWOLF_GUNNERSERGEANT_DESC,Gunner Sergeant.
+CROWN_WEREWOLF_GUNNERSERGEANT_DESC,"The Sergeant saves a spot in the watchtower for his partner.\nHis musket deals extra damage to fliers but needs reloading after a shot. In wolf form his wide-bore shotgun fires point-blank, hitting enemies in the row behind his target."
 CROWN_WEREWOLF_PIGEON_NAME,Carrier Pigeon
-CROWN_WEREWOLF_PIGEON_DESC,Carrier Pigeon.
+CROWN_WEREWOLF_PIGEON_DESC,"A white pigeon carries letters across the border.\nFlying units have disadvantage when attacking it, as do all ranged attacks. As a Terror Bat, it loses this protection but deals more melee damage."
 CROWN_WEREWOLF_TERROR_BAT,Terror Bat
 CROWN_WEREWOLF_TREBUCHET_NAME,Traction Trebuchet
-CROWN_WEREWOLF_TREBUCHET_DESC,Traction Trebuchet.
+CROWN_WEREWOLF_TREBUCHET_DESC,"Werewolves queue up before the sling is even in place.\nOnce assembled, the trebuchet hurls stones that can stray off target or launches a werewolf onto a chosen empty tile. The landing damages the wolf and all nearby units."
 CROWN_WEREWOLF_BLACKSMITH_NAME,Blacksmith
-CROWN_WEREWOLF_BLACKSMITH_DESC,Blacksmith.
+CROWN_WEREWOLF_BLACKSMITH_DESC,"At the forge, villagers with pots to mend let Sergeants go first.\nOnly the Blacksmith can equip human Sergeants with their wolf weapons. In wolf form his killing blows send bodies flying, damaging units in their path."
 CROWN_WEREWOLF_MARKETVENDOR_NAME,Market Vendor
-CROWN_WEREWOLF_MARKETVENDOR_DESC,Market Vendor.
+CROWN_WEREWOLF_MARKETVENDOR_DESC,"After market, the Vendor leans on his broom and chats with neighbors.\nHe shares fruit to heal nearby allies and boost their attacks. In wolf form he can set up a stall that temporarily prevents movement. His potions affect both sides."
 CROWN_WEREWOLF_COOK_NAME,Cook
-CROWN_WEREWOLF_COOK_DESC,Cook.
+CROWN_WEREWOLF_COOK_DESC,"The Cook never lacks ingredients for a hot meal at the front.\nHis meals heal allies, and nearby deaths restore his SP. In wolf form he wields a great cleaver and deals much more melee damage."
 CROWN_WEREWOLF_INNKEEPER_NAME,Innkeeper
-CROWN_WEREWOLF_INNKEEPER_DESC,Innkeeper.
+CROWN_WEREWOLF_INNKEEPER_DESC,"The Innkeeper knows every regular's mug.\nSpirits from his cask grant him and nearby allies temporary shields. In wolf form, when a nearby ally kills an enemy, both the Innkeeper and that ally deal more damage on their next attack."
 CROWN_WEREWOLF_BARRICADE_NAME,Barricade
-CROWN_WEREWOLF_BARRICADE_DESC,Barricade.
+CROWN_WEREWOLF_BARRICADE_DESC,"The Carpenter saves sturdy stakes left over from fence repairs.\nHe builds temporary barricades to block ground routes. A barricade deals damage back to melee attackers, reduced by their armor."
 CROWN_WEREWOLF_FACTION,Werewolves
 CROWN_WEREWOLF_FACTION_DESC,The army transforms under the full moon.
 CROWN_WEREWOLF_FULL_MOON,Full Moon
@@ -2817,3 +2829,82 @@ CROWN_RECRUIT_UNIQUE,This unique unit is already fielded or in production.
 CROWN_WEREWOLF_HQ_1,Werewolf Camp
 CROWN_WEREWOLF_HQ_2,Werewolf Hold
 CROWN_WEREWOLF_HQ_3,Werewolf Stronghold
+CROWN_BUFF_LAYER_TICK,"Stack {0} · Lose {1} HP at turn start. Ticks left: {2}."
+CROWN_BUFF_SP,"SP"
+CROWN_BUFF_GOOD,"Buff"
+CROWN_BUFF_BAD,"Debuff"
+CROWN_BUFF_SOURCE,"Source: {0}"
+CROWN_BUFF_LAYERS,"{0} stacks"
+CROWN_BUFF_TICKS,"Ticks remaining: {0}."
+CROWN_BUFF_OWN_END,"Own turns remaining: {0}. Expires at turn end."
+CROWN_BUFF_READY,"Own turns until ready: {0}."
+CROWN_BUFF_SHRED,"Armor −{0}."
+CROWN_BUFF_MOVE,"Movement −{0}."
+CROWN_BUFF_Reload,"Reloading"
+CROWN_BUFF_Reload_DESC,"Cannot attack until own turn {0}."
+CROWN_BUFF_Fatigue,"Fatigued"
+CROWN_BUFF_Fatigue_DESC,"Attacks against this unit gain one advantage. Ends at the start of its next turn."
+CROWN_BUFF_Frozen,"Frozen"
+CROWN_BUFF_Frozen_DESC,"Cannot move, attack, counter or cast active skills. Taking damage does not break the ice."
+CROWN_BUFF_Stun,"Stunned"
+CROWN_BUFF_Stun_DESC,"Cannot counter. Attackers gain advantage."
+CROWN_BUFF_Fire,"Burning"
+CROWN_BUFF_Fire_DESC,"Takes {0} fire damage at the start of each own turn. Healing removes this effect."
+CROWN_BUFF_Bleed,"Bleeding"
+CROWN_BUFF_Bleed_DESC,"Loses {0} HP at the start of each own turn."
+CROWN_BUFF_Poison,"Poisoned"
+CROWN_BUFF_Poison_DESC,"Loses {0} HP at the start of each own turn."
+CROWN_BUFF_Debt,"Unpaid"
+CROWN_BUFF_Debt_DESC,"Requires {0} gold each own turn. Full payment clears arrears. Unpaid upkeep cannot reduce HP below 1."
+CROWN_BUFF_Bloodlust,"Bloodlust"
+CROWN_BUFF_Bloodlust_DESC,"Move +{0}. Attacks gain advantage until the caster’s turn ends."
+CROWN_BUFF_HolyLance,"Holy Lance"
+CROWN_BUFF_HolyLance_DESC,"The next attack counts as magical. Consumed after attacking."
+CROWN_BUFF_Example,"Battle Example"
+CROWN_BUFF_Example_DESC,"{0}"
+CROWN_BUFF_Faith,"Fanaticism"
+CROWN_BUFF_Faith_DESC,"Attacks gain one advantage."
+CROWN_BUFF_Aim,"Aim"
+CROWN_BUFF_Aim_DESC,"Move −2. Ranged attacks gain 1 range and advantage against shield bearers."
+CROWN_BUFF_Tracer,"Tracer mark"
+CROWN_BUFF_Tracer_DESC,"Damage rolls against this unit gain advantage. {0}"
+CROWN_BUFF_Chill,"Chilled"
+CROWN_BUFF_Chill_DESC,"Frost Nova reduces movement by {0}, to a minimum of 1."
+CROWN_BUFF_Frail,"Enfeebled"
+CROWN_BUFF_Frail_DESC,"Attacks suffer disadvantage and movement is reduced by {0}, to a minimum of 1. Ends when Life Drain breaks."
+CROWN_BUFF_Water,"Holy Water"
+CROWN_BUFF_Water_DESC,"Takes 50% less magical damage."
+CROWN_BUFF_Stock,"Clear Stock"
+CROWN_BUFF_Stock_DESC,"A banana increases attack damage by {0}%."
+CROWN_BUFF_Stall,"Market stall"
+CROWN_BUFF_Stall_DESC,"Armor +{0} while the stall is open."
+CROWN_BUFF_Root,"Rooted"
+CROWN_BUFF_Root_DESC,"Unable to move after setting up a stall."
+CROWN_BUFF_Potion,"Strength potion"
+CROWN_BUFF_Potion_DESC,"Attack damage increased by {0}%."
+CROWN_BUFF_Feast,"Victory feast"
+CROWN_BUFF_Feast_DESC,"Next attack deals {0}% more damage. Stacks and is consumed after attacking."
+CROWN_BUFF_Guard,"Temporary shield"
+CROWN_BUFF_Guard_DESC,"Absorbs {0} more damage. Expires at the start of the next own turn."
+CROWN_BUFF_Plate,"Physical barrier"
+CROWN_BUFF_Plate_DESC,"Absorbs {0} more physical damage. Expires at the start of the next own turn."
+CROWN_BUFF_Ward,"Magic barrier"
+CROWN_BUFF_Ward_DESC,"Absorbs {0} more magic damage. Expires at the start of the next own turn."
+CROWN_BUFF_Knight,"Knighthood"
+CROWN_BUFF_Knight_DESC,"Promoted. {0}"
+CROWN_BUFF_Forged,"Fine weapons"
+CROWN_BUFF_Forged_DESC,"Re-equipped with sweep, pierce or close-range scatter abilities according to unit type."
+CROWN_BUFF_Siege,"Deployed"
+CROWN_BUFF_Siege_DESC,"The deployed trebuchet can launch boulders and werewolves until dismantled."
+CROWN_BUFF_Assemble,"Assembling"
+CROWN_BUFF_Assemble_DESC,"Deploying the trebuchet. Launch attacks unlock on completion."
+CROWN_BUFF_Pack,"Dismantling"
+CROWN_BUFF_Pack_DESC,"Returns to marching form when dismantling is complete."
+CROWN_BUFF_Prayer,"Praying"
+CROWN_BUFF_Prayer_DESC,"{0}"
+CROWN_BUFF_Drain,"Life Drain"
+CROWN_BUFF_Drain_DESC,"{0}"
+CROWN_BUFF_Build,"Under construction"
+CROWN_BUFF_Build_DESC,"{0}"
+CROWN_BUFF_Summon,"Summoned"
+CROWN_BUFF_Summon_DESC,"{0}"

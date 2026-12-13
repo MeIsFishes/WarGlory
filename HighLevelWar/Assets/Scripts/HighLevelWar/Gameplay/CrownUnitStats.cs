@@ -217,10 +217,11 @@ namespace HighLevelWar
         public List<CrownAttributeChange> Changes = new();
         public CrownAttackRollModifier[] RollRules=Array.Empty<CrownAttackRollModifier>();
         public CrownAttackRollModifier[] IncomingRollRules=Array.Empty<CrownAttackRollModifier>();
-        public bool Applies(ICrownUnitStats unit,bool incoming=false)
+        internal bool MatchesIdentity(ICrownUnitStats unit)
             => MatchesIdentity(unit.Id, unit.Tags, MinimumBaseMove == 0 ? 0 :
-                   unit is CrownUnitStats stats ? stats.Attribute(ECrownAttribute.Move).BaseValue : unit.Move) &&
-               (incoming || CrownTaskInputs.HasMatchingAttack(unit,AttackAllTags,AttackAnyTags,AttackExcludedTags));
+                   unit is CrownUnitStats stats ? stats.Attribute(ECrownAttribute.Move).BaseValue : unit.Move);
+        public bool Applies(ICrownUnitStats unit,bool incoming=false)
+            => MatchesIdentity(unit) && (incoming || CrownTaskInputs.HasMatchingAttack(unit,AttackAllTags,AttackAnyTags,AttackExcludedTags));
         internal bool AppliesToModel(CrownUnitModelCsvData model)
             =>IncludedModelIds==null || IncludedModelIds.Length==0 || Array.IndexOf(IncludedModelIds,model?.Id)>=0;
 
@@ -306,6 +307,8 @@ namespace HighLevelWar
 
     public sealed class CrownUnitStats : ICrownUnitStats
     {
+        // Only the cached recruitment projection carries this list. Live units own their skills.
+        internal string[] SpawnSkillIds;
         internal int HeroRecruitmentGold=CrownHeroRules.RecruitmentGold;
         internal int ReceivedAttackRounds, MeleeCounterRounds, UsedFirstAttackModes;
         internal bool NextAttackMagical;
@@ -320,6 +323,7 @@ namespace HighLevelWar
         public CrownAttribute Attribute(ECrownAttribute key) => m_Attributes[(int)key];
         internal void Reset(ICrownUnitStats data)
         {
+            SpawnSkillIds=null;
             HeroRecruitmentGold=CrownHeroRules.RecruitmentGold;
             ReceivedAttackRounds=MeleeCounterRounds=UsedFirstAttackModes=0;NextAttackMagical=false;
             m_SelectedAttack[0]=null;
@@ -385,7 +389,7 @@ namespace HighLevelWar
             {
                 var attack=DataApi.GetData<CrownAttackCsvData>(id) ??
                     throw new InvalidOperationException("Missing loadout attack: "+Id+" / "+id);
-                if(attack.SkillOnly)continue;
+                if(attack.SkillOnly)throw new InvalidOperationException("Skill attack in unit loadout: "+Id+" / "+id);
                 if(attack.IsHealing)m_ModelHealing??=attack;
                 else m_ModelAttack??=attack;
             }
@@ -397,22 +401,24 @@ namespace HighLevelWar
         internal void AddTags(CrownAttributeSource source)
         {
             // Tag grants select against the immutable identity, before ordinary modifiers.
-            if(source.AddedTags!=0 && source.AppliesToModel(Model) && source.Applies(m_Base))Tags|=source.AddedTags;
+            if(source.AddedTags!=0 && source.AppliesToModel(Model) && source.MatchesIdentity(m_Base))Tags|=source.AddedTags;
         }
         internal void ResolveTagFlags()=>TagFlags=CrownTagEffectRules.Resolve(Tags);
         internal void Add(CrownAttributeSource source)
         {
-            if(!source.AppliesToModel(Model))return;
-            if(source.Applies(this,true) && source.IncomingRollRules!=null)
+            // Attack tag filters are evaluated against the actual payload by the modifier and roll rules.
+            // A spell may match even when none of the ordinary attacks do.
+            if(!source.AppliesToModel(Model) || !source.MatchesIdentity(this))return;
+            if(source.IncomingRollRules!=null)
                 foreach(var rule in source.IncomingRollRules)
                     IncomingRollEntries.Add(new CrownAttackRollEntry(source.Id,rule,source.AttackAllTags,source.AttackAnyTags,source.AttackExcludedTags));
-            if (!source.Applies(this)) return;
             if(source.RollRules!=null)foreach(var rule in source.RollRules)RollEntries.Add(new CrownAttackRollEntry(source.Id,rule,source.AttackAllTags,source.AttackAnyTags,source.AttackExcludedTags));
             foreach (var change in source.Changes)
                 Attribute(change.Attribute).AddModifier(source.Modifier(change));
         }
         internal void CopyFrom(CrownUnitStats source)
         {
+            SpawnSkillIds=null;
             HeroRecruitmentGold=source.HeroRecruitmentGold;
             ReceivedAttackRounds=source.ReceivedAttackRounds;MeleeCounterRounds=source.MeleeCounterRounds;UsedFirstAttackModes=source.UsedFirstAttackModes;NextAttackMagical=source.NextAttackMagical;
             m_SelectedAttack[0]=source.m_SelectedAttack[0];
@@ -431,6 +437,7 @@ namespace HighLevelWar
         }
         internal void Clear()
         {
+            SpawnSkillIds=null;
             HeroRecruitmentGold=CrownHeroRules.RecruitmentGold;
             ReceivedAttackRounds=MeleeCounterRounds=UsedFirstAttackModes=0;NextAttackMagical=false;
             m_SelectedAttack[0]=null;
@@ -463,9 +470,15 @@ namespace HighLevelWar
         public CrownUnitFlags TagFlags { get; private set; }
         private readonly string[] m_SelectedAttack=new string[1];
         public string[] AttackIds=>m_SelectedAttack[0]==null?ModelAttackIds??m_Base.AttackIds:m_SelectedAttack;
-        internal void SelectAttack(string id)
+        internal void SelectSummonAttack(CrownSummonState summon)
         {
-            if(id!=null && Array.IndexOf(ModelAttackIds??m_Base.AttackIds,id)<0)throw new ArgumentException("Selected attack is not owned: "+id);
+            string id=summon?.AttackId;
+            if(id!=null)
+            {
+                var definition=DataApi.GetData<CrownSummonCsvData>(summon.DefinitionId);
+                if(definition==null || definition.UnitId!=Id || id!=definition.AttackId && Array.IndexOf(definition.AlternateAttackIds,id)<0)
+                    throw new ArgumentException("Invalid summon attack: "+id);
+            }
             m_SelectedAttack[0]=id;
             if(id!=null)SetAttackBasis(DataApi.GetData<CrownAttackCsvData>(id)??throw new ArgumentException("Missing selected attack: "+id));
         }

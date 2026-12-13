@@ -4,7 +4,8 @@
 
 配置ID：`Republic_SwordMilitia`。阵营：共和国。
 
-一句话描述：街巷中的市民拿起剑盾，加入保卫共和国的行列。他们以较低的补给负担提供近战兵力，适合铺开防线。
+> 昨天还在街头做买卖的邻人，今天便成了民兵。<br>
+> 他们用剑盾近战，对步兵伤害更高。征募所需粮食较少，便于补充前线兵力。
 
 名称键：`CROWN_UNIT_REP_SMIL_DISPLAYNAME`；描述键：`CROWN_UNIT_REP_SMIL_DESCRIPTION`。
 

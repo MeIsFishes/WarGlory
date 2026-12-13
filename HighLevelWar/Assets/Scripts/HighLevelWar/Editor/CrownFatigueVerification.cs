@@ -225,7 +225,8 @@ namespace HighLevelWar.Editor
                 Check(CrownBuffRules.ReceivedAttackRounds(wide)==1 && CrownBuffRules.ReceivedAttackRounds(other)==1 && CrownBuffRules.ReceivedAttackRounds(catapult)==0,"multi-cell target and multiple victims each count once per volley");
 
                 var splashes=State();var doubleStriker=Unit(splashes,"Republic_Assassin",0,4,5);var primary=Unit(splashes,"Empire_Spearman",1,5,5);var secondary=Unit(splashes,"Empire_Spearman",1,5,6);
-                CrownSkillRules.Grant(doubleStriker,"mammoth-splash");
+                // Daggers have no directional attack area. Exercise both hits with the radius-based melee passive.
+                CrownSkillRules.Grant(doubleStriker,"grizzik-chain-blast");
                 for(int round=1;round<=3;round++)
                 {
                     doubleStriker.Acted=false;primary.FacingLeft=true;int start=splashes.Events.Count;
@@ -248,7 +249,8 @@ namespace HighLevelWar.Editor
                 foreach(var definition in DataApi.GetEnumerator<CrownUnitCsvData>().ToArray())
                 {
                     var catalog=State();var archer=Unit(catalog,"Empire_Archer",0,3,3);var subject=Unit(catalog,definition.Id,1,5,3);
-                    bool construct=definition.SkillIds.Contains("construct");
+                    bool granted=definition.SkillIds.Contains("construct");
+                    bool construct=granted || (definition.Tags&ECrownUnitTag.Construct)!=0;
                     Check(CrownBuffRules.IsFatigueImmune(subject)==construct,"CSV innate construct identity: "+definition.Id);
                     for(int round=0;round<(construct?4:3);round++)
                     {
@@ -259,7 +261,7 @@ namespace HighLevelWar.Editor
                     Check(construct?!CrownBuffRules.IsFatigued(subject):CrownBuffRules.IsFatigued(subject) && subject.AttributeSources.Count(x=>x.Id==CrownBuffRules.FatigueSourceId)==1,"generic fatigue respects unit identity "+definition.Id);
                     if(construct)
                     {
-                        Check(subject.Skills.Count(x=>x.Id=="construct")==1 && subject.AttributeSources.Count(x=>x.Id=="skill:construct")==1,"construct is one visible CSV-granted passive: "+definition.Id);
+                        Check(subject.Skills.Count(x=>x.Id=="construct")==(granted?1:0) && subject.AttributeSources.Count(x=>x.Id=="skill:construct")==(granted?1:0),"construct passive is only mounted when granted: "+definition.Id);
                         Check(CrownAnimationRules.IdleGroup(subject)=="Idle","construct stays in ordinary idle: "+definition.Id);
                         archer.Acted=false;
                         string constructBefore=JsonUtility.ToJson(catalog);uint constructRng=catalog.RandomState;

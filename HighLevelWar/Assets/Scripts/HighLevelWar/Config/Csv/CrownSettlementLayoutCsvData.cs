@@ -10,7 +10,7 @@ namespace HighLevelWar
     {
         public string Id,MapId,TemplateId,JsonKey;
         private CrownSettlementLayoutDocument m_Document;
-        private readonly Dictionary<(string,CrownSettlementRoadVariant),CrownBuildingTemplate> m_RoadModels=new();
+        private readonly Dictionary<(string,CrownSettlementRoadNode[]),CrownBuildingTemplate> m_RoadModels=new();
         public CrownSettlementLayoutDocument Document
         {
             get
@@ -40,22 +40,22 @@ namespace HighLevelWar
             =>DataApi.GetData<CrownSettlementLayoutCsvData>(mapId+":"+templateId)??DataApi.GetData<CrownSettlementLayoutCsvData>("*:"+templateId);
         public static bool HasTemplate(string templateId)
         {foreach(var row in DataApi.GetEnumerator<CrownSettlementLayoutCsvData>())if(row.TemplateId==templateId)return true;return false;}
-        public CrownBuildingTemplate RoadModel(CrownBuildingTemplate model,CrownFaction? faction=null)
+        public CrownBuildingTemplate RoadModel(CrownBuildingTemplate model,CrownFaction? faction=null,CrownWholeSettlementAppearance appearance=null)
         {
-            CrownSettlementRoadVariant variant=null;
-            if(faction.HasValue)
+            var nodes=appearance?.RoadNodes;
+            if(nodes is not {Length:>0} && faction.HasValue)
                 foreach(var item in Document.FactionRoads)
-                    if(item.Faction==faction.Value){variant=item;break;}
-            var key=(model.Id,variant);
+                    if(item.Faction==faction.Value){nodes=item.Nodes;break;}
+            var key=(model.Id,nodes);
             if(m_RoadModels.TryGetValue(key,out var result))return result;
-            var roads=new CrownBuildingRoadProfile{Width=RoadWidth};
+            var roads=new CrownBuildingRoadProfile{Width=appearance?.RoadWidth>0?appearance.RoadWidth:RoadWidth};
             Vector2 Uv(Vector2 p)=>new(.5f+(p.x-model.ModelOffset.x)/model.ModelSize.x,.5f-(p.y-model.ModelOffset.y)/model.ModelSize.y);
             var ids=new Dictionary<string,int>(StringComparer.Ordinal);
             foreach(var node in Document.RoadNodes)
             {
                 var position=node.Position;
-                if(variant!=null)
-                    foreach(var point in variant.Nodes)
+                if(nodes!=null)
+                    foreach(var point in nodes)
                         if(point.NodeId==node.NodeId){position=point.Position;break;}
                 ids.Add(node.NodeId,roads.Points.Count);roads.Points.Add(Uv(position));
                 if(node.ConnectExternal)roads.Exits.Add(roads.Points.Count-1);

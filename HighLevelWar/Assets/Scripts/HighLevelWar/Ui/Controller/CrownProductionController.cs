@@ -4,10 +4,9 @@ using BbxCommon.Ui;
 using UnityEngine;
 namespace HighLevelWar
 {
-    public sealed class CrownProductionController : CrownUiControllerBase<CrownProductionView>
+    public sealed partial class CrownProductionController : CrownRecruitDetailController<CrownProductionView>
     {
         private CrownBattleComponent component;private string buildingId,unitId;private ListenableItemListener changed;
-        private readonly CrownUnitPortrait.Detail detailPortrait=new();
         private bool awaitingRecruit;
         private enum EProductionMode { Normal,Hero,Mythic }
         private EProductionMode m_Mode;
@@ -31,15 +30,8 @@ namespace HighLevelWar
             footprint=new CrownUnitFootprint(cell,data);return true;
         }
         protected override void OnTypographyChanged(){if(component?.State!=null)Refresh();}
-        private void LayoutDetails()
+        private void LayoutRoster()
         {
-            const float scale=1f;
-            m_View.DetailPaper.sizeDelta=new Vector2(740,-248);
-            m_View.DetailPaper.anchoredPosition=new Vector2(204,0);
-            m_View.DetailScroll.viewport.sizeDelta=new Vector2(720,-32);
-            m_View.DetailScroll.viewport.anchoredPosition=Vector2.zero;
-            m_View.RosterScroll.viewport.sizeDelta=new Vector2(390,-148);
-            m_View.RosterScroll.viewport.anchoredPosition=new Vector2(-365,-50);
             var list=(RectTransform)m_View.Units.transform;
             list.sizeDelta=new Vector2(390,32+(heroMode?1:3)*48+m_View.Units.ItemWrapper.Count*80);
             float rosterY=16;
@@ -49,7 +41,7 @@ namespace HighLevelWar
                 m_View.TierLabels[i].gameObject.SetActive(!heroMode || i==0);
                 if(heroMode && i>0)continue;
                 m_View.TierLabels[i].text=heroMode?LocApi.GetLocText("CROWN_HERO_ROSTER"):CrownUiText.BaseName(faction,i+1);
-                m_View.TierLabels[i].rectTransform.sizeDelta=new Vector2(370,38*scale);
+                m_View.TierLabels[i].rectTransform.sizeDelta=new Vector2(370,38);
                 m_View.TierLabels[i].rectTransform.anchoredPosition=new Vector2(0,-rosterY-19);
                 rosterY+=48;
                 for(int j=0;j<m_View.Units.ItemWrapper.Count;j++)
@@ -59,45 +51,6 @@ namespace HighLevelWar
                     card.SetPosition(new Vector2(0,-rosterY-40));rosterY+=80;
                 }
             }
-            m_View.UnitName.rectTransform.sizeDelta=new Vector2(360,56*scale);
-            m_View.UnitName.rectTransform.anchoredPosition=new Vector2(130,-28*scale);
-            m_View.Metadata.rectTransform.sizeDelta=new Vector2(360,40*scale);
-            m_View.Metadata.rectTransform.anchoredPosition=new Vector2(130,-80*scale);
-            float first=-124-80*(scale-1),step=34+40*(scale-1);
-            for(int i=0;i<7;i++)
-            {
-                float y=first-i*step;
-                m_View.AttributeIcons[i].rectTransform.anchoredPosition=new Vector2(-36,y);
-                m_View.AttributeLabels[i].rectTransform.anchoredPosition=new Vector2(70,y);
-                m_View.AttributeLabels[i].rectTransform.sizeDelta=new Vector2(146,34);
-                m_View.AttributeValues[i].rectTransform.anchoredPosition=new Vector2(240,y);
-                m_View.AttributeValues[i].rectTransform.sizeDelta=new Vector2(160,36);
-            }
-            m_View.AttributeIcons[7].gameObject.SetActive(false);
-            m_View.AttributeLabels[7].rectTransform.anchoredPosition=new Vector2(-250,-392);
-            m_View.AttributeLabels[7].rectTransform.sizeDelta=new Vector2(180,34);
-            m_View.AttributeLabels[7].alignment=TMPro.TextAlignmentOptions.MidlineLeft;
-            float tagHeight=Mathf.Max(36,m_View.AttributeValues[7].GetPreferredValues(m_View.AttributeValues[7].text,680,0).y+8);
-            m_View.AttributeValues[7].alignment=TMPro.TextAlignmentOptions.TopLeft;
-            m_View.AttributeValues[7].rectTransform.sizeDelta=new Vector2(680,tagHeight);
-            m_View.AttributeValues[7].rectTransform.anchoredPosition=new Vector2(0,-418-tagHeight*.5f);
-            float cost=-418-tagHeight-44;
-            m_View.CostFrame.anchoredPosition=new Vector2(0,cost-28);
-            m_View.Cost.rectTransform.anchoredPosition=new Vector2(-230,cost);
-            m_View.Supply.rectTransform.anchoredPosition=new Vector2(-230,cost-56);
-            m_View.Cost.rectTransform.sizeDelta=m_View.Supply.rectTransform.sizeDelta=new Vector2(190,38);
-            for(int i=0;i<m_View.CostIcons.Length;i++)
-            {
-                float x=i%2==0?-76:146,y=cost-(i/2)*56;
-                m_View.CostIcons[i].rectTransform.anchoredPosition=new Vector2(x,y);
-                m_View.ResourceAmounts[i].rectTransform.anchoredPosition=new Vector2(x+100,y);
-                m_View.ResourceAmounts[i].rectTransform.sizeDelta=new Vector2(150,40);
-            }
-            float top=cost-114;
-            float descriptionHeight=Mathf.Max(32,m_View.Description.GetPreferredValues(m_View.Description.text,680,0).y);
-            m_View.Description.rectTransform.anchoredPosition=new Vector2(0,top);
-            m_View.Description.rectTransform.sizeDelta=new Vector2(680,descriptionHeight);
-            m_View.DetailContent.sizeDelta=new Vector2(720,-top+24+descriptionHeight);
         }
         protected override void OnCrownUpdate(float deltaTime)=>LayoutPanel();
         private void LayoutPanel()
@@ -106,36 +59,15 @@ namespace HighLevelWar
             float top=viewport.rect.height*.5f-UiApi.GetUiController<CrownBoardController>().ResourceBarHeight-16;
             float bottom=-viewport.rect.height*.5f+24;
             float height=Mathf.Min(952,top-bottom);
-            m_View.Panel.sizeDelta=new Vector2(1168,height);
-            m_View.Panel.anchoredPosition=new Vector2(viewport.rect.width*.5f-608,bottom+height*.5f);
+            m_View.Panel.sizeDelta=new Vector2(1268,height);
+            m_View.Panel.anchoredPosition=new Vector2(viewport.rect.width*.5f-658,bottom+height*.5f);
         }
         protected override void InitListeners()=>changed=ModelWrapper.CreateVariableDirtyListener<int>(EControllerLifeCycle.Show,_=>Refresh());
         protected override void OnCrownInit()
         {
+            base.OnCrownInit();
             buildingSurface=m_View.BuildingPortrait.material;
             m_View.Back.onClick.AddListener(Hide);
-            for(int i=0;i<m_View.AttributeHover.Length;i++)
-            {
-                int index=i;
-                m_View.AttributeHover[i].AddCallback(EUiEvent.Hover,_=>
-                {
-                    if(component?.State==null)return;
-                    var anchor=m_View.AttributeLabels[index].rectTransform;
-                    if(index==2)
-                    {
-                        string target=unitId;
-                        UiApi.GetUiController<CrownAttributeTooltipController>().Open(anchor,null,()=>
-                        {
-                            var state=component?.State;
-                            return state==null || target!=unitId?null:CrownAttackTooltipContent.Format(
-                                CrownAttributeRules.ForPlayer(state,state.CurrentPlayer,target));
-                        });
-                        return;
-                    }
-                    UiApi.GetUiController<CrownAttributeTooltipController>().Open(anchor,null,()=>
-                        CrownAttributeRules.DescribeGroup(CrownAttributeRules.ForPlayer(component.State,component.State.CurrentPlayer,unitId),index));
-                });
-            }
             m_View.Start.onClick.AddListener(()=>Send(CrownActionKind.Recruit));
             m_View.CancelOrder.onClick.AddListener(()=>UiApi.GetUiController<CrownConfirmationController>().Ask(LocApi.GetLocText(mythicMode?"CROWN_RITUAL_CANCEL_CONFIRM":"CROWN_TEXT_0690"),new CrownAction{Kind=CrownActionKind.CancelOrder,Building=buildingId}));
         }
@@ -172,6 +104,7 @@ namespace HighLevelWar
         }
         private void PopulateRoster()
         {
+            CloseDetailHover();
             hoveredUnit=null;m_View.Units.ClearItems();unitId=null;
             if(component?.State==null)return;var s=component.State;
             var faction=s.Armies[s.CurrentPlayer].Info.Faction;
@@ -202,12 +135,13 @@ namespace HighLevelWar
                 var card=m_View.Units.AddItem<CrownUnitCardController>();card.Bind(d,index,locked,Select,playerColor,HoverUnit,heroMode?null:RecruitUnit);
                 card.SetPosition(new Vector2(0,-68-index*80-(d.Tier-1)*32));index++;
             }
-            m_View.DetailScroll.verticalNormalizedPosition=1;
             Refresh();
+            m_View.DetailScroll.StopMovement();
+            m_View.DetailScroll.verticalNormalizedPosition=1;
             m_View.RosterScroll.StopMovement();
             m_View.RosterScroll.verticalNormalizedPosition=1;
         }
-        private void Select(string id){unitId=id;Refresh();m_View.DetailScroll.StopMovement();m_View.DetailScroll.verticalNormalizedPosition=1;}
+        private void Select(string id){CloseDetailHover();unitId=id;Refresh();m_View.DetailScroll.StopMovement();m_View.DetailScroll.verticalNormalizedPosition=1;}
         private void HoverUnit(string id,bool entered)
         {
             if(!entered && hoveredUnit!=id)return;
@@ -281,16 +215,22 @@ namespace HighLevelWar
             m_View.Title.text=mythicMode?LocApi.GetLocText("CROWN_RITUAL_TITLE"):heroMode?LocApi.GetLocText("CROWN_HERO_RECRUIT_TITLE"):
                 def.Headquarters?CrownUiText.BaseName(army.Info.Faction,b.Tier):BbxCommon.LocApi.GetLocText(def.Name);
             m_View.Start.GetComponentInChildren<TMPro.TextMeshProUGUI>().text=LocApi.GetLocText(mythicMode?"CROWN_RITUAL_START":heroMode?"CROWN_HERO_RECRUIT":"CROWN_TEXT_0909");
+            LayoutRoster();
+            m_View.Summary.gameObject.SetActive(d!=null);
+            m_View.CostFrame.gameObject.SetActive(d!=null);
             if(d==null)
             {
                 m_View.PortraitBackdrop.sprite=ResourceApi.LoadSprite(CrownUnitPortrait.BackdropKey(s,b.Owner));
-                detailPortrait.Clear(m_View.Portrait);m_View.UnitName.text=LocApi.GetLocText("CROWN_HERO_EMPTY");
+                ClearDetails();m_View.UnitName.text=LocApi.GetLocText("CROWN_HERO_EMPTY");
                 m_View.Metadata.text=string.Empty;m_View.Description.text=string.Empty;
                 foreach(var value in m_View.AttributeValues)value.text=string.Empty;
                 foreach(var value in m_View.ResourceAmounts)value.text="0";
                 m_View.Reasons.text=LocApi.GetLocText("CROWN_HERO_EMPTY");m_View.Reasons.gameObject.SetActive(true);
                 m_View.Start.gameObject.SetActive(true);m_View.Start.interactable=false;m_View.CancelOrder.gameObject.SetActive(false);
-                LayoutDetails();RefreshBoardAndResourcePreview();return;
+                m_View.FactionFlag.gameObject.SetActive(false);
+                m_View.BuildingPortrait.enabled=false;
+                m_View.Description.text=LocApi.GetLocText("CROWN_HERO_EMPTY");
+                LayoutDetails(null,null,null);RefreshBoardAndResourcePreview();return;
             }
             var catalog=DataApi.GetData<CrownMapCatalogData>();
             var template=def.Headquarters?catalog.HeadquartersTemplate(army.Info.Faction,b.Tier):catalog.Template(def.TemplateId);
@@ -304,45 +244,7 @@ namespace HighLevelWar
                 CrownPlayerColors.ConfigureVillage(buildingDye,template);CrownPlayerColors.ApplyVillage(buildingDye,CrownPlayerColors.ForPlayer(s,b.Owner),b.Owner>=0);
                 m_View.BuildingPortrait.material=buildingDye;
             }
-            m_View.PortraitBackdrop.sprite=ResourceApi.LoadSprite(CrownUnitPortrait.BackdropKey(s,b.Owner));
-            detailPortrait.Bind(m_View.Portrait,d.VisualId,CrownPlayerColors.ForPlayer(s,b.Owner));
-            m_View.UnitName.text=d.DisplayName;
-            int turns=CrownEconomyRules.RecruitTurns(d);
-            if(mythicMode)turns=CrownMythicRitualRules.Candidate(unitId).Turns;
-            m_View.Metadata.text=heroMode?LocApi.GetLocText("CROWN_HERO_INITIAL"):
-                turns==0?LocApi.GetLocText("CROWN_RECRUIT_INSTANT"):LocApi.GetLocText("CROWN_RECRUIT_DURATION",turns);
-            int count=d.ProductionCount;
-            if(count>1)m_View.Metadata.text+=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0694")+count+BbxCommon.LocApi.GetLocText("CROWN_TEXT_0428");
-            m_View.AttributeValues[0].text=d.Hp.ToString();
-            m_View.AttributeValues[1].text=d.Shield.ToString();
-            m_View.AttributeValues[2].text=d.DamageMin+"~"+d.DamageMax;
-            m_View.AttributeValues[3].text=d.Strikes.ToString();
-            m_View.AttributeValues[4].text=d.Armor.ToString();
-            m_View.AttributeValues[5].text=d.Move.ToString();
-            m_View.AttributeValues[6].text=CrownUiText.Range(d);
-            m_View.AttributeValues[7].text=CrownAttributeRules.Tags(d);
-            var cost=CrownEconomyRules.RecruitmentCost(s,b,d);
-            m_View.ResourceAmounts[0].text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0695")+cost.Food;
-            m_View.ResourceAmounts[1].text=BbxCommon.LocApi.GetLocText("CROWN_TEXT_0696")+cost.Gold;
-            m_View.ResourceAmounts[2].text=CrownEconomyRules.SupplyText((long)d.Supply*count);
-            int tribute=CrownEconomyRules.RecruitTributeCost(s,b,unitId);
-            bool showTribute=CrownFactionCsvData.Get(army.Info.Faction).UsesTribute;
-            m_View.CostIcons[3].gameObject.SetActive(showTribute);m_View.ResourceAmounts[3].gameObject.SetActive(showTribute);
-            m_View.ResourceAmounts[3].text=tribute.ToString();
-            if(tribute>DataApi.GetData<CrownUnitCsvData>(unitId).Tribute)m_View.Metadata.text+=" · "+LocApi.GetLocText("CROWN_TRIBUTE_OUTSIDE");
-            m_View.Description.text=DataApi.GetData<CrownUnitCsvData>(unitId).Description+"\n\n"+CrownUiText.UnitAbility(d);
-            if(mythicMode)m_View.Description.text+="\n\n"+LocApi.GetLocText("CROWN_RITUAL_RULES");
-            if(heroMode)
-            {
-                var hero=CrownHeroRules.Definition(unitId);
-                var description=new System.Text.StringBuilder(hero.Description).Append("\n\n").Append(LocApi.GetLocText("CROWN_HERO_CURRENT_ABILITIES")).Append("\n").Append(CrownUiText.UnitAbility(d)).Append("\n\n").Append(LocApi.GetLocText("CROWN_HERO_OPTIONS"));
-                foreach(var id in hero.UpgradeIds)
-                {
-                    var option=DataApi.GetData<CrownHeroUpgradeCsvData>(id);
-                    description.Append("\n\n").Append(option.DisplayName).Append("\n").Append(option.Description);
-                }
-                m_View.Description.text=description.ToString();
-            }
+            BindDetails(s,b.Owner,b,d,heroMode?CrownHeroRules.Definition(unitId):null,mythicMode);
             for(int i=0;i<m_View.Units.ItemWrapper.Count;i++)
             {
                 var card=m_View.Units.GetItem<CrownUnitCardController>(i);
@@ -362,14 +264,14 @@ namespace HighLevelWar
             m_View.Start.gameObject.SetActive(!ownOrder);
             m_View.CancelOrder.interactable=ownOrder;
             m_View.CancelOrder.gameObject.SetActive(ownOrder);
-            LayoutDetails();RefreshBoardAndResourcePreview();
+            RefreshBoardAndResourcePreview();
         }
         protected override void OnUiHide()
         {
             if(component!=null && ReferenceEquals(component.ViewedResourceChange.Value.Source,this))component.ViewedResourceChange.SetValue(default);
-            detailPortrait.Clear(m_View.Portrait);
+            changed.RebindTarget(null);
+            ClearDetails();
             hoveredUnit=null;
-            foreach(var hover in m_View.AttributeLabels)UiApi.GetUiController<CrownAttributeTooltipController>()?.CloseFor(hover.rectTransform);
             awaitingRecruit=true;m_View.Units.ClearItems();awaitingRecruit=false;
             if(component!=null)component.UiBlockers=System.Math.Max(0,component.UiBlockers-1);
             component=null;

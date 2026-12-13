@@ -12,6 +12,7 @@ namespace HighLevelWar
         public TextMeshProUGUI[] Prices;
         public RectTransform PriceRow,Divider;
         public Button Recruit;
+        public UiEventListener Hover;
         public override Type GetControllerType()=>typeof(CrownUnitBonusRowController);
     }
 }

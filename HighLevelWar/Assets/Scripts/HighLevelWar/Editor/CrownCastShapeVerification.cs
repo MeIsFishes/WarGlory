@@ -18,7 +18,7 @@ namespace HighLevelWar.Editor
             public readonly List<CrownCell> Cells,HintCells;
             public QueryResult(CrownBattleState state,CrownUnitState unit,CrownSkillCsvData skill,CrownCell cell)
             {
-                context=(TaskContextCrownSkill)typeof(CrownSkillRules).GetMethod("QueryCells",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{state,unit,skill,cell,true});
+                context=(TaskContextCrownSkill)typeof(CrownSkillRules).GetMethod("QueryCells",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{state,unit,skill,cell,true,null,false});
                 Cells=(List<CrownCell>)typeof(TaskContextCrownSkill).GetField("Cells",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(context);
                 HintCells=(List<CrownCell>)typeof(TaskContextCrownSkill).GetField("HintCells",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(context);
             }

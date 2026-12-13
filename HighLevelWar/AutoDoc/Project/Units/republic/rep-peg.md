@@ -4,7 +4,8 @@
 
 配置ID：`Republic_PegasusKnight`。阵营：共和国。
 
-一句话描述：飞马骑士在高空操练长枪，将共和国的军旗带过山岭。他们擅长快速迂回，对骑兵或飞行目标尤其有威胁。
+> 共和国的女骑士常在云间操练长枪。<br>
+> 她们驾驭飞马快速绕到敌军侧翼，以长枪近身突刺，对骑兵和飞行单位伤害更高。
 
 名称键：`CROWN_UNIT_REP_PEG_DISPLAYNAME`；描述键：`CROWN_UNIT_REP_PEG_DESCRIPTION`。
 

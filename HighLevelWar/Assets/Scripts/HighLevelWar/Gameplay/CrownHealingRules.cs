@@ -27,6 +27,7 @@ namespace HighLevelWar
             if(target.Hp<=0)return "CROWN_TEXT_0223";
             if(!CrownTeamRules.SameTeam(state,healer.Owner,target.Owner))return "CROWN_TEXT_0224";
             var data=CrownBoardRules.UnitData(healer);
+            if(skill && !CrownSkillRules.OwnsPayload(healer,attackId))return "CROWN_SKILL_UNOWNED";
             selected=CrownAttackRules.Select(data,skill?new CrownAttackProfile(data,attackId).MinRange:Distance(healer,origin,target),true,attackId,allowSkill:skill);
             if(!selected.HasValue)return "CROWN_TEXT_0226";
             if(!allowFull && target.Hp>=CrownBoardRules.UnitData(target).Hp && !CrownBuffRules.IsBurning(target) &&

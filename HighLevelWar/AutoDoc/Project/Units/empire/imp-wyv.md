@@ -4,7 +4,8 @@
 
 配置ID：`Empire_WyvernKnight`。阵营：帝国。
 
-一句话描述：帝国飞龙骑手在严苛训练中驾驭凶悍坐骑，披甲巡守天空。他们是防护坚实的空中近战力量，适合越过地形投入交锋。
+> 帝国骑手历经严苛训练，才驾驭得了凶悍的飞龙。<br>
+> 他们能飞越障碍和敌军前排，用阔剑袭击后方目标。厚甲使他们能持续近战。
 
 名称键：`CROWN_UNIT_IMP_WYV_DISPLAYNAME`；描述键：`CROWN_UNIT_IMP_WYV_DESCRIPTION`。
 

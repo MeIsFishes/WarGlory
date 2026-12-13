@@ -180,6 +180,7 @@ namespace HighLevelWar
             var entry=hasEvent?component.PresentationEvents[component.PresentationIndex]:default;
             bool animate=hasEvent && CrownSettlementPresentation.IsAnimated(entry) && CrownBattleLog.CanRead(entry,observer);
             var catalog=DataApi.GetData<CrownMapCatalogData>();
+            var roads=component.Terrain.BuildingRoads;
             foreach(var village in villageDrawings)
             {
                 int index=village.BuildingIndex;var definition=map.Buildings[index];
@@ -216,6 +217,9 @@ namespace HighLevelWar
                 void DrawModel(CrownSettlementModelCsvData whole)
                 {
                     var appearance=AppearanceFor(whole);
+                    // Use the displayed frame, including the pre-swap half of construction and demolition.
+                    if(layout?.Document.HasModelRoads==true)
+                        roads.SetModel(drawing.BuildingIndex,spatialTemplate,owner>=0?appearance:null);
                     if(layout!=null)drawing.Village.WholeAppearance(layout,spatialTemplate,appearance,anchor);
                     DrawTerrainModel(drawing.Village,definition,owner,layout,appearance,whole.ModelSpriteKey);
                 }
@@ -252,6 +256,13 @@ namespace HighLevelWar
                 DrawModel(model);
                 // A queued choice keeps the existing compound visible. Construction
                 // artwork starts only when the presentation event actually plays.
+            }
+            int revision=roads.Revision;
+            roads.Apply();
+            if(revision!=roads.Revision)
+            {
+                component.Terrain.PrepareSurface(terrainSurface);
+                component.Terrain.BindRocks(rockSurface,terrainSurface);
             }
             TickSettlementWaves();
         }

@@ -25,7 +25,8 @@
 道路点位只在布局 JSON 维护：
 
 - `RoadNodes`：`NodeId/Position/ConnectExternal`；坐标相对据点锚点，以格为单位，**X 向右、Y 向下**。只有 `ConnectExternal=true` 的节点允许外接道路，内部节点通常为 false。
-- `RoadLinks`：以 `FromNodeId/ToNodeId` 连接内部节点。
+- `RoadLinks` 通过 `FromNodeId/ToNodeId` 连接内部节点。
+- 对同一类型的不同阵营和等级逐图核对。中立图使用布局级路点。已占领外观在 `Models[].RoadNodes` 中按 `NodeId` 覆盖内门、院心和终点，节点不能覆盖外接点。逐图节点优先于 `FactionRoads`。需要收窄时在同一外观设置 `RoadWidth`，省略时沿用布局路宽。用实际路宽检查门口和终点两侧。
 - `RoadPaths`：`Start/Commands/Width/Closed`；`L` 直线到 `To`，`Q` 使用 `Control1`，`C` 使用 `Control1/Control2`，各段从上一终点连续连接，宽度以格为单位。`Closed=true` 表示闭合道路，不表示农田或草皮填充。
 - 矢量终点需要外接时仍须配置允许外接的节点。节点与矢量道路可组合，但不重复描画同一路段。
 - 用少量连续控制点连接入口、门口、摊位和井边，避开脚点、围栏与菜地；道路与整图透明开口对齐，不另存一套 UV 点位。

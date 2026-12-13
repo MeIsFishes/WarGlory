@@ -135,7 +135,7 @@ namespace HighLevelWar
                 var hit=c.State.Events[i];
                 if(hit.Actor!=c.Unit.Id || hit.AttackId!=c.Skill.AttackId || hit.Kind!="攻击" && hit.Kind!="散射" || !hit.HasDamageRoll || !m_Targets.Add(hit.Target))continue;
                 var target=c.State.Units.Find(x=>x.Id==hit.Target);
-                if(target!=null && target.Hp>0 && CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))CrownBuffRules.ApplyFrozen(c.State,target);
+                if(target!=null && target.Hp>0 && CrownTeamRules.IsEnemy(c.State,c.Unit.Owner,target.Owner))CrownBuffRules.ApplyFrozen(c.State,target,c.Unit);
             }
             return c.Resolved?EOnceState.Succeeded:EOnceState.Failed;
         }
@@ -301,7 +301,7 @@ namespace HighLevelWar
         protected override EOnceState OnExecute()
         {
             var c=(TaskContextCrownSkill)TaskContext;
-            if(c.Unit.Buffs.RemoveAll(x=>x.Kind==Kind)==0)return EOnceState.Failed;
+            if(CrownBuffRules.Remove(c.Unit,Kind)==0)return EOnceState.Failed;
             if(!string.IsNullOrEmpty(c.Skill.AnimationGroup))CrownBattleLog.Add(c.State,new CrownBattleEvent{Kind="技能动画",Actor=c.Unit.Id,Target=c.Unit.Id,Cell=c.Unit.Cell,SubjectId=c.Skill.AnimationGroup});
             c.Resolved=true;return EOnceState.Succeeded;
         }
@@ -353,7 +353,8 @@ namespace HighLevelWar
                 if(reduction>0)source.Changes.Add(new CrownAttributeChange{Attribute=ECrownAttribute.Move,Flat=-reduction,Multiplier=1});
             }
             source.Id=sourceId;source.Duration=sourceTurnStart?LocApi.GetLocText("CROWN_SKILL_UNTIL_CASTER_TURN"):LocApi.GetLocText("CROWN_SKILL_UNTIL_OWN_END",expires);
-            CrownBuffRules.SetTimedAttributes(target,source,c.Unit.Owner,expires,sourceTurnStart);
+            CrownBuffRules.SetTimedAttributes(target,source,c.Unit.Owner,expires,sourceTurnStart,
+                sourceActorId:c.Unit.Id,iconKey:c.Skill.IconKey,negative:hitTarget);
             if(!hitTarget && c.GetBlackBoardLongValue(InputPrefix+"SuppressAnimation")==0)
                 CrownSkillUtility.RequestAnimation(c);
             c.Resolved=true;return EOnceState.Succeeded;

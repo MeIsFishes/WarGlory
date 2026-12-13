@@ -2,7 +2,10 @@
 
 ## 1. 基本信息与一句话描述
 
-单位 `Goblin_GrizzikFusion_WandererAmbusher` 属于铁冠王的「游荡者＋弓箭手」召唤配方。用木弓射击的蒙面哥布林。由铁冠王召唤。
+单位 `Goblin_GrizzikFusion_WandererAmbusher` 属于铁冠王的「游荡者＋弓箭手」召唤配方。
+
+> 蒙面伏击者常替伙夫赶走偷肉的鸟。<br>
+> 他用木弓远射，对飞行单位伤害较高，首次射击和首次近战各获得一次优势。
 
 ## 2. 单位定位
 

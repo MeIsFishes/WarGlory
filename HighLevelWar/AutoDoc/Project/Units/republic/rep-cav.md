@@ -4,7 +4,8 @@
 
 配置ID：`Republic_CitizenCavalry`。阵营：共和国。
 
-一句话描述：有马的市民响应征召，以骑兵身份履行守土义务。他们兼有机动与护甲，适合支援战线和侧翼交锋。
+> 平日骑马赶集的市民，听见警钟便披甲应征。<br>
+> 他们能迅速增援侧翼，凭借护甲承受攻击，用骑矛近身突刺。
 
 名称键：`CROWN_UNIT_REP_CAV_DISPLAYNAME`；描述键：`CROWN_UNIT_REP_CAV_DESCRIPTION`。
 

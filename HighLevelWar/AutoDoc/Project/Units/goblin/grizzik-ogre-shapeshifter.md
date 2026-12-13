@@ -2,7 +2,10 @@
 
 ## 1. 基本信息与一句话描述
 
-单位 `Goblin_GrizzikFusion_WandererOgreShapeshifter` 属于铁冠王的「游荡者＋野猪＋食人魔」召唤配方。戴野猪面具，以大骨棒敲击。由铁冠王召唤。
+单位 `Goblin_GrizzikFusion_WandererOgreShapeshifter` 属于铁冠王的「游荡者＋野猪＋食人魔」召唤配方。
+
+> 铁冠王办赛跑，这食人魔戴上野猪面具就去跟骑手比。<br>
+> 他挥舞大骨棒近战，移动快，主动攻击威力强，但体型大，不便穿过狭道。
 
 ## 2. 单位定位
 

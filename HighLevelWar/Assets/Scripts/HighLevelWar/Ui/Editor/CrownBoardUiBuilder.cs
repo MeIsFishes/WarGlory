@@ -548,7 +548,7 @@ namespace HighLevelWar
             view.ConstructionOptions.ArragementType=UiList.EArrangement.Manual;
 
             view.ConstructionInfo=VillageFrame("ConstructionInfo",root,420,330,76);
-            view.ConstructionInfoModel=CrownUiEditor.Image("Model",view.ConstructionInfo,-144,-54,52,52,Color.white);
+            view.ConstructionInfoModel=CrownUiEditor.Image("Model",view.ConstructionInfo,-144,-54,CrownConstructionCardUiBuilder.IconSize,CrownConstructionCardUiBuilder.IconSize,Color.white);
             Pin(view.ConstructionInfoModel.transform,new Vector2(.5f,1),new Vector2(-144,-54));
             view.ConstructionInfoModel.preserveAspect=true;
             view.ConstructionInfoTitle=VillageLabel("Title",view.ConstructionInfo,-24,274,60,26);

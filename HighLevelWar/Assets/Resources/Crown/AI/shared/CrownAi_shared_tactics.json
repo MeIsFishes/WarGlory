@@ -98,7 +98,7 @@
         "goblin-healing-wave": 1.1,
         "goblin-chain-lightning": 1
       },
-      "PrimaryAttackId": "Goblin_GoblinShaman_HealingWave",
+      "PrimaryAttackId": "Goblin_GoblinShaman_PrimaryAttack",
       "TargetTask": "AiEmpirePriTargetScore",
       "PositionTask": "AiEmpirePriPositionScore",
       "Parameters": {
@@ -137,7 +137,6 @@
 {
     "UnitId":  "Goblin_GoblinMortar",
     "StandoffSkill": "goblin-mortar",
-    "PrimaryAttackId":  "Goblin_GoblinMortar_PrimaryAttack",
     "TargetTask":  "AiEmpireCatTargetScore",
     "PositionTask":  "AiEmpireCatPositionScore",
     "Parameters":  {
@@ -471,7 +470,6 @@
     },
     {
       "UnitId": "Empire_Catapult",
-      "PrimaryAttackId": "Empire_Catapult_PrimaryAttack",
       "TargetTask": "AiEmpireCatTargetScore",
       "PositionTask": "AiEmpireCatPositionScore",
       "Parameters": {

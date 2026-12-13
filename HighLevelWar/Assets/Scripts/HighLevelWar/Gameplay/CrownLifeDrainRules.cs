@@ -140,9 +140,7 @@ namespace HighLevelWar
                     if(death.IsEnemyKillBy(state,caster))seen.Add(death.TargetId);
                 if(seen.Count==0)return;
                 progress.Stacks+=Math.Min(seen.Count,limit-progress.Stacks);
-                if(index>=0)caster.Buffs[index]=progress;
-                else caster.Buffs.Add(progress);
-                CrownUnitChanges.Detail(caster);
+                CrownBuffRules.StoreStatus(caster,progress);
             }
             finally{seen.Clear();seen.CollectToPool();}
         }

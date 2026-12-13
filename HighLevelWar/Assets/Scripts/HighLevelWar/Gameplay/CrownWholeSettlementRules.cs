@@ -55,6 +55,7 @@ namespace HighLevelWar
             foreach(var variant in layout.Document.FactionRoads)layout.RoadModel(model,variant.Faction);
             foreach(var appearance in layout.Document.Models)
             {
+                if(appearance.RoadNodes is {Length:>0})layout.RoadModel(model,appearance.Faction,appearance);
                 if(ResourceApi.LoadSprite(appearance.ModelSpriteKey)==null)throw new ArgumentException("Missing whole settlement sprite: "+appearance.ModelSpriteKey);
                 foreach(string id in new[]{appearance.ConstructionAnimationId,appearance.DemolitionAnimationId,appearance.CancelAnimationId})
                 {

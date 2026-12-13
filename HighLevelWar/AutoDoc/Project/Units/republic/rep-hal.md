@@ -4,7 +4,8 @@
 
 配置ID：`Republic_Halberdier`。阵营：共和国。
 
-一句话描述：守卫城门的长戟兵受过严整训练，盾列是他们的依靠。他们能抵挡正面压力，尤其擅长迎击骑兵或飞行敌人。
+> 城门下的守军日日披甲列队操练。<br>
+> 长戟兵兼有护甲和护盾，能承受正面攻击。他们双手持戟刺击，对骑兵和飞行单位伤害更高。
 
 名称键：`CROWN_UNIT_REP_HAL_DISPLAYNAME`；描述键：`CROWN_UNIT_REP_HAL_DESCRIPTION`。
 

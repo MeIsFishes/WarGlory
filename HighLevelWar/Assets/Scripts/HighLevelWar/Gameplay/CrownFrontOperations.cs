@@ -243,7 +243,8 @@ namespace HighLevelWar
                 {
                     var u=c.Friendly.Find(x=>x.Id==id && x.Hp>0);if(u==null || CrownFrontTopology.Gap(CrownBoardRules.Footprint(u),source)>policy.AssemblyRadius)continue;
                     var d=CrownBoardRules.UnitData(u);assembled+=d.Supply;
-                    bool combat=Array.Exists(d.AttackIds,key=>!new CrownAttackProfile(d,key).Definition.IsHealing);
+                    bool combat=Array.Exists(d.AttackIds,key=>!new CrownAttackProfile(d,key).Definition.IsHealing) ||
+                            d.AttackIds.Length==0 && CrownSkillRules.InnateOffense(d).HasValue;
                     if(combat){present=true;hasCombat=true;power+=CrownCombatPowerRules.Evaluate(d,u.Hp,u.Shield,CrownCombatRules.Armor(s,u));}
                     int slot=Array.IndexOf(q.CompositionUnits,u.UnitId);if(slot>=0)counts[slot]++;
                 }

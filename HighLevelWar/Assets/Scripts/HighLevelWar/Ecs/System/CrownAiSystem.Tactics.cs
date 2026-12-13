@@ -160,10 +160,11 @@ namespace HighLevelWar
                     foreach(var member in objective.Members)objectiveDistance=Math.Min(objectiveDistance,originFootprint.DistanceTo(member));
                 }
                 TacticalFact(c,"NearObjective",objectiveDistance<=5?1:0);
-                TacticalFact(c,"ActorMelee",(new CrownAttackProfile(data,row.PrimaryAttackId).Definition.Tags&ECrownAttackTag.Melee)!=0?1:0);
+                var primary=data.AttackIds.Length==0?CrownSkillRules.InnateOffense(data):new CrownAttackProfile(data,row.PrimaryAttackId);
+                TacticalFact(c,"ActorMelee",primary.HasValue && (primary.Value.Definition.Tags&ECrownAttackTag.Melee)!=0?1:0);
                 TacticalFact(c,"Reloading",CrownBuffRules.CannotAttack(s,u)?1:0);
                 int Goal(CrownCell cell)=>distances==null?cell.Distance(u.Cell):Math.Min(map.Width*map.Height,distances[cell.Y*map.Width+cell.X]);
-                TacticalFact(c,"PrimaryRanged",new CrownAttackProfile(data,row.PrimaryAttackId).MaxRange>1?1:0);
+                TacticalFact(c,"PrimaryRanged",primary?.MaxRange>1?1:0);
                 int from=Goal(u.Cell),bestGoal=from;foreach(var cell in cells)bestGoal=Math.Min(bestGoal,Goal(cell));
                 TacticalFact(c,"Tactics",(int)tactics);TacticalFact(c,"Duty",(int)duty.Kind);TacticalFact(c,"MemberRole",(int)u.SquadRole);
                 TacticalFact(c,"Retreat",duty.Kind==ECrownStrategicTask.Retreat?1:0);TacticalFact(c,"Medical",squad!=null && CrownAiSquads.Template(squad).AvoidCombat?1:0);
@@ -171,8 +172,8 @@ namespace HighLevelWar
                 TacticalFact(c,"GoalDistance",from);TacticalFact(c,"Assembling",squad!=null && squad.Phase!=ECrownSquadPhase.Active?1:0);
                 TacticalFact(c,"Capturing",holdingCapture || u.CaptureProgress>0?1:0);
                 TacticalFact(c,"HoldingDuty",duty.Kind==ECrownStrategicTask.Guard && CrownAiStrategy.Arrived(s,u,u.Cell)?1:0);
-                if(!Array.Exists(data.AttackIds,id=>id==row.PrimaryAttackId))throw new InvalidOperationException("Invalid primary attack: "+u.UnitId);
-                attackIds.Add(row.PrimaryAttackId);foreach(string id in data.AttackIds)if(id!=row.PrimaryAttackId)attackIds.Add(id);
+                if(data.AttackIds.Length>0)attackIds.Add(row.PrimaryAttackId);
+                foreach(string id in data.AttackIds)if(id!=row.PrimaryAttackId)attackIds.Add(id);
                 bool formingAssembly=duty.OperationId>0 && squad?.Phase==ECrownSquadPhase.Assembling;
                 bool KeepsAssemblyProgress(CrownCell cell)=>CrownFrontOperations.AssemblyAreaContains(s,u,cell) || Goal(cell)<=bestGoal;
                 void TargetFacts(CrownUnitState target,CrownAttackProfile attack,TacticalOption best,bool disruptAssembly,bool leavesCapture)
@@ -199,7 +200,7 @@ namespace HighLevelWar
                     TacticalFact(c,"TargetLeavesCaptureSite",!healing && leavesCapture?1:0);
                     TacticalFact(c,"Damage",best.Damage);TacticalFact(c,"Healing",best.Healing);TacticalFact(c,"IsHealing",healing?1:0);
                     TacticalFact(c,"TargetShieldBroken",td.Shield>0 && target.Shield<=0?1:0);
-                    TacticalFact(c,"KillProbability",best.KillProbability);TacticalFact(c,"ReloadMelee",new CrownAttackProfile(data,row.PrimaryAttackId).Definition.Reload && new CrownAttackProfile(data,row.PrimaryAttackId).MaxRange>1 && attack.MaxRange==1?1:0);
+                    TacticalFact(c,"KillProbability",best.KillProbability);TacticalFact(c,"ReloadMelee",primary?.Definition.Reload==true && primary.Value.MaxRange>1 && attack.MaxRange==1?1:0);
                     TacticalFact(c,"KillMargin",best.KillProbability-c.GetBlackBoardDoubleValue("Tactics.Unit.FinishThreshold"));
                     TacticalFact(c,"Kill",best.Kill);TacticalFact(c,"CounterDamage",best.Counter);TacticalFact(c,"Survives",best.Survives?1:0);
                     TacticalFact(c,"Ranged",attack.MaxRange>1?1:0);TacticalFact(c,"Primary",attackId==row.PrimaryAttackId?1:0);

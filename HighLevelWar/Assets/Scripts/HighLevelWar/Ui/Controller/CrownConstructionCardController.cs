@@ -52,7 +52,7 @@ namespace HighLevelWar
             m_Locked=known!=null && CrownSettlementConstructionRules.RouteConflict(definition,known.CompletedConstruction,route)!=null;
             FoodIncome=GoldIncome=0;
             m_Stage=next?.Id;m_Kind=pending==null?CrownActionKind.Construction:CrownActionKind.CancelOrder;m_Submit=submit;
-            var model=current??next;
+            var target=next??current;
             var text=SimplePool<StringBuilder>.Alloc();
             try
             {
@@ -75,13 +75,13 @@ namespace HighLevelWar
                 problem=string.Join("\n",CrownSettlementConstructionRules.Problems(state,CrownBoardRules.Building(state,definition.Id),next.Id,out resourcesMissing));
             if(next==null)problem=BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_FinalStage");
             ReasonText=m_Locked?"":problem??"";
-            DetailTitle=next?.DisplayName??model?.DisplayName;
-            m_View.Title.text=next==null?model?.DisplayName:BbxCommon.LocApi.GetLocText(pending!=null?"CROWN_BUILD_OPTION_CancelOption":current!=null?"CROWN_BUILD_OPTION_UpgradeOption":"CROWN_BUILD_OPTION_BuildOption",next.DisplayName);
+            DetailTitle=target.DisplayName;
+            m_View.Title.text=next==null?target.DisplayName:BbxCommon.LocApi.GetLocText(pending!=null?"CROWN_BUILD_OPTION_CancelOption":current!=null?"CROWN_BUILD_OPTION_UpgradeOption":"CROWN_BUILD_OPTION_BuildOption",next.DisplayName);
             if(next!=null && route.Stages.Count>1)m_View.Title.text+=" · "+LocApi.GetLocText("CROWN_BUILD_OPTION_Level",next.Level);
             m_View.Action.interactable=!m_Locked && next!=null && (string.IsNullOrEmpty(problem) || resourcesMissing);
             PreviewRoute=m_View.Action.interactable && current==null && pending==null?route:null;
             SetLockPreview(null);
-            SetModel(state,definition,known,next);
+            SetModel(ResourceApi.LoadSprite(DataApi.GetData<CrownSettlementVisualCsvData>(target.VisualId).IconKey));
             m_View.Status.text=LocApi.GetLocText(m_Locked?"CROWN_BUILD_OPTION_Locked":pending!=null?"CROWN_BUILD_OPTION_Pending":!control?"CROWN_BUILD_OPTION_ReadOnlyStatus":next==null?"CROWN_BUILD_OPTION_Completed":!string.IsNullOrEmpty(problem)?"CROWN_BUILD_OPTION_Unavailable":current!=null?"CROWN_BUILD_OPTION_UpgradeReady":"CROWN_BUILD_OPTION_Candidate");return Layout(top);
         }
         public float BindHeadquarters(CrownBattleState state,CrownBuildingDefinition definition,int observer,
@@ -96,12 +96,12 @@ namespace HighLevelWar
             bool pending=live?.Order==CrownOrderKind.Upgrade;
             m_Kind=pending?CrownActionKind.CancelOrder:CrownActionKind.Upgrade;m_Stage=null;m_Submit=submit;
             bool next=owner>=0 && tier<3;
-            m_View.Title.text=owner<0?BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Missing"):BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_UpgradeTarget",CrownUiText.BaseName(state.Armies[owner].Info.Faction,next?tier+1:tier));
+            int targetTier=next?tier+1:tier;
+            m_View.Title.text=owner<0?BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Missing"):BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_UpgradeTarget",CrownUiText.BaseName(state.Armies[owner].Info.Faction,targetTier));
             m_View.Status.text=BbxCommon.LocApi.GetLocText(pending?"CROWN_BUILD_OPTION_Pending":next?"CROWN_BUILD_OPTION_Candidate":"CROWN_BUILD_OPTION_Completed");
             var details=SimplePool<StringBuilder>.Alloc();
             try
             {
-                int targetTier=next?tier+1:tier;
                 details.AppendLine(BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_TargetLevel",targetTier));
                 FoodIncome=CrownEconomyRules.FoodIncome(definition,targetTier)-(next?CrownEconomyRules.FoodIncome(definition,tier):0);
                 GoldIncome=CrownEconomyRules.GoldIncome(definition,targetTier)-(next?CrownEconomyRules.GoldIncome(definition,tier):0);
@@ -119,15 +119,13 @@ namespace HighLevelWar
             bool resourcesMissing=false;
             string problem=!control?BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_ReadOnly"):queued?BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Queued"):!next?BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_FinalStage"):
                 pending?null:CrownEconomyRules.UpgradeProblem(state,live,out resourcesMissing);
-            ReasonText=problem??"";DetailTitle=owner>=0?CrownUiText.BaseName(state.Armies[owner].Info.Faction,next?tier+1:tier):m_View.Title.text;
+            ReasonText=problem??"";DetailTitle=owner>=0?CrownUiText.BaseName(state.Armies[owner].Info.Faction,targetTier):m_View.Title.text;
             m_View.Title.text=next?BbxCommon.LocApi.GetLocText(pending?"CROWN_BUILD_OPTION_CancelOption":"CROWN_BUILD_OPTION_UpgradeOption",CrownUiText.BaseName(state.Armies[owner].Info.Faction,tier+1)):owner>=0?CrownUiText.BaseName(state.Armies[owner].Info.Faction,tier):BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Missing");
-            if(owner>=0)m_View.Title.text+=" · "+BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Level",next?tier+1:tier);
+            if(owner>=0)m_View.Title.text+=" · "+BbxCommon.LocApi.GetLocText("CROWN_BUILD_OPTION_Level",targetTier);
             m_View.Action.interactable=(next || pending) && (string.IsNullOrEmpty(problem) || resourcesMissing);
-            var template=owner<0?null:DataApi.GetData<CrownMapCatalogData>().HeadquartersTemplate(state.Armies[owner].Info.Faction,next?tier+1:tier);
-            m_View.Model.material=null;
-            m_View.Model.sprite=template==null?null:(m_Preview??=CrownMapPreview.ForSettlement()).RenderBuilding(CrownBoardRules.Map(state).Id,
-                template,state.Armies[owner].Info.Faction,CrownPlayerColors.ForPlayer(state,owner),true,null,next?tier+1:tier,CrownFactionAbilityRules.TerrainState(state.Armies[owner]));
-            m_View.Model.enabled=m_View.Model.sprite!=null;
+            var template=owner<0?null:DataApi.GetData<CrownMapCatalogData>().HeadquartersTemplate(state.Armies[owner].Info.Faction,targetTier);
+            SetModel(template==null?null:(m_Preview??=CrownMapPreview.ForSettlement()).RenderBuilding(CrownBoardRules.Map(state).Id,
+                template,state.Armies[owner].Info.Faction,CrownPlayerColors.ForPlayer(state,owner),true,null,targetTier,CrownFactionAbilityRules.TerrainState(state.Armies[owner])));
             m_View.Status.text=next && !pending && control && string.IsNullOrEmpty(problem)?string.Empty:
                 LocApi.GetLocText(pending?"CROWN_BUILD_OPTION_Pending":!control?"CROWN_BUILD_OPTION_ReadOnlyStatus":!next?"CROWN_BUILD_OPTION_Completed":"CROWN_BUILD_OPTION_Unavailable");
             return Layout(top);
@@ -156,60 +154,11 @@ namespace HighLevelWar
             foodRow.anchoredPosition=new Vector2(foodRow.anchoredPosition.x,gold>0?16:0);
             goldRow.anchoredPosition=new Vector2(goldRow.anchoredPosition.x,food>0?-16:0);
         }
-        private void SetModel(CrownBattleState battle,CrownBuildingDefinition definition,CrownBuildingState known,CrownSettlementStageDefinition next)
+        private void SetModel(Sprite sprite)
         {
-            var map=CrownBoardRules.Map(battle);
-            if(CrownSettlementLayoutCsvData.Find(map.Id,definition.TemplateId)!=null)
-            {
-                var visuals=SimplePool<System.Collections.Generic.HashSet<string>>.Alloc();
-                try
-                {
-                    if(next!=null)
-                    {
-                        var selection=SimplePool<CrownBuildingState>.Alloc();
-                        try
-                        {
-                            selection.CompletedConstruction.Clear();selection.UsedBuilds=known?.UsedBuilds??0;
-                            if(known?.CompletedConstruction!=null)selection.CompletedConstruction.AddRange(known.CompletedConstruction);
-                            CrownSettlementConstructionRules.Stage(definition,next.Id,out var route);
-                            if(CrownSettlementConstructionRules.Eligibility(definition,selection,next,route)!=null)next=null;
-                        }
-                        finally{selection.CompletedConstruction.Clear();selection.UsedBuilds=0;SimplePool<CrownBuildingState>.Collect(selection);}
-                    }
-                    CrownSettlementRouteDefinition nextRoute=null;
-                    if(next!=null)CrownSettlementConstructionRules.Stage(definition,next.Id,out nextRoute);
-                    if(known?.CompletedConstruction!=null)foreach(var built in known.CompletedConstruction)
-                    {
-                        var stage=CrownSettlementConstructionRules.Stage(definition,built.StageId,out var route);
-                        if(stage!=null&&(next==null||route.Id!=nextRoute?.Id))visuals.Add(stage.VisualId);
-                    }
-                    if(next!=null)visuals.Add(next.VisualId);
-                    int index=map.Buildings.FindIndex(x=>x.Id==definition.Id),observer=CrownObserver.Player(battle);
-                    int owner=battle.Buildings[index].Owner;
-                    m_View.Model.material=null;
-                    m_View.Model.sprite=(m_Preview??=CrownMapPreview.ForSettlement()).RenderBuilding(map.Id,
-                        DataApi.GetData<CrownMapCatalogData>().Template(definition.TemplateId),owner>=0?battle.Armies[owner].Info.Faction:CrownFaction.Empire,
-                        CrownPlayerColors.ForPlayer(battle,owner),owner>=0,visuals,terrainState:owner>=0?CrownFactionAbilityRules.TerrainState(battle.Armies[owner]):null);
-                    m_View.Model.enabled=true;return;
-                }
-                finally{visuals.CollectToPool();}
-            }
-            var completed=known?.CompletedConstruction;
-            var whole=CrownSettlementModels.Known(definition,completed!=null?completed:Array.Empty<CrownSettlementBuiltStage>());
-            if(next!=null)
-            {
-                var state=SimplePool<CrownBuildingState>.Alloc();
-                try
-                {
-                    state.CompletedConstruction.Clear();state.UsedBuilds=known?.UsedBuilds??0;
-                    if(completed!=null)state.CompletedConstruction.AddRange(completed);
-                    CrownSettlementConstructionRules.Stage(definition,next.Id,out var route);
-                    if(CrownSettlementConstructionRules.Eligibility(definition,state,next,route)==null)
-                        whole=DataApi.GetData<CrownSettlementModelCsvData>(CrownSettlementTransitionCsvData.Planned(whole,next.VisualId).ToModelId);
-                }
-                finally{state.CompletedConstruction.Clear();state.UsedBuilds=0;SimplePool<CrownBuildingState>.Collect(state);}
-            }
-            m_View.Model.sprite=ResourceApi.LoadSprite(whole.ModelSpriteKey);m_View.Model.enabled=m_View.Model.sprite!=null;
+            m_View.Model.material=null;
+            m_View.Model.sprite=sprite;
+            m_View.Model.enabled=sprite!=null;
         }
         private float Layout(float top)
         {

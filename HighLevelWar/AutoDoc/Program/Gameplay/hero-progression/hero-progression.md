@@ -2,7 +2,7 @@
 
 ## 1. 核心数据来源
 
-英雄头像与成长模型独立：CrownUnitCsvData.AvatarKey保存英雄简版全身头像，统一以当前5级正常Idle为参照；CrownHeroCsvData.PortraitKey保存手绘招募身份头像。征募列表、名册与悬浮预览读取英雄PortraitKey；详情模型随当前外形使用普通待机预览。英雄身份、成长、升级与存档关联ID保持原规则。
+英雄头像与成长模型独立：CrownUnitCsvData.AvatarKey保存英雄简版全身头像，统一以当前5级正常Idle为参照；CrownHeroCsvData.PortraitKey保存手绘招募身份头像。征募列表和名册读取英雄 PortraitKey。招募页和右侧悬浮详情按候选英雄的有效外形显示普通待机预览。英雄身份、成长、升级与存档关联ID保持原规则。
 
 
 ### 1.1 Component

@@ -49,10 +49,10 @@ namespace HighLevelWar
             return Mathf.Ceil(Mathf.Max(labelHeight, valueHeight));
         }
 
-        public float BindTitle(string title, float width)
+        public float BindTitle(string title, float width, TMP_SpriteAsset icons = null)
         {
             m_View.GaugeTrack.gameObject.SetActive(false);
-            m_View.Body.spriteAsset = null;
+            m_View.Body.spriteAsset = icons;
             labelWidth = width;
             valueWidth = 0;
             m_View.Value.gameObject.SetActive(false);

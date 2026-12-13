@@ -647,7 +647,7 @@ namespace HighLevelWar
                 LocApi.GetLocText("CROWN_SKILL_STATUS",turns,CrownSkillRules.MaximumRange(component.State,unit,skill),action);
             int duration=CrownBuffRules.SkillStatusTurns(component.State,unit,skill.Id);
             if(duration>0)status+="\n"+LocApi.GetLocText("CROWN_SKILL_DURATION",duration);
-            return status;
+            return status+CrownAttackTooltipContent.SkillDetails(CrownBoardRules.UnitData(unit),skill);
         }
         private void RefreshSkills(CrownUnitState unit)
         {
@@ -668,7 +668,7 @@ namespace HighLevelWar
                 bool unavailable=!skill.IsPassive && CrownSkillRules.AvailabilityProblem(state,caster,skill)!=null;
                 m_View.Skills.GetItem<CrownSkillItemController>(i).Bind(skill,i,skill.Id==selectedSkill,SelectSkill,
                     ()=>SkillStatus(caster??unit,skill),unavailable,SkillHover,CrownSkillRules.Cost(unit,skill),unit.UnitId,
-                    CrownBuffRules.SkillStatusTurns(component.State,unit,skill.Id),hotkey,divided && !skill.IsPassive?CrownSkillItemView.GroupGap:0);
+                    CrownBuffRules.SkillStatusTurns(component.State,unit,skill.Id),hotkey,divided && !skill.IsPassive?CrownSkillItemView.GroupGap:0,caster??unit);
             }
         }
         private void LayoutSkillTray(int count,int leftCount=0)

@@ -4,7 +4,8 @@
 
 配置ID：`Republic_SpearMilitia`。阵营：共和国。
 
-一句话描述：共和国市民应征持矛，以肩并肩的队列守卫家园。他们是朴实的近战步兵，适合守住村庄与前线。
+> 共和国的市民自带长矛应征，保卫家乡。<br>
+> 持矛民兵只需粮食就能征募。他们以圆盾护身，挺矛迎击骑兵和飞行单位，适合驻守村庄。
 
 名称键：`CROWN_UNIT_REP_PMIL_DISPLAYNAME`；描述键：`CROWN_UNIT_REP_PMIL_DESCRIPTION`。
 

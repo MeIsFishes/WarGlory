@@ -45,19 +45,19 @@ namespace HighLevelWar
             if(skill!=null)
             {
                 if(key.StartsWith("Attack.Build.",StringComparison.Ordinal))
-                    return Read(DataApi.GetData<CrownAttackCsvData>(skill.AttackId)?.BuildBlackboard,key.Substring(13));
+                    return Read(DataApi.GetData<CrownAttackCsvData>(skill.PayloadId)?.BuildBlackboard,key.Substring(13));
                 if(key==nameof(skill.SpCost))return skill.SpCost;
                 if(key==nameof(skill.GoldCost))return skill.GoldCost;
                 if(key==nameof(skill.FoodCost))return skill.FoodCost;
                 if(key==nameof(skill.Cooldown))return skill.Cooldown;
                 if(key=="Attack.DamageMultiplier")
-                    return (DataApi.GetData<CrownAttackCsvData>(skill.AttackId)
-                        ??throw new FormatException("Missing skill attack: "+skill.AttackId)).DamageMultiplier;
+                    return (DataApi.GetData<CrownAttackCsvData>(skill.PayloadId)
+                        ??throw new FormatException("Missing skill attack: "+skill.PayloadId)).DamageMultiplier;
                 if(key=="Attack.DamageMin" || key=="Attack.DamageMax")
                 {
-                    string attackId=string.IsNullOrEmpty(skill.AttackId)?skill.EffectBlackboard.GetString("AttackId"):skill.AttackId;
+                    string attackId=skill.PayloadId;
                     var attack=DataApi.GetData<CrownAttackCsvData>(attackId)
-                        ??throw new FormatException("Missing skill attack: "+skill.AttackId);
+                        ??throw new FormatException("Missing skill attack: "+skill.PayloadId);
                     return key=="Attack.DamageMin"?attack.DamageMin:attack.DamageMax;
                 }
                 if(key.StartsWith("Cast.",StringComparison.Ordinal))return Read(skill.CastCellBlackboard,key.Substring(5));

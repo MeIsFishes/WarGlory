@@ -4,7 +4,8 @@
 
 配置ID：`Republic_Elliott`。阵营：共和国。英雄身份ID：`ELLIOTT`；称号：民兵队长。
 
-一句话描述：从城镇民兵队长走上前线。他不以血统号令军队，而以守住阵线、亲身破敌赢得追随。
+> 艾略特出征那天，和他一道守过街口的邻居们早已背好行囊，等在镇门外。<br>
+> 他持剑盾冲在前排，擅用重击消灭残敌。每次亲手击杀敌人，都能提高相邻友军下回合的伤害。
 
 名称键：`CROWN_HERO_ELLIOTT_DISPLAYNAME`；描述键：`CROWN_HERO_ELLIOTT_DESCRIPTION`。
 

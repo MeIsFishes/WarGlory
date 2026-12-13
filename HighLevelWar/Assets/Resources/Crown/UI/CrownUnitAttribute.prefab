@@ -109,7 +109,7 @@ MonoBehaviour:
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
+  m_charWidthMaxAdj: 18
   m_enableWordWrapping: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
@@ -243,7 +243,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 220, y: 36}
+  m_SizeDelta: {x: 220, y: 32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8938862683050457913
 MonoBehaviour:
@@ -263,7 +263,6 @@ MonoBehaviour:
   Icon: {fileID: 6897054815292850022}
   Label: {fileID: 6294198894636735837}
   Value: {fileID: 2646527710758013132}
-  AttackCountFont: {fileID: 11400000, guid: 36c998bb88fe5a9479a6d267b1031a42, type: 2}
   Hover: {fileID: 7453873211645553519}
 --- !u!1 &7823978848667629287
 GameObject:
